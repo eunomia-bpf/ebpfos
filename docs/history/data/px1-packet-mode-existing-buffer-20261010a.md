@@ -1,36 +1,15 @@
-# px1-packet-mode-existing-buffer-20261010a
+# Existing pipe buffers retain their mode after writer flag changes
 
-Recorded 2026-10-10 from `results/px1-packet-mode-existing-buffer-20261010a`. Run date 2026-10-10 (name); lane PX1. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/px1-packet-mode-existing-buffer-20261010a/`. A native C module and C++ client built with GCC/G++ 13.3.0 run in four-vCPU KVM on Linux 7.1.8-00269-gb809cfaaf37b-dirty #63 SMP PREEMPT_DYNAMIC; GNU ld 2.42 and QEMU 8.2.2 are retained. This is native pipe execution, with no eBPF compilation or verifier load. The [producer analysis](../../../experiments/proto/packet-mode-existing-buffer/analysis.md) describes the executed fixture.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is px1 packet mode existing buffer 20261010a. The commands, tables and diagnostics below define the recoverable scope.
+Fresh blocking pipes are seeded in ordinary or packet mode. After a buffer snapshot under the pipe mutex, the writer changes its own `O_DIRECT` flag with `F_SETFL` and writes another payload that fits without sleeping. The reader's flags remain fixed. The writer closes before a short or large first read, another snapshot and draining to EOF.
 
-Recorded command/input/tool observations:
+The [case extract](px1-packet-mode-existing-buffer-20261010a.cases.csv) preserves payloads, old/new buffer flags, copied and removed bytes, verdicts and syscall timings. Ordinary seed buffers with spare page capacity merge the new write even after packet mode is enabled. A full page cannot merge and a new tail buffer uses current writer mode. An old packet buffer cannot merge and retains its packet boundary after packet mode is disabled. A large read can span an ordinary seed into a packet tail, while a packet at the front returns only that packet before a queued ordinary tail. Short packet reads remove uncopied seed bytes; queue removal and returned length remain separate quantities.
 
-- `px1-packet-mode-existing-buffer-20261010a/console.log.gz`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+The extract repairs only the two specifically observed input-device/watchdog insertions in its parsing view, retaining their fragments; raw stays unchanged. See the [serial lesson](../../lessons/interleaved-serial-records.md) and [buffer-mode lesson](../../lessons/px1-packet-mode-existing-buffer.md).
 
-Observed results (source statements, including failed attempts):
+Current assessment: mode belongs to existing buffers as well as the file's current flags. All designed sequential histories pass; this is no concurrent replacement, migration or Linux transaction guarantee. Syscall timings include allocation/copying and guest scheduling, with retained outliers; they establish no isolated flag-change cost, throughput ranking or WK gain.
 
-- `px1-packet-mode-existing-buffer-20261010a/summary.txt`: PX1_ROW index=0 initial=0 final=0 seed_bytes=1 tail_bytes=1 large_read=0 repeat=0 request=1 writer_mode=0 before_slots=1 before_bytes=1 before_len0=1 before_flags0=16 before_len1=0 before_flags1=0 after_slots=1 after_bytes=2 after_len0=2 after_flags0=16 after_len1=0 after_flags1=0 remaining_slots=1 remaining_bytes=1 remaining_len0=1 remaining_flags0=16 remaining_len1=0 remaining_flags1=0 first_read=1 first_seed=1 drained_bytes=1 drained_seed=0 drain_reads=1 discarded_seed=0 history_errors=0 eof=1 empty_slots=0 seed_begin_ns=906728830 seed_end_ns=906733770 seed_ns=4940 change_begin_ns=906736890 change_end_ns=906737440 change_ns=550 w
-- `px1-packet-mode-existing-buffer-20261010a/summary.txt`: PX1_ROW index=1 initial=0 final=0 seed_bytes=1 tail_bytes=1 large_read=0 repeat=1 request=1 writer_mode=0 before_slots=1 before_bytes=1 before_len0=1 before_flags0=16 before_len1=0 before_flags1=0 after_slots=1 after_bytes=2 after_len0=2 after_flags0=16 after_len1=0 after_flags1=0 remaining_slots=1 remaining_bytes=1 remaining_len0=1 remaining_flags0=16 remaining_len1=0 remaining_flags1=0 first_read=1 first_seed=1 drained_bytes=1 drained_seed=0 drain_reads=1 discarded_seed=0 history_errors=0 eof=1 empty_slots=0 seed_begin_ns=907742960 seed_end_ns=907744220 seed_ns=1260 change_begin_ns=907745280 change_end_ns=907745750 change_ns=470 w
-- `px1-packet-mode-existing-buffer-20261010a/summary.txt`: PX1_ROW index=2 initial=0 final=0 seed_bytes=1 tail_bytes=1 large_read=1 repeat=0 request=8192 writer_mode=0 before_slots=1 before_bytes=1 before_len0=1 before_flags0=16 before_len1=0 before_flags1=0 after_slots=1 after_bytes=2 after_len0=2 after_flags0=16 after_len1=0 after_flags1=0 remaining_slots=0 remaining_bytes=0 remaining_len0=0 remaining_flags0=0 remaining_len1=0 remaining_flags1=0 first_read=2 first_seed=1 drained_bytes=0 drained_seed=0 drain_reads=0 discarded_seed=0 history_errors=0 eof=1 empty_slots=0 seed_begin_ns=907761020 seed_end_ns=907761590 seed_ns=570 change_begin_ns=907762160 change_end_ns=907762460 change_ns=300
-- `px1-packet-mode-existing-buffer-20261010a/summary.txt.gz`: PX1_CLIENT cases=96 merged=32 changed_merged=16 discarded_seed=32808 received_bytes=98904 status=pass
-- `px1-packet-mode-existing-buffer-20261010a/summary.txt.gz`: [    3.356036] PX1_RESULT cases=96 snapshots=384 status=pass
-- `px1-packet-mode-existing-buffer-20261010a/summary.txt.gz`: PX1_EXIT=0
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 7 regular files and read 8 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-CSV extracts: [px1-packet-mode-existing-buffer-20261010a.001.csv](px1-packet-mode-existing-buffer-20261010a.001.csv), [px1-packet-mode-existing-buffer-20261010a.002.csv](px1-packet-mode-existing-buffer-20261010a.002.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
