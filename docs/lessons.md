@@ -2,7 +2,7 @@
 
 One file per trap or learned fact. Read after [the design](design.md) and [the implementation plan](implementation.md). Each file records evidence, inferred causes, design trade-offs and the location of the current rule. Raw results paths identify historical artifacts; their presence today is not assumed.
 
-The [metadata, source-address and instruction-boundary review](history/2026-10-10-lessons-metadata-and-source-address-followup.md) extends source coverage through `b4e4b9f5`, adds five traps, completes eight records including three explicit later-publication completions, updates three related lessons and restores five existing-file index lines by hand; its CSV and compressed checks preserve those boundaries and the selected later metadata repair. The [preceding CPU-effects/write-permission review](history/2026-10-10-lessons-cpu-and-write-permission-followup.md) retains its `346111eb` scope.
+The [call-register, instruction-predicate and probe-preparation review](history/2026-10-10-lessons-register-and-predicate-followup.md) extends source coverage through `08329749`, adds five traps, completes two records, updates four related lessons and restores three existing-file index lines by hand; its CSV and compressed checks preserve those boundaries. The [preceding metadata/source-address review](history/2026-10-10-lessons-metadata-and-source-address-followup.md) retains its `b4e4b9f5` scope and selected later supplements.
 
 The [publication, source domains and remaining owners review](history/2026-10-10-lessons-publication-and-owners-followup.md) extends the source review through `27bc0e18`, adding five individual lessons, completing seven records and updating five related lessons; its CSV and compressed checks retain source and later publication boundaries. The [preceding stored-values review](history/2026-10-10-lessons-store-and-source-values-followup.md) keeps its `a9022fc1` scope.
 
@@ -47,6 +47,12 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 ## Compilation and lifting
 
 - [Pointer-root records left executable address words unbound](lessons/pointer-root-records-without-bound-operands.md) — Root operands and resource views repaired; offline reverification did not predict real preflight; complete typed boot remains open.
+- [Equal physical arguments did not supply a typed source import](lessons/typed-import-needs-logical-source-prototype.md) — The corrected variadic control retained the declaration's actual logical prototype while preserving mismatched-width refusal.
+- [A newer MC decoder did not make the compiler compatible with its LLVM](lessons/newer-mc-decoder-does-not-port-compiler-apis.md) — A separate LLVM 20 decoder answered a scoped indexing question after the complete older compiler failed against newer APIs.
+- [The standalone MC helper omitted its string utility header](lessons/mc-decoder-missing-string-utility-header.md) — Adding the declaring header repaired the helper build before any decoding result existed.
+- [A memory bit index selects the checked address](lessons/bit-index-address-versus-base-operand.md) — Native register and memory controls distinguish modulo bit selection from indexed neighboring-word accesses and faults.
+- [A false memory CMOV can fault and change the destination's upper half](lessons/cmov-predicate-versus-source-and-upper-bits.md) — Native controls preserve unconditional source faults and width-specific destination effects even when the condition is false.
+
 - [The idle probe was required to have the state-load ABI](lessons/probe-role-versus-operation-abi.md) — Donor, runner and stage ABI expectations repaired; non-negative values alone do not prove instruction compatibility; compiled boot remains open.
 - [Returning from initramfs unpack did not finish file release](lessons/initramfs-writers-outlived-unpack.md) — September 20 removed file-release calls; September 23 restored them in source, with no recorded exec witness.
 - [Compiling the script handler did not register it for exec](lessons/compiled-script-handler-was-not-registered.md) — Script registration added in source; actual compiled script launch remains **open**.
@@ -287,6 +293,8 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 
 ## Verification model
+
+- [Signed ordinal promotion depends on arithmetic compilation rules](lessons/px2-signed-ordinal-restores-pointer-progress.md) — A bounded default-overflow fixture changed pointer progress and verifier work without establishing behavior under Linux's overflow flags.
 
 - [Integer-field address observations needed value transport](lessons/integer-field-address-bits-versus-pointer-authority.md) — Exact declared integer fields permit scalar address-bit arguments while retaining destination memory and logical prototype contracts.
 - [A descriptor operand did not bound later CPU table reads](lessons/descriptor-operand-versus-later-cpu-reads.md) — Descriptor loads retain opaque reads through their published table address despite a bounded immediate operand.
@@ -923,6 +931,9 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 
 ## Infrastructure
+
+- [A probe used a linker-map filename that did not exist](lessons/probe-used-nonexistent-linker-map.md) — The failed producer and empty result remain separate from the corrected source query.
+- [The MC-index extract expected the wrong function-name key](lessons/mc-index-extract-used-wrong-function-key.md) — Correcting the report field repaired CSV publication without changing the compiler outcome.
 
 - [A generic affinity request can be overwritten at kernel thread startup](lessons/kthread-startup-overwrites-generic-affinity.md) — Pre-wake kthread binding repaired observed cross-trial migration that within-trial CPU checks missed.
 - [A serializer fixture expected metadata the extractor did not copy](lessons/unit-context-control-expected-uncopied-metadata.md) — Testing retained source attachments isolated the serializer from an unsupported upstream metadata expectation.
