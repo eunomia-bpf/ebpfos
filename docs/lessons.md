@@ -150,6 +150,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Native call ABIs exceeded BPF registers and return forms](lessons/bpf-call-abi.md) — Wide arguments and aggregate returns needed generic compiler lowering.
 - [Argument packing changed the parameters named by alloc_size](lessons/allocator-size-attribute-after-packing.md) — Physical parameter remapping preserved valid size hints while factors moved into storage required removing the hint.
 - [A source integer record was already one machine argument](lessons/scalarized-integer-record-arguments.md) — Exact scalar transport needed both the existing record bits and the logical source layout retained through extraction and linking.
+- [A single-member record shortcut lost the annotation exclusions](lessons/record-shortcut-lost-annotation-exclusions.md) — Wrapper and recursive classifiers needed matching source-contract exclusions while preserving physical bits and logical linking types.
 - [A call’s argument registers were declared read-only](lessons/call-argument-register-clobbers.md) — LLVM kept a live R2 value across a call that overwrote R1–R5.
 - [An odd direct-entry address selected the wrong x86 ftrace form](lessons/ftrace-direct-address-encoding.md) — The reserved address bit carried an entry convention beyond the C prototype.
 - [Address lowering erased a complete record-copy interface](lessons/copy-reader-abi-precedence.md) — Competing copy readers lost the original extent and loaded a pointer from representation bytes.

@@ -23,9 +23,9 @@ Rejecting every record reduces analysis effort and blocks valid source calls. Us
 ## Notice it early
 
 The subsequent [whole-register BTF control/CSV](../../experiments/v-verifier/REGISTER-RECORDS-20261010.md)
-found that the older single-member shortcut accepted an annotated member,
-although the recursive classifier excluded it. Both paths now exclude source
-annotations. Sharing record eligibility also requires retaining the existing
+also describes whole-word BTF scalars with retained logical linking records.
+The distinct [shortcut annotation defect](record-shortcut-lost-annotation-exclusions.md)
+has its own evidence and alternatives. Sharing record eligibility requires retaining the existing
 malformed-offset controls: padding is legal, but ordinary field overlap,
 out-of-word fields and inconsistent member widths are not. The control keeps
 logical bitfield layouts for linking and demonstrates byte-identical
