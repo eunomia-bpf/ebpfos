@@ -1,0 +1,25 @@
+# A verifier map binder was treated as an observable runtime dependency
+
+An unbound relocation need not feed an observable result if its loaded value is overwritten before any use. Conversely, an earlier overwrite on one path is not enough when a read or branch intervenes. The September placement code learned to separate one restricted dead map-load shape from actual runtime dependencies. The [repair and three fixtures](https://github.com/eunomia-bpf/ebpfos/commit/ee666414d4283a216fdb50a1c636c683caccdfbd) support that distinction in source; they do not establish a general native-code liveness proof.
+
+## What happened
+
+On 2026-09-23 at 10:07 UTC, [ee666414](https://github.com/eunomia-bpf/ebpfos/commit/ee666414d4283a216fdb50a1c636c683caccdfbd) added `dead_pseudo_map_load` to the [retired JIT segment placer](https://github.com/eunomia-bpf/ebpfos/blob/ee666414d4283a216fdb50a1c636c683caccdfbd/tools/component-gen/upstream_jit_segment.py). It recognizes the second slot of a pseudo-map `LDDW`, follows only supported straight-line moves and loads, refuses a read of its destination, and succeeds when that register is overwritten. A missing eight-byte pseudo-immediate binding with that shape is then recorded as applied with `unobservable=True`, leaving the native buffer unchanged. Other missing bindings remain unresolved. Inference from this branch change: the earlier placer would classify this same otherwise dead operand as a missing binding. The one-line body records no particular rejected artifact or run.
+
+The new [host fixture](https://github.com/eunomia-bpf/ebpfos/blob/ee666414d4283a216fdb50a1c636c683caccdfbd/tests/target-upstream-jit-request/test_upstream_jit_segment.py) builds a pseudo-map load into R0 and a synthetic frozen relocation. An unrelated R1 load followed by an immediate R0 overwrite is the positive case. Reading R0 into R1 before that overwrite and inserting a jump are both negative cases. It asserts the placement's entry-capable and applied/unresolved records, not a stock load or an actual native invocation. The source comment attributes the reachable binder to the verifier's arena association; this audit did not recover an independent kernel or guest control for that rationale.
+
+## Root cause
+
+Inference from the [relocation and dataflow checks](https://github.com/eunomia-bpf/ebpfos/commit/ee666414d4283a216fdb50a1c636c683caccdfbd): the relocation inventory had conflated verifier-side setup with values still used by the executed body. The repair narrows its exception to a proved overwrite within the scanner's supported straight-line sequence. Finding some later overwrite without rejecting intervening reads or unknown control flow would erase a real dependency; the committed controls demonstrate those two refused shapes only. An applied-record count is not itself evidence that the native operand was rebound.
+
+## Options and trade-offs
+
+Binding every recorded map address is conservative but can demand irrelevant state for an unused value. Skipping all apparent binders is easy and can leave an observed pointer naming the compiler guest. Source/LLVM liveness and effect analysis can remove or describe genuinely dead setup while preserving every live access, at compiler analysis effort. The historical narrow scan refuses branches and unknown instructions, trading coverage for limited reasoning; it supplies no cost comparison. These alternatives follow from [ee666414](https://github.com/eunomia-bpf/ebpfos/commit/ee666414d4283a216fdb50a1c636c683caccdfbd). Neither liveness nor a metadata label creates pointer authority or permits changing the verified program. Today's [Compilation and Verification design](../design.md) requires faithful C++ LLVM lowering and actual stock checking; the old transplanted-code placer and private executor remain retired.
+
+## Decision and rule location
+
+The [archived placer](https://github.com/eunomia-bpf/ebpfos/blob/ee666414d4283a216fdb50a1c636c683caccdfbd/tools/component-gen/upstream_jit_segment.py) adopted the restricted unobservable classification and kept native bytes unchanged on that branch. [Design P2/P3/P4](../design.md) and [AGENTS.md Safety invariant](../../AGENTS.md) own current semantic fidelity and admission. The archive's synthetic fixture is closed as a local control; complete compiler/native effect reasoning and actual current admission remain open. This does not authorize post-codegen rewriting or weakened verifier semantics.
+
+## Notice it early
+
+Trace uses of the exact relocated register before calling its value dead. Include an intervening read, a branch skipping the overwrite, and an actual unused overwrite case; unknown operations must not silently become a proof. Compare bytes and relocation outcomes separately so an unchanged but classified operand is not reported as a rebound one. The [September fixture](https://github.com/eunomia-bpf/ebpfos/commit/ee666414d4283a216fdb50a1c636c683caccdfbd) covers the read and jump cases, without a general CFG or native-effect control.

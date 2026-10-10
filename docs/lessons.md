@@ -298,6 +298,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Verification model
 
+- [A verifier map binder was treated as an observable runtime dependency](lessons/verifier-map-binder-versus-live-runtime-dependency.md) — Historical placement recognizes a map value overwritten before use; three synthetic controls supply no native execution or general liveness proof; current faithful compilation remains open.
 - [Linux's overflow flag reversed signed ordinal pointer promotion](lessons/px2-kernel-overflow-flag-reverses-ordinal-promotion.md) — The measured kernel option restored narrow scalar address formation and increased verifier work without changing stock budgets.
 - [Wide ordinal pointer progress survived the kernel overflow flag](lessons/px2-wide-ordinal-keeps-kernel-overflow-flags.md) — A bounded signed 64-bit ordinal recovered advancing-pointer code while retaining Linux's overflow option and the same spills.
 
@@ -497,6 +498,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Components and switching
 
+- [Component identity was mistaken for entry-method identity](lessons/component-identity-collapsed-entry-methods.md) — Historical set/edge reader permits distinct methods in one component; duplicate methods still refuse; compiled typed-entry linking remains open.
 - [Checking a call table once depended on unchanged bindings](lessons/cached-call-target-checks-versus-immutable-bindings.md) — Reverted private-executor cache tested renewed admission, while unchanged-epoch binding lifetime and the withdrawal diagnostic were unestablished.
 - [Losing the last external descriptor need not schedule cycle collection](lessons/px1-scm-rights-cycle-collection.md) — Unreachable socket cycles retained queued readers until collection was requested and actual file releases completed.
 - [A queued socket can retain files inside its own receive queue](lessons/px1-scm-rights-nested-receiver.md) — Queued socket ownership retained an inner queue and its original files after every direct descriptor closed.
