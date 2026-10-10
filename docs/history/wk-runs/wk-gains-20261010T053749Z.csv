@@ -16,3 +16,5 @@ host audit repair,failed attempts,2,attempts,audit-review-first-error.txt.gz; au
 combined selected scope,compiled_gains_measured,24,functions,checkpoint-summary.json.gz; earlier selected checkpoints
 combined selected scope,own_body_admitted,4,functions,checkpoint-summary.json.gz; earlier selected checkpoints
 combined selected scope,dependency_not_compiled,20,functions,earlier selected checkpoints
+after pushed analysis/CSV,generated_load_objects_removed,1,objects,cleanup.json.gz
+after pushed analysis/CSV,compressed_object_bytes_removed,3312,bytes,cleanup.json.gz
