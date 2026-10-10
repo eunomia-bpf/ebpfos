@@ -4,7 +4,7 @@ Converting a 32-bit value to an unsigned representation before widening to a sig
 
 ## What happened
 
-On 2026-09-23 [24ebda2c](https://github.com/eunomia-bpf/ebpfos/commit/24ebda2c) corrected the retired successor executor’s signed 32-bit operations. Arithmetic shift changed from `(s64)(u32)value` to `(s64)(s32)(u32)value`; signed comparisons changed from positive widened values to actual `s32` operands. The same commit changes [its historical tests](https://github.com/eunomia-bpf/ebpfos/blob/24ebda2c/tools/component-gen/test_target_successor_executor.py).
+On 2026-09-23 [24ebda2c](https://github.com/eunomia-bpf/ebpfos/commit/24ebda2c) corrected the retired successor executor’s signed 32-bit operations. Arithmetic shift changed from `(s64)(u32)value` to `(s64)(s32)(u32)value`; signed comparisons changed from positive widened values to actual `s32` operands. The same commit changes [its historical tests](https://github.com/eunomia-bpf/ebpfos/blob/24ebda2c/tests/target-source-closure/test_target_successor_executor.py).
 
 This is an inspected source/test correction, not an execution or admission claim. The [successor retrospective](../history/successor-retrospective.md) records the route’s abandonment; this lane did not run the deleted executor.
 
