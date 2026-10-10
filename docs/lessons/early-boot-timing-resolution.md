@@ -1,23 +1,27 @@
-# Early boot clock differences can hide loader work
+# Early boot clock differences hid loader work
 
-The KVM bootstrap loader control admitted and executed its component at five
-native Linux boot stages. At the four earlier stages, `ktime_get_ns()` gave
-zero for both the successful verifier/JIT call and invalid-pointer rejection.
-At late init it measured 2,982,258 ns and 35,315 ns respectively.
+A duration below the active boot clock’s resolution can appear as zero despite real work completing. Such readings cannot support a cost or speedup claim.
 
-The console places `clocksource: Switched to clocksource tsc-early` after the
-core-stage probe and before the late probe. Earlier boot readings were exact
-multiples of 4 ms (88, 112, 372 and 384 ms); the configured tick rate was
-250 Hz. Inference: the earlier measurements were below the active clock's
-resolution. They do not demonstrate free loading, constant cost or speedup.
+## What happened
 
-Evidence: `results/px3-bootstrap-loader-20261010-02/linux-console.log.gz`,
-the saved config and [the prototype](../../experiments/proto/bootstrap-loader-stages/README.md).
-The experiment reports these early durations as unresolved and retains their
-raw zero readings. Its admission/execution observations do not depend on
-those durations. A separately measured virtual-TSC interval could answer the
-early cost question, but would still include VM scheduling and would not be
-physical core cycles; that follow-up was not run.
+On 2026-10-10 [cdb43ece](https://github.com/eunomia-bpf/ebpfos/commit/cdb43ece) recorded five KVM boot-stage admission/execution controls. At the first four stages `ktime_get_ns` measured zero for successful verifier/JIT work and invalid-pointer rejection. Readings were multiples of 4 ms (88/112/372/384 ms), with CONFIG_HZ=250. Console placed the switch to `tsc-early` after the core probe. Late-init readings were 2,982,258 ns and 35,315 ns. Evidence: `results/px3-bootstrap-loader-20261010-02/linux-console.log.gz`, saved config and [the report](../../experiments/proto/bootstrap-loader-stages/README.md). The early durations remain unresolved; admission and returned values are separate observations.
 
-The evidence rule remains in [AGENTS.md](../../AGENTS.md). No product timing
-gate or verifier policy was added.
+## Root cause
+
+Inference: the work completed below the early active clock’s resolution. Raw zero differences do not identify constant or negligible cost.
+
+## Options and trade-offs
+
+Keeping raw zero readings with unresolved cost is honest and inexpensive. A virtual-TSC interval could distinguish early work but includes VM scheduling and is not physical CPU cycles; that follow-up was unrun. Waiting for the later clock would measure another boot stage. P6 needs an appropriate timing unit/window, while P8 execution facts stay valid. No source behavior, stock semantics or product timing gate changes.
+
+## Decision and rule location
+
+[AGENTS.md](../../AGENTS.md) owns honest execution evidence; [Design Performance](../design.md) owns measured costs. The diagnostic reports early timing as unresolved.
+
+## Notice it early
+
+Record active clocksource, tick rate and quantization before interpreting a zero delta. Preserve the distinction between work completed and its duration measured.
+
+## Related lessons
+
+[bootstrap file descriptor publication](bootstrap-file-descriptor-publication.md), [performance attribution](performance-attribution.md), [px2 native tailcall comparison](px2-native-tailcall-comparison.md).
