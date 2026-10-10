@@ -57,6 +57,12 @@ pointer fields retain their source pointee types. Partial or overlapping
 fragments, unions, padding, bitfields and annotated or unidentified fields
 remain unresolved. This changes debug descriptions, not executable accesses.
 
+An optimized-away ordinary formal requires its undef/poison debug binding,
+no executable uses, exact source/physical type and a complete source-ordered
+mapping anchored by the surviving bindings. Preserve both logical signatures
+and physical declaration types during extraction. See
+[the split-record control/CSV](../../experiments/v-verifier/FRAGMENT-ABI-20261010.md).
+
 ## Compiler and runtime responsibilities
 
 C++ passes preserve alternative selection and distinguish raw bits from

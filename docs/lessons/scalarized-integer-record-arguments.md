@@ -22,6 +22,17 @@ Rejecting every record reduces analysis effort and blocks valid source calls. Us
 
 ## Notice it early
 
+The [split-record control/CSV](../../experiments/v-verifier/FRAGMENT-ABI-20261010.md)
+found an ordinary unused formal between anchored source inputs: its debug
+value was poison, so requiring every formal to reference an LLVM argument
+blocked the whole projection. A complete source-ordered projection can recover
+that slot when it has no executable uses and its original type matches.
+Extraction must retain both the logical signature and projected declaration;
+otherwise separately compiled copies fail source-type linking. Direct BPF
+Clang used an aggregate register array in this control, while the kernel's
+x86 frontend used separate pointer/scalar arguments. Test the actual input ABI;
+the failed direct-BPF run and successful native-ABI KVM run are retained.
+
 The subsequent [whole-register BTF control/CSV](../../experiments/v-verifier/REGISTER-RECORDS-20261010.md)
 also describes whole-word BTF scalars with retained logical linking records.
 The distinct [shortcut annotation defect](record-shortcut-lost-annotation-exclusions.md)

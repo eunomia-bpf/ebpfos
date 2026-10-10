@@ -155,7 +155,14 @@ inline bool completeIntegerRecord(llvm::DIType *source, unsigned bits) {
 // only complete, non-overlapping source fields from exact fragment bindings;
 // unions, padding fragments, bitfields and unbound values convey no type here.
 // Keep the logical record prototype for linking independently of this ABI.
-inline bool normalizeFragmentParameters(llvm::Function &function) {
+struct FragmentParameterBinding {
+  llvm::DILocalVariable *variable = nullptr;
+  llvm::DIType *type = nullptr;
+  uint64_t offset = 0, size = 0;
+  bool fragment = false;
+};
+inline bool fragmentParameterBindings(llvm::Function &function,
+    llvm::SmallVectorImpl<FragmentParameterBinding> &bindings) {
   using namespace llvm;
   auto *scope = function.getSubprogram();
   if (function.isDeclaration() || function.isVarArg() || !scope || !scope->getType()) return false;
@@ -164,13 +171,9 @@ inline bool normalizeFragmentParameters(llvm::Function &function) {
   const auto &layout = function.getParent()->getDataLayout();
   if (!function.getReturnType()->isVoidTy() &&
       !parameterTypeMatches(signature[0], function.getReturnType(), layout)) return false;
-  struct Binding {
-    DILocalVariable *variable = nullptr;
-    DIType *type = nullptr;
-    uint64_t offset = 0, size = 0;
-    bool fragment = false;
-  };
-  SmallVector<Binding, 8> bindings(function.arg_size());
+  using Binding = FragmentParameterBinding;
+  bindings.resize(function.arg_size());
+  SmallVector<DILocalVariable *, 8> eliminated(signature.size(), nullptr);
   bool conflict = false, fragmented = false;
   auto field = [&](auto &&self, DIType *type, uint64_t offset, uint64_t size,
                    SmallPtrSetImpl<DIType *> &seen) -> DIType * {
@@ -211,6 +214,15 @@ inline bool normalizeFragmentParameters(llvm::Function &function) {
   };
   auto observe = [&](DILocalVariable *variable, DIExpression *expression, Value *value) {
     auto *argument = dyn_cast_or_null<Argument>(value);
+    if (!argument && isa_and_nonnull<UndefValue>(value) &&
+        !expression->getNumElements() && variable->getScope() == scope &&
+        variable->getArg() && variable->getArg() < signature.size() &&
+        variable->getType() == signature[variable->getArg()] &&
+        variable->getAnnotations().empty()) {
+      auto *&previous = eliminated[variable->getArg()];
+      if (previous && previous != variable) conflict = true;
+      previous = variable;
+    }
     if (!argument || argument->getParent() != &function || variable->getScope() != scope ||
         !variable->getArg()) return;
     unsigned sourceIndex = variable->getArg();
@@ -244,7 +256,33 @@ inline bool normalizeFragmentParameters(llvm::Function &function) {
       if (value.isDbgValue() && value.getNumVariableLocationOps() == 1)
         observe(value.getVariable(), value.getExpression(), value.getVariableLocationOp(0));
   }
-  if (conflict || !fragmented || llvm::any_of(bindings, [](const Binding &b) { return !b.variable; })) return false;
+  if (conflict || !fragmented) return false;
+  if (llvm::any_of(bindings, [](const Binding &b) { return !b.variable; })) {
+    // An optimized-away ordinary formal can retain only an undef/poison
+    // debug binding. Recover its slot only in a complete source-ordered ABI,
+    // anchored by every surviving whole/fragment binding, with no executable
+    // use and an exact physical/source type match. No pointer is retyped.
+    unsigned cursor = 0;
+    for (unsigned sourceIndex = 1; sourceIndex < signature.size(); ++sourceIndex) {
+      SmallVector<unsigned, 4> positions;
+      for (unsigned i = 0; i < bindings.size(); ++i)
+        if (bindings[i].variable && bindings[i].variable->getArg() == sourceIndex)
+          positions.push_back(i);
+      if (!positions.empty()) {
+        for (unsigned position : positions) if (position != cursor++) return false;
+        continue;
+      }
+      auto *variable = eliminated[sourceIndex];
+      if (!variable || cursor == bindings.size() || bindings[cursor].variable ||
+          !function.getArg(cursor)->use_empty() ||
+          !parameterTypeMatches(variable->getType(), function.getArg(cursor)->getType(), layout))
+        return false;
+      auto &binding = bindings[cursor++];
+      binding.variable = variable; binding.type = variable->getType();
+      binding.size = layout.getTypeSizeInBits(function.getArg(cursor - 1)->getType());
+    }
+    if (cursor != bindings.size()) return false;
+  }
   // Every source input is represented completely once; reject aliases,
   // overlapping fragments and partial source-record promotions.
   for (unsigned i = 1; i < signature.size(); ++i) {
@@ -272,6 +310,14 @@ inline bool normalizeFragmentParameters(llvm::Function &function) {
     }
     if (end != record->getSizeInBits()) return false;
   }
+  return true;
+}
+inline bool normalizeFragmentParameters(llvm::Function &function) {
+  using namespace llvm;
+  SmallVector<FragmentParameterBinding, 8> bindings;
+  if (!fragmentParameterBindings(function, bindings)) return false;
+  auto *scope = function.getSubprogram();
+  auto signature = scope->getType()->getTypeArray();
   if (!function.getMetadata("ebpfos.source.value-abi"))
     function.setMetadata("ebpfos.source.value-abi", MDNode::get(function.getContext(), {scope->getType()}));
   auto *revised = MDNode::replaceWithDistinct(scope->clone());

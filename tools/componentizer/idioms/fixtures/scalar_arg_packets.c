@@ -67,6 +67,30 @@ __attribute__((section("syscall"), noinline)) int __v_scalar_driver(struct input
   p->result = code_accumulator;
   return 0;
 }
+#elif defined(SCALAR_FRAGMENT_CONTROL)
+struct fragment_view { const u64 *pointer; u64 bias; };
+static volatile u64 fragment_state;
+__attribute__((noinline)) u64 v_fragment_configure(u64 seed) {
+  fragment_state = seed ^ 0x9e3779b97f4a7c15ULL;
+  return fragment_state;
+}
+__attribute__((noinline)) u64 v_fragment_mix(u64 lead, u64 ignored,
+    struct fragment_view view) {
+  u64 value = view.pointer ? *view.pointer : 0;
+  u64 result = value * 17 + view.bias * 31 + lead * 8191;
+  fragment_state = (fragment_state ^ result) + lead;
+  return result;
+}
+__attribute__((noinline)) u64 v_fragment_observe(void) { return fragment_state; }
+__attribute__((section("syscall"), noinline)) int __v_scalar_driver(struct input *p) {
+  u64 value = v_fragment_configure(p->argument[2]);
+  struct fragment_view view = {&value, p->argument[1]};
+  p->result = v_fragment_mix(p->argument[0], p->argument[4], view);
+  view.pointer = 0; view.bias ^= p->argument[4];
+  p->argument[3] = v_fragment_mix(p->argument[1], p->argument[3], view);
+  p->argument[4] = v_fragment_observe();
+  return 0;
+}
 #elif defined(SCALAR_REGISTER_RECORD_CONTROL)
 typedef struct { u64 bits; } scalar_record;
 typedef union { u64 bits; struct { unsigned low, high; } halves; } scalar_union;

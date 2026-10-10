@@ -54,9 +54,20 @@ public:
       // A physical scalar ABI still carries the callable's logical source
       // types for component linking. Keep both on extracted declarations.
       auto *original = f->getMetadata("ebpfos.source.value-abi");
+      auto *prototype = f->getSubprogram() ? f->getSubprogram()->getType() : nullptr;
       if (!original)
         if (auto *logical = ebpfos::sourceScalarRecordABI(*f))
           original = MDNode::get(unit.getContext(), {logical});
+      if (!original && prototype && prototype->getTypeArray().size() != f->arg_size() + 1) {
+        SmallVector<component_link::FragmentParameterBinding, 8> fragments;
+        if (component_link::fragmentParameterBindings(*f, fragments)) {
+          original = MDNode::get(unit.getContext(), {prototype});
+          SmallVector<Metadata *, 8> types{prototype->getTypeArray()[0]};
+          for (const auto &fragment : fragments) types.push_back(fragment.type);
+          prototype = DISubroutineType::get(unit.getContext(), prototype->getFlags(),
+              prototype->getCC(), MDTuple::get(unit.getContext(), types));
+        }
+      }
       // A real image body returning address bits keeps its logical result on
       // the declaration. An unavailable extern's pointer spelling is not a
       // compiled scalar-result contract.
@@ -74,7 +85,7 @@ public:
         if (auto *scope = f->getSubprogram())
           copy->setSubprogram(DISubprogram::get(unit.getContext(), scope->getScope(),
               scope->getName(), scope->getLinkageName(), scope->getFile(), scope->getLine(),
-              scope->getType(), scope->getScopeLine(), scope->getContainingType(),
+              prototype, scope->getScopeLine(), scope->getContainingType(),
               scope->getVirtualIndex(), scope->getThisAdjustment(),
               scope->getFlags() & ~DINode::FlagAllCallsDescribed,
               DISubprogram::SPFlagZero, nullptr, scope->getTemplateParams(),
