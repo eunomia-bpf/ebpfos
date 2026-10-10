@@ -36,22 +36,64 @@ inline unsigned boundFixedIntegerArrayRows(llvm::Function &function,
     if (!row) continue;
     auto *global = dyn_cast<GlobalVariable>(row->getPointerOperand());
     auto *array = global ? dyn_cast<ArrayType>(global->getValueType()) : nullptr;
-    if (!array || !array->getNumElements() || !global->hasDefinitiveInitializer() ||
+    if (!global || !global->hasDefinitiveInitializer() ||
         global->isThreadLocal() || global->getAddressSpace() ||
         global->getSection().contains("percpu")) continue;
-    Type *element = array->getElementType();
+    bool scalarView = row->getNumIndices() == 1 &&
+        row->getSourceElementType()->isIntegerTy() &&
+        (!array || row->getSourceElementType() != array->getElementType());
+    if (!array && !scalarView) continue;
+    Type *element = scalarView ? row->getSourceElementType() : array->getElementType();
+    uint64_t count = scalarView ? 0 : array->getNumElements();
+    // Bit operations use an integer-word view of scalar or nested bitmap
+    // storage. Recover cells only from its exact allocation: every leaf has
+    // this integer type, and record offsets/extent contain no padding.
+    if (scalarView) {
+      if (!element->isIntegerTy() || element->getIntegerBitWidth() < 8 ||
+          element->getIntegerBitWidth() > 64 ||
+          !isPowerOf2_32(element->getIntegerBitWidth())) continue;
+      uint64_t bytes = layout.getTypeAllocSize(element).getFixedValue();
+      auto dense = [&](auto &&self, Type *type, unsigned depth) -> bool {
+        if (depth > 32 || !type->isSized()) return false;
+        if (type == element) { ++count; return true; }
+        auto *nested = dyn_cast<ArrayType>(type);
+        auto *fields = dyn_cast<StructType>(type);
+        if ((!nested && !fields) || (fields && fields->isOpaque())) return false;
+        uint64_t begin = count;
+        if (nested) {
+          // Check one element's layout, then account for the complete array.
+          if (!nested->getNumElements() || !self(self, nested->getElementType(), depth + 1))
+            return false;
+          uint64_t cells = count - begin;
+          if (nested->getNumElements() > (UINT64_MAX - begin) / cells) return false;
+          count = begin + cells * nested->getNumElements();
+        } else {
+          auto *offsets = layout.getStructLayout(fields);
+          for (unsigned i = 0; i < fields->getNumElements(); ++i) {
+            if (offsets->getElementOffset(i) != (count - begin) * bytes ||
+                !self(self, fields->getElementType(i), depth + 1)) return false;
+          }
+        }
+        auto extent = layout.getTypeAllocSize(type);
+        return !extent.isScalable() && count > begin &&
+            count - begin <= UINT64_MAX / bytes &&
+            extent.getFixedValue() == (count - begin) * bytes;
+      };
+      if (!dense(dense, global->getValueType(), 0)) continue;
+    }
+    if (!count) continue;
     bool record = element->isAggregateType();
     if ((!record && !element->isIntegerTy()) || !element->isSized() || !integers(integers, element)) continue;
     unsigned operand = 0;
     if (row->getSourceElementType() == element && row->getNumIndices() == 1) operand = 1;
-    if (row->getSourceElementType() == array && row->getNumIndices() == 2)
+    if (array && row->getSourceElementType() == array && row->getNumIndices() == 2)
       if (auto *zero = dyn_cast<ConstantInt>(row->getOperand(1)); zero && zero->isZero()) operand = 2;
     if (!operand) continue;
     Value *index = row->getOperand(operand);
     auto *integer = dyn_cast<IntegerType>(index->getType());
     auto allocation = layout.getTypeAllocSize(element);
     if (!integer || isa<Constant>(index) || allocation.isScalable() || !allocation.getFixedValue()) continue;
-    uint64_t stride = allocation.getFixedValue(), count = array->getNumElements();
+    uint64_t stride = allocation.getFixedValue();
     unsigned width = integer->getBitWidth();
     if (width > 64 || APInt(width, count).getZExtValue() != count || APInt(width, count).isNegative()) continue;
     if (computeKnownBits(index, layout, 0, nullptr, row).getMaxValue().ult(APInt(width, count))) continue;

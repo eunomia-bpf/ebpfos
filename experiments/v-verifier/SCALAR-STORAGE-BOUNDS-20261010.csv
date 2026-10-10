@@ -1,0 +1,23 @@
+section,subject,variant,rc,value,detail,path
+stock_load,test_taint,before,-13,17,"processed=11;global_root_verified=False;invalid access to map value, value_size=12 off=536870904 size=8",results/v-scalar-storage-20261010/before/2793/program.o
+stock_load,dirty_sched_domain_sysctl,before,-13,17,"processed=22;global_root_verified=False;invalid access to map value, value_size=12 off=536870904 size=8",results/v-scalar-storage-20261010/before/4878/program.o
+stock_load,cpuidle_governor_latency_req,before,-13,22,"processed=12;global_root_verified=False;invalid access to map value, value_size=12 off=536870904 size=8",results/v-scalar-storage-20261010/before/20243/program.o
+stock_load,test_taint,after,0,12,processed=10;global_root_verified=True;independent global safe,results/v-scalar-storage-20261010/after/2793/program.o
+stock_load,dirty_sched_domain_sysctl,after,-13,17,"processed=22;global_root_verified=False;invalid access to map value, value_size=12 off=536870904 size=8",results/v-scalar-storage-20261010/after/4878/program.o
+stock_load,cpuidle_governor_latency_req,after,0,19,processed=16;global_root_verified=True;independent global safe,results/v-scalar-storage-20261010/after/20243/program.o
+differential,test_taint,separate_native_bpf,0,8192,differences=0;bits=64;word_patterns=121;every_bit_has_zero_and_one=True,results/v-scalar-storage-20261010/differential/comparison.json
+host,host-corrected,after,0,11,"{""exclusions"": 12, ""native_unchanged"": true, ""pairs"": 11, ""repeat_stable"": true, ""supported"": 4}",results/v-scalar-storage-20261010/host-corrected/summary.json
+host,host-existing,after,0,654,"{""bounded_geps"": 25, ""bounded_loop_counts"": 6, ""excluded_functions"": 34, ""host_differences"": 0, ""host_pairs"": 654, ""idempotent"": true, ""implicit_and_early_exit_counts_unchanged"": true, ""native_no_change"": true, ""positive_functions"": 23, ""wrapping_pointer_identity_controls"": 2}",results/v-scalar-storage-20261010/host-existing/summary.json
+scope,WK,pending,,,latest completed 162136: zero losses; this rule absent from frozen offsets of active 181917; containing whole-image delta pending,results/wk-20261010T162136Z/per-function.jsonl.gz
+attempt,native_image_filename,initial,1,0,nonexistent stock-bzImage; QEMU exited before Linux boot; corrected to canonical image.bzImage,results/v-scalar-storage-20261010/differential-wrong-image/native-kvm.log
+identity,image,differential,,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage,results/v-scalar-storage-20261010/differential/comparison.json
+identity,native_image,differential,,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,results/v-scalar-storage-20261010/differential/comparison.json
+identity,plugin,differential,,5ae111a9d494996f0ad4335eb71125fafd0796f36df282e12f4687fefb09badf,,results/v-scalar-storage-20261010/differential/comparison.json
+identity,offsets.so,compiler,,31006ca3d2f8522555aeb665a9a47c5e59b1091a67851e2b639af9aff1c9617e,sha256,results/v-scalar-storage-20261010/compiler/offsets.so
+identity,offsets.so,compiler-after,,9c07567a8caf7ba45cb19cdd005da90033ce7e64274de75ca1706c40f6ee32c0,sha256,results/v-scalar-storage-20261010/compiler-after/offsets.so
+identity,fixed_global_array_indices.h,source-snapshot,,09afc53c267d5bc86cc205d83bb0fe5a9a3cce20730c5bd0072ea84c07fc308f,sha256,results/v-scalar-storage-20261010/source-snapshot/fixed_global_array_indices.h
+identity,constant_pointer_offsets.cpp,source-snapshot,,0c32ec26084d8be494099ebb926d20e9564d4697b7aef067e4436a404642400f,sha256,results/v-scalar-storage-20261010/source-snapshot/constant_pointer_offsets.cpp
+identity,test_scalar_storage_indices.py,source-snapshot,,5c942ccb8f4d25aa2d68f04603efc00b06b114c2d6960cf25ee53a12e34ab054,sha256,results/v-scalar-storage-20261010/source-snapshot/test_scalar_storage_indices.py
+identity,native,differential/artifacts,,577b71e82b4efa954bb4ec1e24328442881a6b19706b5a8f1435956b35b9f20e,sha256,results/v-scalar-storage-20261010/differential/artifacts/native
+identity,program.o,differential/artifacts,,8d1612078e19605b2c1235675a739bd5d249067b63c9d4e0e1bb71824b8f14f4,sha256,results/v-scalar-storage-20261010/differential/artifacts/program.o
+archive,v-scalar-storage-20261010.tar.gz,retained,,8890038,sha256=c270af27782412f3ae63f08e20dd78d11c9eecd35d19e68d7d2efbd2054d6a43;members=273,results/v-scalar-storage-20261010.tar.gz

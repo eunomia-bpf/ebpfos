@@ -88,6 +88,19 @@ admissions remain separate from WK's pending whole-image delta.
 
 ## Notice it early
 
+The [scalar-storage extension/CSVs](../../experiments/v-verifier/SCALAR-STORAGE-BOUNDS-20261010.md)
+retains a further instance: the lifted bit test in `test_taint` indexes a
+single `i64` global, and `cpuidle_governor_latency_req` indexes nested bitmap
+storage. Array spelling alone missed both actual one-word allocations.
+Checking every integer leaf, record offset and complete allocation extent
+recovers the existing full-cell access domain without pointer or write
+authority. Both independently admit in scoped stock KVM; the actual
+`test_taint` body matches 8,192 separate native/eBPF cases across all 64 bit
+positions. A lowered atomic call in `dirty_sched_domain_sysctl` remains
+unchanged and rejected. Host controls retain mixed/padded layouts, wrapping
+indices, escapes, partial loads and per-CPU exclusions. WK credit is pending;
+raw is `results/v-scalar-storage-20261010.tar.gz`.
+
 The [scalarized-row follow-up/CSV](../../experiments/v-verifier/SCALARIZED-ARRAY-ROWS-20261010.md)
 retains `idt_setup_from_table`'s row-typed GEP followed by six constant-offset
 integer stores. The earlier rule matched only an array-typed GEP with a
