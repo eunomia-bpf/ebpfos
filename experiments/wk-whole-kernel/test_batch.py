@@ -48,6 +48,33 @@ class RawAuditReader(unittest.TestCase):
                 p.write_bytes(damaged)
                 with self.assertRaises((EOFError,gzip.BadGzipFile)):list(batch_audit.load_records(p))
 
+    def test_report_stream_preserves_named_success_in_failed_interleaved_load(self):
+        raw=b"Func#1 ('callee') is safe for any args that match its prototype\nValidating caller() func#2...\n35: (05) goto pc-1\ninfinite loop detected at insn 35\n"
+        items=[('1.json',b'{"rc":-13,"stage":"load"}'),('2.libbpf',b'Killed\n'),
+               ('1.verifier',raw),('1.libbpf',b'libbpf: prog: BPF program load failed\n')]
+        decoded=self.archive(items)
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp=Path(tmp);(tmp/'kvm').mkdir()
+            (tmp/'kvm/0.tar.gz').write_bytes(b''.join(gzip.compress(decoded[i:i+137]) for i in range(0,len(decoded),137)))
+            rows=[dict(id=1,function='caller',compiled=True),dict(id=2,function='callee',compiled=True)]
+            refresh_failure_diagnostics(tmp,rows)
+            with gzip.open(tmp/'subprogram-verdicts.jsonl.gz','rt') as stream:
+                evidence=[json.loads(line) for line in stream]
+        self.assertFalse(rows[0]['admitted'])
+        self.assertEqual(rows[0]['own_body_verdict'],'rejected')
+        self.assertTrue(rows[1]['admitted'])
+        self.assertEqual(rows[1]['own_body_evidence']['load_id'],1)
+        self.assertEqual([(e['function'],e['verdict']) for e in evidence], [('callee','admitted'),('caller','rejected')])
+
+    def test_report_rejects_damaged_stream_after_tar_end(self):
+        encoded=gzip.compress(self.archive([('1.json',b'{"rc":0}'),('1.verifier',b''),('1.libbpf',b'')]))
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp=Path(tmp);(tmp/'kvm').mkdir()
+            (tmp/'kvm/0.tar.gz').write_bytes(encoded+gzip.compress(b'trailing stream')[:-4])
+            with self.assertRaises(EOFError):
+                refresh_failure_diagnostics(tmp,[dict(id=1,function='caller',compiled=True)])
+            self.assertFalse((tmp/'subprogram-verdicts.jsonl.gz').exists())
+
 class Results(unittest.TestCase):
     def test_partial_compilation_keeps_completed_success_and_failure(self):
         with tempfile.TemporaryDirectory() as tmp:

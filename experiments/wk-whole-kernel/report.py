@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import re
 import tarfile
-from retention import RawDirectory
+from retention import RawDirectory, load_records
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
@@ -43,18 +43,10 @@ def refresh_failure_diagnostics(run, rows):
         row.pop('subprogram_verdicts',None)
     by_id = {int(row['id']): row for row in rows}
     for path in sorted((run/'kvm').glob('*.tar.gz')):
-        with tarfile.open(path) as archive:
-            logs = defaultdict(dict)
-            for member in archive:
-                name = member.name.removeprefix('./')
-                if not member.isfile() or '.' not in name: continue
-                number, kind = name.rsplit('.', 1)
-                if not number.isdigit() or kind not in {'json', 'verifier', 'libbpf'}: continue
-                index = int(number)
-                if index in by_id:
-                    logs[index][kind] = archive.extractfile(member).read()
-            contents = {f'{index}.{kind}':data for index,saved in logs.items() for kind,data in saved.items()}
-            for index, measured in completed_load_records(contents, logs).items():
+        for index, saved in load_records(path):
+            if index not in by_id: continue
+            contents = {f'{index}.{kind}': data for kind, data in saved.items()}
+            for index, measured in completed_load_records(contents, [index]).items():
                 apply_verdict(by_id[index], measured, measured.pop('verifier_log'), measured.pop('libbpf_log'))
     from subprograms import collect_evidence
     evidence = collect_evidence(rows)

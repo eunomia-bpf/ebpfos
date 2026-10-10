@@ -10,7 +10,11 @@ Peak process RSS is 6,879,800 KiB for the previous reader and 4,655,080 KiB for 
 
 ## Root cause
 
+The same allocation remained in report refresh after the audit repair. The [full saved-report control and CSV](../history/wk-runs/wk-20261010T155611Z-report-stream-control.md) compare all 21,309 published rows, including dependency arrays, 14,075 complete loads, 42,225 selected members containing 2,901,101,657 decoded bytes, and 5,905 named evidence records from completed `155611`. Both readers reproduce 13,932 compiled / 2,909 admitted / 2,695 closure-complete, identical full row-hash/member manifests and serialized named evidence, and the same closure set. Peak RSS drops from 7,511,824 to 2,096,412 KiB (5.165 GiB), while complete instrumented clocks are 170.164704 and 171.886490 seconds: again no measured speedup or typical incremental-rerun claim. Raw `results/wk-20261010T155611Z/report-stream-control/` retains sources, compressed logs and manifests; 116 WK host tests pass. No compiler or fresh guest is invoked. This prior-plugin replay remains distinct from the canonical counts and the continuing current-source batch.
+
 The old [audit reader](../../experiments/wk-whole-kernel/audit.py) first decompressed each whole archive to check its gzip footer, then read it again and retained every decoded record. The corrected reader yields a triplet after all three members arrive, releases completed records and keeps only interleaved pending records. It drains the remaining gzip stream after tar end so a trailing damaged footer still fails. This diagnosis and full comparison are recorded in [the producer report](../history/wk-runs/wk-20261010T132432Z-stream-audit-control.md); complete-process RSS also includes graph/report memory, not just archive payloads.
+
+Report refresh retained both the archive's byte payloads and the parser's decoded log strings across all complete records. The shared reader now lives in [retention.py](../../experiments/wk-whole-kernel/retention.py) and is used by both audit and [report.py](../../experiments/wk-whole-kernel/report.py). The report applies the existing parser per complete triplet; stable load-ID attribution still happens after parsing. New report controls retain named successes from an interleaved failed load and reject damaged data beyond tar EOF, alongside the existing incomplete-retry controls. The full comparison uses untrimmed row dictionaries; its RSS reduction is not inferred from a smaller input projection.
 
 ## Options and trade-offs
 
@@ -18,7 +22,7 @@ Keeping an entire decoded archive simplifies later access but increases memory a
 
 ## Decision and rule location
 
-Streaming lives in [WK's offline audit](../../experiments/wk-whole-kernel/audit.py). The report retains 53 passing batch tests, including interleaved/incomplete triplets, concatenated gzip boundaries and corrupt/truncated footers. Those controls and full saved-run equality supply host evidence, not fresh KVM execution. [AGENTS.md](../../AGENTS.md) owns the existing raw-retention and honest-scope rule; no new verifier gate is added.
+Streaming is shared by WK's offline audit and report. The first control retains 53 passing batch tests; the report extension retains 116 passing WK host tests, including interleaved/incomplete triplets, concatenated gzip boundaries and corrupt/truncated footers. Those controls and full saved-run equality supply host evidence, not fresh KVM execution. [AGENTS.md](../../AGENTS.md) owns the existing raw-retention and honest-scope rule; no new verifier gate is added.
 
 ## Notice it early
 

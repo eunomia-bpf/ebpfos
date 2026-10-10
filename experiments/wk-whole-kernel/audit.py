@@ -10,7 +10,7 @@ import tarfile
 from collections import defaultdict
 
 from report import cause, compiler_cause, owner, history_archives
-from retention import RawDirectory
+from retention import RawDirectory, load_records
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -30,28 +30,6 @@ def previous_value(previous, name, table=False):
                 return [json.loads(line) for line in stream] if table else json.load(stream)
         raise ValueError(f'{previous.name}: retained {name} missing')
     raise FileNotFoundError(path)
-
-
-def load_records(path):
-    """Decode each raw triplet once, including concatenated gzip members."""
-    pending = defaultdict(dict)
-    # gzip.GzipFile supports the cache writer's concatenated members;
-    # tarfile's internal r|gz decoder does not. Stream the decoded tar.
-    with gzip.open(path, 'rb') as stream, tarfile.open(fileobj=stream, mode='r|') as archive:
-        for member in archive:
-            if not member.isfile(): continue
-            name = member.name.removeprefix('./')
-            if '.' not in name: continue
-            index, kind = name.rsplit('.', 1)
-            if not index.isdigit() or kind not in {'json', 'verifier', 'libbpf'}: continue
-            index = int(index)
-            pending[index][kind] = archive.extractfile(member).read()
-            if {'json', 'verifier', 'libbpf'} <= pending[index].keys():
-                yield index, pending.pop(index)
-        # Tar iteration can stop before gzip's footer. Retain the existing
-        # full-stream integrity check, without a second decompression pass.
-        while stream.read(1 << 20): pass
-    yield from pending.items()
 
 
 def audit(run):

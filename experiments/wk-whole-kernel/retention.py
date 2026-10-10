@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import shutil
 import tarfile
+from collections import defaultdict
 from zipfile import ZIP_STORED, ZipFile
 
 
@@ -17,6 +18,28 @@ METADATA = ('summary.json.gz', 'per-function.jsonl.gz', 'auxiliary-functions.jso
             'kernel-comparison.json.gz', 'kernel-comparison-functions.jsonl.gz',
             'prepared-image.json.gz', 'prepared-snapshot.json.gz')
 RUN_NAME = r'wk-\d{8}T\d{6}Z'
+
+
+def load_records(path):
+    """Decode each raw triplet once, including concatenated gzip members."""
+    pending = defaultdict(dict)
+    # gzip.GzipFile supports the cache writer's concatenated members;
+    # tarfile's internal r|gz decoder does not. Stream the decoded tar.
+    with gzip.open(path, 'rb') as stream, tarfile.open(fileobj=stream, mode='r|') as archive:
+        for member in archive:
+            if not member.isfile(): continue
+            name = member.name.removeprefix('./')
+            if '.' not in name: continue
+            index, kind = name.rsplit('.', 1)
+            if not index.isdigit() or kind not in {'json', 'verifier', 'libbpf'}: continue
+            index = int(index)
+            pending[index][kind] = archive.extractfile(member).read()
+            if {'json', 'verifier', 'libbpf'} <= pending[index].keys():
+                yield index, pending.pop(index)
+        # Tar iteration can stop before gzip's footer. Check the remaining
+        # stream without a second decompression pass.
+        while stream.read(1 << 20): pass
+    yield from pending.items()
 
 
 def preserve_metadata(directory, history):
