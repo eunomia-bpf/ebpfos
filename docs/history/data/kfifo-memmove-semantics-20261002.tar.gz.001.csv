@@ -1,0 +1,8 @@
+member,line_in_preview,record,key,value
+kfifo-memmove-semantics-20261002/summary.txt,1,observation,text,memmove_semantics=pass
+kfifo-memmove-semantics-20261002/summary.txt,1,field,memmove_semantics,pass
+kfifo-memmove-semantics-20261002/summary.txt,2,observation,text,cases=4352
+kfifo-memmove-semantics-20261002/summary.txt,2,field,cases,4352
+kfifo-memmove-semantics-20261002/identity.txt,1,observation,text,7df99d8ca794b3f0a9aaaa26fffcf02d3756090bd414bb8844c37f98a8b44a19  /workspaces/repository/results/kfifo-memmove-semantics-20261002/original.ll
+kfifo-memmove-semantics-20261002/identity.txt,2,observation,text,e4410aae14154c94412abe2e0c568e8304f483198892e84cf3531a2ac1f600b6  /workspaces/repository/results/kfifo-memmove-semantics-20261002/expanded.ll
+kfifo-memmove-semantics-20261002/identity.txt,3,observation,text,ca30e4fcf77eda805492a937c06c7ba1e0823ed26bd769f3955f1fb4ed943cc1  /workspaces/repository/results/kfifo-memmove-semantics-20261002/expand_memcpy.so
