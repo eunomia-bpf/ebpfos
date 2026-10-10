@@ -59,6 +59,10 @@ def main():
                  'M='+str(mod), '-j2', 'modules'])
             shutil.copy2(mod/'probe.ko', fs/'probe.ko')
             launch = '/bin/busybox insmod /probe.ko && /bin/busybox rmmod probe'
+            if (probe/'client.cpp').exists():
+                run(['g++', '-std=c++17', '-O2', '-static', '-pthread', '-Wall', '-Wextra',
+                     '-Werror', probe/'client.cpp', '-o', fs/'client'])
+                launch = '/bin/busybox insmod /probe.ko && /client && /bin/busybox rmmod probe'
         (fs/'init').write_text('''#!/bin/busybox sh
 /bin/busybox mount -t devtmpfs devtmpfs /dev
 /bin/busybox mount -t proc proc /proc
@@ -104,7 +108,8 @@ echo PX1_EXIT=$status
         summary = '\n'.join(line for line in text.splitlines() if 'PX1_' in line)+'\n'
         (out/'summary.txt').write_text(summary)
         print(summary, end='')
-        if 'PX1_EXIT=0' not in text or 'PX1_RESULT' not in text:
+        if ('PX1_EXIT=0' not in text or 'PX1_RESULT' not in text or
+                any(marker in text for marker in ('WARNING:', 'Oops:', 'kernel BUG'))):
             raise RuntimeError('probe failed; see compressed console')
 
 
