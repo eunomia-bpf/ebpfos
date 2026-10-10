@@ -2,7 +2,7 @@
 
 One file per trap or learned fact. Read after [the design](design.md) and [the implementation plan](implementation.md). Each file records evidence, inferred causes, design trade-offs and the location of the current rule. Raw results paths identify historical artifacts; their presence today is not assumed.
 
-The [call-register, instruction-predicate and probe-preparation review](history/2026-10-10-lessons-register-and-predicate-followup.md) extends source coverage through `08329749`, adds five traps, completes two records, updates four related lessons and restores three existing-file index lines by hand; its CSV and compressed checks preserve those boundaries. The [preceding metadata/source-address review](history/2026-10-10-lessons-metadata-and-source-address-followup.md) retains its `b4e4b9f5` scope and selected later supplements.
+The [arithmetic-options, divide-error and result-transport review](history/2026-10-10-lessons-overflow-and-transport-followup.md) extends source coverage through `57660c42`, adds one audit trap, completes three records, updates four related lessons and restores four existing-file index lines by hand; its CSV and compressed checks preserve those boundaries. The [preceding register/predicate review](history/2026-10-10-lessons-register-and-predicate-followup.md) retains its `08329749` scope.
 
 The [publication, source domains and remaining owners review](history/2026-10-10-lessons-publication-and-owners-followup.md) extends the source review through `27bc0e18`, adding five individual lessons, completing seven records and updating five related lessons; its CSV and compressed checks retain source and later publication boundaries. The [preceding stored-values review](history/2026-10-10-lessons-store-and-source-values-followup.md) keeps its `a9022fc1` scope.
 
@@ -45,6 +45,8 @@ The [ports and entered-calls review](history/2026-10-10-lessons-ports-and-entere
 The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-followup.md) extends the source review through `83dbaf1f`: approved typed-store obligations, source-width index flow, inherited mapping methods, discarded probability hints and actual incremental stock-load scope, with its adjacent CSV and retained compressed checks.
 
 ## Compilation and lifting
+
+- [A nonzero divisor can still raise divide error](lessons/divide-error-is-not-just-zero-divisor.md) — Native DIV/IDIV controls preserve full dividend inputs, quotient-overflow faults and separate quotient/remainder or recovery outputs.
 
 - [Pointer-root records left executable address words unbound](lessons/pointer-root-records-without-bound-operands.md) — Root operands and resource views repaired; offline reverification did not predict real preflight; complete typed boot remains open.
 - [Equal physical arguments did not supply a typed source import](lessons/typed-import-needs-logical-source-prototype.md) — The corrected variadic control retained the declaration's actual logical prototype while preserving mismatched-width refusal.
@@ -294,6 +296,9 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 
 ## Verification model
+
+- [Linux's overflow flag reversed signed ordinal pointer promotion](lessons/px2-kernel-overflow-flag-reverses-ordinal-promotion.md) — The measured kernel option restored narrow scalar address formation and increased verifier work without changing stock budgets.
+- [Wide ordinal pointer progress survived the kernel overflow flag](lessons/px2-wide-ordinal-keeps-kernel-overflow-flags.md) — A bounded signed 64-bit ordinal recovered advancing-pointer code while retaining Linux's overflow option and the same spills.
 
 - [Signed ordinal promotion depends on arithmetic compilation rules](lessons/px2-signed-ordinal-restores-pointer-progress.md) — A bounded default-overflow fixture changed pointer progress and verifier work without establishing behavior under Linux's overflow flags.
 
@@ -687,6 +692,8 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Measurement
 
+- [A saved-load audit queried an admission field the report did not contain](lessons/wk-audit-used-nonexistent-admission-field.md) — Correct readback compared actual named-body verdict fields without repeating or redefining the saved KVM load.
+
 - [Native JIT bytes depended on their final addresses](lessons/jit-image-bytes-depend-on-final-address.md) — Final-address displacements explain cross-boot native hashes; no failed equality gate is invented; complete compiled loading remains open.
 - [Advancing command pointers saved text and verification work but kept spills](lessons/px2-paired-command-pointer-keeps-spills.md) — Explicit progress reduced processed work and BPF text while frames, spills and larger native text remained.
 - [An unmasked wide ordinal became an advancing pointer with a different bias](lessons/px2-unmasked-ordinal-becomes-biased-pointer.md) — Indexed source became biased pointer progress with distinct initialization, text and stock-verifier work.
@@ -932,6 +939,8 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 
 ## Infrastructure
+
+- [Removing a disassembly label also removed branch operands](lessons/px2-disassembly-label-removal-ate-branch-operands.md) — Restricting symbol annotation removal restored complete guard text while encoded instructions and KVM results remained intact.
 
 - [A probe used a linker-map filename that did not exist](lessons/probe-used-nonexistent-linker-map.md) — The failed producer and empty result remain separate from the corrected source query.
 - [The MC-index extract expected the wrong function-name key](lessons/mc-index-extract-used-wrong-function-key.md) — Correcting the report field repaired CSV publication without changing the compiler outcome.
