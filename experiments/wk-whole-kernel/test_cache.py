@@ -35,6 +35,9 @@ class Caching(unittest.TestCase):
         files = [ownership/name for name in ('btf_model.cpp', 'btf_model.h')]
         for path in files: path.write_bytes(b'original linker dependency')
         scripts = self.root/'scripts'; scripts.mkdir()
+        assembly = self.root/'experiments/p-asm-files'; assembly.mkdir(parents=True)
+        for name in ('prepare-batch.py', 'rebind-objects.cpp'):
+            (assembly/name).write_bytes(b'fixed assembly preparation input')
         with patch.object(run, 'ROOT', self.root), patch.object(run, 'TOOLS', tools), \
              patch.object(run, 'HERE', scripts), patch.object(run, 'digest', return_value='fixed canonical input'):
             original = run.source_key()
@@ -299,6 +302,40 @@ class Caching(unittest.TestCase):
         self.assertEqual((build/'reader').read_bytes(),expected['reader'])
         self.assertEqual((build/'types.so').read_bytes(),expected['types.so'])
         self.assertEqual((build/'loop-counts.so').read_bytes(),b'new loops')
+
+    def test_snapshot_restores_derived_input_without_live_catalog_preparation(self):
+        from single_pass_benchmark import restore_prepared
+        snapshot=self.root/'snapshot';snapshot.mkdir()
+        body=b'prepared original bodies plus frozen assembly-derived helpers'
+        metadata=dict(sha256=self.cache.blob(body),context=self.cache.context)
+        (snapshot/'prepared-image.json.gz').write_bytes(gzip.compress(json.dumps(metadata).encode()))
+        report=gzip.compress(b'{"catalog_sha256":"baseline catalog"}')
+        (snapshot/'assembly-inputs.json.gz').write_bytes(report)
+        build=self.root/'build';result=self.root/'result';result.mkdir()
+        with patch.object(run,'invoke',side_effect=AssertionError('live producer must not run')):
+            prepared=restore_prepared(build,result,snapshot,self.cache)
+        self.assertEqual(prepared.read_bytes(),body)
+        self.assertEqual((result/'assembly-inputs.json.gz').read_bytes(),report)
+        self.assertEqual(self.cache.counts['image/prepared_snapshot_reused'],1)
+        self.assertIn(metadata['sha256'],self.cache.blobs)
+
+    def test_snapshot_changed_canonical_context_does_not_use_old_derived_input(self):
+        from single_pass_benchmark import restore_prepared
+        snapshot=self.root/'snapshot';snapshot.mkdir()
+        metadata=dict(sha256=self.cache.blob(b'old prepared input'),context={'kernel':'old'})
+        (snapshot/'prepared-image.json.gz').write_bytes(gzip.compress(json.dumps(metadata).encode()))
+        with self.assertRaisesRegex(RuntimeError,'canonical inputs changed'):
+            restore_prepared(self.root/'build',self.root/'result',snapshot,self.cache)
+        self.assertFalse((self.root/'build/prepared/linked.bc').exists())
+
+    def test_snapshot_missing_derived_input_does_not_fall_back_to_live_catalog(self):
+        from single_pass_benchmark import restore_prepared
+        snapshot=self.root/'snapshot';snapshot.mkdir()
+        metadata=dict(sha256='missing-output',context=self.cache.context)
+        (snapshot/'prepared-image.json.gz').write_bytes(gzip.compress(json.dumps(metadata).encode()))
+        with self.assertRaises(FileNotFoundError):
+            restore_prepared(self.root/'build',self.root/'result',snapshot,self.cache)
+        self.assertFalse((self.root/'build/prepared/linked.bc').exists())
 
     def test_single_pass_replay_is_not_a_production_delta_baseline(self):
         from report import previous_reports

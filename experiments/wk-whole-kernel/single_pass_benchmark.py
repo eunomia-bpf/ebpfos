@@ -89,6 +89,29 @@ def restore(build, snapshot, replacements):
     return identity['lowering_stages']
 
 
+def restore_prepared(build, run, snapshot, cache):
+    """Freeze the baseline's derived IR, including its generated assembly inputs."""
+    with gzip.open(snapshot/'prepared-image.json.gz', 'rt') as stream:
+        metadata = json.load(stream)
+    if metadata['context'] != cache.context:
+        raise RuntimeError('snapshot canonical inputs changed; use a fresh canonical run')
+    prepared = build/'prepared/linked.bc'
+    prepared.parent.mkdir(parents=True, exist_ok=True)
+    prepared.write_bytes(cache.read_blob(metadata['sha256']))
+    cache.count('image/prepared_snapshot', True)
+    # These are derived reports, not canonical IR/BTF/image assets. They
+    # describe the restored producer, rather than a fresh live catalog run.
+    for name in ('prepared-image.json.gz', 'assembly-inputs.json.gz',
+                 'assembly-report.json.gz', 'static-bindings.json.gz',
+                 'field-bindings.json.gz'):
+        path = snapshot/name
+        if path.exists(): (run/name).write_bytes(path.read_bytes())
+    with gzip.open(run/'prepared-snapshot.json.gz', 'wt') as stream:
+        json.dump(dict(snapshot=str(snapshot), sha256=metadata['sha256'],
+                       bytes=prepared.stat().st_size, restored=True), stream)
+    return prepared
+
+
 def pending(args, runner=None):
     # The CLI lives in __main__. Importing run again creates a different CACHE
     # and silently skips the queued replay. The default also repairs already

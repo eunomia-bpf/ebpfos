@@ -1,0 +1,44 @@
+scope,metric,value,unit,raw
+invalid replay,scope,invalid single-plugin replay stopped during compilation before KVM; canonical completed 132432 results unchanged,record,prepared-input-drift.json.gz
+invalid replay,baseline,results/wk-20261010T132432Z,record,prepared-input-drift.json.gz
+invalid replay,run,results/wk-20261010T152947Z,record,prepared-input-drift.json.gz
+invalid replay,old_catalog,20ea6459edc37ff6526262c7eee3aba9ddd934b1e49bee40ab18b3c17bed85cd,record,prepared-input-drift.json.gz
+invalid replay,new_catalog,4e4d1e222f5133256933f7d538dda70e11030858c710d684aa0dfa40fa8b4fe3,record,prepared-input-drift.json.gz
+invalid replay,old_prepared_hash,0d14a18a61cf4d31a1f698b51e84cb9f5353c50494ff01e1290b5f1634c1f265,record,prepared-input-drift.json.gz
+invalid replay,new_prepared_hash,aa1b00cb3f6bfbcd9461cebbb1a7657a8676e7f18b09aa6205db4c1b8932f84c,record,prepared-input-drift.json.gz
+invalid replay,old_inventory,21309,record,prepared-input-drift.json.gz
+invalid replay,new_inventory,21320,record,prepared-input-drift.json.gz
+invalid replay,added,"[""__ebpfos_mc_sha256rnds2"", ""__memmove"", ""__memset"", ""__pi_memcpy"", ""__pi_memset"", ""blake2s_compress_avx512"", ""blake2s_compress_ssse3"", ""sha256_ni_transform"", ""sha256_transform_avx"", ""sha256_transform_rorx"", ""sha256_transform_ssse3""]",record,prepared-input-drift.json.gz
+invalid replay,removed,[],record,prepared-input-drift.json.gz
+invalid replay,completed_row_records,3342,record,prepared-input-drift.json.gz
+invalid replay,partial_compiled_records,2068,record,prepared-input-drift.json.gz
+invalid replay,stock_loads,0,record,prepared-input-drift.json.gz
+invalid replay,complete,0,record,prepared-input-drift.json.gz
+invalid replay,old_pid,1857242,record,prepared-input-drift.json.gz
+invalid replay,stopped_before_kvm,1,record,prepared-input-drift.json.gz
+added generated helper,__ebpfos_mc_sha256rnds2,1,function,functions.tsv.gz
+added generated helper,__memmove,1,function,functions.tsv.gz
+added generated helper,__memset,1,function,functions.tsv.gz
+added generated helper,__pi_memcpy,1,function,functions.tsv.gz
+added generated helper,__pi_memset,1,function,functions.tsv.gz
+added generated helper,blake2s_compress_avx512,1,function,functions.tsv.gz
+added generated helper,blake2s_compress_ssse3,1,function,functions.tsv.gz
+added generated helper,sha256_ni_transform,1,function,functions.tsv.gz
+added generated helper,sha256_transform_avx,1,function,functions.tsv.gz
+added generated helper,sha256_transform_rorx,1,function,functions.tsv.gz
+added generated helper,sha256_transform_ssse3,1,function,functions.tsv.gz
+actual host repair control,baseline_inventory_rows,21309,record,prepared-freeze-control/result.json.gz
+actual host repair control,canonical_context_equal,1,record,prepared-freeze-control/result.json.gz
+actual host repair control,compiler_calls,0,record,prepared-freeze-control/result.json.gz
+actual host repair control,inventory_byte_equal,1,record,prepared-freeze-control/result.json.gz
+actual host repair control,inventory_bytes,8173020,record,prepared-freeze-control/result.json.gz
+actual host repair control,inventory_seconds,16.335511923767626,seconds,prepared-freeze-control/result.json.gz
+actual host repair control,kvm_calls,0,record,prepared-freeze-control/result.json.gz
+actual host repair control,operations,"{""image/prepared_snapshot_reused"": 1}",record,prepared-freeze-control/result.json.gz
+actual host repair control,prepared_byte_equal,1,record,prepared-freeze-control/result.json.gz
+actual host repair control,prepared_bytes,141270996,record,prepared-freeze-control/result.json.gz
+actual host repair control,prepared_hash,0d14a18a61cf4d31a1f698b51e84cb9f5353c50494ff01e1290b5f1634c1f265,record,prepared-freeze-control/result.json.gz
+actual host repair control,restore_seconds,1.64399507176131,seconds,prepared-freeze-control/result.json.gz
+actual host repair control,restored_inventory_rows,21309,record,prepared-freeze-control/result.json.gz
+actual host repair control,scope,actual frozen derived-input restore and full inventory readback; host only; zero compiler stages or KVM calls,record,prepared-freeze-control/result.json.gz
+actual host repair control,tests_passed,114,record,prepared-freeze-control/result.json.gz

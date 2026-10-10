@@ -14,7 +14,8 @@ METADATA = ('summary.json.gz', 'per-function.jsonl.gz', 'auxiliary-functions.jso
             'function-delta.json.gz', 'whole-run-audit.json.gz', 'single-pass-timing.json.gz',
             'progress.json.gz', 'compiler-checkpoint.json.gz', 'evidence-control.json.gz',
             'batch-failure.json.gz', 'single-pass-interrupted.json.gz',
-            'kernel-comparison.json.gz', 'kernel-comparison-functions.jsonl.gz')
+            'kernel-comparison.json.gz', 'kernel-comparison-functions.jsonl.gz',
+            'prepared-image.json.gz', 'prepared-snapshot.json.gz')
 RUN_NAME = r'wk-\d{8}T\d{6}Z'
 
 

@@ -876,46 +876,53 @@ def run_once(args):
     if rc: raise RuntimeError(text)
     original = list(csv.DictReader((build/'original/functions-0.tsv').open(), delimiter='\t'))
     if len(original) != TOTAL: raise RuntimeError(f'canonical body count {len(original)}, expected {TOTAL}')
-    rc, text = invoke(['python3', ROOT/'experiments/p-asm-files/prepare-batch.py',
-        '--out', build/'assembly-catalog.json'], run/'assembly-catalog.gz')
-    if rc: raise RuntimeError(text)
-    # The persistent vmlinux differs from the canonical build. P's existing
-    # archive retains that build's original ELF; stream it to LLVM in memory.
-    with tarfile.open(ROOT/'results/p-asm-files-20261007.tar.gz') as archive:
-        original_image = archive.extractfile('p-asm-files-20261007/image.elf').read()
-    assembly_env = dict(environment(), EBPFOS_ASM_FILES_CATALOG=str(build/'assembly-catalog.json'),
-        EBPFOS_ASM_FILES_FEATURES=str(CANONICAL/'feature-bits.tsv'), EBPFOS_ASM_FILES_IMAGE='-',
-        EBPFOS_ASM_FILES_REPORT=str(build/'assembly-report.json'))
-    rc, text = cached_command('image/assembly',['opt-18', '-load-pass-plugin='+str(build/'kop-bindings.so'),
-        '-load-pass-plugin='+str(build/'asm-files.so'),
-        '-passes=ebpfos-koperation-bindings,ebpfos-asm-file-batch,verify', CANONICAL/'linked-ir.bc', '-o', build/'assembly.bc'],
-        run/'assembly-files.gz', {'image':CANONICAL/'linked-ir.bc','catalog':build/'assembly-catalog.json'},
-        {'unit':build/'assembly.bc','report':build/'assembly-report.json'},
-        assembly_env, timeout=1800, input_bytes=original_image)
-    packed(run/'assembly-inputs.json.gz', json.dumps(dict(
-        original_elf_archive='results/p-asm-files-20261007.tar.gz',
-        elf_sha256=hashlib.sha256(original_image).hexdigest(), catalog_sha256=digest(build/'assembly-catalog.json'))).encode())
-    del original_image
-    if rc: raise RuntimeError('whole-image file assembly: '+text[-2000:])
-    packed(run/'assembly-report.json.gz', (build/'assembly-report.json').read_bytes())
-    # Call target sets include the calls and stores emitted by source assembly
-    # lifting. The assembly batch excludes static-call trampoline definitions;
-    # they acquire only their typed runtime bindings here.
-    prepared = prepare_call_bindings(build, run)
-    (build/'assembly.bc').unlink()
-    argv = [build/'units','--input',prepared,'--out',build/'prepared','--prepare']
-    if CACHE is None: rc,text = invoke(argv,run/'prepare.gz')
-    if CACHE is not None:
-        # --out names a directory, but only the derived linked unit is a result.
-        recipe = dict(kind='image/prepare',input=CACHE.file(prepared),reader=CACHE.file(build/'units'),context=CACHE.context)
-        rc,text = CACHE.command(recipe,argv,run/'prepare.gz',{'unit':build/'prepared/linked.bc'},invoke)
-    if rc: raise RuntimeError(text)
-    prepared.unlink(); prepared = build/'prepared/linked.bc'
+    if snapshot and not getattr(args, 'compare_stock', None):
+        from single_pass_benchmark import restore_prepared
+        prepared = restore_prepared(build, run, snapshot, CACHE)
+    else:
+        rc, text = invoke(['python3', ROOT/'experiments/p-asm-files/prepare-batch.py',
+            '--out', build/'assembly-catalog.json'], run/'assembly-catalog.gz')
+        if rc: raise RuntimeError(text)
+        # The persistent vmlinux differs from the canonical build. P's existing
+        # archive retains that build's original ELF; stream it to LLVM in memory.
+        with tarfile.open(ROOT/'results/p-asm-files-20261007.tar.gz') as archive:
+            original_image = archive.extractfile('p-asm-files-20261007/image.elf').read()
+        assembly_env = dict(environment(), EBPFOS_ASM_FILES_CATALOG=str(build/'assembly-catalog.json'),
+            EBPFOS_ASM_FILES_FEATURES=str(CANONICAL/'feature-bits.tsv'), EBPFOS_ASM_FILES_IMAGE='-',
+            EBPFOS_ASM_FILES_REPORT=str(build/'assembly-report.json'))
+        rc, text = cached_command('image/assembly',['opt-18', '-load-pass-plugin='+str(build/'kop-bindings.so'),
+            '-load-pass-plugin='+str(build/'asm-files.so'),
+            '-passes=ebpfos-koperation-bindings,ebpfos-asm-file-batch,verify', CANONICAL/'linked-ir.bc', '-o', build/'assembly.bc'],
+            run/'assembly-files.gz', {'image':CANONICAL/'linked-ir.bc','catalog':build/'assembly-catalog.json'},
+            {'unit':build/'assembly.bc','report':build/'assembly-report.json'},
+            assembly_env, timeout=1800, input_bytes=original_image)
+        packed(run/'assembly-inputs.json.gz', json.dumps(dict(
+            original_elf_archive='results/p-asm-files-20261007.tar.gz',
+            elf_sha256=hashlib.sha256(original_image).hexdigest(), catalog_sha256=digest(build/'assembly-catalog.json'))).encode())
+        del original_image
+        if rc: raise RuntimeError('whole-image file assembly: '+text[-2000:])
+        packed(run/'assembly-report.json.gz', (build/'assembly-report.json').read_bytes())
+        # Call target sets include the calls and stores emitted by source assembly
+        # lifting. The assembly batch excludes static-call trampoline definitions;
+        # they acquire only their typed runtime bindings here.
+        prepared = prepare_call_bindings(build, run)
+        (build/'assembly.bc').unlink()
+        argv = [build/'units','--input',prepared,'--out',build/'prepared','--prepare']
+        if CACHE is None: rc,text = invoke(argv,run/'prepare.gz')
+        if CACHE is not None:
+            # --out names a directory, but only the derived linked unit is a result.
+            recipe = dict(kind='image/prepare',input=CACHE.file(prepared),reader=CACHE.file(build/'units'),context=CACHE.context)
+            rc,text = CACHE.command(recipe,argv,run/'prepare.gz',{'unit':build/'prepared/linked.bc'},invoke)
+        if rc: raise RuntimeError(text)
+        prepared.unlink(); prepared = build/'prepared/linked.bc'
     rc, text = invoke([build/'units', '--input', prepared, '--out', build/'inventory', '--inventory'], run/'prepared-inventory.gz')
     if rc: raise RuntimeError(text)
     inventory = list(csv.DictReader((build/'inventory/functions-0.tsv').open(), delimiter='\t'))
     if args.limit: inventory = inventory[:args.limit]
     packed(run/'functions.tsv.gz', (build/'inventory/functions-0.tsv').read_bytes())
+    packed(run/'prepared-image.json.gz', json.dumps(dict(
+        sha256=CACHE.file(prepared), context=CACHE.context,
+        bytes=prepared.stat().st_size)).encode())
     rows = compile_all(build, run, prepared, inventory, args.jobs, args.limit)
     return finish_run(args, run, build, prepared, original, inventory, rows, key)
 
