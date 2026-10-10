@@ -1,42 +1,13 @@
-# proto-bpf-private-continuation-argument-order-20261010
+# Argument order changes physical code without changing measured checking work
 
-Recorded 2026-10-10 from `results/proto-bpf-private-continuation-argument-order-20261010`. Run date 2026-10-10 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/proto-bpf-private-continuation-argument-order-20261010/`. Clang/LLVM 18.1.3 compiles C at BPF v3 with `-O2 -g -fno-jump-tables -fno-strict-overflow`. A C++ libbpf harness runs one-vCPU/4-GiB KVM on canonical Linux 7.1.8 #10 SMP PREEMPT. Stock verifier/JIT/budgets remain unchanged. Paired static private steps use `(state,end,cursor,index,sum)` or `(sum,end,cursor,index,state)` at one/four/sixteen/forty visits.
 
-The existing committed document records experiment context and inputs:
+Both callers read private volatile index before sum once per call, including zero count, initialize the same private continuation, capture byte-range end and carry cursor-only returns. Early stop, state/result stores, final publication, dispatcher and global recurrences remain. The [verdicts and work](proto-bpf-private-continuation-argument-order-20261010.admission.csv) show identical counters within each pair, with smaller steps admitted and both forty-visit forms rejected at the unchanged work limit. Failed prefixes provide no eventual completed-work comparison; successful loader returns remain success despite incidental saved errno.
 
-From [experiments/proto/bpf-private-continuation-argument-order/README.md](../../../experiments/proto/bpf-private-continuation-argument-order/README.md):
+The [final comparisons](proto-bpf-private-continuation-argument-order-20261010.checks.csv) retain native and admitted-BPF agreement with the single-visit oracle across count, command and recurrence cohorts. Rejected BPF never executes. The [scope](proto-bpf-private-continuation-argument-order-20261010.run-scope.csv) preserves guest/harness completion. The [producer report](../../../experiments/proto/bpf-private-continuation-argument-order/README.md) and adjacent code/BTF extracts retain the changed argument registers, instruction bytes and larger-step pointer spill source, while frame sizes and dispatcher bytes remain paired controls.
 
-> **Raw:** `results/proto-bpf-private-continuation-argument-order-20261010/`. This
-> analysis and 13 adjacent CSVs (16,990 bytes total) cover the successful KVM run
-> and host build/code diagnostics. Full stock logs, KVM output, nine source
-> snapshots, BPF/native/JIT code and byte-exact archived scratch remain compressed.
-> Only archived duplicate scratch retires after the analysis and extracts are pushed.
+Current assessment: parameter position alone supplies no measured checking benefit in this fixture. Equal counters do not prove identical verifier paths or execution cost. Existing [caller-index obligations](../../lessons/px2-caller-index-preserves-cursor-return-admission.md) remain applicable. There are no timings or intermediate histories, general Linux lowering, fault/concurrency/lock/IRQ/RCU guarantee, independent pointer authority, product rule or WK gain.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
-Observed results (source statements, including failed attempts):
-
-- `proto-bpf-private-continuation-argument-order-20261010/checks.txt.gz`: libbpf: prog 'first40_entry': BPF program load failed: -E2BIG
-- `proto-bpf-private-continuation-argument-order-20261010/checks.txt.gz`: libbpf: prog 'first40_entry': failed to load: -E2BIG
-- `proto-bpf-private-continuation-argument-order-20261010/checks.txt.gz`: libbpf: failed to load object '/objects/0.o'
-- `proto-bpf-private-continuation-argument-order-20261010/btf-functions.csv.gz`: numeric.arg_count.min=1.0
-- `proto-bpf-private-continuation-argument-order-20261010/btf-functions.csv.gz`: numeric.arg_count.max=5.0
-- `proto-bpf-private-continuation-argument-order-20261010/btf-functions.csv.gz`: numeric.arg_count.sum=72.0
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 175 regular files and read 4 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 10.
-
-Table format revision: 2.
-
-CSV extracts: [proto-bpf-private-continuation-argument-order-20261010.001.csv](proto-bpf-private-continuation-argument-order-20261010.001.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
