@@ -1,0 +1,68 @@
+# m3-vnet-tx-live-20261001.tar.gz
+
+Recorded 2026-10-10 from `results/m3-vnet-tx-live-20261001.tar.gz`. Run date 2026-10-01 (name); lane M3; stored allocation 9,506,816 bytes.
+
+The existing committed analysis describes the experiment and its inputs:
+
+From [docs/history/toolchain-before-end-state/retired-takeover/experiments/modules/restricted/STATUS.md](../../../docs/history/toolchain-before-end-state/retired-takeover/experiments/modules/restricted/STATUS.md):
+
+> - Block callbacks: unchanged null_blk and NBD passed all phases in KVM.
+>   Raw: `results/m3-restricted-fault-20261001/`.
+> - HPET hard IRQ: live native, fault, source and rollback.
+>   Raw: `results/m3-hpet-live-20261001T204457Z/`.
+> - Virtio console: `out_intr` on open fd, `control_intr` with QMP hotplugs,
+>   and `config_intr` passed. Raw: `results/m3-vconsole-live-20261001T211758Z/`,
+>   `results/m3-vq-control-live-20261001/`,
+>   `results/m3-config-live-attempt-20261001/`.
+> - Virtio RNG `random_recv_done`: 16 source IRQs.
+>   Raw: `results/m3-vq-rng-live-20261001/guest.log`.
+> - Virtio block `virtblk_config_changed` and `virtblk_done`: QMP resizes and
+>   direct I/O on open fd. Raw: `results/m3-vblk-config-live-20261001/`,
+>   `results/m3-vblk-drain-20261002/live2/guest.log`.
+> - Virtio net `virtnet_config_changed`, `skb_recv_done`, `skb_xmit_done`:
+>   live QMP or socket workload. Raw: `results/m3-vnet-config-live-20261001/`,
+>   `results/m3-vnet-rx-live-20261001/`, `results/m3-vnet-tx-live-20261001/`.
+> - Virtio SCSI `virtscsi_ctrl_done` and `virtscsi_event_done`: live hard IRQ
+>   cutovers with QMP disks. Raw: `results/m3-vq-drain-20261002/live2/`,
+>   `results/m3-vq-event-drain-20261002/live-final4/`.
+> - Virtio balloon `balloon_ack`: live QMP memory targets, native/fault/source/
+>   rollback. Raw: `results/m3-balloon-20261002/live-committed/`.
+> - Virtio balloon `stats_request`: unchanged source, IRQ filtered zero imports,
+>   generic PM wake + work effect; QMP guest stats across all four phases.
+>   Raw: `results/m3-balloon-stats-20261002/live-final-clean/`.
+> - Stats route lifecycle: guest unbind removed route 1; bind registered route 2,
+>   and QMP stats advanced again. Raw: `results/m3-balloon-lifecycle-20261002/live5/`.
+> - Active teardown: unbind removed source-active route 2; bind created native
+>   route 3. Raw: `results/m3-balloon-active-teardown-20261002/live-final/`.
+> - Restricted providers load on the stock verifier; private map images are
+>   compilation fixtures, not arena isolation.
+> - Next: SCSI request and console input need generic IRQ-safe imports;
+>   ramfs needs a shared page-cache effect.
+
+From [docs/history/toolchain-before-end-state/retired-takeover/experiments/modules/restricted/virtio-net-tx-live-summary.md](../../../docs/history/toolchain-before-end-state/retired-takeover/experiments/modules/restricted/virtio-net-tx-live-summary.md):
+
+> Raw provider and verifier load: `results/m3-vnet-tx-provider-20261001/`,
+> `results/m3-vnet-tx-provider-load-20261001/guest.log`; route IR, kernel build
+> and live guest: `results/m3-vnet-tx-live-20261001/`. RX and config IRQ
+> regressions passed in the same image at
+> `results/m3-vnet-rx-regress-20261001/` and
+> `results/m3-vnet-config-regress-tx-20261001/`.
+
+Recorded command/input/tool observations:
+
+- `m3-vnet-tx-live-20261001/guest.log`: [    0.000000] Linux version 7.1.8-00197-g860ca4a0b403 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #8 SMP PREEMPT_DYNAMIC Thu Oct  1 23:52:29 UTC 2026
+
+Observed results (source statements, including failed attempts):
+
+- `m3-vnet-tx-live-20261001/guest.log`: [    0.000000] Command line: console=ttyS0 init=/init panic=-1
+- `m3-vnet-tx-live-20261001/guest.log`: M3_TX_LIVE_PASS
+- `m3-vnet-tx-live-20261001/kernel-build.log`: Kernel: arch/x86/boot/bzImage is ready  (#8)
+- `m3-vnet-tx-live-20261001/napi-routes.tsv`: 1 data rows; columns: skb_recv_done, init_vqs, virtnet_remove,virtnet_freeze, receive_queue, 32, 840, 40, 32, 1728, 0, 8, 592, 2, 0, 0
+
+The extract contains 131 observation/field/table rows from 1 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+
+Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
+
+Inspection listed 17 regular files and read 6 selected text members. Images, IR, BTF and objects were not copied. Log extracts use bounded head/tail previews; the CSV coordinates refer to those previews. They preserve key observations rather than large raw logs.
+
+CSV extracts: [m3-vnet-tx-live-20261001.tar.gz.001.csv](m3-vnet-tx-live-20261001.tar.gz.001.csv).

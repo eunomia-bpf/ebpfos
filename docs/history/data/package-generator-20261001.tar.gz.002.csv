@@ -1,0 +1,869 @@
+member,line_in_preview,record,key,value
+package-generator-20261001/batch-generated/packages/dummy/package/package-plan.json,0,json,methods[0].target,dummy_xmit
+package-generator-20261001/batch-generated/packages/dummy/package/package-plan.json,0,json,methods[0].method_id,1
+package-generator-20261001/batch-generated/packages/dummy/package/package-plan.json,0,json,methods[1].name,ndo_set_rx_mode_async
+package-generator-20261001/batch-generated/packages/dummy/package/package-plan.json,0,json,methods[1].slot,9
+package-generator-20261001/batch-generated/packages/dummy/package/package-plan.json,0,json,methods[1].result,void
+package-generator-20261001/batch-generated/packages/dummy/package/package-plan.json,0,json,methods[1].args.length,3
+package-generator-20261001/batch-generated/packages/dummy/package/package-plan.json,0,json,methods[1].args[0],net_device*
+package-generator-20261001/batch-generated/packages/dummy/package/package-plan.json,0,json,methods[1].args[1],netdev_hw_addr_list*
+package-generator-20261001/batch-generated/packages/dummy/package/package-plan.json,0,json,methods[1].args[2],netdev_hw_addr_list*
+package-generator-20261001/batch-generated/packages/dummy/package/package-plan.json,0,json,methods[1].target,set_multicast_list
+package-generator-20261001/batch-generated/packages/dummy/package/package-plan.json,0,json,methods[1].method_id,3
+package-generator-20261001/batch-generated/packages/dummy/package/package-plan.json,0,json,methods[2].name,ndo_set_mac_address
+package-generator-20261001/batch-generated/packages/dummy/package/package-plan.json,0,json,methods[2].slot,10
+package-generator-20261001/batch-generated/packages/dummy/package/package-plan.json,0,json,methods[2].result,int
+package-generator-20261001/batch-generated/packages/dummy/package/package-plan.json,0,json,methods[2].args.length,2
+package-generator-20261001/batch-generated/packages/dummy/package/package-plan.json,0,json,methods[2].args[0],net_device*
+package-generator-20261001/batch-generated/packages/dummy/package/package-plan.json,0,json,methods[2].args[1],void*
+package-generator-20261001/batch-generated/packages/dummy/package/package-plan.json,0,json,methods[2].target,eth_mac_addr
+package-generator-20261001/batch-generated/packages/dummy/package/package-plan.json,0,json,methods[2].method_id,4
+package-generator-20261001/batch-generated/packages/dummy/package/package-plan.json,0,json,methods[3].name,ndo_validate_addr
+package-generator-20261001/batch-generated/packages/dummy/package/package-plan.json,0,json,methods[3].slot,11
+package-generator-20261001/batch-generated/packages/dummy/package/package-plan.json,0,json,methods[3].result,int
+package-generator-20261001/batch-generated/packages/dummy/package/package-plan.json,0,json,methods[3].args.length,1
+package-generator-20261001/batch-generated/packages/dummy/package/package-plan.json,0,json,methods[3].args[0],net_device*
+package-generator-20261001/batch-generated/packages/dummy/package/package-plan.json,0,json,methods[3].target,eth_validate_addr
+package-generator-20261001/batch-generated/packages/dummy/package/package-plan.json,0,json,methods[3].method_id,2
+package-generator-20261001/batch-generated/packages/dummy/package/package-plan.json,0,json,methods[4].name,ndo_get_stats64
+package-generator-20261001/batch-generated/packages/dummy/package/package-plan.json,0,json,methods[4].slot,21
+package-generator-20261001/batch-generated/packages/dummy/package/package-plan.json,0,json,methods[4].result,void
+package-generator-20261001/batch-generated/packages/dummy/package/package-plan.json,0,json,methods[4].args.length,2
+package-generator-20261001/batch-generated/packages/dummy/package/package-plan.json,0,json,methods[4].args[0],net_device*
+package-generator-20261001/batch-generated/packages/dummy/package/package-plan.json,0,json,methods[4].args[1],rtnl_link_stats64*
+package-generator-20261001/batch-generated/packages/dummy/package/package-plan.json,0,json,methods[4].target,dummy_get_stats64
+package-generator-20261001/batch-generated/packages/dummy/package/package-plan.json,0,json,methods[4].method_id,5
+package-generator-20261001/batch-generated/packages/dummy/package/package-plan.json,0,json,methods[5].name,ndo_change_carrier
+package-generator-20261001/batch-generated/packages/dummy/package/package-plan.json,0,json,methods[5].slot,66
+package-generator-20261001/batch-generated/packages/dummy/package/package-plan.json,0,json,methods[5].result,int
+package-generator-20261001/batch-generated/packages/dummy/package/package-plan.json,0,json,methods[5].args.length,2
+package-generator-20261001/batch-generated/packages/dummy/package/package-plan.json,0,json,methods[5].args[0],net_device*
+package-generator-20261001/batch-generated/packages/dummy/package/package-plan.json,0,json,methods[5].args[1],bool
+package-generator-20261001/batch-generated/packages/dummy/package/package-plan.json,0,json,methods[5].target,dummy_change_carrier
+package-generator-20261001/batch-generated/packages/dummy/package/package-plan.json,0,json,methods[5].method_id,6
+package-generator-20261001/batch-generated/packages/dummy/package/package-plan.json,0,json,method_mask,126
+package-generator-20261001/batch-generated/packages/dummy/batch-runner.log,1,observation,text,PACKAGE_SEAL table=dummy_netdev_ops insns=81 effects=8 mask=0x7e
+package-generator-20261001/batch-generated/packages/dummy/batch-runner.log,1,field,table,dummy_netdev_ops
+package-generator-20261001/batch-generated/packages/dummy/batch-runner.log,1,field,insns,81
+package-generator-20261001/batch-generated/packages/dummy/batch-runner.log,1,field,effects,8
+package-generator-20261001/batch-generated/packages/dummy/batch-runner.log,1,field,mask,0x7e
+package-generator-20261001/batch-generated/packages/dummy/batch-runner.log,2,observation,text,PACKAGE_BUILD tables=dummy_netdev_ops methods=6 mask=0x7e package=/workspaces/repository/results/package-generator-20261001/batch-generated/packages/dummy/package
+package-generator-20261001/batch-generated/packages/dummy/batch-runner.log,2,field,tables,dummy_netdev_ops
+package-generator-20261001/batch-generated/packages/dummy/batch-runner.log,2,field,methods,6
+package-generator-20261001/batch-generated/packages/dummy/batch-runner.log,2,field,mask,0x7e
+package-generator-20261001/batch-generated/packages/dummy/batch-runner.log,2,field,package,/workspaces/repository/results/package-generator-20261001/batch-generated/packages/dummy/package
+package-generator-20261001/batch-generated/packages/dummy/batch-command.json,0,json,.length,16
+package-generator-20261001/batch-generated/packages/dummy/batch-command.json,0,json,[0],/usr/bin/python3
+package-generator-20261001/batch-generated/packages/dummy/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/package/build.py
+package-generator-20261001/batch-generated/packages/dummy/batch-command.json,0,json,[2],--btf
+package-generator-20261001/batch-generated/packages/dummy/batch-command.json,0,json,[3],/workspaces/repository/results/package-generator-20261001/batch-generated/btf.raw
+package-generator-20261001/batch-generated/packages/dummy/batch-command.json,0,json,[4],--contract
+package-generator-20261001/batch-generated/packages/dummy/batch-command.json,0,json,[5],/workspaces/repository/experiments/p-planner/contract.yaml
+package-generator-20261001/batch-generated/packages/dummy/batch-command.json,0,json,[6],--source
+package-generator-20261001/batch-generated/packages/dummy/batch-command.json,0,json,[7],drivers/net/dummy.c
+package-generator-20261001/batch-generated/packages/dummy/batch-command.json,0,json,[8],--route-header
+package-generator-20261001/batch-generated/packages/dummy/batch-command.json,0,json,[9],/workspaces/repository/kernel/kernel/ebpfos/netdev-route-generated.h
+package-generator-20261001/batch-generated/packages/dummy/batch-command.json,0,json,[10],--build
+package-generator-20261001/batch-generated/packages/dummy/batch-command.json,0,json,[11],/workspaces/repository/.build/kernel-x86_64
+package-generator-20261001/batch-generated/packages/dummy/batch-command.json,0,json,[12],--out
+package-generator-20261001/batch-generated/packages/dummy/batch-command.json,0,json,[13],/workspaces/repository/results/package-generator-20261001/batch-generated/packages/dummy
+package-generator-20261001/batch-generated/packages/dummy/batch-command.json,0,json,[14],--table
+package-generator-20261001/batch-generated/packages/dummy/batch-command.json,0,json,[15],dummy_netdev_ops
+package-generator-20261001/batch-generated/char-kvm/qemu-exit-code.txt,1,observation,text,1
+package-generator-20261001/batch-generated/char-kvm/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00159-gd9e388f0a9d9-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #46 SMP PREEMPT_DYNAMIC Thu Oct  1 13:29:08 UTC 2026"
+package-generator-20261001/batch-generated/char-kvm/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
+package-generator-20261001/batch-generated/char-kvm/guest.log,16,field,console,ttyS0
+package-generator-20261001/batch-generated/char-kvm/guest.log,16,field,init,/init
+package-generator-20261001/batch-generated/char-kvm/guest.log,16,field,panic,-1
+package-generator-20261001/batch-generated/char-kvm/guest.log,64,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+package-generator-20261001/batch-generated/char-kvm/guest.log,74,observation,text,[    0.002510] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+package-generator-20261001/batch-generated/char-kvm/guest.log,170,observation,text,[    1.046375] workingset: timestamp_bits=56 (anon: 52) max_order=19 bucket_order=0 (anon: 0)
+package-generator-20261001/batch-generated/char-kvm/guest.log,170,field,timestamp_bits,56
+package-generator-20261001/batch-generated/char-kvm/guest.log,170,field,max_order,19
+package-generator-20261001/batch-generated/char-kvm/guest.log,170,field,bucket_order,0
+package-generator-20261001/batch-generated/char-kvm/guest.log,202,observation,text,"[    1.090817] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
+package-generator-20261001/batch-generated/char-kvm/guest.log,286,observation,text,"[    1.221657]   ""trace_clock=local"""
+package-generator-20261001/batch-generated/char-kvm/guest.log,286,field,trace_clock,"local"""
+package-generator-20261001/batch-generated/char-kvm/guest.log,334,observation,text,M3_POLICY_ACTIVATE rc=0 errno=0 flags=2
+package-generator-20261001/batch-generated/char-kvm/guest.log,334,field,rc,0
+package-generator-20261001/batch-generated/char-kvm/guest.log,334,field,errno,0
+package-generator-20261001/batch-generated/char-kvm/guest.log,334,field,flags,2
+package-generator-20261001/batch-generated/char-kvm/guest.log,336,observation,text,M3_LIVE_FD name=null fd=5 inode_route=attached
+package-generator-20261001/batch-generated/char-kvm/guest.log,336,field,name,null
+package-generator-20261001/batch-generated/char-kvm/guest.log,336,field,fd,5
+package-generator-20261001/batch-generated/char-kvm/guest.log,336,field,inode_route,attached
+package-generator-20261001/batch-generated/char-kvm/guest.log,338,observation,text,M3_READ name=null count=0 errno=0
+package-generator-20261001/batch-generated/char-kvm/guest.log,338,field,name,null
+package-generator-20261001/batch-generated/char-kvm/guest.log,338,field,count,0
+package-generator-20261001/batch-generated/char-kvm/guest.log,338,field,errno,0
+package-generator-20261001/batch-generated/char-kvm/guest.log,340,observation,text,M3_WRITE name=null count=64 errno=0
+package-generator-20261001/batch-generated/char-kvm/guest.log,340,field,name,null
+package-generator-20261001/batch-generated/char-kvm/guest.log,340,field,count,64
+package-generator-20261001/batch-generated/char-kvm/guest.log,340,field,errno,0
+package-generator-20261001/batch-generated/char-kvm/guest.log,342,observation,text,M3_LLSEEK name=null pos=0 errno=0
+package-generator-20261001/batch-generated/char-kvm/guest.log,342,field,name,null
+package-generator-20261001/batch-generated/char-kvm/guest.log,342,field,pos,0
+package-generator-20261001/batch-generated/char-kvm/guest.log,342,field,errno,0
+package-generator-20261001/batch-generated/char-kvm/guest.log,344,observation,text,M3_NATIVE_ROUTE name=null linux_entries=3
+package-generator-20261001/batch-generated/char-kvm/guest.log,344,field,name,null
+package-generator-20261001/batch-generated/char-kvm/guest.log,344,field,linux_entries,3
+package-generator-20261001/batch-generated/char-kvm/guest.log,346,observation,text,M3_READ name=null count=0 errno=0
+package-generator-20261001/batch-generated/char-kvm/guest.log,346,field,name,null
+package-generator-20261001/batch-generated/char-kvm/guest.log,346,field,count,0
+package-generator-20261001/batch-generated/char-kvm/guest.log,346,field,errno,0
+package-generator-20261001/batch-generated/char-kvm/guest.log,348,observation,text,M3_WRITE name=null count=64 errno=0
+package-generator-20261001/batch-generated/char-kvm/guest.log,348,field,name,null
+package-generator-20261001/batch-generated/char-kvm/guest.log,348,field,count,64
+package-generator-20261001/batch-generated/char-kvm/guest.log,348,field,errno,0
+package-generator-20261001/batch-generated/char-kvm/guest.log,350,observation,text,M3_LLSEEK name=null pos=0 errno=0
+package-generator-20261001/batch-generated/char-kvm/guest.log,350,field,name,null
+package-generator-20261001/batch-generated/char-kvm/guest.log,350,field,pos,0
+package-generator-20261001/batch-generated/char-kvm/guest.log,350,field,errno,0
+package-generator-20261001/batch-generated/char-kvm/guest.log,352,observation,text,M3_FAULT_FALLBACK_PASS name=null linux_entries=6
+package-generator-20261001/batch-generated/char-kvm/guest.log,352,field,name,null
+package-generator-20261001/batch-generated/char-kvm/guest.log,352,field,linux_entries,6
+package-generator-20261001/batch-generated/char-kvm/guest.log,356,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=6
+package-generator-20261001/batch-generated/char-kvm/guest.log,356,field,provider_fd,6
+package-generator-20261001/batch-generated/char-kvm/guest.log,358,observation,text,M3_PUBLISHED handle=3825205249 role=3825205505
+package-generator-20261001/batch-generated/char-kvm/guest.log,358,field,handle,3825205249
+package-generator-20261001/batch-generated/char-kvm/guest.log,358,field,role,3825205505
+package-generator-20261001/batch-generated/char-kvm/guest.log,360,observation,text,M3_READ name=null count=-1 errno=71
+package-generator-20261001/batch-generated/char-kvm/guest.log,360,field,name,null
+package-generator-20261001/batch-generated/char-kvm/guest.log,360,field,count,-1
+package-generator-20261001/batch-generated/char-kvm/guest.log,360,field,errno,71
+package-generator-20261001/batch-generated/char-kvm/guest.log,364,observation,text,M3_CHAR_ORACLE_RC=1
+package-generator-20261001/batch-generated/char-kvm/guest.log,364,field,M3_CHAR_ORACLE_RC,1
+package-generator-20261001/batch-generated/char-kvm/batch-runner.log,1,observation,text,M3_RUN=/workspaces/repository/results/package-generator-20261001/batch-generated/char-kvm QEMU_RC=1
+package-generator-20261001/batch-generated/char-kvm/batch-runner.log,1,field,M3_RUN,/workspaces/repository/results/package-generator-20261001/batch-generated/char-kvm
+package-generator-20261001/batch-generated/char-kvm/batch-runner.log,1,field,QEMU_RC,1
+package-generator-20261001/batch-generated/char-kvm/batch-command.json,0,json,argv.length,2
+package-generator-20261001/batch-generated/char-kvm/batch-command.json,0,json,argv[0],sh
+package-generator-20261001/batch-generated/char-kvm/batch-command.json,0,json,argv[1],/workspaces/repository/experiments/modules/char/run-native-kvm.sh
+package-generator-20261001/batch-generated/char-kvm/batch-command.json,0,json,env.M3_SOURCE_PROVIDER,1
+package-generator-20261001/batch-generated/char-kvm/batch-command.json,0,json,env.M3_BUILD,{build}
+package-generator-20261001/batch-generated/char-kvm/batch-command.json,0,json,env.M3_RUN,{run}/char-kvm
+package-generator-20261001/batch-generated/char-kvm/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+package-generator-20261001/batch-generated/char-kvm/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+package-generator-20261001/batch-generated/char-kvm/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+package-generator-20261001/batch-generated/char-kvm/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+package-generator-20261001/batch-generated/veth-kvm/qemu-exit-code.txt,1,observation,text,1
+package-generator-20261001/batch-generated/veth-kvm/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00159-gd9e388f0a9d9-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #46 SMP PREEMPT_DYNAMIC Thu Oct  1 13:29:08 UTC 2026"
+package-generator-20261001/batch-generated/veth-kvm/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
+package-generator-20261001/batch-generated/veth-kvm/guest.log,16,field,console,ttyS0
+package-generator-20261001/batch-generated/veth-kvm/guest.log,16,field,init,/init
+package-generator-20261001/batch-generated/veth-kvm/guest.log,16,field,panic,-1
+package-generator-20261001/batch-generated/veth-kvm/guest.log,64,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+package-generator-20261001/batch-generated/veth-kvm/guest.log,74,observation,text,[    0.002441] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+package-generator-20261001/batch-generated/veth-kvm/guest.log,188,observation,text,"[    1.185153] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
+package-generator-20261001/batch-generated/veth-kvm/guest.log,274,observation,text,"[    1.311133]   ""trace_clock=local"""
+package-generator-20261001/batch-generated/veth-kvm/guest.log,274,field,trace_clock,"local"""
+package-generator-20261001/batch-generated/veth-kvm/guest.log,330,observation,text,VETH_INSMOD_RC=8
+package-generator-20261001/batch-generated/veth-kvm/guest.log,330,field,VETH_INSMOD_RC,8
+package-generator-20261001/batch-generated/veth-kvm/guest.log,336,observation,text,Error: Unknown device type.
+package-generator-20261001/batch-generated/veth-kvm/guest.log,356,observation,text,VETH_GRO_OFF_RC=1
+package-generator-20261001/batch-generated/veth-kvm/guest.log,356,field,VETH_GRO_OFF_RC,1
+package-generator-20261001/batch-generated/veth-kvm/guest.log,358,observation,text,M2_ORACLE_FAIL step=attach errno=19 No such device
+package-generator-20261001/batch-generated/veth-kvm/guest.log,358,field,step,attach
+package-generator-20261001/batch-generated/veth-kvm/guest.log,358,field,errno,19
+package-generator-20261001/batch-generated/veth-kvm/guest.log,360,observation,text,M2_ORACLE_RC=1
+package-generator-20261001/batch-generated/veth-kvm/guest.log,360,field,M2_ORACLE_RC,1
+package-generator-20261001/batch-generated/veth-kvm/batch-runner.log,1,observation,text,M2_RUN=/workspaces/repository/results/package-generator-20261001/batch-generated/veth-kvm QEMU_RC=1
+package-generator-20261001/batch-generated/veth-kvm/batch-runner.log,1,field,M2_RUN,/workspaces/repository/results/package-generator-20261001/batch-generated/veth-kvm
+package-generator-20261001/batch-generated/veth-kvm/batch-runner.log,1,field,QEMU_RC,1
+package-generator-20261001/batch-generated/veth-kvm/batch-command.json,0,json,argv.length,2
+package-generator-20261001/batch-generated/veth-kvm/batch-command.json,0,json,argv[0],sh
+package-generator-20261001/batch-generated/veth-kvm/batch-command.json,0,json,argv[1],/workspaces/repository/experiments/modules/net/run-veth-takeover-kvm.sh
+package-generator-20261001/batch-generated/veth-kvm/batch-command.json,0,json,env.M2_VETH_SOURCE,1
+package-generator-20261001/batch-generated/veth-kvm/batch-command.json,0,json,env.M2_BUILD,{build}
+package-generator-20261001/batch-generated/veth-kvm/batch-command.json,0,json,env.M2_VMLINUX,{build}/vmlinux
+package-generator-20261001/batch-generated/veth-kvm/batch-command.json,0,json,env.M2_RUN,{run}/veth-kvm
+package-generator-20261001/batch-generated/veth-kvm/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+package-generator-20261001/batch-generated/veth-kvm/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+package-generator-20261001/batch-generated/veth-kvm/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+package-generator-20261001/batch-generated/veth-kvm/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+package-generator-20261001/batch-generated/veth-kvm/command.txt,3,observation,text,run=/workspaces/repository/results/package-generator-20261001/batch-generated/veth-kvm
+package-generator-20261001/batch-generated/veth-kvm/command.txt,3,field,run,/workspaces/repository/results/package-generator-20261001/batch-generated/veth-kvm
+package-generator-20261001/batch-generated/dummy-kvm/qemu-exit-code.txt,1,observation,text,1
+package-generator-20261001/batch-generated/dummy-kvm/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00159-gd9e388f0a9d9-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #46 SMP PREEMPT_DYNAMIC Thu Oct  1 13:29:08 UTC 2026"
+package-generator-20261001/batch-generated/dummy-kvm/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
+package-generator-20261001/batch-generated/dummy-kvm/guest.log,16,field,console,ttyS0
+package-generator-20261001/batch-generated/dummy-kvm/guest.log,16,field,init,/init
+package-generator-20261001/batch-generated/dummy-kvm/guest.log,16,field,panic,-1
+package-generator-20261001/batch-generated/dummy-kvm/guest.log,64,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+package-generator-20261001/batch-generated/dummy-kvm/guest.log,74,observation,text,[    0.002367] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+package-generator-20261001/batch-generated/dummy-kvm/guest.log,168,observation,text,max_order=19 bucket_order=0 (anon: 0)
+package-generator-20261001/batch-generated/dummy-kvm/guest.log,168,field,max_order,19
+package-generator-20261001/batch-generated/dummy-kvm/guest.log,168,field,bucket_order,0
+package-generator-20261001/batch-generated/dummy-kvm/guest.log,198,observation,text,"[    1.073507] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
+package-generator-20261001/batch-generated/dummy-kvm/guest.log,284,observation,text,"[    1.206137]   ""trace_clock=local"""
+package-generator-20261001/batch-generated/dummy-kvm/guest.log,284,field,trace_clock,"local"""
+package-generator-20261001/batch-generated/dummy-kvm/guest.log,340,observation,text,DUMMY_INSMOD_RC=8
+package-generator-20261001/batch-generated/dummy-kvm/guest.log,340,field,DUMMY_INSMOD_RC,8
+package-generator-20261001/batch-generated/dummy-kvm/guest.log,350,observation,text,M2_ORACLE_FAIL step=attach errno=19 No such device
+package-generator-20261001/batch-generated/dummy-kvm/guest.log,350,field,step,attach
+package-generator-20261001/batch-generated/dummy-kvm/guest.log,350,field,errno,19
+package-generator-20261001/batch-generated/dummy-kvm/guest.log,352,observation,text,M2_ORACLE_RC=1
+package-generator-20261001/batch-generated/dummy-kvm/guest.log,352,field,M2_ORACLE_RC,1
+package-generator-20261001/batch-generated/dummy-kvm/batch-runner.log,1,observation,text,M2_RUN=/workspaces/repository/results/package-generator-20261001/batch-generated/dummy-kvm QEMU_RC=1
+package-generator-20261001/batch-generated/dummy-kvm/batch-runner.log,1,field,M2_RUN,/workspaces/repository/results/package-generator-20261001/batch-generated/dummy-kvm
+package-generator-20261001/batch-generated/dummy-kvm/batch-runner.log,1,field,QEMU_RC,1
+package-generator-20261001/batch-generated/dummy-kvm/batch-command.json,0,json,argv.length,2
+package-generator-20261001/batch-generated/dummy-kvm/batch-command.json,0,json,argv[0],sh
+package-generator-20261001/batch-generated/dummy-kvm/batch-command.json,0,json,argv[1],/workspaces/repository/experiments/modules/net/run-takeover-kvm.sh
+package-generator-20261001/batch-generated/dummy-kvm/batch-command.json,0,json,env.M2_SOURCE_PROVIDER,1
+package-generator-20261001/batch-generated/dummy-kvm/batch-command.json,0,json,env.M2_BUILD,{build}
+package-generator-20261001/batch-generated/dummy-kvm/batch-command.json,0,json,env.M2_VMLINUX,{build}/vmlinux
+package-generator-20261001/batch-generated/dummy-kvm/batch-command.json,0,json,env.M2_RUN,{run}/dummy-kvm
+package-generator-20261001/batch-generated/dummy-kvm/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+package-generator-20261001/batch-generated/dummy-kvm/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+package-generator-20261001/batch-generated/dummy-kvm/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+package-generator-20261001/batch-generated/dummy-kvm/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+package-generator-20261001/batch-generated/dummy-kvm/command.txt,3,observation,text,run=/workspaces/repository/results/package-generator-20261001/batch-generated/dummy-kvm
+package-generator-20261001/batch-generated/dummy-kvm/command.txt,3,field,run,/workspaces/repository/results/package-generator-20261001/batch-generated/dummy-kvm
+package-generator-20261001/null-mq-plan/package-plan.json,0,json,source,kernel/drivers/block/null_blk/main.c
+package-generator-20261001/null-mq-plan/package-plan.json,0,json,table,null_mq_ops
+package-generator-20261001/null-mq-plan/package-plan.json,0,json,ops_type,blk_mq_ops
+package-generator-20261001/null-mq-plan/package-plan.json,0,json,origin,source_initializer
+package-generator-20261001/null-mq-plan/package-plan.json,0,json,methods.length,1
+package-generator-20261001/null-mq-plan/package-plan.json,0,json,methods[0].name,queue_rq
+package-generator-20261001/null-mq-plan/package-plan.json,0,json,methods[0].slot,0
+package-generator-20261001/null-mq-plan/package-plan.json,0,json,methods[0].result,blk_status_t
+package-generator-20261001/null-mq-plan/package-plan.json,0,json,methods[0].args.length,2
+package-generator-20261001/null-mq-plan/package-plan.json,0,json,methods[0].args[0],blk_mq_hw_ctx*
+package-generator-20261001/null-mq-plan/package-plan.json,0,json,methods[0].args[1],blk_mq_queue_data*
+package-generator-20261001/null-mq-plan/package-plan.json,0,json,methods[0].target,null_queue_rq
+package-generator-20261001/null-mq-plan/package-plan.json,0,json,methods[0].method_id,1
+package-generator-20261001/null-mq-plan/package-plan.json,0,json,method_mask,2
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,source,drivers/net/dummy.c
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,table,dummy_netdev_ops
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,ops_type,net_device_ops
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,origin,planner
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,methods.length,6
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,methods[0].name,ndo_start_xmit
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,methods[0].slot,4
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,methods[0].result,netdev_tx_t
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,methods[0].args.length,2
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,methods[0].args[0],sk_buff*
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,methods[0].args[1],net_device*
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,methods[0].target,dummy_xmit
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,methods[0].method_id,1
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,methods[1].name,ndo_set_rx_mode_async
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,methods[1].slot,9
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,methods[1].result,void
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,methods[1].args.length,3
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,methods[1].args[0],net_device*
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,methods[1].args[1],netdev_hw_addr_list*
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,methods[1].args[2],netdev_hw_addr_list*
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,methods[1].target,set_multicast_list
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,methods[1].method_id,3
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,methods[2].name,ndo_set_mac_address
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,methods[2].slot,10
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,methods[2].result,int
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,methods[2].args.length,2
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,methods[2].args[0],net_device*
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,methods[2].args[1],void*
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,methods[2].target,eth_mac_addr
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,methods[2].method_id,4
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,methods[3].name,ndo_validate_addr
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,methods[3].slot,11
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,methods[3].result,int
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,methods[3].args.length,1
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,methods[3].args[0],net_device*
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,methods[3].target,eth_validate_addr
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,methods[3].method_id,2
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,methods[4].name,ndo_get_stats64
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,methods[4].slot,21
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,methods[4].result,void
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,methods[4].args.length,2
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,methods[4].args[0],net_device*
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,methods[4].args[1],rtnl_link_stats64*
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,methods[4].target,dummy_get_stats64
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,methods[4].method_id,5
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,methods[5].name,ndo_change_carrier
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,methods[5].slot,66
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,methods[5].result,int
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,methods[5].args.length,2
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,methods[5].args[0],net_device*
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,methods[5].args[1],bool
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,methods[5].target,dummy_change_carrier
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,methods[5].method_id,6
+package-generator-20261001/dummy-generated-plan/package-plan.json,0,json,method_mask,126
+package-generator-20261001/dummy-kvm/qemu-exit-code.txt,1,observation,text,1
+package-generator-20261001/dummy-kvm/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00157-g70335a992114-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #45 SMP PREEMPT_DYNAMIC Thu Oct  1 13:10:14 UTC 2026"
+package-generator-20261001/dummy-kvm/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
+package-generator-20261001/dummy-kvm/guest.log,16,field,console,ttyS0
+package-generator-20261001/dummy-kvm/guest.log,16,field,init,/init
+package-generator-20261001/dummy-kvm/guest.log,16,field,panic,-1
+package-generator-20261001/dummy-kvm/guest.log,64,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+package-generator-20261001/dummy-kvm/guest.log,74,observation,text,[    0.002400] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+package-generator-20261001/dummy-kvm/guest.log,212,observation,text,DUMMY_INSMOD_RC=0
+package-generator-20261001/dummy-kvm/guest.log,212,field,DUMMY_INSMOD_RC,0
+package-generator-20261001/dummy-kvm/guest.log,226,observation,text,M2_TRAFFIC phase=native before=0 after=5 ping_status=256
+package-generator-20261001/dummy-kvm/guest.log,226,field,phase,native
+package-generator-20261001/dummy-kvm/guest.log,226,field,before,0
+package-generator-20261001/dummy-kvm/guest.log,226,field,after,5
+package-generator-20261001/dummy-kvm/guest.log,226,field,ping_status,256
+package-generator-20261001/dummy-kvm/guest.log,228,observation,text,M2_TRAFFIC phase=fault-rollback before=5 after=10 ping_status=256
+package-generator-20261001/dummy-kvm/guest.log,228,field,phase,fault-rollback
+package-generator-20261001/dummy-kvm/guest.log,228,field,before,5
+package-generator-20261001/dummy-kvm/guest.log,228,field,after,10
+package-generator-20261001/dummy-kvm/guest.log,228,field,ping_status,256
+package-generator-20261001/dummy-kvm/guest.log,230,observation,text,M2_FAULT linux=15 component=0 faults=1
+package-generator-20261001/dummy-kvm/guest.log,230,field,linux,15
+package-generator-20261001/dummy-kvm/guest.log,230,field,component,0
+package-generator-20261001/dummy-kvm/guest.log,230,field,faults,1
+package-generator-20261001/dummy-kvm/guest.log,232,observation,text,BPF_PROG_LOAD /opt/m2/dummy-provider.bpf.o/syscall/ebpfos_component_call: Invalid argument (log=1048576 true=1811 verifier_log=COMPLETE)
+package-generator-20261001/dummy-kvm/guest.log,232,field,log,1048576
+package-generator-20261001/dummy-kvm/guest.log,232,field,true,1811
+package-generator-20261001/dummy-kvm/guest.log,232,field,verifier_log,COMPLETE)
+package-generator-20261001/dummy-kvm/guest.log,234,observation,text,0: R1=ctx() R10=fp0
+package-generator-20261001/dummy-kvm/guest.log,234,field,R1,ctx()
+package-generator-20261001/dummy-kvm/guest.log,234,field,R10,fp0
+package-generator-20261001/dummy-kvm/guest.log,236,observation,text,0: (b7) r0 = 22                       ; R0=22
+package-generator-20261001/dummy-kvm/guest.log,236,field,R0,22
+package-generator-20261001/dummy-kvm/guest.log,238,observation,text,"1: (61) r2 = *(u32 *)(r1 +0)          ; R1=ctx() R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+package-generator-20261001/dummy-kvm/guest.log,238,field,R1,ctx()
+package-generator-20261001/dummy-kvm/guest.log,238,field,R2,"scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0;"
+package-generator-20261001/dummy-kvm/guest.log,240,observation,text,2: (55) if r2 != 0x1 goto pc+77       ; R2=1
+package-generator-20261001/dummy-kvm/guest.log,240,field,R2,1
+package-generator-20261001/dummy-kvm/guest.log,242,observation,text,3: (79) r6 = *(u64 *)(r1 +16)         ; R1=ctx() R6=scalar()
+package-generator-20261001/dummy-kvm/guest.log,242,field,R1,ctx()
+package-generator-20261001/dummy-kvm/guest.log,242,field,R6,scalar()
+package-generator-20261001/dummy-kvm/guest.log,244,observation,text,4: (15) if r6 == 0x0 goto pc+75       ; R6=scalar(umin=1)
+package-generator-20261001/dummy-kvm/guest.log,244,field,R6,scalar(umin=1)
+package-generator-20261001/dummy-kvm/guest.log,246,observation,text,5: (b7) r0 = 95                       ; R0=95
+package-generator-20261001/dummy-kvm/guest.log,246,field,R0,95
+package-generator-20261001/dummy-kvm/guest.log,248,observation,text,6: (79) r2 = *(u64 *)(r1 +8)          ; R1=ctx() R2=scalar()
+package-generator-20261001/dummy-kvm/guest.log,248,field,R1,ctx()
+package-generator-20261001/dummy-kvm/guest.log,248,field,R2,scalar()
+package-generator-20261001/dummy-kvm/guest.log,250,observation,text,"7: (65) if r2 s> 0x3 goto pc+9 17: R0=95 R1=ctx() R2=scalar(smin=umin=4,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff)) R6=scalar(umin=1) R10=fp0"
+package-generator-20261001/dummy-kvm/guest.log,250,field,R0,95
+package-generator-20261001/dummy-kvm/guest.log,250,field,R1,ctx()
+package-generator-20261001/dummy-kvm/guest.log,250,field,R2,"scalar(smin=umin=4,umax=0x7fffffffffffffff,var_off=(0x0;"
+package-generator-20261001/dummy-kvm/guest.log,250,field,R6,scalar(umin=1)
+package-generator-20261001/dummy-kvm/guest.log,250,field,R10,fp0
+package-generator-20261001/dummy-kvm/guest.log,252,observation,text,"17: (15) if r2 == 0x4 goto pc+29      ; R2=scalar(smin=umin=5,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))"
+package-generator-20261001/dummy-kvm/guest.log,252,field,R2,"scalar(smin=umin=5,umax=0x7fffffffffffffff,var_off=(0x0;"
+package-generator-20261001/dummy-kvm/guest.log,254,observation,text,"18: (15) if r2 == 0x5 goto pc+44      ; R2=scalar(smin=umin=6,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))"
+package-generator-20261001/dummy-kvm/guest.log,254,field,R2,"scalar(smin=umin=6,umax=0x7fffffffffffffff,var_off=(0x0;"
+package-generator-20261001/dummy-kvm/guest.log,256,observation,text,19: (15) if r2 == 0x6 goto pc+1 21: R1=ctx() R6=scalar(umin=1) R10=fp0
+package-generator-20261001/dummy-kvm/guest.log,256,field,R1,ctx()
+package-generator-20261001/dummy-kvm/guest.log,256,field,R6,scalar(umin=1)
+package-generator-20261001/dummy-kvm/guest.log,256,field,R10,fp0
+package-generator-20261001/dummy-kvm/guest.log,258,observation,text,"21: (61) r2 = *(u32 *)(r1 +32)        ; R1=ctx() R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+package-generator-20261001/dummy-kvm/guest.log,258,field,R1,ctx()
+package-generator-20261001/dummy-kvm/guest.log,258,field,R2,"scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0;"
+package-generator-20261001/dummy-kvm/guest.log,260,observation,text,22: (b7) r0 = 22                      ; R0=22
+package-generator-20261001/dummy-kvm/guest.log,260,field,R0,22
+package-generator-20261001/dummy-kvm/guest.log,262,observation,text,23: (55) if r2 != 0x1 goto pc+56      ; R2=1
+package-generator-20261001/dummy-kvm/guest.log,262,field,R2,1
+package-generator-20261001/dummy-kvm/guest.log,264,observation,text,"24: (71) r2 = *(u8 *)(r1 +40)         ; R1=ctx() R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+package-generator-20261001/dummy-kvm/guest.log,264,field,R1,ctx()
+package-generator-20261001/dummy-kvm/guest.log,264,field,R2,"scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0;"
+package-generator-20261001/dummy-kvm/guest.log,266,observation,text,"25: (25) if r2 > 0x1 goto pc+54       ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))"
+package-generator-20261001/dummy-kvm/guest.log,266,field,R2,"scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0;"
+package-generator-20261001/dummy-kvm/guest.log,268,observation,text,26: (bf) r8 = r1                      ; R8=ctx()
+package-generator-20261001/dummy-kvm/guest.log,268,field,R8,ctx()
+package-generator-20261001/dummy-kvm/guest.log,270,observation,text,27: (15) if r2 == 0x0 goto pc+44      ; R2=1
+package-generator-20261001/dummy-kvm/guest.log,270,field,R2,1
+package-generator-20261001/dummy-kvm/guest.log,272,observation,text,"28: (bf) r1 = r6                      ; R1=scalar(id=6,umin=1) R6=scalar(id=6,umin=1)"
+package-generator-20261001/dummy-kvm/guest.log,272,field,R1,"scalar(id=6,umin=1)"
+package-generator-20261001/dummy-kvm/guest.log,272,field,R6,"scalar(id=6,umin=1)"
+package-generator-20261001/dummy-kvm/guest.log,274,observation,text,29: (b7) r2 = 1                       ; R2=1
+package-generator-20261001/dummy-kvm/guest.log,274,field,R2,1
+package-generator-20261001/dummy-kvm/guest.log,280,observation,text,processed 74 insns (limit 1000000) max_states_per_insn 0 total_states 8 peak_states 8 mark_read 0
+package-generator-20261001/dummy-kvm/guest.log,284,observation,text,M2_STOCK_VERIFIER_FAIL size=1810 errno=22
+package-generator-20261001/dummy-kvm/guest.log,284,field,size,1810
+package-generator-20261001/dummy-kvm/guest.log,284,field,errno,22
+package-generator-20261001/dummy-kvm/guest.log,286,observation,text,0: R1=ctx() R10=fp0
+package-generator-20261001/dummy-kvm/guest.log,286,field,R1,ctx()
+package-generator-20261001/dummy-kvm/guest.log,286,field,R10,fp0
+package-generator-20261001/dummy-kvm/guest.log,288,observation,text,0: (b7) r0 = 22                       ; R0=22
+package-generator-20261001/dummy-kvm/guest.log,288,field,R0,22
+package-generator-20261001/dummy-kvm/guest.log,290,observation,text,"1: (61) r2 = *(u32 *)(r1 +0)          ; R1=ctx() R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+package-generator-20261001/dummy-kvm/guest.log,290,field,R1,ctx()
+package-generator-20261001/dummy-kvm/guest.log,290,field,R2,"scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0;"
+package-generator-20261001/dummy-kvm/guest.log,292,observation,text,2: (55) if r2 != 0x1 goto pc+77       ; R2=1
+package-generator-20261001/dummy-kvm/guest.log,292,field,R2,1
+package-generator-20261001/dummy-kvm/guest.log,294,observation,text,3: (79) r6 = *(u64 *)(r1 +16)         ; R1=ctx() R6=scalar()
+package-generator-20261001/dummy-kvm/guest.log,294,field,R1,ctx()
+package-generator-20261001/dummy-kvm/guest.log,294,field,R6,scalar()
+package-generator-20261001/dummy-kvm/guest.log,296,observation,text,4: (15) if r6 == 0x0 goto pc+75       ; R6=scalar(umin=1)
+package-generator-20261001/dummy-kvm/guest.log,296,field,R6,scalar(umin=1)
+package-generator-20261001/dummy-kvm/guest.log,298,observation,text,5: (b7) r0 = 95                       ; R0=95
+package-generator-20261001/dummy-kvm/guest.log,298,field,R0,95
+package-generator-20261001/dummy-kvm/guest.log,300,observation,text,6: (79) r2 = *(u64 *)(r1 +8)          ; R1=ctx() R2=scalar()
+package-generator-20261001/dummy-kvm/guest.log,300,field,R1,ctx()
+package-generator-20261001/dummy-kvm/guest.log,300,field,R2,scalar()
+package-generator-20261001/dummy-kvm/guest.log,302,observation,text,"7: (65) if r2 s> 0x3 goto pc+9 17: R0=95 R1=ctx() R2=scalar(smin=umin=4,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff)) R6=scalar(umin=1) R10=fp0"
+package-generator-20261001/dummy-kvm/guest.log,302,field,R0,95
+package-generator-20261001/dummy-kvm/guest.log,302,field,R1,ctx()
+package-generator-20261001/dummy-kvm/guest.log,302,field,R2,"scalar(smin=umin=4,umax=0x7fffffffffffffff,var_off=(0x0;"
+package-generator-20261001/dummy-kvm/guest.log,302,field,R6,scalar(umin=1)
+package-generator-20261001/dummy-kvm/guest.log,302,field,R10,fp0
+package-generator-20261001/dummy-kvm/guest.log,304,observation,text,"17: (15) if r2 == 0x4 goto pc+29      ; R2=scalar(smin=umin=5,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))"
+package-generator-20261001/dummy-kvm/guest.log,304,field,R2,"scalar(smin=umin=5,umax=0x7fffffffffffffff,var_off=(0x0;"
+package-generator-20261001/dummy-kvm/guest.log,306,observation,text,"18: (15) if r2 == 0x5 goto pc+44      ; R2=scalar(smin=umin=6,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))"
+package-generator-20261001/dummy-kvm/guest.log,306,field,R2,"scalar(smin=umin=6,umax=0x7fffffffffffffff,var_off=(0x0;"
+package-generator-20261001/dummy-kvm/guest.log,308,observation,text,19: (15) if r2 == 0x6 goto pc+1 21: R1=ctx() R6=scalar(umin=1) R10=fp0
+package-generator-20261001/dummy-kvm/guest.log,308,field,R1,ctx()
+package-generator-20261001/dummy-kvm/guest.log,308,field,R6,scalar(umin=1)
+package-generator-20261001/dummy-kvm/guest.log,308,field,R10,fp0
+package-generator-20261001/dummy-kvm/guest.log,310,observation,text,"21: (61) r2 = *(u32 *)(r1 +32)        ; R1=ctx() R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+package-generator-20261001/dummy-kvm/guest.log,310,field,R1,ctx()
+package-generator-20261001/dummy-kvm/guest.log,310,field,R2,"scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0;"
+package-generator-20261001/dummy-kvm/guest.log,312,observation,text,22: (b7) r0 = 22                      ; R0=22
+package-generator-20261001/dummy-kvm/guest.log,312,field,R0,22
+package-generator-20261001/dummy-kvm/guest.log,314,observation,text,23: (55) if r2 != 0x1 goto pc+56      ; R2=1
+package-generator-20261001/dummy-kvm/guest.log,314,field,R2,1
+package-generator-20261001/dummy-kvm/guest.log,316,observation,text,"24: (71) r2 = *(u8 *)(r1 +40)         ; R1=ctx() R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+package-generator-20261001/dummy-kvm/guest.log,316,field,R1,ctx()
+package-generator-20261001/dummy-kvm/guest.log,316,field,R2,"scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0;"
+package-generator-20261001/dummy-kvm/guest.log,318,observation,text,"25: (25) if r2 > 0x1 goto pc+54       ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))"
+package-generator-20261001/dummy-kvm/guest.log,318,field,R2,"scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0;"
+package-generator-20261001/dummy-kvm/guest.log,320,observation,text,26: (bf) r8 = r1                      ; R8=ctx()
+package-generator-20261001/dummy-kvm/guest.log,320,field,R8,ctx()
+package-generator-20261001/dummy-kvm/guest.log,322,observation,text,27: (15) if r2 == 0x0 goto pc+44      ; R2=1
+package-generator-20261001/dummy-kvm/guest.log,322,field,R2,1
+package-generator-20261001/dummy-kvm/guest.log,324,observation,text,"28: (bf) r1 = r6                      ; R1=scalar(id=6,umin=1) R6=scalar(id=6,umin=1)"
+package-generator-20261001/dummy-kvm/guest.log,324,field,R1,"scalar(id=6,umin=1)"
+package-generator-20261001/dummy-kvm/guest.log,324,field,R6,"scalar(id=6,umin=1)"
+package-generator-20261001/dummy-kvm/guest.log,326,observation,text,29: (b7) r2 = 1                       ; R2=1
+package-generator-20261001/dummy-kvm/guest.log,326,field,R2,1
+package-generator-20261001/dummy-kvm/guest.log,332,observation,text,processed 74 insns (limit 1000000) max_states_per_insn 0 total_states 8 peak_states 8 mark_read 0
+package-generator-20261001/dummy-kvm/guest.log,336,observation,text,M2_ORACLE_FAIL step=provider load errno=22 Invalid argument
+package-generator-20261001/dummy-kvm/guest.log,336,field,step,provider
+package-generator-20261001/dummy-kvm/guest.log,336,field,errno,22
+package-generator-20261001/dummy-kvm/guest.log,338,observation,text,M2_ORACLE_RC=1
+package-generator-20261001/dummy-kvm/guest.log,338,field,M2_ORACLE_RC,1
+package-generator-20261001/dummy-kvm/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+package-generator-20261001/dummy-kvm/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+package-generator-20261001/dummy-kvm/command.txt,2,observation,text,build=.build/kernel-x86_64
+package-generator-20261001/dummy-kvm/command.txt,2,field,build,.build/kernel-x86_64
+package-generator-20261001/dummy-kvm/command.txt,3,observation,text,run=/workspaces/repository/results/package-generator-20261001/dummy-kvm
+package-generator-20261001/dummy-kvm/command.txt,3,field,run,/workspaces/repository/results/package-generator-20261001/dummy-kvm
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_memory_fops/source-compile.log,1,observation,text,compile_exit=0 source=drivers/char/mem.c out=/workspaces/repository/results/package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_memory_fops/source
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_memory_fops/source-compile.log,1,field,compile_exit,0
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_memory_fops/source-compile.log,1,field,source,drivers/char/mem.c
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_memory_fops/source-compile.log,1,field,out,/workspaces/repository/results/package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_memory_fops/source
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_memory_fops/batch-runner.log,7,observation,text,"run([""opt"", ""-load-pass-plugin="" + str(effect_plugin),"
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_memory_fops/batch-runner.log,7,field,load-pass-plugin,""""
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_memory_fops/batch-runner.log,9,observation,text,"subprocess.run([str(part) for part in argv], cwd=ROOT, env=env,"
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_memory_fops/batch-runner.log,9,field,cwd,"ROOT,"
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_memory_fops/batch-runner.log,9,field,env,"env,"
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_memory_fops/batch-runner.log,12,observation,text,"subprocess.CalledProcessError: Command '['opt', '-load-pass-plugin=/workspaces/repository/results/package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_memory_fops/effect-pass.so', '-passes=ebpfos-iterator-effects,verify', '-S', '/workspaces/repository/results/package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_memory_fops/source/source.ll', '-o', '/workspaces/repository/results/package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_memory_fops/effects.ll']' died with <Signals.SIGABRT: 6>."
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_memory_fops/batch-runner.log,12,field,load-pass-plugin,"/workspaces/repository/results/package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_memory_fops/effect-pass.so',"
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_memory_fops/batch-runner.log,12,field,passes,"ebpfos-iterator-effects,verify',"
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_memory_fops/batch-command.json,0,json,.length,18
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_memory_fops/batch-command.json,0,json,[0],/usr/bin/python3
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_memory_fops/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/package/build.py
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_memory_fops/batch-command.json,0,json,[2],--btf
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_memory_fops/batch-command.json,0,json,[3],/workspaces/repository/results/package-generator-20261001/batch-generated-all/btf.raw
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_memory_fops/batch-command.json,0,json,[4],--contract
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_memory_fops/batch-command.json,0,json,[5],/workspaces/repository/experiments/p-planner/contract.yaml
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_memory_fops/batch-command.json,0,json,[6],--source
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_memory_fops/batch-command.json,0,json,[7],drivers/char/mem.c
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_memory_fops/batch-command.json,0,json,[8],--route-header
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_memory_fops/batch-command.json,0,json,[9],/workspaces/repository/kernel/kernel/ebpfos/fops-route-generated.h
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_memory_fops/batch-command.json,0,json,[10],--build
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_memory_fops/batch-command.json,0,json,[11],/workspaces/repository/.build/kernel-x86_64
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_memory_fops/batch-command.json,0,json,[12],--out
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_memory_fops/batch-command.json,0,json,[13],/workspaces/repository/results/package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_memory_fops
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_memory_fops/batch-command.json,0,json,[14],--table
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_memory_fops/batch-command.json,0,json,[15],memory_fops
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_memory_fops/batch-command.json,0,json,[16],--handle-base
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_memory_fops/batch-command.json,0,json,[17],0xe4000001
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_memory_fops/effect-lowering.log,1,observation,text,LLVM ERROR: selected source entry is missing
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_memory_fops/effect-lowering.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/results/package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_memory_fops/effect-pass.so -passes=ebpfos-iterator-effects,verify -S /workspaces/repository/results/package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_memory_fops/source/source.ll -o /workspaces/repository/results/package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_memory_fops/effects.ll"
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_memory_fops/effect-lowering.log,4,field,load-pass-plugin,/workspaces/repository/results/package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_memory_fops/effect-pass.so
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_memory_fops/effect-lowering.log,4,field,passes,"ebpfos-iterator-effects,verify"
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_memory_fops/effect-lowering.log,14,observation,text,"#9 0x00007f0fba97027c (anonymous namespace)::IteratorEffects::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) iter_effect_pass.cpp:0:0"
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_memory_fops/effect-lowering.log,15,observation,text,"#10 0x00007f0fba970024 llvm::detail::PassModel<llvm::Module, (anonymous namespace)::IteratorEffects, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) iter_effect_pass.cpp:0:0"
+package-generator-20261001/candidate-smoke/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/source-compile.log,1,observation,text,compile_exit=0 source=drivers/char/hw_random/core.c out=/workspaces/repository/results/package-generator-20261001/candidate-smoke/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/source
+package-generator-20261001/candidate-smoke/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/source-compile.log,1,field,compile_exit,0
+package-generator-20261001/candidate-smoke/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/source-compile.log,1,field,source,drivers/char/hw_random/core.c
+package-generator-20261001/candidate-smoke/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/source-compile.log,1,field,out,/workspaces/repository/results/package-generator-20261001/candidate-smoke/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/source
+package-generator-20261001/candidate-smoke/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/batch-runner.log,7,observation,text,"run([""opt"", ""-load-pass-plugin="" + str(effect_plugin),"
+package-generator-20261001/candidate-smoke/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/batch-runner.log,7,field,load-pass-plugin,""""
+package-generator-20261001/candidate-smoke/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/batch-runner.log,9,observation,text,"subprocess.run([str(part) for part in argv], cwd=ROOT, env=env,"
+package-generator-20261001/candidate-smoke/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/batch-runner.log,9,field,cwd,"ROOT,"
+package-generator-20261001/candidate-smoke/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/batch-runner.log,9,field,env,"env,"
+package-generator-20261001/candidate-smoke/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/batch-runner.log,12,observation,text,"subprocess.CalledProcessError: Command '['opt', '-load-pass-plugin=/workspaces/repository/results/package-generator-20261001/candidate-smoke/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/effect-pass.so', '-passes=ebpfos-iterator-effects,verify', '-S', '/workspaces/repository/results/package-generator-20261001/candidate-smoke/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/source/source.ll', '-o', '/workspaces/repository/results/package-generator-20261001/candidate-smoke/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/effects.ll']' died with <Signals.SIGABRT: 6>."
+package-generator-20261001/candidate-smoke/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/batch-runner.log,12,field,load-pass-plugin,"/workspaces/repository/results/package-generator-20261001/candidate-smoke/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/effect-pass.so',"
+package-generator-20261001/candidate-smoke/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/batch-runner.log,12,field,passes,"ebpfos-iterator-effects,verify',"
+package-generator-20261001/candidate-smoke/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/batch-command.json,0,json,.length,18
+package-generator-20261001/candidate-smoke/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/batch-command.json,0,json,[0],/usr/bin/python3
+package-generator-20261001/candidate-smoke/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/package/build.py
+package-generator-20261001/candidate-smoke/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/batch-command.json,0,json,[2],--btf
+package-generator-20261001/candidate-smoke/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/batch-command.json,0,json,[3],/workspaces/repository/results/package-generator-20261001/batch-generated-all/btf.raw
+package-generator-20261001/candidate-smoke/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/batch-command.json,0,json,[4],--contract
+package-generator-20261001/candidate-smoke/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/batch-command.json,0,json,[5],/workspaces/repository/experiments/p-planner/contract.yaml
+package-generator-20261001/candidate-smoke/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/batch-command.json,0,json,[6],--source
+package-generator-20261001/candidate-smoke/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/batch-command.json,0,json,[7],drivers/char/hw_random/core.c
+package-generator-20261001/candidate-smoke/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/batch-command.json,0,json,[8],--route-header
+package-generator-20261001/candidate-smoke/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/batch-command.json,0,json,[9],/workspaces/repository/kernel/kernel/ebpfos/fops-route-generated.h
+package-generator-20261001/candidate-smoke/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/batch-command.json,0,json,[10],--build
+package-generator-20261001/candidate-smoke/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/batch-command.json,0,json,[11],/workspaces/repository/.build/kernel-x86_64
+package-generator-20261001/candidate-smoke/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/batch-command.json,0,json,[12],--out
+package-generator-20261001/candidate-smoke/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/batch-command.json,0,json,[13],/workspaces/repository/results/package-generator-20261001/candidate-smoke/packages/drivers_char_hw_random_core.c_rng_chrdev_ops
+package-generator-20261001/candidate-smoke/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/batch-command.json,0,json,[14],--table
+package-generator-20261001/candidate-smoke/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/batch-command.json,0,json,[15],rng_chrdev_ops
+package-generator-20261001/candidate-smoke/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/batch-command.json,0,json,[16],--handle-base
+package-generator-20261001/candidate-smoke/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/batch-command.json,0,json,[17],0xe4000001
+package-generator-20261001/candidate-smoke/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/effect-lowering.log,1,observation,text,LLVM ERROR: selected source entry is missing
+package-generator-20261001/candidate-smoke/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/effect-lowering.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/results/package-generator-20261001/candidate-smoke/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/effect-pass.so -passes=ebpfos-iterator-effects,verify -S /workspaces/repository/results/package-generator-20261001/candidate-smoke/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/source/source.ll -o /workspaces/repository/results/package-generator-20261001/candidate-smoke/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/effects.ll"
+package-generator-20261001/candidate-smoke/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/effect-lowering.log,4,field,load-pass-plugin,/workspaces/repository/results/package-generator-20261001/candidate-smoke/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/effect-pass.so
+package-generator-20261001/candidate-smoke/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/effect-lowering.log,4,field,passes,"ebpfos-iterator-effects,verify"
+package-generator-20261001/candidate-smoke/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/effect-lowering.log,14,observation,text,"#9 0x00007ce6797d727c (anonymous namespace)::IteratorEffects::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) iter_effect_pass.cpp:0:0"
+package-generator-20261001/candidate-smoke/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/effect-lowering.log,15,observation,text,"#10 0x00007ce6797d7024 llvm::detail::PassModel<llvm::Module, (anonymous namespace)::IteratorEffects, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) iter_effect_pass.cpp:0:0"
+package-generator-20261001/candidate-smoke/packages/drivers_block_brd/source-compile.log,1,observation,text,compile_exit=0 source=drivers/block/brd.c out=/workspaces/repository/results/package-generator-20261001/candidate-smoke/packages/drivers_block_brd/source
+package-generator-20261001/candidate-smoke/packages/drivers_block_brd/source-compile.log,1,field,compile_exit,0
+package-generator-20261001/candidate-smoke/packages/drivers_block_brd/source-compile.log,1,field,source,drivers/block/brd.c
+package-generator-20261001/candidate-smoke/packages/drivers_block_brd/source-compile.log,1,field,out,/workspaces/repository/results/package-generator-20261001/candidate-smoke/packages/drivers_block_brd/source
+package-generator-20261001/candidate-smoke/packages/drivers_block_brd/batch-command.json,0,json,.length,16
+package-generator-20261001/candidate-smoke/packages/drivers_block_brd/batch-command.json,0,json,[0],/usr/bin/python3
+package-generator-20261001/candidate-smoke/packages/drivers_block_brd/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/package/build.py
+package-generator-20261001/candidate-smoke/packages/drivers_block_brd/batch-command.json,0,json,[2],--btf
+package-generator-20261001/candidate-smoke/packages/drivers_block_brd/batch-command.json,0,json,[3],/workspaces/repository/results/package-generator-20261001/batch-generated-all/btf.raw
+package-generator-20261001/candidate-smoke/packages/drivers_block_brd/batch-command.json,0,json,[4],--contract
+package-generator-20261001/candidate-smoke/packages/drivers_block_brd/batch-command.json,0,json,[5],/workspaces/repository/experiments/p-planner/contract.yaml
+package-generator-20261001/candidate-smoke/packages/drivers_block_brd/batch-command.json,0,json,[6],--source
+package-generator-20261001/candidate-smoke/packages/drivers_block_brd/batch-command.json,0,json,[7],drivers/block/brd.c
+package-generator-20261001/candidate-smoke/packages/drivers_block_brd/batch-command.json,0,json,[8],--route-header
+package-generator-20261001/candidate-smoke/packages/drivers_block_brd/batch-command.json,0,json,[9],/workspaces/repository/kernel/kernel/ebpfos/bops-route-generated.h
+package-generator-20261001/candidate-smoke/packages/drivers_block_brd/batch-command.json,0,json,[10],--build
+package-generator-20261001/candidate-smoke/packages/drivers_block_brd/batch-command.json,0,json,[11],/workspaces/repository/.build/kernel-x86_64
+package-generator-20261001/candidate-smoke/packages/drivers_block_brd/batch-command.json,0,json,[12],--out
+package-generator-20261001/candidate-smoke/packages/drivers_block_brd/batch-command.json,0,json,[13],/workspaces/repository/results/package-generator-20261001/candidate-smoke/packages/drivers_block_brd
+package-generator-20261001/candidate-smoke/packages/drivers_block_brd/batch-command.json,0,json,[14],--table
+package-generator-20261001/candidate-smoke/packages/drivers_block_brd/batch-command.json,0,json,[15],brd_fops
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_mem_fops/source-compile.log,1,observation,text,compile_exit=0 source=drivers/char/mem.c out=/workspaces/repository/results/package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_mem_fops/source
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_mem_fops/source-compile.log,1,field,compile_exit,0
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_mem_fops/source-compile.log,1,field,source,drivers/char/mem.c
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_mem_fops/source-compile.log,1,field,out,/workspaces/repository/results/package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_mem_fops/source
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_mem_fops/batch-runner.log,7,observation,text,"run([""opt"", ""-load-pass-plugin="" + str(effect_plugin),"
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_mem_fops/batch-runner.log,7,field,load-pass-plugin,""""
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_mem_fops/batch-runner.log,9,observation,text,"subprocess.run([str(part) for part in argv], cwd=ROOT, env=env,"
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_mem_fops/batch-runner.log,9,field,cwd,"ROOT,"
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_mem_fops/batch-runner.log,9,field,env,"env,"
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_mem_fops/batch-runner.log,12,observation,text,"subprocess.CalledProcessError: Command '['opt', '-load-pass-plugin=/workspaces/repository/results/package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_mem_fops/effect-pass.so', '-passes=ebpfos-iterator-effects,verify', '-S', '/workspaces/repository/results/package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_mem_fops/source/source.ll', '-o', '/workspaces/repository/results/package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_mem_fops/effects.ll']' died with <Signals.SIGABRT: 6>."
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_mem_fops/batch-runner.log,12,field,load-pass-plugin,"/workspaces/repository/results/package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_mem_fops/effect-pass.so',"
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_mem_fops/batch-runner.log,12,field,passes,"ebpfos-iterator-effects,verify',"
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_mem_fops/batch-command.json,0,json,.length,18
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_mem_fops/batch-command.json,0,json,[0],/usr/bin/python3
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_mem_fops/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/package/build.py
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_mem_fops/batch-command.json,0,json,[2],--btf
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_mem_fops/batch-command.json,0,json,[3],/workspaces/repository/results/package-generator-20261001/batch-generated-all/btf.raw
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_mem_fops/batch-command.json,0,json,[4],--contract
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_mem_fops/batch-command.json,0,json,[5],/workspaces/repository/experiments/p-planner/contract.yaml
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_mem_fops/batch-command.json,0,json,[6],--source
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_mem_fops/batch-command.json,0,json,[7],drivers/char/mem.c
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_mem_fops/batch-command.json,0,json,[8],--route-header
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_mem_fops/batch-command.json,0,json,[9],/workspaces/repository/kernel/kernel/ebpfos/fops-route-generated.h
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_mem_fops/batch-command.json,0,json,[10],--build
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_mem_fops/batch-command.json,0,json,[11],/workspaces/repository/.build/kernel-x86_64
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_mem_fops/batch-command.json,0,json,[12],--out
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_mem_fops/batch-command.json,0,json,[13],/workspaces/repository/results/package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_mem_fops
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_mem_fops/batch-command.json,0,json,[14],--table
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_mem_fops/batch-command.json,0,json,[15],mem_fops
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_mem_fops/batch-command.json,0,json,[16],--handle-base
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_mem_fops/batch-command.json,0,json,[17],0xe4000001
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_mem_fops/effect-lowering.log,1,observation,text,LLVM ERROR: selected source entry is missing
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_mem_fops/effect-lowering.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/results/package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_mem_fops/effect-pass.so -passes=ebpfos-iterator-effects,verify -S /workspaces/repository/results/package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_mem_fops/source/source.ll -o /workspaces/repository/results/package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_mem_fops/effects.ll"
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_mem_fops/effect-lowering.log,4,field,load-pass-plugin,/workspaces/repository/results/package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_mem_fops/effect-pass.so
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_mem_fops/effect-lowering.log,4,field,passes,"ebpfos-iterator-effects,verify"
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_mem_fops/effect-lowering.log,14,observation,text,"#9 0x00007b4376f3c27c (anonymous namespace)::IteratorEffects::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) iter_effect_pass.cpp:0:0"
+package-generator-20261001/candidate-smoke/packages/drivers_char_mem.c_mem_fops/effect-lowering.log,15,observation,text,"#10 0x00007b4376f3c024 llvm::detail::PassModel<llvm::Module, (anonymous namespace)::IteratorEffects, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) iter_effect_pass.cpp:0:0"
+package-generator-20261001/char-kvm-fresh/qemu-exit-code.txt,1,observation,text,1
+package-generator-20261001/char-kvm-fresh/guest.log,13,observation,text,"[    0.000000] Linux version 7.1.8-00157-g70335a992114-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #45 SMP PREEMPT_DYNAMIC Thu Oct  1 13:10:14 UTC 2026"
+package-generator-20261001/char-kvm-fresh/guest.log,15,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
+package-generator-20261001/char-kvm-fresh/guest.log,15,field,console,ttyS0
+package-generator-20261001/char-kvm-fresh/guest.log,15,field,init,/init
+package-generator-20261001/char-kvm-fresh/guest.log,15,field,panic,-1
+package-generator-20261001/char-kvm-fresh/guest.log,63,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+package-generator-20261001/char-kvm-fresh/guest.log,73,observation,text,[    0.002288] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+package-generator-20261001/char-kvm-fresh/guest.log,223,observation,text,"[    1.201862]   ""trace_clock=local"""
+package-generator-20261001/char-kvm-fresh/guest.log,223,field,trace_clock,"local"""
+package-generator-20261001/char-kvm-fresh/guest.log,273,observation,text,M3_POLICY_ACTIVATE rc=0 errno=0 flags=2
+package-generator-20261001/char-kvm-fresh/guest.log,273,field,rc,0
+package-generator-20261001/char-kvm-fresh/guest.log,273,field,errno,0
+package-generator-20261001/char-kvm-fresh/guest.log,273,field,flags,2
+package-generator-20261001/char-kvm-fresh/guest.log,275,observation,text,M3_LIVE_FD name=null fd=5 inode_route=attached
+package-generator-20261001/char-kvm-fresh/guest.log,275,field,name,null
+package-generator-20261001/char-kvm-fresh/guest.log,275,field,fd,5
+package-generator-20261001/char-kvm-fresh/guest.log,275,field,inode_route,attached
+package-generator-20261001/char-kvm-fresh/guest.log,277,observation,text,M3_READ name=null count=0 errno=0
+package-generator-20261001/char-kvm-fresh/guest.log,277,field,name,null
+package-generator-20261001/char-kvm-fresh/guest.log,277,field,count,0
+package-generator-20261001/char-kvm-fresh/guest.log,277,field,errno,0
+package-generator-20261001/char-kvm-fresh/guest.log,279,observation,text,M3_WRITE name=null count=64 errno=0
+package-generator-20261001/char-kvm-fresh/guest.log,279,field,name,null
+package-generator-20261001/char-kvm-fresh/guest.log,279,field,count,64
+package-generator-20261001/char-kvm-fresh/guest.log,279,field,errno,0
+package-generator-20261001/char-kvm-fresh/guest.log,281,observation,text,M3_LLSEEK name=null pos=0 errno=0
+package-generator-20261001/char-kvm-fresh/guest.log,281,field,name,null
+package-generator-20261001/char-kvm-fresh/guest.log,281,field,pos,0
+package-generator-20261001/char-kvm-fresh/guest.log,281,field,errno,0
+package-generator-20261001/char-kvm-fresh/guest.log,283,observation,text,M3_NATIVE_ROUTE name=null linux_entries=3
+package-generator-20261001/char-kvm-fresh/guest.log,283,field,name,null
+package-generator-20261001/char-kvm-fresh/guest.log,283,field,linux_entries,3
+package-generator-20261001/char-kvm-fresh/guest.log,285,observation,text,M3_READ name=null count=0 errno=0
+package-generator-20261001/char-kvm-fresh/guest.log,285,field,name,null
+package-generator-20261001/char-kvm-fresh/guest.log,285,field,count,0
+package-generator-20261001/char-kvm-fresh/guest.log,285,field,errno,0
+package-generator-20261001/char-kvm-fresh/guest.log,287,observation,text,M3_WRITE name=null count=64 errno=0
+package-generator-20261001/char-kvm-fresh/guest.log,287,field,name,null
+package-generator-20261001/char-kvm-fresh/guest.log,287,field,count,64
+package-generator-20261001/char-kvm-fresh/guest.log,287,field,errno,0
+package-generator-20261001/char-kvm-fresh/guest.log,289,observation,text,M3_LLSEEK name=null pos=0 errno=0
+package-generator-20261001/char-kvm-fresh/guest.log,289,field,name,null
+package-generator-20261001/char-kvm-fresh/guest.log,289,field,pos,0
+package-generator-20261001/char-kvm-fresh/guest.log,289,field,errno,0
+package-generator-20261001/char-kvm-fresh/guest.log,291,observation,text,M3_FAULT_FALLBACK_PASS name=null linux_entries=6
+package-generator-20261001/char-kvm-fresh/guest.log,291,field,name,null
+package-generator-20261001/char-kvm-fresh/guest.log,291,field,linux_entries,6
+package-generator-20261001/char-kvm-fresh/guest.log,293,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=6
+package-generator-20261001/char-kvm-fresh/guest.log,293,field,provider_fd,6
+package-generator-20261001/char-kvm-fresh/guest.log,295,observation,text,M3_PUBLISHED handle=3825205249 role=3825205505
+package-generator-20261001/char-kvm-fresh/guest.log,295,field,handle,3825205249
+package-generator-20261001/char-kvm-fresh/guest.log,295,field,role,3825205505
+package-generator-20261001/char-kvm-fresh/guest.log,297,observation,text,M3_READ name=null count=0 errno=0
+package-generator-20261001/char-kvm-fresh/guest.log,297,field,name,null
+package-generator-20261001/char-kvm-fresh/guest.log,297,field,count,0
+package-generator-20261001/char-kvm-fresh/guest.log,297,field,errno,0
+package-generator-20261001/char-kvm-fresh/guest.log,299,observation,text,M3_WRITE name=null count=64 errno=0
+package-generator-20261001/char-kvm-fresh/guest.log,299,field,name,null
+package-generator-20261001/char-kvm-fresh/guest.log,299,field,count,64
+package-generator-20261001/char-kvm-fresh/guest.log,299,field,errno,0
+package-generator-20261001/char-kvm-fresh/guest.log,301,observation,text,M3_LLSEEK name=null pos=0 errno=0
+package-generator-20261001/char-kvm-fresh/guest.log,301,field,name,null
+package-generator-20261001/char-kvm-fresh/guest.log,301,field,pos,0
+package-generator-20261001/char-kvm-fresh/guest.log,301,field,errno,0
+package-generator-20261001/char-kvm-fresh/guest.log,303,observation,text,M3_VECTOR name=null read=0 write=64
+package-generator-20261001/char-kvm-fresh/guest.log,303,field,name,null
+package-generator-20261001/char-kvm-fresh/guest.log,303,field,read,0
+package-generator-20261001/char-kvm-fresh/guest.log,303,field,write,64
+package-generator-20261001/char-kvm-fresh/guest.log,305,observation,text,M3_SOURCE_TAKEOVER_PASS name=null
+package-generator-20261001/char-kvm-fresh/guest.log,305,field,name,null
+package-generator-20261001/char-kvm-fresh/guest.log,307,observation,text,M3_READ name=null count=0 errno=0
+package-generator-20261001/char-kvm-fresh/guest.log,307,field,name,null
+package-generator-20261001/char-kvm-fresh/guest.log,307,field,count,0
+package-generator-20261001/char-kvm-fresh/guest.log,307,field,errno,0
+package-generator-20261001/char-kvm-fresh/guest.log,309,observation,text,M3_WRITE name=null count=64 errno=0
+package-generator-20261001/char-kvm-fresh/guest.log,309,field,name,null
+package-generator-20261001/char-kvm-fresh/guest.log,309,field,count,64
+package-generator-20261001/char-kvm-fresh/guest.log,309,field,errno,0
+package-generator-20261001/char-kvm-fresh/guest.log,311,observation,text,M3_LLSEEK name=null pos=0 errno=0
+package-generator-20261001/char-kvm-fresh/guest.log,311,field,name,null
+package-generator-20261001/char-kvm-fresh/guest.log,311,field,pos,0
+package-generator-20261001/char-kvm-fresh/guest.log,311,field,errno,0
+package-generator-20261001/char-kvm-fresh/guest.log,313,observation,text,M3_LIVE_FD name=zero fd=5 inode_route=attached
+package-generator-20261001/char-kvm-fresh/guest.log,313,field,name,zero
+package-generator-20261001/char-kvm-fresh/guest.log,313,field,fd,5
+package-generator-20261001/char-kvm-fresh/guest.log,313,field,inode_route,attached
+package-generator-20261001/char-kvm-fresh/guest.log,315,observation,text,M3_READ name=zero count=64 errno=0
+package-generator-20261001/char-kvm-fresh/guest.log,315,field,name,zero
+package-generator-20261001/char-kvm-fresh/guest.log,315,field,count,64
+package-generator-20261001/char-kvm-fresh/guest.log,315,field,errno,0
+package-generator-20261001/char-kvm-fresh/guest.log,317,observation,text,M3_WRITE name=zero count=64 errno=0
+package-generator-20261001/char-kvm-fresh/guest.log,317,field,name,zero
+package-generator-20261001/char-kvm-fresh/guest.log,317,field,count,64
+package-generator-20261001/char-kvm-fresh/guest.log,317,field,errno,0
+package-generator-20261001/char-kvm-fresh/guest.log,319,observation,text,M3_LLSEEK name=zero pos=0 errno=0
+package-generator-20261001/char-kvm-fresh/guest.log,319,field,name,zero
+package-generator-20261001/char-kvm-fresh/guest.log,319,field,pos,0
+package-generator-20261001/char-kvm-fresh/guest.log,319,field,errno,0
+package-generator-20261001/char-kvm-fresh/guest.log,321,observation,text,M3_NATIVE_ROUTE name=zero linux_entries=3
+package-generator-20261001/char-kvm-fresh/guest.log,321,field,name,zero
+package-generator-20261001/char-kvm-fresh/guest.log,321,field,linux_entries,3
+package-generator-20261001/char-kvm-fresh/guest.log,323,observation,text,M3_READ name=zero count=64 errno=0
+package-generator-20261001/char-kvm-fresh/guest.log,323,field,name,zero
+package-generator-20261001/char-kvm-fresh/guest.log,323,field,count,64
+package-generator-20261001/char-kvm-fresh/guest.log,323,field,errno,0
+package-generator-20261001/char-kvm-fresh/guest.log,325,observation,text,M3_WRITE name=zero count=64 errno=0
+package-generator-20261001/char-kvm-fresh/guest.log,325,field,name,zero
+package-generator-20261001/char-kvm-fresh/guest.log,325,field,count,64
+package-generator-20261001/char-kvm-fresh/guest.log,325,field,errno,0
+package-generator-20261001/char-kvm-fresh/guest.log,327,observation,text,M3_LLSEEK name=zero pos=0 errno=0
+package-generator-20261001/char-kvm-fresh/guest.log,327,field,name,zero
+package-generator-20261001/char-kvm-fresh/guest.log,327,field,pos,0
+package-generator-20261001/char-kvm-fresh/guest.log,327,field,errno,0
+package-generator-20261001/char-kvm-fresh/guest.log,329,observation,text,M3_FAULT_FALLBACK_PASS name=zero linux_entries=6
+package-generator-20261001/char-kvm-fresh/guest.log,329,field,name,zero
+package-generator-20261001/char-kvm-fresh/guest.log,329,field,linux_entries,6
+package-generator-20261001/char-kvm-fresh/guest.log,331,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=8
+package-generator-20261001/char-kvm-fresh/guest.log,331,field,provider_fd,8
+package-generator-20261001/char-kvm-fresh/guest.log,333,observation,text,M3_PUBLISHED handle=3825205250 role=3825205506
+package-generator-20261001/char-kvm-fresh/guest.log,333,field,handle,3825205250
+package-generator-20261001/char-kvm-fresh/guest.log,333,field,role,3825205506
+package-generator-20261001/char-kvm-fresh/guest.log,335,observation,text,M3_READ name=zero count=64 errno=0
+package-generator-20261001/char-kvm-fresh/guest.log,335,field,name,zero
+package-generator-20261001/char-kvm-fresh/guest.log,335,field,count,64
+package-generator-20261001/char-kvm-fresh/guest.log,335,field,errno,0
+package-generator-20261001/char-kvm-fresh/guest.log,337,observation,text,M3_WRITE name=zero count=64 errno=0
+package-generator-20261001/char-kvm-fresh/guest.log,337,field,name,zero
+package-generator-20261001/char-kvm-fresh/guest.log,337,field,count,64
+package-generator-20261001/char-kvm-fresh/guest.log,337,field,errno,0
+package-generator-20261001/char-kvm-fresh/guest.log,339,observation,text,M3_LLSEEK name=zero pos=0 errno=0
+package-generator-20261001/char-kvm-fresh/guest.log,339,field,name,zero
+package-generator-20261001/char-kvm-fresh/guest.log,339,field,pos,0
+package-generator-20261001/char-kvm-fresh/guest.log,339,field,errno,0
+package-generator-20261001/char-kvm-fresh/guest.log,341,observation,text,M3_VECTOR name=zero read=64 write=64
+package-generator-20261001/char-kvm-fresh/guest.log,341,field,name,zero
+package-generator-20261001/char-kvm-fresh/guest.log,341,field,read,64
+package-generator-20261001/char-kvm-fresh/guest.log,341,field,write,64
+package-generator-20261001/char-kvm-fresh/guest.log,343,observation,text,M3_LARGE_ZERO_READ count=16384
+package-generator-20261001/char-kvm-fresh/guest.log,343,field,count,16384
+package-generator-20261001/char-kvm-fresh/guest.log,345,observation,text,M3_SOURCE_TAKEOVER_PASS name=zero
+package-generator-20261001/char-kvm-fresh/guest.log,345,field,name,zero
+package-generator-20261001/char-kvm-fresh/guest.log,349,observation,text,M3_READ name=zero count=64 errno=0
+package-generator-20261001/char-kvm-fresh/guest.log,349,field,name,zero
+package-generator-20261001/char-kvm-fresh/guest.log,349,field,count,64
+package-generator-20261001/char-kvm-fresh/guest.log,349,field,errno,0
+package-generator-20261001/char-kvm-fresh/guest.log,351,observation,text,M3_WRITE name=zero count=64 errno=0
+package-generator-20261001/char-kvm-fresh/guest.log,351,field,name,zero
+package-generator-20261001/char-kvm-fresh/guest.log,351,field,count,64
+package-generator-20261001/char-kvm-fresh/guest.log,351,field,errno,0
+package-generator-20261001/char-kvm-fresh/guest.log,353,observation,text,M3_LLSEEK name=zero pos=0 errno=0
+package-generator-20261001/char-kvm-fresh/guest.log,353,field,name,zero
+package-generator-20261001/char-kvm-fresh/guest.log,353,field,pos,0
+package-generator-20261001/char-kvm-fresh/guest.log,353,field,errno,0
+package-generator-20261001/char-kvm-fresh/guest.log,355,observation,text,M3_LIVE_FD name=full fd=5 inode_route=attached
+package-generator-20261001/char-kvm-fresh/guest.log,355,field,name,full
+package-generator-20261001/char-kvm-fresh/guest.log,355,field,fd,5
+package-generator-20261001/char-kvm-fresh/guest.log,355,field,inode_route,attached
+package-generator-20261001/char-kvm-fresh/guest.log,357,observation,text,M3_READ name=full count=64 errno=0
+package-generator-20261001/char-kvm-fresh/guest.log,357,field,name,full
+package-generator-20261001/char-kvm-fresh/guest.log,357,field,count,64
+package-generator-20261001/char-kvm-fresh/guest.log,357,field,errno,0
+package-generator-20261001/char-kvm-fresh/guest.log,359,observation,text,M3_WRITE name=full count=-1 errno=28
+package-generator-20261001/char-kvm-fresh/guest.log,359,field,name,full
+package-generator-20261001/char-kvm-fresh/guest.log,359,field,count,-1
+package-generator-20261001/char-kvm-fresh/guest.log,359,field,errno,28
+package-generator-20261001/char-kvm-fresh/guest.log,361,observation,text,M3_LLSEEK name=full pos=0 errno=0
+package-generator-20261001/char-kvm-fresh/guest.log,361,field,name,full
+package-generator-20261001/char-kvm-fresh/guest.log,361,field,pos,0
+package-generator-20261001/char-kvm-fresh/guest.log,361,field,errno,0
+package-generator-20261001/char-kvm-fresh/guest.log,363,observation,text,M3_NATIVE_ROUTE name=full linux_entries=3
+package-generator-20261001/char-kvm-fresh/guest.log,363,field,name,full
+package-generator-20261001/char-kvm-fresh/guest.log,363,field,linux_entries,3
+package-generator-20261001/char-kvm-fresh/guest.log,365,observation,text,M3_READ name=full count=64 errno=0
+package-generator-20261001/char-kvm-fresh/guest.log,365,field,name,full
+package-generator-20261001/char-kvm-fresh/guest.log,365,field,count,64
+package-generator-20261001/char-kvm-fresh/guest.log,365,field,errno,0
+package-generator-20261001/char-kvm-fresh/guest.log,367,observation,text,M3_WRITE name=full count=-1 errno=28
+package-generator-20261001/char-kvm-fresh/guest.log,367,field,name,full
+package-generator-20261001/char-kvm-fresh/guest.log,367,field,count,-1
+package-generator-20261001/char-kvm-fresh/guest.log,367,field,errno,28
+package-generator-20261001/char-kvm-fresh/guest.log,369,observation,text,M3_LLSEEK name=full pos=0 errno=0
+package-generator-20261001/char-kvm-fresh/guest.log,369,field,name,full
+package-generator-20261001/char-kvm-fresh/guest.log,369,field,pos,0
+package-generator-20261001/char-kvm-fresh/guest.log,369,field,errno,0
+package-generator-20261001/char-kvm-fresh/guest.log,371,observation,text,M3_FAULT_FALLBACK_PASS name=full linux_entries=6
+package-generator-20261001/char-kvm-fresh/guest.log,371,field,name,full
+package-generator-20261001/char-kvm-fresh/guest.log,371,field,linux_entries,6
+package-generator-20261001/char-kvm-fresh/guest.log,373,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=10
+package-generator-20261001/char-kvm-fresh/guest.log,373,field,provider_fd,10
+package-generator-20261001/char-kvm-fresh/guest.log,375,observation,text,M3_PUBLISHED handle=3825205251 role=3825205507
+package-generator-20261001/char-kvm-fresh/guest.log,375,field,handle,3825205251
+package-generator-20261001/char-kvm-fresh/guest.log,375,field,role,3825205507
+package-generator-20261001/char-kvm-fresh/guest.log,377,observation,text,M3_READ name=full count=64 errno=0
+package-generator-20261001/char-kvm-fresh/guest.log,377,field,name,full
+package-generator-20261001/char-kvm-fresh/guest.log,377,field,count,64
+package-generator-20261001/char-kvm-fresh/guest.log,377,field,errno,0
+package-generator-20261001/char-kvm-fresh/guest.log,379,observation,text,M3_WRITE name=full count=-1 errno=28
+package-generator-20261001/char-kvm-fresh/guest.log,379,field,name,full
+package-generator-20261001/char-kvm-fresh/guest.log,379,field,count,-1
+package-generator-20261001/char-kvm-fresh/guest.log,379,field,errno,28
+package-generator-20261001/char-kvm-fresh/guest.log,381,observation,text,M3_LLSEEK name=full pos=0 errno=0
+package-generator-20261001/char-kvm-fresh/guest.log,381,field,name,full
+package-generator-20261001/char-kvm-fresh/guest.log,381,field,pos,0
+package-generator-20261001/char-kvm-fresh/guest.log,381,field,errno,0
+package-generator-20261001/char-kvm-fresh/guest.log,383,observation,text,M3_SOURCE_TAKEOVER_PASS name=full
+package-generator-20261001/char-kvm-fresh/guest.log,383,field,name,full
+package-generator-20261001/char-kvm-fresh/guest.log,385,observation,text,M3_READ name=ful[    1.651917] m3-char-oracle (86) used greatest stack depth: 12760 bytes left
+package-generator-20261001/char-kvm-fresh/guest.log,385,field,name,ful[
+package-generator-20261001/char-kvm-fresh/guest.log,387,observation,text,l count=64 errno=0
+package-generator-20261001/char-kvm-fresh/guest.log,387,field,count,64
+package-generator-20261001/char-kvm-fresh/guest.log,387,field,errno,0
+package-generator-20261001/char-kvm-fresh/guest.log,389,observation,text,M3_WRITE name=full count=-1 errno=28
+package-generator-20261001/char-kvm-fresh/guest.log,389,field,name,full
+package-generator-20261001/char-kvm-fresh/guest.log,389,field,count,-1
+package-generator-20261001/char-kvm-fresh/guest.log,389,field,errno,28
+package-generator-20261001/char-kvm-fresh/guest.log,391,observation,text,M3_LLSEEK name=full pos=0 errno=0
+package-generator-20261001/char-kvm-fresh/guest.log,391,field,name,full
+package-generator-20261001/char-kvm-fresh/guest.log,391,field,pos,0
+package-generator-20261001/char-kvm-fresh/guest.log,391,field,errno,0
+package-generator-20261001/char-kvm-fresh/guest.log,393,observation,text,M3_CHAR_NATIVE_PASS
+package-generator-20261001/char-kvm-fresh/guest.log,395,observation,text,M3_CHAR_ORACLE_RC=0
+package-generator-20261001/char-kvm-fresh/guest.log,395,field,M3_CHAR_ORACLE_RC,0
+package-generator-20261001/char-kvm-fresh/command.txt,1,observation,text,image=.build/kernel-x86_64/arch/x86/boot/bzImage
+package-generator-20261001/char-kvm-fresh/command.txt,1,field,image,.build/kernel-x86_64/arch/x86/boot/bzImage
+package-generator-20261001/char-kvm-fresh/command.txt,2,observation,text,build=.build/kernel-x86_64
+package-generator-20261001/char-kvm-fresh/command.txt,2,field,build,.build/kernel-x86_64
+package-generator-20261001/dummy-kvm-fresh/qemu-exit-code.txt,1,observation,text,1
+package-generator-20261001/dummy-kvm-fresh/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00157-g70335a992114-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #45 SMP PREEMPT_DYNAMIC Thu Oct  1 13:10:14 UTC 2026"
+package-generator-20261001/dummy-kvm-fresh/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
+package-generator-20261001/dummy-kvm-fresh/guest.log,16,field,console,ttyS0
+package-generator-20261001/dummy-kvm-fresh/guest.log,16,field,init,/init
+package-generator-20261001/dummy-kvm-fresh/guest.log,16,field,panic,-1
+package-generator-20261001/dummy-kvm-fresh/guest.log,64,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+package-generator-20261001/dummy-kvm-fresh/guest.log,74,observation,text,[    0.002370] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+package-generator-20261001/dummy-kvm-fresh/guest.log,180,observation,text,"[    1.083669] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
+package-generator-20261001/dummy-kvm-fresh/guest.log,266,observation,text,"[    1.215166]   ""trace_clock=local"""
+package-generator-20261001/dummy-kvm-fresh/guest.log,266,field,trace_clock,"local"""
+package-generator-20261001/dummy-kvm-fresh/guest.log,316,observation,text,DUMMY_INSMOD_RC=0
+package-generator-20261001/dummy-kvm-fresh/guest.log,316,field,DUMMY_INSMOD_RC,0
+package-generator-20261001/dummy-kvm-fresh/guest.log,330,observation,text,M2_TRAFFIC phase=native before=0 after=5 ping_status=256
+package-generator-20261001/dummy-kvm-fresh/guest.log,330,field,phase,native
+package-generator-20261001/dummy-kvm-fresh/guest.log,330,field,before,0
+package-generator-20261001/dummy-kvm-fresh/guest.log,330,field,after,5
+package-generator-20261001/dummy-kvm-fresh/guest.log,330,field,ping_status,256
+package-generator-20261001/dummy-kvm-fresh/guest.log,332,observation,text,M2_TRAFFIC phase=fault-rollback before=5 after=10 ping_status=256
+package-generator-20261001/dummy-kvm-fresh/guest.log,332,field,phase,fault-rollback
+package-generator-20261001/dummy-kvm-fresh/guest.log,332,field,before,5
+package-generator-20261001/dummy-kvm-fresh/guest.log,332,field,after,10
+package-generator-20261001/dummy-kvm-fresh/guest.log,332,field,ping_status,256
+package-generator-20261001/dummy-kvm-fresh/guest.log,334,observation,text,M2_FAULT linux=15 component=0 faults=1
+package-generator-20261001/dummy-kvm-fresh/guest.log,334,field,linux,15
+package-generator-20261001/dummy-kvm-fresh/guest.log,334,field,component,0
+package-generator-20261001/dummy-kvm-fresh/guest.log,334,field,faults,1
+package-generator-20261001/dummy-kvm-fresh/guest.log,336,observation,text,M2_STOCK_VERIFIER_PASS provider_fd=5
+package-generator-20261001/dummy-kvm-fresh/guest.log,336,field,provider_fd,5
+package-generator-20261001/dummy-kvm-fresh/guest.log,338,observation,text,M2_PUBLISHED handle=3808428033 role=3808428034
+package-generator-20261001/dummy-kvm-fresh/guest.log,338,field,handle,3808428033
+package-generator-20261001/dummy-kvm-fresh/guest.log,338,field,role,3808428034
+package-generator-20261001/dummy-kvm-fresh/guest.log,340,observation,text,M2_TRAFFIC phase=component before=10 after=15 ping_status=256
+package-generator-20261001/dummy-kvm-fresh/guest.log,340,field,phase,component
+package-generator-20261001/dummy-kvm-fresh/guest.log,340,field,before,10
+package-generator-20261001/dummy-kvm-fresh/guest.log,340,field,after,15
+package-generator-20261001/dummy-kvm-fresh/guest.log,340,field,ping_status,256
+package-generator-20261001/dummy-kvm-fresh/guest.log,342,observation,text,M2_COMPONENT linux=16 component=7 faults=1
+package-generator-20261001/dummy-kvm-fresh/guest.log,342,field,linux,16
+package-generator-20261001/dummy-kvm-fresh/guest.log,342,field,component,7
+package-generator-20261001/dummy-kvm-fresh/guest.log,342,field,faults,1
+package-generator-20261001/dummy-kvm-fresh/guest.log,350,observation,text,M2_ALL_OPS xmit=5 validate=1 rx_mode=2 mac=1 stats=11 carrier=2 faults=1
+package-generator-20261001/dummy-kvm-fresh/guest.log,350,field,xmit,5
+package-generator-20261001/dummy-kvm-fresh/guest.log,350,field,validate,1
+package-generator-20261001/dummy-kvm-fresh/guest.log,350,field,rx_mode,2
+package-generator-20261001/dummy-kvm-fresh/guest.log,350,field,mac,1
+package-generator-20261001/dummy-kvm-fresh/guest.log,350,field,stats,11
+package-generator-20261001/dummy-kvm-fresh/guest.log,350,field,carrier,2
+package-generator-20261001/dummy-kvm-fresh/guest.log,350,field,faults,1
+package-generator-20261001/dummy-kvm-fresh/guest.log,352,observation,text,M2_TRAFFIC phase=return-native before=15 after=20 ping_status=256
+package-generator-20261001/dummy-kvm-fresh/guest.log,352,field,phase,return-native
+package-generator-20261001/dummy-kvm-fresh/guest.log,352,field,before,15
+package-generator-20261001/dummy-kvm-fresh/guest.log,352,field,after,20
+package-generator-20261001/dummy-kvm-fresh/guest.log,352,field,ping_status,256
+package-generator-20261001/dummy-kvm-fresh/guest.log,354,observation,text,M2_ORACLE_PASS packets=20 fault_rollback=1 component_entries=22
+package-generator-20261001/dummy-kvm-fresh/guest.log,354,field,packets,20
+package-generator-20261001/dummy-kvm-fresh/guest.log,354,field,fault_rollback,1
+package-generator-20261001/dummy-kvm-fresh/guest.log,354,field,component_entries,22
+package-generator-20261001/dummy-kvm-fresh/guest.log,356,observation,text,M2_ORACLE_RC=0
+package-generator-20261001/dummy-kvm-fresh/guest.log,356,field,M2_ORACLE_RC,0
+package-generator-20261001/dummy-kvm-fresh/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+package-generator-20261001/dummy-kvm-fresh/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+package-generator-20261001/dummy-kvm-fresh/command.txt,2,observation,text,build=.build/kernel-x86_64
+package-generator-20261001/dummy-kvm-fresh/command.txt,2,field,build,.build/kernel-x86_64
+package-generator-20261001/dummy-kvm-fresh/command.txt,3,observation,text,run=/workspaces/repository/results/package-generator-20261001/dummy-kvm-fresh
+package-generator-20261001/dummy-kvm-fresh/command.txt,3,field,run,/workspaces/repository/results/package-generator-20261001/dummy-kvm-fresh

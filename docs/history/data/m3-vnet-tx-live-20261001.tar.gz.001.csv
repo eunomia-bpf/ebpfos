@@ -1,0 +1,132 @@
+member,line_in_preview,record,key,value
+m3-vnet-tx-live-20261001/route-opt.log,1,observation,text,ebpfos virtqueue NAPI route: skb_recv_done callback_stores=1 queue_stores=1 teardown=2
+m3-vnet-tx-live-20261001/route-opt.log,1,field,callback_stores,1
+m3-vnet-tx-live-20261001/route-opt.log,1,field,queue_stores,1
+m3-vnet-tx-live-20261001/route-opt.log,1,field,teardown,2
+m3-vnet-tx-live-20261001/route-opt.log,2,observation,text,ebpfos virtqueue NAPI route: skb_xmit_done callback_stores=1 queue_stores=1 teardown=2
+m3-vnet-tx-live-20261001/route-opt.log,2,field,callback_stores,1
+m3-vnet-tx-live-20261001/route-opt.log,2,field,queue_stores,1
+m3-vnet-tx-live-20261001/route-opt.log,2,field,teardown,2
+m3-vnet-tx-live-20261001/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00197-g860ca4a0b403 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #8 SMP PREEMPT_DYNAMIC Thu Oct  1 23:52:29 UTC 2026"
+m3-vnet-tx-live-20261001/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
+m3-vnet-tx-live-20261001/guest.log,16,field,console,ttyS0
+m3-vnet-tx-live-20261001/guest.log,16,field,init,/init
+m3-vnet-tx-live-20261001/guest.log,16,field,panic,-1
+m3-vnet-tx-live-20261001/guest.log,64,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+m3-vnet-tx-live-20261001/guest.log,74,observation,text,[    0.002389] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+m3-vnet-tx-live-20261001/guest.log,242,observation,text,"[    1.520373]   ""trace_clock=local"""
+m3-vnet-tx-live-20261001/guest.log,242,field,trace_clock,"local"""
+m3-vnet-tx-live-20261001/guest.log,286,observation,text,M3_TX_OPEN socket=3 control=4 route=2
+m3-vnet-tx-live-20261001/guest.log,286,field,socket,3
+m3-vnet-tx-live-20261001/guest.log,286,field,control,4
+m3-vnet-tx-live-20261001/guest.log,286,field,route,2
+m3-vnet-tx-live-20261001/guest.log,288,observation,text,M3_TX_TRIGGER phase=native
+m3-vnet-tx-live-20261001/guest.log,288,field,phase,native
+m3-vnet-tx-live-20261001/guest.log,292,observation,text,64 bytes from 10.0.2.2: seq=0 ttl=255 time=2.112 ms
+m3-vnet-tx-live-20261001/guest.log,292,field,seq,0
+m3-vnet-tx-live-20261001/guest.log,292,field,ttl,255
+m3-vnet-tx-live-20261001/guest.log,292,field,time,2.112
+m3-vnet-tx-live-20261001/guest.log,296,observation,text,64 bytes from 10.0.2.2: seq=1 ttl=255 time=0.479 ms
+m3-vnet-tx-live-20261001/guest.log,296,field,seq,1
+m3-vnet-tx-live-20261001/guest.log,296,field,ttl,255
+m3-vnet-tx-live-20261001/guest.log,296,field,time,0.479
+m3-vnet-tx-live-20261001/guest.log,298,observation,text,64 bytes from 10.0.2.2: seq=2 ttl=255 time=0.488 ms
+m3-vnet-tx-live-20261001/guest.log,298,field,seq,2
+m3-vnet-tx-live-20261001/guest.log,298,field,ttl,255
+m3-vnet-tx-live-20261001/guest.log,298,field,time,0.488
+m3-vnet-tx-live-20261001/guest.log,306,observation,text,round-trip min/avg/max = 0.479/1.026/2.112 ms
+m3-vnet-tx-live-20261001/guest.log,308,observation,text,M3_TX_PHASE phase=native ping=0 native=3 component=0 hardirq=0 faults=0 active=0
+m3-vnet-tx-live-20261001/guest.log,308,field,phase,native
+m3-vnet-tx-live-20261001/guest.log,308,field,ping,0
+m3-vnet-tx-live-20261001/guest.log,308,field,native,3
+m3-vnet-tx-live-20261001/guest.log,308,field,component,0
+m3-vnet-tx-live-20261001/guest.log,308,field,hardirq,0
+m3-vnet-tx-live-20261001/guest.log,308,field,faults,0
+m3-vnet-tx-live-20261001/guest.log,308,field,active,0
+m3-vnet-tx-live-20261001/guest.log,314,observation,text,M3_TX_TRIGGER phase=fault
+m3-vnet-tx-live-20261001/guest.log,314,field,phase,fault
+m3-vnet-tx-live-20261001/guest.log,318,observation,text,64 bytes from 10.0.2.2: seq=0 ttl=255 time=0.184 ms
+m3-vnet-tx-live-20261001/guest.log,318,field,seq,0
+m3-vnet-tx-live-20261001/guest.log,318,field,ttl,255
+m3-vnet-tx-live-20261001/guest.log,318,field,time,0.184
+m3-vnet-tx-live-20261001/guest.log,320,observation,text,64 bytes from 10.0.2.2: seq=1 ttl=255 time=0.307 ms
+m3-vnet-tx-live-20261001/guest.log,320,field,seq,1
+m3-vnet-tx-live-20261001/guest.log,320,field,ttl,255
+m3-vnet-tx-live-20261001/guest.log,320,field,time,0.307
+m3-vnet-tx-live-20261001/guest.log,322,observation,text,64 bytes from 10.0.2.2: seq=2 ttl=255 time=0.333 ms
+m3-vnet-tx-live-20261001/guest.log,322,field,seq,2
+m3-vnet-tx-live-20261001/guest.log,322,field,ttl,255
+m3-vnet-tx-live-20261001/guest.log,322,field,time,0.333
+m3-vnet-tx-live-20261001/guest.log,330,observation,text,round-trip min/avg/max = 0.184/0.274/0.333 ms
+m3-vnet-tx-live-20261001/guest.log,332,observation,text,M3_TX_PHASE phase=fault ping=0 native=4 component=0 hardirq=0 faults=1 active=0
+m3-vnet-tx-live-20261001/guest.log,332,field,phase,fault
+m3-vnet-tx-live-20261001/guest.log,332,field,ping,0
+m3-vnet-tx-live-20261001/guest.log,332,field,native,4
+m3-vnet-tx-live-20261001/guest.log,332,field,component,0
+m3-vnet-tx-live-20261001/guest.log,332,field,hardirq,0
+m3-vnet-tx-live-20261001/guest.log,332,field,faults,1
+m3-vnet-tx-live-20261001/guest.log,332,field,active,0
+m3-vnet-tx-live-20261001/guest.log,334,observation,text,M3_TX_TRIGGER phase=component
+m3-vnet-tx-live-20261001/guest.log,334,field,phase,component
+m3-vnet-tx-live-20261001/guest.log,338,observation,text,64 bytes from 10.0.2.2: seq=0 ttl=255 time=0.192 ms
+m3-vnet-tx-live-20261001/guest.log,338,field,seq,0
+m3-vnet-tx-live-20261001/guest.log,338,field,ttl,255
+m3-vnet-tx-live-20261001/guest.log,338,field,time,0.192
+m3-vnet-tx-live-20261001/guest.log,340,observation,text,64 bytes from 10.0.2.2: seq=1 ttl=255 time=0.333 ms
+m3-vnet-tx-live-20261001/guest.log,340,field,seq,1
+m3-vnet-tx-live-20261001/guest.log,340,field,ttl,255
+m3-vnet-tx-live-20261001/guest.log,340,field,time,0.333
+m3-vnet-tx-live-20261001/guest.log,342,observation,text,64 bytes from 10.0.2.2: seq=2 ttl=255 time=0.359 ms
+m3-vnet-tx-live-20261001/guest.log,342,field,seq,2
+m3-vnet-tx-live-20261001/guest.log,342,field,ttl,255
+m3-vnet-tx-live-20261001/guest.log,342,field,time,0.359
+m3-vnet-tx-live-20261001/guest.log,350,observation,text,round-trip min/avg/max = 0.192/0.294/0.359 ms
+m3-vnet-tx-live-20261001/guest.log,354,observation,text,M3_TX_PHASE phase=component ping=0 native=4 component=2 hardirq=2 faults=1 active=1
+m3-vnet-tx-live-20261001/guest.log,354,field,phase,component
+m3-vnet-tx-live-20261001/guest.log,354,field,ping,0
+m3-vnet-tx-live-20261001/guest.log,354,field,native,4
+m3-vnet-tx-live-20261001/guest.log,354,field,component,2
+m3-vnet-tx-live-20261001/guest.log,354,field,hardirq,2
+m3-vnet-tx-live-20261001/guest.log,354,field,faults,1
+m3-vnet-tx-live-20261001/guest.log,354,field,active,1
+m3-vnet-tx-live-20261001/guest.log,356,observation,text,M3_TX_TRIGGER phase=return_native
+m3-vnet-tx-live-20261001/guest.log,356,field,phase,return_native
+m3-vnet-tx-live-20261001/guest.log,360,observation,text,64 bytes from 10.0.2.2: seq=0 ttl=255 time=1.369 ms
+m3-vnet-tx-live-20261001/guest.log,360,field,seq,0
+m3-vnet-tx-live-20261001/guest.log,360,field,ttl,255
+m3-vnet-tx-live-20261001/guest.log,360,field,time,1.369
+m3-vnet-tx-live-20261001/guest.log,362,observation,text,64 bytes from 10.0.2.2: seq=1 ttl=255 time=0.387 ms
+m3-vnet-tx-live-20261001/guest.log,362,field,seq,1
+m3-vnet-tx-live-20261001/guest.log,362,field,ttl,255
+m3-vnet-tx-live-20261001/guest.log,362,field,time,0.387
+m3-vnet-tx-live-20261001/guest.log,364,observation,text,64 bytes from 10.0.2.2: seq=2 ttl=255 time=0.623 ms
+m3-vnet-tx-live-20261001/guest.log,364,field,seq,2
+m3-vnet-tx-live-20261001/guest.log,364,field,ttl,255
+m3-vnet-tx-live-20261001/guest.log,364,field,time,0.623
+m3-vnet-tx-live-20261001/guest.log,372,observation,text,round-trip min/avg/max = 0.387/0.793/1.369 ms
+m3-vnet-tx-live-20261001/guest.log,374,observation,text,M3_TX_PHASE phase=return_native ping=0 native=7 component=2 hardirq=2 faults=1 active=0
+m3-vnet-tx-live-20261001/guest.log,374,field,phase,return_native
+m3-vnet-tx-live-20261001/guest.log,374,field,ping,0
+m3-vnet-tx-live-20261001/guest.log,374,field,native,7
+m3-vnet-tx-live-20261001/guest.log,374,field,component,2
+m3-vnet-tx-live-20261001/guest.log,374,field,hardirq,2
+m3-vnet-tx-live-20261001/guest.log,374,field,faults,1
+m3-vnet-tx-live-20261001/guest.log,374,field,active,0
+m3-vnet-tx-live-20261001/guest.log,376,observation,text,M3_TX_LIVE_PASS
+m3-vnet-tx-live-20261001/guest.log,380,observation,text,M3_NAPI_GUEST_RC=0
+m3-vnet-tx-live-20261001/guest.log,380,field,M3_NAPI_GUEST_RC,0
+m3-vnet-tx-live-20261001/kernel-build.log,31,observation,text,ebpfos device work route: virtnet_config_changed callback_slots=1 probe_paths=1 teardown=1
+m3-vnet-tx-live-20261001/kernel-build.log,31,field,callback_slots,1
+m3-vnet-tx-live-20261001/kernel-build.log,31,field,probe_paths,1
+m3-vnet-tx-live-20261001/kernel-build.log,31,field,teardown,1
+m3-vnet-tx-live-20261001/kernel-build.log,32,observation,text,ebpfos virtqueue NAPI route: skb_recv_done callback_stores=1 queue_stores=1 teardown=2
+m3-vnet-tx-live-20261001/kernel-build.log,32,field,callback_stores,1
+m3-vnet-tx-live-20261001/kernel-build.log,32,field,queue_stores,1
+m3-vnet-tx-live-20261001/kernel-build.log,32,field,teardown,2
+m3-vnet-tx-live-20261001/kernel-build.log,33,observation,text,ebpfos virtqueue NAPI route: skb_xmit_done callback_stores=1 queue_stores=1 teardown=2
+m3-vnet-tx-live-20261001/kernel-build.log,33,field,callback_stores,1
+m3-vnet-tx-live-20261001/kernel-build.log,33,field,queue_stores,1
+m3-vnet-tx-live-20261001/kernel-build.log,33,field,teardown,2
+m3-vnet-tx-live-20261001/kernel-build.log,108,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#8)
+m3-vnet-tx-live-20261001/napi-routes.tsv,0,table,rows_excluding_header,1
+m3-vnet-tx-live-20261001/napi-routes.tsv,1,table_row,columns,"{""skb_recv_done"": ""skb_xmit_done"", ""init_vqs"": ""init_vqs"", ""virtnet_remove,virtnet_freeze"": ""virtnet_remove,virtnet_freeze"", ""receive_queue"": ""send_queue"", ""32"": ""24"", ""840"": ""840"", ""40"": ""40"", ""1728"": ""1240"", ""0"": ""3"", ""8"": ""704"", ""592"": ""4294967295"", ""2"": ""2""}"

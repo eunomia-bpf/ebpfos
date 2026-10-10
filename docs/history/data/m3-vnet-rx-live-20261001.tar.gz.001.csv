@@ -1,0 +1,121 @@
+member,line_in_preview,record,key,value
+m3-vnet-rx-live-20261001/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00196-g5c1d468362ee (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #7 SMP PREEMPT_DYNAMIC Thu Oct  1 23:36:01 UTC 2026"
+m3-vnet-rx-live-20261001/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
+m3-vnet-rx-live-20261001/guest.log,16,field,console,ttyS0
+m3-vnet-rx-live-20261001/guest.log,16,field,init,/init
+m3-vnet-rx-live-20261001/guest.log,16,field,panic,-1
+m3-vnet-rx-live-20261001/guest.log,64,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+m3-vnet-rx-live-20261001/guest.log,74,observation,text,[    0.002362] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+m3-vnet-rx-live-20261001/guest.log,226,observation,text,"[    1.508026]   ""trace_clock=local"""
+m3-vnet-rx-live-20261001/guest.log,226,field,trace_clock,"local"""
+m3-vnet-rx-live-20261001/guest.log,270,observation,text,M3_RX_OPEN socket=3 control=4 route=1
+m3-vnet-rx-live-20261001/guest.log,270,field,socket,3
+m3-vnet-rx-live-20261001/guest.log,270,field,control,4
+m3-vnet-rx-live-20261001/guest.log,270,field,route,1
+m3-vnet-rx-live-20261001/guest.log,272,observation,text,M3_RX_TRIGGER phase=native
+m3-vnet-rx-live-20261001/guest.log,272,field,phase,native
+m3-vnet-rx-live-20261001/guest.log,276,observation,text,64 bytes from 10.0.2.2: seq=0 ttl=255 time=1.621 ms
+m3-vnet-rx-live-20261001/guest.log,276,field,seq,0
+m3-vnet-rx-live-20261001/guest.log,276,field,ttl,255
+m3-vnet-rx-live-20261001/guest.log,276,field,time,1.621
+m3-vnet-rx-live-20261001/guest.log,280,observation,text,64 bytes from 10.0.2.2: seq=1 ttl=255 time=0.439 ms
+m3-vnet-rx-live-20261001/guest.log,280,field,seq,1
+m3-vnet-rx-live-20261001/guest.log,280,field,ttl,255
+m3-vnet-rx-live-20261001/guest.log,280,field,time,0.439
+m3-vnet-rx-live-20261001/guest.log,284,observation,text,64 bytes from 10.0.2.2: seq=2 ttl=255 time=0.446 ms
+m3-vnet-rx-live-20261001/guest.log,284,field,seq,2
+m3-vnet-rx-live-20261001/guest.log,284,field,ttl,255
+m3-vnet-rx-live-20261001/guest.log,284,field,time,0.446
+m3-vnet-rx-live-20261001/guest.log,292,observation,text,round-trip min/avg/max = 0.439/0.835/1.621 ms
+m3-vnet-rx-live-20261001/guest.log,294,observation,text,M3_RX_PHASE phase=native ping=0 native=4 component=0 hardirq=0 faults=0 active=0
+m3-vnet-rx-live-20261001/guest.log,294,field,phase,native
+m3-vnet-rx-live-20261001/guest.log,294,field,ping,0
+m3-vnet-rx-live-20261001/guest.log,294,field,native,4
+m3-vnet-rx-live-20261001/guest.log,294,field,component,0
+m3-vnet-rx-live-20261001/guest.log,294,field,hardirq,0
+m3-vnet-rx-live-20261001/guest.log,294,field,faults,0
+m3-vnet-rx-live-20261001/guest.log,294,field,active,0
+m3-vnet-rx-live-20261001/guest.log,300,observation,text,libbpf: Error loading ELF section .BTF.ext: -EINVAL. Ignored and continue.
+m3-vnet-rx-live-20261001/guest.log,302,observation,text,libbpf: BTF loading error: -EINVAL
+m3-vnet-rx-live-20261001/guest.log,328,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+m3-vnet-rx-live-20261001/guest.log,330,observation,text,M3_RX_TRIGGER phase=fault
+m3-vnet-rx-live-20261001/guest.log,330,field,phase,fault
+m3-vnet-rx-live-20261001/guest.log,334,observation,text,64 bytes from 10.0.2.2: seq=0 ttl=255 time=1.620 ms
+m3-vnet-rx-live-20261001/guest.log,334,field,seq,0
+m3-vnet-rx-live-20261001/guest.log,334,field,ttl,255
+m3-vnet-rx-live-20261001/guest.log,334,field,time,1.620
+m3-vnet-rx-live-20261001/guest.log,336,observation,text,64 bytes from 10.0.2.2: seq=1 ttl=255 time=0.478 ms
+m3-vnet-rx-live-20261001/guest.log,336,field,seq,1
+m3-vnet-rx-live-20261001/guest.log,336,field,ttl,255
+m3-vnet-rx-live-20261001/guest.log,336,field,time,0.478
+m3-vnet-rx-live-20261001/guest.log,338,observation,text,64 bytes from 10.0.2.2: seq=2 ttl=255 time=0.471 ms
+m3-vnet-rx-live-20261001/guest.log,338,field,seq,2
+m3-vnet-rx-live-20261001/guest.log,338,field,ttl,255
+m3-vnet-rx-live-20261001/guest.log,338,field,time,0.471
+m3-vnet-rx-live-20261001/guest.log,346,observation,text,round-trip min/avg/max = 0.471/0.856/1.620 ms
+m3-vnet-rx-live-20261001/guest.log,348,observation,text,M3_RX_PHASE phase=fault ping=0 native=7 component=0 hardirq=0 faults=1 active=0
+m3-vnet-rx-live-20261001/guest.log,348,field,phase,fault
+m3-vnet-rx-live-20261001/guest.log,348,field,ping,0
+m3-vnet-rx-live-20261001/guest.log,348,field,native,7
+m3-vnet-rx-live-20261001/guest.log,348,field,component,0
+m3-vnet-rx-live-20261001/guest.log,348,field,hardirq,0
+m3-vnet-rx-live-20261001/guest.log,348,field,faults,1
+m3-vnet-rx-live-20261001/guest.log,348,field,active,0
+m3-vnet-rx-live-20261001/guest.log,350,observation,text,M3_RX_TRIGGER phase=component
+m3-vnet-rx-live-20261001/guest.log,350,field,phase,component
+m3-vnet-rx-live-20261001/guest.log,354,observation,text,64 bytes from 10.0.2.2: seq=0 ttl=255 time=0.163 ms
+m3-vnet-rx-live-20261001/guest.log,354,field,seq,0
+m3-vnet-rx-live-20261001/guest.log,354,field,ttl,255
+m3-vnet-rx-live-20261001/guest.log,354,field,time,0.163
+m3-vnet-rx-live-20261001/guest.log,356,observation,text,64 bytes from 10.0.2.2: seq=1 ttl=255 time=0.355 ms
+m3-vnet-rx-live-20261001/guest.log,356,field,seq,1
+m3-vnet-rx-live-20261001/guest.log,356,field,ttl,255
+m3-vnet-rx-live-20261001/guest.log,356,field,time,0.355
+m3-vnet-rx-live-20261001/guest.log,358,observation,text,64 bytes from 10.0.2.2: seq=2 ttl=255 time=0.282 ms
+m3-vnet-rx-live-20261001/guest.log,358,field,seq,2
+m3-vnet-rx-live-20261001/guest.log,358,field,ttl,255
+m3-vnet-rx-live-20261001/guest.log,358,field,time,0.282
+m3-vnet-rx-live-20261001/guest.log,366,observation,text,round-trip min/avg/max = 0.163/0.266/0.355 ms
+m3-vnet-rx-live-20261001/guest.log,368,observation,text,M3_RX_PHASE phase=component ping=0 native=7 component=3 hardirq=3 faults=1 active=1
+m3-vnet-rx-live-20261001/guest.log,368,field,phase,component
+m3-vnet-rx-live-20261001/guest.log,368,field,ping,0
+m3-vnet-rx-live-20261001/guest.log,368,field,native,7
+m3-vnet-rx-live-20261001/guest.log,368,field,component,3
+m3-vnet-rx-live-20261001/guest.log,368,field,hardirq,3
+m3-vnet-rx-live-20261001/guest.log,368,field,faults,1
+m3-vnet-rx-live-20261001/guest.log,368,field,active,1
+m3-vnet-rx-live-20261001/guest.log,370,observation,text,M3_RX_TRIGGER phase=return_native
+m3-vnet-rx-live-20261001/guest.log,370,field,phase,return_native
+m3-vnet-rx-live-20261001/guest.log,374,observation,text,64 bytes from 10.0.2.2: seq=0 ttl=255 time=0.119 ms
+m3-vnet-rx-live-20261001/guest.log,374,field,seq,0
+m3-vnet-rx-live-20261001/guest.log,374,field,ttl,255
+m3-vnet-rx-live-20261001/guest.log,374,field,time,0.119
+m3-vnet-rx-live-20261001/guest.log,376,observation,text,64 bytes from 10.0.2.2: seq=1 ttl=255 time=0.384 ms
+m3-vnet-rx-live-20261001/guest.log,376,field,seq,1
+m3-vnet-rx-live-20261001/guest.log,376,field,ttl,255
+m3-vnet-rx-live-20261001/guest.log,376,field,time,0.384
+m3-vnet-rx-live-20261001/guest.log,378,observation,text,64 bytes from 10.0.2.2: seq=2 ttl=255 time=0.421 ms
+m3-vnet-rx-live-20261001/guest.log,378,field,seq,2
+m3-vnet-rx-live-20261001/guest.log,378,field,ttl,255
+m3-vnet-rx-live-20261001/guest.log,378,field,time,0.421
+m3-vnet-rx-live-20261001/guest.log,386,observation,text,round-trip min/avg/max = 0.119/0.308/0.421 ms
+m3-vnet-rx-live-20261001/guest.log,388,observation,text,M3_RX_PHASE phase=return_native ping=0 native=10 component=3 hardirq=3 faults=1 active=0
+m3-vnet-rx-live-20261001/guest.log,388,field,phase,return_native
+m3-vnet-rx-live-20261001/guest.log,388,field,ping,0
+m3-vnet-rx-live-20261001/guest.log,388,field,native,10
+m3-vnet-rx-live-20261001/guest.log,388,field,component,3
+m3-vnet-rx-live-20261001/guest.log,388,field,hardirq,3
+m3-vnet-rx-live-20261001/guest.log,388,field,faults,1
+m3-vnet-rx-live-20261001/guest.log,388,field,active,0
+m3-vnet-rx-live-20261001/guest.log,390,observation,text,M3_RX_LIVE_PASS
+m3-vnet-rx-live-20261001/guest.log,394,observation,text,M3_RX_GUEST_RC=0
+m3-vnet-rx-live-20261001/guest.log,394,field,M3_RX_GUEST_RC,0
+m3-vnet-rx-live-20261001/kernel-build.log,31,observation,text,ebpfos device work route: virtnet_config_changed callback_slots=1 probe_paths=1 teardown=1
+m3-vnet-rx-live-20261001/kernel-build.log,31,field,callback_slots,1
+m3-vnet-rx-live-20261001/kernel-build.log,31,field,probe_paths,1
+m3-vnet-rx-live-20261001/kernel-build.log,31,field,teardown,1
+m3-vnet-rx-live-20261001/kernel-build.log,32,observation,text,ebpfos virtqueue NAPI route: skb_recv_done callback_stores=1 queue_stores=1 teardown=2
+m3-vnet-rx-live-20261001/kernel-build.log,32,field,callback_stores,1
+m3-vnet-rx-live-20261001/kernel-build.log,32,field,queue_stores,1
+m3-vnet-rx-live-20261001/kernel-build.log,32,field,teardown,2
+m3-vnet-rx-live-20261001/kernel-build.log,92,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#7)

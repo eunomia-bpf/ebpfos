@@ -1,0 +1,8 @@
+member,line_in_preview,record,key,value
+u-imports-auto-frontier-20261001/frontier-classes.tsv,0,limitation,table,truncated preview; not a complete table
+u-imports-auto-frontier-20261001/counts.tsv,0,table,rows_excluding_header,5
+u-imports-auto-frontier-20261001/counts.tsv,1,table_row,columns,"{""class"": ""C_function"", ""occurrences"": ""4015"", ""distinct"": ""1182""}"
+u-imports-auto-frontier-20261001/counts.tsv,2,table_row,columns,"{""class"": ""C_state"", ""occurrences"": ""913"", ""distinct"": ""138""}"
+u-imports-auto-frontier-20261001/counts.tsv,3,table_row,columns,"{""class"": ""assembly"", ""occurrences"": ""14"", ""distinct"": ""2""}"
+u-imports-auto-frontier-20261001/counts.tsv,4,table_row,columns,"{""class"": ""generated_operation"", ""occurrences"": ""71"", ""distinct"": ""7""}"
+u-imports-auto-frontier-20261001/counts.tsv,5,table_row,columns,"{""class"": ""no_same_build_definition"", ""occurrences"": ""33"", ""distinct"": ""3""}"

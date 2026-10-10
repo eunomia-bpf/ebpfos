@@ -1,0 +1,1006 @@
+member,line_in_preview,record,key,value
+r-structops-20261001/net-bench-run.log,1,observation,text,M2_RUN=/workspaces/repository/results/r-structops-20261001/net-bench QEMU_RC=1
+r-structops-20261001/net-bench-run.log,1,field,M2_RUN,/workspaces/repository/results/r-structops-20261001/net-bench
+r-structops-20261001/net-bench-run.log,1,field,QEMU_RC,1
+r-structops-20261001/probe-kvm-build.log,2,observation,text,STRUCTOPS_KVM_PASS console=/workspaces/repository/results/r-structops-20261001/probe-kvm/console.log
+r-structops-20261001/probe-kvm-build.log,2,field,console,/workspaces/repository/results/r-structops-20261001/probe-kvm/console.log
+r-structops-20261001/net-bench/qemu-exit-code.txt,1,observation,text,1
+r-structops-20261001/net-bench/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00162-gdf16121768f2-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #48 SMP PREEMPT_DYNAMIC Thu Oct  1 19:12:51 UTC 2026"
+r-structops-20261001/net-bench/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
+r-structops-20261001/net-bench/guest.log,16,field,console,ttyS0
+r-structops-20261001/net-bench/guest.log,16,field,init,/init
+r-structops-20261001/net-bench/guest.log,16,field,panic,-1
+r-structops-20261001/net-bench/guest.log,64,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+r-structops-20261001/net-bench/guest.log,74,observation,text,[    0.003095] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+r-structops-20261001/net-bench/guest.log,180,observation,text,"[    2.335515] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
+r-structops-20261001/net-bench/guest.log,272,observation,text,"[    2.801484]   ""trace_clock=local"""
+r-structops-20261001/net-bench/guest.log,272,field,trace_clock,"local"""
+r-structops-20261001/net-bench/guest.log,332,observation,text,DUMMY_INSMOD_RC=8
+r-structops-20261001/net-bench/guest.log,332,field,DUMMY_INSMOD_RC,8
+r-structops-20261001/net-bench/guest.log,344,observation,text,M2_ORACLE_FAIL step=ifindex errno=19 No such device
+r-structops-20261001/net-bench/guest.log,344,field,step,ifindex
+r-structops-20261001/net-bench/guest.log,344,field,errno,19
+r-structops-20261001/net-bench/guest.log,346,observation,text,M2_ORACLE_RC=1
+r-structops-20261001/net-bench/guest.log,346,field,M2_ORACLE_RC,1
+r-structops-20261001/net-bench/source-provider/disassembly.txt,7,observation,text,0:	bf 16 00 00 00 00 00 00	r6 = r1
+r-structops-20261001/net-bench/source-provider/disassembly.txt,10,observation,text,2:	bf 61 00 00 00 00 00 00	r1 = r6
+r-structops-20261001/net-bench/source-provider/disassembly.txt,11,observation,text,3:	bf 02 00 00 00 00 00 00	r2 = r0
+r-structops-20261001/net-bench/source-provider/disassembly.txt,14,observation,text,5:	bf 61 00 00 00 00 00 00	r1 = r6
+r-structops-20261001/net-bench/source-provider/disassembly.txt,17,observation,text,7:	bf 61 00 00 00 00 00 00	r1 = r6
+r-structops-20261001/net-bench/source-provider/disassembly.txt,20,observation,text,9:	b7 00 00 00 00 00 00 00	r0 = 0x0
+r-structops-20261001/net-bench/source-provider/disassembly.txt,34,observation,text,15:	b7 00 00 00 00 00 00 00	r0 = 0x0
+r-structops-20261001/net-bench/source-provider/disassembly.txt,40,observation,text,0:	b7 00 00 00 16 00 00 00	r0 = 0x16
+r-structops-20261001/net-bench/source-provider/disassembly.txt,41,observation,text,1:	61 12 00 00 00 00 00 00	r2 = *(u32 *)(r1 + 0x0)
+r-structops-20261001/net-bench/source-provider/disassembly.txt,42,observation,text,2:	55 02 4d 00 01 00 00 00	if r2 != 0x1 goto +0x4d <LBB4_27>
+r-structops-20261001/net-bench/source-provider/disassembly.txt,43,observation,text,3:	79 16 10 00 00 00 00 00	r6 = *(u64 *)(r1 + 0x10)
+r-structops-20261001/net-bench/source-provider/disassembly.txt,44,observation,text,4:	15 06 4b 00 00 00 00 00	if r6 == 0x0 goto +0x4b <LBB4_27>
+r-structops-20261001/net-bench/source-provider/disassembly.txt,45,observation,text,5:	b7 00 00 00 5f 00 00 00	r0 = 0x5f
+r-structops-20261001/net-bench/source-provider/disassembly.txt,46,observation,text,6:	79 12 08 00 00 00 00 00	r2 = *(u64 *)(r1 + 0x8)
+r-structops-20261001/net-bench/source-provider/disassembly.txt,48,observation,text,8:	15 02 18 00 01 00 00 00	if r2 == 0x1 goto +0x18 <LBB4_9>
+r-structops-20261001/net-bench/source-provider/disassembly.txt,49,observation,text,9:	15 02 2c 00 02 00 00 00	if r2 == 0x2 goto +0x2c <LBB4_11>
+r-structops-20261001/net-bench/source-provider/disassembly.txt,50,observation,text,10:	15 02 01 00 03 00 00 00	if r2 == 0x3 goto +0x1 <LBB4_14>
+r-structops-20261001/net-bench/source-provider/disassembly.txt,54,observation,text,12:	b7 07 00 00 00 00 00 00	r7 = 0x0
+r-structops-20261001/net-bench/source-provider/disassembly.txt,55,observation,text,13:	61 12 20 00 00 00 00 00	r2 = *(u32 *)(r1 + 0x20)
+r-structops-20261001/net-bench/source-provider/disassembly.txt,56,observation,text,14:	b7 00 00 00 16 00 00 00	r0 = 0x16
+r-structops-20261001/net-bench/source-provider/disassembly.txt,57,observation,text,15:	15 02 3d 00 00 00 00 00	if r2 == 0x0 goto +0x3d <LBB4_26>
+r-structops-20261001/net-bench/source-provider/disassembly.txt,61,observation,text,17:	15 02 1d 00 04 00 00 00	if r2 == 0x4 goto +0x1d <LBB4_15>
+r-structops-20261001/net-bench/source-provider/disassembly.txt,62,observation,text,18:	15 02 2c 00 05 00 00 00	if r2 == 0x5 goto +0x2c <LBB4_17>
+r-structops-20261001/net-bench/source-provider/disassembly.txt,63,observation,text,19:	15 02 01 00 06 00 00 00	if r2 == 0x6 goto +0x1 <LBB4_20>
+r-structops-20261001/net-bench/source-provider/disassembly.txt,67,observation,text,21:	61 12 20 00 00 00 00 00	r2 = *(u32 *)(r1 + 0x20)
+r-structops-20261001/net-bench/source-provider/disassembly.txt,68,observation,text,22:	b7 00 00 00 16 00 00 00	r0 = 0x16
+r-structops-20261001/net-bench/source-provider/disassembly.txt,69,observation,text,23:	55 02 38 00 01 00 00 00	if r2 != 0x1 goto +0x38 <LBB4_27>
+r-structops-20261001/net-bench/source-provider/disassembly.txt,70,observation,text,24:	71 12 28 00 00 00 00 00	r2 = *(u8 *)(r1 + 0x28)
+r-structops-20261001/net-bench/source-provider/disassembly.txt,72,observation,text,26:	bf 18 00 00 00 00 00 00	r8 = r1
+r-structops-20261001/net-bench/source-provider/disassembly.txt,73,observation,text,27:	15 02 2c 00 00 00 00 00	if r2 == 0x0 goto +0x2c <LBB4_24>
+r-structops-20261001/net-bench/source-provider/disassembly.txt,74,observation,text,28:	bf 61 00 00 00 00 00 00	r1 = r6
+r-structops-20261001/net-bench/source-provider/disassembly.txt,75,observation,text,29:	b7 02 00 00 01 00 00 00	r2 = 0x1
+r-structops-20261001/net-bench/source-provider/disassembly.txt,78,observation,text,31:	b7 07 00 00 00 00 00 00	r7 = 0x0
+r-structops-20261001/net-bench/source-provider/disassembly.txt,82,observation,text,33:	61 12 20 00 00 00 00 00	r2 = *(u32 *)(r1 + 0x20)
+r-structops-20261001/net-bench/source-provider/disassembly.txt,83,observation,text,34:	b7 00 00 00 16 00 00 00	r0 = 0x16
+r-structops-20261001/net-bench/source-provider/disassembly.txt,84,observation,text,35:	55 02 2c 00 08 00 00 00	if r2 != 0x8 goto +0x2c <LBB4_27>
+r-structops-20261001/net-bench/source-provider/disassembly.txt,85,observation,text,36:	bf 17 00 00 00 00 00 00	r7 = r1
+r-structops-20261001/net-bench/source-provider/disassembly.txt,86,observation,text,37:	bf 61 00 00 00 00 00 00	r1 = r6
+r-structops-20261001/net-bench/source-provider/disassembly.txt,89,observation,text,39:	bf 61 00 00 00 00 00 00	r1 = r6
+r-structops-20261001/net-bench/source-provider/disassembly.txt,90,observation,text,40:	bf 02 00 00 00 00 00 00	r2 = r0
+r-structops-20261001/net-bench/source-provider/disassembly.txt,93,observation,text,42:	bf 61 00 00 00 00 00 00	r1 = r6
+r-structops-20261001/net-bench/source-provider/disassembly.txt,96,observation,text,44:	bf 61 00 00 00 00 00 00	r1 = r6
+r-structops-20261001/net-bench/source-provider/disassembly.txt,102,observation,text,47:	61 12 20 00 00 00 00 00	r2 = *(u32 *)(r1 + 0x20)
+r-structops-20261001/net-bench/source-provider/disassembly.txt,103,observation,text,48:	b7 00 00 00 16 00 00 00	r0 = 0x16
+r-structops-20261001/net-bench/source-provider/disassembly.txt,104,observation,text,49:	55 02 1e 00 10 00 00 00	if r2 != 0x10 goto +0x1e <LBB4_27>
+r-structops-20261001/net-bench/source-provider/disassembly.txt,105,observation,text,50:	bf 17 00 00 00 00 00 00	r7 = r1
+r-structops-20261001/net-bench/source-provider/disassembly.txt,106,observation,text,51:	bf 61 00 00 00 00 00 00	r1 = r6
+r-structops-20261001/net-bench/source-provider/disassembly.txt,112,observation,text,54:	61 12 20 00 00 00 00 00	r2 = *(u32 *)(r1 + 0x20)
+r-structops-20261001/net-bench/source-provider/disassembly.txt,113,observation,text,55:	b7 00 00 00 16 00 00 00	r0 = 0x16
+r-structops-20261001/net-bench/source-provider/disassembly.txt,114,observation,text,56:	55 02 17 00 00 00 00 00	if r2 != 0x0 goto +0x17 <LBB4_27>
+r-structops-20261001/net-bench/source-provider/disassembly.txt,115,observation,text,57:	bf 17 00 00 00 00 00 00	r7 = r1
+r-structops-20261001/net-bench/source-provider/disassembly.txt,116,observation,text,58:	bf 61 00 00 00 00 00 00	r1 = r6
+r-structops-20261001/net-bench/source-provider/disassembly.txt,121,observation,text,60:	bf 71 00 00 00 00 00 00	r1 = r7
+r-structops-20261001/net-bench/source-provider/disassembly.txt,122,observation,text,61:	bf 07 00 00 00 00 00 00	r7 = r0
+r-structops-20261001/net-bench/source-provider/disassembly.txt,126,observation,text,63:	61 12 20 00 00 00 00 00	r2 = *(u32 *)(r1 + 0x20)
+r-structops-20261001/net-bench/source-provider/disassembly.txt,127,observation,text,64:	b7 00 00 00 16 00 00 00	r0 = 0x16
+r-structops-20261001/net-bench/source-provider/disassembly.txt,128,observation,text,65:	55 02 0e 00 00 00 00 00	if r2 != 0x0 goto +0xe <LBB4_27>
+r-structops-20261001/net-bench/source-provider/disassembly.txt,129,observation,text,66:	bf 17 00 00 00 00 00 00	r7 = r1
+r-structops-20261001/net-bench/source-provider/disassembly.txt,130,observation,text,67:	bf 61 00 00 00 00 00 00	r1 = r6
+r-structops-20261001/net-bench/source-provider/disassembly.txt,135,observation,text,69:	bf 71 00 00 00 00 00 00	r1 = r7
+r-structops-20261001/net-bench/source-provider/disassembly.txt,136,observation,text,70:	b7 07 00 00 00 00 00 00	r7 = 0x0
+r-structops-20261001/net-bench/source-provider/disassembly.txt,140,observation,text,72:	b7 07 00 00 00 00 00 00	r7 = 0x0
+r-structops-20261001/net-bench/source-provider/disassembly.txt,141,observation,text,73:	bf 61 00 00 00 00 00 00	r1 = r6
+r-structops-20261001/net-bench/source-provider/disassembly.txt,142,observation,text,74:	b7 02 00 00 00 00 00 00	r2 = 0x0
+r-structops-20261001/net-bench/source-provider/disassembly.txt,147,observation,text,76:	bf 81 00 00 00 00 00 00	r1 = r8
+r-structops-20261001/net-bench/source-provider/disassembly.txt,150,observation,text,77:	63 71 a8 00 00 00 00 00	*(u32 *)(r1 + 0xa8) = r7
+r-structops-20261001/net-bench/source-provider/disassembly.txt,151,observation,text,78:	b7 00 00 00 00 00 00 00	r0 = 0x0
+r-structops-20261001/net-bench/source-provider/disassembly.txt,152,observation,text,79:	63 01 ac 00 00 00 00 00	*(u32 *)(r1 + 0xac) = r0
+r-structops-20261001/net-bench/source-provider/front-end.log,1,observation,text,dummy ir compile_exit=0 out=/workspaces/repository/results/r-structops-20261001/net-bench/source-provider/source
+r-structops-20261001/net-bench/source-provider/front-end.log,1,field,compile_exit,0
+r-structops-20261001/net-bench/source-provider/front-end.log,1,field,out,/workspaces/repository/results/r-structops-20261001/net-bench/source-provider/source
+r-structops-20261001/net-bench/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+r-structops-20261001/net-bench/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+r-structops-20261001/net-bench/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+r-structops-20261001/net-bench/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+r-structops-20261001/net-bench/command.txt,3,observation,text,run=/workspaces/repository/results/r-structops-20261001/net-bench
+r-structops-20261001/net-bench/command.txt,3,field,run,/workspaces/repository/results/r-structops-20261001/net-bench
+r-structops-20261001/net-bench/source-provider.log,1,observation,text,M2_SOURCE_OBJECT=/workspaces/repository/results/r-structops-20261001/net-bench/source-provider/dummy-provider.bpf.o
+r-structops-20261001/net-bench/source-provider.log,1,field,M2_SOURCE_OBJECT,/workspaces/repository/results/r-structops-20261001/net-bench/source-provider/dummy-provider.bpf.o
+r-structops-20261001/net-bench/package.log,1,observation,text,M2_PACKAGE provider_insns=81
+r-structops-20261001/net-bench/package.log,1,field,provider_insns,81
+r-structops-20261001/net-bench-2/qemu-exit-code.txt,1,observation,text,1
+r-structops-20261001/net-bench-2/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00163-g596e8f0f5780-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #49 SMP PREEMPT_DYNAMIC Thu Oct  1 19:18:13 UTC 2026"
+r-structops-20261001/net-bench-2/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
+r-structops-20261001/net-bench-2/guest.log,16,field,console,ttyS0
+r-structops-20261001/net-bench-2/guest.log,16,field,init,/init
+r-structops-20261001/net-bench-2/guest.log,16,field,panic,-1
+r-structops-20261001/net-bench-2/guest.log,64,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+r-structops-20261001/net-bench-2/guest.log,74,observation,text,[    0.002472] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+r-structops-20261001/net-bench-2/guest.log,172,observation,text,"[    2.552029] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
+r-structops-20261001/net-bench-2/guest.log,268,observation,text,"[    3.495038]   ""trace_clock=local"""
+r-structops-20261001/net-bench-2/guest.log,268,field,trace_clock,"local"""
+r-structops-20261001/net-bench-2/guest.log,318,observation,text,DUMMY_INSMOD_RC=0
+r-structops-20261001/net-bench-2/guest.log,318,field,DUMMY_INSMOD_RC,0
+r-structops-20261001/net-bench-2/guest.log,322,observation,text,"L1_BENCH kind=dummy-xmit phase=direct-native calls=5000 median_ns=513 samples_ns=513,521,501"
+r-structops-20261001/net-bench-2/guest.log,322,field,kind,dummy-xmit
+r-structops-20261001/net-bench-2/guest.log,322,field,phase,direct-native
+r-structops-20261001/net-bench-2/guest.log,322,field,calls,5000
+r-structops-20261001/net-bench-2/guest.log,322,field,median_ns,513
+r-structops-20261001/net-bench-2/guest.log,322,field,samples_ns,"513,521,501"
+r-structops-20261001/net-bench-2/guest.log,324,observation,text,"L1_BENCH kind=dummy-xmit phase=l1-native calls=5000 median_ns=578 samples_ns=578,557,579"
+r-structops-20261001/net-bench-2/guest.log,324,field,kind,dummy-xmit
+r-structops-20261001/net-bench-2/guest.log,324,field,phase,l1-native
+r-structops-20261001/net-bench-2/guest.log,324,field,calls,5000
+r-structops-20261001/net-bench-2/guest.log,324,field,median_ns,578
+r-structops-20261001/net-bench-2/guest.log,324,field,samples_ns,"578,557,579"
+r-structops-20261001/net-bench-2/guest.log,326,observation,text,M2_TRAFFIC phase=native before=30200 after=30205 ping_status=256
+r-structops-20261001/net-bench-2/guest.log,326,field,phase,native
+r-structops-20261001/net-bench-2/guest.log,326,field,before,30200
+r-structops-20261001/net-bench-2/guest.log,326,field,after,30205
+r-structops-20261001/net-bench-2/guest.log,326,field,ping_status,256
+r-structops-20261001/net-bench-2/guest.log,328,observation,text,M2_TRAFFIC phase=fault-rollback before=30205 after=30210 ping_status=256
+r-structops-20261001/net-bench-2/guest.log,328,field,phase,fault-rollback
+r-structops-20261001/net-bench-2/guest.log,328,field,before,30205
+r-structops-20261001/net-bench-2/guest.log,328,field,after,30210
+r-structops-20261001/net-bench-2/guest.log,328,field,ping_status,256
+r-structops-20261001/net-bench-2/guest.log,330,observation,text,M2_FAULT linux=15115 component=0 faults=1
+r-structops-20261001/net-bench-2/guest.log,330,field,linux,15115
+r-structops-20261001/net-bench-2/guest.log,330,field,component,0
+r-structops-20261001/net-bench-2/guest.log,330,field,faults,1
+r-structops-20261001/net-bench-2/guest.log,332,observation,text,M2_STOCK_VERIFIER_PASS provider_fd=5
+r-structops-20261001/net-bench-2/guest.log,332,field,provider_fd,5
+r-structops-20261001/net-bench-2/guest.log,334,observation,text,M2_PUBLISHED handle=3808428033 role=3808428034
+r-structops-20261001/net-bench-2/guest.log,334,field,handle,3808428033
+r-structops-20261001/net-bench-2/guest.log,334,field,role,3808428034
+r-structops-20261001/net-bench-2/guest.log,336,observation,text,M2_TRAFFIC phase=component before=30210 after=30215 ping_status=256
+r-structops-20261001/net-bench-2/guest.log,336,field,phase,component
+r-structops-20261001/net-bench-2/guest.log,336,field,before,30210
+r-structops-20261001/net-bench-2/guest.log,336,field,after,30215
+r-structops-20261001/net-bench-2/guest.log,336,field,ping_status,256
+r-structops-20261001/net-bench-2/guest.log,338,observation,text,M2_COMPONENT linux=15116 component=7 faults=1
+r-structops-20261001/net-bench-2/guest.log,338,field,linux,15116
+r-structops-20261001/net-bench-2/guest.log,338,field,component,7
+r-structops-20261001/net-bench-2/guest.log,338,field,faults,1
+r-structops-20261001/net-bench-2/guest.log,346,observation,text,M2_ALL_OPS xmit=5 validate=1 rx_mode=2 mac=1 stats=11 carrier=2 faults=1
+r-structops-20261001/net-bench-2/guest.log,346,field,xmit,5
+r-structops-20261001/net-bench-2/guest.log,346,field,validate,1
+r-structops-20261001/net-bench-2/guest.log,346,field,rx_mode,2
+r-structops-20261001/net-bench-2/guest.log,346,field,mac,1
+r-structops-20261001/net-bench-2/guest.log,346,field,stats,11
+r-structops-20261001/net-bench-2/guest.log,346,field,carrier,2
+r-structops-20261001/net-bench-2/guest.log,346,field,faults,1
+r-structops-20261001/net-bench-2/guest.log,348,observation,text,"L1_BENCH kind=dummy-xmit phase=l1-component calls=5000 median_ns=654 samples_ns=7030,637,654"
+r-structops-20261001/net-bench-2/guest.log,348,field,kind,dummy-xmit
+r-structops-20261001/net-bench-2/guest.log,348,field,phase,l1-component
+r-structops-20261001/net-bench-2/guest.log,348,field,calls,5000
+r-structops-20261001/net-bench-2/guest.log,348,field,median_ns,654
+r-structops-20261001/net-bench-2/guest.log,348,field,samples_ns,"7030,637,654"
+r-structops-20261001/net-bench-2/guest.log,350,observation,text,M2_TRAFFIC phase=return-native before=45315 after=45320 ping_status=256
+r-structops-20261001/net-bench-2/guest.log,350,field,phase,return-native
+r-structops-20261001/net-bench-2/guest.log,350,field,before,45315
+r-structops-20261001/net-bench-2/guest.log,350,field,after,45320
+r-structops-20261001/net-bench-2/guest.log,350,field,ping_status,256
+r-structops-20261001/net-bench-2/guest.log,352,observation,text,M2_ORACLE_PASS packets=45320 fault_rollback=1 component_entries=22
+r-structops-20261001/net-bench-2/guest.log,352,field,packets,45320
+r-structops-20261001/net-bench-2/guest.log,352,field,fault_rollback,1
+r-structops-20261001/net-bench-2/guest.log,352,field,component_entries,22
+r-structops-20261001/net-bench-2/guest.log,354,observation,text,M2_ORACLE_RC=0
+r-structops-20261001/net-bench-2/guest.log,354,field,M2_ORACLE_RC,0
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,7,observation,text,0:	bf 16 00 00 00 00 00 00	r6 = r1
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,10,observation,text,2:	bf 61 00 00 00 00 00 00	r1 = r6
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,11,observation,text,3:	bf 02 00 00 00 00 00 00	r2 = r0
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,14,observation,text,5:	bf 61 00 00 00 00 00 00	r1 = r6
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,17,observation,text,7:	bf 61 00 00 00 00 00 00	r1 = r6
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,20,observation,text,9:	b7 00 00 00 00 00 00 00	r0 = 0x0
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,34,observation,text,15:	b7 00 00 00 00 00 00 00	r0 = 0x0
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,40,observation,text,0:	b7 00 00 00 16 00 00 00	r0 = 0x16
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,41,observation,text,1:	61 12 00 00 00 00 00 00	r2 = *(u32 *)(r1 + 0x0)
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,42,observation,text,2:	55 02 4d 00 01 00 00 00	if r2 != 0x1 goto +0x4d <LBB4_27>
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,43,observation,text,3:	79 16 10 00 00 00 00 00	r6 = *(u64 *)(r1 + 0x10)
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,44,observation,text,4:	15 06 4b 00 00 00 00 00	if r6 == 0x0 goto +0x4b <LBB4_27>
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,45,observation,text,5:	b7 00 00 00 5f 00 00 00	r0 = 0x5f
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,46,observation,text,6:	79 12 08 00 00 00 00 00	r2 = *(u64 *)(r1 + 0x8)
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,48,observation,text,8:	15 02 18 00 01 00 00 00	if r2 == 0x1 goto +0x18 <LBB4_9>
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,49,observation,text,9:	15 02 2c 00 02 00 00 00	if r2 == 0x2 goto +0x2c <LBB4_11>
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,50,observation,text,10:	15 02 01 00 03 00 00 00	if r2 == 0x3 goto +0x1 <LBB4_14>
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,54,observation,text,12:	b7 07 00 00 00 00 00 00	r7 = 0x0
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,55,observation,text,13:	61 12 20 00 00 00 00 00	r2 = *(u32 *)(r1 + 0x20)
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,56,observation,text,14:	b7 00 00 00 16 00 00 00	r0 = 0x16
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,57,observation,text,15:	15 02 3d 00 00 00 00 00	if r2 == 0x0 goto +0x3d <LBB4_26>
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,61,observation,text,17:	15 02 1d 00 04 00 00 00	if r2 == 0x4 goto +0x1d <LBB4_15>
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,62,observation,text,18:	15 02 2c 00 05 00 00 00	if r2 == 0x5 goto +0x2c <LBB4_17>
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,63,observation,text,19:	15 02 01 00 06 00 00 00	if r2 == 0x6 goto +0x1 <LBB4_20>
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,67,observation,text,21:	61 12 20 00 00 00 00 00	r2 = *(u32 *)(r1 + 0x20)
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,68,observation,text,22:	b7 00 00 00 16 00 00 00	r0 = 0x16
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,69,observation,text,23:	55 02 38 00 01 00 00 00	if r2 != 0x1 goto +0x38 <LBB4_27>
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,70,observation,text,24:	71 12 28 00 00 00 00 00	r2 = *(u8 *)(r1 + 0x28)
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,72,observation,text,26:	bf 18 00 00 00 00 00 00	r8 = r1
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,73,observation,text,27:	15 02 2c 00 00 00 00 00	if r2 == 0x0 goto +0x2c <LBB4_24>
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,74,observation,text,28:	bf 61 00 00 00 00 00 00	r1 = r6
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,75,observation,text,29:	b7 02 00 00 01 00 00 00	r2 = 0x1
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,78,observation,text,31:	b7 07 00 00 00 00 00 00	r7 = 0x0
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,82,observation,text,33:	61 12 20 00 00 00 00 00	r2 = *(u32 *)(r1 + 0x20)
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,83,observation,text,34:	b7 00 00 00 16 00 00 00	r0 = 0x16
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,84,observation,text,35:	55 02 2c 00 08 00 00 00	if r2 != 0x8 goto +0x2c <LBB4_27>
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,85,observation,text,36:	bf 17 00 00 00 00 00 00	r7 = r1
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,86,observation,text,37:	bf 61 00 00 00 00 00 00	r1 = r6
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,89,observation,text,39:	bf 61 00 00 00 00 00 00	r1 = r6
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,90,observation,text,40:	bf 02 00 00 00 00 00 00	r2 = r0
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,93,observation,text,42:	bf 61 00 00 00 00 00 00	r1 = r6
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,96,observation,text,44:	bf 61 00 00 00 00 00 00	r1 = r6
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,102,observation,text,47:	61 12 20 00 00 00 00 00	r2 = *(u32 *)(r1 + 0x20)
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,103,observation,text,48:	b7 00 00 00 16 00 00 00	r0 = 0x16
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,104,observation,text,49:	55 02 1e 00 10 00 00 00	if r2 != 0x10 goto +0x1e <LBB4_27>
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,105,observation,text,50:	bf 17 00 00 00 00 00 00	r7 = r1
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,106,observation,text,51:	bf 61 00 00 00 00 00 00	r1 = r6
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,112,observation,text,54:	61 12 20 00 00 00 00 00	r2 = *(u32 *)(r1 + 0x20)
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,113,observation,text,55:	b7 00 00 00 16 00 00 00	r0 = 0x16
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,114,observation,text,56:	55 02 17 00 00 00 00 00	if r2 != 0x0 goto +0x17 <LBB4_27>
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,115,observation,text,57:	bf 17 00 00 00 00 00 00	r7 = r1
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,116,observation,text,58:	bf 61 00 00 00 00 00 00	r1 = r6
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,121,observation,text,60:	bf 71 00 00 00 00 00 00	r1 = r7
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,122,observation,text,61:	bf 07 00 00 00 00 00 00	r7 = r0
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,126,observation,text,63:	61 12 20 00 00 00 00 00	r2 = *(u32 *)(r1 + 0x20)
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,127,observation,text,64:	b7 00 00 00 16 00 00 00	r0 = 0x16
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,128,observation,text,65:	55 02 0e 00 00 00 00 00	if r2 != 0x0 goto +0xe <LBB4_27>
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,129,observation,text,66:	bf 17 00 00 00 00 00 00	r7 = r1
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,130,observation,text,67:	bf 61 00 00 00 00 00 00	r1 = r6
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,135,observation,text,69:	bf 71 00 00 00 00 00 00	r1 = r7
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,136,observation,text,70:	b7 07 00 00 00 00 00 00	r7 = 0x0
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,140,observation,text,72:	b7 07 00 00 00 00 00 00	r7 = 0x0
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,141,observation,text,73:	bf 61 00 00 00 00 00 00	r1 = r6
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,142,observation,text,74:	b7 02 00 00 00 00 00 00	r2 = 0x0
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,147,observation,text,76:	bf 81 00 00 00 00 00 00	r1 = r8
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,150,observation,text,77:	63 71 a8 00 00 00 00 00	*(u32 *)(r1 + 0xa8) = r7
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,151,observation,text,78:	b7 00 00 00 00 00 00 00	r0 = 0x0
+r-structops-20261001/net-bench-2/source-provider/disassembly.txt,152,observation,text,79:	63 01 ac 00 00 00 00 00	*(u32 *)(r1 + 0xac) = r0
+r-structops-20261001/net-bench-2/source-provider/front-end.log,1,observation,text,dummy ir compile_exit=0 out=/workspaces/repository/results/r-structops-20261001/net-bench-2/source-provider/source
+r-structops-20261001/net-bench-2/source-provider/front-end.log,1,field,compile_exit,0
+r-structops-20261001/net-bench-2/source-provider/front-end.log,1,field,out,/workspaces/repository/results/r-structops-20261001/net-bench-2/source-provider/source
+r-structops-20261001/net-bench-2/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+r-structops-20261001/net-bench-2/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+r-structops-20261001/net-bench-2/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+r-structops-20261001/net-bench-2/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+r-structops-20261001/net-bench-2/command.txt,3,observation,text,run=/workspaces/repository/results/r-structops-20261001/net-bench-2
+r-structops-20261001/net-bench-2/command.txt,3,field,run,/workspaces/repository/results/r-structops-20261001/net-bench-2
+r-structops-20261001/net-bench-2/source-provider.log,1,observation,text,M2_SOURCE_OBJECT=/workspaces/repository/results/r-structops-20261001/net-bench-2/source-provider/dummy-provider.bpf.o
+r-structops-20261001/net-bench-2/source-provider.log,1,field,M2_SOURCE_OBJECT,/workspaces/repository/results/r-structops-20261001/net-bench-2/source-provider/dummy-provider.bpf.o
+r-structops-20261001/net-bench-2/package.log,1,observation,text,M2_PACKAGE provider_insns=81
+r-structops-20261001/net-bench-2/package.log,1,field,provider_insns,81
+r-structops-20261001/char-bench-run.log,1,observation,text,M3_RUN=/workspaces/repository/results/r-structops-20261001/char-bench QEMU_RC=1
+r-structops-20261001/char-bench-run.log,1,field,M3_RUN,/workspaces/repository/results/r-structops-20261001/char-bench
+r-structops-20261001/char-bench-run.log,1,field,QEMU_RC,1
+r-structops-20261001/identities.txt,1,observation,text,kernel_gitlink_at_probe=df1612176
+r-structops-20261001/identities.txt,1,field,kernel_gitlink_at_probe,df1612176
+r-structops-20261001/identities.txt,2,observation,text,probe_and_char_image=0c30a001d98545da9fc41bc780accd5478d2b39048376af9e4978a0cb4b84487  .build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+r-structops-20261001/identities.txt,2,field,probe_and_char_image,0c30a001d98545da9fc41bc780accd5478d2b39048376af9e4978a0cb4b84487
+r-structops-20261001/identities.txt,3,observation,text,net_image=199bb308dfc0560123d10dd43dd9452202627157914c3e8660c4ad8d9cec75e5  .build/kernel-x86_64/arch/x86/boot/bzImage
+r-structops-20261001/identities.txt,3,field,net_image,199bb308dfc0560123d10dd43dd9452202627157914c3e8660c4ad8d9cec75e5
+r-structops-20261001/identities.txt,4,observation,text,net_dummy_module=17f8f36634c66dd0e6dbb150ca4a5e17c2a3691ff6ee69e523bee32d2880bb24  .build/kernel-x86_64/drivers/net/dummy.ko
+r-structops-20261001/identities.txt,4,field,net_dummy_module,17f8f36634c66dd0e6dbb150ca4a5e17c2a3691ff6ee69e523bee32d2880bb24
+r-structops-20261001/identities.txt,5,observation,text,net_module_vermagic=7.1.8-00163-g596e8f0f5780-dirty SMP preempt mod_unload
+r-structops-20261001/identities.txt,5,field,net_module_vermagic,7.1.8-00163-g596e8f0f5780-dirty
+r-structops-20261001/identities.txt,6,observation,text,clang=Ubuntu clang version 18.1.3 (1ubuntu1)
+r-structops-20261001/identities.txt,6,field,clang,Ubuntu
+r-structops-20261001/identities.txt,7,observation,text,cc=cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+r-structops-20261001/identities.txt,7,field,cc,cc
+r-structops-20261001/identities.txt,8,observation,text,libbpf_archive=3dcbdec2cc85abf33e052630b4f37869ed26886d36ff05c1451b9f0ad5c9f4e2  kernel/tools/bpf/bpftool/libbpf/libbpf.a
+r-structops-20261001/identities.txt,8,field,libbpf_archive,3dcbdec2cc85abf33e052630b4f37869ed26886d36ff05c1451b9f0ad5c9f4e2
+r-structops-20261001/probe-kvm/console.log,13,observation,text,"[    0.000000] Linux version 7.1.8-00162-gdf16121768f2 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #4 SMP PREEMPT_DYNAMIC Thu Oct  1 13:53:50 UTC 2026"
+r-structops-20261001/probe-kvm/console.log,15,observation,text,[    0.000000] Command line: console=ttyS0 panic=-1 kunit.enable=0
+r-structops-20261001/probe-kvm/console.log,15,field,console,ttyS0
+r-structops-20261001/probe-kvm/console.log,15,field,panic,-1
+r-structops-20261001/probe-kvm/console.log,15,field,kunit.enable,0
+r-structops-20261001/probe-kvm/console.log,55,observation,text,[    0.000000] last_pfn = 0x3ffe0 max_arch_pfn = 0x400000000
+r-structops-20261001/probe-kvm/console.log,65,observation,text,[    0.002318] last_pfn = 0x3ffe0 max_arch_pfn = 0x400000000
+r-structops-20261001/probe-kvm/console.log,219,observation,text,[    0.748856] workingset: timestamp_bits=56 (anon: 52) max_order=18 bucket_order=0 (anon: 0)
+r-structops-20261001/probe-kvm/console.log,219,field,timestamp_bits,56
+r-structops-20261001/probe-kvm/console.log,219,field,max_order,18
+r-structops-20261001/probe-kvm/console.log,219,field,bucket_order,0
+r-structops-20261001/probe-kvm/console.log,249,observation,text,"[    0.793528] 00:04: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
+r-structops-20261001/probe-kvm/console.log,307,observation,text,"[    0.893821]   ""trace_clock=local"""
+r-structops-20261001/probe-kvm/console.log,307,field,trace_clock,"local"""
+r-structops-20261001/probe-kvm/console.log,337,observation,text,STRUCTOPS_BTF type=file_operations id=73475 members=34 wrapper_id=-2
+r-structops-20261001/probe-kvm/console.log,337,field,type,file_operations
+r-structops-20261001/probe-kvm/console.log,337,field,id,73475
+r-structops-20261001/probe-kvm/console.log,337,field,members,34
+r-structops-20261001/probe-kvm/console.log,337,field,wrapper_id,-2
+r-structops-20261001/probe-kvm/console.log,341,observation,text,STRUCTOPS_LOAD type=file_operations rc=-3 errno=3
+r-structops-20261001/probe-kvm/console.log,341,field,type,file_operations
+r-structops-20261001/probe-kvm/console.log,341,field,rc,-3
+r-structops-20261001/probe-kvm/console.log,341,field,errno,3
+r-structops-20261001/probe-kvm/console.log,343,observation,text,STRUCTOPS_BTF type=net_device_ops id=84592 members=86 wrapper_id=-2
+r-structops-20261001/probe-kvm/console.log,343,field,type,net_device_ops
+r-structops-20261001/probe-kvm/console.log,343,field,id,84592
+r-structops-20261001/probe-kvm/console.log,343,field,members,86
+r-structops-20261001/probe-kvm/console.log,343,field,wrapper_id,-2
+r-structops-20261001/probe-kvm/console.log,347,observation,text,STRUCTOPS_LOAD type=net_device_ops rc=-3 errno=3
+r-structops-20261001/probe-kvm/console.log,347,field,type,net_device_ops
+r-structops-20261001/probe-kvm/console.log,347,field,rc,-3
+r-structops-20261001/probe-kvm/console.log,347,field,errno,3
+r-structops-20261001/probe-kvm/console.log,349,observation,text,STRUCTOPS_UNREGISTERED_PASS targets=2
+r-structops-20261001/probe-kvm/console.log,349,field,targets,2
+r-structops-20261001/probe-kvm/console.log,351,observation,text,EBPFOS_ISA_DEBUG_EXIT status=0
+r-structops-20261001/probe-kvm/console.log,351,field,status,0
+r-structops-20261001/probe-kvm/generated/manifest.json,0,json,.length,2
+r-structops-20261001/probe-kvm/generated/manifest.json,0,json,[0].type,file_operations
+r-structops-20261001/probe-kvm/generated/manifest.json,0,json,[0].btf_id,73475
+r-structops-20261001/probe-kvm/generated/manifest.json,0,json,[0].size,272
+r-structops-20261001/probe-kvm/generated/manifest.json,0,json,[0].members,34
+r-structops-20261001/probe-kvm/generated/manifest.json,0,json,[0].callback,read
+r-structops-20261001/probe-kvm/generated/manifest.json,0,json,[0].prototype,"ssize_t  (struct file *, char *, size_t, loff_t *)"
+r-structops-20261001/probe-kvm/generated/manifest.json,0,json,[1].type,net_device_ops
+r-structops-20261001/probe-kvm/generated/manifest.json,0,json,[1].btf_id,84592
+r-structops-20261001/probe-kvm/generated/manifest.json,0,json,[1].size,688
+r-structops-20261001/probe-kvm/generated/manifest.json,0,json,[1].members,86
+r-structops-20261001/probe-kvm/generated/manifest.json,0,json,[1].callback,ndo_start_xmit
+r-structops-20261001/probe-kvm/generated/manifest.json,0,json,[1].prototype,"netdev_tx_t  (struct sk_buff *, struct net_device *)"
+r-structops-20261001/modules-build.log,13,observation,text,ERROR: modpost: missing MODULE_LICENSE() in drivers/net/dummy.o
+r-structops-20261001/modules-build.log,15,observation,text,ERROR: modpost: missing MODULE_LICENSE() in drivers/net/veth.o
+r-structops-20261001/modules-build.log,17,observation,text,"ERROR: modpost: ""__SCK__cond_resched"" [drivers/net/dummy.ko] undefined!"
+r-structops-20261001/modules-build.log,18,observation,text,"ERROR: modpost: ""__SCK__WARN_trap"" [drivers/net/veth.ko] undefined!"
+r-structops-20261001/modules-build.log,19,observation,text,"ERROR: modpost: ""__SCK__might_resched"" [drivers/net/veth.ko] undefined!"
+r-structops-20261001/modules-build.log,20,observation,text,make[3]: *** [/workspaces/repository/kernel/scripts/Makefile.modpost:147: Module.symvers] Error 1
+r-structops-20261001/modules-build.log,21,observation,text,make[2]: *** [/workspaces/repository/kernel/Makefile:2145: single_modules] Error 2
+r-structops-20261001/modules-build.log,22,observation,text,make[1]: *** [/workspaces/repository/kernel/Makefile:248: __sub-make] Error 2
+r-structops-20261001/modules-build.log,24,observation,text,make: *** [Makefile:248: __sub-make] Error 2
+r-structops-20261001/net-bench-2-run.log,1,observation,text,M2_RUN=/workspaces/repository/results/r-structops-20261001/net-bench-2 QEMU_RC=1
+r-structops-20261001/net-bench-2-run.log,1,field,M2_RUN,/workspaces/repository/results/r-structops-20261001/net-bench-2
+r-structops-20261001/net-bench-2-run.log,1,field,QEMU_RC,1
+r-structops-20261001/char-bench/qemu-exit-code.txt,1,observation,text,1
+r-structops-20261001/char-bench/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00162-gdf16121768f2 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #4 SMP PREEMPT_DYNAMIC Thu Oct  1 13:53:50 UTC 2026"
+r-structops-20261001/char-bench/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
+r-structops-20261001/char-bench/guest.log,16,field,console,ttyS0
+r-structops-20261001/char-bench/guest.log,16,field,init,/init
+r-structops-20261001/char-bench/guest.log,16,field,panic,-1
+r-structops-20261001/char-bench/guest.log,64,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+r-structops-20261001/char-bench/guest.log,74,observation,text,[    0.002811] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+r-structops-20261001/char-bench/guest.log,214,observation,text,"[    3.451411]   ""trace_clock=local"""
+r-structops-20261001/char-bench/guest.log,214,field,trace_clock,"local"""
+r-structops-20261001/char-bench/guest.log,266,observation,text,"L1_BENCH kind=mem-null-write phase=direct-native calls=50000 median_ns=127 samples_ns=126,128,127"
+r-structops-20261001/char-bench/guest.log,266,field,kind,mem-null-write
+r-structops-20261001/char-bench/guest.log,266,field,phase,direct-native
+r-structops-20261001/char-bench/guest.log,266,field,calls,50000
+r-structops-20261001/char-bench/guest.log,266,field,median_ns,127
+r-structops-20261001/char-bench/guest.log,266,field,samples_ns,"126,128,127"
+r-structops-20261001/char-bench/guest.log,268,observation,text,M3_LIVE_FD name=null fd=5 inode_route=attached
+r-structops-20261001/char-bench/guest.log,268,field,name,null
+r-structops-20261001/char-bench/guest.log,268,field,fd,5
+r-structops-20261001/char-bench/guest.log,268,field,inode_route,attached
+r-structops-20261001/char-bench/guest.log,270,observation,text,M3_READ name=null count=0 errno=0
+r-structops-20261001/char-bench/guest.log,270,field,name,null
+r-structops-20261001/char-bench/guest.log,270,field,count,0
+r-structops-20261001/char-bench/guest.log,270,field,errno,0
+r-structops-20261001/char-bench/guest.log,272,observation,text,M3_WRITE name=null count=64 errno=0
+r-structops-20261001/char-bench/guest.log,272,field,name,null
+r-structops-20261001/char-bench/guest.log,272,field,count,64
+r-structops-20261001/char-bench/guest.log,272,field,errno,0
+r-structops-20261001/char-bench/guest.log,274,observation,text,M3_LLSEEK name=null pos=0 errno=0
+r-structops-20261001/char-bench/guest.log,274,field,name,null
+r-structops-20261001/char-bench/guest.log,274,field,pos,0
+r-structops-20261001/char-bench/guest.log,274,field,errno,0
+r-structops-20261001/char-bench/guest.log,276,observation,text,M3_NATIVE_ROUTE name=null linux_entries=3
+r-structops-20261001/char-bench/guest.log,276,field,name,null
+r-structops-20261001/char-bench/guest.log,276,field,linux_entries,3
+r-structops-20261001/char-bench/guest.log,278,observation,text,"L1_BENCH kind=mem-null-write phase=l1-native calls=50000 median_ns=190 samples_ns=190,196,189"
+r-structops-20261001/char-bench/guest.log,278,field,kind,mem-null-write
+r-structops-20261001/char-bench/guest.log,278,field,phase,l1-native
+r-structops-20261001/char-bench/guest.log,278,field,calls,50000
+r-structops-20261001/char-bench/guest.log,278,field,median_ns,190
+r-structops-20261001/char-bench/guest.log,278,field,samples_ns,"190,196,189"
+r-structops-20261001/char-bench/guest.log,280,observation,text,M3_READ name=null count=0 errno=0
+r-structops-20261001/char-bench/guest.log,280,field,name,null
+r-structops-20261001/char-bench/guest.log,280,field,count,0
+r-structops-20261001/char-bench/guest.log,280,field,errno,0
+r-structops-20261001/char-bench/guest.log,282,observation,text,M3_WRITE name=null count=64 errno=0
+r-structops-20261001/char-bench/guest.log,282,field,name,null
+r-structops-20261001/char-bench/guest.log,282,field,count,64
+r-structops-20261001/char-bench/guest.log,282,field,errno,0
+r-structops-20261001/char-bench/guest.log,284,observation,text,M3_LLSEEK name=null pos=0 errno=0
+r-structops-20261001/char-bench/guest.log,284,field,name,null
+r-structops-20261001/char-bench/guest.log,284,field,pos,0
+r-structops-20261001/char-bench/guest.log,284,field,errno,0
+r-structops-20261001/char-bench/guest.log,286,observation,text,M3_FAULT_FALLBACK_PASS name=null linux_entries=151006
+r-structops-20261001/char-bench/guest.log,286,field,name,null
+r-structops-20261001/char-bench/guest.log,286,field,linux_entries,151006
+r-structops-20261001/char-bench/guest.log,288,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=6
+r-structops-20261001/char-bench/guest.log,288,field,provider_fd,6
+r-structops-20261001/char-bench/guest.log,290,observation,text,M3_PUBLISHED handle=3825205249 role=3825205505
+r-structops-20261001/char-bench/guest.log,290,field,handle,3825205249
+r-structops-20261001/char-bench/guest.log,290,field,role,3825205505
+r-structops-20261001/char-bench/guest.log,292,observation,text,M3_READ name=null count=0 errno=0
+r-structops-20261001/char-bench/guest.log,292,field,name,null
+r-structops-20261001/char-bench/guest.log,292,field,count,0
+r-structops-20261001/char-bench/guest.log,292,field,errno,0
+r-structops-20261001/char-bench/guest.log,294,observation,text,M3_WRITE name=null count=64 errno=0
+r-structops-20261001/char-bench/guest.log,294,field,name,null
+r-structops-20261001/char-bench/guest.log,294,field,count,64
+r-structops-20261001/char-bench/guest.log,294,field,errno,0
+r-structops-20261001/char-bench/guest.log,296,observation,text,M3_LLSEEK name=null pos=0 errno=0
+r-structops-20261001/char-bench/guest.log,296,field,name,null
+r-structops-20261001/char-bench/guest.log,296,field,pos,0
+r-structops-20261001/char-bench/guest.log,296,field,errno,0
+r-structops-20261001/char-bench/guest.log,298,observation,text,M3_VECTOR name=null read=0 write=64
+r-structops-20261001/char-bench/guest.log,298,field,name,null
+r-structops-20261001/char-bench/guest.log,298,field,read,0
+r-structops-20261001/char-bench/guest.log,298,field,write,64
+r-structops-20261001/char-bench/guest.log,300,observation,text,"L1_BENCH kind=mem-null-write phase=l1-component calls=50000 median_ns=6073 samples_ns=12929,6073,5076"
+r-structops-20261001/char-bench/guest.log,300,field,kind,mem-null-write
+r-structops-20261001/char-bench/guest.log,300,field,phase,l1-component
+r-structops-20261001/char-bench/guest.log,300,field,calls,50000
+r-structops-20261001/char-bench/guest.log,300,field,median_ns,6073
+r-structops-20261001/char-bench/guest.log,300,field,samples_ns,"12929,6073,5076"
+r-structops-20261001/char-bench/guest.log,302,observation,text,M3_SOURCE_TAKEOVER_PASS name=null
+r-structops-20261001/char-bench/guest.log,302,field,name,null
+r-structops-20261001/char-bench/guest.log,304,observation,text,M3_READ name=null count=0 errno=0
+r-structops-20261001/char-bench/guest.log,304,field,name,null
+r-structops-20261001/char-bench/guest.log,304,field,count,0
+r-structops-20261001/char-bench/guest.log,304,field,errno,0
+r-structops-20261001/char-bench/guest.log,306,observation,text,M3_WRITE name=null count=64 errno=0
+r-structops-20261001/char-bench/guest.log,306,field,name,null
+r-structops-20261001/char-bench/guest.log,306,field,count,64
+r-structops-20261001/char-bench/guest.log,306,field,errno,0
+r-structops-20261001/char-bench/guest.log,308,observation,text,M3_LLSEEK name=null pos=0 errno=0
+r-structops-20261001/char-bench/guest.log,308,field,name,null
+r-structops-20261001/char-bench/guest.log,308,field,pos,0
+r-structops-20261001/char-bench/guest.log,308,field,errno,0
+r-structops-20261001/char-bench/guest.log,310,observation,text,M3_LIVE_FD name=zero fd=5 inode_route=attached
+r-structops-20261001/char-bench/guest.log,310,field,name,zero
+r-structops-20261001/char-bench/guest.log,310,field,fd,5
+r-structops-20261001/char-bench/guest.log,310,field,inode_route,attached
+r-structops-20261001/char-bench/guest.log,312,observation,text,M3_READ name=zero count=64 errno=0
+r-structops-20261001/char-bench/guest.log,312,field,name,zero
+r-structops-20261001/char-bench/guest.log,312,field,count,64
+r-structops-20261001/char-bench/guest.log,312,field,errno,0
+r-structops-20261001/char-bench/guest.log,314,observation,text,M3_WRITE name=zero count=64 errno=0
+r-structops-20261001/char-bench/guest.log,314,field,name,zero
+r-structops-20261001/char-bench/guest.log,314,field,count,64
+r-structops-20261001/char-bench/guest.log,314,field,errno,0
+r-structops-20261001/char-bench/guest.log,316,observation,text,M3_LLSEEK name=zero pos=0 errno=0
+r-structops-20261001/char-bench/guest.log,316,field,name,zero
+r-structops-20261001/char-bench/guest.log,316,field,pos,0
+r-structops-20261001/char-bench/guest.log,316,field,errno,0
+r-structops-20261001/char-bench/guest.log,318,observation,text,M3_NATIVE_ROUTE name=zero linux_entries=3
+r-structops-20261001/char-bench/guest.log,318,field,name,zero
+r-structops-20261001/char-bench/guest.log,318,field,linux_entries,3
+r-structops-20261001/char-bench/guest.log,320,observation,text,M3_READ name=zero count=64 errno=0
+r-structops-20261001/char-bench/guest.log,320,field,name,zero
+r-structops-20261001/char-bench/guest.log,320,field,count,64
+r-structops-20261001/char-bench/guest.log,320,field,errno,0
+r-structops-20261001/char-bench/guest.log,322,observation,text,M3_WRITE name=zero count=64 errno=0
+r-structops-20261001/char-bench/guest.log,322,field,name,zero
+r-structops-20261001/char-bench/guest.log,322,field,count,64
+r-structops-20261001/char-bench/guest.log,322,field,errno,0
+r-structops-20261001/char-bench/guest.log,324,observation,text,M3_LLSEEK name=zero pos=0 errno=0
+r-structops-20261001/char-bench/guest.log,324,field,name,zero
+r-structops-20261001/char-bench/guest.log,324,field,pos,0
+r-structops-20261001/char-bench/guest.log,324,field,errno,0
+r-structops-20261001/char-bench/guest.log,326,observation,text,M3_FAULT_FALLBACK_PASS name=zero linux_entries=6
+r-structops-20261001/char-bench/guest.log,326,field,name,zero
+r-structops-20261001/char-bench/guest.log,326,field,linux_entries,6
+r-structops-20261001/char-bench/guest.log,328,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=8
+r-structops-20261001/char-bench/guest.log,328,field,provider_fd,8
+r-structops-20261001/char-bench/guest.log,330,observation,text,M3_PUBLISHED handle=3825205250 role=3825205506
+r-structops-20261001/char-bench/guest.log,330,field,handle,3825205250
+r-structops-20261001/char-bench/guest.log,330,field,role,3825205506
+r-structops-20261001/char-bench/guest.log,332,observation,text,M3_READ name=zero count=64 errno=0
+r-structops-20261001/char-bench/guest.log,332,field,name,zero
+r-structops-20261001/char-bench/guest.log,332,field,count,64
+r-structops-20261001/char-bench/guest.log,332,field,errno,0
+r-structops-20261001/char-bench/guest.log,334,observation,text,M3_WRITE name=zero count=64 errno=0
+r-structops-20261001/char-bench/guest.log,334,field,name,zero
+r-structops-20261001/char-bench/guest.log,334,field,count,64
+r-structops-20261001/char-bench/guest.log,334,field,errno,0
+r-structops-20261001/char-bench/guest.log,336,observation,text,M3_LLSEEK name=zero pos=0 errno=0
+r-structops-20261001/char-bench/guest.log,336,field,name,zero
+r-structops-20261001/char-bench/guest.log,336,field,pos,0
+r-structops-20261001/char-bench/guest.log,336,field,errno,0
+r-structops-20261001/char-bench/guest.log,338,observation,text,M3_VECTOR name=zero read=64 write=64
+r-structops-20261001/char-bench/guest.log,338,field,name,zero
+r-structops-20261001/char-bench/guest.log,338,field,read,64
+r-structops-20261001/char-bench/guest.log,338,field,write,64
+r-structops-20261001/char-bench/guest.log,340,observation,text,M3_LARGE_ZERO_READ count=16384
+r-structops-20261001/char-bench/guest.log,340,field,count,16384
+r-structops-20261001/char-bench/guest.log,342,observation,text,M3_SOURCE_TAKEOVER_PASS name=zero
+r-structops-20261001/char-bench/guest.log,342,field,name,zero
+r-structops-20261001/char-bench/guest.log,344,observation,text,M3_READ name=zero count=64 errno=0
+r-structops-20261001/char-bench/guest.log,344,field,name,zero
+r-structops-20261001/char-bench/guest.log,344,field,count,64
+r-structops-20261001/char-bench/guest.log,344,field,errno,0
+r-structops-20261001/char-bench/guest.log,346,observation,text,M3_WRITE name=zero count=64 errno=0
+r-structops-20261001/char-bench/guest.log,346,field,name,zero
+r-structops-20261001/char-bench/guest.log,346,field,count,64
+r-structops-20261001/char-bench/guest.log,346,field,errno,0
+r-structops-20261001/char-bench/guest.log,348,observation,text,M3_LLSEEK name=zero pos=0 errno=0
+r-structops-20261001/char-bench/guest.log,348,field,name,zero
+r-structops-20261001/char-bench/guest.log,348,field,pos,0
+r-structops-20261001/char-bench/guest.log,348,field,errno,0
+r-structops-20261001/char-bench/guest.log,350,observation,text,M3_LIVE_FD name=full fd=5 inode_route=attached
+r-structops-20261001/char-bench/guest.log,350,field,name,full
+r-structops-20261001/char-bench/guest.log,350,field,fd,5
+r-structops-20261001/char-bench/guest.log,350,field,inode_route,attached
+r-structops-20261001/char-bench/guest.log,352,observation,text,M3_READ name=full count=64 errno=0
+r-structops-20261001/char-bench/guest.log,352,field,name,full
+r-structops-20261001/char-bench/guest.log,352,field,count,64
+r-structops-20261001/char-bench/guest.log,352,field,errno,0
+r-structops-20261001/char-bench/guest.log,354,observation,text,M3_WRITE name=full count=-1 errno=28
+r-structops-20261001/char-bench/guest.log,354,field,name,full
+r-structops-20261001/char-bench/guest.log,354,field,count,-1
+r-structops-20261001/char-bench/guest.log,354,field,errno,28
+r-structops-20261001/char-bench/guest.log,356,observation,text,M3_LLSEEK name=full pos=0 errno=0
+r-structops-20261001/char-bench/guest.log,356,field,name,full
+r-structops-20261001/char-bench/guest.log,356,field,pos,0
+r-structops-20261001/char-bench/guest.log,356,field,errno,0
+r-structops-20261001/char-bench/guest.log,358,observation,text,M3_NATIVE_ROUTE name=full linux_entries=3
+r-structops-20261001/char-bench/guest.log,358,field,name,full
+r-structops-20261001/char-bench/guest.log,358,field,linux_entries,3
+r-structops-20261001/char-bench/guest.log,360,observation,text,M3_READ name=full count=64 errno=0
+r-structops-20261001/char-bench/guest.log,360,field,name,full
+r-structops-20261001/char-bench/guest.log,360,field,count,64
+r-structops-20261001/char-bench/guest.log,360,field,errno,0
+r-structops-20261001/char-bench/guest.log,362,observation,text,M3_WRITE name=full count=-1 errno=28
+r-structops-20261001/char-bench/guest.log,362,field,name,full
+r-structops-20261001/char-bench/guest.log,362,field,count,-1
+r-structops-20261001/char-bench/guest.log,362,field,errno,28
+r-structops-20261001/char-bench/guest.log,364,observation,text,M3_LLSEEK name=full pos=0 errno=0
+r-structops-20261001/char-bench/guest.log,364,field,name,full
+r-structops-20261001/char-bench/guest.log,364,field,pos,0
+r-structops-20261001/char-bench/guest.log,364,field,errno,0
+r-structops-20261001/char-bench/guest.log,366,observation,text,M3_FAULT_FALLBACK_PASS name=full linux_entries=6
+r-structops-20261001/char-bench/guest.log,366,field,name,full
+r-structops-20261001/char-bench/guest.log,366,field,linux_entries,6
+r-structops-20261001/char-bench/guest.log,368,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=10
+r-structops-20261001/char-bench/guest.log,368,field,provider_fd,10
+r-structops-20261001/char-bench/guest.log,370,observation,text,M3_PUBLISHED handle=3825205251 role=3825205507
+r-structops-20261001/char-bench/guest.log,370,field,handle,3825205251
+r-structops-20261001/char-bench/guest.log,370,field,role,3825205507
+r-structops-20261001/char-bench/guest.log,372,observation,text,M3_READ name=full count=64 errno=0
+r-structops-20261001/char-bench/guest.log,372,field,name,full
+r-structops-20261001/char-bench/guest.log,372,field,count,64
+r-structops-20261001/char-bench/guest.log,372,field,errno,0
+r-structops-20261001/char-bench/guest.log,374,observation,text,M3_WRITE name=full count=-1 errno=28
+r-structops-20261001/char-bench/guest.log,374,field,name,full
+r-structops-20261001/char-bench/guest.log,374,field,count,-1
+r-structops-20261001/char-bench/guest.log,374,field,errno,28
+r-structops-20261001/char-bench/guest.log,376,observation,text,M3_LLSEEK name=full pos=0 errno=0
+r-structops-20261001/char-bench/guest.log,376,field,name,full
+r-structops-20261001/char-bench/guest.log,376,field,pos,0
+r-structops-20261001/char-bench/guest.log,376,field,errno,0
+r-structops-20261001/char-bench/guest.log,378,observation,text,M3_SOURCE_TAKEOVER_PASS name=full
+r-structops-20261001/char-bench/guest.log,378,field,name,full
+r-structops-20261001/char-bench/guest.log,380,observation,text,M3_READ name=full count=64 errno=0
+r-structops-20261001/char-bench/guest.log,380,field,name,full
+r-structops-20261001/char-bench/guest.log,380,field,count,64
+r-structops-20261001/char-bench/guest.log,380,field,errno,0
+r-structops-20261001/char-bench/guest.log,382,observation,text,M3_WRITE name=full count=-1 errno=28
+r-structops-20261001/char-bench/guest.log,382,field,name,full
+r-structops-20261001/char-bench/guest.log,382,field,count,-1
+r-structops-20261001/char-bench/guest.log,382,field,errno,28
+r-structops-20261001/char-bench/guest.log,384,observation,text,M3_LLSEEK name=full pos=0 errno=0
+r-structops-20261001/char-bench/guest.log,384,field,name,full
+r-structops-20261001/char-bench/guest.log,384,field,pos,0
+r-structops-20261001/char-bench/guest.log,384,field,errno,0
+r-structops-20261001/char-bench/guest.log,386,observation,text,M3_CHAR_NATIVE_PASS
+r-structops-20261001/char-bench/guest.log,390,observation,text,M3_CHAR_ORACLE_RC=0
+r-structops-20261001/char-bench/guest.log,390,field,M3_CHAR_ORACLE_RC,0
+r-structops-20261001/char-bench/source-provider/disassembly.txt,7,observation,text,0:	b7 02 00 00 00 00 00 00	r2 = 0x0
+r-structops-20261001/char-bench/source-provider/disassembly.txt,8,observation,text,1:	7b 21 60 00 00 00 00 00	*(u64 *)(r1 + 0x60) = r2
+r-structops-20261001/char-bench/source-provider/disassembly.txt,9,observation,text,2:	b7 00 00 00 00 00 00 00	r0 = 0x0
+r-structops-20261001/char-bench/source-provider/disassembly.txt,13,observation,text,4:	b7 00 00 00 00 00 00 00	r0 = 0x0
+r-structops-20261001/char-bench/source-provider/disassembly.txt,17,observation,text,6:	bf 30 00 00 00 00 00 00	r0 = r3
+r-structops-20261001/char-bench/source-provider/disassembly.txt,21,observation,text,8:	b7 00 00 00 00 00 00 00	r0 = 0x0
+r-structops-20261001/char-bench/source-provider/disassembly.txt,25,observation,text,10:	bf 26 00 00 00 00 00 00	r6 = r2
+r-structops-20261001/char-bench/source-provider/disassembly.txt,26,observation,text,11:	79 67 00 00 00 00 00 00	r7 = *(u64 *)(r6 + 0x0)
+r-structops-20261001/char-bench/source-provider/disassembly.txt,29,observation,text,13:	bf 01 00 00 00 00 00 00	r1 = r0
+r-structops-20261001/char-bench/source-provider/disassembly.txt,30,observation,text,14:	bf 72 00 00 00 00 00 00	r2 = r7
+r-structops-20261001/char-bench/source-provider/disassembly.txt,33,observation,text,16:	79 64 00 00 00 00 00 00	r4 = *(u64 *)(r6 + 0x0)
+r-structops-20261001/char-bench/source-provider/disassembly.txt,34,observation,text,17:	b7 01 00 00 00 00 00 00	r1 = 0x0
+r-structops-20261001/char-bench/source-provider/disassembly.txt,35,observation,text,18:	b7 03 00 00 01 00 00 00	r3 = 0x1
+r-structops-20261001/char-bench/source-provider/disassembly.txt,36,observation,text,19:	bf 42 00 00 00 00 00 00	r2 = r4
+r-structops-20261001/char-bench/source-provider/disassembly.txt,37,observation,text,20:	1f 72 00 00 00 00 00 00	r2 -= r7
+r-structops-20261001/char-bench/source-provider/disassembly.txt,39,observation,text,22:	b7 03 00 00 00 00 00 00	r3 = 0x0
+r-structops-20261001/char-bench/source-provider/disassembly.txt,42,observation,text,23:	55 03 01 00 00 00 00 00	if r3 != 0x0 goto +0x1 <LBB4_4>
+r-structops-20261001/char-bench/source-provider/disassembly.txt,43,observation,text,24:	bf 21 00 00 00 00 00 00	r1 = r2
+r-structops-20261001/char-bench/source-provider/disassembly.txt,46,observation,text,25:	7b 16 00 00 00 00 00 00	*(u64 *)(r6 + 0x0) = r1
+r-structops-20261001/char-bench/source-provider/disassembly.txt,47,observation,text,26:	bf 70 00 00 00 00 00 00	r0 = r7
+r-structops-20261001/char-bench/source-provider/disassembly.txt,51,observation,text,28:	bf 36 00 00 00 00 00 00	r6 = r3
+r-structops-20261001/char-bench/source-provider/disassembly.txt,52,observation,text,29:	7b 2a e0 ff 00 00 00 00	*(u64 *)(r10 - 0x20) = r2
+r-structops-20261001/char-bench/source-provider/disassembly.txt,53,observation,text,30:	b7 08 00 00 00 00 00 00	r8 = 0x0
+r-structops-20261001/char-bench/source-provider/disassembly.txt,54,observation,text,31:	15 06 37 00 00 00 00 00	if r6 == 0x0 goto +0x37 <LBB5_17>
+r-structops-20261001/char-bench/source-provider/disassembly.txt,55,observation,text,32:	b7 04 00 00 00 00 00 00	r4 = 0x0
+r-structops-20261001/char-bench/source-provider/disassembly.txt,56,observation,text,33:	b7 07 00 00 04 00 00 00	r7 = 0x4
+r-structops-20261001/char-bench/source-provider/disassembly.txt,60,observation,text,35:	bf 98 00 00 00 00 00 00	r8 = r9
+r-structops-20261001/char-bench/source-provider/disassembly.txt,61,observation,text,36:	79 a1 f0 ff 00 00 00 00	r1 = *(u64 *)(r10 - 0x10)
+r-structops-20261001/char-bench/source-provider/disassembly.txt,62,observation,text,37:	0f 18 00 00 00 00 00 00	r8 += r1
+r-structops-20261001/char-bench/source-provider/disassembly.txt,65,observation,text,39:	bf 01 00 00 00 00 00 00	r1 = r0
+r-structops-20261001/char-bench/source-provider/disassembly.txt,68,observation,text,41:	67 00 00 00 20 00 00 00	r0 <<= 0x20
+r-structops-20261001/char-bench/source-provider/disassembly.txt,69,observation,text,42:	77 00 00 00 20 00 00 00	r0 >>= 0x20
+r-structops-20261001/char-bench/source-provider/disassembly.txt,70,observation,text,43:	55 00 2b 00 00 00 00 00	if r0 != 0x0 goto +0x2b <LBB5_17>
+r-structops-20261001/char-bench/source-provider/disassembly.txt,73,observation,text,45:	bf 01 00 00 00 00 00 00	r1 = r0
+r-structops-20261001/char-bench/source-provider/disassembly.txt,76,observation,text,47:	1f 96 00 00 00 00 00 00	r6 -= r9
+r-structops-20261001/char-bench/source-provider/disassembly.txt,77,observation,text,48:	79 a7 e8 ff 00 00 00 00	r7 = *(u64 *)(r10 - 0x18)
+r-structops-20261001/char-bench/source-provider/disassembly.txt,78,observation,text,49:	bf 84 00 00 00 00 00 00	r4 = r8
+r-structops-20261001/char-bench/source-provider/disassembly.txt,79,observation,text,50:	15 06 24 00 00 00 00 00	if r6 == 0x0 goto +0x24 <LBB5_17>
+r-structops-20261001/char-bench/source-provider/disassembly.txt,82,observation,text,51:	bf 71 00 00 00 00 00 00	r1 = r7
+r-structops-20261001/char-bench/source-provider/disassembly.txt,83,observation,text,52:	07 01 00 00 ff ff ff ff	r1 += -0x1
+r-structops-20261001/char-bench/source-provider/disassembly.txt,84,observation,text,53:	b7 02 00 00 01 00 00 00	r2 = 0x1
+r-structops-20261001/char-bench/source-provider/disassembly.txt,86,observation,text,55:	b7 02 00 00 00 00 00 00	r2 = 0x0
+r-structops-20261001/char-bench/source-provider/disassembly.txt,89,observation,text,56:	b7 03 00 00 00 00 00 00	r3 = 0x0
+r-structops-20261001/char-bench/source-provider/disassembly.txt,90,observation,text,57:	55 02 01 00 00 00 00 00	if r2 != 0x0 goto +0x1 <LBB5_6>
+r-structops-20261001/char-bench/source-provider/disassembly.txt,91,observation,text,58:	bf 13 00 00 00 00 00 00	r3 = r1
+r-structops-20261001/char-bench/source-provider/disassembly.txt,94,observation,text,59:	b7 01 00 00 00 10 00 00	r1 = 0x1000
+r-structops-20261001/char-bench/source-provider/disassembly.txt,95,observation,text,60:	bf 62 00 00 00 00 00 00	r2 = r6
+r-structops-20261001/char-bench/source-provider/disassembly.txt,97,observation,text,62:	b7 02 00 00 00 10 00 00	r2 = 0x1000
+r-structops-20261001/char-bench/source-provider/disassembly.txt,100,observation,text,63:	7b 3a e8 ff 00 00 00 00	*(u64 *)(r10 - 0x18) = r3
+r-structops-20261001/char-bench/source-provider/disassembly.txt,101,observation,text,64:	b7 08 00 00 00 00 00 00	r8 = 0x0
+r-structops-20261001/char-bench/source-provider/disassembly.txt,102,observation,text,65:	15 07 01 00 00 00 00 00	if r7 == 0x0 goto +0x1 <LBB5_10>
+r-structops-20261001/char-bench/source-provider/disassembly.txt,103,observation,text,66:	bf 28 00 00 00 00 00 00	r8 = r2
+r-structops-20261001/char-bench/source-provider/disassembly.txt,106,observation,text,67:	7b 2a f8 ff 00 00 00 00	*(u64 *)(r10 - 0x8) = r2
+r-structops-20261001/char-bench/source-provider/disassembly.txt,107,observation,text,68:	79 a9 e0 ff 00 00 00 00	r9 = *(u64 *)(r10 - 0x20)
+r-structops-20261001/char-bench/source-provider/disassembly.txt,108,observation,text,69:	7b 4a f0 ff 00 00 00 00	*(u64 *)(r10 - 0x10) = r4
+r-structops-20261001/char-bench/source-provider/disassembly.txt,109,observation,text,70:	0f 49 00 00 00 00 00 00	r9 += r4
+r-structops-20261001/char-bench/source-provider/disassembly.txt,112,observation,text,72:	bf 01 00 00 00 00 00 00	r1 = r0
+r-structops-20261001/char-bench/source-provider/disassembly.txt,113,observation,text,73:	bf 92 00 00 00 00 00 00	r2 = r9
+r-structops-20261001/char-bench/source-provider/disassembly.txt,114,observation,text,74:	79 a9 f8 ff 00 00 00 00	r9 = *(u64 *)(r10 - 0x8)
+r-structops-20261001/char-bench/source-provider/disassembly.txt,115,observation,text,75:	bf 83 00 00 00 00 00 00	r3 = r8
+r-structops-20261001/char-bench/source-provider/disassembly.txt,118,observation,text,77:	bf 91 00 00 00 00 00 00	r1 = r9
+r-structops-20261001/char-bench/source-provider/disassembly.txt,119,observation,text,78:	15 07 01 00 00 00 00 00	if r7 == 0x0 goto +0x1 <LBB5_12>
+r-structops-20261001/char-bench/source-provider/disassembly.txt,120,observation,text,79:	bf 01 00 00 00 00 00 00	r1 = r0
+r-structops-20261001/char-bench/source-provider/disassembly.txt,123,observation,text,80:	15 01 d2 ff 00 00 00 00	if r1 == 0x0 goto -0x2e <LBB5_14>
+r-structops-20261001/char-bench/source-provider/disassembly.txt,124,observation,text,81:	1f 19 00 00 00 00 00 00	r9 -= r1
+r-structops-20261001/char-bench/source-provider/disassembly.txt,125,observation,text,82:	79 a1 f0 ff 00 00 00 00	r1 = *(u64 *)(r10 - 0x10)
+r-structops-20261001/char-bench/source-provider/disassembly.txt,126,observation,text,83:	0f 19 00 00 00 00 00 00	r9 += r1
+r-structops-20261001/char-bench/source-provider/disassembly.txt,127,observation,text,84:	b7 08 00 00 f2 ff ff ff	r8 = -0xe
+r-structops-20261001/char-bench/source-provider/disassembly.txt,128,observation,text,85:	15 09 01 00 00 00 00 00	if r9 == 0x0 goto +0x1 <LBB5_17>
+r-structops-20261001/char-bench/source-provider/disassembly.txt,129,observation,text,86:	bf 98 00 00 00 00 00 00	r8 = r9
+r-structops-20261001/char-bench/source-provider/disassembly.txt,132,observation,text,87:	bf 80 00 00 00 00 00 00	r0 = r8
+r-structops-20261001/char-bench/source-provider/disassembly.txt,136,observation,text,89:	bf 26 00 00 00 00 00 00	r6 = r2
+r-structops-20261001/char-bench/source-provider/disassembly.txt,137,observation,text,90:	7b 1a f0 ff 00 00 00 00	*(u64 *)(r10 - 0x10) = r1
+r-structops-20261001/char-bench/source-provider/disassembly.txt,138,observation,text,91:	b7 08 00 00 00 00 00 00	r8 = 0x0
+r-structops-20261001/char-bench/source-provider/disassembly.txt,139,observation,text,92:	79 69 00 00 00 00 00 00	r9 = *(u64 *)(r6 + 0x0)
+r-structops-20261001/char-bench/source-provider/disassembly.txt,140,observation,text,93:	15 09 16 00 00 00 00 00	if r9 == 0x0 goto +0x16 <LBB6_9>
+r-structops-20261001/char-bench/source-provider/disassembly.txt,141,observation,text,94:	b7 07 00 00 00 00 00 00	r7 = 0x0
+r-structops-20261001/char-bench/source-provider/disassembly.txt,150,observation,text,263:	bf 01 00 00 00 00 00 00	r1 = r0
+r-structops-20261001/char-bench/source-provider/disassembly.txt,153,observation,text,265:	67 00 00 00 20 00 00 00	r0 <<= 0x20
+r-structops-20261001/char-bench/source-provider/disassembly.txt,154,observation,text,266:	77 00 00 00 20 00 00 00	r0 >>= 0x20
+r-structops-20261001/char-bench/source-provider/disassembly.txt,155,observation,text,267:	15 00 b9 ff 00 00 00 00	if r0 == 0x0 goto -0x47 <LBB8_37>
+r-structops-20261001/char-bench/source-provider/disassembly.txt,156,observation,text,268:	b7 02 00 00 00 fe ff ff	r2 = -0x200
+r-structops-20261001/char-bench/source-provider/disassembly.txt,157,observation,text,269:	79 a1 f0 ff 00 00 00 00	r1 = *(u64 *)(r10 - 0x10)
+r-structops-20261001/char-bench/source-provider/disassembly.txt,158,observation,text,270:	b7 00 00 00 00 00 00 00	r0 = 0x0
+r-structops-20261001/char-bench/source-provider/disassembly.txt,159,observation,text,271:	15 06 55 00 00 00 00 00	if r6 == 0x0 goto +0x55 <LBB8_42>
+r-structops-20261001/char-bench/source-provider/disassembly.txt,163,observation,text,273:	79 a1 d0 ff 00 00 00 00	r1 = *(u64 *)(r10 - 0x30)
+r-structops-20261001/char-bench/source-provider/disassembly.txt,164,observation,text,274:	15 01 06 00 00 00 00 00	if r1 == 0x0 goto +0x6 <LBB8_87>
+r-structops-20261001/char-bench/source-provider/disassembly.txt,165,observation,text,275:	b7 02 00 00 f5 ff ff ff	r2 = -0xb
+r-structops-20261001/char-bench/source-provider/disassembly.txt,166,observation,text,276:	79 a1 f0 ff 00 00 00 00	r1 = *(u64 *)(r10 - 0x10)
+r-structops-20261001/char-bench/source-provider/disassembly.txt,167,observation,text,277:	b7 00 00 00 00 00 00 00	r0 = 0x0
+r-structops-20261001/char-bench/source-provider/disassembly.txt,168,observation,text,278:	15 06 4e 00 00 00 00 00	if r6 == 0x0 goto +0x4e <LBB8_42>
+r-structops-20261001/char-bench/source-provider/disassembly.txt,171,observation,text,279:	bf 62 00 00 00 00 00 00	r2 = r6
+r-structops-20261001/char-bench/source-provider/disassembly.txt,177,observation,text,282:	bf 01 00 00 00 00 00 00	r1 = r0
+r-structops-20261001/char-bench/source-provider/disassembly.txt,183,observation,text,285:	79 a2 a8 ff 00 00 00 00	r2 = *(u64 *)(r10 - 0x58)
+r-structops-20261001/char-bench/source-provider/disassembly.txt,184,observation,text,286:	67 02 00 00 08 00 00 00	r2 <<= 0x8
+r-structops-20261001/char-bench/source-provider/disassembly.txt,185,observation,text,287:	79 a1 90 ff 00 00 00 00	r1 = *(u64 *)(r10 - 0x70)
+r-structops-20261001/char-bench/source-provider/disassembly.txt,186,observation,text,288:	4f 12 00 00 00 00 00 00	r2 |= r1
+r-structops-20261001/char-bench/source-provider/disassembly.txt,187,observation,text,289:	79 a3 98 ff 00 00 00 00	r3 = *(u64 *)(r10 - 0x68)
+r-structops-20261001/char-bench/source-provider/disassembly.txt,188,observation,text,290:	67 03 00 00 10 00 00 00	r3 <<= 0x10
+r-structops-20261001/char-bench/source-provider/disassembly.txt,189,observation,text,291:	79 a1 c0 ff 00 00 00 00	r1 = *(u64 *)(r10 - 0x40)
+r-structops-20261001/char-bench/source-provider/disassembly.txt,190,observation,text,292:	67 01 00 00 18 00 00 00	r1 <<= 0x18
+r-structops-20261001/char-bench/source-provider/disassembly.txt,191,observation,text,293:	4f 31 00 00 00 00 00 00	r1 |= r3
+r-structops-20261001/char-bench/source-provider/disassembly.txt,192,observation,text,294:	4f 21 00 00 00 00 00 00	r1 |= r2
+r-structops-20261001/char-bench/source-provider/disassembly.txt,193,observation,text,295:	79 a2 b8 ff 00 00 00 00	r2 = *(u64 *)(r10 - 0x48)
+r-structops-20261001/char-bench/source-provider/disassembly.txt,194,observation,text,296:	67 02 00 00 08 00 00 00	r2 <<= 0x8
+r-structops-20261001/char-bench/source-provider/disassembly.txt,195,observation,text,297:	79 a3 a0 ff 00 00 00 00	r3 = *(u64 *)(r10 - 0x60)
+r-structops-20261001/char-bench/source-provider/disassembly.txt,196,observation,text,298:	4f 32 00 00 00 00 00 00	r2 |= r3
+r-structops-20261001/char-bench/source-provider/disassembly.txt,197,observation,text,299:	79 a4 b0 ff 00 00 00 00	r4 = *(u64 *)(r10 - 0x50)
+r-structops-20261001/char-bench/source-provider/disassembly.txt,198,observation,text,300:	67 04 00 00 10 00 00 00	r4 <<= 0x10
+r-structops-20261001/char-bench/source-provider/disassembly.txt,199,observation,text,301:	79 a3 c8 ff 00 00 00 00	r3 = *(u64 *)(r10 - 0x38)
+r-structops-20261001/char-bench/source-provider/disassembly.txt,200,observation,text,302:	67 03 00 00 18 00 00 00	r3 <<= 0x18
+r-structops-20261001/char-bench/source-provider/disassembly.txt,201,observation,text,303:	4f 43 00 00 00 00 00 00	r3 |= r4
+r-structops-20261001/char-bench/source-provider/disassembly.txt,202,observation,text,304:	4f 23 00 00 00 00 00 00	r3 |= r2
+r-structops-20261001/char-bench/source-provider/disassembly.txt,203,observation,text,305:	67 03 00 00 20 00 00 00	r3 <<= 0x20
+r-structops-20261001/char-bench/source-provider/disassembly.txt,204,observation,text,306:	4f 13 00 00 00 00 00 00	r3 |= r1
+r-structops-20261001/char-bench/source-provider/disassembly.txt,205,observation,text,307:	79 a1 f0 ff 00 00 00 00	r1 = *(u64 *)(r10 - 0x10)
+r-structops-20261001/char-bench/source-provider/disassembly.txt,206,observation,text,308:	7b 61 b0 00 00 00 00 00	*(u64 *)(r1 + 0xb0) = r6
+r-structops-20261001/char-bench/source-provider/disassembly.txt,207,observation,text,309:	18 02 00 00 00 00 00 00 00 00 00 00 10 00 00 00	r2 = 0x1000000000 ll
+r-structops-20261001/char-bench/source-provider/disassembly.txt,208,observation,text,311:	7b 21 a8 00 00 00 00 00	*(u64 *)(r1 + 0xa8) = r2
+r-structops-20261001/char-bench/source-provider/disassembly.txt,209,observation,text,312:	bf 32 00 00 00 00 00 00	r2 = r3
+r-structops-20261001/char-bench/source-provider/disassembly.txt,210,observation,text,313:	77 02 00 00 38 00 00 00	r2 >>= 0x38
+r-structops-20261001/char-bench/source-provider/disassembly.txt,211,observation,text,314:	73 21 bf 00 00 00 00 00	*(u8 *)(r1 + 0xbf) = r2
+r-structops-20261001/char-bench/source-provider/disassembly.txt,212,observation,text,315:	bf 32 00 00 00 00 00 00	r2 = r3
+r-structops-20261001/char-bench/source-provider/disassembly.txt,213,observation,text,316:	77 02 00 00 30 00 00 00	r2 >>= 0x30
+r-structops-20261001/char-bench/source-provider/disassembly.txt,214,observation,text,317:	73 21 be 00 00 00 00 00	*(u8 *)(r1 + 0xbe) = r2
+r-structops-20261001/char-bench/source-provider/disassembly.txt,215,observation,text,318:	bf 32 00 00 00 00 00 00	r2 = r3
+r-structops-20261001/char-bench/source-provider/disassembly.txt,216,observation,text,319:	77 02 00 00 28 00 00 00	r2 >>= 0x28
+r-structops-20261001/char-bench/source-provider/disassembly.txt,217,observation,text,320:	73 21 bd 00 00 00 00 00	*(u8 *)(r1 + 0xbd) = r2
+r-structops-20261001/char-bench/source-provider/disassembly.txt,218,observation,text,321:	bf 32 00 00 00 00 00 00	r2 = r3
+r-structops-20261001/char-bench/source-provider/disassembly.txt,219,observation,text,322:	77 02 00 00 20 00 00 00	r2 >>= 0x20
+r-structops-20261001/char-bench/source-provider/disassembly.txt,220,observation,text,323:	73 21 bc 00 00 00 00 00	*(u8 *)(r1 + 0xbc) = r2
+r-structops-20261001/char-bench/source-provider/disassembly.txt,221,observation,text,324:	bf 32 00 00 00 00 00 00	r2 = r3
+r-structops-20261001/char-bench/source-provider/disassembly.txt,222,observation,text,325:	77 02 00 00 18 00 00 00	r2 >>= 0x18
+r-structops-20261001/char-bench/source-provider/disassembly.txt,223,observation,text,326:	73 21 bb 00 00 00 00 00	*(u8 *)(r1 + 0xbb) = r2
+r-structops-20261001/char-bench/source-provider/disassembly.txt,224,observation,text,327:	bf 32 00 00 00 00 00 00	r2 = r3
+r-structops-20261001/char-bench/source-provider/disassembly.txt,225,observation,text,328:	77 02 00 00 10 00 00 00	r2 >>= 0x10
+r-structops-20261001/char-bench/source-provider/disassembly.txt,226,observation,text,329:	73 21 ba 00 00 00 00 00	*(u8 *)(r1 + 0xba) = r2
+r-structops-20261001/char-bench/source-provider/disassembly.txt,227,observation,text,330:	73 31 b8 00 00 00 00 00	*(u8 *)(r1 + 0xb8) = r3
+r-structops-20261001/char-bench/source-provider/disassembly.txt,228,observation,text,331:	77 03 00 00 08 00 00 00	r3 >>= 0x8
+r-structops-20261001/char-bench/source-provider/disassembly.txt,229,observation,text,332:	73 31 b9 00 00 00 00 00	*(u8 *)(r1 + 0xb9) = r3
+r-structops-20261001/char-bench/source-provider/disassembly.txt,230,observation,text,333:	b7 00 00 00 00 00 00 00	r0 = 0x0
+r-structops-20261001/char-bench/source-provider/disassembly.txt,234,observation,text,335:	7b 31 b0 00 00 00 00 00	*(u64 *)(r1 + 0xb0) = r3
+r-structops-20261001/char-bench/source-provider/disassembly.txt,235,observation,text,336:	18 02 00 00 00 00 00 00 00 00 00 00 10 00 00 00	r2 = 0x1000000000 ll
+r-structops-20261001/char-bench/source-provider/disassembly.txt,236,observation,text,338:	7b 21 a8 00 00 00 00 00	*(u64 *)(r1 + 0xa8) = r2
+r-structops-20261001/char-bench/source-provider/disassembly.txt,237,observation,text,339:	71 12 3f 00 00 00 00 00	r2 = *(u8 *)(r1 + 0x3f)
+r-structops-20261001/char-bench/source-provider/disassembly.txt,238,observation,text,340:	73 21 bf 00 00 00 00 00	*(u8 *)(r1 + 0xbf) = r2
+r-structops-20261001/char-bench/source-provider/disassembly.txt,239,observation,text,341:	71 12 3e 00 00 00 00 00	r2 = *(u8 *)(r1 + 0x3e)
+r-structops-20261001/char-bench/source-provider/disassembly.txt,240,observation,text,342:	73 21 be 00 00 00 00 00	*(u8 *)(r1 + 0xbe) = r2
+r-structops-20261001/char-bench/source-provider/disassembly.txt,241,observation,text,343:	71 12 3d 00 00 00 00 00	r2 = *(u8 *)(r1 + 0x3d)
+r-structops-20261001/char-bench/source-provider/disassembly.txt,242,observation,text,344:	73 21 bd 00 00 00 00 00	*(u8 *)(r1 + 0xbd) = r2
+r-structops-20261001/char-bench/source-provider/disassembly.txt,243,observation,text,345:	71 12 3c 00 00 00 00 00	r2 = *(u8 *)(r1 + 0x3c)
+r-structops-20261001/char-bench/source-provider/disassembly.txt,244,observation,text,346:	73 21 bc 00 00 00 00 00	*(u8 *)(r1 + 0xbc) = r2
+r-structops-20261001/char-bench/source-provider/disassembly.txt,245,observation,text,347:	71 12 3b 00 00 00 00 00	r2 = *(u8 *)(r1 + 0x3b)
+r-structops-20261001/char-bench/source-provider/disassembly.txt,246,observation,text,348:	73 21 bb 00 00 00 00 00	*(u8 *)(r1 + 0xbb) = r2
+r-structops-20261001/char-bench/source-provider/disassembly.txt,247,observation,text,349:	71 12 3a 00 00 00 00 00	r2 = *(u8 *)(r1 + 0x3a)
+r-structops-20261001/char-bench/source-provider/disassembly.txt,248,observation,text,350:	73 21 ba 00 00 00 00 00	*(u8 *)(r1 + 0xba) = r2
+r-structops-20261001/char-bench/source-provider/disassembly.txt,249,observation,text,351:	71 12 39 00 00 00 00 00	r2 = *(u8 *)(r1 + 0x39)
+r-structops-20261001/char-bench/source-provider/disassembly.txt,250,observation,text,352:	73 21 b9 00 00 00 00 00	*(u8 *)(r1 + 0xb9) = r2
+r-structops-20261001/char-bench/source-provider/disassembly.txt,251,observation,text,353:	71 12 38 00 00 00 00 00	r2 = *(u8 *)(r1 + 0x38)
+r-structops-20261001/char-bench/source-provider/disassembly.txt,252,observation,text,354:	73 21 b8 00 00 00 00 00	*(u8 *)(r1 + 0xb8) = r2
+r-structops-20261001/char-bench/source-provider/disassembly.txt,253,observation,text,355:	b7 00 00 00 00 00 00 00	r0 = 0x0
+r-structops-20261001/char-bench/source-provider/disassembly.txt,257,observation,text,357:	bf 26 00 00 00 00 00 00	r6 = r2
+r-structops-20261001/char-bench/source-provider/disassembly.txt,260,observation,text,358:	b7 02 00 00 08 00 00 00	r2 = 0x8
+r-structops-20261001/char-bench/source-provider/disassembly.txt,261,observation,text,359:	63 21 ac 00 00 00 00 00	*(u32 *)(r1 + 0xac) = r2
+r-structops-20261001/char-bench/source-provider/disassembly.txt,262,observation,text,360:	bf 62 00 00 00 00 00 00	r2 = r6
+r-structops-20261001/char-bench/source-provider/disassembly.txt,264,observation,text,362:	b7 02 00 00 00 00 00 00	r2 = 0x0
+r-structops-20261001/char-bench/source-provider/disassembly.txt,267,observation,text,363:	7b 21 b0 00 00 00 00 00	*(u64 *)(r1 + 0xb0) = r2
+r-structops-20261001/char-bench/source-provider/disassembly.txt,269,observation,text,365:	b7 06 00 00 00 00 00 00	r6 = 0x0
+r-structops-20261001/char-bench/source-provider/disassembly.txt,272,observation,text,366:	63 61 a8 00 00 00 00 00	*(u32 *)(r1 + 0xa8) = r6
+r-structops-20261001/char-bench/source-provider/front-end.log,1,observation,text,compile_exit=0 source=drivers/char/mem.c out=/workspaces/repository/results/r-structops-20261001/char-bench/source-provider/source
+r-structops-20261001/char-bench/source-provider/front-end.log,1,field,compile_exit,0
+r-structops-20261001/char-bench/source-provider/front-end.log,1,field,source,drivers/char/mem.c
+r-structops-20261001/char-bench/source-provider/front-end.log,1,field,out,/workspaces/repository/results/r-structops-20261001/char-bench/source-provider/source
+r-structops-20261001/char-bench/command.txt,1,observation,text,image=/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+r-structops-20261001/char-bench/command.txt,1,field,image,/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+r-structops-20261001/char-bench/command.txt,2,observation,text,build=/workspaces/repository/.build/kvm-test-kernel-x86_64
+r-structops-20261001/char-bench/command.txt,2,field,build,/workspaces/repository/.build/kvm-test-kernel-x86_64
+r-structops-20261001/char-bench/source-provider.log,1,observation,text,M3_SOURCE_OBJECT=/workspaces/repository/results/r-structops-20261001/char-bench/source-provider/char-provider.bpf.o
+r-structops-20261001/char-bench/source-provider.log,1,field,M3_SOURCE_OBJECT,/workspaces/repository/results/r-structops-20261001/char-bench/source-provider/char-provider.bpf.o
+r-structops-20261001/char-bench/package.log,1,observation,text,M3_PACKAGE provider_insns=368
+r-structops-20261001/char-bench/package.log,1,field,provider_insns,368
+r-structops-20261001/probe-kvm-2-build.log,2,observation,text,STRUCTOPS_KVM_PASS console=/workspaces/repository/results/r-structops-20261001/probe-kvm-2/console.log
+r-structops-20261001/probe-kvm-2-build.log,2,field,console,/workspaces/repository/results/r-structops-20261001/probe-kvm-2/console.log
+r-structops-20261001/net-bench-3/qemu-exit-code.txt,1,observation,text,1
+r-structops-20261001/net-bench-3/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00163-g596e8f0f5780-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #49 SMP PREEMPT_DYNAMIC Thu Oct  1 19:18:13 UTC 2026"
+r-structops-20261001/net-bench-3/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
+r-structops-20261001/net-bench-3/guest.log,16,field,console,ttyS0
+r-structops-20261001/net-bench-3/guest.log,16,field,init,/init
+r-structops-20261001/net-bench-3/guest.log,16,field,panic,-1
+r-structops-20261001/net-bench-3/guest.log,64,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+r-structops-20261001/net-bench-3/guest.log,74,observation,text,[    0.002491] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+r-structops-20261001/net-bench-3/guest.log,183,observation,text,"[    2.381061] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
+r-structops-20261001/net-bench-3/guest.log,267,observation,text,"[    2.708102]   ""trace_clock=local"""
+r-structops-20261001/net-bench-3/guest.log,267,field,trace_clock,"local"""
+r-structops-20261001/net-bench-3/guest.log,321,observation,text,DUMMY_INSMOD_RC=0
+r-structops-20261001/net-bench-3/guest.log,321,field,DUMMY_INSMOD_RC,0
+r-structops-20261001/net-bench-3/guest.log,323,observation,text,"L1_BENCH kind=dummy-xmit phase=direct-native calls=5000 median_ns=506 samples_ns=499,512,506"
+r-structops-20261001/net-bench-3/guest.log,323,field,kind,dummy-xmit
+r-structops-20261001/net-bench-3/guest.log,323,field,phase,direct-native
+r-structops-20261001/net-bench-3/guest.log,323,field,calls,5000
+r-structops-20261001/net-bench-3/guest.log,323,field,median_ns,506
+r-structops-20261001/net-bench-3/guest.log,323,field,samples_ns,"499,512,506"
+r-structops-20261001/net-bench-3/guest.log,325,observation,text,"L1_BENCH kind=dummy-xmit phase=l1-native calls=5000 median_ns=546 samples_ns=564,546,546"
+r-structops-20261001/net-bench-3/guest.log,325,field,kind,dummy-xmit
+r-structops-20261001/net-bench-3/guest.log,325,field,phase,l1-native
+r-structops-20261001/net-bench-3/guest.log,325,field,calls,5000
+r-structops-20261001/net-bench-3/guest.log,325,field,median_ns,546
+r-structops-20261001/net-bench-3/guest.log,325,field,samples_ns,"564,546,546"
+r-structops-20261001/net-bench-3/guest.log,327,observation,text,M2_TRAFFIC phase=native before=30200 after=30205 ping_status=256
+r-structops-20261001/net-bench-3/guest.log,327,field,phase,native
+r-structops-20261001/net-bench-3/guest.log,327,field,before,30200
+r-structops-20261001/net-bench-3/guest.log,327,field,after,30205
+r-structops-20261001/net-bench-3/guest.log,327,field,ping_status,256
+r-structops-20261001/net-bench-3/guest.log,329,observation,text,M2_TRAFFIC phase=fault-rollback before=30205 after=30210 ping_status=256
+r-structops-20261001/net-bench-3/guest.log,329,field,phase,fault-rollback
+r-structops-20261001/net-bench-3/guest.log,329,field,before,30205
+r-structops-20261001/net-bench-3/guest.log,329,field,after,30210
+r-structops-20261001/net-bench-3/guest.log,329,field,ping_status,256
+r-structops-20261001/net-bench-3/guest.log,331,observation,text,M2_FAULT linux=15115 component=0 faults=1
+r-structops-20261001/net-bench-3/guest.log,331,field,linux,15115
+r-structops-20261001/net-bench-3/guest.log,331,field,component,0
+r-structops-20261001/net-bench-3/guest.log,331,field,faults,1
+r-structops-20261001/net-bench-3/guest.log,333,observation,text,M2_STOCK_VERIFIER_PASS provider_fd=5
+r-structops-20261001/net-bench-3/guest.log,333,field,provider_fd,5
+r-structops-20261001/net-bench-3/guest.log,335,observation,text,M2_PUBLISHED handle=3808428033 role=3808428034
+r-structops-20261001/net-bench-3/guest.log,335,field,handle,3808428033
+r-structops-20261001/net-bench-3/guest.log,335,field,role,3808428034
+r-structops-20261001/net-bench-3/guest.log,337,observation,text,M2_TRAFFIC phase=component before=30210 after=30215 ping_status=256
+r-structops-20261001/net-bench-3/guest.log,337,field,phase,component
+r-structops-20261001/net-bench-3/guest.log,337,field,before,30210
+r-structops-20261001/net-bench-3/guest.log,337,field,after,30215
+r-structops-20261001/net-bench-3/guest.log,337,field,ping_status,256
+r-structops-20261001/net-bench-3/guest.log,339,observation,text,M2_COMPONENT linux=15116 component=7 faults=1
+r-structops-20261001/net-bench-3/guest.log,339,field,linux,15116
+r-structops-20261001/net-bench-3/guest.log,339,field,component,7
+r-structops-20261001/net-bench-3/guest.log,339,field,faults,1
+r-structops-20261001/net-bench-3/guest.log,345,observation,text,M2_ALL_OPS xmit=5 validate=1 rx_mode=2 mac=1 stats=11 carrier=2 faults=1
+r-structops-20261001/net-bench-3/guest.log,345,field,xmit,5
+r-structops-20261001/net-bench-3/guest.log,345,field,validate,1
+r-structops-20261001/net-bench-3/guest.log,345,field,rx_mode,2
+r-structops-20261001/net-bench-3/guest.log,345,field,mac,1
+r-structops-20261001/net-bench-3/guest.log,345,field,stats,11
+r-structops-20261001/net-bench-3/guest.log,345,field,carrier,2
+r-structops-20261001/net-bench-3/guest.log,345,field,faults,1
+r-structops-20261001/net-bench-3/guest.log,347,observation,text,"L1_BENCH kind=dummy-xmit phase=l1-component calls=5000 median_ns=6767 samples_ns=6767,8127,4577"
+r-structops-20261001/net-bench-3/guest.log,347,field,kind,dummy-xmit
+r-structops-20261001/net-bench-3/guest.log,347,field,phase,l1-component
+r-structops-20261001/net-bench-3/guest.log,347,field,calls,5000
+r-structops-20261001/net-bench-3/guest.log,347,field,median_ns,6767
+r-structops-20261001/net-bench-3/guest.log,347,field,samples_ns,"6767,8127,4577"
+r-structops-20261001/net-bench-3/guest.log,349,observation,text,L1_BENCH_ROUTE component_delta=15100 linux_delta=0
+r-structops-20261001/net-bench-3/guest.log,349,field,component_delta,15100
+r-structops-20261001/net-bench-3/guest.log,349,field,linux_delta,0
+r-structops-20261001/net-bench-3/guest.log,351,observation,text,M2_TRAFFIC phase=return-native before=45315 after=45320 ping_status=256
+r-structops-20261001/net-bench-3/guest.log,351,field,phase,return-native
+r-structops-20261001/net-bench-3/guest.log,351,field,before,45315
+r-structops-20261001/net-bench-3/guest.log,351,field,after,45320
+r-structops-20261001/net-bench-3/guest.log,351,field,ping_status,256
+r-structops-20261001/net-bench-3/guest.log,353,observation,text,M2_ORACLE_PASS packets=45320 fault_rollback=1 component_entries=15122
+r-structops-20261001/net-bench-3/guest.log,353,field,packets,45320
+r-structops-20261001/net-bench-3/guest.log,353,field,fault_rollback,1
+r-structops-20261001/net-bench-3/guest.log,353,field,component_entries,15122
+r-structops-20261001/net-bench-3/guest.log,355,observation,text,M2_ORACLE_RC=0
+r-structops-20261001/net-bench-3/guest.log,355,field,M2_ORACLE_RC,0
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,7,observation,text,0:	bf 16 00 00 00 00 00 00	r6 = r1
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,10,observation,text,2:	bf 61 00 00 00 00 00 00	r1 = r6
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,11,observation,text,3:	bf 02 00 00 00 00 00 00	r2 = r0
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,14,observation,text,5:	bf 61 00 00 00 00 00 00	r1 = r6
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,17,observation,text,7:	bf 61 00 00 00 00 00 00	r1 = r6
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,20,observation,text,9:	b7 00 00 00 00 00 00 00	r0 = 0x0
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,34,observation,text,15:	b7 00 00 00 00 00 00 00	r0 = 0x0
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,40,observation,text,0:	b7 00 00 00 16 00 00 00	r0 = 0x16
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,41,observation,text,1:	61 12 00 00 00 00 00 00	r2 = *(u32 *)(r1 + 0x0)
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,42,observation,text,2:	55 02 4d 00 01 00 00 00	if r2 != 0x1 goto +0x4d <LBB4_27>
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,43,observation,text,3:	79 16 10 00 00 00 00 00	r6 = *(u64 *)(r1 + 0x10)
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,44,observation,text,4:	15 06 4b 00 00 00 00 00	if r6 == 0x0 goto +0x4b <LBB4_27>
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,45,observation,text,5:	b7 00 00 00 5f 00 00 00	r0 = 0x5f
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,46,observation,text,6:	79 12 08 00 00 00 00 00	r2 = *(u64 *)(r1 + 0x8)
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,48,observation,text,8:	15 02 18 00 01 00 00 00	if r2 == 0x1 goto +0x18 <LBB4_9>
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,49,observation,text,9:	15 02 2c 00 02 00 00 00	if r2 == 0x2 goto +0x2c <LBB4_11>
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,50,observation,text,10:	15 02 01 00 03 00 00 00	if r2 == 0x3 goto +0x1 <LBB4_14>
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,54,observation,text,12:	b7 07 00 00 00 00 00 00	r7 = 0x0
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,55,observation,text,13:	61 12 20 00 00 00 00 00	r2 = *(u32 *)(r1 + 0x20)
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,56,observation,text,14:	b7 00 00 00 16 00 00 00	r0 = 0x16
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,57,observation,text,15:	15 02 3d 00 00 00 00 00	if r2 == 0x0 goto +0x3d <LBB4_26>
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,61,observation,text,17:	15 02 1d 00 04 00 00 00	if r2 == 0x4 goto +0x1d <LBB4_15>
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,62,observation,text,18:	15 02 2c 00 05 00 00 00	if r2 == 0x5 goto +0x2c <LBB4_17>
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,63,observation,text,19:	15 02 01 00 06 00 00 00	if r2 == 0x6 goto +0x1 <LBB4_20>
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,67,observation,text,21:	61 12 20 00 00 00 00 00	r2 = *(u32 *)(r1 + 0x20)
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,68,observation,text,22:	b7 00 00 00 16 00 00 00	r0 = 0x16
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,69,observation,text,23:	55 02 38 00 01 00 00 00	if r2 != 0x1 goto +0x38 <LBB4_27>
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,70,observation,text,24:	71 12 28 00 00 00 00 00	r2 = *(u8 *)(r1 + 0x28)
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,72,observation,text,26:	bf 18 00 00 00 00 00 00	r8 = r1
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,73,observation,text,27:	15 02 2c 00 00 00 00 00	if r2 == 0x0 goto +0x2c <LBB4_24>
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,74,observation,text,28:	bf 61 00 00 00 00 00 00	r1 = r6
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,75,observation,text,29:	b7 02 00 00 01 00 00 00	r2 = 0x1
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,78,observation,text,31:	b7 07 00 00 00 00 00 00	r7 = 0x0
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,82,observation,text,33:	61 12 20 00 00 00 00 00	r2 = *(u32 *)(r1 + 0x20)
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,83,observation,text,34:	b7 00 00 00 16 00 00 00	r0 = 0x16
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,84,observation,text,35:	55 02 2c 00 08 00 00 00	if r2 != 0x8 goto +0x2c <LBB4_27>
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,85,observation,text,36:	bf 17 00 00 00 00 00 00	r7 = r1
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,86,observation,text,37:	bf 61 00 00 00 00 00 00	r1 = r6
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,89,observation,text,39:	bf 61 00 00 00 00 00 00	r1 = r6
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,90,observation,text,40:	bf 02 00 00 00 00 00 00	r2 = r0
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,93,observation,text,42:	bf 61 00 00 00 00 00 00	r1 = r6
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,96,observation,text,44:	bf 61 00 00 00 00 00 00	r1 = r6
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,102,observation,text,47:	61 12 20 00 00 00 00 00	r2 = *(u32 *)(r1 + 0x20)
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,103,observation,text,48:	b7 00 00 00 16 00 00 00	r0 = 0x16
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,104,observation,text,49:	55 02 1e 00 10 00 00 00	if r2 != 0x10 goto +0x1e <LBB4_27>
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,105,observation,text,50:	bf 17 00 00 00 00 00 00	r7 = r1
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,106,observation,text,51:	bf 61 00 00 00 00 00 00	r1 = r6
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,112,observation,text,54:	61 12 20 00 00 00 00 00	r2 = *(u32 *)(r1 + 0x20)
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,113,observation,text,55:	b7 00 00 00 16 00 00 00	r0 = 0x16
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,114,observation,text,56:	55 02 17 00 00 00 00 00	if r2 != 0x0 goto +0x17 <LBB4_27>
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,115,observation,text,57:	bf 17 00 00 00 00 00 00	r7 = r1
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,116,observation,text,58:	bf 61 00 00 00 00 00 00	r1 = r6
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,121,observation,text,60:	bf 71 00 00 00 00 00 00	r1 = r7
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,122,observation,text,61:	bf 07 00 00 00 00 00 00	r7 = r0
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,126,observation,text,63:	61 12 20 00 00 00 00 00	r2 = *(u32 *)(r1 + 0x20)
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,127,observation,text,64:	b7 00 00 00 16 00 00 00	r0 = 0x16
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,128,observation,text,65:	55 02 0e 00 00 00 00 00	if r2 != 0x0 goto +0xe <LBB4_27>
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,129,observation,text,66:	bf 17 00 00 00 00 00 00	r7 = r1
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,130,observation,text,67:	bf 61 00 00 00 00 00 00	r1 = r6
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,135,observation,text,69:	bf 71 00 00 00 00 00 00	r1 = r7
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,136,observation,text,70:	b7 07 00 00 00 00 00 00	r7 = 0x0
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,140,observation,text,72:	b7 07 00 00 00 00 00 00	r7 = 0x0
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,141,observation,text,73:	bf 61 00 00 00 00 00 00	r1 = r6
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,142,observation,text,74:	b7 02 00 00 00 00 00 00	r2 = 0x0
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,147,observation,text,76:	bf 81 00 00 00 00 00 00	r1 = r8
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,150,observation,text,77:	63 71 a8 00 00 00 00 00	*(u32 *)(r1 + 0xa8) = r7
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,151,observation,text,78:	b7 00 00 00 00 00 00 00	r0 = 0x0
+r-structops-20261001/net-bench-3/source-provider/disassembly.txt,152,observation,text,79:	63 01 ac 00 00 00 00 00	*(u32 *)(r1 + 0xac) = r0
+r-structops-20261001/net-bench-3/source-provider/front-end.log,1,observation,text,dummy ir compile_exit=0 out=/workspaces/repository/results/r-structops-20261001/net-bench-3/source-provider/source
+r-structops-20261001/net-bench-3/source-provider/front-end.log,1,field,compile_exit,0
+r-structops-20261001/net-bench-3/source-provider/front-end.log,1,field,out,/workspaces/repository/results/r-structops-20261001/net-bench-3/source-provider/source
+r-structops-20261001/net-bench-3/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+r-structops-20261001/net-bench-3/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+r-structops-20261001/net-bench-3/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+r-structops-20261001/net-bench-3/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+r-structops-20261001/net-bench-3/command.txt,3,observation,text,run=/workspaces/repository/results/r-structops-20261001/net-bench-3
+r-structops-20261001/net-bench-3/command.txt,3,field,run,/workspaces/repository/results/r-structops-20261001/net-bench-3
+r-structops-20261001/net-bench-3/source-provider.log,1,observation,text,M2_SOURCE_OBJECT=/workspaces/repository/results/r-structops-20261001/net-bench-3/source-provider/dummy-provider.bpf.o
+r-structops-20261001/net-bench-3/source-provider.log,1,field,M2_SOURCE_OBJECT,/workspaces/repository/results/r-structops-20261001/net-bench-3/source-provider/dummy-provider.bpf.o
+r-structops-20261001/net-bench-3/package.log,1,observation,text,M2_PACKAGE provider_insns=81
+r-structops-20261001/net-bench-3/package.log,1,field,provider_insns,81
+r-structops-20261001/net-bench-3-run.log,1,observation,text,M2_RUN=/workspaces/repository/results/r-structops-20261001/net-bench-3 QEMU_RC=1
+r-structops-20261001/net-bench-3-run.log,1,field,M2_RUN,/workspaces/repository/results/r-structops-20261001/net-bench-3
+r-structops-20261001/net-bench-3-run.log,1,field,QEMU_RC,1
+r-structops-20261001/generated/manifest.json,0,json,.length,2
+r-structops-20261001/generated/manifest.json,0,json,[0].type,file_operations
+r-structops-20261001/generated/manifest.json,0,json,[0].btf_id,73475
+r-structops-20261001/generated/manifest.json,0,json,[0].size,272
+r-structops-20261001/generated/manifest.json,0,json,[0].members,34
+r-structops-20261001/generated/manifest.json,0,json,[0].callback,read
+r-structops-20261001/generated/manifest.json,0,json,[0].prototype,"ssize_t  (struct file *, char *, size_t, loff_t *)"
+r-structops-20261001/generated/manifest.json,0,json,[1].type,net_device_ops
+r-structops-20261001/generated/manifest.json,0,json,[1].btf_id,84592
+r-structops-20261001/generated/manifest.json,0,json,[1].size,688
+r-structops-20261001/generated/manifest.json,0,json,[1].members,86
+r-structops-20261001/generated/manifest.json,0,json,[1].callback,ndo_start_xmit
+r-structops-20261001/generated/manifest.json,0,json,[1].prototype,"netdev_tx_t  (struct sk_buff *, struct net_device *)"
+r-structops-20261001/probe-kvm-2/console.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00162-gdf16121768f2 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #4 SMP PREEMPT_DYNAMIC Thu Oct  1 13:53:50 UTC 2026"
+r-structops-20261001/probe-kvm-2/console.log,16,observation,text,[    0.000000] Command line: console=ttyS0 panic=-1 kunit.enable=0
+r-structops-20261001/probe-kvm-2/console.log,16,field,console,ttyS0
+r-structops-20261001/probe-kvm-2/console.log,16,field,panic,-1
+r-structops-20261001/probe-kvm-2/console.log,16,field,kunit.enable,0
+r-structops-20261001/probe-kvm-2/console.log,56,observation,text,[    0.000000] last_pfn = 0x3ffe0 max_arch_pfn = 0x400000000
+r-structops-20261001/probe-kvm-2/console.log,66,observation,text,[    0.002483] last_pfn = 0x3ffe0 max_arch_pfn = 0x400000000
+r-structops-20261001/probe-kvm-2/console.log,210,observation,text,[    1.824311] workingset: timestamp_bits=56 (anon: 52) max_order=18 bucket_order=0 (anon: 0)
+r-structops-20261001/probe-kvm-2/console.log,210,field,timestamp_bits,56
+r-structops-20261001/probe-kvm-2/console.log,210,field,max_order,18
+r-structops-20261001/probe-kvm-2/console.log,210,field,bucket_order,0
+r-structops-20261001/probe-kvm-2/console.log,240,observation,text,"[    1.921604] 00:04: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
+r-structops-20261001/probe-kvm-2/console.log,298,observation,text,"[    2.116958]   ""trace_clock=local"""
+r-structops-20261001/probe-kvm-2/console.log,298,field,trace_clock,"local"""
+r-structops-20261001/probe-kvm-2/console.log,328,observation,text,STRUCTOPS_BTF type=file_operations id=73475 members=34 wrapper_id=-2
+r-structops-20261001/probe-kvm-2/console.log,328,field,type,file_operations
+r-structops-20261001/probe-kvm-2/console.log,328,field,id,73475
+r-structops-20261001/probe-kvm-2/console.log,328,field,members,34
+r-structops-20261001/probe-kvm-2/console.log,328,field,wrapper_id,-2
+r-structops-20261001/probe-kvm-2/console.log,332,observation,text,STRUCTOPS_LOAD type=file_operations rc=-3 errno=3
+r-structops-20261001/probe-kvm-2/console.log,332,field,type,file_operations
+r-structops-20261001/probe-kvm-2/console.log,332,field,rc,-3
+r-structops-20261001/probe-kvm-2/console.log,332,field,errno,3
+r-structops-20261001/probe-kvm-2/console.log,334,observation,text,STRUCTOPS_PROG type=file_operations member=read index=3 fd=-1 errno=524 log=attach_btf_id 73475 is not a supported struct
+r-structops-20261001/probe-kvm-2/console.log,334,field,type,file_operations
+r-structops-20261001/probe-kvm-2/console.log,334,field,member,read
+r-structops-20261001/probe-kvm-2/console.log,334,field,index,3
+r-structops-20261001/probe-kvm-2/console.log,334,field,fd,-1
+r-structops-20261001/probe-kvm-2/console.log,334,field,errno,524
+r-structops-20261001/probe-kvm-2/console.log,334,field,log,attach_btf_id
+r-structops-20261001/probe-kvm-2/console.log,336,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-structops-20261001/probe-kvm-2/console.log,340,observation,text,STRUCTOPS_BTF type=net_device_ops id=84592 members=86 wrapper_id=-2
+r-structops-20261001/probe-kvm-2/console.log,340,field,type,net_device_ops
+r-structops-20261001/probe-kvm-2/console.log,340,field,id,84592
+r-structops-20261001/probe-kvm-2/console.log,340,field,members,86
+r-structops-20261001/probe-kvm-2/console.log,340,field,wrapper_id,-2
+r-structops-20261001/probe-kvm-2/console.log,344,observation,text,STRUCTOPS_LOAD type=net_device_ops rc=-3 errno=3
+r-structops-20261001/probe-kvm-2/console.log,344,field,type,net_device_ops
+r-structops-20261001/probe-kvm-2/console.log,344,field,rc,-3
+r-structops-20261001/probe-kvm-2/console.log,344,field,errno,3
+r-structops-20261001/probe-kvm-2/console.log,346,observation,text,STRUCTOPS_PROG type=net_device_ops member=ndo_start_xmit index=4 fd=-1 errno=524 log=attach_btf_id 84592 is not a supported struct
+r-structops-20261001/probe-kvm-2/console.log,346,field,type,net_device_ops
+r-structops-20261001/probe-kvm-2/console.log,346,field,member,ndo_start_xmit
+r-structops-20261001/probe-kvm-2/console.log,346,field,index,4
+r-structops-20261001/probe-kvm-2/console.log,346,field,fd,-1
+r-structops-20261001/probe-kvm-2/console.log,346,field,errno,524
+r-structops-20261001/probe-kvm-2/console.log,346,field,log,attach_btf_id
+r-structops-20261001/probe-kvm-2/console.log,348,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-structops-20261001/probe-kvm-2/console.log,352,observation,text,STRUCTOPS_UNREGISTERED_PASS targets=2
+r-structops-20261001/probe-kvm-2/console.log,352,field,targets,2
+r-structops-20261001/probe-kvm-2/console.log,354,observation,text,EBPFOS_ISA_DEBUG_EXIT status=0
+r-structops-20261001/probe-kvm-2/console.log,354,field,status,0
+r-structops-20261001/probe-kvm-2/generated/manifest.json,0,json,.length,2
+r-structops-20261001/probe-kvm-2/generated/manifest.json,0,json,[0].type,file_operations
+r-structops-20261001/probe-kvm-2/generated/manifest.json,0,json,[0].btf_id,73475
+r-structops-20261001/probe-kvm-2/generated/manifest.json,0,json,[0].size,272
+r-structops-20261001/probe-kvm-2/generated/manifest.json,0,json,[0].members,34
+r-structops-20261001/probe-kvm-2/generated/manifest.json,0,json,[0].callback,read
+r-structops-20261001/probe-kvm-2/generated/manifest.json,0,json,[0].prototype,"ssize_t  (struct file *, char *, size_t, loff_t *)"
+r-structops-20261001/probe-kvm-2/generated/manifest.json,0,json,[1].type,net_device_ops
+r-structops-20261001/probe-kvm-2/generated/manifest.json,0,json,[1].btf_id,84592
+r-structops-20261001/probe-kvm-2/generated/manifest.json,0,json,[1].size,688
+r-structops-20261001/probe-kvm-2/generated/manifest.json,0,json,[1].members,86
+r-structops-20261001/probe-kvm-2/generated/manifest.json,0,json,[1].callback,ndo_start_xmit
+r-structops-20261001/probe-kvm-2/generated/manifest.json,0,json,[1].prototype,"netdev_tx_t  (struct sk_buff *, struct net_device *)"

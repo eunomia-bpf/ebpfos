@@ -1,0 +1,863 @@
+member,line_in_preview,record,key,value
+u-imports-lower-check-20261001/compile-driver.log,1,observation,text,compile_exit=0
+u-imports-lower-check-20261001/compile-driver.log,1,field,compile_exit,0
+u-imports-lower-check-20261001/eventfd/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+u-imports-lower-check-20261001/eventfd/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
+u-imports-lower-check-20261001/eventfd/clang-version.txt,3,observation,text,Thread model: posix
+u-imports-lower-check-20261001/eventfd/clang-version.txt,4,observation,text,InstalledDir: /usr/bin
+u-imports-lower-check-20261001/eventfd/bounds-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/u-imports-lower-check-20261001/eventfd/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/u-imports-lower-check-20261001/eventfd/bounds.d -S /workspaces/repository/kernel/kernel/bounds.c -o /workspaces/repository/results/u-imports-lower-check-20261001/eventfd/bounds.s
+u-imports-lower-check-20261001/eventfd/bounds-command.txt,1,field,target,bpf
+u-imports-lower-check-20261001/eventfd/bounds-command.txt,1,field,mcpu,v3
+u-imports-lower-check-20261001/eventfd/bounds-command.txt,1,field,std,gnu11
+u-imports-lower-check-20261001/eventfd/object-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/u-imports-lower-check-20261001/eventfd/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/u-imports-lower-check-20261001/eventfd/eventfd.d -fpass-plugin=/workspaces/repository/results/u-imports-lower-check-20261001/lower.so -fpass-plugin=/workspaces/repository/results/u-imports-lower-check-20261001/unit.so -c /workspaces/repository/kernel/fs/eventfd.c -o /workspaces/repository/results/u-imports-lower-check-20261001/eventfd/eventfd.o
+u-imports-lower-check-20261001/eventfd/object-command.txt,1,field,target,bpf
+u-imports-lower-check-20261001/eventfd/object-command.txt,1,field,mcpu,v3
+u-imports-lower-check-20261001/eventfd/object-command.txt,1,field,std,gnu11
+u-imports-lower-check-20261001/eventfd/object-command.txt,1,field,fpass-plugin,/workspaces/repository/results/u-imports-lower-check-20261001/lower.so
+u-imports-lower-check-20261001/eventfd/object-command.txt,1,field,fpass-plugin,/workspaces/repository/results/u-imports-lower-check-20261001/unit.so
+u-imports-lower-check-20261001/eventfd/rq-offsets-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/u-imports-lower-check-20261001/eventfd/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/u-imports-lower-check-20261001/eventfd/rq-offsets.d -S /workspaces/repository/kernel/kernel/sched/rq-offsets.c -o /workspaces/repository/results/u-imports-lower-check-20261001/eventfd/rq-offsets.s
+u-imports-lower-check-20261001/eventfd/rq-offsets-command.txt,1,field,target,bpf
+u-imports-lower-check-20261001/eventfd/rq-offsets-command.txt,1,field,mcpu,v3
+u-imports-lower-check-20261001/eventfd/rq-offsets-command.txt,1,field,std,gnu11
+u-imports-lower-check-20261001/object-btf.txt,1,observation,text,[1] INT 'int' size=4 bits_offset=0 nr_bits=32 encoding=SIGNED
+u-imports-lower-check-20261001/object-btf.txt,1,field,size,4
+u-imports-lower-check-20261001/object-btf.txt,1,field,bits_offset,0
+u-imports-lower-check-20261001/object-btf.txt,1,field,nr_bits,32
+u-imports-lower-check-20261001/object-btf.txt,1,field,encoding,SIGNED
+u-imports-lower-check-20261001/object-btf.txt,2,observation,text,[2] FUNC_PROTO '(anon)' ret_type_id=3 vlen=1
+u-imports-lower-check-20261001/object-btf.txt,2,field,ret_type_id,3
+u-imports-lower-check-20261001/object-btf.txt,2,field,vlen,1
+u-imports-lower-check-20261001/object-btf.txt,3,observation,text,'fd' type_id=1
+u-imports-lower-check-20261001/object-btf.txt,3,field,type_id,1
+u-imports-lower-check-20261001/object-btf.txt,4,observation,text,[3] PTR '(anon)' type_id=4
+u-imports-lower-check-20261001/object-btf.txt,4,field,type_id,4
+u-imports-lower-check-20261001/object-btf.txt,5,observation,text,[4] STRUCT 'file' size=152 vlen=17
+u-imports-lower-check-20261001/object-btf.txt,5,field,size,152
+u-imports-lower-check-20261001/object-btf.txt,5,field,vlen,17
+u-imports-lower-check-20261001/object-btf.txt,6,observation,text,'f_lock' type_id=5 bits_offset=0
+u-imports-lower-check-20261001/object-btf.txt,6,field,type_id,5
+u-imports-lower-check-20261001/object-btf.txt,6,field,bits_offset,0
+u-imports-lower-check-20261001/object-btf.txt,7,observation,text,'f_mode' type_id=12 bits_offset=64
+u-imports-lower-check-20261001/object-btf.txt,7,field,type_id,12
+u-imports-lower-check-20261001/object-btf.txt,7,field,bits_offset,64
+u-imports-lower-check-20261001/object-btf.txt,8,observation,text,'f_op' type_id=14 bits_offset=128
+u-imports-lower-check-20261001/object-btf.txt,8,field,type_id,14
+u-imports-lower-check-20261001/object-btf.txt,8,field,bits_offset,128
+u-imports-lower-check-20261001/object-btf.txt,9,observation,text,'f_mapping' type_id=16 bits_offset=192
+u-imports-lower-check-20261001/object-btf.txt,9,field,type_id,16
+u-imports-lower-check-20261001/object-btf.txt,9,field,bits_offset,192
+u-imports-lower-check-20261001/object-btf.txt,10,observation,text,'private_data' type_id=17 bits_offset=256
+u-imports-lower-check-20261001/object-btf.txt,10,field,type_id,17
+u-imports-lower-check-20261001/object-btf.txt,10,field,bits_offset,256
+u-imports-lower-check-20261001/object-btf.txt,11,observation,text,'f_inode' type_id=18 bits_offset=320
+u-imports-lower-check-20261001/object-btf.txt,11,field,type_id,18
+u-imports-lower-check-20261001/object-btf.txt,11,field,bits_offset,320
+u-imports-lower-check-20261001/object-btf.txt,12,observation,text,'f_flags' type_id=13 bits_offset=384
+u-imports-lower-check-20261001/object-btf.txt,12,field,type_id,13
+u-imports-lower-check-20261001/object-btf.txt,12,field,bits_offset,384
+u-imports-lower-check-20261001/object-btf.txt,13,observation,text,'f_iocb_flags' type_id=13 bits_offset=416
+u-imports-lower-check-20261001/object-btf.txt,13,field,type_id,13
+u-imports-lower-check-20261001/object-btf.txt,13,field,bits_offset,416
+u-imports-lower-check-20261001/object-btf.txt,14,observation,text,'f_cred' type_id=19 bits_offset=448
+u-imports-lower-check-20261001/object-btf.txt,14,field,type_id,19
+u-imports-lower-check-20261001/object-btf.txt,14,field,bits_offset,448
+u-imports-lower-check-20261001/object-btf.txt,15,observation,text,'f_owner' type_id=21 bits_offset=512
+u-imports-lower-check-20261001/object-btf.txt,15,field,type_id,21
+u-imports-lower-check-20261001/object-btf.txt,15,field,bits_offset,512
+u-imports-lower-check-20261001/object-btf.txt,16,observation,text,'(anon)' type_id=22 bits_offset=576
+u-imports-lower-check-20261001/object-btf.txt,16,field,type_id,22
+u-imports-lower-check-20261001/object-btf.txt,16,field,bits_offset,576
+u-imports-lower-check-20261001/object-btf.txt,17,observation,text,'(anon)' type_id=27 bits_offset=704
+u-imports-lower-check-20261001/object-btf.txt,17,field,type_id,27
+u-imports-lower-check-20261001/object-btf.txt,17,field,bits_offset,704
+u-imports-lower-check-20261001/object-btf.txt,18,observation,text,'f_pos' type_id=32 bits_offset=768
+u-imports-lower-check-20261001/object-btf.txt,18,field,type_id,32
+u-imports-lower-check-20261001/object-btf.txt,18,field,bits_offset,768
+u-imports-lower-check-20261001/object-btf.txt,19,observation,text,'f_wb_err' type_id=35 bits_offset=832
+u-imports-lower-check-20261001/object-btf.txt,19,field,type_id,35
+u-imports-lower-check-20261001/object-btf.txt,19,field,bits_offset,832
+u-imports-lower-check-20261001/object-btf.txt,20,observation,text,'f_sb_err' type_id=35 bits_offset=864
+u-imports-lower-check-20261001/object-btf.txt,20,field,type_id,35
+u-imports-lower-check-20261001/object-btf.txt,20,field,bits_offset,864
+u-imports-lower-check-20261001/object-btf.txt,21,observation,text,'(anon)' type_id=38 bits_offset=896
+u-imports-lower-check-20261001/object-btf.txt,21,field,type_id,38
+u-imports-lower-check-20261001/object-btf.txt,21,field,bits_offset,896
+u-imports-lower-check-20261001/object-btf.txt,22,observation,text,'f_ref' type_id=49 bits_offset=1152
+u-imports-lower-check-20261001/object-btf.txt,22,field,type_id,49
+u-imports-lower-check-20261001/object-btf.txt,22,field,bits_offset,1152
+u-imports-lower-check-20261001/object-btf.txt,23,observation,text,[5] TYPEDEF 'spinlock_t' type_id=6
+u-imports-lower-check-20261001/object-btf.txt,23,field,type_id,6
+u-imports-lower-check-20261001/object-btf.txt,24,observation,text,[6] STRUCT 'spinlock' size=8 vlen=1
+u-imports-lower-check-20261001/object-btf.txt,24,field,size,8
+u-imports-lower-check-20261001/object-btf.txt,24,field,vlen,1
+u-imports-lower-check-20261001/object-btf.txt,25,observation,text,'(anon)' type_id=7 bits_offset=0
+u-imports-lower-check-20261001/object-btf.txt,25,field,type_id,7
+u-imports-lower-check-20261001/object-btf.txt,25,field,bits_offset,0
+u-imports-lower-check-20261001/object-btf.txt,26,observation,text,[7] UNION '(anon)' size=8 vlen=1
+u-imports-lower-check-20261001/object-btf.txt,26,field,size,8
+u-imports-lower-check-20261001/object-btf.txt,26,field,vlen,1
+u-imports-lower-check-20261001/object-btf.txt,27,observation,text,'rlock' type_id=8 bits_offset=0
+u-imports-lower-check-20261001/object-btf.txt,27,field,type_id,8
+u-imports-lower-check-20261001/object-btf.txt,27,field,bits_offset,0
+u-imports-lower-check-20261001/object-btf.txt,28,observation,text,[8] STRUCT 'raw_spinlock' size=8 vlen=1
+u-imports-lower-check-20261001/object-btf.txt,28,field,size,8
+u-imports-lower-check-20261001/object-btf.txt,28,field,vlen,1
+u-imports-lower-check-20261001/object-btf.txt,29,observation,text,'raw_lock' type_id=9 bits_offset=0
+u-imports-lower-check-20261001/object-btf.txt,29,field,type_id,9
+u-imports-lower-check-20261001/object-btf.txt,29,field,bits_offset,0
+u-imports-lower-check-20261001/object-btf.txt,30,observation,text,[9] TYPEDEF 'arch_spinlock_t' type_id=10
+u-imports-lower-check-20261001/object-btf.txt,30,field,type_id,10
+u-imports-lower-check-20261001/object-btf.txt,31,observation,text,[10] STRUCT '(anon)' size=8 vlen=1
+u-imports-lower-check-20261001/object-btf.txt,31,field,size,8
+u-imports-lower-check-20261001/object-btf.txt,31,field,vlen,1
+u-imports-lower-check-20261001/object-btf.txt,32,observation,text,'handle' type_id=11 bits_offset=0
+u-imports-lower-check-20261001/object-btf.txt,32,field,type_id,11
+u-imports-lower-check-20261001/object-btf.txt,32,field,bits_offset,0
+u-imports-lower-check-20261001/object-btf.txt,33,observation,text,[11] INT 'unsigned long' size=8 bits_offset=0 nr_bits=64 encoding=(none)
+u-imports-lower-check-20261001/object-btf.txt,33,field,size,8
+u-imports-lower-check-20261001/object-btf.txt,33,field,bits_offset,0
+u-imports-lower-check-20261001/object-btf.txt,33,field,nr_bits,64
+u-imports-lower-check-20261001/object-btf.txt,33,field,encoding,(none)
+u-imports-lower-check-20261001/object-btf.txt,34,observation,text,[12] TYPEDEF 'fmode_t' type_id=13
+u-imports-lower-check-20261001/object-btf.txt,34,field,type_id,13
+u-imports-lower-check-20261001/object-btf.txt,35,observation,text,[13] INT 'unsigned int' size=4 bits_offset=0 nr_bits=32 encoding=(none)
+u-imports-lower-check-20261001/object-btf.txt,35,field,size,4
+u-imports-lower-check-20261001/object-btf.txt,35,field,bits_offset,0
+u-imports-lower-check-20261001/object-btf.txt,35,field,nr_bits,32
+u-imports-lower-check-20261001/object-btf.txt,35,field,encoding,(none)
+u-imports-lower-check-20261001/object-btf.txt,36,observation,text,[14] PTR '(anon)' type_id=15
+u-imports-lower-check-20261001/object-btf.txt,36,field,type_id,15
+u-imports-lower-check-20261001/object-btf.txt,37,observation,text,[15] CONST '(anon)' type_id=298
+u-imports-lower-check-20261001/object-btf.txt,37,field,type_id,298
+u-imports-lower-check-20261001/object-btf.txt,38,observation,text,[16] PTR '(anon)' type_id=456
+u-imports-lower-check-20261001/object-btf.txt,38,field,type_id,456
+u-imports-lower-check-20261001/object-btf.txt,39,observation,text,[17] PTR '(anon)' type_id=0
+u-imports-lower-check-20261001/object-btf.txt,39,field,type_id,0
+u-imports-lower-check-20261001/object-btf.txt,40,observation,text,[18] PTR '(anon)' type_id=279
+u-imports-lower-check-20261001/object-btf.txt,40,field,type_id,279
+u-imports-lower-check-20261001/object-btf.txt,41,observation,text,[19] PTR '(anon)' type_id=20
+u-imports-lower-check-20261001/object-btf.txt,41,field,type_id,20
+u-imports-lower-check-20261001/object-btf.txt,42,observation,text,[20] CONST '(anon)' type_id=171
+u-imports-lower-check-20261001/object-btf.txt,42,field,type_id,171
+u-imports-lower-check-20261001/object-btf.txt,43,observation,text,[21] PTR '(anon)' type_id=502
+u-imports-lower-check-20261001/object-btf.txt,43,field,type_id,502
+u-imports-lower-check-20261001/object-btf.txt,44,observation,text,[22] UNION '(anon)' size=16 vlen=2
+u-imports-lower-check-20261001/object-btf.txt,44,field,size,16
+u-imports-lower-check-20261001/object-btf.txt,44,field,vlen,2
+u-imports-lower-check-20261001/object-btf.txt,45,observation,text,'f_path' type_id=23 bits_offset=0
+u-imports-lower-check-20261001/object-btf.txt,45,field,type_id,23
+u-imports-lower-check-20261001/object-btf.txt,45,field,bits_offset,0
+u-imports-lower-check-20261001/object-btf.txt,46,observation,text,'__f_path' type_id=24 bits_offset=0
+u-imports-lower-check-20261001/object-btf.txt,46,field,type_id,24
+u-imports-lower-check-20261001/object-btf.txt,46,field,bits_offset,0
+u-imports-lower-check-20261001/object-btf.txt,47,observation,text,[23] CONST '(anon)' type_id=24
+u-imports-lower-check-20261001/object-btf.txt,47,field,type_id,24
+u-imports-lower-check-20261001/object-btf.txt,48,observation,text,[24] STRUCT 'path' size=16 vlen=2
+u-imports-lower-check-20261001/object-btf.txt,48,field,size,16
+u-imports-lower-check-20261001/object-btf.txt,48,field,vlen,2
+u-imports-lower-check-20261001/object-btf.txt,49,observation,text,'mnt' type_id=25 bits_offset=0
+u-imports-lower-check-20261001/object-btf.txt,49,field,type_id,25
+u-imports-lower-check-20261001/object-btf.txt,49,field,bits_offset,0
+u-imports-lower-check-20261001/object-btf.txt,50,observation,text,'dentry' type_id=26 bits_offset=64
+u-imports-lower-check-20261001/object-btf.txt,50,field,type_id,26
+u-imports-lower-check-20261001/object-btf.txt,50,field,bits_offset,64
+u-imports-lower-check-20261001/object-btf.txt,51,observation,text,[25] PTR '(anon)' type_id=508
+u-imports-lower-check-20261001/object-btf.txt,51,field,type_id,508
+u-imports-lower-check-20261001/object-btf.txt,52,observation,text,[26] PTR '(anon)' type_id=493
+u-imports-lower-check-20261001/object-btf.txt,52,field,type_id,493
+u-imports-lower-check-20261001/object-btf.txt,53,observation,text,[27] UNION '(anon)' size=8 vlen=2
+u-imports-lower-check-20261001/object-btf.txt,53,field,size,8
+u-imports-lower-check-20261001/object-btf.txt,53,field,vlen,2
+u-imports-lower-check-20261001/object-btf.txt,54,observation,text,'f_pos_lock' type_id=28 bits_offset=0
+u-imports-lower-check-20261001/object-btf.txt,54,field,type_id,28
+u-imports-lower-check-20261001/object-btf.txt,54,field,bits_offset,0
+u-imports-lower-check-20261001/object-btf.txt,55,observation,text,'f_pipe' type_id=29 bits_offset=0
+u-imports-lower-check-20261001/object-btf.txt,55,field,type_id,29
+u-imports-lower-check-20261001/object-btf.txt,55,field,bits_offset,0
+u-imports-lower-check-20261001/object-btf.txt,56,observation,text,[28] STRUCT 'mutex' size=8 vlen=1
+u-imports-lower-check-20261001/object-btf.txt,56,field,size,8
+u-imports-lower-check-20261001/object-btf.txt,56,field,vlen,1
+u-imports-lower-check-20261001/object-btf.txt,57,observation,text,'handle' type_id=11 bits_offset=0
+u-imports-lower-check-20261001/object-btf.txt,57,field,type_id,11
+u-imports-lower-check-20261001/object-btf.txt,57,field,bits_offset,0
+u-imports-lower-check-20261001/object-btf.txt,58,observation,text,[29] TYPEDEF 'u64' type_id=30
+u-imports-lower-check-20261001/object-btf.txt,58,field,type_id,30
+u-imports-lower-check-20261001/object-btf.txt,59,observation,text,[30] TYPEDEF '__u64' type_id=31
+u-imports-lower-check-20261001/object-btf.txt,59,field,type_id,31
+u-imports-lower-check-20261001/object-btf.txt,60,observation,text,[31] INT 'unsigned long long' size=8 bits_offset=0 nr_bits=64 encoding=(none)
+u-imports-lower-check-20261001/object-btf.txt,60,field,size,8
+u-imports-lower-check-20261001/object-btf.txt,60,field,bits_offset,0
+u-imports-lower-check-20261001/object-btf.txt,60,field,nr_bits,64
+u-imports-lower-check-20261001/object-btf.txt,60,field,encoding,(none)
+u-imports-lower-check-20261001/object-btf.txt,61,observation,text,[32] TYPEDEF 'loff_t' type_id=33
+u-imports-lower-check-20261001/object-btf.txt,61,field,type_id,33
+u-imports-lower-check-20261001/object-btf.txt,62,observation,text,[33] TYPEDEF '__kernel_loff_t' type_id=34
+u-imports-lower-check-20261001/object-btf.txt,62,field,type_id,34
+u-imports-lower-check-20261001/object-btf.txt,63,observation,text,[34] INT 'long long' size=8 bits_offset=0 nr_bits=64 encoding=SIGNED
+u-imports-lower-check-20261001/object-btf.txt,63,field,size,8
+u-imports-lower-check-20261001/object-btf.txt,63,field,bits_offset,0
+u-imports-lower-check-20261001/object-btf.txt,63,field,nr_bits,64
+u-imports-lower-check-20261001/object-btf.txt,63,field,encoding,SIGNED
+u-imports-lower-check-20261001/object-btf.txt,64,observation,text,[35] TYPEDEF 'errseq_t' type_id=36
+u-imports-lower-check-20261001/object-btf.txt,64,field,type_id,36
+u-imports-lower-check-20261001/object-btf.txt,65,observation,text,[36] TYPEDEF 'u32' type_id=37
+u-imports-lower-check-20261001/object-btf.txt,65,field,type_id,37
+u-imports-lower-check-20261001/object-btf.txt,66,observation,text,[37] TYPEDEF '__u32' type_id=13
+u-imports-lower-check-20261001/object-btf.txt,66,field,type_id,13
+u-imports-lower-check-20261001/object-btf.txt,67,observation,text,[38] UNION '(anon)' size=32 vlen=4
+u-imports-lower-check-20261001/object-btf.txt,67,field,size,32
+u-imports-lower-check-20261001/object-btf.txt,67,field,vlen,4
+u-imports-lower-check-20261001/object-btf.txt,68,observation,text,'f_task_work' type_id=39 bits_offset=0
+u-imports-lower-check-20261001/object-btf.txt,68,field,type_id,39
+u-imports-lower-check-20261001/object-btf.txt,68,field,bits_offset,0
+u-imports-lower-check-20261001/object-btf.txt,69,observation,text,'f_llist' type_id=43 bits_offset=0
+u-imports-lower-check-20261001/object-btf.txt,69,field,type_id,43
+u-imports-lower-check-20261001/object-btf.txt,69,field,bits_offset,0
+u-imports-lower-check-20261001/object-btf.txt,70,observation,text,'f_ra' type_id=45 bits_offset=0
+u-imports-lower-check-20261001/object-btf.txt,70,field,type_id,45
+u-imports-lower-check-20261001/object-btf.txt,70,field,bits_offset,0
+u-imports-lower-check-20261001/object-btf.txt,71,observation,text,'f_freeptr' type_id=47 bits_offset=0
+u-imports-lower-check-20261001/object-btf.txt,71,field,type_id,47
+u-imports-lower-check-20261001/object-btf.txt,71,field,bits_offset,0
+u-imports-lower-check-20261001/object-btf.txt,72,observation,text,[39] STRUCT 'callback_head' size=16 vlen=2
+u-imports-lower-check-20261001/object-btf.txt,72,field,size,16
+u-imports-lower-check-20261001/object-btf.txt,72,field,vlen,2
+u-imports-lower-check-20261001/object-btf.txt,73,observation,text,'next' type_id=40 bits_offset=0
+u-imports-lower-check-20261001/object-btf.txt,73,field,type_id,40
+u-imports-lower-check-20261001/object-btf.txt,73,field,bits_offset,0
+u-imports-lower-check-20261001/object-btf.txt,74,observation,text,'func' type_id=41 bits_offset=64
+u-imports-lower-check-20261001/object-btf.txt,74,field,type_id,41
+u-imports-lower-check-20261001/object-btf.txt,74,field,bits_offset,64
+u-imports-lower-check-20261001/object-btf.txt,75,observation,text,[40] PTR '(anon)' type_id=39
+u-imports-lower-check-20261001/object-btf.txt,75,field,type_id,39
+u-imports-lower-check-20261001/object-btf.txt,76,observation,text,[41] PTR '(anon)' type_id=42
+u-imports-lower-check-20261001/object-btf.txt,76,field,type_id,42
+u-imports-lower-check-20261001/object-btf.txt,77,observation,text,[42] FUNC_PROTO '(anon)' ret_type_id=0 vlen=1
+u-imports-lower-check-20261001/object-btf.txt,77,field,ret_type_id,0
+u-imports-lower-check-20261001/object-btf.txt,77,field,vlen,1
+u-imports-lower-check-20261001/object-btf.txt,78,observation,text,'(anon)' type_id=40
+u-imports-lower-check-20261001/object-btf.txt,78,field,type_id,40
+u-imports-lower-check-20261001/object-btf.txt,79,observation,text,[43] STRUCT 'llist_node' size=8 vlen=1
+u-imports-lower-check-20261001/object-btf.txt,79,field,size,8
+u-imports-lower-check-20261001/object-btf.txt,79,field,vlen,1
+u-imports-lower-check-20261001/object-btf.txt,80,observation,text,'next' type_id=44 bits_offset=0
+u-imports-lower-check-20261001/object-btf.txt,80,field,type_id,44
+u-imports-lower-check-20261001/object-btf.txt,80,field,bits_offset,0
+u-imports-lower-check-20261001/object-btf.txt,81,observation,text,[44] PTR '(anon)' type_id=43
+u-imports-lower-check-20261001/object-btf.txt,81,field,type_id,43
+u-imports-lower-check-20261001/object-btf.txt,82,observation,text,[45] STRUCT 'file_ra_state' size=32 vlen=7
+u-imports-lower-check-20261001/object-btf.txt,82,field,size,32
+u-imports-lower-check-20261001/object-btf.txt,82,field,vlen,7
+u-imports-lower-check-20261001/object-btf.txt,83,observation,text,'start' type_id=11 bits_offset=0
+u-imports-lower-check-20261001/object-btf.txt,83,field,type_id,11
+u-imports-lower-check-20261001/object-btf.txt,83,field,bits_offset,0
+u-imports-lower-check-20261001/object-btf.txt,84,observation,text,'size' type_id=13 bits_offset=64
+u-imports-lower-check-20261001/object-btf.txt,84,field,type_id,13
+u-imports-lower-check-20261001/object-btf.txt,84,field,bits_offset,64
+u-imports-lower-check-20261001/object-btf.txt,85,observation,text,'async_size' type_id=13 bits_offset=96
+u-imports-lower-check-20261001/object-btf.txt,85,field,type_id,13
+u-imports-lower-check-20261001/object-btf.txt,85,field,bits_offset,96
+u-imports-lower-check-20261001/object-btf.txt,86,observation,text,'ra_pages' type_id=13 bits_offset=128
+u-imports-lower-check-20261001/object-btf.txt,86,field,type_id,13
+u-imports-lower-check-20261001/object-btf.txt,86,field,bits_offset,128
+u-imports-lower-check-20261001/object-btf.txt,87,observation,text,'order' type_id=46 bits_offset=160
+u-imports-lower-check-20261001/object-btf.txt,87,field,type_id,46
+u-imports-lower-check-20261001/object-btf.txt,87,field,bits_offset,160
+u-imports-lower-check-20261001/object-btf.txt,88,observation,text,'mmap_miss' type_id=46 bits_offset=176
+u-imports-lower-check-20261001/object-btf.txt,88,field,type_id,46
+u-imports-lower-check-20261001/object-btf.txt,88,field,bits_offset,176
+u-imports-lower-check-20261001/object-btf.txt,89,observation,text,'prev_pos' type_id=32 bits_offset=192
+u-imports-lower-check-20261001/object-btf.txt,89,field,type_id,32
+u-imports-lower-check-20261001/object-btf.txt,89,field,bits_offset,192
+u-imports-lower-check-20261001/object-btf.txt,90,observation,text,[46] INT 'unsigned short' size=2 bits_offset=0 nr_bits=16 encoding=(none)
+u-imports-lower-check-20261001/object-btf.txt,90,field,size,2
+u-imports-lower-check-20261001/object-btf.txt,90,field,bits_offset,0
+u-imports-lower-check-20261001/object-btf.txt,90,field,nr_bits,16
+u-imports-lower-check-20261001/object-btf.txt,90,field,encoding,(none)
+u-imports-lower-check-20261001/object-btf.txt,91,observation,text,[47] TYPEDEF 'freeptr_t' type_id=48
+u-imports-lower-check-20261001/object-btf.txt,91,field,type_id,48
+u-imports-lower-check-20261001/object-btf.txt,92,observation,text,[48] STRUCT '(anon)' size=8 vlen=1
+u-imports-lower-check-20261001/object-btf.txt,92,field,size,8
+u-imports-lower-check-20261001/object-btf.txt,92,field,vlen,1
+u-imports-lower-check-20261001/object-btf.txt,93,observation,text,'v' type_id=11 bits_offset=0
+u-imports-lower-check-20261001/object-btf.txt,93,field,type_id,11
+u-imports-lower-check-20261001/object-btf.txt,93,field,bits_offset,0
+u-imports-lower-check-20261001/object-btf.txt,94,observation,text,[49] TYPEDEF 'file_ref_t' type_id=50
+u-imports-lower-check-20261001/object-btf.txt,94,field,type_id,50
+u-imports-lower-check-20261001/object-btf.txt,95,observation,text,[50] STRUCT '(anon)' size=8 vlen=1
+u-imports-lower-check-20261001/object-btf.txt,95,field,size,8
+u-imports-lower-check-20261001/object-btf.txt,95,field,vlen,1
+u-imports-lower-check-20261001/object-btf.txt,96,observation,text,'refcnt' type_id=51 bits_offset=0
+u-imports-lower-check-20261001/object-btf.txt,96,field,type_id,51
+u-imports-lower-check-20261001/object-btf.txt,96,field,bits_offset,0
+u-imports-lower-check-20261001/object-btf.txt,97,observation,text,[51] TYPEDEF 'atomic64_t' type_id=52
+u-imports-lower-check-20261001/object-btf.txt,97,field,type_id,52
+u-imports-lower-check-20261001/object-btf.txt,98,observation,text,[52] STRUCT '(anon)' size=8 vlen=1
+u-imports-lower-check-20261001/object-btf.txt,98,field,size,8
+u-imports-lower-check-20261001/object-btf.txt,98,field,vlen,1
+u-imports-lower-check-20261001/object-btf.txt,99,observation,text,'counter' type_id=53 bits_offset=0
+u-imports-lower-check-20261001/object-btf.txt,99,field,type_id,53
+u-imports-lower-check-20261001/object-btf.txt,99,field,bits_offset,0
+u-imports-lower-check-20261001/object-btf.txt,100,observation,text,[53] TYPEDEF 's64' type_id=54
+u-imports-lower-check-20261001/object-btf.txt,100,field,type_id,54
+u-imports-lower-check-20261001/object-btf.txt,101,observation,text,[54] TYPEDEF '__s64' type_id=34
+u-imports-lower-check-20261001/object-btf.txt,101,field,type_id,34
+u-imports-lower-check-20261001/object-btf.txt,102,observation,text,[55] FUNC 'eventfd_fget' type_id=2 linkage=global
+u-imports-lower-check-20261001/object-btf.txt,102,field,type_id,2
+u-imports-lower-check-20261001/object-btf.txt,102,field,linkage,global
+u-imports-lower-check-20261001/object-btf.txt,103,observation,text,[56] FUNC_PROTO '(anon)' ret_type_id=3 vlen=1
+u-imports-lower-check-20261001/object-btf.txt,103,field,ret_type_id,3
+u-imports-lower-check-20261001/object-btf.txt,103,field,vlen,1
+u-imports-lower-check-20261001/object-btf.txt,104,observation,text,'(anon)' type_id=13
+u-imports-lower-check-20261001/object-btf.txt,104,field,type_id,13
+u-imports-lower-check-20261001/object-btf.txt,105,observation,text,[57] FUNC 'bpf_ebpfos_import_fget' type_id=56 linkage=extern
+u-imports-lower-check-20261001/object-btf.txt,105,field,type_id,56
+u-imports-lower-check-20261001/object-btf.txt,105,field,linkage,extern
+u-imports-lower-check-20261001/object-btf.txt,106,observation,text,[58] FUNC_PROTO '(anon)' ret_type_id=0 vlen=1
+u-imports-lower-check-20261001/object-btf.txt,106,field,ret_type_id,0
+u-imports-lower-check-20261001/object-btf.txt,106,field,vlen,1
+u-imports-lower-check-20261001/object-btf.txt,107,observation,text,'(anon)' type_id=3
+u-imports-lower-check-20261001/object-btf.txt,107,field,type_id,3
+u-imports-lower-check-20261001/object-btf.txt,108,observation,text,[59] FUNC 'bpf_ebpfos_import_fput' type_id=58 linkage=extern
+u-imports-lower-check-20261001/object-btf.txt,108,field,type_id,58
+u-imports-lower-check-20261001/object-btf.txt,108,field,linkage,extern
+u-imports-lower-check-20261001/object-btf.txt,109,observation,text,[60] PTR '(anon)' type_id=61
+u-imports-lower-check-20261001/object-btf.txt,109,field,type_id,61
+u-imports-lower-check-20261001/object-btf.txt,110,observation,text,[61] CONST '(anon)' type_id=62
+u-imports-lower-check-20261001/object-btf.txt,110,field,type_id,62
+u-imports-lower-check-20261001/object-btf.txt,111,observation,text,[62] INT 'char' size=1 bits_offset=0 nr_bits=8 encoding=SIGNED
+u-imports-lower-check-20261001/object-btf.txt,111,field,size,1
+u-imports-lower-check-20261001/object-btf.txt,111,field,bits_offset,0
+u-imports-lower-check-20261001/object-btf.txt,111,field,nr_bits,8
+u-imports-lower-check-20261001/object-btf.txt,111,field,encoding,SIGNED
+u-imports-lower-check-20261001/object-btf.txt,112,observation,text,[63] TYPEDEF 'size_t' type_id=64
+u-imports-lower-check-20261001/object-btf.txt,112,field,type_id,64
+u-imports-lower-check-20261001/object-btf.txt,113,observation,text,[64] TYPEDEF '__kernel_size_t' type_id=65
+u-imports-lower-check-20261001/object-btf.txt,113,field,type_id,65
+u-imports-lower-check-20261001/object-btf.txt,114,observation,text,[65] TYPEDEF '__kernel_ulong_t' type_id=11
+u-imports-lower-check-20261001/object-btf.txt,114,field,type_id,11
+u-imports-lower-check-20261001/object-btf.txt,115,observation,text,[66] PTR '(anon)' type_id=32
+u-imports-lower-check-20261001/object-btf.txt,115,field,type_id,32
+u-imports-lower-check-20261001/object-btf.txt,116,observation,text,[67] FUNC_PROTO '(anon)' ret_type_id=68 vlen=4
+u-imports-lower-check-20261001/object-btf.txt,116,field,ret_type_id,68
+u-imports-lower-check-20261001/object-btf.txt,116,field,vlen,4
+u-imports-lower-check-20261001/object-btf.txt,117,observation,text,'file' type_id=3
+u-imports-lower-check-20261001/object-btf.txt,117,field,type_id,3
+u-imports-lower-check-20261001/object-btf.txt,118,observation,text,'buf' type_id=60
+u-imports-lower-check-20261001/object-btf.txt,118,field,type_id,60
+u-imports-lower-check-20261001/object-btf.txt,119,observation,text,'count' type_id=63
+u-imports-lower-check-20261001/object-btf.txt,119,field,type_id,63
+u-imports-lower-check-20261001/object-btf.txt,120,observation,text,'ppos' type_id=66
+u-imports-lower-check-20261001/object-btf.txt,120,field,type_id,66
+u-imports-lower-check-20261001/object-btf.txt,121,observation,text,[68] TYPEDEF 'ssize_t' type_id=69
+u-imports-lower-check-20261001/object-btf.txt,121,field,type_id,69
+u-imports-lower-check-20261001/object-btf.txt,122,observation,text,[69] TYPEDEF '__kernel_ssize_t' type_id=70
+u-imports-lower-check-20261001/object-btf.txt,122,field,type_id,70
+u-imports-lower-check-20261001/object-btf.txt,123,observation,text,[70] TYPEDEF '__kernel_long_t' type_id=71
+u-imports-lower-check-20261001/object-btf.txt,123,field,type_id,71
+u-imports-lower-check-20261001/object-btf.txt,124,observation,text,[71] INT 'long' size=8 bits_offset=0 nr_bits=64 encoding=SIGNED
+u-imports-lower-check-20261001/object-btf.txt,124,field,size,8
+u-imports-lower-check-20261001/object-btf.txt,124,field,bits_offset,0
+u-imports-lower-check-20261001/object-btf.txt,124,field,nr_bits,64
+u-imports-lower-check-20261001/object-btf.txt,124,field,encoding,SIGNED
+u-imports-lower-check-20261001/object-btf.txt,125,observation,text,[72] FUNC 'eventfd_write' type_id=67 linkage=static
+u-imports-lower-check-20261001/object-btf.txt,125,field,type_id,67
+u-imports-lower-check-20261001/object-btf.txt,125,field,linkage,static
+u-imports-lower-check-20261001/object-btf.txt,126,observation,text,[73] FUNC_PROTO '(anon)' ret_type_id=29 vlen=0
+u-imports-lower-check-20261001/object-btf.txt,126,field,ret_type_id,29
+u-imports-lower-check-20261001/object-btf.txt,126,field,vlen,0
+u-imports-lower-check-20261001/object-btf.txt,127,observation,text,[74] FUNC 'bpf_ebpfos_effect_current_handle' type_id=73 linkage=extern
+u-imports-lower-check-20261001/object-btf.txt,127,field,type_id,73
+u-imports-lower-check-20261001/object-btf.txt,127,field,linkage,extern
+u-imports-lower-check-20261001/object-btf.txt,128,observation,text,[75] FUNC_PROTO '(anon)' ret_type_id=76 vlen=3
+u-imports-lower-check-20261001/object-btf.txt,128,field,ret_type_id,76
+u-imports-lower-check-20261001/object-btf.txt,128,field,vlen,3
+u-imports-lower-check-20261001/object-btf.txt,129,observation,text,'(anon)' type_id=29
+u-imports-lower-check-20261001/object-btf.txt,129,field,type_id,29
+u-imports-lower-check-20261001/object-btf.txt,130,observation,text,'(anon)' type_id=29
+u-imports-lower-check-20261001/object-btf.txt,130,field,type_id,29
+u-imports-lower-check-20261001/object-btf.txt,131,observation,text,'(anon)' type_id=36
+u-imports-lower-check-20261001/object-btf.txt,131,field,type_id,36
+u-imports-lower-check-20261001/object-btf.txt,132,observation,text,[76] TYPEDEF 'bool' type_id=77
+u-imports-lower-check-20261001/object-btf.txt,132,field,type_id,77
+u-imports-lower-check-20261001/object-btf.txt,133,observation,text,[77] INT '_Bool' size=1 bits_offset=0 nr_bits=8 encoding=BOOL
+u-imports-lower-check-20261001/object-btf.txt,133,field,size,1
+u-imports-lower-check-20261001/object-btf.txt,133,field,bits_offset,0
+u-imports-lower-check-20261001/object-btf.txt,133,field,nr_bits,8
+u-imports-lower-check-20261001/object-btf.txt,133,field,encoding,BOOL
+u-imports-lower-check-20261001/object-btf.txt,134,observation,text,[78] FUNC 'bpf_ebpfos_effect_access_ok' type_id=75 linkage=extern
+u-imports-lower-check-20261001/object-btf.txt,134,field,type_id,75
+u-imports-lower-check-20261001/object-btf.txt,134,field,linkage,extern
+u-imports-lower-check-20261001/object-btf.txt,135,observation,text,[79] FUNC_PROTO '(anon)' ret_type_id=11 vlen=4
+u-imports-lower-check-20261001/object-btf.txt,135,field,ret_type_id,11
+u-imports-lower-check-20261001/object-btf.txt,135,field,vlen,4
+u-imports-lower-check-20261001/object-btf.txt,136,observation,text,'(anon)' type_id=29
+u-imports-lower-check-20261001/object-btf.txt,136,field,type_id,29
+u-imports-lower-check-20261001/object-btf.txt,137,observation,text,'(anon)' type_id=17
+u-imports-lower-check-20261001/object-btf.txt,137,field,type_id,17
+u-imports-lower-check-20261001/object-btf.txt,138,observation,text,'(anon)' type_id=36
+u-imports-lower-check-20261001/object-btf.txt,138,field,type_id,36
+u-imports-lower-check-20261001/object-btf.txt,139,observation,text,'(anon)' type_id=29
+u-imports-lower-check-20261001/object-btf.txt,139,field,type_id,29
+u-imports-lower-check-20261001/object-btf.txt,140,observation,text,[80] FUNC 'bpf_ebpfos_effect_copy_from_user' type_id=79 linkage=extern
+u-imports-lower-check-20261001/object-btf.txt,140,field,type_id,79
+u-imports-lower-check-20261001/object-btf.txt,140,field,linkage,extern
+u-imports-lower-check-20261001/object-btf.txt,141,observation,text,[81] FUNC_PROTO '(anon)' ret_type_id=0 vlen=1
+u-imports-lower-check-20261001/object-btf.txt,141,field,ret_type_id,0
+u-imports-lower-check-20261001/object-btf.txt,141,field,vlen,1
+u-imports-lower-check-20261001/object-btf.txt,142,observation,text,'(anon)' type_id=82
+u-imports-lower-check-20261001/object-btf.txt,142,field,type_id,82
+u-imports-lower-check-20261001/object-btf.txt,143,observation,text,[82] PTR '(anon)' type_id=83
+u-imports-lower-check-20261001/object-btf.txt,143,field,type_id,83
+u-imports-lower-check-20261001/object-btf.txt,144,observation,text,[83] TYPEDEF 'raw_spinlock_t' type_id=8
+u-imports-lower-check-20261001/object-btf.txt,144,field,type_id,8
+u-imports-lower-check-20261001/object-btf.txt,145,observation,text,[84] FUNC '_raw_spin_lock_irq' type_id=81 linkage=extern
+u-imports-lower-check-20261001/object-btf.txt,145,field,type_id,81
+u-imports-lower-check-20261001/object-btf.txt,145,field,linkage,extern
+u-imports-lower-check-20261001/object-btf.txt,146,observation,text,[85] FUNC_PROTO '(anon)' ret_type_id=1 vlen=2
+u-imports-lower-check-20261001/object-btf.txt,146,field,ret_type_id,1
+u-imports-lower-check-20261001/object-btf.txt,146,field,vlen,2
+u-imports-lower-check-20261001/object-btf.txt,147,observation,text,'(anon)' type_id=11
+u-imports-lower-check-20261001/object-btf.txt,147,field,type_id,11
+u-imports-lower-check-20261001/object-btf.txt,148,observation,text,'(anon)' type_id=13
+u-imports-lower-check-20261001/object-btf.txt,148,field,type_id,13
+u-imports-lower-check-20261001/object-btf.txt,149,observation,text,[86] FUNC 'ebpfos_arch_wait_locked' type_id=85 linkage=extern
+u-imports-lower-check-20261001/object-btf.txt,149,field,type_id,85
+u-imports-lower-check-20261001/object-btf.txt,149,field,linkage,extern
+u-imports-lower-check-20261001/object-btf.txt,150,observation,text,[87] FUNC_PROTO '(anon)' ret_type_id=88 vlen=0
+u-imports-lower-check-20261001/object-btf.txt,150,field,ret_type_id,88
+u-imports-lower-check-20261001/object-btf.txt,150,field,vlen,0
+u-imports-lower-check-20261001/object-btf.txt,151,observation,text,[88] PTR '(anon)' type_id=89
+u-imports-lower-check-20261001/object-btf.txt,151,field,type_id,89
+u-imports-lower-check-20261001/object-btf.txt,152,observation,text,[89] STRUCT 'task_struct' size=1664 vlen=138
+u-imports-lower-check-20261001/object-btf.txt,152,field,size,1664
+u-imports-lower-check-20261001/object-btf.txt,152,field,vlen,138
+u-imports-lower-check-20261001/object-btf.txt,153,observation,text,'thread_info' type_id=90 bits_offset=0
+u-imports-lower-check-20261001/object-btf.txt,153,field,type_id,90
+u-imports-lower-check-20261001/object-btf.txt,153,field,bits_offset,0
+u-imports-lower-check-20261001/object-btf.txt,154,observation,text,'__state' type_id=13 bits_offset=128
+u-imports-lower-check-20261001/object-btf.txt,154,field,type_id,13
+u-imports-lower-check-20261001/object-btf.txt,154,field,bits_offset,128
+u-imports-lower-check-20261001/object-btf.txt,155,observation,text,'saved_state' type_id=13 bits_offset=160
+u-imports-lower-check-20261001/object-btf.txt,155,field,type_id,13
+u-imports-lower-check-20261001/object-btf.txt,155,field,bits_offset,160
+u-imports-lower-check-20261001/object-btf.txt,156,observation,text,'stack' type_id=17 bits_offset=192
+u-imports-lower-check-20261001/object-btf.txt,156,field,type_id,17
+u-imports-lower-check-20261001/object-btf.txt,156,field,bits_offset,192
+u-imports-lower-check-20261001/object-btf.txt,157,observation,text,'usage' type_id=91 bits_offset=256
+u-imports-lower-check-20261001/object-btf.txt,157,field,type_id,91
+u-imports-lower-check-20261001/object-btf.txt,157,field,bits_offset,256
+u-imports-lower-check-20261001/object-btf.txt,158,observation,text,'flags' type_id=13 bits_offset=288
+u-imports-lower-check-20261001/object-btf.txt,158,field,type_id,13
+u-imports-lower-check-20261001/object-btf.txt,158,field,bits_offset,288
+u-imports-lower-check-20261001/object-btf.txt,159,observation,text,'ptrace' type_id=13 bits_offset=320
+u-imports-lower-check-20261001/object-btf.txt,159,field,type_id,13
+u-imports-lower-check-20261001/object-btf.txt,159,field,bits_offset,320
+u-imports-lower-check-20261001/object-btf.txt,162,observation,text,ok' type_id=360 bits_offset=384
+u-imports-lower-check-20261001/object-btf.txt,162,field,type_id,360
+u-imports-lower-check-20261001/object-btf.txt,162,field,bits_offset,384
+u-imports-lower-check-20261001/object-btf.txt,163,observation,text,'hide_from_rmap_until_complete' type_id=76 bits_offset=448 bitfield_size=1
+u-imports-lower-check-20261001/object-btf.txt,163,field,type_id,76
+u-imports-lower-check-20261001/object-btf.txt,163,field,bits_offset,448
+u-imports-lower-check-20261001/object-btf.txt,163,field,bitfield_size,1
+u-imports-lower-check-20261001/object-btf.txt,164,observation,text,[441] UNION '(anon)' size=32 vlen=3
+u-imports-lower-check-20261001/object-btf.txt,164,field,size,32
+u-imports-lower-check-20261001/object-btf.txt,164,field,vlen,3
+u-imports-lower-check-20261001/object-btf.txt,165,observation,text,'remap' type_id=442 bits_offset=0
+u-imports-lower-check-20261001/object-btf.txt,165,field,type_id,442
+u-imports-lower-check-20261001/object-btf.txt,165,field,bits_offset,0
+u-imports-lower-check-20261001/object-btf.txt,166,observation,text,'simple_ioremap' type_id=443 bits_offset=0
+u-imports-lower-check-20261001/object-btf.txt,166,field,type_id,443
+u-imports-lower-check-20261001/object-btf.txt,166,field,bits_offset,0
+u-imports-lower-check-20261001/object-btf.txt,167,observation,text,'map_kernel' type_id=445 bits_offset=0
+u-imports-lower-check-20261001/object-btf.txt,167,field,type_id,445
+u-imports-lower-check-20261001/object-btf.txt,167,field,bits_offset,0
+u-imports-lower-check-20261001/object-btf.txt,168,observation,text,[442] STRUCT '(anon)' size=32 vlen=4
+u-imports-lower-check-20261001/object-btf.txt,168,field,size,32
+u-imports-lower-check-20261001/object-btf.txt,168,field,vlen,4
+u-imports-lower-check-20261001/object-btf.txt,169,observation,text,'start' type_id=11 bits_offset=0
+u-imports-lower-check-20261001/object-btf.txt,169,field,type_id,11
+u-imports-lower-check-20261001/object-btf.txt,169,field,bits_offset,0
+u-imports-lower-check-20261001/object-btf.txt,170,observation,text,'start_pfn' type_id=11 bits_offset=64
+u-imports-lower-check-20261001/object-btf.txt,170,field,type_id,11
+u-imports-lower-check-20261001/object-btf.txt,170,field,bits_offset,64
+u-imports-lower-check-20261001/object-btf.txt,171,observation,text,'size' type_id=11 bits_offset=128
+u-imports-lower-check-20261001/object-btf.txt,171,field,type_id,11
+u-imports-lower-check-20261001/object-btf.txt,171,field,bits_offset,128
+u-imports-lower-check-20261001/object-btf.txt,172,observation,text,'pgprot' type_id=331 bits_offset=192
+u-imports-lower-check-20261001/object-btf.txt,172,field,type_id,331
+u-imports-lower-check-20261001/object-btf.txt,172,field,bits_offset,192
+u-imports-lower-check-20261001/object-btf.txt,173,observation,text,[443] STRUCT '(anon)' size=16 vlen=2
+u-imports-lower-check-20261001/object-btf.txt,173,field,size,16
+u-imports-lower-check-20261001/object-btf.txt,173,field,vlen,2
+u-imports-lower-check-20261001/object-btf.txt,174,observation,text,'start_phys_addr' type_id=444 bits_offset=0
+u-imports-lower-check-20261001/object-btf.txt,174,field,type_id,444
+u-imports-lower-check-20261001/object-btf.txt,174,field,bits_offset,0
+u-imports-lower-check-20261001/object-btf.txt,175,observation,text,'size' type_id=11 bits_offset=64
+u-imports-lower-check-20261001/object-btf.txt,175,field,type_id,11
+u-imports-lower-check-20261001/object-btf.txt,175,field,bits_offset,64
+u-imports-lower-check-20261001/object-btf.txt,176,observation,text,[444] TYPEDEF 'phys_addr_t' type_id=36
+u-imports-lower-check-20261001/object-btf.txt,176,field,type_id,36
+u-imports-lower-check-20261001/object-btf.txt,177,observation,text,[445] STRUCT '(anon)' size=32 vlen=4
+u-imports-lower-check-20261001/object-btf.txt,177,field,size,32
+u-imports-lower-check-20261001/object-btf.txt,177,field,vlen,4
+u-imports-lower-check-20261001/object-btf.txt,178,observation,text,'start' type_id=11 bits_offset=0
+u-imports-lower-check-20261001/object-btf.txt,178,field,type_id,11
+u-imports-lower-check-20261001/object-btf.txt,178,field,bits_offset,0
+u-imports-lower-check-20261001/object-btf.txt,179,observation,text,'pages' type_id=446 bits_offset=64
+u-imports-lower-check-20261001/object-btf.txt,179,field,type_id,446
+u-imports-lower-check-20261001/object-btf.txt,179,field,bits_offset,64
+u-imports-lower-check-20261001/object-btf.txt,180,observation,text,'nr_pages' type_id=11 bits_offset=128
+u-imports-lower-check-20261001/object-btf.txt,180,field,type_id,11
+u-imports-lower-check-20261001/object-btf.txt,180,field,bits_offset,128
+u-imports-lower-check-20261001/object-btf.txt,181,observation,text,'pgoff' type_id=11 bits_offset=192
+u-imports-lower-check-20261001/object-btf.txt,181,field,type_id,11
+u-imports-lower-check-20261001/object-btf.txt,181,field,bits_offset,192
+u-imports-lower-check-20261001/object-btf.txt,182,observation,text,[446] PTR '(anon)' type_id=222
+u-imports-lower-check-20261001/object-btf.txt,182,field,type_id,222
+u-imports-lower-check-20261001/object-btf.txt,183,observation,text,[447] ENUM 'mmap_action_type' encoding=UNSIGNED size=4 vlen=5
+u-imports-lower-check-20261001/object-btf.txt,183,field,encoding,UNSIGNED
+u-imports-lower-check-20261001/object-btf.txt,183,field,size,4
+u-imports-lower-check-20261001/object-btf.txt,183,field,vlen,5
+u-imports-lower-check-20261001/object-btf.txt,184,observation,text,'MMAP_NOTHING' val=0
+u-imports-lower-check-20261001/object-btf.txt,184,field,val,0
+u-imports-lower-check-20261001/object-btf.txt,185,observation,text,'MMAP_REMAP_PFN' val=1
+u-imports-lower-check-20261001/object-btf.txt,185,field,val,1
+u-imports-lower-check-20261001/object-btf.txt,186,observation,text,'MMAP_IO_REMAP_PFN' val=2
+u-imports-lower-check-20261001/object-btf.txt,186,field,val,2
+u-imports-lower-check-20261001/object-btf.txt,187,observation,text,'MMAP_SIMPLE_IO_REMAP' val=3
+u-imports-lower-check-20261001/object-btf.txt,187,field,val,3
+u-imports-lower-check-20261001/object-btf.txt,188,observation,text,'MMAP_MAP_KERNEL_PAGES' val=4
+u-imports-lower-check-20261001/object-btf.txt,188,field,val,4
+u-imports-lower-check-20261001/object-btf.txt,189,observation,text,[448] PTR '(anon)' type_id=449
+u-imports-lower-check-20261001/object-btf.txt,189,field,type_id,449
+u-imports-lower-check-20261001/object-btf.txt,190,observation,text,[449] FUNC_PROTO '(anon)' ret_type_id=1 vlen=1
+u-imports-lower-check-20261001/object-btf.txt,190,field,ret_type_id,1
+u-imports-lower-check-20261001/object-btf.txt,190,field,vlen,1
+u-imports-lower-check-20261001/object-btf.txt,191,observation,text,'(anon)' type_id=450
+u-imports-lower-check-20261001/object-btf.txt,191,field,type_id,450
+u-imports-lower-check-20261001/object-btf.txt,192,observation,text,[450] PTR '(anon)' type_id=451
+u-imports-lower-check-20261001/object-btf.txt,192,field,type_id,451
+u-imports-lower-check-20261001/object-btf.txt,193,observation,text,[451] CONST '(anon)' type_id=328
+u-imports-lower-check-20261001/object-btf.txt,193,field,type_id,328
+u-imports-lower-check-20261001/object-btf.txt,194,observation,text,[452] PTR '(anon)' type_id=453
+u-imports-lower-check-20261001/object-btf.txt,194,field,type_id,453
+u-imports-lower-check-20261001/object-btf.txt,195,observation,text,[453] FUNC_PROTO '(anon)' ret_type_id=0 vlen=1
+u-imports-lower-check-20261001/object-btf.txt,195,field,ret_type_id,0
+u-imports-lower-check-20261001/object-btf.txt,195,field,vlen,1
+u-imports-lower-check-20261001/object-btf.txt,196,observation,text,'(anon)' type_id=18
+u-imports-lower-check-20261001/object-btf.txt,196,field,type_id,18
+u-imports-lower-check-20261001/object-btf.txt,197,observation,text,[454] PTR '(anon)' type_id=455
+u-imports-lower-check-20261001/object-btf.txt,197,field,type_id,455
+u-imports-lower-check-20261001/object-btf.txt,198,observation,text,[455] FWD 'file_lock_context' fwd_kind=struct
+u-imports-lower-check-20261001/object-btf.txt,198,field,fwd_kind,struct
+u-imports-lower-check-20261001/object-btf.txt,199,observation,text,[456] STRUCT 'address_space' size=168 vlen=13
+u-imports-lower-check-20261001/object-btf.txt,199,field,size,168
+u-imports-lower-check-20261001/object-btf.txt,199,field,vlen,13
+u-imports-lower-check-20261001/object-btf.txt,200,observation,text,'host' type_id=18 bits_offset=0
+u-imports-lower-check-20261001/object-btf.txt,200,field,type_id,18
+u-imports-lower-check-20261001/object-btf.txt,200,field,bits_offset,0
+u-imports-lower-check-20261001/object-btf.txt,201,observation,text,'i_pages' type_id=457 bits_offset=64
+u-imports-lower-check-20261001/object-btf.txt,201,field,type_id,457
+u-imports-lower-check-20261001/object-btf.txt,201,field,bits_offset,64
+u-imports-lower-check-20261001/object-btf.txt,202,observation,text,'invalidate_lock' type_id=292 bits_offset=256
+u-imports-lower-check-20261001/object-btf.txt,202,field,type_id,292
+u-imports-lower-check-20261001/object-btf.txt,202,field,bits_offset,256
+u-imports-lower-check-20261001/object-btf.txt,203,observation,text,'gfp_mask' type_id=416 bits_offset=512
+u-imports-lower-check-20261001/object-btf.txt,203,field,type_id,416
+u-imports-lower-check-20261001/object-btf.txt,203,field,bits_offset,512
+u-imports-lower-check-20261001/object-btf.txt,204,observation,text,'i_mmap_writable' type_id=93 bits_offset=544
+u-imports-lower-check-20261001/object-btf.txt,204,field,type_id,93
+u-imports-lower-check-20261001/object-btf.txt,204,field,bits_offset,544
+u-imports-lower-check-20261001/object-btf.txt,205,observation,text,'i_mmap' type_id=458 bits_offset=576
+u-imports-lower-check-20261001/object-btf.txt,205,field,type_id,458
+u-imports-lower-check-20261001/object-btf.txt,205,field,bits_offset,576
+u-imports-lower-check-20261001/object-btf.txt,206,observation,text,'nrpages' type_id=11 bits_offset=704
+u-imports-lower-check-20261001/object-btf.txt,206,field,type_id,11
+u-imports-lower-check-20261001/object-btf.txt,206,field,bits_offset,704
+u-imports-lower-check-20261001/object-btf.txt,207,observation,text,'writeback_index' type_id=11 bits_offset=768
+u-imports-lower-check-20261001/object-btf.txt,207,field,type_id,11
+u-imports-lower-check-20261001/object-btf.txt,207,field,bits_offset,768
+u-imports-lower-check-20261001/object-btf.txt,208,observation,text,'a_ops' type_id=460 bits_offset=832
+u-imports-lower-check-20261001/object-btf.txt,208,field,type_id,460
+u-imports-lower-check-20261001/object-btf.txt,208,field,bits_offset,832
+u-imports-lower-check-20261001/object-btf.txt,209,observation,text,'flags' type_id=11 bits_offset=896
+u-imports-lower-check-20261001/object-btf.txt,209,field,type_id,11
+u-imports-lower-check-20261001/object-btf.txt,209,field,bits_offset,896
+u-imports-lower-check-20261001/object-btf.txt,210,observation,text,'wb_err' type_id=35 bits_offset=960
+u-imports-lower-check-20261001/object-btf.txt,210,field,type_id,35
+u-imports-lower-check-20261001/object-btf.txt,210,field,bits_offset,960
+u-imports-lower-check-20261001/object-btf.txt,211,observation,text,'i_private_lock' type_id=5 bits_offset=1024
+u-imports-lower-check-20261001/object-btf.txt,211,field,type_id,5
+u-imports-lower-check-20261001/object-btf.txt,211,field,bits_offset,1024
+u-imports-lower-check-20261001/object-btf.txt,212,observation,text,'i_mmap_rwsem' type_id=292 bits_offset=1088
+u-imports-lower-check-20261001/object-btf.txt,212,field,type_id,292
+u-imports-lower-check-20261001/object-btf.txt,212,field,bits_offset,1088
+u-imports-lower-check-20261001/object-btf.txt,213,observation,text,[457] STRUCT 'xarray' size=24 vlen=3
+u-imports-lower-check-20261001/object-btf.txt,213,field,size,24
+u-imports-lower-check-20261001/object-btf.txt,213,field,vlen,3
+u-imports-lower-check-20261001/object-btf.txt,214,observation,text,'xa_lock' type_id=5 bits_offset=0
+u-imports-lower-check-20261001/object-btf.txt,214,field,type_id,5
+u-imports-lower-check-20261001/object-btf.txt,214,field,bits_offset,0
+u-imports-lower-check-20261001/object-btf.txt,215,observation,text,'xa_flags' type_id=416 bits_offset=64
+u-imports-lower-check-20261001/object-btf.txt,215,field,type_id,416
+u-imports-lower-check-20261001/object-btf.txt,215,field,bits_offset,64
+u-imports-lower-check-20261001/object-btf.txt,216,observation,text,'xa_head' type_id=17 bits_offset=128
+u-imports-lower-check-20261001/object-btf.txt,216,field,type_id,17
+u-imports-lower-check-20261001/object-btf.txt,216,field,bits_offset,128
+u-imports-lower-check-20261001/object-btf.txt,217,observation,text,[458] STRUCT 'rb_root_cached' size=16 vlen=2
+u-imports-lower-check-20261001/object-btf.txt,217,field,size,16
+u-imports-lower-check-20261001/object-btf.txt,217,field,vlen,2
+u-imports-lower-check-20261001/object-btf.txt,218,observation,text,'rb_root' type_id=459 bits_offset=0
+u-imports-lower-check-20261001/object-btf.txt,218,field,type_id,459
+u-imports-lower-check-20261001/object-btf.txt,218,field,bits_offset,0
+u-imports-lower-check-20261001/object-btf.txt,219,observation,text,'rb_leftmost' type_id=102 bits_offset=64
+u-imports-lower-check-20261001/object-btf.txt,219,field,type_id,102
+u-imports-lower-check-20261001/object-btf.txt,219,field,bits_offset,64
+u-imports-lower-check-20261001/object-btf.txt,220,observation,text,[459] STRUCT 'rb_root' size=8 vlen=1
+u-imports-lower-check-20261001/object-btf.txt,220,field,size,8
+u-imports-lower-check-20261001/object-btf.txt,220,field,vlen,1
+u-imports-lower-check-20261001/object-btf.txt,221,observation,text,'rb_node' type_id=102 bits_offset=0
+u-imports-lower-check-20261001/object-btf.txt,221,field,type_id,102
+u-imports-lower-check-20261001/object-btf.txt,221,field,bits_offset,0
+u-imports-lower-check-20261001/object-btf.txt,222,observation,text,[460] PTR '(anon)' type_id=461
+u-imports-lower-check-20261001/object-btf.txt,222,field,type_id,461
+u-imports-lower-check-20261001/object-btf.txt,223,observation,text,[461] CONST '(anon)' type_id=497
+u-imports-lower-check-20261001/object-btf.txt,223,field,type_id,497
+u-imports-lower-check-20261001/object-btf.txt,224,observation,text,[462] UNION '(anon)' size=16 vlen=2
+u-imports-lower-check-20261001/object-btf.txt,224,field,size,16
+u-imports-lower-check-20261001/object-btf.txt,224,field,vlen,2
+u-imports-lower-check-20261001/object-btf.txt,225,observation,text,'i_devices' type_id=103 bits_offset=0
+u-imports-lower-check-20261001/object-btf.txt,225,field,type_id,103
+u-imports-lower-check-20261001/object-btf.txt,225,field,bits_offset,0
+u-imports-lower-check-20261001/object-btf.txt,226,observation,text,'i_linklen' type_id=1 bits_offset=0
+u-imports-lower-check-20261001/object-btf.txt,226,field,type_id,1
+u-imports-lower-check-20261001/object-btf.txt,226,field,bits_offset,0
+u-imports-lower-check-20261001/object-btf.txt,227,observation,text,[463] UNION '(anon)' size=8 vlen=4
+u-imports-lower-check-20261001/object-btf.txt,227,field,size,8
+u-imports-lower-check-20261001/object-btf.txt,227,field,vlen,4
+u-imports-lower-check-20261001/object-btf.txt,228,observation,text,'i_pipe' type_id=219 bits_offset=0
+u-imports-lower-check-20261001/object-btf.txt,228,field,type_id,219
+u-imports-lower-check-20261001/object-btf.txt,228,field,bits_offset,0
+u-imports-lower-check-20261001/object-btf.txt,229,observation,text,'i_cdev' type_id=464 bits_offset=0
+u-imports-lower-check-20261001/object-btf.txt,229,field,type_id,464
+u-imports-lower-check-20261001/object-btf.txt,229,field,bits_offset,0
+u-imports-lower-check-20261001/object-btf.txt,230,observation,text,'i_link' type_id=305 bits_offset=0
+u-imports-lower-check-20261001/object-btf.txt,230,field,type_id,305
+u-imports-lower-check-20261001/object-btf.txt,230,field,bits_offset,0
+u-imports-lower-check-20261001/object-btf.txt,231,observation,text,'i_dir_seq' type_id=13 bits_offset=0
+u-imports-lower-check-20261001/object-btf.txt,231,field,type_id,13
+u-imports-lower-check-20261001/object-btf.txt,231,field,bits_offset,0
+u-imports-lower-check-20261001/object-btf.txt,232,observation,text,[464] PTR '(anon)' type_id=465
+u-imports-lower-check-20261001/object-btf.txt,232,field,type_id,465
+u-imports-lower-check-20261001/object-btf.txt,233,observation,text,[465] FWD 'cdev' fwd_kind=struct
+u-imports-lower-check-20261001/object-btf.txt,233,field,fwd_kind,struct
+u-imports-lower-check-20261001/object-btf.txt,234,observation,text,[466] FUNC_PROTO '(anon)' ret_type_id=1 vlen=2
+u-imports-lower-check-20261001/object-btf.txt,234,field,ret_type_id,1
+u-imports-lower-check-20261001/object-btf.txt,234,field,vlen,2
+u-imports-lower-check-20261001/object-btf.txt,235,observation,text,'inode' type_id=18
+u-imports-lower-check-20261001/object-btf.txt,235,field,type_id,18
+u-imports-lower-check-20261001/object-btf.txt,236,observation,text,'file' type_id=3
+u-imports-lower-check-20261001/object-btf.txt,236,field,type_id,3
+u-imports-lower-check-20261001/object-btf.txt,237,observation,text,[467] FUNC 'eventfd_release' type_id=466 linkage=static
+u-imports-lower-check-20261001/object-btf.txt,237,field,type_id,466
+u-imports-lower-check-20261001/object-btf.txt,237,field,linkage,static
+u-imports-lower-check-20261001/object-btf.txt,238,observation,text,[468] FUNC_PROTO '(anon)' ret_type_id=1 vlen=4
+u-imports-lower-check-20261001/object-btf.txt,238,field,ret_type_id,1
+u-imports-lower-check-20261001/object-btf.txt,238,field,vlen,4
+u-imports-lower-check-20261001/object-btf.txt,239,observation,text,'(anon)' type_id=229
+u-imports-lower-check-20261001/object-btf.txt,239,field,type_id,229
+u-imports-lower-check-20261001/object-btf.txt,240,observation,text,'(anon)' type_id=13
+u-imports-lower-check-20261001/object-btf.txt,240,field,type_id,13
+u-imports-lower-check-20261001/object-btf.txt,241,observation,text,'(anon)' type_id=1
+u-imports-lower-check-20261001/object-btf.txt,241,field,type_id,1
+u-imports-lower-check-20261001/object-btf.txt,242,observation,text,'(anon)' type_id=17
+u-imports-lower-check-20261001/object-btf.txt,242,field,type_id,17
+u-imports-lower-check-20261001/object-btf.txt,243,observation,text,[469] FUNC '__wake_up' type_id=468 linkage=extern
+u-imports-lower-check-20261001/object-btf.txt,243,field,type_id,468
+u-imports-lower-check-20261001/object-btf.txt,243,field,linkage,extern
+u-imports-lower-check-20261001/object-btf.txt,244,observation,text,[470] FUNC_PROTO '(anon)' ret_type_id=0 vlen=2
+u-imports-lower-check-20261001/object-btf.txt,244,field,ret_type_id,0
+u-imports-lower-check-20261001/object-btf.txt,244,field,vlen,2
+u-imports-lower-check-20261001/object-btf.txt,245,observation,text,'(anon)' type_id=471
+u-imports-lower-check-20261001/object-btf.txt,245,field,type_id,471
+u-imports-lower-check-20261001/object-btf.txt,246,observation,text,'(anon)' type_id=472
+u-imports-lower-check-20261001/object-btf.txt,246,field,type_id,472
+u-imports-lower-check-20261001/object-btf.txt,247,observation,text,[471] PTR '(anon)' type_id=91
+u-imports-lower-check-20261001/object-btf.txt,247,field,type_id,91
+u-imports-lower-check-20261001/object-btf.txt,248,observation,text,[472] ENUM 'refcount_saturation_type' encoding=UNSIGNED size=4 vlen=5
+u-imports-lower-check-20261001/object-btf.txt,248,field,encoding,UNSIGNED
+u-imports-lower-check-20261001/object-btf.txt,248,field,size,4
+u-imports-lower-check-20261001/object-btf.txt,248,field,vlen,5
+u-imports-lower-check-20261001/object-btf.txt,249,observation,text,'REFCOUNT_ADD_NOT_ZERO_OVF' val=0
+u-imports-lower-check-20261001/object-btf.txt,249,field,val,0
+u-imports-lower-check-20261001/object-btf.txt,250,observation,text,'REFCOUNT_ADD_OVF' val=1
+u-imports-lower-check-20261001/object-btf.txt,250,field,val,1
+u-imports-lower-check-20261001/object-btf.txt,251,observation,text,'REFCOUNT_ADD_UAF' val=2
+u-imports-lower-check-20261001/object-btf.txt,251,field,val,2
+u-imports-lower-check-20261001/object-btf.txt,252,observation,text,'REFCOUNT_SUB_UAF' val=3
+u-imports-lower-check-20261001/object-btf.txt,252,field,val,3
+u-imports-lower-check-20261001/object-btf.txt,253,observation,text,'REFCOUNT_DEC_LEAK' val=4
+u-imports-lower-check-20261001/object-btf.txt,253,field,val,4
+u-imports-lower-check-20261001/object-btf.txt,254,observation,text,[473] FUNC 'refcount_warn_saturate' type_id=470 linkage=extern
+u-imports-lower-check-20261001/object-btf.txt,254,field,type_id,470
+u-imports-lower-check-20261001/object-btf.txt,254,field,linkage,extern
+u-imports-lower-check-20261001/object-btf.txt,255,observation,text,[474] FUNC_PROTO '(anon)' ret_type_id=0 vlen=2
+u-imports-lower-check-20261001/object-btf.txt,255,field,ret_type_id,0
+u-imports-lower-check-20261001/object-btf.txt,255,field,vlen,2
+u-imports-lower-check-20261001/object-btf.txt,256,observation,text,'(anon)' type_id=475
+u-imports-lower-check-20261001/object-btf.txt,256,field,type_id,475
+u-imports-lower-check-20261001/object-btf.txt,257,observation,text,'(anon)' type_id=13
+u-imports-lower-check-20261001/object-btf.txt,257,field,type_id,13
+u-imports-lower-check-20261001/object-btf.txt,258,observation,text,[475] PTR '(anon)' type_id=476
+u-imports-lower-check-20261001/object-btf.txt,258,field,type_id,476
+u-imports-lower-check-20261001/object-btf.txt,259,observation,text,[476] STRUCT 'ida' size=24 vlen=1
+u-imports-lower-check-20261001/object-btf.txt,259,field,size,24
+u-imports-lower-check-20261001/object-btf.txt,259,field,vlen,1
+u-imports-lower-check-20261001/object-btf.txt,260,observation,text,'xa' type_id=457 bits_offset=0
+u-imports-lower-check-20261001/object-btf.txt,260,field,type_id,457
+u-imports-lower-check-20261001/object-btf.txt,260,field,bits_offset,0
+u-imports-lower-check-20261001/object-btf.txt,261,observation,text,[477] FUNC 'ida_free' type_id=474 linkage=extern
+u-imports-lower-check-20261001/object-btf.txt,261,field,type_id,474
+u-imports-lower-check-20261001/object-btf.txt,261,field,linkage,extern
+u-imports-lower-check-20261001/object-btf.txt,262,observation,text,[478] FUNC_PROTO '(anon)' ret_type_id=0 vlen=1
+u-imports-lower-check-20261001/object-btf.txt,262,field,ret_type_id,0
+u-imports-lower-check-20261001/object-btf.txt,262,field,vlen,1
+u-imports-lower-check-20261001/object-btf.txt,263,observation,text,'(anon)' type_id=262
+u-imports-lower-check-20261001/object-btf.txt,263,field,type_id,262
+u-imports-lower-check-20261001/object-btf.txt,264,observation,text,[479] FUNC 'kfree' type_id=478 linkage=extern
+u-imports-lower-check-20261001/object-btf.txt,264,field,type_id,478
+u-imports-lower-check-20261001/object-btf.txt,264,field,linkage,extern
+u-imports-lower-check-20261001/object-btf.txt,265,observation,text,[480] PTR '(anon)' type_id=0
+u-imports-lower-check-20261001/object-btf.txt,265,field,type_id,0
+u-imports-lower-check-20261001/object-btf.txt,266,observation,text,[481] FUNC_PROTO '(anon)' ret_type_id=482 vlen=1
+u-imports-lower-check-20261001/object-btf.txt,266,field,ret_type_id,482
+u-imports-lower-check-20261001/object-btf.txt,266,field,vlen,1
+u-imports-lower-check-20261001/object-btf.txt,267,observation,text,'ctx' type_id=480
+u-imports-lower-check-20261001/object-btf.txt,267,field,type_id,480
+u-imports-lower-check-20261001/object-btf.txt,268,observation,text,[482] INT 'int' size=4 bits_offset=0 nr_bits=32 encoding=SIGNED
+u-imports-lower-check-20261001/object-btf.txt,268,field,size,4
+u-imports-lower-check-20261001/object-btf.txt,268,field,bits_offset,0
+u-imports-lower-check-20261001/object-btf.txt,268,field,nr_bits,32
+u-imports-lower-check-20261001/object-btf.txt,268,field,encoding,SIGNED
+u-imports-lower-check-20261001/object-btf.txt,269,observation,text,[483] FUNC 'f_probe_entry' type_id=481 linkage=global
+u-imports-lower-check-20261001/object-btf.txt,269,field,type_id,481
+u-imports-lower-check-20261001/object-btf.txt,269,field,linkage,global
+u-imports-lower-check-20261001/object-btf.txt,270,observation,text,"[484] VAR 'eventfd_fops' type_id=15, linkage=global"
+u-imports-lower-check-20261001/object-btf.txt,270,field,type_id,"15,"
+u-imports-lower-check-20261001/object-btf.txt,270,field,linkage,global
+u-imports-lower-check-20261001/object-btf.txt,271,observation,text,"[485] VAR 'eventfd_ida' type_id=476, linkage=global"
+u-imports-lower-check-20261001/object-btf.txt,271,field,type_id,"476,"
+u-imports-lower-check-20261001/object-btf.txt,271,field,linkage,global
+u-imports-lower-check-20261001/object-btf.txt,272,observation,text,[486] DATASEC '.data' size=0 vlen=1
+u-imports-lower-check-20261001/object-btf.txt,272,field,size,0
+u-imports-lower-check-20261001/object-btf.txt,272,field,vlen,1
+u-imports-lower-check-20261001/object-btf.txt,273,observation,text,type_id=485 offset=0 size=24 (VAR 'eventfd_ida')
+u-imports-lower-check-20261001/object-btf.txt,273,field,type_id,485
+u-imports-lower-check-20261001/object-btf.txt,273,field,offset,0
+u-imports-lower-check-20261001/object-btf.txt,273,field,size,24
+u-imports-lower-check-20261001/object-btf.txt,274,observation,text,[487] DATASEC '.ksyms' size=0 vlen=7
+u-imports-lower-check-20261001/object-btf.txt,274,field,size,0
+u-imports-lower-check-20261001/object-btf.txt,274,field,vlen,7
+u-imports-lower-check-20261001/object-btf.txt,275,observation,text,type_id=57 offset=0 size=0 (FUNC 'bpf_ebpfos_import_fget')
+u-imports-lower-check-20261001/object-btf.txt,275,field,type_id,57
+u-imports-lower-check-20261001/object-btf.txt,275,field,offset,0
+u-imports-lower-check-20261001/object-btf.txt,275,field,size,0
+u-imports-lower-check-20261001/object-btf.txt,276,observation,text,type_id=59 offset=0 size=0 (FUNC 'bpf_ebpfos_import_fput')
+u-imports-lower-check-20261001/object-btf.txt,276,field,type_id,59
+u-imports-lower-check-20261001/object-btf.txt,276,field,offset,0
+u-imports-lower-check-20261001/object-btf.txt,276,field,size,0
+u-imports-lower-check-20261001/object-btf.txt,277,observation,text,type_id=74 offset=0 size=0 (FUNC 'bpf_ebpfos_effect_current_handle')
+u-imports-lower-check-20261001/object-btf.txt,277,field,type_id,74
+u-imports-lower-check-20261001/object-btf.txt,277,field,offset,0
+u-imports-lower-check-20261001/object-btf.txt,277,field,size,0
+u-imports-lower-check-20261001/object-btf.txt,278,observation,text,type_id=78 offset=0 size=0 (FUNC 'bpf_ebpfos_effect_access_ok')
+u-imports-lower-check-20261001/object-btf.txt,278,field,type_id,78
+u-imports-lower-check-20261001/object-btf.txt,278,field,offset,0
+u-imports-lower-check-20261001/object-btf.txt,278,field,size,0
+u-imports-lower-check-20261001/object-btf.txt,279,observation,text,type_id=80 offset=0 size=0 (FUNC 'bpf_ebpfos_effect_copy_from_user')
+u-imports-lower-check-20261001/object-btf.txt,279,field,type_id,80
+u-imports-lower-check-20261001/object-btf.txt,279,field,offset,0
+u-imports-lower-check-20261001/object-btf.txt,279,field,size,0
+u-imports-lower-check-20261001/object-btf.txt,280,observation,text,type_id=227 offset=0 size=0 (FUNC 'ebpfos_current_task')
+u-imports-lower-check-20261001/object-btf.txt,280,field,type_id,227
+u-imports-lower-check-20261001/object-btf.txt,280,field,offset,0
+u-imports-lower-check-20261001/object-btf.txt,280,field,size,0
+u-imports-lower-check-20261001/object-btf.txt,281,observation,text,type_id=278 offset=0 size=0 (FUNC 'bpf_ebpfos_effect_mb')
+u-imports-lower-check-20261001/object-btf.txt,281,field,type_id,278
+u-imports-lower-check-20261001/object-btf.txt,281,field,offset,0
+u-imports-lower-check-20261001/object-btf.txt,281,field,size,0
+u-imports-lower-check-20261001/object-btf.txt,282,observation,text,[488] DATASEC '.rodata' size=0 vlen=1
+u-imports-lower-check-20261001/object-btf.txt,282,field,size,0
+u-imports-lower-check-20261001/object-btf.txt,282,field,vlen,1
+u-imports-lower-check-20261001/object-btf.txt,283,observation,text,type_id=484 offset=0 size=280 (VAR 'eventfd_fops')
+u-imports-lower-check-20261001/object-btf.txt,283,field,type_id,484
+u-imports-lower-check-20261001/object-btf.txt,283,field,offset,0
+u-imports-lower-check-20261001/object-btf.txt,283,field,size,280
+u-imports-lower-check-20261001/object-btf.txt,284,observation,text,[489] DATASEC '.spinlock.text' size=0 vlen=2
+u-imports-lower-check-20261001/object-btf.txt,284,field,size,0
+u-imports-lower-check-20261001/object-btf.txt,284,field,vlen,2
+u-imports-lower-check-20261001/object-btf.txt,285,observation,text,type_id=84 offset=0 size=0 (FUNC '_raw_spin_lock_irq')
+u-imports-lower-check-20261001/object-btf.txt,285,field,type_id,84
+u-imports-lower-check-20261001/object-btf.txt,285,field,offset,0
+u-imports-lower-check-20261001/object-btf.txt,285,field,size,0
+u-imports-lower-check-20261001/object-btf.txt,286,observation,text,type_id=233 offset=0 size=0 (FUNC '_raw_spin_unlock_irq')
+u-imports-lower-check-20261001/object-btf.txt,286,field,type_id,233
+u-imports-lower-check-20261001/object-btf.txt,286,field,offset,0
+u-imports-lower-check-20261001/object-btf.txt,286,field,size,0
+u-imports-lower-check-20261001/object-btf.txt,287,observation,text,[490] FWD 'hrtimer_clock_base' fwd_kind=struct
+u-imports-lower-check-20261001/object-btf.txt,287,field,fwd_kind,struct
+u-imports-lower-check-20261001/object-btf.txt,288,observation,text,[491] FWD 'user_namespace' fwd_kind=struct
+u-imports-lower-check-20261001/object-btf.txt,288,field,fwd_kind,struct
+u-imports-lower-check-20261001/object-btf.txt,289,observation,text,[492] FWD 'mm_struct' fwd_kind=struct
+u-imports-lower-check-20261001/object-btf.txt,289,field,fwd_kind,struct
+u-imports-lower-check-20261001/object-btf.txt,290,observation,text,[493] FWD 'dentry' fwd_kind=struct
+u-imports-lower-check-20261001/object-btf.txt,290,field,fwd_kind,struct
+u-imports-lower-check-20261001/object-btf.txt,291,observation,text,[494] FWD 'inode_operations' fwd_kind=struct
+u-imports-lower-check-20261001/object-btf.txt,291,field,fwd_kind,struct
+u-imports-lower-check-20261001/object-btf.txt,292,observation,text,[495] FWD 'kvec' fwd_kind=struct
+u-imports-lower-check-20261001/object-btf.txt,292,field,fwd_kind,struct
+u-imports-lower-check-20261001/object-btf.txt,293,observation,text,[496] FWD 'module' fwd_kind=struct
+u-imports-lower-check-20261001/object-btf.txt,293,field,fwd_kind,struct
+u-imports-lower-check-20261001/object-btf.txt,294,observation,text,[497] FWD 'address_space_operations' fwd_kind=struct
+u-imports-lower-check-20261001/object-btf.txt,294,field,fwd_kind,struct
+u-imports-lower-check-20261001/object-btf.txt,295,observation,text,[498] FWD 'completion' fwd_kind=struct
+u-imports-lower-check-20261001/object-btf.txt,295,field,fwd_kind,struct
+u-imports-lower-check-20261001/object-btf.txt,296,observation,text,[499] FWD 'vm_region' fwd_kind=struct
+u-imports-lower-check-20261001/object-btf.txt,296,field,fwd_kind,struct
+u-imports-lower-check-20261001/object-btf.txt,297,observation,text,[500] FWD 'page' fwd_kind=struct
+u-imports-lower-check-20261001/object-btf.txt,297,field,fwd_kind,struct
+u-imports-lower-check-20261001/object-btf.txt,298,observation,text,[501] FWD 'group_info' fwd_kind=struct
+u-imports-lower-check-20261001/object-btf.txt,298,field,fwd_kind,struct
+u-imports-lower-check-20261001/object-btf.txt,299,observation,text,[502] FWD 'fown_struct' fwd_kind=struct
+u-imports-lower-check-20261001/object-btf.txt,299,field,fwd_kind,struct
+u-imports-lower-check-20261001/object-btf.txt,300,observation,text,[503] FWD 'pid' fwd_kind=struct
+u-imports-lower-check-20261001/object-btf.txt,300,field,fwd_kind,struct
+u-imports-lower-check-20261001/object-btf.txt,301,observation,text,[504] FWD 'bio_vec' fwd_kind=struct
+u-imports-lower-check-20261001/object-btf.txt,301,field,fwd_kind,struct
+u-imports-lower-check-20261001/object-btf.txt,302,observation,text,[505] FWD 'seq_operations' fwd_kind=struct
+u-imports-lower-check-20261001/object-btf.txt,302,field,fwd_kind,struct
+u-imports-lower-check-20261001/object-btf.txt,303,observation,text,[506] FWD 'user_struct' fwd_kind=struct
+u-imports-lower-check-20261001/object-btf.txt,303,field,fwd_kind,struct
+u-imports-lower-check-20261001/object-btf.txt,304,observation,text,[507] FWD 'ucounts' fwd_kind=struct
+u-imports-lower-check-20261001/object-btf.txt,304,field,fwd_kind,struct
+u-imports-lower-check-20261001/object-btf.txt,305,observation,text,[508] FWD 'vfsmount' fwd_kind=struct
+u-imports-lower-check-20261001/object-btf.txt,305,field,fwd_kind,struct
+u-imports-lower-check-20261001/object-btf.txt,306,observation,text,[509] FWD 'super_block' fwd_kind=struct
+u-imports-lower-check-20261001/object-btf.txt,306,field,fwd_kind,struct
+u-imports-lower-check-20261001/object-btf.txt,307,observation,text,[510] FWD '__kernel_timespec' fwd_kind=struct
+u-imports-lower-check-20261001/object-btf.txt,307,field,fwd_kind,struct
+u-imports-lower-check-20261001/object-btf.txt,308,observation,text,[511] FWD 'old_timespec32' fwd_kind=struct
+u-imports-lower-check-20261001/object-btf.txt,308,field,fwd_kind,struct
+u-imports-lower-check-20261001/object-btf.txt,309,observation,text,[512] FWD 'pollfd' fwd_kind=struct
+u-imports-lower-check-20261001/object-btf.txt,309,field,fwd_kind,struct
+u-imports-lower-check-20261001/object-btf.txt,310,observation,text,[513] FWD 'nsproxy' fwd_kind=struct
+u-imports-lower-check-20261001/object-btf.txt,310,field,fwd_kind,struct
+u-imports-lower-check-20261001/object-btf.txt,311,observation,text,[514] FWD 'signal_struct' fwd_kind=struct
+u-imports-lower-check-20261001/object-btf.txt,311,field,fwd_kind,struct
+u-imports-lower-check-20261001/object-btf.txt,312,observation,text,[515] FWD 'sighand_struct' fwd_kind=struct
+u-imports-lower-check-20261001/object-btf.txt,312,field,fwd_kind,struct
+u-imports-lower-check-20261001/object-btf.txt,313,observation,text,[516] FWD 'io_context' fwd_kind=struct
+u-imports-lower-check-20261001/object-btf.txt,313,field,fwd_kind,struct
+u-imports-lower-check-20261001/object-btf.txt,314,observation,text,[517] FWD 'kernel_siginfo' fwd_kind=struct
+u-imports-lower-check-20261001/object-btf.txt,314,field,fwd_kind,struct
