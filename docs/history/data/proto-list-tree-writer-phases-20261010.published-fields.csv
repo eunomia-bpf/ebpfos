@@ -1,0 +1,9 @@
+type,field,btf_pointer,events,initializer_events,null_or_zero_events,poison_events,whole_image_nonnull_proven,obligation
+list_head,next,1,2678,1748,1362,63,0,Construction and exclusive sorting phases; poison has no live pointee. A blanket nonnull annotation conflicts with real stores.
+list_head,prev,1,2689,1748,1361,86,0,"Construction, exclusive sorting and inactive/unlinked phases; nonzero poison has no live pointee. Every unresolved writer remains."
+hlist_node,next,1,439,382,377,8,0,NULL is the live chain terminator; no universal nonnull fact.
+hlist_node,pprev,1,529,382,422,10,0,NULL is the constructed/unhashed state; a linked-node phase would need checked insertion/removal obligations.
+hlist_head,first,1,2952,2917,2924,0,0,NULL is a live empty head; no universal nonnull fact.
+rb_node,rb_left,1,32,3,30,0,0,NULL is a live absent child; no universal nonnull fact.
+rb_node,rb_right,1,32,3,30,0,0,NULL is a live absent child; no universal nonnull fact.
+rb_node,__rb_parent_color,0,73,3,12,0,0,"Packed integer, not a BTF pointer; root parent and empty-node encoding require separate provenance obligations."
