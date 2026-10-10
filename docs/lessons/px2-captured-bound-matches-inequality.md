@@ -1,5 +1,14 @@
 # A captured loop bound compiled to the prechecked inequality exit
 
+Different optimized IR can converge to identical unlinked BPF bytes before
+stock checking. Equivalent source loops and equal retained state counts can
+still differ in text and processed work. The actual compilation stage and
+loop conditions determine what can be compared.
+
+## What happened
+
+On 2026-10-10, [3aa89aa4](https://github.com/eunomia-bpf/ebpfos/commit/3aa89aa4)
+published the same-run comparison and extracts.
 The [PX2 captured-bound prototype](../../experiments/proto/bpf-loop-captured-bound/README.md)
 compared three ordinary C forms in one stock KVM run. Each captures
 `records = data.records & 255` and returns zero for an empty length before
@@ -44,6 +53,8 @@ Unlinked byte equality does not assert equality of loaded map IDs/addresses
 or JIT bytes; these counters do not measure verifier time, memory use or
 execution speed.
 
+## Root cause
+
 The direct bound converges with the prechecked inequality exit, while
 equality keeps a different induction variable. Different optimized IR can
 converge before stock verification, and equal state counts need not imply
@@ -53,8 +64,41 @@ compiler fact, not a generic lowering rule or WK admission gain.
 [AGENTS.md](../../AGENTS.md) and [design P3/P4/P6](../design.md) own the
 current requirements.
 
+## Options and trade-offs
+
+Keeping the actual source loop and normal code generation costs little new
+effort and preserves its effects. A captured direct bound is simpler source
+here, but produces inequality's same bytes rather than a measured speedup.
+Equality saves three slots, 16 JIT bytes and three processed instructions;
+selecting it generically needs proofs of unchanged length, unit stride and
+reachable exits. That costs compiler analysis and excludes different
+recurrences. Neither byte convergence nor a smaller fixture proves Linux
+function equivalence or whole-image gain. [Design P3/P4/P6](../design.md)
+requires source behavior and stock checks intact; no timing was measured.
+
+## Decision and rule location
+
+Keep identical unlinked bytes distinct from loaded map identities and JIT
+size counters. The primary analysis owns the bounded conditions;
+[Design Measurement](../design.md) and [AGENTS.md](../../AGENTS.md) own
+execution and stock claims. No product loop rewrite or WK gain followed.
+
 The prototype analysis cites raw `results/proto-bpf-loop-captured-bound-20261010/`,
 retaining compressed KVM output, verifier logs, compiler IR, source
 snapshots and public code dumps. Its adjacent 16 CSVs total 235,822 bytes,
 including all verdicts, three pair comparisons and every bounded match
 and input order. The seven executed sources match the published snapshots.
+
+## Notice it early
+
+Use the same run and inputs for source-form comparisons. Inspect optimized
+IR, unlinked bytes/relocations, loaded function lengths and JIT separately.
+Before changing stride or allowing body mutation, restate equivalence
+rather than inheriting this unit-stride result.
+
+## Related lessons
+
+- [Explicit zero precheck](px2-explicit-zero-loop-precheck.md).
+- [Equality exit](px2-loop-equality-removes-constant-bound.md).
+- [Empty-loop code shapes](px2-empty-loop-exit-code-shapes.md).
+- [Processed work versus states](px2-loop-exit-proof-work-versus-states.md).

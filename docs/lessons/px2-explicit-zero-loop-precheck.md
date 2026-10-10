@@ -1,5 +1,14 @@
 # An explicit zero precheck shrank only the inequality loop
 
+Equivalent source checks need not have equal code-generation effects. An
+explicit empty-loop check improved the inequality fixture while equality
+already compiled to the same bytes. Assuming equivalent forms converge, or
+equal verifier state counts mean equal work, would misread this result.
+
+## What happened
+
+On 2026-10-10, [a6273a78](https://github.com/eunomia-bpf/ebpfos/commit/a6273a78)
+published the control and extracts.
 The [PX2 zero-precheck prototype](../../experiments/proto/bpf-loop-zero-precheck/README.md)
 asks whether handling an empty length before the loop makes equality and
 inequality exits compile alike. Both entries capture `records = data.records
@@ -50,11 +59,35 @@ Neither JIT byte equality nor a runtime benefit is claimed from this
 cross-run comparison.
 
 An equivalent early source check can affect ordinary compilation
+asymmetrically, as the following source-based explanation records.
+
+## Root cause
+
+The early source check affects ordinary compilation
 asymmetrically; equality absorbed it, inequality improved but retained its
 different induction variable. It is a measured compiler fact, not a new
 product lowering rule or WK gain. A direct captured-length loop bound is
 still a follow-up. [AGENTS.md](../../AGENTS.md) and
 [design P3/P4/P6](../design.md) own the current requirements.
+
+## Options and trade-offs
+
+Retaining the source form costs no new analysis and preserves Linux effects,
+but requires measuring the emitted shape. Moving this zero check outside
+the loop preserves the fixture's captured-length/unit-stride conditions and
+reduces inequality's text and proof work; it does not merge the predicates
+or establish speed. A generic rewrite needs actual value/mutation and exit
+proofs for each source idiom, at more analysis/exclusion effort. Equality
+saves three slots and 16 JIT bytes here while total/peak states stay equal.
+All choices must preserve source effects and stock checks under
+[Design P3/P4/P6](../design.md); no product rule or whole-image gain was tested.
+
+## Decision and rule location
+
+Retain a scoped measurement and identify the prior baseline as saved output,
+not a rerun. The primary analysis owns its source-equivalence conditions;
+[Design Measurement](../design.md) and [AGENTS.md](../../AGENTS.md) own current
+admission/execution claims. No general precheck lowering landed.
 
 The prototype analysis cites raw `results/proto-bpf-loop-zero-precheck-20261010/`
 and the previously published `results/proto-bpf-loop-empty-exit-20261010/`.
@@ -62,3 +95,17 @@ Current raw retains compressed KVM output, verifier logs, source snapshots,
 compiler output and public code dumps. Its adjacent 17 CSVs total 176,324
 bytes, including two prior-run comparison rows and every bounded match.
 Seven executed sources plus the postprocessing source match their snapshots.
+
+## Notice it early
+
+Compare predicates with identical length, inputs, permutations and captured
+values. Verify byte/relocation equality separately from loaded sizes,
+processed work and states. Name any saved-output baseline; these counters
+cannot supply verifier time, memory consumption or execution speed.
+
+## Related lessons
+
+- [Implicit zero check](px2-empty-loop-exit-code-shapes.md).
+- [Captured bound](px2-captured-bound-matches-inequality.md).
+- [Processed work versus states](px2-loop-exit-proof-work-versus-states.md).
+- [Performance attribution](performance-attribution.md).
