@@ -4,7 +4,10 @@ A rotate-through-carry uses an extra bit of state, and its count is not
 simply the raw input modulo that state's width. Reducing the movement count
 to zero also did not establish unchanged OF in the measured narrow forms.
 
-## Evidence
+## What happened
+
+[ee52be0f](https://github.com/eunomia-bpf/ebpfos/commit/ee52be0fe861de9fd90f0c6967bbe6addf67c90e)
+published these controls on 2026-10-10.
 
 The [prototype analysis](../../experiments/proto/rotate-carry-count/README.md)
 and [adjacent CSV](../../experiments/proto/rotate-carry-count/measurements.csv)
@@ -39,7 +42,26 @@ archive passes its checksum; all 962 semantic records match the 964-row
 CSV. Independent analysis uses whole-ring integer rotation to reproduce
 values/carries and defined flags. No warnings or extraction failures occurred.
 
-## Compiler consequence and limits
+## Root cause
+
+Masking precedes the narrow carry-ring reduction. The reduced movement count
+does not replace the masked-count condition for defined overflow, and operand
+width still governs upper-register writes. The [independent ring recomputation](../../experiments/proto/rotate-carry-count/README.md)
+supports the observed values and carries, without assigning a required value
+to undefined OF or explaining the untraced context-count anomaly.
+
+## Options and trade-offs
+
+One raw modulo `(width+1)` rule is cheap but changes the measured wide cases.
+A no-op for zero reduced steps also conflates unchanged value/carry with flag
+definedness and full-register writeback. Keeping incoming CF, masked count,
+movement count and width separately takes compiler effort and may add scalar
+operations; no replacement timing was measured. Arithmetic lifting must
+preserve defined Linux instruction effects and stock acceptance; a permitted
+single-instruction KOperation must do likewise. [Design Compilation/KOperations](../design.md),
+[native limits](../../experiments/proto/rotate-carry-count/README.md).
+
+## Decision and rule location
 
 Keep incoming carry, count masking, reduced movements, flag-definedness
 and full-register writeback distinct. The
@@ -55,3 +77,16 @@ Immediate, memory, high-byte and ordinary rotates, other processors and
 compiled replacements remain unmeasured. The related
 [masked-zero shift lesson](shift-zero-flags-versus-full-register.md) records
 the separate 32-bit destination effect without a carry ring.
+
+## Notice it early
+
+Test width, width+1, count-mask aliases and both incoming carry values.
+Record masked counts separately from movements and compare complete registers
+and only defined flags. The [CSV](../../experiments/proto/rotate-carry-count/measurements.csv)
+keeps zero masked counts distinct from 9/17-ring full turns.
+
+## Related lessons
+
+[Masked-zero shifts](shift-zero-flags-versus-full-register.md),
+[ordinary full turns](full-turn-rotate-is-not-flag-noop.md),
+[complete operands](fixed-register-operand-coverage.md).

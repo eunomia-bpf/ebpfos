@@ -4,7 +4,10 @@ A value-only comparison cannot establish that a full ROL/ROR turn is a
 no-op. In narrow forms, a nonzero masked count still selects a defined
 carry bit even when its value movement reduces to zero.
 
-## Evidence
+## What happened
+
+[c808525f](https://github.com/eunomia-bpf/ebpfos/commit/c808525f011650d16b6a3036e474339aee689ef6)
+published these controls on 2026-10-10.
 
 The [prototype analysis](../../experiments/proto/rotate-full-turn-flags/README.md)
 and [adjacent CSV](../../experiments/proto/rotate-full-turn-flags/measurements.csv)
@@ -35,7 +38,26 @@ complete archive passes its checksum; all 962 semantic records match the
 964-row CSV. Independent bit-position permutation reproduces all results
 and defined flags. No warnings or extraction failures occurred.
 
-## Compiler consequence and limits
+## Root cause
+
+The masked count remains nonzero for narrow full turns, although reducing
+it modulo the value width yields zero movement. Returned CF selects a value
+edge bit in those cases. Inference: a value-only no-op fold would lose that
+defined carry effect; no such compiler replacement was executed here.
+[Observed controls](../../experiments/proto/rotate-full-turn-flags/README.md).
+
+## Options and trade-offs
+
+Folding by value alone saves operations but loses defined carry in 24 controls.
+Retaining masked count for flags, modulo count for movement and width for
+writeback requires more compiler state handling; no emitted replacement cost
+was measured. Lifting to arithmetic or a permitted instruction operation must
+preserve these defined effects under [Design Compilation/KOperations](../design.md)
+and still meet unchanged stock verification. Requiring one observed multibit
+OF value would invent a semantic constraint absent from these controls.
+[Scope and alternatives](../../experiments/proto/rotate-full-turn-flags/README.md).
+
+## Decision and rule location
 
 Keep the masked count for flag effects and the modulo count for value
 movement. The [Intel rotate reference](https://www.intel.com/content/dam/www/public/us/en/documents/manuals/64-ia-32-architectures-software-developer-vol-2b-manual.pdf#page=526)
@@ -50,3 +72,15 @@ high-byte, other processors and compiled replacements remain unmeasured.
 The related [carry-rotate lesson](carry-rotate-mask-versus-ring-steps.md)
 records a different state/count rule: RCL/RCR include incoming CF in the
 rotated state, while ordinary rotates do not.
+
+## Notice it early
+
+Seed CF opposite to the selected edge bit and include full turns alongside
+masked-zero aliases. Compare all register bits and defined flags, retaining
+undefined OF only as an observation. [CSV](../../experiments/proto/rotate-full-turn-flags/measurements.csv).
+
+## Related lessons
+
+[Carry-ring reduction](carry-rotate-mask-versus-ring-steps.md),
+[masked-zero shifts](shift-zero-flags-versus-full-register.md),
+[upper-register bits](narrow-asm-input-upper-register-bits.md).
