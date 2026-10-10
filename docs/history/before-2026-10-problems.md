@@ -151,7 +151,7 @@ Reading completed: [coverage analysis and 940-path register](before-2026-10-read
 - **07-31:** [The analyzer required states the workload never forced readers to see](../lessons/scheduled-state-coverage.md) — Fixed in the recorded scope.
 - **07-31:** [BTF did not imply an fexit attachment site existed](../lessons/tracing-btf-without-ftrace-site.md) — Instrumentation repaired and normal/KASAN litmus observed; register/layout scope explicit, full sanitizer preflight negative.
 - **07-31:** [A faster workload overwhelmed its complete-history capture](../lessons/unbounded-evidence-capture.md) — Fixed in the recorded scope.
-- **07-31:** [A conditional subshell suppressed Bash failure exit](../lessons/conditional-subshell-errexit.md) — Host failure propagation repaired with a missing-image injection.
+- **07-31:** [A conditional subshell suppressed Bash failure exit](../lessons/conditional-subshell-errexit.md) — Reported missing-image injection and committed unconditional-stage repair stop before per-boot setup; standalone failing raw is unestablished. No compiled-kernel outcome follows.
 - **07-31:** [A live KCSAN gauge was counted as cumulative activity](../lessons/live-gauge-versus-cumulative-engagement.md) — Gauge and cumulative activity separated; sanitizer proof remains **open**.
 - **07-31:** [Tracer arrival order did not define syscall real-time order](../lessons/tracer-arrival-versus-real-time.md) — Oracle ordering corrected in design; traced scope remained bounded.
 - **08-01:** [Recording teardown did not establish when it happened](../lessons/continuation-teardown-event-order.md) — Ordering, raw identity and per-operation observation repaired; three-boot descriptor continuation passed, compiled switching/lifetime proof remains open.
