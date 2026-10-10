@@ -31,6 +31,9 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **06-15:** [A PASS fast path made real redirects slower](../lessons/rcu-pass-fastpath-redirect-regression.md) — Both proposed optimizations withdrawn after negative redirect measurements.
 - **06-15:** [An installed tool lacked the required checkpoint feature](../lessons/tool-presence-without-required-feature.md) — Feature observation repaired; original checkpoint unavailable, route retired.
 - **06-15:** [Dirty status did not preserve an experimental implementation](../lessons/unrecorded-experiment-patch.md) — Exact dirty patch remains unavailable; historical experiment cannot be reproduced exactly.
+- **06-15:** [Opening an alias did not test its updated contents](../lessons/opening-file-without-update-content-oracle.md) — Historical content oracle repaired; complete compiled update semantics remain open.
+- **06-15:** [A chained helper failure lost its negative error code](../lessons/negative-return-versus-errno.md) — Historical runner error propagation repaired.
+- **06-15:** [The FUSE control needed a feature absent from the guest kernel](../lessons/guest-module-with-skip-modules.md) — Historical diagnostic kernel repaired; compiled product closure remains open.
 - **06-16:** [Different source directories changed the build oracle](../lessons/differential-build-source-paths.md) — Same-tree oracle repaired; preprocessing scope retained.
 - **06-16:** [Two manifest entries tried to mount the same visible path](../lessons/alias-manifest-duplicate-destinations.md) — Directory/name deduplication repaired the recorded bind-mount harness.
 - **06-16:** [Mounting a FUSE view could hide its own backing files](../lessons/mount-hides-fuse-backing.md) — Hazard avoided in the historical backing/mount layout; no failed recursive run claimed.

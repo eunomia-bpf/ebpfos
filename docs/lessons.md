@@ -261,6 +261,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Measurement
 
+- [Opening an alias did not test its updated contents](lessons/opening-file-without-update-content-oracle.md) — A pathname can remain accessible while resolving to stale data.
 - [The summary omitted newly executed policy tests](lessons/summary-omits-executed-tests.md) — Adding tests to an execution target does not automatically update its report.
 - [Candidate trace hits were named as redirected-operation coverage](lessons/candidate-trace-hits-versus-policy-engagement.md) — Counting substring matches for hand-selected names in a host trace does not measure how often an attached policy redirected the workload.
 - [An old failure row predicted a gain the current baseline already had](lessons/current-baseline-before-candidate.md) — A table-view candidate targeted a function already admitted by the existing scalar-extension repair.
@@ -377,6 +378,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Infrastructure
 
+- [The FUSE control needed a feature absent from the guest kernel](lessons/guest-module-with-skip-modules.md) — A host filesystem control can work while the guest lacks its kernel implementation.
+- [A chained helper failure lost its negative error code](lessons/negative-return-versus-errno.md) — A helper returning a negative error code need not set errno.
 - [Archive hashes were recorded without checking the input](lessons/recorded-checksum-without-validation.md) — Recording a downloaded archive’s hash does not establish that it matches the intended source input.
 - [A native loader must use the eBPF instruction member](lessons/native-bpf-instruction-array.md) — Equal instruction sizes did not make classic socket-filter fields suitable for binding eBPF call relocations.
 - [The nginx source check used a nonexistent configure path](lessons/upstream-source-layout-assumption.md) — An orchestration check can reject valid upstream source when it assumes the wrong release-tree layout.
