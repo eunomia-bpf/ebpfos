@@ -1,5 +1,29 @@
 # A case extract omitted literal setup fields
 
+When setup and case records share a CSV, the schema must represent both. A completed guest can otherwise be followed by a failed host writer, leaving the execution result captured but its published extract incomplete.
+
+## What happened
+
+The 2026-10-10 [negation producer commit](https://github.com/eunomia-bpf/ebpfos/commit/3e9f224af) and [completed-run analysis](../history/data/px3-negation-complement-carry-20261010-02.md) preserve this post-execution failure.
+
 The [completed negation run](../history/data/px3-negation-complement-carry-20261010-02.md) passed native KVM checks, then its host CSV writer raised `ValueError` because its field list omitted the setup record's `forms`, `widths`, `modes` and `trials`. The retained extraction notice and original runner identify the failure. Corrected schema re-extracted the same archive without another guest.
 
-Keep setup and case fields represented explicitly when records share one CSV schema. A post-guest writer failure remains separate from the guest verdict; never infer complete capture from the terminal pass alone. The separate [printk limit lesson](printk-record-limit-truncates-case-fields.md) owns actual missing raw suffixes, which schema repair cannot fill.
+## Root cause
+
+The field list covered case records but omitted literal setup fields. The writer's rejection is evidence of a representation mismatch after execution, not a native comparison failure. Raw `results/px3-negation-complement-carry-20261010-02/` retains the extraction notice, runner and same original archive, as documented in [the analysis](../history/data/px3-negation-complement-carry-20261010-02.md).
+
+## Options and trade-offs
+
+Adding explicit setup columns preserves the records in one table with empty nonapplicable cells. Separate typed tables could avoid sparse columns but need more joins and publication effort. Silently discarding extra fields loses the setup needed to interpret the cases. Re-extracting intact captured records is cheaper than another KVM run and preserves the original measurement; it cannot recover bytes absent from raw. These are Python report choices, not product compiler or Linux-semantic changes. Stock acceptance and runtime speed are unmeasured here; complete evidence fits [Design Measurement](../design.md).
+
+## Decision and rule location
+
+The schema repair lives in [the native prototype's extraction](../../experiments/proto/negation-complement-carry/README.md); [AGENTS.md](../../AGENTS.md) owns committed analyses and small key CSVs. The original guest verdict and host writer exception remain separately identified. No second guest is claimed.
+
+## Notice it early
+
+Feed a real setup record and a real case record through the same writer before publishing. Check named fields and final row counts, and distinguish a post-guest extraction exception from a guest failure or actual missing suffix.
+
+## Related lessons
+
+[Missing printk suffixes](printk-record-limit-truncates-case-fields.md), [explicit table schemas](headerless-result-tables.md), [obsolete macro bodies](macro-edit-retained-obsolete-body.md), [serial interleaving](interleaved-serial-records.md).
