@@ -37,6 +37,37 @@ __attribute__((section("syscall"), noinline)) int __v_scalar_driver(struct input
   p->result = code_accumulator;
   return 0;
 }
+#elif defined(ALIGNMENT_VIEW_CONTROL)
+static unsigned char alignment_bytes[32] __attribute__((aligned(8)));
+__attribute__((noinline)) void v_alignment_configure(u64 seed) {
+#pragma clang loop unroll(full)
+  for (unsigned i = 0; i < sizeof(alignment_bytes); ++i)
+    alignment_bytes[i] = (unsigned char)((seed >> (i & 7)) + i * 17);
+}
+__attribute__((noinline))
+const unsigned char *v_alignment_view(const void *input, unsigned selector) {
+  const unsigned char *p = input;
+  unsigned misalignment = (unsigned)(u64)p & 7;
+  unsigned displacement = misalignment ? 8 - misalignment : 0;
+  p += displacement;
+  p += selector & 7;
+  return *p ? p : 0;
+}
+__attribute__((noinline))
+u64 v_alignment_distance(const void *view, const void *base) {
+  return view ? (u64)view - (u64)base + 1 : 0;
+}
+__attribute__((noinline)) u64 v_alignment_observe(u64 start, unsigned selector) {
+  const unsigned char *q = v_alignment_view(alignment_bytes + (start & 7), selector);
+  return v_alignment_distance(q, alignment_bytes);
+}
+__attribute__((section("syscall"), noinline)) int __v_scalar_driver(struct input *p) {
+  v_alignment_configure(p->argument[2]);
+  p->result = v_alignment_observe(p->argument[0], (unsigned)p->argument[1]);
+  p->argument[3] = v_alignment_observe(p->argument[1], (unsigned)p->argument[4]);
+  p->argument[4] = v_alignment_observe(p->argument[2], (unsigned)p->argument[0]);
+  return 0;
+}
 #elif defined(UNUSED_POINTER_CONTROL)
 static volatile u64 unused_effect;
 __attribute__((noinline))

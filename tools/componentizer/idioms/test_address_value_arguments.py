@@ -402,6 +402,26 @@ word view_scalar_unknown(const struct node *p,word n) {
 word view_scalar_atomic(const struct node *p,word n) {
     const struct node *q=identity(p);return __atomic_load_n(&q->value,__ATOMIC_RELAXED) ^ n;
 }
+// Alignment bits remain scalar after narrowing; the source base supplies
+// the pointer independently. Exercise the returned view and its caller.
+__attribute__((noinline)) const unsigned char *aligned_view(const void *p,word n) {
+    unsigned offset=8-((unsigned)(word)p&7);
+    const unsigned char *q=(const unsigned char *)p+offset+(n&7);
+    return *q?q:0;
+}
+word aligned_forward(const void *p,word n) { return aligned_view(p,n)!=0; }
+const unsigned char *null_index(const void *p) {
+    const unsigned char *q=(const unsigned char *)0+(unsigned)(word)p;
+    return *q?q:0;
+}
+const unsigned char *rebuilt_index(const void *p,word base) {
+    const unsigned char *q=(const unsigned char *)base+(unsigned)(word)p;
+    return *q?q:0;
+}
+const unsigned char *alignment_write(const void *p) {
+    unsigned char *q=(unsigned char *)p+(8-((unsigned)(word)p&7));
+    *q=7;return q;
+}
 const struct node *loaded(const struct node *p) { return p->next; }
 const struct node *hidden_write(const struct node *p,word n) {
     struct node *q=(struct node *)identity(p);q->value=n;return q;
@@ -426,14 +446,35 @@ word indexed_loaded(const struct node *p,word n) {
     returned_bc=a.out/'returned-source.bc'
     run('returned-source',['clang-18','-target','bpf','-O1','-g','-fno-delete-null-pointer-checks',
                            '-emit-llvm','-c',returned_source,'-o',returned_bc])
+    # Clang folds a null-based C GEP into a full-width mask/inttoptr,
+    # already handled by the representation ABI. Retain a real narrowed GEP
+    # here to test the new index terminal without that frontend rewrite.
+    original_returned=run('returned-source-ir',['llvm-dis-18',returned_bc,'-o','-'])
+    null_body=re.search(r'^define[^\n]+@null_index\(.*?^}',original_returned,re.M|re.S).group()
+    null_gep=null_body.splitlines()[0]+"""
+  %bits = ptrtoint ptr %0 to i64
+  %narrow = trunc i64 %bits to i32
+  %index = getelementptr i8, ptr null, i32 %narrow
+  %byte = load i8, ptr %index
+  %zero = icmp eq i8 %byte, 0
+  %result = select i1 %zero, ptr null, ptr %index
+  ret ptr %result
+}"""
+    location=re.search(r'!dbg (![0-9]+)',null_body.split('\n',1)[1]).group(1)
+    null_gep='\n'.join(line+', !dbg '+location if line.startswith('  %') or line.startswith('  ret ') else line
+                       for line in null_gep.splitlines())
+    (a.out/'returned-null-index.ll').write_text(original_returned.replace(null_body,null_gep))
+    run('returned-null-index',['llvm-as-18',a.out/'returned-null-index.ll','-o',returned_bc])
     returned_prepared=a.out/'returned-prepared'
     run('returned-prepare',[a.units.resolve(),'--prepare','--input',returned_bc,'--out',returned_prepared])
     returned_text=run('returned-described',['llvm-dis-18',returned_prepared/'linked.bc','-o','-'])
     returning=('identity_only','identity','incoming','member','mixed','forwarded','short_roundtrip',
-               'view_consumer','view_scalar_forward','view_scalar_member','view_scalar_bits','view_scalar_decode')
+               'view_consumer','view_scalar_forward','view_scalar_member','view_scalar_bits','view_scalar_decode',
+               'aligned_view','aligned_forward')
     excluded=('loaded','hidden_write','writer','atomic_reader','escaped','unknown_reader',
               'tagged_result','tagged_input','view_scalar_write','view_scalar_escape',
-              'view_scalar_unknown','view_scalar_atomic','view_scalar_decode_write')
+              'view_scalar_unknown','view_scalar_atomic','view_scalar_decode_write',
+              'null_index','rebuilt_index','alignment_write')
     for name in (*returning,*excluded):
         prototype=next(l for l in returned_text.splitlines() if l.startswith('define ') and '@'+name+'(' in l)
         assert ('"ebpfos.address.value"="read-result"' in prototype)==(name in returning),name
@@ -504,7 +545,7 @@ word indexed_loaded(const struct node *p,word n) {
     run('returned-extract',[a.units.resolve(),'--input',a.out/'returned-promised-prepared/linked.bc','--out',extracted])
     rows=list(csv.DictReader((extracted/'functions-0.tsv').open(),delimiter='\t'))
     for name in ('identity','forwarded','indexed_read','indexed_forward',
-                 'view_consumer','view_scalar_forward','view_scalar_member'):
+                 'view_consumer','view_scalar_forward','view_scalar_member','aligned_view','aligned_forward'):
         row=next(row for row in rows if row['function']==name)
         lowered=a.out/('returned-extracted-'+name+'.bc')
         run('returned-extracted-'+name+'-lower',[*opt,extracted/(row['id']+'.bc'),'-o',lowered])
@@ -534,6 +575,8 @@ word indexed_loaded(const struct node *p,word n) {
                'pointer_promises_do_not_change_prepared_result_interface':True,
                'returned_views_lower_in_either_module_order_and_after_extraction':True,
                'pointer_derived_indices_use_prepared_address_words_after_extraction':True,
+               'narrowed_alignment_indices_and_forwarded_views_retained':True,
+               'null_and_reconstructed_index_bases_excluded':True,
                'loaded_indices_keep_input_interface_and_packed_records_are_not_repacked':True,
                'stock_admission_claim': False}
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')

@@ -57,13 +57,7 @@ inline bool numericAddressArgument(llvm::Argument &argument) {
       if (isa<DbgVariableIntrinsic>(user)) continue;
       if (auto *integer = dyn_cast<PtrToIntInst>(user)) {
         if (integer->getType()->getIntegerBitWidth() > 64 ||
-            !numericAddressUses(*integer, [](User &user, Value &, Use &use) {
-              auto *gep = dyn_cast<GetElementPtrInst>(&user);
-              if (!gep || &use == &gep->getOperandUse(0)) return false;
-              auto *base = getUnderlyingObject(gep->getPointerOperand());
-              return isa<Argument>(base) || isa<GlobalVariable>(base) ||
-                  isa<AllocaInst>(base) || isa<LoadInst>(base) || isa<CallInst>(base);
-            })) return false;
+            !numericAddressUses(*integer, numericAddressIndex)) return false;
         observed = true; continue;
       }
       if (isa<ICmpInst>(user)) { observed = true; continue; }
@@ -183,7 +177,7 @@ inline bool readAddressArgument(llvm::Argument &argument,
           pending.push_back(instruction);continue;
         }
         if (instruction && numericAddressOperation(*instruction) &&
-            numericAddressUses(*instruction)) continue;
+            numericAddressUses(*instruction, numericAddressIndex)) continue;
         if (auto *ret=dyn_cast<ReturnInst>(user);ret &&
             ret->getReturnValue()==value && ret->getFunction()->getReturnType()->isIntegerTy()) continue;
         // A callee visited earlier in this module may already use address
@@ -204,7 +198,7 @@ inline bool readAddressArgument(llvm::Argument &argument,
       if (auto *integer = dyn_cast<PtrToIntInst>(user)) {
         if (integer->getPointerOperand() != value || !integer->getType()->isIntegerTy() ||
             integer->getType()->getIntegerBitWidth() > 64) return false;
-        if (!numericAddressUses(*integer)) {
+        if (!numericAddressUses(*integer, numericAddressIndex)) {
           if (!returnedAddress || !integer->getType()->isIntegerTy(64)) return false;
           pending.push_back(integer);
         }
@@ -337,6 +331,7 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
   // callee interface or outlining its loads. Keep only each owner's loads;
   // actual callees remain independently compiled and verified.
   DenseMap<Argument *,SmallVector<WeakTrackingVH,8>> indexedReaders;
+  DenseMap<Argument *,SmallVector<WeakTrackingVH,8>> checkedReturnedReaders;
   SmallPtrSet<Argument *,32> copiedReaders;
   for(Function *function:functions) {
     if(function->isDeclaration() || function->hasFnAttribute("ebpfos.scalar-tail"))continue;
@@ -356,6 +351,16 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
       if((readGraphSourceArgument(argument) || prepared) &&
           readAddressArgument(argument,copyReads,nullptr,&copies) && !copies.empty())
         copiedReaders.insert(&argument);
+      // A callee's physical tail introduces local stores at its callers.
+      // Prove the complete original returned-view graph before any interface
+      // changes, rather than mistaking those compiler stores for source escapes.
+      bool returned=false;
+      SmallPtrSet<LoadInst *,32> returnedLoads;
+      if(readAddressArgument(argument,returnedLoads,nullptr,nullptr,&returned) && returned) {
+        auto &saved=checkedReturnedReaders[&argument];
+        for(auto *load:returnedLoads)
+          if(load->getFunction()==function)saved.push_back(load);
+      }
       SmallVector<LoadInst *,8> reads;bool indexed=false;
       if((readGraphSourceArgument(argument) || prepared) &&
           chainReads(argument,*function,reads,true,true,&indexed) &&
@@ -405,7 +410,7 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
            numericAddressArgument(argument) || codeValueArgument(argument) ||
            (descriptor.isStringAttribute() && descriptor.getValueAsString()=="code") || (descriptor.isStringAttribute() &&
            descriptor.getValueAsString()=="i64" && unusedAddressArgument(argument)) ||
-           returnedRead || copiedReaders.contains(&argument) || indexedReaders.contains(&argument) || exchangeAddressArgument(argument) || userAddressArgument(argument) || (old->isDeclaration() &&
+           returnedRead || checkedReturnedReaders.contains(&argument) || copiedReaders.contains(&argument) || indexedReaders.contains(&argument) || exchangeAddressArgument(argument) || userAddressArgument(argument) || (old->isDeclaration() &&
            descriptor.isStringAttribute() && (descriptor.getValueAsString()=="exchange" || descriptor.getValueAsString()=="user" ||
                descriptor.getValueAsString()=="i64" ||
                descriptor.getValueAsString()=="read" ||
@@ -458,6 +463,11 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
       bool read = !old->isDeclaration() && readAddressArgument(argument, argumentReads);
       bool returnedRead = !old->isDeclaration() &&
           readAddressArgument(argument,argumentReads,nullptr,nullptr,&returned) && returned;
+      if(auto saved=checkedReturnedReaders.find(&argument);saved!=checkedReturnedReaders.end()) {
+        returnedRead=true;
+        for(auto &handle:saved->second)
+          if(auto *load=dyn_cast_or_null<LoadInst>(handle))argumentReads.insert(load);
+      }
       bool indexedRead=indexedReaders.contains(&argument);
       bool copiedRead=copiedReaders.contains(&argument);
       read |= returnedRead || indexedRead;

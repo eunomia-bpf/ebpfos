@@ -31,6 +31,17 @@ inline bool numericAddressOperation(llvm::Instruction &instruction) {
   default:return false;
   }
 }
+// A GEP index contributes only a displacement when its base is supplied
+// independently. The resulting pointer keeps that base's existing obligations.
+// A null/inttoptr base instead reconstructs an address from the numeric bits.
+inline bool numericAddressIndex(llvm::User &user, llvm::Value &, llvm::Use &use) {
+  using namespace llvm;
+  auto *gep = dyn_cast<GetElementPtrInst>(&user);
+  if (!gep || &use == &gep->getOperandUse(0)) return false;
+  auto *base = getUnderlyingObject(gep->getPointerOperand());
+  return isa<Argument>(base) || isa<GlobalVariable>(base) ||
+      isa<AllocaInst>(base) || isa<LoadInst>(base) || isa<CallInst>(base);
+}
 // An integer address observation may be written into a declared mutable
 // scalar output slot. Prove its actual source width and constant byte offset;
 // the destination gains bits, never a pointer capability or owned reference.

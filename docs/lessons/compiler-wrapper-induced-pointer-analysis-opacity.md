@@ -21,3 +21,15 @@ The historical analyzer understood the exact wrapper shape; dynamic allocation/p
 ## Notice it early
 
 Inspect wrappers introduced before analysis and follow each actual argument to its storage slot. Test two different slots through the same wrapper plus a body with an extra effect.
+
+## Caller-owned argument storage obscured a read graph
+
+The October 10 alignment check exposed the same ordering trap: lowering a
+callee first inserted local argument-tail stores in its caller, then a fresh
+read-graph check treated those compiler stores as source pointer escapes.
+The compiler now checks original returned-view graphs before changing any
+callee interface, retains only each owner's loads through weak handles, and
+still checks source kinds and changed available bodies. The
+[host checks and separate KVM control](../../experiments/v-verifier/NARROWED-OFFSETS-20261010.md)
+retain the failed ordering check and final extraction/idempotence checks;
+whole-image admission remains for WK.

@@ -23,3 +23,16 @@ The historical candidate filter was repaired; that Python bytecode packaging rou
 ## Notice it early
 
 When a loaded value eventually reaches an access, inspect where the pointer base enters the expression. Use paired source cases for a numeric offset plus an established base and for a directly dereferenced loaded pointer, including spilled and joined forms; then inspect emitted value classes rather than assuming either case has stock admission. These are suggested controls, not newly executed tests. [Historical offset fixture](https://github.com/eunomia-bpf/ebpfos/blob/43307bee862004bbe6e95a904d473d3a384363e1/tests/target-upstream-jit-request/test_pointer_provenance.py), [current verification obligations](../design.md).
+
+## Current LLVM alignment case
+
+The October 10 compiler had the same distinction wrong in `memchr_inv`:
+`ptrtoint`, `trunc i32`, alignment arithmetic and `zext` end at a GEP index,
+while the original input supplies the base. Reusing the existing independent-base
+numeric terminal lets that closed read graph use the argument-word ABI.
+The [scoped report and CSV](../../experiments/v-verifier/NARROWED-OFFSETS-20261010.md)
+record 4,096 separate KVM pairs without differences, but the Linux body still
+hits the unchanged instruction limit. Clearing its prototype failure does not
+establish admission. The null-GEP exclusion uses literal LLVM IR: Clang 18
+folded the C version into an existing full-width mask/inttoptr representation,
+so checking that C spelling alone tested a different operation.

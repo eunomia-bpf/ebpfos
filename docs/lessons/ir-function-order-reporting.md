@@ -25,3 +25,13 @@ Print the selected function name alongside any IR property, and compare it acros
 ## Related lessons
 
 [Loop counter width](px2-loop-counter-width.md), [descriptor-ID drift](descriptor-id-drift.md), [first emitted failure attribution](first-emitted-failure-attribution.md).
+
+## Native and prepared inventory ordinals
+
+October 10 scoped extraction also found different inventories: prepared WK
+ID 20935 names `inat_get_avx_attribute`, whereas canonical native ID 20935
+names `get_eff_addr_reg`; the native target is ID 20924. The diagnostic
+checked the emitted function name and did not execute or report the wrong
+body. The [alignment CSV](../../experiments/v-verifier/NARROWED-OFFSETS-20261010.csv)
+retains that diagnostic. Resolve the target against the inventory for the
+actual input module; a prepared ordinal is not a canonical-source identity.
