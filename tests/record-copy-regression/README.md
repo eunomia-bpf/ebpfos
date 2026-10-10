@@ -29,8 +29,11 @@ Native Linux runs separately. Both source branches get 256 inputs, all 72 output
 bytes are compared, and the source stays unchanged. Native destination guards
 are also checked. These are valid private object representations, with no
 pointer dereference, shared-object takeover or memory-model claim. The full WK
-admission delta remains its next run's measurement. Failed setup attempts and
-any libbpf BTF fallback are retained; a fallback cannot count as success.
+admission check is now complete: WK `035509Z` restores the named body and its
+closure, with [both-round rows](../../experiments/u-imports/wk-035509-effects-20261010.md)
+and [differential key data](../../experiments/u-imports/control-results-20261010.csv).
+Failed setup attempts and any libbpf BTF fallback are retained; a fallback
+cannot count as success.
 
 The measured compiled guest's poweroff printk interrupted a base64 line.
 Removing that one observed line recovered an archive with valid gzip CRC and
