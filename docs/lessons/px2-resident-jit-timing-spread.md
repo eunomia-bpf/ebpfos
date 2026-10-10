@@ -779,3 +779,45 @@ alone did not predict this limit.
 Raw: `results/proto-bpf-private-continuation-heavy-warmup-20261010/`, covered by
 the linked analysis and adjacent CSVs. One real KVM run; no whole-image batch,
 product/kernel change or canonical artifact copy.
+
+
+## px2-heavy-batch-length
+
+### Longer timed batches did not select a stable argument order
+
+The [heavy-batch prototype](../../experiments/proto/bpf-private-continuation-heavy-batches/README.md)
+retained fifteen stock-loaded programs and one shared map: three groups of
+pointer-first/last private steps at sizes 4/16 plus empties. The same shuffled
+255-record forward walk with 112 recurrence iterations per record ran after
+64 warmups, timed for sixteen or 64 invocations. Every trial ran both lengths,
+group directions and window directions, with length/group precedence sharing
+trial parity. Perf cycles counted user/kernel; TSC ticks remained separate.
+Fresh empty controls matched each window's length. Last-minus-first divided
+by that length before the four-window within-trial length comparison, avoiding
+a mismatched common-baseline weight or subtraction of summary medians.
+
+Thirteen of 24 BPF contrast middle-half widths narrowed; eleven widened.
+Median size-4 width changed 1,109.6 → 874.6 cycles per invocation, while size
+16 changed 279.4 → 922.9. Native narrowed in sixteen of 24 cases. BPF median
+argument-order signs flipped in 12/24 cases, native in 5/24. Four BPF paired
+length-change middle halves excluded zero (two positive/two negative), all
+reversed-group cases; all 24 native change middle halves contained zero.
+[Paired quartiles](../../experiments/proto/bpf-private-continuation-heavy-batches/paired-cycles.csv)
+and [within-trial changes](../../experiments/proto/bpf-private-continuation-heavy-batches/paired-length-change.csv)
+retain the distinct distributions. Widths are medians of twelve distribution
+widths per size, not confidence intervals or paired timing-change medians.
+
+Two lengths do not establish convergence, a preferred argument order or an
+isolated CPU cause. Rotations, history, placement and host scheduling/frequency
+remain uncontrolled. More repetitions can narrow a spread while changing its
+point ranking. This extends the same timing-attribution problem recorded above;
+no new product rule is introduced. The coordinator ends this measurement-method
+series here; next prototypes address WK core verifier limits and list/tree
+writer construction facts rather than another timing refinement.
+
+All fifteen loads admitted; 3,072 native and 3,072 BPF initial final-state
+checks matched, as did all 5,952 timed final snapshots after their actual
+16/64 invocations. No Linux volatile/fault/concurrency or WK improvement follows.
+Raw `results/proto-bpf-private-continuation-heavy-batches-20261010/` is covered
+by the linked analysis and 28 adjacent CSVs totaling 742,393 bytes. One real KVM
+run; no whole-image batch, product/kernel change or canonical artifact copy.

@@ -1,0 +1,13 @@
+entry,name,section,object_bytes,object_slots
+first4,first4_step,.text,448,56
+first4,first4_record,.text,224,28
+first4,first4_entry,raw_tp/sys_enter,288,36
+last4,last4_step,.text,448,56
+last4,last4_record,.text,224,28
+last4,last4_entry,raw_tp/sys_enter,288,36
+first16,first16_step,.text,448,56
+first16,first16_record,.text,224,28
+first16,first16_entry,raw_tp/sys_enter,288,36
+last16,last16_step,.text,448,56
+last16,last16_record,.text,224,28
+last16,last16_entry,raw_tp/sys_enter,288,36
