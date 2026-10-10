@@ -10693,3 +10693,88 @@ repository rules and [design.md](../design.md) for the end state.
 [Private bitfield update measurement](../../experiments/m2-busybox-set/BITFIELD-UPDATES.md) records exact-object canonical admission and the byte/alias/pointer review in `bitfield_state_review.py`. It adds one named source closure; an inlined constructor stays diagnostic under the unchanged source/body join.
 
 [Private bitmap writer measurement](../../experiments/m2-busybox-set/BITMAP-WRITES.md) joins three original source leaves in one program. `bitmap_state_review.py` reviews all snapshots, aliases and guards; shared locking, arbitrary sizes and switching remain unproved.
+
+
+# Additional report snapshots
+# m2-busybox-set — retained report and round record
+
+Archived on 2026-10-10. These are historical snapshots; current work follows [the implementation plan](../implementation.md). No technical sections were removed. Paths in commands retain their original repository working-directory meaning; Markdown links are rebased.
+
+<a id="current"></a>
+
+## Original report: `experiments/m2-busybox-set/current.md`
+
+<a id="current-current-busybox-execution-set-rerun"></a>
+# Current BusyBox execution-set rerun
+
+**1,031 selected; 114 BPF compiled; 43 stock-verifier admissions.** 889 functions have an unmapped x86 form in their same-IR direct-call closure.
+
+Previous same-image round: 265 BPF and 101 admissions. This round gains -151 BPF and -58 admissions; new passes: none; lost passes: `__anon_vma_interval_tree_augment_rotate`, `__file_ref_put`, `__hrtimer_setup`, `__legitimize_mnt`, `__ptrace_may_access`, `__uart_start`, `_raw_read_unlock`, `_raw_spin_trylock`, `_raw_spin_unlock`, `atime_needs_update`, `avg_vruntime`, `can_vma_merge_left`, `can_vma_merge_right`, `check_vma_flags`, `choose_idle_cpu`, `copy_from_kernel_nofault`, `copy_from_kernel_nofault_allowed`, `count`, `current_time`, `d_instantiate`, `do_output_char`, `exact_lock`, `fault_in_kernel_space`, `find_filesystem`, `free_vmap_area_rb_augment_cb_rotate`, `get_pid_task`, `in_group_p`, `inode_update_time`, `irq_fpu_usable`, `is_mergeable_anon_vma`, `kernel_init_pages`, `kernfs_active`, `ksoftirqd_should_run`, `min_vruntime_cb_rotate`, `mlock_future_ok`, `mmap_action_prepare`, `name_to_int`, `notifier_call_chain`, `pid_child_should_wake`, `pid_delete_dentry`, `place_entity`, `prepend`, `rcu_is_cpu_rrupt_from_idle`, `rcu_segcblist_accelerate`, `rcu_segcblist_advance`, `rcu_segcblist_extract_done_cbs`, `reusable_anon_vma`, `select_task_rq_fair`, `set_tracefs_inode_owner`, `timestamp_truncate`, `tracefs_d_revalidate`, `try_grab_folio`, `update_deadline`, `vma_interval_tree_augment_rotate`, `vruntime_eligible`, `workingset_activation`, `wq_worker_running`, `xattr_resolve_name`. The pass revision and generated form table both changed, so this is a combined pipeline comparison.
+
+Pinned kernel gitlink: `f696333e32d2ad0abffe780d83ba4743cc4a1048`; compiler-pass revision: `e0d366288ba25dc51d7d23615208f0bb0f97876a`; Clang/LLVM: `Ubuntu clang version 18.1.3 (1ubuntu1)` / `Ubuntu LLVM version 18.1.3`. Guest image SHA-256: `7767923836531a11a5d2964facd290364dc481f74cbf6a5a9f821d36208d908f`. 2 real four-vCPU KVM batches completed.
+The preserved BusyBox trace used another kernel image; exact-name joins are comparative. A synthetic-entry verifier pass is load admission, not live execution. Arena compat isolation is not verification.
+
+The generic pass stack uses the exact-image KOperation BTF IDs, typed bound imports, BTF line normalization and defined-function call and return ABI lowering. The KOperation table is `9e3f19b459d370648d65713d8eeb86032c77a4f16182a141bccae9988309b153` (SHA-256).
+
+| Subsystem | Joined to current IR | BPF compiled | Guest verified |
+| --- | ---: | ---: | ---: |
+| irq | 16 | 0 | 0 |
+| locking/rcu/workqueue | 66 | 8 | 1 |
+| mm | 208 | 18 | 5 |
+| other | 218 | 29 | 12 |
+| pipe | 13 | 0 | 0 |
+| process/exec | 101 | 8 | 4 |
+| sched/time | 132 | 23 | 9 |
+| syscall entry | 1 | 0 | 0 |
+| tty/serial | 14 | 0 | 0 |
+| vfs + ramfs/tmpfs | 262 | 28 | 12 |
+| **Total** | **1,031** | **114** | **43** |
+
+<a id="current-first-failure"></a>
+## First failure
+
+| Pattern | Functions |
+| --- | ---: |
+| `unmapped_x86_operation` | 889 |
+| `verifier_invalid_access` | 53 |
+| `unmapped_inline_asm` | 22 |
+| `verifier_pointer_type` | 13 |
+| `backend_select` | 4 |
+| `unresolved_external_btf` | 3 |
+| `bpf_call_abi` | 2 |
+| `verifier_timeout` | 1 |
+| `libbpf_open_failed` | 1 |
+
+<a id="current-ranked-single-form-preflight-blockers"></a>
+## Ranked single-form preflight blockers
+
+| Exact form | Sole-form functions | Affected functions | Class |
+| --- | ---: | ---: | --- |
+| `2ca13bd906364fdc` | 29 | 815 | `percpu_access:typed_pointer_proof_needed` |
+| `cbddfbf4cf4efedf` | 6 | 507 | `outside:other_assembly` |
+| `dd32425efa64c76e` | 5 | 518 | `memory_barrier:memory_order_proof_needed` |
+| `9f9bd0a58dfa8801` | 3 | 787 | `percpu_access:typed_pointer_proof_needed` |
+| `0b58944aae738a32` | 2 | 542 | `outside:other_assembly` |
+| `e954382fd9dd0f27` | 1 | 786 | `percpu_access:typed_pointer_proof_needed` |
+| `41d9abb8a40bef93` | 1 | 526 | `percpu_access:typed_pointer_proof_needed` |
+| `6ce5221d8201b3e8` | 1 | 494 | `outside:other_assembly` |
+
+<a id="current-widest-overlapping-preflight-blockers"></a>
+## Widest overlapping preflight blockers
+
+| Exact form | Affected functions | Class |
+| --- | ---: | --- |
+| `2ca13bd906364fdc` | 815 | `percpu_access:typed_pointer_proof_needed` |
+| `9186b91166f00f12` | 803 | `outside:not_inline_asm` |
+| `76ee071764bbb8eb` | 803 | `outside:not_inline_asm` |
+| `b1a50f952d262d7b` | 793 | `outside:other_assembly` |
+| `9f9bd0a58dfa8801` | 787 | `percpu_access:typed_pointer_proof_needed` |
+| `e954382fd9dd0f27` | 786 | `percpu_access:typed_pointer_proof_needed` |
+| `71320c2c7f0b645d` | 711 | `outside:other_assembly` |
+| `690e08d2a0b0f82c` | 711 | `outside:other_assembly` |
+| `cc28eda3ce0cfc36` | 701 | `outside:other_assembly` |
+| `60e590c59b367e0e` | 658 | `percpu_access:typed_pointer_proof_needed` |
+
+Sole-form counts identify closures whose x86 preflight would clear if that one exact form were mapped; they do not predict verifier admission. Direct calls outside this IR and indirect calls are excluded. The preserved BusyBox trace used another kernel image; exact-name joins are comparative. A synthetic-entry verifier pass is load admission, not live execution. Arena compat isolation is not verification.
+
+Raw coverage, per-form ranking and guest logs: `/workspaces/repository/results/q-kop-invlpg-canonical-20261004`.
