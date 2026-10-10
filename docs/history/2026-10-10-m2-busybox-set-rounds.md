@@ -11813,3 +11813,34 @@ extraction holds remain. Next aging threshold: V enclosing-atomic regression,
 ### M2 maintenance detail before the completed 132432 handoff
 
 | M2 | assistant (assistant model) | CORE/STATUS joined to completed WK `110731`; switching frozen. Oct 7+ data: retire pushed aged raw, then newly aged runs, then resolve extraction holds. | [STATUS/CSVs](../experiments/m2-busybox-set/STATUS.md) and [CORE/CSV](../experiments/m2-busybox-set/CORE.md) retain the completed join. Active `132432` [ready-object checkpoint/CSV](history/wk-runs/wk-20261010T132432Z-ready-stock-checkpoint.md) remains partial; full-image delta pending, overlapping checkpoints not summed. [Data index](history/data/INDEX.md): historical CORE join and SC write-domain raw retired after all extracts pushed; DA retired the two related metadata files. Seven older SC discovery records now have recovered saved JSON/controls in capped companion CSVs and short analyses; all seven raw archives are retired. [Writer-span analysis/table review](history/data/v-type-writer-spans-20261008.tar.gz.md) preserves both bounded comparisons and every positional cell; unnamed table producer source remains missing, while shared cleanup has already retired raw. No uncovered aged run or eligible unheld raw at this check; P/U extraction holds and active WK/tool inputs remain. [Earlier detail](history/2026-10-10-m2-busybox-set-rounds.md#m2-maintenance-detail-before-2026-10-10-1530-utc) preserves prior technical records. No M2 compiler/KVM run or per-rule admission attribution. |
+
+
+## Published data retirement — 2026-10-10 15:54 UTC
+
+| Rule / record | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| [Historical P configured MC](data/p-mc-configured-20261008T233556Z.tar.gz.md) | No delta inferred; named saved outcomes match historical summary | Saved stock-load outcomes, not entry execution. Complete JSONL and source-defined debug names resolve prior holds. |
+| [U scalar union padding](data/u-union-padding-20261009.tar.gz.md) | Paired original `fpstate_init_user` 0→1; whole-image delta pending in the saved snapshot | Saved separate four-vCPU native/eBPF KVM: 4,096 pairs/zero differences. Actual archived writer resolves all six interface tables; separate whole/cluster sets match saved deltas. |
+| [V enclosing atomic](data/v-enclosing-atomic-regression-20261009.tar.gz.md) | Original recovery pending in saved snapshot; no new rule | Existing repair `a03e02b1`; saved bounded control agrees, old-type admission fails. Linux core execution unmeasured. |
+
+All three raw archives were retired after their short analyses and every
+companion CSV were pushed and indexed. Earlier technical reports and first
+positional rows remain preserved in CSV. No canonical input was copied or
+compiler/verifier/guest launched. P's owned transient extraction draft was
+removed after publication. The existing headerless-table lesson now records
+the archived U writer and corrected P excerpt coordinates. Current CORE and
+STATUS retain the completed WK `132432` join without attributing these saved
+historical controls to today's gains.
+
+No uncovered aged run or eligible unheld raw remained at the check. Active
+WK and documented tool inputs remain with their owners. The next SC stack
+code-transport archive/audit becomes eligible at 16:01:20/21 UTC; its commit
+record at 16:05:25 UTC. These are upcoming cutoffs, not completed retirements.
+Writer-span raw was already removed elsewhere; its complete positional cells
+survive, while schema meaning remains unresolved.
+
+<a id="m2-maintenance-detail-before-2026-10-10-1554-utc"></a>
+
+### M2 maintenance detail before this data handoff
+
+| M2 | assistant (assistant model) | CORE/STATUS joined to completed WK `132432`; switching frozen. Oct 7+ data: retire pushed aged raw, then newly aged runs, then resolve extraction holds. | One-page [STATUS/CSVs](../../experiments/m2-busybox-set/STATUS.md) and [CORE/CSV](../../experiments/m2-busybox-set/CORE.md): 2,904 original own-body admissions / 2,696 closures; +38/+37 with no losses against `110731`, no per-rule attribution. Recorded CORE is 1,928 image members with 73 admitted/59 closed; five scheduling/thunk names rejoin it. [Data index](data/INDEX.md): thirteen more raw inputs retired by M2 after every extract pushed, including seven recovered SC discovery archives and newly aged V regression/code-transport records. [Writer-span review](data/v-type-writer-spans-20261008.tar.gz.md) preserves every positional table cell and both bounded comparisons; schema remains unresolved and shared cleanup already retired raw. No uncovered aged run or eligible unheld raw at the check; P/U extraction holds and active WK/tool inputs remain. [Earlier detail](2026-10-10-m2-busybox-set-rounds.md#m2-maintenance-detail-before-2026-10-10-1540-utc) preserves prior technical records. No M2 compiler/KVM run; boot/BusyBox remains untested. |
