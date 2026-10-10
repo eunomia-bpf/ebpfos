@@ -474,6 +474,8 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 
 ## Infrastructure
 
+- [Cached FUSE backing descriptors exceeded inherited file limits](lessons/fuse-descriptor-cache-inherited-rlimits.md) — An optimized FUSE baseline can retain a descriptor for each cached inode and exhaust its inherited open-file budget.
+- [A long guest command displaced the root-mount arguments](lessons/encoded-guest-command-truncated-boot-arguments.md) — Passing repeated long artifact paths through an encoded guest command can exhaust the kernel command line.
 - [The completion check required an event the runner never emitted](lessons/completion-event-name-drift.md) — Updating an evidence producer without updating its completion check can make the supported entrypoint fail after valid work.
 - [A successful open was emitted with the wrong result fields](lessons/history-event-field-order.md) — An operation can succeed while its evidence record assigns the result, device and inode to the wrong fields.
 - [A conditional subshell suppressed Bash failure exit](lessons/conditional-subshell-errexit.md) — A script can enable set -e yet continue past a failed command when its subshell is evaluated as the condition of an OR list.

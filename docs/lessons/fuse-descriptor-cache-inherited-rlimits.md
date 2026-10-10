@@ -1,0 +1,23 @@
+# Cached FUSE backing descriptors exceeded inherited file limits
+
+An optimized FUSE baseline can retain a descriptor for each cached inode and exhaust its inherited open-file budget. Raising the soft limit alone also fails if the guest hard limit is smaller than the requested value.
+
+## What happened
+
+The August 2 [mdtest attempt 2](https://github.com/eunomia-bpf/ebpfos/blob/3f7fe086/docs/tmp/2026-08-02-rq2-mdtest-reconsideration-preflight-attempt-2.md) passed 24 cells outside FUSE, then its live official libfuse passthrough daemon failed create with close(14) failed. A same-binary host diagnostic passed eight files at soft limit 1,024, failed 4,096 near file 1,007, and passed 4,096 at 262,144. [Attempt 3](https://github.com/eunomia-bpf/ebpfos/blob/df8fc43c/docs/tmp/2026-08-02-rq2-mdtest-reconsideration-preflight-attempt-3.md) again passed 24 non-FUSE cells but rejected guest hard limit 4,096 before daemon logging/mount, so no FUSE workload ran. The report relates these values to Linux initial rlimit constants and the exact child branch; it does not contain a live daemon limit for the child that never launched. Raw: results/experiments/mdtest-cold-metadata-rq2-preflight/20260802T084214Z-mdtest-reconsideration-preflight02/ and 20260802T090648Z-mdtest-reconsideration-preflight03/.
+
+## Root cause
+
+Long-lived cache entries retained backing descriptors. The first repair assumed the guest inherited the host hard limit; Linux guest startup instead supplied the smaller initial hard limit.
+
+## Options and trade-offs
+
+Size and establish both soft and hard limits in the actual guest process, then read back the live limit, at modest setup effort and real memory/descriptor cost. Shortening cache lifetimes releases descriptors but weakens the chosen baseline and changes its performance. Reducing namespace size changes the workload. None of these choices relaxes BPF verifier budgets or establishes Linux source equivalence; a resource-invalid baseline cannot support a speed ratio.
+
+## Decision and rule location
+
+The three-attempt historical protocol closed without a valid five-condition comparison; its old attempt cap is not a current authorization rule. [AGENTS.md Execution evidence](../../AGENTS.md) and [design Measurement](../design.md) own honest failure scope. A future matched experiment would need adequate actual guest limits.
+
+## Notice it early
+
+Scale the official baseline to the intended namespace before timing. Inspect per-process descriptor retention plus both limit values inside the guest, and capture early child errors before waiting for a mount.
