@@ -1,41 +1,36 @@
-# p-atomic-access-align-20261009.tar.gz
+# Source atomic-access alignment: historical evidence
 
-Recorded 2026-10-10 from `results/p-atomic-access-align-20261009.tar.gz`. Run date 2026-10-09 (name); lane P; stored allocation 1,794,048 bytes.
+Raw: `results/p-atomic-access-align-20261009.tar.gz`. Original CSV pages: [p-atomic-access-align-20261009.tar.gz.001.csv](p-atomic-access-align-20261009.tar.gz.001.csv), [p-atomic-access-align-20261009.tar.gz.002.csv](p-atomic-access-align-20261009.tar.gz.002.csv), [p-atomic-access-align-20261009.tar.gz.003.csv](p-atomic-access-align-20261009.tar.gz.003.csv).
+[Named table extract](p-atomic-access-align-20261009.tar.gz.schema.csv) preserves every original schema line,
+source-defined fields and the previous analysis's technical observations.
+[Lane round history](../2026-10-10-p-planner-rounds.md) retains the sequence.
+This review ran no compiler, verifier or guest.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is p atomic access align 20261009. The commands, tables and diagnostics below define the recoverable scope.
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Source atomic-access alignment | Not measured; no rule admission credit | Nested saved CMPXCHG64rm/XADD64rm KVM control: 1,024 native/eBPF pairs, zero differences. |
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+The saved compiler comparison newly lowers 21 assembly sites but records no function leaving nonempty assembly; WK admission delta remains pending. Opcode-only changes include `n_tty_set_termios`, `put_ucounts` and `prepare_kernel_cred`, not stock-admission gains. [Nested guest extract](p-atomic-access-align-20261009.tar.gz.nested-kvm.csv) preserves commands, actual CASE lines and verifier verdicts. An independent comparison of the saved native/BPF CASE payloads agrees with the summary; the producer defines result, untouched flag and four values. These sequential cases are not a concurrency proof. Native execution and canonical stock admission use image b068d04; eBPF execution uses the separately recorded eeb5abc U image. No whole-image runtime coverage follows.
+Commands, source/plugin/compiler identities, verifier logs and failed attempts
+remain in the original CSV pages. These are historical observations for the
+recorded inputs, not a new whole-image result or BusyBox execution. Host
+compiler counts and artifact classifications remain diagnostics. Repeated
+selected log lines retain occurrence counts and first/last coordinates, not
+the ordering of repetitions; no missing execution is inferred.
 
-Observed results (source statements, including failed attempts):
+## Table schema recovery
 
-- `p-atomic-access-align-20261009/assembly-report.json`: failure_clusters.call requires a linked scalar C register ABI=1
-- `p-atomic-access-align-20261009/assembly-report.json`: failure_clusters.exception recovery required at offset 13: type/data 3, fixup section .text offset 192=4
-- `p-atomic-access-align-20261009/assembly-report.json`: failure_clusters.exception recovery required at offset 15: type/data 3, fixup section .text offset 30=1
-- `p-atomic-access-align-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv`: counts.mc_opcode.PREFETCHW=1
-- `p-atomic-access-align-20261009.tar.gz:artifact-counts`: regular_files=583
-- `p-atomic-access-align-20261009.tar.gz:artifact-counts`: member_bytes=8127241
+Both saved tables match the historical source bytes: `e3a8a9736` ownership
+rules distinguish owner/pointer/count declarations from `zero owner field`;
+`1f8543dc9` expected-ID fixture pairs operation with decimal fixture-image
+BTF-function ID. [Consuming source evidence](v-global-address-words-20261009.tar.gz.schema.csv)
+defines these fields. Fixture IDs belong to the historical fixture image;
+they are not discovery results for the run's guest or today's image. The
+removed migration route is not restored.
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+## Retention
 
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 583 regular files and read 45 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- p-atomic-access-align-20261009/compiler-source/migrate/rules.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- p-atomic-access-align-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv: no unambiguous named header; cells retained by position, column meanings need review
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [p-atomic-access-align-20261009.tar.gz.001.csv](p-atomic-access-align-20261009.tar.gz.001.csv), [p-atomic-access-align-20261009.tar.gz.002.csv](p-atomic-access-align-20261009.tar.gz.002.csv), [p-atomic-access-align-20261009.tar.gz.003.csv](p-atomic-access-align-20261009.tar.gz.003.csv).
+Both table-schema holds are resolved. Raw remains until this analysis and
+every linked CSV page are pushed, and the archive is older than a day.
+Earlier positional observations are kept; the supplemental extract records
+their meaning without rerunning the input.
