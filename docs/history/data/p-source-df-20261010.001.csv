@@ -1,0 +1,15 @@
+member,line_in_preview,record,key,value
+p-source-df-20261010/source-controls-final.log,1,observation,text,PASS 8 extracted source ABI/DF controls; no KVM execution
+p-source-df-20261010/source.json,0,json,parent,88e4e882a973a271fd06df45ebb6a171ae92d50f
+p-source-df-20261010/source.json,0,json,owned_overlays.length,5
+p-source-df-20261010/source.json,0,json,owned_overlays[0],tools/componentizer/plan/asm_direction_abi.h
+p-source-df-20261010/source.json,0,json,owned_overlays[1],tools/componentizer/plan/asm_direction_flag.h
+p-source-df-20261010/source.json,0,json,owned_overlays[2],tools/componentizer/plan/test_asm_source_direction.cpp
+p-source-df-20261010/source.json,0,json,owned_overlays[3],tools/componentizer/plan/test_asm_source_direction.py
+p-source-df-20261010/source.json,0,json,owned_overlays[4],tools/componentizer/whole_kernel/batch_units.cpp
+p-source-df-20261010/source.json,0,json,canonical_inputs,/workspaces/canonical/20261006-2d3e88d9f
+p-source-df-20261010/source.json,0,json,diagnostics_only,true
+p-source-df-20261010:artifact-counts,0,json,regular_files,13
+p-source-df-20261010:artifact-counts,0,json,member_bytes,1295
+p-source-df-20261010:artifact-counts,0,json,extensions..log,12
+p-source-df-20261010:artifact-counts,0,json,extensions..json,1
