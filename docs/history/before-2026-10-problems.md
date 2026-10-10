@@ -34,6 +34,9 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **06-30:** [A default package cache was not writable by the experiment user](../lessons/default-cache-permissions.md) — Repaired with task-local cache; no workload verdict from setup failure.
 - **07-01:** [A BTF forward declaration did not provide the needed kernel feature](../lessons/btf-forward-declaration-without-kernel-feature.md) — External memcg target unavailable on recorded kernel; not a current product dependency.
 - **07-01:** [The conformance harness expected a different FUSE mount source](../lessons/fuse-mount-source-name-mismatch.md) — Adapter reached tests; adapted filesystem conformance remained negative.
+- **07-01:** [A bare image name looked unavailable until its namespace was found](../lessons/image-tag-without-registry-namespace.md) — Correct namespace resolved public images; initial errors retained.
+- **07-01:** [The released image and test patch assumed different source states](../lessons/patched-image-versus-test-patch-input.md) — Rust official row remained negative; patched-state success was scoped.
+- **07-01:** [Public benchmark tasks omitted the environments needed to execute them](../lessons/benchmark-task-data-without-environments.md) — Missing official environment outputs remained unclosed; synthetic probe was scoped.
 - **07-25:** [Archiving a document removed a live orchestration input](../lessons/cleanup-external-document-consumers.md) — Fixed in the recorded scope.
 - **07-27:** [Coarse CPU ticks and pending releases mismeasured daemon work](../lessons/daemon-resource-window.md) — Fixed in the recorded scope.
 - **07-27:** [Parsing the guest Makefile eagerly queried source Git](../lessons/eager-make-guest-identity.md) — Fixed in the recorded scope.

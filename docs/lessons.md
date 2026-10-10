@@ -237,6 +237,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Measurement
 
+- [The released image and test patch assumed different source states](lessons/patched-image-versus-test-patch-input.md) — A test script that applies a patch requires a compatible initial tree.
 - [Exported agent transcripts lacked explicit replay commands](lessons/trajectory-transcript-without-replay-actions.md) — A downloadable transcript can retain observations while omitting the command invocations needed for deterministic workload replay.
 - [The observer opened a database still owned by the mounted writer](lessons/sqlite-mounted-writer-observation.md) — A separate command can fail to inspect a filesystem’s backing database while the mounted service holds its required database locks.
 - [A volume fork used the checkpoint rather than the dirty live state](lessons/checkpoint-fork-versus-live-state.md) — A snapshot-based fork can correctly omit changes made after its last checkpoint.
@@ -323,6 +324,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Infrastructure
 
+- [Public benchmark tasks omitted the environments needed to execute them](lessons/benchmark-task-data-without-environments.md) — A benchmark dataset can publish tasks and patches while omitting the generated environments its evaluator consumes.
+- [A bare image name looked unavailable until its namespace was found](lessons/image-tag-without-registry-namespace.md) — An image tag without its publisher’s registry namespace can resolve to the wrong repository and produce access-denied or not-found errors.
 - [The conformance harness expected a different FUSE mount source](lessons/fuse-mount-source-name-mismatch.md) — A filesystem may mount correctly while a harness rejects it because the configured source name differs from the source recorded in the mount table.
 - [A BTF forward declaration did not provide the needed kernel feature](lessons/btf-forward-declaration-without-kernel-feature.md) — A type name can appear in kernel BTF without a complete definition or the runtime interface a program needs.
 - [A default package cache was not writable by the experiment user](lessons/default-cache-permissions.md) — A dependency runner can fail before testing because its default user cache belongs to a different user or is not writable.
