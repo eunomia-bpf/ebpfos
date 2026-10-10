@@ -12138,3 +12138,25 @@ aged run or eligible unheld raw remains at check; sequence-cursor is next at
 The numeric records' pushed schema recoveries remain prepared for their later
 cutoffs. CORE/STATUS keep canonical `132432` and separate completed prior-plugin
 comparison `155611`; WK `162136` remains active.
+
+## Sequence raw retired and core record prepared — 2026-10-10 17:00 UTC
+
+| Rule | Functions newly admitted | Differential test / saved evidence |
+| --- | --- | --- |
+| Retire published raw after the actual 24-hour cutoff | 0; data maintenance | [Sequence analysis/key CSV](data/v-seq-cursor-regression-20261009.tar.gz.md): raw retired with coherent published retention records in `e0245ec2d`; shared cursor execution counted once |
+| Preserve the normal three-hub compiler/load recipe and actual image | 0; one hub compiles but rejects, two remain uncompiled | [Core analysis/key CSV](data/p-core-20261009.tar.gz.md): saved nullable-pointer admission failure, assembly requirements and cancelled whole-image attempt; short record/reader/lessons pushed in `90918d7e2` |
+
+Reader version 11 recovers the observed extensionless stage logs under numeric
+function directories. A single saved archive inspection verifies selection;
+the key CSV retains complete commands/exits, saved guest output and actual
+fault-load identity separately from the later stream-image requirement. Quoting
+space-terminated CSV fields preserves decoded values while fixing the observed
+Git publication failure. Both findings extend existing lessons in that commit.
+The selected core INDEX/inventory row was pushed in `552e87de9`; the owned
+temporary preview was removed after publication.
+
+No compiler, verifier or guest was launched. No uncovered aged run or eligible
+unheld raw remains at check. Next prepared cutoffs: fault-init 17:06:21,
+numeric-call 17:14:16 and core 17:24:33 UTC. CORE/STATUS retain canonical
+`132432` and separate completed prior-plugin comparison `155611`; current-source
+WK `162136` remains active and its checkpoint is not a completed admission join.
