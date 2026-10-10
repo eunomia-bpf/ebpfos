@@ -6,7 +6,7 @@ compilation flags limit the result's applicability to Linux.
 
 ## What happened
 
-The [signedness prototype](../../experiments/proto/bpf-loop-paired-ordinal-signedness/README.md)
+On 2026-10-10 [9cdfbacb](https://github.com/eunomia-bpf/ebpfos/commit/9cdfbacb6d40078b136161f3286ec71f19fb9eb4), the [signedness prototype](../../experiments/proto/bpf-loop-paired-ordinal-signedness/README.md)
 changes only an unmasked command ordinal and its inlined helper parameter from
 unsigned 32-bit to signed int. Odd-first paired countdown loops use bounds
 31/32/33, with nonnegative indices and no overflow. Clang 18.1.3/LLVM 18 BPF v3
@@ -48,6 +48,8 @@ arithmetic generically would need actual range, wrap and effect reasoning.
 The next bounded comparison should apply the kernel overflow flag before
 claiming any kernel compilation benefit.
 
+Keeping the actual unsigned source and wrap behavior is faithful and requires no compiler change; promoting only a proved bounded nonwrapping induction needs range/effect analysis and compiler work. Assuming default signed no-overflow properties under different Linux flags can change observable arithmetic. The prototype measures no cost of such an analysis and no CPU speedup. Its unchanged stock admission and mixed code/work/state costs fit [Design P2/P3/P4/P6](../design.md) only as a bounded comparison, not a source rewrite.
+
 ## Decision and rule location
 
 This remains a prototype observation. [Design](../design.md) owns faithful
@@ -59,4 +61,8 @@ proof of every intermediate write, fault or concurrent behavior.
 
 Compare frontend overflow flags, optimized induction widths and final pointer
 formation under the actual build options; inspect all work/state counters and
-spills together. Related: [narrow unmasked ordinals](px2-narrow-unmasked-ordinal-keeps-address-construction.md).
+spills together. Include actual kernel overflow options before attributing a prototype transformation to Linux compilation. The effect of that flag remains unmeasured in this source snapshot.
+
+## Related lessons
+
+[Narrow unmasked ordinals](px2-narrow-unmasked-ordinal-keeps-address-construction.md), [wide ordinal pointer bias](px2-unmasked-ordinal-becomes-biased-pointer.md), [loop counter width](px2-loop-counter-width.md).
