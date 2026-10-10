@@ -1,0 +1,30 @@
+# Experiment history
+
+Current results stay under `experiments/`. Complete technical content and round narratives moved here; source commands retain their original repository working-directory context. Historical native-route results are not current end-state coverage.
+
+## Full report records
+
+| Lane / report | Preserved record |
+|---|---|
+| M2 / BusyBox | [Rounds](2026-10-10-m2-busybox-set-rounds.md) |
+| Static / indirect calls | [Rounds](2026-10-10-sc-static-calls-rounds.md) |
+| Verifier types | [Rounds](2026-10-10-v-verifier-rounds.md) |
+| Effects | [Rounds](2026-10-10-u-imports-rounds.md) |
+| Assembly files | [Rounds](2026-10-10-p-asm-files-rounds.md) |
+| Inline assembly | [Rounds](2026-10-10-p-inline-asm-rounds.md) |
+| Planner compiler rules | [Rounds](2026-10-10-p-planner-rounds.md) |
+| Opcode diagnostics | [Rounds](2026-10-10-p-planner-kop-opcodes-rounds.md) |
+| Pointer/tag diagnostics | [Rounds](2026-10-10-p-planner-kop-pointer-tags-rounds.md) |
+| Whole-image batch | [Rounds](2026-10-10-wk-whole-kernel-rounds.md) |
+| Differential duty | [Rounds](2026-10-10-omp-differential-rounds.md) |
+| Core-size prototype | [Rounds](2026-10-10-proto-core-verifier-size-rounds.md) |
+
+## Stopped experiments
+
+[Archived directories and fixtures](retired-experiments/README.md) retain source, data and diagnostics. Old `experiments/` locations are compatibility links for existing tools; incoming document links use the history locations.
+
+## Cleanup evidence
+
+198 shortened reports (maximum 451 words), 74 archived directories; original report bodies and compatibility paths checked. Relative links were rebased; runner repository lookups repaired. No compiler batch or KVM experiment ran for this cleanup.
+
+[Compressed preservation, reference and path-resolution audits](../../results/docs-cleanup-20261010.tar.gz) include source snapshots/hashes, move manifests, link checks and the orchestration scripts. The [relocation lesson](../lessons/archive-relocation.md) records the root-lookup trap.
