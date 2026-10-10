@@ -1,0 +1,3 @@
+argv
+"[""git"", ""-C"", ""/workspaces/repository/kernel"", ""archive"", ""b809cfaaf37b"", ""Makefile"", ""Kbuild"", ""include"", ""arch/x86"", ""scripts"", ""mm/vmalloc.c""]"
+"[""make"", ""-s"", ""-C"", ""/workspaces/repository/results/px3-xsave-fault-memory-20261010-01/build-jiv8n6hz/source"", ""O=/workspaces/repository/results/px3-xsave-fault-memory-20261010-01/build-jiv8n6hz/prepared"", ""M=/workspaces/repository/results/px3-xsave-fault-memory-20261010-01/build-jiv8n6hz/module"", ""-j2"", ""modules""]"
