@@ -131,7 +131,8 @@ def refresh(batch_size, jobs):
                and "M2 reviewed" not in row["raw_status"]
                and not row["raw_status"].startswith(("deleted", "missing"))
                and (ROOT / "results" / row["run"]).exists()
-               and not (ROOT / "results" / row["run"]).is_symlink()]
+               and not (ROOT / "results" / row["run"]).is_symlink()
+               and "Logs were streamed in full" not in (ROOT / row["analysis"]).read_text()]
     for start in range(0, len(pending), batch_size):
         batch = pending[start:start+batch_size]
         with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
