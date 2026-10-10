@@ -33,4 +33,4 @@ Inspection streamed 54 regular members; 33 selected text observations. Images, I
 
 ## Retention
 
-Published ledgers still name members inside this archive: [closure-controls.json](../../../experiments/m2-busybox-set/closure-controls.json), [closure-outcomes.json](../../../experiments/m2-busybox-set/closure-outcomes.json), [type-closure-outcomes.json](../../../experiments/v-verifier/type-closure-outcomes.json). Their member-specific evidence references have not been remapped to committed extracts, so this raw is retained.
+Raw removed after this analysis and its CSV were pushed (commit `61f9fcdd`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
