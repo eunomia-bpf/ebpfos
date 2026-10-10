@@ -315,6 +315,8 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [An accepted DMA command did not snapshot its live source](lessons/dma-source-mutation-before-completion.md) — Changing live source bytes before completion changed delivered data despite a CPU fence and command readback.
 - [An MMIO acknowledgment was an action rather than a stored bitfield](lessons/mmio-acknowledgment-is-not-stored-bitfield.md) — Read-modify-write expressions cleared unrelated causes or retained their own cause on a write-one-to-clear register.
 - [Hard-interrupt SIMD permission depended on the interrupted FPU scope](lessons/hardirq-simd-inherits-fpu-ownership.md) — Identical IRQ-disabled hard entries either preserved or corrupted live caller registers according to source FPU ownership.
+- [Task SIMD permission did not transfer to its masked hard interrupt](lessons/task-fpu-permission-versus-masked-hardirq.md) — A fresh interrupt check refused SIMD until the final bottom-half mask was released despite true task-side observations.
+- [Interrupt C entry used a different direction flag from its saved frame](lessons/interrupt-direction-flag-versus-saved-frame.md) — C copied forward with DF clear while return restored the interrupted caller's set direction flag.
 - [NMI entry can inherit the other mapped GS owner at kernel privilege](lessons/nmi-interrupted-gs-owner.md) — Saved privilege and disabled IRQs did not identify the mapped GS owner inherited by a real NMI.
 - [Kernel privilege at SYSCALL entry did not establish GS, page tables or stack](lessons/syscall-entry-mixed-machine-state.md) — Native calls before the complete machine handoff reached another physical owner and wrote user-stack memory.
 - [Catch-up reported success without replaying work](lessons/catchup-success-without-progress.md) — A successful catch-up call can mean either completed work or an empty queue.
@@ -886,6 +888,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Infrastructure
 
+- [A clear-DF control triggered objtool's redundant-CLD diagnostic](lessons/objtool-redundant-cld-in-controls.md) — Separate assembly paths preserved both tested flag modes and cleared the build warning without changing the measured outcomes.
 - [BTF did not supply the kfunc’s executable address](lessons/btf-did-not-supply-kfunc-address-resolution.md) — The tiny diagnostic configuration needed the actual symbol resolver as well as BTF; no dedicated guest success was recorded.
 - [A filesystem path did not name the retained tar member](lessons/archive-member-root-versus-filesystem-path.md) — An extra results prefix failed archive validation while raw stayed intact until corrected member-relative lookup passed.
 - [Parent repository access did not configure the kernel repository](lessons/parent-repository-access-did-not-cover-kernel.md) — Repository-specific key names and SSH routes repaired the setup gap; no original access error or successful push was retained.
