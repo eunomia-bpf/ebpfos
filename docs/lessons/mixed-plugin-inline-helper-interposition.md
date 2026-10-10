@@ -45,9 +45,24 @@ measures the whole-image delta.
 
 Explicit symbol isolation or internal linkage is another possible compiler integration choice, with ABI/build effort and a need to check every consumer. Blindly rebuilding frozen neighbors would also change the experiment's scope. The chosen separate terminal preserves the actual Linux stores and logical types, keeps pointer-read analysis and the held memory-model work unchanged, and changes no stock rule. It fits [Design P2/P4/P9](../design.md); no helper-isolation runtime cost or speedup was measured.
 
+The later CR3 control chooses the other option: rebuild the binding plugin
+from the assembly plugin's header snapshot, then use that same rebuilt plugin
+in both scoped arms. This costs an additional host build and changes a frozen
+neighbor, which the [assembly report](../../experiments/p-asm-files/BATCH.md)
+states explicitly. Holding that neighbor equal between arms limits the
+comparison to the new matcher; it does not prove which dynamic lookup caused
+the earlier allocation crash. Treating the crash as guest memory exhaustion
+or a stock rejection would misidentify the phase. A coherent compiler process
+supports source fidelity without changing verifier semantics or measuring a
+runtime gain.
+
 ## Decision and rule location
 
 [integer_field_observations.h](../../tools/componentizer/idioms/integer_field_observations.h) and its sole argument-classifier consumer own the separation. [AGENTS.md](../../AGENTS.md) owns accurate source/build/guest attribution; source equality alone does not identify the helper that ran.
+
+The CR3 replay's coherent plugin rebuild belongs to its retained compiler
+snapshot, not a new global admission gate. The [combined-site rule](combined-cr3-source-site-contract.md)
+owns its source operands and separate canonical/retained-image evidence.
 
 ## Notice it early
 
@@ -59,4 +74,4 @@ no verifier or new memory contract was introduced.
 
 ## Related lessons
 
-[Integer-field value transport](integer-field-address-bits-versus-pointer-authority.md), [prototype helper shadowing](px2-prototype-helper-import-shadowing.md), [frozen compiler inputs](partial-source-snapshot-mixed-headers.md), [materializer lookup](materializer-method-hid-body-helper.md).
+[Integer-field value transport](integer-field-address-bits-versus-pointer-authority.md), [prototype helper shadowing](px2-prototype-helper-import-shadowing.md), [frozen compiler inputs](partial-source-snapshot-mixed-headers.md), [materializer lookup](materializer-method-hid-body-helper.md), [combined CR3 site](combined-cr3-source-site-contract.md).

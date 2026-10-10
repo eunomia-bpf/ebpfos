@@ -20,7 +20,11 @@ stay i32, with two sign extensions before command addresses. Default output
 promotes them to i64 and emits advancing-pointer loads at offsets -1/0.
 The flag-enabled BPF advances scalar w9 and sign-extends both group indices
 with left/arithmetic-right shifts by 32 before adding the map base.
-Optimized inbounds GEP counts also drop from nine to zero.
+Assigned optimized `inbounds` GEP instruction counts also drop from nine to zero.
+This count excludes constant-expression operands and debug uses. The later
+[annotation-scope correction](px2-inbounds-count-omitted-constant-expressions.md)
+finds surviving constant operands in the signed-width/explicit-pointer
+controls; an assigned-instruction count cannot establish their absence.
 
 All six stock loads admit. Enabling the flag adds 24,823 processed instructions
 at 31 and 113,695 at 32/33, nine BPF slots and 37 JIT bytes. Total states
@@ -67,4 +71,4 @@ from a C type or smaller native text.
 
 ## Related lessons
 
-[Default-flags signed promotion](px2-signed-ordinal-restores-pointer-progress.md), [wide ordinals with this flag](px2-wide-ordinal-keeps-kernel-overflow-flags.md), [reported branch operands](px2-disassembly-label-removal-ate-branch-operands.md).
+[Default-flags signed promotion](px2-signed-ordinal-restores-pointer-progress.md), [wide ordinals with this flag](px2-wide-ordinal-keeps-kernel-overflow-flags.md), [annotation-count scope](px2-inbounds-count-omitted-constant-expressions.md), [reported branch operands](px2-disassembly-label-removal-ate-branch-operands.md).
