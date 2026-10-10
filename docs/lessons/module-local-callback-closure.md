@@ -8,6 +8,8 @@ On 2026-09-19 [f9b89bfd](https://github.com/eunomia-bpf/ebpfos/commit/f9b89bfd) 
 
 [c211e248](https://github.com/eunomia-bpf/ebpfos/commit/c211e248) withdrew that result with a linked two-module counterexample: a public `run` received an ops table from the second module, and the transformed result changed from 1005 to 132491360805928. Requiring internal/private storage that was immutable or unwritten and unescaped reduced sound coverage to two sites. [8e0e251d](https://github.com/eunomia-bpf/ebpfos/commit/8e0e251d) concentrated remaining indirect calls into typed portals, explicitly retaining their unverified `callx` and extra frame cost. These are host LLVM execution/codegen observations, not stock admission or a BusyBox run.
 
+On 2026-10-06, [ea693a21](https://github.com/eunomia-bpf/ebpfos/commit/ea693a21) kept direct edges and unresolved indirect sites separate. The configured-image first-barrier table had 1,271 roots whose closures reached unresolved indirect calls after missing-body cases took precedence; 842 of the 1,012 traced roots reached missing bodies or unresolved targets. In the rejection table, `d_same_name`, `memory_open` and `special_mapping_fault` had one-body direct closures labelled `Leaf`, but each explicitly retained an indirect-call barrier. The label described the direct graph, not a closed callback set. Leaf priority ranking excluded unresolved indirect sites and preserved cyclic/dependent residuals. These were graph obligations, not measured verifier rejections. Evidence: [the full October 6 census](https://github.com/eunomia-bpf/ebpfos/blob/b504d861/experiments/m2-busybox-set/IDIOMS.md), [ea693a21](https://github.com/eunomia-bpf/ebpfos/commit/ea693a21); raw `results/m2-closure-census-20261006.tar.gz`. This was read-only analysis with no new compilation or KVM run.
+
 ## Root cause
 
 The analysis treated its link unit as the whole runtime world. Heap objects, escaped storage, registration and externally supplied parameters can carry functions absent from that unit.
@@ -22,7 +24,7 @@ Signature enumeration is cheap but either very large or incomplete. Sealed local
 
 ## Notice it early
 
-Link a caller that supplies a callback from another unit. Track escape and mutation, distinguish unresolved targets from a proved empty set, and inspect residual `callx` after optimization.
+Link a caller that supplies a callback from another unit. Track escape and mutation, distinguish unresolved targets from a proved empty set, and inspect residual `callx` after optimization. Cross-check every direct-leaf label against indirect sites and registrations before calling it closure-complete; the October 6 census preserves those barriers explicitly. [the full October 6 census](https://github.com/eunomia-bpf/ebpfos/blob/b504d861/experiments/m2-busybox-set/IDIOMS.md).
 
 ## Related lessons
 

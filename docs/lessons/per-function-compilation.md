@@ -8,6 +8,8 @@ Extracting and compiling every root’s whole call closure repeatedly makes one 
 
 The distinct October 10 [scoped-selection mistake](scoped-unit-selection.md) started whole-image extraction because stdin did not select a function. Its retained partial and corrected selected runs concern invocation scope rather than a return to whole-closure compilation.
 
+On 2026-10-06, [ea693a21](https://github.com/eunomia-bpf/ebpfos/commit/ea693a21) quantified the shared dependency problem: `_raw_spin_unlock` was reached by 695 historically rejected traced callers but had only 129 direct rejected callers; `_find_next_bit` was reached by 621 with only seven direct rejected callers and had no recorded helper admission. These ranks measured possible design reach, with zero confirmed callers unblocked. A caller still needed its own body, every other dependency, closed callbacks and component admission. Large root tables retained missing bodies and cyclic/dependent residuals rather than presenting a leaf fix as a complete kernel. Evidence: [the full October 6 census](https://github.com/eunomia-bpf/ebpfos/blob/b504d861/experiments/m2-busybox-set/IDIOMS.md), [ea693a21](https://github.com/eunomia-bpf/ebpfos/commit/ea693a21); raw `results/m2-closure-census-20261006.tar.gz`. This was read-only analysis with no new compilation or KVM run.
+
 ## Root cause
 
 Inference: duplicated closure extraction coupled local failure diagnosis to shared dependencies and inflated work. Replacing callees with native services exposed bodies but did not close the product graph.
@@ -22,7 +24,7 @@ Whole-closure compilation naturally includes real callees and enables inlining, 
 
 ## Notice it early
 
-Separate own-body stops from callee-only stops. Verify that every load contains actual callees and that closure-complete follows all edges.
+Separate own-body stops from callee-only stops. Verify that every load contains actual callees and that closure-complete follows all edges. Report direct callers, transitive callers and confirmed admission gains separately; overlapping dependency reach cannot be summed into a predicted gain. [the full October 6 census](https://github.com/eunomia-bpf/ebpfos/blob/b504d861/experiments/m2-busybox-set/IDIOMS.md).
 
 ## Related lessons
 
