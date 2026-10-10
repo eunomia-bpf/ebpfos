@@ -24,9 +24,14 @@ No invocation was recovered from selected text; file labels identify scope, with
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 
-Inspection streamed 116 regular members; 80 selected text observations. Images, IR/BTF and objects were not copied. Logs up to 2 MB were inspected; larger text remains unreviewed. Line coordinates refer to the inspected text after ANSI removal and CR-to-newline normalization, not raw byte positions.
+Images, IR/BTF and objects were not copied. The saved per-function table was read in full for outcome distributions in the structured extract; no other non-JSON text member exceeds the original inspection bound. Line coordinates refer to the inspected text after ANSI removal and CR-to-newline normalization, not raw byte positions.
+
+## Structured-member review
+
+Structured key data: [m2-assembly-bindings-round-20261007.tar.gz.structured.001.csv](m2-assembly-bindings-round-20261007.tar.gz.structured.001.csv), [m2-assembly-bindings-round-20261007.tar.gz.structured.002.csv](m2-assembly-bindings-round-20261007.tar.gz.structured.002.csv). These retain the saved original, assembly, bound and compiled census, target, structure, closure, idiom and milestone JSON fields after complete in-memory parses. Exact scalar fields and small lists retain JSON-pointer coordinates; larger dependency/name collections retain lengths and per-field aggregates. Row sums can overlap and are not distinct-function coverage. Full graph/witness lists are summarized. The full saved outcome table retains named-column distributions; the assembly-edge table retains kind categories and distinct names. Those are static graph observations, not workload call frequencies.
+
+Saved barrier counts agree with the image denominator, qualified-name lists agree with their historical counts, and every candidate's complete-closure size is null. These are separate original snapshots, not new compilation, admission, execution or a new census. Existing key observations remain preserved.
 
 ## Retention
 
-Raw retained: 12 extraction limitations. m2-assembly-bindings-round-20261007/asm-census.json: 30435733 m2-assembly-bindings-round-20261007/assembly-calls.json: 14698532 m2-assembly-bindings-round-20261007/assembly-census.json: 30435733 Full limitation fields are in the CSV.
-
+The large-JSON skips are resolved. Raw can be retired after this analysis and all linked CSVs are pushed. Historical paths identify the original run.
