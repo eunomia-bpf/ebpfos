@@ -1,0 +1,156 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Whole-image source write declarations. No instruction or BTF is rewritten.
+#include "btf_image.h"
+#include "llvm/Analysis/ValueTracking.h"
+#include "llvm/IR/InstIterator.h"
+#include "llvm/IR/IntrinsicInst.h"
+#include "llvm/IR/Module.h"
+#include "llvm/IRReader/IRReader.h"
+#include "llvm/Support/CommandLine.h"
+#include "llvm/Support/FileSystem.h"
+#include "llvm/Support/SourceMgr.h"
+#include <map>
+#include <set>
+#include <tuple>
+using namespace llvm;
+struct Leaf { std::string name, reason; unsigned id=0; };
+// A declaration names one scalar member and precisely the source access span.
+// Partial scalar accesses stay subject to the upstream BTF walker/alignment
+// checks. Unions, bitfields, padding and pointer representations grant nothing.
+static Leaf scalarLeaf(const ebpfos::BTF &image, unsigned id, uint64_t offset,
+                       unsigned bytes, std::set<unsigned> &active, bool pointer=false) {
+  id=image.strip(id);
+  const auto *type=image.type(id);
+  int64_t size=type?btf__resolve_size(image.data,id):-1;
+  if (!type || size<=0 || offset>=uint64_t(size) || bytes>uint64_t(size)-offset)
+    return {"","outside_type"};
+  if (btf_is_int(type) || btf_is_enum(type) || btf_is_enum64(type))
+    return pointer?Leaf{"","non_pointer_field"}:Leaf{"","",id};
+  if (btf_is_ptr(type)) return pointer?Leaf{"","",id}:Leaf{"","pointer_field"};
+  if (btf_is_union(type)) return {"","union"};
+  if (!active.insert(id).second) return {"","recursive_layout"};
+  Leaf result{"","non_scalar_type"};
+  if (btf_is_array(type)) {
+    const auto *array=btf_array(type);
+    int64_t width=btf__resolve_size(image.data,array->type);
+    if (width>0 && offset/width<array->nelems && bytes<=uint64_t(width)-offset%width) {
+      result=scalarLeaf(image,array->type,offset%width,bytes,active,pointer);
+      if (result.reason.empty()) result.name="["+std::to_string(offset/width)+"]"+result.name;
+    } else result.reason="crosses_element";
+  } else if (btf_is_struct(type)) {
+    result.reason="padding_or_crosses_member";
+    for (unsigned i=0;i<btf_vlen(type);++i) {
+      const auto &member=btf_members(type)[i];
+      uint64_t bits=btf_member_bit_offset(type,i), start=bits/8;
+      int64_t width=btf__resolve_size(image.data,member.type);
+      if (width<=0 || offset<start || offset-start>=uint64_t(width)) continue;
+      if (btf_member_bitfield_size(type,i) || bits%8) { result.reason="bitfield"; break; }
+      if (bytes>uint64_t(width)-(offset-start)) break;
+      result=scalarLeaf(image,member.type,offset-start,bytes,active,pointer);
+      if (result.reason.empty()) {
+        std::string name=btf__name_by_offset(image.data,member.name_off);
+        result.name=name+(name.empty() || result.name.empty() || result.name.front()=='['?"":".")+result.name;
+      }
+      break;
+    }
+  }
+  active.erase(id);
+  return result;
+}
+static bool scalarIR(Type *type,const ebpfos::BTF &image,unsigned id) {
+  if (!id) return type->isVoidTy();
+  const auto *source=image.type(image.strip(id));
+  if (!source) return false;
+  if (btf_is_ptr(source)) return type->isPointerTy() && type->getPointerAddressSpace()==0;
+  if (btf_is_int(source) || btf_is_enum(source) || btf_is_enum64(source))
+    return type->isIntegerTy(source->size*8) ||
+        (btf_is_int(source) && (btf_int_encoding(source)&BTF_INT_BOOL) && type->isIntegerTy(1));
+  return false;
+}
+// Globals carry an LLVM allocation layout, so check it against the BTF VAR.
+// An opaque union may remain present, but scalarLeaf grants no union access.
+static bool storageLayout(Type *value,unsigned id,const ebpfos::BTF &image,const DataLayout &layout) {
+  id=image.strip(id);
+  auto *type=image.type(id);
+  if (!type || !value->isSized() || layout.getTypeAllocSize(value).isScalable() ||
+      btf__resolve_size(image.data,id)!=int64_t(layout.getTypeAllocSize(value).getFixedValue())) return false;
+  if (btf_is_int(type) || btf_is_enum(type) || btf_is_enum64(type) || btf_is_ptr(type))
+    return scalarIR(value,image,id);
+  if (btf_is_union(type)) return value->isStructTy() || value->isArrayTy();
+  if (btf_is_array(type)) {
+    auto *array=dyn_cast<ArrayType>(value);
+    return array && array->getNumElements()==btf_array(type)->nelems &&
+        storageLayout(array->getElementType(),btf_array(type)->type,image,layout);
+  }
+  auto *record=dyn_cast<StructType>(value);
+  if (!btf_is_struct(type) || !record || record->getNumElements()!=btf_vlen(type)) return false;
+  auto *offsets=layout.getStructLayout(record);
+  for (unsigned i=0;i<btf_vlen(type);++i)
+    if (btf_member_bitfield_size(type,i) || btf_member_bit_offset(type,i)!=offsets->getElementOffsetInBits(i) ||
+        !storageLayout(record->getElementType(i),btf_members(type)[i].type,image,layout)) return false;
+  return true;
+}
+static const btf_type *prototype(Function &function,const ebpfos::BTF &image) {
+  auto ids=image.find(BTF_KIND_FUNC,function.getName());
+  if (ids.size()!=1 || function.isVarArg()) return nullptr;
+  const auto *signature=image.type(image.type(ids.front())->type);
+  if (!signature || !btf_is_func_proto(signature) || btf_vlen(signature)!=function.arg_size() ||
+      !scalarIR(function.getReturnType(),image,signature->type)) return nullptr;
+  for (Argument &argument:function.args())
+    if (!scalarIR(argument.getType(),image,btf_params(signature)[argument.getArgNo()].type)) return nullptr;
+  return signature;
+}
+struct Binding {
+  unsigned root=0;
+  int argument=-1;
+  int64_t offset=0;
+  std::string origin="unknown",reason="unknown_pointer";
+};
+// Follow source pointer cells, not erased integer addresses or an assumed
+// allocation. This selects only a layout; it adds no pointer trust/lifetime.
+static Binding pointerBinding(Value *pointer,Function &function,const btf_type *signature,
+    const ebpfos::BTF &image,SmallPtrSetImpl<Value *> &active) {
+  Binding result;
+  if (pointer->getType()->getPointerAddressSpace()!=0) { result.reason="address_space";return result; }
+  if (!active.insert(pointer).second) { result.reason="pointer_cycle";return result; }
+  const auto &layout=function.getParent()->getDataLayout();
+  Value *base=GetPointerBaseWithConstantOffset(pointer,result.offset,layout);
+  if (result.offset<0) result.reason="negative_offset";
+  else if (auto *formal=dyn_cast<Argument>(base)) {
+    result.origin="argument";result.argument=formal->getArgNo();
+    if (signature && formal->getParent()==&function) {
+      auto *type=image.type(image.strip(btf_params(signature)[result.argument].type));
+      if (type && btf_is_ptr(type)) result.root=image.strip(type->type);
+    }
+    result.reason=result.root?"":"missing_or_changed_prototype";
+  } else if (auto *global=dyn_cast<GlobalVariable>(base)) {
+    result.origin="global";
+    auto ids=image.find(BTF_KIND_VAR,global->getName());
+    if (ids.size()==1 && global->hasInitializer() && !global->isConstant() &&
+        !global->isThreadLocal() && !global->isExternallyInitialized() &&
+        storageLayout(global->getValueType(),image.type(ids.front())->type,image,layout))
+      result.root=image.strip(image.type(ids.front())->type);
+    result.reason=result.root?"":"missing_or_external_global";
+  } else if (auto *load=dyn_cast<LoadInst>(base)) {
+    if (!load->getType()->isPointerTy()) result.reason="erased_pointer";
+    else {
+      auto cell=pointerBinding(load->getPointerOperand(),function,signature,image,active);
+      result.origin=cell.origin=="global"?"global_indirect":cell.origin=="argument"?"argument_indirect":cell.origin;
+      result.argument=cell.argument;
+      result.reason=cell.reason;
+      if (cell.root) {
+        std::set<unsigned> path;
+        auto leaf=scalarLeaf(image,cell.root,cell.offset,layout.getPointerSize(0),path,true);
+        result.reason=leaf.reason;
+        if (leaf.reason.empty()) {
+          result.root=image.strip(image.type(leaf.id)->type);
+          if (!result.root) result.reason="void_pointer";
+        }
+      }
+    }
+  } else if (isa<Argument>(getUnderlyingObject(pointer))) result.reason="dynamic_offset";
+  else if (isa<LoadInst>(getUnderlyingObject(pointer))) result.reason="dynamic_pointer_path";
+  active.erase(pointer);
+  return result;
+}
+
