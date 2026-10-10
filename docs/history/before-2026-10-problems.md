@@ -187,6 +187,8 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-30:** [Unrelated summary rows overwrote the selected operation rate](../lessons/nonmatching-summary-row-overwrote-match.md) — Historical parser repaired and host summaries parsed; no new performance result.
 - **07-30:** [One action vocabulary did not guarantee lookup/readdir agreement](../lessons/shared-actions-without-lookup-readdir-coherence.md) — Coherence claim assigned to actual policy/oracle; full source fidelity remains open.
 - **07-30:** [A language package changed the English PDF section labels](../lessons/language-package-changed-english-section-labels.md) — Unnecessary language package removed; rendering confirmed in the historical review.
+- **07-30:** [Individually valid reads admitted an impossible combined history](../lessons/locally-valid-reads-without-global-history.md) — Bounded checker repaired; complete compiled switching remains open.
+- **07-30:** [A cgroup-wide clear coupled supposedly independent registry tests](../lessons/clear-scope-coupled-independent-tests.md) — Independent registries repaired the reviewed test isolation defect.
 - **07-31:** [Concurrent lookup did not demonstrate survival of an old borrowed path](../lessons/borrowed-target-overlap-oracle.md) — Oracle repaired in scope; the full sanitizer matrix remained negative.
 - **07-31:** [A PTY put the VM launcher into a stopped process group](../lessons/pty-background-guest-launch.md) — Fixed in the recorded scope.
 - **07-31:** [A clean workload oracle coexisted with unresolved sanitizer races](../lessons/sanitizer-window-versus-report-attribution.md) — **Open historical diagnosis**; strict-KCSAN races unresolved, route retired.
@@ -198,6 +200,7 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-31:** [A live KCSAN gauge was counted as cumulative activity](../lessons/live-gauge-versus-cumulative-engagement.md) — Gauge and cumulative activity separated; sanitizer proof remains open.
 - **07-31:** [A successful open was emitted with the wrong result fields](../lessons/history-event-field-order.md) — Raw field order repaired before KVM admission.
 - **07-31:** [Trace shutdown raced with a marked writer operation](../lessons/tracer-shutdown-versus-writer-operation.md) — Observer shutdown serialized; review supplies no race-freedom result.
+- **07-31:** [Broad trace markers overstated concurrent target resolution](../lessons/trace-window-wider-than-kernel-operation.md) — Exact operation boundaries repaired the reviewed attribution defects; retirement lifetime needed a separate oracle.
 - **08-01:** [Recording teardown did not establish when it happened](../lessons/continuation-teardown-event-order.md) — Fixed in the recorded scope.
 - **08-01:** [Internal device numbers did not match the userspace map-key ABI](../lessons/device-number-abi-encoding.md) — Fixed in the recorded scope.
 - **08-01:** [The guest root did not provide a writable mountpoint parent](../lessons/guest-mountpoint-parent.md) — Fixed in the recorded scope.

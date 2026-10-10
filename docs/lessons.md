@@ -340,6 +340,8 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 
 ## Measurement
 
+- [Broad trace markers overstated concurrent target resolution](lessons/trace-window-wider-than-kernel-operation.md) — An event between userspace markers can occur before the kernel update begins, and an entry probe can observe a lookup that later fails.
+- [Individually valid reads admitted an impossible combined history](lessons/locally-valid-reads-without-global-history.md) — Checking each concurrent read against some overlapping publication is weaker than checking that all reads and updates fit one legal sequential history.
 - [A transaction emitter could label a direct control as policy work](lessons/transaction-emitter-lost-control-stream-role.md) — A shared transaction helper can execute the correct operations but emit the wrong role when it assumes every call belongs to the policy-view stream.
 - [A terminal register-initialization failure became an empty diagnostic](lessons/unreadable-register-diagnostic.md) — WK recovered an omitted stock unreadable-register message without changing the rejection or source ABI.
 - [Different diagnostic wording could reject equal source outcomes](lessons/prose-detail-versus-semantic-outcome.md) — A differential comparator that treats diagnostic prose as the semantic result can reject two arms that satisfy the same object-identity contract.
@@ -532,6 +534,7 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 
 ## Infrastructure
 
+- [A cgroup-wide clear coupled supposedly independent registry tests](lessons/clear-scope-coupled-independent-tests.md) — An operation that clears an entire registry cannot be treated as removing one test object when several independent test cells share that registry.
 - [The filesystem check searched a header-shaped string in data rows](lessons/findmnt-header-versus-data-column.md) — A table parser can reject the correct mounted filesystem by searching for its column heading beside the value.
 - [One metadata lock serialized independent cache input reads](lessons/cache-global-hash-lock.md) — Moving hashing outside the digest-map lock restored independent reads without a measured whole-image speedup.
 - [A text wrapper queried an absent tar-stream method](lessons/streaming-tar-text-wrapper.md) — Decoding sequential binary member lines avoided a seekability query that stopped CSV extraction.
