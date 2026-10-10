@@ -1,5 +1,14 @@
 # RDPID and RDTSCP labels need the OS CPU initialization contract
 
+An instruction returning a CPU label does not inherently return a bounded
+CPU-array index. Its meaning depends on software initialization and decoding.
+
+## What happened
+
+On 2026-10-10 [30b284e9b](https://github.com/eunomia-bpf/ebpfos/commit/30b284e9be9e9a5003a6a5edd30f737d951836a0)
+published the native controls below. The [producer](../../experiments/proto/tsc-aux-cpu-labels/README.md)
+retains GCC 13.3.0, GNU ld 2.42, QEMU 8.2.2 and native Linux build #63.
+
 The [native TSC_AUX prototype](../../experiments/proto/tsc-aux-cpu-labels/README.md)
 executed 256 calls on four KVM vCPUs, including 128 hard-timer calls. Its
 analysis cites `results/px3-tsc-aux-cpu-labels-20261010-01/`; the adjacent
@@ -31,3 +40,45 @@ to a this-CPU pointer also needs the existing memory and context rules in
 [design.md](../design.md). A lowerer cannot infer a bounded CPU index merely
 from the RDPID/RDTSCP opcode. This observation adds no verifier rule and does
 not establish that stock BPF admits any proposed CPU-base operation.
+
+## Root cause
+
+RDPID and RDTSCP read a privileged-software-programmed TSC_AUX field. Linux's
+CPU/node encoding supplies the meaning of a label that initially resembles
+a CPU number. The [non-CPU-label controls and frozen setup source](../../experiments/proto/tsc-aux-cpu-labels/README.md)
+demonstrate that changing the label changes no actual CPU. Neither zero upper
+register bits nor a node-zero boot value supplies a pointer/bounds proof.
+
+## Options and trade-offs
+
+The inferred compiler choices are opcode-only scalar lowering, source-backed
+CPU/node decoding, or treating the raw label as an already bounded index.
+Scalar lowering preserves the read but still needs the surrounding Linux
+initialization/decoding before a this-CPU access. Treating the label as bounded
+is simpler and fails the out-of-range controls. Preserving source initialization
+on every CPU costs bootstrap/context analysis; hotplug and migration remain
+untested here. Invented clamping can change source behavior. Stock typed access
+still needs range and pointer authority. [Design P1/P3/P4/P7/P8](../design.md)
+requires both instruction semantics and the OS contract, with no extra budget.
+Instrumented read/write windows select no efficient compiled implementation
+or isolated instruction cost.
+
+## Decision and rule location
+
+[Design Compilation and Bootstrap](../design.md) owns instruction and CPU-state
+semantics. The [probe](../../experiments/proto/tsc-aux-cpu-labels/probe.c) restores
+actual MSR state before C resumes and keeps Linux's separate CPU observation.
+This is a bounded native oracle, not a proposed product CPU-pointer primitive.
+
+## Notice it early
+
+Change labels independently of the actual CPU; include maximal unsigned labels
+and inspect full destination halves and restoration. Record initialization and
+decoding source, all CPU/context checks and absent migration/hotplug/NMI tests.
+[Complete measurements](../../experiments/proto/tsc-aux-cpu-labels/measurements.csv).
+
+## Related lessons
+
+[Per-CPU instance arrays and section bases](percpu-instance-arrays.md),
+[FS-base scalars and pointer authority](fsbase-width-and-canonicality-do-not-grant-pointer-authority.md),
+[WRMSR value widths](wrmsr-parent-bits-and-msr-bits-have-different-contracts.md).
