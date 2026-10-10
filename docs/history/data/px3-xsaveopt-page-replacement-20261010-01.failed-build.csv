@@ -1,0 +1,33 @@
+record,guest_ran,diagnostics,commands
+native-module-build,0,"In file included from /workspaces/repository/results/px3-xsaveopt-page-replacement-20261010-01/build-jwsgn8px/source/include/asm-generic/bug.h:31,
+                 from /workspaces/repository/results/px3-xsaveopt-page-replacement-20261010-01/build-jwsgn8px/source/arch/x86/include/asm/bug.h:195,
+                 from /workspaces/repository/results/px3-xsaveopt-page-replacement-20261010-01/build-jwsgn8px/source/arch/x86/include/asm/alternative.h:9,
+                 from /workspaces/repository/results/px3-xsaveopt-page-replacement-20261010-01/build-jwsgn8px/source/arch/x86/include/asm/barrier.h:5,
+                 from /workspaces/repository/results/px3-xsaveopt-page-replacement-20261010-01/build-jwsgn8px/source/include/linux/list.h:11,
+                 from /workspaces/repository/results/px3-xsaveopt-page-replacement-20261010-01/build-jwsgn8px/source/include/linux/module.h:12,
+                 from probe.c:3:
+probe.c: In function ‘worker’:
+/workspaces/repository/results/px3-xsaveopt-page-replacement-20261010-01/build-jwsgn8px/source/include/linux/kern_levels.h:5:25: error: format ‘%llu’ expects argument of type ‘long long unsigned int’, but argument 9 has type ‘pteval_t’ {aka ‘long unsigned int’} [-Werror=format=]
+    5 | #define KERN_SOH        ""\001""          /* ASCII Start Of Header */
+      |                         ^~~~~~
+/workspaces/repository/results/px3-xsaveopt-page-replacement-20261010-01/build-jwsgn8px/source/include/linux/printk.h:483:25: note: in definition of macro ‘printk_index_wrap’
+  483 |                 _p_func(_fmt, ##__VA_ARGS__);                           \
+      |                         ^~~~
+/workspaces/repository/results/px3-xsaveopt-page-replacement-20261010-01/build-jwsgn8px/source/include/linux/printk.h:584:9: note: in expansion of macro ‘printk’
+  584 |         printk(KERN_INFO pr_fmt(fmt), ##__VA_ARGS__)
+      |         ^~~~~~
+/workspaces/repository/results/px3-xsaveopt-page-replacement-20261010-01/build-jwsgn8px/source/include/linux/kern_levels.h:14:25: note: in expansion of macro ‘KERN_SOH’
+   14 | #define KERN_INFO       KERN_SOH ""6""    /* informational */
+      |                         ^~~~~~~~
+/workspaces/repository/results/px3-xsaveopt-page-replacement-20261010-01/build-jwsgn8px/source/include/linux/printk.h:584:16: note: in expansion of macro ‘KERN_INFO’
+  584 |         printk(KERN_INFO pr_fmt(fmt), ##__VA_ARGS__)
+      |                ^~~~~~~~~
+probe.c:148:6: note: in expansion of macro ‘pr_info’
+  148 |      pr_info(""PX3_SAVE_REMAP_MAP mode=%u filler=%u slot=%u trial=%u selected_pte=%llu active_pte=%llu original_pte=%llu restored_pte=%llu marker=%llu\n"",
+      |      ^~~~~~~
+cc1: all warnings being treated as errors
+make[3]: *** [/workspaces/repository/results/px3-xsaveopt-page-replacement-20261010-01/build-jwsgn8px/source/scripts/Makefile.build:289: probe.o] Error 1
+make[2]: *** [/workspaces/repository/results/px3-xsaveopt-page-replacement-20261010-01/build-jwsgn8px/source/Makefile:2165: .] Error 2
+make[1]: *** [/workspaces/repository/results/px3-xsaveopt-page-replacement-20261010-01/build-jwsgn8px/source/Makefile:248: __sub-make] Error 2
+make: *** [Makefile:248: __sub-make] Error 2
+","[[""git"", ""-C"", ""/workspaces/repository/kernel"", ""archive"", ""b809cfaaf37b"", ""Makefile"", ""Kbuild"", ""include"", ""arch/x86"", ""scripts"", ""mm/vmalloc.c""], [""make"", ""-s"", ""-C"", ""/workspaces/repository/results/px3-xsaveopt-page-replacement-20261010-01/build-jwsgn8px/source"", ""O=/workspaces/repository/results/px3-xsaveopt-page-replacement-20261010-01/build-jwsgn8px/prepared"", ""M=/workspaces/repository/results/px3-xsaveopt-page-replacement-20261010-01/build-jwsgn8px/module"", ""-j2"", ""modules""]]"
