@@ -35,6 +35,8 @@ outside the frozen selection.
 
 ## Root cause
 
+The 2026-10-10 [8259d5bd](https://github.com/eunomia-bpf/ebpfos/commit/8259d5bd58859c9d032c8a63d67ee021fa730d99) [completed one-plugin comparison](../history/wk-runs/wk-20261010T065157Z-comparison.md) finally supplies a full changed-artifact timing: 2,442.687 seconds including first reporting/audit/publication/cleanup, rather than any earlier unchanged-subset clock. Only `loop-counts.so` changes; its two passes prevent isolated-heuristic attribution. The 13,397 reused/631 new stock loads include 203 unchanged-object `ENOSPC` exclusions, detailed in [new loads versus changed objects](new-stock-loads-versus-changed-objects.md). All test entries remain unexecuted; +6 own-body admissions yield no closure-complete gain, and the replay's diagnostic variant does not replace the canonical current-plugin headline. Raw: `results/wk-20261010T065157Z/`, including the miss audit and actual phase clocks. Historical statements that the replay was queued describe their earlier controls, not current completion.
+
 The complete 2026-10-10 [b505452c](https://github.com/eunomia-bpf/ebpfos/commit/b505452c)
 and [9bf86823](https://github.com/eunomia-bpf/ebpfos/commit/9bf86823)
 [WK publication](../history/wk-runs/wk-20261010T035509Z.md) combines 11,161
