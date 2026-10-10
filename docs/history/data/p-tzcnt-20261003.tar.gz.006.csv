@@ -1,0 +1,1516 @@
+member,line_in_preview,record,key,value
+p-tzcnt-20261003/paired-changed/control-shared/guests/0/cases.json,0,json,[0].mode,closure
+p-tzcnt-20261003/paired-changed/control-shared/guests/0/cases.json,0,json,[0].object,/workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/objects/4302.o
+p-tzcnt-20261003/paired-changed/control-shared/work/11533/codegen.log,1,observation,text,LLVM ERROR: unimplemented opcode: 191
+p-tzcnt-20261003/paired-changed/control-shared/work/11533/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/11533/irq.bc -o /workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/objects/11533.o
+p-tzcnt-20261003/paired-changed/control-shared/work/11533/codegen.log,4,field,mtriple,bpf
+p-tzcnt-20261003/paired-changed/control-shared/work/11533/codegen.log,4,field,mcpu,v3
+p-tzcnt-20261003/paired-changed/control-shared/work/11533/codegen.log,4,field,filetype,obj
+p-tzcnt-20261003/paired-changed/control-shared/work/11533/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/11533/irq.bc'.
+p-tzcnt-20261003/paired-changed/control-shared/work/11533/codegen.log,6,observation,text,2.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@pcpu_block_update'
+p-tzcnt-20261003/paired-changed/control-shared/work/11533/forms.tsv,0,json,rows,2
+p-tzcnt-20261003/paired-changed/control-shared/work/11533/forms.tsv,0,json,columns.length,7
+p-tzcnt-20261003/paired-changed/control-shared/work/11533/forms.tsv,0,json,columns[0],kind
+p-tzcnt-20261003/paired-changed/control-shared/work/11533/forms.tsv,0,json,columns[1],asm_or_intrinsic_b64
+p-tzcnt-20261003/paired-changed/control-shared/work/11533/forms.tsv,0,json,columns[2],constraints_b64
+p-tzcnt-20261003/paired-changed/control-shared/work/11533/forms.tsv,0,json,columns[3],signature_b64
+p-tzcnt-20261003/paired-changed/control-shared/work/11533/forms.tsv,0,json,columns[4],function
+p-tzcnt-20261003/paired-changed/control-shared/work/11533/forms.tsv,0,json,columns[5],side_effect
+p-tzcnt-20261003/paired-changed/control-shared/work/11533/forms.tsv,0,json,columns[6],call_kind
+p-tzcnt-20261003/paired-changed/control-shared/work/11533/forms.tsv,0,json,malformed_rows,0
+p-tzcnt-20261003/paired-changed/control-shared/work/11533/forms.tsv,0,json,header_recognized,false
+p-tzcnt-20261003/paired-changed/control-shared/work/11533/forms.tsv,0,json,schema_known,true
+p-tzcnt-20261003/paired-changed/control-shared/work/11533/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
+p-tzcnt-20261003/paired-changed/control-shared/work/11533/forms.tsv,0,json,counts.kind.asm,2
+p-tzcnt-20261003/paired-changed/control-shared/work/11533/forms.tsv,0,json,counts.call_kind.call,2
+p-tzcnt-20261003/paired-changed/control-shared/work/11533/forms.tsv,0,json,outcomes.length,0
+p-tzcnt-20261003/paired-changed/control-shared/work/11533/forms.tsv,0,json,small_rows.length,2
+p-tzcnt-20261003/paired-changed/control-shared/work/11525/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-tzcnt-20261003/paired-changed/control-shared/work/11525/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/11525/irq.bc -o /workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/objects/11525.o
+p-tzcnt-20261003/paired-changed/control-shared/work/11525/codegen.log,4,field,mtriple,bpf
+p-tzcnt-20261003/paired-changed/control-shared/work/11525/codegen.log,4,field,mcpu,v3
+p-tzcnt-20261003/paired-changed/control-shared/work/11525/codegen.log,4,field,filetype,obj
+p-tzcnt-20261003/paired-changed/control-shared/work/11525/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/11525/irq.bc'.
+p-tzcnt-20261003/paired-changed/control-shared/work/11525/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@pcpu_chunk_refresh_hint'
+p-tzcnt-20261003/paired-changed/control-shared/work/11525/forms.tsv,0,json,rows,11
+p-tzcnt-20261003/paired-changed/control-shared/work/11525/forms.tsv,0,json,columns.length,7
+p-tzcnt-20261003/paired-changed/control-shared/work/11525/forms.tsv,0,json,columns[0],kind
+p-tzcnt-20261003/paired-changed/control-shared/work/11525/forms.tsv,0,json,columns[1],asm_or_intrinsic_b64
+p-tzcnt-20261003/paired-changed/control-shared/work/11525/forms.tsv,0,json,columns[2],constraints_b64
+p-tzcnt-20261003/paired-changed/control-shared/work/11525/forms.tsv,0,json,columns[3],signature_b64
+p-tzcnt-20261003/paired-changed/control-shared/work/11525/forms.tsv,0,json,columns[4],function
+p-tzcnt-20261003/paired-changed/control-shared/work/11525/forms.tsv,0,json,columns[5],side_effect
+p-tzcnt-20261003/paired-changed/control-shared/work/11525/forms.tsv,0,json,columns[6],call_kind
+p-tzcnt-20261003/paired-changed/control-shared/work/11525/forms.tsv,0,json,malformed_rows,0
+p-tzcnt-20261003/paired-changed/control-shared/work/11525/forms.tsv,0,json,header_recognized,false
+p-tzcnt-20261003/paired-changed/control-shared/work/11525/forms.tsv,0,json,schema_known,true
+p-tzcnt-20261003/paired-changed/control-shared/work/11525/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
+p-tzcnt-20261003/paired-changed/control-shared/work/11525/forms.tsv,0,json,counts.kind.asm,11
+p-tzcnt-20261003/paired-changed/control-shared/work/11525/forms.tsv,0,json,counts.call_kind.call,11
+p-tzcnt-20261003/paired-changed/control-shared/work/11525/forms.tsv,0,json,outcomes.length,0
+p-tzcnt-20261003/paired-changed/control-shared/work/11525/forms.tsv,0,json,small_rows.length,11
+p-tzcnt-20261003/paired-changed/control-shared/work/11525/codegen-asm.log,1,observation,text,LLVM ERROR: unimplemented opcode: 191
+p-tzcnt-20261003/paired-changed/control-shared/work/11525/codegen-asm.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=asm /workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/11525/irq.bc -o /workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/11525/codegen.s
+p-tzcnt-20261003/paired-changed/control-shared/work/11525/codegen-asm.log,4,field,mtriple,bpf
+p-tzcnt-20261003/paired-changed/control-shared/work/11525/codegen-asm.log,4,field,mcpu,v3
+p-tzcnt-20261003/paired-changed/control-shared/work/11525/codegen-asm.log,4,field,filetype,asm
+p-tzcnt-20261003/paired-changed/control-shared/work/11525/codegen-asm.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/11525/irq.bc'.
+p-tzcnt-20261003/paired-changed/control-shared/work/11525/codegen-asm.log,6,observation,text,2.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@pcpu_block_update'
+p-tzcnt-20261003/paired-changed/control-shared/work/5479/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-tzcnt-20261003/paired-changed/control-shared/work/5479/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/5479/irq.bc -o /workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/objects/5479.o
+p-tzcnt-20261003/paired-changed/control-shared/work/5479/codegen.log,4,field,mtriple,bpf
+p-tzcnt-20261003/paired-changed/control-shared/work/5479/codegen.log,4,field,mcpu,v3
+p-tzcnt-20261003/paired-changed/control-shared/work/5479/codegen.log,4,field,filetype,obj
+p-tzcnt-20261003/paired-changed/control-shared/work/5479/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/5479/irq.bc'.
+p-tzcnt-20261003/paired-changed/control-shared/work/5479/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@_raw_spin_unlock'
+p-tzcnt-20261003/paired-changed/control-shared/work/5479/forms.tsv,0,json,rows,46
+p-tzcnt-20261003/paired-changed/control-shared/work/5479/forms.tsv,0,json,columns.length,7
+p-tzcnt-20261003/paired-changed/control-shared/work/5479/forms.tsv,0,json,columns[0],kind
+p-tzcnt-20261003/paired-changed/control-shared/work/5479/forms.tsv,0,json,columns[1],asm_or_intrinsic_b64
+p-tzcnt-20261003/paired-changed/control-shared/work/5479/forms.tsv,0,json,columns[2],constraints_b64
+p-tzcnt-20261003/paired-changed/control-shared/work/5479/forms.tsv,0,json,columns[3],signature_b64
+p-tzcnt-20261003/paired-changed/control-shared/work/5479/forms.tsv,0,json,columns[4],function
+p-tzcnt-20261003/paired-changed/control-shared/work/5479/forms.tsv,0,json,columns[5],side_effect
+p-tzcnt-20261003/paired-changed/control-shared/work/5479/forms.tsv,0,json,columns[6],call_kind
+p-tzcnt-20261003/paired-changed/control-shared/work/5479/forms.tsv,0,json,malformed_rows,0
+p-tzcnt-20261003/paired-changed/control-shared/work/5479/forms.tsv,0,json,header_recognized,false
+p-tzcnt-20261003/paired-changed/control-shared/work/5479/forms.tsv,0,json,schema_known,true
+p-tzcnt-20261003/paired-changed/control-shared/work/5479/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
+p-tzcnt-20261003/paired-changed/control-shared/work/5479/forms.tsv,0,json,counts.kind.asm,44
+p-tzcnt-20261003/paired-changed/control-shared/work/5479/forms.tsv,0,json,counts.kind.intrinsic,2
+p-tzcnt-20261003/paired-changed/control-shared/work/5479/forms.tsv,0,json,counts.call_kind.call,46
+p-tzcnt-20261003/paired-changed/control-shared/work/5479/forms.tsv,0,json,outcomes.length,0
+p-tzcnt-20261003/paired-changed/control-shared/work/5479/forms.tsv,0,json,small_rows.length,46
+p-tzcnt-20261003/paired-changed/control-shared/work/5479/codegen-asm.log,1,observation,text,LLVM ERROR: unimplemented opcode: 191
+p-tzcnt-20261003/paired-changed/control-shared/work/5479/codegen-asm.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=asm /workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/5479/irq.bc -o /workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/5479/codegen.s
+p-tzcnt-20261003/paired-changed/control-shared/work/5479/codegen-asm.log,4,field,mtriple,bpf
+p-tzcnt-20261003/paired-changed/control-shared/work/5479/codegen-asm.log,4,field,mcpu,v3
+p-tzcnt-20261003/paired-changed/control-shared/work/5479/codegen-asm.log,4,field,filetype,asm
+p-tzcnt-20261003/paired-changed/control-shared/work/5479/codegen-asm.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/5479/irq.bc'.
+p-tzcnt-20261003/paired-changed/control-shared/work/5479/codegen-asm.log,6,observation,text,2.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@irq_can_handle_pm'
+p-tzcnt-20261003/paired-changed/control-shared/work/11534/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-tzcnt-20261003/paired-changed/control-shared/work/11534/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/11534/irq.bc -o /workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/objects/11534.o
+p-tzcnt-20261003/paired-changed/control-shared/work/11534/codegen.log,4,field,mtriple,bpf
+p-tzcnt-20261003/paired-changed/control-shared/work/11534/codegen.log,4,field,mcpu,v3
+p-tzcnt-20261003/paired-changed/control-shared/work/11534/codegen.log,4,field,filetype,obj
+p-tzcnt-20261003/paired-changed/control-shared/work/11534/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/11534/irq.bc'.
+p-tzcnt-20261003/paired-changed/control-shared/work/11534/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@pcpu_next_md_free_region'
+p-tzcnt-20261003/paired-changed/control-shared/work/11534/forms.tsv,0,json,rows,2
+p-tzcnt-20261003/paired-changed/control-shared/work/11534/forms.tsv,0,json,columns.length,7
+p-tzcnt-20261003/paired-changed/control-shared/work/11534/forms.tsv,0,json,columns[0],kind
+p-tzcnt-20261003/paired-changed/control-shared/work/11534/forms.tsv,0,json,columns[1],asm_or_intrinsic_b64
+p-tzcnt-20261003/paired-changed/control-shared/work/11534/forms.tsv,0,json,columns[2],constraints_b64
+p-tzcnt-20261003/paired-changed/control-shared/work/11534/forms.tsv,0,json,columns[3],signature_b64
+p-tzcnt-20261003/paired-changed/control-shared/work/11534/forms.tsv,0,json,columns[4],function
+p-tzcnt-20261003/paired-changed/control-shared/work/11534/forms.tsv,0,json,columns[5],side_effect
+p-tzcnt-20261003/paired-changed/control-shared/work/11534/forms.tsv,0,json,columns[6],call_kind
+p-tzcnt-20261003/paired-changed/control-shared/work/11534/forms.tsv,0,json,malformed_rows,0
+p-tzcnt-20261003/paired-changed/control-shared/work/11534/forms.tsv,0,json,header_recognized,false
+p-tzcnt-20261003/paired-changed/control-shared/work/11534/forms.tsv,0,json,schema_known,true
+p-tzcnt-20261003/paired-changed/control-shared/work/11534/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
+p-tzcnt-20261003/paired-changed/control-shared/work/11534/forms.tsv,0,json,counts.kind.asm,2
+p-tzcnt-20261003/paired-changed/control-shared/work/11534/forms.tsv,0,json,counts.call_kind.call,2
+p-tzcnt-20261003/paired-changed/control-shared/work/11534/forms.tsv,0,json,outcomes.length,0
+p-tzcnt-20261003/paired-changed/control-shared/work/11534/forms.tsv,0,json,small_rows.length,2
+p-tzcnt-20261003/paired-changed/control-shared/work/11534/codegen-asm.log,1,observation,text,LLVM ERROR: unimplemented opcode: 191
+p-tzcnt-20261003/paired-changed/control-shared/work/11534/codegen-asm.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=asm /workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/11534/irq.bc -o /workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/11534/codegen.s
+p-tzcnt-20261003/paired-changed/control-shared/work/11534/codegen-asm.log,4,field,mtriple,bpf
+p-tzcnt-20261003/paired-changed/control-shared/work/11534/codegen-asm.log,4,field,mcpu,v3
+p-tzcnt-20261003/paired-changed/control-shared/work/11534/codegen-asm.log,4,field,filetype,asm
+p-tzcnt-20261003/paired-changed/control-shared/work/11534/codegen-asm.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/11534/irq.bc'.
+p-tzcnt-20261003/paired-changed/control-shared/work/11534/codegen-asm.log,6,observation,text,2.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@pcpu_block_update'
+p-tzcnt-20261003/paired-changed/control-shared/work/4505/codegen.log,1,observation,text,LLVM ERROR: unimplemented opcode: 191
+p-tzcnt-20261003/paired-changed/control-shared/work/4505/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/4505/irq.bc -o /workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/objects/4505.o
+p-tzcnt-20261003/paired-changed/control-shared/work/4505/codegen.log,4,field,mtriple,bpf
+p-tzcnt-20261003/paired-changed/control-shared/work/4505/codegen.log,4,field,mcpu,v3
+p-tzcnt-20261003/paired-changed/control-shared/work/4505/codegen.log,4,field,filetype,obj
+p-tzcnt-20261003/paired-changed/control-shared/work/4505/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/4505/irq.bc'.
+p-tzcnt-20261003/paired-changed/control-shared/work/4505/codegen.log,6,observation,text,2.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@sched_use_asym_prio'
+p-tzcnt-20261003/paired-changed/control-shared/work/4505/forms.tsv,0,json,rows,1
+p-tzcnt-20261003/paired-changed/control-shared/work/4505/forms.tsv,0,json,columns.length,7
+p-tzcnt-20261003/paired-changed/control-shared/work/4505/forms.tsv,0,json,columns[0],kind
+p-tzcnt-20261003/paired-changed/control-shared/work/4505/forms.tsv,0,json,columns[1],asm_or_intrinsic_b64
+p-tzcnt-20261003/paired-changed/control-shared/work/4505/forms.tsv,0,json,columns[2],constraints_b64
+p-tzcnt-20261003/paired-changed/control-shared/work/4505/forms.tsv,0,json,columns[3],signature_b64
+p-tzcnt-20261003/paired-changed/control-shared/work/4505/forms.tsv,0,json,columns[4],function
+p-tzcnt-20261003/paired-changed/control-shared/work/4505/forms.tsv,0,json,columns[5],side_effect
+p-tzcnt-20261003/paired-changed/control-shared/work/4505/forms.tsv,0,json,columns[6],call_kind
+p-tzcnt-20261003/paired-changed/control-shared/work/4505/forms.tsv,0,json,malformed_rows,0
+p-tzcnt-20261003/paired-changed/control-shared/work/4505/forms.tsv,0,json,header_recognized,false
+p-tzcnt-20261003/paired-changed/control-shared/work/4505/forms.tsv,0,json,schema_known,true
+p-tzcnt-20261003/paired-changed/control-shared/work/4505/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
+p-tzcnt-20261003/paired-changed/control-shared/work/4505/forms.tsv,0,json,counts.kind.asm,1
+p-tzcnt-20261003/paired-changed/control-shared/work/4505/forms.tsv,0,json,counts.call_kind.call,1
+p-tzcnt-20261003/paired-changed/control-shared/work/4505/forms.tsv,0,json,outcomes.length,0
+p-tzcnt-20261003/paired-changed/control-shared/work/4505/forms.tsv,0,json,small_rows.length,1
+p-tzcnt-20261003/paired-changed/control-shared/work/11524/codegen.log,1,observation,text,LLVM ERROR: unimplemented opcode: 191
+p-tzcnt-20261003/paired-changed/control-shared/work/11524/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/11524/irq.bc -o /workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/objects/11524.o
+p-tzcnt-20261003/paired-changed/control-shared/work/11524/codegen.log,4,field,mtriple,bpf
+p-tzcnt-20261003/paired-changed/control-shared/work/11524/codegen.log,4,field,mcpu,v3
+p-tzcnt-20261003/paired-changed/control-shared/work/11524/codegen.log,4,field,filetype,obj
+p-tzcnt-20261003/paired-changed/control-shared/work/11524/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/11524/irq.bc'.
+p-tzcnt-20261003/paired-changed/control-shared/work/11524/codegen.log,6,observation,text,2.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@_find_next_bit'
+p-tzcnt-20261003/paired-changed/control-shared/work/11524/forms.tsv,0,json,rows,2
+p-tzcnt-20261003/paired-changed/control-shared/work/11524/forms.tsv,0,json,columns.length,7
+p-tzcnt-20261003/paired-changed/control-shared/work/11524/forms.tsv,0,json,columns[0],kind
+p-tzcnt-20261003/paired-changed/control-shared/work/11524/forms.tsv,0,json,columns[1],asm_or_intrinsic_b64
+p-tzcnt-20261003/paired-changed/control-shared/work/11524/forms.tsv,0,json,columns[2],constraints_b64
+p-tzcnt-20261003/paired-changed/control-shared/work/11524/forms.tsv,0,json,columns[3],signature_b64
+p-tzcnt-20261003/paired-changed/control-shared/work/11524/forms.tsv,0,json,columns[4],function
+p-tzcnt-20261003/paired-changed/control-shared/work/11524/forms.tsv,0,json,columns[5],side_effect
+p-tzcnt-20261003/paired-changed/control-shared/work/11524/forms.tsv,0,json,columns[6],call_kind
+p-tzcnt-20261003/paired-changed/control-shared/work/11524/forms.tsv,0,json,malformed_rows,0
+p-tzcnt-20261003/paired-changed/control-shared/work/11524/forms.tsv,0,json,header_recognized,false
+p-tzcnt-20261003/paired-changed/control-shared/work/11524/forms.tsv,0,json,schema_known,true
+p-tzcnt-20261003/paired-changed/control-shared/work/11524/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
+p-tzcnt-20261003/paired-changed/control-shared/work/11524/forms.tsv,0,json,counts.kind.asm,2
+p-tzcnt-20261003/paired-changed/control-shared/work/11524/forms.tsv,0,json,counts.call_kind.call,2
+p-tzcnt-20261003/paired-changed/control-shared/work/11524/forms.tsv,0,json,outcomes.length,0
+p-tzcnt-20261003/paired-changed/control-shared/work/11524/forms.tsv,0,json,small_rows.length,2
+p-tzcnt-20261003/paired-changed/control-shared/work/11547/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-tzcnt-20261003/paired-changed/control-shared/work/11547/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/11547/irq.bc -o /workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/objects/11547.o
+p-tzcnt-20261003/paired-changed/control-shared/work/11547/codegen.log,4,field,mtriple,bpf
+p-tzcnt-20261003/paired-changed/control-shared/work/11547/codegen.log,4,field,mcpu,v3
+p-tzcnt-20261003/paired-changed/control-shared/work/11547/codegen.log,4,field,filetype,obj
+p-tzcnt-20261003/paired-changed/control-shared/work/11547/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/11547/irq.bc'.
+p-tzcnt-20261003/paired-changed/control-shared/work/11547/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@pcpu_chunk_refresh_hint'
+p-tzcnt-20261003/paired-changed/control-shared/work/11547/forms.tsv,0,json,rows,4
+p-tzcnt-20261003/paired-changed/control-shared/work/11547/forms.tsv,0,json,columns.length,7
+p-tzcnt-20261003/paired-changed/control-shared/work/11547/forms.tsv,0,json,columns[0],kind
+p-tzcnt-20261003/paired-changed/control-shared/work/11547/forms.tsv,0,json,columns[1],asm_or_intrinsic_b64
+p-tzcnt-20261003/paired-changed/control-shared/work/11547/forms.tsv,0,json,columns[2],constraints_b64
+p-tzcnt-20261003/paired-changed/control-shared/work/11547/forms.tsv,0,json,columns[3],signature_b64
+p-tzcnt-20261003/paired-changed/control-shared/work/11547/forms.tsv,0,json,columns[4],function
+p-tzcnt-20261003/paired-changed/control-shared/work/11547/forms.tsv,0,json,columns[5],side_effect
+p-tzcnt-20261003/paired-changed/control-shared/work/11547/forms.tsv,0,json,columns[6],call_kind
+p-tzcnt-20261003/paired-changed/control-shared/work/11547/forms.tsv,0,json,malformed_rows,0
+p-tzcnt-20261003/paired-changed/control-shared/work/11547/forms.tsv,0,json,header_recognized,false
+p-tzcnt-20261003/paired-changed/control-shared/work/11547/forms.tsv,0,json,schema_known,true
+p-tzcnt-20261003/paired-changed/control-shared/work/11547/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
+p-tzcnt-20261003/paired-changed/control-shared/work/11547/forms.tsv,0,json,counts.kind.asm,4
+p-tzcnt-20261003/paired-changed/control-shared/work/11547/forms.tsv,0,json,counts.call_kind.call,4
+p-tzcnt-20261003/paired-changed/control-shared/work/11547/forms.tsv,0,json,outcomes.length,0
+p-tzcnt-20261003/paired-changed/control-shared/work/11547/forms.tsv,0,json,small_rows.length,4
+p-tzcnt-20261003/paired-changed/control-shared/work/11547/codegen-asm.log,1,observation,text,LLVM ERROR: unimplemented opcode: 191
+p-tzcnt-20261003/paired-changed/control-shared/work/11547/codegen-asm.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=asm /workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/11547/irq.bc -o /workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/11547/codegen.s
+p-tzcnt-20261003/paired-changed/control-shared/work/11547/codegen-asm.log,4,field,mtriple,bpf
+p-tzcnt-20261003/paired-changed/control-shared/work/11547/codegen-asm.log,4,field,mcpu,v3
+p-tzcnt-20261003/paired-changed/control-shared/work/11547/codegen-asm.log,4,field,filetype,asm
+p-tzcnt-20261003/paired-changed/control-shared/work/11547/codegen-asm.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/11547/irq.bc'.
+p-tzcnt-20261003/paired-changed/control-shared/work/11547/codegen-asm.log,6,observation,text,2.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@pcpu_block_update'
+p-tzcnt-20261003/paired-changed/control-shared/work/4748/codegen.log,1,observation,text,LLVM ERROR: unimplemented opcode: 191
+p-tzcnt-20261003/paired-changed/control-shared/work/4748/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/4748/irq.bc -o /workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/objects/4748.o
+p-tzcnt-20261003/paired-changed/control-shared/work/4748/codegen.log,4,field,mtriple,bpf
+p-tzcnt-20261003/paired-changed/control-shared/work/4748/codegen.log,4,field,mcpu,v3
+p-tzcnt-20261003/paired-changed/control-shared/work/4748/codegen.log,4,field,filetype,obj
+p-tzcnt-20261003/paired-changed/control-shared/work/4748/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/4748/irq.bc'.
+p-tzcnt-20261003/paired-changed/control-shared/work/4748/codegen.log,6,observation,text,2.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@__update_idle_core'
+p-tzcnt-20261003/paired-changed/control-shared/work/4748/forms.tsv,0,json,rows,9
+p-tzcnt-20261003/paired-changed/control-shared/work/4748/forms.tsv,0,json,columns.length,7
+p-tzcnt-20261003/paired-changed/control-shared/work/4748/forms.tsv,0,json,columns[0],kind
+p-tzcnt-20261003/paired-changed/control-shared/work/4748/forms.tsv,0,json,columns[1],asm_or_intrinsic_b64
+p-tzcnt-20261003/paired-changed/control-shared/work/4748/forms.tsv,0,json,columns[2],constraints_b64
+p-tzcnt-20261003/paired-changed/control-shared/work/4748/forms.tsv,0,json,columns[3],signature_b64
+p-tzcnt-20261003/paired-changed/control-shared/work/4748/forms.tsv,0,json,columns[4],function
+p-tzcnt-20261003/paired-changed/control-shared/work/4748/forms.tsv,0,json,columns[5],side_effect
+p-tzcnt-20261003/paired-changed/control-shared/work/4748/forms.tsv,0,json,columns[6],call_kind
+p-tzcnt-20261003/paired-changed/control-shared/work/4748/forms.tsv,0,json,malformed_rows,0
+p-tzcnt-20261003/paired-changed/control-shared/work/4748/forms.tsv,0,json,header_recognized,false
+p-tzcnt-20261003/paired-changed/control-shared/work/4748/forms.tsv,0,json,schema_known,true
+p-tzcnt-20261003/paired-changed/control-shared/work/4748/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
+p-tzcnt-20261003/paired-changed/control-shared/work/4748/forms.tsv,0,json,counts.kind.asm,7
+p-tzcnt-20261003/paired-changed/control-shared/work/4748/forms.tsv,0,json,counts.kind.intrinsic,2
+p-tzcnt-20261003/paired-changed/control-shared/work/4748/forms.tsv,0,json,counts.call_kind.call,9
+p-tzcnt-20261003/paired-changed/control-shared/work/4748/forms.tsv,0,json,outcomes.length,0
+p-tzcnt-20261003/paired-changed/control-shared/work/4748/forms.tsv,0,json,small_rows.length,9
+p-tzcnt-20261003/paired-changed/control-shared/work/4302/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-tzcnt-20261003/paired-changed/control-shared/work/4302/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/4302/irq.bc -o /workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/objects/4302.o
+p-tzcnt-20261003/paired-changed/control-shared/work/4302/codegen.log,4,field,mtriple,bpf
+p-tzcnt-20261003/paired-changed/control-shared/work/4302/codegen.log,4,field,mcpu,v3
+p-tzcnt-20261003/paired-changed/control-shared/work/4302/codegen.log,4,field,filetype,obj
+p-tzcnt-20261003/paired-changed/control-shared/work/4302/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/4302/irq.bc'.
+p-tzcnt-20261003/paired-changed/control-shared/work/4302/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@_raw_spin_unlock'
+p-tzcnt-20261003/paired-changed/control-shared/work/11548/codegen.log,1,observation,text,LLVM ERROR: unimplemented opcode: 191
+p-tzcnt-20261003/paired-changed/control-shared/work/11548/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/11548/irq.bc -o /workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/objects/11548.o
+p-tzcnt-20261003/paired-changed/control-shared/work/11548/codegen.log,4,field,mtriple,bpf
+p-tzcnt-20261003/paired-changed/control-shared/work/11548/codegen.log,4,field,mcpu,v3
+p-tzcnt-20261003/paired-changed/control-shared/work/11548/codegen.log,4,field,filetype,obj
+p-tzcnt-20261003/paired-changed/control-shared/work/11548/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/11548/irq.bc'.
+p-tzcnt-20261003/paired-changed/control-shared/work/11548/codegen.log,6,observation,text,2.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@_find_next_bit'
+p-tzcnt-20261003/paired-changed/control-shared/work/11548/forms.tsv,0,json,rows,4
+p-tzcnt-20261003/paired-changed/control-shared/work/11548/forms.tsv,0,json,columns.length,7
+p-tzcnt-20261003/paired-changed/control-shared/work/11548/forms.tsv,0,json,columns[0],kind
+p-tzcnt-20261003/paired-changed/control-shared/work/11548/forms.tsv,0,json,columns[1],asm_or_intrinsic_b64
+p-tzcnt-20261003/paired-changed/control-shared/work/11548/forms.tsv,0,json,columns[2],constraints_b64
+p-tzcnt-20261003/paired-changed/control-shared/work/11548/forms.tsv,0,json,columns[3],signature_b64
+p-tzcnt-20261003/paired-changed/control-shared/work/11548/forms.tsv,0,json,columns[4],function
+p-tzcnt-20261003/paired-changed/control-shared/work/11548/forms.tsv,0,json,columns[5],side_effect
+p-tzcnt-20261003/paired-changed/control-shared/work/11548/forms.tsv,0,json,columns[6],call_kind
+p-tzcnt-20261003/paired-changed/control-shared/work/11548/forms.tsv,0,json,malformed_rows,0
+p-tzcnt-20261003/paired-changed/control-shared/work/11548/forms.tsv,0,json,header_recognized,false
+p-tzcnt-20261003/paired-changed/control-shared/work/11548/forms.tsv,0,json,schema_known,true
+p-tzcnt-20261003/paired-changed/control-shared/work/11548/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
+p-tzcnt-20261003/paired-changed/control-shared/work/11548/forms.tsv,0,json,counts.kind.asm,4
+p-tzcnt-20261003/paired-changed/control-shared/work/11548/forms.tsv,0,json,counts.call_kind.call,4
+p-tzcnt-20261003/paired-changed/control-shared/work/11548/forms.tsv,0,json,outcomes.length,0
+p-tzcnt-20261003/paired-changed/control-shared/work/11548/forms.tsv,0,json,small_rows.length,4
+p-tzcnt-20261003/paired-changed/control-shared/work/5056/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-tzcnt-20261003/paired-changed/control-shared/work/5056/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/5056/irq.bc -o /workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/objects/5056.o
+p-tzcnt-20261003/paired-changed/control-shared/work/5056/codegen.log,4,field,mtriple,bpf
+p-tzcnt-20261003/paired-changed/control-shared/work/5056/codegen.log,4,field,mcpu,v3
+p-tzcnt-20261003/paired-changed/control-shared/work/5056/codegen.log,4,field,filetype,obj
+p-tzcnt-20261003/paired-changed/control-shared/work/5056/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/5056/irq.bc'.
+p-tzcnt-20261003/paired-changed/control-shared/work/5056/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@queued_spin_lock_slowpath'
+p-tzcnt-20261003/paired-changed/control-shared/work/5056/forms.tsv,0,json,rows,57
+p-tzcnt-20261003/paired-changed/control-shared/work/5056/forms.tsv,0,json,columns.length,7
+p-tzcnt-20261003/paired-changed/control-shared/work/5056/forms.tsv,0,json,columns[0],kind
+p-tzcnt-20261003/paired-changed/control-shared/work/5056/forms.tsv,0,json,columns[1],asm_or_intrinsic_b64
+p-tzcnt-20261003/paired-changed/control-shared/work/5056/forms.tsv,0,json,columns[2],constraints_b64
+p-tzcnt-20261003/paired-changed/control-shared/work/5056/forms.tsv,0,json,columns[3],signature_b64
+p-tzcnt-20261003/paired-changed/control-shared/work/5056/forms.tsv,0,json,columns[4],function
+p-tzcnt-20261003/paired-changed/control-shared/work/5056/forms.tsv,0,json,columns[5],side_effect
+p-tzcnt-20261003/paired-changed/control-shared/work/5056/forms.tsv,0,json,columns[6],call_kind
+p-tzcnt-20261003/paired-changed/control-shared/work/5056/forms.tsv,0,json,malformed_rows,0
+p-tzcnt-20261003/paired-changed/control-shared/work/5056/forms.tsv,0,json,header_recognized,false
+p-tzcnt-20261003/paired-changed/control-shared/work/5056/forms.tsv,0,json,schema_known,true
+p-tzcnt-20261003/paired-changed/control-shared/work/5056/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
+p-tzcnt-20261003/paired-changed/control-shared/work/5056/forms.tsv,0,json,counts.kind.asm,57
+p-tzcnt-20261003/paired-changed/control-shared/work/5056/forms.tsv,0,json,counts.call_kind.call,57
+p-tzcnt-20261003/paired-changed/control-shared/work/5056/forms.tsv,0,json,outcomes.length,0
+p-tzcnt-20261003/paired-changed/control-shared/work/5056/forms.tsv,0,json,small_rows.length,57
+p-tzcnt-20261003/paired-changed/control-shared/work/5056/codegen-asm.log,1,observation,text,<inline asm>:1:2: error: invalid register/token name
+p-tzcnt-20261003/paired-changed/control-shared/work/11530/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-tzcnt-20261003/paired-changed/control-shared/work/11530/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/11530/irq.bc -o /workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/objects/11530.o
+p-tzcnt-20261003/paired-changed/control-shared/work/11530/codegen.log,4,field,mtriple,bpf
+p-tzcnt-20261003/paired-changed/control-shared/work/11530/codegen.log,4,field,mcpu,v3
+p-tzcnt-20261003/paired-changed/control-shared/work/11530/codegen.log,4,field,filetype,obj
+p-tzcnt-20261003/paired-changed/control-shared/work/11530/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/11530/irq.bc'.
+p-tzcnt-20261003/paired-changed/control-shared/work/11530/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@pcpu_chunk_refresh_hint'
+p-tzcnt-20261003/paired-changed/control-shared/work/11530/forms.tsv,0,json,rows,8
+p-tzcnt-20261003/paired-changed/control-shared/work/11530/forms.tsv,0,json,columns.length,7
+p-tzcnt-20261003/paired-changed/control-shared/work/11530/forms.tsv,0,json,columns[0],kind
+p-tzcnt-20261003/paired-changed/control-shared/work/11530/forms.tsv,0,json,columns[1],asm_or_intrinsic_b64
+p-tzcnt-20261003/paired-changed/control-shared/work/11530/forms.tsv,0,json,columns[2],constraints_b64
+p-tzcnt-20261003/paired-changed/control-shared/work/11530/forms.tsv,0,json,columns[3],signature_b64
+p-tzcnt-20261003/paired-changed/control-shared/work/11530/forms.tsv,0,json,columns[4],function
+p-tzcnt-20261003/paired-changed/control-shared/work/11530/forms.tsv,0,json,columns[5],side_effect
+p-tzcnt-20261003/paired-changed/control-shared/work/11530/forms.tsv,0,json,columns[6],call_kind
+p-tzcnt-20261003/paired-changed/control-shared/work/11530/forms.tsv,0,json,malformed_rows,0
+p-tzcnt-20261003/paired-changed/control-shared/work/11530/forms.tsv,0,json,header_recognized,false
+p-tzcnt-20261003/paired-changed/control-shared/work/11530/forms.tsv,0,json,schema_known,true
+p-tzcnt-20261003/paired-changed/control-shared/work/11530/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
+p-tzcnt-20261003/paired-changed/control-shared/work/11530/forms.tsv,0,json,counts.kind.asm,8
+p-tzcnt-20261003/paired-changed/control-shared/work/11530/forms.tsv,0,json,counts.call_kind.call,8
+p-tzcnt-20261003/paired-changed/control-shared/work/11530/forms.tsv,0,json,outcomes.length,0
+p-tzcnt-20261003/paired-changed/control-shared/work/11530/forms.tsv,0,json,small_rows.length,8
+p-tzcnt-20261003/paired-changed/control-shared/work/11530/codegen-asm.log,1,observation,text,LLVM ERROR: unimplemented opcode: 191
+p-tzcnt-20261003/paired-changed/control-shared/work/11530/codegen-asm.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=asm /workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/11530/irq.bc -o /workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/11530/codegen.s
+p-tzcnt-20261003/paired-changed/control-shared/work/11530/codegen-asm.log,4,field,mtriple,bpf
+p-tzcnt-20261003/paired-changed/control-shared/work/11530/codegen-asm.log,4,field,mcpu,v3
+p-tzcnt-20261003/paired-changed/control-shared/work/11530/codegen-asm.log,4,field,filetype,asm
+p-tzcnt-20261003/paired-changed/control-shared/work/11530/codegen-asm.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/11530/irq.bc'.
+p-tzcnt-20261003/paired-changed/control-shared/work/11530/codegen-asm.log,6,observation,text,2.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@pcpu_block_update'
+p-tzcnt-20261003/paired-changed/control-shared/work/4504/codegen.log,1,observation,text,LLVM ERROR: unimplemented opcode: 191
+p-tzcnt-20261003/paired-changed/control-shared/work/4504/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/4504/irq.bc -o /workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/objects/4504.o
+p-tzcnt-20261003/paired-changed/control-shared/work/4504/codegen.log,4,field,mtriple,bpf
+p-tzcnt-20261003/paired-changed/control-shared/work/4504/codegen.log,4,field,mcpu,v3
+p-tzcnt-20261003/paired-changed/control-shared/work/4504/codegen.log,4,field,filetype,obj
+p-tzcnt-20261003/paired-changed/control-shared/work/4504/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/4504/irq.bc'.
+p-tzcnt-20261003/paired-changed/control-shared/work/4504/codegen.log,6,observation,text,2.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@update_group_capacity'
+p-tzcnt-20261003/paired-changed/control-shared/work/4504/forms.tsv,0,json,rows,7
+p-tzcnt-20261003/paired-changed/control-shared/work/4504/forms.tsv,0,json,columns.length,7
+p-tzcnt-20261003/paired-changed/control-shared/work/4504/forms.tsv,0,json,columns[0],kind
+p-tzcnt-20261003/paired-changed/control-shared/work/4504/forms.tsv,0,json,columns[1],asm_or_intrinsic_b64
+p-tzcnt-20261003/paired-changed/control-shared/work/4504/forms.tsv,0,json,columns[2],constraints_b64
+p-tzcnt-20261003/paired-changed/control-shared/work/4504/forms.tsv,0,json,columns[3],signature_b64
+p-tzcnt-20261003/paired-changed/control-shared/work/4504/forms.tsv,0,json,columns[4],function
+p-tzcnt-20261003/paired-changed/control-shared/work/4504/forms.tsv,0,json,columns[5],side_effect
+p-tzcnt-20261003/paired-changed/control-shared/work/4504/forms.tsv,0,json,columns[6],call_kind
+p-tzcnt-20261003/paired-changed/control-shared/work/4504/forms.tsv,0,json,malformed_rows,0
+p-tzcnt-20261003/paired-changed/control-shared/work/4504/forms.tsv,0,json,header_recognized,false
+p-tzcnt-20261003/paired-changed/control-shared/work/4504/forms.tsv,0,json,schema_known,true
+p-tzcnt-20261003/paired-changed/control-shared/work/4504/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
+p-tzcnt-20261003/paired-changed/control-shared/work/4504/forms.tsv,0,json,counts.kind.asm,7
+p-tzcnt-20261003/paired-changed/control-shared/work/4504/forms.tsv,0,json,counts.call_kind.call,7
+p-tzcnt-20261003/paired-changed/control-shared/work/4504/forms.tsv,0,json,outcomes.length,0
+p-tzcnt-20261003/paired-changed/control-shared/work/4504/forms.tsv,0,json,small_rows.length,7
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,rows,13
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,columns.length,16
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,columns[0],link_unit
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,columns[1],id
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,columns[2],function
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,columns[3],source
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,columns[4],internal_calls
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,columns[5],internal_callees
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,columns[6],donor_calls
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,columns[7],indirect_calls
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,columns[8],asm_sites
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,columns[9],closure_defs
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,columns[10],bpf_codegen
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,columns[11],guest_load
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,columns[12],verified
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,columns[13],first_failure
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,columns[14],koperation_classes
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,columns[15],evidence
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,malformed_rows,0
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,header_recognized,true
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,schema_known,true
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,schema_source,named header
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,counts.first_failure.unresolved_external_btf,1
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,counts.first_failure.llvm_error,11
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,counts.first_failure.unmapped_inline_asm,1
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,outcomes.length,13
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,outcomes[0].id,4302
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,outcomes[0].function,___task_rq_lock
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,outcomes[0].first_failure,unresolved_external_btf
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,outcomes[1].id,4504
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,outcomes[1].function,update_group_capacity
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,outcomes[1].first_failure,llvm_error
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,outcomes[2].id,4505
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,outcomes[2].function,sched_use_asym_prio
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,outcomes[2].first_failure,llvm_error
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,outcomes[3].id,4748
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,outcomes[3].function,set_next_task_idle
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,outcomes[3].first_failure,llvm_error
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,outcomes[4].id,5056
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,outcomes[4].function,_raw_read_lock
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,outcomes[4].first_failure,unmapped_inline_asm
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,outcomes[5].id,5479
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,outcomes[5].function,irq_can_handle_pm
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,outcomes[5].first_failure,llvm_error
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,outcomes[6].id,11524
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,outcomes[6].function,pcpu_find_block_fit
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,outcomes[6].first_failure,llvm_error
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,outcomes[7].id,11525
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,outcomes[7].function,pcpu_alloc_area
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,outcomes[7].first_failure,llvm_error
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,outcomes[8].id,11530
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,outcomes[8].function,pcpu_free_area
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,outcomes[8].first_failure,llvm_error
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,outcomes[9].id,11533
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,outcomes[9].function,pcpu_block_update
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,outcomes[9].first_failure,llvm_error
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,outcomes[10].id,11534
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,outcomes[10].function,pcpu_chunk_refresh_hint
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,outcomes[10].first_failure,llvm_error
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,outcomes[11].id,11547
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,outcomes[11].function,pcpu_block_update_hint_alloc
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,outcomes[11].first_failure,llvm_error
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,outcomes[12].id,11548
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,outcomes[12].function,pcpu_block_refresh_hint
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,outcomes[12].first_failure,llvm_error
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,numeric.internal_calls.count,13
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,numeric.internal_calls.min,0.0
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,numeric.internal_calls.max,9.0
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,numeric.internal_calls.sum,40.0
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,numeric.donor_calls.count,13
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,numeric.donor_calls.min,0.0
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,numeric.donor_calls.max,0.0
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,numeric.donor_calls.sum,0.0
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,numeric.indirect_calls.count,13
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,numeric.indirect_calls.min,0.0
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,numeric.indirect_calls.max,0.0
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,numeric.indirect_calls.sum,0.0
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows.length,13
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[0].length,16
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[0][0],vmlinux
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[0][1],4302
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[0][2],___task_rq_lock
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[0][3],/workspaces/repository/kernel/kernel/sched/core.c
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[0][4],2
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[0][5],"5041,5047"
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[0][6],0
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[0][7],0
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[0][8],5
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[0][9],22
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[0][10],pass
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[0][11],fail
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[0][12],fail
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[0][13],unresolved_external_btf
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[0][14],
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[0][15],/workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/4302;/workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/guests/0/guest.log
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[1].length,16
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[1][0],vmlinux
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[1][1],4504
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[1][2],update_group_capacity
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[1][3],/workspaces/repository/kernel/kernel/sched/fair.c
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[1][4],1
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[1][5],4510
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[1][6],0
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[1][7],0
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[1][8],1
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[1][9],17
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[1][10],fail
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[1][11],not_run
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[1][12],not_run
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[1][13],llvm_error
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[1][14],"bit64_test:ready,percpu_access:typed_pointer_proof_needed,tzcnt64:ready"
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[1][15],/workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/4504
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[2].length,16
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[2][0],vmlinux
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[2][1],4505
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[2][2],sched_use_asym_prio
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[2][3],/workspaces/repository/kernel/kernel/sched/fair.c
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[2][4],0
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[2][5],
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[2][6],0
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[2][7],0
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[2][8],1
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[2][9],5
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[2][10],fail
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[2][11],not_run
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[2][12],not_run
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[2][13],llvm_error
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[2][14],tzcnt64:ready
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[2][15],/workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/4505
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[3].length,16
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[3][0],vmlinux
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[3][1],4748
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[3][2],set_next_task_idle
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[3][3],/workspaces/repository/kernel/kernel/sched/idle.c
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[3][4],1
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[3][5],4519
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[3][6],0
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[3][7],0
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[3][8],1
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[3][9],8
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[3][10],fail
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[3][11],not_run
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[3][12],not_run
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[3][13],llvm_error
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[3][14],"percpu_access:typed_pointer_proof_needed,tzcnt64:ready"
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[3][15],/workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/4748
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[4].length,16
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[4][0],vmlinux
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[4][1],5056
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[4][2],_raw_read_lock
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[4][3],/workspaces/repository/kernel/kernel/locking/spinlock.c
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[4][4],1
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[4][5],5099
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[4][6],0
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[4][7],0
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[4][8],3
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[4][9],22
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[4][10],fail
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[4][11],not_run
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[4][12],not_run
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[4][13],unmapped_inline_asm
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[4][14],"atomic_add32:ready,atomic_cmpxchg32:ready,atomic_sub32:ready,atomic_xadd32:ready,bit64_test:ready,pause:ready,percpu_access:typed_pointer_proof_needed"
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[4][15],/workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/5056
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[5].length,16
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[5][0],vmlinux
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[5][1],5479
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[5][2],irq_can_handle_pm
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[5][3],/workspaces/repository/kernel/kernel/irq/chip.c
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[5][4],2
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[5][5],"5041,5047"
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[5][6],0
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[5][7],0
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[5][8],4
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[5][9],22
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[5][10],fail
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[5][11],not_run
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[5][12],not_run
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[5][13],llvm_error
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[5][14],"atomic_cmpxchg32:ready,bit64_test:ready,pause:ready,percpu_access:typed_pointer_proof_needed,tzcnt64:ready"
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[5][15],/workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/5479
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[6].length,16
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[6][0],vmlinux
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[6][1],11524
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[6][2],pcpu_find_block_fit
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[6][3],/workspaces/repository/kernel/mm/percpu.c
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[6][4],4
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[6][5],"11549,15096,15097"
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[6][6],0
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[6][7],0
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[6][8],0
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[6][9],4
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[6][10],fail
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[6][11],not_run
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[6][12],not_run
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[6][13],llvm_error
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[6][14],tzcnt64:ready
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[6][15],/workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/11524
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[7].length,16
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[7][0],vmlinux
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[7][1],11525
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[7][2],pcpu_alloc_area
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[7][3],/workspaces/repository/kernel/mm/percpu.c
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[7][4],9
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[7][5],"11526,11533,11547,14988,14995,15096,15097,15101"
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[7][6],0
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[7][7],0
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[7][8],5
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[7][9],17
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[7][10],fail
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[7][11],not_run
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[7][12],not_run
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[7][13],llvm_error
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[7][14],"bit64_set:ready,tzcnt64:ready"
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[7][15],/workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/11525
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[8].length,16
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[8][0],vmlinux
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[8][1],11530
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[8][2],pcpu_free_area
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[8][3],/workspaces/repository/kernel/mm/percpu.c
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[8][4],9
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[8][5],"11526,11533,11534,14995,15096,15101"
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[8][6],0
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[8][7],0
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[8][8],3
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[8][9],13
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[8][10],fail
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[8][11],not_run
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[8][12],not_run
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[8][13],llvm_error
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[8][14],"bit64_test:ready,tzcnt64:ready"
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[8][15],/workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/11530
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[9].length,16
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[9][0],vmlinux
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[9][1],11533
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[9][2],pcpu_block_update
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[9][3],/workspaces/repository/kernel/mm/percpu.c
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[9][4],0
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[9][5],
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[9][6],0
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[9][7],0
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[9][8],2
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[9][9],1
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[9][10],fail
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[9][11],not_run
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[9][12],not_run
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[9][13],llvm_error
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[9][14],tzcnt64:ready
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[9][15],/workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/11533
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[10].length,16
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[10][0],vmlinux
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[10][1],11534
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[10][2],pcpu_chunk_refresh_hint
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[10][3],/workspaces/repository/kernel/mm/percpu.c
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[10][4],3
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[10][5],"11533,11535"
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[10][6],0
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[10][7],0
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[10][8],0
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[10][9],3
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[10][10],fail
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[10][11],not_run
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[10][12],not_run
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[10][13],llvm_error
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[10][14],tzcnt64:ready
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[10][15],/workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/11534
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[11].length,16
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[11][0],vmlinux
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[11][1],11547
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[11][2],pcpu_block_update_hint_alloc
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[11][3],/workspaces/repository/kernel/mm/percpu.c
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[11][4],5
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[11][5],"11534,11548,15097"
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[11][6],0
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[11][7],0
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[11][8],0
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[11][9],9
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[11][10],fail
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[11][11],not_run
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[11][12],not_run
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[11][13],llvm_error
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[11][14],tzcnt64:ready
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[11][15],/workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/11547
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[12].length,16
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[12][0],vmlinux
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[12][1],11548
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[12][2],pcpu_block_refresh_hint
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[12][3],/workspaces/repository/kernel/mm/percpu.c
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[12][4],3
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[12][5],"11533,15096,15097"
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[12][6],0
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[12][7],0
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[12][8],0
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[12][9],4
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[12][10],fail
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[12][11],not_run
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[12][12],not_run
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[12][13],llvm_error
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[12][14],tzcnt64:ready
+p-tzcnt-20261003/paired-changed/control-shared/coverage.tsv,0,json,small_rows[12][15],/workspaces/repository/results/p-tzcnt-20261003/paired-changed/control-shared/work/11548
+p-tzcnt-20261003/paired-changed/control-shared/inputs.json,0,json,revision,3a0298ea2bbbb90a7a5a548f06c44e9004a065b0
+p-tzcnt-20261003/paired-changed/control-shared/inputs.json,0,json,f_revision,3a0298ea2bbbb90a7a5a548f06c44e9004a065b0
+p-tzcnt-20261003/paired-changed/control-shared/inputs.json,0,json,ir,/tmp/p-atomicxor8-20261003/vmlinux-save.o.0.4.opt.bc
+p-tzcnt-20261003/paired-changed/control-shared/inputs.json,0,json,image,/tmp/p-atomicxor8-20261003/build/arch/x86/boot/bzImage
+p-tzcnt-20261003/paired-changed/control-shared/inputs.json,0,json,link_unit,vmlinux
+p-tzcnt-20261003/paired-changed/control-shared/inputs.json,0,json,case_timeout,60
+p-tzcnt-20261003/paired-changed/control-shared/inputs.json,0,json,clang,Ubuntu clang version 18.1.3 (1ubuntu1)
+p-tzcnt-20261003/paired-changed/control-shared/inputs.json,0,json,llc,Ubuntu LLVM version 18.1.3
+p-tzcnt-20261003/paired-changed/control-shared/inputs.json,0,json,kop_ids_sha256,97295b1414f08e893136bc1f9651f0151b88cd64978dfb67347335de9b67bd6e
+p-tzcnt-20261003/paired-changed/control-shared/inputs.json,0,json,normalize_btf_lines,true
+p-tzcnt-20261003/paired-changed/control-shared/inputs.json,0,json,prune_dead_data,true
+p-tzcnt-20261003/paired-changed/control-shared/inputs.json,0,json,pack_defined_abi,true
+p-tzcnt-20261003/paired-changed/control-shared/inputs.json,0,json,pack_defined_return,true
+p-tzcnt-20261003/paired-changed/control-shared/inputs.json,0,json,lower_wide_mul_compare,false
+p-tzcnt-20261003/paired-changed/control-shared/inputs.json,0,json,machine_imports,true
+p-tzcnt-20261003/paired-changed/control-shared/inputs.json,0,json,entry_context,false
+p-tzcnt-20261003/paired-changed/control-shared/inputs.json,0,json,constant_callbacks,true
+p-tzcnt-20261003/paired-changed/control-shared/inputs.json,0,json,checked_output_root,4096
+p-tzcnt-20261003/paired-changed/control-shared/inputs.json,0,json,checked_root_mode,all-bounded
+p-tzcnt-20261003/paired-changed/control-shared/inputs.json,0,json,checked_root_entries,16
+p-tzcnt-20261003/paired-changed/control-shared/inputs.json,0,json,checked_output_root_revision,d71f81e0
+p-tzcnt-20261003/paired-changed/control-shared/inputs.json,0,json,global_data_probe,syscall
+p-tzcnt-20261003/paired-changed/control-shared/inputs.json,0,json,entry_pointer_fields,true
+p-tzcnt-20261003/paired-changed/control-shared/inputs.json,0,json,entry_pointer_graph,true
+p-tzcnt-20261003/paired-changed/control-shared/inputs.json,0,json,entry_graph_arguments,true
+p-tzcnt-20261003/paired-changed/control-shared/inputs.json,0,json,machine_revision,c0ee2314
+p-tzcnt-20261003/paired-changed/control-shared/inputs.json,0,json,root_source,/workspaces/repository/.build/p-conditional-root-20261003/base-candidate.cpp
+p-tzcnt-20261003/paired-changed/control-shared/inputs.json,0,json,context_plugin,/workspaces/repository/results/p-context-20261003/full/context-candidate.so
+p-tzcnt-20261003/paired-changed/control-shared/inputs.json,0,json,root_plugin,/workspaces/repository/.build/p-conditional-root-20261003/base-candidate.so
+p-tzcnt-20261003/paired-changed/control-shared/inputs.json,0,json,p_source,/workspaces/repository/.build/p-atomicxor8-20261003/control.cpp
+p-tzcnt-20261003/paired-changed/control-shared/inputs.json,0,json,machine_source,/workspaces/repository/.build/p-percpu-index-20261003/candidate.cpp
+p-tzcnt-20261003/paired-changed/control-shared/inputs.json,0,json,trace,/workspaces/repository/results/p-atomicxor8-20261003/trace/trace.txt
+p-tzcnt-20261003/paired-changed/control-shared/inputs.json,0,json,kernel_revision,515e6c58c
+p-tzcnt-20261003/paired-changed/control-shared/inputs.json,0,json,preflight,/workspaces/repository/.build/p-atomicxor8-20261003/control-blocked.json
+p-tzcnt-20261003/paired-changed/control-shared/inputs.json,0,json,abi_source_revision,8f6cd71e47d1a5fc214d8d2db50fada21e3693b9
+p-tzcnt-20261003/paired-changed/control-shared/inputs.json,0,json,shared_unit_ir,true
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/qemu-exit-code.txt,1,observation,text,0
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,237,repeated_observation,occurrences,2
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,237,repeated_observation,last_source_line,1263
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,238,repeated_observation,occurrences,3
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,238,repeated_observation,last_source_line,1264
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,239,repeated_observation,occurrences,3
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,239,repeated_observation,last_source_line,1265
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,339,repeated_observation,occurrences,9
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,339,repeated_observation,last_source_line,32245
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,340,repeated_observation,occurrences,9
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,340,repeated_observation,last_source_line,32246
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,676,repeated_observation,occurrences,2
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,676,repeated_observation,last_source_line,21960
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,761,repeated_observation,occurrences,3
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,761,repeated_observation,last_source_line,32257
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,762,repeated_observation,occurrences,3
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,762,repeated_observation,last_source_line,32258
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,1220,repeated_observation,occurrences,7
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,1220,repeated_observation,last_source_line,33425
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,1221,repeated_observation,occurrences,3
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,1221,repeated_observation,last_source_line,33426
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,2844,repeated_observation,occurrences,4
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,2844,repeated_observation,last_source_line,23310
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,2845,repeated_observation,occurrences,4
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,2845,repeated_observation,last_source_line,23311
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,15914,repeated_observation,occurrences,2
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,15914,repeated_observation,last_source_line,32194
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,15919,repeated_observation,occurrences,4
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,15919,repeated_observation,last_source_line,32199
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,21151,repeated_observation,occurrences,2
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,21151,repeated_observation,last_source_line,23209
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,9,observation,text,"Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct  3 16:38:44 UTC 2026"
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,170,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,172,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,237,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_contention_begin': -2
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,238,observation,text,OPEN_FAIL -2
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,239,observation,text,LOAD_RESULT 1
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,279,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_sched_cpu_capacity_tp': -2
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,336,observation,text,"libbpf: object '4505__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,339,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,340,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,671,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,674,observation,text,PROGRAM f_probe_entry PASS fd=9
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,674,field,fd,9
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,676,observation,text,LOAD_RESULT 0
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,744,observation,text,"libbpf: object '4748__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,761,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,762,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,763,observation,text,libbpf: failed to load object '/objects/4748__unit__closure.o'
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,1216,observation,text,R1 invalid mem access 'scalar'
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,1217,observation,text,processed 19 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,1220,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,1220,field,fd,-2
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,1221,observation,text,LOAD_RESULT -13
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,1311,observation,text,"libbpf: object '11524__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,1327,observation,text,libbpf: failed to load object '/objects/11524__unit__closure.o'
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,2700,observation,text,R6 invalid mem access 'scalar'
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,2701,observation,text,processed 77 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,2803,observation,text,"libbpf: object '11525__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,2844,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EINVAL
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,2845,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EINVAL
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,2846,observation,text,libbpf: failed to load object '/objects/11525__unit__closure.o'
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,15914,observation,text,math between map_value pointer and 2305843009213693824 is not allowed
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,15915,observation,text,processed 1228 insns (limit 1000000) max_states_per_insn 2 total_states 97 peak_states 97 mark_read 0
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,15919,observation,text,LOAD_RESULT -22
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,16005,observation,text,"libbpf: object '11530__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,16035,observation,text,libbpf: failed to load object '/objects/11530__unit__closure.o'
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,21151,observation,text,math between map_value pointer and register with unbounded min value is not allowed
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,21152,observation,text,processed 450 insns (limit 1000000) max_states_per_insn 1 total_states 33 peak_states 33 mark_read 0
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,21193,observation,text,"libbpf: object '11533__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,21955,observation,text,processed 118 insns (limit 1000000) max_states_per_insn 0 total_states 12 peak_states 12 mark_read 0
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,21958,observation,text,PROGRAM f_probe_entry PASS fd=6
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,21958,field,fd,6
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,22006,observation,text,"libbpf: object '11534__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,22020,observation,text,libbpf: failed to load object '/objects/11534__unit__closure.o'
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,23210,observation,text,processed 84 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,23284,observation,text,"libbpf: object '11547__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,23312,observation,text,libbpf: failed to load object '/objects/11547__unit__closure.o'
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,32195,observation,text,processed 904 insns (limit 1000000) max_states_per_insn 2 total_states 72 peak_states 72 mark_read 0
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,32244,observation,text,"libbpf: object '11548__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,32259,observation,text,libbpf: failed to load object '/objects/11548__unit__closure.o'
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,33421,observation,text,R5 invalid mem access 'scalar'
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log,33422,observation,text,processed 56 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/kernel-head.txt,1,observation,text,515e6c58cc002d340b5928701b836791dd37c079
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/cases.json,0,json,.length,12
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/cases.json,0,json,[0].unit,4302
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/cases.json,0,json,[0].function,unit
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/cases.json,0,json,[0].mode,closure
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/cases.json,0,json,[0].object,/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/objects/4302.o
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/cases.json,0,json,[1].unit,4504
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/cases.json,0,json,[1].function,unit
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/cases.json,0,json,[1].mode,closure
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/cases.json,0,json,[1].object,/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/objects/4504.o
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/cases.json,0,json,[2].unit,4505
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/cases.json,0,json,[2].function,unit
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/cases.json,0,json,[2].mode,closure
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/cases.json,0,json,[2].object,/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/objects/4505.o
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/cases.json,0,json,[3].unit,4748
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/cases.json,0,json,[3].function,unit
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/cases.json,0,json,[3].mode,closure
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/cases.json,0,json,[3].object,/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/objects/4748.o
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/cases.json,0,json,[4].unit,5479
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/cases.json,0,json,[4].function,unit
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/cases.json,0,json,[4].mode,closure
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/cases.json,0,json,[4].object,/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/objects/5479.o
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/cases.json,0,json,[5].unit,11524
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/cases.json,0,json,[5].function,unit
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/cases.json,0,json,[5].mode,closure
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/cases.json,0,json,[5].object,/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/objects/11524.o
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/cases.json,0,json,[6].unit,11525
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/cases.json,0,json,[6].function,unit
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/cases.json,0,json,[6].mode,closure
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/cases.json,0,json,[6].object,/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/objects/11525.o
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/cases.json,0,json,[7].unit,11530
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/cases.json,0,json,[7].function,unit
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/cases.json,0,json,[7].mode,closure
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/cases.json,0,json,[7].object,/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/objects/11530.o
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/cases.json,0,json,[8].unit,11533
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/cases.json,0,json,[8].function,unit
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/cases.json,0,json,[8].mode,closure
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/cases.json,0,json,[8].object,/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/objects/11533.o
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/cases.json,0,json,[9].unit,11534
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/cases.json,0,json,[9].function,unit
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/cases.json,0,json,[9].mode,closure
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/cases.json,0,json,[9].object,/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/objects/11534.o
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/cases.json,0,json,[10].unit,11547
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/cases.json,0,json,[10].function,unit
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/cases.json,0,json,[10].mode,closure
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/cases.json,0,json,[10].object,/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/objects/11547.o
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/cases.json,0,json,[11].unit,11548
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/cases.json,0,json,[11].function,unit
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/cases.json,0,json,[11].mode,closure
+p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/cases.json,0,json,[11].object,/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/objects/11548.o
+p-tzcnt-20261003/paired-changed/candidate-shared/work/11533/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-tzcnt-20261003/paired-changed/candidate-shared/work/11533/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/work/11533/irq.bc -o /workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/objects/11533.o
+p-tzcnt-20261003/paired-changed/candidate-shared/work/11533/codegen.log,4,field,mtriple,bpf
+p-tzcnt-20261003/paired-changed/candidate-shared/work/11533/codegen.log,4,field,mcpu,v3
+p-tzcnt-20261003/paired-changed/candidate-shared/work/11533/codegen.log,4,field,filetype,obj
+p-tzcnt-20261003/paired-changed/candidate-shared/work/11533/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/work/11533/irq.bc'.
+p-tzcnt-20261003/paired-changed/candidate-shared/work/11533/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@pcpu_block_update'
+p-tzcnt-20261003/paired-changed/candidate-shared/work/11525/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-tzcnt-20261003/paired-changed/candidate-shared/work/11525/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/work/11525/irq.bc -o /workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/objects/11525.o
+p-tzcnt-20261003/paired-changed/candidate-shared/work/11525/codegen.log,4,field,mtriple,bpf
+p-tzcnt-20261003/paired-changed/candidate-shared/work/11525/codegen.log,4,field,mcpu,v3
+p-tzcnt-20261003/paired-changed/candidate-shared/work/11525/codegen.log,4,field,filetype,obj
+p-tzcnt-20261003/paired-changed/candidate-shared/work/11525/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/work/11525/irq.bc'.
+p-tzcnt-20261003/paired-changed/candidate-shared/work/11525/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@pcpu_chunk_refresh_hint'
+p-tzcnt-20261003/paired-changed/candidate-shared/work/5479/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-tzcnt-20261003/paired-changed/candidate-shared/work/5479/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/work/5479/irq.bc -o /workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/objects/5479.o
+p-tzcnt-20261003/paired-changed/candidate-shared/work/5479/codegen.log,4,field,mtriple,bpf
+p-tzcnt-20261003/paired-changed/candidate-shared/work/5479/codegen.log,4,field,mcpu,v3
+p-tzcnt-20261003/paired-changed/candidate-shared/work/5479/codegen.log,4,field,filetype,obj
+p-tzcnt-20261003/paired-changed/candidate-shared/work/5479/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/work/5479/irq.bc'.
+p-tzcnt-20261003/paired-changed/candidate-shared/work/5479/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@_raw_spin_unlock'
+p-tzcnt-20261003/paired-changed/candidate-shared/work/11534/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-tzcnt-20261003/paired-changed/candidate-shared/work/11534/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/work/11534/irq.bc -o /workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/objects/11534.o
+p-tzcnt-20261003/paired-changed/candidate-shared/work/11534/codegen.log,4,field,mtriple,bpf
+p-tzcnt-20261003/paired-changed/candidate-shared/work/11534/codegen.log,4,field,mcpu,v3
+p-tzcnt-20261003/paired-changed/candidate-shared/work/11534/codegen.log,4,field,filetype,obj
+p-tzcnt-20261003/paired-changed/candidate-shared/work/11534/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/work/11534/irq.bc'.
+p-tzcnt-20261003/paired-changed/candidate-shared/work/11534/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@pcpu_next_md_free_region'
+p-tzcnt-20261003/paired-changed/candidate-shared/work/4505/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-tzcnt-20261003/paired-changed/candidate-shared/work/4505/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/work/4505/irq.bc -o /workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/objects/4505.o
+p-tzcnt-20261003/paired-changed/candidate-shared/work/4505/codegen.log,4,field,mtriple,bpf
+p-tzcnt-20261003/paired-changed/candidate-shared/work/4505/codegen.log,4,field,mcpu,v3
+p-tzcnt-20261003/paired-changed/candidate-shared/work/4505/codegen.log,4,field,filetype,obj
+p-tzcnt-20261003/paired-changed/candidate-shared/work/4505/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/work/4505/irq.bc'.
+p-tzcnt-20261003/paired-changed/candidate-shared/work/4505/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@sched_use_asym_prio'
+p-tzcnt-20261003/paired-changed/candidate-shared/work/11524/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-tzcnt-20261003/paired-changed/candidate-shared/work/11524/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/work/11524/irq.bc -o /workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/objects/11524.o
+p-tzcnt-20261003/paired-changed/candidate-shared/work/11524/codegen.log,4,field,mtriple,bpf
+p-tzcnt-20261003/paired-changed/candidate-shared/work/11524/codegen.log,4,field,mcpu,v3
+p-tzcnt-20261003/paired-changed/candidate-shared/work/11524/codegen.log,4,field,filetype,obj
+p-tzcnt-20261003/paired-changed/candidate-shared/work/11524/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/work/11524/irq.bc'.
+p-tzcnt-20261003/paired-changed/candidate-shared/work/11524/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@pcpu_next_fit_region'
+p-tzcnt-20261003/paired-changed/candidate-shared/work/11547/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-tzcnt-20261003/paired-changed/candidate-shared/work/11547/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/work/11547/irq.bc -o /workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/objects/11547.o
+p-tzcnt-20261003/paired-changed/candidate-shared/work/11547/codegen.log,4,field,mtriple,bpf
+p-tzcnt-20261003/paired-changed/candidate-shared/work/11547/codegen.log,4,field,mcpu,v3
+p-tzcnt-20261003/paired-changed/candidate-shared/work/11547/codegen.log,4,field,filetype,obj
+p-tzcnt-20261003/paired-changed/candidate-shared/work/11547/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/work/11547/irq.bc'.
+p-tzcnt-20261003/paired-changed/candidate-shared/work/11547/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@pcpu_chunk_refresh_hint'
+p-tzcnt-20261003/paired-changed/candidate-shared/work/4748/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-tzcnt-20261003/paired-changed/candidate-shared/work/4748/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/work/4748/irq.bc -o /workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/objects/4748.o
+p-tzcnt-20261003/paired-changed/candidate-shared/work/4748/codegen.log,4,field,mtriple,bpf
+p-tzcnt-20261003/paired-changed/candidate-shared/work/4748/codegen.log,4,field,mcpu,v3
+p-tzcnt-20261003/paired-changed/candidate-shared/work/4748/codegen.log,4,field,filetype,obj
+p-tzcnt-20261003/paired-changed/candidate-shared/work/4748/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/work/4748/irq.bc'.
+p-tzcnt-20261003/paired-changed/candidate-shared/work/4748/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@__update_idle_core'
+p-tzcnt-20261003/paired-changed/candidate-shared/work/4302/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-tzcnt-20261003/paired-changed/candidate-shared/work/4302/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/work/4302/irq.bc -o /workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/objects/4302.o
+p-tzcnt-20261003/paired-changed/candidate-shared/work/4302/codegen.log,4,field,mtriple,bpf
+p-tzcnt-20261003/paired-changed/candidate-shared/work/4302/codegen.log,4,field,mcpu,v3
+p-tzcnt-20261003/paired-changed/candidate-shared/work/4302/codegen.log,4,field,filetype,obj
+p-tzcnt-20261003/paired-changed/candidate-shared/work/4302/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/work/4302/irq.bc'.
+p-tzcnt-20261003/paired-changed/candidate-shared/work/4302/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@_raw_spin_unlock'
+p-tzcnt-20261003/paired-changed/candidate-shared/work/11548/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-tzcnt-20261003/paired-changed/candidate-shared/work/11548/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/work/11548/irq.bc -o /workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/objects/11548.o
+p-tzcnt-20261003/paired-changed/candidate-shared/work/11548/codegen.log,4,field,mtriple,bpf
+p-tzcnt-20261003/paired-changed/candidate-shared/work/11548/codegen.log,4,field,mcpu,v3
+p-tzcnt-20261003/paired-changed/candidate-shared/work/11548/codegen.log,4,field,filetype,obj
+p-tzcnt-20261003/paired-changed/candidate-shared/work/11548/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/work/11548/irq.bc'.
+p-tzcnt-20261003/paired-changed/candidate-shared/work/11548/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@pcpu_block_update'
+p-tzcnt-20261003/paired-changed/candidate-shared/work/5056/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-tzcnt-20261003/paired-changed/candidate-shared/work/5056/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/work/5056/irq.bc -o /workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/objects/5056.o
+p-tzcnt-20261003/paired-changed/candidate-shared/work/5056/codegen.log,4,field,mtriple,bpf
+p-tzcnt-20261003/paired-changed/candidate-shared/work/5056/codegen.log,4,field,mcpu,v3
+p-tzcnt-20261003/paired-changed/candidate-shared/work/5056/codegen.log,4,field,filetype,obj
+p-tzcnt-20261003/paired-changed/candidate-shared/work/5056/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/work/5056/irq.bc'.
+p-tzcnt-20261003/paired-changed/candidate-shared/work/5056/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@queued_spin_lock_slowpath'
+p-tzcnt-20261003/paired-changed/candidate-shared/work/5056/forms.tsv,0,json,rows,57
+p-tzcnt-20261003/paired-changed/candidate-shared/work/5056/forms.tsv,0,json,columns.length,7
+p-tzcnt-20261003/paired-changed/candidate-shared/work/5056/forms.tsv,0,json,columns[0],kind
+p-tzcnt-20261003/paired-changed/candidate-shared/work/5056/forms.tsv,0,json,columns[1],asm_or_intrinsic_b64
+p-tzcnt-20261003/paired-changed/candidate-shared/work/5056/forms.tsv,0,json,columns[2],constraints_b64
+p-tzcnt-20261003/paired-changed/candidate-shared/work/5056/forms.tsv,0,json,columns[3],signature_b64
+p-tzcnt-20261003/paired-changed/candidate-shared/work/5056/forms.tsv,0,json,columns[4],function
+p-tzcnt-20261003/paired-changed/candidate-shared/work/5056/forms.tsv,0,json,columns[5],side_effect
+p-tzcnt-20261003/paired-changed/candidate-shared/work/5056/forms.tsv,0,json,columns[6],call_kind
+p-tzcnt-20261003/paired-changed/candidate-shared/work/5056/forms.tsv,0,json,malformed_rows,0
+p-tzcnt-20261003/paired-changed/candidate-shared/work/5056/forms.tsv,0,json,header_recognized,false
+p-tzcnt-20261003/paired-changed/candidate-shared/work/5056/forms.tsv,0,json,schema_known,true
+p-tzcnt-20261003/paired-changed/candidate-shared/work/5056/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
+p-tzcnt-20261003/paired-changed/candidate-shared/work/5056/forms.tsv,0,json,counts.kind.asm,57
+p-tzcnt-20261003/paired-changed/candidate-shared/work/5056/forms.tsv,0,json,counts.call_kind.call,57
+p-tzcnt-20261003/paired-changed/candidate-shared/work/5056/forms.tsv,0,json,outcomes.length,0
+p-tzcnt-20261003/paired-changed/candidate-shared/work/5056/forms.tsv,0,json,small_rows.length,57
+p-tzcnt-20261003/paired-changed/candidate-shared/work/5056/codegen-asm.log,1,observation,text,<inline asm>:1:2: error: invalid register/token name
+p-tzcnt-20261003/paired-changed/candidate-shared/work/11530/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-tzcnt-20261003/paired-changed/candidate-shared/work/11530/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/work/11530/irq.bc -o /workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/objects/11530.o
+p-tzcnt-20261003/paired-changed/candidate-shared/work/11530/codegen.log,4,field,mtriple,bpf
+p-tzcnt-20261003/paired-changed/candidate-shared/work/11530/codegen.log,4,field,mcpu,v3
+p-tzcnt-20261003/paired-changed/candidate-shared/work/11530/codegen.log,4,field,filetype,obj
+p-tzcnt-20261003/paired-changed/candidate-shared/work/11530/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/work/11530/irq.bc'.
+p-tzcnt-20261003/paired-changed/candidate-shared/work/11530/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@pcpu_chunk_refresh_hint'
+p-tzcnt-20261003/paired-changed/candidate-shared/work/4504/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-tzcnt-20261003/paired-changed/candidate-shared/work/4504/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/work/4504/irq.bc -o /workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/objects/4504.o
+p-tzcnt-20261003/paired-changed/candidate-shared/work/4504/codegen.log,4,field,mtriple,bpf
+p-tzcnt-20261003/paired-changed/candidate-shared/work/4504/codegen.log,4,field,mcpu,v3
+p-tzcnt-20261003/paired-changed/candidate-shared/work/4504/codegen.log,4,field,filetype,obj
+p-tzcnt-20261003/paired-changed/candidate-shared/work/4504/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/work/4504/irq.bc'.
+p-tzcnt-20261003/paired-changed/candidate-shared/work/4504/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@update_group_capacity'
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,rows,13
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,columns.length,16
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,columns[0],link_unit
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,columns[1],id
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,columns[2],function
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,columns[3],source
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,columns[4],internal_calls
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,columns[5],internal_callees
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,columns[6],donor_calls
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,columns[7],indirect_calls
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,columns[8],asm_sites
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,columns[9],closure_defs
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,columns[10],bpf_codegen
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,columns[11],guest_load
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,columns[12],verified
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,columns[13],first_failure
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,columns[14],koperation_classes
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,columns[15],evidence
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,malformed_rows,0
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,header_recognized,true
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,schema_known,true
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,schema_source,named header
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,counts.first_failure.unresolved_external_btf,3
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,counts.first_failure.,2
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,counts.first_failure.verifier_invalid_access,3
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,counts.first_failure.unmapped_inline_asm,1
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,counts.first_failure.verifier_pointer_type,4
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,outcomes.length,13
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,outcomes[0].id,4302
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,outcomes[0].function,___task_rq_lock
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,outcomes[0].first_failure,unresolved_external_btf
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,outcomes[1].id,4504
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,outcomes[1].function,update_group_capacity
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,outcomes[1].first_failure,unresolved_external_btf
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,outcomes[2].id,4505
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,outcomes[2].function,sched_use_asym_prio
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,outcomes[2].first_failure,
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,outcomes[3].id,4748
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,outcomes[3].function,set_next_task_idle
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,outcomes[3].first_failure,verifier_invalid_access
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,outcomes[4].id,5056
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,outcomes[4].function,_raw_read_lock
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,outcomes[4].first_failure,unmapped_inline_asm
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,outcomes[5].id,5479
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,outcomes[5].function,irq_can_handle_pm
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,outcomes[5].first_failure,unresolved_external_btf
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,outcomes[6].id,11524
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,outcomes[6].function,pcpu_find_block_fit
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,outcomes[6].first_failure,verifier_invalid_access
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,outcomes[7].id,11525
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,outcomes[7].function,pcpu_alloc_area
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,outcomes[7].first_failure,verifier_pointer_type
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,outcomes[8].id,11530
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,outcomes[8].function,pcpu_free_area
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,outcomes[8].first_failure,verifier_pointer_type
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,outcomes[9].id,11533
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,outcomes[9].function,pcpu_block_update
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,outcomes[9].first_failure,
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,outcomes[10].id,11534
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,outcomes[10].function,pcpu_chunk_refresh_hint
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,outcomes[10].first_failure,verifier_pointer_type
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,outcomes[11].id,11547
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,outcomes[11].function,pcpu_block_update_hint_alloc
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,outcomes[11].first_failure,verifier_pointer_type
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,outcomes[12].id,11548
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,outcomes[12].function,pcpu_block_refresh_hint
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,outcomes[12].first_failure,verifier_invalid_access
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,numeric.internal_calls.count,13
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,numeric.internal_calls.min,0.0
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,numeric.internal_calls.max,9.0
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,numeric.internal_calls.sum,40.0
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,numeric.donor_calls.count,13
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,numeric.donor_calls.min,0.0
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,numeric.donor_calls.max,0.0
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,numeric.donor_calls.sum,0.0
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,numeric.indirect_calls.count,13
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,numeric.indirect_calls.min,0.0
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,numeric.indirect_calls.max,0.0
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,numeric.indirect_calls.sum,0.0
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows.length,13
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[0].length,16
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[0][0],vmlinux
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[0][1],4302
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[0][2],___task_rq_lock
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[0][3],/workspaces/repository/kernel/kernel/sched/core.c
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[0][4],2
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[0][5],"5041,5047"
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[0][6],0
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[0][7],0
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[0][8],5
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[0][9],22
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[0][10],pass
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[0][11],fail
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[0][12],fail
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[0][13],unresolved_external_btf
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[0][14],
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[0][15],/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/work/4302;/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[1].length,16
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[1][0],vmlinux
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[1][1],4504
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[1][2],update_group_capacity
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[1][3],/workspaces/repository/kernel/kernel/sched/fair.c
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[1][4],1
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[1][5],4510
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[1][6],0
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[1][7],0
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[1][8],1
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[1][9],17
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[1][10],pass
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[1][11],fail
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[1][12],fail
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[1][13],unresolved_external_btf
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[1][14],
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[1][15],/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/work/4504;/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[2].length,16
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[2][0],vmlinux
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[2][1],4505
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[2][2],sched_use_asym_prio
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[2][3],/workspaces/repository/kernel/kernel/sched/fair.c
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[2][4],0
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[2][5],
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[2][6],0
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[2][7],0
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[2][8],1
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[2][9],5
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[2][10],pass
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[2][11],pass
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[2][12],pass
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[2][13],
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[2][14],
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[2][15],/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/work/4505;/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[3].length,16
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[3][0],vmlinux
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[3][1],4748
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[3][2],set_next_task_idle
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[3][3],/workspaces/repository/kernel/kernel/sched/idle.c
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[3][4],1
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[3][5],4519
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[3][6],0
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[3][7],0
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[3][8],1
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[3][9],8
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[3][10],pass
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[3][11],fail
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[3][12],fail
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[3][13],verifier_invalid_access
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[3][14],
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[3][15],/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/work/4748;/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[4].length,16
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[4][0],vmlinux
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[4][1],5056
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[4][2],_raw_read_lock
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[4][3],/workspaces/repository/kernel/kernel/locking/spinlock.c
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[4][4],1
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[4][5],5099
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[4][6],0
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[4][7],0
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[4][8],3
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[4][9],22
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[4][10],fail
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[4][11],not_run
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[4][12],not_run
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[4][13],unmapped_inline_asm
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[4][14],"atomic_add32:ready,atomic_cmpxchg32:ready,atomic_sub32:ready,atomic_xadd32:ready,bit64_test:ready,pause:ready,percpu_access:typed_pointer_proof_needed"
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[4][15],/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/work/5056
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[5].length,16
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[5][0],vmlinux
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[5][1],5479
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[5][2],irq_can_handle_pm
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[5][3],/workspaces/repository/kernel/kernel/irq/chip.c
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[5][4],2
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[5][5],"5041,5047"
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[5][6],0
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[5][7],0
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[5][8],4
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[5][9],22
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[5][10],pass
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[5][11],fail
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[5][12],fail
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[5][13],unresolved_external_btf
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[5][14],
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[5][15],/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/work/5479;/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[6].length,16
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[6][0],vmlinux
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[6][1],11524
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[6][2],pcpu_find_block_fit
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[6][3],/workspaces/repository/kernel/mm/percpu.c
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[6][4],4
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[6][5],"11549,15096,15097"
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[6][6],0
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[6][7],0
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[6][8],0
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[6][9],4
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[6][10],pass
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[6][11],fail
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[6][12],fail
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[6][13],verifier_invalid_access
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[6][14],
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[6][15],/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/work/11524;/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[7].length,16
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[7][0],vmlinux
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[7][1],11525
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[7][2],pcpu_alloc_area
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[7][3],/workspaces/repository/kernel/mm/percpu.c
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[7][4],9
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[7][5],"11526,11533,11547,14988,14995,15096,15097,15101"
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[7][6],0
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[7][7],0
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[7][8],5
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[7][9],17
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[7][10],pass
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[7][11],fail
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[7][12],fail
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[7][13],verifier_pointer_type
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[7][14],
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[7][15],/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/work/11525;/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[8].length,16
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[8][0],vmlinux
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[8][1],11530
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[8][2],pcpu_free_area
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[8][3],/workspaces/repository/kernel/mm/percpu.c
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[8][4],9
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[8][5],"11526,11533,11534,14995,15096,15101"
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[8][6],0
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[8][7],0
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[8][8],3
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[8][9],13
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[8][10],pass
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[8][11],fail
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[8][12],fail
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[8][13],verifier_pointer_type
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[8][14],
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[8][15],/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/work/11530;/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[9].length,16
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[9][0],vmlinux
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[9][1],11533
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[9][2],pcpu_block_update
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[9][3],/workspaces/repository/kernel/mm/percpu.c
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[9][4],0
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[9][5],
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[9][6],0
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[9][7],0
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[9][8],2
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[9][9],1
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[9][10],pass
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[9][11],pass
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[9][12],pass
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[9][13],
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[9][14],
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[9][15],/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/work/11533;/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[10].length,16
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[10][0],vmlinux
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[10][1],11534
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[10][2],pcpu_chunk_refresh_hint
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[10][3],/workspaces/repository/kernel/mm/percpu.c
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[10][4],3
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[10][5],"11533,11535"
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[10][6],0
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[10][7],0
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[10][8],0
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[10][9],3
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[10][10],pass
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[10][11],fail
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[10][12],fail
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[10][13],verifier_pointer_type
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[10][14],
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[10][15],/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/work/11534;/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[11].length,16
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[11][0],vmlinux
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[11][1],11547
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[11][2],pcpu_block_update_hint_alloc
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[11][3],/workspaces/repository/kernel/mm/percpu.c
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[11][4],5
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[11][5],"11534,11548,15097"
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[11][6],0
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[11][7],0
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[11][8],0
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[11][9],9
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[11][10],pass
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[11][11],fail
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[11][12],fail
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[11][13],verifier_pointer_type
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[11][14],
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[11][15],/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/work/11547;/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[12].length,16
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[12][0],vmlinux
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[12][1],11548
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[12][2],pcpu_block_refresh_hint
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[12][3],/workspaces/repository/kernel/mm/percpu.c
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[12][4],3
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[12][5],"11533,15096,15097"
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[12][6],0
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[12][7],0
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[12][8],0
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[12][9],4
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[12][10],pass
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[12][11],fail
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[12][12],fail
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[12][13],verifier_invalid_access
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[12][14],
+p-tzcnt-20261003/paired-changed/candidate-shared/coverage.tsv,0,json,small_rows[12][15],/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/work/11548;/workspaces/repository/results/p-tzcnt-20261003/paired-changed/candidate-shared/guests/0/guest.log
+p-tzcnt-20261003/paired-changed/candidate-shared/inputs.json,0,json,revision,3a0298ea2bbbb90a7a5a548f06c44e9004a065b0
+p-tzcnt-20261003/paired-changed/candidate-shared/inputs.json,0,json,f_revision,3a0298ea2bbbb90a7a5a548f06c44e9004a065b0
+p-tzcnt-20261003/paired-changed/candidate-shared/inputs.json,0,json,ir,/tmp/p-atomicxor8-20261003/vmlinux-save.o.0.4.opt.bc
+p-tzcnt-20261003/paired-changed/candidate-shared/inputs.json,0,json,image,/tmp/p-atomicxor8-20261003/build/arch/x86/boot/bzImage
+p-tzcnt-20261003/paired-changed/candidate-shared/inputs.json,0,json,link_unit,vmlinux
+p-tzcnt-20261003/paired-changed/candidate-shared/inputs.json,0,json,case_timeout,60
+p-tzcnt-20261003/paired-changed/candidate-shared/inputs.json,0,json,clang,Ubuntu clang version 18.1.3 (1ubuntu1)
+p-tzcnt-20261003/paired-changed/candidate-shared/inputs.json,0,json,llc,Ubuntu LLVM version 18.1.3
+p-tzcnt-20261003/paired-changed/candidate-shared/inputs.json,0,json,kop_ids_sha256,97295b1414f08e893136bc1f9651f0151b88cd64978dfb67347335de9b67bd6e
+p-tzcnt-20261003/paired-changed/candidate-shared/inputs.json,0,json,normalize_btf_lines,true
+p-tzcnt-20261003/paired-changed/candidate-shared/inputs.json,0,json,prune_dead_data,true
+p-tzcnt-20261003/paired-changed/candidate-shared/inputs.json,0,json,pack_defined_abi,true
+p-tzcnt-20261003/paired-changed/candidate-shared/inputs.json,0,json,pack_defined_return,true
+p-tzcnt-20261003/paired-changed/candidate-shared/inputs.json,0,json,lower_wide_mul_compare,false
+p-tzcnt-20261003/paired-changed/candidate-shared/inputs.json,0,json,machine_imports,true
+p-tzcnt-20261003/paired-changed/candidate-shared/inputs.json,0,json,entry_context,false
+p-tzcnt-20261003/paired-changed/candidate-shared/inputs.json,0,json,constant_callbacks,true
+p-tzcnt-20261003/paired-changed/candidate-shared/inputs.json,0,json,checked_output_root,4096
+p-tzcnt-20261003/paired-changed/candidate-shared/inputs.json,0,json,checked_root_mode,all-bounded
+p-tzcnt-20261003/paired-changed/candidate-shared/inputs.json,0,json,checked_root_entries,16
+p-tzcnt-20261003/paired-changed/candidate-shared/inputs.json,0,json,checked_output_root_revision,d71f81e0
+p-tzcnt-20261003/paired-changed/candidate-shared/inputs.json,0,json,global_data_probe,syscall
+p-tzcnt-20261003/paired-changed/candidate-shared/inputs.json,0,json,entry_pointer_fields,true
+p-tzcnt-20261003/paired-changed/candidate-shared/inputs.json,0,json,entry_pointer_graph,true
+p-tzcnt-20261003/paired-changed/candidate-shared/inputs.json,0,json,entry_graph_arguments,true
+p-tzcnt-20261003/paired-changed/candidate-shared/inputs.json,0,json,machine_revision,c0ee2314
+p-tzcnt-20261003/paired-changed/candidate-shared/inputs.json,0,json,root_source,/workspaces/repository/.build/p-conditional-root-20261003/base-candidate.cpp
+p-tzcnt-20261003/paired-changed/candidate-shared/inputs.json,0,json,context_plugin,/workspaces/repository/results/p-context-20261003/full/context-candidate.so
+p-tzcnt-20261003/paired-changed/candidate-shared/inputs.json,0,json,root_plugin,/workspaces/repository/.build/p-conditional-root-20261003/base-candidate.so
+p-tzcnt-20261003/paired-changed/candidate-shared/inputs.json,0,json,p_source,/workspaces/repository/.build/p-atomicxor8-20261003/candidate.cpp
+p-tzcnt-20261003/paired-changed/candidate-shared/inputs.json,0,json,machine_source,/workspaces/repository/.build/p-percpu-index-20261003/candidate.cpp
+p-tzcnt-20261003/paired-changed/candidate-shared/inputs.json,0,json,trace,/workspaces/repository/results/p-atomicxor8-20261003/trace/trace.txt
+p-tzcnt-20261003/paired-changed/candidate-shared/inputs.json,0,json,kernel_revision,515e6c58c
+p-tzcnt-20261003/paired-changed/candidate-shared/inputs.json,0,json,preflight,/workspaces/repository/.build/p-atomicxor8-20261003/candidate-blocked.json
+p-tzcnt-20261003/paired-changed/candidate-shared/inputs.json,0,json,abi_source_revision,8f6cd71e47d1a5fc214d8d2db50fada21e3693b9
+p-tzcnt-20261003/paired-changed/candidate-shared/inputs.json,0,json,shared_unit_ir,true
+p-tzcnt-20261003/replay-rq-lock/run.log,3,observation,text,DONE control-shared compiled= 0 verified= 0
+p-tzcnt-20261003/replay-rq-lock/run.log,4,observation,text,DONE candidate-shared compiled= 0 verified= 0
+p-tzcnt-20261003/replay-rq-lock/control-shared/work/4302/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-tzcnt-20261003/replay-rq-lock/control-shared/work/4302/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-tzcnt-20261003/replay-rq-lock/control-shared/work/4302/irq.bc -o /workspaces/repository/results/p-tzcnt-20261003/replay-rq-lock/control-shared/objects/4302.o
+p-tzcnt-20261003/replay-rq-lock/control-shared/work/4302/codegen.log,4,field,mtriple,bpf
+p-tzcnt-20261003/replay-rq-lock/control-shared/work/4302/codegen.log,4,field,mcpu,v3
+p-tzcnt-20261003/replay-rq-lock/control-shared/work/4302/codegen.log,4,field,filetype,obj
+p-tzcnt-20261003/replay-rq-lock/control-shared/work/4302/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-tzcnt-20261003/replay-rq-lock/control-shared/work/4302/irq.bc'.
+p-tzcnt-20261003/replay-rq-lock/control-shared/work/4302/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@_raw_spin_lock'
+p-tzcnt-20261003/replay-rq-lock/control-shared/work/4302/forms.tsv,0,json,rows,47
+p-tzcnt-20261003/replay-rq-lock/control-shared/work/4302/forms.tsv,0,json,columns.length,7
+p-tzcnt-20261003/replay-rq-lock/control-shared/work/4302/forms.tsv,0,json,columns[0],kind
+p-tzcnt-20261003/replay-rq-lock/control-shared/work/4302/forms.tsv,0,json,columns[1],asm_or_intrinsic_b64
+p-tzcnt-20261003/replay-rq-lock/control-shared/work/4302/forms.tsv,0,json,columns[2],constraints_b64
+p-tzcnt-20261003/replay-rq-lock/control-shared/work/4302/forms.tsv,0,json,columns[3],signature_b64
+p-tzcnt-20261003/replay-rq-lock/control-shared/work/4302/forms.tsv,0,json,columns[4],function
+p-tzcnt-20261003/replay-rq-lock/control-shared/work/4302/forms.tsv,0,json,columns[5],side_effect
+p-tzcnt-20261003/replay-rq-lock/control-shared/work/4302/forms.tsv,0,json,columns[6],call_kind
+p-tzcnt-20261003/replay-rq-lock/control-shared/work/4302/forms.tsv,0,json,malformed_rows,0
+p-tzcnt-20261003/replay-rq-lock/control-shared/work/4302/forms.tsv,0,json,header_recognized,false
+p-tzcnt-20261003/replay-rq-lock/control-shared/work/4302/forms.tsv,0,json,schema_known,true
+p-tzcnt-20261003/replay-rq-lock/control-shared/work/4302/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
+p-tzcnt-20261003/replay-rq-lock/control-shared/work/4302/forms.tsv,0,json,counts.kind.asm,45
+p-tzcnt-20261003/replay-rq-lock/control-shared/work/4302/forms.tsv,0,json,counts.kind.intrinsic,2
+p-tzcnt-20261003/replay-rq-lock/control-shared/work/4302/forms.tsv,0,json,counts.call_kind.call,47
+p-tzcnt-20261003/replay-rq-lock/control-shared/work/4302/forms.tsv,0,json,outcomes.length,0
+p-tzcnt-20261003/replay-rq-lock/control-shared/work/4302/forms.tsv,0,json,small_rows.length,47
+p-tzcnt-20261003/replay-rq-lock/control-shared/work/4302/codegen-asm.log,1,observation,text,error: couldn't allocate output register for constraint '{@cce}' at line 2147891471
+p-tzcnt-20261003/replay-rq-lock/control-shared/work/4302/codegen-asm.log,2,observation,text,error: couldn't allocate output register for constraint '{rsp}' at line 2149891896
+p-tzcnt-20261003/replay-rq-lock/control-shared/work/4302/codegen-asm.log,3,observation,text,LLVM ERROR: Named registers not implemented for this target
+p-tzcnt-20261003/replay-rq-lock/control-shared/work/4302/codegen-asm.log,6,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=asm /workspaces/repository/results/p-tzcnt-20261003/replay-rq-lock/control-shared/work/4302/irq.bc -o /workspaces/repository/results/p-tzcnt-20261003/replay-rq-lock/control-shared/work/4302/codegen.s
+p-tzcnt-20261003/replay-rq-lock/control-shared/work/4302/codegen-asm.log,6,field,mtriple,bpf
+p-tzcnt-20261003/replay-rq-lock/control-shared/work/4302/codegen-asm.log,6,field,mcpu,v3
+p-tzcnt-20261003/replay-rq-lock/control-shared/work/4302/codegen-asm.log,6,field,filetype,asm
+p-tzcnt-20261003/replay-rq-lock/control-shared/work/4302/codegen-asm.log,7,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-tzcnt-20261003/replay-rq-lock/control-shared/work/4302/irq.bc'.
+p-tzcnt-20261003/replay-rq-lock/control-shared/work/4302/codegen-asm.log,8,observation,text,2.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@_raw_spin_unlock'
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,rows,1
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,columns.length,16
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,columns[0],link_unit
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,columns[1],id
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,columns[2],function
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,columns[3],source
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,columns[4],internal_calls
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,columns[5],internal_callees
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,columns[6],donor_calls
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,columns[7],indirect_calls
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,columns[8],asm_sites
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,columns[9],closure_defs
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,columns[10],bpf_codegen
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,columns[11],guest_load
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,columns[12],verified
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,columns[13],first_failure
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,columns[14],koperation_classes
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,columns[15],evidence
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,malformed_rows,0
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,header_recognized,true
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,schema_known,true
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,schema_source,named header
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,counts.first_failure.backend_select,1
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,outcomes.length,1
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,outcomes[0].id,4302
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,outcomes[0].function,___task_rq_lock
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,outcomes[0].first_failure,backend_select
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,numeric.internal_calls.count,1
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,numeric.internal_calls.min,2.0
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,numeric.internal_calls.max,2.0
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,numeric.internal_calls.sum,2.0
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,numeric.donor_calls.count,1
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,numeric.donor_calls.min,0.0
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,numeric.donor_calls.max,0.0
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,numeric.donor_calls.sum,0.0
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,numeric.indirect_calls.count,1
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,numeric.indirect_calls.min,0.0
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,numeric.indirect_calls.max,0.0
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,numeric.indirect_calls.sum,0.0
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,small_rows.length,1
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,small_rows[0].length,16
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,small_rows[0][0],vmlinux
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,small_rows[0][1],4302
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,small_rows[0][2],___task_rq_lock
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,small_rows[0][3],/workspaces/repository/kernel/kernel/sched/core.c
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,small_rows[0][4],2
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,small_rows[0][5],"5041,5047"
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,small_rows[0][6],0
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,small_rows[0][7],0
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,small_rows[0][8],5
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,small_rows[0][9],22
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,small_rows[0][10],fail
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,small_rows[0][11],not_run
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,small_rows[0][12],not_run
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,small_rows[0][13],backend_select
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,small_rows[0][14],"atomic_cmpxchg32:ready,bit64_test:ready,pause:ready,percpu_access:typed_pointer_proof_needed"
+p-tzcnt-20261003/replay-rq-lock/control-shared/coverage.tsv,0,json,small_rows[0][15],/workspaces/repository/results/p-tzcnt-20261003/replay-rq-lock/control-shared/work/4302
+p-tzcnt-20261003/replay-rq-lock/control-shared/inputs.json,0,json,revision,3a0298ea2bbbb90a7a5a548f06c44e9004a065b0
+p-tzcnt-20261003/replay-rq-lock/control-shared/inputs.json,0,json,f_revision,3a0298ea2bbbb90a7a5a548f06c44e9004a065b0
+p-tzcnt-20261003/replay-rq-lock/control-shared/inputs.json,0,json,ir,/tmp/p-atomicxor8-20261003/vmlinux-save.o.0.4.opt.bc
+p-tzcnt-20261003/replay-rq-lock/control-shared/inputs.json,0,json,image,/tmp/p-atomicxor8-20261003/build/arch/x86/boot/bzImage
+p-tzcnt-20261003/replay-rq-lock/control-shared/inputs.json,0,json,link_unit,vmlinux
+p-tzcnt-20261003/replay-rq-lock/control-shared/inputs.json,0,json,case_timeout,60
+p-tzcnt-20261003/replay-rq-lock/control-shared/inputs.json,0,json,clang,Ubuntu clang version 18.1.3 (1ubuntu1)
+p-tzcnt-20261003/replay-rq-lock/control-shared/inputs.json,0,json,llc,Ubuntu LLVM version 18.1.3
+p-tzcnt-20261003/replay-rq-lock/control-shared/inputs.json,0,json,kop_ids_sha256,97295b1414f08e893136bc1f9651f0151b88cd64978dfb67347335de9b67bd6e
+p-tzcnt-20261003/replay-rq-lock/control-shared/inputs.json,0,json,normalize_btf_lines,true
+p-tzcnt-20261003/replay-rq-lock/control-shared/inputs.json,0,json,prune_dead_data,true
+p-tzcnt-20261003/replay-rq-lock/control-shared/inputs.json,0,json,pack_defined_abi,true
+p-tzcnt-20261003/replay-rq-lock/control-shared/inputs.json,0,json,pack_defined_return,true
+p-tzcnt-20261003/replay-rq-lock/control-shared/inputs.json,0,json,lower_wide_mul_compare,false
+p-tzcnt-20261003/replay-rq-lock/control-shared/inputs.json,0,json,machine_imports,true
+p-tzcnt-20261003/replay-rq-lock/control-shared/inputs.json,0,json,entry_context,false
+p-tzcnt-20261003/replay-rq-lock/control-shared/inputs.json,0,json,constant_callbacks,true
+p-tzcnt-20261003/replay-rq-lock/control-shared/inputs.json,0,json,checked_output_root,4096
+p-tzcnt-20261003/replay-rq-lock/control-shared/inputs.json,0,json,checked_root_mode,all-bounded
+p-tzcnt-20261003/replay-rq-lock/control-shared/inputs.json,0,json,checked_root_entries,16
+p-tzcnt-20261003/replay-rq-lock/control-shared/inputs.json,0,json,checked_output_root_revision,d71f81e0
+p-tzcnt-20261003/replay-rq-lock/control-shared/inputs.json,0,json,global_data_probe,syscall
+p-tzcnt-20261003/replay-rq-lock/control-shared/inputs.json,0,json,entry_pointer_fields,true
+p-tzcnt-20261003/replay-rq-lock/control-shared/inputs.json,0,json,entry_pointer_graph,true
+p-tzcnt-20261003/replay-rq-lock/control-shared/inputs.json,0,json,entry_graph_arguments,true
+p-tzcnt-20261003/replay-rq-lock/control-shared/inputs.json,0,json,machine_revision,c0ee2314
+p-tzcnt-20261003/replay-rq-lock/control-shared/inputs.json,0,json,root_source,/workspaces/repository/.build/p-conditional-root-20261003/base-candidate.cpp
+p-tzcnt-20261003/replay-rq-lock/control-shared/inputs.json,0,json,context_plugin,/workspaces/repository/results/p-context-20261003/full/context-candidate.so
+p-tzcnt-20261003/replay-rq-lock/control-shared/inputs.json,0,json,root_plugin,/workspaces/repository/.build/p-conditional-root-20261003/base-candidate.so
+p-tzcnt-20261003/replay-rq-lock/control-shared/inputs.json,0,json,p_source,/workspaces/repository/.build/p-atomicxor8-20261003/control.cpp
+p-tzcnt-20261003/replay-rq-lock/control-shared/inputs.json,0,json,machine_source,/workspaces/repository/.build/p-percpu-index-20261003/candidate.cpp
+p-tzcnt-20261003/replay-rq-lock/control-shared/inputs.json,0,json,trace,/workspaces/repository/results/p-atomicxor8-20261003/trace/trace.txt
+p-tzcnt-20261003/replay-rq-lock/control-shared/inputs.json,0,json,kernel_revision,515e6c58c
+p-tzcnt-20261003/replay-rq-lock/control-shared/inputs.json,0,json,preflight,/workspaces/repository/.build/p-atomicxor8-20261003/control-blocked.json
+p-tzcnt-20261003/replay-rq-lock/control-shared/inputs.json,0,json,abi_source_revision,8f6cd71e47d1a5fc214d8d2db50fada21e3693b9
+p-tzcnt-20261003/replay-rq-lock/control-shared/inputs.json,0,json,shared_unit_ir,true
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/work/4302/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/work/4302/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-tzcnt-20261003/replay-rq-lock/candidate-shared/work/4302/irq.bc -o /workspaces/repository/results/p-tzcnt-20261003/replay-rq-lock/candidate-shared/objects/4302.o
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/work/4302/codegen.log,4,field,mtriple,bpf
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/work/4302/codegen.log,4,field,mcpu,v3
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/work/4302/codegen.log,4,field,filetype,obj
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/work/4302/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-tzcnt-20261003/replay-rq-lock/candidate-shared/work/4302/irq.bc'.
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/work/4302/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@_raw_spin_lock'
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/work/4302/forms.tsv,0,json,rows,47
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/work/4302/forms.tsv,0,json,columns.length,7
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/work/4302/forms.tsv,0,json,columns[0],kind
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/work/4302/forms.tsv,0,json,columns[1],asm_or_intrinsic_b64
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/work/4302/forms.tsv,0,json,columns[2],constraints_b64
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/work/4302/forms.tsv,0,json,columns[3],signature_b64
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/work/4302/forms.tsv,0,json,columns[4],function
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/work/4302/forms.tsv,0,json,columns[5],side_effect
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/work/4302/forms.tsv,0,json,columns[6],call_kind
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/work/4302/forms.tsv,0,json,malformed_rows,0
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/work/4302/forms.tsv,0,json,header_recognized,false
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/work/4302/forms.tsv,0,json,schema_known,true
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/work/4302/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/work/4302/forms.tsv,0,json,counts.kind.asm,45
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/work/4302/forms.tsv,0,json,counts.kind.intrinsic,2
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/work/4302/forms.tsv,0,json,counts.call_kind.call,47
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/work/4302/forms.tsv,0,json,outcomes.length,0
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/work/4302/forms.tsv,0,json,small_rows.length,47
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/work/4302/codegen-asm.log,1,observation,text,error: couldn't allocate output register for constraint '{@cce}' at line 2147891471
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/work/4302/codegen-asm.log,2,observation,text,error: couldn't allocate output register for constraint '{rsp}' at line 2149891896
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/work/4302/codegen-asm.log,3,observation,text,LLVM ERROR: Named registers not implemented for this target
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/work/4302/codegen-asm.log,6,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=asm /workspaces/repository/results/p-tzcnt-20261003/replay-rq-lock/candidate-shared/work/4302/irq.bc -o /workspaces/repository/results/p-tzcnt-20261003/replay-rq-lock/candidate-shared/work/4302/codegen.s
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/work/4302/codegen-asm.log,6,field,mtriple,bpf
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/work/4302/codegen-asm.log,6,field,mcpu,v3
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/work/4302/codegen-asm.log,6,field,filetype,asm
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/work/4302/codegen-asm.log,7,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/p-tzcnt-20261003/replay-rq-lock/candidate-shared/work/4302/irq.bc'.
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/work/4302/codegen-asm.log,8,observation,text,2.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@_raw_spin_unlock'
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,rows,1
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,columns.length,16
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,columns[0],link_unit
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,columns[1],id
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,columns[2],function
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,columns[3],source
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,columns[4],internal_calls
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,columns[5],internal_callees
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,columns[6],donor_calls
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,columns[7],indirect_calls
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,columns[8],asm_sites
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,columns[9],closure_defs
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,columns[10],bpf_codegen
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,columns[11],guest_load
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,columns[12],verified
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,columns[13],first_failure
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,columns[14],koperation_classes
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,columns[15],evidence
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,malformed_rows,0
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,header_recognized,true
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,schema_known,true
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,schema_source,named header
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,counts.first_failure.backend_select,1
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,outcomes.length,1
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,outcomes[0].id,4302
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,outcomes[0].function,___task_rq_lock
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,outcomes[0].first_failure,backend_select
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,numeric.internal_calls.count,1
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,numeric.internal_calls.min,2.0
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,numeric.internal_calls.max,2.0
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,numeric.internal_calls.sum,2.0
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,numeric.donor_calls.count,1
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,numeric.donor_calls.min,0.0
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,numeric.donor_calls.max,0.0
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,numeric.donor_calls.sum,0.0
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,numeric.indirect_calls.count,1
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,numeric.indirect_calls.min,0.0
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,numeric.indirect_calls.max,0.0
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,numeric.indirect_calls.sum,0.0
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,small_rows.length,1
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,small_rows[0].length,16
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,small_rows[0][0],vmlinux
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,small_rows[0][1],4302
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,small_rows[0][2],___task_rq_lock
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,small_rows[0][3],/workspaces/repository/kernel/kernel/sched/core.c
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,small_rows[0][4],2
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,small_rows[0][5],"5041,5047"
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,small_rows[0][6],0
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,small_rows[0][7],0
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,small_rows[0][8],5
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,small_rows[0][9],22
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,small_rows[0][10],fail
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,small_rows[0][11],not_run
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,small_rows[0][12],not_run
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,small_rows[0][13],backend_select
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,small_rows[0][14],"atomic_cmpxchg32:ready,bit64_test:ready,pause:ready,percpu_access:typed_pointer_proof_needed"
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/coverage.tsv,0,json,small_rows[0][15],/workspaces/repository/results/p-tzcnt-20261003/replay-rq-lock/candidate-shared/work/4302
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/inputs.json,0,json,revision,3a0298ea2bbbb90a7a5a548f06c44e9004a065b0
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/inputs.json,0,json,f_revision,3a0298ea2bbbb90a7a5a548f06c44e9004a065b0
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/inputs.json,0,json,ir,/tmp/p-atomicxor8-20261003/vmlinux-save.o.0.4.opt.bc
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/inputs.json,0,json,image,/tmp/p-atomicxor8-20261003/build/arch/x86/boot/bzImage
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/inputs.json,0,json,link_unit,vmlinux
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/inputs.json,0,json,case_timeout,60
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/inputs.json,0,json,clang,Ubuntu clang version 18.1.3 (1ubuntu1)
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/inputs.json,0,json,llc,Ubuntu LLVM version 18.1.3
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/inputs.json,0,json,kop_ids_sha256,97295b1414f08e893136bc1f9651f0151b88cd64978dfb67347335de9b67bd6e
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/inputs.json,0,json,normalize_btf_lines,true
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/inputs.json,0,json,prune_dead_data,true
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/inputs.json,0,json,pack_defined_abi,true
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/inputs.json,0,json,pack_defined_return,true
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/inputs.json,0,json,lower_wide_mul_compare,false
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/inputs.json,0,json,machine_imports,true
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/inputs.json,0,json,entry_context,false
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/inputs.json,0,json,constant_callbacks,true
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/inputs.json,0,json,checked_output_root,4096
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/inputs.json,0,json,checked_root_mode,all-bounded
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/inputs.json,0,json,checked_root_entries,16
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/inputs.json,0,json,checked_output_root_revision,d71f81e0
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/inputs.json,0,json,global_data_probe,syscall
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/inputs.json,0,json,entry_pointer_fields,true
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/inputs.json,0,json,entry_pointer_graph,true
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/inputs.json,0,json,entry_graph_arguments,true
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/inputs.json,0,json,machine_revision,c0ee2314
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/inputs.json,0,json,root_source,/workspaces/repository/.build/p-conditional-root-20261003/base-candidate.cpp
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/inputs.json,0,json,context_plugin,/workspaces/repository/results/p-context-20261003/full/context-candidate.so
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/inputs.json,0,json,root_plugin,/workspaces/repository/.build/p-conditional-root-20261003/base-candidate.so
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/inputs.json,0,json,p_source,/workspaces/repository/.build/p-atomicxor8-20261003/candidate.cpp
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/inputs.json,0,json,machine_source,/workspaces/repository/.build/p-percpu-index-20261003/candidate.cpp
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/inputs.json,0,json,trace,/workspaces/repository/results/p-atomicxor8-20261003/trace/trace.txt
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/inputs.json,0,json,kernel_revision,515e6c58c
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/inputs.json,0,json,preflight,/workspaces/repository/.build/p-atomicxor8-20261003/candidate-blocked.json
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/inputs.json,0,json,abi_source_revision,8f6cd71e47d1a5fc214d8d2db50fada21e3693b9
+p-tzcnt-20261003/replay-rq-lock/candidate-shared/inputs.json,0,json,shared_unit_ir,true
+p-tzcnt-20261003.tar.gz:artifact-counts,0,json,regular_files,5914
+p-tzcnt-20261003.tar.gz:artifact-counts,0,json,member_bytes,105583218
+p-tzcnt-20261003.tar.gz:artifact-counts,0,json,extensions..log,5262
+p-tzcnt-20261003.tar.gz:artifact-counts,0,json,extensions..txt,276
+p-tzcnt-20261003.tar.gz:artifact-counts,0,json,extensions..sha256,5
+p-tzcnt-20261003.tar.gz:artifact-counts,0,json,extensions..json,10
+p-tzcnt-20261003.tar.gz:artifact-counts,0,json,extensions..tsv,97
+p-tzcnt-20261003.tar.gz:artifact-counts,0,json,extensions..o,261
+p-tzcnt-20261003.tar.gz:artifact-counts,0,json,extensions..py,3
+p-tzcnt-20261003.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,261

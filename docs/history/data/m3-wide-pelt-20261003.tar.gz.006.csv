@@ -1,0 +1,12 @@
+member,line_in_preview,record,key,value
+m3-wide-pelt-20261003/paired-counts.json,0,json,candidate-full.image_sha256,1ace4c65b32ad5b0f781524ec9af8dea70dc4d1945145c9669e1d0a3b28b172e
+m3-wide-pelt-20261003/paired-counts.json,0,json,candidate-full.guest_batches,3
+m3-wide-pelt-20261003/control.log,271,observation,text,DONE control-full compiled= 213 verified= 59
+m3-wide-pelt-20261003.tar.gz:artifact-counts,0,json,regular_files,7724
+m3-wide-pelt-20261003.tar.gz:artifact-counts,0,json,member_bytes,16445213
+m3-wide-pelt-20261003.tar.gz:artifact-counts,0,json,extensions..tsv,112
+m3-wide-pelt-20261003.tar.gz:artifact-counts,0,json,extensions..txt,455
+m3-wide-pelt-20261003.tar.gz:artifact-counts,0,json,extensions..log,7136
+m3-wide-pelt-20261003.tar.gz:artifact-counts,0,json,extensions..sha256,7
+m3-wide-pelt-20261003.tar.gz:artifact-counts,0,json,extensions..json,11
+m3-wide-pelt-20261003.tar.gz:artifact-counts,0,json,extensions..py,3

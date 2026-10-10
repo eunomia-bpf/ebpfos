@@ -1,7 +1,5 @@
 # p-percpu-index-20261003.tar.gz
 
-Extract review, 2026-10-10: numbered verifier instructions/register states and IR dump lines were removed from the committed key-data extract. Verdicts, named counts/timings, failure reasons and recorded tool/input observations remain. This review used the saved CSV; it does not claim a fresh read of removed raw data.
-
 Recorded 2026-10-10 from `results/p-percpu-index-20261003.tar.gz`. Run date 2026-10-03 (name); lane P; stored allocation 154,877,952 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
@@ -15,45 +13,30 @@ Recorded command/input/tool observations:
 - `p-percpu-index-20261003/pilot/control-shared/guests/0/guest.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct  3 09:31:17 UTC 2026
 - `p-percpu-index-20261003/pilot/control-shared/work/4501/codegen.log`: 0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-percpu-index-20261003/pilot/control-shared/work/4501/abi.bc -o /workspaces/repository/results/p-percpu-index-20261003/pilot/control-shared/objects/4501.o
 - `p-percpu-index-20261003/pilot/control-shared/work/4499/codegen.log`: 0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-percpu-index-20261003/pilot/control-shared/work/4499/abi.bc -o /workspaces/repository/results/p-percpu-index-20261003/pilot/control-shared/objects/4499.o
-- `p-percpu-index-20261003/pilot/control-shared/work/4748/codegen.log`: 0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-percpu-index-20261003/pilot/control-shared/work/4748/abi.bc -o /workspaces/repository/results/p-percpu-index-20261003/pilot/control-shared/objects/4748.o
-- `p-percpu-index-20261003/pilot/candidate-shared/guests/0/guest.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct  3 09:31:17 UTC 2026
-- `p-percpu-index-20261003/pilot/candidate-shared/work/4501/codegen.log`: 0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-percpu-index-20261003/pilot/candidate-shared/work/4501/abi.bc -o /workspaces/repository/results/p-percpu-index-20261003/pilot/candidate-shared/objects/4501.o
-- `p-percpu-index-20261003/pilot/candidate-shared/work/4499/codegen.log`: 0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-percpu-index-20261003/pilot/candidate-shared/work/4499/abi.bc -o /workspaces/repository/results/p-percpu-index-20261003/pilot/candidate-shared/objects/4499.o
-- `p-percpu-index-20261003/pilot/candidate-shared/work/4748/codegen.log`: 0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-percpu-index-20261003/pilot/candidate-shared/work/4748/abi.bc -o /workspaces/repository/results/p-percpu-index-20261003/pilot/candidate-shared/objects/4748.o
 
 Observed results (source statements, including failed attempts):
 
+- `p-percpu-index-20261003/pilot/control-shared/guests/0/guest.log`: libbpf: object '4499__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step...
+- `p-percpu-index-20261003/pilot/control-shared/guests/0/guest.log`: libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
+- `p-percpu-index-20261003/pilot/control-shared/guests/0/qemu-exit-code.txt`: 0
 - `p-percpu-index-20261003/pilot/control-shared/guests/0/guest.log`: ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)
 - `p-percpu-index-20261003/pilot/control-shared/guests/0/guest.log`: ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
-- `p-percpu-index-20261003/pilot/control-shared/guests/0/guest.log`: libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-- `p-percpu-index-20261003/pilot/control-shared/guests/0/guest.log`: math between map_value pointer and register with unbounded min value is not allowed
-- `p-percpu-index-20261003/pilot/control-shared/guests/0/qemu-exit-code.txt`: 0
-- `p-percpu-index-20261003/pilot/control-shared/guests/0/guest.log`: Command line: console=ttyS0 init=/init panic=-1
-- `p-percpu-index-20261003/pilot/control-shared/guests/0/guest.log`: Kernel command line: console=ttyS0 init=/init panic=-1
-- `p-percpu-index-20261003/full/candidate-shared/coverage.tsv`: counts.first_failure.verifier_timeout=1
-- `p-percpu-index-20261003/full/candidate-shared/coverage.tsv`: numeric.internal_calls.count=993
-- `p-percpu-index-20261003/full/candidate-shared/coverage.tsv`: numeric.donor_calls.count=993
-- `p-percpu-index-20261003/full/candidate-shared/coverage.tsv`: numeric.indirect_calls.count=993
-- `p-percpu-index-20261003/full/paired.log`: DONE control-shared compiled= 233 verified= 76
-- `p-percpu-index-20261003/full/paired.log`: DONE candidate-shared compiled= 233 verified= 77
+- `p-percpu-index-20261003.tar.gz:artifact-counts`: regular_files=9315
+- `p-percpu-index-20261003.tar.gz:artifact-counts`: member_bytes=406861074
+- `p-percpu-index-20261003.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=944
 
-The extract contains 41,725 observation/field/table rows from 88 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 48,648 observation/field/table rows from 89 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
-Inspection listed 9,315 regular files and read 8,265 selected text members. Images, IR, BTF and objects were not copied. Selected logs up to 2 MB were read in full; the CSV line column identifies their source lines. They preserve key observations rather than large raw logs.
+Inspection listed 9,315 regular files and read 8,266 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
-Extraction limitations; raw is retained for further review:
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-- p-percpu-index-20261003/full/control-shared/guests/1/guest.log: 5558946 bytes of text not read
-- p-percpu-index-20261003/full/control-shared/guests/2/guest.log: 2924628 bytes of text not read
-- p-percpu-index-20261003/full/control-shared/work/12983/forms.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- p-percpu-index-20261003/full/control-shared/work/11949/forms.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- p-percpu-index-20261003/full/control-shared/work/4466/forms.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- p-percpu-index-20261003/full/control-shared/work/6430/forms.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- p-percpu-index-20261003/full/control-shared/work/11952/forms.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- p-percpu-index-20261003/full/control-shared/work/4763/forms.tsv: no unambiguous named header; cells retained by position, column meanings need review
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
 
-76 limitations in total; large-text/table limitations are recorded in the CSV. The displayed list is abbreviated.
+Reader inspection version: 9.
 
-CSV extracts: [p-percpu-index-20261003.tar.gz.key-001.csv](p-percpu-index-20261003.tar.gz.key-001.csv), [p-percpu-index-20261003.tar.gz.key-002.csv](p-percpu-index-20261003.tar.gz.key-002.csv), [p-percpu-index-20261003.tar.gz.key-003.csv](p-percpu-index-20261003.tar.gz.key-003.csv), [p-percpu-index-20261003.tar.gz.key-004.csv](p-percpu-index-20261003.tar.gz.key-004.csv), [p-percpu-index-20261003.tar.gz.key-005.csv](p-percpu-index-20261003.tar.gz.key-005.csv).
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
+
+CSV extracts: [p-percpu-index-20261003.tar.gz.001.csv](p-percpu-index-20261003.tar.gz.001.csv), [p-percpu-index-20261003.tar.gz.002.csv](p-percpu-index-20261003.tar.gz.002.csv), [p-percpu-index-20261003.tar.gz.003.csv](p-percpu-index-20261003.tar.gz.003.csv), [p-percpu-index-20261003.tar.gz.004.csv](p-percpu-index-20261003.tar.gz.004.csv), [p-percpu-index-20261003.tar.gz.005.csv](p-percpu-index-20261003.tar.gz.005.csv), [p-percpu-index-20261003.tar.gz.006.csv](p-percpu-index-20261003.tar.gz.006.csv).
