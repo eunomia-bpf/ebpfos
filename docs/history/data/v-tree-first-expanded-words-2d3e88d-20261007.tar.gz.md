@@ -25,7 +25,7 @@ The original recorded control covers `rb_first_postorder`. Its summary records 1
 | `v-tree-first-expanded-words-2d3e88d-20261007/coverage-join.log` | `diagnostic` | join((run/'source-closure.tsv').read_text(),(run/'final-closure.tsv').read_text(),json.loads((load/'verified-bodies.json').read_text()),(run/'native-kvm.log').read_text(),(run/'bpf-kvm.log').read_text(),json.loads((run/' |
 
 
-[Key extract](v-tree-first-expanded-words-2d3e88d-20261007.tar.gz.key.csv): 452 rows, 47,334 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+[Key extract](v-tree-first-expanded-words-2d3e88d-20261007.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 

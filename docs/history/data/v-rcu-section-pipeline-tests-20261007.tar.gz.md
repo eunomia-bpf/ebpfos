@@ -25,7 +25,7 @@ Host atomic pipeline diagnostic: 600,000 cases and zero differences; flag/old-va
 | `v-rcu-section-pipeline-tests-20261007/reject-unknown.log` | `diagnostic` | 0.	Program arguments: opt-18 -load-pass-plugin /workspaces/repository/.build/v-contract-sections/closure_asm.so -passes=v-closure-asm,verify /workspaces/repository/results/v-rcu-section-pipeline-tests-20261007/negative.l |
 
 
-[Key extract](v-rcu-section-pipeline-tests-20261007.tar.gz.key.csv): 91 rows, 9,330 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+[Key extract](v-rcu-section-pipeline-tests-20261007.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 
