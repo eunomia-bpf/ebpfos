@@ -230,6 +230,10 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [MC callbacks silently discarded source bytes before instruction binding](lessons/mc-streamer-discarded-data-directives.md) — Unsupported emitted data must not disappear from an exact instruction comparison.
 - [A relocation outside a function changed its opcode](lessons/relocation-overlap-instruction.md) — Relocation write intervals could cross a decoded function boundary.
 - [Non-text section sequences looked like executable instructions](lessons/nontext-sections.md) — Section data and push/pop directives needed interpretation before MC binding.
+- [A rodata section name did not establish immutable contents](lessons/elf-rodata-name-is-not-immutability.md) — Actual writable ELF flags withheld a linked constant-table candidate despite its section name.
+- [NOBITS storage supplied no file-backed literal contents](lessons/elf-nobits-is-not-file-backed-literal.md) — An allocation extent did not authorize copying nonexistent file bytes into an immutable compiler object.
+- [A store cannot target a materialized immutable literal](lessons/mc-literal-store-needs-writable-binding.md) — A recovered read address supplied no source writable binding or field authority.
+- [A literal address in bounds did not cover the complete read](lessons/mc-literal-needs-complete-access-span.md) — The MC access width had to fit the remaining section contents while zero-byte one-past address formation stayed valid.
 - [MC expressions outlived their parser context](lessons/mc-parser-lifetime.md) — Release-mode comparisons missed a real compiler use-after-free.
 - [Instruction values alone did not preserve machine effects](lessons/machine-flags-and-atomicity.md) — Flags, widths, addresses, DF and LOCK semantics needed explicit lifting; unmodeled port effects still preserve the incoming DF fact.
 - [An integer union appeared as an initialized byte array](lessons/initialized-array-atomic-span.md) — The locked-byte matcher needed exact initialized array spans rather than only explicit word cells.
