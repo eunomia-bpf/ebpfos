@@ -1253,7 +1253,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [A Make dry-run executed recursive recipes](lessons/recursive-make-dry-run.md) — GNU Make’s dry-run mode can execute recipe lines containing recursive Make invocations.
 - [A source wildcard compiled generated module files](lessons/generated-module-source-wildcard.md) — External kernel-module builds leave C files beside sources.
 - [A booted guest was not ready to run the workload](lessons/guest-boot-versus-service-readiness.md) — Cloud-init completion and a login prompt do not establish that the host can execute commands or access the shared filesystem inside a guest.
-- [The selected QEMU binary lacked the network backend](lessons/qemu-build-missing-network-backend.md) — A VM runner can find QEMU on PATH and still fail before boot because that build lacks the networking mode requested by the guest command.
+- [The selected QEMU binary lacked the network backend](lessons/qemu-build-missing-network-backend.md) — System QEMU cleared startup; guest readiness and later compat preparation remained separate outcomes.
 - [Bare tracepoints generated names with a `_tp` suffix](lessons/bare-tracepoint-name-suffix.md) — The declared hook's generated call name differed from the module's initial invocation.
 - [A host control exited before receiving its required IR input](lessons/test-runner-required-input.md) — A missing runtime argument stopped the diagnostic before it checked the compiler property.
 - [Kernel notices interrupted structured guest records](lessons/interleaved-serial-records.md) — September token suppression narrowed console evidence; later exact parsing reconstruction retained complete cases and unchanged compressed raw.
