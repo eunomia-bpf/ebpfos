@@ -223,7 +223,7 @@ def inspect(names):
                             import itertools
                             reader = itertools.chain([first], reader)
                         counters = {h: collections.Counter() for h in header
-                                    if h and re.search(r"status|verdict|result|cause|kind|category|opcode|idiom|reason|pass|fail", h, re.I)}
+                                    if h and re.search(r"status|verdict|result|cause|kind|category|opcode|idiom|reason|pass|fail|admit|stage|mismatch|differences", h, re.I)}
                         selected = [h for h in header if h and re.fullmatch(r"function|name|symbol|root|status|verdict|result|admitted|cause|failure", h, re.I)]
                         outcomes = []
                         small_rows = []

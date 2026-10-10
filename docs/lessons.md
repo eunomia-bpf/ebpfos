@@ -616,6 +616,7 @@ The [loop and retirement review](history/2026-10-10-lessons-loop-and-retirement-
 - [Whole-image cleanup lacked publication of its analysis and CSV](lessons/raw-retention-before-data-publication.md) — Required explicit-path data publication now precedes raw deletion; publication failure retains the payloads.
 - [Success markers hid a failed QEMU process](lessons/qemu-exit-ignored-after-success-markers.md) — A guest can print passing stage markers before the VM process fails.
 - [Some compiler result tables have no header row](lessons/headerless-result-tables.md) — Positional retention repaired dropped first records while marking information that duplicate inferred keys could not recover.
+- [Outcome columns were omitted from table counts](lessons/result-outcome-column-selection.md) — Named admission and historical-stage columns needed explicit selection to survive aggregation into small key-data extracts.
 - [An interrupted replay left its request outside the pending queue](lessons/interrupted-replay-request.md) — The running marker stranded a failed request, requiring explicit incomplete evidence and a separate fresh timing trial.
 - [Equivalent JSON records produced different identity bytes](lessons/dictionary-order-dependent-record-digest.md) — A record digest depends on serialization bytes, not just the represented dictionary.
 - [Explanatory brackets were mistaken for literal log syntax](lessons/explanatory-notation-as-log-syntax.md) — A parser based on a prose example can reject real producer output when notation is mistaken for bytes.
