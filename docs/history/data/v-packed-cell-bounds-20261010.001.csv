@@ -1,0 +1,23 @@
+member,line_in_preview,record,key,value
+v-packed-cell-bounds-20261010/identity.json,0,json,base_commit,6a59ded16c68f4d62a516ac3ffcd9975fa22781d
+v-packed-cell-bounds-20261010/identity.json,0,json,wk_frozen,20261010T181917Z
+v-packed-cell-bounds-20261010/identity.json,0,json,canonical,/workspaces/canonical/20261006-2d3e88d9f
+v-packed-cell-bounds-20261010/identity.json,0,json,selected_root,acpi_ps_get_arg
+v-packed-cell-bounds-20261010/identity.json,0,json,unit,16930
+v-packed-cell-bounds-20261010/scoped.json,0,json,before.id,169300
+v-packed-cell-bounds-20261010/scoped.json,0,json,before.slots,84
+v-packed-cell-bounds-20261010/scoped.json,0,json,after.id,169301
+v-packed-cell-bounds-20261010/scoped.json,0,json,after.slots,310
+v-packed-cell-bounds-20261010:artifact-counts,0,json,regular_files,216
+v-packed-cell-bounds-20261010:artifact-counts,0,json,member_bytes,21260040
+v-packed-cell-bounds-20261010:artifact-counts,0,json,extensions..json,2
+v-packed-cell-bounds-20261010:artifact-counts,0,json,extensions..gz,17
+v-packed-cell-bounds-20261010:artifact-counts,0,json,extensions..ll,1
+v-packed-cell-bounds-20261010:artifact-counts,0,json,extensions..bc,12
+v-packed-cell-bounds-20261010:artifact-counts,0,json,extensions..o,2
+v-packed-cell-bounds-20261010:artifact-counts,0,json,extensions..so,26
+v-packed-cell-bounds-20261010:artifact-counts,0,json,extensions.[no suffix],5
+v-packed-cell-bounds-20261010:artifact-counts,0,json,extensions..h,149
+v-packed-cell-bounds-20261010:artifact-counts,0,json,extensions..cpp,2
+v-packed-cell-bounds-20261010:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,2
+v-packed-cell-bounds-20261010:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,26
