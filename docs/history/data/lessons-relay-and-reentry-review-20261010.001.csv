@@ -1,0 +1,218 @@
+member,line_in_preview,record,key,value
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,summary.source,4f9da7aa70f4df8c06d217010c18c8a3d1fd2613
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,summary.base,73f21d6e42289102715401366ffebc4ebab371b0
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,summary.delta_commits,63
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,summary.parent_commits,6731
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,summary.era_commits,3673
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,summary.history_files,12426
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,summary.history_markdown,3314
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,summary.idiom_files,32
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,summary.design_changes,45
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,summary.delta_design_changes,0
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,summary.expanded_bytes_including_designs,6100116431
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,summary.changed_history_idiom_paths,85
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,records.length,12458
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs.length,45
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[0].commit,84d7786fcd7a4180c8c558034b4069d5f6130988
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[0].bytes,25043
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[0].exists,true
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[1].commit,6243b3af87a57b879b204394e93372459510eac5
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[1].bytes,23803
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[1].exists,true
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[2].commit,ce08e6a5cf1f0e183a512443a69e4ec90491c817
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[2].bytes,23652
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[2].exists,true
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[3].commit,3ef891ece9ef43d299a66229164aac654de5a4b5
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[3].bytes,22789
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[3].exists,true
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[4].commit,3ccb12e387022a4c52af38ec862849a12130eca8
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[4].bytes,22050
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[4].exists,true
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[5].commit,2b4ae4d7f7db1c9793aacd2015754cc0d883b9b2
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[5].bytes,21301
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[5].exists,true
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[6].commit,7a03732b5b286b4bc5c790713b3025f103f7a60a
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[6].bytes,17026
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[6].exists,true
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[7].commit,b741552c9b8cc7f1b5f9e035f8452dbef2c22e4b
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[7].bytes,15317
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[7].exists,true
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[8].commit,342f87467b5ad5f648a01952d6a6f5f705150290
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[8].bytes,12274
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[8].exists,true
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[9].commit,d26c66864c557549bb1934c0218b1bf000f0edf9
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[9].bytes,12090
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[9].exists,true
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[10].commit,4fc6ead13addfc3ff6a61d34c64148c3a3bde032
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[10].bytes,9466
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[10].exists,true
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[11].commit,c2f61029bb69ef5d146c1322e1b0605a69b0d923
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[11].bytes,23162
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[11].exists,true
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[12].commit,f21b7b53657e668993f73ec3f34d9ffc0e37f163
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[12].bytes,21305
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[12].exists,true
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[13].commit,11276922002b5b2c9c12688296fba8fa012a8aa8
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[13].bytes,20406
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[13].exists,true
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[14].commit,5ad06bb3e2511ffec8b9a4c37fe7550a0b287c04
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[14].bytes,20138
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[14].exists,true
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[15].commit,914c7349cf4017d12c6e1e3af0a9e406d661f422
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[15].bytes,19864
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[15].exists,true
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[16].commit,0a25d0552667ebc9aa46281a386863cad5534040
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[16].bytes,19861
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[16].exists,true
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[17].commit,8e61b2bbde083586395485d1ab195dc55679d1fa
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[17].bytes,19064
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[17].exists,true
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[18].commit,90b5ecb76a33e11cee1c0f3fa9c1685e9f868906
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[18].bytes,17998
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[18].exists,true
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[19].commit,369b8a7b03f81e6e21533a29d2b33fdb6fa64ca2
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[19].bytes,17866
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[19].exists,true
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[20].commit,90b0e7c9c0d423dc0edab11eb1a2e274c8e430fd
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[20].bytes,17865
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[20].exists,true
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[21].commit,bc7f51ea44667faf4b6132fd4a54b49a7c5d524d
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[21].bytes,17756
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[21].exists,true
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[22].commit,e764194333cc0a015b7eb3e5d2de92ea5e9d3238
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[22].bytes,17126
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[22].exists,true
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[23].commit,1997f434b10095e893aa660cc731d45262c11af4
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[23].bytes,15895
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[23].exists,true
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[24].commit,5835e09043a5a7799ae93cc6ee6d2d117151a649
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[24].bytes,14945
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[24].exists,true
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[25].commit,3ad21d2b52eb5641d9d2480e86bdec484906e916
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[25].bytes,14233
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[25].exists,true
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[26].commit,fe0445b2d7aa07d55c4e03200041ad34cd03bca6
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[26].bytes,12795
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[26].exists,true
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[27].commit,10322c0ba88804b0d1a52c74a54bc75cb3584da7
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[27].bytes,12879
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[27].exists,true
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[28].commit,a1afd7ce876532bd680c457f32a37cad46530c26
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[28].bytes,14369
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[28].exists,true
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[29].commit,52643a7eaff39b150dbd6ec11c09480b627df24e
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[29].bytes,12575
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[29].exists,true
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[30].commit,ab01173550624ac086f014f2f00dd7463e9caf9f
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[30].bytes,11736
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[30].exists,true
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[31].commit,446112ed6c675ee6c99b55659c210e9c97199009
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[31].bytes,11737
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[31].exists,true
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[32].commit,a3355f02df4135fdddfa1a49cca33b9eedb94e12
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[32].bytes,10587
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[32].exists,true
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[33].commit,bd4f4bf4f5b48acf18c792a9e144b899e0cbdaa1
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[33].bytes,10065
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[33].exists,true
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[34].commit,2c22453f63897fbbb1d607c30f1ec3fa21e32bfe
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[34].bytes,9552
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[34].exists,true
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[35].commit,ceac5b206f258ca4aa051cda637c82a0aa9fad58
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[35].bytes,4866
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[35].exists,true
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[36].commit,e83b68e5ff7a277b3e5b2e5473e6a9b65375c9d6
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[36].bytes,4547
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[36].exists,true
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[37].commit,cc08ab005963cfcec43128773bf779e22f97c959
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[37].bytes,4296
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[37].exists,true
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[38].commit,1e9d979e8551a4d57a5ac97a614d21a1f4d794b7
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[38].bytes,0
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[38].exists,false
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[39].commit,d8a39e530d59a78f70c4697f10854d95335fd766
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[39].bytes,8720
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[39].exists,true
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[40].commit,45d2f0f0c145d39121006669fb2ea4196eeb7940
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[40].bytes,8522
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[40].exists,true
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[41].commit,8c26e08fa1a58ef815db37163c005e87a944b3be
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[41].bytes,6180
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[41].exists,true
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[42].commit,623fcce6346cf37d8d6477c8abad3dd59dfed98d
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[42].bytes,6157
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[42].exists,true
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[43].commit,79d7dd9ce82c7f3dc570126d268800f1baa37262
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[43].bytes,5823
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[43].exists,true
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[44].commit,179e642a7bdce118edd28ad2df8c7d8180caf7bf
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[44].bytes,5807
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,designs[44].exists,true
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,chronology.length,6731
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology.length,63
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[0],af8f567739d13a1f49749f4c764a241e9106058e 2026-10-10 docs: add recovered planner counter problem to October history
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[1],edcfdea5f1c66502d395f67671f296414738365c 2026-10-10 docs(data): condense saved GS clobber records
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[2],222e2e1bc9ba30d8962fbeea088f008eae63de16 2026-10-10 docs: complete historical device ABI and tracing attachment evidence
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[3],fdbe35d46f0c6ec5d7e0ab7eb5fcbd9a630c8e47 2026-10-10 docs: retain recovered planner counter review coverage
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[4],7fd6af44b6e0413177ba0ab31ecc84827ded59a5 2026-10-10 docs(data): retire aged indexed GS KVM raw after publication
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[5],78201b3896492ee1f1ab87714890e98f3ece5217 2026-10-10 docs(data): recover filtered AST streams and pending lock contracts
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[6],8487613b82ebff24782306c230931f1037380cb8 2026-10-10 docs(data): record cleanup of 2 published raw entries
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[7],8ced1a0d02dc8fbb341169c25d4dbec7640b833c 2026-10-10 docs: separate held-reader lifetime controls from unresolved sanitizer races
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[8],6183ff7cce03b78f0a9bd9d0c0f5cb5b88a589dc 2026-10-10 docs: complete call-effect domains and guarded-count lessons
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[9],89b7fe211234e4e8ce0cb8f17765bc24f4134363 2026-10-10 docs(data): record 3 retained runs through 2026-10-10
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[10],795668340c96d2c68c4d5de159ddbe37ab75b0e5 2026-10-10 docs(data): record 1 retained runs through 2026-10-10
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[11],a30f32f1f7cf848709fd64ae804fb5c21780e518 2026-10-10 docs(data): recover saved fill observations beyond extraction cap
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[12],4f50fc3978e6b6fa2a8ffdd9aaf89b1d636677ce 2026-10-10 docs: complete protected-prefix ownership and access trade-offs
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[13],2a18bc04fade93feb142a239ac017c1f102e592e 2026-10-10 docs: record descriptor continuation and repeated guest scratch failure
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[14],25302aa94ec5b9376f4ef3349b50b00af0883cdb 2026-10-10 docs(data): link recovered fill record and existing cap lesson
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[15],cbbb7ae6bbdf9038cfdf705cc53a58b74405c926 2026-10-10 docs(data): retire recovered fill raw after all extracts pushed
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[16],2552677cb5dfe4ed8596ba24bc77cd336f9492da 2026-10-10 proto: measure count width and guard range correspondence
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[17],f3f69d67f5946c095582fb936fcabfeb09a6a3f3 2026-10-10 docs: separate dependent cache reload from CLI state identity
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[18],4c204687fd0c5782f6d1d9dfd044f86bda928cf0 2026-10-10 docs(data): register recovered fill extracts and raw retirement
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[19],b1f374995cfb6372c0f11f07187cd032d12c0ac5 2026-10-10 docs: record saved fill recovery and indexed GS retirement
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[20],e7901dcc6e73e23e368645df996c76549a28975e 2026-10-10 docs: checkpoint pre-October debug-kernel and descriptor evidence review
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[21],351368eaa5dd6a4f1d3018824537e375cea784ff 2026-10-10 docs: separate report-owned extract deletion from absent-raw refresh
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[22],2fdd2064a425bbc2e323547b577d9ac519daa122 2026-10-10 docs: retain filtered AST import recovery review
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[23],28cc76bee4c2805a7d467b03c86ba7c2009ecbbf 2026-10-10 proto: measure SIMD ownership at hard interrupt entry
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[24],ce6ae58c86d257cfbd2e5c07bf24d1973417c180 2026-10-10 docs: separate MC instruction refusal from source-site failure order
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[25],7f3b0e0e9367b1e085517e51f3146908ef9a2e2b 2026-10-10 docs(data): retire aged GS host raw after extracts pushed
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[26],6ca1c12cef04f5c7a4955535a34136b48ee7b266 2026-10-10 docs(data): mark GS host archive retirement in shared index
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[27],c1daea36288652773322c36c321d7a891372acea 2026-10-10 docs(data): explain new controls and record oldest archive retirement
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[28],11cc2bc7995ed52b2b1ef1458d3cc93ffdce223e 2026-10-10 docs: record completed GS and recovered fill raw retirement
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[29],2f4e27ec2a85b5db2edfe92da034cac7a6707588 2026-10-10 docs(data): record 3 retained runs through 2026-10-10
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[30],4c0d764620b430e211ef8e1861a2110331f34619 2026-10-10 docs: record partial effects of failed target registration batches
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[31],f30de37a9bdb30222ab369686e57b6bc9c92e073 2026-10-10 asm: record configured BUG-table probe with zero applicability
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[32],e22f8b9012d002ab1820d6107c921ef049871947 2026-10-10 docs(data): retain pending guard comparison and distinguish FPU controls
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[33],4d2559c0c2731b59dc8c8c8a279a838da864fc4c 2026-10-10 docs: correct cached-open acknowledgement scope and summarize batch diagnostics
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[34],b5d956349c20ab8d36ab34cb256c6118275108dc 2026-10-10 PX1: measure original fault reentry during native copy recovery
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[35],6ac8fb7c4c9658a8c92ec5816927c59c8bca9be3 2026-10-10 docs: distinguish namespace withdrawal from object and probe lifetimes
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[36],f87e8b9b0251b5f565f0cd859116559208f5707a 2026-10-10 docs(data): recover population page records and feature table schema
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[37],567bf710301a2703fe7701c28c61a8741e06cd43 2026-10-10 docs(data): retire recovered population page raw after publication
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[38],5e54e0e1c878b7c6c6a4003c323e533c6f3ef17b 2026-10-10 docs(data): record 3 retained runs through 2026-10-10
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[39],ae3098994c16876eb4ed31072b24b816043e04a0 2026-10-10 proto: measure equivalent wide guard forms after optimization
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[40],abe28ae8fb21f68a0f4184e0bd823a8ab97afde6 2026-10-10 docs(data): register recovered population extracts and raw retirement
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[41],f9f1efc68fd2a8e82cae19aa607687fd623531e0 2026-10-10 docs: complete count-width trade-offs and index device ownership controls
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[42],6250e05eabe6af1b7e76fdf2feba4b6b0d1e748e 2026-10-10 proto: isolate bottom-half masking in interrupt SIMD permission
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[43],de923e714080f0fe2b56f417889957e86e040590 2026-10-10 docs: checkpoint registry failure and namespace withdrawal history audit
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[44],4ccfaf507edb3756fce40c195db700e580fb8980 2026-10-10 compiler: keep private array reads at constant stack offsets
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[45],0474913e87744882d08ce46b619787909d32ce36 2026-10-10 docs(data): recover bitfield logs and structured observations beyond cap
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[46],eb045071b4784fa06bd13004fe6a450a05257114 2026-10-10 docs(data): retire recovered bitfield raw after publication
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[47],e0a76a99e6915dd42d4ee423ebc557abac4099b2 2026-10-10 docs(data): register recovered bitfield extracts and raw retirement
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[48],ab6875ffed14b7bd219eaa3bb29da9f8f2aca44a 2026-10-10 docs(data): distinguish archived compiler trials and native interrupt permission
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[49],fe755aa107049d5d6f549b9aa044393587a8f4a4 2026-10-10 docs: record population and bitfield evidence recovery and retirement
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[50],6c0ff6dd8257daf67d846ec2b397897d21cce4e6 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[51],0ceff8d694a5c84f02306ab267104164a7b97d5e 2026-10-10 docs(data): retain in-progress word and countdown measurements
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[52],f9fd2eb8a381f6ff98a302fae8fc27625468e0df 2026-10-10 docs(data): recover saved code reference fields and trace schema
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[53],0bbd6cf8a37d42c03a0a05f5e4993fe428b37bdc 2026-10-10 docs(data): retire recovered code reference archive after publication
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[54],1264ed943af3c23cf18b33c6f09d9bfb58afdcdf 2026-10-10 docs(data): register recovered code reference extract and retirement
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[55],c8a4b06dc2cdb87c5acb8d67b207eddf8d4c93eb 2026-10-10 docs: publish current-era domains and permissions review with key data
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[56],ca69f1be7992ea6d990fa3f3d9066658235ac784 2026-10-10 compiler: retain callback argument bits through known relays
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[57],c635fbe6a7e11c9fa50e050a9d734ea0ad9339d4 2026-10-10 docs(data): condense saved XADD KOperation KVM evidence
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[58],9ec3f76a1065199ab1fdd654796c8a8f954b830e 2026-10-10 docs: recover August retry projections and incomplete inode release
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[59],0563a04c796c6a0cc1a92139333ef8598f2ab882 2026-10-10 docs: link the published lessons review and update lane coverage
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[60],1bdcdb58071866de84af5f1d26b7a9478940b25b 2026-10-10 docs: record saved LLVM users invalidated by PHI rebuilding
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[61],363ff12019828a3003d138f4d73b33f00683d9d8 2026-10-10 docs(data): recover saved refcount observations beyond extraction cap
+lessons-relay-and-reentry-review-20261010/source-inventory.json.gz,0,json,delta_chronology[62],4f9da7aa70f4df8c06d217010c18c8a3d1fd2613 2026-10-10 docs(data): retire recovered refcount raw after publication
+lessons-relay-and-reentry-review-20261010:artifact-counts,0,json,regular_files,1
+lessons-relay-and-reentry-review-20261010:artifact-counts,0,json,member_bytes,743028
+lessons-relay-and-reentry-review-20261010:artifact-counts,0,json,extensions..gz,1
