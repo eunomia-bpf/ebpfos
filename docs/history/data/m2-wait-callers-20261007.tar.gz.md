@@ -25,7 +25,7 @@ Historical declared-wait caller review: 275 direct witnesses were checked. Host 
 | `m2-wait-callers-20261007/tests.log` | `diagnostic` | test_result_is_not_available_before_wait (test_wait_liveness.LivenessTests.test_result_is_not_available_before_wait) ... ok |
 
 
-[Key extract](m2-wait-callers-20261007.tar.gz.key.csv): 8,538 rows, 900,614 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+[Key extract](m2-wait-callers-20261007.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 
