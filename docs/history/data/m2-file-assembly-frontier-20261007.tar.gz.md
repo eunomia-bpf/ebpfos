@@ -22,7 +22,7 @@ Historical assembly-frontier join: 72 closure-complete roots and 37 completed te
 | `m2-file-assembly-frontier-20261007/round-audit.json` | `differences` | 0 |
 | `m2-file-assembly-frontier-20261007/IDIOMS.md` | `diagnostic` | A root counts only after its full reachable closure is compiled, linked and admitted in its execution form, with no external native implementation. A native kfunc/helper that implements a Linux callee is an external depe |
 
-[Key extract](m2-file-assembly-frontier-20261007.tar.gz.key.csv): 4,473 rows, 574,645 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+[Key extract](m2-file-assembly-frontier-20261007.tar.gz.key.csv): 4,483 rows, 575,677 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 

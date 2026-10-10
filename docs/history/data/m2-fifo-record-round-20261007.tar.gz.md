@@ -24,7 +24,7 @@ The original private-buffer record FIFO control compiled/admitted 7 functions an
 | `m2-fifo-record-round-20261007/tight/u-kfifo-tight-20261007/final-32/summary.json` | `differences` | 0 |
 | `m2-fifo-record-round-20261007/tight/u-kfifo-tight-20261007/finite-32/summary.json` | `compiled` | 4 |
 
-[Key extract](m2-fifo-record-round-20261007.tar.gz.key.csv): 6,990 rows, 900,636 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+[Key extract](m2-fifo-record-round-20261007.tar.gz.key.csv): 7,000 rows, 901,618 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 

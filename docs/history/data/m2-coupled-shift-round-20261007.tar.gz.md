@@ -24,7 +24,7 @@ The original source control covers `__bitmap_shift_left`, `__bitmap_shift_right`
 | `m2-coupled-shift-round-20261007/producer/summary.json` | `differences` | 0 |
 | `m2-coupled-shift-round-20261007/summary.json` | `load_rejected` | 805 |
 
-[Key extract](m2-coupled-shift-round-20261007.tar.gz.key.csv): 4,882 rows, 595,034 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+[Key extract](m2-coupled-shift-round-20261007.tar.gz.key.csv): 4,892 rows, 596,036 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 

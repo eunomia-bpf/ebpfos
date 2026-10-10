@@ -22,7 +22,7 @@ This combines the original scaled `memset_orig` and zero-quotient controls with 
 | `m2-fill-source-effects-round-20261007/summary.json` | `rejected_fixture_contexts` | 24 |
 | `m2-fill-source-effects-round-20261007/summary.json` | `compiler_fixture_paired_cases` | 2048 |
 
-[Key extract](m2-fill-source-effects-round-20261007.tar.gz.key.csv): 6,762 rows, 901,139 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+[Key extract](m2-fill-source-effects-round-20261007.tar.gz.key.csv): 6,772 rows, 902,201 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 
