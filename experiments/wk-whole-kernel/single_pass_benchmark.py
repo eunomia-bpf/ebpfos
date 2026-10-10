@@ -36,6 +36,7 @@ def pending(args):
     request=json.loads(running.read_text())
     plugin=request['plugin'];replacement=Path(request['replacement'])
     with gzip.open(baseline/'identity.json.gz','rt') as f: identity=json.load(f)
+    with gzip.open(baseline/'STATUS.md.gz','rt') as f: baseline_status=f.read()
     if run.digest(replacement)==identity['compiler'][plugin]:
         raise RuntimeError('benchmark replacement equals baseline; no single-pass change to measure')
     replay=copy.copy(args)
@@ -54,14 +55,17 @@ def pending(args):
         baseline_plugin=identity['compiler'][plugin],replacement_plugin=run.digest(replacement),
         elapsed_seconds=elapsed,operations=metrics['operations'])
     run.packed(measured/'single-pass-timing.json.gz',json.dumps(data).encode())
-    run.packed(baseline/'single-pass-timing.json.gz',json.dumps(data).encode())
+    if baseline.exists():run.packed(baseline/'single-pass-timing.json.gz',json.dumps(data).encode())
     run.packed(run.ROOT/'results/wk-cache/single-pass-timing.json.gz',json.dumps(data).encode())
-    path=run.HERE/'STATUS.md'
-    text=path.read_text().replace(' Single-pass loop-rule timing queued after initial cache population.','')
+    text=baseline_status.replace(' Single-pass loop-rule timing queued after initial cache population.','')
     text += '\n'+timing_line(data)+'\n'
     if len(text.split())>800 or len(text.splitlines())>40:
         raise RuntimeError('benchmark completed; one-page timing publication needs report compaction')
-    run.packed(baseline/'STATUS.md.gz',text.encode())
-    run.publish_status(baseline)
+    if baseline.exists():run.packed(baseline/'STATUS.md.gz',text.encode())
+    # Keep the replay's own measured counts in STATUS.md.gz. Publish the
+    # captured canonical report even if concurrent raw retention moved it.
+    publication=measured/'canonical-publication'
+    run.packed(publication/'STATUS.md.gz',text.encode())
+    run.publish_status(publication)
     running.rename(running.with_suffix('.done.json'))
     print(f'single-pass whole-image benchmark seconds {elapsed:.1f}',flush=True)

@@ -5,6 +5,8 @@ import json
 from pathlib import Path
 import tempfile
 import tarfile
+import shutil
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -147,6 +149,32 @@ class Caching(unittest.TestCase):
             run.verify_all(self.root,self.root,[0,1],rows,1,1)
         self.assertEqual(calls,[(0,),(1,),(1,)])
         self.assertTrue(all(row['admitted'] for row in rows.values()))
+
+    def test_timing_keeps_canonical_report_after_concurrent_retention(self):
+        from single_pass_benchmark import pending
+        baseline=self.root/'results/baseline';baseline.mkdir(parents=True)
+        measured=self.root/'results/replay';measured.mkdir()
+        (baseline/'identity.json.gz').write_bytes(gzip.compress(json.dumps(dict(
+            compiler={'loop-counts.so':'old'},input={'linked-ir.bc':'ir','vmlinux.btf':'btf','image.bzImage':'image'})).encode()))
+        (baseline/'STATUS.md.gz').write_bytes(gzip.compress(b'canonical counts\n'))
+        (measured/'STATUS.md.gz').write_bytes(gzip.compress(b'replay counts\n'))
+        replacement=self.root/'replacement.so';replacement.write_bytes(b'changed rule')
+        marker=self.root/'.build/wk-whole-kernel/single-pass-benchmark.json'
+        marker.parent.mkdir(parents=True);marker.write_text(json.dumps(dict(plugin='loop-counts.so',replacement=str(replacement))))
+        def replay(args):
+            shutil.rmtree(baseline)
+            run.CACHE=SimpleNamespace(run=measured)
+            (measured/'cache-metrics.json.gz').write_bytes(gzip.compress(json.dumps(dict(operations={})).encode()))
+            (measured/'summary.json.gz').write_bytes(gzip.compress(json.dumps(dict(
+                delta={'compiled':0,'admitted':-1,'closure_complete':0})).encode()))
+        with patch.object(run,'ROOT',self.root),patch.object(run,'HERE',self.root), \
+             patch.object(run,'CACHE',SimpleNamespace(run=baseline)), \
+             patch.object(run,'run_once',side_effect=replay),patch.object(run,'publish_status') as publish:
+            pending(SimpleNamespace(limit=0))
+        publish.assert_called_once_with(measured/'canonical-publication')
+        self.assertFalse(baseline.exists())
+        self.assertEqual(gzip.decompress((measured/'STATUS.md.gz').read_bytes()),b'replay counts\n')
+        self.assertIn(b'canonical counts',gzip.decompress((measured/'canonical-publication/STATUS.md.gz').read_bytes()))
 
 
 if __name__=='__main__':unittest.main()
