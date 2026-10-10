@@ -27,3 +27,6 @@ objects, image bytes or full logs. Repeated identical diagnostics retain
 occurrence counts and source coordinates, not repetition order. Reader revision
 9 supersedes the earlier bounded extraction kept in Git history; log occurrences
 and build artifacts are not independent executions.
+## Retention
+
+Raw removed after this analysis and its CSV were pushed (commit `46879115`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
