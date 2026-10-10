@@ -103,3 +103,18 @@ How to record:
 14. Copying an already-retained shared library onto itself raises Python
     `SameFileError`; the repin orchestrator skips that copy. Evidence:
     `results/m2-repin-2d3e88d-20261006.tar.gz` (see repin rounds in history).
+15. LLVM MC's default `emitRelocDirective` silently ignores explicit `.reloc`;
+    a binding must retain/refuse that relocation, not encode the bare opcode.
+    Evidence: `results/q-kop-explicit-reloc-20261005/` (three regression cases).
+16. BPF syscall test-run can return `-524` with `CONFIG_NET=n` after admission;
+    that is no execution result. Evidence: the canonical/development comparison
+    in `results/q-kop-explicit-reloc-20261005/`; keep execution scopes separate.
+17. Non-text `.section` / push-pop sequences formerly looked encodable to MC
+    binding; they are not call-site instructions. Evidence: 21 host controls
+    in `results/q-kop-section-encoding-20261005/`.
+18. Reused output directories retained stale `candidate-opcodes.tsv` when its
+    optional input was absent; the emitter now removes it. Evidence: 20 controls
+    in `results/q-kop-stale-report-20261005/`.
+19. Unquoted tabs, newlines and quotes corrupt TSV source fields; quoting must
+    preserve their original bytes. Evidence: 24 host controls in
+    `results/q-kop-report-fields-20261005/`.
