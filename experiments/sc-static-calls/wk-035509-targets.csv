@@ -3,6 +3,7 @@ acpi_pm_read,False,False,False,not_compiled,assembly: opcode=IN32rr; instruction
 dummy_clock_read,True,False,False,not_checked,dependency not compiled,callees,,libbpf: failed to find BTF for extern 'local_clock' [11] section: -2
 jiffies_read,True,False,False,not_checked,elf_section: function or data section cannot be linked by libbpf,V,,libbpf: unrecognized extern section '.data..cacheline_aligned'
 ktime_get_with_offset,False,False,False,not_compiled,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,SC,LLVM ERROR: unresolved indirect call target set before BPF code generation,
+local_clock,False,False,False,not_compiled,assembly: typed CPU/context storage binding required,U,error: unlowered x86 assembly: segmented opcode=INC32m; typed CPU/context storage binding required in local_clock,
 native_apic_mem_read,True,True,True,admitted,admitted,,,
 noop_apic_read,True,True,True,admitted,admitted,,,
 rcu_free_old_probes,True,False,False,not_checked,dependency not compiled,callees,,libbpf: failed to find BTF for extern 'kfree' [11] section: -2

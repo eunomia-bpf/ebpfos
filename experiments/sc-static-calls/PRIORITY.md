@@ -46,10 +46,16 @@ No SC-owned admission regressions in completed WK `035509`.
 | `read_tsc` | Closure-complete |
 | `acpi_pm_read` | Port I/O `IN32rr` lowering (P) |
 | `read_hpet` | Segmented `MOV32rm` needs typed CPU/context storage (U) |
-| `dummy_clock_read` | Unresolved `local_clock` dependency |
-| `jiffies_read` | External `.data..cacheline_aligned` section |
+| `dummy_clock_read` | `local_clock`: segmented `INC32m` needs typed CPU/context storage (U) |
+| `jiffies_read` | External `.data..cacheline_aligned` section (V) |
 
 Unknown updates/writes and NULL initialization keep APIC open despite two admitted targets. Clock closure retains four unfinished dependencies. APIC NULL requires initialization, not a return-zero target.
+
+The clock dependency above is the callee's actual compilation failure, from
+WK's saved `per-function.jsonl.gz`; `dummy_clock_read` itself compiled but its
+body was not checked. The [target CSV](wk-035509-targets.csv) includes that
+callee row. This routes the prerequisite without closing the clock target set
+or attributing an admission gain.
 
 Focused source-effect checks preserve **217 store / 587 pointer-value rows**,
 including **126 nonzero native identities**. Unresolved stores: scheduler 19,
