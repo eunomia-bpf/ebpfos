@@ -18,11 +18,11 @@ The analysis’s stored register fact omitted frame origin, so reloading the poi
 
 Keeping only pointer class is compact but loses ownership/location information. Following the complete origin and effect through source/IR spills and calls requires more analysis and can retain the correct value relation. Inserting a compensating bytecode cast changes admission without repairing the source effect and is excluded. P2/P4 require faithful C++ compilation; stock frame and lifetime restrictions remain real, and analysis cost is separate from runtime speed.
 
+When exact displacement is unavailable, distinguish a retained frame origin from an established field extent. An unknown-offset write may affect multiple later loads, so a faithful compiler needs conservative effect propagation and separate bounds proof rather than the retired scan's compensating cast. [September 20 patch](https://github.com/eunomia-bpf/ebpfos/commit/5be25ed6989c05951609ce12a46209572f10b8cf).
+
 ## Decision and rule location
 
 [Design Compilation](../design.md) owns source/IR effect preservation; [AGENTS.md](../../AGENTS.md) excludes the old packer and separate verifier analyses. This lesson records the missing analysis fact, not a new verifier rule.
-
-When exact displacement is unavailable, distinguish a retained frame origin from an established field extent. An unknown-offset write may affect multiple later loads, so a faithful compiler needs conservative effect propagation and separate bounds proof rather than the retired scan's compensating cast. [September 20 patch](https://github.com/eunomia-bpf/ebpfos/commit/5be25ed6989c05951609ce12a46209572f10b8cf).
 
 ## Notice it early
 

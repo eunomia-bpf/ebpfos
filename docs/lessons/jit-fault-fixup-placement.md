@@ -18,11 +18,11 @@ The placement description tracked visible text operands but omitted exception me
 
 Copying exact bytes is easy but leaves relative targets/fault tables bound to the previous address. Binding complete emitted dependencies and installing correct fault metadata costs loader/toolchain work and must preserve the source Linux recovery semantics. A no-fault test is cheaper but misses the observed defect. This fits P4/P8 obligations without authorizing a private JIT/cache or post-codegen BPF rewriting. Normal and fault paths need independent real execution evidence; no whole-kernel performance result follows.
 
+Completing placement before deriving mappings adds dependency-order effort but includes the actual fault and continuation objects. Mapping only the early text is cheaper and can omit later runtime metadata; reserving an arbitrary excess region conceals rather than establishes each object's required mapping. Today the compiled loader/runtime must account for the complete objects without reviving the private placement/cache path. [September 24 ordering patch](https://github.com/eunomia-bpf/ebpfos/commit/9dbc73d8745fc0c69d884785e0e4355bf339597a).
+
 ## Decision and rule location
 
 [Design Compilation and Bootstrap](../design.md) own exception conventions and emitted-code availability; [AGENTS.md](../../AGENTS.md) excludes the retired private code/cache route and requires honest raw failures.
-
-Completing placement before deriving mappings adds dependency-order effort but includes the actual fault and continuation objects. Mapping only the early text is cheaper and can omit later runtime metadata; reserving an arbitrary excess region conceals rather than establishes each object's required mapping. Today the compiled loader/runtime must account for the complete objects without reviving the private placement/cache path. [September 24 ordering patch](https://github.com/eunomia-bpf/ebpfos/commit/9dbc73d8745fc0c69d884785e0e4355bf339597a).
 
 ## Notice it early
 

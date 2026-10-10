@@ -16,11 +16,11 @@ The diagnostic partitioned an intermediate artifact and modeled the verifier che
 
 A component-layout check is cheap but asks the wrong structural question. Repairing bytecode can hide structure and is prohibited today. Faithful LLVM extraction and linking must produce legal real call boundaries and complete callees, with stock admission on the final load bytes; that requires compiler effort. The offline clone is historical evidence, not authorized product lowering or measured performance.
 
+Preserving a main body reached by ordinary fall-through requires different treatment from a callable entry. Generic LLVM linking can preserve that control flow without manufacturing an extra subprogram boundary; a layout-only split is inexpensive and can break the executed body. This adds no permission to restore the old Python role packer. [September 22 patch](https://github.com/eunomia-bpf/ebpfos/commit/fd084d332235663a9f4936edf6286f244f5a7fac).
+
 ## Decision and rule location
 
 [AGENTS.md](../../AGENTS.md) prohibits structure-hiding bytecode rewriting; [design P2–P4](../design.md) owns closure compilation. The old packer is retired; general legal BPF call structure remains open.
-
-Preserving a main body reached by ordinary fall-through requires different treatment from a callable entry. Generic LLVM linking can preserve that control flow without manufacturing an extra subprogram boundary; a layout-only split is inexpensive and can break the executed body. This adds no permission to restore the old Python role packer. [September 22 patch](https://github.com/eunomia-bpf/ebpfos/commit/fd084d332235663a9f4936edf6286f244f5a7fac).
 
 ## Notice it early
 
