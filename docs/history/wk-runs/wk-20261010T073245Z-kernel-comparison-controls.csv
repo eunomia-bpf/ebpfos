@@ -6,3 +6,8 @@ host-only comparison control,kernel_rule_landed,False,boolean,kernel-comparison-
 host-only comparison control,l1_measurement_complete,False,boolean,kernel-comparison-host-controls/result.json.gz
 saved actual stock arms,refusal,comparison requires canonical stock and explicit L1 arms,diagnostic,kernel-comparison-host-controls/result.json.gz
 unfinished U control build configuration,CONFIG_PAHOLE_VERSION,131 -> 125,config,kernel-comparison-host-controls/result.json.gz
+subsequent U report observation,candidate_failed,True,boolean,kernel-comparison-host-controls/u-control-state.json.gz
+subsequent U report observation,stock_guest_retained,True,boolean,kernel-comparison-host-controls/u-control-state.json.gz
+subsequent U report observation,reported_wrong_null_admitted,1,boolean,kernel-comparison-host-controls/u-control-state.json.gz
+subsequent U report observation,reported_wrong_null_executed,0,boolean,kernel-comparison-host-controls/u-control-state.json.gz
+subsequent U report observation,reported_wrong_null_processed_instructions,7,instructions,kernel-comparison-host-controls/u-control-state.json.gz

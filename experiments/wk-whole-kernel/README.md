@@ -84,8 +84,10 @@ with both original verdicts in `kernel-comparison-functions.jsonl.gz` and
 both-arm analysis/CSV beside the L1 run's history record. Subsequent watch
 rounds use current compiler changes on L1. This measures the image/BTF delta,
 including other L1 additions, rather than isolating the typed-store rule.
-The comparison is pending while U's kernel/control are unfinished; host
-report tests supply no L1 admission claim.
+The comparison is pending: U removed its candidate after the
+[decisive wrong-null admission](../u-imports/typed-pointer-stores-20261010.md).
+Stock remains selected until a corrected rule lands; host report tests supply
+no L1 admission claim.
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 

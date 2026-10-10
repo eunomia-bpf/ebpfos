@@ -37,4 +37,4 @@ U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call
 
 Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores). [Analysis/CSV](../../docs/history/wk-runs/wk-20261010T035509Z.md); [named delta/CSV](../../docs/history/wk-runs/wk-20261010T035509Z-delta.md); [single-plugin comparison/CSV](../../docs/history/wk-runs/wk-20261010T065157Z-comparison.md); [limited-log reuse/CSV](../../docs/history/wk-runs/wk-20261010T065157Z-limited-verdict-reuse.md).
 
-Stock/L1 paired measurement awaits U’s landed typed-store rule and completed control/build; frozen-compiler comparison support is ready ([host diagnostics/CSV](../../docs/history/wk-runs/wk-20261010T073245Z-kernel-comparison-controls.md)).
+Stock/L1 comparison remains pending: U removed its failed wrong-null candidate; stock guest retained. Frozen-compiler paired support is ready ([host diagnostics/CSV](../../docs/history/wk-runs/wk-20261010T073245Z-kernel-comparison-controls.md)).

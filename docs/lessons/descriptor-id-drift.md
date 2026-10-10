@@ -54,6 +54,9 @@ host control/CSV](../history/wk-runs/wk-20261010T073245Z-kernel-comparison-contr
 records 99 passing host tests and a refusal to label the actual two stock
 rounds as a stock/L1 pair. U's rule and decisive control were still unfinished
 at that observation; this is prepared orchestration, not new KVM admission.
+Its subsequent retained U-state observation records the candidate's removal
+after a wrong-null admission, with unchanged kernel HEAD. The comparison stays
+conditional; a clean checkout did not mean the rule had landed.
 
 [AGENTS.md](../../AGENTS.md) requires actual identities; [design P4 and KOperations](../design.md) require the emitted operation’s semantics to match its proof.
 
