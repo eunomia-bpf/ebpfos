@@ -15,6 +15,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Removing an architecture required removing its consumers](lessons/transitional-removal.md) — Retired recipes and adapters could restore deleted transitional mechanisms.
 - [Checks without a safety property obstructed delivery](lessons/unnecessary-admission-gates.md) — Signed admission and identity machinery repeated a retired gating pattern.
 - [Concurrent Git operations needed explicit-path commits and retries](lessons/shared-checkout-commits.md) — Index locks and remote ref races occurred during this documentation lane.
+- [Adding timing overflowed the compact cause-ranked report](lessons/report-timing-page-budget.md) — Appending another section exceeded the existing one-page publication limit.
 
 ## Compilation and lifting
 
@@ -146,3 +147,4 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [An incremental image retained an earlier test-context layout](lessons/px2-context-image-rebuild.md) — The source described 56 bytes while the built guest context still contained 32 bytes.
 - [A remembered MSR helper name did not match the configured header](lessons/msr-safe-helper-name.md) — The first native control failed to build because the actual header exposed rdmsrq_safe.
 - [Test snapshots omitted fixtures opened at runtime](lessons/test-snapshot-runtime-fixtures.md) — Freezing C++ include dependencies missed LLVM IR read by the test runner.
+- [Importing the CLI module duplicated its live orchestration state](lessons/python-main-module-state.md) — A second run-module instance had no active cache, so queued replay was silently skipped.

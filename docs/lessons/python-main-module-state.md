@@ -1,0 +1,29 @@
+# Importing the CLI module duplicated its live orchestration state
+
+A Python entrypoint running as __main__ and a helper importing its file by module name can create distinct module instances. A helper reading globals from the second instance may silently observe default state instead of the live orchestration job.
+
+## What happened
+
+On 2026-10-10 [0c524a8f](https://github.com/eunomia-bpf/ebpfos/commit/0c524a8f) found that WK’s timing helper imported a second `run` module with `CACHE = None`. It returned without consuming the queued single-pass marker. The repair passes the active module and resolves the existing watcher’s one-argument call to the matching `__main__`, retaining the in-flight compiler snapshot. Evidence: `results/wk-20261010T001808Z/benchmark-entrypoint-control.json.gz` and `test_cli_benchmark_uses_live_main_cache_instead_of_second_import` in [test_cache.py](../../experiments/wk-whole-kernel/test_cache.py).
+
+This was a Python orchestration control. It establishes neither KVM admission nor completed whole-image timing; this lane did not rerun it.
+
+## Root cause
+
+The running CLI and imported file had different module identities and therefore different global cache state.
+
+## Options and trade-offs
+
+Importing the runner by name is convenient but duplicates state for a CLI entrypoint. Passing the live runner/cache explicitly requires a small interface change and avoids that hidden dependency; resolving an already-running caller preserves its expensive snapshot. Rebuilding or restarting the whole compiler job would cost more and change the timing recipe unnecessarily. None of these orchestration choices alters Linux semantics or stock verification, and replay speed must still be measured separately.
+
+## Decision and rule location
+
+The WK orchestration helper owns the live runner handoff; [AGENTS.md](../../AGENTS.md) owns honest evidence and resource discipline. [Design Measurement](../design.md) requires actual incremental operations and durations.
+
+## Notice it early
+
+Exercise the helper from the real CLI identity with a pending marker, rather than testing only an imported runner. Verify that it uses the active cache and consumes the marker.
+
+## Related lessons
+
+[offline cache validity](offline-cache-validity.md), [test snapshot runtime fixtures](test-snapshot-runtime-fixtures.md), [duplicate image batches](duplicate-image-batches.md).
