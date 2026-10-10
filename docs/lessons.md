@@ -226,6 +226,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Measurement
 
+- [The observer opened a database still owned by the mounted writer](lessons/sqlite-mounted-writer-observation.md) — A separate command can fail to inspect a filesystem’s backing database while the mounted service holds its required database locks.
 - [A volume fork used the checkpoint rather than the dirty live state](lessons/checkpoint-fork-versus-live-state.md) — A snapshot-based fork can correctly omit changes made after its last checkpoint.
 - [Unmounting before watcher convergence lost a recent edit](lessons/watcher-convergence-before-unmount.md) — An asynchronous synchronization command can return before the backing store contains a local edit.
 - [Several compile jobs were one experiment, not several repetitions](lessons/compile-jobs-versus-experiment-repetitions.md) — A count of work items within one prepared run is not the number of times setup, activation or the whole workload was independently repeated.
@@ -310,6 +311,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Infrastructure
 
+- [A long retained mount path overflowed an old filesystem buffer](lessons/fixed-mount-path-buffer.md) — An artifact directory can be a valid Linux path while exceeding a third-party program’s fixed internal buffer.
 - [Mounting a FUSE view could hide its own backing files](lessons/mount-hides-fuse-backing.md) — A userspace filesystem that opens backing paths through its own mountpoint can conceal the backing directory it needs.
 - [Available dependencies were incompatible with the historical workload](lessons/third-party-dependency-abi-drift.md) — A package name or successful configure step does not establish that old workload code, generated bindings and runtime libraries use compatible APIs and ABIs.
 - [Two manifest entries tried to mount the same visible path](lessons/alias-manifest-duplicate-destinations.md) — A trace can contain multiple logical records for one namespace destination.

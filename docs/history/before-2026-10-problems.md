@@ -24,6 +24,8 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **06-30:** [Available dependencies were incompatible with the historical workload](../lessons/third-party-dependency-abi-drift.md) — Compatibility scoped; original IndexFS remained unavailable, retired workload.
 - **06-30:** [Unmounting before watcher convergence lost a recent edit](../lessons/watcher-convergence-before-unmount.md) — Wait repaired one external smoke; no convergence deadline established.
 - **06-30:** [A volume fork used the checkpoint rather than the dirty live state](../lessons/checkpoint-fork-versus-live-state.md) — Checkpoint frontier corrected the fork oracle; no faulty fork claimed.
+- **06-30:** [A long retained mount path overflowed an old filesystem buffer](../lessons/fixed-mount-path-buffer.md) — Short-path workaround passed; original long-path defect unresolved in the retired workload.
+- **06-30:** [The observer opened a database still owned by the mounted writer](../lessons/sqlite-mounted-writer-observation.md) — Post-unmount database inspection repaired the final-state smoke.
 - **07-25:** [Archiving a document removed a live orchestration input](../lessons/cleanup-external-document-consumers.md) — Fixed in the recorded scope.
 - **07-25:** [Checks without a safety property obstructed delivery](../lessons/unnecessary-admission-gates.md) — Removed; retain checks for real safety properties or observed bugs.
 - **07-27:** [Coarse CPU ticks and pending releases mismeasured daemon work](../lessons/daemon-resource-window.md) — Fixed in the recorded scope.
