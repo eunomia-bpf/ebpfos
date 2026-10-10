@@ -42,3 +42,6 @@ log lines retain counts and source coordinates, not repetition order.
 Artifact and ELF classifications remain build diagnostics. Earlier
 bounded-reader history remains in Git; source, canonical IR/BTF/images and
 object bytes were not copied. CSVs are unchanged.
+## Retention
+
+Raw removed after this analysis and its CSV were pushed (commit `d85f807e`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.

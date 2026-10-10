@@ -9531,3 +9531,5 @@ p-byte-following-20261009/baseline-mc.json,0,json,opcodes[118].function_names[12
 p-byte-following-20261009/baseline-mc.json,0,json,opcodes[118].function_names[13],amd_pmu_lbr_disable_all
 p-byte-following-20261009/baseline-mc.json,0,json,opcodes[118].function_names[14],amd_pmu_lbr_enable_all
 p-byte-following-20261009/baseline-mc.json,0,json,opcodes[118].function_names[15],amd_pmu_lbr_reset
+p-byte-following-20261009.tar.gz,0,retention,freed_allocated_bytes,2854912
+p-byte-following-20261009.tar.gz,0,retention,deleted_after_pushed_commit,d85f807ebd2b44bf26c24ec29be0c4717dcdecf9
