@@ -22,6 +22,8 @@ The underlying 2026-09-08 [9c7a6e4b repair](https://github.com/eunomia-bpf/ebpfo
 
 The same patch replaced a named four-argument allocator match with a checked source call contract: matching function/call result and all argument types, ordinary calling convention, address-space-zero pointer result, `noalias`, and one in-range i64 size argument described by `allocsize`. Conflicting function/call attributes and two-factor sizes are declined by this specific materialization rule, even though the latter remain valid facts on unchanged LLVM calls. Non-size argument mismatch also has a refusing fixture. This preserves genuine source allocation information with more compiler analysis, but neither `noalias` nor a byte count establishes cache identity, publication, lifetime or reclamation. No performance gain or stock allocation admission is recorded for these host checks. [C++ contract and tests](https://github.com/eunomia-bpf/ebpfos/commit/9c7a6e4b903a06f3424381ebb3166cc4183c3100), [review limits](https://github.com/eunomia-bpf/ebpfos/blob/a3088bcb/results/llvm-allocation-contracts-20260908-v71/review.md).
 
+The whole [September 20 droppable-call fixture](https://github.com/eunomia-bpf/ebpfos/blob/697a7d6fa9d909ba432df289a905d656e215477e/tests/llvm-guarded-pointer-integer/test_droppable_call_condition.py) limits what that audit establishes. Its local `writes_through_a_parameter` follows pointer parameters through GEP/casts and detects direct stores plus memcpy/memset destinations; a function without pointer parameters immediately reports false. The driver records result uses separately. The five tests compare these observations and never perform a dropped-call transformation. Inference: false from this scanner is not a general effect-free certificate: global writes, effects of ordinary callees, volatile reads and other observable operations are outside that local predicate. The fixture's pure arithmetic example is droppable, but its broader prose condition of no memory writes cannot alone justify every call's removal. No new counterexample is executed here.
+
 ## Root cause
 
 The source’s effects and the transformed function/call attributes disagreed. Inference: attributes were copied as labels instead of revalidated after the transformation. The shared-group repair also shows that blanket removal can invalidate the analysis of unchanged calls by discarding genuine source facts. [September repair](https://github.com/eunomia-bpf/ebpfos/commit/9c7a6e4b903a06f3424381ebb3166cc4183c3100).
@@ -30,6 +32,8 @@ The source’s effects and the transformed function/call attributes disagreed. I
 
 Retaining invalid purity gives smaller code and wrong semantics. Removing all optimization facts is safe only insofar as behavior is retained, but sacrifices optimization. Recomputing or selectively dropping invalid attributes costs compiler analysis and preserves genuine readonly/pure facts. The backend still needs stock-admissible actual effects. This fits P2/P4/P6; effectful calls cannot be replaced to move a verifier frontier.
 
+A local out-parameter scan cheaply catches the observed 839-write counterexample and preserves why return liveness is independent. Using its negative result as a purity summary is cheaper than full effect analysis but can omit unexamined effects. Faithful C++ LLVM compilation must use valid complete call-effect and control-flow facts before eliminating source work, retaining unknown calls and their actual closure when those facts are unavailable. This can cost code size and stock proof work; it is not permission for a ktime replacement or a verifier-budget change. [Inspected audit scope](https://github.com/eunomia-bpf/ebpfos/blob/697a7d6fa9d909ba432df289a905d656e215477e/tests/llvm-guarded-pointer-integer/test_droppable_call_condition.py), [current P2/P4/P9](../design.md).
+
 ## Decision and rule location
 
 [Design P2/P4](../design.md) requires generic faithful compilation; [AGENTS.md](../../AGENTS.md) forbids bytecode/stub repairs hiding source structure.
@@ -37,6 +41,8 @@ Retaining invalid purity gives smaller code and wrong semantics. Removing all op
 ## Notice it early
 
 After ABI/frame/effect changes, inspect attributes on definitions and call sites. Test out-parameters, global writes and unchanged return values under O2. Include a shared attribute group used by both an unchanged allocator and a rewritten edge; check which promises survive each edge, rather than accepting module-wide attribute loss as a repair. [Retained fixture](https://github.com/eunomia-bpf/ebpfos/blob/9c7a6e4b903a06f3424381ebb3166cc4183c3100/tests/target-source-closure/test_allocation_attributes.py).
+
+Distinguish an observed parameter write from absence of all effects. Inspect whether an audit follows ordinary callees, globals and volatile operations, then verify any proposed elimination on the transformed source rather than treating a diagnostic Boolean as a proof. These are proposed checks of the retained scanner's inferred scope gap, not passing executions. [Actual helper and assertions](https://github.com/eunomia-bpf/ebpfos/blob/697a7d6fa9d909ba432df289a905d656e215477e/tests/llvm-guarded-pointer-integer/test_droppable_call_condition.py).
 
 ## Related lessons
 

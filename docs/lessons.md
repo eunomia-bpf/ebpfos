@@ -208,7 +208,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Substring parsing changed unsigned BTF enums into signed values](lessons/btf-integer-encoding.md) — The SIGNED test also matched UNSIGNED in 28 historical signatures.
 - [Type versions omitted layout and field-contract facts](lessons/btf-layout-version-omitted-representation.md) — Full versions need inline layouts, integer ranges, enum values and callback contracts; pointees remain separately checked.
 - [Wrapped offsets were parsed in the wrong integer domain](lessons/unsigned-layout-offset-parsing.md) — Unsigned bit representations needed explicit extent classification.
-- [Stale purity attributes erased real call effects](lessons/optimizer-attributes-effects.md) — Dead returns and old memory(none) promises did not justify removing work.
+- [Stale purity attributes erased real call effects](lessons/optimizer-attributes-effects.md) — Dead returns, a local write scan and old memory(none) promises did not establish an effect-free source call.
 - [Debug storage extents did not always match linked ELF](lessons/btf-storage-extent.md) — Discarded variables, duplicate DATASEC entries and pre-LTO sizes broke BTF loads.
 - [Globalizing maps did not repair section relocations](lessons/map-section-relocations.md) — Two-map controls caught a relocation still naming the wrong storage object.
 - [ENUM64 encoding for map_extra failed before verifier admission](lessons/libbpf-enum64-map-definition.md) — Verify the consumer's actual map encoding before attributing a failure to stock instruction checks.
@@ -347,7 +347,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Private BPF stacks depended on the real entry's recursion guard](lessons/private-stack-entry-guard.md) — Per-program per-CPU storage needed the measured entry's guard to avoid nested aliasing.
 - [Caller bounds did not constrain an independently verified global loop](lessons/px2-global-loop-caller-bounds.md) — Masked caller inputs did not bound the stock global callee's independently checked scalar.
 - [A value-preserving stack atomic lost its verifier range](lessons/stack-atomic-range-loss.md) — Atomic OR-by-zero kept executed values but erased bounds needed by a later indexed access.
-- [The launch closure exceeded the stock BPF call depth](lessons/stock-call-depth-versus-generated-depth.md) — A source call graph that compiles is not necessarily callable under the stock BPF frame limit.
+- [The launch closure exceeded the stock BPF call depth](lessons/stock-call-depth-versus-generated-depth.md) — Portal frames and finite boundary plans must be distinguished from the actual complete closure under the stock frame limit.
 - [A stack-local initializer stored a caller-frame pointer across a subprogram boundary](lessons/stack-self-reference-across-subprograms.md) — A live caller-local object still encountered a stack-pointer store restriction; ordinary LLVM inlining preserved its self-links.
 - [A basename or broad parent rule selected the wrong sibling](lessons/path-selection-key-scope.md) — A component name alone does not identify a path within multiple directories.
 - [Inherited protection does not own a local unlock](lessons/inherited-protection-and-local-unlock.md) — Entry protection did not authorize an unmatched local RCU release or IRQ restore.
