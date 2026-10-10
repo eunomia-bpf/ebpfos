@@ -21,3 +21,7 @@ The generic BTF model was corrected; current compatibility rules live in [Design
 ## Notice it early
 
 Use real compiler-emitted BTF with tagged scalar, void, anonymous and named pointees. Test equal-size contract changes separately from field additions and inspect rebuilt consumers of the shared BTF model.
+
+## Related lessons
+
+[Stale pointee layouts](stale-pointee-layouts.md), [function and type safety units](function-type-safety-units.md), [pointer round-trip origin](pointer-roundtrip-origin.md).

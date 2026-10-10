@@ -23,3 +23,7 @@ Immediate freeing minimizes retained memory but permits use after retirement. Ke
 ## Notice it early
 
 Keep callers active on other CPUs during replacement and exercise fault lookup during drain. Inspect the whole guest log for Oops/BUG alongside the probe result; retain the failing run as evidence.
+
+## Related lessons
+
+[JIT fault-fixup placement](jit-fault-fixup-placement.md), [RCU publication and retirement](px1-rcu-publication-retirement.md), [effect retirement](effect-ledger-retirement.md).
