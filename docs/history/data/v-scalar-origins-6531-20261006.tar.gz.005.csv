@@ -1,0 +1,737 @@
+member,line_in_preview,record,key,value
+v-scalar-origins-6531-20261006/recorded-load/stock-loads.tsv,0,json,small_rows[785].length,5
+v-scalar-origins-6531-20261006/recorded-load/stock-loads.tsv,0,json,small_rows[785][0],would_dump
+v-scalar-origins-6531-20261006/recorded-load/stock-loads.tsv,0,json,small_rows[785][1],0
+v-scalar-origins-6531-20261006/recorded-load/stock-loads.tsv,0,json,small_rows[785][2],native_kfunc_permission
+v-scalar-origins-6531-20261006/recorded-load/stock-loads.tsv,0,json,small_rows[785][3],verifier
+v-scalar-origins-6531-20261006/recorded-load/stock-loads.tsv,0,json,small_rows[785][4],calling kernel function inode_permission is not allowed
+v-scalar-origins-6531-20261006/recorded-load/stock-loads.tsv,0,json,small_rows[786].length,5
+v-scalar-origins-6531-20261006/recorded-load/stock-loads.tsv,0,json,small_rows[786][0],wq_worker_running
+v-scalar-origins-6531-20261006/recorded-load/stock-loads.tsv,0,json,small_rows[786][1],0
+v-scalar-origins-6531-20261006/recorded-load/stock-loads.tsv,0,json,small_rows[786][2],scalar_dereference
+v-scalar-origins-6531-20261006/recorded-load/stock-loads.tsv,0,json,small_rows[786][3],verifier
+v-scalar-origins-6531-20261006/recorded-load/stock-loads.tsv,0,json,small_rows[786][4],R6 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/recorded-load/stock-loads.tsv,0,json,small_rows[787].length,5
+v-scalar-origins-6531-20261006/recorded-load/stock-loads.tsv,0,json,small_rows[787][0],wq_worker_sleeping
+v-scalar-origins-6531-20261006/recorded-load/stock-loads.tsv,0,json,small_rows[787][1],0
+v-scalar-origins-6531-20261006/recorded-load/stock-loads.tsv,0,json,small_rows[787][2],scalar_dereference
+v-scalar-origins-6531-20261006/recorded-load/stock-loads.tsv,0,json,small_rows[787][3],verifier
+v-scalar-origins-6531-20261006/recorded-load/stock-loads.tsv,0,json,small_rows[787][4],R9 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/recorded-load/stock-loads.tsv,0,json,small_rows[788].length,5
+v-scalar-origins-6531-20261006/recorded-load/stock-loads.tsv,0,json,small_rows[788][0],xattr_resolve_name
+v-scalar-origins-6531-20261006/recorded-load/stock-loads.tsv,0,json,small_rows[788][1],0
+v-scalar-origins-6531-20261006/recorded-load/stock-loads.tsv,0,json,small_rows[788][2],other_verifier_or_interleaved
+v-scalar-origins-6531-20261006/recorded-load/stock-loads.tsv,0,json,small_rows[788][3],verifier
+v-scalar-origins-6531-20261006/recorded-load/stock-loads.tsv,0,json,small_rows[788][4],"invalid kptr access, R0 type=scalar expected=ptr_xattr_handler or untrusted_ptr_xattr_handler"
+v-scalar-origins-6531-20261006/recorded-load/stock-loads.tsv,0,json,small_rows[789].length,5
+v-scalar-origins-6531-20261006/recorded-load/stock-loads.tsv,0,json,small_rows[789][0],zap_other_threads
+v-scalar-origins-6531-20261006/recorded-load/stock-loads.tsv,0,json,small_rows[789][1],0
+v-scalar-origins-6531-20261006/recorded-load/stock-loads.tsv,0,json,small_rows[789][2],other_verifier_or_interleaved
+v-scalar-origins-6531-20261006/recorded-load/stock-loads.tsv,0,json,small_rows[789][3],verifier
+v-scalar-origins-6531-20261006/recorded-load/stock-loads.tsv,0,json,small_rows[789][4],18: (63) *(u32 *)(r1 +112) = r9
+v-scalar-origins-6531-20261006/report.log,75,observation,text,"""note"": ""Exact admitted objects, native bindings emitted by LLVM."","
+v-scalar-origins-6531-20261006/report.log,115,observation,text,"""failure"": ""<inline asm>:1:2: error: invalid register/token name"","
+v-scalar-origins-6531-20261006/report.log,125,observation,text,"""failure"": ""LLVM ERROR: publish_entry_nonstruct_pointer_result"","
+v-scalar-origins-6531-20261006/report.log,215,observation,text,"""failure"": ""error: invalid operand in inline asm: 'shrl $$12,${0:k}"","
+v-scalar-origins-6531-20261006/report.log,255,observation,text,"""failure"": ""LLVM ERROR: Broken module found, compilation aborted!"","
+v-scalar-origins-6531-20261006/report.log,260,observation,text,"""failure"": ""error: invalid operand in inline asm: 'movl %es,${0:k}' at line 2149298455"","
+v-scalar-origins-6531-20261006/report.log,265,observation,text,"""failure"": ""error: invalid operand in inline asm: 'movl %fs,${0:k}' at line 2148203989"","
+v-scalar-origins-6531-20261006/restoration.json,0,json,objects,790
+v-scalar-origins-6531-20261006/restoration.json,0,json,sha256_matched,790
+v-scalar-origins-6531-20261006/restoration.json,0,json,initial_archive_order_mismatches,66
+v-scalar-origins-6531-20261006/restoration.json,0,json,resolved_by_chronological_delta_overlay,true
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,.length,84
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[0].id,13580
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[0].function,__get_file_rcu
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[0].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[0].instruction,39: (79) r7 = *(u64 *)(r8 +0)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[0].detail,R8 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[1].id,11177
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[1].function,__page_cache_release
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[1].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[1].instruction,18: (79) r8 = *(u64 *)(r9 +0)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[1].detail,R9 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[2].id,3128
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[2].function,__ptrace_may_access
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[2].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[2].instruction,57: (79) r2 = *(u64 *)(r1 +1488)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[2].detail,R1 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[3].id,3988
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[3].function,__put_cred
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[3].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[3].instruction,39: (79) r1 = *(u64 *)(r2 +1432)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[3].detail,R2 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[4].id,3161
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[4].function,__set_current_blocked
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[4].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[4].instruction,37: (79) r2 = *(u64 *)(r8 +1504)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[4].detail,R8 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[5].id,3162
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[5].function,__set_task_blocked
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[5].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[5].instruction,49: (79) r6 = *(u64 *)(r4 +1504)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[5].detail,R4 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[6].id,3553
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[6].function,__task_pid_nr_ns
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[6].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[6].instruction,40: (79) r1 = *(u64 *)(r4 +1200)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[6].detail,R4 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[7].id,1320
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[7].function,__x64_sys_arch_prctl
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[7].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[7].instruction,47: (79) r0 = *(u64 *)(r4 +0)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[7].detail,R4 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[8].id,13611
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[8].function,__x64_sys_dup2
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[8].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[8].instruction,43: (79) r8 = *(u64 *)(r4 +1472)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[8].detail,R4 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[9].id,13043
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[9].function,acct_arg_size
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[9].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[9].instruction,40: (79) r9 = *(u64 *)(r4 +984)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[9].detail,R4 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[10].id,18414
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[10].function,add_interrupt_randomness
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[10].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[10].instruction,35: (79) r9 = *(u64 *)(r1 +128)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[10].detail,R1 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[11].id,13568
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[11].function,alloc_fd
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[11].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[11].instruction,45: (79) r1 = *(u64 *)(r4 +1472)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[11].detail,R4 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[12].id,12908
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[12].function,alloc_file
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[12].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[12].instruction,63: (79) r7 = *(u64 *)(r4 +1432)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[12].detail,R4 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[13].id,13090
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[13].function,alloc_pipe_info
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[13].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[13].instruction,60: (79) r1 = *(u64 *)(r6 +1432)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[13].detail,R6 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[14].id,1317
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[14].function,arch_align_stack
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[14].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[14].instruction,41: (61) r1 = *(u32 *)(r4 +1024)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[14].detail,R4 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[15].id,2471
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[15].function,arch_pick_mmap_layout
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[15].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[15].instruction,41: (61) r2 = *(u32 *)(r9 +1024)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[15].detail,R9 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[16].id,1299
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[16].function,arch_setup_new_exec
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[16].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[16].instruction,36: (79) r1 = *(u64 *)(r8 +0)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[16].detail,R8 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[17].id,13722
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[17].function,attach_recursive_mnt
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[17].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[17].instruction,46: (79) r1 = *(u64 *)(r4 +1480)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[17].detail,R4 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[18].id,3198
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[18].function,calculate_sigpending
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[18].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[18].instruction,37: (79) r8 = *(u64 *)(r7 +1496)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[18].detail,R7 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[19].id,15092
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[19].function,cap_mmap_addr
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[19].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[19].instruction,47: (79) r7 = *(u64 *)(r9 +1432)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[19].detail,R9 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[20].id,3993
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[20].function,commit_creds
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[20].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[20].instruction,41: (79) r8 = *(u64 *)(r6 +1424)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[20].detail,R6 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[21].id,2747
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[21].function,copy_files
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[21].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[21].instruction,46: (79) r7 = *(u64 *)(r4 +1472)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[21].detail,R4 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[22].id,2748
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[22].function,copy_fs
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[22].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[22].instruction,43: (79) r9 = *(u64 *)(r4 +1464)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[22].detail,R4 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[23].id,2745
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[23].function,copy_process
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[23].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[23].instruction,83: (79) r2 = *(u64 *)(r9 +1480)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[23].detail,R9 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[24].id,2749
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[24].function,copy_sighand
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[24].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[24].instruction,44: (79) r1 = *(u64 *)(r4 +1496)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[24].detail,R4 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[25].id,12429
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[25].function,create_init_stack_vma
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[25].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[25].instruction,49: (61) r1 = *(u32 *)(r4 +1024)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[25].detail,R4 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[26].id,3194
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[26].function,dequeue_signal
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[26].kind,store
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[26].instruction,38: (63) *(u32 *)(r7 +0) = r2
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[26].detail,R7 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[27].id,19138
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[27].function,devtmpfs_get_tree
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[27].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[27].instruction,19: (79) r8 = *(u64 *)(r1 +8)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[27].detail,R1 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[28].id,14173
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[28].function,direct_splice_actor
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[28].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[28].instruction,20: (69) r2 = *(u16 *)(r1 +0)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[28].detail,R1 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[29].id,17828
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[29].function,disassociate_ctty
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[29].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[29].instruction,38: (79) r1 = *(u64 *)(r9 +1488)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[29].detail,R9 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[30].id,13720
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[30].function,do_add_mount
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[30].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[30].instruction,54: (79) r1 = *(u64 *)(r4 +1480)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[30].detail,R4 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[31].id,12420
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[31].function,do_brk_flags
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[31].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[31].instruction,63: (79) r8 = *(u64 *)(r6 +984)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[31].detail,R6 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[32].id,13246
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[32].function,do_file_open
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[32].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[32].instruction,96: (79) r2 = *(u64 *)(r1 +1456)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[32].detail,R1 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[33].id,2936
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[33].function,do_group_exit
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[33].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[33].instruction,38: (79) r9 = *(u64 *)(r8 +1488)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[33].detail,R8 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[34].id,3260
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[34].function,do_sigaction
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[34].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[34].instruction,61: (79) r9 = *(u64 *)(r6 +1496)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[34].detail,R6 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[35].id,14166
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[35].function,do_splice_direct_actor
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[35].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[35].instruction,45: (79) r1 = *(u64 *)(r0 +0)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[35].detail,R0 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[36].id,3912
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[36].function,exec_task_namespaces
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[36].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[36].instruction,40: (79) r1 = *(u64 *)(r7 +1480)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[36].detail,R7 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[37].id,5737
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[37].function,exit_tasks_rcu_finish
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[37].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[37].instruction,36: (79) r1 = *(u64 *)(r9 +872)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[37].detail,R9 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[38].id,5736
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[38].function,exit_tasks_rcu_start
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[38].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[38].instruction,36: (79) r1 = *(u64 *)(r9 +872)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[38].detail,R9 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[39].id,13614
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[39].function,f_dupfd
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[39].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[39].instruction,47: (79) r2 = *(u64 *)(r4 +1488)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[39].detail,R4 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[40].id,13569
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[40].function,fd_install
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[40].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[40].instruction,41: (79) r6 = *(u64 *)(r2 +1472)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[40].detail,R2 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[41].id,13586
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[41].function,fdget
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[41].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[41].instruction,41: (79) r8 = *(u64 *)(r4 +1472)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[41].detail,R4 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[42].id,13600
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[42].function,fdget_raw
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[42].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[42].instruction,41: (79) r8 = *(u64 *)(r4 +1472)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[42].detail,R4 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[43].id,13597
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[43].function,file_close_fd
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[43].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[43].instruction,63: (79) r9 = *(u64 *)(r4 +1472)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[43].detail,R4 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[44].id,13046
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[44].function,finalize_exec
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[44].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[44].instruction,39: (79) r8 = *(u64 *)(r9 +1160)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[44].detail,R9 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[45].id,1295
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[45].function,flush_thread
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[45].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[45].instruction,54: (79) r7 = *(u64 *)(r8 +2232)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[45].detail,R8 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[46].id,11176
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[46].function,folios_put_refs
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[46].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[46].instruction,34: (61) r8 = *(u32 *)(r2 +0)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[46].detail,R2 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[47].id,13122
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[47].function,generic_permission
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[47].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[47].instruction,73: (79) r1 = *(u64 *)(r2 +1432)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[47].detail,R2 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[48].id,3406
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[48].function,get_work_pool
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[48].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[48].instruction,42: (79) r0 = *(u64 *)(r7 +0)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[48].detail,R7 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[49].id,13489
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[49].function,inode_init_owner
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[49].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[49].instruction,36: (79) r2 = *(u64 *)(r1 +1432)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[49].detail,R1 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[50].id,13538
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[50].function,inode_newsize_ok
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[50].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[50].instruction,48: (79) r1 = *(u64 *)(r9 +1488)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[50].detail,R9 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[51].id,14820
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[51].function,kernfs_iop_permission
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[51].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[51].instruction,29: (79) r9 = *(u64 *)(r1 +80)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[51].detail,R1 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[52].id,13610
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[52].function,ksys_dup3
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[52].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[52].instruction,55: (79) r7 = *(u64 *)(r2 +1472)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[52].detail,R2 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[53].id,6424
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[53].function,ktime_get
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[53].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[53].instruction,38: (79) r2 = *(u64 *)(r2 +40)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[53].detail,R2 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[54].id,13124
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[54].function,may_create_dentry
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[54].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[54].instruction,51: (79) r1 = *(u64 *)(r4 +1432)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[54].detail,R4 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[55].id,12287
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[55].function,memalloc_apply_gfp_scope
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[55].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[55].instruction,34: (61) r0 = *(u32 *)(r4 +44)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[55].detail,R4 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[56].id,12089
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[56].function,mlock_future_ok
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[56].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[56].instruction,48: (79) r9 = *(u64 *)(r7 +1432)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[56].detail,R7 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[57].id,12962
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[57].function,mount_capable
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[57].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[57].instruction,49: (79) r7 = *(u64 *)(r9 +1432)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[57].detail,R9 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[58].id,13733
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[58].function,mount_too_revealing
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[58].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[58].instruction,45: (79) r1 = *(u64 *)(r4 +1480)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[58].detail,R4 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[59].id,13239
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[59].function,nd_jump_link
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[59].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[59].instruction,42: (79) r9 = *(u64 *)(r4 +1456)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[59].detail,R4 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[60].id,13153
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[60].function,nd_jump_root
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[60].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[60].instruction,167: (79) r1 = *(u64 *)(r3 +1464)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[60].detail,R3 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[61].id,10604
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[61].function,perf_event_mmap
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[61].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[61].instruction,70: (79) r6 = *(u64 *)(r4 +1816)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[61].detail,R4 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[62].id,3544
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[62].function,pid_vnr
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[62].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[62].instruction,34: (79) r1 = *(u64 *)(r4 +1200)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[62].detail,R4 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[63].id,14552
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[63].function,proc_pident_instantiate
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[63].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[63].instruction,37: (69) r8 = *(u16 *)(r3 +12)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[63].detail,R3 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[64].id,11504
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[64].function,randomize_stack_top
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[64].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[64].instruction,42: (61) r1 = *(u32 *)(r4 +44)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[64].detail,R4 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[65].id,6146
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[65].function,raw_irqentry_exit_cond_resched
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[65].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[65].instruction,42: (79) r1 = *(u64 *)(r4 +0)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[65].detail,R4 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[66].id,5887
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[66].function,rcu_gp_slow
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[66].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[66].instruction,18: (61) r2 = *(u32 *)(r2 +0)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[66].detail,R2 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[67].id,13132
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[67].function,restore_nameidata
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[67].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[67].instruction,36: (79) r1 = *(u64 *)(r4 +1456)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[67].detail,R4 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[68].id,12838
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[68].function,rw_verify_area
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[68].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[68].instruction,15: (79) r8 = *(u64 *)(r3 +0)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[68].detail,R3 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[69].id,4330
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[69].function,schedule
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[69].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[69].instruction,36: (61) r1 = *(u32 *)(r7 +24)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[69].detail,R7 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[70].id,13341
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[70].function,select_collect
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[70].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[70].instruction,19: (79) r2 = *(u64 *)(r7 +0)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[70].detail,R7 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[71].id,4468
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[71].function,select_task_rq_fair
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[71].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[71].instruction,49: (61) r2 = *(u32 *)(r4 +44)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[71].detail,R4 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[72].id,15020
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[72].function,set_tracefs_inode_owner
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[72].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[72].instruction,11: (79) r1 = *(u64 *)(r1 +104)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[72].detail,R1 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[73].id,13037
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[73].function,setup_new_exec
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[73].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[73].instruction,39: (79) r9 = *(u64 *)(r7 +984)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[73].detail,R7 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[74].id,11401
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[74].function,shmem_file_splice_read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[74].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[74].instruction,60: (79) r6 = *(u64 *)(r1 +0)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[74].detail,R1 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[75].id,4686
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[75].function,thread_group_cputime
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[75].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[75].instruction,38: (79) r1 = *(u64 *)(r6 +1488)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[75].detail,R6 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[76].id,12422
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[76].function,unmapped_area_topdown
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[76].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[76].instruction,52: (79) r1 = *(u64 *)(r2 +984)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[76].detail,R2 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[77].id,6181
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[77].function,unwind_deferred_task_exit
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[77].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[77].instruction,36: (79) r1 = *(u64 *)(r8 +2136)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[77].detail,R8 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[78].id,6626
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[78].function,update_vsyscall
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[78].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[78].instruction,10: (61) r1 = *(u32 *)(r7 +0)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[78].detail,R7 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[79].id,10802
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[79].function,uprobe_deny_signal
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[79].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[79].instruction,31: (79) r8 = *(u64 *)(r6 +2000)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[79].detail,R6 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[80].id,12393
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[80].function,vms_complete_munmap_vmas
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[80].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[80].instruction,40: (79) r8 = *(u64 *)(r4 +984)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[80].detail,R4 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[81].id,14180
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[81].function,wait_for_space
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[81].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[81].instruction,77: (79) r3 = *(u64 *)(r2 +0)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[81].detail,R2 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[82].id,3504
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[82].function,wq_worker_running
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[82].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[82].instruction,6: (61) r1 = *(u32 *)(r6 +60)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[82].detail,R6 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[83].id,3505
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[83].function,wq_worker_sleeping
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[83].kind,read
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[83].instruction,12: (61) r1 = *(u32 *)(r9 +128)
+v-scalar-origins-6531-20261006/scalar-instructions.json,0,json,[83].detail,R9 invalid mem access 'scalar'
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,13341.bc,aa357677c000e2de612624d93b9f0913095303e48519e674c93f594df181bdef
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,6424.bc,f15370ee0aa18f436d338d579195b21b3b533ddb153857105efbd8ead0614510
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,13090.bc,974ed6ef93fc31392e7559377193e551451d7b91cbd0cfbbbcec99d2b8be00b9
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,3128.bc,737653cda93e3dcd15656ac07054e1daa6c0fd3d30b2be02ad4a6161580d704e
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,2748.bc,fbffb453d51e42e664174d935c716e18ba6b0f21dedbed44866848e8a263afd8
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,4468.bc,b3e04edd9372aed1815cd29849d2dacfdd82b77819bfc06b8b5e2655dbf10ef0
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,14180.bc,f76fdbbf40ea9a90e5e6e92681ef6692b83776c1dd44228615d95a336933040c
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,18414.bc,2e0f3c13e72e8e79e3ebdaf0bea779cf75f7f890d63633fbfd1547b9b5789560
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,6146.bc,a659ae4f2769beea1f93cce0c8293eb88d8e52bc26eaf2d80cd2c665f82251cf
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,2747.bc,1882c83d2461b9c32882f36cde51f00d471f7235c536b4b342f6e138f744aa77
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,6626.bc,7e89c68515aecbcca4d8e9a8ff060b837af3adc060d1e32f4b03637959222f54
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,14166.bc,48c4eab04ac4db915da983661517bda3134485b9355b4cfad08e3a70a255bb6a
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,13246.bc,222029b5960d74170f806f071e65d6d48dc32d3abfcaacaade7c43649b3f6f54
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,11504.bc,a53ba33cf3e2d827540144f1c241f039349ab29d5787221092f674e53666db61
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,12393.bc,b650ee26578ea534aa1b314958c7b53eedb1eabd16835f0a43989b74cd84bad3
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,12420.bc,7d3753b16c33c0b97acdbcbc04c58522a83de3f7f06bad9c0f6fa5e8506522f5
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,11401.bc,ab935abcbe5af79537bb959cdb8ad75d435bb908ac8cdf60e5e0b0391921759e
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,3993.bc,167169c7525ab415d92ac1d735505fa09bc05e9c6d5169404d5ceadcfa715e6d
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,19138.bc,5578ef84339d1fbd12143e0297a14e3b03283e48e9034a1d35b1c1e2d8ff87d5
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,5736.bc,7f2fac0ced091401d1b9367b2803cdd03bb89b56e043fc26385850b2ada532c6
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,13239.bc,502ff6c9b204f42d6d6f56e68f3eb82039658b79f1e8711e464a75e630f665d1
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,3260.bc,3db29add3c3e2ce97c2ac0a217c19e36a025e3e0f2a8cbc4478b1135e725aafd
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,1320.bc,83821850f73870a298f94c953ef207e40b2502620d50a95960a2a96fd25bf526
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,2471.bc,26bd7b75eab5420c6e5f5e3ed01422cb0f0a48e3d2eea351188d253fdb108186
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,2936.bc,38c223d812624fa6af6ecf3f0e00c733a932ee087484436582b808c213965548
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,13733.bc,05cab8e742c35b36768ee8a05c2bf011e9d5a12949d1080f236ff4ac1e2a8c7a
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,2749.bc,969d364e3d9b7fe56be5ac7145d58d67255551c7d8c58532589a1aed8e8bd7de
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,13600.bc,957d91739fe94b511c2cbbebd769aee27b33e9ee55c9eb01bb86488bc08d9e65
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,3504.bc,c88af16b6af3bc81d1992bf960558e955e98c927da5b9991a8833699b9ed77f3
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,3988.bc,b32a999413d0bd26ff992cb5c6001b728464e01172cc254becf66a446111b8cf
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,3194.bc,3322a3fe13a7f239c3e5659f997612273b906d6d521ecd3cae1f4356255e31fd
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,12287.bc,e21f50f6ea441325c0f97e85f064f1f078acd7104ae8740d088a68645e74b561
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,10802.bc,683b52874d5a2f70a2ed9865061d67f3eb7e605efbe01a9a09d903ee7b1dbf80
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,14173.bc,f572de1fe53a70dc3dfc931b28c5a269ef2b91e75efa2e9733e994e9affe7a4e
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,13132.bc,a2b4a66090613c4273f1d18b52fcc7979f71045284a75cc023914c99bd11d7bc
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,15092.bc,0338b47d3555c09fb93378028df2b58713ffbdde094257ef676a61d99cc8f86a
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,1317.bc,88348062d78d232043dce9bc22c195da8399ac4774cf05541bacbf62c99d7b77
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,3406.bc,2e6a39efdbd7eac0a6248812e0b8be421541735125fdd4b66f0caff1d9160326
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,13580.bc,51c150a2fc08fbd926c1712c1e3ee222c78eaa6a268c6d6684b2470f3a15ee31
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,13720.bc,d6426d75b4311312cbf4e473390cb41cbe0dcfb5601ca4de66e6407a52d75170
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,5887.bc,8de54b62792c2b69f9da0cc2c78a88438a143bdcbe3f9b6b4f604bc9e28d50a5
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,13538.bc,559e7c434fe94053540b2b1bb1fc9c1156db8d223e9f13e2071b2970cf7191c3
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,1295.bc,e0ab3ee4f38e64f5fdc1ba590317dffc729ab35e25b7d8636a0e70eb7322ae6b
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,12422.bc,ab2c9525315cf8b439847e85198280671f00b796f1b3f4b3f1e1583d9cc57a2d
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,13153.bc,f35026d8316c4ab97b338e03f1adaf76639705d9f21f1f886bef7451d200dd86
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,13722.bc,87d74514615af2b71a32bac49cabb2283e2172a840362f6684eefc08c1a7d815
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,13122.bc,4811f33a77a0a2f8da36e1f8cc7a756df45d026e203a6e365e0046dddfc81b90
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,13037.bc,e148098552a12eca4d30a6dc56fca00ed06128f1ef15c9c17adde03aa2563c4a
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,3544.bc,5a8f757c7e85bed1c3ff042070783a6728b6ca209c9807e023cb6437e77033a5
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,13586.bc,289590ee9e95353c8a34e86722675ac0a096d955de9d9f04087a40deaf58b55f
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,11177.bc,a7a70378a6213c263459a7e4aa6a500305dee13e2de090277c48fb1efab59cdb
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,3198.bc,de2a6ab355319cd58bf32d1abc21fe46b2a79ed20ccfdbed3f1c010c03af6af0
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,3162.bc,3a47b016ebe8052aeb8b302acac6bcc6c00bac52a619a3ee5b0067c679e2bbd6
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,3553.bc,e7db81e2001e9985046e2a7c4cdafcf9c1b89b783a9f72c6993e048874a30ad3
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,12089.bc,13678ed291cca44985a9b197f7c777d9a32a89c9b23121610918c8bdf69ad288
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,12962.bc,1e8b4280b34c90f7c0eda5d87e4587bb53dddbc3fe1ef89871a364af846f5fed
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,13614.bc,fafffd830fcbf1b98d00994b874c253cfcfdeafc1241eec7f2cff120da928c2b
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,4330.bc,77f04f78bfca2abf4ed2a190edc3ee968155adf2e4e6ef9041f064f69119b4b5
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,13043.bc,9ed16f49f5f3bf58d6c927ade2c1c937e8d144653864f72e1340534f0ba0a37c
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,13489.bc,c8c2dbc787a5b9a13080624182481421a62bf1eefa2544f3d4502c9dcd52e197
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,3161.bc,b1825656dde1373eccbf52ac3fa64f5f559af240aea849a62ca0f3384a1a2481
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,13597.bc,8b95f34377106ad634013becff687d1192479ba5897fe10a2c4b6d469a46d3a8
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,13610.bc,4edaf8cfcb5cdf44f3b7c4290704310710d27fdff32900ea0dee1bae6f908d1d
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,12838.bc,718f940b55e21ec589e89fc62378142ec94b719242a5fa8a37db063f17b1f206
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,13569.bc,c0a645106e1e2d010aee41e59643eb3feca2a241a3d44f5f1e8515fd0536bc30
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,5737.bc,3b8d384eff306d1c226c6d843bbd9f4bffa5d207cf35ad5bbf96ce737b032240
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,12429.bc,dc4521d87b6cf3293273ba6f221e71fe115ea8abd782be5ce95e4652acecfe87
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,13611.bc,c18fd8a03be9875fc8bcca9978a9f789a13ce4070ee1cd422cb4b78a5e1e1e01
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,14820.bc,a94a60db09900ec19481e896be53699caed84073f16f5c0262b077d89b579886
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,2745.bc,513010856309e50b2eda6e71cf33d3568a50c14407cfad5c5f2a4fc874b2b9f0
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,13046.bc,2c935f655b90d66c1b3f83053320c452c5ff33d348cd78c81077a795258af36d
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,1299.bc,24f36a1e3365c44f7b43b04741a018c98c6669559b0d8c49a5fe36d088c07d2e
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,3912.bc,ec902816ee1cb96a5de2df29581e06ec3a149b0091f8da54c113fb797a5e3f9a
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,17828.bc,44dc95b5b3d514838ef8cc279316c2156a8ced4c1b6b203513fdd6dc4f2f3d0e
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,11176.bc,a2cde74845152bd9d59c537a92bbc1f36e5256641740da8abca1db8b74235db9
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,10604.bc,1abd276eafb0f6ffd2388e0fa819643a14a680e82cdd957011cc0f76a085647c
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,12908.bc,751948b3481209b57b34305e6ce1e6313ec96bac0f5643b580e81a2aa141a737
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,3505.bc,496f9de37e8a19480b05035ba6607d4a909dbf501ef00920f0b14c33f68564f4
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,6181.bc,ebba16dfd328ebcc4a35663c66494fce6d7565a68706153d136379038190e072
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,13124.bc,c60b7dd891755b8d29030312fdf25c72dca69931c4a11c4244540aae7f76b420
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,15020.bc,62f722f97509335a68ee77d060bf6b8273ce3aecdfd9c4d7821d5c86819419eb
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,13568.bc,96107d3380a286e22d824db0594f00fbd3c5c0b8badd9088e6747ac4c426632a
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,4686.bc,53047fd9cefa7d25c5d0d8961559d6d1001ce69aee64aa440f05ce736a13cd11
+v-scalar-origins-6531-20261006/source-unit-sha256.json,0,json,14552.bc,faaf1524e6f314fe0347254a187df04304240e34c1dfa06f23fde68340d47159
+v-scalar-origins-6531-20261006/storage-regressions.log,1,observation,text,"precise PASS {'call_parameters': 0, 'container_relations': 0, 'field_accesses': 4, 'global_import_types': 0, 'global_storage_roots': 2, 'import_prototypes': 0, 'integer_pointer_values': 2, 'koperation_pointer_results': 0, 'native_variable_pointer_results': 0, 'pointer_values': 6, 'prototypes': 0, 'unused_pointer_operands': 0}"
+v-scalar-origins-6531-20261006/storage-regressions.log,2,observation,text,"forward PASS {'call_parameters': 0, 'container_relations': 0, 'field_accesses': 4, 'global_import_types': 0, 'global_storage_roots': 2, 'import_prototypes': 0, 'integer_pointer_values': 2, 'koperation_pointer_results': 0, 'native_variable_pointer_results': 0, 'pointer_values': 6, 'prototypes': 0, 'unused_pointer_operands': 0}"
+v-scalar-origins-6531-20261006/storage-regressions.log,3,observation,text,"integer_expression PASS {'call_parameters': 0, 'container_relations': 0, 'field_accesses': 4, 'global_import_types': 0, 'global_storage_roots': 2, 'import_prototypes': 0, 'integer_pointer_values': 2, 'koperation_pointer_results': 0, 'native_variable_pointer_results': 0, 'pointer_values': 6, 'prototypes': 0, 'unused_pointer_operands': 0}"
+v-scalar-origins-6531-20261006/storage-regressions.log,4,observation,text,"missing PASS {'call_parameters': 0, 'container_relations': 0, 'field_accesses': 0, 'global_import_types': 0, 'global_storage_roots': 0, 'import_prototypes': 0, 'integer_pointer_values': 0, 'koperation_pointer_results': 0, 'native_variable_pointer_results': 0, 'pointer_values': 0, 'prototypes': 0, 'unused_pointer_operands': 0}"
+v-scalar-origins-6531-20261006/storage-regressions.log,5,observation,text,"expression PASS {'call_parameters': 0, 'container_relations': 0, 'field_accesses': 0, 'global_import_types': 0, 'global_storage_roots': 0, 'import_prototypes': 0, 'integer_pointer_values': 0, 'koperation_pointer_results': 0, 'native_variable_pointer_results': 0, 'pointer_values': 0, 'prototypes': 0, 'unused_pointer_operands': 0}"
+v-scalar-origins-6531-20261006/storage-regressions.log,6,observation,text,"wrong_source PASS {'call_parameters': 0, 'container_relations': 0, 'field_accesses': 0, 'global_import_types': 0, 'global_storage_roots': 0, 'import_prototypes': 0, 'integer_pointer_values': 0, 'koperation_pointer_results': 0, 'native_variable_pointer_results': 0, 'pointer_values': 0, 'prototypes': 0, 'unused_pointer_operands': 0}"
+v-scalar-origins-6531-20261006/storage-regressions.log,7,observation,text,"wrong_ir PASS {'call_parameters': 0, 'container_relations': 0, 'field_accesses': 0, 'global_import_types': 0, 'global_storage_roots': 0, 'import_prototypes': 0, 'integer_pointer_values': 0, 'koperation_pointer_results': 0, 'native_variable_pointer_results': 0, 'pointer_values': 0, 'prototypes': 0, 'unused_pointer_operands': 0}"
+v-scalar-origins-6531-20261006/storage-regressions.log,8,observation,text,"wrong_bound PASS {'call_parameters': 0, 'container_relations': 0, 'field_accesses': 1, 'global_import_types': 0, 'global_storage_roots': 1, 'import_prototypes': 0, 'integer_pointer_values': 0, 'koperation_pointer_results': 0, 'native_variable_pointer_results': 0, 'pointer_values': 1, 'prototypes': 0, 'unused_pointer_operands': 0}"
+v-scalar-origins-6531-20261006/storage-regressions.log,9,observation,text,"ambiguous PASS {'call_parameters': 0, 'container_relations': 0, 'field_accesses': 1, 'global_import_types': 0, 'global_storage_roots': 1, 'import_prototypes': 0, 'integer_pointer_values': 0, 'koperation_pointer_results': 0, 'native_variable_pointer_results': 0, 'pointer_values': 1, 'prototypes': 0, 'unused_pointer_operands': 0}"
+v-scalar-origins-6531-20261006/summary.json,0,json,control.cohort,1006
+v-scalar-origins-6531-20261006/summary.json,0,json,control.built,790
+v-scalar-origins-6531-20261006/summary.json,0,json,control.accepted,22
+v-scalar-origins-6531-20261006/summary.json,0,json,control.classes.c,601
+v-scalar-origins-6531-20261006/summary.json,0,json,control.classes.b,44
+v-scalar-origins-6531-20261006/summary.json,0,json,control.classes.a,123
+v-scalar-origins-6531-20261006/summary.json,0,json,control.clusters.native_kfunc_permission,276
+v-scalar-origins-6531-20261006/summary.json,0,json,control.clusters.other_verifier_or_interleaved,299
+v-scalar-origins-6531-20261006/summary.json,0,json,control.clusters.native_readonly_access,17
+v-scalar-origins-6531-20261006/summary.json,0,json,control.clusters.pointer_integer_operation,13
+v-scalar-origins-6531-20261006/summary.json,0,json,control.clusters.bounds_or_loop,14
+v-scalar-origins-6531-20261006/summary.json,0,json,control.clusters.unsupported_call_abi,23
+v-scalar-origins-6531-20261006/summary.json,0,json,control.clusters.scalar_dereference,81
+v-scalar-origins-6531-20261006/summary.json,0,json,control.clusters.typed_container_offset,37
+v-scalar-origins-6531-20261006/summary.json,0,json,control.clusters.koperation_permission,3
+v-scalar-origins-6531-20261006/summary.json,0,json,control.clusters.unknown_effect_pointer,5
+v-scalar-origins-6531-20261006/summary.json,0,json,control.reads,66
+v-scalar-origins-6531-20261006/summary.json,0,json,control.roots_with_reads,18
+v-scalar-origins-6531-20261006/summary.json,0,json,control.new_accepted.length,0
+v-scalar-origins-6531-20261006/summary.json,0,json,control.target_accepted,0
+v-scalar-origins-6531-20261006/summary.json,0,json,candidate.cohort,1006
+v-scalar-origins-6531-20261006/summary.json,0,json,candidate.built,790
+v-scalar-origins-6531-20261006/summary.json,0,json,candidate.accepted,22
+v-scalar-origins-6531-20261006/summary.json,0,json,candidate.classes.c,652
+v-scalar-origins-6531-20261006/summary.json,0,json,candidate.classes.b,45
+v-scalar-origins-6531-20261006/summary.json,0,json,candidate.classes.a,71
+v-scalar-origins-6531-20261006/summary.json,0,json,candidate.clusters.native_kfunc_permission,313
+v-scalar-origins-6531-20261006/summary.json,0,json,candidate.clusters.other_verifier_or_interleaved,313
+v-scalar-origins-6531-20261006/summary.json,0,json,candidate.clusters.native_readonly_access,18
+v-scalar-origins-6531-20261006/summary.json,0,json,candidate.clusters.pointer_integer_operation,13
+v-scalar-origins-6531-20261006/summary.json,0,json,candidate.clusters.bounds_or_loop,14
+v-scalar-origins-6531-20261006/summary.json,0,json,candidate.clusters.unsupported_call_abi,23
+v-scalar-origins-6531-20261006/summary.json,0,json,candidate.clusters.scalar_dereference,24
+v-scalar-origins-6531-20261006/summary.json,0,json,candidate.clusters.typed_container_offset,41
+v-scalar-origins-6531-20261006/summary.json,0,json,candidate.clusters.unknown_effect_pointer,6
+v-scalar-origins-6531-20261006/summary.json,0,json,candidate.clusters.koperation_permission,3
+v-scalar-origins-6531-20261006/summary.json,0,json,candidate.reads,310
+v-scalar-origins-6531-20261006/summary.json,0,json,candidate.roots_with_reads,72
+v-scalar-origins-6531-20261006/summary.json,0,json,candidate.new_accepted.length,0
+v-scalar-origins-6531-20261006/summary.json,0,json,candidate.target_accepted,0
+v-scalar-origins-6531-20261006/summary.json,0,json,first_scalar_errors_cleared,60
+v-scalar-origins-6531-20261006/summary.json,0,json,paired_class_changes,52
+v-scalar-origins-6531-20261006/summary.json,0,json,paired_cluster_changes,57
+v-scalar-origins-6531-20261006/summary.json,0,json,paired_verdict_changes,0
+v-scalar-origins-6531-20261006/summary.json,0,json,paired_changed_executables,66
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.cohort,1006
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.built,790
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.accepted,22
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.load_attempted,22
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.loaded,22
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.bound,22
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.running,21
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.exercised,21
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.compiled_calls,4386
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.fallbacks,0
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.typed_lease_present,true
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.native_control_equal,true
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.component,true
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.note,"Exact admitted objects, native bindings emitted by LLVM."
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.workload_ok,true
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters.length,40
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[0].stage,load
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[0].failure,native_kfunc_permission
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[0].functions,313
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[1].stage,load
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[1].failure,store_at_verifier_log_end
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[1].functions,99
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[2].stage,load
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[2].failure,atomic_at_verifier_log_end
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[2].functions,59
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[3].stage,load
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[3].failure,other_verifier_or_interleaved
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[3].functions,46
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[4].stage,load
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[4].failure,typed_container_offset
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[4].functions,41
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[5].stage,codegen
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[5].failure,call_argument_limit
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[5].functions,38
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[6].stage,load
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[6].failure,scalar_for_pointer_argument
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[6].functions,31
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[7].stage,codegen
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[7].failure,<inline asm>:1:2: error: invalid register/token name
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[7].functions,28
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[8].stage,load
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[8].failure,btf_argument_type_incomplete
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[8].functions,27
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[9].stage,entry
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[9].failure,LLVM ERROR: publish_entry_nonstruct_pointer_result
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[9].functions,26
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[10].stage,load
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[10].failure,scalar_dereference
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[10].functions,24
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[11].stage,load
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[11].failure,unsupported_call_abi
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[11].functions,23
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[12].stage,codegen
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[12].failure,bpf_stack_limit
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[12].functions,22
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[13].stage,load
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[13].failure,recursive_bpf_call
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[13].functions,22
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[14].stage,entry
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[14].failure,native_btf_function_count_0
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[14].functions,18
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[15].stage,load
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[15].failure,kernel_call_limit
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[15].functions,18
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[16].stage,load
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[16].failure,native_readonly_access
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[16].functions,18
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[17].stage,codegen
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[17].failure,register_constraint_output:{cx}
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[17].functions,15
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[18].stage,entry
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[18].failure,native_argument_count
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[18].functions,14
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[19].stage,load
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[19].failure,bounds_or_loop
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[19].functions,14
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[20].stage,load
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[20].failure,pointer_integer_operation
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[20].functions,13
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[21].stage,extract
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[21].failure,unavailable_native_import
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[21].functions,11
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[22].stage,codegen
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[22].failure,return_size_limit
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[22].functions,10
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[23].stage,codegen
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[23].failure,register_constraint_output:{rsp}
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[23].functions,8
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[24].stage,load
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[24].failure,nullable_pointer_access
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[24].functions,7
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[25].stage,load
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[25].failure,unknown_effect_pointer
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[25].functions,6
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[26].stage,entry
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[26].failure,native_parameter_type
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[26].functions,4
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[27].stage,codegen
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[27].failure,"error: invalid operand in inline asm: 'shrl $$12,${0:k}"
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[27].functions,4
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[28].stage,load
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[28].failure,global_argument_type_unsupported
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[28].functions,4
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[29].stage,lower
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[29].failure,invalid_no_cfi_record
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[29].functions,3
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[30].stage,codegen
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[30].failure,dynamic_stack_allocation
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[30].functions,3
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[31].stage,codegen
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[31].failure,register_constraint_input:{ax}
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[31].functions,3
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[32].stage,codegen
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[32].failure,register_constraint_input:{cx}
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[32].functions,3
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[33].stage,load
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[33].failure,koperation_permission
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[33].functions,3
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[34].stage,entry
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[34].failure,native_return_type
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[34].functions,2
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[35].stage,lower
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[35].failure,"LLVM ERROR: Broken module found, compilation aborted!"
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[35].functions,1
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[36].stage,codegen
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[36].failure,"error: invalid operand in inline asm: 'movl %es,${0:k}' at line 2149298455"
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[36].functions,1
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[37].stage,codegen
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[37].failure,"error: invalid operand in inline asm: 'movl %fs,${0:k}' at line 2148203989"
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[37].functions,1
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[38].stage,codegen
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[38].failure,register_constraint_output:{ax}
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[38].functions,1
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[39].stage,workload
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[39].failure,not_exercised
+v-scalar-origins-6531-20261006/summary.json,0,json,composition.clusters[39].functions,1
