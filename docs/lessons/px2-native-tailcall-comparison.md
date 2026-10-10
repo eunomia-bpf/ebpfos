@@ -1,10 +1,10 @@
 # A direct-call baseline can include different tail-call optimization
 
-The recorded failure or scope limit shows why a direct-call baseline can include different tail-call optimization.
+Native and BPF compilers can emit different call structures for the same dispatch. A cycle gap then includes tail-call optimization, rather than measuring only register use or individual instruction quality.
 
 ## What happened
 
-On 2026-10-10 the prototype/archive lane recorded the following evidence. These are its reported observations; this lessons lane did not rerun the experiment.
+On 2026-10-10 [de8cd38e](https://github.com/eunomia-bpf/ebpfos/commit/de8cd38e) published the paired native control described below. This lessons lane inspected its records without rerunning it.
 
 In the closed-dispatch KVM prototype, native Clang emitted tail jumps for both
 direct dispatch and function-pointer dispatch; BPF kept the dispatcher's
@@ -37,9 +37,7 @@ Native tail jumps are legitimate optimization and should remain in a faithful ba
 
 ## Decision and rule location
 
-The existing rule remains in [AGENTS.md](../../AGENTS.md) (honest evidence and prototype scope) and [design.md](../design.md) (the relevant compilation, context, switching or performance property). The implementation detail above fixes or limits this diagnostic; it adds no admission policy.
-
-Prototype work is listed in [implementation.md](../implementation.md); native/host controls do not establish compiled component execution.
+[Design Performance](../design.md) owns comparison with the faithful native source build; [AGENTS.md](../../AGENTS.md) owns real execution and honest scope. The paired control explains emitted call structure. It adds no BPF optimization or admission policy.
 
 ## Notice it early
 
