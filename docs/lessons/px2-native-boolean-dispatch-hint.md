@@ -1,6 +1,10 @@
 # Boolean probability metadata survived and shortened one native target path
 
+A retained likelihood hint can shorten a native dispatch path without predicting its cost around longer work. The matched control changed branch layout and text, but identical unlinked code at different sites also changed timing. Source probability, emitted code and measured execution therefore need separate evidence before choosing a kernel dispatch policy. [Native analysis](../../experiments/proto/native-dispatch-boolean-hint/README.md).
+
 ## What happened
+
+[9a6e443a](https://github.com/eunomia-bpf/ebpfos/commit/9a6e443a88976d5681755248355a474cdfbc83d5) published this control on 2026-10-10.
 
 The 2026-10-10 [analysis](../../experiments/proto/native-dispatch-boolean-hint/README.md),
 [summary](../../experiments/proto/native-dispatch-boolean-hint/results.csv),
@@ -66,7 +70,7 @@ unhinted-guard-minus-tree is −1.871 (−2.414 to −1.453). Its code is equal
 before relocation, but entry locations, call displacements and prior history
 are different. This limits attribution of the hinted result to branch depth.
 
-## Causes and limits
+## Root cause
 
 A Boolean source guard retains profile information that the preceding
 [numeric assignment control](px2-native-dispatch-probability-loss.md) lost.
@@ -90,16 +94,23 @@ windows remain noisy. Hardware cycles and TSC ticks are separate; clocksource
 was unobserved. Aggregate matches do not establish every volatile store,
 fault or concurrent observation.
 
-## Options and rule location
+## Options and trade-offs
+
+The original switch preserves every target with little implementation effort. An explicit unhinted guard costs source complexity but folds back to the same unlinked code here. A probability-bearing Boolean guard retains all paths and changes layout, at the cost of profiling and workload-dependent performance risk; matching its hot-target expectation still does not ensure a gain around long bodies. Profile-guided compilation could use observed distributions with additional build effort, but also needs invalidatable assumptions and faithful source effects. Deleting rare targets or weakening verifier checks would not preserve Linux semantics. These are compiler choices, not authorization to alter selector values or reorder kernel effects. [Actual metadata/code and timing controls](../../experiments/proto/native-dispatch-boolean-hint/README.md), [Design Compilation and Performance](../design.md).
+
+## Decision and rule location
 
 Compare source form, retained weights, actual code and timings separately.
-An unchanged-verifier BPF control is the next concrete measurement, rather
-than transferring the native shortcut or timings to BPF. No general
+The separately published [BPF control](px2-bpf-boolean-dispatch-proof-work.md) now measures emitted code and admission; it establishes no cycle saving. Neither control transfers the native shortcut or timings into a general
 hint/dispatch policy, Linux-function speed or WK gain follows. Workload
 selector/permutation changes do not license kernel effect reordering.
 [Design P2–P4/P6/P9](../design.md) owns semantics and performance;
 [AGENTS.md](../../AGENTS.md) owns evidence scope. No product/kernel change or
 new product gate.
+
+## Notice it early
+
+Check the hint after optimization, inspect linked paths and include a relocated identical-code control. Match complete timed records and histories, retain negative baseline-adjusted samples and outliers, and report short and long bodies with both matching and mismatched target distributions. The [fifteen extracts](../../experiments/proto/native-dispatch-boolean-hint/README.md) keep static inferred path counts distinct from event counters and quartiles distinct from confidence intervals.
 
 ## Related lessons
 
@@ -107,3 +118,5 @@ new product gate.
 [numeric-switch hint loss](px2-native-dispatch-probability-loss.md),
 [zero weight is not unreachable](zero-weight-not-unreachable.md),
 [performance attribution](performance-attribution.md).
+
+[BPF code and stock proof work](px2-bpf-boolean-dispatch-proof-work.md) is the separately executed backend follow-up.

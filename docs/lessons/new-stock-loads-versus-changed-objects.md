@@ -10,6 +10,8 @@ The replay held 27 other artifacts, pass order and canonical IR/BTF/image fixed 
 
 ## Root cause
 
+The later [51d4eca1](https://github.com/eunomia-bpf/ebpfos/commit/51d4eca1c49830151b6004f9f336d3e67f435842) repair on the same date changes that reuse policy for the specifically observed saturated load logs. Its host control imports 203 actual stock triplets in 74.839 seconds and reuses all 203 through the ordinary path in 113.781 seconds, with zero compiler/KVM calls. All object/triplet bytes match; eleven own-body admissions, 192 unchecked roots, zero successful whole loads and zero complete logs remain. The 93-test discovered host suite passes after a retained initial invocation named three nonexistent modules. This subset reuse is neither a new admission nor a completed post-fix whole-image timing. [Analysis and adjacent CSV](../history/wk-runs/wk-20261010T065157Z-limited-verdict-reuse.md).
+
 The cache deliberately did not reuse these `ENOSPC` results. The saved join distinguishes unchanged bytes from reuse eligibility; inference that every miss reflected compiler output change would conflate those facts. An errno also does not erase named global successes or establish a rejection of roots never checked. The report does not isolate the underlying cause of every `ENOSPC`, and this lesson does not assign one. [Actual join and counts](../history/wk-runs/wk-20261010T065157Z-comparison.md).
 
 ## Options and trade-offs
@@ -17,6 +19,8 @@ The cache deliberately did not reuse these `ENOSPC` results. The saved join dist
 Counting guest loads is cheap and measures actual transport/verifier work, but cannot count changed code. Joining exact objects, hit flags and named outcomes costs host audit effort and preserves that distinction without extra guest runs. Reusing every terminal errno would save work but could fossilize a transient preparation/log outcome; excluding it costs repeated KVM work even when bytes match. Discarding the earlier evidence would hide eleven named admissions. None of these reporting/cache choices changes Linux semantics, verifier budgets or acceptance rules. Actual-input reuse fits [Design Measurement](../design.md); runtime code caches remain prohibited. Speedup claims need comparable full timings, not hit/miss counts alone.
 
 ## Decision and rule location
+
+Current WK orchestration caches these saturated logs as explicitly capacity-limited observations; short ENOSPC, open/info failures, interrupted/killed loaders and allocation failures remain uncached. Changing the loader or its log capacity changes the key. This retains evidence without inferring missing verdicts or modifying bytecode/verifier limits. [Actual decision and byte-preservation control](../history/wk-runs/wk-20261010T065157Z-limited-verdict-reuse.md). The earlier exclusion remains the cause of the measured 065157 misses; it is no longer the current blanket policy. Cleanup in [1c96c56c](https://github.com/eunomia-bpf/ebpfos/commit/1c96c56c75b286f848dfd953dde86d7a1cdf3462) removes only published generated control payloads after the analysis/extract is pushed, retaining compressed observations and the cleanup audit.
 
 Keep changed-object, cache-miss, whole-load and named-function fields separate, retaining actual stock triplets. The [comparison analysis and CSV](../history/wk-runs/wk-20261010T065157Z-comparison.md) record the measured distinction; [Design Measurement](../design.md) owns unchanged-content reuse and [AGENTS.md](../../AGENTS.md) owns honest evidence. This adds no product identity gate or verifier exception.
 

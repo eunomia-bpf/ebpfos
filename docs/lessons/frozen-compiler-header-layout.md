@@ -53,3 +53,9 @@ and archiving the small source set. Other native source remains linked in
 place. It changes neither the shared kernel checkout nor verifier semantics,
 and copies no canonical IR, BTF or images. This stabilizes the observed inputs;
 it is not a general clean-tree gate, source-identity proof or bootstrap result.
+
+The recurrence is published in [4f71f2ed](https://github.com/eunomia-bpf/ebpfos/commit/4f71f2edb5da292b4c6b06c95ae9898aca1f86d2). The transient-input explanation is an inference supported by the malformed source expansion and concurrent edits; a final header comparison alone does not establish the exact race. Preserving the seven small observed inputs costs preparation effort and avoids that live dependency without changing Linux behavior or stock analysis. Expanding this into a universal clean-checkout gate would not address the observed relative-path and mutable-input bugs more precisely. The [prototype analysis](../../experiments/proto/bootstrap-before-scheduler/README.md) explicitly leaves other native source live and makes no claim that all inputs were frozen.
+
+## Related lessons
+
+[Verifier bootstrap clock dependency](bootstrap-verifier-clock-dependency.md), [measurement identity drift](measurement-identity-drift.md), [offline evidence reuse](offline-cache-validity.md), [concurrent explicit-path work](../lessons.md#process).
