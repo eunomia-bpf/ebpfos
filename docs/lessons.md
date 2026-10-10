@@ -469,6 +469,7 @@ The [bindings and joins review](history/2026-10-10-lessons-bindings-and-joins-fo
 
 ## Measurement
 
+- [Compressed tables inside archives missed the complete table reader](lessons/nested-compressed-table-extraction.md) — Streaming nested gzip tables through the full parser retained row and outcome accounting without on-disk expansion.
 - [Public BPF call dumps used a different operand layout](lessons/px2-public-call-dump.md) — Reading a dump's subprogram ID as a relative call offset invented targets after successful KVM execution.
 - [Repeated compiler diagnostics made a key-data extract larger than the raw](lessons/repeated-diagnostic-extract-growth.md) — Per-member exact-text counts retained repeated failure evidence without hundreds of megabytes of duplicate CSV rows.
 - [An empty extract missed a completed host-test summary](lessons/host-test-summary-extraction.md) — Rereading retained raw recovered unittest and bounded-model summaries while preserving their host-only scope.
@@ -638,6 +639,7 @@ The [bindings and joins review](history/2026-10-10-lessons-bindings-and-joins-fo
 
 ## Infrastructure
 
+- [Replacing the import resolver broke the test framework's next patch](lessons/mock-import-resolver-self-interference.md) — A global resolver mock redirected fixture setup before the orchestration handoff test could run.
 - [Compiler fixtures lagged the committed call contract](lessons/compiler-fixtures-lagged-call-contract.md) — Positional arguments and required metadata lagged the actual tool before its pointer controls ran.
 - [A Boolean control read the whole return byte instead of the declared bit](lessons/boolean-ffi-result-width.md) — Matching the LLVM result declaration to the C Boolean ABI repaired a host oracle whose meaningful low bits already agreed.
 - [A QMP transport exception masked the guest's reported outcome](lessons/qmp-transport-failure-masked-guest-outcome.md) — A dead diagnostic connection raised a traceback and obscured the original outcome.
