@@ -1,0 +1,9 @@
+style,callers,group_width,shared,rc,errno,bpf_matched_batches,native_matched_batches,iterations,functions,translated_slots,jit_bytes,entry_jit_bytes,recurrence_jit_bytes,helper_jit_bytes,processed,limit,max_states_per_insn,total_states,peak_states,mark_read
+inline1,1,8,0,0,22,4,4,256,2,94,554,111,443,0,3045,1000000,4,38,30,0
+shared1,1,8,1,0,22,4,4,256,3,99,595,111,289,195,2742,1000000,4,39,30,0
+inline2,2,8,0,0,22,4,4,256,3,174,1017,131,886,0,13089,1000000,13,567,74,0
+shared2,2,8,1,0,22,4,4,256,4,156,904,131,578,195,12444,1000000,13,567,74,0
+inline4,4,8,0,0,22,4,4,256,5,328,1928,156,1772,0,26455,1000000,20,1112,128,0
+shared4,4,8,1,0,22,4,4,256,6,264,1507,156,1156,195,25138,1000000,20,1114,128,0
+inline8,8,8,0,0,22,4,4,256,9,636,3778,234,3544,0,39602,1000000,37,2410,232,0
+shared8,8,8,1,0,22,4,4,256,10,480,2741,234,2312,195,36941,1000000,37,2413,232,0
