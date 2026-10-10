@@ -106,6 +106,9 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-13:** [Selected children worked while their directory root failed](../lessons/selected-directory-final-operation-gap.md) — Final-directory operations repaired in the retired selection prototype.
 - **07-14:** [Aggregate operation latency included sample output](../lessons/sample-output-inside-operation-timer.md) — Both historical runners repaired aggregate latency; broad performance remained unproven.
 - **07-25:** [Archiving a document removed a live orchestration input](../lessons/cleanup-external-document-consumers.md) — Fixed in the recorded scope.
+- **07-26:** [Each experiment copied its privileged lifecycle](../lessons/copied-privileged-experiment-lifecycle.md) — Shared lifecycle repaired in the historical experiments; no unsafe detach established.
+- **07-26:** [Old workload numbers named different current cases](../lessons/reused-workload-numbering.md) — Legacy identifiers separated from formal cases; raw evidence retained.
+- **07-26:** [Guest Git rejection silently left kernel metadata empty](../lessons/guest-git-ownership-empty-metadata.md) — Guest identity capture repaired after the retained incomplete record.
 - **07-27:** [Coarse CPU ticks and pending releases mismeasured daemon work](../lessons/daemon-resource-window.md) — Fixed in the recorded scope.
 - **07-27:** [Parsing the guest Makefile eagerly queried source Git](../lessons/eager-make-guest-identity.md) — Fixed in the recorded scope.
 - **07-27:** [Pretty-printed JSON objects violated the line-record format](../lessons/pretty-json-in-jsonl.md) — Fixed in the recorded scope.

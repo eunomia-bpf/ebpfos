@@ -399,6 +399,9 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Infrastructure
 
+- [Guest Git rejection silently left kernel metadata empty](lessons/guest-git-ownership-empty-metadata.md) — A command substitution can yield an empty value after its subprocess fails while the surrounding recipe still succeeds.
+- [Old workload numbers named different current cases](lessons/reused-workload-numbering.md) — Reusing a short workload ID for a different operating-system workflow makes plans and result interpretation ambiguous.
+- [Each experiment copied its privileged lifecycle](lessons/copied-privileged-experiment-lifecycle.md) — Suite-local cgroup, attachment, child and cleanup code can diverge as new workloads are added.
 - [A process matcher selected its own shell command](lessons/process-command-text-self-match.md) — Literal search strings in the invoking shell matched its own argument text.
 - [A debug fragment covered the entire variable and invalidated the fixture](lessons/debug-fragment-whole-variable.md) — LLVM rejected the metadata control before it could test whether a valid partial source description was usable.
 - [Build cleanup failed under the redirected directory view](lessons/cleanup-under-redirected-directory-view.md) — A cleanup traversal can observe a policy’s virtual names rather than the physical build tree it was written to remove.
