@@ -11905,3 +11905,17 @@ completed WK `132432`; no replacement full result is available. No compiler,
 verifier or guest was launched, no canonical input copied, and no uncovered
 aged run or eligible unheld raw remained at the check. The shared implementation
 page has pending changes from another lane; this handoff preserves them.
+
+## Cursor schema holds resolved — 2026-10-10 16:13 UTC
+
+The [short cursor record](data/v-cursor-member-regression-20261009.tar.gz.md)
+and [source/schema CSV](data/v-cursor-member-regression-20261009.tar.gz.schema.csv)
+are pushed in `c16bcb9ea`; selected INDEX/inventory lines were updated by hand.
+The CSV names the original ownership/fixture-ID cells from exact historical
+sources and retains saved comparison, earlier guest outcomes and prior analysis.
+Its saved completed native/eBPF payloads match independently. Historical WK
+caller recovery remains separate from isolated rule attribution; M2 ran no
+compiler, verifier or guest. Raw remains until its actual 24-hour cutoff,
+16:25:14 UTC. The next SC bitfield archive/audit cutoffs are 16:16:25–26 UTC;
+the publication JSON follows at 16:20:59 UTC. Completed WK remains `132432`;
+`155611` is still running, so CORE/STATUS have no new completed join.
