@@ -1,44 +1,13 @@
-# v-offset-next-20261010.tar.gz
+# Scalarized integer rows and atomic cells reach the next input bound
 
-Recorded 2026-10-10 from `results/v-offset-next-20261010.tar.gz`. Run date 2026-10-10 (name); lane V. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/v-offset-next-20261010.tar.gz`. Clang/LLVM 18.1.3/BPF v3 compiles fixed global integer-only rows addressed through constant byte offsets, retaining memory accesses and complete scalar-cell atomic RMWs. The actual allocation/use graph justifies the bounded index; escaping/crossing/dynamic/per-CPU and pointer-field cases remain excluded. The [producer analysis](../../../experiments/v-verifier/SCALARIZED-ARRAY-ROWS-20261010.md) separates scoped Linux loads from generic controls. Verifier rules and budgets are unchanged; no new pointer/write authority is added.
 
-The existing committed document records experiment context and inputs:
+The [selected roots](v-offset-next-20261010.tar.gz.selected-roots.csv) retain the earlier offset cluster. For original `idt_setup_from_table`, the [load outcomes](v-offset-next-20261010.tar.gz.outcomes.csv) and [stock diagnostics](v-offset-next-20261010.tar.gz.stock-diagnostics.csv) show baseline signed-row rejection, row-only lowering reaching the bitmap bound, and final lowering reaching `mem_size=24 off=24 size=4` on the input's second record. Scoped Linux admission remains rejected and no Linux execution occurs. Those diagnostics are decoded in memory from retained compressed console envelopes, with source/member coordinates.
 
-From [experiments/v-verifier/SCALARIZED-ARRAY-ROWS-20261010.md](../../../experiments/v-verifier/SCALARIZED-ARRAY-ROWS-20261010.md):
+Separate generic fixture admission verifies its actual exported functions. The [final comparisons](v-offset-next-20261010.tar.gz.final-comparisons.csv) preserve equal native/BPF output words, including row writes and bitmap old/new values. [Guest observations](v-offset-next-20261010.tar.gz.guest-scope.csv) distinguish canonical stock/native Linux #10 from the separate eBPF execution image #108. The [initial driver attempt](v-offset-next-20261010.tar.gz.attempts.csv) requests the wrong verifier name and executes no BPF cases; it remains distinct from corrected completion. Host controls, exclusions, repeated-pass stability and native preservation remain in the outcome extract as host diagnostics.
 
-> LLVM 18.1.3/BPF v3; canonical stock/native Linux 7.1.8 #10, separate eBPF
-> execution on #108. Verifier rules and budgets unchanged; no pointer or write
-> contract added. Key CSV. Raw:
-> `results/v-offset-next-20261010.tar.gz` (hash, size and audit in CSV).
-> Canonical IR/BTF/images remain referenced in place; WK alone runs the image.
+Current assessment: the rule repairs the row and bitmap barriers without supplying the input array's missing extent. The [fixed-array lesson](../../lessons/fixed-array-access-domain-before-refinement.md) already records this follow-up and failed driver selection. Completed WK `132432` predates the rule; no per-rule or containing-run gain is established here. Generic bounded agreement is no proof over all inputs, fault/ordering/concurrency histories, eBPF kernel boot or BusyBox result. The [earlier preparation](v-offset-next-20261010.md) is a distinct snapshot, now connected to this completed evidence.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
-Observed results (source statements, including failed attempts):
-
-- `v-offset-next-20261010/generic-console.log`: RuntimeError: bpf KVM did not complete; see raw serial
-- `v-offset-next-20261010/selected-wk-rows.json`: [0].own_body_verdict=rejected
-- `v-offset-next-20261010/814-after-final-types.log`: {"call_parameters":1,"container_relations":0,"field_accesses":0,"fixed_memory_equalities":0,"forward_enums":0,"global_storage_roots":2,"import_prototypes":0,"integer_pointer_values":0,"koperation_pointer_results":0,"loop_pointer_values":0,"pointer_exchanges":0,"pointer_values":0,"prototypes":0,"read_chain_loads":0,"same_object_pointer_differences":0,"unused_pointer_operands":0,"user_address_copies":0}
-- `v-offset-next-20261010/814-after-types.log`: {"call_parameters":1,"container_relations":0,"field_accesses":0,"fixed_memory_equalities":0,"forward_enums":0,"global_storage_roots":2,"import_prototypes":0,"integer_pointer_values":0,"koperation_pointer_results":0,"loop_pointer_values":0,"pointer_exchanges":0,"pointer_values":0,"prototypes":0,"read_chain_loads":0,"same_object_pointer_differences":0,"unused_pointer_operands":0,"user_address_copies":0}
-- `v-offset-next-20261010/814-before-types.log`: {"call_parameters":1,"container_relations":0,"field_accesses":0,"fixed_memory_equalities":0,"forward_enums":0,"global_storage_roots":2,"import_prototypes":0,"integer_pointer_values":0,"koperation_pointer_results":0,"loop_pointer_values":0,"pointer_exchanges":0,"pointer_values":0,"prototypes":0,"read_chain_loads":0,"same_object_pointer_differences":0,"unused_pointer_operands":0,"user_address_copies":0}
-- `v-offset-next-20261010/selected-wk-rows.json`: [1].own_body_verdict=rejected
-- `v-offset-next-20261010/selected-wk-rows.json`: [2].own_body_verdict=rejected
-- `v-offset-next-20261010/selected-wk-rows.json`: [3].own_body_verdict=rejected
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 280 regular files and read 107 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-CSV extracts: [v-offset-next-20261010.tar.gz.001.csv](v-offset-next-20261010.tar.gz.001.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.

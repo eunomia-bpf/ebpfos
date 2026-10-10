@@ -1,0 +1,11 @@
+source,scope,diagnostic
+v-offset-next-20261010/generic-console.log,failed initial differential driver; zero BPF cases,"Traceback (most recent call last):
+  File ""/workspaces/repository/experiments/v-verifier/run-scalar-differential.py"", line 358, in <module>
+    main()
+  File ""/workspaces/repository/experiments/v-verifier/run-scalar-differential.py"", line 325, in main
+    native, bpf = guest('native'), guest('bpf')
+                                   ^^^^^^^^^^^^
+  File ""/workspaces/repository/experiments/v-verifier/run-scalar-differential.py"", line 319, in guest
+    raise RuntimeError(mode + ' KVM did not complete; see raw serial')
+RuntimeError: bpf KVM did not complete; see raw serial
+"

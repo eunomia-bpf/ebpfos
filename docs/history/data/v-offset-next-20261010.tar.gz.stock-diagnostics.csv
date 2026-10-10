@@ -1,0 +1,19 @@
+source,source_line,observation
+v-offset-next-20261010/generic/bpf-kvm.log:VERIFIER_GZIP_BASE64_BEGIN,7623,processed 1214 insns (limit 1000000) max_states_per_insn 4 total_states 36 peak_states 34 mark_read 0
+v-offset-next-20261010/generic-final/bpf-kvm.log:VERIFIER_GZIP_BASE64_BEGIN,7623,processed 1214 insns (limit 1000000) max_states_per_insn 4 total_states 36 peak_states 34 mark_read 0
+v-offset-next-20261010/generic-stock/serial.log:RAW_BEGIN,7624,processed 1214 insns (limit 1000000) max_states_per_insn 4 total_states 36 peak_states 34 mark_read 0
+v-offset-next-20261010/stock/serial.log:RAW_BEGIN,207,"R5 unbounded memory access, make sure to bounds check any such access"
+v-offset-next-20261010/stock/serial.log:RAW_BEGIN,208,processed 36 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+v-offset-next-20261010/stock/serial.log:RAW_BEGIN,211,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+v-offset-next-20261010/stock/serial.log:RAW_BEGIN,212,libbpf: prog '__wk_load_test': failed to load: -EACCES
+v-offset-next-20261010/stock/serial.log:RAW_BEGIN,213,libbpf: failed to load object '/814-after.o'
+v-offset-next-20261010/stock/serial.log:RAW_BEGIN,381,math between map_value pointer and register with unbounded min value is not allowed
+v-offset-next-20261010/stock/serial.log:RAW_BEGIN,382,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+v-offset-next-20261010/stock/serial.log:RAW_BEGIN,385,libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+v-offset-next-20261010/stock/serial.log:RAW_BEGIN,386,libbpf: prog '__wk_load_test': failed to load: -EINVAL
+v-offset-next-20261010/stock/serial.log:RAW_BEGIN,387,libbpf: failed to load object '/814-before.o'
+v-offset-next-20261010/stock-final/serial.log:RAW_BEGIN,218,"invalid access to memory, mem_size=24 off=24 size=4"
+v-offset-next-20261010/stock-final/serial.log:RAW_BEGIN,220,processed 41 insns (limit 1000000) max_states_per_insn 1 total_states 1 peak_states 1 mark_read 0
+v-offset-next-20261010/stock-final/serial.log:RAW_BEGIN,223,libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+v-offset-next-20261010/stock-final/serial.log:RAW_BEGIN,224,libbpf: prog '__wk_load_test': failed to load: -EACCES
+v-offset-next-20261010/stock-final/serial.log:RAW_BEGIN,225,libbpf: failed to load object '/814-after-final.o'

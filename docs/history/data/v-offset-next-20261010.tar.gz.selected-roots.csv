@@ -1,0 +1,5 @@
+source,id,function,compiled,own_body_verdict,verifier_class,verifier_message
+v-offset-next-20261010/selected-wk-rows.json,423,hybrid_tsx_is_visible,True,rejected,offset_bounds,math between map_value pointer and register with unbounded min value is not allowed
+v-offset-next-20261010/selected-wk-rows.json,814,idt_setup_from_table,True,rejected,offset_bounds,math between map_value pointer and register with unbounded min value is not allowed
+v-offset-next-20261010/selected-wk-rows.json,1083,boot_params_data_read,True,rejected,offset_bounds,math between map_value pointer and register with unbounded min value is not allowed
+v-offset-next-20261010/selected-wk-rows.json,6644,__futex_hash,True,rejected,offset_bounds,math between map_value pointer and register with unbounded min value is not allowed

@@ -1,0 +1,8 @@
+source,guest,V_SCALAR_RC,scope
+v-offset-next-20261010/generic/bpf-kvm.log,Linux (none) 7.1.8-00303-g48cdc9785170 #108 SMP PREEMPT_DYNAMIC Mon Oct  5 03:50:19 UTC 2026 x86_64 GNU/Linux,1,saved original guest; no DA rerun
+v-offset-next-20261010/generic/native-kvm.log,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,0,saved original guest; no DA rerun
+v-offset-next-20261010/generic-final/bpf-kvm.log,Linux (none) 7.1.8-00303-g48cdc9785170 #108 SMP PREEMPT_DYNAMIC Mon Oct  5 03:50:19 UTC 2026 x86_64 GNU/Linux,0,saved original guest; no DA rerun
+v-offset-next-20261010/generic-final/native-kvm.log,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,0,saved original guest; no DA rerun
+v-offset-next-20261010/generic-stock/serial.log,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,,saved original guest; no DA rerun
+v-offset-next-20261010/stock/serial.log,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,,saved original guest; no DA rerun
+v-offset-next-20261010/stock-final/serial.log,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,,saved original guest; no DA rerun
