@@ -113,6 +113,8 @@ def inventory():
         if path.name in previous:
             for key in ("analysis", "extract", "freed_bytes", "newest_raw_utc"):
                 row[key] = previous[path.name].get(key, "")
+            if row["analysis"] and "further review" in previous[path.name]["raw_status"]:
+                row["raw_status"] += " (further review retained)"
         previous[path.name] = row
     write(previous.values())
 
@@ -327,6 +329,7 @@ def key_log_line(member, line):
     is_input = bool(re.search(r"command|identity|version|kernel-head", base))
     is_summary = bool(re.search(r"summary|result|verdict|exit.code|divergence", base))
     return bool(is_input or is_summary or IMPORTANT.search(line) or
+                re.search(r"(?:[A-Za-z]+Error|[A-Za-z]+Exception):|Segmentation fault|Bus error|Aborted \(core dumped\)", line) or
                 re.search(r"Program arguments:|Linux version|clang version|qemu-system.*-enable-kvm", line) or
                 re.match(r"(?:case|function|name|status|verdict|count|total|rows|calls|iterations|median|p99|elapsed|duration)=", line))
 
@@ -435,7 +438,8 @@ def analyze(names):
                     continue
                 is_input = bool(re.search(r"command|identity|version|kernel-head", base)) or bool(re.search(r"Program arguments:|Linux version|clang version|qemu-system.*-enable-kvm", line))
                 is_summary = bool(re.search(r"summary|result|verdict|exit.code|divergence", base))
-                significant = bool(IMPORTANT.search(line))
+                significant = bool(IMPORTANT.search(line) or re.search(
+                    r"(?:[A-Za-z]+Error|[A-Za-z]+Exception):|Segmentation fault|Bus error|Aborted \(core dumped\)", line))
                 if not key_log_line(member, line):
                     continue
                 # Do not turn an IR dump, a compiler stack trace or a boot
@@ -567,7 +571,9 @@ def analyze(names):
         if limitations or not outcome_count:
             row["raw_status"] += " (further review retained)"
         print(name, "recorded", len(values), "CSV rows;", len(limitations), "limitations", flush=True)
-    write(rows)
+    changed = {row["run"]: row for row in rows if row["run"] in names}
+    latest = read_inventory()
+    write([changed.get(row["run"], row) for row in latest])
     Path("/tmp/ebpfos-da-created-paths.txt").write_text("\n".join(created) + "\n")
 
 

@@ -1,0 +1,181 @@
+#!/usr/bin/env python3
+"""Publish result records in small batches; repository rules are in AGENTS.md.
+
+This is data/report orchestration. It never follows raw symlinks, inspects WK
+raw data, or copies canonical inputs. Cleanup is a separate command.
+"""
+
+import argparse
+import concurrent.futures
+import datetime as dt
+import importlib.util
+import json
+from pathlib import Path
+import subprocess
+import tarfile
+import time
+
+SPEC = importlib.util.spec_from_file_location("records", Path(__file__).with_name("results-records.py"))
+records = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(records)
+ROOT = records.ROOT
+
+
+def git(arguments):
+    for attempt in range(12):
+        while (ROOT / ".git/index.lock").exists():
+            time.sleep(1)
+        result = subprocess.run(["git", *arguments], cwd=ROOT, capture_output=True, text=True)
+        if not result.returncode:
+            return result.stdout.strip()
+        if any(message in result.stderr for message in ("index.lock", "cannot lock ref", "failed to push")):
+            print("Git retry:", arguments[0], result.stderr[:200], flush=True)
+            time.sleep(1)
+            continue
+        raise RuntimeError(result.stdout + result.stderr)
+    raise RuntimeError("Git operation still failing after retries: " + arguments[0])
+
+
+def inventory_paths():
+    return ["docs/history/data/INDEX.md", "docs/history/data/inventory.csv",
+            *[path.relative_to(ROOT).as_posix() for path in records.DATA.glob("inventory-[0-9][0-9][0-9].csv")]]
+
+
+def publish(paths, message):
+    paths = list(dict.fromkeys(paths))
+    git(["status", "--short"])
+    git(["add", "--", *paths])
+    text_paths = [path for path in paths if not path.endswith(".csv")]
+    if text_paths:
+        git(["diff", "--cached", "--check", "--", *text_paths])
+    git(["commit", "--only", *paths, "-m", message])
+    commit = git(["rev-parse", "HEAD"])
+    git(["push", "origin", "main"])
+    git(["merge-base", "--is-ancestor", commit, "origin/main"])
+    print("Pushed", commit[:8], message, flush=True)
+    return commit
+
+
+def preview_path(name):
+    return Path("/tmp") / ("ebpfos-da-" + name + ".json")
+
+
+def inspect_one(row):
+    name = row["run"]
+    preview = preview_path(name)
+    raw = ROOT / "results" / name
+    if row["lane"] == "WK" or name.startswith(".wk"):
+        reason = "WK raw excluded from inspection and cleanup; use its committed lane report"
+    elif not raw.exists() and not raw.is_symlink():
+        reason = "raw absent at inspection; no output reconstructed"
+    else:
+        if preview.exists():
+            try:
+                if json.loads(preview.read_text()).get("inspection_version", 1) >= 5:
+                    return
+            except json.JSONDecodeError:
+                pass
+        try:
+            records.inspect([name])
+            return
+        except (OSError, EOFError, ValueError, tarfile.TarError) as error:
+            reason = "inspection stopped: " + repr(error)
+            print(name, reason, flush=True)
+    preview.write_text(json.dumps({"run": name, "members": [],
+                                   "observations": [[name, "link_target", reason]]}))
+
+
+def recover_unpublished_records():
+    # A reader restart once left index references ahead of their record files.
+    # Recover those explicit paths before publishing another index update.
+    committed = set(git(["ls-tree", "-r", "--name-only", "HEAD"]).splitlines())
+    pending = []
+    for row in records.read_inventory():
+        if not row["analysis"]:
+            continue
+        for path in [row["analysis"].split(";")[0], *row["extract"].split(";")]:
+            if path and path not in committed and (ROOT / path).exists():
+                pending.append(path)
+    for start in range(0, len(pending), 100):
+        publish(pending[start:start+100], "docs(data): publish record files retained across reader restart")
+
+
+def record(batch_size, jobs):
+    recover_unpublished_records()
+    pending = [row for row in records.read_inventory() if not row["analysis"]]
+    for start in range(0, len(pending), batch_size):
+        batch = pending[start:start+batch_size]
+        with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
+            list(pool.map(inspect_one, batch))
+        records.analyze([row["run"] for row in batch])
+        paths = Path("/tmp/ebpfos-da-created-paths.txt").read_text().splitlines()
+        publish(paths + inventory_paths(), f"docs(data): record {len(batch)} retained runs through {batch[-1]['date'][:10]}")
+        for row in batch:
+            preview_path(row["run"]).unlink(missing_ok=True)
+        print("Recorded", start + len(batch), "/", len(pending), flush=True)
+
+
+def cleanup():
+    rows = records.read_inventory()
+    published = git(["rev-parse", "origin/main"])
+    changes = 0
+    freed = 0
+    for row in rows:
+        name = row["run"]
+        if row["lane"] == "WK" or name.startswith(".wk") or not row["analysis"] or not row["extract"]:
+            continue
+        if row["raw_status"].startswith(("deleted", "missing")) or "further review" in row["raw_status"]:
+            continue
+        raw = ROOT / "results" / name
+        if not name.endswith((".tar.gz", ".tar.xz")) or raw.is_symlink() or not raw.is_file():
+            continue
+        stat = raw.stat()
+        age_date = row.get("newest_raw_utc") or row["mtime_utc"]
+        age = time.time() - dt.datetime.fromisoformat(age_date).timestamp()
+        if age < 86400 or stat.st_size != int(row["bytes"]) or stat.st_nlink != 1:
+            continue
+        observed_mtime = dt.datetime.fromisoformat(row["mtime_utc"]).timestamp()
+        if abs(stat.st_mtime - observed_mtime) > 0.001:
+            continue
+        paths = [row["analysis"].split(";")[0], *row["extract"].split(";")]
+        # Both committed/pushed and unchanged on disk; staged changes count.
+        committed = set(git(["ls-tree", "-r", "--name-only", published, "--", *paths]).splitlines())
+        if set(paths) != committed:
+            continue
+        if subprocess.run(["git", "diff", "--quiet", published, "--", *paths], cwd=ROOT).returncode:
+            continue
+        in_use = False
+        for command in Path("/proc").glob("[0-9]*/cmdline"):
+            try:
+                text = command.read_bytes().decode(errors="replace")
+            except OSError:
+                continue
+            if str(raw) in text or "results/" + name in text:
+                in_use = True
+                break
+        if in_use:
+            continue
+        raw.unlink()
+        row["freed_bytes"] = row["allocated_bytes"]
+        row["raw_status"] = "deleted after analysis/extract push " + published[:8]
+        freed += int(row["allocated_bytes"])
+        changes += 1
+        if changes % 20 == 0:
+            records.write(rows)
+            publish(inventory_paths(), "docs(data): record cleanup of 20 published raw archives")
+    if changes % 20:
+        records.write(rows)
+        publish(inventory_paths(), f"docs(data): record cleanup of {changes % 20} published raw archives")
+    print("Freed", freed, "allocated bytes from", changes, "archives", flush=True)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("command", choices=["record", "cleanup"])
+    parser.add_argument("--batch-size", type=int, default=40)
+    parser.add_argument("--jobs", type=int, default=2)
+    args = parser.parse_args()
+    if args.command == "record":
+        record(args.batch_size, args.jobs)
+    else:
+        cleanup()
