@@ -30,6 +30,6 @@ certificates or independent public export proofs.
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-Recorded raw evidence: [results/m2-inline-owners-20261007.tar.gz](../../results/m2-inline-owners-20261007.tar.gz), [results/v-tree-first-expanded-words-2d3e88d-20261007.tar.gz](../../results/v-tree-first-expanded-words-2d3e88d-20261007.tar.gz), [results/v-tree-next-expanded-words-2d3e88d-20261007.tar.gz](../../results/v-tree-next-expanded-words-2d3e88d-20261007.tar.gz), [results/u-queue-init-closures-20261007.tar.gz (record)](../../docs/history/data/u-queue-init-closures-20261007.tar.gz.md).
+Recorded raw evidence: [results/m2-inline-owners-20261007.tar.gz](../../results/m2-inline-owners-20261007.tar.gz), [results/v-tree-first-expanded-words-2d3e88d-20261007.tar.gz (record)](../../docs/history/data/v-tree-first-expanded-words-2d3e88d-20261007.tar.gz.md), [results/v-tree-next-expanded-words-2d3e88d-20261007.tar.gz (record)](../../docs/history/data/v-tree-next-expanded-words-2d3e88d-20261007.tar.gz.md), [results/u-queue-init-closures-20261007.tar.gz (record)](../../docs/history/data/u-queue-init-closures-20261007.tar.gz.md).
 
 [Full technical record and rounds](../../docs/history/2026-10-10-m2-busybox-set-rounds.md#inline-roots).

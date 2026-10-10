@@ -107,7 +107,7 @@
       "scope": "private four-node fixture; ordinary root inlining retains encoded parent decoding",
       "detail": "R4 bitwise operator &= on pointer prohibited",
       "verifier_statistics": "processed 288 insns (limit 1000000) max_states_per_insn 0 total_states 14 peak_states 14 mark_read 0",
-      "source_evidence": "results/v-tree-next-library-inline-2d3e88d-20261007.tar.gz",
+      "source_evidence": "docs/history/data/v-tree-next-library-inline-2d3e88d-20261007.tar.gz.md",
       "execution_image": ".build/kernel-x86_64/arch/x86/boot/bzImage",
       "execution_image_sha256": "7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b",
       "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1"
