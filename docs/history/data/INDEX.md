@@ -1,8 +1,8 @@
 # Retained result records
 
-Inventory updated 2026-10-10T16:43:58.953686+00:00. 3014 entries.
+Inventory updated 2026-10-10T16:44:04.329014+00:00. 3014 entries.
 
-Recorded retained storage: 18,520,764,416 allocated bytes (17.249 GiB). Raw storage freed and recorded in this inventory: 64,553,365,504 allocated bytes (60.120 GiB).
+Recorded retained storage: 18,503,553,024 allocated bytes (17.233 GiB). Raw storage freed and recorded in this inventory: 64,570,576,896 allocated bytes (60.136 GiB).
 
 Coverage and remaining evidence limits: [review](REVIEW.md), [totals](review.csv).
 
@@ -1884,7 +1884,7 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | p-fallback-audit-20261009.tar.gz | 139,264 | 2026-10-09 | P: p-fallback-audit-20261009 | [p-fallback-audit-20261009.tar.gz.md](../../../docs/history/data/p-fallback-audit-20261009.tar.gz.md) | [p-fallback-audit-20261009.tar.gz.key.csv](../../../docs/history/data/p-fallback-audit-20261009.tar.gz.key.csv) | deleted after analysis/extract push 2d208465 |
 | p-fault-bounds-20261009.tar.gz | 704,512 | 2026-10-09 | P: p-fault-bounds-20261009 | [p-fault-bounds-20261009.tar.gz.md](../../../docs/history/data/p-fault-bounds-20261009.tar.gz.md) | [p-fault-bounds-20261009.tar.gz.001.csv](../../../docs/history/data/p-fault-bounds-20261009.tar.gz.001.csv) | retained archive |
 | p-fault-init-20261009.tar.gz | 10,412,032 | 2026-10-09 | P: p-fault-init-20261009 | [p-fault-init-20261009.tar.gz.md](../../../docs/history/data/p-fault-init-20261009.tar.gz.md) | [p-fault-init-20261009.tar.gz.001.csv](../../../docs/history/data/p-fault-init-20261009.tar.gz.001.csv) | analysis/extract pushed; retained until actual 24-hour cutoff |
-| p-fault-loads-20261009.tar.gz | 17,211,392 | 2026-10-09 | P: p-fault-loads-20261009 | [p-fault-loads-20261009.tar.gz.md](../../../docs/history/data/p-fault-loads-20261009.tar.gz.md) | [p-fault-loads-20261009.tar.gz.001.csv](../../../docs/history/data/p-fault-loads-20261009.tar.gz.001.csv) | retained archive |
+| p-fault-loads-20261009.tar.gz | 17,211,392 | 2026-10-09 | P: p-fault-loads-20261009 | [p-fault-loads-20261009.tar.gz.md](../../../docs/history/data/p-fault-loads-20261009.tar.gz.md) | [p-fault-loads-20261009.tar.gz.001.csv](../../../docs/history/data/p-fault-loads-20261009.tar.gz.001.csv) | deleted after analysis/extract push 1b60c9bc |
 | p-fault-observation-20261009.tar.gz | 651,264 | 2026-10-09 | P: p-fault-observation-20261009 | [p-fault-observation-20261009.tar.gz.md](../../../docs/history/data/p-fault-observation-20261009.tar.gz.md) | [p-fault-observation-20261009.tar.gz.001.csv](../../../docs/history/data/p-fault-observation-20261009.tar.gz.001.csv) | retained archive |
 | p-following-align-20261009.tar.gz | 2,736,128 | 2026-10-09 | P: p-following-align-20261009 | [p-following-align-20261009.tar.gz.md](../../../docs/history/data/p-following-align-20261009.tar.gz.md) | [p-following-align-20261009.tar.gz.001.csv](../../../docs/history/data/p-following-align-20261009.tar.gz.001.csv), [p-following-align-20261009.tar.gz.002.csv](../../../docs/history/data/p-following-align-20261009.tar.gz.002.csv), [p-following-align-20261009.tar.gz.003.csv](../../../docs/history/data/p-following-align-20261009.tar.gz.003.csv), [p-following-align-20261009.tar.gz.004.csv](../../../docs/history/data/p-following-align-20261009.tar.gz.004.csv), [p-following-align-20261009.tar.gz.005.csv](../../../docs/history/data/p-following-align-20261009.tar.gz.005.csv) | deleted after analysis/extract push c40b9ecf |
 | p-following-align-kvm-20261009.tar.gz | 159,744 | 2026-10-09 | P: p-following-align-kvm-20261009 | [p-following-align-kvm-20261009.tar.gz.md](../../../docs/history/data/p-following-align-kvm-20261009.tar.gz.md) | [p-following-align-kvm-20261009.tar.gz.001.csv](../../../docs/history/data/p-following-align-kvm-20261009.tar.gz.001.csv) | deleted after analysis/extract push c40b9ecf |
