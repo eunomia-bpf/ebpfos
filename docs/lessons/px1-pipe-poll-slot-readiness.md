@@ -6,6 +6,13 @@ and entered writer's continuation inspect different source state.
 
 ## What happened
 
+On 2026-10-10 [0d9f17ed](https://github.com/eunomia-bpf/ebpfos/commit/0d9f17eda)
+published the immediate-readiness control; [e311d4ee](https://github.com/eunomia-bpf/ebpfos/commit/e311d4ee8)
+published the sleeping-consumer follow-up retained below. Their separate
+analyses/CSVs identify native image #63 and complete histories, with no new
+execution by this lesson review.
+
+
 The [24-case native KVM prototype](../../experiments/proto/pipe-merge-poll-readiness/analysis.md)
 filled four slots after waking two older writers through a ring growth.
 A third writer remained asleep with its original exclusive entry/function.
@@ -43,6 +50,17 @@ obligations but retains the tested behavior. Actual sleeping poll consumers
 need their own registration/wake control; this immediate poll is insufficient.
 The eventual runtime must satisfy [Design P3/P4/P5](../design.md#safety) and
 unchanged verifier rules. No performance gain or product implementation follows.
+
+A single byte-capacity predicate would simplify a replacement runtime but
+would change both observed poll masks and continuation behavior. Replaying an
+entered poll as a fresh write can also change its registration and operation.
+Keeping slot readiness, append progress and notification distinct costs state
+and continuation handling, while retaining Linux behavior; stock admission
+still has to check that compiled handling independently. The sleeping control
+now supplies the measured negative notification case that the immediate poll
+could not. Compare both with the free-slot positive and complete history before
+assigning a runtime optimization or latency benefit.
+[Sleeping-poll assessment](../../experiments/proto/pipe-poll-merge-wait/analysis.md).
 
 ## Decision and rule location
 

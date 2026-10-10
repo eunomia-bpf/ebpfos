@@ -6,6 +6,12 @@ path has no remaining execution.
 
 ## What happened
 
+On 2026-10-10 [e311d4ee](https://github.com/eunomia-bpf/ebpfos/commit/e311d4ee8)
+published the actual sleeping-poll control and separate post-join samples.
+The [producer assessment](../../experiments/proto/pipe-poll-merge-wait/analysis.md)
+retains the successful poll oracle independently of the exit-boundary question.
+
+
 The [native poll-wait prototype](../../experiments/proto/pipe-poll-merge-wait/analysis.md)
 joined a C++ thread after its one poll call returned writable. The wait
 registration was absent in all 24 post-join snapshots, but four sampled the
@@ -18,7 +24,7 @@ The actual image is native Linux 7.1.8-00269-gb809cfaaf37b-dirty #63,
 GCC/G++ 13.3, QEMU 8.2.2 four-vCPU KVM. Kernel clock notices remain.
 Code is resident; no component is retired or compiled to eBPF.
 
-## Root cause and observation limits
+## Root cause
 
 In [mm_release](../../kernel/kernel/fork.c), native task exit clears and
 futex-wakes `clear_child_tid`. [do_exit](../../kernel/kernel/exit.c) calls
@@ -52,6 +58,15 @@ retirement. Keep user completion, registration removal, task exit and code
 retirement separate. This prototype introduces no admission gate or fix.
 
 ## Notice it early
+
+Test a completion boundary against the functions still used by the source exit
+path, not only the returned method. Inference from the recorded `mm_release`
+ordering: a replacement that also covers exit cleanup needs a stronger source
+synchronization argument than this user join. The sampled task fields guide
+the next control but do not supply that argument; the producer leaves final
+exit versus a grace period as a future comparison.
+[Measured source ordering and limits](../../experiments/proto/pipe-poll-merge-wait/analysis.md).
+
 
 After joining a user caller, retain the native task structure long enough
 to inspect the intended kernel boundary. Record what the join actually

@@ -10,6 +10,22 @@ The distinct October 10 [raw-row enrichment failure](report-enrichment-after-loa
 
 The separate [cached binding-report lesson](cached-source-binding-reports.md) records missing source target-set evidence and its host recipe/output repair. Both reporting defects differ from crossing a common failure cause with candidate idiom sets.
 
+The 2026-10-10 [181917 compilation checkpoint/CSV](../history/wk-runs/wk-20261010T181917Z-compiler-checkpoint.md),
+published in [f8dff0d0](https://github.com/eunomia-bpf/ebpfos/commit/f8dff0d0b),
+shows another reason to retain cause, phase and graph separately. Four original
+bodies move from DF lifting to linked scalar C register-ABI failures; originals
+compiled remain 13,964 with zero gains/losses. Newly exposed source graph edges
+raise `memremap` reach from 15 to 8,974 compiled original roots. Independent
+reverse traversals agree, but this is overlapping source reach, not newly
+executed functions or verifier gains. The checkpoint retains 14 changed blocker
+records and overlapping uncompiled/binding/indirect stops. Inference: a larger
+source graph can make a barrier appear worse while improving the completeness
+of the dependency report; ranking movement alone cannot price or credit a fix.
+Keep exact named source edges and terminal compiler rows alongside normalized
+causes before choosing the next idiom. This costs graph/report work without
+changing Linux execution or stock verifier semantics, and serves
+[design measurement](../design.md#measurement-and-testing).
+
 ## Root cause
 
 Inference: a source pattern annotation was used as part of the causal key although the actual first failure already identified a common compiler barrier.
