@@ -1,0 +1,13 @@
+phase,assembly,callees,function,indirect
+before,0,"[""do_swap""]",__sort_r,8
+before,0,[],do_swap,2
+before,1,"[""__ebpfos_callback_60"", ""_printk"", ""alloc_buffer"", ""pcpu_alloc_noprof"", ""ring_buffer_free"", ""trace_set_buffer_entries"", ""tracing_set_clock""]",allocate_trace_buffer,0
+before,0,"[""__ebpfos_callback_68"", ""__kmalloc_noprof"", ""bpf_find_btf_id"", ""btf_find_dtor_kfunc"", ""btf_find_field_one"", ""btf_find_struct_field"", ""btf_parse_graph_root"", ""btf_put"", ""btf_record_free"", ""kallsyms_lookup_name"", ""strcmp""]",btf_parse_fields,0
+before,0,"[""do_swap"", ""mod_addr_comp""]",__ebpfos_callback_60,0
+before,0,"[""btf_field_cmp.10642"", ""do_swap""]",__ebpfos_callback_68,0
+after,0,[],__sort_r,16
+after,0,[],do_swap,2
+after,1,"[""__ebpfos_callback_60"", ""_printk"", ""alloc_buffer"", ""pcpu_alloc_noprof"", ""ring_buffer_free"", ""trace_set_buffer_entries"", ""tracing_set_clock""]",allocate_trace_buffer,0
+after,0,"[""__ebpfos_callback_68"", ""__kmalloc_noprof"", ""bpf_find_btf_id"", ""btf_find_dtor_kfunc"", ""btf_find_field_one"", ""btf_find_struct_field"", ""btf_parse_graph_root"", ""btf_put"", ""btf_record_free"", ""kallsyms_lookup_name"", ""strcmp""]",btf_parse_fields,0
+after,0,"[""mod_addr_comp""]",__ebpfos_callback_60,0
+after,0,"[""btf_field_cmp.10642""]",__ebpfos_callback_68,0

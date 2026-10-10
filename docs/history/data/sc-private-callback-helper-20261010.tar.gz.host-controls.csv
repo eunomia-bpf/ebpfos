@@ -1,0 +1,76 @@
+source,line,record,value
+static-final.log,23,host-diagnostic,"Typed lowering, permitted target selection, unpermitted/open refusals: pass"
+static-final.log,24,host-diagnostic,"Read-only discovery, both select targets, prototype, callers, updates, open parameter: pass"
+static-final.log,25,host-diagnostic,Field initializers/stores/arguments retained; distinct fields/objects separated; mutable selection refused: pass
+static-final.log,26,host-diagnostic,"Actual argument/return effects preserve paired keys, probes and targets through private wrappers: pass"
+static-final.log,27,host-diagnostic,Mixed/externally writable key destinations stay open; private nonescaping key slots include every stored key: pass
+static-final.log,28,host-diagnostic,Constant descriptor projections preserve paired tracepoints/probes; mutable descriptors stay open: pass
+static-final.log,29,host-diagnostic,Mutable callback initializers/stores remain paired to actual objects; binding stays open: pass
+static-final.log,30,host-diagnostic,Initialized key/value reads stay paired; key stores and unknown public inputs remain open: pass
+static-final.log,31,host-diagnostic,Registration descriptor/object reads retain paired probes and residual writes; all mutable sets stay open: pass
+static-final.log,32,host-diagnostic,Static update uses copied source field effects; unknown writers remain open: pass
+static-final.log,33,host-diagnostic,Nested record/union initializer leaves and nested source stores retained: pass
+indirect-expressions.log,1,host-diagnostic,"MC callback memory effects: scalar and bit-string footprints, per-CPU operands, changed/indexed refusals and existing controls pass"
+indirect-expressions.log,41,host-diagnostic,Native fixed-array elements and first flexible-tail element identify containers; bounds and nominal identity remain separate: pass
+indirect-expressions.log,56,host-diagnostic,identity_phi_container_effects_and_refusals=pass
+indirect-expressions.log,57,host-diagnostic,indexed_record_field_effects_code_transport_and_refusals=pass
+indirect-expressions.log,58,host-diagnostic,native_array_member_fields_code_transport_and_refusals=pass
+indirect-expressions.log,60,host-diagnostic,phi_edge_span_refusals_and_write_overlays=pass
+indirect-expressions.log,62,host-diagnostic,nested_phi_intermediate_overlays_refusals=pass
+indirect-expressions.log,68,host-diagnostic,"Descriptor stores retain all 10 bytes: data span excludes callback effects; short, crossing and callback-overlay spans keep writes; source attributes retained: pass"
+indirect-expressions.log,69,host-diagnostic,"Acyclic PHI path facts and checked allocation sizes bound native flexible tails; callback/erased overlays, overruns, missing contracts, malformed tails and cyclic predicates stay protected: pass"
+indirect-expressions.log,70,host-diagnostic,"Anonymous zero-offset records retain actual native fields; shifted, ambiguous and changed-stride projections remain unresolved: pass"
+indirect-expressions.log,71,host-diagnostic,Indexed addresses retain code transport through GEP/select/freeze/PHI; unmarked native storage stays data; pointer types unchanged: pass
+indirect-expressions.log,72,host-diagnostic,"Integer-derived addresses retain code transport through arithmetic, merges and width changes; clean spans stay data without pointer recovery: pass"
+indirect-expressions.log,73,host-diagnostic,"Mixed inaccessible writes retain source reads; both prefetch intents are non-writers; ordinary, argument, global and bundled writes remain: pass"
+indirect-expressions.log,74,host-diagnostic,"Native SysV varargs descriptor extents retain callback overlays, reads and overruns; unsupported source ABIs remain open; intrinsics/attributes preserved: pass"
+indirect-expressions.log,75,host-diagnostic,"Complete duplicate native records retain all initializer/store/partial-write producers; prototype, qualifier, offset and name differences stay separate: pass"
+indirect-expressions.log,76,host-diagnostic,"Private addresses selected by bounded load/readonly observers stay confined; foreign storage, writes, capture, overruns, code views and advancing cycles stay unresolved: pass"
+indirect-expressions.log,77,host-diagnostic,"Native stack storage effects stop at pointer members; full call identities, code/data distinctions, partial callback writes and allocation bounds retained: pass"
+indirect-expressions.log,78,host-diagnostic,"Ambiguous native SSA declarations constrain all memory views without selecting callees; code uses, overlays, overruns and dominance retained: pass"
+indirect-expressions.log,79,host-diagnostic,Ambiguous native SSA writes retain unknown values on every callback field without selecting callees: pass
+indirect-expressions.log,80,host-diagnostic,"Exact code transport retains all native field alternatives; crossing, undominated and incomplete views keep whole storage open: pass"
+indirect-expressions.log,81,host-diagnostic,"Native containing records retain unknown callback writes before/after a child; ambiguous, smaller, non-dominating parents and overruns refused without partial effects: pass"
+indirect-expressions.log,82,host-diagnostic,"Aggregate callback copies preserve both containing domains; full zero clears publish NULL for every prototype overlay, partial/nonzero/overrunning clears publish nothing: pass"
+indirect-expressions.log,83,host-diagnostic,"Erased addresses retain unknown effects on complete dominating native views; containing callback overlays preserved, conflicting/missing/non-dominating views and overruns refused: pass"
+indirect-expressions.log,84,host-diagnostic,"Unknown code bits retain their bounded native storage field without a guessed prototype or binding; callback overlays preserved, overruns and unknown addresses refused: pass"
+indirect-expressions.log,85,host-diagnostic,"Single MC/ELF direct CALL delegates to a complete zero-argument BTF body; stores and opaque effects retained; frame, stack-input, mixed/literal/offset, bundle, argument, missing-body and missing-prototype refusals: pass"
+indirect-expressions.log,86,host-diagnostic,Closed private pointer inputs preserve every actual native parent's callback overlays and formal declarations; unknown/cyclic/external inputs remain open: pass
+indirect-expressions.log,87,host-diagnostic,"Common native child merges preserve every incoming parent's constant/bounded data spans and callback overlays; merged declarations, overruns and partial code writes remain protected: pass"
+indirect-expressions.log,88,host-diagnostic,"Decoded MC writes retain unknown values on every native callback span; multiple operands, union overlays and read effects preserved, mixed overruns/changed addresses remain global: pass"
+indirect-expressions.log,89,host-diagnostic,"Bounded partial stores retain unknown producers on every native callback overlay; unrelated ops remain independent, overruns and erased inputs remain global: pass"
+indirect-expressions.log,90,host-diagnostic,"Ambiguous native record allocations exclude effects only across every matching source view; callback/erased slots, fragments, physical drift, multiple objects and overruns remain unknown: pass"
+indirect-expressions.log,91,host-diagnostic,Native first-member container declarations retain enclosing data spans and callback overlays; unrelated records and overruns refused: pass
+indirect-expressions.log,93,host-diagnostic,native_array_member_source_index_bounds_and_adjacent_callbacks=pass
+indirect-expressions.log,94,host-diagnostic,native_array_member_signed_index_extension_and_source_guards=pass
+indirect-expressions.log,96,host-diagnostic,Containing native source views combine only at exact embedded offsets; constant/bounded spans preserve callbacks and refuse unrelated views/overruns: pass
+indirect-expressions.log,97,host-diagnostic,"Complete native bitfield storage retains per-CPU data/callback spans; overlapping bits/code, narrow integers and pointer/byte-array replacements refused: pass"
+indirect-expressions.log,98,host-diagnostic,"Nominal pointer merges, seeded pointer-load loops, unknown/NULL, changed-record and conflicting-view refusals: pass"
+indirect-expressions.log,99,host-diagnostic,Erased-pointer source cast recovers its field without object authority; conflicting views and unanchored duplicate nominal records refused: pass
+indirect-expressions.log,100,host-diagnostic,Definition source contract without native FUNC recovered; reduced specialization retains source contract; changed IR ABI refused: pass
+indirect-expressions.log,101,host-diagnostic,"Array/nested data spans and memory intrinsics distinguished; crossing, union callback and unknown-source effects retained: pass"
+indirect-expressions.log,102,host-diagnostic,"Bounded variable GEP spans avoid callback slots; crossing, partial code, negative, overrun, unbounded and erased-root accesses refused: pass"
+indirect-expressions.log,103,host-diagnostic,"Complete callback slots copied through nested records and arrays; partial slots, union views, incompatible prototypes and erased sources refused: pass"
+indirect-expressions.log,104,host-diagnostic,"MC memory operands retain callback reads/writes, actual widths and source identities; native data/per-CPU spans excluded without changing assembly: pass"
+indirect-expressions.log,105,host-diagnostic,"Complete zeroed callback slots produce NULL; arrays/nested records resolved, partial/nonzero/unknown/erased/overrun clears leave no partial producer: pass"
+indirect-expressions.log,106,host-diagnostic,Named register reads/writes have no addressable callback effect; instructions and conservative LLVM attributes retained: pass
+indirect-expressions.log,107,host-diagnostic,"Complete native stack declarations recover scalar and unnamed record storage; callbacks retained, fragments/size drift/multiple/dynamic/conflicting/erased objects refused: pass"
+indirect-expressions.log,108,host-diagnostic,"Private address parameters retain every actual object/span; mixed, unknown, public, address-taken, recursive and crossing flows stay unresolved; callback fields retained: pass"
+indirect-expressions.log,109,host-diagnostic,Seeded native record strides preserve nominal types; changed and byte strides refused; erased callee/store slots retain code effects without guessed prototypes: pass
+indirect-expressions.log,110,host-diagnostic,Local callback/key merge backedges retain all finite inputs; undefined seeds and mutable memory remain unresolved: pass
+indirect-expressions.log,111,host-diagnostic,Indexed aggregate fields retain native BTF identity; layout-only producer guesses and changed physical storage refused: pass
+indirect-expressions.log,112,host-diagnostic,"Exact current CPU rebasing retains native fields and spans; unknown selectors, changed GS loads, non-CPU templates and code/crossing spans refused: pass"
+indirect-expressions.log,113,host-diagnostic,"Closed private scalar inputs and guarded unit induction retain bounded native effects; public, address-taken, unknown inputs, endpoint seeds, skipped endpoints and callback crossings refused: pass"
+indirect-expressions.log,147,structured-controls,"{""bounded_private_writer_variants"": 15, ""dispatch_lowered"": true, ""fields"": 2, ""indexed_private_storage_variants"": 13, ""mode"": ""control"", ""nominal_authority_unchanged"": true, ""overrun_refused"": true, ""prototype_refused"": false, ""raw_observer_refused"": false, ""targets"": 3, ""unknown_input_refused"": true}"
+indirect-expressions.log,149,structured-controls,"{""bounded_private_writer_variants"": 15, ""dispatch_lowered"": false, ""fields"": 2, ""indexed_private_storage_variants"": 13, ""mode"": ""observer"", ""nominal_authority_unchanged"": true, ""overrun_refused"": true, ""prototype_refused"": false, ""raw_observer_refused"": true, ""targets"": 3, ""unknown_input_refused"": true}"
+indirect-expressions.log,151,structured-controls,"{""bounded_private_writer_variants"": 15, ""dispatch_lowered"": false, ""fields"": 2, ""indexed_private_storage_variants"": 13, ""mode"": ""mismatch"", ""nominal_authority_unchanged"": true, ""overrun_refused"": true, ""prototype_refused"": true, ""raw_observer_refused"": false, ""targets"": 1, ""unknown_input_refused"": true}"
+indirect-expressions.log,206,host-diagnostic,Redirected private registration inputs retained; public inputs stay open; reduced actual positions preserved: pass
+indirect-expressions.log,207,host-diagnostic,"Immutable array without BTF VAR: native element contract, both dispatch targets, source loads/comparisons and owners retained; mutable/erased inputs refused: pass"
+indirect-expressions.log,208,structured-controls,"{""code_address_observations"": 1, ""code_pointer_stores"": 2, ""literal_switch_controls"": 8, ""local_record_controls"": 7, ""null_pointer_stores"": 1, ""private_callback_controls"": 10, ""source_loaded_callback"": 1}"
+indirect-expressions.log,209,host-diagnostic,Read-only discovery; nominal fields; two/single target sets; null; open parameter and erased-store refusals: pass
+indirect-expressions.log,210,host-diagnostic,Direct dispatch/singleton; both target closures; singleton preserves address observation; open writes refused: pass
+callback-values-final.json,1,host-diagnostic,Redirected private registration inputs retained; public inputs stay open; reduced actual positions preserved: pass
+callback-values-final.json,2,host-diagnostic,"Immutable array without BTF VAR: native element contract, both dispatch targets, source loads/comparisons and owners retained; mutable/erased inputs refused: pass"
+callback-values-final.json,3,structured-controls,"{""code_address_observations"": 1, ""code_pointer_stores"": 2, ""local_record_controls"": 7, ""null_pointer_stores"": 1, ""private_callback_controls"": 10, ""source_loaded_callback"": 1}"
+before-prepared-failed-build.log,1,host-diagnostic,results/sc-private-callback-helper-20261010/before-prepared.cpp:19:94: error: no member named 'privateCallbackInlined' in '(anonymous namespace)::CallbackSpecialize'
+callback-values-literals-build.log,1,host-diagnostic,tools/componentizer/indirect_calls/test_callback_values.cpp:40:74: error: incompatible operand types ('PoisonValue *' and 'ConstantInt *')

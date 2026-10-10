@@ -1,0 +1,17 @@
+# Private callback helpers: completed host compiler diagnostics
+
+Raw: `results/sc-private-callback-helper-20261010.tar.gz`. This completed archive supersedes the [initial preparation snapshot](sc-private-callback-helper-20261010.md).
+
+The [producer analysis](../../../experiments/sc-static-calls/PRIVATE-CALLBACK-HELPERS-20261010.md) records six-body C++ queries using LLVM 18.1.3. Canonical IR/BTF and the frozen WK `181917` prepared IR were read in place. Lazy materialization selects sorting helpers, their two known callback specializations, tracing-buffer allocation and BTF-field parsing; it is not a whole-image compiler run.
+
+The [call graphs](sc-private-callback-helper-20261010.tar.gz.call-graphs.csv), checked against the structured GRAPH records, show private-helper inlining removing the `do_swap` dependency from the supplied-comparator specializations. Inlining alone leaves impossible cases exposed; the final literal-expression rule removes cases absent from every complete source flow, leaving those two specializations direct. Shared successor PHIs are updated and LLVM verifies the result. Open `__sort_r` inputs remain indirect, with more indirect instructions visible after inlining. The [published comparison](sc-private-callback-helper-20261010.tar.gz.published-comparison.csv) separates those graph facts from historical WK closure priority; overlapping blocked closures are not a predicted admission gain.
+
+The [summary](sc-private-callback-helper-20261010.tar.gz.summary.csv) and [host controls](sc-private-callback-helper-20261010.tar.gz.host-controls.csv) retain successful final suites and earlier failures. The initial baseline query referenced a class counter absent from that version; a repaired but overly broad declaration printer was stopped. An initial private-callback control confused a module-wide counter with one protected caller. A sibling-pointer conditional expression failed C++ compilation; base-pointer assignments repaired the harness. Integer-to-pointer constant expressions required folding the enclosing pointer-to-integer expression rather than assuming the inner value was already an integer. The archive preserves intermediate sources and outputs, so these attempts are not positive results.
+
+`callback-values-final.json` is mixed text followed by a JSON control record, not one JSON document. The extract preserves its messages and parses its structured line separately. Headerless tables copied inside compiler fixture snapshots are scaffolding; the final measured graph and control schemas are named here. The original member/observation extracts retain their source coordinates and diagnostics without promoting them to execution outcomes.
+
+The scoped conclusion still holds: supplied private callback bodies can remove an unresolved helper dependency while preserving open-input refusals. No native execution, KVM load or differential run occurred in this experiment. Stock admission and containing WK gains remain unmeasured. The [existing indirect-call lesson](../../lessons/indirect-callx.md) records the source-flow requirements, counter-scope error and retained failures; no second lesson is needed.
+
+Storage, date and raw status are in the [index](INDEX.md). Raw retirement follows publication of the analysis and all extracts, subject to age and active-use limits. No compiler or guest ran for this data review.
+
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.

@@ -1,0 +1,59 @@
+kind,name,before,after,evidence
+indirect_calls,__sort_r,8,16,graphs.json; graph-prepared.txt
+callees,__sort_r,do_swap,,graphs.json; graph-prepared.txt
+indirect_calls,do_swap,2,2,graphs.json; graph-prepared.txt
+callees,do_swap,,,graphs.json; graph-prepared.txt
+indirect_calls,allocate_trace_buffer,0,0,graphs.json; graph-prepared.txt
+callees,allocate_trace_buffer,__ebpfos_callback_60;_printk;alloc_buffer;pcpu_alloc_noprof;ring_buffer_free;trace_set_buffer_entries;tracing_set_clock,__ebpfos_callback_60;_printk;alloc_buffer;pcpu_alloc_noprof;ring_buffer_free;trace_set_buffer_entries;tracing_set_clock,graphs.json; graph-prepared.txt
+indirect_calls,btf_parse_fields,0,0,graphs.json; graph-prepared.txt
+callees,btf_parse_fields,__ebpfos_callback_68;__kmalloc_noprof;bpf_find_btf_id;btf_find_dtor_kfunc;btf_find_field_one;btf_find_struct_field;btf_parse_graph_root;btf_put;btf_record_free;kallsyms_lookup_name;strcmp,__ebpfos_callback_68;__kmalloc_noprof;bpf_find_btf_id;btf_find_dtor_kfunc;btf_find_field_one;btf_find_struct_field;btf_parse_graph_root;btf_put;btf_record_free;kallsyms_lookup_name;strcmp,graphs.json; graph-prepared.txt
+indirect_calls,__ebpfos_callback_60,0,0,graphs.json; graph-prepared.txt
+callees,__ebpfos_callback_60,do_swap;mod_addr_comp,mod_addr_comp,graphs.json; graph-prepared.txt
+indirect_calls,__ebpfos_callback_68,0,0,graphs.json; graph-prepared.txt
+callees,__ebpfos_callback_68,btf_field_cmp.10642;do_swap,btf_field_cmp.10642,graphs.json; graph-prepared.txt
+inlined_helpers,private callback bodies,0,12,expression-prepared.txt
+switch_cases_removed,complete literal inputs,0,8,expression-prepared.txt
+intermediate_indirect_calls,two known sorting specializations,0,8,final-prepared.txt; before-prepared.txt
+helper_control,direct,,pass,indirect-expressions.log; controls-source-final.cpp
+helper_control,select,,pass,indirect-expressions.log; controls-source-final.cpp
+helper_control,freeze,,pass,indirect-expressions.log; controls-source-final.cpp
+helper_control,represented,,pass,indirect-expressions.log; controls-source-final.cpp
+helper_control,unknown,,pass,indirect-expressions.log; controls-source-final.cpp
+helper_control,external,,pass,indirect-expressions.log; controls-source-final.cpp
+helper_control,contract,,pass,indirect-expressions.log; controls-source-final.cpp
+helper_control,bundle,,pass,indirect-expressions.log; controls-source-final.cpp
+helper_control,optnone,,pass,indirect-expressions.log; controls-source-final.cpp
+helper_control,mutation,,pass,indirect-expressions.log; controls-source-final.cpp
+switch_control,pointer,,pass,indirect-expressions.log; controls-source-final.cpp
+switch_control,integer,,pass,indirect-expressions.log; controls-source-final.cpp
+switch_control,phi,,pass,indirect-expressions.log; controls-source-final.cpp
+switch_control,shared,,pass,indirect-expressions.log; controls-source-final.cpp
+switch_control,unknown,,pass,indirect-expressions.log; controls-source-final.cpp
+switch_control,poison,,pass,indirect-expressions.log; controls-source-final.cpp
+switch_control,freeze,,pass,indirect-expressions.log; controls-source-final.cpp
+switch_control,cycle,,pass,indirect-expressions.log; controls-source-final.cpp
+local_record_control,control,,pass,indirect-expressions.log
+local_record_control,mismatch,,pass,indirect-expressions.log
+local_record_control,caller-optnone,,pass,indirect-expressions.log
+local_record_control,contract,,pass,indirect-expressions.log
+local_record_control,bundle,,pass,indirect-expressions.log
+local_record_control,external,,pass,indirect-expressions.log
+local_record_control,mutation,,pass,indirect-expressions.log
+suite,static,,pass,static-expressions.log
+suite,indirect,,pass,indirect-expressions.log
+frozen_CORE_member,allocate_trace_buffer,false,false,CORE-132432.csv
+frozen_CORE_member,btf_parse_fields,false,false,CORE-132432.csv
+frozen_CORE_member,__sort_r,false,false,CORE-132432.csv
+frozen_CORE_member,do_swap,false,false,CORE-132432.csv
+WK_blocked_compiled_closures,__ebpfos_bound_apic_call_read,,9146,WK 162136 summary; overlapping priorities
+WK_blocked_compiled_closures,do_swap,,9146,WK 162136 summary; overlapping priorities
+WK_blocked_compiled_closures,__sort_r,,9144,WK 162136 summary; overlapping priorities
+WK_blocked_compiled_closures,ktime_get_with_offset,,9142,WK 162136 summary; overlapping priorities
+WK_admitted,last completed run,,2910,WK 162136; no rule attribution
+WK_closure_complete,last completed run,,2699,WK 162136; no rule attribution
+acceptance,containing WK run,,pending,Not run by SC
+differential,KVM and separate native,,not_run,No guest execution
+failed_harness,missing baseline counter,,compile_failed,before-prepared-failed-build.log
+interrupted_harness,unrelated declaration printing,,exit_143,before-prepared-interrupted.txt
+failed_control,module count versus protected caller,,SIGABRT,indirect-final.log
+failed_harness,sibling pointer conditional,,compile_failed,callback-values-literals-build.log

@@ -1,0 +1,10 @@
+key,value
+scoped_bodies,6
+helpers_inlined,12
+literal_cases_removed,8
+known_sorting_bodies_no_indirect_calls,2
+controls,25
+static_suite,pass
+indirect_suite,pass
+WK_acceptance,pending
+KVM_differential,not_run
