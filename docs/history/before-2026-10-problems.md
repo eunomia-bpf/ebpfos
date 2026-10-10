@@ -59,6 +59,7 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **06-16:** [The cache-hit parser assumed a log form disabled by its run mode](../lessons/cache-log-mode-dependent-success.md) — Mode-aware cached-result parser repaired the recorded smoke.
 - **06-16:** [Checks without a safety property obstructed delivery](../lessons/unnecessary-admission-gates.md) — Removed; retain checks for real safety properties or observed bugs.
 - **06-16:** [Call-shape and noisy timings did not establish product speed](../lessons/performance-attribution.md) — Invalid comparisons withheld; faithful native performance remains **open**.
+- **06-26:** [Shared thread defaults were mistaken for an impossible mount view](../lessons/thread-mount-view-impossibility.md) — Absolute impossibility withdrawn; historical host probes lack retained raw/source evidence.
 - **06-29:** [Large native benchmark arrays exhausted the process stack](../lessons/native-benchmark-stack-exhaustion.md) — Repaired in retired runner; native stack limits remain relevant.
 - **06-29:** [Exported agent transcripts lacked explicit replay commands](../lessons/trajectory-transcript-without-replay-actions.md) — Source selection corrected; transcript export alone cannot establish replay.
 - **06-29:** [An SDK credential requirement did not establish endpoint access](../lessons/sdk-authentication-versus-public-endpoint.md) — Historical public read succeeded; current endpoint access is not asserted.
@@ -103,6 +104,7 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-02:** [Tests inside a container required another container service](../lessons/nested-test-service-dependencies.md) — Docker-socket test dependency remains unclosed in the historical row.
 - **07-02:** [Fixing the Dockerfile path would have broken its build context](../lessons/dockerfile-path-versus-build-context.md) — Dockerfile selection repaired while retaining repository build inputs.
 - **07-02:** [Passing application tests left a container behind](../lessons/successful-tests-with-incomplete-cleanup.md) — Recorded container removed; upstream cleanup cause remains undiagnosed.
+- **07-08:** [A task lifetime was treated as an application request boundary](../lessons/task-epoch-versus-request-boundary.md) — Universal black-box promise withdrawn; application request binding remains **open** and outside the current compiler requirement.
 - **07-09:** [The mechanism defined its own successful workload class](../lessons/mechanism-defined-success-domain.md) — Historical framing repaired; general source closure and behavior remain open.
 - **07-10:** [Writing refinement silently narrowed the research goal](../lessons/silent-goal-narrowing.md) — Historical framing corrected; full compiler and runtime obligations remain open.
 - **07-10:** [Citations remained undefined without a bibliography command](../lessons/missing-bibliography-command.md) — Bibliography integration repaired; rendering remained separate from citation verification.
@@ -117,6 +119,7 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-14:** [A writing review lacked its starting baseline](../lessons/missing-writing-entry-baseline.md) — Historical process repaired; no current runtime snapshot requirement.
 - **07-14:** [A rewrite removed required semantic observations](../lessons/rewrite-erased-semantic-obligations.md) — Historical omissions restored; full compiled-source coverage remains open.
 - **07-14:** [An unavailable comparison was treated as an overhead result](../lessons/missing-comparison-as-performance-evidence.md) — Historical interpretation corrected; matched end-state performance remains open.
+- **07-16:** [The pathname worker was mistaken for the submitting task](../lessons/async-worker-versus-submitting-task.md) — Retired proposal; general external async/request binding remains **open**.
 - **07-21:** [The completion check required an event the runner never emitted](../lessons/completion-event-name-drift.md) — Producer and completion names aligned; three scoped KVM runs completed.
 - **07-25:** [Archiving a document removed a live orchestration input](../lessons/cleanup-external-document-consumers.md) — Fixed in the recorded scope.
 - **07-26:** [Each experiment copied its privileged lifecycle](../lessons/copied-privileged-experiment-lifecycle.md) — Shared lifecycle repaired in the historical experiments; no unsafe detach established.

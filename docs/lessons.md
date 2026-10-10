@@ -179,6 +179,7 @@ The [loop and retirement review](history/2026-10-10-lessons-loop-and-retirement-
 
 ## Verification model
 
+- [Shared thread defaults were mistaken for an impossible mount view](lessons/thread-mount-view-impossibility.md) — A default shared mount namespace does not establish that two threads can never obtain different mount views.
 - [A failed bulk store retains its completed writes](lessons/nofault-store-prefix-effects.md) — EFAULT left completed source writes intact while final snapshots established only the measured fixed-image effects.
 - [An admitted user-write helper could not perform a kernel store](lessons/user-write-helper-kernel-destination.md) — Task and interrupt calls refused kernel destinations despite helper program admission.
 
@@ -283,6 +284,8 @@ The [loop and retirement review](history/2026-10-10-lessons-loop-and-retirement-
 
 ## Components and switching
 
+- [The pathname worker was mistaken for the submitting task](lessons/async-worker-versus-submitting-task.md) — A pathname operation executed by an asynchronous worker need not run in the task that submitted the application work.
+- [A task lifetime was treated as an application request boundary](lessons/task-epoch-versus-request-boundary.md) — Pinning a pathname generation to a Linux task does not identify where an application request starts and ends.
 - [Timer shutdown does not drain its workqueue](lessons/px1-timer-shutdown-leaves-work.md) — Closing future timer arms left queued or sleeping old work to be joined separately.
 - [A pending delayed item was absent from the queue flush](lessons/px1-delayed-work-timer-stage.md) — The timer stage retained callback and queue references before workqueue submission.
 
