@@ -1,35 +1,10 @@
 # Native loop placement and backedge form
 
-**Question.** Can native loop placement and branch form produce a substantial
-cycle difference with the same array, arithmetic and iteration count?
+Native assembly fills/folds a 128-byte task-stack array, 16 iterations, `sum = sum * 33 ^ word`. Compare backward `jne` against exit `je` plus backward `jmp`, 16 offsets modulo 64; 32 functions. Fill loops stay 64-byte aligned; forward jumps skip padding. Uniform indirect calls/scratch path; no BPF/JIT execution.
 
-**Setup.** A follow-up to [resident JIT loads](../jit-load-placement/README.md).
-Fixed native assembly fills a 128-byte task-stack array and folds it with
-`sum = sum * 33 ^ word`, 16 iterations each. Its arithmetic/address operations
-follow the earlier synthetic BPF loops. The fold backedge is either `jne`
-backward, or `je` to the exit followed by `jmp` backward. Sixteen fold offsets
-(0, 4, …, 60 modulo 64) give 32 functions. Fill loops stay aligned to 64;
-forward jumps skip all placement padding. No BPF/JIT text is executed or edited.
+Clang/LLVM 18.1.3; two one-vCPU KVM guests, `-cpu host`, 2 GiB, canonical stock Linux 7.1.8 #10 (`2d3e88d9f`); AMD EPYC 7R12. Images read in place. Each run: 32,768 matching inputs (including overflow), 3,232 matching batch sums. Warmup; 101 rounds rotate phases/alternate forms; 4,096 calls per batch, input 255. Task cycles exclude hypervisor and subtract empty brackets; paired differences cancel brackets. Call/batch overhead remains; TSC separate.
 
-The C++ harness uses one batch function and a uniform native indirect call
-for every variant; scratch addresses follow the same task-stack call path.
-It checks 1,024 varied unsigned inputs per function, including overflow, and
-warms each variant once before measurement. Each of 101 rounds rotates the
-phase visited first and alternates the two forms. Each timed batch calls the
-function 4,096 times on input 255; every sum is checked. Hardware task cycles
-include user/kernel execution, exclude the hypervisor and subtract an empty
-measurement bracket. Paired differences cancel the bracket. TSC ticks remain
-separate. These totals include the common native call and batch-loop costs.
-
-Clang/LLVM 18.1.3 assembles and links the static native executable. Both runs
-use real one-vCPU KVM, `-cpu host`, 2 GiB, canonical stock Linux 7.1.8 #10
-(source `2d3e88d9f`, image read in place), AMD EPYC 7R12 host.
-
-**Result (2026-10-10).** Both runs matched 32,768 individual input comparisons
-and 3,232 timed batch sums each. The corrected local-target run used two-byte
-branches, with fold text lengths 36/38 bytes. Actual addresses confirmed all
-requested phases. Cycles per call; parentheses give the middle half of the
-101 paired samples. Positive extra cost means the two-branch form was slower.
+Corrected run: two-byte branches, 36/38-byte folds; addresses confirm phases. Cycles/call, paired middle-half ranges:
 
 | Fold offset modulo 64 | One backward branch | Exit plus backward branch | Paired extra cycles (middle half) |
 |---|---:|---:|---:|
@@ -50,37 +25,14 @@ requested phases. Cycles per call; parentheses give the middle half of the
 | 56 | 76.620 | 74.101 | -0.320 (-13.463 to +5.147) |
 | 60 | 74.916 | 81.961 | +5.211 (+0.362 to +14.733) |
 
-One-branch medians spanned 68.744–76.620 cycles; two-branch medians spanned
-70.250–81.961. At offset 28, the extra jump begins at the next 64-byte boundary
-and the paired extra cost is +5.772 (4.999–6.371). Several other paired ranges
-cross zero; neither a universal extra-branch price nor a best alignment follows.
+One-branch medians span 68.744–76.620; two-branch 70.250–81.961. Offset 28's extra jump starts at the 64-byte boundary. Ranges cross zero: no universal branch price/best alignment.
 
-**What it teaches.** Native placement/branch form affects this loop control,
-but it does not isolate the mechanism behind the previous 28.712-cycle BPF
-spread. Native task storage, call context, memory-instruction encodings and
-measurement windows differ from BPF. Full function addresses also change with
-phase; host scheduling/frequency and predictor interference are uncontrolled.
-These native timings cannot be subtracted from the earlier BPF timings.
+| Rule | Functions newly admitted | Differential test |
+|---|---:|---|
+| Use local branch targets for intended short encodings | 0 | Native value/batch checks above; encoding diagnostic |
 
-There was a concrete assembler trap. Initial branches named exported loop
-labels: LLVM emitted `R_X86_64_PLT32` relocations and retained six-byte conditional
-and five-byte unconditional branches after static linking. Fold lengths were
-40/45 bytes, despite nearby targets. Local `.L` targets produced the intended
-short encodings; exported aliases still report addresses. The initial run and
-its wider/noisier timing ranges remain retained. It is a separate guest, so
-the two runs do not isolate the cycle cost of branch width.
+Exported targets produced `R_X86_64_PLT32` relocations and retained six-byte conditional/five-byte unconditional branches after static linking (40/45-byte folds). Local `.L` targets fix encodings; exported aliases retain address reporting. [Existing assembler lesson](../../../docs/lessons/px2-exported-loop-branch-encoding.md). Initial wider/noisier run retained; separate guests do not isolate branch-width cost.
 
-**Raw paths.** `results/proto-native-loop-placement-short-20261010/` and
-`results/proto-native-loop-placement-20261010/` (about 3.6 MiB combined, compressed):
-KVM serial with CPU identity, 6,464 timing samples, summaries, assembler source,
-object relocation disassembly, linked executable and actual per-function
-addresses/disassembly. No canonical inputs were copied.
+**Open:** placement affects this native loop but does not isolate the earlier 28.712-cycle BPF spread. Storage, context, encodings and windows differ; addresses change with phase; scheduling/frequency/predictor interference uncontrolled. Do not subtract these native timings from BPF. Scratch-offset effects unmeasured.
 
-```sh
-python3 experiments/proto/native-loop-placement/run.py --out results/proto-native-loop-placement-NEW
-# Reproduce the initial exported-target branch form:
-python3 experiments/proto/native-loop-placement/run.py --global-targets --out results/proto-native-loop-placement-global-NEW
-```
-
-Next question: with branch form fixed, does changing only the native scratch
-array's offset show a stable placement effect?
+[Corrected raw](../../../results/proto-native-loop-placement-short-20261010/) and [initial raw](../../../results/proto-native-loop-placement-20261010/): compressed ~3.6 MiB, identity/serial, 6,464 samples, summaries, source, relocations, executable, addresses/disassembly; no canonical copies. [Full report/reproduction](../../../docs/history/2026-10-10-proto-native-loop-placement-rounds.md). [Preservation audit](../../../results/docs-cleanup-native-loop-placement-20261010.tar.gz).

@@ -190,6 +190,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 - [Rebinding a one-shot watch changed its delivered state](lessons/px1-epoll-oneshot-rearm.md).
 
+- [Exported loop labels changed the native branch encodings](lessons/px2-exported-loop-branch-encoding.md).
+
 ## Measurement
 
 - [An oracle required initial values after the protocol had advanced](lessons/protocol-oracle-phase-state.md) — A valid staged or retained protocol state can be mistaken for corruption when a test assumes every auxiliary field is still zero or every local operation starts the global sequence.
