@@ -1,0 +1,133 @@
+member,function,round,form_index,source_asm_prefix,pushf_sites,cli_sites,sti_sites,popf_sites,pushf_results,cli_calls,saved_IF_masks,sti_calls,popf_calls,direct_mask_uses,link_unit,id,source,internal_calls,internal_callees,donor_calls,indirect_calls,asm_sites,closure_defs,native_imports,missing_btf_fallbacks,compiled_exports,native_calls,bpf_codegen,guest_load,verified,first_failure,koperation_classes,evidence
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,___slab_alloc,before,43132,# __raw_save_flags\n	pushf ; pop $0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,__folio_batch_add_and_move,before,39769,".pushsection .smp_locks,""a""\n.balign 4\n.long 671f - .\n.popsection\n671:\n	lock incl $0",,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,__handle_irq_event_percpu,before,27772,# __raw_save_flags\n	pushf ; pop $0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,_raw_spin_lock_irqsave,before,27009,# __raw_save_flags\n	pushf ; pop $0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,call_rcu,before,28509,# __raw_save_flags\n	pushf ; pop $0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,crng_make_state,before,50950,# __raw_save_flags\n	pushf ; pop $0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,current_save_fsgs,before,17519,# __raw_save_flags\n	pushf ; pop $0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,default_send_IPI_single_phys,before,20560,# __raw_save_flags\n	pushf ; pop $0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,do_exit,before,22255,"movq %gs:${1:a}, $0",,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,do_softirq,before,22487,"movl %gs:$1, $0",,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,flush_smp_call_function_queue,before,30619,"movq %gs:$1, $0",,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,flush_tlb_func,before,21317,"movq %gs:$1, $0",,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,get_page_from_freelist,before,42768,".pushsection .smp_locks,""a""\n.balign 4\n.long 671f - .\n.popsection\n671:\n	lock orb ${1:b},$0",,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,get_random_u16,before,50972,# __raw_save_flags\n	pushf ; pop $0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,get_random_u32,before,50966,# __raw_save_flags\n	pushf ; pop $0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,get_random_u64,before,50960,# __raw_save_flags\n	pushf ; pop $0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,invoke_rcu_core,before,28525,"movl %gs:$1, $0",,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,kernel_fpu_begin_mask,before,18795,# __raw_save_flags\n	pushf ; pop $0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,kernel_fpu_end,before,18792,"movb $1, %gs:$0",,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,lru_add_drain_cpu,before,39836,# __raw_save_flags\n	pushf ; pop $0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,note_gp_changes,before,28534,# __raw_save_flags\n	pushf ; pop $0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,perf_event_exec,before,37858,"movq %gs:${1:a}, $0",,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,perf_lock_task_context,before,37656,# __raw_save_flags\n	pushf ; pop $0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,pidfs_add_pid,before,46672,incl %gs:$0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,pidfs_remove_pid,before,46734,incl %gs:$0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,queue_delayed_work_on,before,23665,# __raw_save_flags\n	pushf ; pop $0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,queue_work_on,before,23597,# __raw_save_flags\n	pushf ; pop $0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,raise_softirq,before,22585,# __raw_save_flags\n	pushf ; pop $0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,rcu_core,before,28647,"movq %gs:$1, $0",,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,read_hpet,before,20845,"movl %gs:$1, $0",,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,sched_balance_rq,before,25439,"movq %gs:$1, $0",,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,sched_balance_softirq,before,25533,"movq %gs:$1, $0",,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,sched_ttwu_pending,before,25120,"movq %gs:$1, $0",,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,___slab_alloc,after,43133,cli,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,__folio_batch_add_and_move,after,39769,".pushsection .smp_locks,""a""\n.balign 4\n.long 671f - .\n.popsection\n671:\n	lock incl $0",,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,__handle_irq_event_percpu,after,27773,cli,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,_raw_spin_lock_irqsave,after,27010,cli,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,call_rcu,after,28510,cli,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,crng_make_state,after,50951,cli,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,current_save_fsgs,after,17520,cli,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,default_send_IPI_single_phys,after,20561,cli,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,do_exit,after,22255,"movq %gs:${1:a}, $0",,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,do_softirq,after,22487,"movl %gs:$1, $0",,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,flush_smp_call_function_queue,after,30619,"movq %gs:$1, $0",,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,flush_tlb_func,after,21317,"movq %gs:$1, $0",,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,get_page_from_freelist,after,42768,".pushsection .smp_locks,""a""\n.balign 4\n.long 671f - .\n.popsection\n671:\n	lock orb ${1:b},$0",,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,get_random_u16,after,50973,cli,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,get_random_u32,after,50967,cli,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,get_random_u64,after,50961,cli,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,invoke_rcu_core,after,28525,"movl %gs:$1, $0",,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,kernel_fpu_begin_mask,after,18796,"lea 0(%rip), $0",,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,kernel_fpu_end,after,18792,"movb $1, %gs:$0",,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,lru_add_drain_cpu,after,39837,cli,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,note_gp_changes,after,28535,cli,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,perf_event_exec,after,37858,"movq %gs:${1:a}, $0",,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,perf_lock_task_context,after,37657,cli,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,pidfs_add_pid,after,46672,incl %gs:$0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,pidfs_remove_pid,after,46734,incl %gs:$0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,queue_delayed_work_on,after,23666,cli,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,queue_work_on,after,23598,cli,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,raise_softirq,after,22586,cli,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,rcu_core,after,28647,"movq %gs:$1, $0",,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,read_hpet,after,20845,"movl %gs:$1, $0",,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,sched_balance_rq,after,25439,"movq %gs:$1, $0",,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,sched_balance_softirq,after,25533,"movq %gs:$1, $0",,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/first-unready-forms.tsv,sched_ttwu_pending,after,25120,"movq %gs:$1, $0",,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/cli-followup.tsv,___slab_alloc,,,,2,2,2,0,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/cli-followup.tsv,__handle_irq_event_percpu,,,,1,1,0,0,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/cli-followup.tsv,_raw_spin_lock_irqsave,,,,1,1,0,0,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/cli-followup.tsv,call_rcu,,,,1,1,1,0,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/cli-followup.tsv,crng_make_state,,,,1,1,1,0,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/cli-followup.tsv,current_save_fsgs,,,,1,1,1,0,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/cli-followup.tsv,default_send_IPI_single_phys,,,,1,1,1,0,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/cli-followup.tsv,get_random_u16,,,,1,1,1,0,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/cli-followup.tsv,get_random_u32,,,,1,1,1,0,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/cli-followup.tsv,get_random_u64,,,,1,1,1,0,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/cli-followup.tsv,lru_add_drain_cpu,,,,1,1,1,0,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/cli-followup.tsv,note_gp_changes,,,,1,1,1,0,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/cli-followup.tsv,perf_lock_task_context,,,,2,2,2,0,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/cli-followup.tsv,queue_delayed_work_on,,,,1,1,1,0,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/cli-followup.tsv,queue_work_on,,,,1,1,1,0,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/cli-followup.tsv,raise_softirq,,,,1,1,1,0,,,,,,,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/irq-guard-inventory.tsv,___slab_alloc,,,,,,,,2,2,2,2,0,1,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/irq-guard-inventory.tsv,__handle_irq_event_percpu,,,,,,,,1,1,1,0,0,1,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/irq-guard-inventory.tsv,_raw_spin_lock_irqsave,,,,,,,,1,1,0,0,0,0,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/irq-guard-inventory.tsv,call_rcu,,,,,,,,1,1,1,1,0,1,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/irq-guard-inventory.tsv,crng_make_state,,,,,,,,1,1,1,1,0,1,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/irq-guard-inventory.tsv,current_save_fsgs,,,,,,,,1,1,1,1,0,1,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/irq-guard-inventory.tsv,default_send_IPI_single_phys,,,,,,,,1,1,1,1,0,1,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/irq-guard-inventory.tsv,flush_tlb_mm_range,,,,,,,,0,1,0,1,0,0,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/irq-guard-inventory.tsv,get_random_u16,,,,,,,,1,1,1,1,0,1,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/irq-guard-inventory.tsv,get_random_u32,,,,,,,,1,1,1,1,0,1,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/irq-guard-inventory.tsv,get_random_u64,,,,,,,,1,1,1,1,0,1,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/irq-guard-inventory.tsv,lru_add_drain_cpu,,,,,,,,1,1,1,1,0,1,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/irq-guard-inventory.tsv,note_gp_changes,,,,,,,,1,1,1,1,0,1,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/irq-guard-inventory.tsv,perf_lock_task_context,,,,,,,,2,2,2,2,0,0,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/irq-guard-inventory.tsv,queue_delayed_work_on,,,,,,,,1,1,1,1,0,1,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/irq-guard-inventory.tsv,queue_work_on,,,,,,,,1,1,1,1,0,1,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/irq-guard-inventory.tsv,raise_softirq,,,,,,,,1,1,1,1,0,1,,,,,,,,,,,,,,,,,,,
+q-pushf-pinned-cut-20261004/run/coverage.tsv,current_save_fsgs,,,,,,,,,,,,,,vmlinux,734,kernel-src/arch/x86/kernel/process_64.c,1,,0,0,8,0,0,0,0,0,fail,not_run,not_run,unmapped_x86_operation,,/workspaces/repository/results/q-pushf-pinned-cut-20261004/run/preflight.tsv
+q-pushf-pinned-cut-20261004/run/coverage.tsv,kernel_fpu_end,,,,,,,,,,,,,,vmlinux,1344,kernel-src/arch/x86/kernel/fpu/core.c,1,,0,0,3,0,0,0,0,0,fail,not_run,not_run,unmapped_x86_operation,,/workspaces/repository/results/q-pushf-pinned-cut-20261004/run/preflight.tsv
+q-pushf-pinned-cut-20261004/run/coverage.tsv,kernel_fpu_begin_mask,,,,,,,,,,,,,,vmlinux,1345,kernel-src/arch/x86/kernel/fpu/core.c,1,,0,0,10,0,0,0,0,0,fail,not_run,not_run,unmapped_x86_operation,,/workspaces/repository/results/q-pushf-pinned-cut-20261004/run/preflight.tsv
+q-pushf-pinned-cut-20261004/run/coverage.tsv,default_send_IPI_single_phys,,,,,,,,,,,,,,vmlinux,2087,kernel-src/arch/x86/kernel/apic/ipi.c,1,,0,0,3,0,0,0,0,0,fail,not_run,not_run,unmapped_x86_operation,,/workspaces/repository/results/q-pushf-pinned-cut-20261004/run/preflight.tsv
+q-pushf-pinned-cut-20261004/run/coverage.tsv,read_hpet,,,,,,,,,,,,,,vmlinux,2288,kernel-src/arch/x86/kernel/hpet.c,0,,0,0,10,0,0,0,0,0,fail,not_run,not_run,unmapped_x86_operation,,/workspaces/repository/results/q-pushf-pinned-cut-20261004/run/preflight.tsv
+q-pushf-pinned-cut-20261004/run/coverage.tsv,flush_tlb_func,,,,,,,,,,,,,,vmlinux,2519,kernel-src/arch/x86/mm/tlb.c,5,,0,0,18,0,0,0,0,0,fail,not_run,not_run,unmapped_x86_operation,,/workspaces/repository/results/q-pushf-pinned-cut-20261004/run/preflight.tsv
+q-pushf-pinned-cut-20261004/run/coverage.tsv,do_exit,,,,,,,,,,,,,,vmlinux,2917,kernel-src/kernel/exit.c,49,,0,0,16,0,0,0,0,0,fail,not_run,not_run,unmapped_x86_operation,,/workspaces/repository/results/q-pushf-pinned-cut-20261004/run/preflight.tsv
+q-pushf-pinned-cut-20261004/run/coverage.tsv,do_softirq,,,,,,,,,,,,,,vmlinux,2992,kernel-src/kernel/softirq.c,0,,0,0,9,0,0,0,0,0,fail,not_run,not_run,unmapped_x86_operation,,/workspaces/repository/results/q-pushf-pinned-cut-20261004/run/preflight.tsv
+q-pushf-pinned-cut-20261004/run/coverage.tsv,raise_softirq,,,,,,,,,,,,,,vmlinux,3009,kernel-src/kernel/softirq.c,2,,0,0,6,0,0,0,0,0,fail,not_run,not_run,unmapped_x86_operation,,/workspaces/repository/results/q-pushf-pinned-cut-20261004/run/preflight.tsv
+q-pushf-pinned-cut-20261004/run/coverage.tsv,queue_work_on,,,,,,,,,,,,,,vmlinux,3423,kernel-src/kernel/workqueue.c,1,,0,0,6,0,0,0,0,0,fail,not_run,not_run,unmapped_x86_operation,,/workspaces/repository/results/q-pushf-pinned-cut-20261004/run/preflight.tsv
+q-pushf-pinned-cut-20261004/run/coverage.tsv,queue_delayed_work_on,,,,,,,,,,,,,,vmlinux,3441,kernel-src/kernel/workqueue.c,1,,0,0,6,0,0,0,0,0,fail,not_run,not_run,unmapped_x86_operation,,/workspaces/repository/results/q-pushf-pinned-cut-20261004/run/preflight.tsv
+q-pushf-pinned-cut-20261004/run/coverage.tsv,sched_ttwu_pending,,,,,,,,,,,,,,vmlinux,4382,kernel-src/kernel/sched/core.c,5,,0,0,10,0,0,0,0,0,fail,not_run,not_run,unmapped_x86_operation,,/workspaces/repository/results/q-pushf-pinned-cut-20261004/run/preflight.tsv
+q-pushf-pinned-cut-20261004/run/coverage.tsv,sched_balance_rq,,,,,,,,,,,,,,vmlinux,4503,kernel-src/kernel/sched/fair.c,22,4501,0,0,38,0,0,0,0,0,fail,not_run,not_run,unmapped_x86_operation,,/workspaces/repository/results/q-pushf-pinned-cut-20261004/run/preflight.tsv
+q-pushf-pinned-cut-20261004/run/coverage.tsv,sched_balance_softirq,,,,,,,,,,,,,,vmlinux,4531,kernel-src/kernel/sched/fair.c,5,,0,0,13,0,0,0,0,0,fail,not_run,not_run,unmapped_x86_operation,,/workspaces/repository/results/q-pushf-pinned-cut-20261004/run/preflight.tsv
+q-pushf-pinned-cut-20261004/run/coverage.tsv,_raw_spin_lock_irqsave,,,,,,,,,,,,,,vmlinux,5044,kernel-src/kernel/locking/spinlock.c,1,,0,0,5,0,0,0,0,0,fail,not_run,not_run,unmapped_x86_operation,,/workspaces/repository/results/q-pushf-pinned-cut-20261004/run/preflight.tsv
+q-pushf-pinned-cut-20261004/run/coverage.tsv,__handle_irq_event_percpu,,,,,,,,,,,,,,vmlinux,5356,kernel-src/kernel/irq/handle.c,6,,0,2,3,0,0,0,0,0,fail,not_run,not_run,unmapped_x86_operation,,/workspaces/repository/results/q-pushf-pinned-cut-20261004/run/preflight.tsv
+q-pushf-pinned-cut-20261004/run/coverage.tsv,call_rcu,,,,,,,,,,,,,,vmlinux,5817,kernel-src/kernel/rcu/tree.c,8,,0,0,8,0,0,0,0,0,fail,not_run,not_run,unmapped_x86_operation,,/workspaces/repository/results/q-pushf-pinned-cut-20261004/run/preflight.tsv
+q-pushf-pinned-cut-20261004/run/coverage.tsv,invoke_rcu_core,,,,,,,,,,,,,,vmlinux,5819,kernel-src/kernel/rcu/tree.c,2,,0,0,9,0,0,0,0,0,fail,not_run,not_run,unmapped_x86_operation,,/workspaces/repository/results/q-pushf-pinned-cut-20261004/run/preflight.tsv
+q-pushf-pinned-cut-20261004/run/coverage.tsv,note_gp_changes,,,,,,,,,,,,,,vmlinux,5820,kernel-src/kernel/rcu/tree.c,4,,0,0,3,0,0,0,0,0,fail,not_run,not_run,unmapped_x86_operation,,/workspaces/repository/results/q-pushf-pinned-cut-20261004/run/preflight.tsv
+q-pushf-pinned-cut-20261004/run/coverage.tsv,rcu_core,,,,,,,,,,,,,,vmlinux,5881,kernel-src/kernel/rcu/tree.c,13,,0,1,23,0,0,0,0,0,fail,not_run,not_run,unmapped_x86_operation,,/workspaces/repository/results/q-pushf-pinned-cut-20261004/run/preflight.tsv
+q-pushf-pinned-cut-20261004/run/coverage.tsv,flush_smp_call_function_queue,,,,,,,,,,,,,,vmlinux,6749,kernel-src/kernel/smp.c,2,,0,0,6,0,0,0,0,0,fail,not_run,not_run,unmapped_x86_operation,,/workspaces/repository/results/q-pushf-pinned-cut-20261004/run/preflight.tsv
+q-pushf-pinned-cut-20261004/run/coverage.tsv,perf_lock_task_context,,,,,,,,,,,,,,vmlinux,10469,kernel-src/kernel/events/core.c,3,,0,0,17,0,0,0,0,0,fail,not_run,not_run,unmapped_x86_operation,,/workspaces/repository/results/q-pushf-pinned-cut-20261004/run/preflight.tsv
+q-pushf-pinned-cut-20261004/run/coverage.tsv,perf_event_exec,,,,,,,,,,,,,,vmlinux,10526,kernel-src/kernel/events/core.c,24,10365,0,0,13,0,0,0,0,0,fail,not_run,not_run,unmapped_x86_operation,,/workspaces/repository/results/q-pushf-pinned-cut-20261004/run/preflight.tsv
+q-pushf-pinned-cut-20261004/run/coverage.tsv,__folio_batch_add_and_move,,,,,,,,,,,,,,vmlinux,11112,kernel-src/mm/swap.c,1,,0,0,14,0,0,0,0,0,fail,not_run,not_run,unmapped_x86_operation,,/workspaces/repository/results/q-pushf-pinned-cut-20261004/run/preflight.tsv
+q-pushf-pinned-cut-20261004/run/coverage.tsv,lru_add_drain_cpu,,,,,,,,,,,,,,vmlinux,11121,kernel-src/mm/swap.c,6,,0,0,5,0,0,0,0,0,fail,not_run,not_run,unmapped_x86_operation,,/workspaces/repository/results/q-pushf-pinned-cut-20261004/run/preflight.tsv
+q-pushf-pinned-cut-20261004/run/coverage.tsv,get_page_from_freelist,,,,,,,,,,,,,,vmlinux,12371,kernel-src/mm/page_alloc.c,36,,0,0,14,0,0,0,0,0,fail,not_run,not_run,unmapped_x86_operation,,/workspaces/repository/results/q-pushf-pinned-cut-20261004/run/preflight.tsv
+q-pushf-pinned-cut-20261004/run/coverage.tsv,___slab_alloc,,,,,,,,,,,,,,vmlinux,12578,kernel-src/mm/slub.c,10,12573,0,0,8,0,0,0,0,0,fail,not_run,not_run,unmapped_x86_operation,,/workspaces/repository/results/q-pushf-pinned-cut-20261004/run/preflight.tsv
+q-pushf-pinned-cut-20261004/run/coverage.tsv,pidfs_add_pid,,,,,,,,,,,,,,vmlinux,14297,kernel-src/fs/pidfs.c,4,14298,0,0,42,0,0,0,0,0,fail,not_run,not_run,unmapped_x86_operation,,/workspaces/repository/results/q-pushf-pinned-cut-20261004/run/preflight.tsv
+q-pushf-pinned-cut-20261004/run/coverage.tsv,pidfs_remove_pid,,,,,,,,,,,,,,vmlinux,14299,kernel-src/fs/pidfs.c,2,,0,0,36,0,0,0,0,0,fail,not_run,not_run,unmapped_x86_operation,,/workspaces/repository/results/q-pushf-pinned-cut-20261004/run/preflight.tsv
+q-pushf-pinned-cut-20261004/run/coverage.tsv,crng_make_state,,,,,,,,,,,,,,vmlinux,18338,kernel-src/drivers/char/random.c,9,18340,0,0,6,0,0,0,0,0,fail,not_run,not_run,unmapped_x86_operation,,/workspaces/repository/results/q-pushf-pinned-cut-20261004/run/preflight.tsv
+q-pushf-pinned-cut-20261004/run/coverage.tsv,get_random_u64,,,,,,,,,,,,,,vmlinux,18341,kernel-src/drivers/char/random.c,2,,0,0,6,0,0,0,0,0,fail,not_run,not_run,unmapped_x86_operation,,/workspaces/repository/results/q-pushf-pinned-cut-20261004/run/preflight.tsv
+q-pushf-pinned-cut-20261004/run/coverage.tsv,get_random_u32,,,,,,,,,,,,,,vmlinux,18342,kernel-src/drivers/char/random.c,2,,0,0,6,0,0,0,0,0,fail,not_run,not_run,unmapped_x86_operation,,/workspaces/repository/results/q-pushf-pinned-cut-20261004/run/preflight.tsv
+q-pushf-pinned-cut-20261004/run/coverage.tsv,get_random_u16,,,,,,,,,,,,,,vmlinux,18343,kernel-src/drivers/char/random.c,2,,0,0,6,0,0,0,0,0,fail,not_run,not_run,unmapped_x86_operation,,/workspaces/repository/results/q-pushf-pinned-cut-20261004/run/preflight.tsv

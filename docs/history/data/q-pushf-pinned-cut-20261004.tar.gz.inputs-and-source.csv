@@ -1,0 +1,64 @@
+member,field,value,source_line,text
+q-pushf-pinned-cut-20261004/run/inputs.json,revision,1e4cc0c1758d694173c83f10927ff4246473cd29,,
+q-pushf-pinned-cut-20261004/run/inputs.json,f_revision,1e4cc0c1758d694173c83f10927ff4246473cd29,,
+q-pushf-pinned-cut-20261004/run/inputs.json,prune_revision,1e4cc0c1758d694173c83f10927ff4246473cd29,,
+q-pushf-pinned-cut-20261004/run/inputs.json,abi_revision,1e4cc0c1758d694173c83f10927ff4246473cd29,,
+q-pushf-pinned-cut-20261004/run/inputs.json,ir,/workspaces/canonical/20261004-f696333e3/linked-ir.bc,,
+q-pushf-pinned-cut-20261004/run/inputs.json,image,/workspaces/canonical/20261004-f696333e3/image.bzImage,,
+q-pushf-pinned-cut-20261004/run/inputs.json,link_unit,vmlinux,,
+q-pushf-pinned-cut-20261004/run/inputs.json,native_addresses,/workspaces/canonical/20261004-f696333e3/native-addresses.tsv,,
+q-pushf-pinned-cut-20261004/run/inputs.json,cut_native_callees,True,,
+q-pushf-pinned-cut-20261004/run/inputs.json,wide_abi_fallback,False,,
+q-pushf-pinned-cut-20261004/run/inputs.json,component_exports,,,
+q-pushf-pinned-cut-20261004/run/inputs.json,provider_coverage_sha256,1791eb01bd57d897ea58ae080624b7c16f74c6701e31cd4a36fc2e6a18864522,,
+q-pushf-pinned-cut-20261004/run/inputs.json,provider_targets_sha256,da8fd90f948d99d5892be7682105111cce912a75d3ef0e49f21852779292fa05,,
+q-pushf-pinned-cut-20261004/run/inputs.json,denied_native_imports_sha256,,,
+q-pushf-pinned-cut-20261004/run/inputs.json,denied_native_targets_sha256,,,
+q-pushf-pinned-cut-20261004/run/inputs.json,section_conventions,True,,
+q-pushf-pinned-cut-20261004/run/inputs.json,section_features_sha256,b10f15f4230461ee490972ff43c7acf46821a6604b0620599d06bd1ebbbef3c0,,
+q-pushf-pinned-cut-20261004/run/inputs.json,case_timeout,60,,
+q-pushf-pinned-cut-20261004/run/inputs.json,clang,Ubuntu clang version 18.1.3 (1ubuntu1),,
+q-pushf-pinned-cut-20261004/run/inputs.json,llc,Ubuntu LLVM version 18.1.3,,
+q-pushf-pinned-cut-20261004/run/inputs.json,kop_ids_sha256,7a64d1807ac0e611e386ab88ffd071a5670db753b554e946d3a883c94088e93b,,
+q-pushf-pinned-cut-20261004/run/inputs.json,normalize_btf_lines,True,,
+q-pushf-pinned-cut-20261004/run/inputs.json,prune_dead_data,True,,
+q-pushf-pinned-cut-20261004/run/inputs.json,pack_defined_abi,True,,
+q-pushf-pinned-cut-20261004/run/inputs.json,pack_defined_return,True,,
+q-pushf-pinned-cut-20261004/run/inputs.json,lower_wide_mul_compare,False,,
+q-pushf-pinned-cut-20261004/run/inputs.json,machine_imports,True,,
+q-pushf-pinned-cut-20261004/run/inputs.json,irq_pairs,False,,
+q-pushf-pinned-cut-20261004/run/inputs.json,entry_context,True,,
+q-pushf-pinned-cut-20261004/run/inputs.json,entry_context_revision,1e4cc0c1758d694173c83f10927ff4246473cd29,,
+q-pushf-pinned-cut-20261004/run/inputs.json,constant_callbacks,True,,
+q-pushf-pinned-cut-20261004/run/inputs.json,checked_output_root,4096,,
+q-pushf-pinned-cut-20261004/run/inputs.json,root_after_lowering,False,,
+q-pushf-pinned-cut-20261004/run/inputs.json,checked_root_mode,all-bounded,,
+q-pushf-pinned-cut-20261004/run/inputs.json,checked_root_entries,16,,
+q-pushf-pinned-cut-20261004/run/inputs.json,entry_pointer_fields,True,,
+q-pushf-pinned-cut-20261004/run/inputs.json,entry_pointer_graph,True,,
+q-pushf-pinned-cut-20261004/run/inputs.json,entry_graph_arguments,True,,
+q-pushf-pinned-cut-20261004/run/inputs.json,entry_inline_target,True,,
+q-pushf-pinned-cut-20261004/run/inputs.json,optimize_entry,True,,
+q-pushf-pinned-cut-20261004/run/inputs.json,dead_stackframes,False,,
+q-pushf-pinned-cut-20261004/run/inputs.json,prune_dead_entry,False,,
+q-pushf-pinned-cut-20261004/run/inputs.json,lower_cttz,False,,
+q-pushf-pinned-cut-20261004/run/inputs.json,cttz_revision,,,
+q-pushf-pinned-cut-20261004/run/inputs.json,lower_dynamic_memset,False,,
+q-pushf-pinned-cut-20261004/run/inputs.json,memset_revision,,,
+q-pushf-pinned-cut-20261004/run/inputs.json,checked_output_root_revision,1e4cc0c1758d694173c83f10927ff4246473cd29,,
+q-pushf-pinned-cut-20261004/run/inputs.json,global_data_probe,syscall,,
+q-pushf-pinned-cut-20261004/flush-tlb-if-contract.txt,,,1,source=kernel/arch/x86/mm/tlb.c:1454
+q-pushf-pinned-cut-20261004/flush-tlb-if-contract.txt,,,2,source_assertion=lockdep_assert_irqs_enabled();
+q-pushf-pinned-cut-20261004/flush-tlb-if-contract.txt,,,3,kernel_config=# CONFIG_DEBUG_LOCK_ALLOC is not set
+q-pushf-pinned-cut-20261004/flush-tlb-if-contract.txt,,,4,selected_ir_cli_calls=1
+q-pushf-pinned-cut-20261004/flush-tlb-if-contract.txt,,,5,selected_ir_sti_calls=1
+q-pushf-pinned-cut-20261004/flush-tlb-if-contract.txt,,,6,selected_ir_lockdep_refs=0
+q-pushf-pinned-cut-20261004/flush-tlb-if-contract.txt,,,7,all_preflight_first_reason_roots=47
+q-pushf-pinned-cut-20261004/flush-tlb-if-contract.txt,,,8,busybox_executed_first_reason_roots=18
+q-pushf-pinned-cut-20261004/input-comparison.txt,,,1,Input differences against completed pinned cut:
+q-pushf-pinned-cut-20261004/input-comparison.txt,,,2,image: '/workspaces/repository/.build/m2-busybox-canonical/image.bzImage' -> '/workspaces/canonical/20261004-f696333e3/image.bzImage'
+q-pushf-pinned-cut-20261004/input-comparison.txt,,,3,ir: '/workspaces/repository/.build/m2-busybox-canonical/linked-ir.bc' -> '/workspaces/canonical/20261004-f696333e3/linked-ir.bc'
+q-pushf-pinned-cut-20261004/input-comparison.txt,,,4,kop_ids_sha256: '4dd640a436d6e67a9b444bfdab84a022c1e7c7ee5c35061288e6ee5d0849ec79' -> '7a64d1807ac0e611e386ab88ffd071a5670db753b554e946d3a883c94088e93b'
+q-pushf-pinned-cut-20261004/input-comparison.txt,,,5,IR SHA-256 old=c9fc6ff4c7f16747e6702f3868b0323abf4232cf92c024538b35214229936fda new=c9fc6ff4c7f16747e6702f3868b0323abf4232cf92c024538b35214229936fda equal=True
+q-pushf-pinned-cut-20261004/input-comparison.txt,,,6,image SHA-256 old=7767923836531a11a5d2964facd290364dc481f74cbf6a5a9f821d36208d908f new=7767923836531a11a5d2964facd290364dc481f74cbf6a5a9f821d36208d908f equal=True
+q-pushf-pinned-cut-20261004/irq-image-ids.log,,,1,extract-vmlinux: Extracted vmlinux using 'unxz' from offset 17060
