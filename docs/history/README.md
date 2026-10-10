@@ -18,6 +18,7 @@ Current results stay under `experiments/`. Complete technical content and round 
 | Whole-image batch | [Rounds](2026-10-10-wk-whole-kernel-rounds.md) |
 | Differential duty | [Rounds](2026-10-10-omp-differential-rounds.md) |
 | Typed-memory prototype | [Record](2026-10-10-proto-typed-memory-gap-rounds.md) |
+| Loop-shape prototype | [Record](2026-10-10-proto-loop-shapes-rounds.md) |
 | Core-size prototype | [Rounds](2026-10-10-proto-core-verifier-size-rounds.md) |
 
 ## Stopped experiments
