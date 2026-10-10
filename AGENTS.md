@@ -17,7 +17,9 @@ and skills/prompts reference this file instead of restating it. Raw user
 quotes go in `docs/user-instruction.md`; the current TODO is
 `docs/implementation.md`; history goes in `docs/history/`. Traps and
 toolchain facts learned the hard way go in `docs/lessons.md`: read it before
-starting, and add an entry in the same commit when you hit a new one.
+starting with its "Must read" section. Update the existing lesson when a trap
+recurs; add a file and index entry in the same commit only for a genuinely new
+problem. Merge records of the same problem while preserving their content.
 
 ## Git workflow and roles
 
