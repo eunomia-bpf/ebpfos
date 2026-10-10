@@ -6,6 +6,8 @@ The mechanism under test cannot establish that its fault provider mutated privat
 
 The 2026-08-15 [historical experiment-real-file-20260815T025641-0700/plan-review-round-2](https://github.com/eunomia-bpf/ebpfos/blob/e40a3a1/docs/tmp/bootstrap/step-0001-20260815T014618-0700/experiment-real-file-20260815T025641-0700/plan-review-round-2.md) rejected the nucleus-reported E3 checksum. [historical experiment-real-file-20260815T025641-0700/plan-review-round-3](https://github.com/eunomia-bpf/ebpfos/blob/e40a3a1/docs/tmp/bootstrap/step-0001-20260815T014618-0700/experiment-real-file-20260815T025641-0700/plan-review-round-3.md) retained a controller map FD and direct BPF_MAP_LOOKUP_ELEM forensic dumps after E3 was fenced. The review records a repaired observation design, not an independently executed experiment in this documentation lane.
 
+An earlier, related [June 14 cache content review](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-06-14-w4-cache-content-oracle-review.md) explicitly withheld a real content-hash-mismatch claim: userspace copied the same TSV SHA256 prefix into both expected_hash[0] and observed_hash[0]. The corrected map-dispatch fixture under `results/phase1/20260614T-w4-cache-content-map/` passed, but equal copied values only witnessed its state-dispatch setup. Independently hashing the actual selected bytes would test content integrity at extra read/compute cost; retaining the narrower dispatch claim requires no such measurement. This is a diagnosed observation limit, not a report of actual corrupted-cache acceptance.
+
 ## Root cause
 
 The proposed evidence and the mechanism shared the same reporting source, so a reporting error could agree with the claim without witnessing actual state.

@@ -22,6 +22,9 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **06-14:** [Candidate trace hits were named as redirected-operation coverage](../lessons/candidate-trace-hits-versus-policy-engagement.md) — Historical labels repaired; full compiled-workload engagement remains open.
 - **06-14:** [Archive hashes were recorded without checking the input](../lessons/recorded-checksum-without-validation.md) — Historical fetch recipe repaired; no corrupted input established.
 - **06-14:** [The summary omitted newly executed policy tests](../lessons/summary-omits-executed-tests.md) — Historical report repaired; full workload execution remains open.
+- **06-14:** [A Search-capable server did not make grep use its index](../lessons/feature-present-but-unexercised-backend.md) — Indexed CLI performance withheld; semantic and helper-test evidence separated.
+- **06-14:** [Nginx’s default worker owner did not fit the mapped guest filesystem](../lessons/nginx-mapped-guest-ownership.md) — Fixed in the recorded scope.
+- **06-14:** [A runtime checksum was not an independent mutation witness](../lessons/self-reported-forensic-witness.md) — Observation design corrected; review was not an executed mutation experiment.
 - **06-15:** [A quantile of batch averages was called syscall tail latency](../lessons/batch-quantiles-versus-call-latency.md) — Batch-mean scope corrected; individual syscall tails were not measured.
 - **06-15:** [A basename or broad parent rule selected the wrong sibling](../lessons/path-selection-key-scope.md) — Fixed in the recorded scope.
 - **06-15:** [Several policy objects did not establish a need for programmable selection](../lessons/policy-count-without-algorithmic-necessity.md) — Necessity claim withheld; the old selection route was retired.
@@ -56,7 +59,6 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-01:** [Public benchmark tasks omitted the environments needed to execute them](../lessons/benchmark-task-data-without-environments.md) — Missing official environment outputs remained unclosed; synthetic probe was scoped.
 - **07-01:** [An upstream benchmark called retired CLI commands](../lessons/stale-workload-cli-contract.md) — Current-CLI adapter repaired workload semantics; unmodified benchmark not credited.
 - **07-01:** [A changed server error string broke missing-index recovery](../lessons/text-error-classification-drift.md) — Declared compatibility adaptation repaired initialization; original failure retained.
-- **07-01:** [A Search-capable server did not make grep use its index](../lessons/feature-present-but-unexercised-backend.md) — Indexed CLI performance withheld; semantic and helper-test evidence separated.
 - **07-01:** [Restoring a checkpoint also restored its raw-log descriptor](../lessons/checkpoint-restored-log-descriptor.md) — External log capture repaired one false failure; remaining negatives retained.
 - **07-01:** [A retained artifact path exceeded the UNIX socket name budget](../lessons/unix-socket-path-budget.md) — Short path repaired allow tests; deny failures remained.
 - **07-01:** [CTest knew test names before their executables existed](../lessons/ctest-registration-versus-built-tests.md) — Correct build and directory produced ten executed tests.
@@ -94,7 +96,6 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-27:** [A regular-file mknod reached FUSE create rather than mknod](../lessons/regular-file-create-callback.md) — Fixed in the recorded scope.
 - **07-28:** [A context field address was not an allowed map-key pointer](../lessons/context-field-as-helper-key.md) — Fixed in the recorded scope.
 - **07-28:** [A passing unchanged-mapping test missed DMTCP’s restart scan bug](../lessons/dmtcp-restart-buffer-scan.md) — Fixed in the recorded scope.
-- **07-28:** [Nginx’s default worker owner did not fit the mapped guest filesystem](../lessons/nginx-mapped-guest-ownership.md) — Fixed in the recorded scope.
 - **07-28:** [The guest PATH selected a wrapper instead of the tested executable](../lessons/runtime-path-resolved-wrapper.md) — Fixed in the recorded scope.
 - **07-28:** [An unused post-destroy lookup had disabled the baseline’s normal cache](../lessons/sandboxfs-baseline-cache-ttl.md) — Fixed in the recorded scope.
 - **07-28:** [Source inventories did not establish exclusive ownership](../lessons/source-census-authority.md) — Recorded inventory errors repaired; complete source ownership inference remains **open**.
@@ -129,7 +130,6 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **08-15:** [Redirecting methods did not transfer a live object](../lessons/live-object-ownership.md) — Manual takeover retired; compiled object ownership and retirement remain **open**.
 - **08-15:** [A file mapping did not freeze the ELF bytes being validated](../lessons/loader-input-snapshot.md) — Fixed in the recorded scope.
 - **08-15:** [Existing component interfaces were mistaken for the research gap](../lessons/novelty-from-interface-or-execution-format.md) — Claim boundary corrected; surveys supplied no completed compiler/runtime result.
-- **08-15:** [A runtime checksum was not an independent mutation witness](../lessons/self-reported-forensic-witness.md) — Observation design corrected; review was not an executed mutation experiment.
 - **08-15:** [Several writers shared one serialized open file description](../lessons/shared-ofd-false-concurrency.md) — Fixed in the recorded scope.
 - **08-15:** [Tracing and ops-table hooks were not a general replacement runtime](../lessons/substitution-hooks.md) — Native hook route retired; compiled replacement remains **open**.
 - **08-15:** [Tracer arrival order did not define syscall real-time order](../lessons/tracer-arrival-versus-real-time.md) — Oracle ordering corrected in design; traced scope remained bounded.

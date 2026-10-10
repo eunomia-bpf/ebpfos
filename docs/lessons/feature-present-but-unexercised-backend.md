@@ -6,6 +6,8 @@ A workload can produce correct output on a server that offers a feature while ca
 
 The [indexed-search follow-up](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-01-redis-afs-indexed-search-workload-reproduction.md) found that Redis 8.8.0 loaded Search and `FT._LIST` passed, but the current `afs fs <workspace> grep` route dispatched to `cmdFSGrep`, which scanned control-plane content. The older indexed backend was `cmdGrep`/`runFastGrep` and had internal test evidence only. The adapted markdown runs were therefore credited for search semantics, not indexed RedisSearch CLI performance. Raw: `results/reproduction/2026-07-01-official-workloads/redis-afs-md-indexed-search/summary.json` and `indexed-grep-tests.log`.
 
+The earlier [June 14 W4 content review](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-06-14-w4-cache-content-oracle-review.md) found two blockers in the initial evidence: the runner hashed the cache manifests but did not read their TSV, and populate_policy_map skipped cache_locality while literal fallbacks supplied the result. The repair read/materialized TSV entries and used map-first state dispatch with populated cache_rules. Raw: `results/phase1/20260614T-w4-cache-content-map/w4-cache-content.jsonl`, with four expected-content matches and zero failures. This establishes the repaired modified-kernel functional fixture, not actual ccache/BuildKit execution or stock admission of compiled Linux. Hashing a file that the executed code ignores cannot establish consumption of that input.
+
 ## Root cause
 
 The required CLI adaptation selected a different backend with the same user-facing operation. This is directly established by the report’s dispatch-source inspection.
