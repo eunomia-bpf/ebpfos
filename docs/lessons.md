@@ -30,6 +30,8 @@ The [return and sharing review](history/2026-10-10-lessons-return-and-sharing-fo
 
 ## Compilation and lifting
 
+- [A stored callback value was checked as a sized memory argument](lessons/observed-code-value-argument-abi.md) — Exact scalar transport preserved observed code bits and logical types while leaving invocation and field-write proofs separate.
+
 - [A section call addend selected the preceding function](lessons/section-call-addend-selected-preceding-function.md) — The missing instruction bias and containing-function lookup changed the real callee and misdirected the verifier diagnosis.
 - [A loaded numeric offset was mistaken for a pointer value](lessons/loaded-offset-versus-pointer-value.md) — Downstream address use did not distinguish scalar displacement from an independently known pointer base.
 - [Iterator exhaustion used the wrong branch direction](lessons/iterator-backedge-branch-polarity.md) — Select the exit condition from the actual true or false backedge.
@@ -706,6 +708,8 @@ The [return and sharing review](history/2026-10-10-lessons-return-and-sharing-fo
 
 
 ## Infrastructure
+
+- [Preparation cache hits still repeated large recursive source walks](lessons/repeated-recursive-source-closure-walks.md) — Shared recursive-group closures preserved complete graph facts while reducing scoped host traversal time.
 
 - [The selected self-IPI method did not construct an NMI request](lessons/x2apic-self-ipi-nmi-request.md) — Observed handler delivery and the selected APIC driver distinguished a failed vector-only setup from the corrected NMI request.
 
