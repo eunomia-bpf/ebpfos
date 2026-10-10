@@ -197,6 +197,7 @@ The [delay and permission review](history/2026-10-10-lessons-delay-and-permissio
 - [A failed bulk store retains its completed writes](lessons/nofault-store-prefix-effects.md) — EFAULT left completed source writes intact while final snapshots established only the measured fixed-image effects.
 - [A readable mapped page can still fault on a kernel store](lessons/read-only-alias-nofault-stores.md) — A read-only virtual alias rejected stores despite successful reads and an allocated shared physical page.
 - [A read-only mapping did not make its shared bytes immutable](lessons/read-only-alias-not-immutable.md) — Writes through another mapping changed bytes observed through the read-only alias.
+- [A retained address followed changing mappings; stale translations stayed unobserved](lessons/nofault-mapping-transitions.md) — Mapping changes were observed, while zero stale unflushed accesses left invalidation necessity unmeasured.
 - [An admitted user-write helper could not perform a kernel store](lessons/user-write-helper-kernel-destination.md) — Task and interrupt calls refused kernel destinations despite helper program admission.
 
 - [More grouping had diminishing proof-work returns and more total states](lessons/px2-loop-octets.md) — Eight-step grouping saved processed work while enlarging remainder code and increasing some state counts.

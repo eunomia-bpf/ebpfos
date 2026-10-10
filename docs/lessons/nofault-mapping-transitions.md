@@ -1,5 +1,10 @@
 # A retained address followed changing mappings; stale translations stayed unobserved
 
+A retained virtual address can change readability, write permission and physical identity as its page-table mapping changes. An invalidation control that never exposes stale translations cannot distinguish a correct shootdown from omission of invalidation, even when all positive access checks pass.
+
+## What happened
+
+On 2026-10-10 [3a10af08](https://github.com/eunomia-bpf/ebpfos/commit/3a10af08) published both runs of
 The [TLB transition prototype](../../experiments/proto/nofault-tlb-transitions/README.md)
 ran in real four-vCPU KVM on 2026-10-10. At one test-owned `vmap` address it
 changed the PTE through page A/read-only, absent, page B/writable and page
@@ -16,7 +21,9 @@ preserved. An actual instruction counter recorded 324 invalidations across
 all CPUs, including baselines and cleanup. The instrumented reader admitted
 at 149 BPF instructions / 671 JIT bytes.
 
-## Interpretation and limitation
+The existing image is Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63/GCC 13.3/GNU ld 2.42; Clang 18.1.3/BPF v3 compiles the instrumented reader and libbpf C API controller. Both native and compiled instruction logs are retained. Neither a BPF store nor an invalidation KOperation is implemented by this control.
+
+## Root cause
 
 The same address observed A, then a fault, then B, then A again. Readability,
 write permission and physical identity are properties of the current
@@ -34,7 +41,7 @@ retention measurement or tightly adjacent warm/change/access control was
 performed. The fixture proves no general shootdown protocol, concurrent
 reclamation, physical-page reuse or weaker memory model.
 
-## Trade-offs, evidence and rule location
+## Options and trade-offs
 
 Test-owned PTE changes keep one virtual address fixed and separate permission,
 presence and physical-page effects with small native instruction controls.
@@ -44,6 +51,10 @@ provides a useful positive control; the unflushed control must expose stale
 behavior before it can distinguish competing invalidation implementations.
 No product lowering, verifier change or kernel source change was made.
 
+Retaining the source address and its real fault continuation preserves the measured Linux effects; treating its former mapping as permanent or redirecting stores loses them. Keeping both pages allocated avoids reclamation hazards at small fixture memory cost while leaving reuse/reclamation untested. Tightly adjacent warming, PTE change and access could improve sensitivity but needs another measured control; guessing why no stale result occurred is unsupported. Static source memory authority and unchanged verifier rules still apply under [Design P3/P4/P7/P8](../design.md). No access or shootdown timing was measured, so the result gives no performance trade-off measurement.
+
+## Decision and rule location
+
 Raw: `results/px3-nofault-tlb-transitions-20261010-01/` and
 `results/px3-nofault-tlb-transitions-20261010-02/`. The prototype README
 analyzes both and its neighboring [CSV](../../experiments/proto/nofault-tlb-transitions/measurements.csv)
@@ -52,6 +63,14 @@ The first run's failure was the separate
 [SMP callback context assumption](smp-callback-task-context.md), not a memory
 failure. [Design P4/P7/P8](../design.md) owns source effects, context and machine
 operations; [AGENTS.md](../../AGENTS.md) owns the bounded execution claims.
+
+## Notice it early
+
+Record the actual address, PTE, selected physical page, store destination and fault status across each transition. Count executed invalidation instructions rather than deriving them from dispatch. Require a deliberately unflushed control to expose stale behavior before using it to compare invalidation implementations; keep failed fixture assumptions and successful memory checks separate.
+
+## Related lessons
+
+[Remote callback contexts](smp-callback-task-context.md), [fixed read-only aliases](read-only-alias-nofault-stores.md), [shared bytes behind read-only mappings](read-only-alias-not-immutable.md), [status and destination effects](nofault-copy-error-destination.md), [x86 publication control sensitivity](x86-message-publication-controls.md).
 
 Follow-up: the [immediate warm/change/access control](pte-fence-versus-tlb-invalidation.md)
 later exposed 2,047 stale native loads and 3,071 stale stores after a PTE write
