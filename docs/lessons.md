@@ -991,7 +991,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [An error-valued map BTF record crashed publication](lessons/error-valued-map-btf-record.md) — An unrelated scalar map carried ERR_PTR(-EINVAL); a NULL-only metadata guard crashed after stock admission.
 - [Recorded arena aliases were absent from the page tables](lessons/arena-aliases-missing-page-tables.md) — Installing hardware aliases avoided a halt while leaving the low-address classification difference.
 - [Canonical inputs disappeared from /tmp](lessons/canonical-inputs-tmp.md) — Lost exact IR and traces prevented comparable reruns.
-- [Concurrent builds changed the artifacts a round was using](lessons/shared-build-output-races.md) — Shared library/image outputs raced and resume overwrote an initial failure log.
+- [Concurrent builds changed the artifacts a round was using](lessons/shared-build-output-races.md) — Kernel/header intermediate outputs needed isolation; overlapping builds corrupted exception tables, stale modules mismatched images, and resume lost a failure log.
 - [Another round’s cleanup deleted reused guest scratch](lessons/experiment-scratch-ownership.md) — New admission and composition files needed their own cleanup ownership.
 - [A shared cleanup removed another lane’s route source](lessons/shared-source-cleanup-removal.md) — Shared source cleanup must preserve code another active lane still needs.
 - [Kernel callback signature propagation](lessons/kernel-callback-signature.md) — Update every implementation and forwarding caller before measuring a coherent build.
