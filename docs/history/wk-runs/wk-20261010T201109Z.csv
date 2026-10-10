@@ -1,0 +1,394 @@
+scope,metric,value,unit,raw_source
+original functions,denominator,20965,functions,summary.json.gz
+original functions,measured,20965,functions,summary.json.gz
+original functions,compiled,14227,functions,summary.json.gz
+original functions,own_body_admitted,2947,functions,summary.json.gz
+original functions,closure_complete,2728,functions,summary.json.gz
+auxiliary functions,measured,366,functions,summary.json.gz
+auxiliary functions,compiled,240,functions,summary.json.gz
+auxiliary functions,admitted,13,functions,summary.json.gz
+stock kernel comparison,admitted,2922,functions,kernel-comparison.json.gz
+stock kernel comparison,closure_complete,2711,functions,kernel-comparison.json.gz
+stock kernel comparison,compiled,13964,functions,kernel-comparison.json.gz
+stock kernel comparison,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,image,kernel-comparison.json.gz
+stock kernel comparison,btf_sha256,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798,BTF,kernel-comparison.json.gz
+l1 kernel comparison,admitted,2947,functions,kernel-comparison.json.gz
+l1 kernel comparison,closure_complete,2728,functions,kernel-comparison.json.gz
+l1 kernel comparison,compiled,14227,functions,kernel-comparison.json.gz
+l1 kernel comparison,image_sha256,2c01257669eaa8e031f08b74790628626bd6a1b57a1f5248620a2f4911e3ca58,image,kernel-comparison.json.gz
+l1 kernel comparison,btf_sha256,e13e42b7c001378deba22f098e7eebb65dafe11b3553434631d55e79017c8caf,BTF,kernel-comparison.json.gz
+L1 minus stock,admitted,25,functions,kernel-comparison.json.gz
+L1 gained admitted,__icl_update_topdown_event,1,functions,kernel-comparison.json.gz
+L1 gained admitted,__xa_clear_mark,1,functions,kernel-comparison.json.gz
+L1 gained admitted,__xa_set_mark,1,functions,kernel-comparison.json.gz
+L1 gained admitted,acpi_backlight,1,functions,kernel-comparison.json.gz
+L1 gained admitted,acpi_os_read_port,1,functions,kernel-comparison.json.gz
+L1 gained admitted,acpi_os_write_port,1,functions,kernel-comparison.json.gz
+L1 gained admitted,acpi_pm_read,1,functions,kernel-comparison.json.gz
+L1 gained admitted,acpi_processor_claim_cst_control,1,functions,kernel-comparison.json.gz
+L1 gained admitted,acpi_processor_notify_smm,1,functions,kernel-comparison.json.gz
+L1 gained admitted,acpi_processor_pstate_control,1,functions,kernel-comparison.json.gz
+L1 gained admitted,add_preferred_console,1,functions,kernel-comparison.json.gz
+L1 gained admitted,bpf_ebpfos_effect_io_port_read8,1,functions,kernel-comparison.json.gz
+L1 gained admitted,bpf_ebpfos_effect_io_port_write8,1,functions,kernel-comparison.json.gz
+L1 gained admitted,default_get_nmi_reason,1,functions,kernel-comparison.json.gz
+L1 gained admitted,ftrace_traceoff_count,1,functions,kernel-comparison.json.gz
+L1 gained admitted,ftrace_traceon_count,1,functions,kernel-comparison.json.gz
+L1 gained admitted,hub6_serial_in,1,functions,kernel-comparison.json.gz
+L1 gained admitted,hub6_serial_out,1,functions,kernel-comparison.json.gz
+L1 gained admitted,i8259A_shutdown,1,functions,kernel-comparison.json.gz
+L1 gained admitted,io_idle,1,functions,kernel-comparison.json.gz
+L1 gained admitted,io_serial_in,1,functions,kernel-comparison.json.gz
+L1 gained admitted,io_serial_out,1,functions,kernel-comparison.json.gz
+L1 gained admitted,power_supply_charge_types_parse,1,functions,kernel-comparison.json.gz
+L1 gained admitted,root_dev_setup,1,functions,kernel-comparison.json.gz
+L1 gained admitted,rtc_cmos_read,1,functions,kernel-comparison.json.gz
+L1 gained admitted,rtc_cmos_write,1,functions,kernel-comparison.json.gz
+L1 gained admitted,set_cmdline_ftrace,1,functions,kernel-comparison.json.gz
+L1 gained admitted,set_ftrace_filter,1,functions,kernel-comparison.json.gz
+L1 gained admitted,set_ftrace_notrace,1,functions,kernel-comparison.json.gz
+L1 gained admitted,set_graph_function,1,functions,kernel-comparison.json.gz
+L1 gained admitted,set_graph_notrace_function,1,functions,kernel-comparison.json.gz
+L1 gained admitted,set_trace_boot_clock,1,functions,kernel-comparison.json.gz
+L1 gained admitted,set_trace_boot_options,1,functions,kernel-comparison.json.gz
+L1 gained admitted,tsc_read_refs,1,functions,kernel-comparison.json.gz
+L1 lost admitted,find_pid_ns,1,functions,kernel-comparison.json.gz
+L1 lost admitted,find_task_by_pid_ns,1,functions,kernel-comparison.json.gz
+L1 lost admitted,incomplete_read_marks,1,functions,kernel-comparison.json.gz
+L1 lost admitted,pagemap_scan_pte_hole,1,functions,kernel-comparison.json.gz
+L1 lost admitted,rt_mutex_init_proxy_locked,1,functions,kernel-comparison.json.gz
+L1 lost admitted,trace_ctxwake_bin,1,functions,kernel-comparison.json.gz
+L1 lost admitted,trace_fn_bin,1,functions,kernel-comparison.json.gz
+L1 lost admitted,trace_fn_hex,1,functions,kernel-comparison.json.gz
+L1 lost admitted,trace_print_printk_msg_only,1,functions,kernel-comparison.json.gz
+L1 minus stock,closure_complete,17,functions,kernel-comparison.json.gz
+L1 gained closure_complete,__icl_update_topdown_event,1,functions,kernel-comparison.json.gz
+L1 gained closure_complete,acpi_os_read_port,1,functions,kernel-comparison.json.gz
+L1 gained closure_complete,acpi_os_write_port,1,functions,kernel-comparison.json.gz
+L1 gained closure_complete,acpi_pm_read,1,functions,kernel-comparison.json.gz
+L1 gained closure_complete,acpi_processor_claim_cst_control,1,functions,kernel-comparison.json.gz
+L1 gained closure_complete,acpi_processor_notify_smm,1,functions,kernel-comparison.json.gz
+L1 gained closure_complete,acpi_processor_pstate_control,1,functions,kernel-comparison.json.gz
+L1 gained closure_complete,bpf_ebpfos_effect_io_port_read8,1,functions,kernel-comparison.json.gz
+L1 gained closure_complete,bpf_ebpfos_effect_io_port_write8,1,functions,kernel-comparison.json.gz
+L1 gained closure_complete,default_get_nmi_reason,1,functions,kernel-comparison.json.gz
+L1 gained closure_complete,hub6_serial_in,1,functions,kernel-comparison.json.gz
+L1 gained closure_complete,hub6_serial_out,1,functions,kernel-comparison.json.gz
+L1 gained closure_complete,i8259A_shutdown,1,functions,kernel-comparison.json.gz
+L1 gained closure_complete,io_idle,1,functions,kernel-comparison.json.gz
+L1 gained closure_complete,io_serial_in,1,functions,kernel-comparison.json.gz
+L1 gained closure_complete,io_serial_out,1,functions,kernel-comparison.json.gz
+L1 gained closure_complete,rtc_cmos_read,1,functions,kernel-comparison.json.gz
+L1 gained closure_complete,rtc_cmos_write,1,functions,kernel-comparison.json.gz
+L1 lost closure_complete,rt_mutex_init_proxy_locked,1,functions,kernel-comparison.json.gz
+L1 minus stock,compiled,263,functions,kernel-comparison.json.gz
+L1 gained compiled,__d_lookup_rcu,1,functions,kernel-comparison.json.gz
+L1 gained compiled,__devres_alloc_node,1,functions,kernel-comparison.json.gz
+L1 gained compiled,__hsiphash_unaligned,1,functions,kernel-comparison.json.gz
+L1 gained compiled,__i8042_command,1,functions,kernel-comparison.json.gz
+L1 gained compiled,__icl_update_topdown_event,1,functions,kernel-comparison.json.gz
+L1 gained compiled,__initstub__kmod_i8237__162_80_i8237A_init_ops6,1,functions,kernel-comparison.json.gz
+L1 gained compiled,__ioread64_hi_lo,1,functions,kernel-comparison.json.gz
+L1 gained compiled,__ioread64_lo_hi,1,functions,kernel-comparison.json.gz
+L1 gained compiled,__ioread64be_hi_lo,1,functions,kernel-comparison.json.gz
+L1 gained compiled,__ioread64be_lo_hi,1,functions,kernel-comparison.json.gz
+L1 gained compiled,__iowrite64_hi_lo,1,functions,kernel-comparison.json.gz
+L1 gained compiled,__iowrite64_lo_hi,1,functions,kernel-comparison.json.gz
+L1 gained compiled,__iowrite64be_hi_lo,1,functions,kernel-comparison.json.gz
+L1 gained compiled,__iowrite64be_lo_hi,1,functions,kernel-comparison.json.gz
+L1 gained compiled,__kmalloc_cache_node_noprof,1,functions,kernel-comparison.json.gz
+L1 gained compiled,__kmalloc_cache_noprof,1,functions,kernel-comparison.json.gz
+L1 gained compiled,__kmalloc_large_node_noprof,1,functions,kernel-comparison.json.gz
+L1 gained compiled,__kmalloc_large_noprof,1,functions,kernel-comparison.json.gz
+L1 gained compiled,__kmalloc_node_noprof,1,functions,kernel-comparison.json.gz
+L1 gained compiled,__kmalloc_noprof,1,functions,kernel-comparison.json.gz
+L1 gained compiled,__kvmalloc_node_noprof,1,functions,kernel-comparison.json.gz
+L1 gained compiled,__memblock_reserve,1,functions,kernel-comparison.json.gz
+L1 gained compiled,__memcpy_flushcache,1,functions,kernel-comparison.json.gz
+L1 gained compiled,__p4_pmu_enable_event,1,functions,kernel-comparison.json.gz
+L1 gained compiled,__rdmsr_safe_on_cpu,1,functions,kernel-comparison.json.gz
+L1 gained compiled,__register_btf_kfunc_id_set,1,functions,kernel-comparison.json.gz
+L1 gained compiled,__siphash_unaligned,1,functions,kernel-comparison.json.gz
+L1 gained compiled,__vcalloc_noprof,1,functions,kernel-comparison.json.gz
+L1 gained compiled,__vmalloc_array_noprof,1,functions,kernel-comparison.json.gz
+L1 gained compiled,__vmalloc_noprof,1,functions,kernel-comparison.json.gz
+L1 gained compiled,__wrmsr_safe_on_cpu,1,functions,kernel-comparison.json.gz
+L1 gained compiled,_load_microcode_amd,1,functions,kernel-comparison.json.gz
+L1 gained compiled,acpi_cmos_rtc_space_handler,1,functions,kernel-comparison.json.gz
+L1 gained compiled,acpi_cppc_processor_probe,1,functions,kernel-comparison.json.gz
+L1 gained compiled,acpi_hw_gpe_read,1,functions,kernel-comparison.json.gz
+L1 gained compiled,acpi_hw_gpe_write,1,functions,kernel-comparison.json.gz
+L1 gained compiled,acpi_hw_read_port,1,functions,kernel-comparison.json.gz
+L1 gained compiled,acpi_hw_write_port,1,functions,kernel-comparison.json.gz
+L1 gained compiled,acpi_idle_bm_check,1,functions,kernel-comparison.json.gz
+L1 gained compiled,acpi_init_lpit,1,functions,kernel-comparison.json.gz
+L1 gained compiled,acpi_ns_execute_table,1,functions,kernel-comparison.json.gz
+L1 gained compiled,acpi_os_read_port,1,functions,kernel-comparison.json.gz
+L1 gained compiled,acpi_os_write_port,1,functions,kernel-comparison.json.gz
+L1 gained compiled,acpi_pic_sci_set_trigger,1,functions,kernel-comparison.json.gz
+L1 gained compiled,acpi_pm_read,1,functions,kernel-comparison.json.gz
+L1 gained compiled,acpi_pm_read_verified,1,functions,kernel-comparison.json.gz
+L1 gained compiled,acpi_processor_claim_cst_control,1,functions,kernel-comparison.json.gz
+L1 gained compiled,acpi_processor_notify_smm,1,functions,kernel-comparison.json.gz
+L1 gained compiled,acpi_processor_pstate_control,1,functions,kernel-comparison.json.gz
+L1 gained compiled,acpi_processor_register_idle_driver,1,functions,kernel-comparison.json.gz
+L1 gained compiled,acpi_reset,1,functions,kernel-comparison.json.gz
+L1 gained compiled,add_event_to_ctx,1,functions,kernel-comparison.json.gz
+L1 gained compiled,advance_transaction,1,functions,kernel-comparison.json.gz
+L1 gained compiled,alloc_bulk,1,functions,kernel-comparison.json.gz
+L1 gained compiled,apic_is_x2apic_enabled,1,functions,kernel-comparison.json.gz
+L1 gained compiled,append_filter_err,1,functions,kernel-comparison.json.gz
+L1 gained compiled,arch_cpuhp_cleanup_kick_cpu,1,functions,kernel-comparison.json.gz
+L1 gained compiled,arch_memremap_wb,1,functions,kernel-comparison.json.gz
+L1 gained compiled,async_schedule_dev_nocall,1,functions,kernel-comparison.json.gz
+L1 gained compiled,bpf_arch_text_poke,1,functions,kernel-comparison.json.gz
+L1 gained compiled,bpf_dup_insn_aux_data,1,functions,kernel-comparison.json.gz
+L1 gained compiled,bpf_ebpfos_effect_io_port_read8,1,functions,kernel-comparison.json.gz
+L1 gained compiled,bpf_ebpfos_effect_io_port_write8,1,functions,kernel-comparison.json.gz
+L1 gained compiled,bpf_jit_blind_constants,1,functions,kernel-comparison.json.gz
+L1 gained compiled,bpf_prog_alloc_no_stats,1,functions,kernel-comparison.json.gz
+L1 gained compiled,bpf_prog_calc_tag,1,functions,kernel-comparison.json.gz
+L1 gained compiled,bpf_prog_ctx_arg_info_init,1,functions,kernel-comparison.json.gz
+L1 gained compiled,bpf_prog_realloc,1,functions,kernel-comparison.json.gz
+L1 gained compiled,btf_record_dup,1,functions,kernel-comparison.json.gz
+L1 gained compiled,check_x2apic,1,functions,kernel-comparison.json.gz
+L1 gained compiled,class_create,1,functions,kernel-comparison.json.gz
+L1 gained compiled,clockevent_i8253_disable,1,functions,kernel-comparison.json.gz
+L1 gained compiled,construct_default_ioirq_mptable,1,functions,kernel-comparison.json.gz
+L1 gained compiled,copy_mnt_idmap,1,functions,kernel-comparison.json.gz
+L1 gained compiled,core_set_max_freq_ratio,1,functions,kernel-comparison.json.gz
+L1 gained compiled,cpc_read,1,functions,kernel-comparison.json.gz
+L1 gained compiled,cpc_write,1,functions,kernel-comparison.json.gz
+L1 gained compiled,cpu_clock_event_update,1,functions,kernel-comparison.json.gz
+L1 gained compiled,csi_DEC_hl,1,functions,kernel-comparison.json.gz
+L1 gained compiled,csum_partial,1,functions,kernel-comparison.json.gz
+L1 gained compiled,default_get_nmi_reason,1,functions,kernel-comparison.json.gz
+L1 gained compiled,destroy_mem_alloc,1,functions,kernel-comparison.json.gz
+L1 gained compiled,devm_kmalloc,1,functions,kernel-comparison.json.gz
+L1 gained compiled,devpts_kill_sb,1,functions,kernel-comparison.json.gz
+L1 gained compiled,do_clear_cpu_cap,1,functions,kernel-comparison.json.gz
+L1 gained compiled,do_getname_kernel,1,functions,kernel-comparison.json.gz
+L1 gained compiled,dup_iter,1,functions,kernel-comparison.json.gz
+L1 gained compiled,execmem_alloc,1,functions,kernel-comparison.json.gz
+L1 gained compiled,execmem_vmap,1,functions,kernel-comparison.json.gz
+L1 gained compiled,extract_entropy,1,functions,kernel-comparison.json.gz
+L1 gained compiled,full_name_hash,1,functions,kernel-comparison.json.gz
+L1 gained compiled,get_vm_area,1,functions,kernel-comparison.json.gz
+L1 gained compiled,hashlen_string,1,functions,kernel-comparison.json.gz
+L1 gained compiled,hid_parse_report,1,functions,kernel-comparison.json.gz
+L1 gained compiled,hid_set_group,1,functions,kernel-comparison.json.gz
+L1 gained compiled,hpet_enable,1,functions,kernel-comparison.json.gz
+L1 gained compiled,hub6_serial_in,1,functions,kernel-comparison.json.gz
+L1 gained compiled,hub6_serial_out,1,functions,kernel-comparison.json.gz
+L1 gained compiled,i8042_aux_test_irq,1,functions,kernel-comparison.json.gz
+L1 gained compiled,i8042_flush,1,functions,kernel-comparison.json.gz
+L1 gained compiled,i8042_kbd_write,1,functions,kernel-comparison.json.gz
+L1 gained compiled,i8042_panic_blink,1,functions,kernel-comparison.json.gz
+L1 gained compiled,i8042_probe,1,functions,kernel-comparison.json.gz
+L1 gained compiled,i8042_wait_write,1,functions,kernel-comparison.json.gz
+L1 gained compiled,i8237A_resume,1,functions,kernel-comparison.json.gz
+L1 gained compiled,i8259A_irq_pending,1,functions,kernel-comparison.json.gz
+L1 gained compiled,i8259A_resume,1,functions,kernel-comparison.json.gz
+L1 gained compiled,i8259A_shutdown,1,functions,kernel-comparison.json.gz
+L1 gained compiled,i8259A_suspend,1,functions,kernel-comparison.json.gz
+L1 gained compiled,init_8259A,1,functions,kernel-comparison.json.gz
+L1 gained compiled,input_handle_event,1,functions,kernel-comparison.json.gz
+L1 gained compiled,intel_pstate_no_acpi_pss,1,functions,kernel-comparison.json.gz
+L1 gained compiled,io_idle,1,functions,kernel-comparison.json.gz
+L1 gained compiled,io_serial_in,1,functions,kernel-comparison.json.gz
+L1 gained compiled,io_serial_out,1,functions,kernel-comparison.json.gz
+L1 gained compiled,ioread16,1,functions,kernel-comparison.json.gz
+L1 gained compiled,ioread16_rep,1,functions,kernel-comparison.json.gz
+L1 gained compiled,ioread16be,1,functions,kernel-comparison.json.gz
+L1 gained compiled,ioread32,1,functions,kernel-comparison.json.gz
+L1 gained compiled,ioread32_rep,1,functions,kernel-comparison.json.gz
+L1 gained compiled,ioread32be,1,functions,kernel-comparison.json.gz
+L1 gained compiled,ioread8,1,functions,kernel-comparison.json.gz
+L1 gained compiled,ioread8_rep,1,functions,kernel-comparison.json.gz
+L1 gained compiled,ioremap,1,functions,kernel-comparison.json.gz
+L1 gained compiled,ioremap_cache,1,functions,kernel-comparison.json.gz
+L1 gained compiled,ioremap_encrypted,1,functions,kernel-comparison.json.gz
+L1 gained compiled,ioremap_prot,1,functions,kernel-comparison.json.gz
+L1 gained compiled,ioremap_uc,1,functions,kernel-comparison.json.gz
+L1 gained compiled,ioremap_wc,1,functions,kernel-comparison.json.gz
+L1 gained compiled,ioremap_wt,1,functions,kernel-comparison.json.gz
+L1 gained compiled,iowrite16,1,functions,kernel-comparison.json.gz
+L1 gained compiled,iowrite16_rep,1,functions,kernel-comparison.json.gz
+L1 gained compiled,iowrite16be,1,functions,kernel-comparison.json.gz
+L1 gained compiled,iowrite32,1,functions,kernel-comparison.json.gz
+L1 gained compiled,iowrite32_rep,1,functions,kernel-comparison.json.gz
+L1 gained compiled,iowrite32be,1,functions,kernel-comparison.json.gz
+L1 gained compiled,iowrite8,1,functions,kernel-comparison.json.gz
+L1 gained compiled,iowrite8_rep,1,functions,kernel-comparison.json.gz
+L1 gained compiled,is_endbr,1,functions,kernel-comparison.json.gz
+L1 gained compiled,kernel_read_file,1,functions,kernel-comparison.json.gz
+L1 gained compiled,kfree,1,functions,kernel-comparison.json.gz
+L1 gained compiled,kmem_cache_alloc_from_sheaf_noprof,1,functions,kernel-comparison.json.gz
+L1 gained compiled,kmem_cache_alloc_lru_noprof,1,functions,kernel-comparison.json.gz
+L1 gained compiled,kmem_cache_alloc_node_noprof,1,functions,kernel-comparison.json.gz
+L1 gained compiled,kmem_cache_alloc_noprof,1,functions,kernel-comparison.json.gz
+L1 gained compiled,kmem_cache_free,1,functions,kernel-comparison.json.gz
+L1 gained compiled,kmemdup_array,1,functions,kernel-comparison.json.gz
+L1 gained compiled,kmemdup_noprof,1,functions,kernel-comparison.json.gz
+L1 gained compiled,kmemdup_nul,1,functions,kernel-comparison.json.gz
+L1 gained compiled,knc_pmu_disable_event,1,functions,kernel-comparison.json.gz
+L1 gained compiled,knc_pmu_enable_event,1,functions,kernel-comparison.json.gz
+L1 gained compiled,knl_set_max_freq_ratio,1,functions,kernel-comparison.json.gz
+L1 gained compiled,krealloc_node_align_noprof,1,functions,kernel-comparison.json.gz
+L1 gained compiled,kstrdup,1,functions,kernel-comparison.json.gz
+L1 gained compiled,kstrndup,1,functions,kernel-comparison.json.gz
+L1 gained compiled,kvasprintf,1,functions,kernel-comparison.json.gz
+L1 gained compiled,lpit_read_residency_counter_us,1,functions,kernel-comparison.json.gz
+L1 gained compiled,mask_8259A,1,functions,kernel-comparison.json.gz
+L1 gained compiled,mask_8259A_irq,1,functions,kernel-comparison.json.gz
+L1 gained compiled,mask_and_ack_8259A,1,functions,kernel-comparison.json.gz
+L1 gained compiled,match_strdup,1,functions,kernel-comparison.json.gz
+L1 gained compiled,mc146818_get_time_callback,1,functions,kernel-comparison.json.gz
+L1 gained compiled,mc146818_set_time,1,functions,kernel-comparison.json.gz
+L1 gained compiled,mem32be_serial_in,1,functions,kernel-comparison.json.gz
+L1 gained compiled,mem32be_serial_out,1,functions,kernel-comparison.json.gz
+L1 gained compiled,memblock_add,1,functions,kernel-comparison.json.gz
+L1 gained compiled,memblock_add_node,1,functions,kernel-comparison.json.gz
+L1 gained compiled,memblock_alloc_exact_nid_raw,1,functions,kernel-comparison.json.gz
+L1 gained compiled,memblock_alloc_try_nid,1,functions,kernel-comparison.json.gz
+L1 gained compiled,memblock_alloc_try_nid_raw,1,functions,kernel-comparison.json.gz
+L1 gained compiled,memblock_phys_alloc_range,1,functions,kernel-comparison.json.gz
+L1 gained compiled,memblock_phys_free,1,functions,kernel-comparison.json.gz
+L1 gained compiled,memblock_remove,1,functions,kernel-comparison.json.gz
+L1 gained compiled,memdup_user,1,functions,kernel-comparison.json.gz
+L1 gained compiled,memdup_user_nul,1,functions,kernel-comparison.json.gz
+L1 gained compiled,msr_clear_bit,1,functions,kernel-comparison.json.gz
+L1 gained compiled,msr_set_bit,1,functions,kernel-comparison.json.gz
+L1 gained compiled,native_calibrate_cpu_early,1,functions,kernel-comparison.json.gz
+L1 gained compiled,p4_pmu_disable_event,1,functions,kernel-comparison.json.gz
+L1 gained compiled,p6_pmu_disable_event,1,functions,kernel-comparison.json.gz
+L1 gained compiled,p6_pmu_enable_event,1,functions,kernel-comparison.json.gz
+L1 gained compiled,pcc_chan_acknowledge,1,functions,kernel-comparison.json.gz
+L1 gained compiled,pcc_chan_reg_init,1,functions,kernel-comparison.json.gz
+L1 gained compiled,pcc_mbox_request_channel,1,functions,kernel-comparison.json.gz
+L1 gained compiled,pci_map_biosrom,1,functions,kernel-comparison.json.gz
+L1 gained compiled,pcpu_mem_zalloc,1,functions,kernel-comparison.json.gz
+L1 gained compiled,perf_swevent_event,1,functions,kernel-comparison.json.gz
+L1 gained compiled,perf_swevent_set_period,1,functions,kernel-comparison.json.gz
+L1 gained compiled,pit_hpet_ptimer_calibrate_cpu,1,functions,kernel-comparison.json.gz
+L1 gained compiled,pit_next_event,1,functions,kernel-comparison.json.gz
+L1 gained compiled,pit_set_oneshot,1,functions,kernel-comparison.json.gz
+L1 gained compiled,pit_set_periodic,1,functions,kernel-comparison.json.gz
+L1 gained compiled,platform_device_add_data,1,functions,kernel-comparison.json.gz
+L1 gained compiled,platform_device_add_resources,1,functions,kernel-comparison.json.gz
+L1 gained compiled,populate_cand_cache,1,functions,kernel-comparison.json.gz
+L1 gained compiled,print_PIC,1,functions,kernel-comparison.json.gz
+L1 gained compiled,print_s5_reset_status_mmio,1,functions,kernel-comparison.json.gz
+L1 gained compiled,probe_8259A,1,functions,kernel-comparison.json.gz
+L1 gained compiled,proc_symlink,1,functions,kernel-comparison.json.gz
+L1 gained compiled,pt_update_head,1,functions,kernel-comparison.json.gz
+L1 gained compiled,random_init_early,1,functions,kernel-comparison.json.gz
+L1 gained compiled,rb_allocate_cpu_buffer,1,functions,kernel-comparison.json.gz
+L1 gained compiled,rb_commit,1,functions,kernel-comparison.json.gz
+L1 gained compiled,rb_move_tail,1,functions,kernel-comparison.json.gz
+L1 gained compiled,register_pidns_sysctls,1,functions,kernel-comparison.json.gz
+L1 gained compiled,ring_buffer_read_page,1,functions,kernel-comparison.json.gz
+L1 gained compiled,rtc_cmos_read,1,functions,kernel-comparison.json.gz
+L1 gained compiled,rtc_cmos_write,1,functions,kernel-comparison.json.gz
+L1 gained compiled,sbf_read,1,functions,kernel-comparison.json.gz
+L1 gained compiled,sbf_write,1,functions,kernel-comparison.json.gz
+L1 gained compiled,serial8250_early_in,1,functions,kernel-comparison.json.gz
+L1 gained compiled,serial8250_early_out,1,functions,kernel-comparison.json.gz
+L1 gained compiled,serial8250_request_std_resource,1,functions,kernel-comparison.json.gz
+L1 gained compiled,setup_userns_sysctls,1,functions,kernel-comparison.json.gz
+L1 gained compiled,sized_strscpy,1,functions,kernel-comparison.json.gz
+L1 gained compiled,skx_set_max_freq_ratio,1,functions,kernel-comparison.json.gz
+L1 gained compiled,slv_set_max_freq_ratio,1,functions,kernel-comparison.json.gz
+L1 gained compiled,stage_microcode,1,functions,kernel-comparison.json.gz
+L1 gained compiled,start_bunzip,1,functions,kernel-comparison.json.gz
+L1 gained compiled,stop_one_cpu,1,functions,kernel-comparison.json.gz
+L1 gained compiled,stop_one_cpu_nowait,1,functions,kernel-comparison.json.gz
+L1 gained compiled,sysfs_warn_dup,1,functions,kernel-comparison.json.gz
+L1 gained compiled,task_clock_event_update,1,functions,kernel-comparison.json.gz
+L1 gained compiled,traceprobe_parse_probe_arg,1,functions,kernel-comparison.json.gz
+L1 gained compiled,turbo_disabled,1,functions,kernel-comparison.json.gz
+L1 gained compiled,unit_alloc,1,functions,kernel-comparison.json.gz
+L1 gained compiled,unit_free,1,functions,kernel-comparison.json.gz
+L1 gained compiled,unit_free_rcu,1,functions,kernel-comparison.json.gz
+L1 gained compiled,unmask_8259A,1,functions,kernel-comparison.json.gz
+L1 gained compiled,unmask_8259A_irq,1,functions,kernel-comparison.json.gz
+L1 gained compiled,vc_uniscr_alloc,1,functions,kernel-comparison.json.gz
+L1 gained compiled,vcalloc_noprof,1,functions,kernel-comparison.json.gz
+L1 gained compiled,vfs_parse_fs_qstr,1,functions,kernel-comparison.json.gz
+L1 gained compiled,vga_set_mem_top,1,functions,kernel-comparison.json.gz
+L1 gained compiled,vga_set_palette,1,functions,kernel-comparison.json.gz
+L1 gained compiled,vgacon_adjust_height,1,functions,kernel-comparison.json.gz
+L1 gained compiled,vgacon_blank,1,functions,kernel-comparison.json.gz
+L1 gained compiled,vgacon_cursor,1,functions,kernel-comparison.json.gz
+L1 gained compiled,vgacon_deinit,1,functions,kernel-comparison.json.gz
+L1 gained compiled,vgacon_do_font_op,1,functions,kernel-comparison.json.gz
+L1 gained compiled,vgacon_doresize,1,functions,kernel-comparison.json.gz
+L1 gained compiled,vgacon_scrolldelta,1,functions,kernel-comparison.json.gz
+L1 gained compiled,vgacon_set_cursor_size,1,functions,kernel-comparison.json.gz
+L1 gained compiled,vgacon_set_origin,1,functions,kernel-comparison.json.gz
+L1 gained compiled,vgacon_startup,1,functions,kernel-comparison.json.gz
+L1 gained compiled,vmalloc_32_noprof,1,functions,kernel-comparison.json.gz
+L1 gained compiled,vmalloc_32_user_noprof,1,functions,kernel-comparison.json.gz
+L1 gained compiled,vmalloc_array_noprof,1,functions,kernel-comparison.json.gz
+L1 gained compiled,vmalloc_huge_node_noprof,1,functions,kernel-comparison.json.gz
+L1 gained compiled,vmalloc_node_noprof,1,functions,kernel-comparison.json.gz
+L1 gained compiled,vmalloc_noprof,1,functions,kernel-comparison.json.gz
+L1 gained compiled,vmalloc_user_noprof,1,functions,kernel-comparison.json.gz
+L1 gained compiled,vmap,1,functions,kernel-comparison.json.gz
+L1 gained compiled,vrealloc_node_align_noprof,1,functions,kernel-comparison.json.gz
+L1 gained compiled,vt_kdskbsent,1,functions,kernel-comparison.json.gz
+L1 gained compiled,vzalloc_node_noprof,1,functions,kernel-comparison.json.gz
+L1 gained compiled,vzalloc_noprof,1,functions,kernel-comparison.json.gz
+L1 gained compiled,x86_init_rdrand,1,functions,kernel-comparison.json.gz
+L1 gained compiled,xas_clear_mark,1,functions,kernel-comparison.json.gz
+L1 gained compiled,xas_set_mark,1,functions,kernel-comparison.json.gz
+L1 gained compiled,xstateregs_set,1,functions,kernel-comparison.json.gz
+L1 gained compiled,xz_dec_lzma2_create,1,functions,kernel-comparison.json.gz
+L1 gained compiled,xz_dec_lzma2_reset,1,functions,kernel-comparison.json.gz
+normalized cause,dependency not compiled,9643,functions,summary.json.gz
+normalized cause,assembly: typed CPU/context storage binding required,3715,functions,summary.json.gz
+normalized cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2168,functions,summary.json.gz
+normalized cause,pointer_provenance: # invalid mem access 'mem_or_null',298,functions,summary.json.gz
+normalized cause,assembly: opcode=TRAP; memory instruction requires its lowering: TRAP,252,functions,summary.json.gz
+normalized cause,verifier_limit: The sequence of # jumps is too complex.,221,functions,summary.json.gz
+normalized cause,loop_bound: infinite loop detected at insn #,192,functions,summary.json.gz
+normalized cause,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,121,functions,summary.json.gz
+normalized cause,pointer_provenance: # invalid mem access 'scalar',119,functions,summary.json.gz
+normalized cause,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,93,functions,summary.json.gz
+normalized cause,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",92,functions,summary.json.gz
+normalized cause,no_diagnostic_store,91,functions,summary.json.gz
+normalized cause,assembly: opcode=STAC; effect instruction requires its lowering: STAC,89,functions,summary.json.gz
+normalized cause,codegen: unsupported argument ABI,77,functions,summary.json.gz
+normalized cause,"assembly: Linux exception recovery (RDMSR, type 9)",68,functions,summary.json.gz
+normalized cause,verifier_limit: BPF program is too large. Processed # insn,68,functions,summary.json.gz
+normalized cause,linked_types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object,66,functions,summary.json.gz
+normalized cause,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,61,functions,summary.json.gz
+normalized cause,assembly: opcode=CLI; effect instruction requires its lowering: CLI,60,functions,summary.json.gz
+normalized cause,return_abi: At subprogram exit the register # is not a scalar value (map_value),60,functions,summary.json.gz
+blocking callee (overlapping sets),_copy_from_user,9373,functions,summary.json.gz
+blocking callee (overlapping sets),copy_from_kernel_nofault,9346,functions,summary.json.gz
+blocking callee (overlapping sets),__ebpfos_bound_apic_call_read,9345,functions,summary.json.gz
+blocking callee (overlapping sets),do_swap,9345,functions,summary.json.gz
+blocking callee (overlapping sets),__ebpfos_bound_apic_call_write,9344,functions,summary.json.gz
+blocking callee (overlapping sets),__sort_r,9343,functions,summary.json.gz
+blocking callee (overlapping sets),_prb_read_valid,9343,functions,summary.json.gz
+blocking callee (overlapping sets),__mod_zone_page_state,9342,functions,summary.json.gz
+blocking callee (overlapping sets),fwnode_property_read_int_array,9341,functions,summary.json.gz
+blocking callee (overlapping sets),ktime_get_with_offset,9341,functions,summary.json.gz
+cache operation,image/assembly_executed,1,operations,summary.json.gz
+cache operation,image/bindings_executed,1,operations,summary.json.gz
+cache operation,image/prepare_executed,1,operations,summary.json.gz
+cache operation,function_result_executed,21331,operations,summary.json.gz
+cache operation,lower/idioms_executed,22425,operations,summary.json.gz
+cache operation,lower/assembly_executed,22425,operations,summary.json.gz
+cache operation,lower/optimize_executed,22425,operations,summary.json.gz
+cache operation,lower/types_executed,22425,operations,summary.json.gz
+cache operation,lower/assembly-requirements_executed,20133,operations,summary.json.gz
+cache operation,lower/codegen_executed,15604,operations,summary.json.gz
+cache operation,extraction_executed,1,operations,summary.json.gz
+cache operation,preparation_result_executed,14467,operations,summary.json.gz
+cache operation,link/driver_executed,14467,operations,summary.json.gz
+cache operation,link/codegen_executed,13373,operations,summary.json.gz
+cache operation,link/source_executed,1094,operations,summary.json.gz
+cache operation,stock_load_executed,14389,operations,summary.json.gz
+before report/audit,elapsed,7623.813008391298,seconds,summary.json.gz
