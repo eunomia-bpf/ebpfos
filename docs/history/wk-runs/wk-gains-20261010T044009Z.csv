@@ -1,0 +1,43 @@
+scope,metric,value,unit,raw_source
+selected compile gains,compiled_gains,25,functions,checkpoint-summary.json.gz
+selected compile gains,prepared_selected,21,functions,checkpoint-summary.json.gz
+selected compile gains,own_body_admitted,3,functions,checkpoint-summary.json.gz
+selected stock verdict phase,elapsed,6.303375406190753,seconds,checkpoint-summary.json.gz
+selected stock verdict phase,new_kvm_loads,21,loads,kvm/0.tar.gz
+selected stock verdict phase,reused_loads,0,loads,cache-metrics.json.gz
+own-body verdict,bhi_apply_mitigation,dependency not compiled,verdict,per-function.jsonl.gz
+own-body verdict,cpu_set_bug_bits,dependency not compiled,verdict,per-function.jsonl.gz
+own-body verdict,fpu__init_system_xstate,dependency not compiled,verdict,per-function.jsonl.gz
+own-body verdict,its_apply_mitigation,dependency not compiled,verdict,per-function.jsonl.gz
+own-body verdict,l1tf_apply_mitigation,dependency not compiled,verdict,per-function.jsonl.gz
+own-body verdict,mds_apply_mitigation,dependency not compiled,verdict,per-function.jsonl.gz
+own-body verdict,mmio_apply_mitigation,dependency not compiled,verdict,per-function.jsonl.gz
+own-body verdict,native_calibrate_tsc,admitted,verdict,per-function.jsonl.gz
+own-body verdict,retbleed_apply_mitigation,dependency not compiled,verdict,per-function.jsonl.gz
+own-body verdict,retbleed_parse_cmdline,dependency not compiled,verdict,per-function.jsonl.gz
+own-body verdict,rfds_apply_mitigation,admitted,verdict,per-function.jsonl.gz
+own-body verdict,spec_ctrl_bhi_dis,dependency not compiled,verdict,per-function.jsonl.gz
+own-body verdict,spectre_v2_apply_mitigation,dependency not compiled,verdict,per-function.jsonl.gz
+own-body verdict,spectre_v2_parse_cmdline,dependency not compiled,verdict,per-function.jsonl.gz
+own-body verdict,spectre_v2_select_rsb_mitigation,dependency not compiled,verdict,per-function.jsonl.gz
+own-body verdict,srso_apply_mitigation,dependency not compiled,verdict,per-function.jsonl.gz
+own-body verdict,ssb_apply_mitigation,dependency not compiled,verdict,per-function.jsonl.gz
+own-body verdict,taa_apply_mitigation,dependency not compiled,verdict,per-function.jsonl.gz
+own-body verdict,tsa_apply_mitigation,admitted,verdict,per-function.jsonl.gz
+own-body verdict,tsx_init,dependency not compiled,verdict,per-function.jsonl.gz
+own-body verdict,vmscape_parse_cmdline,dependency not compiled,verdict,per-function.jsonl.gz
+not ready at selection,adjust_scalar_min_max_vals,unmeasured,verdict,selection.json.gz
+not ready at selection,bpf_ebpfos_x86_rdseed64,unmeasured,verdict,selection.json.gz
+not ready at selection,event_trace_init_fields,unmeasured,verdict,selection.json.gz
+not ready at selection,show_stat,unmeasured,verdict,selection.json.gz
+normalized cause,dependency not compiled,18,functions,checkpoint-summary.json.gz
+blocking callee (overlapping sets),___d_drop,18,functions,checkpoint-summary.json.gz
+blocking callee (overlapping sets),___migrate_enable,18,functions,checkpoint-summary.json.gz
+blocking callee (overlapping sets),___perf_sw_event,18,functions,checkpoint-summary.json.gz
+blocking callee (overlapping sets),___ratelimit,18,functions,checkpoint-summary.json.gz
+blocking callee (overlapping sets),___slab_alloc,18,functions,checkpoint-summary.json.gz
+blocking callee (overlapping sets),___task_rq_lock,18,functions,checkpoint-summary.json.gz
+blocking callee (overlapping sets),__alloc_frozen_pages_noprof,18,functions,checkpoint-summary.json.gz
+blocking callee (overlapping sets),__alloc_pages_slowpath,18,functions,checkpoint-summary.json.gz
+blocking callee (overlapping sets),__bpf_trace_sys_enter,18,functions,checkpoint-summary.json.gz
+blocking callee (overlapping sets),__bpf_trace_sys_exit,18,functions,checkpoint-summary.json.gz
