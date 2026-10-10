@@ -1,37 +1,15 @@
-# px3-xsaveopt-restore-format-20261010-01
+# Restored image format changes optimized-save reuse in a native control
 
-Recorded 2026-10-10 from `results/px3-xsaveopt-restore-format-20261010-01`. Run date 2026-10-10 (name); lane PX3. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/px3-xsaveopt-restore-format-20261010-01/`. Native GCC 13.3/GNU ld 2.42 runs four-vCPU/512-MiB QEMU 8.2.2 KVM on existing Linux 7.1.8-b809cfaaf37b-dirty #63, AMD EPYC 7R12, XCR0 7 and enabled span 832 bytes. [Commands](px3-xsaveopt-restore-format-20261010-01.commands.csv) and [measurements](px3-xsaveopt-restore-format-20261010-01.measurements.csv) preserve actual masks 2/4/7, standard/compacted seed formats, intact/overwritten destination words, same-value register writes, two fillers and repetitions, register/control state, byte-change maps, timings and terminal success.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is px3 xsaveopt restore format 20261010 01. The commands, tables and diagnostics below define the recoverable scope.
+The CPU-1 thread owns the FPU, disables preemption and masks interrupts around assembly. It saves a valid patterned seed using XSAVE64 or XSAVEC64 and restores from that image, optionally overwrites saved vector words with scalar stores, optionally reloads identical live YMM0, then performs ordinary XSAVE64 into a fresh reference page and XSAVEOPT64 back into the seed. Complete baseline bytes are sampled before the studied saves. The altered seed is never restored again; valid original state is restored before ordinary C, with observed YMM0/MXCSR and caller/context checks matching.
 
-Recorded command/input/tool observations:
+[Audit groups](px3-xsaveopt-restore-format-20261010-01.audit-groups.csv) distinguish actual destination changes. With a standard-format restore and no vector-register write, the optimized save can retain overwritten selected vector slots even while live patterns and present-state header remain. With a compacted-format restore, the corresponding selected slots update in this guest. Intact destinations remain equal to their baseline, while explicit same-value register writes make selected overwritten slots update for both formats. The optimized save retains the destination's recorded format/header; destination equality alone cannot tell whether equal bytes were physically written.
 
-- `px3-xsaveopt-restore-format-20261010-01/linux-console.log.gz`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
-- `px3-xsaveopt-restore-format-20261010-01/guest-logs.tar.gz:kernel.log`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+[Audit](px3-xsaveopt-restore-format-20261010-01.audit.csv) preserves bounded guest success. This review matched every extracted scalar field and changed-byte bitmap against compressed guest records and actual baseline/destination samples, without a guest rerun or raw rewrite. Whole-window elapsed time includes seed setup/save/restore, sampling and both studied saves; no isolated opcode cost follows.
 
-Observed results (source statements, including failed attempts):
+Current assessment: the [restore-history lesson](../../lessons/xsaveopt-destination-depends-on-restore-history.md) remains valid, and this format comparison refines the recorded conditions rather than granting a universal processor tracking rule. No arbitrary memory mutation, fault atomicity, interrupt-side FPU authority, BPF lowering/admission, boot or WK gain is established. The final producer assessment remains active, so raw keeps that preparation reason.
 
-- `px3-xsaveopt-restore-format-20261010-01/guest-logs.tar.gz:kernel.log`: [    2.758892] PX3_SAVE_FORMAT_RESULT cases=288 save_instructions=576 failures=0
-- `px3-xsaveopt-restore-format-20261010-01/linux-summary.txt.gz`: PX3_EXIT=0
-- `px3-xsaveopt-restore-format-20261010-01/guest-logs.tar.gz:cpu.log`: bugs		: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass retbleed smt_rsb ibpb_no_ret spectre_v2_user
-- `px3-xsaveopt-restore-format-20261010-01/guest-logs.tar.gz:kernel.log`: [    2.408703] x86/mm: Checked W+X mappings: passed, no W+X pages found.
-- `px3-xsaveopt-restore-format-20261010-01/guest-logs.tar.gz:kernel.log`: [    2.446322] busybox (67) used greatest stack depth: 13848 bytes left
-- `px3-xsaveopt-restore-format-20261010-01/guest-logs.tar.gz:kernel.log`: [    2.768817] busybox (73) used greatest stack depth: 13800 bytes left
+Storage, date and raw status are in the [index](INDEX.md). Raw retirement follows publication of the analysis and all extracts, subject to age and active-use limits. No compiler or guest ran for this data review.
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 15 regular files and read 10 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 11.
-
-Table format revision: 2.
-
-CSV extracts: [px3-xsaveopt-restore-format-20261010-01.001.csv](px3-xsaveopt-restore-format-20261010-01.001.csv).
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.
