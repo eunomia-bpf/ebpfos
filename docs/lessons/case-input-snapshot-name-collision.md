@@ -151,3 +151,6 @@ raw labels and distinguish post-run reporting fixes from executed code.
 [Result outcome columns](result-outcome-column-selection.md),
 [headerless tables](headerless-result-tables.md),
 [third-fault evidence](px1-mapping-copy-third-fault.md).
+
+
+The [fresh-writer merge record](../history/data/px1-pipe-fresh-writer-merge-20261010a.md) retains another successful guest followed by host extraction refusal: `fresh_bytes` first names the requested write length, then the fresh snapshot byte total. The corrected reader renames only the first source-defined occurrence to `fresh_request_bytes`, preserving the later snapshot and both raw values. Its cases CSV separates the failed host reader from completed Linux execution; the later run uses distinct producer labels. A unique dictionary header would otherwise conceal the lost input.
