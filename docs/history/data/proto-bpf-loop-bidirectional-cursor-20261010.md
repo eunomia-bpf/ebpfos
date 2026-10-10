@@ -17,6 +17,8 @@ Observed results (source statements, including failed attempts):
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
+The [CSV](proto-bpf-loop-bidirectional-cursor-20261010.001.csv) records untimed native/BPF controls for counted forward and backward traversals, comparing pointer-cursor and ordinal loop forms with inline dispatch. Saved parameters identify directions, requested lengths and hot-target distributions. The result reports stock admissions and matching batches for these fixtures. Its explicit scope excludes Linux-function and whole-kernel admission credit; it establishes no performance result or general traversal equivalence.
+
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
 Inspection listed 97 regular files and read 5 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.

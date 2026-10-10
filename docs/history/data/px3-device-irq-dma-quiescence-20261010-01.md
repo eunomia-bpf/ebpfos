@@ -20,6 +20,8 @@ Observed results (source statements, including failed attempts):
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
+The [CSV](px3-device-irq-dma-quiescence-20261010-01.001.csv) records a native KVM PCI driver control comparing interrupt masking and handler synchronization with explicitly joining an outstanding QEMU EDU DMA transfer. In the early-wait modes, IRQ calls return while DMA is still busy and its destination remains poisoned; the separate DMA join later produces completed data. Per-case and per-interrupt snapshots, context fields and timings are retained. Every submitted DMA is joined and the handler removed before freeing the buffer; no freed destination or cancellation is tested. The experiment establishes neither compiled eBPF behavior nor a generic hardware-stop or buffer-reclamation proof.
+
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
 Inspection listed 13 regular files and read 9 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.

@@ -21,6 +21,8 @@ Observed results (source statements, including failed attempts):
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
+The [CSV](px1-mapping-copy-short-20261010a.001.csv) records native KVM user-copy controls where an old mapping is removed during a gated fault and the retry has no replacement mapping. Per-case fields preserve completed prefixes, zeroing versus nonzeroing copy behavior, destination alignment and checks outside the requested range. The client reports success with short copies and no live objects in final accounting. This records Linux copy and mapping lifetimes for the saved image and CPU features, with no compiled eBPF or arbitrary-interleaving claim.
+
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
 Inspection listed 7 regular files and read 8 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.

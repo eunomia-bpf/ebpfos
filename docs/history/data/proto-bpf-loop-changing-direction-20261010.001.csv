@@ -23,12 +23,296 @@ proto-bpf-loop-changing-direction-20261010/parameters.json.gz,0,json,distributio
 proto-bpf-loop-changing-direction-20261010/parameters.json.gz,0,json,distributions[1],hot7
 proto-bpf-loop-changing-direction-20261010/parameters.json.gz,0,json,permutation_seed,8241990170709919489
 proto-bpf-loop-changing-direction-20261010/parameters.json.gz,0,json,timing,false
-proto-bpf-loop-changing-direction-20261010:artifact-counts,0,json,regular_files,63
-proto-bpf-loop-changing-direction-20261010:artifact-counts,0,json,member_bytes,15466482
-proto-bpf-loop-changing-direction-20261010:artifact-counts,0,json,extensions..gz,44
-proto-bpf-loop-changing-direction-20261010:artifact-counts,0,json,extensions..o,7
+proto-bpf-loop-changing-direction-20261010/checks.txt.gz,5,observation,text,libbpf: prog 'branch_guard_inline_entry': BPF program load failed: -E2BIG
+proto-bpf-loop-changing-direction-20261010/checks.txt.gz,6,observation,text,libbpf: prog 'branch_guard_inline_entry': failed to load: -E2BIG
+proto-bpf-loop-changing-direction-20261010/checks.txt.gz,7,observation,text,libbpf: failed to load object '/objects/0.o'
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,guest.length,1
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,guest[0],Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,checked_batches,4096
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,loads.length,2
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,loads[0].entry,branch_guard_inline
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,loads[0].shape,branch
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,loads[0].dispatch,guard
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,loads[0].style,inline
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,loads[0].rc,-7
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,loads[0].errno,7
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,loads[0].verifier_tail,"; if (selected == 0) return NAME(rec0)(n, x); @ entries.c:12
+32: (65) if r3 s> 0x3 goto pc+4       ; R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))
+33: (65) if r3 s> 0x1 goto pc+7 41: R1=scalar() R2=scalar() R3=scalar(smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=3,var_off=(0x2; 0x1)) R6=scalar() R7=scalar(smin=umin=smin32=umin32=246,smax=umax=smax32=umax32=255,var_off=(0xf0; 0xf)) R8=245 R9=61 R10=fp0
+; if (selected == 0) return NAME(rec0)(n, x); @ entries.c:12
+41: (15) if r3 == 0x2 goto pc+9       ; R3=3
+; switch (selected) { CALLER_CASES(ONE) default: return 0; } @ entries.c:14
+42: (85) call pc+170
+Func#3 ('inline_rec3') is global and assumed valid.
+BPF program is too large. Processed 1000001 insn
+processed 1000001 insns (limit 1000000) max_states_per_insn 56 total_states 32349 peak_states 565 mark_read 0"
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,loads[0].translated_slots,
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,loads[0].jit_bytes,
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,loads[0].entry_jit_bytes,
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,loads[0].processed,1000001
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,loads[0].limit,1000000
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,loads[0].max_states_per_insn,56
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,loads[0].total_states,32349
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,loads[0].peak_states,565
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,loads[0].mark_read,0
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,loads[1].entry,arith_guard_inline
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,loads[1].shape,arith
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,loads[1].dispatch,guard
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,loads[1].style,inline
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,loads[1].rc,0
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,loads[1].errno,22
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,loads[1].verifier_tail,
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,loads[1].translated_slots,653
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,loads[1].jit_bytes,3868
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,loads[1].entry_jit_bytes,324
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,loads[1].processed,61081
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,loads[1].limit,1000000
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,loads[1].max_states_per_insn,37
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,loads[1].total_states,2411
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,loads[1].peak_states,233
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,loads[1].mark_read,0
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,deltas.length,1
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,deltas[0].style,inline
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,deltas[0].dispatch,guard
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,deltas[0].comparison,arith_minus_branch
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,deltas[0].left_rc,0
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,deltas[0].right_rc,-7
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,deltas[0].translated_slots_delta,
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,deltas[0].jit_bytes_delta,
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,deltas[0].entry_jit_bytes_delta,
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,deltas[0].processed_delta,-938920
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,deltas[0].max_states_per_insn_delta,-19
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,deltas[0].total_states_delta,-29938
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,deltas[0].peak_states_delta,-332
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,execution.length,1
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,execution[0].kvm_runs,1
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,execution[0].load_attempts,2
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,execution[0].stock_admissions,1
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,execution[0].bpf_checked_batches,4096
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,execution[0].native_checked_batches,8192
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,execution[0].timed_batches,0
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,execution[0].requested_length_min,0
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,execution[0].requested_length_max,255
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,execution[0].patterns,forward;backward;alternating;random
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,execution[0].oracle_cases,4096
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,execution[0].input_base_records,256
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,execution[0].base_permutations,2
+proto-bpf-loop-changing-direction-20261010/audit.json.gz,0,json,execution[0].guest,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,record.rc,0
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,record.stage,bpf-loop-changing-direction
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,record.admitted,1
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,record.correct_batches,4096
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,record.native_batches,8192
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit.arith_guard_inline.translated_slots,653
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit.arith_guard_inline.jit_bytes,3868
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit.arith_guard_inline.functions.length,9
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit.arith_guard_inline.functions[0].index,0
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit.arith_guard_inline.functions[0].name,arith_guard_inline_entry
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit.arith_guard_inline.functions[0].bpf_offset,0
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit.arith_guard_inline.functions[0].address,18446744072098938912
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit.arith_guard_inline.functions[0].bytes,324
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit.arith_guard_inline.functions[1].index,1
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit.arith_guard_inline.functions[1].name,inline_rec6
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit.arith_guard_inline.functions[1].bpf_offset,61
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit.arith_guard_inline.functions[1].address,18446744072098939300
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit.arith_guard_inline.functions[1].bytes,443
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit.arith_guard_inline.functions[2].index,2
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit.arith_guard_inline.functions[2].name,inline_rec1
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit.arith_guard_inline.functions[2].bpf_offset,135
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit.arith_guard_inline.functions[2].address,18446744072098939792
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit.arith_guard_inline.functions[2].bytes,443
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit.arith_guard_inline.functions[3].index,3
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit.arith_guard_inline.functions[3].name,inline_rec5
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit.arith_guard_inline.functions[3].bpf_offset,209
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit.arith_guard_inline.functions[3].address,18446744072098940344
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit.arith_guard_inline.functions[3].bytes,443
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit.arith_guard_inline.functions[4].index,4
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit.arith_guard_inline.functions[4].name,inline_rec3
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit.arith_guard_inline.functions[4].bpf_offset,283
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit.arith_guard_inline.functions[4].address,18446744072098940824
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit.arith_guard_inline.functions[4].bytes,443
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit.arith_guard_inline.functions[5].index,5
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit.arith_guard_inline.functions[5].name,inline_rec7
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit.arith_guard_inline.functions[5].bpf_offset,357
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit.arith_guard_inline.functions[5].address,18446744072098941344
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit.arith_guard_inline.functions[5].bytes,443
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit.arith_guard_inline.functions[6].index,6
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit.arith_guard_inline.functions[6].name,inline_rec0
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit.arith_guard_inline.functions[6].bpf_offset,431
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit.arith_guard_inline.functions[6].address,18446744072098941832
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit.arith_guard_inline.functions[6].bytes,443
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit.arith_guard_inline.functions[7].index,7
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit.arith_guard_inline.functions[7].name,inline_rec4
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit.arith_guard_inline.functions[7].bpf_offset,505
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit.arith_guard_inline.functions[7].address,18446744072098942360
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit.arith_guard_inline.functions[7].bytes,443
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit.arith_guard_inline.functions[8].index,8
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit.arith_guard_inline.functions[8].name,inline_rec2
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit.arith_guard_inline.functions[8].bpf_offset,579
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit.arith_guard_inline.functions[8].address,18446744072098942864
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit.arith_guard_inline.functions[8].bytes,443
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,verification.branch_guard_inline.statistics.length,1
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,verification.branch_guard_inline.statistics[0].processed,1000001
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,verification.branch_guard_inline.statistics[0].limit,1000000
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,verification.branch_guard_inline.statistics[0].max_states_per_insn,56
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,verification.branch_guard_inline.statistics[0].total_states,32349
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,verification.branch_guard_inline.statistics[0].peak_states,565
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,verification.branch_guard_inline.statistics[0].mark_read,0
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,verification.branch_guard_inline.safe_globals.length,0
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,verification.branch_guard_inline.rejection_tail,"; if (selected == 0) return NAME(rec0)(n, x); @ entries.c:12
+32: (65) if r3 s> 0x3 goto pc+4       ; R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))
+33: (65) if r3 s> 0x1 goto pc+7 41: R1=scalar() R2=scalar() R3=scalar(smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=3,var_off=(0x2; 0x1)) R6=scalar() R7=scalar(smin=umin=smin32=umin32=246,smax=umax=smax32=umax32=255,var_off=(0xf0; 0xf)) R8=245 R9=61 R10=fp0
+; if (selected == 0) return NAME(rec0)(n, x); @ entries.c:12
+41: (15) if r3 == 0x2 goto pc+9       ; R3=3
+; switch (selected) { CALLER_CASES(ONE) default: return 0; } @ entries.c:14
+42: (85) call pc+170
+Func#3 ('inline_rec3') is global and assumed valid.
+BPF program is too large. Processed 1000001 insn
+processed 1000001 insns (limit 1000000) max_states_per_insn 56 total_states 32349 peak_states 565 mark_read 0"
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,verification.arith_guard_inline.statistics.length,1
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,verification.arith_guard_inline.statistics[0].processed,61081
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,verification.arith_guard_inline.statistics[0].limit,1000000
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,verification.arith_guard_inline.statistics[0].max_states_per_insn,37
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,verification.arith_guard_inline.statistics[0].total_states,2411
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,verification.arith_guard_inline.statistics[0].peak_states,233
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,verification.arith_guard_inline.statistics[0].mark_read,0
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,verification.arith_guard_inline.safe_globals.length,1
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,verification.arith_guard_inline.safe_globals[0],inline_rec2
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,verification.arith_guard_inline.rejection_tail,
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,ir.length,2
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,ir[0].entry,branch_guard_inline
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,ir[0].shape,branch
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,ir[0].style,inline
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,ir[0].dispatch,guard
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,ir[0].switches,1
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,ir[0].conditional_branches,3
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,ir[0].profile_weights,
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,ir[1].entry,arith_guard_inline
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,ir[1].shape,arith
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,ir[1].style,inline
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,ir[1].dispatch,guard
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,ir[1].switches,1
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,ir[1].conditional_branches,3
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,ir[1].profile_weights,
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,frontend.length,2
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,frontend[0].entry,branch_guard_inline
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,frontend[0].expect_calls,0
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,frontend[0].probability_values,
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,frontend[1].entry,arith_guard_inline
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,frontend[1].expect_calls,0
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,frontend[1].probability_values,
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,code.length,1
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,code[0].style,inline
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,code[0].dispatch,guard
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,code[0].comparison,arith_minus_branch
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,code[0].left_text_bytes,488
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,code[0].right_text_bytes,520
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,code[0].equal_unlinked_text,0
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,code[0].left_relocations,12
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,code[0].right_relocations,12
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,code[0].equal_relocations,0
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,elf.length,2
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,elf[0].entry,branch_guard_inline
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,elf[0].instructions,61
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,elf[0].slots,65
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,elf[0].conditional_branches,11
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,elf[0].direct_calls,8
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,elf[0].call_order,inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,elf[1].entry,arith_guard_inline
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,elf[1].instructions,57
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,elf[1].slots,61
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,elf[1].conditional_branches,10
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,elf[1].direct_calls,8
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,elf[1].call_order,inline_rec6;inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit_entries.length,1
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit_entries[0].entry,arith_guard_inline
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit_entries[0].bytes,324
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit_entries[0].conditional_branches,10
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit_entries[0].direct_calls,8
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit_entries[0].pushes,5
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit_entries[0].pops,4
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,jit_entries[0].leaves,1
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,stack.length,10
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,stack[0].name,inline_rec0
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,stack[0].bytes,0
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,stack[1].name,inline_rec1
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,stack[1].bytes,0
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,stack[2].name,inline_rec2
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,stack[2].bytes,0
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,stack[3].name,inline_rec3
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,stack[3].bytes,0
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,stack[4].name,inline_rec4
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,stack[4].bytes,0
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,stack[5].name,inline_rec5
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,stack[5].bytes,0
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,stack[6].name,inline_rec6
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,stack[6].bytes,0
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,stack[7].name,inline_rec7
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,stack[7].bytes,0
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,stack[8].name,branch_guard_inline_entry
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,stack[8].bytes,0
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,stack[9].name,arith_guard_inline_entry
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,stack[9].bytes,0
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions.length,10
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[0].name,arith_guard_inline_entry
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[0].address,4224464
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[0].bytes,279
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[0].direct_calls,8
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[0].conditional_branches,10
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[1].name,branch_guard_inline_entry
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[1].address,4224176
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[1].bytes,279
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[1].direct_calls,8
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[1].conditional_branches,10
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[2].name,inline_rec0
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[2].address,4220720
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[2].bytes,425
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[2].direct_calls,0
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[2].conditional_branches,7
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[3].name,inline_rec1
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[3].address,4221152
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[3].bytes,425
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[3].direct_calls,0
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[3].conditional_branches,7
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[4].name,inline_rec2
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[4].address,4221584
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[4].bytes,425
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[4].direct_calls,0
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[4].conditional_branches,7
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[5].name,inline_rec3
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[5].address,4222016
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[5].bytes,425
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[5].direct_calls,0
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[5].conditional_branches,7
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[6].name,inline_rec4
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[6].address,4222448
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[6].bytes,425
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[6].direct_calls,0
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[6].conditional_branches,7
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[7].name,inline_rec5
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[7].address,4222880
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[7].bytes,425
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[7].direct_calls,0
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[7].conditional_branches,7
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[8].name,inline_rec6
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[8].address,4223312
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[8].bytes,425
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[8].direct_calls,0
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[8].conditional_branches,7
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[9].name,inline_rec7
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[9].address,4223744
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[9].bytes,425
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[9].direct_calls,0
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,native_functions[9].conditional_branches,7
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,guest_identity.length,1
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,guest_identity[0],Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux
+proto-bpf-loop-changing-direction-20261010/results.json.gz,0,json,scope,two counted circular traversals with per-visit direction; branch/arithmetic updates; untimed native/BPF checks; no Linux-function or WK admission credit
+proto-bpf-loop-changing-direction-20261010:artifact-counts,0,json,regular_files,79
+proto-bpf-loop-changing-direction-20261010:artifact-counts,0,json,member_bytes,8411510
+proto-bpf-loop-changing-direction-20261010:artifact-counts,0,json,extensions..gz,58
+proto-bpf-loop-changing-direction-20261010:artifact-counts,0,json,extensions..o,6
+proto-bpf-loop-changing-direction-20261010:artifact-counts,0,json,extensions..bin,9
 proto-bpf-loop-changing-direction-20261010:artifact-counts,0,json,extensions..bc,5
-proto-bpf-loop-changing-direction-20261010:artifact-counts,0,json,extensions.[no suffix],6
-proto-bpf-loop-changing-direction-20261010:artifact-counts,0,json,extensions..log,1
+proto-bpf-loop-changing-direction-20261010:artifact-counts,0,json,extensions.[no suffix],1
 proto-bpf-loop-changing-direction-20261010:artifact-counts,0,json,elf_headers.class_2_machine_62_type_1,3
-proto-bpf-loop-changing-direction-20261010:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,4
+proto-bpf-loop-changing-direction-20261010:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,3

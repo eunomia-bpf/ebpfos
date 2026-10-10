@@ -22,6 +22,8 @@ Observed results (source statements, including failed attempts):
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
+The [CSV](v-fragment-abi-20261010.tar.gz.001.csv) records compiler ABI-description controls for scalar record fragments and unused ordinary parameters, preserving source types, physical register descriptions and linker mismatch negatives. The archive includes earlier host assertions and an incomplete BPF guest attempt alongside later host controls and native-ABI differential summaries. An observed no-difference summary retains its own fixture scope; explicit false stock-admission claims remain false. This reporting record establishes no whole-kernel gain or successful admission merely from unchanged executable sections.
+
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
 Inspection listed 1,327 regular files and read 340 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.

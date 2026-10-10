@@ -34,6 +34,8 @@ Observed results (source statements, including failed attempts):
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
+The [CSV](u-modeled-store-20261010.tar.gz.001.csv) records typed-pointer-store load verdicts, separate native/BPF insertion controls, source-subobject view controls and the actual compiler/image observations. It preserves the rejected LRU path and wrong-type or invalid-subobject negatives alongside admitted controls. An admitted load with executed=0 remains a load-only observation. The linked U analysis keeps modeled-lifetime checks and the temporary experimental kernel change distinct from a landed generic rule; no whole-kernel gain follows from these fixtures. Oversized selected log lines remain explicit extraction limits, so the archive is retained for review.
+
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
 Inspection listed 115 regular files and read 88 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.

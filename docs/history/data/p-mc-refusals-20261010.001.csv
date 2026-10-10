@@ -305,6 +305,72 @@ p-mc-refusals-20261010/extract-command.json,0,json,[22],--func=_prb_read_valid
 p-mc-refusals-20261010/extract-command.json,0,json,[23],/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
 p-mc-refusals-20261010/extract-command.json,0,json,[24],-o
 p-mc-refusals-20261010/extract-command.json,0,json,[25],results/p-mc-refusals-20261010/selected.bc
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,3,observation,text,"FAIL: test_locked_first_instruction_keeps_its_storage_contract (__main__.McRefusal.test_locked_first_instruction_keeps_its_storage_contract) (lead='movq $$0,%r8;', operation='or', bits=8)"
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,3,field,lead,'movq
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,3,field,operation,"'or',"
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,3,field,bits,8)
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,8,observation,text,AssertionError: 'locked opcode=OR8' not found in 'error: unlowered x86 assembly: opcode=LOCK_PREFIX; effect instruction requires its lowering: LOCK_PREFIX in probe\n'
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,8,field,opcode,OR8'
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,8,field,opcode,LOCK_PREFIX;
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,11,observation,text,"FAIL: test_locked_first_instruction_keeps_its_storage_contract (__main__.McRefusal.test_locked_first_instruction_keeps_its_storage_contract) (lead='movq $$0,%r8;', operation='or', bits=32)"
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,11,field,lead,'movq
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,11,field,operation,"'or',"
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,11,field,bits,32)
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,16,observation,text,AssertionError: 'locked opcode=OR32' not found in 'error: unlowered x86 assembly: opcode=LOCK_PREFIX; effect instruction requires its lowering: LOCK_PREFIX in probe\n'
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,16,field,opcode,OR32'
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,16,field,opcode,LOCK_PREFIX;
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,19,observation,text,"FAIL: test_locked_first_instruction_keeps_its_storage_contract (__main__.McRefusal.test_locked_first_instruction_keeps_its_storage_contract) (lead='movq $$0,%r8;', operation='or', bits=64)"
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,19,field,lead,'movq
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,19,field,operation,"'or',"
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,19,field,bits,64)
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,24,observation,text,AssertionError: 'locked opcode=OR64' not found in 'error: unlowered x86 assembly: opcode=LOCK_PREFIX; effect instruction requires its lowering: LOCK_PREFIX in probe\n'
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,24,field,opcode,OR64'
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,24,field,opcode,LOCK_PREFIX;
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,27,observation,text,"FAIL: test_locked_first_instruction_keeps_its_storage_contract (__main__.McRefusal.test_locked_first_instruction_keeps_its_storage_contract) (lead='movq $$0,%r8;', operation='and', bits=8)"
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,27,field,lead,'movq
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,27,field,operation,"'and',"
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,27,field,bits,8)
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,32,observation,text,AssertionError: 'locked opcode=AND8' not found in 'error: unlowered x86 assembly: opcode=LOCK_PREFIX; effect instruction requires its lowering: LOCK_PREFIX in probe\n'
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,32,field,opcode,AND8'
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,32,field,opcode,LOCK_PREFIX;
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,35,observation,text,"FAIL: test_locked_first_instruction_keeps_its_storage_contract (__main__.McRefusal.test_locked_first_instruction_keeps_its_storage_contract) (lead='movq $$0,%r8;', operation='and', bits=32)"
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,35,field,lead,'movq
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,35,field,operation,"'and',"
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,35,field,bits,32)
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,40,observation,text,AssertionError: 'locked opcode=AND32' not found in 'error: unlowered x86 assembly: opcode=LOCK_PREFIX; effect instruction requires its lowering: LOCK_PREFIX in probe\n'
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,40,field,opcode,AND32'
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,40,field,opcode,LOCK_PREFIX;
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,43,observation,text,"FAIL: test_locked_first_instruction_keeps_its_storage_contract (__main__.McRefusal.test_locked_first_instruction_keeps_its_storage_contract) (lead='movq $$0,%r8;', operation='and', bits=64)"
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,43,field,lead,'movq
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,43,field,operation,"'and',"
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,43,field,bits,64)
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,48,observation,text,AssertionError: 'locked opcode=AND64' not found in 'error: unlowered x86 assembly: opcode=LOCK_PREFIX; effect instruction requires its lowering: LOCK_PREFIX in probe\n'
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,48,field,opcode,AND64'
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,48,field,opcode,LOCK_PREFIX;
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,51,observation,text,"FAIL: test_locked_first_instruction_keeps_its_storage_contract (__main__.McRefusal.test_locked_first_instruction_keeps_its_storage_contract) (lead='movq $$0,%r8;', operation='xor', bits=8)"
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,51,field,lead,'movq
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,51,field,operation,"'xor',"
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,51,field,bits,8)
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,56,observation,text,AssertionError: 'locked opcode=XOR8' not found in 'error: unlowered x86 assembly: opcode=LOCK_PREFIX; effect instruction requires its lowering: LOCK_PREFIX in probe\n'
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,56,field,opcode,XOR8'
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,56,field,opcode,LOCK_PREFIX;
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,59,observation,text,"FAIL: test_locked_first_instruction_keeps_its_storage_contract (__main__.McRefusal.test_locked_first_instruction_keeps_its_storage_contract) (lead='movq $$0,%r8;', operation='xor', bits=32)"
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,59,field,lead,'movq
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,59,field,operation,"'xor',"
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,59,field,bits,32)
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,64,observation,text,AssertionError: 'locked opcode=XOR32' not found in 'error: unlowered x86 assembly: opcode=LOCK_PREFIX; effect instruction requires its lowering: LOCK_PREFIX in probe\n'
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,64,field,opcode,XOR32'
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,64,field,opcode,LOCK_PREFIX;
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,67,observation,text,"FAIL: test_locked_first_instruction_keeps_its_storage_contract (__main__.McRefusal.test_locked_first_instruction_keeps_its_storage_contract) (lead='movq $$0,%r8;', operation='xor', bits=64)"
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,67,field,lead,'movq
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,67,field,operation,"'xor',"
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,67,field,bits,64)
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,72,observation,text,AssertionError: 'locked opcode=XOR64' not found in 'error: unlowered x86 assembly: opcode=LOCK_PREFIX; effect instruction requires its lowering: LOCK_PREFIX in probe\n'
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,72,field,opcode,XOR64'
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,72,field,opcode,LOCK_PREFIX;
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,75,observation,text,Ran 5 tests in 1.730s
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,77,observation,text,FAILED (failures=9)
+p-mc-refusals-20261010/host-prefix-refusal-failure.log,77,field,failures,9)
 p-mc-refusals-20261010/candidate-sites.csv,0,json,rows,61
 p-mc-refusals-20261010/candidate-sites.csv,0,json,columns.length,3
 p-mc-refusals-20261010/candidate-sites.csv,0,json,columns[0],function
@@ -563,9 +629,9 @@ p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[60][1],4
 p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[60][2],opcode=DS_PREFIX; configured machine features required for alternatives
 p-mc-refusals-20261010/host-tests.log,3,observation,text,Ran 5 tests in 0.464s
 p-mc-refusals-20261010/host-tests.log,5,observation,text,OK
-p-mc-refusals-20261010:artifact-counts,0,json,regular_files,10
-p-mc-refusals-20261010:artifact-counts,0,json,member_bytes,30322429
+p-mc-refusals-20261010:artifact-counts,0,json,regular_files,11
+p-mc-refusals-20261010:artifact-counts,0,json,member_bytes,30329475
 p-mc-refusals-20261010:artifact-counts,0,json,extensions..json,2
 p-mc-refusals-20261010:artifact-counts,0,json,extensions..bc,3
 p-mc-refusals-20261010:artifact-counts,0,json,extensions..csv,2
-p-mc-refusals-20261010:artifact-counts,0,json,extensions..log,3
+p-mc-refusals-20261010:artifact-counts,0,json,extensions..log,4
