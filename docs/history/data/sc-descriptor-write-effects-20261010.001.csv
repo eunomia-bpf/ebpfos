@@ -1,0 +1,25 @@
+member,line_in_preview,record,key,value
+sc-descriptor-write-effects-20261010/command.json,0,json,ir,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+sc-descriptor-write-effects-20261010/command.json,0,json,btf,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+sc-descriptor-write-effects-20261010/command.json,0,json,scope.length,6
+sc-descriptor-write-effects-20261010/command.json,0,json,scope[0],cpu_init
+sc-descriptor-write-effects-20261010/command.json,0,json,scope[1],cpu_init_exception_handling
+sc-descriptor-write-effects-20261010/command.json,0,json,scope[2],page_fault_oops
+sc-descriptor-write-effects-20261010/command.json,0,json,scope[3],insn_get_seg_base
+sc-descriptor-write-effects-20261010/command.json,0,json,scope[4],ktime_get_with_offset
+sc-descriptor-write-effects-20261010/command.json,0,json,scope[5],setup_arch
+sc-descriptor-write-effects-20261010/command.json,0,json,operation,"paired selected assembly source-effect queries; no discover(), full image batch, or verifier run"
+sc-descriptor-write-effects-20261010/command.json,0,json,expected_immediate_admissions,0
+sc-descriptor-write-effects-20261010/command.json,0,json,reason,Memory-write attribution prerequisite for open bindings; original functions retain their own assembly barriers.
+sc-descriptor-write-effects-20261010/probe-build-before-first.log,2,observation,text,/workspaces/repository/results/sc-descriptor-write-effects-20261010/baseline-pass.cpp:9:10: fatal error: '/workspaces/repository/tools/componentizer/static_calls/llvm/BinaryFormat/Dwarf.h' file not found
+sc-descriptor-write-effects-20261010/probe-build-before-first.log,5,observation,text,1 error generated.
+sc-descriptor-write-effects-20261010/controls.log,1,observation,text,"MC callback memory effects: scalar and bit-string footprints, per-CPU operands, changed/indexed refusals and existing controls pass"
+sc-descriptor-write-effects-20261010/plugin-build.log,1,observation,text,In file included from /workspaces/repository/tools/componentizer/static_calls/pass.cpp:6:
+sc-descriptor-write-effects-20261010:artifact-counts,0,json,regular_files,17
+sc-descriptor-write-effects-20261010:artifact-counts,0,json,member_bytes,232148
+sc-descriptor-write-effects-20261010:artifact-counts,0,json,extensions..log,7
+sc-descriptor-write-effects-20261010:artifact-counts,0,json,extensions..cpp,3
+sc-descriptor-write-effects-20261010:artifact-counts,0,json,extensions..before,3
+sc-descriptor-write-effects-20261010:artifact-counts,0,json,extensions..json,1
+sc-descriptor-write-effects-20261010:artifact-counts,0,json,extensions..h,2
+sc-descriptor-write-effects-20261010:artifact-counts,0,json,extensions..jsonl,1
