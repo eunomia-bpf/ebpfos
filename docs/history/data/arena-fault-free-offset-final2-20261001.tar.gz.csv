@@ -1,0 +1,32 @@
+member,line_in_preview,record,key,value
+arena-fault-free-offset-final2-20261001/summary.txt,1,observation,text,ARENA_FAULT_RESULT read_empty=0 write_then_read_empty=0 after_alloc=0 after_write=41
+arena-fault-free-offset-final2-20261001/summary.txt,1,field,read_empty,0
+arena-fault-free-offset-final2-20261001/summary.txt,1,field,write_then_read_empty,0
+arena-fault-free-offset-final2-20261001/summary.txt,1,field,after_alloc,0
+arena-fault-free-offset-final2-20261001/summary.txt,1,field,after_write,41
+arena-fault-free-offset-final2-20261001/summary.txt,3,observation,text,ARENA_FREE_RESULT free=0 read_immediate=0 write_then_read_immediate=0 read_after_1s=0 after_realloc=0
+arena-fault-free-offset-final2-20261001/summary.txt,3,field,free,0
+arena-fault-free-offset-final2-20261001/summary.txt,3,field,read_immediate,0
+arena-fault-free-offset-final2-20261001/summary.txt,3,field,write_then_read_immediate,0
+arena-fault-free-offset-final2-20261001/summary.txt,3,field,read_after_1s,0
+arena-fault-free-offset-final2-20261001/summary.txt,3,field,after_realloc,0
+arena-fault-free-offset-final2-20261001/summary.txt,5,observation,text,ARENA_FAULT_SEMANTICS_PASS
+arena-fault-free-offset-final2-20261001/summary.txt,7,observation,text,qemu_status=1
+arena-fault-free-offset-final2-20261001/summary.txt,7,field,qemu_status,1
+arena-fault-free-offset-final2-20261001/console.log,14,observation,text,ARENA_FAULT_RESULT read_empty=0 write_then_read_empty=0 after_alloc=0 after_write=41
+arena-fault-free-offset-final2-20261001/console.log,14,field,read_empty,0
+arena-fault-free-offset-final2-20261001/console.log,14,field,write_then_read_empty,0
+arena-fault-free-offset-final2-20261001/console.log,14,field,after_alloc,0
+arena-fault-free-offset-final2-20261001/console.log,14,field,after_write,41
+arena-fault-free-offset-final2-20261001/console.log,16,observation,text,ARENA_FREE_RESULT free=0 read_immediate=0 write_then_read_immediate=0 read_after_1s=0 after_realloc=0
+arena-fault-free-offset-final2-20261001/console.log,16,field,free,0
+arena-fault-free-offset-final2-20261001/console.log,16,field,read_immediate,0
+arena-fault-free-offset-final2-20261001/console.log,16,field,write_then_read_immediate,0
+arena-fault-free-offset-final2-20261001/console.log,16,field,read_after_1s,0
+arena-fault-free-offset-final2-20261001/console.log,16,field,after_realloc,0
+arena-fault-free-offset-final2-20261001/console.log,18,observation,text,ARENA_FAULT_SEMANTICS_PASS
+arena-fault-free-offset-final2-20261001/compiler.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+arena-fault-free-offset-final2-20261001/identity.txt,1,observation,text,4cafda8824170c3df82a157087f1cebe8589e70af636f241b7792df87be9609b  results/arena-fault-free-offset-final2-20261001/work.rBddHc/kernel/bzImage
+arena-fault-free-offset-final2-20261001/identity.txt,2,observation,text,ddcd26ba3198641b33a6db614263b51dbf5693fe8826ef36323277de2296d11d  results/arena-fault-free-offset-final2-20261001/work.rBddHc/kernel/vmlinux
+arena-fault-free-offset-final2-20261001/identity.txt,3,observation,text,fa83e8d2909053c9bf368ef18df1b4f27bf5e400ab055a045c323832b2f63725  results/arena-fault-free-offset-final2-20261001/provider.bpf.o
+arena-fault-free-offset-final2-20261001/identity.txt,4,observation,text,8b57c9e9ad373fd4c434b0bac533e35a46d8cb5f96afec5be682fef2805d3a02  results/arena-fault-free-offset-final2-20261001/runner

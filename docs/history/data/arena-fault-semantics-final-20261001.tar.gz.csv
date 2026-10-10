@@ -1,0 +1,21 @@
+member,line_in_preview,record,key,value
+arena-fault-semantics-final-20261001/summary.txt,1,observation,text,Booting from ROM...
+arena-fault-semantics-final-20261001/summary.txt,2,observation,text,ARENA_FAULT_RESULT read_empty=0 write_then_read_empty=0 after_alloc=0 after_write=41
+arena-fault-semantics-final-20261001/summary.txt,2,field,read_empty,0
+arena-fault-semantics-final-20261001/summary.txt,2,field,write_then_read_empty,0
+arena-fault-semantics-final-20261001/summary.txt,2,field,after_alloc,0
+arena-fault-semantics-final-20261001/summary.txt,2,field,after_write,41
+arena-fault-semantics-final-20261001/summary.txt,4,observation,text,ARENA_FAULT_SEMANTICS_PASS
+arena-fault-semantics-final-20261001/summary.txt,6,observation,text,qemu_status=1
+arena-fault-semantics-final-20261001/summary.txt,6,field,qemu_status,1
+arena-fault-semantics-final-20261001/console.log,13,observation,text,ARENA_FAULT_RESULT read_empty=0 write_then_read_empty=0 after_alloc=0 after_write=41
+arena-fault-semantics-final-20261001/console.log,13,field,read_empty,0
+arena-fault-semantics-final-20261001/console.log,13,field,write_then_read_empty,0
+arena-fault-semantics-final-20261001/console.log,13,field,after_alloc,0
+arena-fault-semantics-final-20261001/console.log,13,field,after_write,41
+arena-fault-semantics-final-20261001/console.log,15,observation,text,ARENA_FAULT_SEMANTICS_PASS
+arena-fault-semantics-final-20261001/compiler.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+arena-fault-semantics-final-20261001/identity.txt,1,observation,text,bad2b229fdec3061f22137bf7583bf5cc411f48d2efe281732705bc434252639  results/arena-fault-semantics-final-20261001/work.m4Cuu5/kernel/bzImage
+arena-fault-semantics-final-20261001/identity.txt,2,observation,text,fe831b33d25c44015c6047a60931607baaa59a9d58338cc4a1483326eb0e019a  results/arena-fault-semantics-final-20261001/work.m4Cuu5/kernel/vmlinux
+arena-fault-semantics-final-20261001/identity.txt,3,observation,text,54e43c0d20676a891cd56f179eaf0d4e2b870bd39e7a3f22bd47d265882e3539  results/arena-fault-semantics-final-20261001/provider.bpf.o
+arena-fault-semantics-final-20261001/identity.txt,4,observation,text,b6c00de263fbe60ae9fe15c57aed316d1ad875c617bcc4a40f24541ea4a4839c  results/arena-fault-semantics-final-20261001/runner

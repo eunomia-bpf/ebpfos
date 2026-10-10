@@ -1,0 +1,49 @@
+member,line_in_preview,record,key,value
+arena-cross-program-handoff-extracted-20261001/summary.txt,1,observation,text,ARENA_PAIR_RESULT component=0 writer=0 reader_fd=5 reader_errno=0 reader=0
+arena-cross-program-handoff-extracted-20261001/summary.txt,1,field,component,0
+arena-cross-program-handoff-extracted-20261001/summary.txt,1,field,writer,0
+arena-cross-program-handoff-extracted-20261001/summary.txt,1,field,reader_fd,5
+arena-cross-program-handoff-extracted-20261001/summary.txt,1,field,reader_errno,0
+arena-cross-program-handoff-extracted-20261001/summary.txt,1,field,reader,0
+arena-cross-program-handoff-extracted-20261001/summary.txt,3,observation,text,ARENA_PAIR_RESULT component=1 writer=0 reader_fd=-1 reader_errno=16 reader=-2
+arena-cross-program-handoff-extracted-20261001/summary.txt,3,field,component,1
+arena-cross-program-handoff-extracted-20261001/summary.txt,3,field,writer,0
+arena-cross-program-handoff-extracted-20261001/summary.txt,3,field,reader_fd,-1
+arena-cross-program-handoff-extracted-20261001/summary.txt,3,field,reader_errno,16
+arena-cross-program-handoff-extracted-20261001/summary.txt,3,field,reader,-2
+arena-cross-program-handoff-extracted-20261001/summary.txt,5,observation,text,ARENA_MUX_RESULT first=0 second=0
+arena-cross-program-handoff-extracted-20261001/summary.txt,5,field,first,0
+arena-cross-program-handoff-extracted-20261001/summary.txt,5,field,second,0
+arena-cross-program-handoff-extracted-20261001/summary.txt,7,observation,text,ARENA_HANDOFF_RESULT writer=0 immediate_errno=16 delayed_errno=0 reader=0
+arena-cross-program-handoff-extracted-20261001/summary.txt,7,field,writer,0
+arena-cross-program-handoff-extracted-20261001/summary.txt,7,field,immediate_errno,16
+arena-cross-program-handoff-extracted-20261001/summary.txt,7,field,delayed_errno,0
+arena-cross-program-handoff-extracted-20261001/summary.txt,7,field,reader,0
+arena-cross-program-handoff-extracted-20261001/summary.txt,9,observation,text,ARENA_CROSS_PROGRAM_PASS
+arena-cross-program-handoff-extracted-20261001/summary.txt,11,observation,text,qemu_status=1
+arena-cross-program-handoff-extracted-20261001/summary.txt,11,field,qemu_status,1
+arena-cross-program-handoff-extracted-20261001/console.log,14,observation,text,ARENA_PAIR_RESULT component=0 writer=0 reader_fd=5 reader_errno=0 reader=0
+arena-cross-program-handoff-extracted-20261001/console.log,14,field,component,0
+arena-cross-program-handoff-extracted-20261001/console.log,14,field,writer,0
+arena-cross-program-handoff-extracted-20261001/console.log,14,field,reader_fd,5
+arena-cross-program-handoff-extracted-20261001/console.log,14,field,reader_errno,0
+arena-cross-program-handoff-extracted-20261001/console.log,14,field,reader,0
+arena-cross-program-handoff-extracted-20261001/console.log,24,observation,text,ARENA_PAIR_RESULT component=1 writer=0 reader_fd=-1 reader_errno=16 reader=-2
+arena-cross-program-handoff-extracted-20261001/console.log,24,field,component,1
+arena-cross-program-handoff-extracted-20261001/console.log,24,field,writer,0
+arena-cross-program-handoff-extracted-20261001/console.log,24,field,reader_fd,-1
+arena-cross-program-handoff-extracted-20261001/console.log,24,field,reader_errno,16
+arena-cross-program-handoff-extracted-20261001/console.log,24,field,reader,-2
+arena-cross-program-handoff-extracted-20261001/console.log,26,observation,text,ARENA_MUX_RESULT first=0 second=0
+arena-cross-program-handoff-extracted-20261001/console.log,26,field,first,0
+arena-cross-program-handoff-extracted-20261001/console.log,26,field,second,0
+arena-cross-program-handoff-extracted-20261001/console.log,36,observation,text,ARENA_HANDOFF_RESULT writer=0 immediate_errno=16 delayed_errno=0 reader=0
+arena-cross-program-handoff-extracted-20261001/console.log,36,field,writer,0
+arena-cross-program-handoff-extracted-20261001/console.log,36,field,immediate_errno,16
+arena-cross-program-handoff-extracted-20261001/console.log,36,field,delayed_errno,0
+arena-cross-program-handoff-extracted-20261001/console.log,36,field,reader,0
+arena-cross-program-handoff-extracted-20261001/console.log,38,observation,text,ARENA_CROSS_PROGRAM_PASS
+arena-cross-program-handoff-extracted-20261001/identity.txt,1,observation,text,4b0b1d9b058fac9af2d80e864feac0ce2fd8bfdeeb1a976dc666c11dbb3b641a  results/arena-cross-program-handoff-extracted-20261001/work.4zgexY/kernel/bzImage
+arena-cross-program-handoff-extracted-20261001/identity.txt,2,observation,text,ff5ac28e5754bcde49c24ff8938674be2f329444cfd5e72e0ac2e455ed84e2be  results/arena-cross-program-handoff-extracted-20261001/work.4zgexY/kernel/vmlinux
+arena-cross-program-handoff-extracted-20261001/identity.txt,3,observation,text,967d078cfbc67e150158df2fd4aba738c36c12ad10385c7feeabd9591bd7cc47  results/arena-cross-program-handoff-extracted-20261001/provider.bpf.o
+arena-cross-program-handoff-extracted-20261001/identity.txt,4,observation,text,f9cedc6bb7cc43fd0b282bf4da87977838ee5697020dd60e67d5d5de118f18af  results/arena-cross-program-handoff-extracted-20261001/runner

@@ -1,0 +1,3 @@
+member,line_in_preview,record,key,value
+busybox-netguard-20261001,0,link,target,/tmp/ebpfos-busybox-netguard-20261001
+busybox-netguard-20261001,0,raw_status,state,dangling symlink; target absent

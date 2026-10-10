@@ -1,0 +1,379 @@
+member,line_in_preview,record,key,value
+K-2026-10-01/component-call.log,1,observation,text,COMPONENT_CALL_PACKAGE_PASS provider_insns=36 caller_insns=170 publisher_insns=18 noop_provider_insns=5
+K-2026-10-01/component-call.log,1,field,provider_insns,36
+K-2026-10-01/component-call.log,1,field,caller_insns,170
+K-2026-10-01/component-call.log,1,field,publisher_insns,18
+K-2026-10-01/component-call.log,1,field,noop_provider_insns,5
+K-2026-10-01/component-call.log,15,observation,text,"[    0.000000] Linux version 7.1.8-00107-g8a7ace0bb7b8-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #1 SMP PREEMPT_DYNAMIC Thu Oct  1 07:52:07 UTC 2026"
+K-2026-10-01/component-call.log,349,observation,text,COMPONENT_CALL_EXECUTION_PASS chain_edges=100 input=35 output=5685 input=100 output=15750 state=307 epoch=1 provider_prog_id=1 invalid_target=ENOENT verifier=ADMITTED jit=EXECUTED package_admission=TRANSACTIONAL epoch_publish=ATOMIC
+K-2026-10-01/component-call.log,349,field,chain_edges,100
+K-2026-10-01/component-call.log,349,field,input,35
+K-2026-10-01/component-call.log,349,field,output,5685
+K-2026-10-01/component-call.log,349,field,input,100
+K-2026-10-01/component-call.log,349,field,output,15750
+K-2026-10-01/component-call.log,349,field,state,307
+K-2026-10-01/component-call.log,349,field,epoch,1
+K-2026-10-01/component-call.log,349,field,provider_prog_id,1
+K-2026-10-01/component-call.log,349,field,invalid_target,ENOENT
+K-2026-10-01/component-call.log,349,field,verifier,ADMITTED
+K-2026-10-01/component-call.log,349,field,jit,EXECUTED
+K-2026-10-01/component-call.log,349,field,package_admission,TRANSACTIONAL
+K-2026-10-01/component-call.log,349,field,epoch_publish,ATOMIC
+K-2026-10-01/component-call.log,353,observation,text,COMPONENT_CALL_EXECUTION_EXIT_PASS guest_status=0 qemu_status=1
+K-2026-10-01/component-call.log,353,field,guest_status,0
+K-2026-10-01/component-call.log,353,field,qemu_status,1
+K-2026-10-01/build-direct.log,241,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#1)
+K-2026-10-01/component-dispatch-94afd.log,1,observation,text,PACKAGE_MEASURE_PASS entrypoints=2
+K-2026-10-01/component-dispatch-94afd.log,1,field,entrypoints,2
+K-2026-10-01/component-dispatch-94afd.log,2,observation,text,PACKAGE_EMIT_PASS entrypoints=2 imports_bytes=10304
+K-2026-10-01/component-dispatch-94afd.log,2,field,entrypoints,2
+K-2026-10-01/component-dispatch-94afd.log,2,field,imports_bytes,10304
+K-2026-10-01/component-dispatch-94afd.log,6,observation,text,"DISPATCH_PACKAGE_BUILD_PASS roles=2 publish_bytes=72 entry_insns=35,35 caller_insns=194 publisher_insns=20"
+K-2026-10-01/component-dispatch-94afd.log,6,field,roles,2
+K-2026-10-01/component-dispatch-94afd.log,6,field,publish_bytes,72
+K-2026-10-01/component-dispatch-94afd.log,6,field,entry_insns,"35,35"
+K-2026-10-01/component-dispatch-94afd.log,6,field,caller_insns,194
+K-2026-10-01/component-dispatch-94afd.log,6,field,publisher_insns,20
+K-2026-10-01/component-dispatch-94afd.log,26,observation,text,COMPONENT_PACKAGE_DISPATCH_PASS roles=2 methods=2 closure=RETAINED route_by_role_and_method=1 unserved=ENOENT cross_role=ENOENT publish_atomic=1 rollback=RETAINS_PREDECESSOR verifier=ADMITTED jit=EXECUTED
+K-2026-10-01/component-dispatch-94afd.log,26,field,roles,2
+K-2026-10-01/component-dispatch-94afd.log,26,field,methods,2
+K-2026-10-01/component-dispatch-94afd.log,26,field,closure,RETAINED
+K-2026-10-01/component-dispatch-94afd.log,26,field,route_by_role_and_method,1
+K-2026-10-01/component-dispatch-94afd.log,26,field,unserved,ENOENT
+K-2026-10-01/component-dispatch-94afd.log,26,field,cross_role,ENOENT
+K-2026-10-01/component-dispatch-94afd.log,26,field,publish_atomic,1
+K-2026-10-01/component-dispatch-94afd.log,26,field,rollback,RETAINS_PREDECESSOR
+K-2026-10-01/component-dispatch-94afd.log,26,field,verifier,ADMITTED
+K-2026-10-01/component-dispatch-94afd.log,26,field,jit,EXECUTED
+K-2026-10-01/component-dispatch-94afd.log,28,observation,text,COMPONENT_PACKAGE_DISPATCH_KVM_PASS
+K-2026-10-01/component-call-final.log,1,observation,text,COMPONENT_CALL_PACKAGE_PASS provider_insns=36 caller_insns=170 publisher_insns=18 noop_provider_insns=5
+K-2026-10-01/component-call-final.log,1,field,provider_insns,36
+K-2026-10-01/component-call-final.log,1,field,caller_insns,170
+K-2026-10-01/component-call-final.log,1,field,publisher_insns,18
+K-2026-10-01/component-call-final.log,1,field,noop_provider_insns,5
+K-2026-10-01/component-call-final.log,15,observation,text,"[    0.000000] Linux version 7.1.8-00108-gdea06cf1fbbe-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #3 SMP PREEMPT_DYNAMIC Thu Oct  1 08:04:08 UTC 2026"
+K-2026-10-01/component-call-final.log,349,observation,text,COMPONENT_CALL_EXECUTION_PASS chain_edges=100 input=35 output=5685 input=100 output=15750 state=307 epoch=1 provider_prog_id=1 invalid_target=ENOENT verifier=ADMITTED jit=EXECUTED package_admission=TRANSACTIONAL epoch_publish=ATOMIC
+K-2026-10-01/component-call-final.log,349,field,chain_edges,100
+K-2026-10-01/component-call-final.log,349,field,input,35
+K-2026-10-01/component-call-final.log,349,field,output,5685
+K-2026-10-01/component-call-final.log,349,field,input,100
+K-2026-10-01/component-call-final.log,349,field,output,15750
+K-2026-10-01/component-call-final.log,349,field,state,307
+K-2026-10-01/component-call-final.log,349,field,epoch,1
+K-2026-10-01/component-call-final.log,349,field,provider_prog_id,1
+K-2026-10-01/component-call-final.log,349,field,invalid_target,ENOENT
+K-2026-10-01/component-call-final.log,349,field,verifier,ADMITTED
+K-2026-10-01/component-call-final.log,349,field,jit,EXECUTED
+K-2026-10-01/component-call-final.log,349,field,package_admission,TRANSACTIONAL
+K-2026-10-01/component-call-final.log,349,field,epoch_publish,ATOMIC
+K-2026-10-01/component-call-final.log,353,observation,text,COMPONENT_CALL_EXECUTION_EXIT_PASS guest_status=0 qemu_status=1
+K-2026-10-01/component-call-final.log,353,field,guest_status,0
+K-2026-10-01/component-call-final.log,353,field,qemu_status,1
+K-2026-10-01/component-call-94afd.log,1,observation,text,COMPONENT_CALL_PACKAGE_PASS provider_insns=36 caller_insns=170 publisher_insns=18 noop_provider_insns=5
+K-2026-10-01/component-call-94afd.log,1,field,provider_insns,36
+K-2026-10-01/component-call-94afd.log,1,field,caller_insns,170
+K-2026-10-01/component-call-94afd.log,1,field,publisher_insns,18
+K-2026-10-01/component-call-94afd.log,1,field,noop_provider_insns,5
+K-2026-10-01/component-call-94afd.log,15,observation,text,"[    0.000000] Linux version 7.1.8-00109-g94afd875deca (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #4 SMP PREEMPT_DYNAMIC Thu Oct  1 08:07:42 UTC 2026"
+K-2026-10-01/component-call-94afd.log,347,observation,text,COMPONENT_CALL_EXECUTION_PASS chain_edges=100 input=35 output=5685 input=100 output=15750 state=307 epoch=1 provider_prog_id=1 invalid_target=ENOENT verifier=ADMITTED jit=EXECUTED package_admission=TRANSACTIONAL epoch_publish=ATOMIC
+K-2026-10-01/component-call-94afd.log,347,field,chain_edges,100
+K-2026-10-01/component-call-94afd.log,347,field,input,35
+K-2026-10-01/component-call-94afd.log,347,field,output,5685
+K-2026-10-01/component-call-94afd.log,347,field,input,100
+K-2026-10-01/component-call-94afd.log,347,field,output,15750
+K-2026-10-01/component-call-94afd.log,347,field,state,307
+K-2026-10-01/component-call-94afd.log,347,field,epoch,1
+K-2026-10-01/component-call-94afd.log,347,field,provider_prog_id,1
+K-2026-10-01/component-call-94afd.log,347,field,invalid_target,ENOENT
+K-2026-10-01/component-call-94afd.log,347,field,verifier,ADMITTED
+K-2026-10-01/component-call-94afd.log,347,field,jit,EXECUTED
+K-2026-10-01/component-call-94afd.log,347,field,package_admission,TRANSACTIONAL
+K-2026-10-01/component-call-94afd.log,347,field,epoch_publish,ATOMIC
+K-2026-10-01/component-call-94afd.log,351,observation,text,COMPONENT_CALL_EXECUTION_EXIT_PASS guest_status=0 qemu_status=1
+K-2026-10-01/component-call-94afd.log,351,field,guest_status,0
+K-2026-10-01/component-call-94afd.log,351,field,qemu_status,1
+K-2026-10-01/component-call-unsigned.log,1,observation,text,COMPONENT_CALL_PACKAGE_PASS provider_insns=36 caller_insns=170 publisher_insns=18 noop_provider_insns=5
+K-2026-10-01/component-call-unsigned.log,1,field,provider_insns,36
+K-2026-10-01/component-call-unsigned.log,1,field,caller_insns,170
+K-2026-10-01/component-call-unsigned.log,1,field,publisher_insns,18
+K-2026-10-01/component-call-unsigned.log,1,field,noop_provider_insns,5
+K-2026-10-01/component-call-unsigned.log,15,observation,text,"[    0.000000] Linux version 7.1.8-00107-g8a7ace0bb7b8-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #2 SMP PREEMPT_DYNAMIC Thu Oct  1 07:59:40 UTC 2026"
+K-2026-10-01/component-call-unsigned.log,347,observation,text,COMPONENT_CALL_EXECUTION_PASS chain_edges=100 input=35 output=5685 input=100 output=15750 state=307 epoch=1 provider_prog_id=1 invalid_target=ENOENT verifier=ADMITTED jit=EXECUTED package_admission=TRANSACTIONAL epoch_publish=ATOMIC
+K-2026-10-01/component-call-unsigned.log,347,field,chain_edges,100
+K-2026-10-01/component-call-unsigned.log,347,field,input,35
+K-2026-10-01/component-call-unsigned.log,347,field,output,5685
+K-2026-10-01/component-call-unsigned.log,347,field,input,100
+K-2026-10-01/component-call-unsigned.log,347,field,output,15750
+K-2026-10-01/component-call-unsigned.log,347,field,state,307
+K-2026-10-01/component-call-unsigned.log,347,field,epoch,1
+K-2026-10-01/component-call-unsigned.log,347,field,provider_prog_id,1
+K-2026-10-01/component-call-unsigned.log,347,field,invalid_target,ENOENT
+K-2026-10-01/component-call-unsigned.log,347,field,verifier,ADMITTED
+K-2026-10-01/component-call-unsigned.log,347,field,jit,EXECUTED
+K-2026-10-01/component-call-unsigned.log,347,field,package_admission,TRANSACTIONAL
+K-2026-10-01/component-call-unsigned.log,347,field,epoch_publish,ATOMIC
+K-2026-10-01/component-call-unsigned.log,351,observation,text,COMPONENT_CALL_EXECUTION_EXIT_PASS guest_status=0 qemu_status=1
+K-2026-10-01/component-call-unsigned.log,351,field,guest_status,0
+K-2026-10-01/component-call-unsigned.log,351,field,qemu_status,1
+K-2026-10-01/component-dispatch-final.log,1,observation,text,PACKAGE_MEASURE_PASS entrypoints=2
+K-2026-10-01/component-dispatch-final.log,1,field,entrypoints,2
+K-2026-10-01/component-dispatch-final.log,2,observation,text,PACKAGE_EMIT_PASS entrypoints=2 imports_bytes=10304
+K-2026-10-01/component-dispatch-final.log,2,field,entrypoints,2
+K-2026-10-01/component-dispatch-final.log,2,field,imports_bytes,10304
+K-2026-10-01/component-dispatch-final.log,6,observation,text,"DISPATCH_PACKAGE_BUILD_PASS roles=2 publish_bytes=72 entry_insns=35,35 caller_insns=194 publisher_insns=20"
+K-2026-10-01/component-dispatch-final.log,6,field,roles,2
+K-2026-10-01/component-dispatch-final.log,6,field,publish_bytes,72
+K-2026-10-01/component-dispatch-final.log,6,field,entry_insns,"35,35"
+K-2026-10-01/component-dispatch-final.log,6,field,caller_insns,194
+K-2026-10-01/component-dispatch-final.log,6,field,publisher_insns,20
+K-2026-10-01/component-dispatch-final.log,26,observation,text,COMPONENT_PACKAGE_DISPATCH_PASS roles=2 methods=2 closure=RETAINED route_by_role_and_method=1 unserved=ENOENT cross_role=ENOENT publish_atomic=1 rollback=RETAINS_PREDECESSOR verifier=ADMITTED jit=EXECUTED
+K-2026-10-01/component-dispatch-final.log,26,field,roles,2
+K-2026-10-01/component-dispatch-final.log,26,field,methods,2
+K-2026-10-01/component-dispatch-final.log,26,field,closure,RETAINED
+K-2026-10-01/component-dispatch-final.log,26,field,route_by_role_and_method,1
+K-2026-10-01/component-dispatch-final.log,26,field,unserved,ENOENT
+K-2026-10-01/component-dispatch-final.log,26,field,cross_role,ENOENT
+K-2026-10-01/component-dispatch-final.log,26,field,publish_atomic,1
+K-2026-10-01/component-dispatch-final.log,26,field,rollback,RETAINS_PREDECESSOR
+K-2026-10-01/component-dispatch-final.log,26,field,verifier,ADMITTED
+K-2026-10-01/component-dispatch-final.log,26,field,jit,EXECUTED
+K-2026-10-01/component-dispatch-final.log,28,observation,text,COMPONENT_PACKAGE_DISPATCH_KVM_PASS
+K-2026-10-01/provider-final/command.txt,1,observation,text,"qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 2048M -kernel .build/kernel-K-substrate/arch/x86/boot/bzImage -initrd initramfs.cpio -append console=ttyS0,115200 panic=-1 rdinit=/init -nographic -no-reboot"
+K-2026-10-01/provider-final/command.txt,1,field,console,"ttyS0,115200"
+K-2026-10-01/provider-final/command.txt,1,field,panic,-1
+K-2026-10-01/provider-final/command.txt,1,field,rdinit,/init
+K-2026-10-01/provider-final/identity.txt,1,observation,text,bd921998b56b5e1b9035c04e4f3d7731178b5a62691e79ed4f127825859bdcc9  tests/component-provider-oracle/probe_component_provider.c
+K-2026-10-01/provider-final/identity.txt,2,observation,text,0d4a05f07e781e6102f50f34936459f42f79f9777ccece9157853ab7b81288cf  /tmp/tmp.1rsgKlOphG/root/bin/probe
+K-2026-10-01/provider-final/identity.txt,3,observation,text,4e963b7c6955ec0e16412af42d61f21fcd414615173d58d41c846720777c6cc3  /tmp/tmp.1rsgKlOphG/initramfs.cpio
+K-2026-10-01/provider-final/identity.txt,4,observation,text,5a9a292445ccc4d26894b4f01ca1ea93e0ec10267dab2b48cbdc5c756fe717f2  .build/kernel-K-substrate/arch/x86/boot/bzImage
+K-2026-10-01/provider-final/identity.txt,5,observation,text,bd9b168f715da2aa30996c3c86d5518fe680cc0cdb0a1c9ca5ac3fa00a181da9  .build/kernel-K-substrate/.config
+K-2026-10-01/provider-final/stdout.txt,13,observation,text,"[    0.000000] Linux version 7.1.8-00108-gdea06cf1fbbe-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #3 SMP PREEMPT_DYNAMIC Thu Oct  1 08:04:08 UTC 2026"
+K-2026-10-01/provider-final/stdout.txt,277,observation,text,"case=COMPONENT_PROVIDER     verified=1 errno=0 reason="""""
+K-2026-10-01/provider-final/stdout.txt,277,field,case,COMPONENT_PROVIDER
+K-2026-10-01/provider-final/stdout.txt,277,field,verified,1
+K-2026-10-01/provider-final/stdout.txt,277,field,errno,0
+K-2026-10-01/provider-final/stdout.txt,277,field,reason,""""""
+K-2026-10-01/provider-final/stdout.txt,281,observation,text,"case=WRITES_READONLY_HALF   verified=0 errno=13 reason=""eBPFOS component context range crosses a forbidden or differently-permissioned region|processed 1 insns (limit 1000000) max_states_per_insn 0 total_states 0 pe[    1.690407] probe (74) used greatest stack depth: 13080 bytes left"
+K-2026-10-01/provider-final/stdout.txt,281,field,case,WRITES_READONLY_HALF
+K-2026-10-01/provider-final/stdout.txt,281,field,verified,0
+K-2026-10-01/provider-final/stdout.txt,281,field,errno,13
+K-2026-10-01/provider-final/stdout.txt,281,field,reason,"""eBPFOS"
+K-2026-10-01/provider-final/stdout.txt,285,observation,text,"case=PAST_FRAME_END         verified=0 errno=13 reason=""R1 min value is outside of the allowed memory range|processed 1 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"""
+K-2026-10-01/provider-final/stdout.txt,285,field,case,PAST_FRAME_END
+K-2026-10-01/provider-final/stdout.txt,285,field,verified,0
+K-2026-10-01/provider-final/stdout.txt,285,field,errno,13
+K-2026-10-01/provider-final/stdout.txt,285,field,reason,"""R1 min value is outside of the allowed memory range|processed 1 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"""
+K-2026-10-01/provider-final/stdout.txt,287,observation,text,"case=ATOMIC_ON_FRAME        verified=0 errno=13 reason=""BPF_ATOMIC stores into R1 ctx is not allowed|processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"""
+K-2026-10-01/provider-final/stdout.txt,287,field,case,ATOMIC_ON_FRAME
+K-2026-10-01/provider-final/stdout.txt,287,field,verified,0
+K-2026-10-01/provider-final/stdout.txt,287,field,errno,13
+K-2026-10-01/provider-final/stdout.txt,287,field,reason,"""BPF_ATOMIC stores into R1 ctx is not allowed|processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"""
+K-2026-10-01/provider-final/stdout.txt,289,observation,text,"case=PROVIDER_USES_MAP      verified=0 errno=1 reason=""eBPFOS component state map must be frozen before program load|processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"""
+K-2026-10-01/provider-final/stdout.txt,289,field,case,PROVIDER_USES_MAP
+K-2026-10-01/provider-final/stdout.txt,289,field,verified,0
+K-2026-10-01/provider-final/stdout.txt,289,field,errno,1
+K-2026-10-01/provider-final/stdout.txt,289,field,reason,"""eBPFOS component state map must be frozen before program load|processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"""
+K-2026-10-01/provider-final/stdout.txt,291,observation,text,"case=TWIN_A                 verified=1 errno=0 reason="""""
+K-2026-10-01/provider-final/stdout.txt,291,field,case,TWIN_A
+K-2026-10-01/provider-final/stdout.txt,291,field,verified,1
+K-2026-10-01/provider-final/stdout.txt,291,field,errno,0
+K-2026-10-01/provider-final/stdout.txt,291,field,reason,""""""
+K-2026-10-01/provider-final/stdout.txt,295,observation,text,TWIN_A frame oracle: satisfied (0 of 5 claims failed)
+K-2026-10-01/provider-final/stdout.txt,297,observation,text,TWIN_A_REPEAT frame oracle: satisfied (0 of 5 claims failed)
+K-2026-10-01/provider-final/stdout.txt,299,observation,text,TWIN_A_REPEAT frame oracle: satisfied (0 of 5 claims failed)
+K-2026-10-01/provider-final/stdout.txt,301,observation,text,"case=TWIN_NOOP              verified=1 errno=0 reason="""""
+K-2026-10-01/provider-final/stdout.txt,301,field,case,TWIN_NOOP
+K-2026-10-01/provider-final/stdout.txt,301,field,verified,1
+K-2026-10-01/provider-final/stdout.txt,301,field,errno,0
+K-2026-10-01/provider-final/stdout.txt,301,field,reason,""""""
+K-2026-10-01/provider-final/stdout.txt,311,observation,text,TWIN_NOOP frame oracle: NOT SATISFIED (4 of 5 claims failed)
+K-2026-10-01/provider-final/stdout.txt,315,observation,text,"case=TWIN_B                 verified=1 errno=0 reason="""""
+K-2026-10-01/provider-final/stdout.txt,315,field,case,TWIN_B
+K-2026-10-01/provider-final/stdout.txt,315,field,verified,1
+K-2026-10-01/provider-final/stdout.txt,315,field,errno,0
+K-2026-10-01/provider-final/stdout.txt,315,field,reason,""""""
+K-2026-10-01/provider-final/stdout.txt,321,observation,text,TWIN_B_AS_A frame oracle: NOT SATISFIED (2 of 5 claims failed)
+K-2026-10-01/provider-final/stdout.txt,325,observation,text,TWIN_B frame oracle: satisfied (0 of 5 claims failed)
+K-2026-10-01/provider-final/stdout.txt,329,observation,text,PROVIDER_ORACLE_PASS: frame contract execution-backed on the twin; the component provider itself is load-only by kernel policy
+K-2026-10-01/build-final.log,106,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#3)
+K-2026-10-01/component-dispatch.log,1,observation,text,COMPONENT_PACKAGE_DISPATCH_TRUST_PASS identity=embedded-root
+K-2026-10-01/component-dispatch.log,1,field,identity,embedded-root
+K-2026-10-01/component-dispatch.log,2,observation,text,PACKAGE_MEASURE_PASS entrypoints=2
+K-2026-10-01/component-dispatch.log,2,field,entrypoints,2
+K-2026-10-01/component-dispatch.log,3,observation,text,PACKAGE_EMIT_PASS entrypoints=2 imports_bytes=10304
+K-2026-10-01/component-dispatch.log,3,field,entrypoints,2
+K-2026-10-01/component-dispatch.log,3,field,imports_bytes,10304
+K-2026-10-01/component-dispatch.log,7,observation,text,"DISPATCH_PACKAGE_BUILD_PASS roles=2 publish_bytes=72 entry_insns=35,35 caller_insns=194 publisher_insns=20"
+K-2026-10-01/component-dispatch.log,7,field,roles,2
+K-2026-10-01/component-dispatch.log,7,field,publish_bytes,72
+K-2026-10-01/component-dispatch.log,7,field,entry_insns,"35,35"
+K-2026-10-01/component-dispatch.log,7,field,caller_insns,194
+K-2026-10-01/component-dispatch.log,7,field,publisher_insns,20
+K-2026-10-01/component-dispatch.log,27,observation,text,COMPONENT_PACKAGE_DISPATCH_PASS roles=2 methods=2 closure=RETAINED route_by_role_and_method=1 unserved=ENOENT cross_role=ENOENT publish_atomic=1 rollback=RETAINS_PREDECESSOR verifier=ADMITTED jit=EXECUTED
+K-2026-10-01/component-dispatch.log,27,field,roles,2
+K-2026-10-01/component-dispatch.log,27,field,methods,2
+K-2026-10-01/component-dispatch.log,27,field,closure,RETAINED
+K-2026-10-01/component-dispatch.log,27,field,route_by_role_and_method,1
+K-2026-10-01/component-dispatch.log,27,field,unserved,ENOENT
+K-2026-10-01/component-dispatch.log,27,field,cross_role,ENOENT
+K-2026-10-01/component-dispatch.log,27,field,publish_atomic,1
+K-2026-10-01/component-dispatch.log,27,field,rollback,RETAINS_PREDECESSOR
+K-2026-10-01/component-dispatch.log,27,field,verifier,ADMITTED
+K-2026-10-01/component-dispatch.log,27,field,jit,EXECUTED
+K-2026-10-01/component-dispatch.log,29,observation,text,COMPONENT_PACKAGE_DISPATCH_KVM_PASS
+K-2026-10-01/provider-94afd/command.txt,1,observation,text,"qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 2048M -kernel .build/kernel-K-substrate/arch/x86/boot/bzImage -initrd initramfs.cpio -append console=ttyS0,115200 panic=-1 rdinit=/init -nographic -no-reboot"
+K-2026-10-01/provider-94afd/command.txt,1,field,console,"ttyS0,115200"
+K-2026-10-01/provider-94afd/command.txt,1,field,panic,-1
+K-2026-10-01/provider-94afd/command.txt,1,field,rdinit,/init
+K-2026-10-01/provider-94afd/identity.txt,1,observation,text,bd921998b56b5e1b9035c04e4f3d7731178b5a62691e79ed4f127825859bdcc9  tests/component-provider-oracle/probe_component_provider.c
+K-2026-10-01/provider-94afd/identity.txt,2,observation,text,0d4a05f07e781e6102f50f34936459f42f79f9777ccece9157853ab7b81288cf  /tmp/tmp.qNU18XPGZZ/root/bin/probe
+K-2026-10-01/provider-94afd/identity.txt,3,observation,text,7221b68e16b694f7567be931f9eec76767bbb0a463c2868f5914b1074b7112d9  /tmp/tmp.qNU18XPGZZ/initramfs.cpio
+K-2026-10-01/provider-94afd/identity.txt,4,observation,text,c520bf67c9d6f235f2e251b837fe7c4e9c63494c6c26cf8f020b4e4f0a2f78fe  .build/kernel-K-substrate/arch/x86/boot/bzImage
+K-2026-10-01/provider-94afd/identity.txt,5,observation,text,bd9b168f715da2aa30996c3c86d5518fe680cc0cdb0a1c9ca5ac3fa00a181da9  .build/kernel-K-substrate/.config
+K-2026-10-01/provider-94afd/stdout.txt,14,observation,text,"[    0.000000] Linux version 7.1.8-00109-g94afd875deca (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #4 SMP PREEMPT_DYNAMIC Thu Oct  1 08:07:42 UTC 2026"
+K-2026-10-01/provider-94afd/stdout.txt,278,observation,text,"case=COMPONENT_PROVIDER     verified=1 errno=0 reason="""""
+K-2026-10-01/provider-94afd/stdout.txt,278,field,case,COMPONENT_PROVIDER
+K-2026-10-01/provider-94afd/stdout.txt,278,field,verified,1
+K-2026-10-01/provider-94afd/stdout.txt,278,field,errno,0
+K-2026-10-01/provider-94afd/stdout.txt,278,field,reason,""""""
+K-2026-10-01/provider-94afd/stdout.txt,282,observation,text,"case=WRITES_READONLY_HALF   verified=0 errno=13 reason=""eBPFOS component context range crosses a forbidden or differently-permissioned region|processed 1 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"""
+K-2026-10-01/provider-94afd/stdout.txt,282,field,case,WRITES_READONLY_HALF
+K-2026-10-01/provider-94afd/stdout.txt,282,field,verified,0
+K-2026-10-01/provider-94afd/stdout.txt,282,field,errno,13
+K-2026-10-01/provider-94afd/stdout.txt,282,field,reason,"""eBPFOS component context range crosses a forbidden or differently-permissioned region|processed 1 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"""
+K-2026-10-01/provider-94afd/stdout.txt,284,observation,text,"case=PAST_FRAME_END         verified=0 errno=13 reason=""R1 min value is outside of the allowed memory range|processed 1 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"""
+K-2026-10-01/provider-94afd/stdout.txt,284,field,case,PAST_FRAME_END
+K-2026-10-01/provider-94afd/stdout.txt,284,field,verified,0
+K-2026-10-01/provider-94afd/stdout.txt,284,field,errno,13
+K-2026-10-01/provider-94afd/stdout.txt,284,field,reason,"""R1 min value is outside of the allowed memory range|processed 1 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"""
+K-2026-10-01/provider-94afd/stdout.txt,286,observation,text,"case=ATOMIC_ON_FRAME        verified=0 errno=13 reason=""BPF_ATOMIC stores into R1 ctx is not allowed|processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"""
+K-2026-10-01/provider-94afd/stdout.txt,286,field,case,ATOMIC_ON_FRAME
+K-2026-10-01/provider-94afd/stdout.txt,286,field,verified,0
+K-2026-10-01/provider-94afd/stdout.txt,286,field,errno,13
+K-2026-10-01/provider-94afd/stdout.txt,286,field,reason,"""BPF_ATOMIC stores into R1 ctx is not allowed|processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"""
+K-2026-10-01/provider-94afd/stdout.txt,288,observation,text,"case=PROVIDER_USES_MAP      verified=0 errno=1 reason=""eBPFOS component state map must be frozen before program load|processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"""
+K-2026-10-01/provider-94afd/stdout.txt,288,field,case,PROVIDER_USES_MAP
+K-2026-10-01/provider-94afd/stdout.txt,288,field,verified,0
+K-2026-10-01/provider-94afd/stdout.txt,288,field,errno,1
+K-2026-10-01/provider-94afd/stdout.txt,288,field,reason,"""eBPFOS component state map must be frozen before program load|processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"""
+K-2026-10-01/provider-94afd/stdout.txt,290,observation,text,"case=TWIN_A                 verified=1 errno=0 reason="""""
+K-2026-10-01/provider-94afd/stdout.txt,290,field,case,TWIN_A
+K-2026-10-01/provider-94afd/stdout.txt,290,field,verified,1
+K-2026-10-01/provider-94afd/stdout.txt,290,field,errno,0
+K-2026-10-01/provider-94afd/stdout.txt,290,field,reason,""""""
+K-2026-10-01/provider-94afd/stdout.txt,294,observation,text,TWIN_A frame oracle: satisfied (0 of 5 claims failed)
+K-2026-10-01/provider-94afd/stdout.txt,296,observation,text,TWIN_A_REPEAT frame oracle: satisfied (0 of 5 claims failed)
+K-2026-10-01/provider-94afd/stdout.txt,298,observation,text,TWIN_A_REPEAT frame oracle: satisfied (0 of 5 claims failed)
+K-2026-10-01/provider-94afd/stdout.txt,300,observation,text,"case=TWIN_NOOP              verified=1 errno=0 reason="""""
+K-2026-10-01/provider-94afd/stdout.txt,300,field,case,TWIN_NOOP
+K-2026-10-01/provider-94afd/stdout.txt,300,field,verified,1
+K-2026-10-01/provider-94afd/stdout.txt,300,field,errno,0
+K-2026-10-01/provider-94afd/stdout.txt,300,field,reason,""""""
+K-2026-10-01/provider-94afd/stdout.txt,310,observation,text,TWIN_NOOP frame oracle: NOT SATISFIED (4 of 5 claims failed)
+K-2026-10-01/provider-94afd/stdout.txt,314,observation,text,"case=TWIN_B                 verified=1 errno=0 reason="""""
+K-2026-10-01/provider-94afd/stdout.txt,314,field,case,TWIN_B
+K-2026-10-01/provider-94afd/stdout.txt,314,field,verified,1
+K-2026-10-01/provider-94afd/stdout.txt,314,field,errno,0
+K-2026-10-01/provider-94afd/stdout.txt,314,field,reason,""""""
+K-2026-10-01/provider-94afd/stdout.txt,320,observation,text,TWIN_B_AS_A frame oracle: NOT SATISFIED (2 of 5 claims failed)
+K-2026-10-01/provider-94afd/stdout.txt,324,observation,text,TWIN_B frame oracle: satisfied (0 of 5 claims failed)
+K-2026-10-01/provider-94afd/stdout.txt,328,observation,text,PROVIDER_ORACLE_PASS: frame contract execution-backed on the twin; the component provider itself is load-only by kernel policy
+K-2026-10-01/component-dispatch-unsigned-v2.log,1,observation,text,PACKAGE_MEASURE_PASS entrypoints=2
+K-2026-10-01/component-dispatch-unsigned-v2.log,1,field,entrypoints,2
+K-2026-10-01/component-dispatch-unsigned-v2.log,2,observation,text,PACKAGE_EMIT_PASS entrypoints=2 imports_bytes=10304
+K-2026-10-01/component-dispatch-unsigned-v2.log,2,field,entrypoints,2
+K-2026-10-01/component-dispatch-unsigned-v2.log,2,field,imports_bytes,10304
+K-2026-10-01/component-dispatch-unsigned-v2.log,6,observation,text,"DISPATCH_PACKAGE_BUILD_PASS roles=2 publish_bytes=72 entry_insns=35,35 caller_insns=194 publisher_insns=20"
+K-2026-10-01/component-dispatch-unsigned-v2.log,6,field,roles,2
+K-2026-10-01/component-dispatch-unsigned-v2.log,6,field,publish_bytes,72
+K-2026-10-01/component-dispatch-unsigned-v2.log,6,field,entry_insns,"35,35"
+K-2026-10-01/component-dispatch-unsigned-v2.log,6,field,caller_insns,194
+K-2026-10-01/component-dispatch-unsigned-v2.log,6,field,publisher_insns,20
+K-2026-10-01/component-dispatch-unsigned-v2.log,26,observation,text,COMPONENT_PACKAGE_DISPATCH_PASS roles=2 methods=2 closure=RETAINED route_by_role_and_method=1 unserved=ENOENT cross_role=ENOENT publish_atomic=1 rollback=RETAINS_PREDECESSOR verifier=ADMITTED jit=EXECUTED
+K-2026-10-01/component-dispatch-unsigned-v2.log,26,field,roles,2
+K-2026-10-01/component-dispatch-unsigned-v2.log,26,field,methods,2
+K-2026-10-01/component-dispatch-unsigned-v2.log,26,field,closure,RETAINED
+K-2026-10-01/component-dispatch-unsigned-v2.log,26,field,route_by_role_and_method,1
+K-2026-10-01/component-dispatch-unsigned-v2.log,26,field,unserved,ENOENT
+K-2026-10-01/component-dispatch-unsigned-v2.log,26,field,cross_role,ENOENT
+K-2026-10-01/component-dispatch-unsigned-v2.log,26,field,publish_atomic,1
+K-2026-10-01/component-dispatch-unsigned-v2.log,26,field,rollback,RETAINS_PREDECESSOR
+K-2026-10-01/component-dispatch-unsigned-v2.log,26,field,verifier,ADMITTED
+K-2026-10-01/component-dispatch-unsigned-v2.log,26,field,jit,EXECUTED
+K-2026-10-01/component-dispatch-unsigned-v2.log,28,observation,text,COMPONENT_PACKAGE_DISPATCH_KVM_PASS
+K-2026-10-01/provider/command.txt,1,observation,text,"qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 2048M -kernel .build/kernel-K-substrate/arch/x86/boot/bzImage -initrd initramfs.cpio -append console=ttyS0,115200 panic=-1 rdinit=/init -nographic -no-reboot"
+K-2026-10-01/provider/command.txt,1,field,console,"ttyS0,115200"
+K-2026-10-01/provider/command.txt,1,field,panic,-1
+K-2026-10-01/provider/command.txt,1,field,rdinit,/init
+K-2026-10-01/provider/identity.txt,1,observation,text,bd921998b56b5e1b9035c04e4f3d7731178b5a62691e79ed4f127825859bdcc9  tests/component-provider-oracle/probe_component_provider.c
+K-2026-10-01/provider/identity.txt,2,observation,text,0d4a05f07e781e6102f50f34936459f42f79f9777ccece9157853ab7b81288cf  /tmp/tmp.flK4mn8LrU/root/bin/probe
+K-2026-10-01/provider/identity.txt,3,observation,text,13c048bfb5970ea7abf6ff7fc23186c485618afaf7b1145720df8eba8e2ef8b8  /tmp/tmp.flK4mn8LrU/initramfs.cpio
+K-2026-10-01/provider/identity.txt,4,observation,text,e28a6584fbd466977233ef8f273c3c39fb1fc67169386cdcd7ae3e5bf180723d  .build/kernel-K-substrate/arch/x86/boot/bzImage
+K-2026-10-01/provider/identity.txt,5,observation,text,f207cd4fe28b6995aa865122300f549837d5f6266db1614f1c91c6bd42cbb929  .build/kernel-K-substrate/.config
+K-2026-10-01/provider/stdout.txt,13,observation,text,"[    0.000000] Linux version 7.1.8-00107-g8a7ace0bb7b8-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #1 SMP PREEMPT_DYNAMIC Thu Oct  1 07:52:07 UTC 2026"
+K-2026-10-01/provider/stdout.txt,271,observation,text,"case=COMPONENT_PROVIDER     verified=1 errno=0 reason="""""
+K-2026-10-01/provider/stdout.txt,271,field,case,COMPONENT_PROVIDER
+K-2026-10-01/provider/stdout.txt,271,field,verified,1
+K-2026-10-01/provider/stdout.txt,271,field,errno,0
+K-2026-10-01/provider/stdout.txt,271,field,reason,""""""
+K-2026-10-01/provider/stdout.txt,275,observation,text,"case=WRITES_READONLY_HALF   verified=0 errno=13 reason=""eBPFOS component context range crosses a forbidden or differently-permissioned region|processed 1 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"""
+K-2026-10-01/provider/stdout.txt,275,field,case,WRITES_READONLY_HALF
+K-2026-10-01/provider/stdout.txt,275,field,verified,0
+K-2026-10-01/provider/stdout.txt,275,field,errno,13
+K-2026-10-01/provider/stdout.txt,275,field,reason,"""eBPFOS component context range crosses a forbidden or differently-permissioned region|processed 1 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"""
+K-2026-10-01/provider/stdout.txt,277,observation,text,"case=PAST_FRAME_END         verified=0 errno=13 reason=""R1 min value is outside of the allowed memory range|processed 1 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"""
+K-2026-10-01/provider/stdout.txt,277,field,case,PAST_FRAME_END
+K-2026-10-01/provider/stdout.txt,277,field,verified,0
+K-2026-10-01/provider/stdout.txt,277,field,errno,13
+K-2026-10-01/provider/stdout.txt,277,field,reason,"""R1 min value is outside of the allowed memory range|processed 1 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"""
+K-2026-10-01/provider/stdout.txt,279,observation,text,"case=ATOMIC_ON_FRAME        verified=0 errno=13 reason=""BPF_ATOMIC stores into R1 ctx is not allowed|processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"""
+K-2026-10-01/provider/stdout.txt,279,field,case,ATOMIC_ON_FRAME
+K-2026-10-01/provider/stdout.txt,279,field,verified,0
+K-2026-10-01/provider/stdout.txt,279,field,errno,13
+K-2026-10-01/provider/stdout.txt,279,field,reason,"""BPF_ATOMIC stores into R1 ctx is not allowed|processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"""
+K-2026-10-01/provider/stdout.txt,281,observation,text,"case=PROVIDER_USES_MAP      verified=0 errno=1 reason=""eBPFOS component state map must be frozen before program load|processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"""
+K-2026-10-01/provider/stdout.txt,281,field,case,PROVIDER_USES_MAP
+K-2026-10-01/provider/stdout.txt,281,field,verified,0
+K-2026-10-01/provider/stdout.txt,281,field,errno,1
+K-2026-10-01/provider/stdout.txt,281,field,reason,"""eBPFOS component state map must be frozen before program load|processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"""
+K-2026-10-01/provider/stdout.txt,283,observation,text,"case=TWIN_A                 verified=1 errno=0 reason="""""
+K-2026-10-01/provider/stdout.txt,283,field,case,TWIN_A
+K-2026-10-01/provider/stdout.txt,283,field,verified,1
+K-2026-10-01/provider/stdout.txt,283,field,errno,0
+K-2026-10-01/provider/stdout.txt,283,field,reason,""""""
+K-2026-10-01/provider/stdout.txt,287,observation,text,TWIN_A frame oracle: satisfied (0 of 5 claims failed)
+K-2026-10-01/provider/stdout.txt,289,observation,text,TWIN_A_REPEAT frame oracle: satisfied (0 of 5 claims failed)
+K-2026-10-01/provider/stdout.txt,291,observation,text,TWIN_A_REPEAT frame oracle: satisfied (0 of 5 claims failed)
+K-2026-10-01/provider/stdout.txt,293,observation,text,"case=TWIN_NOOP              verified=1 errno=0 reason="""""
+K-2026-10-01/provider/stdout.txt,293,field,case,TWIN_NOOP
+K-2026-10-01/provider/stdout.txt,293,field,verified,1
+K-2026-10-01/provider/stdout.txt,293,field,errno,0
+K-2026-10-01/provider/stdout.txt,293,field,reason,""""""
+K-2026-10-01/provider/stdout.txt,303,observation,text,TWIN_NOOP frame oracle: NOT SATISFIED (4 of 5 claims failed)
+K-2026-10-01/provider/stdout.txt,307,observation,text,"case=TWIN_B                 verified=1 errno=0 reason="""""
+K-2026-10-01/provider/stdout.txt,307,field,case,TWIN_B
+K-2026-10-01/provider/stdout.txt,307,field,verified,1
+K-2026-10-01/provider/stdout.txt,307,field,errno,0
+K-2026-10-01/provider/stdout.txt,307,field,reason,""""""
+K-2026-10-01/provider/stdout.txt,313,observation,text,TWIN_B_AS_A frame oracle: NOT SATISFIED (2 of 5 claims failed)
+K-2026-10-01/provider/stdout.txt,317,observation,text,TWIN_B frame oracle: satisfied (0 of 5 claims failed)
+K-2026-10-01/provider/stdout.txt,321,observation,text,PROVIDER_ORACLE_PASS: frame contract execution-backed on the twin; the component provider itself is load-only by kernel policy
+K-2026-10-01/build-94afd.log,96,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#4)
+K-2026-10-01/component-package.log,7,observation,text,FileNotFoundError: [Errno 2] No such file or directory: '/workspaces/repository/tools/component-gen/target_successor_runtime.py'
+K-2026-10-01/component-dispatch-unsigned.log,1,observation,text,PACKAGE_MEASURE_PASS entrypoints=2
+K-2026-10-01/component-dispatch-unsigned.log,1,field,entrypoints,2
+K-2026-10-01/component-dispatch-unsigned.log,2,observation,text,PACKAGE_EMIT_PASS entrypoints=2 imports_bytes=10304
+K-2026-10-01/component-dispatch-unsigned.log,2,field,entrypoints,2
+K-2026-10-01/component-dispatch-unsigned.log,2,field,imports_bytes,10304
+K-2026-10-01/component-dispatch-unsigned.log,6,observation,text,"DISPATCH_PACKAGE_BUILD_PASS roles=2 publish_bytes=72 entry_insns=35,35 caller_insns=194 publisher_insns=20"
+K-2026-10-01/component-dispatch-unsigned.log,6,field,roles,2
+K-2026-10-01/component-dispatch-unsigned.log,6,field,publish_bytes,72
+K-2026-10-01/component-dispatch-unsigned.log,6,field,entry_insns,"35,35"
+K-2026-10-01/component-dispatch-unsigned.log,6,field,caller_insns,194
+K-2026-10-01/component-dispatch-unsigned.log,6,field,publisher_insns,20
+K-2026-10-01/component-dispatch-unsigned.log,20,observation,text,COMPONENT_PACKAGE_DISPATCH_FAIL errno=13 Permission denied
+K-2026-10-01/component-dispatch-unsigned.log,20,field,errno,13
+K-2026-10-01/component-dispatch-unsigned.log,22,observation,text,COMPONENT_PACKAGE_DISPATCH_KVM_FAIL no_pass_token
+K-2026-10-01/component-dispatch-unsigned.log,35,observation,text,COMPONENT_PACKAGE_DISPATCH_FAIL errno=13 Permission denied
+K-2026-10-01/component-dispatch-unsigned.log,35,field,errno,13
+K-2026-10-01/build-unsigned.log,95,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#2)

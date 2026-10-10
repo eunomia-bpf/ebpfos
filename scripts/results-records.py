@@ -9,9 +9,11 @@ import argparse
 import csv
 import datetime as dt
 import os
+import json
 from pathlib import Path
 import re
 import subprocess
+import tarfile
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "docs/history/data"
@@ -93,7 +95,7 @@ def inventory():
 def write(rows):
     rows = sorted(rows, key=lambda row: (row["date"], row["run"]))
     with (DATA / "inventory.csv").open("w", newline="") as target:
-        writer = csv.DictWriter(target, FIELDS)
+        writer = csv.DictWriter(target, FIELDS, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     freed = sum(int(row["freed_bytes"]) for row in rows)
@@ -121,8 +123,63 @@ def write(rows):
     (DATA / "INDEX.md").write_text("\n".join(lines) + "\n")
 
 
+def inspect(names):
+    """Stream archive members; write a bounded diagnostic preview outside Git.
+
+    No archive member is installed on disk. Large compiler inputs and images
+    are skipped. The preview is for review, not automatically an analysis.
+    """
+    for name in names:
+        path = ROOT / "results" / name
+        members = []
+        observations = []
+        if path.is_symlink():
+            observations.append((name, "link_target", os.readlink(path)))
+        else:
+            def read_member(member_name, size, source):
+                members.append((member_name, size))
+                base = Path(member_name).name.lower()
+                if not base.endswith((".txt", ".log", ".json", ".csv", ".tsv", ".md", ".jsonl")):
+                    return
+                if any(part in {"build", "node_modules", ".git", "include", "src", "source"}
+                       for part in Path(member_name).parts[:-1]):
+                    return
+                if size > 2_000_000:
+                    observations.append((member_name, "large_text_not_read", str(size)))
+                    return
+                data = source().read()
+                if b"\0" in data:
+                    return
+                content = data.decode("utf-8", errors="replace")
+                # Tables and JSON are parsed in later reviewed extraction;
+                # preserve a preview with explicit head/tail boundaries here.
+                observations.append((member_name, "text", content if len(content) <= 12000
+                                     else content[:6000] + "\n[preview omits middle]\n" + content[-6000:]))
+            if path.name.endswith((".tar.gz", ".tar.xz")):
+                with tarfile.open(path, "r|*") as archive:
+                    for member in archive:
+                        if member.isfile():
+                            read_member(member.name, member.size, lambda: archive.extractfile(member))
+            elif path.is_dir():
+                for folder, directories, files in os.walk(path, followlinks=False):
+                    directories[:] = [d for d in directories if not (Path(folder) / d).is_symlink()]
+                    for filename in files:
+                        item = Path(folder) / filename
+                        if not item.is_symlink():
+                            read_member(str(item.relative_to(ROOT / "results")), item.stat().st_size, lambda: item.open("rb"))
+            else:
+                read_member(name, path.stat().st_size, lambda: path.open("rb"))
+        output = Path("/tmp") / ("ebpfos-da-" + name.replace("/", "_") + ".json")
+        output.write_text(json.dumps({"run": name, "members": members, "observations": observations}, indent=2))
+        print(name, len(members), "members;", len(observations), "text observations;", output)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["inventory"])
+    parser.add_argument("command", choices=["inventory", "inspect"])
+    parser.add_argument("runs", nargs="*")
     args = parser.parse_args()
-    inventory()
+    if args.command == "inventory":
+        inventory()
+    else:
+        inspect(args.runs)

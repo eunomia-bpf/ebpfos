@@ -1,0 +1,18 @@
+member,line_in_preview,record,key,value
+arena-atomic-constantzero-final-clang19-20261001/summary.txt,1,observation,text,ATOMIC_LOAD_FAIL errno=13
+arena-atomic-constantzero-final-clang19-20261001/summary.txt,1,field,errno,13
+arena-atomic-constantzero-final-clang19-20261001/summary.txt,3,observation,text,qemu_status=3
+arena-atomic-constantzero-final-clang19-20261001/summary.txt,3,field,qemu_status,3
+arena-atomic-constantzero-final-clang19-20261001/console.log,43,observation,text,BPF_ATOMIC stores into R2 arena is not allowed
+arena-atomic-constantzero-final-clang19-20261001/console.log,49,observation,text,ATOMIC_LOAD_FAIL errno=13
+arena-atomic-constantzero-final-clang19-20261001/console.log,49,field,errno,13
+arena-atomic-constantzero-final-clang19-20261001/load_probe.compiler.log,1,observation,text,"fatal error: error in backend: Cannot select: 0x5ce6f6676ba0: i64,ch = AtomicLoad<(load monotonic (s64) from `ptr addrspacecast (ptr addrspace(1) inttoptr (i64 17592186044416 to ptr addrspace(1)) to ptr)`, align 4294967296)> 0x5ce6f6559478, 0x5ce6f6676b30, experiments/arena-atomic-rmw/load_probe.bpf.c:11:14"
+arena-atomic-constantzero-final-clang19-20261001/load_probe.compiler.log,7,observation,text,0.	Program arguments: clang-19 -target bpf -mcpu=v3 -O2 -g -D__TARGET_ARCH_x86 -DZERO_CONST -Wall -Wextra -Werror -c /workspaces/repository/experiments/arena-atomic-rmw/load_probe.bpf.c -o results/arena-atomic-constantzero-final-clang19-20261001/load_probe.bpf.o
+arena-atomic-constantzero-final-clang19-20261001/load_probe.compiler.log,7,field,mcpu,v3
+arena-atomic-constantzero-final-clang19-20261001/load_probe.compiler.log,50,observation,text,clang-19: error: clang frontend command failed with exit code 70 (use -v to see invocation)
+arena-atomic-constantzero-final-clang19-20261001/load_probe.compiler.log,51,observation,text,Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2)
+arena-atomic-constantzero-final-clang19-20261001/compiler.txt,1,observation,text,Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2)
+arena-atomic-constantzero-final-clang19-20261001/identity.txt,1,observation,text,7f7b40e7718740c5c88021ccb18ebd3564584c14958772be483f6abf914e83c0  results/arena-atomic-constantzero-final-clang19-20261001/work.AlyYvN/kernel/bzImage
+arena-atomic-constantzero-final-clang19-20261001/identity.txt,2,observation,text,a61bf94ac2c6cd567bc800aa988791794f9d8a4d0e2025a0f60bf7df299bf76a  results/arena-atomic-constantzero-final-clang19-20261001/work.AlyYvN/kernel/vmlinux
+arena-atomic-constantzero-final-clang19-20261001/identity.txt,3,observation,text,c399dc734358406722bc5d8944e0843a80b8bdacea33bf4d6f1d4c60ae757434  results/arena-atomic-constantzero-final-clang19-20261001/provider.bpf.o
+arena-atomic-constantzero-final-clang19-20261001/identity.txt,4,observation,text,fb6e39baaeee5a5deeca8b96ee774e5f0d306df5d9587a67c719771abe86695b  results/arena-atomic-constantzero-final-clang19-20261001/runner

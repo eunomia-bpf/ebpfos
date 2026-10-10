@@ -1,0 +1,47 @@
+member,line_in_preview,record,key,value
+arena-atomic-stress-clang19-20261001/summary.txt,1,observation,text,ATOMIC_RESULT init=0 first=11 second=12 after_add=13 zero_before=13 old_sub=13 final=12 zero_after=12
+arena-atomic-stress-clang19-20261001/summary.txt,1,field,init,0
+arena-atomic-stress-clang19-20261001/summary.txt,1,field,first,11
+arena-atomic-stress-clang19-20261001/summary.txt,1,field,second,12
+arena-atomic-stress-clang19-20261001/summary.txt,1,field,after_add,13
+arena-atomic-stress-clang19-20261001/summary.txt,1,field,zero_before,13
+arena-atomic-stress-clang19-20261001/summary.txt,1,field,old_sub,13
+arena-atomic-stress-clang19-20261001/summary.txt,1,field,final,12
+arena-atomic-stress-clang19-20261001/summary.txt,1,field,zero_after,12
+arena-atomic-stress-clang19-20261001/summary.txt,3,observation,text,ATOMIC_CONCURRENCY_RESULT workers=4 calls_each=100 final=412 duplicate_or_out_of_range=0 missing=0
+arena-atomic-stress-clang19-20261001/summary.txt,3,field,workers,4
+arena-atomic-stress-clang19-20261001/summary.txt,3,field,calls_each,100
+arena-atomic-stress-clang19-20261001/summary.txt,3,field,final,412
+arena-atomic-stress-clang19-20261001/summary.txt,3,field,duplicate_or_out_of_range,0
+arena-atomic-stress-clang19-20261001/summary.txt,3,field,missing,0
+arena-atomic-stress-clang19-20261001/summary.txt,5,observation,text,ATOMIC_CONCURRENCY_PASS
+arena-atomic-stress-clang19-20261001/summary.txt,7,observation,text,ATOMIC_RMW_PASS
+arena-atomic-stress-clang19-20261001/summary.txt,9,observation,text,qemu_status=1
+arena-atomic-stress-clang19-20261001/summary.txt,9,field,qemu_status,1
+arena-atomic-stress-clang19-20261001/console.log,14,observation,text,ATOMIC_RESULT init=0 first=11 second=12 after_add=13 zero_before=13 old_sub=13 final=12 zero_after=12
+arena-atomic-stress-clang19-20261001/console.log,14,field,init,0
+arena-atomic-stress-clang19-20261001/console.log,14,field,first,11
+arena-atomic-stress-clang19-20261001/console.log,14,field,second,12
+arena-atomic-stress-clang19-20261001/console.log,14,field,after_add,13
+arena-atomic-stress-clang19-20261001/console.log,14,field,zero_before,13
+arena-atomic-stress-clang19-20261001/console.log,14,field,old_sub,13
+arena-atomic-stress-clang19-20261001/console.log,14,field,final,12
+arena-atomic-stress-clang19-20261001/console.log,14,field,zero_after,12
+arena-atomic-stress-clang19-20261001/console.log,16,observation,text,ATOMIC_CONCURRENCY_RESULT workers=4 calls_each=100 final=412 duplicate_or_out_of_range=0 missing=0
+arena-atomic-stress-clang19-20261001/console.log,16,field,workers,4
+arena-atomic-stress-clang19-20261001/console.log,16,field,calls_each,100
+arena-atomic-stress-clang19-20261001/console.log,16,field,final,412
+arena-atomic-stress-clang19-20261001/console.log,16,field,duplicate_or_out_of_range,0
+arena-atomic-stress-clang19-20261001/console.log,16,field,missing,0
+arena-atomic-stress-clang19-20261001/console.log,18,observation,text,ATOMIC_CONCURRENCY_PASS
+arena-atomic-stress-clang19-20261001/console.log,20,observation,text,ATOMIC_RMW_PASS
+arena-atomic-stress-clang19-20261001/load_probe.compiler.log,1,observation,text,"fatal error: error in backend: Cannot select: 0x64b903c57170: i64,ch = AtomicLoad<(load monotonic (s64) from `ptr addrspacecast (ptr addrspace(1) inttoptr (i64 17592186044416 to ptr addrspace(1)) to ptr)`, align 4294967296)> 0x64b903b39478, 0x64b903c57100, experiments/arena-atomic-rmw/load_probe.bpf.c:11:14"
+arena-atomic-stress-clang19-20261001/load_probe.compiler.log,7,observation,text,0.	Program arguments: clang-19 -target bpf -mcpu=v3 -O2 -g -D__TARGET_ARCH_x86 -Wall -Wextra -Werror -c /workspaces/repository/experiments/arena-atomic-rmw/load_probe.bpf.c -o results/arena-atomic-stress-clang19-20261001/load_probe.bpf.o
+arena-atomic-stress-clang19-20261001/load_probe.compiler.log,7,field,mcpu,v3
+arena-atomic-stress-clang19-20261001/load_probe.compiler.log,50,observation,text,clang-19: error: clang frontend command failed with exit code 70 (use -v to see invocation)
+arena-atomic-stress-clang19-20261001/load_probe.compiler.log,51,observation,text,Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2)
+arena-atomic-stress-clang19-20261001/compiler.txt,1,observation,text,Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2)
+arena-atomic-stress-clang19-20261001/identity.txt,1,observation,text,7f7b40e7718740c5c88021ccb18ebd3564584c14958772be483f6abf914e83c0  results/arena-atomic-stress-clang19-20261001/work.o2cbbE/kernel/bzImage
+arena-atomic-stress-clang19-20261001/identity.txt,2,observation,text,a61bf94ac2c6cd567bc800aa988791794f9d8a4d0e2025a0f60bf7df299bf76a  results/arena-atomic-stress-clang19-20261001/work.o2cbbE/kernel/vmlinux
+arena-atomic-stress-clang19-20261001/identity.txt,3,observation,text,8b9fc2d6e1465e4abea9a8dbc30363c5f1170f4b33584cfea5584a775afa78e0  results/arena-atomic-stress-clang19-20261001/provider.bpf.o
+arena-atomic-stress-clang19-20261001/identity.txt,4,observation,text,4dfed3befb544531855ac6051e87112fb161d06fb242728535ebb0aa28833c12  results/arena-atomic-stress-clang19-20261001/runner

@@ -1,0 +1,29 @@
+member,line_in_preview,record,key,value
+arena-atomic-rmw-clang19-final-20261001/summary.txt,1,observation,text,ATOMIC_RESULT init=0 first=11 second=12 after_add=13 old_sub=13 final=12
+arena-atomic-rmw-clang19-final-20261001/summary.txt,1,field,init,0
+arena-atomic-rmw-clang19-final-20261001/summary.txt,1,field,first,11
+arena-atomic-rmw-clang19-final-20261001/summary.txt,1,field,second,12
+arena-atomic-rmw-clang19-final-20261001/summary.txt,1,field,after_add,13
+arena-atomic-rmw-clang19-final-20261001/summary.txt,1,field,old_sub,13
+arena-atomic-rmw-clang19-final-20261001/summary.txt,1,field,final,12
+arena-atomic-rmw-clang19-final-20261001/summary.txt,3,observation,text,ATOMIC_RMW_PASS
+arena-atomic-rmw-clang19-final-20261001/summary.txt,5,observation,text,qemu_status=1
+arena-atomic-rmw-clang19-final-20261001/summary.txt,5,field,qemu_status,1
+arena-atomic-rmw-clang19-final-20261001/console.log,14,observation,text,ATOMIC_RESULT init=0 first=11 second=12 after_add=13 old_sub=13 final=12
+arena-atomic-rmw-clang19-final-20261001/console.log,14,field,init,0
+arena-atomic-rmw-clang19-final-20261001/console.log,14,field,first,11
+arena-atomic-rmw-clang19-final-20261001/console.log,14,field,second,12
+arena-atomic-rmw-clang19-final-20261001/console.log,14,field,after_add,13
+arena-atomic-rmw-clang19-final-20261001/console.log,14,field,old_sub,13
+arena-atomic-rmw-clang19-final-20261001/console.log,14,field,final,12
+arena-atomic-rmw-clang19-final-20261001/console.log,16,observation,text,ATOMIC_RMW_PASS
+arena-atomic-rmw-clang19-final-20261001/load_probe.compiler.log,1,observation,text,"fatal error: error in backend: Cannot select: 0x64a7c02f91c0: i64,ch = AtomicLoad<(load monotonic (s64) from `ptr addrspacecast (ptr addrspace(1) inttoptr (i64 17592186044416 to ptr addrspace(1)) to ptr)`, align 4294967296)> 0x64a7c01db478, 0x64a7c02f9150, experiments/arena-atomic-rmw/load_probe.bpf.c:11:14"
+arena-atomic-rmw-clang19-final-20261001/load_probe.compiler.log,7,observation,text,0.	Program arguments: clang-19 -target bpf -mcpu=v3 -O2 -g -D__TARGET_ARCH_x86 -Wall -Wextra -Werror -c /workspaces/repository/experiments/arena-atomic-rmw/load_probe.bpf.c -o results/arena-atomic-rmw-clang19-final-20261001/load_probe.bpf.o
+arena-atomic-rmw-clang19-final-20261001/load_probe.compiler.log,7,field,mcpu,v3
+arena-atomic-rmw-clang19-final-20261001/load_probe.compiler.log,50,observation,text,clang-19: error: clang frontend command failed with exit code 70 (use -v to see invocation)
+arena-atomic-rmw-clang19-final-20261001/load_probe.compiler.log,51,observation,text,Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2)
+arena-atomic-rmw-clang19-final-20261001/compiler.txt,1,observation,text,Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2)
+arena-atomic-rmw-clang19-final-20261001/identity.txt,1,observation,text,e138c38804e68bf346bc74ba59d57c8e05cf508d463b3811063bee2f617fed02  .build/kernel-x86_64/arch/x86/boot/bzImage
+arena-atomic-rmw-clang19-final-20261001/identity.txt,2,observation,text,42770bc30a18b0efdb92500fe8a0740f4ae98b826d62d63dd894de215d27f3ee  .build/kernel-x86_64/vmlinux
+arena-atomic-rmw-clang19-final-20261001/identity.txt,3,observation,text,be5e2ed439522838be97c169ceeafc92499056351c36ae7754b3ccdcb07a45b6  results/arena-atomic-rmw-clang19-final-20261001/provider.bpf.o
+arena-atomic-rmw-clang19-final-20261001/identity.txt,4,observation,text,70be998dedde17ce4a05ba7438f90e56ce583885fa773cb6476a1937b13611a7  results/arena-atomic-rmw-clang19-final-20261001/runner

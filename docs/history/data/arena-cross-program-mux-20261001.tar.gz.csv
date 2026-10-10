@@ -1,0 +1,40 @@
+member,line_in_preview,record,key,value
+arena-cross-program-mux-20261001/summary.txt,1,observation,text,ARENA_PAIR_RESULT component=0 writer=0 reader_fd=5 reader_errno=0 reader=0
+arena-cross-program-mux-20261001/summary.txt,1,field,component,0
+arena-cross-program-mux-20261001/summary.txt,1,field,writer,0
+arena-cross-program-mux-20261001/summary.txt,1,field,reader_fd,5
+arena-cross-program-mux-20261001/summary.txt,1,field,reader_errno,0
+arena-cross-program-mux-20261001/summary.txt,1,field,reader,0
+arena-cross-program-mux-20261001/summary.txt,3,observation,text,ARENA_PAIR_RESULT component=1 writer=0 reader_fd=-1 reader_errno=16 reader=-2
+arena-cross-program-mux-20261001/summary.txt,3,field,component,1
+arena-cross-program-mux-20261001/summary.txt,3,field,writer,0
+arena-cross-program-mux-20261001/summary.txt,3,field,reader_fd,-1
+arena-cross-program-mux-20261001/summary.txt,3,field,reader_errno,16
+arena-cross-program-mux-20261001/summary.txt,3,field,reader,-2
+arena-cross-program-mux-20261001/summary.txt,5,observation,text,ARENA_MUX_RESULT first=0 second=0
+arena-cross-program-mux-20261001/summary.txt,5,field,first,0
+arena-cross-program-mux-20261001/summary.txt,5,field,second,0
+arena-cross-program-mux-20261001/summary.txt,7,observation,text,ARENA_CROSS_PROGRAM_PASS
+arena-cross-program-mux-20261001/summary.txt,9,observation,text,qemu_status=1
+arena-cross-program-mux-20261001/summary.txt,9,field,qemu_status,1
+arena-cross-program-mux-20261001/console.log,13,observation,text,"[    0.000000] Linux version 7.1.8-00168-g8d3607b8e544-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #54 SMP PREEMPT_DYNAMIC Thu Oct  1 20:07:54 UTC 2026"
+arena-cross-program-mux-20261001/console.log,333,observation,text,ARENA_PAIR_RESULT component=0 writer=0 reader_fd=5 reader_errno=0 reader=0
+arena-cross-program-mux-20261001/console.log,333,field,component,0
+arena-cross-program-mux-20261001/console.log,333,field,writer,0
+arena-cross-program-mux-20261001/console.log,333,field,reader_fd,5
+arena-cross-program-mux-20261001/console.log,333,field,reader_errno,0
+arena-cross-program-mux-20261001/console.log,333,field,reader,0
+arena-cross-program-mux-20261001/console.log,343,observation,text,ARENA_PAIR_RESULT component=1 writer=0 reader_fd=-1 reader_errno=16 reader=-2
+arena-cross-program-mux-20261001/console.log,343,field,component,1
+arena-cross-program-mux-20261001/console.log,343,field,writer,0
+arena-cross-program-mux-20261001/console.log,343,field,reader_fd,-1
+arena-cross-program-mux-20261001/console.log,343,field,reader_errno,16
+arena-cross-program-mux-20261001/console.log,343,field,reader,-2
+arena-cross-program-mux-20261001/console.log,345,observation,text,ARENA_MUX_RESULT first=0 second=0
+arena-cross-program-mux-20261001/console.log,345,field,first,0
+arena-cross-program-mux-20261001/console.log,345,field,second,0
+arena-cross-program-mux-20261001/console.log,347,observation,text,ARENA_CROSS_PROGRAM_PASS
+arena-cross-program-mux-20261001/identity.txt,1,observation,text,94de0acf10766dd424c260c1ff353965a514fc514f98757d74854bcc47d2d680  .build/kernel-x86_64/arch/x86/boot/bzImage
+arena-cross-program-mux-20261001/identity.txt,2,observation,text,4fba3f5b3cda0740a6af18f71111544ef87de2db85f7645f9bd287952f3bd5cf  .build/kernel-x86_64/vmlinux
+arena-cross-program-mux-20261001/identity.txt,3,observation,text,967d078cfbc67e150158df2fd4aba738c36c12ad10385c7feeabd9591bd7cc47  results/arena-cross-program-mux-20261001/provider.bpf.o
+arena-cross-program-mux-20261001/identity.txt,4,observation,text,fb912edc4729624f7a5b8181360ca81e7d5b2325af00033541a4a4f1b5ddcdb8  results/arena-cross-program-mux-20261001/runner
