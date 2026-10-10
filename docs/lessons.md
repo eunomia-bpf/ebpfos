@@ -20,7 +20,6 @@ The [delay and permission review](history/2026-10-10-lessons-delay-and-permissio
 
 ## Compilation and lifting
 
-- [Constant scalar muxes can exhaust an otherwise compiling frame](lessons/constant-scalar-mux-live-values.md) — Pass isolation restored emission with ordinary control flow at greater code size, without an original SHA admission claim.
 - [A scalar select cannot become a branch without preserving poison semantics](lessons/scalar-select-branch-poison.md) — Freezing the selector avoids introducing immediate undefined behavior when integer choices become branches.
 - [A reduced-content view changed the file contract](lessons/content-abstraction-versus-file-byte-contract.md) — Serving a shortened or transformed file to reduce application input is a new file-content contract.
 - [A runtime generator maintained its own kmalloc size formula](lessons/copied-allocator-size-formula.md) — An independently maintained allocator size formula can drift from the configured Linux source even when its current output happens to match.
@@ -184,7 +183,7 @@ The [delay and permission review](history/2026-10-10-lessons-delay-and-permissio
 - [Seeing a callee did not remove its call-boundary spills](lessons/px2-visible-callee-call-boundary.md) — Stronger inferred effects left caller allocation unchanged when the call was retained.
 - [The final GEP did not describe the complete constant-storage address](lessons/constant-storage-address-chains.md) — Separated row/cell addresses and dense record fields escaped the table matcher.
 - [Mixed records did not require flattening every field](lessons/immutable-record-field-selection.md) — Exact immutable scalar-field selection preserved supported reads without flattening pointer neighbors or padding.
-- [Constant scalar muxes exhausted an otherwise compiling frame](lessons/constant-scalar-mux-live-values.md) — Ordinary CFG choices restored emission for select and bit-mask trees, with more code and WK admission pending.
+- [Constant scalar muxes can exhaust an otherwise compiling frame](lessons/constant-scalar-mux-live-values.md) — Ordinary CFG choices restored emission for select and bit-mask trees at greater code size, without an original SHA admission claim.
 
 
 ## Verification model
@@ -606,10 +605,10 @@ The [delay and permission review](history/2026-10-10-lessons-delay-and-permissio
 
 ## Infrastructure
 
+- [Manual additions duplicated existing lesson links](lessons/manual-index-duplicate-insertion.md) — Exact-target checks caught two manual additions to files that already had index entries.
 - [Two unbounded option values produced different cache recipes](lessons/unbounded-option-cache-recipe.md) — Reusing the recorded CLI option repaired a diagnostic cache miss before unchanged restore timing began.
 - [A remote SMP callback ran with IRQs disabled outside hard interrupt context](lessons/smp-callback-task-context.md) — Actual context counters corrected a failed fixture assumption without relaxing source or verifier rules.
 - [A cgroup-wide clear coupled supposedly independent registry tests](lessons/clear-scope-coupled-independent-tests.md) — An operation that clears an entire registry cannot be treated as removing one test object when several independent test cells share that registry.
-- [A partial compiler snapshot mixed two copies of its headers](lessons/partial-source-snapshot-mixed-headers.md) — Capturing the enclosing compiler tree repaired relative includes that mixed archived and live definitions.
 - [A rejected load retained its logs but lost the producer object](lessons/failed-producer-object-retention.md) — Failure-path retention now preserves actual producer inputs while the earlier missing object remains unavailable.
 - [Git-quoted filenames omitted whole historical documents](lessons/git-quoted-paths-omitted-unicode-documents.md) — Git’s quoted path display hid eight Chinese-named reviews until literal filename coverage was checked.
 - [A reader restart left record references ahead of their files](lessons/reader-restart-unpublished-records.md) — Recovery published complete local analyses and extracts before cleanup could rely on their inventory references.
@@ -713,7 +712,7 @@ The [delay and permission review](history/2026-10-10-lessons-delay-and-permissio
 - [A shared cleanup removed another lane’s route source](lessons/shared-source-cleanup-removal.md) — Shared source cleanup must preserve code another active lane still needs.
 - [Kernel callback signature propagation](lessons/kernel-callback-signature.md) — Update every implementation and forwarding caller before measuring a coherent build.
 - [A frozen compiler build omitted headers and flattened their paths](lessons/frozen-compiler-header-layout.md) — Cold builds and poisoned reused directories exposed missing dependencies and include precedence.
-- [A partial compiler snapshot mixed two copies of its headers](lessons/partial-source-snapshot-mixed-headers.md) — Relative includes escaped an archived subdirectory and bypassed header identity guards.
+- [A partial compiler snapshot mixed two copies of its headers](lessons/partial-source-snapshot-mixed-headers.md) — Capturing the enclosing compiler tree repaired relative includes that mixed archived and live definitions.
 - [A retained encoder loaded an older shared library](lessons/frozen-tool-shared-library-drift.md) — The executable alone did not retain the patched BTF encoder implementation.
 - [A patch command skipped the ignored private source tree](lessons/patch-ignored-source-snapshot.md) — Successful invocation did not modify the encoder or kernel fixture source.
 - [The persistent vmlinux no longer matched the saved image](lessons/changed-vmlinux.md) — A changed ELF could not redefine the canonical function denominator.
