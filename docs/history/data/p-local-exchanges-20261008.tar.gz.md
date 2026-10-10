@@ -17,3 +17,6 @@ The initial family codegen fails; its empty final controller log is not evidence
 The saved tables exactly match historical `e3a8a9736` ownership directives and `1f8543dc9` fixture data. Owned pointer/count declarations differ from `zero owner field`; decimal expected IDs belong to that fixture image. The two catalog tables have explicit distinct headers, confirmed by the saved C++ writer and image-ID consumer. Recipe proof labels establish no new proof or authority. The removed migration route is not restored.
 
 All four table-schema notes are resolved. The old extractor's 900 KB threshold is not the repository's 1 MB limit: the unchanged original key CSV and every supplemental CSV satisfy that limit. Selected observations/distributions remain rather than complete large artifact lists or repeated-log ordering. No current tool consumer was found. Raw remains until this analysis and every companion extract are pushed and indexed; retirement still checks age. No compiler, verifier, whole-image batch or KVM ran here, and no canonical IR/BTF/image was copied.
+## Retention
+
+Raw removed after this analysis and its CSV were pushed (commit `1aeb9147`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
