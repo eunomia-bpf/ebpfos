@@ -110,6 +110,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Verification model
 
+- [The generic cgroup runner treated policy PASS as denial](lessons/cgroup-runner-return-contract.md) — Reusing a subsystem runner also reuses its return-value convention.
 - [Private BPF stacks depended on the real entry's recursion guard](lessons/private-stack-entry-guard.md) — Per-program per-CPU storage needed the measured entry's guard to avoid nested aliasing.
 - [Caller bounds did not constrain an independently verified global loop](lessons/px2-global-loop-caller-bounds.md) — Masked caller inputs did not bound the stock global callee's independently checked scalar.
 - [A value-preserving stack atomic lost its verifier range](lessons/stack-atomic-range-loss.md) — Atomic OR-by-zero kept executed values but erased bounds needed by a later indexed access.
@@ -373,6 +374,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Infrastructure
 
+- [Repeated run-ID expansion could split host and guest outputs](lessons/recursive-run-id-expansion.md) — A dynamically generated Make variable can produce different values at separate expansions.
+- [BTF generation crashed with the default debug format](lessons/btf-generator-debug-format-crash.md) — A kernel compiler build can reach BTF generation and crash in the debug-information tool.
 - [Citations remained undefined without a bibliography command](lessons/missing-bibliography-command.md) — A bibliography database does not make citations render by itself.
 - [Fixing the Dockerfile path would have broken its build context](lessons/dockerfile-path-versus-build-context.md) — A Docker build’s Dockerfile location and input context are separate.
 - [The workload command used an unsupported argument format](lessons/unsupported-cli-option-syntax.md) — Similar-looking command-line tools accept different option and list formats.
