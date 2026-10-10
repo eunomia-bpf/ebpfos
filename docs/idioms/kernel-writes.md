@@ -1,13 +1,15 @@
 # Typed memory model: combined control and decision
 
-**Current, 2026-10-10:** the [generic typed-store control](memory-model.md)
-admits the source-derived real LRU writer; 64/64 topology/effect snapshots match
-unchanged native IR in a separate guest. A later load-only writer stores NULL,
-reloads it as ordinary `ptr_list_head()`, then writes through it: **admitted,
-processed 10 insns; never executed**. Correct stored-value type and field
-permission do not prove destination validity. **Rollout stopped for operator
-decision**; temporary kernel patch removed. Per-CPU struct loads admit, scalar
-writes/current-task slots remain open. [All follow-up verdicts and CSV](../../experiments/u-imports/typed-store-source-views-20261010.md).
+**Current, 2026-10-10:** the [strict generic model](memory-model.md) now rejects
+the NULL-publication/reload/unchecked destination (8 instructions). An explicit
+source NULL check admits; checked insertion and canonical pointer-chain reads
+each match 64/64 cases in separate native/candidate KVM guests. The required
+wrong-value, authority and expired-reference negatives reject. Work continues
+without an operator wait on checked image-wide facts and construction/publication.
+Canonical LRU currently rejects on its nullable destination; hlist/rbtree and
+typed CPU-storage gaps remain. No source checks are inserted into canonical IR,
+and no product rule or WK gain is claimed.
+[All current verdicts and CSV](../../experiments/u-imports/typed-store-nullable-destination-20261010.md).
 
 The matrix below is the earlier destination-only candidate, historical only.
 

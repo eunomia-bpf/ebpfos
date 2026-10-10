@@ -5,7 +5,7 @@ sh tools/componentizer/idioms/build-field-write-table.sh \
   .build/u-field-write-table/field-write-table .build/u-clean-libbpf/libbpf.a
 .build/u-field-write-table/field-write-table \
   --input /workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc \
-  --btf /workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf \
+  --btf /workspaces/canonical/20261006-2d3e88d9f/vmlinux \
   --table .build/u-field-write-table/fields.tsv --report writes.tsv
 ```
 

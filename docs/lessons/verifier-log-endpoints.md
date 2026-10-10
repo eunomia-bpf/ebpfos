@@ -10,6 +10,14 @@ Replaying retained real-KVM output changed no object, stage, diagnostic or verdi
 
 ## Root cause
 
+The [October 10 strict memory-model extractor](../../experiments/u-imports/pointer-field-facts-20261010.md)
+initially selected a nonfatal `arg#0 reference type('UNKNOWN ')` note in the
+hlist add log. Independent global validation followed it and the actual
+rejection was `R4 pointer arithmetic on ptr_or_null_ prohibited`. The extractor
+now includes that diagnostic and retains the terminal message before processed
+instruction counts. The corrected CSV changes cause attribution, not the
+admission verdict; no KVM rerun was needed for this report repair.
+
 The reporter confused the endpoint of an unsuccessful analysis with the endpoint of executable control flow. The silent callback also prevented attribution to a particular memory-denial branch.
 
 ## Options and trade-offs

@@ -47,3 +47,9 @@ No canonical IR/BTF/image is copied. Raw remains until both analyses and all
 extracts are pushed; then it is compressed. Next: shared L1 facts and checked
 object construction/publication, without source guards or per-function
 exceptions. No operator wait.
+
+Retention: the KVM and host evidence share the byte-verified
+`results/u-nullable-store-20261010.tar.gz` archive (252 files, 8,445,511 bytes).
+[Inventory/hashes](typed-store-nullable-retention-20261010.csv). Both analyses
+and key CSVs are published before loose raw retirement; no canonical input is
+copied or removed.

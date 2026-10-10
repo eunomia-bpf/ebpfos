@@ -62,3 +62,11 @@ Archived diagnostic:
 [l1-nullable-destination-control.patch](../../tests/typed-pointer-stores/l1-nullable-destination-control.patch),
 SHA256 `ece6eaca68260f3fbb75e50299484235a8667eee29b34a56ca3fdee56a206301`.
 Raw is retained until this analysis and both extracts are pushed.
+
+Published evidence is now byte-verified in
+`results/u-nullable-store-20261010.tar.gz`: 252 files, 121,840,840 raw bytes,
+8,445,511 compressed bytes, including the final program objects, field tables,
+native oracle and source snapshots. [Inventory and hashes](typed-store-nullable-retention-20261010.csv).
+The loose raw directory is retired only after both analyses and all extracts
+are pushed; the archive remains. Active compiler/kernel build directories are
+retained for the next model implementation control; canonical inputs are untouched.

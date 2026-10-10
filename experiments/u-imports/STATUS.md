@@ -10,11 +10,13 @@ field facts and construction/publication state, no operator wait.
 Diagnostic private fixture is not a landed kernel rule or WK gain.
 
 [WK](../wk-whole-kernel/STATUS.md) is the sole whole-image run. Last completed default-compiler run:
-`132432Z`: **13,932 compiled / 2,904 own-body admitted / 2,696 closure-complete**
-of 20,965. Compared with `110731Z`: +36 compiled, +38 admitted (38 gained,
-0 lost), +37 closed. No exclusive U attribution; all-eBPF boot/BusyBox untested.
-[Completed U follow-up and 22-row CSV](wk-132432-effects-20261010.md): every
-selected own-body verdict and closure status is unchanged.
+`162136Z`: **13,964 compiled / 2,910 own-body admitted / 2,699 closure-complete**
+of 20,965. Compared with `132432Z`: +32 compiled, +6 admitted, +3 closed,
+no losses and no exclusive U attribution; all-eBPF boot/BusyBox untested.
+[WK completed delta/CSV](../../docs/history/wk-runs/wk-20261010T162136Z-delta.md).
+The [previous U follow-up and 22-row CSV](wk-132432-effects-20261010.md)
+retains its older selected scope. Neither remaining U per-CPU regression is
+among this round's gains; previous repairs are retained by the no-loss result.
 
 `tk_xtime_add` now admits and is closure-complete; the existing 256/256 source
 differential satisfies acceptance for that body. SHA compilation is restored
@@ -30,8 +32,8 @@ The [artifact check/CSV](subtraction-loops-20261010.md) confirms the replacement
 lacks the subtraction pass; the admitted-run artifact and current source retain
 it. Completed frozen-input replay `155611Z` reproduces the same old-plugin
 loss at instruction 35 (six admission gains, one loss; 25.34 minutes).
-Saved plugin hashes match the previously checked artifacts; active current-source
-`162136Z` restores the admitted-run plugin, with its verdict still pending.
+Saved plugin hashes match the previously checked artifacts; completed current-source
+`162136Z` restores the admitted-run plugin and has no admission/closure losses.
 This replay loss does not require changing the current rule. No independent
 batch, compiler change or new U KVM run was launched.
 
