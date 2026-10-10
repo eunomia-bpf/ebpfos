@@ -10,6 +10,18 @@ On 2026-09-19 [f9b89bfd](https://github.com/eunomia-bpf/ebpfos/commit/f9b89bfd) 
 
 On 2026-10-06, [ea693a21](https://github.com/eunomia-bpf/ebpfos/commit/ea693a21) kept direct edges and unresolved indirect sites separate. The configured-image first-barrier table had 1,271 roots whose closures reached unresolved indirect calls after missing-body cases took precedence; 842 of the 1,012 traced roots reached missing bodies or unresolved targets. In the rejection table, `d_same_name`, `memory_open` and `special_mapping_fault` had one-body direct closures labelled `Leaf`, but each explicitly retained an indirect-call barrier. The label described the direct graph, not a closed callback set. Leaf priority ranking excluded unresolved indirect sites and preserved cyclic/dependent residuals. These were graph obligations, not measured verifier rejections. Evidence: [the full October 6 census](https://github.com/eunomia-bpf/ebpfos/blob/b504d861/experiments/m2-busybox-set/IDIOMS.md), [ea693a21](https://github.com/eunomia-bpf/ebpfos/commit/ea693a21); raw `results/m2-closure-census-20261006.tar.gz`. This was read-only analysis with no new compilation or KVM run.
 
+On 2026-10-10 [2681a447](https://github.com/eunomia-bpf/ebpfos/commit/2681a4473b66b5765a9df00968d52cf73a93fc1f)
+exposed fixed local callback records through private helpers before actual-value
+specialization. In eight selected canonical bodies, 25 helper calls inline;
+`static_call_init`, `groups_sort`, `sort_extable` and `sort_main_extable`
+retain their supplied direct callbacks instead of unresolved sorting-helper
+edges. `sort` and public callback inputs stay open. Store forwarding before
+scalar promotion matters: intermediate `sort_extable` still had eight indirect
+calls. Seven compiler boundary controls and existing suites pass, with WK
+admission and KVM comparison pending. [Source assessment/CSV](../../experiments/sc-static-calls/LOCAL-CALLBACK-RECORDS-20261010.md)
+and [archived query/stages](../history/data/sc-local-callback-forwarding-20261010.tar.gz.md)
+cite `results/sc-local-callback-forwarding-20261010.tar.gz`.
+
 ## Root cause
 
 The analysis treated its link unit as the whole runtime world. Heap objects, escaped storage, registration and externally supplied parameters can carry functions absent from that unit.
@@ -17,6 +29,20 @@ The analysis treated its link unit as the whole runtime world. Heap objects, esc
 ## Options and trade-offs
 
 Signature enumeration is cheap but either very large or incomplete. Sealed local storage gives a small sound scope at low coverage. Whole-program field/value flow plus registration effects costs more analysis and must retain every reachable target; it enables typed direct dispatch with potential call savings, but no performance result follows here. A portal containing `callx` preserves host behavior and localizes a diagnostic without making it acceptable to the stock verifier, and consumes a frame. Today's design requires closed targets before admission.
+
+Inlining the private transport and forwarding its real stores costs compiler
+work and may expand callers, but exposes supplied values without inventing a
+callback pool or granting pointer permission. Applying it only to affected
+callers limits unrelated code changes. Leaving those helpers opaque is simpler
+but retains avoidable call obligations; signature-wide dispatch repeats the
+original unsound option. Capturing or writing callees must retain loads and
+effects; incompatible prototypes, operand bundles, optnone and separate
+field-write contracts keep their boundaries. The seven source controls cover
+these distinctions. There is no measured runtime gain or stock admission from
+this host query. This fits [design closed calls](../design.md#architecture);
+the mechanism lives in [the C++ specialization pass](../../tools/componentizer/indirect_calls/specialize.h),
+with its contract in [the compiler README](../../tools/componentizer/indirect_calls/README.md).
+[Patch and controls](https://github.com/eunomia-bpf/ebpfos/commit/2681a4473b66b5765a9df00968d52cf73a93fc1f).
 
 ## Decision and rule location
 

@@ -17,6 +17,22 @@ verdict at this review's fixed source `5f221e8d`.
 
 The [fourth selected checkpoint](../history/wk-runs/wk-20261010T162136Z-early-gains-4.md) covers all 32 compilation gains but finds only one selected admission and closed leaf, 27 dependency stops, two named rejections and two stops before body checking. Selecting compilation gains cannot explain every gain or detect admission regressions among previously compiled functions. The separate later [RTC entry repair](../history/wk-runs/wk-20261010T162136Z-driver-sret-storage.md) admits two real bodies; it changes the driver after the full batch froze and is not extra credit in that batch. These are dated results, while the detailed earlier checkpoints below retain their original scope.
 
+The 2026-10-10 [181917 compilation checkpoint/CSV](../history/wk-runs/wk-20261010T181917Z-compiler-checkpoint.md)
+keeps 13,964 compiled originals, zero gains or losses. Its 1,512.989-second
+clock ends at compilation, excluding stock loads and final publication. Four
+first failures move from DF lifting to register ABI without compiling those
+bodies. The [early stock check/CSV](../history/wk-runs/wk-20261010T181917Z-early-ready-stock.md),
+published in [75353b40](https://github.com/eunomia-bpf/ebpfos/commit/75353b402),
+admits `rtc_time64_to_tm`, `rtc_ktime_to_tm` and `inat_get_xop_attribute`;
+the latter two gain selected admission and closure. It uses one fresh XOP KVM
+load and two exact whole-object protocol-verdict reuses. All four named global
+success records cover three distinct real bodies; neither count is four gains.
+The 43.624328-second selected window excludes parent compilation and other
+roots. Parent rows remain unchanged, entries never execute, and full-image
+admission/closure remain pending at fixed source `4f47def8`. Reused exact
+verdicts save load effort; combining them with an old full denominator would
+still misstate coverage. The completed headline remains 13,964/2,910/2,699.
+
 ## What happened
 
 On 2026-10-05 the [incomplete combined checkpoint](../history/m2-busybox-unified-rounds.md#20556063ed76--incomplete-combined-checkpoint), frozen at `20556063ed76`, had 101 completed compiler outcomes and 930 pending roots in its 1,031-root cohort. The first comparison counted 990 changed outcomes by including those 930 unknowns. The reporter correction excluded a comparison when either compiler outcome was pending: 60 known changes remained, all 1,031 rows stayed in `end-to-end.tsv`, and compiler totals, admission and running deltas remained unknown. Evidence: `results/m2-unified-combined-20261005/combined-partial/report/{summary.json,changes.tsv,end-to-end.tsv}` and `report-tests.log` (18 host reporting tests). The snapshot identifies the frozen compiler; the exact reporting correction is [74d852dd](https://github.com/eunomia-bpf/ebpfos/commit/74d852dd13fbac5128a2b459d1965873bc2c467e), committed at 03:54:54 UTC. Its actual `compare_rounds` change skips a root if either arm has `pending_stage=build`, counts compared and pending roots separately, and leaves incomplete candidate sets and running deltas unknown. The two host controls retain the case where neither arm is comparable and the case with one known change plus one pending root. [Whole patch and controls](https://github.com/eunomia-bpf/ebpfos/commit/74d852dd13fbac5128a2b459d1965873bc2c467e), [then-current reporting interface](https://github.com/eunomia-bpf/ebpfos/blob/74d852dd13fbac5128a2b459d1965873bc2c467e/experiments/m2-busybox-set/README.md). No guest result was claimed for that checkpoint.
