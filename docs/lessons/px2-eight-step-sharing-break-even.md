@@ -1,8 +1,12 @@
 # Holding group width equal changed the apparent sharing threshold
 
+A smaller shared loop body can look profitable against a wider inline body
+even when sharing alone increases text. Width, reuse, proof work and execution
+cost need separate comparisons before the compiler selects placement.
+
 ## What happened
 
-The 2026-10-10 [prototype and analysis](../../experiments/proto/loop-eight-step-sharing/README.md),
+The 2026-10-10 [cb49626c](https://github.com/eunomia-bpf/ebpfos/commit/cb49626c)'s [prototype and analysis](../../experiments/proto/loop-eight-step-sharing/README.md),
 [program results](../../experiments/proto/loop-eight-step-sharing/results.csv),
 [savings](../../experiments/proto/loop-eight-step-sharing/savings.csv),
 [checked outputs](../../experiments/proto/loop-eight-step-sharing/checks.csv) and
@@ -32,7 +36,7 @@ eight-step sharing. The apparent saving against that wider baseline changed
 width and sharing together. The same-width comparison instead adds 41
 bytes. Earlier results explicitly left this sharing-only threshold open.
 
-## Cause and limits
+## Root cause
 
 Inlining repeats the eight updates in each caller; sharing replaces them
 with a call while keeping seven possible remainder updates inline.
@@ -40,6 +44,9 @@ Actual JIT retains 15 static update stores per inline recurrence, seven
 per shared recurrence and eight in the helper. Removing repeated text pays
 for that helper at two tested callers, rather than one. These coefficients
 and thresholds belong to this body/compiler; they are not a product rule.
+Inference: the earlier one-caller saving cannot be assigned to sharing,
+because width changed too. The equal-width objects isolate that text effect
+for the four tested caller counts. [Matched comparisons](../../experiments/proto/loop-eight-step-sharing/savings.csv).
 
 Sharing reduces processed instructions by 303/645/1,317/2,661 across
 1/2/4/8 callers, with the 1,000,000 limit unchanged. Total states rise by
@@ -54,7 +61,7 @@ this guest. Aggregate values do not prove every input, dynamic volatile
 update, source fault or concurrent observation. These toy counts give no
 Linux-function or WK admission credit, nor cross-entry text sharing.
 
-## Options and rule location
+## Options and trade-offs
 
 Keep group width equal when measuring the effect of sharing, then vary
 caller reuse. Smaller groups and shared bodies are distinct choices, with
@@ -63,6 +70,31 @@ measure timing separately before selecting placement. These options fit
 [Design P2–P4/P6/P9](../design.md), with compiler-placement effort and no
 general policy chosen. [AGENTS.md](../../AGENTS.md) owns unchanged stock
 admission and real execution evidence.
+
+Inlining avoids a call but repeats machine text; sharing adds helper text
+and calls while reducing repeated text. Smaller groups shorten inline tails
+but execute more group iterations. Implementing placement in the C++ compiler
+costs analysis and requires preserving Linux's dynamic stores, faults and
+ordering, not just these checked final values. Stock proof work is measured
+separately from text and runtime, with no verifier budget change. No cycles
+were measured here, so a text break-even does not choose the fastest form.
+[Program/function data and limits](../../experiments/proto/loop-eight-step-sharing/README.md).
+
+## Decision and rule location
+
+Use equal-width comparisons to attribute sharing, then measure reuse and
+timing separately. [Design Compilation/P2–P4/P6/P9](../design.md) owns faithful
+compiler placement; [AGENTS.md](../../AGENTS.md) owns stock admission and
+execution evidence. The prototype chooses no universal width, Linux-function
+rule or complete-image admission gain.
+
+## Notice it early
+
+Report the entry, all retained callers and the shared helper from loaded
+metadata. Compare matched-width pairs and keep JIT bytes, translated slots,
+processed instructions, total/peak states, machine frames and timing distinct.
+An apparent saving in one caller against a different width is a prompt for
+this matched control. [Eight loaded closures](../../experiments/proto/loop-eight-step-sharing/functions.csv).
 
 ## Related lessons
 

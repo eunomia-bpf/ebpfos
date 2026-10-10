@@ -1,8 +1,13 @@
 # Group width changed repeated caller text and verifier state counts
 
+Reducing a shared loop group's width also reduces the inline remainder in
+every caller. Repeated text savings can therefore grow with reuse while
+verifier states move independently, and comparisons against a wider inline
+baseline do not isolate the benefit of sharing.
+
 ## What happened
 
-The 2026-10-10 [prototype and analysis](../../experiments/proto/loop-group-width-reuse/README.md),
+The 2026-10-10 [7ffdb3a0](https://github.com/eunomia-bpf/ebpfos/commit/7ffdb3a0)'s [prototype and analysis](../../experiments/proto/loop-group-width-reuse/README.md),
 [program results](../../experiments/proto/loop-group-width-reuse/results.csv),
 [comparisons](../../experiments/proto/loop-group-width-reuse/comparisons.csv),
 [checked outputs](../../experiments/proto/loop-group-width-reuse/checks.csv) and
@@ -34,7 +39,7 @@ total-state differences are +1/0/+2/+6 despite fewer processed instructions
 in every pair. The instruction limit stays 1,000,000. Entry dispatch also
 changes across caller counts; these toy counts give no WK admission credit.
 
-## Cause and limits
+## Root cause
 
 Eight-step grouping removes eight static updates from both the shared body
 and every inline remainder. Actual JIT retains seven/eight store sites per
@@ -42,6 +47,9 @@ eight-step recurrence/helper and fifteen/sixteen for sixteen-step. The
 smaller remainder is repeated across callers, so width savings grow with
 caller count. Text length does not determine the verifier's explored states;
 no isolated explanation of individual state differences was measured.
+Inference: considering only the helper's 160-byte reduction would miss the
+186-byte reduction repeated in each caller; treating smaller text as fewer
+states would also misstate these actual stock results. [Measured pairs](../../experiments/proto/loop-group-width-reuse/comparisons.csv).
 
 Against sixteen-step inline code, eight-step sharing saves `500*N - 195`
 bytes and is smaller at the first tested caller. That comparison changes
@@ -49,13 +57,16 @@ width and sharing together. It cannot establish eight-step sharing's
 break-even against an eight-step inline baseline, which was not built.
 Sixteen-step sharing has its own matched-width threshold at two tested
 callers. Coefficients and thresholds belong to these bodies/compiler.
+The later [same-width control](px2-eight-step-sharing-break-even.md) supplies
+that missing baseline and finds a 41-byte increase at one caller. It does not
+retroactively make the earlier mixed-width comparison sharing-only evidence.
 
 All 65 ELF functions emit zero BPF stack sizes, while machine frames and
 helper calls remain. No cycles were measured. Earlier timing controls
 cannot price this guest. Aggregate checked values do not prove every input,
 dynamic volatile update, fault or concurrent observation.
 
-## Options and rule location
+## Options and trade-offs
 
 Inlining repeats a body and avoids its call boundary. Sharing repeats only
 the tails but adds helper text and execution calls. Smaller groups reduce
@@ -67,8 +78,31 @@ with compiler-placement effort and no general width policy selected.
 [AGENTS.md](../../AGENTS.md) owns unchanged verification and real evidence.
 No product rule, Linux-function speed or cross-entry text sharing follows.
 
+Faithful Linux lowering also needs dynamic store, fault and ordering effects,
+not only the aggregate oracle used here. A compiler can select inline or
+shared groups after matching those effects, at additional placement-analysis
+effort. All tested choices use unchanged stock admission; altering proof
+budgets to favor a width is excluded. Runtime call/loop costs remain unpriced
+in this experiment. [Prototype scope](../../experiments/proto/loop-group-width-reuse/README.md).
+
+## Decision and rule location
+
+Separate width from sharing and inspect the complete loaded call tree under
+[design Compilation/P2–P4/P6/P9](../design.md). The analysis leaves general
+placement open; [AGENTS.md](../../AGENTS.md) requires real stock/execution
+evidence before a performance or admission claim.
+
+## Notice it early
+
+Count repeated remainder text as well as helper text. Include matched-width
+inline/shared controls, and preserve each pair's processed work and explored
+states when smaller objects have more states. Distinguish zero ELF stack
+sizes from actual machine frames. [Function sizes](../../experiments/proto/loop-group-width-reuse/functions.csv),
+[stock results](../../experiments/proto/loop-group-width-reuse/results.csv).
+
 ## Related lessons
 
+[Equal-width sharing threshold](px2-eight-step-sharing-break-even.md),
 [Single-caller group width](px2-loop-shared-group-width.md),
 [reuse among callers](px2-loop-shared-body-reuse.md),
 [entry/helper copies](px2-entry-helper-text-sharing.md),
