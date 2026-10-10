@@ -9,3 +9,5 @@ Current assessment: this establishes the retained review inputs, rather than a c
 Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
 Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+
+The owning LS lane has now published its [completed assessment](../2026-10-10-lessons-reentry-and-rollback-followup.md) and [key CSV](../2026-10-10-lessons-reentry-and-rollback-followup.csv). They resolve the preparation hold at the named source boundary; later work remains outside it.

@@ -11,3 +11,5 @@ Current assessment: an expansion needs original input snapshots and destination-
 Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
 Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+
+The producer has published its [full report](../../../experiments/proto/xadd-register-write-order/README.md) and [alias-write lesson](../../lessons/xadd-sum-write-wins-over-old-value-output.md), with the same native execution boundaries.

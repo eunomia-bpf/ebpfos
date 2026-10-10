@@ -15,3 +15,5 @@ Current assessment: bounding step work does not establish bounds for a reloaded 
 Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
 Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+
+The producer has published its [full analysis and adjacent CSVs](../../../experiments/proto/bpf-record-loop-continuation/README.md), retaining function/JIT/frame details and the same saved-state, host-reader and execution limits.
