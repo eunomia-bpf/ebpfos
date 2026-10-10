@@ -1,0 +1,8 @@
+source,scoped_calls,initialized_pairs,compiler_variants,final_indirect_controls,observed_new_admissions,KVM_run,control,delivery_discovery_unchanged,final_discovery_unchanged
+checks.json,4,1156,11,3,0,False,,,
+delivery-indirect-checks.json,,,,,,,fixture,True,
+delivery-indirect-checks.json,,,,,,,argument_fixture,True,
+delivery-indirect-checks.json,,,,,,,argument_escape_fixture,True,
+final-indirect-checks.json,,,,,,,fixture,,True
+final-indirect-checks.json,,,,,,,argument_fixture,,True
+final-indirect-checks.json,,,,,,,argument_escape_fixture,,True
