@@ -20,7 +20,7 @@ The lock, schedule, printing and allocation families share a 1,501-function depe
 
 **Open obligations:** 335 core bodies have unresolved indirect sites and 1,202 have assembly sites (overlapping). 103 nodes lack recorded bodies, including bindings and `copy_mc_enhanced_fast_string` / `__switch_to_asm`; no historical targets are injected. Assembly-site presence is not a lowering failure.
 
-The new preparation graph adds five preemption scheduling/thunk names to this core set; [changed functions CSV](STATUS-132432-changes.csv) preserves their names. These graph changes do not establish source removal, a per-rule gain or BusyBox call frequency.
+Completed prior-plugin replay `155611` has the identical graph and unchanged core counts: 73 admitted / 59 closed. All seven names with changed admission/closure verdicts are outside this core. [WK comparison/CSV](../../docs/history/wk-runs/wk-20261010T155611Z-delta.md) retains the six admission gains and `tk_xtime_add` loss; canonical baseline remains `132432`.
 
 Core own-body admission is 73; closure-complete is 59, over this graph's 1,928 image members. [STATUS](STATUS.md) joins named stock outcomes.
 

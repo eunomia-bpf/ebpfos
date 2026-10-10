@@ -11961,3 +11961,103 @@ WK's completed `155611` prior-plugin comparison preserves canonical `132432`.
 M2 independently matches the saved named delta and identical graph; core
 remains 73 admitted/59 closed. Short CORE/STATUS comparison is prepared in
 `/tmp/m2-155611-comparison-prepare.py`, pending WK's analysis/CSV publication.
+
+## CORE and STATUS before prior-plugin 155611 comparison
+
+Canonical totals remain current; this snapshot preserves the reports before adding the separate replay.
+
+# Common core — 2026-10-10
+
+**Completed WK `132432` records a minimal lock-dependent set of 2,051 nodes: 1,928 image functions and 123 other nodes. Every member is reached by 14,345/21,462 image roots (66.84%).** This ranks dependencies; it does not predict admission.
+
+Input: `results/wk-20261010T132432Z/functions.tsv.gz`. Saved prior image membership supplies 21,462 roots, including absent bodies. Canonical IR/BTF/images were not copied. Each root counts once through cycles and repeated paths.
+
+| Function / group | Known image closures reaching it |
+| --- | ---: |
+| `native_sched_clock` | 14,348 |
+| `sched_clock` | 14,345 |
+| `strcmp` / `strlen` | 14,461 / 14,443 |
+| `xas_start` / `xas_load` | 14,357 / 14,355 |
+| `bpf_trace_run2` / `bpf_trace_run1` | 14,345 / 14,345 |
+| `_raw_spin_unlock` / `_raw_spin_unlock_irqrestore` | 14,345 / 14,345 |
+| `_raw_spin_lock` / `schedule` | 14,345 / 14,345 |
+| `_printk` / `vprintk_emit` | 14,345 / 14,345 |
+| `__kmalloc_noprof` / `kmem_cache_alloc_noprof` | 14,345 / 14,345 |
+
+The lock, schedule, printing and allocation families share a 1,501-function dependency cycle. Closing its recorded dependencies requires the entire 2,051-node set. Missing targets can enlarge it. Highly reached leaves alone do not admit callers with other rejected dependencies.
+
+**Open obligations:** 335 core bodies have unresolved indirect sites and 1,202 have assembly sites (overlapping). 103 nodes lack recorded bodies, including bindings and `copy_mc_enhanced_fast_string` / `__switch_to_asm`; no historical targets are injected. Assembly-site presence is not a lowering failure.
+
+The new preparation graph adds five preemption scheduling/thunk names to this core set; [changed functions CSV](../../experiments/m2-busybox-set/STATUS-132432-changes.csv) preserves their names. These graph changes do not establish source removal, a per-rule gain or BusyBox call frequency.
+
+Core own-body admission is 73; closure-complete is 59, over this graph's 1,928 image members. [STATUS](../../experiments/m2-busybox-set/STATUS.md) joins named stock outcomes.
+
+[Core CSV](../../experiments/m2-busybox-set/CORE-132432.csv) preserves membership, reach and obstruction fields; [counts CSV](../../experiments/m2-busybox-set/STATUS-132432-counts.csv) includes graph measurements. [WK analysis/CSV](wk-runs/wk-20261010T132432Z.md) records the source batch. [Previous core](2026-10-10-m2-busybox-set-rounds.md#core-and-status-before-completed-wk-132432-join) preserves the prior graph.
+
+SCC reach bitsets agree with independent traversal of 31 actual image roots. No execution or semantic equivalence follows from these report checks.
+
+| Rule | Functions newly admitted | Differential test |
+| --- | ---: | --- |
+| M2 saved graph/verdict join; no compiler change | 0 | Independent report traversal and WK count agreement; no new execution |
+
+# BusyBox kernel: whole-image measurement
+
+**Stock own-body admitted 2,904/20,965 (13.85%);
+closure-complete 2,696/20,965 (12.86%)
+over the last completed batch's recorded graph.** All-eBPF boot/BusyBox untested.
+
+
+| Metric | Last completed batch (`wk-20261010T132432Z`) |
+| --- | ---: |
+| Original IR functions measured / compiled | 20,965 / 13,932 |
+| Own-body admitted / closure-complete | 2904 / 2696 |
+| Auxiliary measured / compiled / admitted | 344 / 217 / 10 |
+| Common-core measured / compiled / admitted / closure-complete (of 1928) | 1926 / 779 / 73 / 59 |
+
+Compiler: `Ubuntu LLVM version 18.1.3`. Stock verifier on guest image SHA256 `b068d04e3e74`, BTF `2148e80a7b61`; unchanged limits.
+Guest build: `/workspaces/canonical/20261006-2d3e88d9f`.
+Source IR/BTF: `/workspaces/canonical/20261006-2d3e88d9f/`;
+[WK report](../../experiments/wk-whole-kernel/STATUS.md) and [published analysis](wk-runs/wk-20261010T132432Z.md) describe this completed stock batch.
+Frozen configured image: 21,462 ELF functions (497 lack original IR);
+closure-complete 2,704/21,462 (12.60%),
+including auxiliaries. 20,984 image names measured; other bodies
+remain unmeasured. The changed persistent ELF is not recounted.
+
+## Main failure stages
+
+| Failure stage | Functions | Leading classes |
+| --- | ---: | --- |
+| libbpf_failure | 9,507 | unresolved_symbol: 9,489; elf_section: 18 |
+| assembly-requirements | 4,623 | assembly: typed CPU/context storage binding required: 3,711 |
+| types | 2,168 | LLVM ERROR: unresolved indirect call target set before BPF code generation: 2,168 |
+| verifier_failure | 1,077 | pointer_provenance: 374 |
+| not_checked | 379 | load_entry: 379 |
+| codegen | 242 | unimplemented opcode: 109 |
+| link_failure | 64 | linked_types: 64 |
+| not_global | 1 | global_linkage: 1 |
+
+Loads require compiled callees. Classes are diagnostic observations.
+Stock checks a named global body even if a later callee rejects its load.
+Unchecked bodies add no admission. Load entries are never executed;
+source equivalence remains untested.
+
+## Core and closure join
+
+[CORE.md](../../experiments/m2-busybox-set/CORE.md) tracks this completed graph's dependencies; this batch uses 1,928 core functions.
+Coverage conjoins all reachable source and auxiliary bodies through cycles;
+missing bodies and open targets block callers.
+WK/M2 closure count agreement: True. Historical fixtures add no coverage.
+
+| Rule | Functions newly admitted | Differential test |
+| --- | --- | --- |
+| M2 results join; no compiler change | 0 | Report arithmetic / saved KVM verdict comparison; no new execution |
+| Whole-batch change | 38 gained, 0 lost; net +38. No per-rule attribution. | Owner's representative native/BPF KVM test required |
+
+Raw WK rows/graph/KVM logs: `results/wk-20261010T132432Z`; [WK analysis/CSV](wk-runs/wk-20261010T132432Z.md). M2 only read these saved records and compared prior `110731` verdicts.
+[Previous reports](2026-10-10-m2-busybox-set-rounds.md) and
+[historical fixture results](m2-closure-measurement-rounds.md)
+are excluded. [IDIOMS.md](../../experiments/m2-busybox-set/IDIOMS.md) is frozen. [Switching](../idioms/component-switching.md)
+remains obligations only; P10/VIEWS/model extensions are deferred under the
+[current phase](../implementation.md#current-phase-whole-image-batch-failures-fixed-by-cluster).
+
+[Counts CSV](../../experiments/m2-busybox-set/STATUS-132432-counts.csv); [changed functions CSV](../../experiments/m2-busybox-set/STATUS-132432-changes.csv).

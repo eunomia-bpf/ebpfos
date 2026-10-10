@@ -115,3 +115,11 @@ preempt_schedule_common,common_core,added
 preempt_schedule_notrace,common_core,added
 preempt_schedule_notrace_thunk,common_core,added
 preempt_schedule_thunk,common_core,added
+early_memblock,prior_plugin_155611:admitted,gained
+err_pos,prior_plugin_155611:admitted,gained
+filter_assign_type,prior_plugin_155611:admitted,gained
+init_rootfs,prior_plugin_155611:admitted,gained
+regex_match_middle,prior_plugin_155611:admitted,gained
+strict_iomem,prior_plugin_155611:admitted,gained
+tk_xtime_add,prior_plugin_155611:admitted,lost
+tk_xtime_add,prior_plugin_155611:closure_complete,lost

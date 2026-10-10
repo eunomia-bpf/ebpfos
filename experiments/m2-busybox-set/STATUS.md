@@ -1,61 +1,35 @@
 # BusyBox kernel: whole-image measurement
 
-**Stock own-body admitted 2,904/20,965 (13.85%);
-closure-complete 2,696/20,965 (12.86%)
-over the last completed batch's recorded graph.** All-eBPF boot/BusyBox untested.
+**Canonical WK `132432`: own-body admitted 2,904/20,965 (13.85%); closure-complete 2,696/20,965 (12.86%).** All-eBPF boot/BusyBox untested.
 
+| Metric | Canonical `132432` | Prior-plugin replay `155611` |
+| --- | ---: | ---: |
+| Original IR measured / compiled | 20,965 / 13,932 | 20,965 / 13,932 |
+| Own-body admitted / closure-complete | 2904 / 2696 | 2909 / 2695 |
+| Common-core measured / compiled / admitted / closed (of 1928) | 1926 / 779 / 73 / 59 | 1926 / 779 / 73 / 59 |
 
-| Metric | Last completed batch (`wk-20261010T132432Z`) |
-| --- | ---: |
-| Original IR functions measured / compiled | 20,965 / 13,932 |
-| Own-body admitted / closure-complete | 2904 / 2696 |
-| Auxiliary measured / compiled / admitted | 344 / 217 / 10 |
-| Common-core measured / compiled / admitted / closure-complete (of 1928) | 1926 / 779 / 73 / 59 |
+The replay changes only `loop-counts.so`, which contains two passes; no isolated heuristic attribution. Six bodies gain admission: `early_memblock`, `err_pos`, `filter_assign_type`, `init_rootfs`, `regex_match_middle`, `strict_iomem`. `tk_xtime_add` loses admission and closure. None belongs to the common core. The recorded dependency graphs match exactly. WK retains `132432` as canonical and returns to current sources; these are separate cohorts. [WK comparison/CSV](../../docs/history/wk-runs/wk-20261010T155611Z-delta.md) retains named verdicts, causes, timing and input context.
 
-Compiler: `Ubuntu LLVM version 18.1.3`. Stock verifier on guest image SHA256 `b068d04e3e74`, BTF `2148e80a7b61`; unchanged limits.
-Guest build: `/workspaces/canonical/20261006-2d3e88d9f`.
-Source IR/BTF: `/workspaces/canonical/20261006-2d3e88d9f/`;
-[WK report](../wk-whole-kernel/STATUS.md) and [published analysis](../../docs/history/wk-runs/wk-20261010T132432Z.md) describe this completed stock batch.
-Frozen configured image: 21,462 ELF functions (497 lack original IR);
-closure-complete 2,704/21,462 (12.60%),
-including auxiliaries. 20,984 image names measured; other bodies
-remain unmeasured. The changed persistent ELF is not recounted.
+Canonical LLVM 18.1.3 IR/BTF; stock guest image `b068d04e3e74`, BTF `2148e80a7b61`, unchanged limits. Inputs: `/workspaces/canonical/20261006-2d3e88d9f/`; no canonical copies. Canonical auxiliary measured/compiled/admitted: 344/217/10. Frozen image: 21,462 ELF names, including 497 absent from original IR; 20,984 image names measured, 2,704 closed including auxiliaries. Persistent ELF changes are not recounted.
 
-## Main failure stages
+## Main canonical failure stages
 
-| Failure stage | Functions | Leading classes |
+| Stage | Functions | Leading class |
 | --- | ---: | --- |
-| libbpf_failure | 9,507 | unresolved_symbol: 9,489; elf_section: 18 |
-| assembly-requirements | 4,623 | assembly: typed CPU/context storage binding required: 3,711 |
-| types | 2,168 | LLVM ERROR: unresolved indirect call target set before BPF code generation: 2,168 |
-| verifier_failure | 1,077 | pointer_provenance: 374 |
+| libbpf_failure | 9507 | unresolved_symbol: 9489; elf_section: 18 |
+| assembly-requirements | 4623 | typed CPU/context storage binding: 3711 |
+| types | 2168 | unresolved indirect target set: 2168 |
+| verifier_failure | 1077 | pointer_provenance: 374 |
 | not_checked | 379 | load_entry: 379 |
 | codegen | 242 | unimplemented opcode: 109 |
 | link_failure | 64 | linked_types: 64 |
 | not_global | 1 | global_linkage: 1 |
 
-Loads require compiled callees. Classes are diagnostic observations.
-Stock checks a named global body even if a later callee rejects its load.
-Unchecked bodies add no admission. Load entries are never executed;
-source equivalence remains untested.
+[CORE](CORE.md) and [counts CSV](STATUS-132432-counts.csv) join original/auxiliary named stock verdicts through every reachable body and cycle; missing bodies/open targets block callers. Both closure counts agree independently with WK. Named-body admission can precede later callee rejection; unchecked bodies add no admission. Entries are never executed; source equivalence remains untested.
 
-## Core and closure join
-
-[CORE.md](CORE.md) tracks this completed graph's dependencies; this batch uses 1,928 core functions.
-Coverage conjoins all reachable source and auxiliary bodies through cycles;
-missing bodies and open targets block callers.
-WK/M2 closure count agreement: True. Historical fixtures add no coverage.
-
-| Rule | Functions newly admitted | Differential test |
+| Rule / comparison | Functions newly admitted | Differential test |
 | --- | --- | --- |
-| M2 results join; no compiler change | 0 | Report arithmetic / saved KVM verdict comparison; no new execution |
-| Whole-batch change | 38 gained, 0 lost; net +38. No per-rule attribution. | Owner's representative native/BPF KVM test required |
+| Canonical full-batch change from `110731` | 38 gained, 0 lost; no per-rule attribution | Owner representative native/eBPF KVM test required |
+| Prior-plugin replay versus canonical | 6 gained, 1 lost; net +5; closures −1 | Saved stock KVM verdict comparison; no entry execution or new M2 run |
 
-Raw WK rows/graph/KVM logs: `results/wk-20261010T132432Z`; [WK analysis/CSV](../../docs/history/wk-runs/wk-20261010T132432Z.md). M2 only read these saved records and compared prior `110731` verdicts.
-[Previous reports](../../docs/history/2026-10-10-m2-busybox-set-rounds.md) and
-[historical fixture results](../../docs/history/m2-closure-measurement-rounds.md)
-are excluded. [IDIOMS.md](IDIOMS.md) is frozen. [Switching](../../docs/idioms/component-switching.md)
-remains obligations only; P10/VIEWS/model extensions are deferred under the
-[current phase](../../docs/implementation.md#current-phase-whole-image-batch-failures-fixed-by-cluster).
-
-[Counts CSV](STATUS-132432-counts.csv); [changed functions CSV](STATUS-132432-changes.csv).
+Raw: `results/wk-20261010T132432Z/`, `results/wk-20261010T155611Z/`. [Canonical WK analysis/CSV](../../docs/history/wk-runs/wk-20261010T132432Z.md); [changed names CSV](STATUS-132432-changes.csv); [history](../../docs/history/2026-10-10-m2-busybox-set-rounds.md). Historical fixtures add no coverage. [IDIOMS](IDIOMS.md) and [switching obligations](../../docs/idioms/component-switching.md) remain frozen; P10/VIEWS/model extensions deferred.
