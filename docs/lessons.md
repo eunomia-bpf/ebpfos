@@ -634,7 +634,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 - [A call-binding report counted unknown writes but omitted their source sites](lessons/field-binding-write-site-publication.md) — Publishing existing store rows and unknown reasons made unresolved binding counts attributable without changing target decisions.
 
-- [Inlining broke a shape assertion while preserving its safety discriminator](lessons/optimization-shape-versus-semantic-negative-control.md) — A test that requires an intermediate call to remain can fail after valid inlining even when the intended negative safety property is still enforced.
+- [Inlining broke a shape assertion while preserving its safety discriminator](lessons/optimization-shape-versus-semantic-negative-control.md) — September 20 replaced the transient call regex with a forbidden-identity payload check; broader admission remains separate.
 - [Register assignments were mistaken for result fields](lessons/verifier-register-traces-versus-key-data.md) — Guest key-data parsing excluded verifier register-state tokens that had been mistaken for published measurements.
 
 - [An unroll request left an admitted bounded inspection loop](lessons/unroll-request-retained-loop.md) — Final bytecode and stock logs established the retained loop despite source unroll hints and compiler warnings.
@@ -721,7 +721,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [A resolved name was counted before its targets were followed](lessons/barrier-dependency-closure.md) — Static-call graph correction reduced an apparent 4,998 removals to 53.
 - [A -524 test-run return was not execution](lessons/test-run-not-execution.md) — Stock admission and unsupported syscall test-run needed separate results, including the register-alternative control.
 - [Admitted objects were offered to a guest without composition devices](lessons/composition-prerequisites.md) — An admission image may lack the runtime needed to invoke its objects.
-- [Synthetic probes were counted as source admission](lessons/source-less-admissions.md) — Specialized or empty entries did not establish the original function body.
+- [Synthetic probes were counted as source admission](lessons/source-less-admissions.md) — Specialized, synthetic or empty entries and partial placement timings did not establish original Linux bodies or full installation cost.
 - [The verifier checked a different program from the one executed](lessons/verified-executed-program-divergence.md) — Substituted values/calls and restored terminal backedges changed the checked subject; an auxiliary range shortcut was withdrawn despite reproducible source.
 - [Different cohorts and recipes were compared as one compiler delta](lessons/measurement-identity-drift.md) — Changing inputs, source selection or execution windows invalidated causal gains.
 - [An unchanged pass still changed the compilation input](lessons/noop-bitcode-roundtrip.md) — Preserve the original bitcode input when a pass makes no change, and isolate serialization effects.

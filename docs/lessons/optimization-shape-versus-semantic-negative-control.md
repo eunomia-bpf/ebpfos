@@ -6,6 +6,8 @@ A test that requires an intermediate call to remain can fail after valid inlinin
 
 The [September 19 raw contract record](https://github.com/eunomia-bpf/ebpfos/blob/5123cb1e/results/b82bb75-negative-contract-20260919/README.md) captured the exact failing assertRegex: transformed reject_stack_pointer_identity no longer called pointer_bucket. The next assertion, requiring no ebpfos.identity in that stack-derived case, passed. The full transformed module contained zero pointer_bucket definitions; the non-stack consume_inode still received identity while the stack case did not. Captured IR and the documented unittest command are under `results/b82bb75-negative-contract-20260919/`. These are host compiler/test observations, not new stock admissions or runtime pointer authority.
 
+The final assertion repair is retained on September 20 in [ed7c0898](https://github.com/eunomia-bpf/ebpfos/commit/ed7c089825131cf07eaf6994c245b5f789d2d8c2). It removed the `call .*@pointer_bucket` regex, kept the stack body's `ebpfos.identity` absence check, and added a payload check excluding the stack-derived caller from all arena-pointer identity records. The existing positive record remained. The commit reports the exact sidecar test passing and the file's assertion failures falling from two to zero, with ten API/header build errors still present in other checks. This is a completed host assertion repair, not zero failures across the entire compiler suite or stock admission of that pointer path.
+
 ## Root cause
 
 The failing predicate checked the presence of an intermediate call after optimization rather than the forbidden identity-minting result. The raw record directly distinguishes the broken shape assertion from the still-working semantic discriminator.
@@ -16,7 +18,7 @@ Pinning a particular IR shape is easy but brittle under legitimate optimization.
 
 ## Decision and rule location
 
-The record diagnosed the shape assertion; it does not report a completed test-suite repair. [Design Compilation and P3/P4](../design.md) owns faithful lowering and safe actual effects; [AGENTS.md Safety invariant](../../AGENTS.md) owns honest failures. The historical exact assertion’s final repair is unrecorded in this evidence.
+The September 19 record diagnosed the shape assertion; the [September 20 patch](https://github.com/eunomia-bpf/ebpfos/commit/ed7c089825131cf07eaf6994c245b5f789d2d8c2) repaired that assertion while retaining the negative effect and positive counterpart. [Design Compilation and P3/P4](../design.md) owns faithful lowering and safe actual effects; [AGENTS.md Safety invariant](../../AGENTS.md) owns honest failures. Separate suite errors and actual compiled-pointer admission do not become successes from this repair.
 
 ## Notice it early
 
