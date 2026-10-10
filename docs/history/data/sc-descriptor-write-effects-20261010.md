@@ -33,3 +33,5 @@ Reader inspection version: 9.
 Table format revision: 2.
 
 CSV extracts: [sc-descriptor-write-effects-20261010.001.csv](sc-descriptor-write-effects-20261010.001.csv).
+
+The later [completed archive record](sc-descriptor-write-effects-20261010.tar.gz.md) analyzes subsequently saved outputs. This preparation record does not retrospectively claim those results. Its directory was archived by the owner; the index records absence without freed-space credit from this lane.

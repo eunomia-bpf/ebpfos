@@ -2,6 +2,8 @@
 
 Recorded 2026-10-10 from `results/sc-descriptor-write-effects-20261010.tar.gz`. Run date 2026-10-10 (name); lane SC. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
+This completed archive contains paired C++ source-effect queries over the requested canonical Linux functions and host controls. Decoded SIDT/SGDT retain their complete destination write spans; only complete data-only storage can exclude callback-field effects. Short, overlapping and unclassified destinations stay unresolved. The selected summaries change while assembly memory attributes remain unchanged. Initial snapshot/control build failures precede corrected passing outputs. The CSV preserves these observations and the explicit kvm_executed=false check. This attribution prerequisite closes neither the leading APIC/clock bindings nor a containing WK admission delta.
+
 The existing committed document records experiment context and inputs:
 
 From [experiments/sc-static-calls/descriptor-write-effects.md](../../../experiments/sc-static-calls/descriptor-write-effects.md):
@@ -45,3 +47,5 @@ Reader inspection version: 9.
 Table format revision: 2.
 
 CSV extracts: [sc-descriptor-write-effects-20261010.tar.gz.001.csv](sc-descriptor-write-effects-20261010.tar.gz.001.csv).
+
+The published [experiment analysis](../../../experiments/sc-static-calls/descriptor-write-effects.md) and [experiment CSV](../../../experiments/sc-static-calls/descriptor-write-effects-20261010.csv) preserve the measured scope and earlier failures.

@@ -2,11 +2,12 @@
 
 Recorded 2026-10-10 from `results/px1-mapping-copy-third-fault-20261010a`. Run date 2026-10-10 (name); lane PX1. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is px1 mapping copy third fault 20261010a. The commands, tables and diagnostics below define the recoverable scope.
+This native KVM control extends mapped-source copying across repeated sleeping faults, unmapping/rebinding and a third fault. The client compares copy_from_user and its no-tail-zeroing form with offsets, prefix lengths and mapped object versions; it records returned progress, destination snapshots, fault-time references, mapping lifetimes and cleanup. The saved client reports pass and guest exit zero, while the native module reports balanced object/page/pin cleanup. These are native carrier observations, not compiled-component replacement, BPF admission or a switching proof. Kernel notices interrupt some serial data fields; this CSV retains the original fragments rather than claiming complete reconstruction. Raw stays held until a published parsing view resolves those key-data fragments.
 
 Recorded command/input/tool observations:
 
-- `px1-mapping-copy-third-fault-20261010a/console.log.gz`: Booting from ROM...[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+- `px1-mapping-copy-third-fault-20261010a/console.log.gz`: Booting from ROM...
+[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
 
 Observed results (source statements, including failed attempts):
 

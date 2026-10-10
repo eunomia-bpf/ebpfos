@@ -1,0 +1,4 @@
+member,source_line,record,key,value
+p-mc-index-20261010/proof.json,0,failed_attempt_output,empty_file,true
+p-mc-index-20261010/proof.log,0,failed_attempt_diagnostic,error,LLVM ERROR: cannot read linker map
+p-mc-index-20261010/reproduction.txt,0,failed_attempt_context,explanation,Initial proof used nonexistent vmlinux.map; actual canonical map is linker.map; corrected probe logs retained
