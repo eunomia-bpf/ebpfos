@@ -42,3 +42,6 @@ u-cpu-storage-20261009/summary.json,0,json,host.baseline_local_controls,aborted;
 u-cpu-storage-20261009/summary.json,0,json,host.repaired_local_checks,690
 u-cpu-storage-20261009/summary.json,0,json,host.new_KVM_claim,false
 u-cpu-storage-20261009/summary.json,0,json,read_failure,WK completed and removed its prepared IR before the return-alias prepared-image comparison; that invocation returned 1. Both return-alias variants were then compared using the canonical IR in place.
+u-cpu-storage-20261009.tar.gz:artifact-counts,0,json,regular_files,3
+u-cpu-storage-20261009.tar.gz:artifact-counts,0,json,member_bytes,2441
+u-cpu-storage-20261009.tar.gz:artifact-counts,0,json,extensions..json,3

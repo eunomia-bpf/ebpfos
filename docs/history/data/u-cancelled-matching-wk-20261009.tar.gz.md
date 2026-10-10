@@ -13,22 +13,22 @@ Observed results (source statements, including failed attempts):
 - `wrapper/completion-report-process.json`: status=waiting for full round
 - `wrapper/cancellation.json`: status=cancelled at coordinator request; WK is sole full run
 - `wrapper/cancellation.json`: admission_verdicts=0
-- `cancelled-round/rows/9997.json.gz`: admitted=false
-- `cancelled-round/rows/9998.json.gz`: admitted=false
 - `cancelled-round/rows/9999.json.gz`: admitted=false
+- `u-cancelled-matching-wk-20261009.tar.gz:artifact-counts`: regular_files=131183
+- `u-cancelled-matching-wk-20261009.tar.gz:artifact-counts`: member_bytes=46683696
 
-The extract contains 181,108 observation/field/table rows from 19871 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 181,126 observation/field/table rows from 19873 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Inspection listed 131,183 regular files and read 19,874 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 131,183 regular files and read 19,875 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
 
-Extraction limitations; raw is retained for further review:
+Reader inspection version: 9.
 
-- cancelled-round/functions.tsv.gz: decompressed text exceeds 2000000 bytes bytes of text not read
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [u-cancelled-matching-wk-20261009.tar.gz.001.csv](u-cancelled-matching-wk-20261009.tar.gz.001.csv), [u-cancelled-matching-wk-20261009.tar.gz.002.csv](u-cancelled-matching-wk-20261009.tar.gz.002.csv), [u-cancelled-matching-wk-20261009.tar.gz.003.csv](u-cancelled-matching-wk-20261009.tar.gz.003.csv), [u-cancelled-matching-wk-20261009.tar.gz.004.csv](u-cancelled-matching-wk-20261009.tar.gz.004.csv), [u-cancelled-matching-wk-20261009.tar.gz.005.csv](u-cancelled-matching-wk-20261009.tar.gz.005.csv), [u-cancelled-matching-wk-20261009.tar.gz.006.csv](u-cancelled-matching-wk-20261009.tar.gz.006.csv), [u-cancelled-matching-wk-20261009.tar.gz.007.csv](u-cancelled-matching-wk-20261009.tar.gz.007.csv), [u-cancelled-matching-wk-20261009.tar.gz.008.csv](u-cancelled-matching-wk-20261009.tar.gz.008.csv), [u-cancelled-matching-wk-20261009.tar.gz.009.csv](u-cancelled-matching-wk-20261009.tar.gz.009.csv), [u-cancelled-matching-wk-20261009.tar.gz.010.csv](u-cancelled-matching-wk-20261009.tar.gz.010.csv), [u-cancelled-matching-wk-20261009.tar.gz.011.csv](u-cancelled-matching-wk-20261009.tar.gz.011.csv), [u-cancelled-matching-wk-20261009.tar.gz.012.csv](u-cancelled-matching-wk-20261009.tar.gz.012.csv), [u-cancelled-matching-wk-20261009.tar.gz.013.csv](u-cancelled-matching-wk-20261009.tar.gz.013.csv).

@@ -199,3 +199,6 @@ u-local-memory-20261009/summary.json,0,json,notes[1],First differential used the
 u-local-memory-20261009/summary.json,0,json,notes[2],Corrected name corpus missed the scaled-metric branch; final corpus selects all indices 48..55 and contains 512 scaled cases and 39 scaled writes.
 u-local-memory-20261009/summary.json,0,json,notes[3],Native body matches original extracted body under LLVM diff.
 u-local-memory-20261009/summary.json,0,json,notes[4],Task/current-CPU storage identity and reference lifetime remain unresolved.
+u-local-memory-20261009.tar.gz:artifact-counts,0,json,regular_files,3
+u-local-memory-20261009.tar.gz:artifact-counts,0,json,member_bytes,9524
+u-local-memory-20261009.tar.gz:artifact-counts,0,json,extensions..json,3

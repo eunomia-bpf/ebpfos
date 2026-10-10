@@ -100,3 +100,6 @@ u-percpu-callviews-20261009/summary.json,0,json,canonical_representative_load.ra
 u-percpu-callviews-20261009/summary.json,0,json,differential_limits,"Original native Linux IR body runs in a separate user process with private instances and a source offset table. The BPF export receives the corresponding instance slot. Tests cover explicit CPU selection and null writes, not current-task pointer recovery, migration or an all-eBPF boot."
 u-percpu-callviews-20261009/summary.json,0,json,canonical_loads,canonical/loads.json
 u-percpu-callviews-20261009/summary.json,0,json,differential,differential.json
+u-percpu-callviews-20261009.tar.gz:artifact-counts,0,json,regular_files,2
+u-percpu-callviews-20261009.tar.gz:artifact-counts,0,json,member_bytes,4081
+u-percpu-callviews-20261009.tar.gz:artifact-counts,0,json,extensions..json,2

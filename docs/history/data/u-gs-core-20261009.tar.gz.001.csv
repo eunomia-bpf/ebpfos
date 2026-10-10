@@ -16,3 +16,6 @@ u-gs-core-20261009/summary.json,0,json,full_wk,results/wk-20261009T200059Z
 u-gs-core-20261009/summary.json,0,json,full_admission_delta,pending
 u-gs-core-20261009/summary.json,0,json,compiler_rule_changed,false
 u-gs-core-20261009/summary.json,0,json,limits,Private scalar template at native GS base zero; current compiled instance. Pinned CPU 1; no concurrency or pointer-lifetime claim.
+u-gs-core-20261009.tar.gz:artifact-counts,0,json,regular_files,1
+u-gs-core-20261009.tar.gz:artifact-counts,0,json,member_bytes,724
+u-gs-core-20261009.tar.gz:artifact-counts,0,json,extensions..json,1

@@ -124,3 +124,6 @@ u-literal-effects-20261009/summary.json,0,json,whole_wk_gain,null
 u-literal-effects-20261009/summary.json,0,json,whole_wk_status,pending; 212020Z already frozen before rule
 u-literal-effects-20261009/summary.json,0,json,regressions,original 14 U restored in completed 181325Z; no later completed WK verdict
 u-literal-effects-20261009/summary.json,0,json,raw_archive,results/u-literal-effects-20261009.tar.gz
+u-literal-effects-20261009.tar.gz:artifact-counts,0,json,regular_files,1
+u-literal-effects-20261009.tar.gz:artifact-counts,0,json,member_bytes,5079
+u-literal-effects-20261009.tar.gz:artifact-counts,0,json,extensions..json,1

@@ -1,4 +1,11 @@
 member,line_in_preview,record,key,value
+cancelled-round/rows/14004.json.gz,0,json,compiler_stage,assembly-requirements
+cancelled-round/rows/14004.json.gz,0,json,compiler_message,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in perf_trace_writeback_inode_template
+cancelled-round/rows/14004.json.gz,0,json,instructions,null
+cancelled-round/rows/14004.json.gz,0,json,admitted,false
+cancelled-round/rows/14004.json.gz,0,json,verification,pending
+cancelled-round/rows/14004.json.gz,0,json,shared_state_external,true
+cancelled-round/rows/14005.json.gz,0,json,id,14005
 cancelled-round/rows/14005.json.gz,0,json,function,trace_event_raw_event_writeback_folio_template
 cancelled-round/rows/14005.json.gz,0,json,compiled,true
 cancelled-round/rows/14005.json.gz,0,json,compiler_stage,compiled
@@ -14716,13 +14723,3 @@ cancelled-round/rows/15477.json.gz,0,json,shared_state_external,true
 cancelled-round/rows/15478.json.gz,0,json,id,15478
 cancelled-round/rows/15478.json.gz,0,json,function,hmac_sha256_final
 cancelled-round/rows/15478.json.gz,0,json,compiled,true
-cancelled-round/rows/15478.json.gz,0,json,compiler_stage,compiled
-cancelled-round/rows/15478.json.gz,0,json,compiler_message,
-cancelled-round/rows/15478.json.gz,0,json,instructions,3
-cancelled-round/rows/15478.json.gz,0,json,admitted,false
-cancelled-round/rows/15478.json.gz,0,json,verification,pending
-cancelled-round/rows/15478.json.gz,0,json,shared_state_external,true
-cancelled-round/rows/15479.json.gz,0,json,id,15479
-cancelled-round/rows/15479.json.gz,0,json,function,hmac_sha256
-cancelled-round/rows/15479.json.gz,0,json,compiled,true
-cancelled-round/rows/15479.json.gz,0,json,compiler_stage,compiled

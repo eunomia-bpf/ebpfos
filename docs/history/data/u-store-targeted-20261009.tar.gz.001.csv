@@ -38,3 +38,6 @@ u-store-targeted-20261009/summary.json,0,json,full_wk_gain,pending; WK alone run
 u-store-targeted-20261009/summary.json,0,json,limits,sequential numeric counter state; no reference ownership transfer or concurrency claim
 u-store-targeted-20261009/summary.json,0,json,trace_writer,"trace_seq_putc follows its stored buffer pointer; requires pointee authority, not merely a scalar write extent"
 u-store-targeted-20261009/summary.json,0,json,initial_failures,missing libbpf include path; native asm requires the existing writer-view option; retained raw
+u-store-targeted-20261009.tar.gz:artifact-counts,0,json,regular_files,1
+u-store-targeted-20261009.tar.gz:artifact-counts,0,json,member_bytes,1708
+u-store-targeted-20261009.tar.gz:artifact-counts,0,json,extensions..json,1

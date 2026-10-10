@@ -1,4 +1,12 @@
 member,line_in_preview,record,key,value
+cancelled-round/rows/3475.json.gz,0,json,function,wq_cpumask_store
+cancelled-round/rows/3475.json.gz,0,json,compiled,false
+cancelled-round/rows/3475.json.gz,0,json,compiler_stage,assembly-requirements
+cancelled-round/rows/3475.json.gz,0,json,compiler_message,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in wq_cpumask_store
+cancelled-round/rows/3475.json.gz,0,json,instructions,null
+cancelled-round/rows/3475.json.gz,0,json,admitted,false
+cancelled-round/rows/3475.json.gz,0,json,verification,pending
+cancelled-round/rows/3475.json.gz,0,json,shared_state_external,true
 cancelled-round/rows/3476.json.gz,0,json,id,3476
 cancelled-round/rows/3476.json.gz,0,json,function,wq_affn_scope_show
 cancelled-round/rows/3476.json.gz,0,json,compiled,false
@@ -14762,13 +14770,3 @@ cancelled-round/rows/4951.json.gz,0,json,shared_state_external,true
 cancelled-round/rows/4952.json.gz,0,json,id,4952
 cancelled-round/rows/4952.json.gz,0,json,function,__bpf_trace_contention_end
 cancelled-round/rows/4952.json.gz,0,json,compiled,true
-cancelled-round/rows/4952.json.gz,0,json,compiler_stage,compiled
-cancelled-round/rows/4952.json.gz,0,json,compiler_message,
-cancelled-round/rows/4952.json.gz,0,json,instructions,3
-cancelled-round/rows/4952.json.gz,0,json,admitted,false
-cancelled-round/rows/4952.json.gz,0,json,verification,pending
-cancelled-round/rows/4952.json.gz,0,json,shared_state_external,true
-cancelled-round/rows/4953.json.gz,0,json,id,4953
-cancelled-round/rows/4953.json.gz,0,json,function,__bpf_trace_contention_begin
-cancelled-round/rows/4953.json.gz,0,json,compiled,true
-cancelled-round/rows/4953.json.gz,0,json,compiler_stage,compiled

@@ -251,3 +251,6 @@ u-bit-effects-20261009/summary.json,0,json,limits[2],The four cpumask bodies cur
 u-bit-effects-20261009/summary.json,0,json,limits[3],Initial multi-object guest lost three records and hit one ENOMEM; individual retries are consolidated and both attempts retained.
 u-bit-effects-20261009/summary.json,0,json,limits[4],The initial CPUID differential has no observed bitmap updates on this CPU. Scheduler init_rt_rq is the representative write-path test.
 u-bit-effects-20261009/summary.json,0,json,limits[5],Sequential instruction-family comparisons do not prove concurrent linearizability.
+u-bit-effects-20261009.tar.gz:artifact-counts,0,json,regular_files,3
+u-bit-effects-20261009.tar.gz:artifact-counts,0,json,member_bytes,9071
+u-bit-effects-20261009.tar.gz:artifact-counts,0,json,extensions..json,3

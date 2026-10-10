@@ -36,3 +36,6 @@ u-wk-acceptance-20261009/full-wk-acceptance.json,0,json,differential_raw[0],resu
 u-wk-acceptance-20261009/full-wk-acceptance.json,0,json,differential_raw[1],results/u-writer-next3-20261009.tar.gz
 u-wk-acceptance-20261009/full-wk-acceptance.json,0,json,differential_raw[2],results/u-writer-next4-20261009.tar.gz
 u-wk-acceptance-20261009/full-wk-acceptance.json,0,json,differential_raw[3],results/u-pointer-difference-20261009.tar.gz
+u-wk-acceptance-20261009.tar.gz:artifact-counts,0,json,regular_files,2
+u-wk-acceptance-20261009.tar.gz:artifact-counts,0,json,member_bytes,1504
+u-wk-acceptance-20261009.tar.gz:artifact-counts,0,json,extensions..json,2

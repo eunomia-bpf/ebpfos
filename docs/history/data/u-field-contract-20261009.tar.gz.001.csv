@@ -14,3 +14,6 @@ u-field-contract-20261009/summary.json,0,json,core_remaining_examples.get_push_t
 u-field-contract-20261009/summary.json,0,json,opcode_cluster_recorded.unimplemented_opcode_22,104
 u-field-contract-20261009/summary.json,0,json,opcode_cluster_recorded.canonical_return_address_descriptor,absent; matching-image compilation already recorded
 u-field-contract-20261009/summary.json,0,json,checks,Read existing WK rows and derived units only; no full run or compile/load batch launched.
+u-field-contract-20261009.tar.gz:artifact-counts,0,json,regular_files,1
+u-field-contract-20261009.tar.gz:artifact-counts,0,json,member_bytes,902
+u-field-contract-20261009.tar.gz:artifact-counts,0,json,extensions..json,1

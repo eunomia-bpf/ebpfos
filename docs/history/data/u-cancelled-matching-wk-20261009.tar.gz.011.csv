@@ -1,4 +1,11 @@
 member,line_in_preview,record,key,value
+cancelled-round/rows/6390.json.gz,0,json,function,schedule_timeout_interruptible
+cancelled-round/rows/6390.json.gz,0,json,compiled,false
+cancelled-round/rows/6390.json.gz,0,json,compiler_stage,assembly-requirements
+cancelled-round/rows/6390.json.gz,0,json,compiler_message,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in schedule_timeout_interruptible
+cancelled-round/rows/6390.json.gz,0,json,instructions,null
+cancelled-round/rows/6390.json.gz,0,json,admitted,false
+cancelled-round/rows/6390.json.gz,0,json,verification,pending
 cancelled-round/rows/6390.json.gz,0,json,shared_state_external,true
 cancelled-round/rows/6391.json.gz,0,json,id,6391
 cancelled-round/rows/6391.json.gz,0,json,function,schedule_timeout_idle
@@ -14684,12 +14691,3 @@ cancelled-round/rows/786.json.gz,0,json,function,do_int3_user
 cancelled-round/rows/786.json.gz,0,json,compiled,false
 cancelled-round/rows/786.json.gz,0,json,compiler_stage,assembly-requirements
 cancelled-round/rows/786.json.gz,0,json,compiler_message,error: unlowered x86 assembly: opcode=STI; instruction or operand lowering required in do_int3_user
-cancelled-round/rows/786.json.gz,0,json,instructions,null
-cancelled-round/rows/786.json.gz,0,json,admitted,false
-cancelled-round/rows/786.json.gz,0,json,verification,pending
-cancelled-round/rows/786.json.gz,0,json,shared_state_external,true
-cancelled-round/rows/7860.json.gz,0,json,id,7860
-cancelled-round/rows/7860.json.gz,0,json,function,clear_event_triggers
-cancelled-round/rows/7860.json.gz,0,json,compiled,false
-cancelled-round/rows/7860.json.gz,0,json,compiler_stage,types
-cancelled-round/rows/7860.json.gz,0,json,compiler_message,LLVM ERROR: unresolved indirect call target set before BPF code generation

@@ -31,3 +31,6 @@ u-field-effects-20261009/summary.json,0,json,pending_full_WK,212020 is still pre
 u-field-effects-20261009/summary.json,0,json,prior_differential,results/u-record-effects-20261009.tar.gz: 4096 pairs / zero differences; not rerun in this test-only step
 u-field-effects-20261009/summary.json,0,json,timer_contract_diagnostic,inspect-qualified.log: current frozen hrtimer_update_next_event and __hrtimer_get_next_event both carry required 640-byte record writer contracts; older WK181325 rejected readonly root stores
 u-field-effects-20261009/summary.json,0,json,raw_archive,results/u-field-effects-20261009.tar.gz
+u-field-effects-20261009.tar.gz:artifact-counts,0,json,regular_files,1
+u-field-effects-20261009.tar.gz:artifact-counts,0,json,member_bytes,1798
+u-field-effects-20261009.tar.gz:artifact-counts,0,json,extensions..json,1

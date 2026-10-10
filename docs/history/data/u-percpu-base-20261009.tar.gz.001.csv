@@ -37,3 +37,6 @@ u-percpu-base-20261009/summary.json,0,json,differential,not run: typed-base prer
 u-percpu-base-20261009/summary.json,0,json,type_failure,[6361] PTR (anon) type_id=4367 Invalid type_id
 u-percpu-base-20261009/summary.json,0,json,write_failure,R6 cannot write into rdonly_mem
 u-percpu-base-20261009/summary.json,0,json,scalar_base_failure,R1 invalid mem access 'scalar'
+u-percpu-base-20261009.tar.gz:artifact-counts,0,json,regular_files,1
+u-percpu-base-20261009.tar.gz:artifact-counts,0,json,member_bytes,1933
+u-percpu-base-20261009.tar.gz:artifact-counts,0,json,extensions..json,1

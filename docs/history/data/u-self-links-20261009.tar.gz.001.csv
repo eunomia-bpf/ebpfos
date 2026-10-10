@@ -39,3 +39,6 @@ u-self-links-20261009/summary.json,0,json,differential.last_stop,"MISSING_GLOBAL
 u-self-links-20261009/summary.json,0,json,differential.observation_fields,208
 u-self-links-20261009/summary.json,0,json,differential.observation_windows,42
 u-self-links-20261009/summary.json,0,json,new_narrow_contracts,frozen by operator instruction 2026-10-10
+u-self-links-20261009.tar.gz:artifact-counts,0,json,regular_files,1
+u-self-links-20261009.tar.gz:artifact-counts,0,json,member_bytes,2153
+u-self-links-20261009.tar.gz:artifact-counts,0,json,extensions..json,1

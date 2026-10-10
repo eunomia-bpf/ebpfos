@@ -1,4 +1,13 @@
 member,line_in_preview,record,key,value
+cancelled-round/rows/786.json.gz,0,json,instructions,null
+cancelled-round/rows/786.json.gz,0,json,admitted,false
+cancelled-round/rows/786.json.gz,0,json,verification,pending
+cancelled-round/rows/786.json.gz,0,json,shared_state_external,true
+cancelled-round/rows/7860.json.gz,0,json,id,7860
+cancelled-round/rows/7860.json.gz,0,json,function,clear_event_triggers
+cancelled-round/rows/7860.json.gz,0,json,compiled,false
+cancelled-round/rows/7860.json.gz,0,json,compiler_stage,types
+cancelled-round/rows/7860.json.gz,0,json,compiler_message,LLVM ERROR: unresolved indirect call target set before BPF code generation
 cancelled-round/rows/7860.json.gz,0,json,instructions,null
 cancelled-round/rows/7860.json.gz,0,json,admitted,false
 cancelled-round/rows/7860.json.gz,0,json,verification,pending
@@ -14862,13 +14871,3 @@ cancelled-round/rows/9346.json.gz,0,json,instructions,null
 cancelled-round/rows/9346.json.gz,0,json,admitted,false
 cancelled-round/rows/9346.json.gz,0,json,verification,pending
 cancelled-round/rows/9346.json.gz,0,json,shared_state_external,true
-cancelled-round/rows/9347.json.gz,0,json,id,9347
-cancelled-round/rows/9347.json.gz,0,json,function,__bpf_lru_node_move
-cancelled-round/rows/9347.json.gz,0,json,compiled,true
-cancelled-round/rows/9347.json.gz,0,json,compiler_stage,compiled
-cancelled-round/rows/9347.json.gz,0,json,compiler_message,
-cancelled-round/rows/9347.json.gz,0,json,instructions,37
-cancelled-round/rows/9347.json.gz,0,json,admitted,false
-cancelled-round/rows/9347.json.gz,0,json,verification,pending
-cancelled-round/rows/9347.json.gz,0,json,shared_state_external,true
-cancelled-round/rows/9348.json.gz,0,json,id,9348

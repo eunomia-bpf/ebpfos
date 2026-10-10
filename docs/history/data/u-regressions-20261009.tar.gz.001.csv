@@ -219,3 +219,6 @@ u-regressions-20261009/summary.json,0,json,representative_files.native-driver.bc
 u-regressions-20261009/summary.json,0,json,representative_files.native-driver.bc.sha256,0a844bcf639f2ab185aa4cacbfc60e32a0dbefd891c9e993c27b6933400ed23a
 u-regressions-20261009/summary.json,0,json,representative_files.original.bc.bytes,6648
 u-regressions-20261009/summary.json,0,json,representative_files.original.bc.sha256,cbd4840f937be6e74a90acfce7ce6a844b8343407c2f24031b27582779e2c1e6
+u-regressions-20261009.tar.gz:artifact-counts,0,json,regular_files,2
+u-regressions-20261009.tar.gz:artifact-counts,0,json,member_bytes,7817
+u-regressions-20261009.tar.gz:artifact-counts,0,json,extensions..json,2

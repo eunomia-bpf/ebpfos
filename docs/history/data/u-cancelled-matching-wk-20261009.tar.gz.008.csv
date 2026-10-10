@@ -1,4 +1,13 @@
 member,line_in_preview,record,key,value
+cancelled-round/rows/20299.json.gz,0,json,instructions,null
+cancelled-round/rows/20299.json.gz,0,json,admitted,false
+cancelled-round/rows/20299.json.gz,0,json,verification,pending
+cancelled-round/rows/20299.json.gz,0,json,shared_state_external,true
+cancelled-round/rows/203.json.gz,0,json,id,203
+cancelled-round/rows/203.json.gz,0,json,function,x86_setup_perfctr
+cancelled-round/rows/203.json.gz,0,json,compiled,false
+cancelled-round/rows/203.json.gz,0,json,compiler_stage,types
+cancelled-round/rows/203.json.gz,0,json,compiler_message,LLVM ERROR: unresolved indirect call target set before BPF code generation
 cancelled-round/rows/203.json.gz,0,json,instructions,null
 cancelled-round/rows/203.json.gz,0,json,admitted,false
 cancelled-round/rows/203.json.gz,0,json,verification,pending
@@ -14530,11 +14539,3 @@ cancelled-round/rows/3474.json.gz,0,json,admitted,false
 cancelled-round/rows/3474.json.gz,0,json,verification,pending
 cancelled-round/rows/3474.json.gz,0,json,shared_state_external,true
 cancelled-round/rows/3475.json.gz,0,json,id,3475
-cancelled-round/rows/3475.json.gz,0,json,function,wq_cpumask_store
-cancelled-round/rows/3475.json.gz,0,json,compiled,false
-cancelled-round/rows/3475.json.gz,0,json,compiler_stage,assembly-requirements
-cancelled-round/rows/3475.json.gz,0,json,compiler_message,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in wq_cpumask_store
-cancelled-round/rows/3475.json.gz,0,json,instructions,null
-cancelled-round/rows/3475.json.gz,0,json,admitted,false
-cancelled-round/rows/3475.json.gz,0,json,verification,pending
-cancelled-round/rows/3475.json.gz,0,json,shared_state_external,true

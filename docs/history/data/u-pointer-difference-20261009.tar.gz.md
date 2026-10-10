@@ -13,18 +13,22 @@ Observed results (source statements, including failed attempts):
 - `u-pointer-difference-20261009/summary.json`: paired.admitted[0]=20
 - `u-pointer-difference-20261009/summary.json`: paired.admitted[1]=23
 - `u-pointer-difference-20261009/summary.json`: exact_and_undersized[0].admitted=true
-- `u-pointer-difference-20261009/summary.json`: common_compiler_hashes.loop-counts.so=c81d50ddacea7392e0e4695460c0969a7f38cea8084bfb1e45e5838db5245914
-- `u-pointer-difference-20261009/summary.json`: product_source_sha256.tools/componentizer/btf_type_pass.cpp=a999d365f2bbffa0b9a6de55884d3c72bdbd0144966e0026a06e8c3d5036f0b9
 - `u-pointer-difference-20261009/summary.json`: latest_completed_full_wk.admitted=2495
+- `u-pointer-difference-20261009.tar.gz:artifact-counts`: regular_files=2
+- `u-pointer-difference-20261009.tar.gz:artifact-counts`: member_bytes=10423
 
-The extract contains 229 observation/field/table rows from 2 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 232 observation/field/table rows from 3 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Inspection listed 2 regular files and read 2 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 2 regular files and read 3 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Reader inspection version: 9.
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [u-pointer-difference-20261009.tar.gz.001.csv](u-pointer-difference-20261009.tar.gz.001.csv).

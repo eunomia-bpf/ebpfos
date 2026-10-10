@@ -12,3 +12,6 @@ u-next-effects-20261009/summary.json,0,json,selected_type_pass_checks.prb_init,0
 u-next-effects-20261009/summary.json,0,json,selected_type_pass_checks.__collect_linked_regs,0
 u-next-effects-20261009/summary.json,0,json,selected_type_pass_checks.bpf_iter_num_next,0
 u-next-effects-20261009/summary.json,0,json,compiler_plugin_sha256,09a1647b4bd3b24d276c21effc5b2955516cd1d8bb763a687a3a8a72c1fb758e
+u-next-effects-20261009.tar.gz:artifact-counts,0,json,regular_files,1
+u-next-effects-20261009.tar.gz:artifact-counts,0,json,member_bytes,806
+u-next-effects-20261009.tar.gz:artifact-counts,0,json,extensions..json,1

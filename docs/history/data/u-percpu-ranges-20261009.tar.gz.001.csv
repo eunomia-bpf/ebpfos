@@ -18,3 +18,6 @@ u-percpu-ranges-20261009/summary.json,0,json,diagnostic_counts.cpu_number_bound_
 u-percpu-ranges-20261009/summary.json,0,json,diagnostic_counts.preempt_count_bound_gs_calls,3686
 u-percpu-ranges-20261009/summary.json,0,json,diagnostic_counts.this_cpu_off_bound_gs_calls,1097
 u-percpu-ranges-20261009/summary.json,0,json,constraint,"Per-variable arrays do not preserve the common GS offset used by JIT-serialized template addresses. Pointer-valued current_task also needs pointee ownership and lifetime, beyond slot selection."
+u-percpu-ranges-20261009.tar.gz:artifact-counts,0,json,regular_files,2
+u-percpu-ranges-20261009.tar.gz:artifact-counts,0,json,member_bytes,1038
+u-percpu-ranges-20261009.tar.gz:artifact-counts,0,json,extensions..json,2

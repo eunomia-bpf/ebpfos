@@ -1,4 +1,14 @@
 member,line_in_preview,record,key,value
+cancelled-round/rows/9347.json.gz,0,json,id,9347
+cancelled-round/rows/9347.json.gz,0,json,function,__bpf_lru_node_move
+cancelled-round/rows/9347.json.gz,0,json,compiled,true
+cancelled-round/rows/9347.json.gz,0,json,compiler_stage,compiled
+cancelled-round/rows/9347.json.gz,0,json,compiler_message,
+cancelled-round/rows/9347.json.gz,0,json,instructions,37
+cancelled-round/rows/9347.json.gz,0,json,admitted,false
+cancelled-round/rows/9347.json.gz,0,json,verification,pending
+cancelled-round/rows/9347.json.gz,0,json,shared_state_external,true
+cancelled-round/rows/9348.json.gz,0,json,id,9348
 cancelled-round/rows/9348.json.gz,0,json,function,__bpf_lru_node_move_to_free
 cancelled-round/rows/9348.json.gz,0,json,compiled,true
 cancelled-round/rows/9348.json.gz,0,json,compiler_stage,compiled
@@ -6505,3 +6515,9 @@ cancelled-round/rows/9999.json.gz,0,json,instructions,null
 cancelled-round/rows/9999.json.gz,0,json,admitted,false
 cancelled-round/rows/9999.json.gz,0,json,verification,pending
 cancelled-round/rows/9999.json.gz,0,json,shared_state_external,true
+u-cancelled-matching-wk-20261009.tar.gz:artifact-counts,0,json,regular_files,131183
+u-cancelled-matching-wk-20261009.tar.gz:artifact-counts,0,json,member_bytes,46683696
+u-cancelled-matching-wk-20261009.tar.gz:artifact-counts,0,json,extensions..json,5
+u-cancelled-matching-wk-20261009.tar.gz:artifact-counts,0,json,extensions..log,2
+u-cancelled-matching-wk-20261009.tar.gz:artifact-counts,0,json,extensions..py,1
+u-cancelled-matching-wk-20261009.tar.gz:artifact-counts,0,json,extensions..gz,131175

@@ -228,3 +228,6 @@ u-pointer-difference-20261009/summary.json,0,json,notes[1],128-bit pointer layou
 u-pointer-difference-20261009/summary.json,0,json,notes[2],Two missing loader records for bpf_cpumask_populate were recovered in separate four-vCPU stock loads; all 334 compiled cases have records.
 u-pointer-difference-20261009/summary.json,0,json,notes[3],The private readonly map input supplies the observed enclosing array footprint. No production object or storage provider is enlarged.
 u-pointer-difference-20261009/summary.json,0,json,notes[4],Initial differential command passed raw bitcode where orchestration expects gzip; the final run uses compressed bitcode.
+u-pointer-difference-20261009.tar.gz:artifact-counts,0,json,regular_files,2
+u-pointer-difference-20261009.tar.gz:artifact-counts,0,json,member_bytes,10423
+u-pointer-difference-20261009.tar.gz:artifact-counts,0,json,extensions..json,2

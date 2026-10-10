@@ -1,4 +1,14 @@
 member,line_in_preview,record,key,value
+cancelled-round/rows/16962.json.gz,0,json,function,acpi_rs_get_aei_method_data
+cancelled-round/rows/16962.json.gz,0,json,compiled,true
+cancelled-round/rows/16962.json.gz,0,json,compiler_stage,compiled
+cancelled-round/rows/16962.json.gz,0,json,compiler_message,
+cancelled-round/rows/16962.json.gz,0,json,instructions,39
+cancelled-round/rows/16962.json.gz,0,json,admitted,false
+cancelled-round/rows/16962.json.gz,0,json,verification,pending
+cancelled-round/rows/16962.json.gz,0,json,shared_state_external,true
+cancelled-round/rows/16963.json.gz,0,json,id,16963
+cancelled-round/rows/16963.json.gz,0,json,function,acpi_rs_get_method_data
 cancelled-round/rows/16963.json.gz,0,json,compiled,true
 cancelled-round/rows/16963.json.gz,0,json,compiler_stage,compiled
 cancelled-round/rows/16963.json.gz,0,json,compiler_message,
@@ -14706,12 +14716,3 @@ cancelled-round/rows/18432.json.gz,0,json,shared_state_external,true
 cancelled-round/rows/18433.json.gz,0,json,id,18433
 cancelled-round/rows/18433.json.gz,0,json,function,execute_with_initialized_rng
 cancelled-round/rows/18433.json.gz,0,json,compiled,false
-cancelled-round/rows/18433.json.gz,0,json,compiler_stage,types
-cancelled-round/rows/18433.json.gz,0,json,compiler_message,LLVM ERROR: unresolved indirect call target set before BPF code generation
-cancelled-round/rows/18433.json.gz,0,json,instructions,null
-cancelled-round/rows/18433.json.gz,0,json,admitted,false
-cancelled-round/rows/18433.json.gz,0,json,verification,pending
-cancelled-round/rows/18433.json.gz,0,json,shared_state_external,true
-cancelled-round/rows/18434.json.gz,0,json,id,18434
-cancelled-round/rows/18434.json.gz,0,json,function,random_prepare_cpu
-cancelled-round/rows/18434.json.gz,0,json,compiled,true

@@ -38,3 +38,6 @@ u-bounded-effects-20261009/summary.json,0,json,restored_baseline_host_test,"test
 u-bounded-effects-20261009/summary.json,0,json,product_change_discarded,true
 u-bounded-effects-20261009/summary.json,0,json,differential_execution,not run; no admission gain
 u-bounded-effects-20261009/summary.json,0,json,vcpus,4
+u-bounded-effects-20261009.tar.gz:artifact-counts,0,json,regular_files,2
+u-bounded-effects-20261009.tar.gz:artifact-counts,0,json,member_bytes,1491
+u-bounded-effects-20261009.tar.gz:artifact-counts,0,json,extensions..json,2

@@ -82,3 +82,6 @@ u-cpu-context-20261009/summary.json,0,json,regression_totals.total_named_restore
 u-cpu-context-20261009/summary.json,0,json,regression_totals.complete_objects,13
 u-cpu-context-20261009/summary.json,0,json,regression_totals.pending,next full WK
 u-cpu-context-20261009/summary.json,0,json,regression_totals.differential,"Existing nr_processes 4096 separate native/BPF KVM pairs, zero differences: results/u-regressions-20261009.tar.gz"
+u-cpu-context-20261009.tar.gz:artifact-counts,0,json,regular_files,2
+u-cpu-context-20261009.tar.gz:artifact-counts,0,json,member_bytes,2918
+u-cpu-context-20261009.tar.gz:artifact-counts,0,json,extensions..json,2

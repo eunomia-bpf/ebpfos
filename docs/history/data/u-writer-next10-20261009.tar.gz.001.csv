@@ -226,3 +226,6 @@ u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[
 u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[6].returncode,0
 u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.final_object_sha256,ab97bd41361861d4581e6655757f647dc08b5d220d7b7699f1484068aee55400
 u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.objects_identical,true
+u-writer-next10-20261009.tar.gz:artifact-counts,0,json,regular_files,2
+u-writer-next10-20261009.tar.gz:artifact-counts,0,json,member_bytes,11302
+u-writer-next10-20261009.tar.gz:artifact-counts,0,json,extensions..json,2

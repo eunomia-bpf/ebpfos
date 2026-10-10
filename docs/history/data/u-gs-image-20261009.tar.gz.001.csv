@@ -16,3 +16,6 @@ u-gs-image-20261009/summary.json,0,json,inputs./workspaces/repository/.build/wk-
 u-gs-image-20261009/summary.json,0,json,inputs./workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
 u-gs-image-20261009/summary.json,0,json,inputs./workspaces/repository/.build/u-endstate-kernel/vmlinux,636fb569457a3badae6ccf66fbe684cd7f373d56c197c5f1591c980dacb4c2eb
 u-gs-image-20261009/summary.json,0,json,inputs./workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage,1a7c0f27d05f8f7f21858912a5a05b9df5802a6723d4054f9d18e97c8972edfa
+u-gs-image-20261009.tar.gz:artifact-counts,0,json,regular_files,1
+u-gs-image-20261009.tar.gz:artifact-counts,0,json,member_bytes,1243
+u-gs-image-20261009.tar.gz:artifact-counts,0,json,extensions..json,1

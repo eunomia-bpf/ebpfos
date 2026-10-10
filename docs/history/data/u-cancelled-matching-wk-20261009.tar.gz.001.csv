@@ -2389,7 +2389,19 @@ cancelled-round/assembly-report.json.gz,0,json,unavailable,43
 cancelled-round/assembly-inputs.json.gz,0,json,original_elf_archive,results/p-asm-files-20261007.tar.gz
 cancelled-round/assembly-inputs.json.gz,0,json,elf_sha256,6fd788c7198253fb35302a571326f4990274b97eafbde2c6642ad769b7c7a0c4
 cancelled-round/assembly-inputs.json.gz,0,json,catalog_sha256,20ea6459edc37ff6526262c7eee3aba9ddd934b1e49bee40ab18b3c17bed85cd
-cancelled-round/functions.tsv.gz,0,limitation,unread_bytes,decompressed text exceeds 2000000 bytes
+cancelled-round/functions.tsv.gz,0,json,rows,21321
+cancelled-round/functions.tsv.gz,0,json,columns.length,5
+cancelled-round/functions.tsv.gz,0,json,columns[0],id
+cancelled-round/functions.tsv.gz,0,json,columns[1],function
+cancelled-round/functions.tsv.gz,0,json,columns[2],callees
+cancelled-round/functions.tsv.gz,0,json,columns[3],indirect
+cancelled-round/functions.tsv.gz,0,json,columns[4],assembly
+cancelled-round/functions.tsv.gz,0,json,malformed_rows,0
+cancelled-round/functions.tsv.gz,0,json,header_recognized,true
+cancelled-round/functions.tsv.gz,0,json,schema_known,true
+cancelled-round/functions.tsv.gz,0,json,schema_source,named header
+cancelled-round/functions.tsv.gz,0,json,outcomes.length,0
+cancelled-round/functions.tsv.gz,0,json,small_rows.length,0
 cancelled-round/rows/0.json.gz,0,json,id,0
 cancelled-round/rows/0.json.gz,0,json,function,trace_raw_output_initcall_start
 cancelled-round/rows/0.json.gz,0,json,compiled,true
@@ -13561,13 +13573,3 @@ cancelled-round/rows/11112.json.gz,0,json,verification,pending
 cancelled-round/rows/11112.json.gz,0,json,shared_state_external,true
 cancelled-round/rows/11113.json.gz,0,json,id,11113
 cancelled-round/rows/11113.json.gz,0,json,function,dirty_bytes_handler
-cancelled-round/rows/11113.json.gz,0,json,compiled,true
-cancelled-round/rows/11113.json.gz,0,json,compiler_stage,compiled
-cancelled-round/rows/11113.json.gz,0,json,compiler_message,
-cancelled-round/rows/11113.json.gz,0,json,instructions,60
-cancelled-round/rows/11113.json.gz,0,json,admitted,false
-cancelled-round/rows/11113.json.gz,0,json,verification,pending
-cancelled-round/rows/11113.json.gz,0,json,shared_state_external,true
-cancelled-round/rows/11114.json.gz,0,json,id,11114
-cancelled-round/rows/11114.json.gz,0,json,function,dirty_writeback_centisecs_handler
-cancelled-round/rows/11114.json.gz,0,json,compiled,true

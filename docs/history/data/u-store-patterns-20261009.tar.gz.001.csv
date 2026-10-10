@@ -112,3 +112,6 @@ u-store-patterns-20261009/coverage.json,0,json,destination_window.tail_domains.0
 u-store-patterns-20261009/coverage.json,0,json,destination_window.tail_domains.0000000000000000,1024
 u-store-patterns-20261009/coverage.json,0,json,source_window.tail_domains.0000000000000003,1440
 u-store-patterns-20261009/coverage.json,0,json,source_window.tail_domains.0000000000000002,608
+u-store-patterns-20261009.tar.gz:artifact-counts,0,json,regular_files,2
+u-store-patterns-20261009.tar.gz:artifact-counts,0,json,member_bytes,4538
+u-store-patterns-20261009.tar.gz:artifact-counts,0,json,extensions..json,2
