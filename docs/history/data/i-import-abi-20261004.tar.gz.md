@@ -1,56 +1,20 @@
 # i-import-abi-20261004.tar.gz
 
-Recorded 2026-10-10 from `results/i-import-abi-20261004.tar.gz`. Run date 2026-10-04 (name); lane I; stored allocation 6,365,184 bytes.
+Raw: `results/i-import-abi-20261004.tar.gz`. Date, storage and availability: [inventory](INDEX.md).
 
-The existing committed analysis describes the experiment and its inputs:
+The [committed indirect-lane history](../toolchain-before-end-state/orphaned-bindings/i-indirect/STATUS.md#step-18-preserve-available-callback-bodies-through-the-native-cut) analyzes the callback-body retention and [ABI metadata emission](../toolchain-before-end-state/orphaned-bindings/i-indirect/STATUS.md#step-19-emit-valid-abi-parameter-descriptions-and-actual-function-visibility) attempts. The archive contains the wide-fallback compile/control, parameter-names-only and names-plus-linkage variants, matching-source registration image inputs, native address tables, KVM fixture variants, an actual compiler-emission entry check and excluded input-loss attempts.
 
-From [docs/history/toolchain-before-end-state/orphaned-bindings/i-indirect/STATUS.md](../../../docs/history/toolchain-before-end-state/orphaned-bindings/i-indirect/STATUS.md):
+The measured compile/load pipeline uses Clang/LLVM 18.1.3, saved `b691` pass revisions, the `846a3c8d` ABI correction and a frozen loader/library combination. Its guest identifies Linux `7.1.8 #3`, Clang/LLD 18.1.3, built October 4. The separate test-run-capable fixture guest is `7.1.8-00253-ge2aef8187f19-dirty #85`, GCC 13.3.0 / GNU ld 2.42. The supplemental diagnostics preserve exact inputs and identities rather than treating these images as interchangeable.
 
-> The completed baseline archive was compacted during this active run, removing
-> some live input paths. The exact inputs were recovered from that archive and
-> copied into the active run. **221 missing-input attempts** are preserved as
-> excluded diagnostics and retried with identical inputs/options; they are not
-> compiler regressions. A concurrently changed shared loader required a frozen
-> 3ef05292 loader source to match the original library. Its failed build attempt
-> is separate from all measured KVM loads. Raw evidence and recovery details are
-> under `results/i-import-abi-20261004/`.
+The supplemental address CSVs preserve symbol and hexadecimal address from both saved tables, including the first rows. The [historical C++ consumer](https://github.com/eunomia-bpf/ebpfos/blob/072b381e/tools/componentizer/indirect/native_identity.cpp) reads whitespace-separated symbol/address tokens and interprets addresses in base 16. The fixture add/multiply constants are synthetic identities; the real static key and TSC provider have image addresses. These address inputs are neither type authority nor successful target calls. The operation-ID extract separately names image-local decimal BTF function IDs.
 
-Recorded command/input/tool observations:
+The complete supplemental outcome and decision tables separate compilation, guest loading and first-diagnostic classification. Retaining available callback bodies removes invalid synthetic native imports while exposing real code-generation losses; the saved paired summary preserves those gains and losses. Names alone lose the `shmem_parse_monolithic` and `vfree` admissions; actual function visibility restores them and gains `proc_pident_lookup`. The metadata correction preserves executable bytes and describes private helpers as private so the stock verifier checks them in caller context. The full-cohort names/linkage variants were diagnostic metadata corrections on frozen objects; the actual compiler-emission entry and fixture checks provide narrower product-path evidence. No full composed BusyBox run is claimed.
 
-- `i-import-abi-20261004/abi-emission-guest/guest-0/guest.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #3 SMP PREEMPT Sun Oct  4 14:27:41 UTC 2026
-- `i-import-abi-20261004/fixture/retrofitted-btf-kvm/guest.log`: [    0.000000] Linux version 7.1.8-00253-ge2aef8187f19-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #85 SMP PREEMPT_DYNAMIC Sat Oct  3 20:06:34 UTC 2026
-- `i-import-abi-20261004/fixture/linked-retrofitted-kvm/guest.log`: [    0.000000] Linux version 7.1.8-00253-ge2aef8187f19-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #85 SMP PREEMPT_DYNAMIC Sat Oct  3 20:06:34 UTC 2026
+Fixture logs preserve the initial failed load and successful controls separately. Several controls execute after libbpf rejects optional BTF and discards it; their BTF fd is negative. Corrected fixture attempts retain accepted BTF and their load/execution results. The nested-callback, native TSC and null/foreign/static-key miss checks are bounded execution observations for a retired native/eBPF route, not current component authority or whole-kernel execution.
 
-Observed results (source statements, including failed attempts):
+Missing-input attempts are excluded diagnostics: the prior input directory was compacted during compilation, then exact saved inputs were recovered and retried. A failed loader build caused by concurrent API changes is also excluded from measured loads. The CSV preserves those limits. These historical emission and input-lifetime lessons remain applicable; native imports, arena isolation, Python product generators and coexistence from this pipeline are retired by the current design. No current compiler result or KVM rerun is inferred.
 
-- `i-import-abi-20261004/archive-paths.txt`: i-native-globals-20261004/rejected-image.bzImage
-- `i-import-abi-20261004/archive-paths.txt`: i-native-globals-20261004/native-rejected-feature-inputs.log
-- `i-import-abi-20261004/archive-paths.txt`: i-native-globals-20261004/paired-summary.json
-- `i-import-abi-20261004.tar.gz:artifact-counts`: member_bytes=29184699
-- `i-import-abi-20261004.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=13
-- `i-import-abi-20261004.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=10
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
-
-Inspection listed 1,554 regular files and read 1,475 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
+CSV extracts: [i-import-abi-20261004.tar.gz.001.csv](i-import-abi-20261004.tar.gz.001.csv), [i-import-abi-20261004.tar.gz.002.csv](i-import-abi-20261004.tar.gz.002.csv), [i-import-abi-20261004.tar.gz.addresses-001.csv](i-import-abi-20261004.tar.gz.addresses-001.csv), [i-import-abi-20261004.tar.gz.addresses-002.csv](i-import-abi-20261004.tar.gz.addresses-002.csv), [i-import-abi-20261004.tar.gz.addresses-003.csv](i-import-abi-20261004.tar.gz.addresses-003.csv), [i-import-abi-20261004.tar.gz.addresses-004.csv](i-import-abi-20261004.tar.gz.addresses-004.csv), [i-import-abi-20261004.tar.gz.addresses-005.csv](i-import-abi-20261004.tar.gz.addresses-005.csv), [i-import-abi-20261004.tar.gz.addresses-006.csv](i-import-abi-20261004.tar.gz.addresses-006.csv), [i-import-abi-20261004.tar.gz.operation-ids-001.csv](i-import-abi-20261004.tar.gz.operation-ids-001.csv), [i-import-abi-20261004.tar.gz.outcomes-001.csv](i-import-abi-20261004.tar.gz.outcomes-001.csv), [i-import-abi-20261004.tar.gz.decisions-001.csv](i-import-abi-20261004.tar.gz.decisions-001.csv), [i-import-abi-20261004.tar.gz.diagnostics-001.csv](i-import-abi-20261004.tar.gz.diagnostics-001.csv).
 
 Reader inspection version: 9.
-
 Table format revision: 2.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- i-import-abi-20261004/runtime-addresses-exact/native-addresses.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- i-import-abi-20261004/fixture/addresses.tsv: no unambiguous named header; cells retained by position, column meanings need review
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [i-import-abi-20261004.tar.gz.001.csv](i-import-abi-20261004.tar.gz.001.csv), [i-import-abi-20261004.tar.gz.002.csv](i-import-abi-20261004.tar.gz.002.csv).

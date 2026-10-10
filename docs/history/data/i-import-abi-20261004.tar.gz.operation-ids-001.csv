@@ -1,0 +1,15 @@
+source,line,operation,image_btf_function_id
+i-import-abi-20261004/koperation-ids.tsv,1,xadd64,32925
+i-import-abi-20261004/koperation-ids.tsv,2,atomic64,32902
+i-import-abi-20261004/koperation-ids.tsv,3,atomic32,32901
+i-import-abi-20261004/koperation-ids.tsv,4,bit64,32903
+i-import-abi-20261004/koperation-ids.tsv,5,compiler_barrier,32909
+i-import-abi-20261004/koperation-ids.tsv,6,tzcnt64,32924
+i-import-abi-20261004/koperation-ids.tsv,7,load32,32913
+i-import-abi-20261004/koperation-ids.tsv,8,current_task,32911
+i-import-abi-20261004/koperation-ids.tsv,9,cmp_mask,32908
+i-import-abi-20261004/koperation-ids.tsv,10,pushf64,32917
+i-import-abi-20261004/koperation-ids.tsv,11,read_cr0,32920
+i-import-abi-20261004/koperation-ids.tsv,12,read_cr2,32921
+i-import-abi-20261004/koperation-ids.tsv,13,read_cr3,32922
+i-import-abi-20261004/koperation-ids.tsv,14,read_cr4,32923

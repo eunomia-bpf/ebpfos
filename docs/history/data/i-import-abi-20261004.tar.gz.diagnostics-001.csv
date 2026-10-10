@@ -1,0 +1,1624 @@
+source,line,metric,value
+i-import-abi-20261004/linked/coverage.tsv,,"outcome_count:pass,not_run",824
+i-import-abi-20261004/linked/coverage.tsv,,"outcome_count:fail,not_run",207
+i-import-abi-20261004/abi-emission-guest/coverage.tsv,,"outcome_count:,pass",1
+i-import-abi-20261004/wide/coverage.tsv,,"outcome_count:pass,not_run",824
+i-import-abi-20261004/wide/coverage.tsv,,"outcome_count:fail,not_run",207
+i-import-abi-20261004/wide/inputs.json,,revision,"""b691a79765ff880eb04cf3a764e13f1f9c7650df"""
+i-import-abi-20261004/wide/inputs.json,,f_revision,"""b691a79765ff880eb04cf3a764e13f1f9c7650df"""
+i-import-abi-20261004/wide/inputs.json,,prune_revision,"""b691a79765ff880eb04cf3a764e13f1f9c7650df"""
+i-import-abi-20261004/wide/inputs.json,,abi_revision,"""846a3c8d13effad452d77a79e85e4e9388cf7269"""
+i-import-abi-20261004/wide/inputs.json,,ir,"""/workspaces/repository/results/i-import-abi-20261004/wide/indirect-lto.bc"""
+i-import-abi-20261004/wide/inputs.json,,image,"""/workspaces/repository/.build/i-native-btf/image.bzImage"""
+i-import-abi-20261004/wide/inputs.json,,link_unit,"""vmlinux"""
+i-import-abi-20261004/wide/inputs.json,,native_addresses,"""/workspaces/repository/results/i-native-globals-20261004/runtime-addresses-exact/native-addresses.tsv"""
+i-import-abi-20261004/wide/inputs.json,,cut_native_callees,true
+i-import-abi-20261004/wide/inputs.json,,wide_abi_fallback,true
+i-import-abi-20261004/wide/inputs.json,,component_exports,null
+i-import-abi-20261004/wide/inputs.json,,provider_coverage_sha256,"""eea34b169d5760fb6477f51d4c05d9f1f06a5fdd55c03f8727b8c247cf32ef84"""
+i-import-abi-20261004/wide/inputs.json,,denied_native_imports_sha256,null
+i-import-abi-20261004/wide/inputs.json,,section_conventions,true
+i-import-abi-20261004/wide/inputs.json,,section_features_sha256,"""0165b5dcc97c32caff8d86fc3dc89269c6558baa5b3c953ce8d7a2bce55506ba"""
+i-import-abi-20261004/wide/inputs.json,,case_timeout,60
+i-import-abi-20261004/wide/inputs.json,,clang,"""Ubuntu clang version 18.1.3 (1ubuntu1)"""
+i-import-abi-20261004/wide/inputs.json,,llc,"""Ubuntu LLVM version 18.1.3"""
+i-import-abi-20261004/wide/inputs.json,,kop_ids_sha256,"""8816a109f3a0d8740d3d54b67c0f5cd31942683a8f6904711eb956fb027b71ff"""
+i-import-abi-20261004/wide/inputs.json,,normalize_btf_lines,true
+i-import-abi-20261004/wide/inputs.json,,prune_dead_data,true
+i-import-abi-20261004/wide/inputs.json,,pack_defined_abi,true
+i-import-abi-20261004/wide/inputs.json,,pack_defined_return,true
+i-import-abi-20261004/wide/inputs.json,,lower_wide_mul_compare,false
+i-import-abi-20261004/wide/inputs.json,,machine_imports,true
+i-import-abi-20261004/wide/inputs.json,,irq_pairs,false
+i-import-abi-20261004/wide/inputs.json,,entry_context,true
+i-import-abi-20261004/wide/inputs.json,,entry_context_revision,"""b691a79765ff880eb04cf3a764e13f1f9c7650df"""
+i-import-abi-20261004/wide/inputs.json,,constant_callbacks,true
+i-import-abi-20261004/wide/inputs.json,,checked_output_root,4096
+i-import-abi-20261004/wide/inputs.json,,root_after_lowering,false
+i-import-abi-20261004/wide/inputs.json,,checked_root_mode,"""all-bounded"""
+i-import-abi-20261004/wide/inputs.json,,checked_root_entries,16
+i-import-abi-20261004/wide/inputs.json,,entry_pointer_fields,true
+i-import-abi-20261004/wide/inputs.json,,entry_pointer_graph,true
+i-import-abi-20261004/wide/inputs.json,,entry_graph_arguments,true
+i-import-abi-20261004/wide/inputs.json,,entry_inline_target,true
+i-import-abi-20261004/wide/inputs.json,,optimize_entry,true
+i-import-abi-20261004/wide/inputs.json,,dead_stackframes,false
+i-import-abi-20261004/wide/inputs.json,,prune_dead_entry,false
+i-import-abi-20261004/wide/inputs.json,,lower_cttz,false
+i-import-abi-20261004/wide/inputs.json,,cttz_revision,null
+i-import-abi-20261004/wide/inputs.json,,lower_dynamic_memset,false
+i-import-abi-20261004/wide/inputs.json,,memset_revision,null
+i-import-abi-20261004/wide/inputs.json,,checked_output_root_revision,"""b691a79765ff880eb04cf3a764e13f1f9c7650df"""
+i-import-abi-20261004/wide/inputs.json,,global_data_probe,"""syscall"""
+i-import-abi-20261004/named/coverage.tsv,,"outcome_count:pass,not_run",824
+i-import-abi-20261004/named/coverage.tsv,,"outcome_count:fail,not_run",207
+i-import-abi-20261004/wide-guest/coverage.tsv,,"outcome_count:,fail",662
+i-import-abi-20261004/wide-guest/coverage.tsv,,"outcome_count:,pass",162
+i-import-abi-20261004/abi-emission/coverage.tsv,,"outcome_count:pass,not_run",1
+i-import-abi-20261004/abi-emission/inputs.json,,revision,"""b691a79765ff880eb04cf3a764e13f1f9c7650df"""
+i-import-abi-20261004/abi-emission/inputs.json,,f_revision,"""b691a79765ff880eb04cf3a764e13f1f9c7650df"""
+i-import-abi-20261004/abi-emission/inputs.json,,prune_revision,"""b691a79765ff880eb04cf3a764e13f1f9c7650df"""
+i-import-abi-20261004/abi-emission/inputs.json,,abi_revision,"""846a3c8d13effad452d77a79e85e4e9388cf7269"""
+i-import-abi-20261004/abi-emission/inputs.json,,ir,"""/workspaces/repository/results/i-import-abi-20261004/abi-emission/indirect-lto.bc"""
+i-import-abi-20261004/abi-emission/inputs.json,,image,"""/workspaces/repository/.build/i-native-btf/image.bzImage"""
+i-import-abi-20261004/abi-emission/inputs.json,,link_unit,"""vmlinux"""
+i-import-abi-20261004/abi-emission/inputs.json,,native_addresses,"""/workspaces/repository/results/i-native-globals-20261004/runtime-addresses-exact/native-addresses.tsv"""
+i-import-abi-20261004/abi-emission/inputs.json,,cut_native_callees,true
+i-import-abi-20261004/abi-emission/inputs.json,,wide_abi_fallback,true
+i-import-abi-20261004/abi-emission/inputs.json,,component_exports,null
+i-import-abi-20261004/abi-emission/inputs.json,,provider_coverage_sha256,"""eea34b169d5760fb6477f51d4c05d9f1f06a5fdd55c03f8727b8c247cf32ef84"""
+i-import-abi-20261004/abi-emission/inputs.json,,denied_native_imports_sha256,null
+i-import-abi-20261004/abi-emission/inputs.json,,section_conventions,true
+i-import-abi-20261004/abi-emission/inputs.json,,section_features_sha256,"""0165b5dcc97c32caff8d86fc3dc89269c6558baa5b3c953ce8d7a2bce55506ba"""
+i-import-abi-20261004/abi-emission/inputs.json,,case_timeout,60
+i-import-abi-20261004/abi-emission/inputs.json,,clang,"""Ubuntu clang version 18.1.3 (1ubuntu1)"""
+i-import-abi-20261004/abi-emission/inputs.json,,llc,"""Ubuntu LLVM version 18.1.3"""
+i-import-abi-20261004/abi-emission/inputs.json,,kop_ids_sha256,"""8816a109f3a0d8740d3d54b67c0f5cd31942683a8f6904711eb956fb027b71ff"""
+i-import-abi-20261004/abi-emission/inputs.json,,normalize_btf_lines,true
+i-import-abi-20261004/abi-emission/inputs.json,,prune_dead_data,true
+i-import-abi-20261004/abi-emission/inputs.json,,pack_defined_abi,true
+i-import-abi-20261004/abi-emission/inputs.json,,pack_defined_return,true
+i-import-abi-20261004/abi-emission/inputs.json,,lower_wide_mul_compare,false
+i-import-abi-20261004/abi-emission/inputs.json,,machine_imports,true
+i-import-abi-20261004/abi-emission/inputs.json,,irq_pairs,false
+i-import-abi-20261004/abi-emission/inputs.json,,entry_context,true
+i-import-abi-20261004/abi-emission/inputs.json,,entry_context_revision,"""b691a79765ff880eb04cf3a764e13f1f9c7650df"""
+i-import-abi-20261004/abi-emission/inputs.json,,constant_callbacks,true
+i-import-abi-20261004/abi-emission/inputs.json,,checked_output_root,4096
+i-import-abi-20261004/abi-emission/inputs.json,,root_after_lowering,false
+i-import-abi-20261004/abi-emission/inputs.json,,checked_root_mode,"""all-bounded"""
+i-import-abi-20261004/abi-emission/inputs.json,,checked_root_entries,16
+i-import-abi-20261004/abi-emission/inputs.json,,entry_pointer_fields,true
+i-import-abi-20261004/abi-emission/inputs.json,,entry_pointer_graph,true
+i-import-abi-20261004/abi-emission/inputs.json,,entry_graph_arguments,true
+i-import-abi-20261004/abi-emission/inputs.json,,entry_inline_target,true
+i-import-abi-20261004/abi-emission/inputs.json,,optimize_entry,true
+i-import-abi-20261004/abi-emission/inputs.json,,dead_stackframes,false
+i-import-abi-20261004/abi-emission/inputs.json,,prune_dead_entry,false
+i-import-abi-20261004/abi-emission/inputs.json,,lower_cttz,false
+i-import-abi-20261004/abi-emission/inputs.json,,cttz_revision,null
+i-import-abi-20261004/abi-emission/inputs.json,,lower_dynamic_memset,false
+i-import-abi-20261004/abi-emission/inputs.json,,memset_revision,null
+i-import-abi-20261004/abi-emission/inputs.json,,checked_output_root_revision,"""b691a79765ff880eb04cf3a764e13f1f9c7650df"""
+i-import-abi-20261004/abi-emission/inputs.json,,global_data_probe,"""syscall"""
+i-import-abi-20261004/linked-guest/coverage.tsv,,"outcome_count:,fail",661
+i-import-abi-20261004/linked-guest/coverage.tsv,,"outcome_count:,pass",163
+i-import-abi-20261004/named-guest/coverage.tsv,,"outcome_count:,fail",664
+i-import-abi-20261004/named-guest/coverage.tsv,,"outcome_count:,pass",160
+i-import-abi-20261004/input-loss-attempt.tsv,2,excluded_missing_input_attempt:__d_alloc,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,3,excluded_missing_input_attempt:d_alloc_parallel,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,4,excluded_missing_input_attempt:__d_lookup_rcu,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,5,excluded_missing_input_attempt:d_alloc,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,6,excluded_missing_input_attempt:d_add,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,7,excluded_missing_input_attempt:dput_to_list,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,8,excluded_missing_input_attempt:d_set_mounted,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,9,excluded_missing_input_attempt:touch_atime,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,10,excluded_missing_input_attempt:atime_needs_update,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,11,excluded_missing_input_attempt:generic_update_time,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,12,excluded_missing_input_attempt:inode_update_time,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,13,excluded_missing_input_attempt:current_time,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,14,excluded_missing_input_attempt:inode_set_ctime_current,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,15,excluded_missing_input_attempt:timestamp_truncate,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,16,excluded_missing_input_attempt:inode_set_ctime_to_ts,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,17,excluded_missing_input_attempt:new_inode,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,18,excluded_missing_input_attempt:alloc_inode,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,19,excluded_missing_input_attempt:inode_init_always_gfp,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,20,excluded_missing_input_attempt:dentry_needs_remove_privs,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,21,excluded_missing_input_attempt:iput,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,22,excluded_missing_input_attempt:evict,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,23,excluded_missing_input_attempt:clear_inode,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,24,excluded_missing_input_attempt:destroy_inode,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,25,excluded_missing_input_attempt:i_callback,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,26,excluded_missing_input_attempt:inode_just_drop,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,27,excluded_missing_input_attempt:inode_init_owner,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,28,excluded_missing_input_attempt:igrab,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,29,excluded_missing_input_attempt:get_next_ino,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,30,excluded_missing_input_attempt:free_inode_nonrcu,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,31,excluded_missing_input_attempt:setattr_should_drop_suidgid,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,32,excluded_missing_input_attempt:setattr_should_drop_sgid,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,33,excluded_missing_input_attempt:setattr_prepare,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,34,excluded_missing_input_attempt:inode_newsize_ok,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,35,excluded_missing_input_attempt:setattr_copy,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,36,excluded_missing_input_attempt:notify_change,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,37,excluded_missing_input_attempt:may_setattr,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,38,excluded_missing_input_attempt:alloc_fd,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,39,excluded_missing_input_attempt:fd_install,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,40,excluded_missing_input_attempt:__put_unused_fd,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,41,excluded_missing_input_attempt:expand_files,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,42,excluded_missing_input_attempt:__get_file_rcu,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,43,excluded_missing_input_attempt:fdget,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,44,excluded_missing_input_attempt:file_close_fd_locked,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,45,excluded_missing_input_attempt:__file_ref_put,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,46,excluded_missing_input_attempt:dup_fd,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,47,excluded_missing_input_attempt:sane_fdtable_size,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,48,excluded_missing_input_attempt:put_files_struct,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,49,excluded_missing_input_attempt:exit_files,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,50,excluded_missing_input_attempt:file_close_fd,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,51,excluded_missing_input_attempt:do_close_on_exec,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,52,excluded_missing_input_attempt:fdget_raw,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,53,excluded_missing_input_attempt:fdget_pos,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,54,excluded_missing_input_attempt:do_dup2,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,55,excluded_missing_input_attempt:ksys_dup3,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,56,excluded_missing_input_attempt:__x64_sys_dup2,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,57,excluded_missing_input_attempt:f_dupfd,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,58,excluded_missing_input_attempt:find_filesystem,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,59,excluded_missing_input_attempt:get_fs_type,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,60,excluded_missing_input_attempt:fc_mount,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,61,excluded_missing_input_attempt:vfs_create_mount,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,62,excluded_missing_input_attempt:alloc_vfsmnt,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,63,excluded_missing_input_attempt:setup_mnt,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,64,excluded_missing_input_attempt:__lookup_mnt,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,65,excluded_missing_input_attempt:mntput_no_expire,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,66,excluded_missing_input_attempt:mnt_add_to_ns,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,67,excluded_missing_input_attempt:namespace_unlock,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,68,excluded_missing_input_attempt:maybe_free_mountpoint,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,69,excluded_missing_input_attempt:mnt_get_write_access,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,70,excluded_missing_input_attempt:mnt_want_write,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,71,excluded_missing_input_attempt:mnt_put_write_access,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,72,excluded_missing_input_attempt:mnt_drop_write,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,73,excluded_missing_input_attempt:__legitimize_mnt,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,74,excluded_missing_input_attempt:lookup_mnt,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,75,excluded_missing_input_attempt:make_visible,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,76,excluded_missing_input_attempt:count_mounts,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,77,excluded_missing_input_attempt:__unlock_mount,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,78,excluded_missing_input_attempt:get_mountpoint,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,79,excluded_missing_input_attempt:do_add_mount,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,80,excluded_missing_input_attempt:graft_tree,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,81,excluded_missing_input_attempt:attach_recursive_mnt,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,82,excluded_missing_input_attempt:path_mount,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,83,excluded_missing_input_attempt:mnt_warn_timestamp_expiry,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,84,excluded_missing_input_attempt:do_lock_mount,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,85,excluded_missing_input_attempt:do_new_mount,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,86,excluded_missing_input_attempt:mount_too_revealing,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,87,excluded_missing_input_attempt:do_mount,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,88,excluded_missing_input_attempt:__x64_sys_mount,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,89,excluded_missing_input_attempt:xattr_resolve_name,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,90,excluded_missing_input_attempt:__vfs_getxattr,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,91,excluded_missing_input_attempt:simple_read_from_buffer,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,92,excluded_missing_input_attempt:simple_setattr,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,93,excluded_missing_input_attempt:simple_lookup,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,94,excluded_missing_input_attempt:kfree_link,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,95,excluded_missing_input_attempt:simple_offset_add,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,96,excluded_missing_input_attempt:inode_wait_for_writeback,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,97,excluded_missing_input_attempt:sync_lazytime,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,98,excluded_missing_input_attempt:__mark_inode_dirty,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,99,excluded_missing_input_attempt:inode_io_list_del,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,100,excluded_missing_input_attempt:do_splice_read,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,101,excluded_missing_input_attempt:do_splice_direct_actor,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,102,excluded_missing_input_attempt:direct_file_splice_eof,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,103,excluded_missing_input_attempt:splice_direct_to_actor,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,104,excluded_missing_input_attempt:iter_file_splice_write,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,105,excluded_missing_input_attempt:splice_from_pipe_next,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,106,excluded_missing_input_attempt:direct_splice_actor,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,107,excluded_missing_input_attempt:splice_file_to_pipe,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,108,excluded_missing_input_attempt:wait_for_space,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,109,excluded_missing_input_attempt:page_cache_pipe_buf_release,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,110,excluded_missing_input_attempt:page_cache_pipe_buf_confirm,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,111,excluded_missing_input_attempt:prepend_name,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,112,excluded_missing_input_attempt:prepend,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,113,excluded_missing_input_attempt:d_path,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,114,excluded_missing_input_attempt:prepend_path,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,115,excluded_missing_input_attempt:copy_fs_struct,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,116,excluded_missing_input_attempt:free_fs_struct,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,117,excluded_missing_input_attempt:exit_fs,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,118,excluded_missing_input_attempt:vfs_parse_monolithic_sep,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,119,excluded_missing_input_attempt:vfs_parse_fs_qstr,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,120,excluded_missing_input_attempt:vfs_parse_fs_param,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,121,excluded_missing_input_attempt:vfs_parse_fs_param_source,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,122,excluded_missing_input_attempt:put_fs_context,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,123,excluded_missing_input_attempt:alloc_fs_context,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,124,excluded_missing_input_attempt:lookup_constant,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,125,excluded_missing_input_attempt:__fs_parse,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,126,excluded_missing_input_attempt:pidfs_add_pid,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,127,excluded_missing_input_attempt:pidfs_remove_pid,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,128,excluded_missing_input_attempt:pidfs_free_pid,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,129,excluded_missing_input_attempt:pidfs_exit,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,130,excluded_missing_input_attempt:load_script,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,131,excluded_missing_input_attempt:load_elf_binary,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,132,excluded_missing_input_attempt:load_elf_phdrs,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,133,excluded_missing_input_attempt:elf_load,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,134,excluded_missing_input_attempt:create_elf_tables,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,135,excluded_missing_input_attempt:proc_invalidate_siblings_dcache,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,136,excluded_missing_input_attempt:proc_alloc_inode,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,137,excluded_missing_input_attempt:proc_free_inode,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,138,excluded_missing_input_attempt:proc_evict_inode,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,139,excluded_missing_input_attempt:proc_root_lookup,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,140,excluded_missing_input_attempt:task_dump_owner,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,141,excluded_missing_input_attempt:proc_pid_evict_inode,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,142,excluded_missing_input_attempt:proc_pid_make_inode,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,143,excluded_missing_input_attempt:has_pid_permissions,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,144,excluded_missing_input_attempt:pid_delete_dentry,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,145,excluded_missing_input_attempt:proc_pident_instantiate,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,146,excluded_missing_input_attempt:pid_revalidate,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,147,excluded_missing_input_attempt:proc_exe_link,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,148,excluded_missing_input_attempt:proc_pid_get_link,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,149,excluded_missing_input_attempt:proc_pid_readlink,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,150,excluded_missing_input_attempt:call_proc_get_link,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,151,excluded_missing_input_attempt:proc_pid_make_base_inode,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,152,excluded_missing_input_attempt:proc_pident_lookup,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,153,excluded_missing_input_attempt:proc_pid_permission,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,154,excluded_missing_input_attempt:proc_pid_lookup,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,155,excluded_missing_input_attempt:proc_pid_instantiate,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,156,excluded_missing_input_attempt:proc_tgid_base_lookup,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,157,excluded_missing_input_attempt:name_to_int,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,158,excluded_missing_input_attempt:proc_self_get_link,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,159,excluded_missing_input_attempt:kernfs_refresh_inode,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,160,excluded_missing_input_attempt:kernfs_iop_permission,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,161,excluded_missing_input_attempt:kernfs_active,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,162,excluded_missing_input_attempt:kernfs_dop_revalidate,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,163,excluded_missing_input_attempt:tracefs_permission,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,164,excluded_missing_input_attempt:tracefs_setattr,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,165,excluded_missing_input_attempt:set_tracefs_inode_owner,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,166,excluded_missing_input_attempt:tracefs_d_revalidate,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,167,excluded_missing_input_attempt:cap_capable,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,168,excluded_missing_input_attempt:get_vfs_caps_from_disk,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,169,excluded_missing_input_attempt:cap_bprm_creds_from_file,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,170,excluded_missing_input_attempt:cap_task_prctl,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,171,excluded_missing_input_attempt:cap_mmap_addr,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,172,excluded_missing_input_attempt:blake2s_update,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,173,excluded_missing_input_attempt:blake2s_compress,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,174,excluded_missing_input_attempt:chacha_permute,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,175,excluded_missing_input_attempt:chacha_block_generic,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,176,excluded_missing_input_attempt:tty_wakeup,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,177,excluded_missing_input_attempt:redirected_tty_write,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,178,excluded_missing_input_attempt:tty_kref_put,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,179,excluded_missing_input_attempt:file_tty_write,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,180,excluded_missing_input_attempt:tty_write_lock,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,181,excluded_missing_input_attempt:tty_update_time,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,182,excluded_missing_input_attempt:n_tty_write,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,183,excluded_missing_input_attempt:process_echoes,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,184,excluded_missing_input_attempt:do_output_char,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,185,excluded_missing_input_attempt:tty_ldisc_ref_wait,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,186,excluded_missing_input_attempt:tty_port_tty_get,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,187,excluded_missing_input_attempt:tty_port_default_wakeup,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,188,excluded_missing_input_attempt:ldsem_down_read,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,189,excluded_missing_input_attempt:disassociate_ctty,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,190,excluded_missing_input_attempt:__uart_start,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,191,excluded_missing_input_attempt:uart_write,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,192,excluded_missing_input_attempt:uart_flush_chars,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,193,excluded_missing_input_attempt:uart_write_room,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,194,excluded_missing_input_attempt:uart_start,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,195,excluded_missing_input_attempt:serial8250_interrupt,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,196,excluded_missing_input_attempt:serial8250_tx_chars,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,197,excluded_missing_input_attempt:io_serial_in,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,198,excluded_missing_input_attempt:io_serial_out,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,199,excluded_missing_input_attempt:serial8250_default_handle_irq,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,200,excluded_missing_input_attempt:serial8250_handle_irq,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,201,excluded_missing_input_attempt:serial8250_handle_irq_locked,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,202,excluded_missing_input_attempt:serial8250_modem_status,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,203,excluded_missing_input_attempt:serial8250_start_tx,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,204,excluded_missing_input_attempt:memory_open,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,205,excluded_missing_input_attempt:mix_pool_bytes,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,206,excluded_missing_input_attempt:crng_reseed,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,207,excluded_missing_input_attempt:extract_entropy,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,208,excluded_missing_input_attempt:crng_make_state,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,209,excluded_missing_input_attempt:_get_random_bytes,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,210,excluded_missing_input_attempt:crng_fast_key_erasure,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,211,excluded_missing_input_attempt:get_random_u64,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,212,excluded_missing_input_attempt:get_random_u32,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,213,excluded_missing_input_attempt:get_random_u16,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,214,excluded_missing_input_attempt:add_interrupt_randomness,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,215,excluded_missing_input_attempt:fast_mix,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,216,excluded_missing_input_attempt:mix_interrupt_randomness,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,217,excluded_missing_input_attempt:add_device_randomness,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,218,excluded_missing_input_attempt:__x64_sys_getrandom,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,219,excluded_missing_input_attempt:get_random_bytes_user,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,220,excluded_missing_input_attempt:kobj_lookup,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,221,excluded_missing_input_attempt:devtmpfs_get_tree,llvm_error
+i-import-abi-20261004/input-loss-attempt.tsv,222,excluded_missing_input_attempt:devtmpfs_init_fs_context,llvm_error
+i-import-abi-20261004/instruction-audit.json,,emitted_objects,824
+i-import-abi-20261004/instruction-audit.json,,callx,0
+i-import-abi-20261004/instruction-audit.json,,undefined_static_call_trampolines,0
+i-import-abi-20261004/candidate-summary.json,,sites,218
+i-import-abi-20261004/candidate-summary.json,,owners,142
+i-import-abi-20261004/candidate-summary.json,,candidate_edges,64658
+i-import-abi-20261004/candidate-summary.json,,median,16.0
+i-import-abi-20261004/candidate-summary.json,,maximum,1370
+i-import-abi-20261004/candidate-summary.json,,minimum,0
+i-import-abi-20261004/candidate-summary.json,,inventory,"""whole-program source sites owned by pinned cohort roots, including failed compilations"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[0].owner,"""__common_interrupt"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[0].site,210
+i-import-abi-20261004/candidate-summary.json,,site_sizes[0].candidates,1370
+i-import-abi-20261004/candidate-summary.json,,site_sizes[0].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[1].owner,"""__common_interrupt"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[1].site,211
+i-import-abi-20261004/candidate-summary.json,,site_sizes[1].candidates,1370
+i-import-abi-20261004/candidate-summary.json,,site_sizes[1].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[2].owner,"""__common_interrupt"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[2].site,212
+i-import-abi-20261004/candidate-summary.json,,site_sizes[2].candidates,271
+i-import-abi-20261004/candidate-summary.json,,site_sizes[2].narrowing,"""static:__SCK__apic_call_eoi:type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[3].owner,"""ret_from_fork"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[3].site,259
+i-import-abi-20261004/candidate-summary.json,,site_sizes[3].candidates,874
+i-import-abi-20261004/candidate-summary.json,,site_sizes[3].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[4].owner,"""__sysvec_call_function_single"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[4].site,324
+i-import-abi-20261004/candidate-summary.json,,site_sizes[4].candidates,271
+i-import-abi-20261004/candidate-summary.json,,site_sizes[4].narrowing,"""static:__SCK__apic_call_eoi:type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[5].owner,"""__sysvec_apic_timer_interrupt"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[5].site,373
+i-import-abi-20261004/candidate-summary.json,,site_sizes[5].candidates,271
+i-import-abi-20261004/candidate-summary.json,,site_sizes[5].narrowing,"""static:__SCK__apic_call_eoi:type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[6].owner,"""__sysvec_apic_timer_interrupt"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[6].site,374
+i-import-abi-20261004/candidate-summary.json,,site_sizes[6].candidates,1370
+i-import-abi-20261004/candidate-summary.json,,site_sizes[6].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[7].owner,"""native_smp_send_reschedule"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[7].site,454
+i-import-abi-20261004/candidate-summary.json,,site_sizes[7].candidates,16
+i-import-abi-20261004/candidate-summary.json,,site_sizes[7].narrowing,"""static:__SCK__apic_call_send_IPI:type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[8].owner,"""native_send_call_func_single_ipi"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[8].site,455
+i-import-abi-20261004/candidate-summary.json,,site_sizes[8].candidates,16
+i-import-abi-20261004/candidate-summary.json,,site_sizes[8].narrowing,"""static:__SCK__apic_call_send_IPI:type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[9].owner,"""apic_ack_irq"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[9].site,508
+i-import-abi-20261004/candidate-summary.json,,site_sizes[9].candidates,271
+i-import-abi-20261004/candidate-summary.json,,site_sizes[9].narrowing,"""static:__SCK__apic_call_eoi:type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[10].owner,"""handle_softirqs"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[10].site,627
+i-import-abi-20261004/candidate-summary.json,,site_sizes[10].candidates,185
+i-import-abi-20261004/candidate-summary.json,,site_sizes[10].narrowing,"""static:__SCK__tp_func_softirq_entry:type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[11].owner,"""handle_softirqs"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[11].site,628
+i-import-abi-20261004/candidate-summary.json,,site_sizes[11].candidates,271
+i-import-abi-20261004/candidate-summary.json,,site_sizes[11].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[12].owner,"""handle_softirqs"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[12].site,629
+i-import-abi-20261004/candidate-summary.json,,site_sizes[12].candidates,185
+i-import-abi-20261004/candidate-summary.json,,site_sizes[12].narrowing,"""static:__SCK__tp_func_softirq_exit:type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[13].owner,"""process_scheduled_works"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[13].site,672
+i-import-abi-20261004/candidate-summary.json,,site_sizes[13].candidates,1370
+i-import-abi-20261004/candidate-summary.json,,site_sizes[13].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[14].owner,"""task_work_run"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[14].site,680
+i-import-abi-20261004/candidate-summary.json,,site_sizes[14].candidates,1370
+i-import-abi-20261004/candidate-summary.json,,site_sizes[14].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[15].owner,"""__ns_ref_active_put"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[15].site,709
+i-import-abi-20261004/candidate-summary.json,,site_sizes[15].candidates,1
+i-import-abi-20261004/candidate-summary.json,,site_sizes[15].narrowing,"""struct.proc_ns_operations:5"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[16].owner,"""__ns_ref_active_get"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[16].site,710
+i-import-abi-20261004/candidate-summary.json,,site_sizes[16].candidates,1
+i-import-abi-20261004/candidate-summary.json,,site_sizes[16].narrowing,"""struct.proc_ns_operations:5"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[17].owner,"""notifier_call_chain"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[17].site,716
+i-import-abi-20261004/candidate-summary.json,,site_sizes[17].candidates,52
+i-import-abi-20261004/candidate-summary.json,,site_sizes[17].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[18].owner,"""try_to_wake_up"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[18].site,781
+i-import-abi-20261004/candidate-summary.json,,site_sizes[18].candidates,96
+i-import-abi-20261004/candidate-summary.json,,site_sizes[18].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[19].owner,"""wakeup_preempt"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[19].site,784
+i-import-abi-20261004/candidate-summary.json,,site_sizes[19].candidates,5
+i-import-abi-20261004/candidate-summary.json,,site_sizes[19].narrowing,"""struct.sched_class:4"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[20].owner,"""wakeup_preempt"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[20].site,785
+i-import-abi-20261004/candidate-summary.json,,site_sizes[20].candidates,5
+i-import-abi-20261004/candidate-summary.json,,site_sizes[20].narrowing,"""struct.sched_class:4"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[21].owner,"""set_task_cpu"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[21].site,787
+i-import-abi-20261004/candidate-summary.json,,site_sizes[21].candidates,2
+i-import-abi-20261004/candidate-summary.json,,site_sizes[21].narrowing,"""struct.sched_class:11"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[22].owner,"""ttwu_do_activate"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[22].site,788
+i-import-abi-20261004/candidate-summary.json,,site_sizes[22].candidates,533
+i-import-abi-20261004/candidate-summary.json,,site_sizes[22].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[23].owner,"""activate_task"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[23].site,789
+i-import-abi-20261004/candidate-summary.json,,site_sizes[23].candidates,96
+i-import-abi-20261004/candidate-summary.json,,site_sizes[23].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[24].owner,"""__resched_curr"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[24].site,803
+i-import-abi-20261004/candidate-summary.json,,site_sizes[24].candidates,1
+i-import-abi-20261004/candidate-summary.json,,site_sizes[24].narrowing,"""struct.smp_ops:5"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[25].owner,"""finish_task_switch"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[25].site,823
+i-import-abi-20261004/candidate-summary.json,,site_sizes[25].candidates,1370
+i-import-abi-20261004/candidate-summary.json,,site_sizes[25].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[26].owner,"""finish_task_switch"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[26].site,824
+i-import-abi-20261004/candidate-summary.json,,site_sizes[26].candidates,1
+i-import-abi-20261004/candidate-summary.json,,site_sizes[26].narrowing,"""struct.sched_class:19"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[27].owner,"""kick_process"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[27].site,826
+i-import-abi-20261004/candidate-summary.json,,site_sizes[27].candidates,1
+i-import-abi-20261004/candidate-summary.json,,site_sizes[27].narrowing,"""struct.smp_ops:5"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[28].owner,"""sched_cgroup_fork"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[28].site,836
+i-import-abi-20261004/candidate-summary.json,,site_sizes[28].candidates,2
+i-import-abi-20261004/candidate-summary.json,,site_sizes[28].narrowing,"""struct.sched_class:18"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[29].owner,"""wake_up_new_task"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[29].site,837
+i-import-abi-20261004/candidate-summary.json,,site_sizes[29].candidates,2
+i-import-abi-20261004/candidate-summary.json,,site_sizes[29].narrowing,"""struct.sched_class:12"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[30].owner,"""sched_exec"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[30].site,842
+i-import-abi-20261004/candidate-summary.json,,site_sizes[30].candidates,5
+i-import-abi-20261004/candidate-summary.json,,site_sizes[30].narrowing,"""struct.sched_class:10"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[31].owner,"""sched_tick"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[31].site,844
+i-import-abi-20261004/candidate-summary.json,,site_sizes[31].candidates,5
+i-import-abi-20261004/candidate-summary.json,,site_sizes[31].narrowing,"""struct.sched_class:17"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[32].owner,"""do_task_dead"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[32].site,845
+i-import-abi-20261004/candidate-summary.json,,site_sizes[32].candidates,121
+i-import-abi-20261004/candidate-summary.json,,site_sizes[32].narrowing,"""static:__SCK__tp_func_sched_set_state_tp:type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[33].owner,"""enqueue_task_fair"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[33].site,851
+i-import-abi-20261004/candidate-summary.json,,site_sizes[33].candidates,13
+i-import-abi-20261004/candidate-summary.json,,site_sizes[33].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[34].owner,"""enqueue_task_fair"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[34].site,852
+i-import-abi-20261004/candidate-summary.json,,site_sizes[34].candidates,13
+i-import-abi-20261004/candidate-summary.json,,site_sizes[34].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[35].owner,"""enqueue_task_fair"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[35].site,853
+i-import-abi-20261004/candidate-summary.json,,site_sizes[35].candidates,13
+i-import-abi-20261004/candidate-summary.json,,site_sizes[35].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[36].owner,"""enqueue_task_fair"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[36].site,854
+i-import-abi-20261004/candidate-summary.json,,site_sizes[36].candidates,13
+i-import-abi-20261004/candidate-summary.json,,site_sizes[36].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[37].owner,"""pick_next_task_fair"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[37].site,855
+i-import-abi-20261004/candidate-summary.json,,site_sizes[37].candidates,5
+i-import-abi-20261004/candidate-summary.json,,site_sizes[37].narrowing,"""struct.sched_class:8"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[38].owner,"""pick_next_task_fair"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[38].site,856
+i-import-abi-20261004/candidate-summary.json,,site_sizes[38].candidates,5
+i-import-abi-20261004/candidate-summary.json,,site_sizes[38].narrowing,"""struct.sched_class:9"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[39].owner,"""put_prev_task_fair"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[39].site,857
+i-import-abi-20261004/candidate-summary.json,,site_sizes[39].candidates,13
+i-import-abi-20261004/candidate-summary.json,,site_sizes[39].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[40].owner,"""set_next_task_fair"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[40].site,858
+i-import-abi-20261004/candidate-summary.json,,site_sizes[40].candidates,13
+i-import-abi-20261004/candidate-summary.json,,site_sizes[40].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[41].owner,"""task_tick_fair"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[41].site,859
+i-import-abi-20261004/candidate-summary.json,,site_sizes[41].candidates,13
+i-import-abi-20261004/candidate-summary.json,,site_sizes[41].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[42].owner,"""attach_entity_load_avg"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[42].site,864
+i-import-abi-20261004/candidate-summary.json,,site_sizes[42].candidates,13
+i-import-abi-20261004/candidate-summary.json,,site_sizes[42].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[43].owner,"""dequeue_entities"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[43].site,868
+i-import-abi-20261004/candidate-summary.json,,site_sizes[43].candidates,13
+i-import-abi-20261004/candidate-summary.json,,site_sizes[43].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[44].owner,"""dequeue_entities"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[44].site,869
+i-import-abi-20261004/candidate-summary.json,,site_sizes[44].candidates,13
+i-import-abi-20261004/candidate-summary.json,,site_sizes[44].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[45].owner,"""__sched_balance_update_blocked_averages"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[45].site,870
+i-import-abi-20261004/candidate-summary.json,,site_sizes[45].candidates,13
+i-import-abi-20261004/candidate-summary.json,,site_sizes[45].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[46].owner,"""do_idle"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[46].site,878
+i-import-abi-20261004/candidate-summary.json,,site_sizes[46].candidates,2
+i-import-abi-20261004/candidate-summary.json,,site_sizes[46].narrowing,"""struct.smp_ops:11"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[47].owner,"""do_idle"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[47].site,879
+i-import-abi-20261004/candidate-summary.json,,site_sizes[47].candidates,1
+i-import-abi-20261004/candidate-summary.json,,site_sizes[47].narrowing,"""struct.cpuidle_governor:5"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[48].owner,"""do_idle"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[48].site,880
+i-import-abi-20261004/candidate-summary.json,,site_sizes[48].candidates,1
+i-import-abi-20261004/candidate-summary.json,,site_sizes[48].narrowing,"""struct.cpuidle_governor:6"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[49].owner,"""dl_server_start"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[49].site,902
+i-import-abi-20261004/candidate-summary.json,,site_sizes[49].candidates,5
+i-import-abi-20261004/candidate-summary.json,,site_sizes[49].narrowing,"""struct.sched_class:28"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[50].owner,"""__wake_up_common"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[50].site,910
+i-import-abi-20261004/candidate-summary.json,,site_sizes[50].candidates,20
+i-import-abi-20261004/candidate-summary.json,,site_sizes[50].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[51].owner,"""__handle_irq_event_percpu"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[51].site,973
+i-import-abi-20261004/candidate-summary.json,,site_sizes[51].candidates,66
+i-import-abi-20261004/candidate-summary.json,,site_sizes[51].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[52].owner,"""__handle_irq_event_percpu"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[52].site,974
+i-import-abi-20261004/candidate-summary.json,,site_sizes[52].candidates,66
+i-import-abi-20261004/candidate-summary.json,,site_sizes[52].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[53].owner,"""irq_chip_ack_parent"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[53].site,1059
+i-import-abi-20261004/candidate-summary.json,,site_sizes[53].candidates,5
+i-import-abi-20261004/candidate-summary.json,,site_sizes[53].narrowing,"""struct.irq_chip:5"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[54].owner,"""handle_edge_irq"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[54].site,1060
+i-import-abi-20261004/candidate-summary.json,,site_sizes[54].candidates,1370
+i-import-abi-20261004/candidate-summary.json,,site_sizes[54].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[55].owner,"""handle_edge_irq"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[55].site,1061
+i-import-abi-20261004/candidate-summary.json,,site_sizes[55].candidates,4
+i-import-abi-20261004/candidate-summary.json,,site_sizes[55].narrowing,"""struct.irq_chip:6"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[56].owner,"""handle_edge_irq"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[56].site,1062
+i-import-abi-20261004/candidate-summary.json,,site_sizes[56].candidates,5
+i-import-abi-20261004/candidate-summary.json,,site_sizes[56].narrowing,"""struct.irq_chip:5"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[57].owner,"""handle_edge_irq"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[57].site,1063
+i-import-abi-20261004/candidate-summary.json,,site_sizes[57].candidates,5
+i-import-abi-20261004/candidate-summary.json,,site_sizes[57].narrowing,"""struct.irq_chip:5"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[58].owner,"""handle_edge_irq"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[58].site,1064
+i-import-abi-20261004/candidate-summary.json,,site_sizes[58].candidates,4
+i-import-abi-20261004/candidate-summary.json,,site_sizes[58].narrowing,"""struct.irq_chip:6"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[59].owner,"""handle_edge_irq"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[59].site,1065
+i-import-abi-20261004/candidate-summary.json,,site_sizes[59].candidates,4
+i-import-abi-20261004/candidate-summary.json,,site_sizes[59].narrowing,"""struct.irq_chip:8"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[60].owner,"""rcu_core"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[60].site,1167
+i-import-abi-20261004/candidate-summary.json,,site_sizes[60].candidates,1370
+i-import-abi-20261004/candidate-summary.json,,site_sizes[60].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[61].owner,"""rcu_gp_fqs_loop"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[61].site,1168
+i-import-abi-20261004/candidate-summary.json,,site_sizes[61].candidates,874
+i-import-abi-20261004/candidate-summary.json,,site_sizes[61].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[62].owner,"""run_timer_softirq"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[62].site,1230
+i-import-abi-20261004/candidate-summary.json,,site_sizes[62].candidates,965
+i-import-abi-20261004/candidate-summary.json,,site_sizes[62].narrowing,"""static:__SCK__tp_func_timer_cancel:type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[63].owner,"""call_timer_fn"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[63].site,1231
+i-import-abi-20261004/candidate-summary.json,,site_sizes[63].candidates,1370
+i-import-abi-20261004/candidate-summary.json,,site_sizes[63].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[64].owner,"""__hrtimer_run_queues"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[64].site,1237
+i-import-abi-20261004/candidate-summary.json,,site_sizes[64].candidates,46
+i-import-abi-20261004/candidate-summary.json,,site_sizes[64].narrowing,"""static:__SCK__tp_func_hrtimer_expire_entry:type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[65].owner,"""__hrtimer_run_queues"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[65].site,1238
+i-import-abi-20261004/candidate-summary.json,,site_sizes[65].candidates,874
+i-import-abi-20261004/candidate-summary.json,,site_sizes[65].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[66].owner,"""__hrtimer_run_queues"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[66].site,1239
+i-import-abi-20261004/candidate-summary.json,,site_sizes[66].candidates,965
+i-import-abi-20261004/candidate-summary.json,,site_sizes[66].narrowing,"""static:__SCK__tp_func_hrtimer_expire_exit:type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[67].owner,"""ktime_get_with_offset"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[67].site,1241
+i-import-abi-20261004/candidate-summary.json,,site_sizes[67].candidates,5
+i-import-abi-20261004/candidate-summary.json,,site_sizes[67].narrowing,"""struct.clocksource:0"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[68].owner,"""ktime_get"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[68].site,1250
+i-import-abi-20261004/candidate-summary.json,,site_sizes[68].candidates,5
+i-import-abi-20261004/candidate-summary.json,,site_sizes[68].narrowing,"""struct.clocksource:0"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[69].owner,"""__timekeeping_advance"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[69].site,1267
+i-import-abi-20261004/candidate-summary.json,,site_sizes[69].candidates,5
+i-import-abi-20261004/candidate-summary.json,,site_sizes[69].narrowing,"""struct.clocksource:0"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[70].owner,"""ktime_get_update_offsets_now"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[70].site,1269
+i-import-abi-20261004/candidate-summary.json,,site_sizes[70].candidates,5
+i-import-abi-20261004/candidate-summary.json,,site_sizes[70].narrowing,"""struct.clocksource:0"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[71].owner,"""clockevents_program_event"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[71].site,1303
+i-import-abi-20261004/candidate-summary.json,,site_sizes[71].candidates,34
+i-import-abi-20261004/candidate-summary.json,,site_sizes[71].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[72].owner,"""clockevents_program_event"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[72].site,1304
+i-import-abi-20261004/candidate-summary.json,,site_sizes[72].candidates,4
+i-import-abi-20261004/candidate-summary.json,,site_sizes[72].narrowing,"""struct.clock_event_device:1"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[73].owner,"""clockevents_program_event"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[73].site,1305
+i-import-abi-20261004/candidate-summary.json,,site_sizes[73].candidates,4
+i-import-abi-20261004/candidate-summary.json,,site_sizes[73].narrowing,"""struct.clock_event_device:1"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[74].owner,"""__smp_call_single_queue"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[74].site,1329
+i-import-abi-20261004/candidate-summary.json,,site_sizes[74].candidates,3
+i-import-abi-20261004/candidate-summary.json,,site_sizes[74].narrowing,"""static:__SCK__tp_func_csd_queue_cpu:type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[75].owner,"""__smp_call_single_queue"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[75].site,1330
+i-import-abi-20261004/candidate-summary.json,,site_sizes[75].candidates,1
+i-import-abi-20261004/candidate-summary.json,,site_sizes[75].narrowing,"""struct.smp_ops:14"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[76].owner,"""__flush_smp_call_function_queue"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[76].site,1332
+i-import-abi-20261004/candidate-summary.json,,site_sizes[76].candidates,1370
+i-import-abi-20261004/candidate-summary.json,,site_sizes[76].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[77].owner,"""__flush_smp_call_function_queue"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[77].site,1333
+i-import-abi-20261004/candidate-summary.json,,site_sizes[77].candidates,1370
+i-import-abi-20261004/candidate-summary.json,,site_sizes[77].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[78].owner,"""perf_adjust_freq_unthr_context"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[78].site,1896
+i-import-abi-20261004/candidate-summary.json,,site_sizes[78].candidates,2
+i-import-abi-20261004/candidate-summary.json,,site_sizes[78].narrowing,"""struct.pmu:18"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[79].owner,"""perf_adjust_freq_unthr_context"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[79].site,1897
+i-import-abi-20261004/candidate-summary.json,,site_sizes[79].candidates,2
+i-import-abi-20261004/candidate-summary.json,,site_sizes[79].narrowing,"""struct.pmu:17"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[80].owner,"""perf_event_mmap"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[80].site,1904
+i-import-abi-20261004/candidate-summary.json,,site_sizes[80].candidates,2
+i-import-abi-20261004/candidate-summary.json,,site_sizes[80].narrowing,"""struct.vm_operations_struct:13"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[81].owner,"""folio_batch_move_lru"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[81].site,1990
+i-import-abi-20261004/candidate-summary.json,,site_sizes[81].candidates,533
+i-import-abi-20261004/candidate-summary.json,,site_sizes[81].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[82].owner,"""mmap_action_complete"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[82].site,2034
+i-import-abi-20261004/candidate-summary.json,,site_sizes[82].candidates,0
+i-import-abi-20261004/candidate-summary.json,,site_sizes[82].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[83].owner,"""mmap_action_complete"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[83].site,2035
+i-import-abi-20261004/candidate-summary.json,,site_sizes[83].candidates,1
+i-import-abi-20261004/candidate-summary.json,,site_sizes[83].narrowing,"""struct.mmap_action:2"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[84].owner,"""mmap_action_complete"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[84].site,2036
+i-import-abi-20261004/candidate-summary.json,,site_sizes[84].candidates,149
+i-import-abi-20261004/candidate-summary.json,,site_sizes[84].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[85].owner,"""__zap_vma_range"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[85].site,2075
+i-import-abi-20261004/candidate-summary.json,,site_sizes[85].candidates,121
+i-import-abi-20261004/candidate-summary.json,,site_sizes[85].narrowing,"""static:__SCK__tp_func_rss_stat:type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[86].owner,"""handle_mm_fault"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[86].site,2077
+i-import-abi-20261004/candidate-summary.json,,site_sizes[86].candidates,1
+i-import-abi-20261004/candidate-summary.json,,site_sizes[86].narrowing,"""struct.vm_operations_struct:8"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[87].owner,"""handle_mm_fault"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[87].site,2078
+i-import-abi-20261004/candidate-summary.json,,site_sizes[87].candidates,1
+i-import-abi-20261004/candidate-summary.json,,site_sizes[87].narrowing,"""struct.vm_operations_struct:11"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[88].owner,"""__do_fault"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[88].site,2079
+i-import-abi-20261004/candidate-summary.json,,site_sizes[88].candidates,5
+i-import-abi-20261004/candidate-summary.json,,site_sizes[88].narrowing,"""struct.vm_operations_struct:6"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[89].owner,"""copy_page_range"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[89].site,2083
+i-import-abi-20261004/candidate-summary.json,,site_sizes[89].candidates,121
+i-import-abi-20261004/candidate-summary.json,,site_sizes[89].narrowing,"""static:__SCK__tp_func_rss_stat:type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[90].owner,"""__get_unmapped_area"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[90].site,2086
+i-import-abi-20261004/candidate-summary.json,,site_sizes[90].candidates,7
+i-import-abi-20261004/candidate-summary.json,,site_sizes[90].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[91].owner,"""special_mapping_close"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[91].site,2089
+i-import-abi-20261004/candidate-summary.json,,site_sizes[91].candidates,0
+i-import-abi-20261004/candidate-summary.json,,site_sizes[91].narrowing,"""struct.vm_special_mapping:4"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[92].owner,"""special_mapping_fault"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[92].site,2091
+i-import-abi-20261004/candidate-summary.json,,site_sizes[92].candidates,4
+i-import-abi-20261004/candidate-summary.json,,site_sizes[92].narrowing,"""struct.vm_special_mapping:2"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[93].owner,"""dup_mmap"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[93].site,2092
+i-import-abi-20261004/candidate-summary.json,,site_sizes[93].candidates,1370
+i-import-abi-20261004/candidate-summary.json,,site_sizes[93].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[94].owner,"""do_mprotect_pkey"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[94].site,2093
+i-import-abi-20261004/candidate-summary.json,,site_sizes[94].candidates,7
+i-import-abi-20261004/candidate-summary.json,,site_sizes[94].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[95].owner,"""remove_vma"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[95].site,2132
+i-import-abi-20261004/candidate-summary.json,,site_sizes[95].candidates,5
+i-import-abi-20261004/candidate-summary.json,,site_sizes[95].narrowing,"""struct.vm_operations_struct:1"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[96].owner,"""__split_vma"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[96].site,2133
+i-import-abi-20261004/candidate-summary.json,,site_sizes[96].candidates,4
+i-import-abi-20261004/candidate-summary.json,,site_sizes[96].narrowing,"""struct.vm_operations_struct:3"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[97].owner,"""__split_vma"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[97].site,2134
+i-import-abi-20261004/candidate-summary.json,,site_sizes[97].candidates,1370
+i-import-abi-20261004/candidate-summary.json,,site_sizes[97].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[98].owner,"""mmap_region"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[98].site,2137
+i-import-abi-20261004/candidate-summary.json,,site_sizes[98].candidates,5
+i-import-abi-20261004/candidate-summary.json,,site_sizes[98].narrowing,"""struct.vm_operations_struct:1"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[99].owner,"""mmap_region"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[99].site,2138
+i-import-abi-20261004/candidate-summary.json,,site_sizes[99].candidates,4
+i-import-abi-20261004/candidate-summary.json,,site_sizes[99].narrowing,"""struct.file_operations:33"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[100].owner,"""mmap_region"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[100].site,2139
+i-import-abi-20261004/candidate-summary.json,,site_sizes[100].candidates,5
+i-import-abi-20261004/candidate-summary.json,,site_sizes[100].narrowing,"""struct.file_operations:12"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[101].owner,"""new_slab"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[101].site,2153
+i-import-abi-20261004/candidate-summary.json,,site_sizes[101].candidates,1370
+i-import-abi-20261004/candidate-summary.json,,site_sizes[101].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[102].owner,"""new_slab"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[102].site,2154
+i-import-abi-20261004/candidate-summary.json,,site_sizes[102].candidates,1370
+i-import-abi-20261004/candidate-summary.json,,site_sizes[102].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[103].owner,"""do_dentry_open"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[103].site,2160
+i-import-abi-20261004/candidate-summary.json,,site_sizes[103].candidates,965
+i-import-abi-20261004/candidate-summary.json,,site_sizes[103].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[104].owner,"""filp_flush"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[104].site,2161
+i-import-abi-20261004/candidate-summary.json,,site_sizes[104].candidates,1
+i-import-abi-20261004/candidate-summary.json,,site_sizes[104].narrowing,"""struct.file_operations:14"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[105].owner,"""__kernel_read"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[105].site,2170
+i-import-abi-20261004/candidate-summary.json,,site_sizes[105].candidates,15
+i-import-abi-20261004/candidate-summary.json,,site_sizes[105].narrowing,"""struct.file_operations:5"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[106].owner,"""vfs_read"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[106].site,2172
+i-import-abi-20261004/candidate-summary.json,,site_sizes[106].candidates,47
+i-import-abi-20261004/candidate-summary.json,,site_sizes[106].narrowing,"""struct.file_operations:3"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[107].owner,"""vfs_read"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[107].site,2173
+i-import-abi-20261004/candidate-summary.json,,site_sizes[107].candidates,15
+i-import-abi-20261004/candidate-summary.json,,site_sizes[107].narrowing,"""struct.file_operations:5"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[108].owner,"""vfs_write"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[108].site,2174
+i-import-abi-20261004/candidate-summary.json,,site_sizes[108].candidates,50
+i-import-abi-20261004/candidate-summary.json,,site_sizes[108].narrowing,"""struct.file_operations:4"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[109].owner,"""vfs_write"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[109].site,2175
+i-import-abi-20261004/candidate-summary.json,,site_sizes[109].candidates,13
+i-import-abi-20261004/candidate-summary.json,,site_sizes[109].narrowing,"""struct.file_operations:6"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[110].owner,"""__fput"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[110].site,2178
+i-import-abi-20261004/candidate-summary.json,,site_sizes[110].candidates,6
+i-import-abi-20261004/candidate-summary.json,,site_sizes[110].narrowing,"""struct.file_operations:17"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[111].owner,"""__fput"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[111].site,2179
+i-import-abi-20261004/candidate-summary.json,,site_sizes[111].candidates,49
+i-import-abi-20261004/candidate-summary.json,,site_sizes[111].narrowing,"""struct.file_operations:15"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[112].owner,"""vfs_get_tree"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[112].site,2180
+i-import-abi-20261004/candidate-summary.json,,site_sizes[112].candidates,874
+i-import-abi-20261004/candidate-summary.json,,site_sizes[112].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[113].owner,"""chrdev_open"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[113].site,2200
+i-import-abi-20261004/candidate-summary.json,,site_sizes[113].candidates,78
+i-import-abi-20261004/candidate-summary.json,,site_sizes[113].narrowing,"""struct.file_operations:13"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[114].owner,"""vfs_getattr_nosec"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[114].site,2201
+i-import-abi-20261004/candidate-summary.json,,site_sizes[114].candidates,13
+i-import-abi-20261004/candidate-summary.json,,site_sizes[114].narrowing,"""struct.inode_operations:14"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[115].owner,"""bprm_execve"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[115].site,2205
+i-import-abi-20261004/candidate-summary.json,,site_sizes[115].candidates,874
+i-import-abi-20261004/candidate-summary.json,,site_sizes[115].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[116].owner,"""free_pipe_info"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[116].site,2207
+i-import-abi-20261004/candidate-summary.json,,site_sizes[116].candidates,533
+i-import-abi-20261004/candidate-summary.json,,site_sizes[116].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[117].owner,"""anon_pipe_read"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[117].site,2208
+i-import-abi-20261004/candidate-summary.json,,site_sizes[117].candidates,965
+i-import-abi-20261004/candidate-summary.json,,site_sizes[117].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[118].owner,"""anon_pipe_read"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[118].site,2209
+i-import-abi-20261004/candidate-summary.json,,site_sizes[118].candidates,533
+i-import-abi-20261004/candidate-summary.json,,site_sizes[118].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[119].owner,"""anon_pipe_write"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[119].site,2210
+i-import-abi-20261004/candidate-summary.json,,site_sizes[119].candidates,965
+i-import-abi-20261004/candidate-summary.json,,site_sizes[119].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[120].owner,"""inode_permission"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[120].site,2214
+i-import-abi-20261004/candidate-summary.json,,site_sizes[120].candidates,8
+i-import-abi-20261004/candidate-summary.json,,site_sizes[120].narrowing,"""struct.inode_operations:2"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[121].owner,"""vfs_readlink"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[121].site,2218
+i-import-abi-20261004/candidate-summary.json,,site_sizes[121].candidates,3
+i-import-abi-20261004/candidate-summary.json,,site_sizes[121].narrowing,"""struct.inode_operations:4"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[122].owner,"""vfs_readlink"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[122].site,2219
+i-import-abi-20261004/candidate-summary.json,,site_sizes[122].candidates,11
+i-import-abi-20261004/candidate-summary.json,,site_sizes[122].narrowing,"""struct.inode_operations:1"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[123].owner,"""vfs_readlink"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[123].site,2220
+i-import-abi-20261004/candidate-summary.json,,site_sizes[123].candidates,1370
+i-import-abi-20261004/candidate-summary.json,,site_sizes[123].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[124].owner,"""link_path_walk"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[124].site,2221
+i-import-abi-20261004/candidate-summary.json,,site_sizes[124].candidates,965
+i-import-abi-20261004/candidate-summary.json,,site_sizes[124].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[125].owner,"""complete_walk"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[125].site,2222
+i-import-abi-20261004/candidate-summary.json,,site_sizes[125].candidates,185
+i-import-abi-20261004/candidate-summary.json,,site_sizes[125].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[126].owner,"""lookup_fast"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[126].site,2225
+i-import-abi-20261004/candidate-summary.json,,site_sizes[126].candidates,33
+i-import-abi-20261004/candidate-summary.json,,site_sizes[126].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[127].owner,"""lookup_fast"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[127].site,2226
+i-import-abi-20261004/candidate-summary.json,,site_sizes[127].candidates,33
+i-import-abi-20261004/candidate-summary.json,,site_sizes[127].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[128].owner,"""lookup_fast"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[128].site,2227
+i-import-abi-20261004/candidate-summary.json,,site_sizes[128].candidates,33
+i-import-abi-20261004/candidate-summary.json,,site_sizes[128].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[129].owner,"""__follow_mount_rcu"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[129].site,2228
+i-import-abi-20261004/candidate-summary.json,,site_sizes[129].candidates,18
+i-import-abi-20261004/candidate-summary.json,,site_sizes[129].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[130].owner,"""__traverse_mounts"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[130].site,2229
+i-import-abi-20261004/candidate-summary.json,,site_sizes[130].candidates,18
+i-import-abi-20261004/candidate-summary.json,,site_sizes[130].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[131].owner,"""__traverse_mounts"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[131].site,2230
+i-import-abi-20261004/candidate-summary.json,,site_sizes[131].candidates,189
+i-import-abi-20261004/candidate-summary.json,,site_sizes[131].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[132].owner,"""pick_link"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[132].site,2231
+i-import-abi-20261004/candidate-summary.json,,site_sizes[132].candidates,11
+i-import-abi-20261004/candidate-summary.json,,site_sizes[132].narrowing,"""struct.inode_operations:1"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[133].owner,"""pick_link"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[133].site,2232
+i-import-abi-20261004/candidate-summary.json,,site_sizes[133].candidates,11
+i-import-abi-20261004/candidate-summary.json,,site_sizes[133].narrowing,"""struct.inode_operations:1"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[134].owner,"""pick_link"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[134].site,2233
+i-import-abi-20261004/candidate-summary.json,,site_sizes[134].candidates,1370
+i-import-abi-20261004/candidate-summary.json,,site_sizes[134].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[135].owner,"""__lookup_slow"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[135].site,2234
+i-import-abi-20261004/candidate-summary.json,,site_sizes[135].candidates,33
+i-import-abi-20261004/candidate-summary.json,,site_sizes[135].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[136].owner,"""__lookup_slow"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[136].site,2235
+i-import-abi-20261004/candidate-summary.json,,site_sizes[136].candidates,44
+i-import-abi-20261004/candidate-summary.json,,site_sizes[136].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[137].owner,"""lookup_one_qstr_excl"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[137].site,2243
+i-import-abi-20261004/candidate-summary.json,,site_sizes[137].candidates,44
+i-import-abi-20261004/candidate-summary.json,,site_sizes[137].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[138].owner,"""lookup_dcache"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[138].site,2244
+i-import-abi-20261004/candidate-summary.json,,site_sizes[138].candidates,33
+i-import-abi-20261004/candidate-summary.json,,site_sizes[138].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[139].owner,"""path_openat"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[139].site,2251
+i-import-abi-20261004/candidate-summary.json,,site_sizes[139].candidates,1370
+i-import-abi-20261004/candidate-summary.json,,site_sizes[139].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[140].owner,"""path_openat"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[140].site,2252
+i-import-abi-20261004/candidate-summary.json,,site_sizes[140].candidates,1370
+i-import-abi-20261004/candidate-summary.json,,site_sizes[140].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[141].owner,"""lookup_open"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[141].site,2253
+i-import-abi-20261004/candidate-summary.json,,site_sizes[141].candidates,33
+i-import-abi-20261004/candidate-summary.json,,site_sizes[141].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[142].owner,"""lookup_open"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[142].site,2254
+i-import-abi-20261004/candidate-summary.json,,site_sizes[142].candidates,44
+i-import-abi-20261004/candidate-summary.json,,site_sizes[142].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[143].owner,"""lookup_open"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[143].site,2255
+i-import-abi-20261004/candidate-summary.json,,site_sizes[143].candidates,3
+i-import-abi-20261004/candidate-summary.json,,site_sizes[143].narrowing,"""struct.inode_operations:5"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[144].owner,"""filename_symlinkat"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[144].site,2256
+i-import-abi-20261004/candidate-summary.json,,site_sizes[144].candidates,4
+i-import-abi-20261004/candidate-summary.json,,site_sizes[144].narrowing,"""struct.inode_operations:8"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[145].owner,"""__x64_sys_fcntl"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[145].site,2257
+i-import-abi-20261004/candidate-summary.json,,site_sizes[145].candidates,149
+i-import-abi-20261004/candidate-summary.json,,site_sizes[145].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[146].owner,"""__x64_sys_fcntl"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[146].site,2258
+i-import-abi-20261004/candidate-summary.json,,site_sizes[146].candidates,6
+i-import-abi-20261004/candidate-summary.json,,site_sizes[146].narrowing,"""struct.file_operations:17"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[147].owner,"""__dentry_kill"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[147].site,2269
+i-import-abi-20261004/candidate-summary.json,,site_sizes[147].candidates,1
+i-import-abi-20261004/candidate-summary.json,,site_sizes[147].narrowing,"""struct.dentry_operations:7"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[148].owner,"""__dentry_kill"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[148].site,2270
+i-import-abi-20261004/candidate-summary.json,,site_sizes[148].candidates,1
+i-import-abi-20261004/candidate-summary.json,,site_sizes[148].narrowing,"""struct.dentry_operations:6"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[149].owner,"""dentry_unlink_inode"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[149].site,2271
+i-import-abi-20261004/candidate-summary.json,,site_sizes[149].candidates,533
+i-import-abi-20261004/candidate-summary.json,,site_sizes[149].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[150].owner,"""d_walk"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[150].site,2272
+i-import-abi-20261004/candidate-summary.json,,site_sizes[150].candidates,965
+i-import-abi-20261004/candidate-summary.json,,site_sizes[150].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[151].owner,"""d_walk"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[151].site,2273
+i-import-abi-20261004/candidate-summary.json,,site_sizes[151].candidates,965
+i-import-abi-20261004/candidate-summary.json,,site_sizes[151].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[152].owner,"""finish_dput"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[152].site,2275
+i-import-abi-20261004/candidate-summary.json,,site_sizes[152].candidates,5
+i-import-abi-20261004/candidate-summary.json,,site_sizes[152].narrowing,"""struct.dentry_operations:4"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[153].owner,"""d_same_name"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[153].site,2278
+i-import-abi-20261004/candidate-summary.json,,site_sizes[153].candidates,1
+i-import-abi-20261004/candidate-summary.json,,site_sizes[153].narrowing,"""struct.dentry_operations:3"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[154].owner,"""__d_alloc"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[154].site,2279
+i-import-abi-20261004/candidate-summary.json,,site_sizes[154].candidates,874
+i-import-abi-20261004/candidate-summary.json,,site_sizes[154].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[155].owner,"""touch_atime"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[155].site,2286
+i-import-abi-20261004/candidate-summary.json,,site_sizes[155].candidates,1
+i-import-abi-20261004/candidate-summary.json,,site_sizes[155].narrowing,"""struct.inode_operations:17"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[156].owner,"""alloc_inode"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[156].site,2290
+i-import-abi-20261004/candidate-summary.json,,site_sizes[156].candidates,3
+i-import-abi-20261004/candidate-summary.json,,site_sizes[156].narrowing,"""struct.super_operations:0"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[157].owner,"""iput"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[157].site,2292
+i-import-abi-20261004/candidate-summary.json,,site_sizes[157].candidates,2
+i-import-abi-20261004/candidate-summary.json,,site_sizes[157].narrowing,"""struct.super_operations:5"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[158].owner,"""evict"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[158].site,2293
+i-import-abi-20261004/candidate-summary.json,,site_sizes[158].candidates,6
+i-import-abi-20261004/candidate-summary.json,,site_sizes[158].narrowing,"""struct.super_operations:6"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[159].owner,"""destroy_inode"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[159].site,2294
+i-import-abi-20261004/candidate-summary.json,,site_sizes[159].candidates,4
+i-import-abi-20261004/candidate-summary.json,,site_sizes[159].narrowing,"""struct.super_operations:1"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[160].owner,"""i_callback"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[160].site,2295
+i-import-abi-20261004/candidate-summary.json,,site_sizes[160].candidates,1370
+i-import-abi-20261004/candidate-summary.json,,site_sizes[160].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[161].owner,"""notify_change"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[161].site,2300
+i-import-abi-20261004/candidate-summary.json,,site_sizes[161].candidates,12
+i-import-abi-20261004/candidate-summary.json,,site_sizes[161].narrowing,"""struct.inode_operations:13"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[162].owner,"""path_mount"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[162].site,2305
+i-import-abi-20261004/candidate-summary.json,,site_sizes[162].candidates,965
+i-import-abi-20261004/candidate-summary.json,,site_sizes[162].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[163].owner,"""do_new_mount"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[163].site,2306
+i-import-abi-20261004/candidate-summary.json,,site_sizes[163].candidates,965
+i-import-abi-20261004/candidate-summary.json,,site_sizes[163].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[164].owner,"""__vfs_getxattr"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[164].site,2330
+i-import-abi-20261004/candidate-summary.json,,site_sizes[164].candidates,2
+i-import-abi-20261004/candidate-summary.json,,site_sizes[164].narrowing,"""struct.xattr_handler:4"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[165].owner,"""sync_lazytime"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[165].site,2387
+i-import-abi-20261004/candidate-summary.json,,site_sizes[165].candidates,1370
+i-import-abi-20261004/candidate-summary.json,,site_sizes[165].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[166].owner,"""__mark_inode_dirty"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[166].site,2392
+i-import-abi-20261004/candidate-summary.json,,site_sizes[166].candidates,0
+i-import-abi-20261004/candidate-summary.json,,site_sizes[166].narrowing,"""struct.super_operations:3"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[167].owner,"""__mark_inode_dirty"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[167].site,2393
+i-import-abi-20261004/candidate-summary.json,,site_sizes[167].candidates,1370
+i-import-abi-20261004/candidate-summary.json,,site_sizes[167].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[168].owner,"""do_splice_read"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[168].site,2408
+i-import-abi-20261004/candidate-summary.json,,site_sizes[168].candidates,5
+i-import-abi-20261004/candidate-summary.json,,site_sizes[168].narrowing,"""struct.file_operations:23"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[169].owner,"""direct_file_splice_eof"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[169].site,2412
+i-import-abi-20261004/candidate-summary.json,,site_sizes[169].candidates,1370
+i-import-abi-20261004/candidate-summary.json,,site_sizes[169].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[170].owner,"""splice_direct_to_actor"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[170].site,2413
+i-import-abi-20261004/candidate-summary.json,,site_sizes[170].candidates,965
+i-import-abi-20261004/candidate-summary.json,,site_sizes[170].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[171].owner,"""splice_direct_to_actor"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[171].site,2414
+i-import-abi-20261004/candidate-summary.json,,site_sizes[171].candidates,1
+i-import-abi-20261004/candidate-summary.json,,site_sizes[171].narrowing,"""struct.splice_desc:4"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[172].owner,"""splice_direct_to_actor"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[172].site,2415
+i-import-abi-20261004/candidate-summary.json,,site_sizes[172].candidates,533
+i-import-abi-20261004/candidate-summary.json,,site_sizes[172].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[173].owner,"""iter_file_splice_write"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[173].site,2416
+i-import-abi-20261004/candidate-summary.json,,site_sizes[173].candidates,965
+i-import-abi-20261004/candidate-summary.json,,site_sizes[173].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[174].owner,"""iter_file_splice_write"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[174].site,2417
+i-import-abi-20261004/candidate-summary.json,,site_sizes[174].candidates,13
+i-import-abi-20261004/candidate-summary.json,,site_sizes[174].narrowing,"""struct.file_operations:6"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[175].owner,"""iter_file_splice_write"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[175].site,2418
+i-import-abi-20261004/candidate-summary.json,,site_sizes[175].candidates,533
+i-import-abi-20261004/candidate-summary.json,,site_sizes[175].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[176].owner,"""splice_from_pipe_next"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[176].site,2419
+i-import-abi-20261004/candidate-summary.json,,site_sizes[176].candidates,533
+i-import-abi-20261004/candidate-summary.json,,site_sizes[176].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[177].owner,"""direct_splice_actor"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[177].site,2420
+i-import-abi-20261004/candidate-summary.json,,site_sizes[177].candidates,2
+i-import-abi-20261004/candidate-summary.json,,site_sizes[177].narrowing,"""struct.file_operations:22"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[178].owner,"""d_path"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[178].site,2432
+i-import-abi-20261004/candidate-summary.json,,site_sizes[178].candidates,5
+i-import-abi-20261004/candidate-summary.json,,site_sizes[178].narrowing,"""struct.dentry_operations:9"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[179].owner,"""vfs_parse_monolithic_sep"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[179].site,2444
+i-import-abi-20261004/candidate-summary.json,,site_sizes[179].candidates,189
+i-import-abi-20261004/candidate-summary.json,,site_sizes[179].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[180].owner,"""vfs_parse_fs_param"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[180].site,2445
+i-import-abi-20261004/candidate-summary.json,,site_sizes[180].candidates,965
+i-import-abi-20261004/candidate-summary.json,,site_sizes[180].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[181].owner,"""put_fs_context"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[181].site,2447
+i-import-abi-20261004/candidate-summary.json,,site_sizes[181].candidates,1370
+i-import-abi-20261004/candidate-summary.json,,site_sizes[181].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[182].owner,"""alloc_fs_context"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[182].site,2448
+i-import-abi-20261004/candidate-summary.json,,site_sizes[182].candidates,15
+i-import-abi-20261004/candidate-summary.json,,site_sizes[182].narrowing,"""struct.file_system_type:2"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[183].owner,"""__fs_parse"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[183].site,2452
+i-import-abi-20261004/candidate-summary.json,,site_sizes[183].candidates,7
+i-import-abi-20261004/candidate-summary.json,,site_sizes[183].narrowing,"""struct.fs_parameter_spec:1"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[184].owner,"""call_proc_get_link"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[184].site,2501
+i-import-abi-20261004/candidate-summary.json,,site_sizes[184].candidates,254
+i-import-abi-20261004/candidate-summary.json,,site_sizes[184].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[185].owner,"""tty_wakeup"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[185].site,2801
+i-import-abi-20261004/candidate-summary.json,,site_sizes[185].candidates,2
+i-import-abi-20261004/candidate-summary.json,,site_sizes[185].narrowing,"""struct.tty_ldisc_ops:13"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[186].owner,"""file_tty_write"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[186].site,2808
+i-import-abi-20261004/candidate-summary.json,,site_sizes[186].candidates,2
+i-import-abi-20261004/candidate-summary.json,,site_sizes[186].narrowing,"""struct.tty_ldisc_ops:6"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[187].owner,"""n_tty_write"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[187].site,2842
+i-import-abi-20261004/candidate-summary.json,,site_sizes[187].candidates,3
+i-import-abi-20261004/candidate-summary.json,,site_sizes[187].narrowing,"""struct.tty_operations:10"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[188].owner,"""n_tty_write"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[188].site,2843
+i-import-abi-20261004/candidate-summary.json,,site_sizes[188].candidates,3
+i-import-abi-20261004/candidate-summary.json,,site_sizes[188].narrowing,"""struct.tty_operations:7"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[189].owner,"""n_tty_write"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[189].site,2844
+i-import-abi-20261004/candidate-summary.json,,site_sizes[189].candidates,3
+i-import-abi-20261004/candidate-summary.json,,site_sizes[189].narrowing,"""struct.tty_operations:10"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[190].owner,"""n_tty_write"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[190].site,2845
+i-import-abi-20261004/candidate-summary.json,,site_sizes[190].candidates,2
+i-import-abi-20261004/candidate-summary.json,,site_sizes[190].narrowing,"""struct.tty_operations:9"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[191].owner,"""n_tty_write"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[191].site,2846
+i-import-abi-20261004/candidate-summary.json,,site_sizes[191].candidates,3
+i-import-abi-20261004/candidate-summary.json,,site_sizes[191].narrowing,"""struct.tty_operations:7"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[192].owner,"""process_echoes"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[192].site,2852
+i-import-abi-20261004/candidate-summary.json,,site_sizes[192].candidates,2
+i-import-abi-20261004/candidate-summary.json,,site_sizes[192].narrowing,"""struct.tty_operations:9"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[193].owner,"""do_output_char"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[193].site,2864
+i-import-abi-20261004/candidate-summary.json,,site_sizes[193].candidates,3
+i-import-abi-20261004/candidate-summary.json,,site_sizes[193].narrowing,"""struct.tty_operations:7"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[194].owner,"""do_output_char"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[194].site,2865
+i-import-abi-20261004/candidate-summary.json,,site_sizes[194].candidates,3
+i-import-abi-20261004/candidate-summary.json,,site_sizes[194].narrowing,"""struct.tty_operations:7"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[195].owner,"""do_output_char"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[195].site,2866
+i-import-abi-20261004/candidate-summary.json,,site_sizes[195].candidates,2
+i-import-abi-20261004/candidate-summary.json,,site_sizes[195].narrowing,"""struct.tty_operations:8"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[196].owner,"""do_output_char"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[196].site,2867
+i-import-abi-20261004/candidate-summary.json,,site_sizes[196].candidates,3
+i-import-abi-20261004/candidate-summary.json,,site_sizes[196].narrowing,"""struct.tty_operations:7"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[197].owner,"""__uart_start"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[197].site,3014
+i-import-abi-20261004/candidate-summary.json,,site_sizes[197].candidates,1
+i-import-abi-20261004/candidate-summary.json,,site_sizes[197].narrowing,"""struct.super_operations:4"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[198].owner,"""serial8250_interrupt"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[198].site,3073
+i-import-abi-20261004/candidate-summary.json,,site_sizes[198].candidates,874
+i-import-abi-20261004/candidate-summary.json,,site_sizes[198].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[199].owner,"""serial8250_tx_chars"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[199].site,3096
+i-import-abi-20261004/candidate-summary.json,,site_sizes[199].candidates,59
+i-import-abi-20261004/candidate-summary.json,,site_sizes[199].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[200].owner,"""serial8250_tx_chars"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[200].site,3097
+i-import-abi-20261004/candidate-summary.json,,site_sizes[200].candidates,59
+i-import-abi-20261004/candidate-summary.json,,site_sizes[200].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[201].owner,"""serial8250_tx_chars"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[201].site,3098
+i-import-abi-20261004/candidate-summary.json,,site_sizes[201].candidates,185
+i-import-abi-20261004/candidate-summary.json,,site_sizes[201].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[202].owner,"""serial8250_tx_chars"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[202].site,3099
+i-import-abi-20261004/candidate-summary.json,,site_sizes[202].candidates,185
+i-import-abi-20261004/candidate-summary.json,,site_sizes[202].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[203].owner,"""serial8250_tx_chars"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[203].site,3100
+i-import-abi-20261004/candidate-summary.json,,site_sizes[203].candidates,185
+i-import-abi-20261004/candidate-summary.json,,site_sizes[203].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[204].owner,"""serial8250_tx_chars"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[204].site,3101
+i-import-abi-20261004/candidate-summary.json,,site_sizes[204].candidates,1370
+i-import-abi-20261004/candidate-summary.json,,site_sizes[204].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[205].owner,"""serial8250_default_handle_irq"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[205].site,3111
+i-import-abi-20261004/candidate-summary.json,,site_sizes[205].candidates,185
+i-import-abi-20261004/candidate-summary.json,,site_sizes[205].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[206].owner,"""serial8250_handle_irq_locked"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[206].site,3112
+i-import-abi-20261004/candidate-summary.json,,site_sizes[206].candidates,185
+i-import-abi-20261004/candidate-summary.json,,site_sizes[206].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[207].owner,"""serial8250_handle_irq_locked"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[207].site,3113
+i-import-abi-20261004/candidate-summary.json,,site_sizes[207].candidates,1
+i-import-abi-20261004/candidate-summary.json,,site_sizes[207].narrowing,"""struct.uart_8250_dma:1"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[208].owner,"""serial8250_modem_status"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[208].site,3115
+i-import-abi-20261004/candidate-summary.json,,site_sizes[208].candidates,185
+i-import-abi-20261004/candidate-summary.json,,site_sizes[208].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[209].owner,"""serial8250_start_tx"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[209].site,3120
+i-import-abi-20261004/candidate-summary.json,,site_sizes[209].candidates,18
+i-import-abi-20261004/candidate-summary.json,,site_sizes[209].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[210].owner,"""serial8250_start_tx"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[210].site,3121
+i-import-abi-20261004/candidate-summary.json,,site_sizes[210].candidates,874
+i-import-abi-20261004/candidate-summary.json,,site_sizes[210].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[211].owner,"""serial8250_start_tx"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[211].site,3122
+i-import-abi-20261004/candidate-summary.json,,site_sizes[211].candidates,59
+i-import-abi-20261004/candidate-summary.json,,site_sizes[211].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[212].owner,"""serial8250_start_tx"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[212].site,3123
+i-import-abi-20261004/candidate-summary.json,,site_sizes[212].candidates,185
+i-import-abi-20261004/candidate-summary.json,,site_sizes[212].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[213].owner,"""serial8250_start_tx"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[213].site,3124
+i-import-abi-20261004/candidate-summary.json,,site_sizes[213].candidates,59
+i-import-abi-20261004/candidate-summary.json,,site_sizes[213].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[214].owner,"""serial8250_start_tx"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[214].site,3125
+i-import-abi-20261004/candidate-summary.json,,site_sizes[214].candidates,59
+i-import-abi-20261004/candidate-summary.json,,site_sizes[214].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[215].owner,"""memory_open"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[215].site,3359
+i-import-abi-20261004/candidate-summary.json,,site_sizes[215].candidates,78
+i-import-abi-20261004/candidate-summary.json,,site_sizes[215].narrowing,"""struct.file_operations:13"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[216].owner,"""kobj_lookup"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[216].site,3445
+i-import-abi-20261004/candidate-summary.json,,site_sizes[216].candidates,66
+i-import-abi-20261004/candidate-summary.json,,site_sizes[216].narrowing,"""type"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[217].owner,"""kobj_lookup"""
+i-import-abi-20261004/candidate-summary.json,,site_sizes[217].site,3446
+i-import-abi-20261004/candidate-summary.json,,site_sizes[217].candidates,8
+i-import-abi-20261004/candidate-summary.json,,site_sizes[217].narrowing,"""type"""
+i-import-abi-20261004/codegen-changes.json,,[0].id,"""1070"""
+i-import-abi-20261004/codegen-changes.json,,[0].function,"""__x64_sys_mmap"""
+i-import-abi-20261004/codegen-changes.json,,[0].before,"""pass"""
+i-import-abi-20261004/codegen-changes.json,,[0].after,"""fail"""
+i-import-abi-20261004/codegen-changes.json,,[0].failure,"""llvm_error"""
+i-import-abi-20261004/codegen-changes.json,,[1].id,"""1072"""
+i-import-abi-20261004/codegen-changes.json,,[1].function,"""arch_get_unmapped_area_topdown"""
+i-import-abi-20261004/codegen-changes.json,,[1].before,"""fail"""
+i-import-abi-20261004/codegen-changes.json,,[1].after,"""pass"""
+i-import-abi-20261004/codegen-changes.json,,[1].failure,""""""
+i-import-abi-20261004/codegen-changes.json,,[2].id,"""6373"""
+i-import-abi-20261004/codegen-changes.json,,[2].function,"""__hrtimer_run_queues"""
+i-import-abi-20261004/codegen-changes.json,,[2].before,"""fail"""
+i-import-abi-20261004/codegen-changes.json,,[2].after,"""pass"""
+i-import-abi-20261004/codegen-changes.json,,[2].failure,""""""
+i-import-abi-20261004/codegen-changes.json,,[3].id,"""10595"""
+i-import-abi-20261004/codegen-changes.json,,[3].function,"""perf_event_init_task"""
+i-import-abi-20261004/codegen-changes.json,,[3].before,"""pass"""
+i-import-abi-20261004/codegen-changes.json,,[3].after,"""fail"""
+i-import-abi-20261004/codegen-changes.json,,[3].failure,"""llvm_error"""
+i-import-abi-20261004/codegen-changes.json,,[4].id,"""11331"""
+i-import-abi-20261004/codegen-changes.json,,[4].function,"""shmem_get_unmapped_area"""
+i-import-abi-20261004/codegen-changes.json,,[4].before,"""fail"""
+i-import-abi-20261004/codegen-changes.json,,[4].after,"""pass"""
+i-import-abi-20261004/codegen-changes.json,,[4].failure,""""""
+i-import-abi-20261004/codegen-changes.json,,[5].id,"""12009"""
+i-import-abi-20261004/codegen-changes.json,,[5].function,"""mm_get_unmapped_area_vmflags"""
+i-import-abi-20261004/codegen-changes.json,,[5].before,"""fail"""
+i-import-abi-20261004/codegen-changes.json,,[5].after,"""pass"""
+i-import-abi-20261004/codegen-changes.json,,[5].failure,""""""
+i-import-abi-20261004/codegen-changes.json,,[6].id,"""12019"""
+i-import-abi-20261004/codegen-changes.json,,[6].function,"""__get_unmapped_area"""
+i-import-abi-20261004/codegen-changes.json,,[6].before,"""fail"""
+i-import-abi-20261004/codegen-changes.json,,[6].after,"""pass"""
+i-import-abi-20261004/codegen-changes.json,,[6].failure,""""""
+i-import-abi-20261004/codegen-changes.json,,[7].id,"""12074"""
+i-import-abi-20261004/codegen-changes.json,,[7].function,"""mprotect_fixup"""
+i-import-abi-20261004/codegen-changes.json,,[7].before,"""fail"""
+i-import-abi-20261004/codegen-changes.json,,[7].after,"""pass"""
+i-import-abi-20261004/codegen-changes.json,,[7].failure,""""""
+i-import-abi-20261004/codegen-changes.json,,[8].id,"""12563"""
+i-import-abi-20261004/codegen-changes.json,,[8].function,"""__kvmalloc_node_noprof"""
+i-import-abi-20261004/codegen-changes.json,,[8].before,"""pass"""
+i-import-abi-20261004/codegen-changes.json,,[8].after,"""fail"""
+i-import-abi-20261004/codegen-changes.json,,[8].failure,"""llvm_error"""
+i-import-abi-20261004/codegen-changes.json,,[9].id,"""12820"""
+i-import-abi-20261004/codegen-changes.json,,[9].function,"""do_sendfile"""
+i-import-abi-20261004/codegen-changes.json,,[9].before,"""fail"""
+i-import-abi-20261004/codegen-changes.json,,[9].after,"""pass"""
+i-import-abi-20261004/codegen-changes.json,,[9].failure,""""""
+i-import-abi-20261004/codegen-changes.json,,[10].id,"""14378"""
+i-import-abi-20261004/codegen-changes.json,,[10].function,"""load_elf_binary"""
+i-import-abi-20261004/codegen-changes.json,,[10].before,"""pass"""
+i-import-abi-20261004/codegen-changes.json,,[10].after,"""fail"""
+i-import-abi-20261004/codegen-changes.json,,[10].failure,"""backend_select"""
+i-import-abi-20261004/full-paired-summary.json,,variants.wide.roots,1031
+i-import-abi-20261004/full-paired-summary.json,,variants.wide.compiled,824
+i-import-abi-20261004/full-paired-summary.json,,variants.wide.admitted,162
+i-import-abi-20261004/full-paired-summary.json,,variants.wide.rejected,662
+i-import-abi-20261004/full-paired-summary.json,,variants.wide.barriers.native_kfunc_permission,342
+i-import-abi-20261004/full-paired-summary.json,,variants.wide.barriers.missing_extern_btf,13
+i-import-abi-20261004/full-paired-summary.json,,variants.wide.barriers.unknown_effect_pointer,1
+i-import-abi-20261004/full-paired-summary.json,,variants.wide.barriers.admitted,162
+i-import-abi-20261004/full-paired-summary.json,,variants.wide.barriers.libbpf_load_or_diagnostic,60
+i-import-abi-20261004/full-paired-summary.json,,variants.wide.barriers.native_readonly_access,23
+i-import-abi-20261004/full-paired-summary.json,,variants.wide.barriers.typed_container_offset,2
+i-import-abi-20261004/full-paired-summary.json,,variants.wide.barriers.other_verifier_or_interleaved,13
+i-import-abi-20261004/full-paired-summary.json,,variants.wide.barriers.scalar_dereference,108
+i-import-abi-20261004/full-paired-summary.json,,variants.wide.barriers.bounds_or_loop,24
+i-import-abi-20261004/full-paired-summary.json,,variants.wide.barriers.unsupported_call_abi,32
+i-import-abi-20261004/full-paired-summary.json,,variants.wide.barriers.invalid_bpf_form,21
+i-import-abi-20261004/full-paired-summary.json,,variants.wide.barriers.map_pointer_arithmetic,7
+i-import-abi-20261004/full-paired-summary.json,,variants.wide.barriers.pointer_integer_operation,6
+i-import-abi-20261004/full-paired-summary.json,,variants.wide.barriers.preemption_scope,2
+i-import-abi-20261004/full-paired-summary.json,,variants.wide.barriers.percpu_pointer_provenance,8
+i-import-abi-20261004/full-paired-summary.json,,variants.wide.assigned_rows.unsupported_static_map_linkage,0
+i-import-abi-20261004/full-paired-summary.json,,variants.wide.assigned_rows.bad_map_relocation,0
+i-import-abi-20261004/full-paired-summary.json,,variants.wide.assigned_rows.missing_extern_btf_at_open,13
+i-import-abi-20261004/full-paired-summary.json,,variants.wide.assigned_rows.missing_extern_btf_at_load,16
+i-import-abi-20261004/full-paired-summary.json,,variants.named.roots,1031
+i-import-abi-20261004/full-paired-summary.json,,variants.named.compiled,824
+i-import-abi-20261004/full-paired-summary.json,,variants.named.admitted,160
+i-import-abi-20261004/full-paired-summary.json,,variants.named.rejected,664
+i-import-abi-20261004/full-paired-summary.json,,variants.named.barriers.native_kfunc_permission,339
+i-import-abi-20261004/full-paired-summary.json,,variants.named.barriers.missing_extern_btf,13
+i-import-abi-20261004/full-paired-summary.json,,variants.named.barriers.unknown_effect_pointer,1
+i-import-abi-20261004/full-paired-summary.json,,variants.named.barriers.admitted,160
+i-import-abi-20261004/full-paired-summary.json,,variants.named.barriers.libbpf_load_or_diagnostic,60
+i-import-abi-20261004/full-paired-summary.json,,variants.named.barriers.native_readonly_access,23
+i-import-abi-20261004/full-paired-summary.json,,variants.named.barriers.typed_container_offset,2
+i-import-abi-20261004/full-paired-summary.json,,variants.named.barriers.other_verifier_or_interleaved,13
+i-import-abi-20261004/full-paired-summary.json,,variants.named.barriers.scalar_dereference,105
+i-import-abi-20261004/full-paired-summary.json,,variants.named.barriers.bounds_or_loop,24
+i-import-abi-20261004/full-paired-summary.json,,variants.named.barriers.unsupported_call_abi,41
+i-import-abi-20261004/full-paired-summary.json,,variants.named.barriers.invalid_bpf_form,21
+i-import-abi-20261004/full-paired-summary.json,,variants.named.barriers.map_pointer_arithmetic,7
+i-import-abi-20261004/full-paired-summary.json,,variants.named.barriers.pointer_integer_operation,6
+i-import-abi-20261004/full-paired-summary.json,,variants.named.barriers.preemption_scope,2
+i-import-abi-20261004/full-paired-summary.json,,variants.named.barriers.percpu_pointer_provenance,7
+i-import-abi-20261004/full-paired-summary.json,,variants.named.assigned_rows.unsupported_static_map_linkage,0
+i-import-abi-20261004/full-paired-summary.json,,variants.named.assigned_rows.bad_map_relocation,0
+i-import-abi-20261004/full-paired-summary.json,,variants.named.assigned_rows.missing_extern_btf_at_open,13
+i-import-abi-20261004/full-paired-summary.json,,variants.named.assigned_rows.missing_extern_btf_at_load,16
+i-import-abi-20261004/full-paired-summary.json,,variants.linked.roots,1031
+i-import-abi-20261004/full-paired-summary.json,,variants.linked.compiled,824
+i-import-abi-20261004/full-paired-summary.json,,variants.linked.admitted,163
+i-import-abi-20261004/full-paired-summary.json,,variants.linked.rejected,661
+i-import-abi-20261004/full-paired-summary.json,,variants.linked.barriers.native_kfunc_permission,346
+i-import-abi-20261004/full-paired-summary.json,,variants.linked.barriers.missing_extern_btf,13
+i-import-abi-20261004/full-paired-summary.json,,variants.linked.barriers.unknown_effect_pointer,1
+i-import-abi-20261004/full-paired-summary.json,,variants.linked.barriers.admitted,163
+i-import-abi-20261004/full-paired-summary.json,,variants.linked.barriers.libbpf_load_or_diagnostic,60
+i-import-abi-20261004/full-paired-summary.json,,variants.linked.barriers.native_readonly_access,23
+i-import-abi-20261004/full-paired-summary.json,,variants.linked.barriers.typed_container_offset,2
+i-import-abi-20261004/full-paired-summary.json,,variants.linked.barriers.other_verifier_or_interleaved,14
+i-import-abi-20261004/full-paired-summary.json,,variants.linked.barriers.scalar_dereference,108
+i-import-abi-20261004/full-paired-summary.json,,variants.linked.barriers.bounds_or_loop,24
+i-import-abi-20261004/full-paired-summary.json,,variants.linked.barriers.unsupported_call_abi,26
+i-import-abi-20261004/full-paired-summary.json,,variants.linked.barriers.invalid_bpf_form,21
+i-import-abi-20261004/full-paired-summary.json,,variants.linked.barriers.map_pointer_arithmetic,7
+i-import-abi-20261004/full-paired-summary.json,,variants.linked.barriers.pointer_integer_operation,6
+i-import-abi-20261004/full-paired-summary.json,,variants.linked.barriers.preemption_scope,2
+i-import-abi-20261004/full-paired-summary.json,,variants.linked.barriers.percpu_pointer_provenance,8
+i-import-abi-20261004/full-paired-summary.json,,variants.linked.assigned_rows.unsupported_static_map_linkage,0
+i-import-abi-20261004/full-paired-summary.json,,variants.linked.assigned_rows.bad_map_relocation,0
+i-import-abi-20261004/full-paired-summary.json,,variants.linked.assigned_rows.missing_extern_btf_at_open,13
+i-import-abi-20261004/full-paired-summary.json,,variants.linked.assigned_rows.missing_extern_btf_at_load,16
+i-import-abi-20261004/full-paired-summary.json,,variants.baseline.roots,1031
+i-import-abi-20261004/full-paired-summary.json,,variants.baseline.compiled,821
+i-import-abi-20261004/full-paired-summary.json,,variants.baseline.admitted,161
+i-import-abi-20261004/full-paired-summary.json,,changes.baseline-wide.compiled,3
+i-import-abi-20261004/full-paired-summary.json,,changes.baseline-wide.admitted,1
+i-import-abi-20261004/full-paired-summary.json,,changes.baseline-wide.composed,0
+i-import-abi-20261004/full-paired-summary.json,,changes.baseline-wide.new_composed_run,false
+i-import-abi-20261004/full-paired-summary.json,,changes.baseline-wide.admission_gains[0],"""13886"""
+i-import-abi-20261004/full-paired-summary.json,,changes.baseline-wide.admission_gains[1],"""6373"""
+i-import-abi-20261004/full-paired-summary.json,,changes.baseline-wide.admission_losses[0],"""12563"""
+i-import-abi-20261004/full-paired-summary.json,,changes.wide-named.compiled,0
+i-import-abi-20261004/full-paired-summary.json,,changes.wide-named.admitted,-2
+i-import-abi-20261004/full-paired-summary.json,,changes.wide-named.composed,0
+i-import-abi-20261004/full-paired-summary.json,,changes.wide-named.new_composed_run,false
+i-import-abi-20261004/full-paired-summary.json,,changes.wide-named.admission_losses[0],"""11374"""
+i-import-abi-20261004/full-paired-summary.json,,changes.wide-named.admission_losses[1],"""12222"""
+i-import-abi-20261004/full-paired-summary.json,,changes.wide-linked.compiled,0
+i-import-abi-20261004/full-paired-summary.json,,changes.wide-linked.admitted,1
+i-import-abi-20261004/full-paired-summary.json,,changes.wide-linked.composed,0
+i-import-abi-20261004/full-paired-summary.json,,changes.wide-linked.new_composed_run,false
+i-import-abi-20261004/full-paired-summary.json,,changes.wide-linked.admission_gains[0],"""14540"""
+i-import-abi-20261004/abi-emission-guest/guest-0/guest.log,10,saved_diagnostic,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #3 SMP PREEMPT Sun Oct  4 14:27:41 UTC 2026"
+i-import-abi-20261004/abi-emission-guest/guest-0/guest.log,202,saved_diagnostic,F_GUEST_BEGIN
+i-import-abi-20261004/abi-emission-guest/guest-0/guest.log,293,saved_diagnostic,LOAD_RESULT 0
+i-import-abi-20261004/abi-emission-guest/guest-0/guest.log,297,saved_diagnostic,F_GUEST_END
+i-import-abi-20261004/linked-proc_pident_lookup.log,151,saved_diagnostic,LOAD_RESULT 0
+i-import-abi-20261004/wide-proc_pident_lookup.log,127,saved_diagnostic,LOAD_RESULT -22
+i-import-abi-20261004/fixture/retrofitted-btf-kvm/guest.log,10,saved_diagnostic,"c[?7l[2J[    0.000000] Linux version 7.1.8-00253-ge2aef8187f19-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #85 SMP PREEMPT_DYNAMIC Sat Oct  3 20:06:34 UTC 2026"
+i-import-abi-20261004/fixture/retrofitted-btf-kvm/guest.log,356,saved_diagnostic,INDIRECT_STATIC_KEY_ADDRESS ffffffff82a58e10
+i-import-abi-20261004/fixture/retrofitted-btf-kvm/guest.log,357,saved_diagnostic,INDIRECT_BTF fd=3
+i-import-abi-20261004/fixture/retrofitted-btf-kvm/guest.log,358,saved_diagnostic,INDIRECT_LOAD case=0 status=0
+i-import-abi-20261004/fixture/retrofitted-btf-kvm/guest.log,364,saved_diagnostic,INDIRECT_TEST_RUN case=0 error=0
+i-import-abi-20261004/fixture/retrofitted-btf-kvm/guest.log,365,saved_diagnostic,INDIRECT_RUN case=0 retval=0 result=24 native_calls=0
+i-import-abi-20261004/fixture/retrofitted-btf-kvm/guest.log,366,saved_diagnostic,INDIRECT_BTF fd=3
+i-import-abi-20261004/fixture/retrofitted-btf-kvm/guest.log,367,saved_diagnostic,INDIRECT_LOAD case=1 status=0
+i-import-abi-20261004/fixture/retrofitted-btf-kvm/guest.log,373,saved_diagnostic,INDIRECT_TEST_RUN case=1 error=0
+i-import-abi-20261004/fixture/retrofitted-btf-kvm/guest.log,374,saved_diagnostic,INDIRECT_RUN case=1 retval=0 result=21 native_calls=0
+i-import-abi-20261004/fixture/retrofitted-btf-kvm/guest.log,375,saved_diagnostic,INDIRECT_BTF fd=3
+i-import-abi-20261004/fixture/retrofitted-btf-kvm/guest.log,376,saved_diagnostic,INDIRECT_LOAD case=2 status=0
+i-import-abi-20261004/fixture/retrofitted-btf-kvm/guest.log,382,saved_diagnostic,INDIRECT_TEST_RUN case=2 error=0
+i-import-abi-20261004/fixture/retrofitted-btf-kvm/guest.log,383,saved_diagnostic,INDIRECT_RUN case=2 retval=0 result=13345281217 native_calls=1
+i-import-abi-20261004/fixture/retrofitted-btf-kvm/guest.log,384,saved_diagnostic,INDIRECT_BTF fd=3
+i-import-abi-20261004/fixture/retrofitted-btf-kvm/guest.log,385,saved_diagnostic,INDIRECT_LOAD case=3 status=0
+i-import-abi-20261004/fixture/retrofitted-btf-kvm/guest.log,391,saved_diagnostic,INDIRECT_TEST_RUN case=3 error=0
+i-import-abi-20261004/fixture/retrofitted-btf-kvm/guest.log,392,saved_diagnostic,INDIRECT_RUN case=3 retval=-14 result=0 native_calls=0
+i-import-abi-20261004/fixture/retrofitted-btf-kvm/guest.log,393,saved_diagnostic,INDIRECT_BTF fd=3
+i-import-abi-20261004/fixture/retrofitted-btf-kvm/guest.log,394,saved_diagnostic,INDIRECT_LOAD case=4 status=0
+i-import-abi-20261004/fixture/retrofitted-btf-kvm/guest.log,400,saved_diagnostic,INDIRECT_TEST_RUN case=4 error=0
+i-import-abi-20261004/fixture/retrofitted-btf-kvm/guest.log,401,saved_diagnostic,INDIRECT_RUN case=4 retval=-14 result=0 native_calls=0
+i-import-abi-20261004/fixture/retrofitted-btf-kvm/guest.log,402,saved_diagnostic,INDIRECT_BTF fd=3
+i-import-abi-20261004/fixture/retrofitted-btf-kvm/guest.log,403,saved_diagnostic,INDIRECT_LOAD case=5 status=0
+i-import-abi-20261004/fixture/retrofitted-btf-kvm/guest.log,409,saved_diagnostic,INDIRECT_TEST_RUN case=5 error=0
+i-import-abi-20261004/fixture/retrofitted-btf-kvm/guest.log,410,saved_diagnostic,INDIRECT_RUN case=5 retval=-14 result=0 native_calls=0
+i-import-abi-20261004/fixture/retrofitted-btf-kvm/guest.log,411,saved_diagnostic,INDIRECT_FIXTURE_PASS compiled_targets=2 native_calls=1 faults=2
+i-import-abi-20261004/fixture/retrofitted-btf-kvm/guest.log,412,saved_diagnostic,INDIRECT_STATIC_KEY_PASS real_kernel_key=pv_steal_clock unmatched_current_target_fault=1
+i-import-abi-20261004/fixture/retrofitted-btf-kvm/guest.log,414,saved_diagnostic,INDIRECT_GUEST_EXIT 0
+i-import-abi-20261004/fixture/linked-retrofitted-kvm/guest.log,10,saved_diagnostic,"c[?7l[2J[    0.000000] Linux version 7.1.8-00253-ge2aef8187f19-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #85 SMP PREEMPT_DYNAMIC Sat Oct  3 20:06:34 UTC 2026"
+i-import-abi-20261004/fixture/linked-retrofitted-kvm/guest.log,355,saved_diagnostic,INDIRECT_STATIC_KEY_ADDRESS ffffffff82a58e10
+i-import-abi-20261004/fixture/linked-retrofitted-kvm/guest.log,356,saved_diagnostic,INDIRECT_BTF fd=3
+i-import-abi-20261004/fixture/linked-retrofitted-kvm/guest.log,357,saved_diagnostic,INDIRECT_LOAD case=0 status=0
+i-import-abi-20261004/fixture/linked-retrofitted-kvm/guest.log,362,saved_diagnostic,INDIRECT_TEST_RUN case=0 error=0
+i-import-abi-20261004/fixture/linked-retrofitted-kvm/guest.log,363,saved_diagnostic,INDIRECT_RUN case=0 retval=0 result=24 native_calls=0
+i-import-abi-20261004/fixture/linked-retrofitted-kvm/guest.log,364,saved_diagnostic,INDIRECT_BTF fd=3
+i-import-abi-20261004/fixture/linked-retrofitted-kvm/guest.log,365,saved_diagnostic,INDIRECT_LOAD case=1 status=0
+i-import-abi-20261004/fixture/linked-retrofitted-kvm/guest.log,370,saved_diagnostic,INDIRECT_TEST_RUN case=1 error=0
+i-import-abi-20261004/fixture/linked-retrofitted-kvm/guest.log,371,saved_diagnostic,INDIRECT_RUN case=1 retval=0 result=21 native_calls=0
+i-import-abi-20261004/fixture/linked-retrofitted-kvm/guest.log,372,saved_diagnostic,INDIRECT_BTF fd=3
+i-import-abi-20261004/fixture/linked-retrofitted-kvm/guest.log,373,saved_diagnostic,INDIRECT_LOAD case=2 status=0
+i-import-abi-20261004/fixture/linked-retrofitted-kvm/guest.log,378,saved_diagnostic,INDIRECT_TEST_RUN case=2 error=0
+i-import-abi-20261004/fixture/linked-retrofitted-kvm/guest.log,379,saved_diagnostic,INDIRECT_RUN case=2 retval=0 result=4526191556 native_calls=1
+i-import-abi-20261004/fixture/linked-retrofitted-kvm/guest.log,380,saved_diagnostic,INDIRECT_BTF fd=3
+i-import-abi-20261004/fixture/linked-retrofitted-kvm/guest.log,381,saved_diagnostic,INDIRECT_LOAD case=3 status=0
+i-import-abi-20261004/fixture/linked-retrofitted-kvm/guest.log,386,saved_diagnostic,INDIRECT_TEST_RUN case=3 error=0
+i-import-abi-20261004/fixture/linked-retrofitted-kvm/guest.log,387,saved_diagnostic,INDIRECT_RUN case=3 retval=-14 result=0 native_calls=0
+i-import-abi-20261004/fixture/linked-retrofitted-kvm/guest.log,388,saved_diagnostic,INDIRECT_BTF fd=3
+i-import-abi-20261004/fixture/linked-retrofitted-kvm/guest.log,389,saved_diagnostic,INDIRECT_LOAD case=4 status=0
+i-import-abi-20261004/fixture/linked-retrofitted-kvm/guest.log,394,saved_diagnostic,INDIRECT_TEST_RUN case=4 error=0
+i-import-abi-20261004/fixture/linked-retrofitted-kvm/guest.log,395,saved_diagnostic,INDIRECT_RUN case=4 retval=-14 result=0 native_calls=0
+i-import-abi-20261004/fixture/linked-retrofitted-kvm/guest.log,398,saved_diagnostic,INDIRECT_BTF fd=3
+i-import-abi-20261004/fixture/linked-retrofitted-kvm/guest.log,399,saved_diagnostic,INDIRECT_LOAD case=5 status=0
+i-import-abi-20261004/fixture/linked-retrofitted-kvm/guest.log,404,saved_diagnostic,INDIRECT_TEST_RUN case=5 error=0
+i-import-abi-20261004/fixture/linked-retrofitted-kvm/guest.log,405,saved_diagnostic,INDIRECT_RUN case=5 retval=-14 result=0 native_calls=0
+i-import-abi-20261004/fixture/linked-retrofitted-kvm/guest.log,406,saved_diagnostic,INDIRECT_FIXTURE_PASS compiled_targets=2 native_calls=1 faults=2
+i-import-abi-20261004/fixture/linked-retrofitted-kvm/guest.log,407,saved_diagnostic,INDIRECT_STATIC_KEY_PASS real_kernel_key=pv_steal_clock unmatched_current_target_fault=1
+i-import-abi-20261004/fixture/linked-retrofitted-kvm/guest.log,409,saved_diagnostic,INDIRECT_GUEST_EXIT 0
+i-import-abi-20261004/fixture/control-btf-kvm/guest.log,10,saved_diagnostic,"c[?7l[2J[    0.000000] Linux version 7.1.8-00253-ge2aef8187f19-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #85 SMP PREEMPT_DYNAMIC Sat Oct  3 20:06:34 UTC 2026"
+i-import-abi-20261004/fixture/control-btf-kvm/guest.log,360,saved_diagnostic,INDIRECT_STATIC_KEY_ADDRESS ffffffff82a58e10
+i-import-abi-20261004/fixture/control-btf-kvm/guest.log,361,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-import-abi-20261004/fixture/control-btf-kvm/guest.log,444,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-import-abi-20261004/fixture/control-btf-kvm/guest.log,445,saved_diagnostic,INDIRECT_BTF fd=-22
+i-import-abi-20261004/fixture/control-btf-kvm/guest.log,446,saved_diagnostic,INDIRECT_LOAD case=0 status=0
+i-import-abi-20261004/fixture/control-btf-kvm/guest.log,451,saved_diagnostic,INDIRECT_TEST_RUN case=0 error=0
+i-import-abi-20261004/fixture/control-btf-kvm/guest.log,452,saved_diagnostic,INDIRECT_RUN case=0 retval=0 result=24 native_calls=0
+i-import-abi-20261004/fixture/control-btf-kvm/guest.log,453,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-import-abi-20261004/fixture/control-btf-kvm/guest.log,536,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-import-abi-20261004/fixture/control-btf-kvm/guest.log,537,saved_diagnostic,INDIRECT_BTF fd=-22
+i-import-abi-20261004/fixture/control-btf-kvm/guest.log,538,saved_diagnostic,INDIRECT_LOAD case=1 status=0
+i-import-abi-20261004/fixture/control-btf-kvm/guest.log,543,saved_diagnostic,INDIRECT_TEST_RUN case=1 error=0
+i-import-abi-20261004/fixture/control-btf-kvm/guest.log,544,saved_diagnostic,INDIRECT_RUN case=1 retval=0 result=21 native_calls=0
+i-import-abi-20261004/fixture/control-btf-kvm/guest.log,545,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-import-abi-20261004/fixture/control-btf-kvm/guest.log,628,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-import-abi-20261004/fixture/control-btf-kvm/guest.log,629,saved_diagnostic,INDIRECT_BTF fd=-22
+i-import-abi-20261004/fixture/control-btf-kvm/guest.log,630,saved_diagnostic,INDIRECT_LOAD case=2 status=0
+i-import-abi-20261004/fixture/control-btf-kvm/guest.log,635,saved_diagnostic,INDIRECT_TEST_RUN case=2 error=0
+i-import-abi-20261004/fixture/control-btf-kvm/guest.log,636,saved_diagnostic,INDIRECT_RUN case=2 retval=0 result=15011775054 native_calls=1
+i-import-abi-20261004/fixture/control-btf-kvm/guest.log,637,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-import-abi-20261004/fixture/control-btf-kvm/guest.log,720,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-import-abi-20261004/fixture/control-btf-kvm/guest.log,721,saved_diagnostic,INDIRECT_BTF fd=-22
+i-import-abi-20261004/fixture/control-btf-kvm/guest.log,722,saved_diagnostic,INDIRECT_LOAD case=3 status=0
+i-import-abi-20261004/fixture/control-btf-kvm/guest.log,727,saved_diagnostic,INDIRECT_TEST_RUN case=3 error=0
+i-import-abi-20261004/fixture/control-btf-kvm/guest.log,728,saved_diagnostic,INDIRECT_RUN case=3 retval=-14 result=0 native_calls=0
+i-import-abi-20261004/fixture/control-btf-kvm/guest.log,729,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-import-abi-20261004/fixture/control-btf-kvm/guest.log,812,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-import-abi-20261004/fixture/control-btf-kvm/guest.log,813,saved_diagnostic,INDIRECT_BTF fd=-22
+i-import-abi-20261004/fixture/control-btf-kvm/guest.log,814,saved_diagnostic,INDIRECT_LOAD case=4 status=0
+i-import-abi-20261004/fixture/control-btf-kvm/guest.log,819,saved_diagnostic,INDIRECT_TEST_RUN case=4 error=0
+i-import-abi-20261004/fixture/control-btf-kvm/guest.log,820,saved_diagnostic,INDIRECT_RUN case=4 retval=-14 result=0 native_calls=0
+i-import-abi-20261004/fixture/control-btf-kvm/guest.log,821,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-import-abi-20261004/fixture/control-btf-kvm/guest.log,908,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-import-abi-20261004/fixture/control-btf-kvm/guest.log,909,saved_diagnostic,INDIRECT_BTF fd=-22
+i-import-abi-20261004/fixture/control-btf-kvm/guest.log,910,saved_diagnostic,INDIRECT_LOAD case=5 status=0
+i-import-abi-20261004/fixture/control-btf-kvm/guest.log,915,saved_diagnostic,INDIRECT_TEST_RUN case=5 error=0
+i-import-abi-20261004/fixture/control-btf-kvm/guest.log,916,saved_diagnostic,INDIRECT_RUN case=5 retval=-14 result=0 native_calls=0
+i-import-abi-20261004/fixture/control-btf-kvm/guest.log,917,saved_diagnostic,INDIRECT_FIXTURE_PASS compiled_targets=2 native_calls=1 faults=2
+i-import-abi-20261004/fixture/control-btf-kvm/guest.log,918,saved_diagnostic,INDIRECT_STATIC_KEY_PASS real_kernel_key=pv_steal_clock unmatched_current_target_fault=1
+i-import-abi-20261004/fixture/control-btf-kvm/guest.log,919,saved_diagnostic,INDIRECT_GUEST_EXIT 0
+i-import-abi-20261004/fixture/unretained-kvm/guest.log,10,saved_diagnostic,"c[?7l[2J[    0.000000] Linux version 7.1.8-00253-ge2aef8187f19-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #85 SMP PREEMPT_DYNAMIC Sat Oct  3 20:06:34 UTC 2026"
+i-import-abi-20261004/fixture/unretained-kvm/guest.log,356,saved_diagnostic,INDIRECT_STATIC_KEY_ADDRESS ffffffff82a58e10
+i-import-abi-20261004/fixture/unretained-kvm/guest.log,357,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-import-abi-20261004/fixture/unretained-kvm/guest.log,443,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-import-abi-20261004/fixture/unretained-kvm/guest.log,444,saved_diagnostic,INDIRECT_LOAD case=0 status=0
+i-import-abi-20261004/fixture/unretained-kvm/guest.log,449,saved_diagnostic,INDIRECT_TEST_RUN case=0 error=0
+i-import-abi-20261004/fixture/unretained-kvm/guest.log,450,saved_diagnostic,INDIRECT_RUN case=0 retval=0 result=24 native_calls=0
+i-import-abi-20261004/fixture/unretained-kvm/guest.log,451,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-import-abi-20261004/fixture/unretained-kvm/guest.log,534,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-import-abi-20261004/fixture/unretained-kvm/guest.log,535,saved_diagnostic,INDIRECT_LOAD case=1 status=0
+i-import-abi-20261004/fixture/unretained-kvm/guest.log,540,saved_diagnostic,INDIRECT_TEST_RUN case=1 error=0
+i-import-abi-20261004/fixture/unretained-kvm/guest.log,541,saved_diagnostic,INDIRECT_RUN case=1 retval=0 result=21 native_calls=0
+i-import-abi-20261004/fixture/unretained-kvm/guest.log,542,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-import-abi-20261004/fixture/unretained-kvm/guest.log,625,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-import-abi-20261004/fixture/unretained-kvm/guest.log,626,saved_diagnostic,INDIRECT_LOAD case=2 status=0
+i-import-abi-20261004/fixture/unretained-kvm/guest.log,631,saved_diagnostic,INDIRECT_TEST_RUN case=2 error=0
+i-import-abi-20261004/fixture/unretained-kvm/guest.log,632,saved_diagnostic,INDIRECT_RUN case=2 retval=0 result=8886680698 native_calls=1
+i-import-abi-20261004/fixture/unretained-kvm/guest.log,633,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-import-abi-20261004/fixture/unretained-kvm/guest.log,716,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-import-abi-20261004/fixture/unretained-kvm/guest.log,717,saved_diagnostic,INDIRECT_LOAD case=3 status=0
+i-import-abi-20261004/fixture/unretained-kvm/guest.log,722,saved_diagnostic,INDIRECT_TEST_RUN case=3 error=0
+i-import-abi-20261004/fixture/unretained-kvm/guest.log,723,saved_diagnostic,INDIRECT_RUN case=3 retval=-14 result=0 native_calls=0
+i-import-abi-20261004/fixture/unretained-kvm/guest.log,724,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-import-abi-20261004/fixture/unretained-kvm/guest.log,807,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-import-abi-20261004/fixture/unretained-kvm/guest.log,808,saved_diagnostic,INDIRECT_LOAD case=4 status=0
+i-import-abi-20261004/fixture/unretained-kvm/guest.log,813,saved_diagnostic,INDIRECT_TEST_RUN case=4 error=0
+i-import-abi-20261004/fixture/unretained-kvm/guest.log,814,saved_diagnostic,INDIRECT_RUN case=4 retval=-14 result=0 native_calls=0
+i-import-abi-20261004/fixture/unretained-kvm/guest.log,815,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-import-abi-20261004/fixture/unretained-kvm/guest.log,901,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-import-abi-20261004/fixture/unretained-kvm/guest.log,902,saved_diagnostic,INDIRECT_LOAD case=5 status=0
+i-import-abi-20261004/fixture/unretained-kvm/guest.log,907,saved_diagnostic,INDIRECT_TEST_RUN case=5 error=0
+i-import-abi-20261004/fixture/unretained-kvm/guest.log,908,saved_diagnostic,INDIRECT_RUN case=5 retval=-14 result=0 native_calls=0
+i-import-abi-20261004/fixture/unretained-kvm/guest.log,909,saved_diagnostic,INDIRECT_FIXTURE_PASS compiled_targets=2 native_calls=1 faults=2
+i-import-abi-20261004/fixture/unretained-kvm/guest.log,910,saved_diagnostic,INDIRECT_STATIC_KEY_PASS real_kernel_key=pv_steal_clock unmatched_current_target_fault=1
+i-import-abi-20261004/fixture/unretained-kvm/guest.log,911,saved_diagnostic,INDIRECT_GUEST_EXIT 0
+i-import-abi-20261004/fixture/linked-kvm/guest.log,10,saved_diagnostic,"c[?7l[2J[    0.000000] Linux version 7.1.8-00253-ge2aef8187f19-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #85 SMP PREEMPT_DYNAMIC Sat Oct  3 20:06:34 UTC 2026"
+i-import-abi-20261004/fixture/linked-kvm/guest.log,356,saved_diagnostic,INDIRECT_STATIC_KEY_ADDRESS ffffffff82a58e10
+i-import-abi-20261004/fixture/linked-kvm/guest.log,357,saved_diagnostic,INDIRECT_BTF fd=3
+i-import-abi-20261004/fixture/linked-kvm/guest.log,358,saved_diagnostic,INDIRECT_LOAD case=0 status=0
+i-import-abi-20261004/fixture/linked-kvm/guest.log,363,saved_diagnostic,INDIRECT_TEST_RUN case=0 error=0
+i-import-abi-20261004/fixture/linked-kvm/guest.log,364,saved_diagnostic,INDIRECT_RUN case=0 retval=0 result=24 native_calls=0
+i-import-abi-20261004/fixture/linked-kvm/guest.log,365,saved_diagnostic,INDIRECT_BTF fd=3
+i-import-abi-20261004/fixture/linked-kvm/guest.log,366,saved_diagnostic,INDIRECT_LOAD case=1 status=0
+i-import-abi-20261004/fixture/linked-kvm/guest.log,371,saved_diagnostic,INDIRECT_TEST_RUN case=1 error=0
+i-import-abi-20261004/fixture/linked-kvm/guest.log,372,saved_diagnostic,INDIRECT_RUN case=1 retval=0 result=21 native_calls=0
+i-import-abi-20261004/fixture/linked-kvm/guest.log,373,saved_diagnostic,INDIRECT_BTF fd=3
+i-import-abi-20261004/fixture/linked-kvm/guest.log,374,saved_diagnostic,INDIRECT_LOAD case=2 status=0
+i-import-abi-20261004/fixture/linked-kvm/guest.log,379,saved_diagnostic,INDIRECT_TEST_RUN case=2 error=0
+i-import-abi-20261004/fixture/linked-kvm/guest.log,380,saved_diagnostic,INDIRECT_RUN case=2 retval=0 result=13917589547 native_calls=1
+i-import-abi-20261004/fixture/linked-kvm/guest.log,381,saved_diagnostic,INDIRECT_BTF fd=3
+i-import-abi-20261004/fixture/linked-kvm/guest.log,382,saved_diagnostic,INDIRECT_LOAD case=3 status=0
+i-import-abi-20261004/fixture/linked-kvm/guest.log,387,saved_diagnostic,INDIRECT_TEST_RUN case=3 error=0
+i-import-abi-20261004/fixture/linked-kvm/guest.log,388,saved_diagnostic,INDIRECT_RUN case=3 retval=-14 result=0 native_calls=0
+i-import-abi-20261004/fixture/linked-kvm/guest.log,389,saved_diagnostic,INDIRECT_BTF fd=3
+i-import-abi-20261004/fixture/linked-kvm/guest.log,390,saved_diagnostic,INDIRECT_LOAD case=4 status=0
+i-import-abi-20261004/fixture/linked-kvm/guest.log,395,saved_diagnostic,INDIRECT_TEST_RUN case=4 error=0
+i-import-abi-20261004/fixture/linked-kvm/guest.log,396,saved_diagnostic,INDIRECT_RUN case=4 retval=-14 result=0 native_calls=0
+i-import-abi-20261004/fixture/linked-kvm/guest.log,397,saved_diagnostic,INDIRECT_BTF fd=3
+i-import-abi-20261004/fixture/linked-kvm/guest.log,398,saved_diagnostic,INDIRECT_LOAD[    3.781879] runner (72) used greatest stack depth: 12792 bytes left
+i-import-abi-20261004/fixture/linked-kvm/guest.log,404,saved_diagnostic,INDIRECT_TEST_RUN case=5 error=0
+i-import-abi-20261004/fixture/linked-kvm/guest.log,405,saved_diagnostic,INDIRECT_RUN case=5 retval=-14 result=0 native_calls=0
+i-import-abi-20261004/fixture/linked-kvm/guest.log,406,saved_diagnostic,INDIRECT_FIXTURE_PASS compiled_targets=2 native_calls=1 faults=2
+i-import-abi-20261004/fixture/linked-kvm/guest.log,407,saved_diagnostic,INDIRECT_STATIC_KEY_PASS real_kernel_key=pv_steal_clock unmatched_current_target_fault=1
+i-import-abi-20261004/fixture/linked-kvm/guest.log,408,saved_diagnostic,INDIRECT_GUEST_EXIT 0
+i-import-abi-20261004/fixture/retrofitted-kvm/guest.log,10,saved_diagnostic,"[    0.000000] Linux version 7.1.8-00253-ge2aef8187f19-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #85 SMP PREEMPT_DYNAMIC Sat Oct  3 20:06:34 UTC 2026"
+i-import-abi-20261004/fixture/retrofitted-kvm/guest.log,355,saved_diagnostic,INDIRECT_STATIC_KEY_ADDRESS ffffffff82a58e10
+i-import-abi-20261004/fixture/retrofitted-kvm/guest.log,356,saved_diagnostic,INDIRECT_LOAD case=0 status=0
+i-import-abi-20261004/fixture/retrofitted-kvm/guest.log,362,saved_diagnostic,INDIRECT_TEST_RUN case=0 error=0
+i-import-abi-20261004/fixture/retrofitted-kvm/guest.log,363,saved_diagnostic,INDIRECT_RUN case=0 retval=0 result=24 native_calls=0
+i-import-abi-20261004/fixture/retrofitted-kvm/guest.log,364,saved_diagnostic,INDIRECT_LOAD case=1 status=0
+i-import-abi-20261004/fixture/retrofitted-kvm/guest.log,370,saved_diagnostic,INDIRECT_TEST_RUN case=1 error=0
+i-import-abi-20261004/fixture/retrofitted-kvm/guest.log,371,saved_diagnostic,INDIRECT_RUN case=1 retval=0 result=21 native_calls=0
+i-import-abi-20261004/fixture/retrofitted-kvm/guest.log,372,saved_diagnostic,INDIRECT_LOAD case=2 status=0
+i-import-abi-20261004/fixture/retrofitted-kvm/guest.log,378,saved_diagnostic,INDIRECT_TEST_RUN case=2 error=0
+i-import-abi-20261004/fixture/retrofitted-kvm/guest.log,379,saved_diagnostic,INDIRECT_RUN case=2 retval=0 result=4333833106 native_calls=1
+i-import-abi-20261004/fixture/retrofitted-kvm/guest.log,380,saved_diagnostic,INDIRECT_LOAD case=3 status=0
+i-import-abi-20261004/fixture/retrofitted-kvm/guest.log,386,saved_diagnostic,INDIRECT_TEST_RUN[    1.234641] runner (70) used greatest stack depth: 12792 bytes left
+i-import-abi-20261004/fixture/retrofitted-kvm/guest.log,388,saved_diagnostic,INDIRECT_RUN case=3 retval=-14 result=0 native_calls=0
+i-import-abi-20261004/fixture/retrofitted-kvm/guest.log,389,saved_diagnostic,INDIRECT_LOAD case=4 status=0
+i-import-abi-20261004/fixture/retrofitted-kvm/guest.log,395,saved_diagnostic,INDIRECT_TEST_RUN case=4 error=0
+i-import-abi-20261004/fixture/retrofitted-kvm/guest.log,396,saved_diagnostic,INDIRECT_RUN case=4 retval=-14 result=0 native_calls=0
+i-import-abi-20261004/fixture/retrofitted-kvm/guest.log,397,saved_diagnostic,INDIRECT_LOAD case=5 status=0
+i-import-abi-20261004/fixture/retrofitted-kvm/guest.log,403,saved_diagnostic,INDIRECT_TEST_RUN case=5 error=0
+i-import-abi-20261004/fixture/retrofitted-kvm/guest.log,404,saved_diagnostic,INDIRECT_RUN case=5 retval=-14 result=0 native_calls=0
+i-import-abi-20261004/fixture/retrofitted-kvm/guest.log,405,saved_diagnostic,INDIRECT_FIXTURE_PASS compiled_targets=2 native_calls=1 faults=2
+i-import-abi-20261004/fixture/retrofitted-kvm/guest.log,406,saved_diagnostic,INDIRECT_STATIC_KEY_PASS real_kernel_key=pv_steal_clock unmatched_current_target_fault=1
+i-import-abi-20261004/fixture/retrofitted-kvm/guest.log,407,saved_diagnostic,INDIRECT_GUEST_EXIT 0
+i-import-abi-20261004/fixture/control-kvm/guest.log,10,saved_diagnostic,"[    0.000000] Linux version 7.1.8-00253-ge2aef8187f19-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #85 SMP PREEMPT_DYNAMIC Sat Oct  3 20:06:34 UTC 2026"
+i-import-abi-20261004/fixture/control-kvm/guest.log,355,saved_diagnostic,INDIRECT_STATIC_KEY_ADDRESS ffffffff82a58e10
+i-import-abi-20261004/fixture/control-kvm/guest.log,356,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-import-abi-20261004/fixture/control-kvm/guest.log,441,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-import-abi-20261004/fixture/control-kvm/guest.log,442,saved_diagnostic,INDIRECT_LOAD case=0 status=0
+i-import-abi-20261004/fixture/control-kvm/guest.log,447,saved_diagnostic,INDIRECT_TEST_RUN case=0 error=0
+i-import-abi-20261004/fixture/control-kvm/guest.log,448,saved_diagnostic,INDIRECT_RUN case=0 retval=0 result=24 native_calls=0
+i-import-abi-20261004/fixture/control-kvm/guest.log,449,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-import-abi-20261004/fixture/control-kvm/guest.log,532,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-import-abi-20261004/fixture/control-kvm/guest.log,533,saved_diagnostic,INDIRECT_LOAD case=1 status=0
+i-import-abi-20261004/fixture/control-kvm/guest.log,538,saved_diagnostic,INDIRECT_TEST_RUN case=1 error=0
+i-import-abi-20261004/fixture/control-kvm/guest.log,539,saved_diagnostic,INDIRECT_RUN case=1 retval=0 result=21 native_calls=0
+i-import-abi-20261004/fixture/control-kvm/guest.log,540,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-import-abi-20261004/fixture/control-kvm/guest.log,623,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-import-abi-20261004/fixture/control-kvm/guest.log,624,saved_diagnostic,INDIRECT_LOAD case=2 status=0
+i-import-abi-20261004/fixture/control-kvm/guest.log,629,saved_diagnostic,INDIRECT_TEST_RUN case=2 error=0
+i-import-abi-20261004/fixture/control-kvm/guest.log,630,saved_diagnostic,INDIRECT_RUN case=2 retval=0 result=4890250880 native_calls=1
+i-import-abi-20261004/fixture/control-kvm/guest.log,631,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-import-abi-20261004/fixture/control-kvm/guest.log,714,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-import-abi-20261004/fixture/control-kvm/guest.log,715,saved_diagnostic,INDIRECT_LOAD case=3 status=0
+i-import-abi-20261004/fixture/control-kvm/guest.log,720,saved_diagnostic,INDIRECT_TEST_RUN case=3 error=0
+i-import-abi-20261004/fixture/control-kvm/guest.log,721,saved_diagnostic,INDIRECT_RUN case=3 retval=-14 result=0 native_calls=0
+i-import-abi-20261004/fixture/control-kvm/guest.log,722,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-import-abi-20261004/fixture/control-kvm/guest.log,805,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-import-abi-20261004/fixture/control-kvm/guest.log,806,saved_diagnostic,INDIRECT_LOAD case=4 status=0
+i-import-abi-20261004/fixture/control-kvm/guest.log,811,saved_diagnostic,INDIRECT_TEST_RUN case=4 error=0
+i-import-abi-20261004/fixture/control-kvm/guest.log,812,saved_diagnostic,INDIRECT_RUN case=4 retval=-14 result=0 native_calls=0
+i-import-abi-20261004/fixture/control-kvm/guest.log,813,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-import-abi-20261004/fixture/control-kvm/guest.log,900,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-import-abi-20261004/fixture/control-kvm/guest.log,901,saved_diagnostic,INDIRECT_LOAD case=5 status=0
+i-import-abi-20261004/fixture/control-kvm/guest.log,906,saved_diagnostic,INDIRECT_TEST_RUN case=5 error=0
+i-import-abi-20261004/fixture/control-kvm/guest.log,907,saved_diagnostic,INDIRECT_RUN case=5 retval=-14 result=0 native_calls=0
+i-import-abi-20261004/fixture/control-kvm/guest.log,908,saved_diagnostic,INDIRECT_FIXTURE_PASS compiled_targets=2 native_calls=1 faults=2
+i-import-abi-20261004/fixture/control-kvm/guest.log,909,saved_diagnostic,INDIRECT_STATIC_KEY_PASS real_kernel_key=pv_steal_clock unmatched_current_target_fault=1
+i-import-abi-20261004/fixture/control-kvm/guest.log,910,saved_diagnostic,INDIRECT_GUEST_EXIT 0
+i-import-abi-20261004/fixture/kvm/guest.log,10,saved_diagnostic,"c[?7l[2J[    0.000000] Linux version 7.1.8-00253-ge2aef8187f19-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #85 SMP PREEMPT_DYNAMIC Sat Oct  3 20:06:34 UTC 2026"
+i-import-abi-20261004/fixture/kvm/guest.log,354,saved_diagnostic,INDIRECT_STATIC_KEY_ADDRESS ffffffff82a58e10
+i-import-abi-20261004/fixture/kvm/guest.log,355,saved_diagnostic,libbpf: BTF loading error: -EINVAL
+i-import-abi-20261004/fixture/kvm/guest.log,434,saved_diagnostic,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+i-import-abi-20261004/fixture/kvm/guest.log,438,saved_diagnostic,INDIRECT_LOAD case=0 status=-22
+i-import-abi-20261004/fixture/kvm/guest.log,444,saved_diagnostic,INDIRECT_GUEST_EXIT 1
+i-import-abi-20261004/fixture/named-kvm/guest.log,10,saved_diagnostic,"[    0.000000] Linux version 7.1.8-00253-ge2aef8187f19-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #85 SMP PREEMPT_DYNAMIC Sat Oct  3 20:06:34 UTC 2026"
+i-import-abi-20261004/fixture/named-kvm/guest.log,354,saved_diagnostic,INDIRECT_STATIC_KEY_ADDRESS ffffffff82a58e10
+i-import-abi-20261004/fixture/named-kvm/guest.log,355,saved_diagnostic,INDIRECT_BTF fd=3
+i-import-abi-20261004/fixture/named-kvm/guest.log,356,saved_diagnostic,INDIRECT_LOAD case=0 status=0
+i-import-abi-20261004/fixture/named-kvm/guest.log,362,saved_diagnostic,INDIRECT_TEST_RUN case=0 error=0
+i-import-abi-20261004/fixture/named-kvm/guest.log,363,saved_diagnostic,INDIRECT_RUN case=0 retval=0 result=24 native_calls=0
+i-import-abi-20261004/fixture/named-kvm/guest.log,364,saved_diagnostic,INDIRECT_BTF fd=3
+i-import-abi-20261004/fixture/named-kvm/guest.log,365,saved_diagnostic,INDIRECT_LOAD case=1 status=0
+i-import-abi-20261004/fixture/named-kvm/guest.log,371,saved_diagnostic,INDIRECT_TEST_RUN case=1 error=0
+i-import-abi-20261004/fixture/named-kvm/guest.log,372,saved_diagnostic,INDIRECT_RUN case=1 retval=0 result=21 native_calls=0
+i-import-abi-20261004/fixture/named-kvm/guest.log,373,saved_diagnostic,INDIRECT_BTF fd=3
+i-import-abi-20261004/fixture/named-kvm/guest.log,374,saved_diagnostic,INDIRECT_LOAD case=2 status=0
+i-import-abi-20261004/fixture/named-kvm/guest.log,380,saved_diagnostic,INDIRECT_TEST_RUN case=2 error=0
+i-import-abi-20261004/fixture/named-kvm/guest.log,381,saved_diagnostic,INDIRECT_RUN case=2 retval=0 result=4263128604 native_calls=1
+i-import-abi-20261004/fixture/named-kvm/guest.log,382,saved_diagnostic,INDIRECT_BTF fd=3
+i-import-abi-20261004/fixture/named-kvm/guest.log,383,saved_diagnostic,INDIRECT_LOAD case=3 status=0
+i-import-abi-20261004/fixture/named-kvm/guest.log,390,saved_diagnostic,INDIRECT_TEST_RUN case=3 error=0
+i-import-abi-20261004/fixture/named-kvm/guest.log,391,saved_diagnostic,INDIRECT_RUN case=3 retval=-14 result=0 native_calls=0
+i-import-abi-20261004/fixture/named-kvm/guest.log,392,saved_diagnostic,INDIRECT_BTF fd=3
+i-import-abi-20261004/fixture/named-kvm/guest.log,393,saved_diagnostic,INDIRECT_LOAD case=4 status=0
+i-import-abi-20261004/fixture/named-kvm/guest.log,399,saved_diagnostic,INDIRECT_TEST_RUN case=4 error=0
+i-import-abi-20261004/fixture/named-kvm/guest.log,400,saved_diagnostic,INDIRECT_RUN case=4 retval=-14 result=0 native_calls=0
+i-import-abi-20261004/fixture/named-kvm/guest.log,401,saved_diagnostic,INDIRECT_BTF fd=3
+i-import-abi-20261004/fixture/named-kvm/guest.log,402,saved_diagnostic,INDIRECT_LOAD case=5 status=0
+i-import-abi-20261004/fixture/named-kvm/guest.log,408,saved_diagnostic,INDIRECT_TEST_RUN case=5 error=0
+i-import-abi-20261004/fixture/named-kvm/guest.log,409,saved_diagnostic,INDIRECT_RUN case=5 retval=-14 result=0 native_calls=0
+i-import-abi-20261004/fixture/named-kvm/guest.log,410,saved_diagnostic,INDIRECT_FIXTURE_PASS compiled_targets=2 native_calls=1 faults=2
+i-import-abi-20261004/fixture/named-kvm/guest.log,411,saved_diagnostic,INDIRECT_STATIC_KEY_PASS real_kernel_key=pv_steal_clock unmatched_current_target_fault=1
+i-import-abi-20261004/fixture/named-kvm/guest.log,412,saved_diagnostic,INDIRECT_GUEST_EXIT 0
+i-import-abi-20261004/input-loss-recovery.md,1,saved_recovery_description,"The active compiler input directory results/i-native-globals-20261004/ disappeared while the compiler was processing roots after checkpoint 800. The old archive was replaced by a valid compact archive during a concurrent attempted repack. The required inputs were recovered from that archive and copied into this active run. Captured provider-coverage, CPU-feature, KOperation-ID and libbpf digests match the original saved run inputs."
+i-import-abi-20261004/input-loss-recovery.md,3,saved_recovery_description,221 compiler attempts failed specifically because the CPU feature vector or another captured input was unavailable. Their rows and logs remain in input-loss-attempt.tsv and input-loss-logs/. They were excluded from coverage before resuming with the same compiler options; the retries overwrite their final per-case logs. These attempts are diagnostics and are excluded from measured compiler counts.
+i-import-abi-20261004/input-loss-recovery.md,5,saved_recovery_description,"The shared loader changed API during this run. The measured loads use the frozen load.c/run-kvm.sh at 3ef05292 and the original cc0b1e61 libbpf archive. An earlier failed-loader attempt remains in results/i-import-abi-loader-attempt-20261004.tar.gz and is excluded. No kernel verifier rule, limit or native instruction changed."
+i-import-abi-20261004/named-proc_pident_lookup.log,127,saved_diagnostic,LOAD_RESULT -22
