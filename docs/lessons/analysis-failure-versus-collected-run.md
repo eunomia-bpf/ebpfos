@@ -6,6 +6,8 @@ Expensive guest collection and repeatable analysis have separate failure boundar
 
 The July 28 [lifecycle repair](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-28-raw-analysis-lifecycle-separation.md) records Agent workspace and FxMark analysis rewriting otherwise valid raw collection to failed, while other runs stayed running until figure generation succeeded. It changed completion to mean validated collection, then ran analysis separately. Three-suite host regressions forced an analyzer failure and verified the completed run.json remained unchanged; existing published raw data was reanalyzed without new KVM execution. See also the [July 27 JSONL failure](pretty-json-in-jsonl.md) for the actual twenty-boot collection followed by parser failure.
 
+The August 1 [portal review](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-08-01-rq2-official-xdg-portal-implementation-review.md) records later lifecycle drift: it required analysis before overall completion, contrary to the July shared collection/analysis split, and still left a root mutable after the finalizer/analyzer failed. Run 20260801T113049Z-3ee783a completed both guests but failed all-thread resource subtraction; a manual terminal label was not emitted by the recorded target. Review excluded it from paper evidence and the forward source caught finalization/analysis failures automatically. A single overall experiment verdict can remain pending until analysis, but collection completion and analysis failure must remain separately visible; neither convention makes failed interpretation a successful result.
+
 ## Root cause
 
 The status field covered two different operations, and derived outputs were published before complete analysis had been validated.
