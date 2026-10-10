@@ -111,6 +111,7 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-26:** [Guest Git rejection silently left kernel metadata empty](../lessons/guest-git-ownership-empty-metadata.md) — Guest identity capture repaired after the retained incomplete record.
 - **07-26:** [Relative artifact paths changed meaning inside workload children](../lessons/workload-artifact-path-bases.md) — Fixed in the recorded scope.
 - **07-26:** [Per-component BPF counters changed the measured policy](../lessons/bpf-measurement-counters-perturbed-policy.md) — Instrumented full run invalidated; fresh minimal-policy measurements required.
+- **07-26:** [The benchmark label did not identify the actual operation](../lessons/benchmark-label-versus-source-operation.md) — Historical plan corrected to pinned source operations; general performance claims remain bounded.
 - **07-27:** [Coarse CPU ticks and pending releases mismeasured daemon work](../lessons/daemon-resource-window.md) — Fixed in the recorded scope.
 - **07-27:** [Parsing the guest Makefile eagerly queried source Git](../lessons/eager-make-guest-identity.md) — Fixed in the recorded scope.
 - **07-27:** [Pretty-printed JSON objects violated the line-record format](../lessons/pretty-json-in-jsonl.md) — Fixed in the recorded scope.
@@ -160,6 +161,8 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-29:** [Repeated Bazel samples could reuse a cached action](../lessons/cached-build-versus-repeated-action-execution.md) — Historical protocol repaired; every later action sample still needs actual execution evidence.
 - **07-29:** [The FUSE baseline imposed an extra write-denial policy](../lessons/baseline-added-write-denial.md) — Historical feature-equivalence contract corrected before the comparison.
 - **07-29:** [An upstream test command skipped the required filesystem tests](../lessons/skipped-upstream-feature-tests.md) — Dependency tests executed after setup repair; matched source grant/revoke evidence is separate.
+- **07-29:** [Renaming an unchanged protocol would reset its attempt history](../lessons/renamed-protocol-reset-attempt-budget.md) — Proposal rejected; focal checkpoint execution remained open, and old caps are not current authorization gates.
+- **07-29:** [A suite passed direct boot files as the nested-evidence count](../lessons/direct-files-passed-as-nested-evidence-count.md) — Caller repaired; failed original root retained and excluded from formal results.
 - **07-30:** [Delaying affinity verification did not repair malformed QMP requests](../lessons/vcpu-affinity-control.md) — Fixed in the recorded scope.
 - **07-31:** [Concurrent lookup did not demonstrate survival of an old borrowed path](../lessons/borrowed-target-overlap-oracle.md) — Oracle repaired in scope; the full sanitizer matrix remained negative.
 - **07-31:** [A PTY put the VM launcher into a stopped process group](../lessons/pty-background-guest-launch.md) — Fixed in the recorded scope.

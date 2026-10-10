@@ -295,6 +295,7 @@ The [ownership and reporting review](history/2026-10-10-lessons-ownership-and-re
 
 ## Measurement
 
+- [The benchmark label did not identify the actual operation](lessons/benchmark-label-versus-source-operation.md) — A paper description or workload name can differ from the pinned benchmark’s source operation.
 - [The FUSE baseline imposed an extra write-denial policy](lessons/baseline-added-write-denial.md) — A read-only test command does not make read-only and writable views feature-equivalent.
 - [Repeated Bazel samples could reuse a cached action](lessons/cached-build-versus-repeated-action-execution.md) — A repeated build command need not execute its action again.
 - [Read probes changed access time in a preservation oracle](lessons/read-access-time-versus-object-preservation.md) — Requiring every timestamp to remain unchanged after reading files or enumerating directories can mistake normal Linux access-time updates for mutation by the mechanism under test.
@@ -443,6 +444,7 @@ The [ownership and reporting review](history/2026-10-10-lessons-ownership-and-re
 
 ## Infrastructure
 
+- [A suite passed direct boot files as the nested-evidence count](lessons/direct-files-passed-as-nested-evidence-count.md) — A shared validator parameter can be misused when its meaning is unclear: the total number of boot observations is not the count of additional nested observation files.
 - [An upstream test command skipped the required filesystem tests](lessons/skipped-upstream-feature-tests.md) — A successful upstream test invocation can skip every relevant subtest when a device or privilege dependency is unavailable.
 - [The declared-input map could not hold the planned workload](lessons/policy-map-capacity-versus-workload-scale.md) — A workload can be correct at small scale while its policy representation cannot encode the full planned input set.
 - [Multiline Make arguments gained leading whitespace](lessons/multiline-make-call-leading-whitespace.md) — A multiline Make call can pass indentation as literal argument bytes.
@@ -593,6 +595,7 @@ The [ownership and reporting review](history/2026-10-10-lessons-ownership-and-re
 
 ## Process
 
+- [Renaming an unchanged protocol would reset its attempt history](lessons/renamed-protocol-reset-attempt-budget.md) — A new target or result-family name does not make an unchanged experiment scientifically distinct.
 - [Several documents appeared to own the current claims](lessons/competing-current-claim-documents.md) — Keeping old plans and drafts at active entry points can leave several incompatible descriptions of the project looking authoritative, even when routing comments point to the newest one.
 - [Writing refinement silently narrowed the research goal](lessons/silent-goal-narrowing.md) — A milestone can become a replacement objective when cautious wording and review edits reduce the intended system to the subset already implemented.
 - [An unsuccessful search was mistaken for unavailable code](lessons/search-absence-versus-artifact-absence.md) — Failing to locate an implementation is weaker evidence than checking the implementation repository.
