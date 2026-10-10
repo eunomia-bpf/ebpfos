@@ -1,31 +1,39 @@
-# p-byte-following-kvm-20261009.tar.gz
+# LOCK byte masks with a following aligned scalar read
 
-Recorded 2026-10-10 from `results/p-byte-following-kvm-20261009.tar.gz`. Run date 2026-10-09 (name); lane P; stored allocation 131,072 bytes.
+Raw: `results/p-byte-following-kvm-20261009.tar.gz`.
+[CSV extract](p-byte-following-kvm-20261009.tar.gz.001.csv) preserves the saved
+commands, KVM result fields, verifier diagnostics and artifact classifications.
+This maintenance step ran no compiler or guest.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is p byte following kvm 20261009. The commands, tables and diagnostics below define the recoverable scope.
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Reuse a complete aligned integer-word read guaranteed after a LOCK byte-mask operation | No newly admitted kernel function established; whole-image rule attribution unmeasured | 1,024 separate native/eBPF pairs, zero differences; execution and canonical stock loads recorded successful. |
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+The `narrow-bits` driver covers OR8mi/OR8mr, AND8mi/AND8mr and
+XOR8mi/XOR8mr: every byte offset in initialized integer fields,
+immediate/register masks, full-word effects and neighboring fields.
+The recorded mode uses following alignment, not late memory.
+Its summary describes atomic linearization through word-mask equivalence;
+these sequential pairs are not a concurrency stress proof or universal
+source-equivalence proof.
 
-Observed results (source statements, including failed attempts):
+Saved commands build the `NARROW_FOLLOWING_DRIVER` with clang-18, lower through
+`p-x86-lower,default<O2>,verify` using the historical candidate plugin, and
+emit BPF v3 with llc-18. A separate `NATIVE_ORACLE` executable supplies outputs.
+The recorded native and admission KVM commands use
+`/workspaces/canonical/20261006-2d3e88d9f/image.bzImage`; BPF execution uses
+`.build/u-endstate-kernel/arch/x86/boot/bzImage`. Admission names the canonical
+BTF. These paths describe the saved inputs, not a newly verified image hash
+or today's compiler identity.
 
-- `p-byte-following-kvm-20261009/admission-verifier.log`: processed 3151 insns (limit 1000000) max_states_per_insn 6 total_states 210 peak_states 187 mark_read 0
-- `p-byte-following-kvm-20261009/bpf-verifier.log`: processed 3151 insns (limit 1000000) max_states_per_insn 6 total_states 210 peak_states 187 mark_read 0
-- `p-byte-following-kvm-20261009.tar.gz:artifact-counts`: regular_files=18
-- `p-byte-following-kvm-20261009.tar.gz:artifact-counts`: member_bytes=312798
-- `p-byte-following-kvm-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=1
+Both saved verifier logs report 3,151 processed instructions against the
+unchanged 1,000,000 limit, six states per instruction, 210 total states and
+187 peak states. Successful loading is separate from the paired execution
+result and supplies no BusyBox boot or whole-kernel admission claim.
 
-The extract contains 138 observation/field/table rows from 3 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 18 regular files and read 16 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Reader inspection version: 9.
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [p-byte-following-kvm-20261009.tar.gz.001.csv](p-byte-following-kvm-20261009.tar.gz.001.csv).
+Prior reader-v9 inspection streamed selected text in full. Repeated identical
+log lines retain counts and source coordinates, not their repetition order.
+Artifact/ELF classifications are build diagnostics; object instructions,
+canonical IR/BTF/images and source bytes were not copied. The CSV preserves
+the recoverable observations and original command boundaries. Earlier
+bounded-reader history remains in Git.
