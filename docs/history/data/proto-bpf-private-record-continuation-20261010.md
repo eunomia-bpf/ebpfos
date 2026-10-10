@@ -1,43 +1,13 @@
-# proto-bpf-private-record-continuation-20261010
+# Private stack continuation carries bounds through direct BPF calls
 
-Recorded 2026-10-10 from `results/proto-bpf-private-record-continuation-20261010`. Run date 2026-10-10 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/proto-bpf-private-record-continuation-20261010/`. Clang/LLVM 18.1.3 compiles six C entries at BPF v3 with optimization, debug information, no jump tables and `-fno-strict-overflow`. A C++ libbpf harness runs one-vCPU KVM on canonical Linux 7.1.8 #10, with unchanged verifier, JIT and budgets. Native controls use the same C source and flags.
 
-The existing committed document records experiment context and inputs:
+Each entry initializes private stack continuation fields to zero and masks end to the record domain. Static direct calls advance one, four, sixteen or forty visits, using `cursor < end`, and preserve source-order volatile arithmetic. One/two-call controls process bounded prefixes; full forms make a fixed number of calls sufficient for the complete domain, including empty calls after completion. The public map state supplies no bounds and receives only final output.
 
-From [experiments/proto/bpf-private-record-continuation/README.md](../../../experiments/proto/bpf-private-record-continuation/README.md):
+The [admission extract](proto-bpf-private-record-continuation-20261010.admission.csv) shows successful one/two-call controls and full one/four-visit forms, while full sixteen/forty-visit forms exhaust the unchanged work limit inside nested caller exploration. Those failed prefixes are censored work, not completed proof estimates, and contain no recorded memory rejection. Successful saved errno is incidental. The [execution](proto-bpf-private-record-continuation-20261010.execution.csv) and [summary](proto-bpf-private-record-continuation-20261010.summary.csv) compare final results, continuation fields and unchanged inputs against the single-visit oracle over count, recurrence and walk patterns. Zero BPF matches for rejected entries means they did not execute; native controls still ran.
 
-> **Raw:** `results/proto-bpf-private-record-continuation-20261010/`. This analysis
-> and 12 adjacent CSVs (13,977 bytes total) cover one successful KVM run and its
-> host build/code diagnostics. Complete stock logs, KVM output, source snapshots,
-> BPF/native/JIT code and byte-exact archived scratch remain compressed. Harness
-> stdout is unbuffered so load warnings do not split check records. Only archived
-> scratch retires after this analysis and extracts are pushed; raw stays.
+Current assessment: initialized private stack state and contextual static calls preserve useful bounds in these admitted forms. Function returns do not confer independent verification budgets. Storage/invocation boundaries differ from public map re-entry, so this is no isolated splitting-cost experiment or universal step threshold. No intermediate-boundary effects, timings, fault/concurrency proof, automatic Linux lowering or WK gain is measured. The [producer report](../../../experiments/proto/bpf-private-record-continuation/README.md), its linked code/signature extracts and [lesson](../../lessons/px2-private-continuation-preserves-bounds-but-nests-work.md) preserve physical pointer arguments and individual frame sizes.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
-Observed results (source statements, including failed attempts):
-
-- `proto-bpf-private-record-continuation-20261010/checks.txt.gz`: libbpf: prog 'full16_entry': BPF program load failed: -E2BIG
-- `proto-bpf-private-record-continuation-20261010/checks.txt.gz`: libbpf: prog 'full16_entry': failed to load: -E2BIG
-- `proto-bpf-private-record-continuation-20261010/checks.txt.gz`: libbpf: failed to load object '/objects/0.o'
-- `proto-bpf-private-record-continuation-20261010/btf-functions.csv.gz`: numeric.arg_count.min=1.0
-- `proto-bpf-private-record-continuation-20261010/btf-functions.csv.gz`: numeric.arg_count.max=2.0
-- `proto-bpf-private-record-continuation-20261010/btf-functions.csv.gz`: numeric.arg_count.sum=34.0
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 135 regular files and read 4 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-CSV extracts: [proto-bpf-private-record-continuation-20261010.001.csv](proto-bpf-private-record-continuation-20261010.001.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
