@@ -16,13 +16,19 @@ The leading pointer's `sret` attribute still requests the native aggregate ABI. 
 
 Removing the attribute only on the callee leaves callers' ABI inconsistent. Treating any output pointer as writable record storage would admit pointer/float or escaping cases without the required source contract. Making the already existing private result argument explicit preserves source writes without another per-call copy; it needs exact extent, noncapture/write-only facts, logical/physical linking and consistent debug descriptions. Unsupported cases keep their original ABI. Extra caller storage and result access remain ordinary compiler costs, with no latency measured here. A native result helper would abandon [Design P1/P2/P4](../design.md). The chosen IR/BTF repair preserves Linux results and leaves stock rules and budgets unchanged; representative execution and scoped admission do not replace the next WK result.
 
+The measurement driver needs the same physical/logical distinction before ABI lowering. Allocating a guessed large buffer can conceal a wrong extent; shrinking the source's 36-byte result would change Linux. Reading the explicit SRet type through LLVM's module data layout sizes only the caller-owned result, with no new kernel pointer permission. Retaining the maximum established extent from other descriptions avoids narrowing an existing contract. Unsized or scalable types still have no invented extent. This adds a compiler query and fixture storage, rather than a runtime copy or verifier exception. The [driver patch](https://github.com/eunomia-bpf/ebpfos/commit/33295a327fc4e286f8ddb23c78e10fdea762b009) and [two-case host control](../../tools/componentizer/whole_kernel/test_load_driver_sret.py) distinguish hidden output storage from ordinary pointer arguments.
+
 ## Decision and rule location
 
 [The integer-result idiom](../idioms/unions-bitfields.md) owns the private result-storage rule; [the C++ pass](../../tools/componentizer/idioms/integer_result_abi.h) implements it. Host controls preserve native ABI, repeated lowering, seven excluded forms and separate-unit logical/physical mismatch refusals. Those controls and the source result comparison remain distinct in [the report](../../experiments/v-verifier/INTEGER-SRET-ABI-20261010.md). No pointer-provenance or kernel-object exception is introduced.
 
+The pre-lowering entry-storage repair lives in [batch_driver.cpp](../../tools/componentizer/whole_kernel/batch_driver.cpp), separately from that result-ABI pass. Its [8.272626-second stock phase](../history/wk-runs/wk-20261010T162136Z-driver-sret-storage.md) admits the two selected RTC bodies but executes neither. The completed [162136 whole-image report](../history/wk-runs/wk-20261010T162136Z.md) retains its original frozen rows; the later driver repair cannot be added to that report's six-admission gain.
+
 ## Notice it early
 
 Inspect leading parameter attributes as well as the IR return type. Compare the logical C result, physical output layout, direct call attributes and debug indices across separately extracted units. Observe every returned byte and branch-selected field, rather than the driver’s constant extent result alone.
+
+Locate the first rejected instruction and active named-body check. An entry's map-bounds refusal before global checking is an unmeasured Linux body. Compare actual Linux instruction bytes before and after repairing the entry, as the [RTC readback](../history/wk-runs/wk-20261010T162136Z-driver-sret-storage.md) does, before attributing an admission to a source transformation.
 
 ## Related lessons
 

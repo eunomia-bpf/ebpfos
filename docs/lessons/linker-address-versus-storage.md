@@ -18,9 +18,13 @@ The binding pass conflated an ELF address definition with C storage ownership an
 
 Keeping every symbol as a typed import avoids guessing but falsely blocks boundary-address observations. Fabricating a VAR or size invents storage and does not establish safe dereference. Exact ELF classification permits faithful numeric operations cheaply, while real objects retain their type/extent obligations; it depends on the actual configured image and preserves verifier rejection of scalar dereferences. Supporting actual boundary-relative memory requires a real typed allocation/view protocol and substantially more compiler and substrate work. These distinctions follow the [archived implementation](../history/toolchain-before-end-state/function_route/README.md) and today's [typed-memory design](../design.md).
 
+For an exact symbolic alias to existing storage, retaining an unresolved extern prevents useful unit loading; duplicating its initializer creates two mutable objects and changes Linux's sharing; substituting its native numeric address abandons the compiled-object contract. Resolving the linker's exact assignment before extraction keeps one object and all original volatile accesses. This requires matching storage types, address spaces and an unambiguous defined target, while refusing offset expressions and numeric boundaries. It introduces no copy on the read path and leaves stock memory rules unchanged; no concurrent-tick or runtime-speed result follows from the [jiffies control](../../experiments/v-verifier/LINKER-DATA-ALIASES-20261010.md). The trade-off fits [Design P2/P3](../design.md#required-properties).
+
 ## Decision and rule location
 
 The historical native binding is retired. Today's [design](../design.md) compiles Linux separately from the native oracle and requires genuine typed object bounds. The surviving rule is to distinguish linker address arithmetic from storage and authority; closing a symbol-resolution failure earns no stock admission or execution credit. General typed boundary-relative access remains open. [Implementation plan](../implementation.md)
+
+[f1831182d](https://github.com/eunomia-bpf/ebpfos/commit/f1831182d) implements exact existing-object alias recovery in source preparation, sharing the component linker's physical-storage compatibility check. The [scoped report](../../experiments/v-verifier/LINKER-DATA-ALIASES-20261010.md) measures two admissions; its sixteen candidate rows are a screening set. The later [complete 162136 report](../history/wk-runs/wk-20261010T162136Z.md) includes several changed compiler artifacts and cannot assign its six net admissions exclusively to alias recovery.
 
 ## Notice it early
 
