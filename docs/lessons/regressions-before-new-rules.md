@@ -14,6 +14,15 @@ On 2026-10-02 the constant-callback trial started from 104 emitted/13 admitted o
 
 On 2026-10-03 be605af8 reported the 999-root combined U section-convention/P MC-lifting round falling from 260 to 258 emitted objects while admissions stayed 100. A same-revision two-function comparison without section lowering emitted _raw_read_lock and get_fs_type (two/two, neither admitted); enabling sections stopped both at BPF code generation. Raw: `results/m2-lifter-attribution-20261003/` and `results/m2-canonical-lifter-sections-20261003/work/{5056,13456}/`. The option remained opt-in. A subsequent sections-off combined snapshot lost uprobe_munmap too, relative to the earlier 260-object arm. In 46f68317 the feature-aware section pass restored these three objects, while ___d_drop, __d_rehash and d_make_persistent reverted to unmapped operations. The total stayed 260; __hrtimer_setup supplied one admission, for 101 including six dead-entry retries. Raw: `results/m2-canonical-u-feature-20261003/`. The equal emitted totals conceal different selected roots and do not demonstrate that every earlier loss was repaired. [Whole matched section record](https://github.com/eunomia-bpf/ebpfos/blob/be605af82a13f2d7e7aeee9fdcf8d83cb874519e/experiments/m2-busybox-set/STATUS.md), [later feature-aware record](https://github.com/eunomia-bpf/ebpfos/blob/46f683172b1855625859a7f240a821516be6a955/experiments/m2-busybox-set/STATUS.md).
 
+The [current U fourteen-name checkpoint](../../experiments/u-imports/wk-regression-checkpoint-20261010.md)
+reads the later completed `035509Z` rows: twelve remain named-body admitted,
+while `init_cea_offsets` and `nr_processes` reject for unbounded map offsets,
+already recorded in the `001808Z` loss ledger. All fourteen compile in active
+`073245Z`, whose loads remain pending. Historical recovery of the original
+loop/store causes does not imply every target remains admitted after other
+rules change. The adjacent 31-row CSV retains exact current causes/source
+hashes; no new compiler/KVM run or admission gain is claimed.
+
 ## Root cause
 
 On 2026-10-10 [9cb9fd7d](https://github.com/eunomia-bpf/ebpfos/commit/9cb9fd7d)'s
