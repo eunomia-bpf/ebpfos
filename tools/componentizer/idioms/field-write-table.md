@@ -50,6 +50,11 @@ Both normal and atomic writers are included. Initializers (including implicit
 aggregate zero), partial writes, unknown aliases, bulk operations and unresolved
 assembly/external writers affect the nullability candidates. A poison integer
 address is not a non-null pointee proof.
+`integer_addresses` counts resolved integer-origin writes/initializers,
+including mixed pointer joins and GEP/freeze propagation. Nonzero metadata on
+an unproved load or call supplies no source-pointee candidate. The emitted
+`integer_address_not_pointee` or `unproved_pointer_origin` obligation grants
+no value capability; the generic store checker still decides admission.
 
 `candidate_nonnull` is source evidence only. `effective_nullable` remains true
 until L1 has checked every reached writer and construction/publication state;
@@ -57,3 +62,4 @@ this output cannot promote read types or serve as a per-program non-null
 promise. Missing fields default nullable. Run on the whole image after lifting
 to expose assembly writes; the original-image analysis reports its unresolved
 writers honestly. [Control and whole-image analysis](../../../experiments/u-imports/pointer-field-facts-20261010.md).
+[SSA-origin correction and focused core checks](../../../experiments/u-imports/pointer-origins-20261010.md).

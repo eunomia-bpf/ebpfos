@@ -55,6 +55,19 @@ until a checked phase obligation distinguishes temporary construction or
 exclusive mutation from published reads. This is source analysis, not a
 new guest execution or permission to drop the store.
 
+The [SSA-origin follow-up](../../experiments/u-imports/pointer-origins-20261010.md)
+finds that excluding only a direct `inttoptr` is insufficient: a select between
+a non-null argument and a poison constant was counted as two non-null
+candidates and made the field a candidate. Effective nullability stayed true;
+this was a host accounting error, not a verifier admission. The generic
+correction follows pointer SSA origins and excludes unproved load/call results
+even with non-null metadata. Twenty host controls preserve source bytes and
+distinguish real pointer joins from integer-address joins. Nine canonical core
+bodies retain six integer-address stores and `list_sort`'s NULL write; no fact
+is promoted. LLVM 18 has no `IntToPtrOperator` class: the first build's error is
+retained, and `Operator::getOpcode()` handles instructions and constant
+expressions. This changes no verifier budget or source instructions.
+
 ## Decision and rule location
 
 The [2026-10-10 all-writer step](https://github.com/eunomia-bpf/ebpfos/commit/6aca6a49fb47a4ea57a55897810b634956dd124a)

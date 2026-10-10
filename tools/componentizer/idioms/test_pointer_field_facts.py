@@ -22,6 +22,11 @@ cohorts = {
     'nonnull': prefix,
     'null-writer': prefix + 'void clear(struct node *n) { n->next=0; }\n',
     'poison': prefix + 'void poison(struct node *n) { n->next=(struct node *)0xdead000000000100UL; }\n',
+    'poison-select': prefix + '__attribute__((nonnull(2))) void mixed(struct node *n, struct node *v, int c) { n->next=c?v:(struct node *)0xdead000000000100UL; }\n',
+    'poison-gep-select': prefix + '__attribute__((nonnull(2))) void mixed(struct node *n, struct node *v, int c) { n->next=(c?v:(struct node *)0xdead000000000100UL)+1; }\n',
+    'poison-return': prefix + '__attribute__((returns_nonnull,noinline)) struct node *bad_return(void) { return (struct node *)0xdead000000000100UL; }\n'
+        'void returned(struct node *n) { n->next=bad_return(); }\n',
+    'source-select': prefix + '__attribute__((nonnull(2,3))) void mixed(struct node *n, struct node *v, struct node *w, int c) { n->next=c?v:w; }\n',
     'unknown-alias': prefix + 'void unknown(void *p) { *(void **)p=0; }\n',
     'partial': prefix + 'void partial(struct node *n) { *(unsigned *)&n->next=7; }\n',
     'bulk': prefix + 'void bulk(struct node *n) { __builtin_memset(n,0,sizeof(*n)); }\n',
@@ -30,6 +35,48 @@ cohorts = {
     'external-initializer': prefix + 'extern struct node global;\n'
         'struct node *external_address(void) { return &global; }\n',
 }
+# Keep these SSA forms unoptimized; C optimization can fold a GEP/freeze or
+# replace a PHI with a select and leave the actual propagation untested.
+# The BTF fixture describes the same node and function signature, not a
+# verifier contract or a Linux closure. None of these functions is executed.
+ssa = {
+    'poison-phi': '''%cond = icmp ne i32 %c, 0
+ br i1 %cond, label %left, label %right
+left:
+ br label %join
+right:
+ br label %join
+join:
+ %p = phi ptr [ %v, %left ], [ inttoptr (i64 256 to ptr), %right ]
+ store ptr %p, ptr %n
+ ret void''',
+    'poison-freeze': '''%p = freeze ptr inttoptr (i64 256 to ptr)
+ store ptr %p, ptr %n
+ ret void''',
+    'poison-gep': '''%p = getelementptr inbounds i8, ptr inttoptr (i64 256 to ptr), i64 16
+ store ptr %p, ptr %n
+ ret void''',
+    'nonnull-load': '''%p = load ptr, ptr %v, !nonnull !0
+ store ptr %p, ptr %n
+ ret void''',
+    'nonnull-call': '''%p = call nonnull ptr @opaque_return()
+ store ptr %p, ptr %n
+ ret void''',
+    'undef-freeze': '''%p = freeze ptr undef
+ store ptr %p, ptr %n
+ ret void''',
+    'pointer-cycle': '''br label %loop
+loop:
+ %p = phi ptr [ %v, %entry ], [ %q, %loop ]
+ %q = getelementptr inbounds i8, ptr %p, i64 0
+ %cond = icmp ne i32 %c, 0
+ br i1 %cond, label %exit, label %loop
+exit:
+ store ptr %p, ptr %n
+ ret void''',
+}
+for name in ssa:
+    cohorts[name] = prefix + 'void mixed(struct node *n, struct node *v, int c) { n->next=v; }\n'
 
 def command(label, argv):
     r = subprocess.run(list(map(str, argv)), capture_output=True, text=True)
@@ -42,7 +89,15 @@ for name, source in cohorts.items():
     ir = out / (name + '.bc')
     image = out / (name + '.o')
     c.write_text(source)
-    command(name + '-ir', ['clang-18', '-O1', '-g', '-emit-llvm', '-c', c, '-o', ir])
+    if name in ssa:
+        ll = out / (name + '.ll')
+        ll.write_text('target datalayout = "e-m:e-p:64:64-i64:64-n8:16:32:64-S128"\n'
+                      'define void @live(ptr %n, ptr nonnull %v) { store ptr %v, ptr %n\n ret void }\n'
+                      'define void @mixed(ptr %n, ptr nonnull %v, i32 %c) {\nentry:\n' + ssa[name] + '\n}\n'
+                      'declare nonnull ptr @opaque_return()\n!0 = !{}\n')
+        command(name + '-ir', ['llvm-as-18', ll, '-o', ir])
+    else:
+        command(name + '-ir', ['clang-18', '-O1', '-g', '-emit-llvm', '-c', c, '-o', ir])
     command(name + '-btf', ['clang-18', '-target', 'bpf', '-O1', '-g', '-c', c, '-o', image])
     before = hashlib.sha256(ir.read_bytes()).hexdigest()
     args = [a.tool.resolve(), '--input', ir, '--btf', image,
@@ -53,11 +108,15 @@ for name, source in cohorts.items():
     facts = list(csv.DictReader((out / (name + '-facts.tsv')).open(), delimiter='\t'))
     f = next(x for x in facts if x['type'] == 'node' and x['field'] == 'next')
     assert f['effective_nullable'] == '1', (name, f)
-    assert f['candidate_nonnull'] == str(int(name == 'nonnull')), (name, f)
+    assert f['candidate_nonnull'] == str(int(name in ('nonnull', 'source-select'))), (name, f)
     if name == 'null-writer':
         assert f['writes'] == '2' and f['nulls'] == '1', f
-    if name == 'poison':
+    if name in ('poison', 'poison-select', 'poison-gep-select', 'poison-return'):
         assert f['maybe'] == '1' and f['nonnull_candidates'] == '1', f
+    if name in ssa:
+        assert f['maybe'] == '1' and f['nonnull_candidates'] == '1', f
+    if name in ('poison', 'poison-select', 'poison-gep-select', 'poison-phi', 'poison-freeze', 'poison-gep'):
+        assert f['integer_addresses'] == '1', f
     if name == 'initializer':
         assert f['initializers'] == '1' and f['nulls'] == '1', f
     if name in ('unknown-alias', 'partial', 'bulk', 'asm', 'external-initializer'):
@@ -69,9 +128,11 @@ for name, source in cohorts.items():
     rows.append({'case': name, 'candidate_nonnull': f['candidate_nonnull'],
                  'effective_nullable': f['effective_nullable'], 'writes': f['writes'],
                  'nulls': f['nulls'], 'maybe': f['maybe'],
+                 'nonnull_candidates': f['nonnull_candidates'],
+                 'integer_addresses': f['integer_addresses'],
                  'unknown_writers': f['unknown_writers'], 'pass': 1})
 with (out / 'checks.csv').open('w', newline='') as file:
     writer = csv.DictWriter(file, list(rows[0]), lineterminator='\n')
     writer.writeheader()
     writer.writerows(rows)
-print('POINTER_FACT_CONTROLS passed=9 deterministic=1 source_unchanged=1 read_promotions=0')
+print(f'POINTER_FACT_CONTROLS passed={len(rows)} deterministic=1 source_unchanged=1 read_promotions=0')

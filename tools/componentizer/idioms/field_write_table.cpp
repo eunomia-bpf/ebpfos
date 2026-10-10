@@ -5,6 +5,7 @@
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Module.h"
+#include "llvm/IR/Operator.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/CommandLine.h"
 #include "llvm/Support/FileSystem.h"
@@ -164,9 +165,49 @@ static Binding pointerBinding(Value *pointer,Function &function,const btf_type *
 // Unknown aliases and bulk/assembly writers conservatively affect every
 // candidate. L1 must check each writer and object publication before a fact
 // can be consumed by a reader; this report cannot promote a verifier type.
+enum class PointerOrigin { Source, IntegerAddress, Unknown };
+// Nonzero is an address-bit fact, not pointee provenance. Preserve integer
+// origins across pointer SSA operations, including mixed joins and freezes.
+// Unknown producers (loads/calls/recurrences) need their own checked contract;
+// neither !nonnull nor returns_nonnull supplies that contract here.
+static PointerOrigin pointerOrigin(Value *value, SmallPtrSetImpl<Value *> &active) {
+  if (value->getType()->isIntegerTy()) return PointerOrigin::IntegerAddress;
+  if (!value->getType()->isPointerTy() || value->getType()->getPointerAddressSpace()!=0 ||
+      !active.insert(value).second) return PointerOrigin::Unknown;
+  PointerOrigin result=PointerOrigin::Unknown;
+  auto *operation=dyn_cast<Operator>(value);
+  if (operation && operation->getOpcode()==Instruction::IntToPtr)
+    result=PointerOrigin::IntegerAddress;
+  else if (isa<Argument>(value) || isa<GlobalVariable>(value) || isa<AllocaInst>(value))
+    result=PointerOrigin::Source;
+  else if (auto *gep=dyn_cast<GEPOperator>(value))
+    result=pointerOrigin(gep->getPointerOperand(),active);
+  else if (auto *cast=dyn_cast<BitCastOperator>(value))
+    result=pointerOrigin(cast->getOperand(0),active);
+  else if (auto *freeze=dyn_cast<FreezeInst>(value))
+    result=pointerOrigin(freeze->getOperand(0),active);
+  else {
+    SmallVector<Value *,4> incoming;
+    if (auto *select=dyn_cast<SelectInst>(value))
+      incoming={select->getTrueValue(),select->getFalseValue()};
+    else if (auto *phi=dyn_cast<PHINode>(value))
+      incoming.append(phi->incoming_values().begin(),phi->incoming_values().end());
+    if (!incoming.empty()) {
+      result=PointerOrigin::Source;
+      for (Value *input:incoming) {
+        auto origin=pointerOrigin(input,active);
+        if (origin==PointerOrigin::IntegerAddress) result=origin;
+        else if (origin==PointerOrigin::Unknown && result!=PointerOrigin::IntegerAddress)
+          result=origin;
+      }
+    }
+  }
+  active.erase(value);
+  return result;
+}
 struct PointerFact {
   std::string name;
-  unsigned writes=0, nulls=0, maybe=0, candidates=0, initializers=0;
+  unsigned writes=0, nulls=0, maybe=0, candidates=0, initializers=0, integerAddresses=0;
 };
 static int pointerFacts(Module &module,const ebpfos::BTF &image) {
   if (PointerTable.empty() && Nullability.empty()) return 0;
@@ -227,12 +268,18 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
       if (isa<ConstantPointerNull>(value) ||
           (isa<ConstantInt>(value) && cast<ConstantInt>(value)->isZero())) {
         ++fact->nulls;obligation="null";
-      } else if (value->getType()->isPointerTy() &&
-                 !isa<IntToPtrInst>(value) &&
-                 !(isa<ConstantExpr>(value) && cast<ConstantExpr>(value)->getOpcode()==Instruction::IntToPtr) &&
-                 isKnownNonZero(value,layout)) {
-        ++fact->candidates;obligation="verify_nonnull_pointee";
-      } else { ++fact->maybe; }
+      } else {
+        SmallPtrSet<Value *,32> origins;
+        auto origin=pointerOrigin(value,origins);
+        if (origin==PointerOrigin::IntegerAddress) {
+          ++fact->maybe;++fact->integerAddresses;obligation="integer_address_not_pointee";
+        } else if (origin==PointerOrigin::Source && isKnownNonZero(value,layout)) {
+          ++fact->candidates;obligation="verify_nonnull_pointee";
+        } else {
+          ++fact->maybe;
+          if (origin==PointerOrigin::Unknown) obligation="unproved_pointer_origin";
+        }
+      }
       authority.emplace(binding.root,binding.offset,bytes,obligation);
     }
     for (auto [root,offset,bytes,obligation]:authority)
@@ -258,7 +305,12 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
         if (auto *fact=registerSlot(root,offset,layout.getPointerSize(0))) {
           ++fact->initializers;
           if (value->isNullValue()) ++fact->nulls;
-          else ++fact->maybe; // Loaded-address/pointee proof is an L1 obligation.
+          else {
+            ++fact->maybe; // Initializer pointee/publication proof is an L1 obligation.
+            SmallPtrSet<Value *,32> origins;
+            if (pointerOrigin(value,origins)==PointerOrigin::IntegerAddress)
+              ++fact->integerAddresses;
+          }
         }
       } else if (auto *record=dyn_cast<StructType>(type)) {
         if (record->isOpaque()) return;
@@ -276,14 +328,14 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
     };
     visit(visit,global.getInitializer(),global.getValueType(),0);
   }
-  facts<<"btf_id\ttype\tfield\toffset\twrites\tnulls\tmaybe\tnonnull_candidates\tinitializers\tunknown_writers\tcandidate_nonnull\teffective_nullable\tproof_obligation\n";
+  facts<<"btf_id\ttype\tfield\toffset\twrites\tnulls\tmaybe\tnonnull_candidates\tinitializers\tunknown_writers\tcandidate_nonnull\teffective_nullable\tproof_obligation\tinteger_addresses\n";
   for (const auto &[key,fact]:fields) {
     auto [root,offset]=key;
     bool candidate=fact.writes && !fact.nulls && !fact.maybe && !unknown;
     facts<<root<<'\t'<<image.name(root)<<'\t'<<fact.name<<'\t'<<offset<<'\t'
          <<fact.writes<<'\t'<<fact.nulls<<'\t'<<fact.maybe<<'\t'<<fact.candidates<<'\t'
          <<fact.initializers<<'\t'<<unknown<<'\t'<<candidate
-         <<"\t1\tverify_all_writers_and_construction_publication\n";
+         <<"\t1\tverify_all_writers_and_construction_publication\t"<<fact.integerAddresses<<'\n';
   }
   outs()<<"POINTER_FIELD_FACTS fields="<<fields.size()<<" unknown_writers="<<unknown
         <<" read_promotions=0\n";

@@ -43,6 +43,16 @@ store must satisfy them; they add obligations, never unchecked assumptions.
 Source nonzero integer addresses, including Linux list poison, are no pointee
 proof. **Safety-proof annotations added: 0.** No annotation enables a read promotion.
 
+Linked, exclusively mutating and inactive/poisoned objects are distinct states:
+PX2's [native phase control](../../experiments/proto/list-tree-writer-phases/README.md)
+observes NULL sort links, hlist terminators/tree children and nonzero deleted
+links. A source NULL test cannot establish validity of a nonzero poison value.
+No blanket field annotation can erase those states. The compiler's
+[SSA-origin correction](../../experiments/u-imports/pointer-origins-20261010.md)
+excludes integer addresses through selects, PHIs, GEPs and freezes, and unproved
+loads/calls, from non-null candidates. Effective facts remain nullable; this
+accounting establishes neither a live phase nor permission to store poison.
+
 ## Current decisive control
 
 Four-vCPU KVM, LLVM 18.1.3, pahole 1.31, unchanged limits:

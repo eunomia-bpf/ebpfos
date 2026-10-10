@@ -1,0 +1,2 @@
+case,scope,before_candidates,after_candidates,before_field_candidate,after_field_candidate,before_effective_nullable,after_effective_nullable,after_integer_addresses
+poison-select,"host compiler accounting, not verifier execution",2,1,1,0,1,1,1
