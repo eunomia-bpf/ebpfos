@@ -8100,3 +8100,5 @@ sc-address-transport-20261009/indirect_calls-suite/assembly-changed-bindings.jso
 sc-address-transport-20261009/indirect_calls-suite/assembly-changed-bindings.json,0,json,globals[0].readers.length,1
 sc-address-transport-20261009/indirect_calls-suite/assembly-changed-bindings.json,0,json,globals[0].readers[0],table_caller
 sc-address-transport-20261009/indirect_calls-suite/assembly-changed-bindings.json,0,json,globals[0].readonly,true
+sc-address-transport-20261009.tar.gz,0,retention,freed_allocated_bytes,22958080
+sc-address-transport-20261009.tar.gz,0,retention,deleted_after_pushed_commit,8ecaf62aa9571ec1d13846e147271d6a1307ff16
