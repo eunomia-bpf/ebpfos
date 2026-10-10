@@ -10,19 +10,19 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **06-13:** [A workspace bind mount concealed missing image inputs](../lessons/container-bind-mount-hidden-inputs.md) — Fixed in the recorded scope.
 - **06-13:** [Interrupted or interleaved serial output changed verdict accounting](../lessons/guest-output-attribution.md) — Fixed in the recorded scope.
 - **06-13:** [An interrupted incremental build left unusable kernel products](../lessons/interrupted-build-intermediates.md) — Fixed in the recorded scope.
-- **06-13:** [BTF generation crashed with the default debug format](../lessons/btf-generator-debug-format-crash.md) — DWARF4 retained BTF and repaired the historical build; exact generator defect remains undiagnosed.
+- **06-13:** [BTF generation crashed with the default debug format](../lessons/btf-generator-debug-format-crash.md) — DWARF4 retained BTF and repaired the historical build; exact generator diagnosis remains **open**.
 - **06-13:** [Repeated run-ID expansion could split host and guest outputs](../lessons/recursive-run-id-expansion.md) — Invocation-stable run ID repaired the reported output-path hazard.
 - **06-13:** [The generic cgroup runner treated policy PASS as denial](../lessons/cgroup-runner-return-contract.md) — Return convention handled explicitly in the retired action runner.
 - **06-13:** [Clang combined byte writes into a wider context store](../lessons/coalesced-context-stores.md) — Safe output widths repaired in the retired custom context ABI; stock target remains unchanged.
 - **06-13:** [Kernel command-line text was counted as a panic](../lessons/kernel-commandline-versus-failure-record.md) — Historical false panic matches repaired; full raw logs retained.
 - **06-13:** [The static-library target omitted changed source dependencies](../lessons/static-library-source-dependencies.md) — Actual libbpf source prerequisites added to the reusable archive.
-- **06-13:** [Removing an absence action left whiteout semantics unexpressed](../lessons/positioning-removed-required-absence-action.md) — HIDE restored for the recorded workspace slice; custom hook retired and full source semantics remain open.
+- **06-13:** [Removing an absence action left whiteout semantics unexpressed](../lessons/positioning-removed-required-absence-action.md) — HIDE restored for the recorded workspace slice; custom hook retired and full source semantics remain **open**.
 - **06-14:** [A workload build searched the parent repository](../lessons/parent-git-discovery-pollutes-build-trace.md) — Historical recipe repaired; comparable workload input remains required.
 - **06-14:** [Ordinary build cleanup included experiment results](../lessons/build-clean-included-results.md) — Historical cleanup repaired; raw-result preservation remains required.
 - **06-14:** [The nginx source check used a nonexistent configure path](../lessons/upstream-source-layout-assumption.md) — Historical source-layout check repaired.
-- **06-14:** [Candidate trace hits were named as redirected-operation coverage](../lessons/candidate-trace-hits-versus-policy-engagement.md) — Historical labels repaired; full compiled-workload engagement remains open.
+- **06-14:** [Candidate trace hits were named as redirected-operation coverage](../lessons/candidate-trace-hits-versus-policy-engagement.md) — Historical labels repaired; full compiled-workload engagement remains **open**.
 - **06-14:** [Archive hashes were recorded without checking the input](../lessons/recorded-checksum-without-validation.md) — Historical fetch recipe repaired; no corrupted input established.
-- **06-14:** [The summary omitted newly executed policy tests](../lessons/summary-omits-executed-tests.md) — Historical report repaired; full workload execution remains open.
+- **06-14:** [The summary omitted newly executed policy tests](../lessons/summary-omits-executed-tests.md) — Historical report repaired; full workload execution remains **open**.
 - **06-14:** [A Search-capable server did not make grep use its index](../lessons/feature-present-but-unexercised-backend.md) — Indexed CLI performance withheld; semantic and helper-test evidence separated.
 - **06-14:** [Nginx’s default worker owner did not fit the mapped guest filesystem](../lessons/nginx-mapped-guest-ownership.md) — Fixed in the recorded scope.
 - **06-14:** [A runtime checksum was not an independent mutation witness](../lessons/self-reported-forensic-witness.md) — Observation design corrected; review was not an executed mutation experiment.
@@ -32,10 +32,10 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **06-15:** [Several policy objects did not establish a need for programmable selection](../lessons/policy-count-without-algorithmic-necessity.md) — Necessity claim withheld; the old selection route was retired.
 - **06-15:** [A PASS fast path made real redirects slower](../lessons/rcu-pass-fastpath-redirect-regression.md) — Both proposed optimizations withdrawn after negative redirect measurements.
 - **06-15:** [An installed tool lacked the required checkpoint feature](../lessons/tool-presence-without-required-feature.md) — Feature observation repaired; original checkpoint unavailable, route retired.
-- **06-15:** [Dirty status did not preserve an experimental implementation](../lessons/unrecorded-experiment-patch.md) — Exact dirty patch remains unavailable; historical experiment cannot be reproduced exactly.
-- **06-15:** [Opening an alias did not test its updated contents](../lessons/opening-file-without-update-content-oracle.md) — Historical content oracle repaired; complete compiled update semantics remain open.
+- **06-15:** [Dirty status did not preserve an experimental implementation](../lessons/unrecorded-experiment-patch.md) — Exact source-reproduction gap remains **open**; missing dirty patch was not recovered.
+- **06-15:** [Opening an alias did not test its updated contents](../lessons/opening-file-without-update-content-oracle.md) — Historical content oracle repaired; complete compiled update semantics remain **open**.
 - **06-15:** [A chained helper failure lost its negative error code](../lessons/negative-return-versus-errno.md) — Historical runner error propagation repaired.
-- **06-15:** [The FUSE control needed a feature absent from the guest kernel](../lessons/guest-module-with-skip-modules.md) — Historical diagnostic kernel repaired; compiled product closure remains open.
+- **06-15:** [The FUSE control needed a feature absent from the guest kernel](../lessons/guest-module-with-skip-modules.md) — Historical diagnostic kernel repaired; compiled product closure remains **open**.
 - **06-15:** [Several compile jobs were one experiment, not several repetitions](../lessons/compile-jobs-versus-experiment-repetitions.md) — Job/repetition accounting corrected; neither count implies independent boots.
 - **06-15:** [A passing matrix could omit planned cases](../lessons/passing-matrix-with-missing-cases.md) — Observed semantic omissions repaired; full source-oracle scope remained separate.
 - **06-15:** [A Make recipe lost status in the next shell](../lessons/make-recipe-shell-status-lifetime.md) — Historical Make status transfer repaired.
@@ -46,9 +46,9 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **06-15:** [Host benchmark overrides were not forwarded to guest Make](../lessons/host-knobs-not-forwarded-to-guest.md) — Historical guest parameter forwarding repaired.
 - **06-15:** [Several documents appeared to own the current claims](../lessons/competing-current-claim-documents.md) — Historical routing consolidated; current rule ownership lives in AGENTS.md.
 - **06-15:** [Different cohorts and recipes were compared as one compiler delta](../lessons/measurement-identity-drift.md) — Fixed in the recorded scope.
-- **06-15:** [Build cleanup failed under the redirected directory view](../lessons/cleanup-under-redirected-directory-view.md) — Historical rebuild preparation repaired; complete directory-operation semantics remain open.
+- **06-15:** [Build cleanup failed under the redirected directory view](../lessons/cleanup-under-redirected-directory-view.md) — Historical rebuild preparation repaired; complete directory-operation semantics remain **open**.
 - **06-15:** [Twenty samples made nearest-rank p99 the maximum](../lessons/sparse-tail-percentile-is-maximum.md) — Historical interpretation corrected; current performance distributions remain to be established.
-- **06-15:** [The suffix rule redirected its own backing name](../lessons/redirect-rule-also-selected-backing.md) — Historical selector repaired; complete compiled lookup semantics remain open.
+- **06-15:** [The suffix rule redirected its own backing name](../lessons/redirect-rule-also-selected-backing.md) — Historical selector repaired; complete compiled lookup semantics remain **open**.
 - **06-15:** [Hiding backing names in readdir did not deny direct access](../lessons/directory-hiding-versus-access-control.md) — Historical security claim corrected; presentation alone supplies no authorization.
 - **06-15:** [Lookup-rule counts omitted the directory-view writes](../lessons/lookup-rule-count-omitted-readdir-writes.md) — Historical accounting corrected; release-scale update advantage was not established.
 - **06-15:** [Different source directories changed the build oracle](../lessons/differential-build-source-paths.md) — Same-tree oracle repaired; preprocessing scope retained.
@@ -59,7 +59,7 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **06-16:** [The cache-hit parser assumed a log form disabled by its run mode](../lessons/cache-log-mode-dependent-success.md) — Mode-aware cached-result parser repaired the recorded smoke.
 - **06-16:** [Checks without a safety property obstructed delivery](../lessons/unnecessary-admission-gates.md) — Removed; retain checks for real safety properties or observed bugs.
 - **06-16:** [Call-shape and noisy timings did not establish product speed](../lessons/performance-attribution.md) — Invalid comparisons withheld; faithful native performance remains **open**.
-- **06-26:** [Shared thread defaults were mistaken for an impossible mount view](../lessons/thread-mount-view-impossibility.md) — Absolute impossibility withdrawn; historical host probes lack retained raw/source evidence.
+- **06-26:** [Shared thread defaults were mistaken for an impossible mount view](../lessons/thread-mount-view-impossibility.md) — Absolute impossibility withdrawn; exact historical host-probe reproduction remains **open**.
 - **06-26:** [A shared-kernel pathname view was considered a tenant boundary](../lessons/shared-kernel-view-versus-tenant-isolation.md) — Trust-boundary scope clarified; retired hook supplied no tenant-isolation proof.
 - **06-29:** [Large native benchmark arrays exhausted the process stack](../lessons/native-benchmark-stack-exhaustion.md) — Repaired in retired runner; native stack limits remain relevant.
 - **06-29:** [Exported agent transcripts lacked explicit replay commands](../lessons/trajectory-transcript-without-replay-actions.md) — Source selection corrected; transcript export alone cannot establish replay.
@@ -67,12 +67,12 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **06-30:** [Available dependencies were incompatible with the historical workload](../lessons/third-party-dependency-abi-drift.md) — Compatibility scoped; original IndexFS remained unavailable, retired workload.
 - **06-30:** [Unmounting before watcher convergence lost a recent edit](../lessons/watcher-convergence-before-unmount.md) — Wait repaired one external smoke; no convergence deadline established.
 - **06-30:** [A volume fork used the checkpoint rather than the dirty live state](../lessons/checkpoint-fork-versus-live-state.md) — Checkpoint frontier corrected the fork oracle; no faulty fork claimed.
-- **06-30:** [A long retained mount path overflowed an old filesystem buffer](../lessons/fixed-mount-path-buffer.md) — Short-path workaround passed; original long-path defect unresolved in the retired workload.
+- **06-30:** [A long retained mount path overflowed an old filesystem buffer](../lessons/fixed-mount-path-buffer.md) — Short-path workaround passed; original long-path defect remains **open** in the retired workload.
 - **06-30:** [The observer opened a database still owned by the mounted writer](../lessons/sqlite-mounted-writer-observation.md) — Post-unmount database inspection repaired the final-state smoke.
 - **06-30:** [A default package cache was not writable by the experiment user](../lessons/default-cache-permissions.md) — Repaired with task-local cache; no workload verdict from setup failure.
 - **06-30:** [An adapter or fixture failure was not an application result](../lessons/workload-oracle-boundaries.md) — Fixed in the recorded scope.
 - **06-30:** [The runner umask changed the modes expected by the syscall oracle](../lessons/umask-versus-fixed-permission-oracle.md) — Matched umask repaired CLI suite; broader conformance negatives remain separate.
-- **06-30:** [An unsuccessful search was mistaken for unavailable code](../lessons/search-absence-versus-artifact-absence.md) — Public-code conclusion corrected; original benchmark access remains open historically.
+- **06-30:** [An unsuccessful search was mistaken for unavailable code](../lessons/search-absence-versus-artifact-absence.md) — Public-code conclusion corrected; original benchmark access remains **open** historically.
 - **06-30:** [The benchmark required a privileged global cache drop](../lessons/benchmark-global-cache-drop.md) — Privilege bypassed setup; cache conditions and subsequent failures stayed distinct.
 - **06-30:** [Two-rank workloads timed out even at minimal scale](../lessons/distributed-workload-progress-not-established.md) — Minimal two-rank progress remains unclosed; serial generator scope retained.
 - **06-30:** [The workload wrote through a read-only default mount](../lessons/default-read-only-workload-mount.md) — Source write mode and command repaired the smoke; no project kernel execution claim.
@@ -90,11 +90,11 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-01:** [A resource-control test failed its own unrestricted baseline](../lessons/resource-test-baseline-failure.md) — Baseline and throttle failures retained; root causes unassigned.
 - **07-01:** [A native compiler crashed while building the workload environment](../lessons/compiler-crash-before-workload.md) — External build remained negative; application oracle never ran.
 - **07-01:** [The selected QEMU binary lacked the network backend](../lessons/qemu-build-missing-network-backend.md) — System QEMU bypassed the missing backend; later compat tests passed.
-- **07-01:** [A booted guest was not ready to run the workload](../lessons/guest-boot-versus-service-readiness.md) — Later compat readiness passed; earlier connection-reset diagnosis remains open.
+- **07-01:** [A booted guest was not ready to run the workload](../lessons/guest-boot-versus-service-readiness.md) — Later compat readiness passed; earlier connection-reset diagnosis remains **open**.
 - **07-01:** [A live network dependency changed or prevented the oracle](../lessons/live-network-workload-oracle.md) — Two live-network tasks remain unclosed in the recorded environment.
 - **07-01:** [The upstream reference solution failed its own workload tests](../lessons/reference-solution-versus-tested-outcome.md) — Reference password-recovery task remains unresolved historically.
 - **07-01:** [Reported task accuracy omitted an unfinished attempt](../lessons/requested-versus-reported-task-denominator.md) — Missing task summaries retained as incomplete attempts.
-- **07-01:** [TableFS still crashed after its build and mount repairs](../lessons/tablefs-metadata-runtime-crash.md) — Six original runtime groups still crashed; exact defect remains open historically.
+- **07-01:** [TableFS still crashed after its build and mount repairs](../lessons/tablefs-metadata-runtime-crash.md) — Six original runtime groups still crashed; exact defect remains **open** historically.
 - **07-01:** [Mounted test inputs were unreadable by the container user](../lessons/mounted-fixture-credentials.md) — Declared fixture access repaired; original and adapted outcomes remain separate.
 - **07-01:** [The booted image lacked tools needed by the guest build](../lessons/guest-image-without-build-tools.md) — Guest build dependencies installed; later compat mounted tests passed.
 - **07-01:** [A zero container exit concealed a failed evaluator result](../lessons/evaluator-failure-not-propagated-to-process-exit.md) — C++ row correctly retained as negative despite zero launcher status.
@@ -106,22 +106,22 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-02:** [Fixing the Dockerfile path would have broken its build context](../lessons/dockerfile-path-versus-build-context.md) — Dockerfile selection repaired while retaining repository build inputs.
 - **07-02:** [Passing application tests left a container behind](../lessons/successful-tests-with-incomplete-cleanup.md) — Recorded container removed; upstream cleanup cause remains undiagnosed.
 - **07-08:** [A task lifetime was treated as an application request boundary](../lessons/task-epoch-versus-request-boundary.md) — Universal black-box promise withdrawn; application request binding remains **open** and outside the current compiler requirement.
-- **07-09:** [The mechanism defined its own successful workload class](../lessons/mechanism-defined-success-domain.md) — Historical framing repaired; general source closure and behavior remain open.
-- **07-10:** [Writing refinement silently narrowed the research goal](../lessons/silent-goal-narrowing.md) — Historical framing corrected; full compiler and runtime obligations remain open.
+- **07-09:** [The mechanism defined its own successful workload class](../lessons/mechanism-defined-success-domain.md) — Historical framing repaired; general source closure and behavior remain **open**.
+- **07-10:** [Writing refinement silently narrowed the research goal](../lessons/silent-goal-narrowing.md) — Historical framing corrected; full compiler and runtime obligations remain **open**.
 - **07-10:** [Citations remained undefined without a bibliography command](../lessons/missing-bibliography-command.md) — Bibliography integration repaired; rendering remained separate from citation verification.
 - **07-10:** [Undefined design shorthand obscured the actual behavior](../lessons/undefined-design-shorthand-obscured-behavior.md) — Historical terminology corrected; clarity remains an ongoing documentation obligation.
-- **07-10:** [Run workflow displaced the implementation description](../lessons/implementation-description-replaced-by-run-workflow.md) — Historical descriptions repaired; compiled implementation completeness remains open.
+- **07-10:** [Run workflow displaced the implementation description](../lessons/implementation-description-replaced-by-run-workflow.md) — Historical descriptions repaired; compiled implementation completeness remains **open**.
 - **07-10:** [Bibliography metadata disagreed with the primary sources](../lessons/bibliography-metadata-versus-primary-source.md) — Historical active citations corrected; no new external verification claimed.
 - **07-11:** [Estimated capacity was presented as a system limit](../lessons/capacity-extrapolation-versus-observed-limit.md) — Estimated limits withdrawn as evidence; actual historical capacity/scaling conclusions remain **open**.
 - **07-11:** [A complexity concern became an untested verifier impossibility claim](../lessons/unexecuted-verifier-impossibility-claim.md) — Blanket historical verifier judgment remains **open** and unverified; no new restriction adopted.
-- **07-12:** [The described action set exceeded the implemented ABI](../lessons/design-action-set-outran-implemented-abi.md) — Historical claims corrected; hook retired. Full source behavior remains open.
-- **07-12:** [A generic safety comparison lacked a stated property](../lessons/safety-label-without-property-scope.md) — Historical wording narrowed; complete compiled-kernel safety and behavior remain open.
+- **07-12:** [The described action set exceeded the implemented ABI](../lessons/design-action-set-outran-implemented-abi.md) — Historical claims corrected; hook retired. Full source behavior remains **open**.
+- **07-12:** [A generic safety comparison lacked a stated property](../lessons/safety-label-without-property-scope.md) — Historical wording narrowed; complete compiled-kernel safety and behavior remain **open**.
 - **07-13:** [A Make dry-run executed recursive recipes](../lessons/recursive-make-dry-run.md) — Dry-run execution behavior recorded; the diagnostic supplied no guest result.
 - **07-13:** [Selected children worked while their directory root failed](../lessons/selected-directory-final-operation-gap.md) — Final-directory operations repaired in the retired selection prototype.
 - **07-14:** [Aggregate operation latency included sample output](../lessons/sample-output-inside-operation-timer.md) — Both historical runners repaired aggregate latency; broad performance remained unproven.
 - **07-14:** [A writing review lacked its starting baseline](../lessons/missing-writing-entry-baseline.md) — Historical process repaired; no current runtime snapshot requirement.
-- **07-14:** [A rewrite removed required semantic observations](../lessons/rewrite-erased-semantic-obligations.md) — Historical omissions restored; full compiled-source coverage remains open.
-- **07-14:** [An unavailable comparison was treated as an overhead result](../lessons/missing-comparison-as-performance-evidence.md) — Historical interpretation corrected; matched end-state performance remains open.
+- **07-14:** [A rewrite removed required semantic observations](../lessons/rewrite-erased-semantic-obligations.md) — Historical omissions restored; full compiled-source coverage remains **open**.
+- **07-14:** [An unavailable comparison was treated as an overhead result](../lessons/missing-comparison-as-performance-evidence.md) — Historical interpretation corrected; matched end-state performance remains **open**.
 - **07-16:** [The pathname worker was mistaken for the submitting task](../lessons/async-worker-versus-submitting-task.md) — Retired proposal; general external async/request binding remains **open**.
 - **07-16:** [Global hook enablement affected cgroups without a policy](../lessons/global-hook-enable-versus-cgroup-scope.md) — Retired hook; historical bystander-cost magnitude remains **open**.
 - **07-16:** [A reduced-content view changed the file contract](../lessons/content-abstraction-versus-file-byte-contract.md) — Rejected proposal; no transparent content substitution adopted.
@@ -141,7 +141,7 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-27:** [Parsing the guest Makefile eagerly queried source Git](../lessons/eager-make-guest-identity.md) — Fixed in the recorded scope.
 - **07-27:** [Pretty-printed JSON objects violated the line-record format](../lessons/pretty-json-in-jsonl.md) — Fixed in the recorded scope.
 - **07-27:** [A regular-file mknod reached FUSE create rather than mknod](../lessons/regular-file-create-callback.md) — Fixed in the recorded scope.
-- **07-27:** [Disabled hook state still enlarged ordinary lookup code](../lessons/inactive-hook-inlined-stack-footprint.md) — Historical inactive code shape repaired; current compiled-kernel performance remains open.
+- **07-27:** [Disabled hook state still enlarged ordinary lookup code](../lessons/inactive-hook-inlined-stack-footprint.md) — Historical inactive code shape repaired; current compiled-kernel performance remains **open**.
 - **07-27:** [Most lookup cost remained before the BPF decision](../lessons/negative-dispatch-cost-before-bpf.md) — Historical negative filtering improved in directional KVM diagnostics; general costs unproved.
 - **07-27:** [Redirect treated a positive VFS hash return as failure](../lessons/vfs-hash-negative-error-convention.md) — Source return convention repaired in the retired redirect implementation.
 - **07-27:** [Sequence publication needed a non-sleeping writer on PREEMPT_RT](../lessons/rcu-sequence-writer-preemption.md) — Review hazard repaired; PREEMPT_RT stress execution not established.
@@ -163,14 +163,14 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-28:** [A path was written into JSON without escaping](../lessons/unescaped-path-in-json-observation.md) — Path serialization repaired; no malformed-path guest run established.
 - **07-28:** [The service runner depended on a disabled proc interface](../lessons/proc-children-runtime-dependency.md) — Open historical diagnosis: disabled proc interface explains source control flow; no successful service preflight or logged first errno.
 - **07-28:** [Publishing configuration did not validate the consumer configuration](../lessons/publication-versus-service-validation.md) — Corrected in the plan; service publication and nginx validation remain distinct obligations.
-- **07-28:** [A fixed denylist did not establish a declared-input sandbox](../lessons/denylist-versus-declared-input-sandbox.md) — Historical policy repaired; complete sandbox and compiled Linux coverage remain open.
+- **07-28:** [A fixed denylist did not establish a declared-input sandbox](../lessons/denylist-versus-declared-input-sandbox.md) — Historical policy repaired; complete sandbox and compiled Linux coverage remain **open**.
 - **07-28:** [Terminal summaries reported planned counts after early failure](../lessons/planned-counts-reported-as-completed-work.md) — Source-task summary repaired; failed service counts remain incomplete.
 - **07-28:** [An analyzer failure rewrote completed collection as failed](../lessons/analysis-failure-versus-collected-run.md) — Historical lifecycle repaired; failed analysis still supplies no performance verdict.
 - **07-28:** [Invalid target errors depended on pathname walk mode](../lessons/zero-target-error-walk-mode.md) — Historical resolver and cold/warm oracle repaired; no stock-compiler completion claim.
-- **07-28:** [A virtual PID did not identify a fresh checkpoint restart](../lessons/virtual-pid-versus-restart-instance.md) — Plan oracle corrected; general restored continuation remains open.
+- **07-28:** [A virtual PID did not identify a fresh checkpoint restart](../lessons/virtual-pid-versus-restart-instance.md) — Plan oracle corrected; general restored continuation remains **open**.
 - **07-28:** [Published analysis bundles omitted their replay inputs](../lessons/published-summary-without-replay-inputs.md) — Historical publication repaired; host replay supplies no new guest execution.
 - **07-28:** [Recursive evidence counts escaped direct-boot validation](../lessons/recursive-evidence-count-versus-direct-validation.md) — Historical boot-boundary validator repaired and bounded Agent preflight passed.
-- **07-28:** [An HTTP response did not prove configuration reload](../lessons/service-response-without-reload-evidence.md) — Plan corrected; full service-rotation execution remains open.
+- **07-28:** [An HTTP response did not prove configuration reload](../lessons/service-response-without-reload-evidence.md) — Plan corrected; full service-rotation execution remains **open**.
 - **07-28:** [An unreadable error log was treated as containing no error](../lessons/unreadable-log-treated-as-no-error.md) — Tri-state log observation repaired before dependency execution.
 - **07-28:** [The worker I/O probe ran before nginx started](../lessons/worker-probe-before-worker-start.md) — Worker probe moved after actual process/readiness prerequisites.
 - **07-28:** [The negative load oracle expected the wrong verifier errno](../lessons/negative-verifier-test-wrong-errno.md) — Historical load errno oracle corrected; no universal stock errno claim.
@@ -183,16 +183,16 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-29:** [Skipping a test suite did not make its unreadable fixtures disposable](../lessons/spindle-write-only-fixtures.md) — Fixed in the recorded scope.
 - **07-29:** [A selected current directory did not retain the lookup spelling](../lessons/selected-cwd-object-versus-logical-spelling.md) — Oracle repaired; bounded custom-hook task passed, without general compiled-kernel evidence.
 - **07-29:** [A directory error was mistaken for an absent entry](../lessons/directory-open-error-versus-hidden-entry.md) — Oracle repaired and three-boot visibility subset passed; general access control remains outside scope.
-- **07-29:** [Selecting a generation root pinned old directory descriptors](../lessons/generation-root-selection-pinned-directory-descriptor.md) — Historical payload-view policy repaired; complete compiled Linux descriptor fidelity remains open.
-- **07-29:** [Rolling back payload bytes did not restore the original inode](../lessons/rollback-payload-versus-object-identity.md) — Oracle corrected to the tested common payload contract; full state equivalence remains open.
+- **07-29:** [Selecting a generation root pinned old directory descriptors](../lessons/generation-root-selection-pinned-directory-descriptor.md) — Historical payload-view policy repaired; complete compiled Linux descriptor fidelity remains **open**.
+- **07-29:** [Rolling back payload bytes did not restore the original inode](../lessons/rollback-payload-versus-object-identity.md) — Oracle corrected to the tested common payload contract; full state equivalence remains **open**.
 - **07-29:** [Publisher-private files were included in the common payload oracle](../lessons/private-publication-files-versus-payload-namespace.md) — Historical comparison narrowed explicitly; full source topology is outside that result.
 - **07-29:** [Multiline Make arguments gained leading whitespace](../lessons/multiline-make-call-leading-whitespace.md) — Historical helper repaired with host rendering controls; no new KVM result.
-- **07-29:** [Read probes changed access time in a preservation oracle](../lessons/read-access-time-versus-object-preservation.md) — Preservation oracle corrected; full compiled timestamp fidelity remains open.
+- **07-29:** [Read probes changed access time in a preservation oracle](../lessons/read-access-time-versus-object-preservation.md) — Preservation oracle corrected; full compiled timestamp fidelity remains **open**.
 - **07-29:** [The declared-input map could not hold the planned workload](../lessons/policy-map-capacity-versus-workload-scale.md) — Historical plan capacity repaired; full-scale execution must be observed separately.
 - **07-29:** [Repeated Bazel samples could reuse a cached action](../lessons/cached-build-versus-repeated-action-execution.md) — Historical protocol repaired; every later action sample still needs actual execution evidence.
 - **07-29:** [The FUSE baseline imposed an extra write-denial policy](../lessons/baseline-added-write-denial.md) — Historical feature-equivalence contract corrected before the comparison.
 - **07-29:** [An upstream test command skipped the required filesystem tests](../lessons/skipped-upstream-feature-tests.md) — Dependency tests executed after setup repair; matched source grant/revoke evidence is separate.
-- **07-29:** [Renaming an unchanged protocol would reset its attempt history](../lessons/renamed-protocol-reset-attempt-budget.md) — Proposal rejected; focal checkpoint execution remained open, and old caps are not current authorization gates.
+- **07-29:** [Renaming an unchanged protocol would reset its attempt history](../lessons/renamed-protocol-reset-attempt-budget.md) — Proposal rejected; focal checkpoint execution remained **open**, and old caps are not current authorization gates.
 - **07-29:** [A suite passed direct boot files as the nested-evidence count](../lessons/direct-files-passed-as-nested-evidence-count.md) — Caller repaired; failed original root retained and excluded from formal results.
 - **07-29:** [Selected-target traversal skipped completed symlink cleanup](../lessons/selected-target-skipped-symlink-stack-cleanup.md) — Historical lifetime branch repaired and bounded functional cases passed.
 - **07-29:** [Inherited pipe ends prevented a barrier from seeing child failure](../lessons/inherited-barrier-pipe-writers-hid-child-failure.md) — Historical controller repaired; paired start is not measured overlap.
@@ -202,7 +202,7 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-29:** [Runtime packaging did not preserve compiled absolute paths](../lessons/embedded-build-paths-in-runtime-bundle.md) — Repaired pinned bundle executed in three August 2 boots with temporary mounts cleaned.
 - **07-29:** [A paired toolchain start did not prove execution overlap](../lessons/concurrent-worker-overlap.md) — Paired-start scope retained; measured overlap was absent from that source result.
 - **07-29:** [Explanatory brackets were mistaken for literal log syntax](../lessons/explanatory-notation-as-log-syntax.md) — Parser contract corrected to the actual first-party record syntax.
-- **07-30:** [Delaying verification did not repair asynchronous vCPU pinning](../lessons/vcpu-affinity-control.md) — Replacement pinning/read-back observed; original QMP server-close cause remains open historically.
+- **07-30:** [Delaying verification did not repair asynchronous vCPU pinning](../lessons/vcpu-affinity-control.md) — Replacement pinning/read-back observed; original QMP server-close cause remains **open** historically.
 - **07-30:** [One read did not establish complete payload contents](../lessons/single-read-versus-complete-payload.md) — Both historical controllers repaired and bounded complete-byte source comparison passed.
 - **07-30:** [mdtest could report a rate after failed stat operations](../lessons/mdtest-warnings-counted-as-work.md) — Historical protocol repaired; initial guest attempts executed no mdtest phases.
 - **07-30:** [The reported Mean was not the mean of rank rates](../lessons/slowest-rank-throughput-aggregate.md) — Historical statistic/parser corrected; host feasibility is not a guest rate result.
@@ -210,9 +210,9 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-30:** [A process-count threshold did not identify every MPI rank](../lessons/process-count-versus-rank-membership.md) — Historical role oracle repaired; guest rank placement remained separately required.
 - **07-30:** [MPI placement options contradicted each other](../lessons/conflicting-mpi-placement-options.md) — Host command repaired and rank bindings observed; no guest throughput result implied.
 - **07-30:** [Unrelated summary rows overwrote the selected operation rate](../lessons/nonmatching-summary-row-overwrote-match.md) — Historical parser repaired and host summaries parsed; no new performance result.
-- **07-30:** [One action vocabulary did not guarantee lookup/readdir agreement](../lessons/shared-actions-without-lookup-readdir-coherence.md) — Coherence claim assigned to actual policy/oracle; full source fidelity remains open.
+- **07-30:** [One action vocabulary did not guarantee lookup/readdir agreement](../lessons/shared-actions-without-lookup-readdir-coherence.md) — Coherence claim assigned to actual policy/oracle; full source fidelity remains **open**.
 - **07-30:** [A language package changed the English PDF section labels](../lessons/language-package-changed-english-section-labels.md) — Unnecessary language package removed; rendering confirmed in the historical review.
-- **07-30:** [Individually valid reads admitted an impossible combined history](../lessons/locally-valid-reads-without-global-history.md) — Bounded checker repaired; complete compiled switching remains open.
+- **07-30:** [Individually valid reads admitted an impossible combined history](../lessons/locally-valid-reads-without-global-history.md) — Bounded checker repaired; complete compiled switching remains **open**.
 - **07-30:** [A cgroup-wide clear coupled supposedly independent registry tests](../lessons/clear-scope-coupled-independent-tests.md) — Independent registries repaired the reviewed test isolation defect.
 - **07-30:** [RCU entry was mistaken for an entirely RCU-mode open](../lessons/rcu-entry-versus-completed-pathwalk.md) — Whole-operation RCU claim corrected to entry and in-place legitimization.
 - **07-30:** [A fixed update quota ignored grace-period and sanitizer cost](../lessons/operation-quota-ignored-grace-period-cost.md) — Historical quota repaired; later strict-KCSAN result remained negative.
@@ -224,7 +224,7 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-31:** [A faster workload overwhelmed its complete-history capture](../lessons/unbounded-evidence-capture.md) — Fixed in the recorded scope.
 - **07-31:** [Forked children updated private error counters](../lessons/fork-private-error-accounting.md) — Host accounting repair; no executed false-success guest claimed.
 - **07-31:** [A conditional subshell suppressed Bash failure exit](../lessons/conditional-subshell-errexit.md) — Host failure propagation repaired with a missing-image injection.
-- **07-31:** [A live KCSAN gauge was counted as cumulative activity](../lessons/live-gauge-versus-cumulative-engagement.md) — Gauge and cumulative activity separated; sanitizer proof remains open.
+- **07-31:** [A live KCSAN gauge was counted as cumulative activity](../lessons/live-gauge-versus-cumulative-engagement.md) — Gauge and cumulative activity separated; sanitizer proof remains **open**.
 - **07-31:** [A successful open was emitted with the wrong result fields](../lessons/history-event-field-order.md) — Raw field order repaired before KVM admission.
 - **07-31:** [Trace shutdown raced with a marked writer operation](../lessons/tracer-shutdown-versus-writer-operation.md) — Observer shutdown serialized; review supplies no race-freedom result.
 - **07-31:** [Broad trace markers overstated concurrent target resolution](../lessons/trace-window-wider-than-kernel-operation.md) — Exact operation boundaries repaired the reviewed attribution defects; retirement lifetime needed a separate oracle.
@@ -257,7 +257,7 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **08-07:** [Live directory snapshots were counted as cumulative object creation](../lessons/live-namespace-inventory-versus-cumulative-object-churn.md) — Live inventory and audited creation separated; fewer payload bytes did not imply fewer regular objects.
 - **08-07:** [Deleting a selection rule exposed the ordinary lower file](../lessons/removed-selection-rule-exposed-lower-file.md) — Explicit HIDE repaired recorded withdrawal; no macro speedup established.
 - **08-07:** [A probe setup error could satisfy the expected syscall errno](../lessons/probe-setup-error-masqueraded-as-operation-errno.md) — Probe stage domains separated before fresh KVM validation.
-- **08-07:** [A cached FUSE open could finish after withdrawal acknowledgement](../lessons/cached-open-revocation-linearization.md) — Historical open/update ordering repaired; pathname withdrawal required separate invalidation.
+- **08-07:** [A cached FUSE open could finish after withdrawal acknowledgement](../lessons/cached-open-revocation-linearization.md) — Historical **open**/update ordering repaired; pathname withdrawal required separate invalidation.
 - **08-07:** [An uncollected counter was emitted as zero](../lessons/uncollected-counter-reported-as-zero.md) — Post-failure counter capture repaired; unmeasured zero received no credit.
 - **08-08:** [An ext4 mount could still have memory-backed or shared-host storage](../lessons/benchmark-storage-backing.md) — Raw-virtio/ext4 repair validated in 20 August 8 boots; earlier 9p timings remain excluded.
 - **08-08:** [A fresh ext4 filesystem was not an empty directory](../lessons/ext4-lost-found-cleanup.md) — Fixed in the recorded scope.
@@ -292,33 +292,33 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **09-08:** [Project prompts stopped already-authorized implementation](../lessons/artificial-authorization-stops.md) — Process repaired; continue already-authorized repository work under AGENTS.md.
 - **09-08:** [Rebasing a frozen initializer could overwrite live state](../lessons/frozen-initializer-runtime-state.md) — Historical rebasing repaired; faithful compiled initialization remains **open**.
 - **09-08:** [Stale purity attributes erased real call effects](../lessons/optimizer-attributes-effects.md) — Fixed in the recorded scope.
-- **09-08:** [The publication model excluded new operations after rollback](../lessons/model-excluded-post-rollback-acquisition.md) — Finite model transition repaired; liveness, composition and real compiled continuity remain open.
+- **09-08:** [The publication model excluded new operations after rollback](../lessons/model-excluded-post-rollback-acquisition.md) — Finite model transition repaired; liveness, composition and real compiled continuity remain **open**.
 - **09-08:** [Equivalent JSON records produced different identity bytes](../lessons/dictionary-order-dependent-record-digest.md) — Serialization repaired in retired packaging; no new identity gate justified.
-- **09-08:** [A newer LLVM reader rejected legacy textual constant expressions](../lessons/llvm-text-ir-version-upgrade.md) — Upstream bitcode upgrade repaired parsing; full pointer admission remained open.
+- **09-08:** [A newer LLVM reader rejected legacy textual constant expressions](../lessons/llvm-text-ir-version-upgrade.md) — Upstream bitcode upgrade repaired parsing; full pointer admission remained **open**.
 - **09-08:** [Two LLVM versions encoded the indirect-call operand differently](../lessons/callx-operand-version-encoding.md) — Both emitted encodings parsed; stock indirect-call admission remained a separate obligation.
 - **09-08:** [The generic BPF target could not emit atomic fetched results](../lessons/atomic-return-required-bpf-isa-target.md) — BPF v3 emitted and executed the bounded source atomic fixture; whole workload remained incomplete.
 - **09-08:** [Weak alignment split a full-width per-CPU read](../lessons/source-load-width-and-alignment.md) — Known-alignment emission improved; no SMP or throughput equivalence claimed.
 - **09-08:** [Stale BTF IDs could bind the wrong KOperation](../lessons/descriptor-id-drift.md) — Fixed in the recorded scope.
-- **09-08:** [The frozen allocator initialized only CPU zero](../lessons/percpu-bootstrap-missing-secondary-cpu-state.md) — Four-CPU frozen state repaired; compiled allocator execution remains open.
+- **09-08:** [The frozen allocator initialized only CPU zero](../lessons/percpu-bootstrap-missing-secondary-cpu-state.md) — Four-CPU frozen state repaired; compiled allocator execution remains **open**.
 - **09-08:** [A focused copy fixture bypassed the full pass’s earlier lowering](../lessons/fixture-bypassed-production-pass-order.md) — Production stack-copy route repaired; exact unchanged operation reused earlier bounded KVM evidence.
 - **09-08:** [Atomic flags and old values needed the source result layout](../lessons/atomic-result-aggregate-layout.md) — Supported source result layouts repaired before the recorded atomic execution.
-- **09-08:** [A predecessor-chain search missed alignment facts across joins](../lessons/unique-predecessor-walk-missed-dominating-facts.md) — CFG analysis repaired bounded alignment coverage; whole pointer admission remained open.
+- **09-08:** [A predecessor-chain search missed alignment facts across joins](../lessons/unique-predecessor-walk-missed-dominating-facts.md) — CFG analysis repaired bounded alignment coverage; whole pointer admission remained **open**.
 - **09-08:** [Generated load wrappers hid the actual pointer storage slot](../lessons/compiler-wrapper-induced-pointer-analysis-opacity.md) — Exact wrapper analysis repaired; zero actual full-image materializations and unresolved lifetime retained.
-- **09-08:** [A separately merged adapter bypassed source analysis](../lessons/launch-adapter-outside-source-analysis.md) — Analysis boundary repaired; source-root pointer authority and compiled bootstrap remain open.
-- **09-08:** [A runtime generator maintained its own kmalloc size formula](../lessons/copied-allocator-size-formula.md) — Independent formula removed; compiled allocator bootstrap and lifetime remain open.
+- **09-08:** [A separately merged adapter bypassed source analysis](../lessons/launch-adapter-outside-source-analysis.md) — Analysis boundary repaired; source-root pointer authority and compiled bootstrap remain **open**.
+- **09-08:** [A runtime generator maintained its own kmalloc size formula](../lessons/copied-allocator-size-formula.md) — Independent formula removed; compiled allocator bootstrap and lifetime remain **open**.
 - **09-08:** [The verifier checked a different program from the one executed](../lessons/verified-executed-program-divergence.md) — Alternate execution route retired; verifier and executor must share the actual program.
 - **09-08:** [Instruction numbers belonged to different transformed artifacts](../lessons/instruction-coordinate-domains.md) — Fixed in the recorded scope.
-- **09-08:** [Memory bytes did not retain pointer provenance](../lessons/loaded-pointer-is-scalar.md) — Stored-pointer diagnostics retained; general pointer-chain authority and lifetime remain open.
-- **09-08:** [Instruction values alone did not preserve machine effects](../lessons/machine-flags-and-atomicity.md) — Scoped source-operation controls passed; complete flags, memory and SMP semantics remain open.
+- **09-08:** [Memory bytes did not retain pointer provenance](../lessons/loaded-pointer-is-scalar.md) — Stored-pointer diagnostics retained; general pointer-chain authority and lifetime remain **open**.
+- **09-08:** [Instruction values alone did not preserve machine effects](../lessons/machine-flags-and-atomicity.md) — Scoped source-operation controls passed; complete flags, memory and SMP semantics remain **open**.
 - **09-08:** [A feature probe depended on an unavailable program type](../lessons/feature-probe-configuration-mismatch.md) — Configured diagnostic dependency recorded; separate-image execution supplies no canonical closure credit.
-- **09-08:** [Testing rules with no expected admission gain](../lessons/zero-gain-probes.md) — Zero actual image applicability recorded; representative source admission remains open.
+- **09-08:** [Testing rules with no expected admission gain](../lessons/zero-gain-probes.md) — Zero actual image applicability recorded; representative source admission remains **open**.
 - **09-08:** [A numeric counter or free call did not prove lifetime](../lessons/allocation-reference-protocols.md) — Census clarified; actual producer/alias/release protocols remain **open**.
-- **09-08:** [Assembly spelling is not an instruction semantics](../lessons/exact-text-assembly.md) — Missing historical GS operand form repaired; generic faithful instruction/operand coverage remains open.
+- **09-08:** [Assembly spelling is not an instruction semantics](../lessons/exact-text-assembly.md) — Missing historical GS operand form repaired; generic faithful instruction/operand coverage remains **open**.
 - **09-09:** [Freelist storage overwrote a constructed slab payload](../lessons/slab-constructor-freelist-storage.md) — Historical payload repair recorded; complete compiled allocator bootstrap remains **open**.
-- **09-09:** [Flat allocator pools placed objects across slab page boundaries](../lessons/slab-slot-geometry-versus-flat-pool.md) — Frozen geometry repaired; complete compiled allocator/bootstrap remains open.
-- **09-09:** [A struct-only storage analysis missed pointer-array slots](../lessons/nested-pointer-array-analysis-gap.md) — Nested slot traversal repaired; exported dynamic table authority remained open.
-- **09-09:** [Success markers hid a failed QEMU process](../lessons/qemu-exit-ignored-after-success-markers.md) — Runner repaired; real full compiled-workload completion remains open.
-- **09-09:** [A shadowed local variable stopped slab image generation](../lessons/generator-variable-shadowing.md) — Historical local defect repaired; exact failed variable remains undocumented.
+- **09-09:** [Flat allocator pools placed objects across slab page boundaries](../lessons/slab-slot-geometry-versus-flat-pool.md) — Frozen geometry repaired; complete compiled allocator/bootstrap remains **open**.
+- **09-09:** [A struct-only storage analysis missed pointer-array slots](../lessons/nested-pointer-array-analysis-gap.md) — Nested slot traversal repaired; exported dynamic table authority remained **open**.
+- **09-09:** [Success markers hid a failed QEMU process](../lessons/qemu-exit-ignored-after-success-markers.md) — Runner repaired; real full compiled-workload completion remains **open**.
+- **09-09:** [A shadowed local variable stopped slab image generation](../lessons/generator-variable-shadowing.md) — Historical local defect repaired; exact historical variable diagnosis remains **open**.
 - **09-16:** [A sentinel-loop countdown overwrote the lookup result](../lessons/sentinel-loop-result-clobber.md) — Fixed in the recorded scope.
 - **09-17:** [A copied object's address was not the original Linux address](../lessons/address-representation-substitution.md) — Copy/alias route retired; source addresses and object identity remain **open**.
 - **09-18:** [A scalar lookup in tuple keys produced a false negative](../lessons/diagnostic-set-key-shape.md) — Fixed in the recorded scope.
@@ -334,8 +334,8 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **09-19:** [A -524 test-run return was not execution](../lessons/test-run-not-execution.md) — Execution credit withheld for unsupported -524; load and execution kept separate.
 - **09-19:** [A 32-bit test-run result could not carry a 64-bit sentinel](../lessons/test-run-return-width.md) — 32-bit transport scope established; full sentinel checked through actual storage.
 - **09-19:** [A timed loop guard could skip Linux work](../lessons/timed-loop-truncation.md) — Time-cut shortcut rejected; complete continuation and cleanup remain **open**.
-- **09-19:** [Inlining broke a shape assertion while preserving its safety discriminator](../lessons/optimization-shape-versus-semantic-negative-control.md) — Semantic discriminator remained intact; final repair of the historical shape assertion is unrecorded.
-- **09-19:** [A reduced reproducer omitted the provenance relation machinery](../lessons/minimal-fixture-omitted-provenance-relations.md) — Reduced fixture retained only as a shape reference; standalone reproduction remained unestablished.
+- **09-19:** [Inlining broke a shape assertion while preserving its safety discriminator](../lessons/optimization-shape-versus-semantic-negative-control.md) — Semantic discriminator remained intact; final historical assertion repair remains **open** in the retained evidence.
+- **09-19:** [A reduced reproducer omitted the provenance relation machinery](../lessons/minimal-fixture-omitted-provenance-relations.md) — Reduced fixture retained as a non-runnable shape reference; full fixture required.
 - **09-20:** [Spills preserved a register class but lost its caller-frame identity](../lessons/caller-frame-origin-through-spills.md) — Bytecode analysis retired; faithful caller/effect preservation remains **open**.
 - **09-20:** [A missing producer write looked like a pointer-verifier failure](../lessons/dropped-out-parameter-effects.md) — Producer diagnosis corrected; faithful full producer closure remains **open**.
 - **09-20:** [Operator precedence made a register guard reject every normal opcode](../lessons/generated-guard-precedence.md) — Fixed in the recorded scope.

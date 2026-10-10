@@ -13,6 +13,8 @@ all 37 lines as trailing whitespace. The failed check is retained in
 `results/px1-posix-timer-pending-20261010a/csv-crlf-check.log.gz`; the
 committed analysis cites that run and its adjacent CSV.
 
+The pre-October lessons lane encountered the same default on 2026-10-10 while publishing its [940-path reading register](../history/before-2026-10-reading.md). Git flagged 941 CSV lines, including the header; explicit LF reduced 182,386 bytes to 181,445 with identical parsed records. The compressed diagnostic linked from that coverage analysis preserves the host publication failure. No experiment or Linux output changed.
+
 ## Root cause
 
 Setting `lineterminator='\n'` explicitly produced LF records, reduced the
