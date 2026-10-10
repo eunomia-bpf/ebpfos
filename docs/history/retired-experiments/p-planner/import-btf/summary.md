@@ -5,7 +5,7 @@ combined cuts with the consumer and provider LLVM signatures and the provider
 FUNC prototype in the same build's `vmlinux` BTF. All 28 import sites match at
 coarse ABI shape: 16 local and 12 combined sites, covering seven distinct
 providers. No BTF FUNC was missing or ambiguous. The per-site evidence and BTF
-IDs are in [`import-btf-checks.tsv`](../import-btf-checks.tsv); the generated
+IDs are in [`import-btf-checks.tsv`](../../../../../experiments/p-planner/import-btf-checks.tsv); the generated
 contract carries the same evidence on each import.
 
 This check compares integer width, floating-point width and opaque pointer
