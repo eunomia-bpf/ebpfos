@@ -19,9 +19,13 @@ empty members, callback overlays, code-address transport and unknown inputs;
 nonempty accesses to zero-sized arrays remain refused. IR bounds checks remain.
 
 APIC read (**8,923 compiled closures blocked**) and clock read (**8,918**)
-remain open and first in [the ranking](PRIORITY.md). WK 181325: **2,809
-own-body / 2,584 closure-complete**, no SC-owned admission losses. Admission
-and differential execution remain unmeasured for this rule; no SC full run.
+remain open and first in [the ranking](PRIORITY.md). WK 212020: **2,829
+own-body / 2,602 closure-complete**, no SC-owned admission losses.
+SC barriers remain **2,168 indirect / 139 binding**. The recent three write-domain
+rules postdate that compiler snapshot; next WK acceptance remains pending.
+Focused checks of six core writers retain **68 unresolved stores**; the private
+allocator prototype is intact, while NULL/container and encoded tree-link flows
+remain open. No additional rule or admission credit; no SC full run.
 
 Raw: `results/sc-array-member-effects-20261010.tar.gz`: `summary.json`,
 `checks.json`, baseline/final focused C++ checks, frozen compiler sources and
@@ -29,3 +33,6 @@ compiler controls, `projection-only-comparison.json`, native layout/seed checks.
 Previous indexed-record effects: `results/sc-record-instance-effects-20261010.tar.gz`.
 Callback-array lowering:
 `results/sc-private-callback-dependencies-20261009.tar.gz`.
+
+Latest ranking and focused source checks: `results/sc-core-container-effects-20261010.tar.gz`
+(`priority/summary.json`, `summary.json`, `checks.json`, frozen C++ sources).
