@@ -4,6 +4,10 @@ An otherwise complete guest run can emit a structured record split by asynchrono
 
 ## What happened
 
+The pre-October occurrence is September 22 [1d46971e](https://github.com/eunomia-bpf/ebpfos/commit/1d46971e0a171357e42e63469f710247ad61bd05): its full report states that an asynchronous PS/2 probe printed inside a guest token and made an otherwise valid run fail its token check. The complete patch reduces kernel console verbosity with `busybox dmesg -n 1` before fixture oracles and compiler base64 output; it makes the same change in the donor init constructed by the stage runner. The record reports four-vCPU KVM stage/compiler/fixture positives and channel/failure negatives, without naming a raw directory for these particular controls. This audit read the complete patch and attributes that execution to its original report; it recovered no serial bytes and ran no guest. [Patch and dated report](https://github.com/eunomia-bpf/ebpfos/commit/1d46971e0a171357e42e63469f710247ad61bd05).
+
+Inference from the patch: lowering console verbosity reduces one interfering source but does not create atomic UART records, separate channels or a general reconstruction rule. Alert-level output can still reach the console, and suppressing ordinary messages reduces what the serial alone reveals about kernel behavior. A passing token after this change does not by itself establish that all earlier warnings or failure diagnostics were retained. The later exact parsing-view repairs below solve the same shared-stream problem while preserving their original compressed output. [Historical suppression choice](https://github.com/eunomia-bpf/ebpfos/commit/1d46971e0a171357e42e63469f710247ad61bd05).
+
 On 2026-10-10 [bd4006ce](https://github.com/eunomia-bpf/ebpfos/commit/bd4006ce) recorded printk interruptions in two futex address-reuse records. The analysis records the exact four removed notices and reconstructs only its parsing view; all 36 cases remain checked. The guest also reported unstable TSC from inter-CPU skew, and its timing outliers were retained. Raw: `results/px1-futex-address-reuse-20261010a/console.log.gz`, `analysis.json`; [retained report](../history/2026-10-10-proto-futex-address-reuse-rounds.md).
 
 [48b5b01e](https://github.com/eunomia-bpf/ebpfos/commit/48b5b01e) recorded four exact printk notices splitting three records in the later unmapped-waiter run. Reconstruction again affects only the parsing view, including recording removed shutdown messages; every case and outlier stays accounted for. Raw: `results/px1-futex-unmapped-waiter-20261010a/console.log.gz`, `analysis.json`; [retained report](../history/2026-10-10-proto-futex-unmapped-waiter-rounds.md). Neither correction is an additional experiment or an admission result.
@@ -16,13 +20,17 @@ The shared serial stream interleaved kernel messages with controller output. A l
 
 Discarding damaged rows is easy but changes the experiment's scope. Silencing or broadly filtering kernel output can hide failures and clock warnings. Exact recorded reconstruction costs small analysis work and preserves auditable raw evidence; an ambiguous reconstruction should remain unresolved. Separating machine-readable output from the console could reduce future ambiguity at additional harness effort. These options change neither Linux behavior nor stock semantics nor measured kernel runtime; they protect the interpretation required by [Design Measurement](../design.md).
 
+The September choice suppressed lower-priority console traffic at small harness effort, reducing the observed token interference while also narrowing the diagnostic stream. Keeping separate structured output and complete kernel diagnostics costs harness/transport work; exact reconstruction of a known insertion preserves raw evidence when the split is unambiguous. Broadly deleting notices or declaring all interrupted tokens failed loses useful evidence. These alternatives affect observation, not stock verification or a measured product speedup; the [September patch](https://github.com/eunomia-bpf/ebpfos/commit/1d46971e0a171357e42e63469f710247ad61bd05) is a historical fixture change, not permission to change compiled Linux effects to pass a workload oracle.
+
 ## Decision and rule location
 
-[AGENTS.md Execution evidence](../../AGENTS.md) owns raw KVM output and honest limits. The prototype analyses retain the unchanged compressed consoles, exact notice lists and complete-case checks. This lesson adds no broad log-suppression or admission rule.
+[AGENTS.md Execution evidence](../../AGENTS.md) owns raw KVM output and honest limits. The prototype analyses retain the unchanged compressed consoles, exact notice lists and complete-case checks. The historical September token-interference repair used console suppression; its original raw stream and general atomic-record guarantee remain unestablished in the cited record. This lesson adds no broad log-suppression or admission rule.
 
 ## Notice it early
 
 Match every expected case before publishing totals, inspect the raw bytes around parser failures, and record every exact removed insertion. Keep clock warnings and outliers with the analysis and distinguish reconstructed parsing from original evidence.
+
+Inspect around a missing token before inferring that the application did not run. Record any console-threshold change and retain independent kernel diagnostics when needed; require the actual guest exit channel and semantic output separately. [September choice](https://github.com/eunomia-bpf/ebpfos/commit/1d46971e0a171357e42e63469f710247ad61bd05), [exit-channel lesson](qemu-exit-ignored-after-success-markers.md).
 
 ## PX3 archive recovery, 2026-10-10
 
