@@ -1,0 +1,121 @@
+function,assembly_status,closures_blocked,compiled,instructions,own_body_verdict,previous_own_body_verdict,detail,raw
+copy_mc_enhanced_fast_string,unavailable,8643,,,unavailable,unavailable,REP MOVSB exception recovery requires its image descriptor,results/wk-20261010T162136Z/assembly-report.json.gz
+__switch_to_asm,unavailable,8639,,,unavailable,unavailable,function reads incoming state not bound by its caller ABI: unbound.register.4,results/wk-20261010T162136Z/assembly-report.json.gz
+blake2s_compress_avx512,lifted,355,True,2236,rejected,unavailable,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/wk-20261010T162136Z/auxiliary-functions.jsonl.gz
+blake2s_compress_ssse3,lifted,355,True,979,rejected,unavailable,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/wk-20261010T162136Z/auxiliary-functions.jsonl.gz
+asm_load_gs_index,unavailable,81,,,unavailable,unavailable,"exception recovery required at offset 3: type/data 1, fixup section .entry.text offset 5196",results/wk-20261010T162136Z/assembly-report.json.gz
+ibt_selftest,unavailable,9,,,unavailable,unavailable,symbolic data relocation requires typed data binding,results/wk-20261010T162136Z/assembly-report.json.gz
+int3_selftest_asm,unavailable,6,,,unavailable,unavailable,unsupported opcode (semantics or KOperation required): INT3,results/wk-20261010T162136Z/assembly-report.json.gz
+copy_to_nontemporal,unavailable,3,,,unavailable,unavailable,fault MOV requires its image descriptor,results/wk-20261010T162136Z/assembly-report.json.gz
+csum_partial_copy_generic,unavailable,3,,,unavailable,unavailable,fault MOV requires its image descriptor,results/wk-20261010T162136Z/assembly-report.json.gz
+asm_acpi_mp_play_dead,unavailable,2,,,unavailable,unavailable,unresolved external/indirect branch: ,results/wk-20261010T162136Z/assembly-report.json.gz
+rdmsr_safe_regs,unavailable,2,,,unavailable,unavailable,safe RDMSR requires its image descriptor,results/wk-20261010T162136Z/assembly-report.json.gz
+wrmsr_safe_regs,unavailable,2,,,unavailable,unavailable,safe WRMSR requires its image descriptor,results/wk-20261010T162136Z/assembly-report.json.gz
+__memcpy,lifted,1,True,2,not_checked,not_checked,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261010T162136Z/auxiliary-functions.jsonl.gz
+__pi_startup_64_load_idt,unavailable,1,,,unavailable,unavailable,non-general-purpose memory base requires typed data binding,results/wk-20261010T162136Z/assembly-report.json.gz
+copy_page,lifted,1,True,36,not_checked,not_checked,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261010T162136Z/auxiliary-functions.jsonl.gz
+sha256_ni_finup2x,unavailable,1,,,unavailable,unavailable,indexed local memory access lacks a proved frame bound at pc.2042,results/wk-20261010T162136Z/assembly-report.json.gz
+sha256_ni_transform,lifted,1,True,2997,rejected,unavailable,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/wk-20261010T162136Z/auxiliary-functions.jsonl.gz
+sha256_transform_avx,lifted,1,True,2805,rejected,unavailable,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/wk-20261010T162136Z/auxiliary-functions.jsonl.gz
+sha256_transform_rorx,lifted,1,False,,not_compiled,unavailable,"error: /workspaces/repository/kernel/lib/crypto/x86/sha256-avx2-asm.S:525:0: in function sha256_transform_rorx void (ptr, ptr, i64): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",results/wk-20261010T162136Z/auxiliary-functions.jsonl.gz
+sha256_transform_ssse3,lifted,1,True,2738,rejected,unavailable,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first",results/wk-20261010T162136Z/auxiliary-functions.jsonl.gz
+write_ibpb,unavailable,1,,,unavailable,unavailable,symbolic data relocation requires typed data binding,results/wk-20261010T162136Z/assembly-report.json.gz
+__WARN_trap,unavailable,0,,,unavailable,unavailable,unsupported declared ABI,results/wk-20261010T162136Z/assembly-report.json.gz
+__clear_pages_unrolled,lifted,0,True,78,not_checked,not_checked,arg#2 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261010T162136Z/auxiliary-functions.jsonl.gz
+__fentry__,lifted,0,True,1,admitted,admitted,,results/wk-20261010T162136Z/auxiliary-functions.jsonl.gz
+__get_user_1,unavailable,0,,,unavailable,unavailable,unsupported opcode (semantics or KOperation required): STAC,results/wk-20261010T162136Z/assembly-report.json.gz
+__get_user_2,unavailable,0,,,unavailable,unavailable,unsupported opcode (semantics or KOperation required): STAC,results/wk-20261010T162136Z/assembly-report.json.gz
+__get_user_4,unavailable,0,,,unavailable,unavailable,unsupported opcode (semantics or KOperation required): STAC,results/wk-20261010T162136Z/assembly-report.json.gz
+__get_user_8,unavailable,0,,,unavailable,unavailable,unsupported opcode (semantics or KOperation required): STAC,results/wk-20261010T162136Z/assembly-report.json.gz
+__get_user_nocheck_1,unavailable,0,,,unavailable,unavailable,unsupported opcode (semantics or KOperation required): STAC,results/wk-20261010T162136Z/assembly-report.json.gz
+__get_user_nocheck_2,unavailable,0,,,unavailable,unavailable,no observed caller ABI,results/wk-20261010T162136Z/assembly-report.json.gz
+__get_user_nocheck_4,unavailable,0,,,unavailable,unavailable,unsupported opcode (semantics or KOperation required): STAC,results/wk-20261010T162136Z/assembly-report.json.gz
+__get_user_nocheck_8,unavailable,0,,,unavailable,unavailable,unsupported opcode (semantics or KOperation required): STAC,results/wk-20261010T162136Z/assembly-report.json.gz
+__memmove,lifted,0,True,673,not_checked,unavailable,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261010T162136Z/auxiliary-functions.jsonl.gz
+__memset,lifted,0,True,2,not_checked,unavailable,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261010T162136Z/auxiliary-functions.jsonl.gz
+__pi___startup_64,unavailable,0,,,unavailable,unavailable,no observed caller ABI,results/wk-20261010T162136Z/assembly-report.json.gz
+__pi_memcpy,lifted,0,True,2,not_checked,unavailable,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261010T162136Z/auxiliary-functions.jsonl.gz
+__pi_memset,lifted,0,True,2,not_checked,unavailable,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261010T162136Z/auxiliary-functions.jsonl.gz
+__pi_startup_64_setup_gdt_idt,unavailable,0,,,unavailable,unavailable,no observed caller ABI,results/wk-20261010T162136Z/assembly-report.json.gz
+__put_user_1,unavailable,0,,,unavailable,unavailable,unsupported opcode (semantics or KOperation required): STAC,results/wk-20261010T162136Z/assembly-report.json.gz
+__put_user_2,unavailable,0,,,unavailable,unavailable,unsupported opcode (semantics or KOperation required): STAC,results/wk-20261010T162136Z/assembly-report.json.gz
+__put_user_4,unavailable,0,,,unavailable,unavailable,unsupported opcode (semantics or KOperation required): STAC,results/wk-20261010T162136Z/assembly-report.json.gz
+__put_user_8,unavailable,0,,,unavailable,unavailable,incompatible single-call register ABIs,results/wk-20261010T162136Z/assembly-report.json.gz
+__put_user_nocheck_1,unavailable,0,,,unavailable,unavailable,no observed caller ABI,results/wk-20261010T162136Z/assembly-report.json.gz
+__put_user_nocheck_2,unavailable,0,,,unavailable,unavailable,no observed caller ABI,results/wk-20261010T162136Z/assembly-report.json.gz
+__put_user_nocheck_4,unavailable,0,,,unavailable,unavailable,unsupported opcode (semantics or KOperation required): STAC,results/wk-20261010T162136Z/assembly-report.json.gz
+__put_user_nocheck_8,unavailable,0,,,unavailable,unavailable,incompatible single-call register ABIs,results/wk-20261010T162136Z/assembly-report.json.gz
+__static_call_return,lifted,0,True,1,admitted,admitted,,results/wk-20261010T162136Z/auxiliary-functions.jsonl.gz
+__sw_hweight32,lifted,0,True,16,admitted,admitted,,results/wk-20261010T162136Z/auxiliary-functions.jsonl.gz
+__sw_hweight64,lifted,0,True,24,admitted,admitted,,results/wk-20261010T162136Z/auxiliary-functions.jsonl.gz
+arch_bpf_timed_may_goto,unavailable,0,,,unavailable,unavailable,local frame call requires stack argument and escape analysis,results/wk-20261010T162136Z/assembly-report.json.gz
+clear_bhb_loop,unavailable,0,,,unavailable,unavailable,call requires a linked scalar C register ABI,results/wk-20261010T162136Z/assembly-report.json.gz
+compat_sys_epoll_pwait,assembly alias,0,,,assembly alias,not_selected,alias requires prototype-compatible linking to existing IR body,results/wk-20261010T162136Z/assembly-report.json.gz
+compat_sys_epoll_pwait2,assembly alias,0,,,assembly alias,not_selected,alias requires prototype-compatible linking to existing IR body,results/wk-20261010T162136Z/assembly-report.json.gz
+compat_sys_fadvise64_64,assembly alias,0,,,assembly alias,not_selected,alias requires prototype-compatible linking to existing IR body,results/wk-20261010T162136Z/assembly-report.json.gz
+compat_sys_fanotify_mark,assembly alias,0,,,assembly alias,not_selected,alias requires prototype-compatible linking to existing IR body,results/wk-20261010T162136Z/assembly-report.json.gz
+compat_sys_get_robust_list,assembly alias,0,,,assembly alias,not_selected,alias requires prototype-compatible linking to existing IR body,results/wk-20261010T162136Z/assembly-report.json.gz
+compat_sys_getitimer,assembly alias,0,,,assembly alias,not_selected,alias requires prototype-compatible linking to existing IR body,results/wk-20261010T162136Z/assembly-report.json.gz
+compat_sys_getsockopt,assembly alias,0,,,assembly alias,not_selected,alias requires prototype-compatible linking to existing IR body,results/wk-20261010T162136Z/assembly-report.json.gz
+compat_sys_io_pgetevents,assembly alias,0,,,assembly alias,not_selected,alias requires prototype-compatible linking to existing IR body,results/wk-20261010T162136Z/assembly-report.json.gz
+compat_sys_io_pgetevents_time64,assembly alias,0,,,assembly alias,not_selected,alias requires prototype-compatible linking to existing IR body,results/wk-20261010T162136Z/assembly-report.json.gz
+compat_sys_io_setup,assembly alias,0,,,assembly alias,not_selected,alias requires prototype-compatible linking to existing IR body,results/wk-20261010T162136Z/assembly-report.json.gz
+compat_sys_io_submit,assembly alias,0,,,assembly alias,not_selected,alias requires prototype-compatible linking to existing IR body,results/wk-20261010T162136Z/assembly-report.json.gz
+compat_sys_ipc,assembly alias,0,,,assembly alias,not_selected,alias requires prototype-compatible linking to existing IR body,results/wk-20261010T162136Z/assembly-report.json.gz
+compat_sys_kexec_load,assembly alias,0,,,assembly alias,not_selected,alias requires prototype-compatible linking to existing IR body,results/wk-20261010T162136Z/assembly-report.json.gz
+compat_sys_keyctl,assembly alias,0,,,assembly alias,not_selected,alias requires prototype-compatible linking to existing IR body,results/wk-20261010T162136Z/assembly-report.json.gz
+compat_sys_mq_getsetattr,assembly alias,0,,,assembly alias,not_selected,alias requires prototype-compatible linking to existing IR body,results/wk-20261010T162136Z/assembly-report.json.gz
+compat_sys_mq_notify,assembly alias,0,,,assembly alias,not_selected,alias requires prototype-compatible linking to existing IR body,results/wk-20261010T162136Z/assembly-report.json.gz
+compat_sys_mq_open,assembly alias,0,,,assembly alias,not_selected,alias requires prototype-compatible linking to existing IR body,results/wk-20261010T162136Z/assembly-report.json.gz
+compat_sys_msgctl,assembly alias,0,,,assembly alias,not_selected,alias requires prototype-compatible linking to existing IR body,results/wk-20261010T162136Z/assembly-report.json.gz
+compat_sys_msgrcv,assembly alias,0,,,assembly alias,not_selected,alias requires prototype-compatible linking to existing IR body,results/wk-20261010T162136Z/assembly-report.json.gz
+compat_sys_msgsnd,assembly alias,0,,,assembly alias,not_selected,alias requires prototype-compatible linking to existing IR body,results/wk-20261010T162136Z/assembly-report.json.gz
+compat_sys_old_msgctl,assembly alias,0,,,assembly alias,not_selected,alias requires prototype-compatible linking to existing IR body,results/wk-20261010T162136Z/assembly-report.json.gz
+compat_sys_old_semctl,assembly alias,0,,,assembly alias,not_selected,alias requires prototype-compatible linking to existing IR body,results/wk-20261010T162136Z/assembly-report.json.gz
+compat_sys_old_shmctl,assembly alias,0,,,assembly alias,not_selected,alias requires prototype-compatible linking to existing IR body,results/wk-20261010T162136Z/assembly-report.json.gz
+compat_sys_open_by_handle_at,assembly alias,0,,,assembly alias,not_selected,alias requires prototype-compatible linking to existing IR body,results/wk-20261010T162136Z/assembly-report.json.gz
+compat_sys_ppoll_time32,assembly alias,0,,,assembly alias,not_selected,alias requires prototype-compatible linking to existing IR body,results/wk-20261010T162136Z/assembly-report.json.gz
+compat_sys_process_vm_readv,assembly alias,0,,,assembly alias,not_selected,alias requires prototype-compatible linking to existing IR body,results/wk-20261010T162136Z/assembly-report.json.gz
+compat_sys_process_vm_writev,assembly alias,0,,,assembly alias,not_selected,alias requires prototype-compatible linking to existing IR body,results/wk-20261010T162136Z/assembly-report.json.gz
+compat_sys_pselect6_time32,assembly alias,0,,,assembly alias,not_selected,alias requires prototype-compatible linking to existing IR body,results/wk-20261010T162136Z/assembly-report.json.gz
+compat_sys_recv,assembly alias,0,,,assembly alias,not_selected,alias requires prototype-compatible linking to existing IR body,results/wk-20261010T162136Z/assembly-report.json.gz
+compat_sys_recvfrom,assembly alias,0,,,assembly alias,not_selected,alias requires prototype-compatible linking to existing IR body,results/wk-20261010T162136Z/assembly-report.json.gz
+compat_sys_recvmmsg_time32,assembly alias,0,,,assembly alias,not_selected,alias requires prototype-compatible linking to existing IR body,results/wk-20261010T162136Z/assembly-report.json.gz
+compat_sys_recvmmsg_time64,assembly alias,0,,,assembly alias,not_selected,alias requires prototype-compatible linking to existing IR body,results/wk-20261010T162136Z/assembly-report.json.gz
+compat_sys_recvmsg,assembly alias,0,,,assembly alias,not_selected,alias requires prototype-compatible linking to existing IR body,results/wk-20261010T162136Z/assembly-report.json.gz
+compat_sys_rt_sigtimedwait_time32,assembly alias,0,,,assembly alias,not_selected,alias requires prototype-compatible linking to existing IR body,results/wk-20261010T162136Z/assembly-report.json.gz
+compat_sys_s390_ipc,assembly alias,0,,,assembly alias,not_selected,alias requires prototype-compatible linking to existing IR body,results/wk-20261010T162136Z/assembly-report.json.gz
+compat_sys_semctl,assembly alias,0,,,assembly alias,not_selected,alias requires prototype-compatible linking to existing IR body,results/wk-20261010T162136Z/assembly-report.json.gz
+compat_sys_sendmmsg,assembly alias,0,,,assembly alias,not_selected,alias requires prototype-compatible linking to existing IR body,results/wk-20261010T162136Z/assembly-report.json.gz
+compat_sys_sendmsg,assembly alias,0,,,assembly alias,not_selected,alias requires prototype-compatible linking to existing IR body,results/wk-20261010T162136Z/assembly-report.json.gz
+compat_sys_set_robust_list,assembly alias,0,,,assembly alias,not_selected,alias requires prototype-compatible linking to existing IR body,results/wk-20261010T162136Z/assembly-report.json.gz
+compat_sys_setitimer,assembly alias,0,,,assembly alias,not_selected,alias requires prototype-compatible linking to existing IR body,results/wk-20261010T162136Z/assembly-report.json.gz
+compat_sys_setsockopt,assembly alias,0,,,assembly alias,not_selected,alias requires prototype-compatible linking to existing IR body,results/wk-20261010T162136Z/assembly-report.json.gz
+compat_sys_shmat,assembly alias,0,,,assembly alias,not_selected,alias requires prototype-compatible linking to existing IR body,results/wk-20261010T162136Z/assembly-report.json.gz
+compat_sys_shmctl,assembly alias,0,,,assembly alias,not_selected,alias requires prototype-compatible linking to existing IR body,results/wk-20261010T162136Z/assembly-report.json.gz
+compat_sys_signalfd,assembly alias,0,,,assembly alias,not_selected,alias requires prototype-compatible linking to existing IR body,results/wk-20261010T162136Z/assembly-report.json.gz
+compat_sys_signalfd4,assembly alias,0,,,assembly alias,not_selected,alias requires prototype-compatible linking to existing IR body,results/wk-20261010T162136Z/assembly-report.json.gz
+compat_sys_socketcall,assembly alias,0,,,assembly alias,not_selected,alias requires prototype-compatible linking to existing IR body,results/wk-20261010T162136Z/assembly-report.json.gz
+compat_sys_timer_create,assembly alias,0,,,assembly alias,not_selected,alias requires prototype-compatible linking to existing IR body,results/wk-20261010T162136Z/assembly-report.json.gz
+copy_page_regs,lifted,0,True,2497,not_checked,not_checked,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261010T162136Z/auxiliary-functions.jsonl.gz
+ftrace_caller,unavailable,0,,,unavailable,unavailable,symbolic data relocation requires typed data binding,results/wk-20261010T162136Z/assembly-report.json.gz
+ftrace_regs_caller,unavailable,0,,,unavailable,unavailable,symbolic data relocation requires typed data binding,results/wk-20261010T162136Z/assembly-report.json.gz
+ftrace_stub,lifted,0,True,1,admitted,admitted,,results/wk-20261010T162136Z/auxiliary-functions.jsonl.gz
+ftrace_stub_direct_tramp,unavailable,0,,,unavailable,unavailable,no observed caller ABI,results/wk-20261010T162136Z/assembly-report.json.gz
+ftrace_stub_graph,lifted,0,True,1,admitted,admitted,,results/wk-20261010T162136Z/auxiliary-functions.jsonl.gz
+int3_selftest_callee,lifted,0,True,8,admitted,admitted,,results/wk-20261010T162136Z/auxiliary-functions.jsonl.gz
+memcpy,lifted,0,True,2,not_checked,not_checked,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261010T162136Z/auxiliary-functions.jsonl.gz
+memcpy_orig,lifted,0,True,533,not_checked,not_checked,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261010T162136Z/auxiliary-functions.jsonl.gz
+memmove,lifted,0,True,673,not_checked,not_checked,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261010T162136Z/auxiliary-functions.jsonl.gz
+memset,lifted,0,True,2,not_checked,not_checked,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261010T162136Z/auxiliary-functions.jsonl.gz
+memset_orig,lifted,0,True,165,not_checked,not_checked,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,results/wk-20261010T162136Z/auxiliary-functions.jsonl.gz
+native_save_fl,unavailable,0,,,unavailable,unavailable,no observed caller ABI,results/wk-20261010T162136Z/assembly-report.json.gz
+nop_func,lifted,0,True,1,admitted,admitted,,results/wk-20261010T162136Z/auxiliary-functions.jsonl.gz
+preempt_schedule_notrace_thunk,lifted,0,True,2,not_checked,not_checked,libbpf: failed to find BTF for extern 'preempt_schedule_notrace' [4] section: -2,results/wk-20261010T162136Z/auxiliary-functions.jsonl.gz
+preempt_schedule_thunk,lifted,0,True,2,not_checked,not_checked,libbpf: failed to find BTF for extern 'preempt_schedule' [4] section: -2,results/wk-20261010T162136Z/auxiliary-functions.jsonl.gz
+rep_movs_alternative,unavailable,0,,,unavailable,unavailable,fault MOV requires its image descriptor,results/wk-20261010T162136Z/assembly-report.json.gz
+rep_stos_alternative,unavailable,0,,,unavailable,unavailable,fault MOV requires its image descriptor,results/wk-20261010T162136Z/assembly-report.json.gz
+sev_verify_cbit,unavailable,0,,,unavailable,unavailable,no observed caller ABI,results/wk-20261010T162136Z/assembly-report.json.gz
+this_cpu_cmpxchg16b_emu,unavailable,0,,,unavailable,unavailable,no observed caller ABI,results/wk-20261010T162136Z/assembly-report.json.gz
+verify_cpu,unavailable,0,,,unavailable,unavailable,no observed caller ABI,results/wk-20261010T162136Z/assembly-report.json.gz
+warn_thunk_thunk,unavailable,0,,,unavailable,unavailable,no observed caller ABI,results/wk-20261010T162136Z/assembly-report.json.gz

@@ -22,6 +22,13 @@ repeated the default on seven lines. LF preserves all parsed records;
 `results/sc-read-alternatives-20261010.tar.gz` retains `csv-first-crlf.csv`,
 the reproduced `csv-whitespace.log` and the comparison in `csv-publication.json`.
 
+The [WK assembly verdict extract](../../experiments/p-asm-files/BATCH.md)
+repeated the default on all 121 physical lines (120 bodies plus header).
+Its [reader](../../experiments/p-asm-files/wk-verdicts.py) now specifies LF;
+re-emitting the committed CSV with the default writer reproduces the CRLF
+form. Parsed fields are identical across both forms; only record terminators
+change. No new compiler rule, stock load or execution is claimed.
+
 ## Root cause
 
 The SC [private writing-helper extract](../../experiments/sc-static-calls/PRIVATE-WRITER-EFFECTS-20261010.md)
