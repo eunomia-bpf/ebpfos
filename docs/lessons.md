@@ -843,7 +843,7 @@ The [return and sharing review](history/2026-10-10-lessons-return-and-sharing-fo
 - [TSV output corrupted original assembly fields](lessons/report-field-quoting.md) — Tabs, newlines and quotes needed byte-preserving quoting.
 - [BTF diagnostics entered the numeric operation-ID table](lessons/stderr-contaminated-data-table.md) — Keep raw diagnostics separate from machine-readable compiler input.
 - [Archiving runners can break repository lookup](lessons/archive-relocation.md) — Relocation changed the meaning of fixed-depth repository lookup.
-- [Reset info buffer lengths before requesting only JIT bytes](lessons/jit-info-buffer-query.md) — The first info query left a translated-length request active without a translated output buffer.
+- [Reusing an info result requested unowned output buffers](lessons/jit-info-buffer-query.md) — Size-query counts and lengths remained active without matching caller-owned arrays.
 - [A byte counter counted one machine operation twice](lessons/overlapping-jit-sequence-counts.md) — Consume complete overlapping JIT sequences so a prefixed instruction or recipe is not counted twice.
 - [Private ioctl numbers must not collide with VFS commands](lessons/prototype-module-toolchain.md) — The literal ioctl command collided with a common VFS ioctl handled before the private module.
 - [Native probe modules must use the test kernel compiler](lessons/px1-module-compiler.md) — Kbuild supplied flags from the GCC-built test kernel that Clang did not accept.

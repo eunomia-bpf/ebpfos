@@ -1,8 +1,12 @@
-# Reset info buffer lengths before requesting only JIT bytes
+# Reusing an info result requested unowned output buffers
 
-The recorded failure or scope limit shows why reset info buffer lengths before requesting only JIT bytes.
+A BPF program-info query returns descriptive counts, but a later query interprets nonzero length/count fields as requests to copy into caller-supplied buffers. Reusing the first result without clearing unrequested arrays can therefore request a copy to NULL and fail with EFAULT. [September compiler repair](https://github.com/eunomia-bpf/ebpfos/commit/0c0023ee66b1dd1cbc03cc3fe8bc87339a7b8f3b).
 
 ## What happened
+
+An earlier instance occurred on 2026-09-08 in [0c0023ee](https://github.com/eunomia-bpf/ebpfos/commit/0c0023ee66b1dd1cbc03cc3fe8bc87339a7b8f3b). The compiler service reused the size-query result for BPF_OBJ_GET_INFO_BY_FD while supplying translated/JIT bytes, symbol addresses and function lengths. The result also held map-ID and program-tag counts whose output buffers were NULL, causing EFAULT at artifact export. The repair builds a zeroed query with a count and pointer only for each allocated buffer, then copies the returned query into the result on success. Counts describing the program are not capacities for arrays the caller owns. [Actual C syscall wrapper](https://github.com/eunomia-bpf/ebpfos/blob/0c0023ee66b1dd1cbc03cc3fe8bc87339a7b8f3b/cmd/ebpfos-upstream-jit-compiler.c).
+
+The [contemporary record](https://github.com/eunomia-bpf/ebpfos/blob/206f9faf212e1096b3c0f330eed51a8807a3f99d/docs/implementation.md) attributes EFAULT to v51, then v52's repaired four-vCPU KVM export to `results/upstream-jit-busybox-compiler-20260908-artifact-export-v52/`. Its [serial log](https://github.com/eunomia-bpf/ebpfos/blob/0c0023ee66b1dd1cbc03cc3fe8bc87339a7b8f3b/results/upstream-jit-busybox-compiler-20260908-artifact-export-v52/stdout.log) records a 1,263-byte artifact containing 592 translated bytes, 335 JIT bytes and two symbols. The [identity](https://github.com/eunomia-bpf/ebpfos/blob/0c0023ee66b1dd1cbc03cc3fe8bc87339a7b8f3b/results/upstream-jit-busybox-compiler-20260908-artifact-export-v52/identity.txt) identifies dirty parent `49587defe`, clean kernel `b9f21ad1` and donor assistance; the boot log identifies modified Linux 7.1.8+. The registration prologue skipped the synthetic forest and the runtime did not consume the artifact, so successful export did not establish full Linux compilation, stock closure admission or BusyBox execution. This lesson attributes the retained run and makes no new execution claim.
 
 On 2026-10-10 the prototype/archive lane recorded the following evidence. These are its reported observations; this lessons lane did not rerun the experiment.
 
@@ -22,7 +26,7 @@ The same API error occurred on 2026-10-05: [f5ed34d4](https://github.com/eunomia
 
 ## Root cause
 
-The first info query left a translated-length request active without a translated output buffer.
+The size result was reused as a data request without separating observed sizes from owned buffer capacities. Depending on the consumer, translated-byte lengths or map/tag array counts remained active while their pointers were absent. [September wrapper](https://github.com/eunomia-bpf/ebpfos/commit/0c0023ee66b1dd1cbc03cc3fe8bc87339a7b8f3b), [October map-only recurrence](https://github.com/eunomia-bpf/ebpfos/commit/f5ed34d4).
 
 ## Options and trade-offs
 
@@ -36,7 +40,7 @@ Prototype work is listed in [implementation.md](../implementation.md); native/ho
 
 ## Notice it early
 
-Inspect every length/pointer pair before a second info syscall.
+Inspect every length/pointer pair before a second info syscall. Include optional array counts as well as byte lengths; separate size discovery from a fresh request for exactly the allocated arrays. A successful first query or program load does not guarantee that the export query is well formed. [Observed map/tag failure](https://github.com/eunomia-bpf/ebpfos/commit/0c0023ee66b1dd1cbc03cc3fe8bc87339a7b8f3b).
 
 ## Related lessons
 
