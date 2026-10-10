@@ -1,0 +1,2 @@
+kind,case,admitted,btf_fd,globals_validated,processed,verifier_message,executed,raw_log
+MATRIX,null-nonnullable-group-leader,1,3,writer#1,7,processed 7 insns (limit 1000000),0,matrix-null-nonnullable-group-leader.verifier

@@ -1,0 +1,42 @@
+# Generic typed-store diagnostic
+
+**Failed diagnostic; do not land this patch.** NULL into stock-never-NULL
+`task_struct.group_leader` admits; never executed. Implementation stopped.
+
+This is the decisive control for the approved option (b), using the canonical
+configuration and unchanged verifier budgets. The archived `l1-control.patch`
+adds a generic value-aware check before access hooks, function-scoped L1 field
+authority, and a fixture-only typed context/test runner. It is not a component
+runtime and must not remain in the product kernel. Cross-object lifetime and
+ordinary-field ownership transfer are deliberately rejected when unmodeled.
+
+Apply the patch to kernel `286c34d8b17eef102e5e6f235f85dc34032fb309`, build with
+LLVM 18 and the canonical configuration plus L1 options, then:
+
+```sh
+python3 -P tests/typed-pointer-stores/run.py \
+  --canonical /workspaces/canonical/20261006-2d3e88d9f \
+  --image .build/u-endstate-kernel/arch/x86/boot/bzImage \
+  --btf .build/u-endstate-kernel/vmlinux \
+  --types-plugin .build/u-typed-pointer-store-control/types.so \
+  --build .build/u-typed-pointer-store-control \
+  --out results/u-typed-pointer-stores-20261010
+```
+
+Build `types.so` from `tools/componentizer/btf_type_pass.cpp` with LLVM's shared
+plugin flags and the **PIC** libbpf `sharedobjs/libbpf-in.o`. Source preparation
+uses three selected real canonical functions, not a whole-image round. Globals
+retain named BTF parameters and independent verification; no static fallback
+counts. The raw instruction matrix has valid program BTF, independent global
+writers, actual reference acquisition/release and RCU lock/unlock. Negative
+programs are never executed. The native read oracle runs original IR separately.
+Read differential execution is not list-topology equivalence.
+
+`--prepare-only` compiles without launching a guest; `--prepared` regenerates
+field tables against the final image BTF and uses these prepared objects.
+Extract the results with `report.py RAW CSV`. The analysis and CSV live next to
+[the U report](../../experiments/u-imports/typed-pointer-stores-20261010.md).
+
+The final counterexample uses `--prepared --nullability-only`; it launches only
+the candidate guest and runs no program. The main matrix was completed first.
+See the analysis for the recovered tar/base64 transport error.

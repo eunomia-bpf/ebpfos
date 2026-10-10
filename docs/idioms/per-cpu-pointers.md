@@ -1,7 +1,7 @@
 # Per-CPU pointers
 
-The unresolved typing/writes are part of the operator's
-[memory-model decision](memory-model.md); no alternative representation is adopted.
+The approved typed-store diagnostic [stopped on a wrong-null admission](memory-model.md).
+Per-CPU implementation remains held; no alternative representation is adopted.
 
 ## Rule and stock control, 2026-10-10
 

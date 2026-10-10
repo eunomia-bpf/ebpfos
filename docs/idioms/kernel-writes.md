@@ -1,11 +1,9 @@
 # Typed memory model: combined control and decision
 
-**Decision, 2026-10-10: do not adopt the candidate.** Tracing-style BTF reads
-work, but field permission alone admits pointer corruption. Compiler bindings
-are held; the current-task-only binding was removed before publication.
-The [memory-model options and recommendation](memory-model.md) are now before
-the operator; they do not change the current design or authorize implementation.
-
+**Current, 2026-10-10:** the operator-approved generic typed-store control
+[stopped on an admitted wrong NULL](memory-model.md). The kernel diagnostic
+patch is removed; no pointer-write rollout. The matrix below is the earlier,
+rejected destination-only candidate, retained as historical evidence.
 ## Candidate and complete verdicts
 
 Component arguments are `PTR_TO_BTF_ID`, trusted only where entry/caller

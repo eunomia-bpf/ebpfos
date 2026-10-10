@@ -15,6 +15,7 @@
 #include "llvm/Transforms/Utils/Cloning.h"
 #include "llvm/Transforms/Utils/Local.h"
 #include "../../tools/componentizer/btf_image_types.h"
+#include "../../tools/componentizer/debug_linkage.h"
 #include "../../tools/componentizer/plan/koperation_emitter.h"
 #include <fstream>
 using namespace llvm;
@@ -231,13 +232,15 @@ int main(int argc,char **argv) {
       if(!task || !found)return 2;
       args[0]=b.CreateLoad(ptr,b.CreateGEP(b.getInt8Ty(),args[0],b.getInt64(off)));
     }
+    if(mode=="invalid-global")args[0]=ConstantExpr::getIntToPtr(b.getInt64(7),ptr);
     auto *call=b.CreateCall(f,args);call->setCallingConv(f->getCallingConv());
     if(f->getReturnType()->isVoidTy())b.CreateRet(b.getInt64(0));
     else if(f->getReturnType()->isPointerTy())b.CreateRet(b.CreatePtrToInt(call,u64));
     else b.CreateRet(b.CreateZExtOrTrunc(call,u64));
-    if(mode=="trusted" || mode=="current" || mode=="current-kop" || mode=="current-kop-inline" || mode=="walk-global")tag(*f,"arg:trusted");
+    if(mode=="trusted" || mode=="current" || mode=="current-kop" || mode=="current-kop-inline" || mode=="walk-global" || mode=="invalid-global")tag(*f,"arg:trusted");
     else tag(*f,"arg:untrusted");
     f->setLinkage(GlobalValue::ExternalLinkage);f->addFnAttr(Attribute::NoInline);
+    ebpfos::normalizeDebugLinkage(*f);
     if(mode=="inline" || mode=="percpu" || mode=="current-kop-inline") {
       if(mode=="percpu") {
         DenseSet<GlobalVariable *> symbols;

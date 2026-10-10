@@ -1,102 +1,83 @@
-# Memory model — operator decision, 2026-10-10
+# Memory model — typed-store control stopped, 2026-10-10
 
-**Decision (operator, 2026-10-10): option (b)**, a generic, upstreamable
-verifier rule that checks the stored value and its lifetime as well as the
-destination field and the writer's authority. Next: the decisive control
-at the end of this page. If it admits any wrong-value, incompatible-pointee,
-unauthorized or expired-reference store, (b) fails and the question returns
-to the operator.
+The operator approved option **(b)** on 2026-10-10: one generic, upstreamable
+stored-value/type/lifetime check, with L1 supplying per-function field authority
+and unchanged verifier budgets. **The diagnostic failed:** it admitted NULL
+into `task_struct.group_leader`, which stock reads classify as a never-NULL RCU
+pointer. The wrong-value program was **never executed**. Implementation stopped
+as instructed; the question returns to the operator. The kernel checkout is
+restored; the failed patch is retained only under tests. No compiler rollout,
+kernel-submodule commit, or WK admission gain is claimed.
 
-This approval changes P3's former unchanged-verifier requirement only for the
-generic typed-store check. Budgets stay unchanged. Options (c) and (d) still
-conflict with the current layout/storage or safety requirements; none is a
-proven whole-kernel solution.
+## Requirement and rule boundary
 
-## Requirement and measured boundary
+Linux loads pointers from objects and writes through them without changing
+addresses, layouts, aliasing, lifetime or ownership. Stock bounded `PTR_TO_MEM`
+loads return scalars; BTF walks preserve supported pointee types but not general
+trust, and default kernel-object writes are read-only. Destination-field
+permission alone admitted scalar 7 in the previous failed L1 candidate.
 
-Compiled Linux must follow pointers loaded from objects and write through them,
-preserving addresses, layouts, aliasing, atomics, RCU and ownership across calls
-and switches. Field bounds prove neither liveness nor stored-value safety.
+The new diagnostic checks stores before subsystem hooks: exact pointer-field
+bounds/width, stored BTF pointee/interior offset, address space, nullability,
+modeled lifetime, and the active subprogram's authority. Authority rows use
+`func_info_idx`; their BTF identity is checked against the loading image. It
+rejects unmodeled cross-object publication rather than assuming a live reference
+outlives its destination. This is still insufficient: its nullability description
+uses ordinary BTF/type tags and misses stock read-side nonnull facts.
 
-| Current stock machinery / control | What it establishes |
+## Complete four-vCPU KVM verdicts
+
+Canonical configuration plus diagnostic L1; LLVM 18.1.3, kernel base
+`286c34d8b`, image **#34**, SHA `183a83635c0c0c6d…`; limits unchanged.
+Source globals have named parameters, usable program BTF, `BTF_FUNC_GLOBAL`,
+and actual independent validation. An initial static-LRU attempt is retained
+and excluded. Messages below omit the common `pointer store:` prefix.
+
+| Case | Verdict / decisive verifier message |
 | --- | --- |
-| Bounded `PTR_TO_MEM` arguments | Byte bounds; ordinary loads produce scalars, including bytes representing pointers. Loading the original `current_task` slot then dereferencing rejects: `invalid mem access 'scalar'`. |
-| Walked `PTR_TO_BTF_ID` | BTF field bounds and pointer types for supported walks; ordinary kernel-object writes default to `only read is supported`. Walking does not generally preserve trust or lifetime; RCU/whitelisted fields have specific rules. |
-| Removed destination-only L1 candidate | Checks destination type, offset and width, **not stored-value register or current subprogram**. Allowed `list_head.prev = 7` admits (6 processed instructions); missing/wrong field rejects. Never executed. |
-| Real `__bpf_lru_node_move_to_free` | U rejects its variable offset (`off=48, var_off=(0x0; 0x4)`); PX2 rejects unavailable writer ownership. Neither establishes a safe pointer-store model. |
-| Original per-CPU objects | Struct reads admit; scalar slots are read-only; whole-DATASEC producer BTF rejects. A GS delta is not a bounded base. Instance arrays are retired. |
+| Real canonical `__bpf_lru_node_move_to_free`, trusted global | Reject, 13 processed: `destination lifetime or ownership transfer is unmodelled` |
+| Same real writer, untrusted global / no authority | Reject, 13: `destination is not writable` / `field authority missing for func#1 type=28522 off=56 size=8` |
+| Loaded-pointer list insertion | Reject, 5: `destination lifetime is unmodelled` |
+| Nullable list-field NULL calibration | Admit, 8 processed; not executed |
+| Scalar 7 in pointer field | Reject: `stored value is not a BTF pointer` |
+| Immediate 7 / atomic add of 7 | Both reject: `immediate is not a nullable null pointer` |
+| Incompatible pointee | Reject: `incompatible BTF pointee` |
+| Per-CPU value in ordinary pointer field | Reject: `incompatible address space` |
+| Partial pointer store | Reject: `cannot access ptr member prev with moff 8 in struct list_head with off 8 size 4` |
+| Missing field / authority belonging only to another global | Both reject: `field authority missing for func#1 type=37176 off=8 size=8` |
+| Live RCU publication / store after RCU unlock | Both reject: `destination lifetime or ownership transfer is unmodelled` |
+| Live reference publication followed by release | Reject: `destination lifetime or ownership transfer is unmodelled` |
+| Store after actual `bpf_task_release` | Reject: `stored value is not a BTF pointer`; acquired reference was invalidated |
+| Invalid global argument, correct named BTF | Reject, 2: `Caller passes invalid args into func#1 ('task_prio')`; `R1 type=scalar expected=ptr_, trusted_ptr_, rcu_ptr_` |
+| Invalid context argument to global writer | Reject, 2: `arg#0 expects pointer to ctx` |
+| Two-level `device_is_bound` reads, trusted/untrusted globals | Both admit, 16 processed; `Validating device_is_bound() func#1...` |
+| Loaded `group_leader` passed to global `task_prio`, trusted/untrusted | Both admit, 9 processed; `Validating task_prio() func#1...` |
+| Current-task typed helper into global `task_prio` | Admit, 9 processed; helper control, not GS lowering |
+| **NULL into never-NULL `group_leader`** | **Wrong-value admission, 7 processed:** `Func#1 ('writer') is safe for any args that match its prototype`. **STOP; not executed.** |
 
-Evidence: [U combined control](kernel-writes.md), [per-CPU control](per-cpu-pointers.md),
-[PX2](../../experiments/proto/typed-memory-gap/README.md), and
-[key data](memory-model-evidence.csv). These are four-vCPU KVM observations,
-not landed admissions. PX2's ELF BTF `EINVAL` fallback used static subprograms;
-its trusted/untrusted labels did **not** test global contracts. U's corrected
-controls did independently validate globals, as described below. Valid-object
-`device_is_bound` outputs matched 64/64 separate native/BPF runs. Invalid-pointer
-execution was not tested by U. Published [PX3 fault controls](../../experiments/proto/untrusted-btf-faults/README.md)
-on Linux #63 (a different image) do measure it: typed reads return zero on
-unmapped/crossing loads, while native exception recovery retains its sentinel
-and fault flag. In [fault-dependent stores](../../experiments/proto/fault-conditional-store/README.md),
-3,840 compiled calls show value-based fault guesses miss 384 stores and issue
-768 extra stores; explicit helper status preserves that bounded store protocol,
-not the native fault result. Native observations precede compiled observations
-in one prototype guest, not U's separate-guest oracle. These constructed
-controls prove neither object lifetime nor global argument contracts.
-Equivalence needs a proved valid-access domain or faithful source fault handling.
+[33-case CSV](../../experiments/u-imports/typed-pointer-stores-20261010.csv),
+[nullability counterexample CSV](../../experiments/u-imports/typed-pointer-stores-nullability-20261010.csv),
+[analysis, identities and reproduction](../../experiments/u-imports/typed-pointer-stores-20261010.md).
 
-## Options
+## Consequence and decision returned to the operator
 
-| Option | Verifier/L1 and safety obligation | Linux fidelity / performance / WK reach |
-| --- | --- | --- |
-| **(a) Stock unchanged; generic per-pattern contracts** | Compiler proves bounds, nullability, origin, lifetime and stored-value/escape safety using existing references/RCU/typed exports. L1 supplies genuine machine/context facts. Destination-only permission or scalar-to-trusted-pointer assertions are unsound; unknown cases reject. | Original layouts where proved; additional calls/branching/ABIs cost code and verification time, unmeasured. Reaches unknown subsets of the screen below; general pointer storage remains unestablished. |
-| **(b) Typed pointer stores; verifier extension** | Generic upstreamable rule sees destination **and value**, active function, BTF field and authority. Checks width/pointee compatibility (including interior pointers), nullability, address space and lifetime/ownership transfer. Reads retain only justified trust. Reject 7, expired references and unrelated authority. Type equality cannot prevent use-after-free: non-owning links need verified object/lock/RCU invariants; ownership transfer is explicit. L1 supplies typed entry/CPU facts and checked authority; compiler emits contracts, not safety assertions. | Preserves addresses/layouts and ordinary load/stores. Potentially no extra plain-access instructions; verification/resource-operation cost unmeasured. Targets the full screen conceptually; extent, variable-offset and lifetime barriers remain. Needs an operator-approved P3 change. |
-| **(c) Confined region, arena style** | Stock arena confines addresses, not stored-pointer type/lifetime or field ownership. Scalar 7 can corrupt within-region state. Object/authority safety needs additional verification. L1 supplies region mapping and retirement. | Stock 32-bit arena addressing/JIT base translation cannot preserve arbitrary Linux addresses/per-CPU areas; existing 64-bit regions need new verifier/JIT support. Conversion, mapping and fault costs unmeasured. Same screen is relevant; **no measured compatible subset**. Requires relaxing storage and/or safety, as an end-state alternative, never a coexistence tier. |
-| **(d) BPF allocated objects and kptr fields** | Stock kptr slots check values/reference transfer and reject scalar corruption; referenced slots require exchange. This does not type-check every ordinary pointer field. Compiler translates allocations, links, frees and ownership; locks/field authority remain obligations. | Changes allocation/layout conventions and pointer-field operations; arbitrary Linux identities, unions, interior links and per-CPU storage are not automatically preserved. Allocation/exchange/refcount costs unmeasured. Representable allocated-object/link subsets only; fraction unknown. Needs a layout/design change. |
+Separate native/candidate guests match **64/64** original `device_is_bound`
+outputs on four valid private topologies. No pointer writer was executed;
+complete list-topology/effect equivalence is **unestablished**. Typed read JIT
+fault handling can return zero where native Linux faults; this control tests
+valid objects and does not resolve that semantic difference.
 
-Mechanisms: stock [`check_ptr_to_btf_access` / `check_map_kptr_access`](../../kernel/kernel/bpf/verifier.c),
-and [`arena.c`](../../kernel/kernel/bpf/arena.c).
+A viable (b) must share effective pointee/nullability/address-space facts with
+read typing, including stock nonnull/trusted/RCU facts. It also needs a generic
+persistent-lifetime/ownership-transfer relation: “live at this instruction” is
+insufficient for a pointer left in another object's field. The valid insertion
+and real LRU writer still reject. Do not replace those obligations with field
+permission or trusted-argument assertions. Epoch changes must quiesce users
+and republish compatible code and live object graphs together.
 
-**Reach is a screening estimate, not predicted gain.** Completed WK `001808Z`
-has 20,965 functions, 2,813 admitted. Its disjoint first-failure categories
-include 3,711 CPU/context bindings, 146 store stops, 119 scalar dereferences,
-171 nullable-memory accesses and 69 nullable-pointer arithmetic failures:
-**4,216 candidates (20.1% of functions; 23.2% of non-admitted functions)**.
-All four options intersect this pool, differently; none has measured admission
-coverage. CPU instruction lifting, bounds, ownership and later failures remain.
-The older U screen was 4,036 on `212020Z`, a different round. Core hubs
-`copy_from_kernel_nofault` and `_prb_read_valid` each block about 8,900 closures;
-those overlapping closure counts must not be added. [WK](../../experiments/wk-whole-kernel/STATUS.md).
-
-## Recommendation and one decisive control
-
-Prefer **(b)** for investigation because it preserves Linux data and makes
-the missing check explicit. Approve only a value-aware, lifetime-aware rule,
-not merely a wider field hook. If unchanged stock semantics remains absolute,
-only (a) is compatible; its whole-kernel feasibility remains open.
-Readers/writers must share the live BTF layout and ownership epoch; migration
-quiesces users and republishes compatible code and object graphs together.
-
-**BTF prerequisite is already repaired in U's diagnostic:**
-[preparer](../../tests/typed-kernel-memory/prepare.cpp) emits named `ctx`
-parameter debug metadata; [loader](../../tests/typed-kernel-memory/control.cpp)
-requires a usable program BTF fd. Archived logs say
-`Validating device_is_bound() func#1...` (16 instructions) and
-`Validating task_prio() func#1...` (9), with distinct trusted/untrusted argument
-states. This establishes those global read contracts, not arbitrary pointer
-trust. Raw: `results/u-typed-memory-20261010.tar.gz`; CSV above. Do not reuse
-PX2's optional-BTF fallback as the baseline.
-
-**Approved decisive control; not executed yet:** one
-four-vCPU KVM matrix on the canonical configuration with the proposed generic
-rule, unchanged limits. Keep source readers/writers as independently checked
-`BTF_FUNC_GLOBAL` functions, named parameters and matching image BTF; require
-actual global validation, not inlining/static fallback. Include the actual LRU
-writer (any separate offset failure stays visible), a loaded-pointer list
-insertion, and global-to-global typed-chain calls. The valid live/authorized
-insertion must admit; the same store must reject with scalar 7, incompatible
-pointee, missing field, authority belonging only to another global, or expired
-ownership/RCU lifetime. Correct BTF with an invalid global-call argument must
-also reject. Execute only admitted valid cases, comparing complete list topology
-and effects against original Linux in a separate guest. Any wrong-value or
-expired-reference admission defeats (b); a rejected real body remains an open
-problem. WK alone subsequently measures image-wide gains.
+WK `001808Z` screened **4,216/20,965 (20.1%)** functions across CPU bindings,
+stores, scalar dereferences and nullable accesses; this is a candidate pool,
+**not predicted admissions**. WK alone measures any eventual landed rule.
+The [previous options/evidence](../history/2026-10-10-memory-model-before-store-control.md)
+retain why arena confinement or BPF allocated/kptr layouts do not preserve the
+current Linux storage design. No alternative representation is adopted.
