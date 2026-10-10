@@ -1,5 +1,7 @@
 # October 6–10 problems and lessons
 
+The [linked-assembly, notifier and instruction-state follow-up](2026-10-10-lessons-linked-and-notifier-followup.md) continues through source `c808525f`: two new traps, thirteen completed records and one related update. Seven publication omissions are restored by individual manual edits, with later indexing separated from fixed-source review. Its adjacent CSV and retained compressed checks distinguish source, publication and execution limits.
+
 The [allocation-ranges, assembled-bodies and deferred-release follow-up](2026-10-10-lessons-ranges-and-release-followup.md) continues through source `1ec7a172`: five new traps, ten completed records and seven related updates. Fourteen surviving publication omissions are restored by hand, while a concurrently consolidated completion duplicate remains removed. Its adjacent CSV and compressed checks retain source, publication and execution boundaries.
 
 The [assembly-site, pointer-progress and packed-cache follow-up](2026-10-10-lessons-pointer-and-cache-followup.md) continues through source `8d054f2c`: three new traps, two completed records and four related updates. Eight existing-file index omissions are restored by hand, including six explicit later owner publications. Its adjacent CSV and compressed checks retain source, publication and execution boundaries.
