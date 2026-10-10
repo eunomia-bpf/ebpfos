@@ -36,7 +36,7 @@ compiler-snapshot,clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241
 compiler-snapshot,constant_pointer_offsets.cpp,aae3c4697eaa2ab0a204c3c5a19f1382b4d4a2bf528cf8921594f950347388da,5331,actual artifact/source,compiler/constant_pointer_offsets.cpp
 compiler-snapshot,cttz.so,bb763a84bab88aab597b7950349d1d3bd1aeff2e015ae4942b83cedddcb61650,45320,actual artifact/source,compiler/cttz.so
 compiler-snapshot,fences.so,2572e9ee2c9b55b8e878d57d7f99914f3c0fd7b293c67754602873389ae0ddd1,213928,actual artifact/source,compiler/fences.so
-compiler-snapshot,fixed_global_array_indices.h,4398b897e8b14deeaa3be24b6a78b8d3b1425ecc0ff1260f6414ad1efc8ee91a,5679,actual artifact/source,compiler/fixed_global_array_indices.h
+compiler-snapshot,fixed_global_array_indices.h,4398b897e8b14deeaa3be24b6a78b8d3b1425ecc0ff1260f6414ad1efc8ee91a,5682,actual artifact/source,compiler/fixed_global_array_indices.h
 compiler-snapshot,identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3,34488,actual artifact/source,compiler/identities.so
 compiler-snapshot,induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f,45880,actual artifact/source,compiler/induction.so
 compiler-snapshot,kop-bindings.so,4be3bbeb6eac960eee6e18ffe64e9f59123cb0e492ea96dea62338b960e61b54,290008,actual artifact/source,compiler/kop-bindings.so
@@ -58,3 +58,5 @@ compiler-snapshot,test_fixed_global_array_indices.py,eb022f3e93713b1cdff21c335df
 compiler-snapshot,types.so,eb91076ed1281152ca4cd5887bcbb5c0455baa97f6992785f23bba8c21809230,681368,actual artifact/source,compiler/types.so
 compiler-snapshot,wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784,63328,actual artifact/source,compiler/wide-integers.so
 raw,archive,retained,,raw outputs and scoped derived inputs; canonical IR/BTF/images referenced only,results/v-array-offsets-20261010.tar.gz
+raw,verified_files,archive_matches_manifest,187,excludes manifest itself; uncompressed bytes=6312742,results/v-array-offsets-20261010.tar.gz
+raw,archive_sha256,defe02470f7bdfbcf12df5da5ce8340f2347bd2075521170b29817a52418ac7d,1812539,compressed bytes; raw retained after extract push,results/v-array-offsets-20261010.tar.gz
