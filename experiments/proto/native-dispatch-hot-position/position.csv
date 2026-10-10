@@ -1,0 +1,13 @@
+cohort,style,order,comparison,median,q25,q75,minimum,maximum,positive_pairs
+zero,inline,replayed,hot7_minus_hot0_dispatch_cost,-0.484375,-1.25390625,0.4609375,-112.5546875,123.80859375,35
+zero,inline,fresh,hot7_minus_hot0_dispatch_cost,0.1796875,-2.23046875,1.8203125,-104.24609375,310.92578125,55
+zero,shared,replayed,hot7_minus_hot0_dispatch_cost,-0.21875,-0.87109375,0.80859375,-278.25,468.671875,40
+zero,shared,fresh,hot7_minus_hot0_dispatch_cost,0.69921875,-1.9609375,2.02734375,-96.16796875,111.00390625,68
+small,inline,replayed,hot7_minus_hot0_dispatch_cost,0.34375,-0.65625,1.1328125,-132.78515625,289.359375,61
+small,inline,fresh,hot7_minus_hot0_dispatch_cost,0.36328125,-1.5703125,2.515625,-297.46484375,264.125,58
+small,shared,replayed,hot7_minus_hot0_dispatch_cost,0.24609375,-0.50390625,1.01953125,-284.1640625,117.203125,62
+small,shared,fresh,hot7_minus_hot0_dispatch_cost,0.59765625,-1.53125,1.58203125,-108.03125,299.36328125,61
+groups,inline,replayed,hot7_minus_hot0_dispatch_cost,1.1640625,-0.81640625,2.32421875,-327.87109375,248.30859375,67
+groups,inline,fresh,hot7_minus_hot0_dispatch_cost,0.46875,-0.69140625,1.8046875,-274.73828125,99.3046875,62
+groups,shared,replayed,hot7_minus_hot0_dispatch_cost,0.1640625,-2.19140625,2.53515625,-298.05078125,248.46484375,51
+groups,shared,fresh,hot7_minus_hot0_dispatch_cost,0.69921875,-1.7421875,3.3984375,-741.8671875,285.94921875,59
