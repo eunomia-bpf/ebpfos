@@ -30,6 +30,7 @@ The [return and sharing review](history/2026-10-10-lessons-return-and-sharing-fo
 
 ## Compilation and lifting
 
+- [A section call addend selected the preceding function](lessons/section-call-addend-selected-preceding-function.md) — The missing instruction bias and containing-function lookup changed the real callee and misdirected the verifier diagnosis.
 - [A loaded numeric offset was mistaken for a pointer value](lessons/loaded-offset-versus-pointer-value.md) — Downstream address use did not distinguish scalar displacement from an independently known pointer base.
 - [Iterator exhaustion used the wrong branch direction](lessons/iterator-backedge-branch-polarity.md) — Select the exit condition from the actual true or false backedge.
 - [One undecoded native extent blocked a complete incoming-register proof](lessons/incomplete-native-caller-index.md) — An actual LKGS decoder gap retained unknown entry facts instead of treating missing native calls as absent.
