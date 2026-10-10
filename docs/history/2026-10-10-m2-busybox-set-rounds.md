@@ -12185,3 +12185,34 @@ pushed (`73cfba23`); the matching analysis/key CSV was reconciled in
 17:24:33, SC write archive/audit/publication 17:30:08/17:30:10/17:33:05,
 numeric-inputs 17:41:57 UTC. Documented extraction and tool
 consumer holds remain; active WK inputs are retained.
+
+## M2 task-row detail before 2026-10-10 17:31 UTC
+
+The previous current-task row is retained verbatim below; the condensed row links to the following handoff.
+
+| M2 | assistant (assistant model) | CORE/STATUS retain canonical WK `132432` and join completed prior-plugin replay `155611`; switching frozen. Oct 7+ data: retire pushed aged raw, then newly aged runs, then resolve extraction holds. | One-page [STATUS/CSVs](../experiments/m2-busybox-set/STATUS.md) and [CORE/CSV](../experiments/m2-busybox-set/CORE.md): 2,904 original own-body admissions / 2,696 closures; +38/+37 without losses or per-rule attribution. CORE: 1,928 image members, 73 admitted/59 closed in both. Replay: six admissions gained, `tk_xtime_add` lost admission and closure; net +5/−1, no isolated heuristic attribution. [Stack-code record/CSVs](history/data/sc-stack-code-transport-20261009.tar.gz.md): all three raw inputs retired after every analysis/extract was pushed and actual cutoffs passed. [Bitfield record/CSVs](history/data/sc-bitfield-code-transport-20261009.tar.gz.md): all three raw inputs retired after pushed extracts and actual cutoffs; candidate deferred/0 admissions. [Cursor record/source CSV](history/data/v-cursor-member-regression-20261009.tar.gz.md): both schema holds resolved and pushed; saved completed KVM pair matches, historical WK recovery has no isolated attribution. Raw retired after all companion extracts were pushed and actual cutoff passed. [Recent data handoff](history/2026-10-10-m2-busybox-set-rounds.md#numeric-records-prepared-and-fault-load-retirement-reconciled--2026-10-10-1649-utc): read-view/numeric schemas resolved and pushed; sequence compressed stage logs recovered; P fault-init attempts separated. DA retired fault-load raw; its analysis/CSV now agree. [Read-view raw](history/2026-10-10-m2-busybox-set-rounds.md#read-view-raw-retired--2026-10-10-1652-utc) retired after every extract was pushed and the actual cutoff passed. [Sequence raw](history/2026-10-10-m2-busybox-set-rounds.md#sequence-raw-retired-and-core-record-prepared--2026-10-10-1700-utc) retired after publication/cutoff; core record now distinguishes actual image, compilation, load failures and cancelled batch. [Latest data handoff](history/2026-10-10-m2-busybox-set-rounds.md#sc-inspection-recovered-and-fault-init-retirement-reconciled--2026-10-10-1716-utc): SC write archive/audit/publication records condensed and pushed; empty inspector output and CSV-field holds resolved without completing discovery. DA retired fault-init/numeric-call raw after publication; matching reports/CSVs reconciled. Next prepared raw cutoff: core 17:24:33 UTC. No uncovered aged run or eligible unheld raw at check; active WK/tool inputs retained. [Earlier detail](history/2026-10-10-m2-busybox-set-rounds.md#m2-maintenance-detail-before-2026-10-10-1602-utc) preserves P/U/V recovery and writer-span schema limits. No M2 compiler/KVM run; boot/BusyBox untested. |
+
+## Cache evidence recovered and core raw retired — 2026-10-10 17:31 UTC
+
+| Rule | Functions newly admitted | Differential test / saved evidence |
+| --- | --- | --- |
+| Recover saved cache-MC schemas and split the previous key-file overflow | No isolated Linux gain | [Cache analysis/recovered CSVs](data/p-cache-mc-20261008.tar.gz.md): saved matching-image register/flag/byte comparison agrees; initial and later host failures separated from passing typed-address control |
+| Retire pushed raw after actual cutoffs | 0; data maintenance | [Cache key data](data/p-cache-mc-20261008.tar.gz.md) retired in `169ea4a74`; [core key data](data/p-core-20261009.tar.gz.md) retired in `bb0b5d9ed`; raw no longer present |
+| Retire published SC write archive and audit at their actual cutoffs | 0; data maintenance | [SC analysis/inspection CSVs](data/sc-core-write-provenance-20261009.tar.gz.md) and [audit/key CSV](data/sc-core-write-provenance-20261009.tar.audit.json.md): raw retired with coherent published retention in `13181f002` |
+| Preserve exact typed MOV source-footprint loads | No Linux delta; load-only controls | [Fault-bounds analysis/key CSV](data/p-fault-bounds-20261009.tar.gz.md): exact footprints admitted, invalid footprints rejected; no family execution or fault-recovery result |
+
+Cache analysis/recovered pages and existing lesson recurrences were pushed in
+`e3f283954`; selected INDEX/inventory links in `ae1d4fa8a`. All companion
+CSVs were pushed before raw retirement; the owned temporary reader preview
+was removed afterward. The fault-bounds recipe, source controls, guest load
+output and actual image identity were pushed in `66fd3da14`; scope/retention
+rows in `2f78b618a`. The symbol/section collision stays an assembler failure,
+not a stock rejection.
+
+No compiler, verifier or guest was launched; no canonical IR/BTF/image was
+copied. CORE/STATUS retain canonical WK `132432` and completed prior-plugin
+comparison `155611`. WK's newer extraction-window control adds no admission
+join; current-source `162136` admission/closure is pending. The next prepared
+cutoffs after SC archive/audit are its publication record 17:33:05,
+fault-bounds 17:37:53 and numeric-inputs 17:41:57 UTC. Documented extraction
+and tool-consumer holds remain; active WK inputs are retained.
