@@ -6,36 +6,32 @@
 | Retain source input bounds and checked unit-increment write intervals | Pending WK | Not executed |
 | Specialize immutable callback-array inputs using their native element contract | Pending WK | Not executed |
 | Retain containing source records across identity pointer PHIs, including callback overlays | Pending WK | Not executed |
-| Attribute indexed record/array writes using complete native alternatives and source index bounds; empty member intervals stay empty | Pending WK; correctness repair | Not executed |
-| Retain whole-object code-transport marks through indexed addresses, pointer merges and numeric address operations | Pending WK; correctness repair | Not executed |
+| Require native alternatives and source index bounds for indexed effects; empty intervals stay empty | Pending WK; correctness repair | Not executed |
+| Retain code-storage effects through pointer merges and numeric address operations | Pending WK; correctness repair | Not executed |
+| Candidate: separate complete source storage effects from callable prototype identity | Withheld; no gain demonstrated | Not executed |
 
-The new control reproduced a lost code-storage mark through integer address
-arithmetic and narrowing casts: a native declaration reported data and an
-empty callback domain on the decoded address. Both classifications are now
-refused; clean storage and pointer identities remain unchanged. In six focused
-core writers, all **217 store / 587 pointer-value rows** match the previous
-compiler; **77 stores** remain unresolved. No additional target set closes.
-Existing static/indirect compiler controls pass.
+Candidate checks: all **804 core writer/pointer rows** and **67 APIC, clock,
+static-update and tracepoint-registration rows** are identical to baseline.
+An isolated compiler control applies the storage description without recovering
+pointer/call identity; changed pointer kinds, fragments and declarations after
+access remain unusable. The candidate was removed from product code because
+it does not repair the ranked barriers.
 
-APIC read (**8,923 compiled closures blocked**) and clock read (**8,918**)
-remain first in [the ranking](PRIORITY.md). Latest completed WK 212020:
-**2,829 own-body / 2,602 closure-complete**, no SC-owned admission losses;
-**2,168 indirect / 139 binding** barriers. Acceptance awaits WK's next full run.
-No SC full run or execution claim.
+APIC and clock remain first in [the ranking](PRIORITY.md). The shared static-call
+updater's `key.func` write already has a field destination; its temporary/list
+pointer merges remain unresolved. Public `bpf_dispatcher_change_prog` has no
+recorded IR callers, so its key inputs stay unknown. No target set closure or
+stock admission is demonstrated by these checks.
 
-Focused replay of WK's seven observed target verdicts: both APIC targets are
-closure-complete; only `read_tsc` is among the five clock targets. The others
-retain port I/O, segmented storage, callee or external-data barriers, listed in
-[PRIORITY.md](PRIORITY.md). Unknown source effects still prevent closing either
-target set. No admission credit from this replay.
+Latest completed WK 212020: **2,829 own-body / 2,602 closure-complete**;
+**2,168 indirect / 139 binding** barriers, no SC-owned admission losses.
+Active WK 001808's full verdict is pending. Earlier compiler changes await WK
+acceptance; no SC full run or KVM execution.
 
-Raw: `results/sc-integer-address-erasure-20261010.tar.gz`
-(`baseline-control.json`, `final-control.json`, `checks.json`, frozen sources,
-focused C++ comparisons, compiler-control logs). Earlier source effects:
-`results/sc-array-index-effects-20261010.tar.gz`,
-`results/sc-indexed-code-erasure-20261010.tar.gz`,
-`results/sc-array-member-effects-20261010.tar.gz` and
-`results/sc-record-instance-effects-20261010.tar.gz`.
+Raw: `results/sc-hub-key-domains-20261010.tar.gz` (`summary.json`, `checks.json`,
+`keys.jsonl`, `candidate-keys.jsonl`, baseline/candidate stores and schema
+controls, frozen sources). Earlier correctness repair:
+`results/sc-integer-address-erasure-20261010.tar.gz`;
+source-index effects: `results/sc-array-index-effects-20261010.tar.gz`.
 Ranking: `results/sc-core-container-effects-20261010.tar.gz` (`priority/`).
-Target verdict replay: `results/sc-hub-verdicts-20261010.tar.gz`
-(`verdicts.json`, `hubs.json`, `checks.json`, `summary.json`).
+Target verdicts: `results/sc-hub-verdicts-20261010.tar.gz`.

@@ -46,9 +46,18 @@ alternatives, source bounds and empty intervals constrain effects; unknown
 inputs, changed layouts/strides, overruns and unguarded NULL arms supply no
 pointer authority. Both leading target sets remain open.
 
-No new compiler rule or execution claim in this verdict replay. Active WK's
-recorded git includes array effects `cc5b472f` and precedes erasure repair
-`c981adb4`; binary contents were not re-audited. Acceptance is pending WK.
+Active WK 001808 ranks APIC at **8,737 compiled roots**; full admission and
+closure verdicts are pending. These counts use a different compiled cohort
+from completed WK 212020.
+
+The source-storage candidate was withheld: **804 core rows and 67 hub/update
+rows** are unchanged. `__static_call_update` already attributes `key.func`;
+its temporary/list pointer merges stay unresolved. Public
+`bpf_dispatcher_change_prog` has no physical IR callers; neither its unknown
+key input nor the trampoline operand supplies a closed key set. No target
+closure or execution credit. Raw: `results/sc-hub-key-domains-20261010.tar.gz`
+(`keys.jsonl`, `details.jsonl`, `merge-domains.jsonl`, `physical-callers.json`,
+`summary.json`, baseline/candidate comparisons).
 
 Raw ranking: `results/sc-core-container-effects-20261010.tar.gz` (`priority/`).
 Target replay: `results/sc-hub-verdicts-20261010.tar.gz`

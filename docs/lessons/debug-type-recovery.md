@@ -12,6 +12,16 @@ On 2026-10-06 the [void-alias trial](../history/toolchain-before-end-state/v-nat
 
 On 2026-10-06 [661439bd](https://github.com/eunomia-bpf/ebpfos/commit/661439bd), the [complete source-return pilot report](../history/toolchain-before-end-state/v-native-read-trials/SOURCE-RETURN-CONTAINER-PILOTS.md), found a callee-scoped return description removed by ordinary ADCE after inlining. Attaching the real source call's struct-pointer result description in the caller's scope retained it through ordinary O2, without executable instructions or new authority. In paired per-translation-unit pilots, control loaded 0/2 and candidate 1/2: `pid_delete_dentry` recovered the original enclosing `proc_inode` view at inode offset −72, admitted in 23 processed instructions and ran 37 compiled calls with native-equal output and zero fallback. `memfd_check_seals_mmap` recovered a view but still rejected its `shmem_mapping` import. The two-function rollout threshold remained unmet; no whole-cohort gain was measured. Missing, indirect, incomplete, musttail and already-erased views remained unavailable. Raw: `results/v-source-return-containers-2d3e88d-20261006.tar.gz`. Source type retention neither proves enclosing allocation/lifetime nor overrides RCU or write rules.
 
+On 2026-10-10 LLVM 18.1.3 rejected an SC compiler control's
+`DW_OP_LLVM_fragment, 0, 64` on a 64-bit pointer variable with
+`fragment covers entire variable`. A fragment describes a proper part:
+changing this negative control to 32 bits made the standalone modules valid;
+the partial declaration still supplied no usable storage view at the access.
+Raw: `results/sc-hub-key-domains-20261010.tar.gz`
+(`candidate-new-test-invalid-fragment-stderr.log`, baseline/candidate schema
+sources and JSON with `valid_module: true`). This host metadata check supplies
+no pointer authority, stock admission or execution evidence.
+
 ## Root cause
 
 The reports identify debug ownership and ABI-origin loss, distinct from runtime pointer provenance. Inference: a plausible source type name was treated as sufficient without checking emitted binary BTF.
