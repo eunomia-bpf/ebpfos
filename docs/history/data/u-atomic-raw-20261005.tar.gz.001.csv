@@ -1,0 +1,84 @@
+member,line_in_preview,record,key,value
+u-atomic-raw-20261005/qemu-exit-code.txt,1,observation,text,0
+u-atomic-raw-20261005/guest.log,203,repeated_observation,occurrences,12
+u-atomic-raw-20261005/guest.log,203,repeated_observation,last_source_line,378
+u-atomic-raw-20261005/guest.log,204,repeated_observation,occurrences,12
+u-atomic-raw-20261005/guest.log,204,repeated_observation,last_source_line,379
+u-atomic-raw-20261005/guest.log,209,repeated_observation,occurrences,12
+u-atomic-raw-20261005/guest.log,209,repeated_observation,last_source_line,384
+u-atomic-raw-20261005/guest.log,210,repeated_observation,occurrences,12
+u-atomic-raw-20261005/guest.log,210,repeated_observation,last_source_line,385
+u-atomic-raw-20261005/guest.log,9,observation,text,"Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #11 SMP PREEMPT Mon Oct  5 06:33:17 UTC 2026"
+u-atomic-raw-20261005/guest.log,170,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+u-atomic-raw-20261005/guest.log,172,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+u-atomic-raw-20261005/guest.log,203,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EINVAL
+u-atomic-raw-20261005/guest.log,204,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EINVAL
+u-atomic-raw-20261005/guest.log,205,observation,text,libbpf: failed to load object '/objects/4609.o'
+u-atomic-raw-20261005/guest.log,209,observation,text,PROGRAM ebpfos_function_entry FAIL fd=-2
+u-atomic-raw-20261005/guest.log,209,field,fd,-2
+u-atomic-raw-20261005/guest.log,210,observation,text,LOAD_RESULT -22
+u-atomic-raw-20261005/guest.log,220,observation,text,libbpf: failed to load object '/objects/4556.o'
+u-atomic-raw-20261005/guest.log,233,observation,text,libbpf: failed to find BTF for extern 'jiffies': -2
+u-atomic-raw-20261005/guest.log,234,observation,text,OPEN_FAIL -2
+u-atomic-raw-20261005/guest.log,235,observation,text,LOAD_RESULT 1
+u-atomic-raw-20261005/guest.log,245,observation,text,libbpf: failed to load object '/objects/2422.o'
+u-atomic-raw-20261005/guest.log,260,observation,text,libbpf: failed to load object '/objects/13438.o'
+u-atomic-raw-20261005/guest.log,275,observation,text,libbpf: failed to load object '/objects/3003.o'
+u-atomic-raw-20261005/guest.log,290,observation,text,libbpf: failed to load object '/objects/1347.o'
+u-atomic-raw-20261005/guest.log,305,observation,text,libbpf: failed to load object '/objects/3001.o'
+u-atomic-raw-20261005/guest.log,320,observation,text,libbpf: failed to load object '/objects/12218.o'
+u-atomic-raw-20261005/guest.log,335,observation,text,libbpf: failed to load object '/objects/5812.o'
+u-atomic-raw-20261005/guest.log,350,observation,text,libbpf: failed to load object '/objects/3162.o'
+u-atomic-raw-20261005/guest.log,365,observation,text,libbpf: failed to load object '/objects/747.o'
+u-atomic-raw-20261005/guest.log,380,observation,text,libbpf: failed to load object '/objects/10733.o'
+u-atomic-raw-20261005/kernel-build.log,32,observation,text,CC      kernel/panic.o
+u-atomic-raw-20261005/kernel-build.log,1577,observation,text,CC      arch/x86/boot/compressed/error.o
+u-atomic-raw-20261005/kernel-build.log,1601,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#11)
+u-atomic-raw-20261005/qemu-typed-flags-exit-code.txt,1,observation,text,0
+u-atomic-raw-20261005/guest-typed-flags.log,16491,repeated_observation,occurrences,6
+u-atomic-raw-20261005/guest-typed-flags.log,16491,repeated_observation,last_source_line,17368
+u-atomic-raw-20261005/guest-typed-flags.log,16649,repeated_observation,occurrences,4
+u-atomic-raw-20261005/guest-typed-flags.log,16649,repeated_observation,last_source_line,17677
+u-atomic-raw-20261005/guest-typed-flags.log,16650,repeated_observation,occurrences,4
+u-atomic-raw-20261005/guest-typed-flags.log,16650,repeated_observation,last_source_line,17678
+u-atomic-raw-20261005/guest-typed-flags.log,16772,repeated_observation,occurrences,4
+u-atomic-raw-20261005/guest-typed-flags.log,16772,repeated_observation,last_source_line,17821
+u-atomic-raw-20261005/guest-typed-flags.log,16858,repeated_observation,occurrences,2
+u-atomic-raw-20261005/guest-typed-flags.log,16858,repeated_observation,last_source_line,17077
+u-atomic-raw-20261005/guest-typed-flags.log,17375,repeated_observation,occurrences,2
+u-atomic-raw-20261005/guest-typed-flags.log,17375,repeated_observation,last_source_line,17556
+u-atomic-raw-20261005/guest-typed-flags.log,17376,repeated_observation,occurrences,2
+u-atomic-raw-20261005/guest-typed-flags.log,17376,repeated_observation,last_source_line,17557
+u-atomic-raw-20261005/guest-typed-flags.log,17549,repeated_observation,occurrences,2
+u-atomic-raw-20261005/guest-typed-flags.log,17549,repeated_observation,last_source_line,17670
+u-atomic-raw-20261005/guest-typed-flags.log,8,observation,text,"Booting from ROM...Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #11 SMP PREEMPT Mon Oct  5 06:33:17 UTC 2026"
+u-atomic-raw-20261005/guest-typed-flags.log,169,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+u-atomic-raw-20261005/guest-typed-flags.log,171,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+u-atomic-raw-20261005/guest-typed-flags.log,16488,observation,text,processed 3289 insns (limit 1000000) max_states_per_insn 4 total_states 375 peak_states 205 mark_read 0
+u-atomic-raw-20261005/guest-typed-flags.log,16491,observation,text,LOAD_RESULT 0
+u-atomic-raw-20261005/guest-typed-flags.log,16535,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+u-atomic-raw-20261005/guest-typed-flags.log,16544,observation,text,libbpf: failed to find BTF for extern 'jiffies': -2
+u-atomic-raw-20261005/guest-typed-flags.log,16545,observation,text,OPEN_FAIL -2
+u-atomic-raw-20261005/guest-typed-flags.log,16639,observation,text,processed 17 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+u-atomic-raw-20261005/guest-typed-flags.log,16649,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+u-atomic-raw-20261005/guest-typed-flags.log,16650,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+u-atomic-raw-20261005/guest-typed-flags.log,16651,observation,text,libbpf: failed to load object '/objects/13438.o'
+u-atomic-raw-20261005/guest-typed-flags.log,16769,observation,text,processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+u-atomic-raw-20261005/guest-typed-flags.log,16772,observation,text,LOAD_RESULT -13
+u-atomic-raw-20261005/guest-typed-flags.log,16781,observation,text,libbpf: failed to load object '/objects/3003.o'
+u-atomic-raw-20261005/guest-typed-flags.log,16858,observation,text,processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+u-atomic-raw-20261005/guest-typed-flags.log,17011,observation,text,processed 33 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+u-atomic-raw-20261005/guest-typed-flags.log,17089,observation,text,libbpf: failed to load object '/objects/12218.o'
+u-atomic-raw-20261005/guest-typed-flags.log,17236,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+u-atomic-raw-20261005/guest-typed-flags.log,17365,observation,text,processed 22 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+u-atomic-raw-20261005/guest-typed-flags.log,17375,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EINVAL
+u-atomic-raw-20261005/guest-typed-flags.log,17376,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EINVAL
+u-atomic-raw-20261005/guest-typed-flags.log,17377,observation,text,libbpf: failed to load object '/objects/3162.o'
+u-atomic-raw-20261005/guest-typed-flags.log,17545,observation,text,kernel function bpf_ebpfos_effect_atomic_or8 args#0 pointer type UNKNOWN  is not supported
+u-atomic-raw-20261005/guest-typed-flags.log,17546,observation,text,processed 24 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+u-atomic-raw-20261005/guest-typed-flags.log,17549,observation,text,LOAD_RESULT -22
+u-atomic-raw-20261005/guest-typed-flags.log,17558,observation,text,libbpf: failed to load object '/objects/747.o'
+u-atomic-raw-20261005/guest-typed-flags.log,17666,observation,text,kernel function bpf_ebpfos_effect_atomic_and8 args#0 pointer type UNKNOWN  is not supported
+u-atomic-raw-20261005/guest-typed-flags.log,17667,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+u-atomic-raw-20261005/guest-typed-flags.log,17679,observation,text,libbpf: failed to load object '/objects/10733.o'
+u-atomic-raw-20261005/guest-typed-flags.log,17818,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0

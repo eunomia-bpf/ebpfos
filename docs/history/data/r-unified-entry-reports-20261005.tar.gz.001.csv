@@ -1,0 +1,2 @@
+member,line_in_preview,record,key,value
+r-unified-entry-reports-20261005/orchestration-tests.log,7,observation,text,"..{""cohort"": 2, ""entry_ready"": 1, ""entry_failures"": {""source_definition_missing"": 1}, ""built"": null, ""accepted"": null, ""loaded"": null, ""running"": null, ""compiled_calls"": null, ""fallbacks"": null, ""note"": ""Host LLVM entry diagnostic only; no BPF codegen or guest run.""}"

@@ -1,0 +1,46 @@
+# r-native-object-route-20261005.tar.gz
+
+Recorded 2026-10-10 from `results/r-native-object-route-20261005.tar.gz`. Run date 2026-10-05 (name); lane R; stored allocation 1,581,056 bytes.
+
+The existing committed analysis describes the experiment and its inputs:
+
+From [docs/history/runtime-before-end-state/UNIFIED.md](../../../docs/history/runtime-before-end-state/UNIFIED.md):
+
+> At that compiler-only checkpoint, accepted, loaded, running, compiled-call
+> and fallback counts were unmeasured. The preceding diagnostic
+> redirection KVM measurement remains **31 composed / 29 exercised / 792 compiled
+> calls / zero fallbacks**, identical BusyBox output:
+> `results/r-native-object-route-20261005.tar.gz` (`final/console.log`). Those historical
+> counts and the retired probe census are not unified acceptance results.
+
+Recorded command/input/tool observations:
+
+- `r-native-object-route-20261005/matching-all/console.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #16 SMP PREEMPT Mon Oct  5 01:27:10 UTC 2026
+- `r-native-object-route-20261005/all/console.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #16 SMP PREEMPT Mon Oct  5 01:27:10 UTC 2026
+- `r-native-object-route-20261005/compiler.txt`: Ubuntu clang version 18.1.3 (1ubuntu1)
+
+Observed results (source statements, including failed attempts):
+
+- `r-native-object-route-20261005/test.log`: PASS: live object identity/fields, PHI/GEP lowering, invalid bindings rejected
+- `r-native-object-route-20261005/callback-build.tsv`: counts.status.failed=1
+- `r-native-object-route-20261005/extraction-test.log`: PASS: callbacks survive a route cut; whole-LTO temporary removed
+- `r-native-object-route-20261005/callback-build.tsv`: rows=40
+- `r-native-object-route-20261005/final/calls.tsv`: rows=31
+- `r-native-object-route-20261005/final/calls.tsv`: numeric.compiled_calls.count=31
+- `r-native-object-route-20261005/matching-addresses.tsv`: rows=33315
+
+The extract contains 2,084 observation/field/table rows from 5 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+
+Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
+
+Inspection listed 32 regular files and read 21 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+
+Reader inspection version: 8.
+
+Extraction limitations; raw is retained for further review:
+
+- r-native-object-route-20261005/matching-addresses.tsv: no unambiguous named header; cells retained by position, column meanings need review
+
+CSV extracts: [r-native-object-route-20261005.tar.gz.001.csv](r-native-object-route-20261005.tar.gz.001.csv).

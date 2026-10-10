@@ -1,0 +1,1031 @@
+member,line_in_preview,record,key,value
+r-unified-typed-export-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/kernel/events/internal.h:182:2: in function perf_event_exit_event void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",2
+r-unified-typed-export-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/arch/x86/include/asm/pgtable.h:1460:2: in function pgd_alloc void (ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+r-unified-typed-export-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/fs/d_path.c:51:3: in function prepend void (ptr, ptr, i32, ptr): A call to built-in function 'memset' is not supported.",1
+r-unified-typed-export-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function proc_pid_make_inode void (ptr, ptr, i16, ptr): only small returns supported",1
+r-unified-typed-export-20261005/build.tsv,0,json,counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 3376876,1
+r-unified-typed-export-20261005/build.tsv,0,json,counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2149592745,1
+r-unified-typed-export-20261005/build.tsv,0,json,counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2158922357,1
+r-unified-typed-export-20261005/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2151017378,1
+r-unified-typed-export-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/fs/attr.c:300:9: in function setattr_copy void (ptr, ptr, ptr, ptr): only small returns supported",1
+r-unified-typed-export-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/fs/exec.c:670:8: in function setup_arg_pages void (ptr, i64, i32, ptr): 0x616a2a7e7250: i64 = GlobalAddress<ptr @mprotect_fixup> 0, kernel-src/fs/exec.c:670:8 too many arguments",1
+r-unified-typed-export-20261005/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry ptr (ptr, ptr, ptr, i16, i32, i64): stack arguments are not supported",1
+r-unified-typed-export-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/fs/libfs.c:297:8: in function simple_offset_add void (ptr, ptr, ptr): 0x5781b1a099d0: i64 = GlobalAddress<ptr @mtree_alloc_cyclic> 0, kernel-src/fs/libfs.c:297:8 too many arguments",1
+r-unified-typed-export-20261005/build.tsv,0,json,counts.reason.<inline asm>:1:5: error: invalid register/token name,1
+r-unified-typed-export-20261005/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2149121614,1
+r-unified-typed-export-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/fs/inode.c:2792:0: in function ebpfos_function_entry { i64, i64 } (i64, i64, ptr): aggregate returns are not supported",1
+r-unified-typed-export-20261005/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2149604699,1
+r-unified-typed-export-20261005/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{ax}' at line 2386120,1
+r-unified-typed-export-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/lib/kfifo.c:105:2: in function uart_write void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+r-unified-typed-export-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/fs/exec.c:1060:3: in function unshare_sighand void (ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+r-unified-typed-export-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x57ec9cda29a0: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments",1
+r-unified-typed-export-20261005/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry ptr (ptr, ptr, ptr, i64, i64, ptr): stack arguments are not supported",1
+r-unified-typed-export-20261005/build.tsv,0,json,outcomes.length,1031
+r-unified-typed-export-20261005/build.tsv,0,json,small_rows.length,0
+r-unified-typed-export-20261005/13523-entry.json,0,json,sane_fdtable_size.error,native_btf_function_count_0
+r-unified-typed-export-20261005/13284-entry.json,0,json,d_lru_add.arguments.length,1
+r-unified-typed-export-20261005/13284-entry.json,0,json,d_lru_add.arguments[0],ptr
+r-unified-typed-export-20261005/13284-entry.json,0,json,d_lru_add.btf_func,32955
+r-unified-typed-export-20261005/13284-entry.json,0,json,d_lru_add.btf_proto,13230
+r-unified-typed-export-20261005/13284-entry.json,0,json,d_lru_add.entry,ebpfos_function_entry
+r-unified-typed-export-20261005/13284-entry.json,0,json,d_lru_add.entry_calling_convention,0
+r-unified-typed-export-20261005/13284-entry.json,0,json,d_lru_add.result,void
+r-unified-typed-export-20261005/13284-entry.json,0,json,d_lru_add.source_calling_convention,8
+r-unified-typed-export-20261005/12020-entry.json,0,json,mlock_future_ok.arguments.length,3
+r-unified-typed-export-20261005/12020-entry.json,0,json,mlock_future_ok.arguments[0],ptr
+r-unified-typed-export-20261005/12020-entry.json,0,json,mlock_future_ok.arguments[1],i1
+r-unified-typed-export-20261005/12020-entry.json,0,json,mlock_future_ok.arguments[2],i64
+r-unified-typed-export-20261005/12020-entry.json,0,json,mlock_future_ok.btf_func,39421
+r-unified-typed-export-20261005/12020-entry.json,0,json,mlock_future_ok.btf_proto,20114
+r-unified-typed-export-20261005/12020-entry.json,0,json,mlock_future_ok.entry,ebpfos_function_entry
+r-unified-typed-export-20261005/12020-entry.json,0,json,mlock_future_ok.entry_calling_convention,0
+r-unified-typed-export-20261005/12020-entry.json,0,json,mlock_future_ok.result,i1
+r-unified-typed-export-20261005/12020-entry.json,0,json,mlock_future_ok.source_calling_convention,0
+r-unified-typed-export-20261005/12181-program-entry.json,0,json,folio_remove_rmap_ptes.argument_words,4
+r-unified-typed-export-20261005/12181-program-entry.json,0,json,folio_remove_rmap_ptes.attach_btf_id,35257
+r-unified-typed-export-20261005/12181-program-entry.json,0,json,folio_remove_rmap_ptes.entry,ebpfos_program
+r-unified-typed-export-20261005/12181-program-entry.json,0,json,folio_remove_rmap_ptes.entry_mode,typed-export
+r-unified-typed-export-20261005/12181-program-entry.json,0,json,folio_remove_rmap_ptes.expected_attach_type,24
+r-unified-typed-export-20261005/12181-program-entry.json,0,json,folio_remove_rmap_ptes.program_type,26
+r-unified-typed-export-20261005/12181-program-entry.json,0,json,folio_remove_rmap_ptes.source,folio_remove_rmap_ptes
+r-unified-typed-export-20261005/12181-program-entry.json,0,json,folio_remove_rmap_ptes.typed_entry,ebpfos_function_entry
+r-unified-typed-export-20261005/13076-program-entry.json,0,json,lookup_slow.argument_words,3
+r-unified-typed-export-20261005/13076-program-entry.json,0,json,lookup_slow.attach_btf_id,38896
+r-unified-typed-export-20261005/13076-program-entry.json,0,json,lookup_slow.entry,ebpfos_program
+r-unified-typed-export-20261005/13076-program-entry.json,0,json,lookup_slow.entry_mode,typed-export
+r-unified-typed-export-20261005/13076-program-entry.json,0,json,lookup_slow.expected_attach_type,24
+r-unified-typed-export-20261005/13076-program-entry.json,0,json,lookup_slow.program_type,26
+r-unified-typed-export-20261005/13076-program-entry.json,0,json,lookup_slow.source,lookup_slow
+r-unified-typed-export-20261005/13076-program-entry.json,0,json,lookup_slow.typed_entry,ebpfos_function_entry
+r-unified-typed-export-20261005/2935-entry.json,0,json,__x64_sys_exit_group.arguments.length,1
+r-unified-typed-export-20261005/2935-entry.json,0,json,__x64_sys_exit_group.arguments[0],ptr
+r-unified-typed-export-20261005/2935-entry.json,0,json,__x64_sys_exit_group.btf_func,26095
+r-unified-typed-export-20261005/2935-entry.json,0,json,__x64_sys_exit_group.btf_proto,14689
+r-unified-typed-export-20261005/2935-entry.json,0,json,__x64_sys_exit_group.entry,ebpfos_function_entry
+r-unified-typed-export-20261005/2935-entry.json,0,json,__x64_sys_exit_group.entry_calling_convention,0
+r-unified-typed-export-20261005/2935-entry.json,0,json,__x64_sys_exit_group.result,i64
+r-unified-typed-export-20261005/2935-entry.json,0,json,__x64_sys_exit_group.source_calling_convention,0
+r-unified-typed-export-20261005/11775-entry.json,0,json,anon_vma_interval_tree_insert.arguments.length,2
+r-unified-typed-export-20261005/11775-entry.json,0,json,anon_vma_interval_tree_insert.arguments[0],ptr
+r-unified-typed-export-20261005/11775-entry.json,0,json,anon_vma_interval_tree_insert.arguments[1],ptr
+r-unified-typed-export-20261005/11775-entry.json,0,json,anon_vma_interval_tree_insert.btf_func,28837
+r-unified-typed-export-20261005/11775-entry.json,0,json,anon_vma_interval_tree_insert.btf_proto,15848
+r-unified-typed-export-20261005/11775-entry.json,0,json,anon_vma_interval_tree_insert.entry,ebpfos_function_entry
+r-unified-typed-export-20261005/11775-entry.json,0,json,anon_vma_interval_tree_insert.entry_calling_convention,0
+r-unified-typed-export-20261005/11775-entry.json,0,json,anon_vma_interval_tree_insert.result,void
+r-unified-typed-export-20261005/11775-entry.json,0,json,anon_vma_interval_tree_insert.source_calling_convention,0
+r-unified-typed-export-20261005/4473-entry.json,0,json,task_dead_fair.arguments.length,1
+r-unified-typed-export-20261005/4473-entry.json,0,json,task_dead_fair.arguments[0],ptr
+r-unified-typed-export-20261005/4473-entry.json,0,json,task_dead_fair.btf_func,45808
+r-unified-typed-export-20261005/4473-entry.json,0,json,task_dead_fair.btf_proto,13797
+r-unified-typed-export-20261005/4473-entry.json,0,json,task_dead_fair.entry,ebpfos_function_entry
+r-unified-typed-export-20261005/4473-entry.json,0,json,task_dead_fair.entry_calling_convention,0
+r-unified-typed-export-20261005/4473-entry.json,0,json,task_dead_fair.result,void
+r-unified-typed-export-20261005/4473-entry.json,0,json,task_dead_fair.source_calling_convention,0
+r-unified-typed-export-20261005/14505-codegen.log,1,observation,text,error: couldn't allocate output register for constraint '{cx}' at line 5089044
+r-unified-typed-export-20261005/14505-codegen.log,2,observation,text,LLVM ERROR: Named registers not implemented for this target
+r-unified-typed-export-20261005/14505-codegen.log,5,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/r-f696-route/unified/functions/14505/7.bc -o /workspaces/repository/.build/r-f696-route/unified/objects/14505.o
+r-unified-typed-export-20261005/14505-codegen.log,5,field,mtriple,bpf
+r-unified-typed-export-20261005/14505-codegen.log,5,field,mcpu,v3
+r-unified-typed-export-20261005/14505-codegen.log,5,field,filetype,obj
+r-unified-typed-export-20261005/14505-codegen.log,6,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/.build/r-f696-route/unified/functions/14505/7.bc'.
+r-unified-typed-export-20261005/14505-codegen.log,7,observation,text,2.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@proc_pid_readlink'
+r-unified-typed-export-20261005/13316-program-entry.json,0,json,d_invalidate.argument_words,1
+r-unified-typed-export-20261005/13316-program-entry.json,0,json,d_invalidate.attach_btf_id,32953
+r-unified-typed-export-20261005/13316-program-entry.json,0,json,d_invalidate.entry,ebpfos_program
+r-unified-typed-export-20261005/13316-program-entry.json,0,json,d_invalidate.entry_mode,typed-export
+r-unified-typed-export-20261005/13316-program-entry.json,0,json,d_invalidate.expected_attach_type,24
+r-unified-typed-export-20261005/13316-program-entry.json,0,json,d_invalidate.program_type,26
+r-unified-typed-export-20261005/13316-program-entry.json,0,json,d_invalidate.source,d_invalidate
+r-unified-typed-export-20261005/13316-program-entry.json,0,json,d_invalidate.typed_entry,ebpfos_function_entry
+r-unified-typed-export-20261005/12764-program-entry.json,0,json,__x64_sys_close.argument_words,1
+r-unified-typed-export-20261005/12764-program-entry.json,0,json,__x64_sys_close.attach_btf_id,26075
+r-unified-typed-export-20261005/12764-program-entry.json,0,json,__x64_sys_close.entry,ebpfos_program
+r-unified-typed-export-20261005/12764-program-entry.json,0,json,__x64_sys_close.entry_mode,typed-export
+r-unified-typed-export-20261005/12764-program-entry.json,0,json,__x64_sys_close.expected_attach_type,24
+r-unified-typed-export-20261005/12764-program-entry.json,0,json,__x64_sys_close.program_type,26
+r-unified-typed-export-20261005/12764-program-entry.json,0,json,__x64_sys_close.source,__x64_sys_close
+r-unified-typed-export-20261005/12764-program-entry.json,0,json,__x64_sys_close.typed_entry,ebpfos_function_entry
+r-unified-typed-export-20261005/5000-program-entry.json,0,json,up_read.argument_words,1
+r-unified-typed-export-20261005/5000-program-entry.json,0,json,up_read.attach_btf_id,48230
+r-unified-typed-export-20261005/5000-program-entry.json,0,json,up_read.entry,ebpfos_program
+r-unified-typed-export-20261005/5000-program-entry.json,0,json,up_read.entry_mode,typed-export
+r-unified-typed-export-20261005/5000-program-entry.json,0,json,up_read.expected_attach_type,24
+r-unified-typed-export-20261005/5000-program-entry.json,0,json,up_read.program_type,26
+r-unified-typed-export-20261005/5000-program-entry.json,0,json,up_read.source,up_read
+r-unified-typed-export-20261005/5000-program-entry.json,0,json,up_read.typed_entry,ebpfos_function_entry
+r-unified-typed-export-20261005/4997-entry.json,0,json,up_write.arguments.length,1
+r-unified-typed-export-20261005/4997-entry.json,0,json,up_write.arguments[0],ptr
+r-unified-typed-export-20261005/4997-entry.json,0,json,up_write.btf_func,48231
+r-unified-typed-export-20261005/4997-entry.json,0,json,up_write.btf_proto,17909
+r-unified-typed-export-20261005/4997-entry.json,0,json,up_write.entry,ebpfos_function_entry
+r-unified-typed-export-20261005/4997-entry.json,0,json,up_write.entry_calling_convention,0
+r-unified-typed-export-20261005/4997-entry.json,0,json,up_write.result,void
+r-unified-typed-export-20261005/4997-entry.json,0,json,up_write.source_calling_convention,0
+r-unified-typed-export-20261005/13377-codegen.log,1,observation,text,"error: kernel-src/fs/inode.c:2236:8: in function atime_needs_update void (ptr, ptr, ptr): only small returns supported"
+r-unified-typed-export-20261005/1345-codegen.log,1,repeated_observation,occurrences,2
+r-unified-typed-export-20261005/1345-codegen.log,1,repeated_observation,last_source_line,5
+r-unified-typed-export-20261005/1345-codegen.log,1,observation,text,<inline asm>:1:2: error: invalid register/token name
+r-unified-typed-export-20261005/5882-codegen.log,1,repeated_observation,occurrences,3
+r-unified-typed-export-20261005/5882-codegen.log,1,repeated_observation,last_source_line,9
+r-unified-typed-export-20261005/5882-codegen.log,1,observation,text,<inline asm>:1:2: error: invalid register/token name
+r-unified-typed-export-20261005/13025-codegen.log.gz,1,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,1,repeated_observation,last_source_line,5419
+r-unified-typed-export-20261005/13025-codegen.log.gz,5422,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,5422,repeated_observation,last_source_line,10840
+r-unified-typed-export-20261005/13025-codegen.log.gz,10843,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,10843,repeated_observation,last_source_line,16261
+r-unified-typed-export-20261005/13025-codegen.log.gz,16264,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,16264,repeated_observation,last_source_line,21682
+r-unified-typed-export-20261005/13025-codegen.log.gz,21685,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,21685,repeated_observation,last_source_line,27103
+r-unified-typed-export-20261005/13025-codegen.log.gz,27106,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,27106,repeated_observation,last_source_line,32524
+r-unified-typed-export-20261005/13025-codegen.log.gz,32527,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,32527,repeated_observation,last_source_line,37945
+r-unified-typed-export-20261005/13025-codegen.log.gz,37948,repeated_observation,occurrences,27
+r-unified-typed-export-20261005/13025-codegen.log.gz,37948,repeated_observation,last_source_line,61666
+r-unified-typed-export-20261005/13025-codegen.log.gz,37966,repeated_observation,occurrences,4
+r-unified-typed-export-20261005/13025-codegen.log.gz,37966,repeated_observation,last_source_line,61675
+r-unified-typed-export-20261005/13025-codegen.log.gz,37972,repeated_observation,occurrences,1515
+r-unified-typed-export-20261005/13025-codegen.log.gz,37972,repeated_observation,last_source_line,61735
+r-unified-typed-export-20261005/13025-codegen.log.gz,38056,repeated_observation,occurrences,3712
+r-unified-typed-export-20261005/13025-codegen.log.gz,38056,repeated_observation,last_source_line,52033
+r-unified-typed-export-20261005/13025-codegen.log.gz,52042,repeated_observation,occurrences,4
+r-unified-typed-export-20261005/13025-codegen.log.gz,52042,repeated_observation,last_source_line,52054
+r-unified-typed-export-20261005/13025-codegen.log.gz,52045,repeated_observation,occurrences,3
+r-unified-typed-export-20261005/13025-codegen.log.gz,52045,repeated_observation,last_source_line,52060
+r-unified-typed-export-20261005/13025-codegen.log.gz,52066,repeated_observation,occurrences,2
+r-unified-typed-export-20261005/13025-codegen.log.gz,52066,repeated_observation,last_source_line,52069
+r-unified-typed-export-20261005/13025-codegen.log.gz,52099,repeated_observation,occurrences,2627
+r-unified-typed-export-20261005/13025-codegen.log.gz,52099,repeated_observation,last_source_line,61564
+r-unified-typed-export-20261005/13025-codegen.log.gz,61600,repeated_observation,occurrences,5
+r-unified-typed-export-20261005/13025-codegen.log.gz,61600,repeated_observation,last_source_line,61690
+r-unified-typed-export-20261005/13025-codegen.log.gz,61615,repeated_observation,occurrences,2
+r-unified-typed-export-20261005/13025-codegen.log.gz,61615,repeated_observation,last_source_line,61618
+r-unified-typed-export-20261005/13025-codegen.log.gz,61627,repeated_observation,occurrences,8
+r-unified-typed-export-20261005/13025-codegen.log.gz,61627,repeated_observation,last_source_line,61660
+r-unified-typed-export-20261005/13025-codegen.log.gz,61702,repeated_observation,occurrences,4
+r-unified-typed-export-20261005/13025-codegen.log.gz,61702,repeated_observation,last_source_line,61723
+r-unified-typed-export-20261005/13025-codegen.log.gz,61711,repeated_observation,occurrences,3
+r-unified-typed-export-20261005/13025-codegen.log.gz,61711,repeated_observation,last_source_line,61717
+r-unified-typed-export-20261005/13025-codegen.log.gz,61729,repeated_observation,occurrences,2
+r-unified-typed-export-20261005/13025-codegen.log.gz,61729,repeated_observation,last_source_line,61732
+r-unified-typed-export-20261005/13025-codegen.log.gz,61741,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,61741,repeated_observation,last_source_line,67159
+r-unified-typed-export-20261005/13025-codegen.log.gz,67162,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,67162,repeated_observation,last_source_line,72580
+r-unified-typed-export-20261005/13025-codegen.log.gz,72583,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,72583,repeated_observation,last_source_line,78001
+r-unified-typed-export-20261005/13025-codegen.log.gz,78004,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,78004,repeated_observation,last_source_line,83422
+r-unified-typed-export-20261005/13025-codegen.log.gz,83425,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,83425,repeated_observation,last_source_line,88843
+r-unified-typed-export-20261005/13025-codegen.log.gz,88846,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,88846,repeated_observation,last_source_line,94264
+r-unified-typed-export-20261005/13025-codegen.log.gz,94267,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,94267,repeated_observation,last_source_line,99685
+r-unified-typed-export-20261005/13025-codegen.log.gz,99688,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,99688,repeated_observation,last_source_line,105106
+r-unified-typed-export-20261005/13025-codegen.log.gz,105109,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,105109,repeated_observation,last_source_line,110527
+r-unified-typed-export-20261005/13025-codegen.log.gz,110530,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,110530,repeated_observation,last_source_line,115948
+r-unified-typed-export-20261005/13025-codegen.log.gz,115951,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,115951,repeated_observation,last_source_line,121369
+r-unified-typed-export-20261005/13025-codegen.log.gz,121372,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,121372,repeated_observation,last_source_line,126790
+r-unified-typed-export-20261005/13025-codegen.log.gz,126793,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,126793,repeated_observation,last_source_line,132211
+r-unified-typed-export-20261005/13025-codegen.log.gz,132214,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,132214,repeated_observation,last_source_line,137632
+r-unified-typed-export-20261005/13025-codegen.log.gz,137635,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,137635,repeated_observation,last_source_line,143053
+r-unified-typed-export-20261005/13025-codegen.log.gz,143056,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,143056,repeated_observation,last_source_line,148474
+r-unified-typed-export-20261005/13025-codegen.log.gz,148477,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,148477,repeated_observation,last_source_line,153895
+r-unified-typed-export-20261005/13025-codegen.log.gz,153898,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,153898,repeated_observation,last_source_line,159316
+r-unified-typed-export-20261005/13025-codegen.log.gz,159319,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,159319,repeated_observation,last_source_line,164737
+r-unified-typed-export-20261005/13025-codegen.log.gz,164740,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,164740,repeated_observation,last_source_line,170158
+r-unified-typed-export-20261005/13025-codegen.log.gz,170161,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,170161,repeated_observation,last_source_line,175579
+r-unified-typed-export-20261005/13025-codegen.log.gz,175582,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,175582,repeated_observation,last_source_line,181000
+r-unified-typed-export-20261005/13025-codegen.log.gz,181003,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,181003,repeated_observation,last_source_line,186421
+r-unified-typed-export-20261005/13025-codegen.log.gz,186424,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,186424,repeated_observation,last_source_line,191842
+r-unified-typed-export-20261005/13025-codegen.log.gz,191845,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,191845,repeated_observation,last_source_line,197263
+r-unified-typed-export-20261005/13025-codegen.log.gz,197266,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,197266,repeated_observation,last_source_line,202684
+r-unified-typed-export-20261005/13025-codegen.log.gz,202687,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,202687,repeated_observation,last_source_line,208105
+r-unified-typed-export-20261005/13025-codegen.log.gz,208108,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,208108,repeated_observation,last_source_line,213526
+r-unified-typed-export-20261005/13025-codegen.log.gz,213529,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,213529,repeated_observation,last_source_line,218947
+r-unified-typed-export-20261005/13025-codegen.log.gz,218950,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,218950,repeated_observation,last_source_line,224368
+r-unified-typed-export-20261005/13025-codegen.log.gz,224371,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,224371,repeated_observation,last_source_line,229789
+r-unified-typed-export-20261005/13025-codegen.log.gz,229792,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,229792,repeated_observation,last_source_line,235210
+r-unified-typed-export-20261005/13025-codegen.log.gz,235213,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,235213,repeated_observation,last_source_line,240631
+r-unified-typed-export-20261005/13025-codegen.log.gz,240634,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,240634,repeated_observation,last_source_line,246052
+r-unified-typed-export-20261005/13025-codegen.log.gz,246055,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,246055,repeated_observation,last_source_line,251473
+r-unified-typed-export-20261005/13025-codegen.log.gz,251476,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,251476,repeated_observation,last_source_line,256894
+r-unified-typed-export-20261005/13025-codegen.log.gz,256897,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,256897,repeated_observation,last_source_line,262315
+r-unified-typed-export-20261005/13025-codegen.log.gz,262318,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,262318,repeated_observation,last_source_line,267736
+r-unified-typed-export-20261005/13025-codegen.log.gz,267739,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,267739,repeated_observation,last_source_line,273157
+r-unified-typed-export-20261005/13025-codegen.log.gz,273160,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,273160,repeated_observation,last_source_line,278578
+r-unified-typed-export-20261005/13025-codegen.log.gz,278581,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,278581,repeated_observation,last_source_line,283999
+r-unified-typed-export-20261005/13025-codegen.log.gz,284002,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,284002,repeated_observation,last_source_line,289420
+r-unified-typed-export-20261005/13025-codegen.log.gz,289423,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,289423,repeated_observation,last_source_line,294841
+r-unified-typed-export-20261005/13025-codegen.log.gz,294844,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,294844,repeated_observation,last_source_line,300262
+r-unified-typed-export-20261005/13025-codegen.log.gz,300265,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,300265,repeated_observation,last_source_line,305683
+r-unified-typed-export-20261005/13025-codegen.log.gz,305686,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,305686,repeated_observation,last_source_line,311104
+r-unified-typed-export-20261005/13025-codegen.log.gz,311107,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,311107,repeated_observation,last_source_line,316525
+r-unified-typed-export-20261005/13025-codegen.log.gz,316528,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,316528,repeated_observation,last_source_line,321946
+r-unified-typed-export-20261005/13025-codegen.log.gz,321949,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,321949,repeated_observation,last_source_line,327367
+r-unified-typed-export-20261005/13025-codegen.log.gz,327370,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,327370,repeated_observation,last_source_line,332788
+r-unified-typed-export-20261005/13025-codegen.log.gz,332791,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,332791,repeated_observation,last_source_line,338209
+r-unified-typed-export-20261005/13025-codegen.log.gz,338212,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,338212,repeated_observation,last_source_line,343630
+r-unified-typed-export-20261005/13025-codegen.log.gz,343633,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,343633,repeated_observation,last_source_line,349051
+r-unified-typed-export-20261005/13025-codegen.log.gz,349054,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,349054,repeated_observation,last_source_line,354472
+r-unified-typed-export-20261005/13025-codegen.log.gz,354475,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,354475,repeated_observation,last_source_line,359893
+r-unified-typed-export-20261005/13025-codegen.log.gz,359896,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,359896,repeated_observation,last_source_line,365314
+r-unified-typed-export-20261005/13025-codegen.log.gz,365317,repeated_observation,occurrences,1807
+r-unified-typed-export-20261005/13025-codegen.log.gz,365317,repeated_observation,last_source_line,370735
+r-unified-typed-export-20261005/13025-codegen.log.gz,1,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_percpu_destroy_chunk void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,5422,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_sched_kthread_work_execute_start void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,10843,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_x86_fpu_regs_activated void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,16264,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_thermal_temperature void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,21685,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_hrtimer_expire_exit void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,27106,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_oom_score_adj_update void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,32527,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_sched_util_est_cfs_tp void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,37948,observation,text,"error: kernel-src/fs/pipe.c:0:0: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,37966,observation,text,"error: kernel-src/kernel/locking/mutex.c:319:3: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,37972,observation,text,"error: <unknown>:0:0: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,38056,observation,text,"error: kernel-src/include/linux/pipe_fs_i.h:286:9: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,52042,observation,text,"error: kernel-src/fs/pipe.c:343:48: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,52045,observation,text,"error: kernel-src/fs/pipe.c:343:14: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,52066,observation,text,"error: kernel-src/fs/pipe.c:345:9: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,52099,observation,text,"error: kernel-src/include/linux/pipe_fs_i.h:273:2: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,61588,observation,text,"error: kernel-src/fs/pipe.c:374:14: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,61591,observation,text,"error: kernel-src/fs/pipe.c:375:14: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,61594,observation,text,"error: kernel-src/kernel/locking/mutex.c:0:0: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,61597,observation,text,"error: kernel-src/arch/x86/include/asm/atomic64_64.h:0:0: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,61600,observation,text,"error: kernel-src/kernel/locking/mutex.c:582:2: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,61609,observation,text,"error: kernel-src/include/linux/list.h:46:2: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,61612,observation,text,"error: kernel-src/kernel/sched/wait.c:282:18: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,61615,observation,text,"error: kernel-src/kernel/sched/wait.c:283:20: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,61621,observation,text,"error: kernel-src/kernel/sched/wait.c:284:17: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,61624,observation,text,"error: kernel-src/include/linux/list.h:45:2: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,61627,observation,text,"error: kernel-src/fs/pipe.c:388:7: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,61669,observation,text,"error: kernel-src/arch/x86/include/asm/atomic64_64.h:101:9: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,61681,observation,text,"error: kernel-src/include/linux/pipe_fs_i.h:0:0: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,61696,observation,text,"error: kernel-src/fs/pipe.c:398:6: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,61699,observation,text,"error: kernel-src/fs/pipe.c:399:3: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,61702,observation,text,"error: kernel-src/kernel/sched/wait.c:192:2: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,61711,observation,text,"error: kernel-src/fs/pipe.c:400:6: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,61729,observation,text,"error: kernel-src/fs/pipe.c:402:2: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,61738,observation,text,"error: kernel-src/fs/pipe.c:404:1: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,61741,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_bpf_xdp_link_attach_failed void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,67162,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_workqueue_activate_work void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,72583,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_pelt_hw_tp void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,78004,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_sched_wakeup_new void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,83425,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_x86_fpu_before_save void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,88846,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_mm_page_free_batched void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,94267,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_sched_cpu_capacity_tp void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,99688,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_x86_fpu_xstate_check_failed void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,105109,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_x86_fpu_copy_dst void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,110530,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_initcall_start void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,115951,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_sched_util_est_se_tp void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,121372,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_sb_clear_inode_writeback void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,126793,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_bpf_trace_printk void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,132214,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_writeback_dirty_inode_enqueue void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,137635,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_irq_matrix_reserve void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,143056,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_mm_filemap_add_to_page_cache void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,148477,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_workqueue_execute_start void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,153898,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_notifier_unregister void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,159319,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_sched_process_free void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,164740,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_hrtimer_cancel void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,170161,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_irq_matrix_online void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,175582,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_writeback_sb_inodes_requeue void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,181003,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_mm_lru_insertion void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,186424,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_pelt_rt_tp void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,191845,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_notifier_register void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,197266,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_irq_matrix_remove_reserved void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,202687,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_sched_wakeup void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,208108,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_mm_vmscan_write_folio void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,213529,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_writeback_lazytime void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,218950,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_x86_fpu_after_save void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,224371,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_pelt_cfs_tp void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,229792,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_sched_waking void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,235213,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_initcall_level void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,240634,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_percpu_create_chunk void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,246055,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_pelt_se_tp void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,251476,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_timer_cancel void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,256897,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_timer_init void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,262318,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_x86_fpu_regs_deactivated void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,267739,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_mm_setup_per_zone_wmarks void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,273160,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_sched_kthread_stop void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,278581,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_sched_wait_task void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,284002,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_pelt_irq_tp void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,289423,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_exit_mmap void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,294844,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_x86_fpu_dropped void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,300265,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_mm_lru_activate void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,305686,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_cpu_frequency_limits void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,311107,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_notifier_run void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,316528,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_pelt_dl_tp void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,321949,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_mem_disconnect void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,327370,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_writeback_bdi_register void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,332791,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_sched_process_wait void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,338212,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_timer_expire_exit void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,343633,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_mm_filemap_delete_from_page_cache void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,349054,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_rcu_utilization void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,354475,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_writeback_wake_background void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,359896,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_sb_mark_inode_writeback void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/13025-codegen.log.gz,365317,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_irq_matrix_offline void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/11804-program-entry.json,0,json,workingset_activation.argument_words,1
+r-unified-typed-export-20261005/11804-program-entry.json,0,json,workingset_activation.attach_btf_id,49191
+r-unified-typed-export-20261005/11804-program-entry.json,0,json,workingset_activation.entry,ebpfos_program
+r-unified-typed-export-20261005/11804-program-entry.json,0,json,workingset_activation.entry_mode,typed-export
+r-unified-typed-export-20261005/11804-program-entry.json,0,json,workingset_activation.expected_attach_type,24
+r-unified-typed-export-20261005/11804-program-entry.json,0,json,workingset_activation.program_type,26
+r-unified-typed-export-20261005/11804-program-entry.json,0,json,workingset_activation.source,workingset_activation
+r-unified-typed-export-20261005/11804-program-entry.json,0,json,workingset_activation.typed_entry,ebpfos_function_entry
+r-unified-typed-export-20261005/11453-entry.json,0,json,mod_node_page_state.arguments.length,3
+r-unified-typed-export-20261005/11453-entry.json,0,json,mod_node_page_state.arguments[0],ptr
+r-unified-typed-export-20261005/11453-entry.json,0,json,mod_node_page_state.arguments[1],i32
+r-unified-typed-export-20261005/11453-entry.json,0,json,mod_node_page_state.arguments[2],i64
+r-unified-typed-export-20261005/11453-entry.json,0,json,mod_node_page_state.btf_func,39532
+r-unified-typed-export-20261005/11453-entry.json,0,json,mod_node_page_state.btf_proto,14106
+r-unified-typed-export-20261005/11453-entry.json,0,json,mod_node_page_state.entry,ebpfos_function_entry
+r-unified-typed-export-20261005/11453-entry.json,0,json,mod_node_page_state.entry_calling_convention,0
+r-unified-typed-export-20261005/11453-entry.json,0,json,mod_node_page_state.result,void
+r-unified-typed-export-20261005/11453-entry.json,0,json,mod_node_page_state.source_calling_convention,0
+r-unified-typed-export-20261005/12369-entry.json,0,json,get_free_pages_noprof.arguments.length,2
+r-unified-typed-export-20261005/12369-entry.json,0,json,get_free_pages_noprof.arguments[0],i32
+r-unified-typed-export-20261005/12369-entry.json,0,json,get_free_pages_noprof.arguments[1],i32
+r-unified-typed-export-20261005/12369-entry.json,0,json,get_free_pages_noprof.btf_func,36083
+r-unified-typed-export-20261005/12369-entry.json,0,json,get_free_pages_noprof.btf_proto,18798
+r-unified-typed-export-20261005/12369-entry.json,0,json,get_free_pages_noprof.entry,ebpfos_function_entry
+r-unified-typed-export-20261005/12369-entry.json,0,json,get_free_pages_noprof.entry_calling_convention,0
+r-unified-typed-export-20261005/12369-entry.json,0,json,get_free_pages_noprof.result,i64
+r-unified-typed-export-20261005/12369-entry.json,0,json,get_free_pages_noprof.source_calling_convention,0
+r-unified-typed-export-20261005/13566-entry.json,0,json,__lookup_mnt.arguments.length,2
+r-unified-typed-export-20261005/13566-entry.json,0,json,__lookup_mnt.arguments[0],ptr
+r-unified-typed-export-20261005/13566-entry.json,0,json,__lookup_mnt.arguments[1],ptr
+r-unified-typed-export-20261005/13566-entry.json,0,json,__lookup_mnt.btf_func,24905
+r-unified-typed-export-20261005/13566-entry.json,0,json,__lookup_mnt.btf_proto,14091
+r-unified-typed-export-20261005/13566-entry.json,0,json,__lookup_mnt.entry,ebpfos_function_entry
+r-unified-typed-export-20261005/13566-entry.json,0,json,__lookup_mnt.entry_calling_convention,0
+r-unified-typed-export-20261005/13566-entry.json,0,json,__lookup_mnt.result,ptr
+r-unified-typed-export-20261005/13566-entry.json,0,json,__lookup_mnt.source_calling_convention,0
+r-unified-typed-export-20261005/13261-program-entry.json,0,json,__dentry_kill.argument_words,1
+r-unified-typed-export-20261005/13261-program-entry.json,0,json,__dentry_kill.attach_btf_id,23989
+r-unified-typed-export-20261005/13261-program-entry.json,0,json,__dentry_kill.entry,ebpfos_program
+r-unified-typed-export-20261005/13261-program-entry.json,0,json,__dentry_kill.entry_mode,typed-export
+r-unified-typed-export-20261005/13261-program-entry.json,0,json,__dentry_kill.expected_attach_type,24
+r-unified-typed-export-20261005/13261-program-entry.json,0,json,__dentry_kill.program_type,26
+r-unified-typed-export-20261005/13261-program-entry.json,0,json,__dentry_kill.source,__dentry_kill
+r-unified-typed-export-20261005/13261-program-entry.json,0,json,__dentry_kill.typed_entry,ebpfos_function_entry
+r-unified-typed-export-20261005/12015-entry.json,0,json,vma_set_page_prot.arguments.length,1
+r-unified-typed-export-20261005/12015-entry.json,0,json,vma_set_page_prot.arguments[0],ptr
+r-unified-typed-export-20261005/12015-entry.json,0,json,vma_set_page_prot.btf_func,48863
+r-unified-typed-export-20261005/12015-entry.json,0,json,vma_set_page_prot.btf_proto,15966
+r-unified-typed-export-20261005/12015-entry.json,0,json,vma_set_page_prot.entry,ebpfos_function_entry
+r-unified-typed-export-20261005/12015-entry.json,0,json,vma_set_page_prot.entry_calling_convention,0
+r-unified-typed-export-20261005/12015-entry.json,0,json,vma_set_page_prot.result,void
+r-unified-typed-export-20261005/12015-entry.json,0,json,vma_set_page_prot.source_calling_convention,0
+r-unified-typed-export-20261005/4685-entry.json,0,json,account_process_tick.arguments.length,2
+r-unified-typed-export-20261005/4685-entry.json,0,json,account_process_tick.arguments[0],ptr
+r-unified-typed-export-20261005/4685-entry.json,0,json,account_process_tick.arguments[1],i32
+r-unified-typed-export-20261005/4685-entry.json,0,json,account_process_tick.btf_func,26622
+r-unified-typed-export-20261005/4685-entry.json,0,json,account_process_tick.btf_proto,14761
+r-unified-typed-export-20261005/4685-entry.json,0,json,account_process_tick.entry,ebpfos_function_entry
+r-unified-typed-export-20261005/4685-entry.json,0,json,account_process_tick.entry_calling_convention,0
+r-unified-typed-export-20261005/4685-entry.json,0,json,account_process_tick.result,void
+r-unified-typed-export-20261005/4685-entry.json,0,json,account_process_tick.source_calling_convention,0
+r-unified-typed-export-20261005/13148-program-entry.json,0,json,may_open.argument_words,4
+r-unified-typed-export-20261005/13148-program-entry.json,0,json,may_open.attach_btf_id,39134
+r-unified-typed-export-20261005/13148-program-entry.json,0,json,may_open.entry,ebpfos_program
+r-unified-typed-export-20261005/13148-program-entry.json,0,json,may_open.entry_mode,typed-export
+r-unified-typed-export-20261005/13148-program-entry.json,0,json,may_open.expected_attach_type,24
+r-unified-typed-export-20261005/13148-program-entry.json,0,json,may_open.program_type,26
+r-unified-typed-export-20261005/13148-program-entry.json,0,json,may_open.source,may_open
+r-unified-typed-export-20261005/13148-program-entry.json,0,json,may_open.typed_entry,ebpfos_function_entry
+r-unified-typed-export-20261005/12722-program-entry.json,0,json,filp_flush.argument_words,2
+r-unified-typed-export-20261005/12722-program-entry.json,0,json,filp_flush.attach_btf_id,34998
+r-unified-typed-export-20261005/12722-program-entry.json,0,json,filp_flush.entry,ebpfos_program
+r-unified-typed-export-20261005/12722-program-entry.json,0,json,filp_flush.entry_mode,typed-export
+r-unified-typed-export-20261005/12722-program-entry.json,0,json,filp_flush.expected_attach_type,24
+r-unified-typed-export-20261005/12722-program-entry.json,0,json,filp_flush.program_type,26
+r-unified-typed-export-20261005/12722-program-entry.json,0,json,filp_flush.source,filp_flush
+r-unified-typed-export-20261005/12722-program-entry.json,0,json,filp_flush.typed_entry,ebpfos_function_entry
+r-unified-typed-export-20261005/1070-entry.json,0,json,__x64_sys_mmap.arguments.length,1
+r-unified-typed-export-20261005/1070-entry.json,0,json,__x64_sys_mmap.arguments[0],ptr
+r-unified-typed-export-20261005/1070-entry.json,0,json,__x64_sys_mmap.btf_func,26230
+r-unified-typed-export-20261005/1070-entry.json,0,json,__x64_sys_mmap.btf_proto,14689
+r-unified-typed-export-20261005/1070-entry.json,0,json,__x64_sys_mmap.entry,ebpfos_function_entry
+r-unified-typed-export-20261005/1070-entry.json,0,json,__x64_sys_mmap.entry_calling_convention,0
+r-unified-typed-export-20261005/1070-entry.json,0,json,__x64_sys_mmap.result,i64
+r-unified-typed-export-20261005/1070-entry.json,0,json,__x64_sys_mmap.source_calling_convention,0
+r-unified-typed-export-20261005/11937-program-entry.json,0,json,map_anon_folio_pte_nopf.argument_words,5
+r-unified-typed-export-20261005/11937-program-entry.json,0,json,map_anon_folio_pte_nopf.attach_btf_id,38975
+r-unified-typed-export-20261005/11937-program-entry.json,0,json,map_anon_folio_pte_nopf.entry,ebpfos_program
+r-unified-typed-export-20261005/11937-program-entry.json,0,json,map_anon_folio_pte_nopf.entry_mode,typed-export
+r-unified-typed-export-20261005/11937-program-entry.json,0,json,map_anon_folio_pte_nopf.expected_attach_type,24
+r-unified-typed-export-20261005/11937-program-entry.json,0,json,map_anon_folio_pte_nopf.program_type,26
+r-unified-typed-export-20261005/11937-program-entry.json,0,json,map_anon_folio_pte_nopf.source,map_anon_folio_pte_nopf
+r-unified-typed-export-20261005/11937-program-entry.json,0,json,map_anon_folio_pte_nopf.typed_entry,ebpfos_function_entry
+r-unified-typed-export-20261005/2740-entry.json,0,json,__cleanup_sighand.arguments.length,1
+r-unified-typed-export-20261005/2740-entry.json,0,json,__cleanup_sighand.arguments[0],ptr
+r-unified-typed-export-20261005/2740-entry.json,0,json,__cleanup_sighand.btf_func,23920
+r-unified-typed-export-20261005/2740-entry.json,0,json,__cleanup_sighand.btf_proto,13579
+r-unified-typed-export-20261005/2740-entry.json,0,json,__cleanup_sighand.entry,ebpfos_function_entry
+r-unified-typed-export-20261005/2740-entry.json,0,json,__cleanup_sighand.entry_calling_convention,0
+r-unified-typed-export-20261005/2740-entry.json,0,json,__cleanup_sighand.result,void
+r-unified-typed-export-20261005/2740-entry.json,0,json,__cleanup_sighand.source_calling_convention,0
+r-unified-typed-export-20261005/12359-entry.json,0,json,relocate_vma_down.arguments.length,2
+r-unified-typed-export-20261005/12359-entry.json,0,json,relocate_vma_down.arguments[0],ptr
+r-unified-typed-export-20261005/12359-entry.json,0,json,relocate_vma_down.arguments[1],i64
+r-unified-typed-export-20261005/12359-entry.json,0,json,relocate_vma_down.btf_func,43391
+r-unified-typed-export-20261005/12359-entry.json,0,json,relocate_vma_down.btf_proto,21318
+r-unified-typed-export-20261005/12359-entry.json,0,json,relocate_vma_down.entry,ebpfos_function_entry
+r-unified-typed-export-20261005/12359-entry.json,0,json,relocate_vma_down.entry_calling_convention,0
+r-unified-typed-export-20261005/12359-entry.json,0,json,relocate_vma_down.result,i32
+r-unified-typed-export-20261005/12359-entry.json,0,json,relocate_vma_down.source_calling_convention,0
+r-unified-typed-export-20261005/11373-program-entry.json,0,json,shmem_parse_one.argument_words,2
+r-unified-typed-export-20261005/11373-program-entry.json,0,json,shmem_parse_one.attach_btf_id,44679
+r-unified-typed-export-20261005/11373-program-entry.json,0,json,shmem_parse_one.entry,ebpfos_program
+r-unified-typed-export-20261005/11373-program-entry.json,0,json,shmem_parse_one.entry_mode,typed-export
+r-unified-typed-export-20261005/11373-program-entry.json,0,json,shmem_parse_one.expected_attach_type,24
+r-unified-typed-export-20261005/11373-program-entry.json,0,json,shmem_parse_one.program_type,26
+r-unified-typed-export-20261005/11373-program-entry.json,0,json,shmem_parse_one.source,shmem_parse_one
+r-unified-typed-export-20261005/11373-program-entry.json,0,json,shmem_parse_one.typed_entry,ebpfos_function_entry
+r-unified-typed-export-20261005/2934-entry.json,0,json,do_group_exit.arguments.length,1
+r-unified-typed-export-20261005/2934-entry.json,0,json,do_group_exit.arguments[0],i32
+r-unified-typed-export-20261005/2934-entry.json,0,json,do_group_exit.btf_func,33752
+r-unified-typed-export-20261005/2934-entry.json,0,json,do_group_exit.btf_proto,17816
+r-unified-typed-export-20261005/2934-entry.json,0,json,do_group_exit.entry,ebpfos_function_entry
+r-unified-typed-export-20261005/2934-entry.json,0,json,do_group_exit.entry_calling_convention,0
+r-unified-typed-export-20261005/2934-entry.json,0,json,do_group_exit.result,void
+r-unified-typed-export-20261005/2934-entry.json,0,json,do_group_exit.source_calling_convention,0
+r-unified-typed-export-20261005/4511-program-entry.json,0,json,pick_next_entity.argument_words,3
+r-unified-typed-export-20261005/4511-program-entry.json,0,json,pick_next_entity.attach_btf_id,41434
+r-unified-typed-export-20261005/4511-program-entry.json,0,json,pick_next_entity.entry,ebpfos_program
+r-unified-typed-export-20261005/4511-program-entry.json,0,json,pick_next_entity.entry_mode,typed-export
+r-unified-typed-export-20261005/4511-program-entry.json,0,json,pick_next_entity.expected_attach_type,24
+r-unified-typed-export-20261005/4511-program-entry.json,0,json,pick_next_entity.program_type,26
+r-unified-typed-export-20261005/4511-program-entry.json,0,json,pick_next_entity.source,pick_next_entity
+r-unified-typed-export-20261005/4511-program-entry.json,0,json,pick_next_entity.typed_entry,ebpfos_function_entry
+r-unified-typed-export-20261005/14751-program-entry.json,0,json,kernfs_iop_permission.argument_words,3
+r-unified-typed-export-20261005/14751-program-entry.json,0,json,kernfs_iop_permission.attach_btf_id,38157
+r-unified-typed-export-20261005/14751-program-entry.json,0,json,kernfs_iop_permission.entry,ebpfos_program
+r-unified-typed-export-20261005/14751-program-entry.json,0,json,kernfs_iop_permission.entry_mode,typed-export
+r-unified-typed-export-20261005/14751-program-entry.json,0,json,kernfs_iop_permission.expected_attach_type,24
+r-unified-typed-export-20261005/14751-program-entry.json,0,json,kernfs_iop_permission.program_type,26
+r-unified-typed-export-20261005/14751-program-entry.json,0,json,kernfs_iop_permission.source,kernfs_iop_permission
+r-unified-typed-export-20261005/14751-program-entry.json,0,json,kernfs_iop_permission.typed_entry,ebpfos_function_entry
+r-unified-typed-export-20261005/11824-program-entry.json,0,json,is_valid_gup_args.argument_words,4
+r-unified-typed-export-20261005/11824-program-entry.json,0,json,is_valid_gup_args.attach_btf_id,37926
+r-unified-typed-export-20261005/11824-program-entry.json,0,json,is_valid_gup_args.entry,ebpfos_program
+r-unified-typed-export-20261005/11824-program-entry.json,0,json,is_valid_gup_args.entry_mode,typed-export
+r-unified-typed-export-20261005/11824-program-entry.json,0,json,is_valid_gup_args.expected_attach_type,24
+r-unified-typed-export-20261005/11824-program-entry.json,0,json,is_valid_gup_args.program_type,26
+r-unified-typed-export-20261005/11824-program-entry.json,0,json,is_valid_gup_args.source,is_valid_gup_args
+r-unified-typed-export-20261005/11824-program-entry.json,0,json,is_valid_gup_args.typed_entry,ebpfos_function_entry
+r-unified-typed-export-20261005/14801-program-entry.json,0,json,kernfs_dop_revalidate.argument_words,4
+r-unified-typed-export-20261005/14801-program-entry.json,0,json,kernfs_dop_revalidate.attach_btf_id,38116
+r-unified-typed-export-20261005/14801-program-entry.json,0,json,kernfs_dop_revalidate.entry,ebpfos_program
+r-unified-typed-export-20261005/14801-program-entry.json,0,json,kernfs_dop_revalidate.entry_mode,typed-export
+r-unified-typed-export-20261005/14801-program-entry.json,0,json,kernfs_dop_revalidate.expected_attach_type,24
+r-unified-typed-export-20261005/14801-program-entry.json,0,json,kernfs_dop_revalidate.program_type,26
+r-unified-typed-export-20261005/14801-program-entry.json,0,json,kernfs_dop_revalidate.source,kernfs_dop_revalidate
+r-unified-typed-export-20261005/14801-program-entry.json,0,json,kernfs_dop_revalidate.typed_entry,ebpfos_function_entry
+r-unified-typed-export-20261005/2721-entry.json,0,json,put_task_stack.arguments.length,1
+r-unified-typed-export-20261005/2721-entry.json,0,json,put_task_stack.arguments[0],ptr
+r-unified-typed-export-20261005/2721-entry.json,0,json,put_task_stack.btf_func,42645
+r-unified-typed-export-20261005/2721-entry.json,0,json,put_task_stack.btf_proto,14216
+r-unified-typed-export-20261005/2721-entry.json,0,json,put_task_stack.entry,ebpfos_function_entry
+r-unified-typed-export-20261005/2721-entry.json,0,json,put_task_stack.entry_calling_convention,0
+r-unified-typed-export-20261005/2721-entry.json,0,json,put_task_stack.result,void
+r-unified-typed-export-20261005/2721-entry.json,0,json,put_task_stack.source_calling_convention,0
+r-unified-typed-export-20261005/15378-codegen.log,1,observation,text,"error: kernel-src/lib/crypto/blake2s.c:118:3: in function blake2s_update void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported."
+r-unified-typed-export-20261005/15378-codegen.log,3,observation,text,"error: kernel-src/lib/crypto/blake2s.c:131:2: in function blake2s_update void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported."
+r-unified-typed-export-20261005/5045-codegen.log,1,observation,text,<inline asm>:1:2: error: invalid register/token name
+r-unified-typed-export-20261005/2010-codegen.log,1,observation,text,error: couldn't allocate input reg for constraint '{cx}' at line 3823723
+r-unified-typed-export-20261005/17539-entry.json,0,json,tty_update_time.arguments.length,2
+r-unified-typed-export-20261005/17539-entry.json,0,json,tty_update_time.arguments[0],ptr
+r-unified-typed-export-20261005/17539-entry.json,0,json,tty_update_time.arguments[1],i1
+r-unified-typed-export-20261005/17539-entry.json,0,json,tty_update_time.btf_func,47909
+r-unified-typed-export-20261005/17539-entry.json,0,json,tty_update_time.btf_proto,22610
+r-unified-typed-export-20261005/17539-entry.json,0,json,tty_update_time.entry,ebpfos_function_entry
+r-unified-typed-export-20261005/17539-entry.json,0,json,tty_update_time.entry_calling_convention,0
+r-unified-typed-export-20261005/17539-entry.json,0,json,tty_update_time.result,void
+r-unified-typed-export-20261005/17539-entry.json,0,json,tty_update_time.source_calling_convention,8
+r-unified-typed-export-20261005/13438-entry.json,0,json,get_next_ino.arguments.length,0
+r-unified-typed-export-20261005/13438-entry.json,0,json,get_next_ino.btf_func,36112
+r-unified-typed-export-20261005/13438-entry.json,0,json,get_next_ino.btf_proto,2259
+r-unified-typed-export-20261005/13438-entry.json,0,json,get_next_ino.entry,ebpfos_function_entry
+r-unified-typed-export-20261005/13438-entry.json,0,json,get_next_ino.entry_calling_convention,0
+r-unified-typed-export-20261005/13438-entry.json,0,json,get_next_ino.result,i32
+r-unified-typed-export-20261005/13438-entry.json,0,json,get_next_ino.source_calling_convention,0
+r-unified-typed-export-20261005/2917-5.log,7,observation,text,indirect_target	do_exit	panic	native_import
+r-unified-typed-export-20261005/1377-codegen.log,1,observation,text,error: couldn't allocate output register for constraint '{cx}' at line 5861966
+r-unified-typed-export-20261005/1377-codegen.log,2,observation,text,LLVM ERROR: Named registers not implemented for this target
+r-unified-typed-export-20261005/1377-codegen.log,5,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/r-f696-route/unified/functions/1377/7.bc -o /workspaces/repository/.build/r-f696-route/unified/objects/1377.o
+r-unified-typed-export-20261005/1377-codegen.log,5,field,mtriple,bpf
+r-unified-typed-export-20261005/1377-codegen.log,5,field,mcpu,v3
+r-unified-typed-export-20261005/1377-codegen.log,5,field,filetype,obj
+r-unified-typed-export-20261005/1377-codegen.log,6,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/.build/r-f696-route/unified/functions/1377/7.bc'.
+r-unified-typed-export-20261005/1377-codegen.log,7,observation,text,2.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@fpu__restore_sig'
+r-unified-typed-export-20261005/5029-codegen.log,1,observation,text,<inline asm>:1:2: error: invalid register/token name
+r-unified-typed-export-20261005/12624-entry.json,0,json,kvfree_rcu_cb.arguments.length,1
+r-unified-typed-export-20261005/12624-entry.json,0,json,kvfree_rcu_cb.arguments[0],ptr
+r-unified-typed-export-20261005/12624-entry.json,0,json,kvfree_rcu_cb.btf_func,38592
+r-unified-typed-export-20261005/12624-entry.json,0,json,kvfree_rcu_cb.btf_proto,13577
+r-unified-typed-export-20261005/12624-entry.json,0,json,kvfree_rcu_cb.entry,ebpfos_function_entry
+r-unified-typed-export-20261005/12624-entry.json,0,json,kvfree_rcu_cb.entry_calling_convention,0
+r-unified-typed-export-20261005/12624-entry.json,0,json,kvfree_rcu_cb.result,void
+r-unified-typed-export-20261005/12624-entry.json,0,json,kvfree_rcu_cb.source_calling_convention,0
+r-unified-typed-export-20261005/4303-program-entry.json,0,json,update_rq_clock.argument_words,1
+r-unified-typed-export-20261005/4303-program-entry.json,0,json,update_rq_clock.attach_btf_id,48272
+r-unified-typed-export-20261005/4303-program-entry.json,0,json,update_rq_clock.entry,ebpfos_program
+r-unified-typed-export-20261005/4303-program-entry.json,0,json,update_rq_clock.entry_mode,typed-export
+r-unified-typed-export-20261005/4303-program-entry.json,0,json,update_rq_clock.expected_attach_type,24
+r-unified-typed-export-20261005/4303-program-entry.json,0,json,update_rq_clock.program_type,26
+r-unified-typed-export-20261005/4303-program-entry.json,0,json,update_rq_clock.source,update_rq_clock
+r-unified-typed-export-20261005/4303-program-entry.json,0,json,update_rq_clock.typed_entry,ebpfos_function_entry
+r-unified-typed-export-20261005/2080-program-entry.json,0,json,native_smp_send_reschedule.argument_words,1
+r-unified-typed-export-20261005/2080-program-entry.json,0,json,native_smp_send_reschedule.attach_btf_id,39789
+r-unified-typed-export-20261005/2080-program-entry.json,0,json,native_smp_send_reschedule.entry,ebpfos_program
+r-unified-typed-export-20261005/2080-program-entry.json,0,json,native_smp_send_reschedule.entry_mode,typed-export
+r-unified-typed-export-20261005/2080-program-entry.json,0,json,native_smp_send_reschedule.expected_attach_type,24
+r-unified-typed-export-20261005/2080-program-entry.json,0,json,native_smp_send_reschedule.program_type,26
+r-unified-typed-export-20261005/2080-program-entry.json,0,json,native_smp_send_reschedule.source,native_smp_send_reschedule
+r-unified-typed-export-20261005/2080-program-entry.json,0,json,native_smp_send_reschedule.typed_entry,ebpfos_function_entry
+r-unified-typed-export-20261005/6731-entry.json,0,json,__smp_call_single_queue.arguments.length,2
+r-unified-typed-export-20261005/6731-entry.json,0,json,__smp_call_single_queue.arguments[0],i32
+r-unified-typed-export-20261005/6731-entry.json,0,json,__smp_call_single_queue.arguments[1],ptr
+r-unified-typed-export-20261005/6731-entry.json,0,json,__smp_call_single_queue.btf_func,25515
+r-unified-typed-export-20261005/6731-entry.json,0,json,__smp_call_single_queue.btf_proto,14322
+r-unified-typed-export-20261005/6731-entry.json,0,json,__smp_call_single_queue.entry,ebpfos_function_entry
+r-unified-typed-export-20261005/6731-entry.json,0,json,__smp_call_single_queue.entry_calling_convention,0
+r-unified-typed-export-20261005/6731-entry.json,0,json,__smp_call_single_queue.result,void
+r-unified-typed-export-20261005/6731-entry.json,0,json,__smp_call_single_queue.source_calling_convention,0
+r-unified-typed-export-20261005/11890-program-entry.json,0,json,__zap_vma_range.argument_words,5
+r-unified-typed-export-20261005/11890-program-entry.json,0,json,__zap_vma_range.attach_btf_id,26498
+r-unified-typed-export-20261005/11890-program-entry.json,0,json,__zap_vma_range.entry,ebpfos_program
+r-unified-typed-export-20261005/11890-program-entry.json,0,json,__zap_vma_range.entry_mode,typed-export
+r-unified-typed-export-20261005/11890-program-entry.json,0,json,__zap_vma_range.expected_attach_type,24
+r-unified-typed-export-20261005/11890-program-entry.json,0,json,__zap_vma_range.program_type,26
+r-unified-typed-export-20261005/11890-program-entry.json,0,json,__zap_vma_range.source,__zap_vma_range
+r-unified-typed-export-20261005/11890-program-entry.json,0,json,__zap_vma_range.typed_entry,ebpfos_function_entry
+r-unified-typed-export-20261005/10589-entry.json,0,json,perf_event_exit_task_context.arguments.length,2
+r-unified-typed-export-20261005/10589-entry.json,0,json,perf_event_exit_task_context.arguments[0],ptr
+r-unified-typed-export-20261005/10589-entry.json,0,json,perf_event_exit_task_context.arguments[1],i1
+r-unified-typed-export-20261005/10589-entry.json,0,json,perf_event_exit_task_context.btf_func,40908
+r-unified-typed-export-20261005/10589-entry.json,0,json,perf_event_exit_task_context.btf_proto,20526
+r-unified-typed-export-20261005/10589-entry.json,0,json,perf_event_exit_task_context.entry,ebpfos_function_entry
+r-unified-typed-export-20261005/10589-entry.json,0,json,perf_event_exit_task_context.entry_calling_convention,0
+r-unified-typed-export-20261005/10589-entry.json,0,json,perf_event_exit_task_context.result,void
+r-unified-typed-export-20261005/10589-entry.json,0,json,perf_event_exit_task_context.source_calling_convention,8
+r-unified-typed-export-20261005/4461-entry.json,0,json,wakeup_preempt_fair.arguments.length,3
+r-unified-typed-export-20261005/4461-entry.json,0,json,wakeup_preempt_fair.arguments[0],ptr
+r-unified-typed-export-20261005/4461-entry.json,0,json,wakeup_preempt_fair.arguments[1],ptr
+r-unified-typed-export-20261005/4461-entry.json,0,json,wakeup_preempt_fair.arguments[2],i32
+r-unified-typed-export-20261005/4461-entry.json,0,json,wakeup_preempt_fair.btf_func,49090
+r-unified-typed-export-20261005/4461-entry.json,0,json,wakeup_preempt_fair.btf_proto,23017
+r-unified-typed-export-20261005/4461-entry.json,0,json,wakeup_preempt_fair.entry,ebpfos_function_entry
+r-unified-typed-export-20261005/4461-entry.json,0,json,wakeup_preempt_fair.entry_calling_convention,0
+r-unified-typed-export-20261005/4461-entry.json,0,json,wakeup_preempt_fair.result,void
+r-unified-typed-export-20261005/4461-entry.json,0,json,wakeup_preempt_fair.source_calling_convention,0
+r-unified-typed-export-20261005/13525-program-entry.json,0,json,exit_files.argument_words,1
+r-unified-typed-export-20261005/13525-program-entry.json,0,json,exit_files.attach_btf_id,34714
+r-unified-typed-export-20261005/13525-program-entry.json,0,json,exit_files.entry,ebpfos_program
+r-unified-typed-export-20261005/13525-program-entry.json,0,json,exit_files.entry_mode,typed-export
+r-unified-typed-export-20261005/13525-program-entry.json,0,json,exit_files.expected_attach_type,24
+r-unified-typed-export-20261005/13525-program-entry.json,0,json,exit_files.program_type,26
+r-unified-typed-export-20261005/13525-program-entry.json,0,json,exit_files.source,exit_files
+r-unified-typed-export-20261005/13525-program-entry.json,0,json,exit_files.typed_entry,ebpfos_function_entry
+r-unified-typed-export-20261005/3542-entry.json,0,json,pid_vnr.arguments.length,1
+r-unified-typed-export-20261005/3542-entry.json,0,json,pid_vnr.arguments[0],ptr
+r-unified-typed-export-20261005/3542-entry.json,0,json,pid_vnr.btf_func,41464
+r-unified-typed-export-20261005/3542-entry.json,0,json,pid_vnr.btf_proto,20654
+r-unified-typed-export-20261005/3542-entry.json,0,json,pid_vnr.entry,ebpfos_function_entry
+r-unified-typed-export-20261005/3542-entry.json,0,json,pid_vnr.entry_calling_convention,0
+r-unified-typed-export-20261005/3542-entry.json,0,json,pid_vnr.result,i32
+r-unified-typed-export-20261005/3542-entry.json,0,json,pid_vnr.source_calling_convention,0
+r-unified-typed-export-20261005/13081-entry.json,0,json,pick_link.arguments.length,4
+r-unified-typed-export-20261005/13081-entry.json,0,json,pick_link.arguments[0],ptr
+r-unified-typed-export-20261005/13081-entry.json,0,json,pick_link.arguments[1],ptr
+r-unified-typed-export-20261005/13081-entry.json,0,json,pick_link.arguments[2],ptr
+r-unified-typed-export-20261005/13081-entry.json,0,json,pick_link.arguments[3],i32
+r-unified-typed-export-20261005/13081-entry.json,0,json,pick_link.btf_func,41433
+r-unified-typed-export-20261005/13081-entry.json,0,json,pick_link.btf_proto,20642
+r-unified-typed-export-20261005/13081-entry.json,0,json,pick_link.entry,ebpfos_function_entry
+r-unified-typed-export-20261005/13081-entry.json,0,json,pick_link.entry_calling_convention,0
+r-unified-typed-export-20261005/13081-entry.json,0,json,pick_link.result,ptr
+r-unified-typed-export-20261005/13081-entry.json,0,json,pick_link.source_calling_convention,8
+r-unified-typed-export-20261005/12972-codegen.log,1,observation,text,"error: kernel-src/fs/exec.c:163:8: in function get_arg_page void (ptr, i64, i32, ptr): 0x58fc14b5c7e0: i64 = GlobalAddress<ptr @get_user_pages_remote> 0, kernel-src/fs/exec.c:163:8 too many arguments"
+r-unified-typed-export-20261005/12122-program-entry.json,0,json,__pte_offset_map.argument_words,3
+r-unified-typed-export-20261005/12122-program-entry.json,0,json,__pte_offset_map.attach_btf_id,25369
+r-unified-typed-export-20261005/12122-program-entry.json,0,json,__pte_offset_map.entry,ebpfos_program
+r-unified-typed-export-20261005/12122-program-entry.json,0,json,__pte_offset_map.entry_mode,typed-export
+r-unified-typed-export-20261005/12122-program-entry.json,0,json,__pte_offset_map.expected_attach_type,24
+r-unified-typed-export-20261005/12122-program-entry.json,0,json,__pte_offset_map.program_type,26
+r-unified-typed-export-20261005/12122-program-entry.json,0,json,__pte_offset_map.source,__pte_offset_map
+r-unified-typed-export-20261005/12122-program-entry.json,0,json,__pte_offset_map.typed_entry,ebpfos_function_entry
+r-unified-typed-export-20261005/13115-program-entry.json,0,json,lookup_one_qstr_excl.argument_words,3
+r-unified-typed-export-20261005/13115-program-entry.json,0,json,lookup_one_qstr_excl.attach_btf_id,38890
+r-unified-typed-export-20261005/13115-program-entry.json,0,json,lookup_one_qstr_excl.entry,ebpfos_program
+r-unified-typed-export-20261005/13115-program-entry.json,0,json,lookup_one_qstr_excl.entry_mode,typed-export
+r-unified-typed-export-20261005/13115-program-entry.json,0,json,lookup_one_qstr_excl.expected_attach_type,24
+r-unified-typed-export-20261005/13115-program-entry.json,0,json,lookup_one_qstr_excl.program_type,26
+r-unified-typed-export-20261005/13115-program-entry.json,0,json,lookup_one_qstr_excl.source,lookup_one_qstr_excl
+r-unified-typed-export-20261005/13115-program-entry.json,0,json,lookup_one_qstr_excl.typed_entry,ebpfos_function_entry
+r-unified-typed-export-20261005/11776-program-entry.json,0,json,__anon_vma_interval_tree_augment_rotate.argument_words,2
+r-unified-typed-export-20261005/11776-program-entry.json,0,json,__anon_vma_interval_tree_augment_rotate.attach_btf_id,23556
+r-unified-typed-export-20261005/11776-program-entry.json,0,json,__anon_vma_interval_tree_augment_rotate.entry,ebpfos_program
+r-unified-typed-export-20261005/11776-program-entry.json,0,json,__anon_vma_interval_tree_augment_rotate.entry_mode,typed-export
+r-unified-typed-export-20261005/11776-program-entry.json,0,json,__anon_vma_interval_tree_augment_rotate.expected_attach_type,24
+r-unified-typed-export-20261005/11776-program-entry.json,0,json,__anon_vma_interval_tree_augment_rotate.program_type,26
+r-unified-typed-export-20261005/11776-program-entry.json,0,json,__anon_vma_interval_tree_augment_rotate.source,__anon_vma_interval_tree_augment_rotate
+r-unified-typed-export-20261005/11776-program-entry.json,0,json,__anon_vma_interval_tree_augment_rotate.typed_entry,ebpfos_function_entry
+r-unified-typed-export-20261005/4094-entry.json,0,json,do_dec_rlimit_put_ucounts.arguments.length,3
+r-unified-typed-export-20261005/4094-entry.json,0,json,do_dec_rlimit_put_ucounts.arguments[0],ptr
+r-unified-typed-export-20261005/4094-entry.json,0,json,do_dec_rlimit_put_ucounts.arguments[1],ptr
+r-unified-typed-export-20261005/4094-entry.json,0,json,do_dec_rlimit_put_ucounts.arguments[2],i32
+r-unified-typed-export-20261005/4094-entry.json,0,json,do_dec_rlimit_put_ucounts.btf_func,33727
+r-unified-typed-export-20261005/4094-entry.json,0,json,do_dec_rlimit_put_ucounts.btf_proto,17794
+r-unified-typed-export-20261005/4094-entry.json,0,json,do_dec_rlimit_put_ucounts.entry,ebpfos_function_entry
+r-unified-typed-export-20261005/4094-entry.json,0,json,do_dec_rlimit_put_ucounts.entry_calling_convention,0
+r-unified-typed-export-20261005/4094-entry.json,0,json,do_dec_rlimit_put_ucounts.result,void
+r-unified-typed-export-20261005/4094-entry.json,0,json,do_dec_rlimit_put_ucounts.source_calling_convention,8
+r-unified-typed-export-20261005/13290-program-entry.json,0,json,d_flags_for_inode.argument_words,1
+r-unified-typed-export-20261005/13290-program-entry.json,0,json,d_flags_for_inode.attach_btf_id,32949
+r-unified-typed-export-20261005/13290-program-entry.json,0,json,d_flags_for_inode.entry,ebpfos_program
+r-unified-typed-export-20261005/13290-program-entry.json,0,json,d_flags_for_inode.entry_mode,typed-export
+r-unified-typed-export-20261005/13290-program-entry.json,0,json,d_flags_for_inode.expected_attach_type,24
+r-unified-typed-export-20261005/13290-program-entry.json,0,json,d_flags_for_inode.program_type,26
+r-unified-typed-export-20261005/13290-program-entry.json,0,json,d_flags_for_inode.source,d_flags_for_inode
+r-unified-typed-export-20261005/13290-program-entry.json,0,json,d_flags_for_inode.typed_entry,ebpfos_function_entry
+r-unified-typed-export-20261005/11640-program-entry.json,0,json,pcpu_block_update_hint_alloc.argument_words,3
+r-unified-typed-export-20261005/11640-program-entry.json,0,json,pcpu_block_update_hint_alloc.attach_btf_id,40522
+r-unified-typed-export-20261005/11640-program-entry.json,0,json,pcpu_block_update_hint_alloc.entry,ebpfos_program
+r-unified-typed-export-20261005/11640-program-entry.json,0,json,pcpu_block_update_hint_alloc.entry_mode,typed-export
+r-unified-typed-export-20261005/11640-program-entry.json,0,json,pcpu_block_update_hint_alloc.expected_attach_type,24
+r-unified-typed-export-20261005/11640-program-entry.json,0,json,pcpu_block_update_hint_alloc.program_type,26
+r-unified-typed-export-20261005/11640-program-entry.json,0,json,pcpu_block_update_hint_alloc.source,pcpu_block_update_hint_alloc
+r-unified-typed-export-20261005/11640-program-entry.json,0,json,pcpu_block_update_hint_alloc.typed_entry,ebpfos_function_entry
+r-unified-typed-export-20261005/6624-entry.json,0,json,update_vsyscall.arguments.length,1
+r-unified-typed-export-20261005/6624-entry.json,0,json,update_vsyscall.arguments[0],ptr
+r-unified-typed-export-20261005/6624-entry.json,0,json,update_vsyscall.btf_func,48287
+r-unified-typed-export-20261005/6624-entry.json,0,json,update_vsyscall.btf_proto,22260
+r-unified-typed-export-20261005/6624-entry.json,0,json,update_vsyscall.entry,ebpfos_function_entry
+r-unified-typed-export-20261005/6624-entry.json,0,json,update_vsyscall.entry_calling_convention,0
+r-unified-typed-export-20261005/6624-entry.json,0,json,update_vsyscall.result,void
+r-unified-typed-export-20261005/6624-entry.json,0,json,update_vsyscall.source_calling_convention,0
+r-unified-typed-export-20261005/15379-codegen.log,13,repeated_observation,occurrences,18
+r-unified-typed-export-20261005/15379-codegen.log,13,repeated_observation,last_source_line,64
+r-unified-typed-export-20261005/15379-codegen.log,67,repeated_observation,occurrences,2
+r-unified-typed-export-20261005/15379-codegen.log,67,repeated_observation,last_source_line,76
+r-unified-typed-export-20261005/15379-codegen.log,1,observation,text,"error: kernel-src/lib/crypto/x86/blake2s.h:0:0: in function blake2s_compress void (ptr, ptr, i64, i32, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/15379-codegen.log,4,observation,text,"error: kernel-src/lib/crypto/x86/blake2s.h:33:2: in function blake2s_compress void (ptr, ptr, i64, i32, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/15379-codegen.log,7,observation,text,"error: kernel-src/lib/crypto/blake2s.c:0:0: in function blake2s_compress void (ptr, ptr, i64, i32, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/15379-codegen.log,10,observation,text,"error: kernel-src/lib/crypto/blake2s.c:35:12: in function blake2s_compress void (ptr, ptr, i64, i32, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/15379-codegen.log,13,observation,text,"error: kernel-src/lib/crypto/blake2s.c:52:3: in function blake2s_compress void (ptr, ptr, i64, i32, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/15379-codegen.log,67,observation,text,"error: <unknown>:0:0: in function blake2s_compress void (ptr, ptr, i64, i32, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/15379-codegen.log,70,observation,text,"error: kernel-src/lib/crypto/x86/blake2s.h:39:4: in function blake2s_compress void (ptr, ptr, i64, i32, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/15379-codegen.log,73,observation,text,"error: kernel-src/lib/crypto/x86/blake2s.h:41:4: in function blake2s_compress void (ptr, ptr, i64, i32, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/15379-codegen.log,79,observation,text,"error: kernel-src/lib/crypto/x86/blake2s.h:47:1: in function blake2s_compress void (ptr, ptr, i64, i32, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+r-unified-typed-export-20261005/12024-program-entry.json,0,json,vm_unmapped_area.argument_words,1
+r-unified-typed-export-20261005/12024-program-entry.json,0,json,vm_unmapped_area.attach_btf_id,48816
+r-unified-typed-export-20261005/12024-program-entry.json,0,json,vm_unmapped_area.entry,ebpfos_program
+r-unified-typed-export-20261005/12024-program-entry.json,0,json,vm_unmapped_area.entry_mode,typed-export
+r-unified-typed-export-20261005/12024-program-entry.json,0,json,vm_unmapped_area.expected_attach_type,24
+r-unified-typed-export-20261005/12024-program-entry.json,0,json,vm_unmapped_area.program_type,26
+r-unified-typed-export-20261005/12024-program-entry.json,0,json,vm_unmapped_area.source,vm_unmapped_area
+r-unified-typed-export-20261005/12024-program-entry.json,0,json,vm_unmapped_area.typed_entry,ebpfos_function_entry
+r-unified-typed-export-20261005/12800-entry.json,0,json,ksys_write.arguments.length,3
+r-unified-typed-export-20261005/12800-entry.json,0,json,ksys_write.arguments[0],i32
+r-unified-typed-export-20261005/12800-entry.json,0,json,ksys_write.arguments[1],ptr
+r-unified-typed-export-20261005/12800-entry.json,0,json,ksys_write.arguments[2],i64
+r-unified-typed-export-20261005/12800-entry.json,0,json,ksys_write.btf_func,38494
+r-unified-typed-export-20261005/12800-entry.json,0,json,ksys_write.btf_proto,19778
+r-unified-typed-export-20261005/12800-entry.json,0,json,ksys_write.entry,ebpfos_function_entry
+r-unified-typed-export-20261005/12800-entry.json,0,json,ksys_write.entry_calling_convention,0
+r-unified-typed-export-20261005/12800-entry.json,0,json,ksys_write.result,i64
+r-unified-typed-export-20261005/12800-entry.json,0,json,ksys_write.source_calling_convention,0
+r-unified-typed-export-20261005/2139-entry.json,0,json,apic_ack_edge.arguments.length,1
+r-unified-typed-export-20261005/2139-entry.json,0,json,apic_ack_edge.arguments[0],ptr
+r-unified-typed-export-20261005/2139-entry.json,0,json,apic_ack_edge.btf_func,28850
+r-unified-typed-export-20261005/2139-entry.json,0,json,apic_ack_edge.btf_proto,15851
+r-unified-typed-export-20261005/2139-entry.json,0,json,apic_ack_edge.entry,ebpfos_function_entry
+r-unified-typed-export-20261005/2139-entry.json,0,json,apic_ack_edge.entry_calling_convention,0
+r-unified-typed-export-20261005/2139-entry.json,0,json,apic_ack_edge.result,void
+r-unified-typed-export-20261005/2139-entry.json,0,json,apic_ack_edge.source_calling_convention,0
+r-unified-typed-export-20261005/12065-entry.json,0,json,tlb_flush_mmu.arguments.length,1
+r-unified-typed-export-20261005/12065-entry.json,0,json,tlb_flush_mmu.arguments[0],ptr
+r-unified-typed-export-20261005/12065-entry.json,0,json,tlb_flush_mmu.btf_func,46194
+r-unified-typed-export-20261005/12065-entry.json,0,json,tlb_flush_mmu.btf_proto,22276
+r-unified-typed-export-20261005/12065-entry.json,0,json,tlb_flush_mmu.entry,ebpfos_function_entry
+r-unified-typed-export-20261005/12065-entry.json,0,json,tlb_flush_mmu.entry_calling_convention,0
+r-unified-typed-export-20261005/12065-entry.json,0,json,tlb_flush_mmu.result,void
+r-unified-typed-export-20261005/12065-entry.json,0,json,tlb_flush_mmu.source_calling_convention,0
+r-unified-typed-export-20261005/10720-program-entry.json,0,json,uprobe_free_utask.argument_words,1
+r-unified-typed-export-20261005/10720-program-entry.json,0,json,uprobe_free_utask.attach_btf_id,48311
+r-unified-typed-export-20261005/10720-program-entry.json,0,json,uprobe_free_utask.entry,ebpfos_program
+r-unified-typed-export-20261005/10720-program-entry.json,0,json,uprobe_free_utask.entry_mode,typed-export
+r-unified-typed-export-20261005/10720-program-entry.json,0,json,uprobe_free_utask.expected_attach_type,24
+r-unified-typed-export-20261005/10720-program-entry.json,0,json,uprobe_free_utask.program_type,26
+r-unified-typed-export-20261005/10720-program-entry.json,0,json,uprobe_free_utask.source,uprobe_free_utask
+r-unified-typed-export-20261005/10720-program-entry.json,0,json,uprobe_free_utask.typed_entry,ebpfos_function_entry
+r-unified-typed-export-20261005/12827-program-entry.json,0,json,____fput.argument_words,1
+r-unified-typed-export-20261005/12827-program-entry.json,0,json,____fput.attach_btf_id,23506
+r-unified-typed-export-20261005/12827-program-entry.json,0,json,____fput.entry,ebpfos_program
+r-unified-typed-export-20261005/12827-program-entry.json,0,json,____fput.entry_mode,typed-export
+r-unified-typed-export-20261005/12827-program-entry.json,0,json,____fput.expected_attach_type,24
+r-unified-typed-export-20261005/12827-program-entry.json,0,json,____fput.program_type,26
+r-unified-typed-export-20261005/12827-program-entry.json,0,json,____fput.source,____fput
+r-unified-typed-export-20261005/12827-program-entry.json,0,json,____fput.typed_entry,ebpfos_function_entry
+r-unified-typed-export-20261005/11403-codegen.log,1,observation,text,LLVM ERROR: unimplemented opcode: 22
+r-unified-typed-export-20261005/11403-codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/r-f696-route/unified/functions/11403/7.bc -o /workspaces/repository/.build/r-f696-route/unified/objects/11403.o
+r-unified-typed-export-20261005/11403-codegen.log,4,field,mtriple,bpf
+r-unified-typed-export-20261005/11403-codegen.log,4,field,mcpu,v3
+r-unified-typed-export-20261005/11403-codegen.log,4,field,filetype,obj
+r-unified-typed-export-20261005/11403-codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/.build/r-f696-route/unified/functions/11403/7.bc'.
+r-unified-typed-export-20261005/11403-codegen.log,6,observation,text,2.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@memdup_user'
+r-unified-typed-export-20261005/1344-program-entry.json,0,json,kernel_fpu_end.argument_words,0
+r-unified-typed-export-20261005/1344-program-entry.json,0,json,kernel_fpu_end.attach_btf_id,38055
+r-unified-typed-export-20261005/1344-program-entry.json,0,json,kernel_fpu_end.entry,ebpfos_program
+r-unified-typed-export-20261005/1344-program-entry.json,0,json,kernel_fpu_end.entry_mode,typed-export
+r-unified-typed-export-20261005/1344-program-entry.json,0,json,kernel_fpu_end.expected_attach_type,24
+r-unified-typed-export-20261005/1344-program-entry.json,0,json,kernel_fpu_end.program_type,26
+r-unified-typed-export-20261005/1344-program-entry.json,0,json,kernel_fpu_end.source,kernel_fpu_end
+r-unified-typed-export-20261005/1344-program-entry.json,0,json,kernel_fpu_end.typed_entry,ebpfos_function_entry
+r-unified-typed-export-20261005/1316-entry.json,0,json,arch_align_stack.arguments.length,1
+r-unified-typed-export-20261005/1316-entry.json,0,json,arch_align_stack.arguments[0],i64
+r-unified-typed-export-20261005/1316-entry.json,0,json,arch_align_stack.btf_func,28911
+r-unified-typed-export-20261005/1316-entry.json,0,json,arch_align_stack.btf_proto,15879
+r-unified-typed-export-20261005/1316-entry.json,0,json,arch_align_stack.entry,ebpfos_function_entry
+r-unified-typed-export-20261005/1316-entry.json,0,json,arch_align_stack.entry_calling_convention,0
+r-unified-typed-export-20261005/1316-entry.json,0,json,arch_align_stack.result,i64
+r-unified-typed-export-20261005/1316-entry.json,0,json,arch_align_stack.source_calling_convention,0
+r-unified-typed-export-20261005/11956-program-entry.json,0,json,unmap_vmas.argument_words,2
+r-unified-typed-export-20261005/11956-program-entry.json,0,json,unmap_vmas.attach_btf_id,48126
+r-unified-typed-export-20261005/11956-program-entry.json,0,json,unmap_vmas.entry,ebpfos_program
+r-unified-typed-export-20261005/11956-program-entry.json,0,json,unmap_vmas.entry_mode,typed-export
+r-unified-typed-export-20261005/11956-program-entry.json,0,json,unmap_vmas.expected_attach_type,24
+r-unified-typed-export-20261005/11956-program-entry.json,0,json,unmap_vmas.program_type,26
+r-unified-typed-export-20261005/11956-program-entry.json,0,json,unmap_vmas.source,unmap_vmas
+r-unified-typed-export-20261005/11956-program-entry.json,0,json,unmap_vmas.typed_entry,ebpfos_function_entry
+r-unified-typed-export-20261005/757-entry.json,0,json,x64_setup_rt_frame.arguments.length,2
+r-unified-typed-export-20261005/757-entry.json,0,json,x64_setup_rt_frame.arguments[0],ptr
+r-unified-typed-export-20261005/757-entry.json,0,json,x64_setup_rt_frame.arguments[1],ptr
+r-unified-typed-export-20261005/757-entry.json,0,json,x64_setup_rt_frame.btf_func,49294
+r-unified-typed-export-20261005/757-entry.json,0,json,x64_setup_rt_frame.btf_proto,23085
+r-unified-typed-export-20261005/757-entry.json,0,json,x64_setup_rt_frame.entry,ebpfos_function_entry
+r-unified-typed-export-20261005/757-entry.json,0,json,x64_setup_rt_frame.entry_calling_convention,0
+r-unified-typed-export-20261005/757-entry.json,0,json,x64_setup_rt_frame.result,i32
+r-unified-typed-export-20261005/757-entry.json,0,json,x64_setup_rt_frame.source_calling_convention,0
+r-unified-typed-export-20261005/13059-codegen.log,1,observation,text,error: couldn't allocate output register for constraint '{cx}' at line 5089044
+r-unified-typed-export-20261005/13059-codegen.log,2,observation,text,LLVM ERROR: Named registers not implemented for this target
+r-unified-typed-export-20261005/13059-codegen.log,5,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/r-f696-route/unified/functions/13059/7.bc -o /workspaces/repository/.build/r-f696-route/unified/objects/13059.o
+r-unified-typed-export-20261005/13059-codegen.log,5,field,mtriple,bpf
+r-unified-typed-export-20261005/13059-codegen.log,5,field,mcpu,v3
+r-unified-typed-export-20261005/13059-codegen.log,5,field,filetype,obj
+r-unified-typed-export-20261005/13059-codegen.log,6,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/.build/r-f696-route/unified/functions/13059/7.bc'.
+r-unified-typed-export-20261005/13059-codegen.log,7,observation,text,2.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@vfs_readlink'
+r-unified-typed-export-20261005/12376-codegen.log,1,observation,text,"error: <unknown>:0:0: in function ebpfos_function_entry i1 (ptr, i32, i64, i32, i32, i64): stack arguments are not supported"
+r-unified-typed-export-20261005/12376-codegen.log,3,observation,text,"error: kernel-src/mm/page_alloc.c:3581:0: in function ebpfos_program i32 (ptr): 0x6034216a3ea0: i64 = GlobalAddress<ptr @ebpfos_function_entry> 0, kernel-src/mm/page_alloc.c:3581 too many arguments"
+r-unified-typed-export-20261005/4382-entry.json,0,json,sched_ttwu_pending.arguments.length,1
+r-unified-typed-export-20261005/4382-entry.json,0,json,sched_ttwu_pending.arguments[0],ptr
+r-unified-typed-export-20261005/4382-entry.json,0,json,sched_ttwu_pending.btf_func,43983
+r-unified-typed-export-20261005/4382-entry.json,0,json,sched_ttwu_pending.btf_proto,13270
+r-unified-typed-export-20261005/4382-entry.json,0,json,sched_ttwu_pending.entry,ebpfos_function_entry
+r-unified-typed-export-20261005/4382-entry.json,0,json,sched_ttwu_pending.entry_calling_convention,0
+r-unified-typed-export-20261005/4382-entry.json,0,json,sched_ttwu_pending.result,void
+r-unified-typed-export-20261005/4382-entry.json,0,json,sched_ttwu_pending.source_calling_convention,0
+r-unified-typed-export-20261005/6310-entry.json,0,json,enqueue_timer.arguments.length,4
+r-unified-typed-export-20261005/6310-entry.json,0,json,enqueue_timer.arguments[0],ptr
+r-unified-typed-export-20261005/6310-entry.json,0,json,enqueue_timer.arguments[1],ptr
+r-unified-typed-export-20261005/6310-entry.json,0,json,enqueue_timer.arguments[2],i32
+r-unified-typed-export-20261005/6310-entry.json,0,json,enqueue_timer.arguments[3],i64
+r-unified-typed-export-20261005/6310-entry.json,0,json,enqueue_timer.btf_func,34496
+r-unified-typed-export-20261005/6310-entry.json,0,json,enqueue_timer.btf_proto,18121
+r-unified-typed-export-20261005/6310-entry.json,0,json,enqueue_timer.entry,ebpfos_function_entry
+r-unified-typed-export-20261005/6310-entry.json,0,json,enqueue_timer.entry_calling_convention,0
+r-unified-typed-export-20261005/6310-entry.json,0,json,enqueue_timer.result,void
+r-unified-typed-export-20261005/6310-entry.json,0,json,enqueue_timer.source_calling_convention,8
+r-unified-typed-export-20261005/12356-entry.json,0,json,__vm_munmap.arguments.length,3
+r-unified-typed-export-20261005/12356-entry.json,0,json,__vm_munmap.arguments[0],i64
+r-unified-typed-export-20261005/12356-entry.json,0,json,__vm_munmap.arguments[1],i64
+r-unified-typed-export-20261005/12356-entry.json,0,json,__vm_munmap.arguments[2],i1
+r-unified-typed-export-20261005/12356-entry.json,0,json,__vm_munmap.btf_func,25991
+r-unified-typed-export-20261005/12356-entry.json,0,json,__vm_munmap.btf_proto,14654
+r-unified-typed-export-20261005/12356-entry.json,0,json,__vm_munmap.entry,ebpfos_function_entry
+r-unified-typed-export-20261005/12356-entry.json,0,json,__vm_munmap.entry_calling_convention,0
+r-unified-typed-export-20261005/12356-entry.json,0,json,__vm_munmap.result,i32
+r-unified-typed-export-20261005/12356-entry.json,0,json,__vm_munmap.source_calling_convention,0
+r-unified-typed-export-20261005/18345-codegen.log,1,observation,text,LLVM ERROR: unimplemented opcode: 22
+r-unified-typed-export-20261005/18345-codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/r-f696-route/unified/functions/18345/7.bc -o /workspaces/repository/.build/r-f696-route/unified/objects/18345.o
+r-unified-typed-export-20261005/18345-codegen.log,4,field,mtriple,bpf
+r-unified-typed-export-20261005/18345-codegen.log,4,field,mcpu,v3
+r-unified-typed-export-20261005/18345-codegen.log,4,field,filetype,obj
+r-unified-typed-export-20261005/18345-codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/.build/r-f696-route/unified/functions/18345/7.bc'.
+r-unified-typed-export-20261005/18345-codegen.log,6,observation,text,2.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@add_interrupt_randomness'
+r-unified-typed-export-20261005/13039-entry.json,0,json,do_pipe2.arguments.length,2
+r-unified-typed-export-20261005/13039-entry.json,0,json,do_pipe2.arguments[0],ptr
+r-unified-typed-export-20261005/13039-entry.json,0,json,do_pipe2.arguments[1],i32
+r-unified-typed-export-20261005/13039-entry.json,0,json,do_pipe2.btf_func,33798
+r-unified-typed-export-20261005/13039-entry.json,0,json,do_pipe2.btf_proto,17845
+r-unified-typed-export-20261005/13039-entry.json,0,json,do_pipe2.entry,ebpfos_function_entry
+r-unified-typed-export-20261005/13039-entry.json,0,json,do_pipe2.entry_calling_convention,0
+r-unified-typed-export-20261005/13039-entry.json,0,json,do_pipe2.result,i32
+r-unified-typed-export-20261005/13039-entry.json,0,json,do_pipe2.source_calling_convention,8
+r-unified-typed-export-20261005/3579-entry.json,0,json,task_work_add.arguments.length,3
+r-unified-typed-export-20261005/3579-entry.json,0,json,task_work_add.arguments[0],ptr
+r-unified-typed-export-20261005/3579-entry.json,0,json,task_work_add.arguments[1],ptr
+r-unified-typed-export-20261005/3579-entry.json,0,json,task_work_add.arguments[2],i32
+r-unified-typed-export-20261005/3579-entry.json,0,json,task_work_add.btf_func,45861
+r-unified-typed-export-20261005/3579-entry.json,0,json,task_work_add.btf_proto,22192
+r-unified-typed-export-20261005/3579-entry.json,0,json,task_work_add.entry,ebpfos_function_entry
+r-unified-typed-export-20261005/3579-entry.json,0,json,task_work_add.entry_calling_convention,0
+r-unified-typed-export-20261005/3579-entry.json,0,json,task_work_add.result,i32
+r-unified-typed-export-20261005/3579-entry.json,0,json,task_work_add.source_calling_convention,0
+r-unified-typed-export-20261005/10710-entry.json,0,json,uprobe_munmap.arguments.length,3
+r-unified-typed-export-20261005/10710-entry.json,0,json,uprobe_munmap.arguments[0],ptr
+r-unified-typed-export-20261005/10710-entry.json,0,json,uprobe_munmap.arguments[1],i64
+r-unified-typed-export-20261005/10710-entry.json,0,json,uprobe_munmap.arguments[2],i64
+r-unified-typed-export-20261005/10710-entry.json,0,json,uprobe_munmap.btf_func,48320
+r-unified-typed-export-20261005/10710-entry.json,0,json,uprobe_munmap.btf_proto,22749
+r-unified-typed-export-20261005/10710-entry.json,0,json,uprobe_munmap.entry,ebpfos_function_entry
+r-unified-typed-export-20261005/10710-entry.json,0,json,uprobe_munmap.entry_calling_convention,0
+r-unified-typed-export-20261005/10710-entry.json,0,json,uprobe_munmap.result,void
+r-unified-typed-export-20261005/10710-entry.json,0,json,uprobe_munmap.source_calling_convention,0
+r-unified-typed-export-20261005/12405-entry.json,0,json,free_tail_page_prepare.arguments.length,2
+r-unified-typed-export-20261005/12405-entry.json,0,json,free_tail_page_prepare.arguments[0],ptr
+r-unified-typed-export-20261005/12405-entry.json,0,json,free_tail_page_prepare.arguments[1],ptr
+r-unified-typed-export-20261005/12405-entry.json,0,json,free_tail_page_prepare.btf_func,35489
+r-unified-typed-export-20261005/12405-entry.json,0,json,free_tail_page_prepare.btf_proto,18547
+r-unified-typed-export-20261005/12405-entry.json,0,json,free_tail_page_prepare.entry,ebpfos_function_entry
+r-unified-typed-export-20261005/12405-entry.json,0,json,free_tail_page_prepare.entry_calling_convention,0
+r-unified-typed-export-20261005/12405-entry.json,0,json,free_tail_page_prepare.result,i32
+r-unified-typed-export-20261005/12405-entry.json,0,json,free_tail_page_prepare.source_calling_convention,8
+r-unified-typed-export-20261005/14055-entry.json,0,json,inode_io_list_del.arguments.length,1
+r-unified-typed-export-20261005/14055-entry.json,0,json,inode_io_list_del.arguments[0],ptr
+r-unified-typed-export-20261005/14055-entry.json,0,json,inode_io_list_del.btf_func,37005
+r-unified-typed-export-20261005/14055-entry.json,0,json,inode_io_list_del.btf_proto,13633
+r-unified-typed-export-20261005/14055-entry.json,0,json,inode_io_list_del.entry,ebpfos_function_entry
+r-unified-typed-export-20261005/14055-entry.json,0,json,inode_io_list_del.entry_calling_convention,0
+r-unified-typed-export-20261005/14055-entry.json,0,json,inode_io_list_del.result,void
+r-unified-typed-export-20261005/14055-entry.json,0,json,inode_io_list_del.source_calling_convention,0
+r-unified-typed-export-20261005/11399-codegen.log,1,observation,text,"error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, i64, i64, i64, i64, i64): stack arguments are not supported"
+r-unified-typed-export-20261005/11399-codegen.log,3,observation,text,"error: kernel-src/mm/util.c:565:0: in function ebpfos_program i32 (ptr): 0x621fe5e46280: i64 = GlobalAddress<ptr @ebpfos_function_entry> 0, kernel-src/mm/util.c:565 too many arguments"
+r-unified-typed-export-20261005/11399-codegen.log,5,observation,text,"error: kernel-src/mm/util.c:581:9: in function vm_mmap_pgoff void (ptr): 0x621fe5e46590: i64 = GlobalAddress<ptr @do_mmap> 0, kernel-src/mm/util.c:581:9 too many arguments"
+r-unified-typed-export-20261005/4499-entry.json,0,json,choose_idle_cpu.arguments.length,2
+r-unified-typed-export-20261005/4499-entry.json,0,json,choose_idle_cpu.arguments[0],i32
+r-unified-typed-export-20261005/4499-entry.json,0,json,choose_idle_cpu.arguments[1],ptr
+r-unified-typed-export-20261005/4499-entry.json,0,json,choose_idle_cpu.btf_func,31822
+r-unified-typed-export-20261005/4499-entry.json,0,json,choose_idle_cpu.btf_proto,17051
+r-unified-typed-export-20261005/4499-entry.json,0,json,choose_idle_cpu.entry,ebpfos_function_entry
+r-unified-typed-export-20261005/4499-entry.json,0,json,choose_idle_cpu.entry_calling_convention,0
+r-unified-typed-export-20261005/4499-entry.json,0,json,choose_idle_cpu.result,i32
+r-unified-typed-export-20261005/4499-entry.json,0,json,choose_idle_cpu.source_calling_convention,8
+r-unified-typed-export-20261005/13312-program-entry.json,0,json,d_make_persistent.argument_words,2
+r-unified-typed-export-20261005/13312-program-entry.json,0,json,d_make_persistent.attach_btf_id,32958
+r-unified-typed-export-20261005/13312-program-entry.json,0,json,d_make_persistent.entry,ebpfos_program
+r-unified-typed-export-20261005/13312-program-entry.json,0,json,d_make_persistent.entry_mode,typed-export
+r-unified-typed-export-20261005/13312-program-entry.json,0,json,d_make_persistent.expected_attach_type,24
+r-unified-typed-export-20261005/13312-program-entry.json,0,json,d_make_persistent.program_type,26
+r-unified-typed-export-20261005/13312-program-entry.json,0,json,d_make_persistent.source,d_make_persistent
+r-unified-typed-export-20261005/13312-program-entry.json,0,json,d_make_persistent.typed_entry,ebpfos_function_entry
+r-unified-typed-export-20261005/12573-entry.json,0,json,__free_slab.error,native_btf_function_count_0
+r-unified-typed-export-20261005/12592-entry.json,0,json,kmem_cache_alloc_node_noprof.arguments.length,3
+r-unified-typed-export-20261005/12592-entry.json,0,json,kmem_cache_alloc_node_noprof.arguments[0],ptr
+r-unified-typed-export-20261005/12592-entry.json,0,json,kmem_cache_alloc_node_noprof.arguments[1],i32
+r-unified-typed-export-20261005/12592-entry.json,0,json,kmem_cache_alloc_node_noprof.arguments[2],i32
+r-unified-typed-export-20261005/12592-entry.json,0,json,kmem_cache_alloc_node_noprof.btf_func,38303
+r-unified-typed-export-20261005/12592-entry.json,0,json,kmem_cache_alloc_node_noprof.btf_proto,19677
+r-unified-typed-export-20261005/12592-entry.json,0,json,kmem_cache_alloc_node_noprof.entry,ebpfos_function_entry
+r-unified-typed-export-20261005/12592-entry.json,0,json,kmem_cache_alloc_node_noprof.entry_calling_convention,0
+r-unified-typed-export-20261005/12592-entry.json,0,json,kmem_cache_alloc_node_noprof.result,ptr
+r-unified-typed-export-20261005/12592-entry.json,0,json,kmem_cache_alloc_node_noprof.source_calling_convention,0
+r-unified-typed-export-20261005/14300-program-entry.json,0,json,pidfs_free_pid.argument_words,1
+r-unified-typed-export-20261005/14300-program-entry.json,0,json,pidfs_free_pid.attach_btf_id,41488
+r-unified-typed-export-20261005/14300-program-entry.json,0,json,pidfs_free_pid.entry,ebpfos_program
+r-unified-typed-export-20261005/14300-program-entry.json,0,json,pidfs_free_pid.entry_mode,typed-export
+r-unified-typed-export-20261005/14300-program-entry.json,0,json,pidfs_free_pid.expected_attach_type,24
+r-unified-typed-export-20261005/14300-program-entry.json,0,json,pidfs_free_pid.program_type,26
+r-unified-typed-export-20261005/14300-program-entry.json,0,json,pidfs_free_pid.source,pidfs_free_pid
+r-unified-typed-export-20261005/14300-program-entry.json,0,json,pidfs_free_pid.typed_entry,ebpfos_function_entry
+r-unified-typed-export-20261005/12049-entry.json,0,json,_install_special_mapping.arguments.length,5
+r-unified-typed-export-20261005/12049-entry.json,0,json,_install_special_mapping.arguments[0],ptr
+r-unified-typed-export-20261005/12049-entry.json,0,json,_install_special_mapping.arguments[1],i64
+r-unified-typed-export-20261005/12049-entry.json,0,json,_install_special_mapping.arguments[2],i64
+r-unified-typed-export-20261005/12049-entry.json,0,json,_install_special_mapping.arguments[3],i64
+r-unified-typed-export-20261005/12049-entry.json,0,json,_install_special_mapping.arguments[4],ptr
+r-unified-typed-export-20261005/12049-entry.json,0,json,_install_special_mapping.btf_func,26548
+r-unified-typed-export-20261005/12049-entry.json,0,json,_install_special_mapping.btf_proto,14726
+r-unified-typed-export-20261005/12049-entry.json,0,json,_install_special_mapping.entry,ebpfos_function_entry
+r-unified-typed-export-20261005/12049-entry.json,0,json,_install_special_mapping.entry_calling_convention,0
+r-unified-typed-export-20261005/12049-entry.json,0,json,_install_special_mapping.result,ptr
+r-unified-typed-export-20261005/12049-entry.json,0,json,_install_special_mapping.source_calling_convention,0
+r-unified-typed-export-20261005/13467-program-entry.json,0,json,setattr_should_drop_sgid.argument_words,2
+r-unified-typed-export-20261005/13467-program-entry.json,0,json,setattr_should_drop_sgid.attach_btf_id,44485
+r-unified-typed-export-20261005/13467-program-entry.json,0,json,setattr_should_drop_sgid.entry,ebpfos_program
+r-unified-typed-export-20261005/13467-program-entry.json,0,json,setattr_should_drop_sgid.entry_mode,typed-export
+r-unified-typed-export-20261005/13467-program-entry.json,0,json,setattr_should_drop_sgid.expected_attach_type,24
+r-unified-typed-export-20261005/13467-program-entry.json,0,json,setattr_should_drop_sgid.program_type,26
+r-unified-typed-export-20261005/13467-program-entry.json,0,json,setattr_should_drop_sgid.source,setattr_should_drop_sgid
+r-unified-typed-export-20261005/13467-program-entry.json,0,json,setattr_should_drop_sgid.typed_entry,ebpfos_function_entry
+r-unified-typed-export-20261005/13664-entry.json,0,json,mount_too_revealing.arguments.length,2
+r-unified-typed-export-20261005/13664-entry.json,0,json,mount_too_revealing.arguments[0],ptr
+r-unified-typed-export-20261005/13664-entry.json,0,json,mount_too_revealing.arguments[1],ptr
+r-unified-typed-export-20261005/13664-entry.json,0,json,mount_too_revealing.btf_func,39572
+r-unified-typed-export-20261005/13664-entry.json,0,json,mount_too_revealing.btf_proto,20153
+r-unified-typed-export-20261005/13664-entry.json,0,json,mount_too_revealing.entry,ebpfos_function_entry
+r-unified-typed-export-20261005/13664-entry.json,0,json,mount_too_revealing.entry_calling_convention,0
+r-unified-typed-export-20261005/13664-entry.json,0,json,mount_too_revealing.result,i1
+r-unified-typed-export-20261005/13664-entry.json,0,json,mount_too_revealing.source_calling_convention,8
+r-unified-typed-export-20261005/13525-entry.json,0,json,exit_files.arguments.length,1
+r-unified-typed-export-20261005/13525-entry.json,0,json,exit_files.arguments[0],ptr
+r-unified-typed-export-20261005/13525-entry.json,0,json,exit_files.btf_func,34714
+r-unified-typed-export-20261005/13525-entry.json,0,json,exit_files.btf_proto,14216
+r-unified-typed-export-20261005/13525-entry.json,0,json,exit_files.entry,ebpfos_function_entry
+r-unified-typed-export-20261005/13525-entry.json,0,json,exit_files.entry_calling_convention,0
+r-unified-typed-export-20261005/13525-entry.json,0,json,exit_files.result,void
+r-unified-typed-export-20261005/13525-entry.json,0,json,exit_files.source_calling_convention,0
+r-unified-typed-export-20261005/4607-program-entry.json,0,json,update_rt_rq_load_avg.argument_words,3
+r-unified-typed-export-20261005/4607-program-entry.json,0,json,update_rt_rq_load_avg.attach_btf_id,48273
+r-unified-typed-export-20261005/4607-program-entry.json,0,json,update_rt_rq_load_avg.entry,ebpfos_program
+r-unified-typed-export-20261005/4607-program-entry.json,0,json,update_rt_rq_load_avg.entry_mode,typed-export
+r-unified-typed-export-20261005/4607-program-entry.json,0,json,update_rt_rq_load_avg.expected_attach_type,24
+r-unified-typed-export-20261005/4607-program-entry.json,0,json,update_rt_rq_load_avg.program_type,26
+r-unified-typed-export-20261005/4607-program-entry.json,0,json,update_rt_rq_load_avg.source,update_rt_rq_load_avg
+r-unified-typed-export-20261005/4607-program-entry.json,0,json,update_rt_rq_load_avg.typed_entry,ebpfos_function_entry
+r-unified-typed-export-20261005/12022-entry.json,0,json,ksys_mmap_pgoff.arguments.length,6
+r-unified-typed-export-20261005/12022-entry.json,0,json,ksys_mmap_pgoff.arguments[0],i64
+r-unified-typed-export-20261005/12022-entry.json,0,json,ksys_mmap_pgoff.arguments[1],i64
+r-unified-typed-export-20261005/12022-entry.json,0,json,ksys_mmap_pgoff.arguments[2],i64
+r-unified-typed-export-20261005/12022-entry.json,0,json,ksys_mmap_pgoff.arguments[3],i64
+r-unified-typed-export-20261005/12022-entry.json,0,json,ksys_mmap_pgoff.arguments[4],i64
+r-unified-typed-export-20261005/12022-entry.json,0,json,ksys_mmap_pgoff.arguments[5],i64
+r-unified-typed-export-20261005/12022-entry.json,0,json,ksys_mmap_pgoff.btf_func,38483
+r-unified-typed-export-20261005/12022-entry.json,0,json,ksys_mmap_pgoff.btf_proto,19769
+r-unified-typed-export-20261005/12022-entry.json,0,json,ksys_mmap_pgoff.entry,ebpfos_function_entry
+r-unified-typed-export-20261005/12022-entry.json,0,json,ksys_mmap_pgoff.entry_calling_convention,0
+r-unified-typed-export-20261005/12022-entry.json,0,json,ksys_mmap_pgoff.result,i64
+r-unified-typed-export-20261005/12022-entry.json,0,json,ksys_mmap_pgoff.source_calling_convention,0
+r-unified-typed-export-20261005/14166-entry.json,0,json,free_fs_struct.arguments.length,1
+r-unified-typed-export-20261005/14166-entry.json,0,json,free_fs_struct.arguments[0],ptr
+r-unified-typed-export-20261005/14166-entry.json,0,json,free_fs_struct.btf_func,35436
+r-unified-typed-export-20261005/14166-entry.json,0,json,free_fs_struct.btf_proto,18512
+r-unified-typed-export-20261005/14166-entry.json,0,json,free_fs_struct.entry,ebpfos_function_entry
+r-unified-typed-export-20261005/14166-entry.json,0,json,free_fs_struct.entry_calling_convention,0
+r-unified-typed-export-20261005/14166-entry.json,0,json,free_fs_struct.result,void
+r-unified-typed-export-20261005/14166-entry.json,0,json,free_fs_struct.source_calling_convention,0
+r-unified-typed-export-20261005/14030-entry.json,0,json,inode_wait_for_writeback.arguments.length,1
+r-unified-typed-export-20261005/14030-entry.json,0,json,inode_wait_for_writeback.arguments[0],ptr
+r-unified-typed-export-20261005/14030-entry.json,0,json,inode_wait_for_writeback.btf_func,37034
+r-unified-typed-export-20261005/14030-entry.json,0,json,inode_wait_for_writeback.btf_proto,13633
+r-unified-typed-export-20261005/14030-entry.json,0,json,inode_wait_for_writeback.entry,ebpfos_function_entry
+r-unified-typed-export-20261005/14030-entry.json,0,json,inode_wait_for_writeback.entry_calling_convention,0
+r-unified-typed-export-20261005/14030-entry.json,0,json,inode_wait_for_writeback.result,void
+r-unified-typed-export-20261005/14030-entry.json,0,json,inode_wait_for_writeback.source_calling_convention,0
+r-unified-typed-export-20261005/6749-codegen.log,1,repeated_observation,occurrences,2
+r-unified-typed-export-20261005/6749-codegen.log,1,repeated_observation,last_source_line,5
+r-unified-typed-export-20261005/6749-codegen.log,1,observation,text,<inline asm>:1:2: error: invalid register/token name

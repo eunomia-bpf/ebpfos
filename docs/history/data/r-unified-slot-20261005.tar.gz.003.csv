@@ -1,0 +1,1147 @@
+member,line_in_preview,record,key,value
+r-unified-slot-20261005/2752-entry.json,0,json,copy_oom_score_adj.entry_calling_convention,0
+r-unified-slot-20261005/2752-entry.json,0,json,copy_oom_score_adj.result,void
+r-unified-slot-20261005/2752-entry.json,0,json,copy_oom_score_adj.source_calling_convention,8
+r-unified-slot-20261005/3160-entry.json,0,json,__set_task_blocked.arguments.length,2
+r-unified-slot-20261005/3160-entry.json,0,json,__set_task_blocked.arguments[0],ptr
+r-unified-slot-20261005/3160-entry.json,0,json,__set_task_blocked.arguments[1],ptr
+r-unified-slot-20261005/3160-entry.json,0,json,__set_task_blocked.btf_func,25483
+r-unified-slot-20261005/3160-entry.json,0,json,__set_task_blocked.btf_proto,14298
+r-unified-slot-20261005/3160-entry.json,0,json,__set_task_blocked.entry,ebpfos_function_entry
+r-unified-slot-20261005/3160-entry.json,0,json,__set_task_blocked.entry_calling_convention,0
+r-unified-slot-20261005/3160-entry.json,0,json,__set_task_blocked.result,void
+r-unified-slot-20261005/3160-entry.json,0,json,__set_task_blocked.source_calling_convention,8
+r-unified-slot-20261005/12821-entry.json,0,json,__x64_sys_sendfile64.arguments.length,1
+r-unified-slot-20261005/12821-entry.json,0,json,__x64_sys_sendfile64.arguments[0],ptr
+r-unified-slot-20261005/12821-entry.json,0,json,__x64_sys_sendfile64.btf_func,26365
+r-unified-slot-20261005/12821-entry.json,0,json,__x64_sys_sendfile64.btf_proto,14689
+r-unified-slot-20261005/12821-entry.json,0,json,__x64_sys_sendfile64.entry,ebpfos_function_entry
+r-unified-slot-20261005/12821-entry.json,0,json,__x64_sys_sendfile64.entry_calling_convention,0
+r-unified-slot-20261005/12821-entry.json,0,json,__x64_sys_sendfile64.result,i64
+r-unified-slot-20261005/12821-entry.json,0,json,__x64_sys_sendfile64.source_calling_convention,0
+r-unified-slot-20261005/13538-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: do_dup2: slot_argument_not_scalar
+r-unified-slot-20261005/13538-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/13538/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/13538/entry-0.bc"
+r-unified-slot-20261005/13538-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/13538-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/12616-entry.json,0,json,kmem_cache_return_sheaf.arguments.length,3
+r-unified-slot-20261005/12616-entry.json,0,json,kmem_cache_return_sheaf.arguments[0],ptr
+r-unified-slot-20261005/12616-entry.json,0,json,kmem_cache_return_sheaf.arguments[1],i32
+r-unified-slot-20261005/12616-entry.json,0,json,kmem_cache_return_sheaf.arguments[2],ptr
+r-unified-slot-20261005/12616-entry.json,0,json,kmem_cache_return_sheaf.btf_func,38323
+r-unified-slot-20261005/12616-entry.json,0,json,kmem_cache_return_sheaf.btf_proto,19684
+r-unified-slot-20261005/12616-entry.json,0,json,kmem_cache_return_sheaf.entry,ebpfos_function_entry
+r-unified-slot-20261005/12616-entry.json,0,json,kmem_cache_return_sheaf.entry_calling_convention,0
+r-unified-slot-20261005/12616-entry.json,0,json,kmem_cache_return_sheaf.result,void
+r-unified-slot-20261005/12616-entry.json,0,json,kmem_cache_return_sheaf.source_calling_convention,0
+r-unified-slot-20261005/13081-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: pick_link: slot_result_not_u32_or_void
+r-unified-slot-20261005/13081-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/13081/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/13081/entry-0.bc"
+r-unified-slot-20261005/13081-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/13081-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/3905-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: switch_task_namespaces: slot_argument_not_scalar
+r-unified-slot-20261005/3905-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/3905/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/3905/entry-0.bc"
+r-unified-slot-20261005/3905-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/3905-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/12394-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: kernel_init_pages: slot_argument_not_scalar
+r-unified-slot-20261005/12394-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/12394/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/12394/entry-0.bc"
+r-unified-slot-20261005/12394-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/12394-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/5013-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: down_read: slot_argument_not_scalar
+r-unified-slot-20261005/5013-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/5013/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/5013/entry-0.bc"
+r-unified-slot-20261005/5013-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/5013-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/13178-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: path_openat: slot_result_not_u32_or_void
+r-unified-slot-20261005/13178-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/13178/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/13178/entry-0.bc"
+r-unified-slot-20261005/13178-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/13178-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/1348-entry.json,0,json,restore_fpregs_from_fpstate.arguments.length,2
+r-unified-slot-20261005/1348-entry.json,0,json,restore_fpregs_from_fpstate.arguments[0],ptr
+r-unified-slot-20261005/1348-entry.json,0,json,restore_fpregs_from_fpstate.arguments[1],i64
+r-unified-slot-20261005/1348-entry.json,0,json,restore_fpregs_from_fpstate.btf_func,43516
+r-unified-slot-20261005/1348-entry.json,0,json,restore_fpregs_from_fpstate.btf_proto,21366
+r-unified-slot-20261005/1348-entry.json,0,json,restore_fpregs_from_fpstate.entry,ebpfos_function_entry
+r-unified-slot-20261005/1348-entry.json,0,json,restore_fpregs_from_fpstate.entry_calling_convention,0
+r-unified-slot-20261005/1348-entry.json,0,json,restore_fpregs_from_fpstate.result,void
+r-unified-slot-20261005/1348-entry.json,0,json,restore_fpregs_from_fpstate.source_calling_convention,0
+r-unified-slot-20261005/13281-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: dput: slot_argument_not_scalar
+r-unified-slot-20261005/13281-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/13281/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/13281/entry-0.bc"
+r-unified-slot-20261005/13281-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/13281-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/13006-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: pipe_lock: slot_argument_not_scalar
+r-unified-slot-20261005/13006-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/13006/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/13006/entry-0.bc"
+r-unified-slot-20261005/13006-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/13006-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/4531-codegen.log,1,observation,text,error: couldn't allocate output register for constraint '{rsp}' at line 2151017378
+r-unified-slot-20261005/4531-codegen.log,2,observation,text,LLVM ERROR: Named registers not implemented for this target
+r-unified-slot-20261005/4531-codegen.log,5,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/r-f696-route/unified/functions/4531/6.bc -o /workspaces/repository/.build/r-f696-route/unified/objects/4531.o
+r-unified-slot-20261005/4531-codegen.log,5,field,mtriple,bpf
+r-unified-slot-20261005/4531-codegen.log,5,field,mcpu,v3
+r-unified-slot-20261005/4531-codegen.log,5,field,filetype,obj
+r-unified-slot-20261005/4531-codegen.log,6,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/.build/r-f696-route/unified/functions/4531/6.bc'.
+r-unified-slot-20261005/4531-codegen.log,7,observation,text,2.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@sched_balance_softirq'
+r-unified-slot-20261005/14951-entry.json,0,json,set_tracefs_inode_owner.arguments.length,1
+r-unified-slot-20261005/14951-entry.json,0,json,set_tracefs_inode_owner.arguments[0],ptr
+r-unified-slot-20261005/14951-entry.json,0,json,set_tracefs_inode_owner.btf_func,44465
+r-unified-slot-20261005/14951-entry.json,0,json,set_tracefs_inode_owner.btf_proto,13633
+r-unified-slot-20261005/14951-entry.json,0,json,set_tracefs_inode_owner.entry,ebpfos_function_entry
+r-unified-slot-20261005/14951-entry.json,0,json,set_tracefs_inode_owner.entry_calling_convention,0
+r-unified-slot-20261005/14951-entry.json,0,json,set_tracefs_inode_owner.result,void
+r-unified-slot-20261005/14951-entry.json,0,json,set_tracefs_inode_owner.source_calling_convention,8
+r-unified-slot-20261005/11952-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: free_pgtables: slot_argument_not_scalar
+r-unified-slot-20261005/11952-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/11952/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/11952/entry-0.bc"
+r-unified-slot-20261005/11952-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/11952-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/3953-entry.json,0,json,notifier_call_chain.arguments.length,5
+r-unified-slot-20261005/3953-entry.json,0,json,notifier_call_chain.arguments[0],ptr
+r-unified-slot-20261005/3953-entry.json,0,json,notifier_call_chain.arguments[1],i64
+r-unified-slot-20261005/3953-entry.json,0,json,notifier_call_chain.arguments[2],ptr
+r-unified-slot-20261005/3953-entry.json,0,json,notifier_call_chain.arguments[3],i32
+r-unified-slot-20261005/3953-entry.json,0,json,notifier_call_chain.arguments[4],ptr
+r-unified-slot-20261005/3953-entry.json,0,json,notifier_call_chain.btf_func,40000
+r-unified-slot-20261005/3953-entry.json,0,json,notifier_call_chain.btf_proto,20290
+r-unified-slot-20261005/3953-entry.json,0,json,notifier_call_chain.entry,ebpfos_function_entry
+r-unified-slot-20261005/3953-entry.json,0,json,notifier_call_chain.entry_calling_convention,0
+r-unified-slot-20261005/3953-entry.json,0,json,notifier_call_chain.result,i32
+r-unified-slot-20261005/3953-entry.json,0,json,notifier_call_chain.source_calling_convention,8
+r-unified-slot-20261005/13600-entry.json,0,json,mnt_drop_write.arguments.length,1
+r-unified-slot-20261005/13600-entry.json,0,json,mnt_drop_write.arguments[0],ptr
+r-unified-slot-20261005/13600-entry.json,0,json,mnt_drop_write.btf_func,39490
+r-unified-slot-20261005/13600-entry.json,0,json,mnt_drop_write.btf_proto,17725
+r-unified-slot-20261005/13600-entry.json,0,json,mnt_drop_write.entry,ebpfos_function_entry
+r-unified-slot-20261005/13600-entry.json,0,json,mnt_drop_write.entry_calling_convention,0
+r-unified-slot-20261005/13600-entry.json,0,json,mnt_drop_write.result,void
+r-unified-slot-20261005/13600-entry.json,0,json,mnt_drop_write.source_calling_convention,0
+r-unified-slot-20261005/14379-entry.json,0,json,load_elf_phdrs.arguments.length,2
+r-unified-slot-20261005/14379-entry.json,0,json,load_elf_phdrs.arguments[0],ptr
+r-unified-slot-20261005/14379-entry.json,0,json,load_elf_phdrs.arguments[1],ptr
+r-unified-slot-20261005/14379-entry.json,0,json,load_elf_phdrs.btf_func,38795
+r-unified-slot-20261005/14379-entry.json,0,json,load_elf_phdrs.btf_proto,19853
+r-unified-slot-20261005/14379-entry.json,0,json,load_elf_phdrs.entry,ebpfos_function_entry
+r-unified-slot-20261005/14379-entry.json,0,json,load_elf_phdrs.entry_calling_convention,0
+r-unified-slot-20261005/14379-entry.json,0,json,load_elf_phdrs.result,ptr
+r-unified-slot-20261005/14379-entry.json,0,json,load_elf_phdrs.source_calling_convention,8
+r-unified-slot-20261005/13520-entry.json,0,json,__file_ref_put.arguments.length,2
+r-unified-slot-20261005/13520-entry.json,0,json,__file_ref_put.arguments[0],ptr
+r-unified-slot-20261005/13520-entry.json,0,json,__file_ref_put.arguments[1],i64
+r-unified-slot-20261005/13520-entry.json,0,json,__file_ref_put.btf_func,24327
+r-unified-slot-20261005/13520-entry.json,0,json,__file_ref_put.btf_proto,13868
+r-unified-slot-20261005/13520-entry.json,0,json,__file_ref_put.entry,ebpfos_function_entry
+r-unified-slot-20261005/13520-entry.json,0,json,__file_ref_put.entry_calling_convention,0
+r-unified-slot-20261005/13520-entry.json,0,json,__file_ref_put.result,i1
+r-unified-slot-20261005/13520-entry.json,0,json,__file_ref_put.source_calling_convention,0
+r-unified-slot-20261005/3125-entry.json,0,json,ptrace_may_access.arguments.length,2
+r-unified-slot-20261005/3125-entry.json,0,json,ptrace_may_access.arguments[0],ptr
+r-unified-slot-20261005/3125-entry.json,0,json,ptrace_may_access.arguments[1],i32
+r-unified-slot-20261005/3125-entry.json,0,json,ptrace_may_access.btf_func,42545
+r-unified-slot-20261005/3125-entry.json,0,json,ptrace_may_access.btf_proto,21040
+r-unified-slot-20261005/3125-entry.json,0,json,ptrace_may_access.entry,ebpfos_function_entry
+r-unified-slot-20261005/3125-entry.json,0,json,ptrace_may_access.entry_calling_convention,0
+r-unified-slot-20261005/3125-entry.json,0,json,ptrace_may_access.result,i1
+r-unified-slot-20261005/3125-entry.json,0,json,ptrace_may_access.source_calling_convention,0
+r-unified-slot-20261005/6355-entry.json,0,json,hrtimer_reprogram.error,native_argument_count
+r-unified-slot-20261005/11898-entry.json,0,json,pmd_install.arguments.length,3
+r-unified-slot-20261005/11898-entry.json,0,json,pmd_install.arguments[0],ptr
+r-unified-slot-20261005/11898-entry.json,0,json,pmd_install.arguments[1],ptr
+r-unified-slot-20261005/11898-entry.json,0,json,pmd_install.arguments[2],ptr
+r-unified-slot-20261005/11898-entry.json,0,json,pmd_install.btf_func,41625
+r-unified-slot-20261005/11898-entry.json,0,json,pmd_install.btf_proto,20701
+r-unified-slot-20261005/11898-entry.json,0,json,pmd_install.entry,ebpfos_function_entry
+r-unified-slot-20261005/11898-entry.json,0,json,pmd_install.entry_calling_convention,0
+r-unified-slot-20261005/11898-entry.json,0,json,pmd_install.result,void
+r-unified-slot-20261005/11898-entry.json,0,json,pmd_install.source_calling_convention,0
+r-unified-slot-20261005/18255-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: serial8250_start_tx: slot_argument_not_scalar
+r-unified-slot-20261005/18255-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/18255/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/18255/entry-0.bc"
+r-unified-slot-20261005/18255-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/18255-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/13519-entry.json,0,json,file_close_fd_locked.arguments.length,2
+r-unified-slot-20261005/13519-entry.json,0,json,file_close_fd_locked.arguments[0],ptr
+r-unified-slot-20261005/13519-entry.json,0,json,file_close_fd_locked.arguments[1],i32
+r-unified-slot-20261005/13519-entry.json,0,json,file_close_fd_locked.btf_func,34885
+r-unified-slot-20261005/13519-entry.json,0,json,file_close_fd_locked.btf_proto,18256
+r-unified-slot-20261005/13519-entry.json,0,json,file_close_fd_locked.entry,ebpfos_function_entry
+r-unified-slot-20261005/13519-entry.json,0,json,file_close_fd_locked.entry_calling_convention,0
+r-unified-slot-20261005/13519-entry.json,0,json,file_close_fd_locked.result,ptr
+r-unified-slot-20261005/13519-entry.json,0,json,file_close_fd_locked.source_calling_convention,0
+r-unified-slot-20261005/3542-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: pid_vnr: slot_argument_not_scalar
+r-unified-slot-20261005/3542-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/3542/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/3542/entry-0.bc"
+r-unified-slot-20261005/3542-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/3542-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/12357-entry.json,0,json,insert_vm_struct.arguments.length,2
+r-unified-slot-20261005/12357-entry.json,0,json,insert_vm_struct.arguments[0],ptr
+r-unified-slot-20261005/12357-entry.json,0,json,insert_vm_struct.arguments[1],ptr
+r-unified-slot-20261005/12357-entry.json,0,json,insert_vm_struct.btf_func,37184
+r-unified-slot-20261005/12357-entry.json,0,json,insert_vm_struct.btf_proto,19261
+r-unified-slot-20261005/12357-entry.json,0,json,insert_vm_struct.entry,ebpfos_function_entry
+r-unified-slot-20261005/12357-entry.json,0,json,insert_vm_struct.entry_calling_convention,0
+r-unified-slot-20261005/12357-entry.json,0,json,insert_vm_struct.result,i32
+r-unified-slot-20261005/12357-entry.json,0,json,insert_vm_struct.source_calling_convention,0
+r-unified-slot-20261005/2297-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: arch_uprobe_clear_state: slot_argument_not_scalar
+r-unified-slot-20261005/2297-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/2297/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/2297/entry-0.bc"
+r-unified-slot-20261005/2297-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/2297-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/13663-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: do_new_mount: slot_argument_not_scalar
+r-unified-slot-20261005/13663-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/13663/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/13663/entry-0.bc"
+r-unified-slot-20261005/13663-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/13663-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/1293-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: copy_thread: slot_argument_not_scalar
+r-unified-slot-20261005/1293-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/1293/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/1293/entry-0.bc"
+r-unified-slot-20261005/1293-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/1293-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/5816-entry.json,0,json,rcu_gp_kthread_wake.arguments.length,0
+r-unified-slot-20261005/5816-entry.json,0,json,rcu_gp_kthread_wake.btf_func,43062
+r-unified-slot-20261005/5816-entry.json,0,json,rcu_gp_kthread_wake.btf_proto,822
+r-unified-slot-20261005/5816-entry.json,0,json,rcu_gp_kthread_wake.entry,ebpfos_function_entry
+r-unified-slot-20261005/5816-entry.json,0,json,rcu_gp_kthread_wake.entry_calling_convention,0
+r-unified-slot-20261005/5816-entry.json,0,json,rcu_gp_kthread_wake.result,void
+r-unified-slot-20261005/5816-entry.json,0,json,rcu_gp_kthread_wake.source_calling_convention,8
+r-unified-slot-20261005/17705-entry.json,0,json,tty_port_tty_get.arguments.length,1
+r-unified-slot-20261005/17705-entry.json,0,json,tty_port_tty_get.arguments[0],ptr
+r-unified-slot-20261005/17705-entry.json,0,json,tty_port_tty_get.btf_func,47871
+r-unified-slot-20261005/17705-entry.json,0,json,tty_port_tty_get.btf_proto,22593
+r-unified-slot-20261005/17705-entry.json,0,json,tty_port_tty_get.entry,ebpfos_function_entry
+r-unified-slot-20261005/17705-entry.json,0,json,tty_port_tty_get.entry_calling_convention,0
+r-unified-slot-20261005/17705-entry.json,0,json,tty_port_tty_get.result,ptr
+r-unified-slot-20261005/17705-entry.json,0,json,tty_port_tty_get.source_calling_convention,0
+r-unified-slot-20261005/18334-entry.json,0,json,extract_entropy.error,native_argument_count
+r-unified-slot-20261005/12893-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: mount_capable: slot_argument_not_scalar
+r-unified-slot-20261005/12893-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/12893/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/12893/entry-0.bc"
+r-unified-slot-20261005/12893-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/12893-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/18325-entry.json,0,json,memory_open.arguments.length,2
+r-unified-slot-20261005/18325-entry.json,0,json,memory_open.arguments[0],ptr
+r-unified-slot-20261005/18325-entry.json,0,json,memory_open.arguments[1],ptr
+r-unified-slot-20261005/18325-entry.json,0,json,memory_open.btf_func,39312
+r-unified-slot-20261005/18325-entry.json,0,json,memory_open.btf_proto,17056
+r-unified-slot-20261005/18325-entry.json,0,json,memory_open.entry,ebpfos_function_entry
+r-unified-slot-20261005/18325-entry.json,0,json,memory_open.entry_calling_convention,0
+r-unified-slot-20261005/18325-entry.json,0,json,memory_open.result,i32
+r-unified-slot-20261005/18325-entry.json,0,json,memory_open.source_calling_convention,0
+r-unified-slot-20261005/12350-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: __mmap_complete: slot_argument_not_scalar
+r-unified-slot-20261005/12350-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/12350/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/12350/entry-0.bc"
+r-unified-slot-20261005/12350-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/12350-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/12349-entry.json,0,json,mmap_region.arguments.length,6
+r-unified-slot-20261005/12349-entry.json,0,json,mmap_region.arguments[0],ptr
+r-unified-slot-20261005/12349-entry.json,0,json,mmap_region.arguments[1],i64
+r-unified-slot-20261005/12349-entry.json,0,json,mmap_region.arguments[2],i64
+r-unified-slot-20261005/12349-entry.json,0,json,mmap_region.arguments[3],i64
+r-unified-slot-20261005/12349-entry.json,0,json,mmap_region.arguments[4],i64
+r-unified-slot-20261005/12349-entry.json,0,json,mmap_region.arguments[5],ptr
+r-unified-slot-20261005/12349-entry.json,0,json,mmap_region.btf_func,39462
+r-unified-slot-20261005/12349-entry.json,0,json,mmap_region.btf_proto,20123
+r-unified-slot-20261005/12349-entry.json,0,json,mmap_region.entry,ebpfos_function_entry
+r-unified-slot-20261005/12349-entry.json,0,json,mmap_region.entry_calling_convention,0
+r-unified-slot-20261005/12349-entry.json,0,json,mmap_region.result,i64
+r-unified-slot-20261005/12349-entry.json,0,json,mmap_region.source_calling_convention,0
+r-unified-slot-20261005/15012-entry.json,0,json,get_vfs_caps_from_disk.arguments.length,3
+r-unified-slot-20261005/15012-entry.json,0,json,get_vfs_caps_from_disk.arguments[0],ptr
+r-unified-slot-20261005/15012-entry.json,0,json,get_vfs_caps_from_disk.arguments[1],ptr
+r-unified-slot-20261005/15012-entry.json,0,json,get_vfs_caps_from_disk.arguments[2],ptr
+r-unified-slot-20261005/15012-entry.json,0,json,get_vfs_caps_from_disk.btf_func,36184
+r-unified-slot-20261005/15012-entry.json,0,json,get_vfs_caps_from_disk.btf_proto,18876
+r-unified-slot-20261005/15012-entry.json,0,json,get_vfs_caps_from_disk.entry,ebpfos_function_entry
+r-unified-slot-20261005/15012-entry.json,0,json,get_vfs_caps_from_disk.entry_calling_convention,0
+r-unified-slot-20261005/15012-entry.json,0,json,get_vfs_caps_from_disk.result,i32
+r-unified-slot-20261005/15012-entry.json,0,json,get_vfs_caps_from_disk.source_calling_convention,0
+r-unified-slot-20261005/14958-entry.json,0,json,tracefs_d_revalidate.arguments.length,4
+r-unified-slot-20261005/14958-entry.json,0,json,tracefs_d_revalidate.arguments[0],ptr
+r-unified-slot-20261005/14958-entry.json,0,json,tracefs_d_revalidate.arguments[1],ptr
+r-unified-slot-20261005/14958-entry.json,0,json,tracefs_d_revalidate.arguments[2],ptr
+r-unified-slot-20261005/14958-entry.json,0,json,tracefs_d_revalidate.arguments[3],i32
+r-unified-slot-20261005/14958-entry.json,0,json,tracefs_d_revalidate.btf_func,47414
+r-unified-slot-20261005/14958-entry.json,0,json,tracefs_d_revalidate.btf_proto,22448
+r-unified-slot-20261005/14958-entry.json,0,json,tracefs_d_revalidate.entry,ebpfos_function_entry
+r-unified-slot-20261005/14958-entry.json,0,json,tracefs_d_revalidate.entry_calling_convention,0
+r-unified-slot-20261005/14958-entry.json,0,json,tracefs_d_revalidate.result,i32
+r-unified-slot-20261005/14958-entry.json,0,json,tracefs_d_revalidate.source_calling_convention,0
+r-unified-slot-20261005/12821-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: __x64_sys_sendfile64: slot_result_not_u32_or_void
+r-unified-slot-20261005/12821-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/12821/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/12821/entry-0.bc"
+r-unified-slot-20261005/12821-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/12821-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/12998-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: free_bprm: slot_argument_not_scalar
+r-unified-slot-20261005/12998-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/12998/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/12998/entry-0.bc"
+r-unified-slot-20261005/12998-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/12998-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/11402-entry.json,0,json,strndup_user.arguments.length,2
+r-unified-slot-20261005/11402-entry.json,0,json,strndup_user.arguments[0],ptr
+r-unified-slot-20261005/11402-entry.json,0,json,strndup_user.arguments[1],i64
+r-unified-slot-20261005/11402-entry.json,0,json,strndup_user.btf_func,45442
+r-unified-slot-20261005/11402-entry.json,0,json,strndup_user.btf_proto,22036
+r-unified-slot-20261005/11402-entry.json,0,json,strndup_user.entry,ebpfos_function_entry
+r-unified-slot-20261005/11402-entry.json,0,json,strndup_user.entry_calling_convention,0
+r-unified-slot-20261005/11402-entry.json,0,json,strndup_user.result,ptr
+r-unified-slot-20261005/11402-entry.json,0,json,strndup_user.source_calling_convention,0
+r-unified-slot-20261005/11453-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: mod_node_page_state: slot_argument_not_scalar
+r-unified-slot-20261005/11453-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/11453/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/11453/entry-0.bc"
+r-unified-slot-20261005/11453-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/11453-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/11627-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: pcpu_chunk_refresh_hint: slot_argument_not_scalar
+r-unified-slot-20261005/11627-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/11627/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/11627/entry-0.bc"
+r-unified-slot-20261005/11627-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/11627-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/13277-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: d_op_flags: slot_argument_not_scalar
+r-unified-slot-20261005/13277-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/13277/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/13277/entry-0.bc"
+r-unified-slot-20261005/13277-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/13277-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/6198-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: set_normalized_timespec64: slot_argument_not_scalar
+r-unified-slot-20261005/6198-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/6198/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/6198/entry-0.bc"
+r-unified-slot-20261005/6198-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/6198-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/12181-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: folio_remove_rmap_ptes: slot_argument_not_scalar
+r-unified-slot-20261005/12181-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/12181/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/12181/entry-0.bc"
+r-unified-slot-20261005/12181-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/12181-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/13053-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: generic_permission: slot_argument_not_scalar
+r-unified-slot-20261005/13053-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/13053/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/13053/entry-0.bc"
+r-unified-slot-20261005/13053-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/13053-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/12124-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: pte_offset_map_rw_nolock: slot_result_not_u32_or_void
+r-unified-slot-20261005/12124-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/12124/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/12124/entry-0.bc"
+r-unified-slot-20261005/12124-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/12124-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/build.tsv,0,json,rows,1031
+r-unified-slot-20261005/build.tsv,0,json,columns.length,6
+r-unified-slot-20261005/build.tsv,0,json,columns[0],id
+r-unified-slot-20261005/build.tsv,0,json,columns[1],function
+r-unified-slot-20261005/build.tsv,0,json,columns[2],stage
+r-unified-slot-20261005/build.tsv,0,json,columns[3],reason
+r-unified-slot-20261005/build.tsv,0,json,columns[4],entry
+r-unified-slot-20261005/build.tsv,0,json,columns[5],object
+r-unified-slot-20261005/build.tsv,0,json,malformed_rows,0
+r-unified-slot-20261005/build.tsv,0,json,header_recognized,true
+r-unified-slot-20261005/build.tsv,0,json,schema_known,true
+r-unified-slot-20261005/build.tsv,0,json,schema_source,named header
+r-unified-slot-20261005/build.tsv,0,json,counts.stage.entry,938
+r-unified-slot-20261005/build.tsv,0,json,counts.stage.built,60
+r-unified-slot-20261005/build.tsv,0,json,counts.stage.codegen,32
+r-unified-slot-20261005/build.tsv,0,json,counts.stage.lower,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: ____fput: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: ___d_drop: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: ___free_pages: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.native_argument_count,16
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: ___task_rq_lock: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.,60
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __alloc_frozen_pages_noprof: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __anon_vma_interval_tree_augment_rotate: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __anon_vma_prepare: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __cleanup_sighand: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __common_interrupt: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __d_alloc: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __d_free: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __d_instantiate: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __d_lookup: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __d_lookup_rcu: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __d_lookup_unhash: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __d_rehash: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.<inline asm>:1:2: error: invalid register/token name,17
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __dentry_kill: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __dequeue_entity: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.native_parameter_type,4
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __do_fault: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __do_pipe_flags: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __do_wait: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __enqueue_entity: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __file_ref_put: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __filename_parentat: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: Branch target out of insn range,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.opt: /workspaces/repository/.build/r-f696-route/unified/units/units/11112.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __follow_mount_rcu: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __fput: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __fput_deferred: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __free_frozen_pages: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.native_btf_function_count_0,18
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __fs_parse: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __get_file_rcu: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __get_unmapped_area: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __get_user_pages: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __get_vm_area_node: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __handle_irq_event_percpu: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __hrtimer_get_next_event: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __hrtimer_run_queues: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __hrtimer_setup: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __kernel_read: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __kmalloc_cache_node_noprof: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __kmalloc_cache_noprof: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __kmalloc_node_noprof: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __kmalloc_node_track_caller_noprof: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __kmalloc_noprof: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __kmem_cache_free_bulk: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __kvmalloc_node_noprof: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __legitimize_mnt: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __legitimize_path: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2158856457,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __lookup_mnt: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __lookup_slow: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __mark_inode_dirty: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __mmap_complete: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __mmdrop: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __mod_zone_page_state: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __note_gp_changes: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __ns_ref_active_get: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __ns_ref_active_put: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __page_cache_release: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __pmd_alloc: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __pte_alloc: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __pte_offset_map: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __ptrace_may_access: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __pud_alloc: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __put_anon_vma: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __put_cred: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __put_unused_fd: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __queue_delayed_work: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __queue_work: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __remove_hrtimer: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __remove_shared_vm_struct: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __resched_curr: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __sched_balance_update_blocked_averages: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __send_signal_locked: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __set_current_blocked: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __set_task_blocked: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __set_task_comm: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __sigqueue_free: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __smp_call_single_queue: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __split_vma: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __start_dirop: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __sysvec_apic_timer_interrupt: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __sysvec_call_function_single: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __task_pid_nr_ns: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __traverse_mounts: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __try_to_del_timer_sync: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __uart_start: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __unlock_mount: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __update_load_avg_blocked_se: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __update_load_avg_cfs_rq: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __update_load_avg_se: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __vfs_getxattr: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __vm_enough_memory: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/mm/vma.c:3285:8: in function __vm_munmap void (i64, i64, i1, ptr): 0x653b948f4d90: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/vma.c:3285:8 too many arguments",1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __vma_link_file: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __vma_start_exclude_readers: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __vma_start_write: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __vmalloc_node_noprof: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __vmalloc_node_range_noprof: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __vmap_pages_range_noflush: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __vmf_anon_prepare: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __wake_up_bit: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __wake_up_common: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __wake_up_common_lock: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __x64_sys_arch_prctl: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __x64_sys_brk: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __x64_sys_clone: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __x64_sys_close: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __x64_sys_dup2: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __x64_sys_execve: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __x64_sys_exit_group: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __x64_sys_fcntl: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __x64_sys_getrandom: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __x64_sys_mmap: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __x64_sys_mount: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __x64_sys_newfstatat: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __x64_sys_newuname: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __x64_sys_openat: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __x64_sys_prctl: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __x64_sys_prlimit64: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __x64_sys_rseq: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __x64_sys_rt_sigaction: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __x64_sys_sendfile64: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __x64_sys_symlink: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __x64_sys_wait4: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __zap_vma_range: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: __zone_watermark_ok: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: _get_random_bytes: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: _install_special_mapping: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: _raw_read_lock: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: _raw_read_unlock: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: _raw_spin_lock: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: _raw_spin_lock_irq: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: _raw_spin_lock_irqsave: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: _raw_spin_trylock: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: _raw_spin_unlock: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: _raw_spin_unlock_irq: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: _raw_spin_unlock_irqrestore: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: _raw_write_lock_irq: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: _raw_write_unlock_irq: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: account_process_tick: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: account_system_time: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: acct_arg_size: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: activate_task: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: add_device_randomness: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: unimplemented opcode: 22,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: add_timer_on: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: add_wait_queue: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: alloc_bprm: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: alloc_empty_file: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: alloc_file: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: alloc_file_clone: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: alloc_file_pseudo: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: alloc_fs_context: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: alloc_inode: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: alloc_new_pud: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: alloc_pid: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: alloc_pipe_info: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: alloc_vfsmnt: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: alloc_vmap_area: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: anon_pipe_buf_release: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: anon_pipe_put_page: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: anon_pipe_read: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: anon_pipe_write: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: anon_vma_clone: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: anon_vma_fork: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: anon_vma_interval_tree_insert: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: anon_vma_interval_tree_remove: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: apic_ack_edge: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: apic_ack_irq: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: arch_align_stack: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: arch_do_signal_or_restart: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: arch_get_unmapped_area_topdown: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: arch_pick_mmap_layout: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{ax}' at line 3221117,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: arch_uprobe_clear_state: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: assign_work: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: atime_needs_update: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: attach_entity_load_avg: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: attach_recursive_mnt: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: autoremove_wake_function: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: avg_vruntime: slot_result_not_u32_or_void,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: begin_new_exec: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: blake2s_compress: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: blake2s_update: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: bprm_execve: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: bprm_stack_limits: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: calc_global_load_tick: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: calc_wheel_index: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: call_proc_get_link: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: call_rcu: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: call_timer_fn: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: can_vma_merge_left: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: scalar slot lowering: can_vma_merge_right: slot_argument_not_scalar,1
+r-unified-slot-20261005/build.tsv,0,json,counts.reason.[other values],721
+r-unified-slot-20261005/build.tsv,0,json,outcomes.length,1031
+r-unified-slot-20261005/build.tsv,0,json,small_rows.length,0
+r-unified-slot-20261005/13523-entry.json,0,json,sane_fdtable_size.error,native_btf_function_count_0
+r-unified-slot-20261005/13763-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: __vfs_getxattr: slot_result_not_u32_or_void
+r-unified-slot-20261005/13763-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/13763/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/13763/entry-0.bc"
+r-unified-slot-20261005/13763-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/13763-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/13284-entry.json,0,json,d_lru_add.arguments.length,1
+r-unified-slot-20261005/13284-entry.json,0,json,d_lru_add.arguments[0],ptr
+r-unified-slot-20261005/13284-entry.json,0,json,d_lru_add.btf_func,32955
+r-unified-slot-20261005/13284-entry.json,0,json,d_lru_add.btf_proto,13230
+r-unified-slot-20261005/13284-entry.json,0,json,d_lru_add.entry,ebpfos_function_entry
+r-unified-slot-20261005/13284-entry.json,0,json,d_lru_add.entry_calling_convention,0
+r-unified-slot-20261005/13284-entry.json,0,json,d_lru_add.result,void
+r-unified-slot-20261005/13284-entry.json,0,json,d_lru_add.source_calling_convention,8
+r-unified-slot-20261005/13531-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: fdget_raw: slot_result_not_u32_or_void
+r-unified-slot-20261005/13531-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/13531/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/13531/entry-0.bc"
+r-unified-slot-20261005/13531-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/13531-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/12020-entry.json,0,json,mlock_future_ok.arguments.length,3
+r-unified-slot-20261005/12020-entry.json,0,json,mlock_future_ok.arguments[0],ptr
+r-unified-slot-20261005/12020-entry.json,0,json,mlock_future_ok.arguments[1],i1
+r-unified-slot-20261005/12020-entry.json,0,json,mlock_future_ok.arguments[2],i64
+r-unified-slot-20261005/12020-entry.json,0,json,mlock_future_ok.btf_func,39421
+r-unified-slot-20261005/12020-entry.json,0,json,mlock_future_ok.btf_proto,20114
+r-unified-slot-20261005/12020-entry.json,0,json,mlock_future_ok.entry,ebpfos_function_entry
+r-unified-slot-20261005/12020-entry.json,0,json,mlock_future_ok.entry_calling_convention,0
+r-unified-slot-20261005/12020-entry.json,0,json,mlock_future_ok.result,i1
+r-unified-slot-20261005/12020-entry.json,0,json,mlock_future_ok.source_calling_convention,0
+r-unified-slot-20261005/4684-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: thread_group_cputime: slot_argument_not_scalar
+r-unified-slot-20261005/4684-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/4684/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/4684/entry-0.bc"
+r-unified-slot-20261005/4684-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/4684-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/2935-entry.json,0,json,__x64_sys_exit_group.arguments.length,1
+r-unified-slot-20261005/2935-entry.json,0,json,__x64_sys_exit_group.arguments[0],ptr
+r-unified-slot-20261005/2935-entry.json,0,json,__x64_sys_exit_group.btf_func,26095
+r-unified-slot-20261005/2935-entry.json,0,json,__x64_sys_exit_group.btf_proto,14689
+r-unified-slot-20261005/2935-entry.json,0,json,__x64_sys_exit_group.entry,ebpfos_function_entry
+r-unified-slot-20261005/2935-entry.json,0,json,__x64_sys_exit_group.entry_calling_convention,0
+r-unified-slot-20261005/2935-entry.json,0,json,__x64_sys_exit_group.result,i64
+r-unified-slot-20261005/2935-entry.json,0,json,__x64_sys_exit_group.source_calling_convention,0
+r-unified-slot-20261005/11775-entry.json,0,json,anon_vma_interval_tree_insert.arguments.length,2
+r-unified-slot-20261005/11775-entry.json,0,json,anon_vma_interval_tree_insert.arguments[0],ptr
+r-unified-slot-20261005/11775-entry.json,0,json,anon_vma_interval_tree_insert.arguments[1],ptr
+r-unified-slot-20261005/11775-entry.json,0,json,anon_vma_interval_tree_insert.btf_func,28837
+r-unified-slot-20261005/11775-entry.json,0,json,anon_vma_interval_tree_insert.btf_proto,15848
+r-unified-slot-20261005/11775-entry.json,0,json,anon_vma_interval_tree_insert.entry,ebpfos_function_entry
+r-unified-slot-20261005/11775-entry.json,0,json,anon_vma_interval_tree_insert.entry_calling_convention,0
+r-unified-slot-20261005/11775-entry.json,0,json,anon_vma_interval_tree_insert.result,void
+r-unified-slot-20261005/11775-entry.json,0,json,anon_vma_interval_tree_insert.source_calling_convention,0
+r-unified-slot-20261005/4473-entry.json,0,json,task_dead_fair.arguments.length,1
+r-unified-slot-20261005/4473-entry.json,0,json,task_dead_fair.arguments[0],ptr
+r-unified-slot-20261005/4473-entry.json,0,json,task_dead_fair.btf_func,45808
+r-unified-slot-20261005/4473-entry.json,0,json,task_dead_fair.btf_proto,13797
+r-unified-slot-20261005/4473-entry.json,0,json,task_dead_fair.entry,ebpfos_function_entry
+r-unified-slot-20261005/4473-entry.json,0,json,task_dead_fair.entry_calling_convention,0
+r-unified-slot-20261005/4473-entry.json,0,json,task_dead_fair.result,void
+r-unified-slot-20261005/4473-entry.json,0,json,task_dead_fair.source_calling_convention,0
+r-unified-slot-20261005/12969-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: setup_arg_pages: slot_argument_not_scalar
+r-unified-slot-20261005/12969-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/12969/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/12969/entry-0.bc"
+r-unified-slot-20261005/12969-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/12969-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/4997-entry.json,0,json,up_write.arguments.length,1
+r-unified-slot-20261005/4997-entry.json,0,json,up_write.arguments[0],ptr
+r-unified-slot-20261005/4997-entry.json,0,json,up_write.btf_func,48231
+r-unified-slot-20261005/4997-entry.json,0,json,up_write.btf_proto,17909
+r-unified-slot-20261005/4997-entry.json,0,json,up_write.entry,ebpfos_function_entry
+r-unified-slot-20261005/4997-entry.json,0,json,up_write.entry_calling_convention,0
+r-unified-slot-20261005/4997-entry.json,0,json,up_write.result,void
+r-unified-slot-20261005/4997-entry.json,0,json,up_write.source_calling_convention,0
+r-unified-slot-20261005/12978-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: copy_string_kernel: slot_argument_not_scalar
+r-unified-slot-20261005/12978-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/12978/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/12978/entry-0.bc"
+r-unified-slot-20261005/12978-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/12978-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/1345-codegen.log,1,repeated_observation,occurrences,2
+r-unified-slot-20261005/1345-codegen.log,1,repeated_observation,last_source_line,5
+r-unified-slot-20261005/1345-codegen.log,1,observation,text,<inline asm>:1:2: error: invalid register/token name
+r-unified-slot-20261005/5882-codegen.log,1,repeated_observation,occurrences,3
+r-unified-slot-20261005/5882-codegen.log,1,repeated_observation,last_source_line,9
+r-unified-slot-20261005/5882-codegen.log,1,observation,text,<inline asm>:1:2: error: invalid register/token name
+r-unified-slot-20261005/11453-entry.json,0,json,mod_node_page_state.arguments.length,3
+r-unified-slot-20261005/11453-entry.json,0,json,mod_node_page_state.arguments[0],ptr
+r-unified-slot-20261005/11453-entry.json,0,json,mod_node_page_state.arguments[1],i32
+r-unified-slot-20261005/11453-entry.json,0,json,mod_node_page_state.arguments[2],i64
+r-unified-slot-20261005/11453-entry.json,0,json,mod_node_page_state.btf_func,39532
+r-unified-slot-20261005/11453-entry.json,0,json,mod_node_page_state.btf_proto,14106
+r-unified-slot-20261005/11453-entry.json,0,json,mod_node_page_state.entry,ebpfos_function_entry
+r-unified-slot-20261005/11453-entry.json,0,json,mod_node_page_state.entry_calling_convention,0
+r-unified-slot-20261005/11453-entry.json,0,json,mod_node_page_state.result,void
+r-unified-slot-20261005/11453-entry.json,0,json,mod_node_page_state.source_calling_convention,0
+r-unified-slot-20261005/12369-entry.json,0,json,get_free_pages_noprof.arguments.length,2
+r-unified-slot-20261005/12369-entry.json,0,json,get_free_pages_noprof.arguments[0],i32
+r-unified-slot-20261005/12369-entry.json,0,json,get_free_pages_noprof.arguments[1],i32
+r-unified-slot-20261005/12369-entry.json,0,json,get_free_pages_noprof.btf_func,36083
+r-unified-slot-20261005/12369-entry.json,0,json,get_free_pages_noprof.btf_proto,18798
+r-unified-slot-20261005/12369-entry.json,0,json,get_free_pages_noprof.entry,ebpfos_function_entry
+r-unified-slot-20261005/12369-entry.json,0,json,get_free_pages_noprof.entry_calling_convention,0
+r-unified-slot-20261005/12369-entry.json,0,json,get_free_pages_noprof.result,i64
+r-unified-slot-20261005/12369-entry.json,0,json,get_free_pages_noprof.source_calling_convention,0
+r-unified-slot-20261005/13566-entry.json,0,json,__lookup_mnt.arguments.length,2
+r-unified-slot-20261005/13566-entry.json,0,json,__lookup_mnt.arguments[0],ptr
+r-unified-slot-20261005/13566-entry.json,0,json,__lookup_mnt.arguments[1],ptr
+r-unified-slot-20261005/13566-entry.json,0,json,__lookup_mnt.btf_func,24905
+r-unified-slot-20261005/13566-entry.json,0,json,__lookup_mnt.btf_proto,14091
+r-unified-slot-20261005/13566-entry.json,0,json,__lookup_mnt.entry,ebpfos_function_entry
+r-unified-slot-20261005/13566-entry.json,0,json,__lookup_mnt.entry_calling_convention,0
+r-unified-slot-20261005/13566-entry.json,0,json,__lookup_mnt.result,ptr
+r-unified-slot-20261005/13566-entry.json,0,json,__lookup_mnt.source_calling_convention,0
+r-unified-slot-20261005/12761-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: __x64_sys_openat: slot_result_not_u32_or_void
+r-unified-slot-20261005/12761-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/12761/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/12761/entry-0.bc"
+r-unified-slot-20261005/12761-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/12761-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/12015-entry.json,0,json,vma_set_page_prot.arguments.length,1
+r-unified-slot-20261005/12015-entry.json,0,json,vma_set_page_prot.arguments[0],ptr
+r-unified-slot-20261005/12015-entry.json,0,json,vma_set_page_prot.btf_func,48863
+r-unified-slot-20261005/12015-entry.json,0,json,vma_set_page_prot.btf_proto,15966
+r-unified-slot-20261005/12015-entry.json,0,json,vma_set_page_prot.entry,ebpfos_function_entry
+r-unified-slot-20261005/12015-entry.json,0,json,vma_set_page_prot.entry_calling_convention,0
+r-unified-slot-20261005/12015-entry.json,0,json,vma_set_page_prot.result,void
+r-unified-slot-20261005/12015-entry.json,0,json,vma_set_page_prot.source_calling_convention,0
+r-unified-slot-20261005/4685-entry.json,0,json,account_process_tick.arguments.length,2
+r-unified-slot-20261005/4685-entry.json,0,json,account_process_tick.arguments[0],ptr
+r-unified-slot-20261005/4685-entry.json,0,json,account_process_tick.arguments[1],i32
+r-unified-slot-20261005/4685-entry.json,0,json,account_process_tick.btf_func,26622
+r-unified-slot-20261005/4685-entry.json,0,json,account_process_tick.btf_proto,14761
+r-unified-slot-20261005/4685-entry.json,0,json,account_process_tick.entry,ebpfos_function_entry
+r-unified-slot-20261005/4685-entry.json,0,json,account_process_tick.entry_calling_convention,0
+r-unified-slot-20261005/4685-entry.json,0,json,account_process_tick.result,void
+r-unified-slot-20261005/4685-entry.json,0,json,account_process_tick.source_calling_convention,0
+r-unified-slot-20261005/1070-entry.json,0,json,__x64_sys_mmap.arguments.length,1
+r-unified-slot-20261005/1070-entry.json,0,json,__x64_sys_mmap.arguments[0],ptr
+r-unified-slot-20261005/1070-entry.json,0,json,__x64_sys_mmap.btf_func,26230
+r-unified-slot-20261005/1070-entry.json,0,json,__x64_sys_mmap.btf_proto,14689
+r-unified-slot-20261005/1070-entry.json,0,json,__x64_sys_mmap.entry,ebpfos_function_entry
+r-unified-slot-20261005/1070-entry.json,0,json,__x64_sys_mmap.entry_calling_convention,0
+r-unified-slot-20261005/1070-entry.json,0,json,__x64_sys_mmap.result,i64
+r-unified-slot-20261005/1070-entry.json,0,json,__x64_sys_mmap.source_calling_convention,0
+r-unified-slot-20261005/11900-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: __pud_alloc: slot_argument_not_scalar
+r-unified-slot-20261005/11900-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/11900/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/11900/entry-0.bc"
+r-unified-slot-20261005/11900-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/11900-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/2740-entry.json,0,json,__cleanup_sighand.arguments.length,1
+r-unified-slot-20261005/2740-entry.json,0,json,__cleanup_sighand.arguments[0],ptr
+r-unified-slot-20261005/2740-entry.json,0,json,__cleanup_sighand.btf_func,23920
+r-unified-slot-20261005/2740-entry.json,0,json,__cleanup_sighand.btf_proto,13579
+r-unified-slot-20261005/2740-entry.json,0,json,__cleanup_sighand.entry,ebpfos_function_entry
+r-unified-slot-20261005/2740-entry.json,0,json,__cleanup_sighand.entry_calling_convention,0
+r-unified-slot-20261005/2740-entry.json,0,json,__cleanup_sighand.result,void
+r-unified-slot-20261005/2740-entry.json,0,json,__cleanup_sighand.source_calling_convention,0
+r-unified-slot-20261005/3503-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: wq_worker_sleeping: slot_argument_not_scalar
+r-unified-slot-20261005/3503-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/3503/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/3503/entry-0.bc"
+r-unified-slot-20261005/3503-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/3503-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/12359-entry.json,0,json,relocate_vma_down.arguments.length,2
+r-unified-slot-20261005/12359-entry.json,0,json,relocate_vma_down.arguments[0],ptr
+r-unified-slot-20261005/12359-entry.json,0,json,relocate_vma_down.arguments[1],i64
+r-unified-slot-20261005/12359-entry.json,0,json,relocate_vma_down.btf_func,43391
+r-unified-slot-20261005/12359-entry.json,0,json,relocate_vma_down.btf_proto,21318
+r-unified-slot-20261005/12359-entry.json,0,json,relocate_vma_down.entry,ebpfos_function_entry
+r-unified-slot-20261005/12359-entry.json,0,json,relocate_vma_down.entry_calling_convention,0
+r-unified-slot-20261005/12359-entry.json,0,json,relocate_vma_down.result,i32
+r-unified-slot-20261005/12359-entry.json,0,json,relocate_vma_down.source_calling_convention,0
+r-unified-slot-20261005/4781-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: swake_up_locked: slot_argument_not_scalar
+r-unified-slot-20261005/4781-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/4781/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/4781/entry-0.bc"
+r-unified-slot-20261005/4781-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/4781-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/15013-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: cap_bprm_creds_from_file: slot_argument_not_scalar
+r-unified-slot-20261005/15013-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/15013/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/15013/entry-0.bc"
+r-unified-slot-20261005/15013-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/15013-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/4499-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: choose_idle_cpu: slot_argument_not_scalar
+r-unified-slot-20261005/4499-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/4499/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/4499/entry-0.bc"
+r-unified-slot-20261005/4499-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/4499-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/13886-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: simple_offset_add: slot_argument_not_scalar
+r-unified-slot-20261005/13886-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/13886/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/13886/entry-0.bc"
+r-unified-slot-20261005/13886-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/13886-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/12329-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: vma_modify_flags: slot_result_not_u32_or_void
+r-unified-slot-20261005/12329-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/12329/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/12329/entry-0.bc"
+r-unified-slot-20261005/12329-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/12329-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/2934-entry.json,0,json,do_group_exit.arguments.length,1
+r-unified-slot-20261005/2934-entry.json,0,json,do_group_exit.arguments[0],i32
+r-unified-slot-20261005/2934-entry.json,0,json,do_group_exit.btf_func,33752
+r-unified-slot-20261005/2934-entry.json,0,json,do_group_exit.btf_proto,17816
+r-unified-slot-20261005/2934-entry.json,0,json,do_group_exit.entry,ebpfos_function_entry
+r-unified-slot-20261005/2934-entry.json,0,json,do_group_exit.entry_calling_convention,0
+r-unified-slot-20261005/2934-entry.json,0,json,do_group_exit.result,void
+r-unified-slot-20261005/2934-entry.json,0,json,do_group_exit.source_calling_convention,0
+r-unified-slot-20261005/2721-entry.json,0,json,put_task_stack.arguments.length,1
+r-unified-slot-20261005/2721-entry.json,0,json,put_task_stack.arguments[0],ptr
+r-unified-slot-20261005/2721-entry.json,0,json,put_task_stack.btf_func,42645
+r-unified-slot-20261005/2721-entry.json,0,json,put_task_stack.btf_proto,14216
+r-unified-slot-20261005/2721-entry.json,0,json,put_task_stack.entry,ebpfos_function_entry
+r-unified-slot-20261005/2721-entry.json,0,json,put_task_stack.entry_calling_convention,0
+r-unified-slot-20261005/2721-entry.json,0,json,put_task_stack.result,void
+r-unified-slot-20261005/2721-entry.json,0,json,put_task_stack.source_calling_convention,0
+r-unified-slot-20261005/13094-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: path_lookupat: slot_argument_not_scalar
+r-unified-slot-20261005/13094-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/13094/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/13094/entry-0.bc"
+r-unified-slot-20261005/13094-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/13094-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/17539-entry.json,0,json,tty_update_time.arguments.length,2
+r-unified-slot-20261005/17539-entry.json,0,json,tty_update_time.arguments[0],ptr
+r-unified-slot-20261005/17539-entry.json,0,json,tty_update_time.arguments[1],i1
+r-unified-slot-20261005/17539-entry.json,0,json,tty_update_time.btf_func,47909
+r-unified-slot-20261005/17539-entry.json,0,json,tty_update_time.btf_proto,22610
+r-unified-slot-20261005/17539-entry.json,0,json,tty_update_time.entry,ebpfos_function_entry
+r-unified-slot-20261005/17539-entry.json,0,json,tty_update_time.entry_calling_convention,0
+r-unified-slot-20261005/17539-entry.json,0,json,tty_update_time.result,void
+r-unified-slot-20261005/17539-entry.json,0,json,tty_update_time.source_calling_convention,8
+r-unified-slot-20261005/4466-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: select_task_rq_fair: slot_argument_not_scalar
+r-unified-slot-20261005/4466-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/4466/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/4466/entry-0.bc"
+r-unified-slot-20261005/4466-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/4466-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/12216-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: __vmalloc_node_range_noprof: slot_result_not_u32_or_void
+r-unified-slot-20261005/12216-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/12216/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/12216/entry-0.bc"
+r-unified-slot-20261005/12216-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/12216-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/13026-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: anon_pipe_write: slot_result_not_u32_or_void
+r-unified-slot-20261005/13026-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/13026/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/13026/entry-0.bc"
+r-unified-slot-20261005/13026-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/13026-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/19073-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: devtmpfs_init_fs_context: slot_argument_not_scalar
+r-unified-slot-20261005/19073-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/19073/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/19073/entry-0.bc"
+r-unified-slot-20261005/19073-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/19073-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/13438-entry.json,0,json,get_next_ino.arguments.length,0
+r-unified-slot-20261005/13438-entry.json,0,json,get_next_ino.btf_func,36112
+r-unified-slot-20261005/13438-entry.json,0,json,get_next_ino.btf_proto,2259
+r-unified-slot-20261005/13438-entry.json,0,json,get_next_ino.entry,ebpfos_function_entry
+r-unified-slot-20261005/13438-entry.json,0,json,get_next_ino.entry_calling_convention,0
+r-unified-slot-20261005/13438-entry.json,0,json,get_next_ino.result,i32
+r-unified-slot-20261005/13438-entry.json,0,json,get_next_ino.source_calling_convention,0
+r-unified-slot-20261005/12825-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: __fput_deferred: slot_argument_not_scalar
+r-unified-slot-20261005/12825-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/12825/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/12825/entry-0.bc"
+r-unified-slot-20261005/12825-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/12825-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/5056-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: _raw_read_lock: slot_argument_not_scalar
+r-unified-slot-20261005/5056-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/5056/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/5056/entry-0.bc"
+r-unified-slot-20261005/5056-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/5056-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/4382-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: sched_ttwu_pending: slot_argument_not_scalar
+r-unified-slot-20261005/4382-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/4382/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/4382/entry-0.bc"
+r-unified-slot-20261005/4382-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/4382-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/12085-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: get_old_pud: slot_result_not_u32_or_void
+r-unified-slot-20261005/12085-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/12085/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/12085/entry-0.bc"
+r-unified-slot-20261005/12085-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/12085-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/2917-5.log,7,observation,text,indirect_target	do_exit	panic	native_import
+r-unified-slot-20261005/11926-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: __vmf_anon_prepare: slot_argument_not_scalar
+r-unified-slot-20261005/11926-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/11926/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/11926/entry-0.bc"
+r-unified-slot-20261005/11926-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/11926-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/12624-entry.json,0,json,kvfree_rcu_cb.arguments.length,1
+r-unified-slot-20261005/12624-entry.json,0,json,kvfree_rcu_cb.arguments[0],ptr
+r-unified-slot-20261005/12624-entry.json,0,json,kvfree_rcu_cb.btf_func,38592
+r-unified-slot-20261005/12624-entry.json,0,json,kvfree_rcu_cb.btf_proto,13577
+r-unified-slot-20261005/12624-entry.json,0,json,kvfree_rcu_cb.entry,ebpfos_function_entry
+r-unified-slot-20261005/12624-entry.json,0,json,kvfree_rcu_cb.entry_calling_convention,0
+r-unified-slot-20261005/12624-entry.json,0,json,kvfree_rcu_cb.result,void
+r-unified-slot-20261005/12624-entry.json,0,json,kvfree_rcu_cb.source_calling_convention,0
+r-unified-slot-20261005/11936-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: set_pte_range: slot_argument_not_scalar
+r-unified-slot-20261005/11936-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/11936/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/11936/entry-0.bc"
+r-unified-slot-20261005/11936-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/11936-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/6731-entry.json,0,json,__smp_call_single_queue.arguments.length,2
+r-unified-slot-20261005/6731-entry.json,0,json,__smp_call_single_queue.arguments[0],i32
+r-unified-slot-20261005/6731-entry.json,0,json,__smp_call_single_queue.arguments[1],ptr
+r-unified-slot-20261005/6731-entry.json,0,json,__smp_call_single_queue.btf_func,25515
+r-unified-slot-20261005/6731-entry.json,0,json,__smp_call_single_queue.btf_proto,14322
+r-unified-slot-20261005/6731-entry.json,0,json,__smp_call_single_queue.entry,ebpfos_function_entry
+r-unified-slot-20261005/6731-entry.json,0,json,__smp_call_single_queue.entry_calling_convention,0
+r-unified-slot-20261005/6731-entry.json,0,json,__smp_call_single_queue.result,void
+r-unified-slot-20261005/6731-entry.json,0,json,__smp_call_single_queue.source_calling_convention,0
+r-unified-slot-20261005/11129-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: folio_add_lru_vma: slot_argument_not_scalar
+r-unified-slot-20261005/11129-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/11129/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/11129/entry-0.bc"
+r-unified-slot-20261005/11129-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/11129-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/4627-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: __update_load_avg_se: slot_argument_not_scalar
+r-unified-slot-20261005/4627-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/4627/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/4627/entry-0.bc"
+r-unified-slot-20261005/4627-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/4627-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/10589-entry.json,0,json,perf_event_exit_task_context.arguments.length,2
+r-unified-slot-20261005/10589-entry.json,0,json,perf_event_exit_task_context.arguments[0],ptr
+r-unified-slot-20261005/10589-entry.json,0,json,perf_event_exit_task_context.arguments[1],i1
+r-unified-slot-20261005/10589-entry.json,0,json,perf_event_exit_task_context.btf_func,40908
+r-unified-slot-20261005/10589-entry.json,0,json,perf_event_exit_task_context.btf_proto,20526
+r-unified-slot-20261005/10589-entry.json,0,json,perf_event_exit_task_context.entry,ebpfos_function_entry
+r-unified-slot-20261005/10589-entry.json,0,json,perf_event_exit_task_context.entry_calling_convention,0
+r-unified-slot-20261005/10589-entry.json,0,json,perf_event_exit_task_context.result,void
+r-unified-slot-20261005/10589-entry.json,0,json,perf_event_exit_task_context.source_calling_convention,8
+r-unified-slot-20261005/4461-entry.json,0,json,wakeup_preempt_fair.arguments.length,3
+r-unified-slot-20261005/4461-entry.json,0,json,wakeup_preempt_fair.arguments[0],ptr
+r-unified-slot-20261005/4461-entry.json,0,json,wakeup_preempt_fair.arguments[1],ptr
+r-unified-slot-20261005/4461-entry.json,0,json,wakeup_preempt_fair.arguments[2],i32
+r-unified-slot-20261005/4461-entry.json,0,json,wakeup_preempt_fair.btf_func,49090
+r-unified-slot-20261005/4461-entry.json,0,json,wakeup_preempt_fair.btf_proto,23017
+r-unified-slot-20261005/4461-entry.json,0,json,wakeup_preempt_fair.entry,ebpfos_function_entry
+r-unified-slot-20261005/4461-entry.json,0,json,wakeup_preempt_fair.entry_calling_convention,0
+r-unified-slot-20261005/4461-entry.json,0,json,wakeup_preempt_fair.result,void
+r-unified-slot-20261005/4461-entry.json,0,json,wakeup_preempt_fair.source_calling_convention,0
+r-unified-slot-20261005/3560-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: delayed_put_pid: slot_argument_not_scalar
+r-unified-slot-20261005/3560-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/3560/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/3560/entry-0.bc"
+r-unified-slot-20261005/3560-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/3560-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/14466-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: proc_root_lookup: slot_result_not_u32_or_void
+r-unified-slot-20261005/14466-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/14466/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/14466/entry-0.bc"
+r-unified-slot-20261005/14466-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/14466-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/3542-entry.json,0,json,pid_vnr.arguments.length,1
+r-unified-slot-20261005/3542-entry.json,0,json,pid_vnr.arguments[0],ptr
+r-unified-slot-20261005/3542-entry.json,0,json,pid_vnr.btf_func,41464
+r-unified-slot-20261005/3542-entry.json,0,json,pid_vnr.btf_proto,20654
+r-unified-slot-20261005/3542-entry.json,0,json,pid_vnr.entry,ebpfos_function_entry
+r-unified-slot-20261005/3542-entry.json,0,json,pid_vnr.entry_calling_convention,0
+r-unified-slot-20261005/3542-entry.json,0,json,pid_vnr.result,i32
+r-unified-slot-20261005/3542-entry.json,0,json,pid_vnr.source_calling_convention,0
+r-unified-slot-20261005/14474-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: proc_pid_make_inode: slot_result_not_u32_or_void
+r-unified-slot-20261005/14474-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/14474/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/14474/entry-0.bc"
+r-unified-slot-20261005/14474-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/14474-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/13081-entry.json,0,json,pick_link.arguments.length,4
+r-unified-slot-20261005/13081-entry.json,0,json,pick_link.arguments[0],ptr
+r-unified-slot-20261005/13081-entry.json,0,json,pick_link.arguments[1],ptr
+r-unified-slot-20261005/13081-entry.json,0,json,pick_link.arguments[2],ptr
+r-unified-slot-20261005/13081-entry.json,0,json,pick_link.arguments[3],i32
+r-unified-slot-20261005/13081-entry.json,0,json,pick_link.btf_func,41433
+r-unified-slot-20261005/13081-entry.json,0,json,pick_link.btf_proto,20642
+r-unified-slot-20261005/13081-entry.json,0,json,pick_link.entry,ebpfos_function_entry
+r-unified-slot-20261005/13081-entry.json,0,json,pick_link.entry_calling_convention,0
+r-unified-slot-20261005/13081-entry.json,0,json,pick_link.result,ptr
+r-unified-slot-20261005/13081-entry.json,0,json,pick_link.source_calling_convention,8
+r-unified-slot-20261005/2722-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: try_release_thread_stack_to_cache: slot_argument_not_scalar
+r-unified-slot-20261005/2722-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/2722/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/2722/entry-0.bc"
+r-unified-slot-20261005/2722-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/2722-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/6360-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: __hrtimer_setup: slot_argument_not_scalar
+r-unified-slot-20261005/6360-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/6360/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/6360/entry-0.bc"
+r-unified-slot-20261005/6360-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/6360-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/5008-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: down_write: slot_argument_not_scalar
+r-unified-slot-20261005/5008-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/5008/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/5008/entry-0.bc"
+r-unified-slot-20261005/5008-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/5008-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/4094-entry.json,0,json,do_dec_rlimit_put_ucounts.arguments.length,3
+r-unified-slot-20261005/4094-entry.json,0,json,do_dec_rlimit_put_ucounts.arguments[0],ptr
+r-unified-slot-20261005/4094-entry.json,0,json,do_dec_rlimit_put_ucounts.arguments[1],ptr
+r-unified-slot-20261005/4094-entry.json,0,json,do_dec_rlimit_put_ucounts.arguments[2],i32
+r-unified-slot-20261005/4094-entry.json,0,json,do_dec_rlimit_put_ucounts.btf_func,33727
+r-unified-slot-20261005/4094-entry.json,0,json,do_dec_rlimit_put_ucounts.btf_proto,17794
+r-unified-slot-20261005/4094-entry.json,0,json,do_dec_rlimit_put_ucounts.entry,ebpfos_function_entry
+r-unified-slot-20261005/4094-entry.json,0,json,do_dec_rlimit_put_ucounts.entry_calling_convention,0
+r-unified-slot-20261005/4094-entry.json,0,json,do_dec_rlimit_put_ucounts.result,void
+r-unified-slot-20261005/4094-entry.json,0,json,do_dec_rlimit_put_ucounts.source_calling_convention,8
+r-unified-slot-20261005/12595-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: __kmem_cache_free_bulk: slot_argument_not_scalar
+r-unified-slot-20261005/12595-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/12595/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/12595/entry-0.bc"
+r-unified-slot-20261005/12595-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/12595-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/12346-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: vma_wants_writenotify: slot_argument_not_scalar
+r-unified-slot-20261005/12346-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/12346/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/12346/entry-0.bc"
+r-unified-slot-20261005/12346-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/12346-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/6624-entry.json,0,json,update_vsyscall.arguments.length,1
+r-unified-slot-20261005/6624-entry.json,0,json,update_vsyscall.arguments[0],ptr
+r-unified-slot-20261005/6624-entry.json,0,json,update_vsyscall.btf_func,48287
+r-unified-slot-20261005/6624-entry.json,0,json,update_vsyscall.btf_proto,22260
+r-unified-slot-20261005/6624-entry.json,0,json,update_vsyscall.entry,ebpfos_function_entry
+r-unified-slot-20261005/6624-entry.json,0,json,update_vsyscall.entry_calling_convention,0
+r-unified-slot-20261005/6624-entry.json,0,json,update_vsyscall.result,void
+r-unified-slot-20261005/6624-entry.json,0,json,update_vsyscall.source_calling_convention,0
+r-unified-slot-20261005/12800-entry.json,0,json,ksys_write.arguments.length,3
+r-unified-slot-20261005/12800-entry.json,0,json,ksys_write.arguments[0],i32
+r-unified-slot-20261005/12800-entry.json,0,json,ksys_write.arguments[1],ptr
+r-unified-slot-20261005/12800-entry.json,0,json,ksys_write.arguments[2],i64
+r-unified-slot-20261005/12800-entry.json,0,json,ksys_write.btf_func,38494
+r-unified-slot-20261005/12800-entry.json,0,json,ksys_write.btf_proto,19778
+r-unified-slot-20261005/12800-entry.json,0,json,ksys_write.entry,ebpfos_function_entry
+r-unified-slot-20261005/12800-entry.json,0,json,ksys_write.entry_calling_convention,0
+r-unified-slot-20261005/12800-entry.json,0,json,ksys_write.result,i64
+r-unified-slot-20261005/12800-entry.json,0,json,ksys_write.source_calling_convention,0
+r-unified-slot-20261005/4792-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: prepare_to_swait_event: slot_result_not_u32_or_void
+r-unified-slot-20261005/4792-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/4792/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/4792/entry-0.bc"
+r-unified-slot-20261005/4792-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/4792-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/3441-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: queue_delayed_work_on: slot_argument_not_scalar
+r-unified-slot-20261005/3441-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/3441/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/3441/entry-0.bc"
+r-unified-slot-20261005/3441-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/3441-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/2139-entry.json,0,json,apic_ack_edge.arguments.length,1
+r-unified-slot-20261005/2139-entry.json,0,json,apic_ack_edge.arguments[0],ptr
+r-unified-slot-20261005/2139-entry.json,0,json,apic_ack_edge.btf_func,28850
+r-unified-slot-20261005/2139-entry.json,0,json,apic_ack_edge.btf_proto,15851
+r-unified-slot-20261005/2139-entry.json,0,json,apic_ack_edge.entry,ebpfos_function_entry
+r-unified-slot-20261005/2139-entry.json,0,json,apic_ack_edge.entry_calling_convention,0
+r-unified-slot-20261005/2139-entry.json,0,json,apic_ack_edge.result,void
+r-unified-slot-20261005/2139-entry.json,0,json,apic_ack_edge.source_calling_convention,0
+r-unified-slot-20261005/12838-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: alloc_file_pseudo: slot_result_not_u32_or_void
+r-unified-slot-20261005/12838-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/12838/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/12838/entry-0.bc"
+r-unified-slot-20261005/12838-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/12838-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/12065-entry.json,0,json,tlb_flush_mmu.arguments.length,1
+r-unified-slot-20261005/12065-entry.json,0,json,tlb_flush_mmu.arguments[0],ptr
+r-unified-slot-20261005/12065-entry.json,0,json,tlb_flush_mmu.btf_func,46194
+r-unified-slot-20261005/12065-entry.json,0,json,tlb_flush_mmu.btf_proto,22276
+r-unified-slot-20261005/12065-entry.json,0,json,tlb_flush_mmu.entry,ebpfos_function_entry
+r-unified-slot-20261005/12065-entry.json,0,json,tlb_flush_mmu.entry_calling_convention,0
+r-unified-slot-20261005/12065-entry.json,0,json,tlb_flush_mmu.result,void
+r-unified-slot-20261005/12065-entry.json,0,json,tlb_flush_mmu.source_calling_convention,0
+r-unified-slot-20261005/12015-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: vma_set_page_prot: slot_argument_not_scalar
+r-unified-slot-20261005/12015-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/12015/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/12015/entry-0.bc"
+r-unified-slot-20261005/12015-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/12015-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/1316-entry.json,0,json,arch_align_stack.arguments.length,1
+r-unified-slot-20261005/1316-entry.json,0,json,arch_align_stack.arguments[0],i64
+r-unified-slot-20261005/1316-entry.json,0,json,arch_align_stack.btf_func,28911
+r-unified-slot-20261005/1316-entry.json,0,json,arch_align_stack.btf_proto,15879
+r-unified-slot-20261005/1316-entry.json,0,json,arch_align_stack.entry,ebpfos_function_entry
+r-unified-slot-20261005/1316-entry.json,0,json,arch_align_stack.entry_calling_convention,0
+r-unified-slot-20261005/1316-entry.json,0,json,arch_align_stack.result,i64
+r-unified-slot-20261005/1316-entry.json,0,json,arch_align_stack.source_calling_convention,0
+r-unified-slot-20261005/12407-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: free_frozen_page_commit: slot_argument_not_scalar
+r-unified-slot-20261005/12407-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/12407/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/12407/entry-0.bc"
+r-unified-slot-20261005/12407-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/12407-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/757-entry.json,0,json,x64_setup_rt_frame.arguments.length,2
+r-unified-slot-20261005/757-entry.json,0,json,x64_setup_rt_frame.arguments[0],ptr
+r-unified-slot-20261005/757-entry.json,0,json,x64_setup_rt_frame.arguments[1],ptr
+r-unified-slot-20261005/757-entry.json,0,json,x64_setup_rt_frame.btf_func,49294
+r-unified-slot-20261005/757-entry.json,0,json,x64_setup_rt_frame.btf_proto,23085
+r-unified-slot-20261005/757-entry.json,0,json,x64_setup_rt_frame.entry,ebpfos_function_entry
+r-unified-slot-20261005/757-entry.json,0,json,x64_setup_rt_frame.entry_calling_convention,0
+r-unified-slot-20261005/757-entry.json,0,json,x64_setup_rt_frame.result,i32
+r-unified-slot-20261005/757-entry.json,0,json,x64_setup_rt_frame.source_calling_convention,0
+r-unified-slot-20261005/4382-entry.json,0,json,sched_ttwu_pending.arguments.length,1
+r-unified-slot-20261005/4382-entry.json,0,json,sched_ttwu_pending.arguments[0],ptr
+r-unified-slot-20261005/4382-entry.json,0,json,sched_ttwu_pending.btf_func,43983
+r-unified-slot-20261005/4382-entry.json,0,json,sched_ttwu_pending.btf_proto,13270
+r-unified-slot-20261005/4382-entry.json,0,json,sched_ttwu_pending.entry,ebpfos_function_entry
+r-unified-slot-20261005/4382-entry.json,0,json,sched_ttwu_pending.entry_calling_convention,0
+r-unified-slot-20261005/4382-entry.json,0,json,sched_ttwu_pending.result,void
+r-unified-slot-20261005/4382-entry.json,0,json,sched_ttwu_pending.source_calling_convention,0
+r-unified-slot-20261005/17666-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: tty_ldisc_ref_wait: slot_result_not_u32_or_void
+r-unified-slot-20261005/17666-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/17666/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/17666/entry-0.bc"
+r-unified-slot-20261005/17666-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/17666-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/6310-entry.json,0,json,enqueue_timer.arguments.length,4
+r-unified-slot-20261005/6310-entry.json,0,json,enqueue_timer.arguments[0],ptr
+r-unified-slot-20261005/6310-entry.json,0,json,enqueue_timer.arguments[1],ptr
+r-unified-slot-20261005/6310-entry.json,0,json,enqueue_timer.arguments[2],i32
+r-unified-slot-20261005/6310-entry.json,0,json,enqueue_timer.arguments[3],i64
+r-unified-slot-20261005/6310-entry.json,0,json,enqueue_timer.btf_func,34496
+r-unified-slot-20261005/6310-entry.json,0,json,enqueue_timer.btf_proto,18121
+r-unified-slot-20261005/6310-entry.json,0,json,enqueue_timer.entry,ebpfos_function_entry
+r-unified-slot-20261005/6310-entry.json,0,json,enqueue_timer.entry_calling_convention,0
+r-unified-slot-20261005/6310-entry.json,0,json,enqueue_timer.result,void
+r-unified-slot-20261005/6310-entry.json,0,json,enqueue_timer.source_calling_convention,8
+r-unified-slot-20261005/3442-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: __queue_delayed_work: slot_argument_not_scalar
+r-unified-slot-20261005/3442-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/3442/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/3442/entry-0.bc"
+r-unified-slot-20261005/3442-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/3442-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/12356-entry.json,0,json,__vm_munmap.arguments.length,3
+r-unified-slot-20261005/12356-entry.json,0,json,__vm_munmap.arguments[0],i64
+r-unified-slot-20261005/12356-entry.json,0,json,__vm_munmap.arguments[1],i64
+r-unified-slot-20261005/12356-entry.json,0,json,__vm_munmap.arguments[2],i1
+r-unified-slot-20261005/12356-entry.json,0,json,__vm_munmap.btf_func,25991
+r-unified-slot-20261005/12356-entry.json,0,json,__vm_munmap.btf_proto,14654
+r-unified-slot-20261005/12356-entry.json,0,json,__vm_munmap.entry,ebpfos_function_entry
+r-unified-slot-20261005/12356-entry.json,0,json,__vm_munmap.entry_calling_convention,0
+r-unified-slot-20261005/12356-entry.json,0,json,__vm_munmap.result,i32
+r-unified-slot-20261005/12356-entry.json,0,json,__vm_munmap.source_calling_convention,0
+r-unified-slot-20261005/13656-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: path_mount: slot_argument_not_scalar
+r-unified-slot-20261005/13656-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/13656/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/13656/entry-0.bc"
+r-unified-slot-20261005/13656-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/13656-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/2770-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: sighand_ctor: slot_argument_not_scalar
+r-unified-slot-20261005/2770-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/2770/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/2770/entry-0.bc"
+r-unified-slot-20261005/2770-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/2770-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/18345-codegen.log,1,observation,text,LLVM ERROR: unimplemented opcode: 22
+r-unified-slot-20261005/18345-codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/r-f696-route/unified/functions/18345/6.bc -o /workspaces/repository/.build/r-f696-route/unified/objects/18345.o
+r-unified-slot-20261005/18345-codegen.log,4,field,mtriple,bpf
+r-unified-slot-20261005/18345-codegen.log,4,field,mcpu,v3
+r-unified-slot-20261005/18345-codegen.log,4,field,filetype,obj
+r-unified-slot-20261005/18345-codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/.build/r-f696-route/unified/functions/18345/6.bc'.
+r-unified-slot-20261005/18345-codegen.log,6,observation,text,2.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@add_interrupt_randomness'
+r-unified-slot-20261005/13039-entry.json,0,json,do_pipe2.arguments.length,2
+r-unified-slot-20261005/13039-entry.json,0,json,do_pipe2.arguments[0],ptr
+r-unified-slot-20261005/13039-entry.json,0,json,do_pipe2.arguments[1],i32
+r-unified-slot-20261005/13039-entry.json,0,json,do_pipe2.btf_func,33798
+r-unified-slot-20261005/13039-entry.json,0,json,do_pipe2.btf_proto,17845
+r-unified-slot-20261005/13039-entry.json,0,json,do_pipe2.entry,ebpfos_function_entry
+r-unified-slot-20261005/13039-entry.json,0,json,do_pipe2.entry_calling_convention,0
+r-unified-slot-20261005/13039-entry.json,0,json,do_pipe2.result,i32
+r-unified-slot-20261005/13039-entry.json,0,json,do_pipe2.source_calling_convention,8
+r-unified-slot-20261005/3579-entry.json,0,json,task_work_add.arguments.length,3
+r-unified-slot-20261005/3579-entry.json,0,json,task_work_add.arguments[0],ptr
+r-unified-slot-20261005/3579-entry.json,0,json,task_work_add.arguments[1],ptr
+r-unified-slot-20261005/3579-entry.json,0,json,task_work_add.arguments[2],i32
+r-unified-slot-20261005/3579-entry.json,0,json,task_work_add.btf_func,45861
+r-unified-slot-20261005/3579-entry.json,0,json,task_work_add.btf_proto,22192
+r-unified-slot-20261005/3579-entry.json,0,json,task_work_add.entry,ebpfos_function_entry
+r-unified-slot-20261005/3579-entry.json,0,json,task_work_add.entry_calling_convention,0
+r-unified-slot-20261005/3579-entry.json,0,json,task_work_add.result,i32
+r-unified-slot-20261005/3579-entry.json,0,json,task_work_add.source_calling_convention,0
+r-unified-slot-20261005/10710-entry.json,0,json,uprobe_munmap.arguments.length,3
+r-unified-slot-20261005/10710-entry.json,0,json,uprobe_munmap.arguments[0],ptr
+r-unified-slot-20261005/10710-entry.json,0,json,uprobe_munmap.arguments[1],i64
+r-unified-slot-20261005/10710-entry.json,0,json,uprobe_munmap.arguments[2],i64
+r-unified-slot-20261005/10710-entry.json,0,json,uprobe_munmap.btf_func,48320
+r-unified-slot-20261005/10710-entry.json,0,json,uprobe_munmap.btf_proto,22749
+r-unified-slot-20261005/10710-entry.json,0,json,uprobe_munmap.entry,ebpfos_function_entry
+r-unified-slot-20261005/10710-entry.json,0,json,uprobe_munmap.entry_calling_convention,0
+r-unified-slot-20261005/10710-entry.json,0,json,uprobe_munmap.result,void
+r-unified-slot-20261005/10710-entry.json,0,json,uprobe_munmap.source_calling_convention,0
+r-unified-slot-20261005/12405-entry.json,0,json,free_tail_page_prepare.arguments.length,2
+r-unified-slot-20261005/12405-entry.json,0,json,free_tail_page_prepare.arguments[0],ptr
+r-unified-slot-20261005/12405-entry.json,0,json,free_tail_page_prepare.arguments[1],ptr
+r-unified-slot-20261005/12405-entry.json,0,json,free_tail_page_prepare.btf_func,35489
+r-unified-slot-20261005/12405-entry.json,0,json,free_tail_page_prepare.btf_proto,18547
+r-unified-slot-20261005/12405-entry.json,0,json,free_tail_page_prepare.entry,ebpfos_function_entry
+r-unified-slot-20261005/12405-entry.json,0,json,free_tail_page_prepare.entry_calling_convention,0
+r-unified-slot-20261005/12405-entry.json,0,json,free_tail_page_prepare.result,i32
+r-unified-slot-20261005/12405-entry.json,0,json,free_tail_page_prepare.source_calling_convention,8
+r-unified-slot-20261005/1346-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: save_fpregs_to_fpstate: slot_argument_not_scalar
+r-unified-slot-20261005/1346-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/1346/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/1346/entry-0.bc"
+r-unified-slot-20261005/1346-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/1346-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/14055-entry.json,0,json,inode_io_list_del.arguments.length,1
+r-unified-slot-20261005/14055-entry.json,0,json,inode_io_list_del.arguments[0],ptr
+r-unified-slot-20261005/14055-entry.json,0,json,inode_io_list_del.btf_func,37005
+r-unified-slot-20261005/14055-entry.json,0,json,inode_io_list_del.btf_proto,13633
+r-unified-slot-20261005/14055-entry.json,0,json,inode_io_list_del.entry,ebpfos_function_entry
+r-unified-slot-20261005/14055-entry.json,0,json,inode_io_list_del.entry_calling_convention,0
+r-unified-slot-20261005/14055-entry.json,0,json,inode_io_list_del.result,void
+r-unified-slot-20261005/14055-entry.json,0,json,inode_io_list_del.source_calling_convention,0
+r-unified-slot-20261005/4499-entry.json,0,json,choose_idle_cpu.arguments.length,2
+r-unified-slot-20261005/4499-entry.json,0,json,choose_idle_cpu.arguments[0],i32
+r-unified-slot-20261005/4499-entry.json,0,json,choose_idle_cpu.arguments[1],ptr
+r-unified-slot-20261005/4499-entry.json,0,json,choose_idle_cpu.btf_func,31822
+r-unified-slot-20261005/4499-entry.json,0,json,choose_idle_cpu.btf_proto,17051
+r-unified-slot-20261005/4499-entry.json,0,json,choose_idle_cpu.entry,ebpfos_function_entry
+r-unified-slot-20261005/4499-entry.json,0,json,choose_idle_cpu.entry_calling_convention,0
+r-unified-slot-20261005/4499-entry.json,0,json,choose_idle_cpu.result,i32
+r-unified-slot-20261005/4499-entry.json,0,json,choose_idle_cpu.source_calling_convention,8
+r-unified-slot-20261005/12573-entry.json,0,json,__free_slab.error,native_btf_function_count_0
+r-unified-slot-20261005/6661-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: futex_hash_free: slot_argument_not_scalar
+r-unified-slot-20261005/6661-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/6661/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/6661/entry-0.bc"
+r-unified-slot-20261005/6661-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/6661-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/12592-entry.json,0,json,kmem_cache_alloc_node_noprof.arguments.length,3
+r-unified-slot-20261005/12592-entry.json,0,json,kmem_cache_alloc_node_noprof.arguments[0],ptr
+r-unified-slot-20261005/12592-entry.json,0,json,kmem_cache_alloc_node_noprof.arguments[1],i32
+r-unified-slot-20261005/12592-entry.json,0,json,kmem_cache_alloc_node_noprof.arguments[2],i32
+r-unified-slot-20261005/12592-entry.json,0,json,kmem_cache_alloc_node_noprof.btf_func,38303
+r-unified-slot-20261005/12592-entry.json,0,json,kmem_cache_alloc_node_noprof.btf_proto,19677
+r-unified-slot-20261005/12592-entry.json,0,json,kmem_cache_alloc_node_noprof.entry,ebpfos_function_entry
+r-unified-slot-20261005/12592-entry.json,0,json,kmem_cache_alloc_node_noprof.entry_calling_convention,0
+r-unified-slot-20261005/12592-entry.json,0,json,kmem_cache_alloc_node_noprof.result,ptr
+r-unified-slot-20261005/12592-entry.json,0,json,kmem_cache_alloc_node_noprof.source_calling_convention,0
+r-unified-slot-20261005/12049-entry.json,0,json,_install_special_mapping.arguments.length,5
+r-unified-slot-20261005/12049-entry.json,0,json,_install_special_mapping.arguments[0],ptr
+r-unified-slot-20261005/12049-entry.json,0,json,_install_special_mapping.arguments[1],i64
+r-unified-slot-20261005/12049-entry.json,0,json,_install_special_mapping.arguments[2],i64
+r-unified-slot-20261005/12049-entry.json,0,json,_install_special_mapping.arguments[3],i64
+r-unified-slot-20261005/12049-entry.json,0,json,_install_special_mapping.arguments[4],ptr
+r-unified-slot-20261005/12049-entry.json,0,json,_install_special_mapping.btf_func,26548
+r-unified-slot-20261005/12049-entry.json,0,json,_install_special_mapping.btf_proto,14726
+r-unified-slot-20261005/12049-entry.json,0,json,_install_special_mapping.entry,ebpfos_function_entry
+r-unified-slot-20261005/12049-entry.json,0,json,_install_special_mapping.entry_calling_convention,0
+r-unified-slot-20261005/12049-entry.json,0,json,_install_special_mapping.result,ptr
+r-unified-slot-20261005/12049-entry.json,0,json,_install_special_mapping.source_calling_convention,0
+r-unified-slot-20261005/13664-entry.json,0,json,mount_too_revealing.arguments.length,2
+r-unified-slot-20261005/13664-entry.json,0,json,mount_too_revealing.arguments[0],ptr
+r-unified-slot-20261005/13664-entry.json,0,json,mount_too_revealing.arguments[1],ptr
+r-unified-slot-20261005/13664-entry.json,0,json,mount_too_revealing.btf_func,39572
+r-unified-slot-20261005/13664-entry.json,0,json,mount_too_revealing.btf_proto,20153
+r-unified-slot-20261005/13664-entry.json,0,json,mount_too_revealing.entry,ebpfos_function_entry
+r-unified-slot-20261005/13664-entry.json,0,json,mount_too_revealing.entry_calling_convention,0
+r-unified-slot-20261005/13664-entry.json,0,json,mount_too_revealing.result,i1
+r-unified-slot-20261005/13664-entry.json,0,json,mount_too_revealing.source_calling_convention,8
+r-unified-slot-20261005/1070-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: __x64_sys_mmap: slot_result_not_u32_or_void
+r-unified-slot-20261005/1070-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/1070/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/1070/entry-0.bc"
+r-unified-slot-20261005/1070-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/1070-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/10834-entry-0.log,1,observation,text,LLVM ERROR: scalar slot lowering: filemap_map_pages: slot_argument_not_scalar
+r-unified-slot-20261005/10834-entry-0.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so -passes=ebpfos-route-slot-program,verify /workspaces/repository/.build/r-f696-route/unified/functions/10834/entry.bc -o /workspaces/repository/.build/r-f696-route/unified/functions/10834/entry-0.bc"
+r-unified-slot-20261005/10834-entry-0.log,4,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/unified-current/route_slot.so
+r-unified-slot-20261005/10834-entry-0.log,4,field,passes,"ebpfos-route-slot-program,verify"
+r-unified-slot-20261005/13525-entry.json,0,json,exit_files.arguments.length,1
+r-unified-slot-20261005/13525-entry.json,0,json,exit_files.arguments[0],ptr
+r-unified-slot-20261005/13525-entry.json,0,json,exit_files.btf_func,34714
+r-unified-slot-20261005/13525-entry.json,0,json,exit_files.btf_proto,14216
+r-unified-slot-20261005/13525-entry.json,0,json,exit_files.entry,ebpfos_function_entry
+r-unified-slot-20261005/13525-entry.json,0,json,exit_files.entry_calling_convention,0
+r-unified-slot-20261005/13525-entry.json,0,json,exit_files.result,void
+r-unified-slot-20261005/13525-entry.json,0,json,exit_files.source_calling_convention,0
+r-unified-slot-20261005/12022-entry.json,0,json,ksys_mmap_pgoff.arguments.length,6
+r-unified-slot-20261005/12022-entry.json,0,json,ksys_mmap_pgoff.arguments[0],i64
+r-unified-slot-20261005/12022-entry.json,0,json,ksys_mmap_pgoff.arguments[1],i64
+r-unified-slot-20261005/12022-entry.json,0,json,ksys_mmap_pgoff.arguments[2],i64
+r-unified-slot-20261005/12022-entry.json,0,json,ksys_mmap_pgoff.arguments[3],i64
+r-unified-slot-20261005/12022-entry.json,0,json,ksys_mmap_pgoff.arguments[4],i64
+r-unified-slot-20261005/12022-entry.json,0,json,ksys_mmap_pgoff.arguments[5],i64
+r-unified-slot-20261005/12022-entry.json,0,json,ksys_mmap_pgoff.btf_func,38483
+r-unified-slot-20261005/12022-entry.json,0,json,ksys_mmap_pgoff.btf_proto,19769
+r-unified-slot-20261005/12022-entry.json,0,json,ksys_mmap_pgoff.entry,ebpfos_function_entry
+r-unified-slot-20261005/12022-entry.json,0,json,ksys_mmap_pgoff.entry_calling_convention,0
+r-unified-slot-20261005/12022-entry.json,0,json,ksys_mmap_pgoff.result,i64
+r-unified-slot-20261005/12022-entry.json,0,json,ksys_mmap_pgoff.source_calling_convention,0
+r-unified-slot-20261005/14166-entry.json,0,json,free_fs_struct.arguments.length,1
+r-unified-slot-20261005/14166-entry.json,0,json,free_fs_struct.arguments[0],ptr
+r-unified-slot-20261005/14166-entry.json,0,json,free_fs_struct.btf_func,35436
+r-unified-slot-20261005/14166-entry.json,0,json,free_fs_struct.btf_proto,18512
+r-unified-slot-20261005/14166-entry.json,0,json,free_fs_struct.entry,ebpfos_function_entry
+r-unified-slot-20261005/14166-entry.json,0,json,free_fs_struct.entry_calling_convention,0
+r-unified-slot-20261005/14166-entry.json,0,json,free_fs_struct.result,void
+r-unified-slot-20261005/14166-entry.json,0,json,free_fs_struct.source_calling_convention,0
+r-unified-slot-20261005/14030-entry.json,0,json,inode_wait_for_writeback.arguments.length,1
+r-unified-slot-20261005/14030-entry.json,0,json,inode_wait_for_writeback.arguments[0],ptr
+r-unified-slot-20261005/14030-entry.json,0,json,inode_wait_for_writeback.btf_func,37034
+r-unified-slot-20261005/14030-entry.json,0,json,inode_wait_for_writeback.btf_proto,13633
+r-unified-slot-20261005/14030-entry.json,0,json,inode_wait_for_writeback.entry,ebpfos_function_entry
+r-unified-slot-20261005/14030-entry.json,0,json,inode_wait_for_writeback.entry_calling_convention,0
+r-unified-slot-20261005/14030-entry.json,0,json,inode_wait_for_writeback.result,void
+r-unified-slot-20261005/14030-entry.json,0,json,inode_wait_for_writeback.source_calling_convention,0
+r-unified-slot-20261005/6749-codegen.log,1,repeated_observation,occurrences,2
+r-unified-slot-20261005/6749-codegen.log,1,repeated_observation,last_source_line,5
+r-unified-slot-20261005/6749-codegen.log,1,observation,text,<inline asm>:1:2: error: invalid register/token name

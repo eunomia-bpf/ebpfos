@@ -1,0 +1,99 @@
+member,line_in_preview,record,key,value
+r-unified-cohort-20261005/orchestration-tests.log,1,observation,text,"{""cohort"": 2, ""entry_ready"": 1, ""entry_failures"": {""source_definition_missing"": 1}, ""built"": null, ""accepted"": null, ""loaded"": null, ""running"": null, ""compiled_calls"": null, ""fallbacks"": null, ""note"": ""Host LLVM entry diagnostic only; no BPF codegen or guest run.""}"
+r-unified-cohort-20261005/abandoned-cut-inventory.tsv,0,json,rows,20895
+r-unified-cohort-20261005/abandoned-cut-inventory.tsv,0,json,columns.length,14
+r-unified-cohort-20261005/abandoned-cut-inventory.tsv,0,json,columns[0],id
+r-unified-cohort-20261005/abandoned-cut-inventory.tsv,0,json,columns[1],function
+r-unified-cohort-20261005/abandoned-cut-inventory.tsv,0,json,columns[2],source
+r-unified-cohort-20261005/abandoned-cut-inventory.tsv,0,json,columns[3],internal_calls
+r-unified-cohort-20261005/abandoned-cut-inventory.tsv,0,json,columns[4],internal_callees
+r-unified-cohort-20261005/abandoned-cut-inventory.tsv,0,json,columns[5],donor_calls
+r-unified-cohort-20261005/abandoned-cut-inventory.tsv,0,json,columns[6],indirect_calls
+r-unified-cohort-20261005/abandoned-cut-inventory.tsv,0,json,columns[7],asm_sites
+r-unified-cohort-20261005/abandoned-cut-inventory.tsv,0,json,columns[8],closure_defs
+r-unified-cohort-20261005/abandoned-cut-inventory.tsv,0,json,columns[9],native_imports
+r-unified-cohort-20261005/abandoned-cut-inventory.tsv,0,json,columns[10],missing_btf_fallbacks
+r-unified-cohort-20261005/abandoned-cut-inventory.tsv,0,json,columns[11],compiled_exports
+r-unified-cohort-20261005/abandoned-cut-inventory.tsv,0,json,columns[12],constant_callback_args
+r-unified-cohort-20261005/abandoned-cut-inventory.tsv,0,json,columns[13],unit
+r-unified-cohort-20261005/abandoned-cut-inventory.tsv,0,json,malformed_rows,0
+r-unified-cohort-20261005/abandoned-cut-inventory.tsv,0,json,header_recognized,true
+r-unified-cohort-20261005/abandoned-cut-inventory.tsv,0,json,schema_known,true
+r-unified-cohort-20261005/abandoned-cut-inventory.tsv,0,json,schema_source,named header
+r-unified-cohort-20261005/abandoned-cut-inventory.tsv,0,json,outcomes.length,0
+r-unified-cohort-20261005/abandoned-cut-inventory.tsv,0,json,numeric.internal_calls.count,20895
+r-unified-cohort-20261005/abandoned-cut-inventory.tsv,0,json,numeric.internal_calls.min,0.0
+r-unified-cohort-20261005/abandoned-cut-inventory.tsv,0,json,numeric.internal_calls.max,355.0
+r-unified-cohort-20261005/abandoned-cut-inventory.tsv,0,json,numeric.internal_calls.sum,60199.0
+r-unified-cohort-20261005/abandoned-cut-inventory.tsv,0,json,numeric.donor_calls.count,20895
+r-unified-cohort-20261005/abandoned-cut-inventory.tsv,0,json,numeric.donor_calls.min,0.0
+r-unified-cohort-20261005/abandoned-cut-inventory.tsv,0,json,numeric.donor_calls.max,4.0
+r-unified-cohort-20261005/abandoned-cut-inventory.tsv,0,json,numeric.donor_calls.sum,48.0
+r-unified-cohort-20261005/abandoned-cut-inventory.tsv,0,json,numeric.indirect_calls.count,20895
+r-unified-cohort-20261005/abandoned-cut-inventory.tsv,0,json,numeric.indirect_calls.min,0.0
+r-unified-cohort-20261005/abandoned-cut-inventory.tsv,0,json,numeric.indirect_calls.max,85.0
+r-unified-cohort-20261005/abandoned-cut-inventory.tsv,0,json,numeric.indirect_calls.sum,4029.0
+r-unified-cohort-20261005/abandoned-cut-inventory.tsv,0,json,small_rows.length,0
+r-unified-cohort-20261005/INCOMPLETE.md,1,observation,text,"Abandoned before BPF code generation or KVM execution after bf36c005/c2f61029 removed the Python product generators. build.tsv records LLVM preparation only; it is not a compiled, admitted or running count. Obsolete prepared IR and generated source were deleted. Last completed execution: results/r-native-object-route-20261005/final/ (31 composed, 29 exercised, 792 compiled calls, no fallbacks, equal output; diagnostic redirection route)."
+r-unified-cohort-20261005/build.tsv,0,json,rows,1031
+r-unified-cohort-20261005/build.tsv,0,json,columns.length,4
+r-unified-cohort-20261005/build.tsv,0,json,columns[0],id
+r-unified-cohort-20261005/build.tsv,0,json,columns[1],function
+r-unified-cohort-20261005/build.tsv,0,json,columns[2],stage
+r-unified-cohort-20261005/build.tsv,0,json,columns[3],reason
+r-unified-cohort-20261005/build.tsv,0,json,malformed_rows,0
+r-unified-cohort-20261005/build.tsv,0,json,header_recognized,true
+r-unified-cohort-20261005/build.tsv,0,json,schema_known,true
+r-unified-cohort-20261005/build.tsv,0,json,schema_source,named header
+r-unified-cohort-20261005/build.tsv,0,json,counts.stage.btf_signature,19
+r-unified-cohort-20261005/build.tsv,0,json,counts.stage.prepared,984
+r-unified-cohort-20261005/build.tsv,0,json,counts.stage.real_entry,26
+r-unified-cohort-20261005/build.tsv,0,json,counts.stage.lowering,2
+r-unified-cohort-20261005/build.tsv,0,json,"counts.reason.__x64_sys_rt_sigreturn: expected one BTF FUNC, found 0",1
+r-unified-cohort-20261005/build.tsv,0,json,counts.reason.BTF type 40731 is a by-value STRUCT,1
+r-unified-cohort-20261005/build.tsv,0,json,"counts.reason.flush_sigqueue_mask: expected one BTF FUNC, found 0",1
+r-unified-cohort-20261005/build.tsv,0,json,"counts.reason.__x64_sys_getppid: expected one BTF FUNC, found 0",1
+r-unified-cohort-20261005/build.tsv,0,json,"counts.reason.__sched_fork: expected one BTF FUNC, found 0",1
+r-unified-cohort-20261005/build.tsv,0,json,"counts.reason.cpu_util: expected one BTF FUNC, found 0",1
+r-unified-cohort-20261005/build.tsv,0,json,"counts.reason.timekeeping_update_from_shadow: expected one BTF FUNC, found 0",1
+r-unified-cohort-20261005/build.tsv,0,json,"counts.reason.__timekeeping_advance: expected one BTF FUNC, found 0",1
+r-unified-cohort-20261005/build.tsv,0,json,"counts.reason.shmem_get_folio_gfp: expected one BTF FUNC, found 0",1
+r-unified-cohort-20261005/build.tsv,0,json,counts.reason.unsupported BTF type 232: ARRAY,2
+r-unified-cohort-20261005/build.tsv,0,json,"counts.reason.va_alloc: expected one BTF FUNC, found 0",1
+r-unified-cohort-20261005/build.tsv,0,json,"counts.reason.__get_pfnblock_flags_mask: expected one BTF FUNC, found 0",1
+r-unified-cohort-20261005/build.tsv,0,json,"counts.reason.__free_slab: expected one BTF FUNC, found 0",1
+r-unified-cohort-20261005/build.tsv,0,json,"counts.reason.slab_alloc_node: expected one BTF FUNC, found 0",1
+r-unified-cohort-20261005/build.tsv,0,json,"counts.reason.set_root.14189: expected one BTF FUNC, found 0",1
+r-unified-cohort-20261005/build.tsv,0,json,counts.reason.unsupported BTF type 11421: FUNC_PROTO,2
+r-unified-cohort-20261005/build.tsv,0,json,"counts.reason.file_tty_write: expected one BTF FUNC, found 0",1
+r-unified-cohort-20261005/build.tsv,0,json,counts.reason.,984
+r-unified-cohort-20261005/build.tsv,0,json,counts.reason.mm_init: BTF has 3 arguments; lowered source has 1,1
+r-unified-cohort-20261005/build.tsv,0,json,counts.reason.__dequeue_signal: BTF argument 1 ptr disagrees with source i64,1
+r-unified-cohort-20261005/build.tsv,0,json,counts.reason.do_sigaltstack: BTF has 4 arguments; lowered source has 3,1
+r-unified-cohort-20261005/build.tsv,0,json,counts.reason.finish_task_switch: BTF return ptr disagrees with source void,1
+r-unified-cohort-20261005/build.tsv,0,json,counts.reason.entity_lag: BTF has 3 arguments; lowered source has 4,1
+r-unified-cohort-20261005/build.tsv,0,json,counts.reason.sched_use_asym_prio: BTF argument 0 ptr disagrees with source i32,1
+r-unified-cohort-20261005/build.tsv,0,json,counts.reason.hrtimer_reprogram: BTF has 2 arguments; lowered source has 1,1
+r-unified-cohort-20261005/build.tsv,0,json,counts.reason.opt: /workspaces/repository/.build/r-f696-route/unified/units/units/11112.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+r-unified-cohort-20261005/build.tsv,0,json,counts.reason.opt: /workspaces/repository/.build/r-f696-route/unified/units/units/11120.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+r-unified-cohort-20261005/build.tsv,0,json,counts.reason.pcpu_block_refresh_hint: BTF has 2 arguments; lowered source has 3,1
+r-unified-cohort-20261005/build.tsv,0,json,counts.reason.map_anon_folio_pte_pf: BTF has 5 arguments; lowered source has 4,1
+r-unified-cohort-20261005/build.tsv,0,json,counts.reason.__tlb_remove_folio_pages_size: BTF has 5 arguments; lowered source has 4,1
+r-unified-cohort-20261005/build.tsv,0,json,counts.reason.__tlb_gather_mmu: BTF has 3 arguments; lowered source has 2,1
+r-unified-cohort-20261005/build.tsv,0,json,counts.reason.insert_vmap_area_augment: BTF has 4 arguments; lowered source has 2,1
+r-unified-cohort-20261005/build.tsv,0,json,counts.reason.slab_free: BTF has 4 arguments; lowered source has 3,1
+r-unified-cohort-20261005/build.tsv,0,json,counts.reason.free_to_pcs: BTF has 3 arguments; lowered source has 2,1
+r-unified-cohort-20261005/build.tsv,0,json,counts.reason.free_to_partial_list: BTF has 6 arguments; lowered source has 5,1
+r-unified-cohort-20261005/build.tsv,0,json,counts.reason.free_slab: BTF argument 0 ptr disagrees with source i32,1
+r-unified-cohort-20261005/build.tsv,0,json,counts.reason.alloc_from_pcs: BTF has 3 arguments; lowered source has 1,1
+r-unified-cohort-20261005/build.tsv,0,json,counts.reason.___slab_alloc: BTF has 5 arguments; lowered source has 3,1
+r-unified-cohort-20261005/build.tsv,0,json,counts.reason.init_file: BTF return i32 disagrees with source void,1
+r-unified-cohort-20261005/build.tsv,0,json,counts.reason.count: BTF has 2 arguments; lowered source has 1,1
+r-unified-cohort-20261005/build.tsv,0,json,counts.reason.do_getname: BTF has 3 arguments; lowered source has 2,1
+r-unified-cohort-20261005/build.tsv,0,json,counts.reason.lookup_open: BTF argument 2 ptr disagrees with source i32,1
+r-unified-cohort-20261005/build.tsv,0,json,counts.reason.sane_fdtable_size: BTF has 2 arguments; lowered source has 3,1
+r-unified-cohort-20261005/build.tsv,0,json,counts.reason.proc_pid_make_base_inode: BTF has 3 arguments; lowered source has 2,1
+r-unified-cohort-20261005/build.tsv,0,json,counts.reason.extract_entropy: BTF has 2 arguments; lowered source has 1,1
+r-unified-cohort-20261005/build.tsv,0,json,counts.reason.crng_fast_key_erasure: BTF has 4 arguments; lowered source has 3,1
+r-unified-cohort-20261005/build.tsv,0,json,outcomes.length,1031
+r-unified-cohort-20261005/build.tsv,0,json,small_rows.length,0

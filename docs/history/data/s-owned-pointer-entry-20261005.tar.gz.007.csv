@@ -1,0 +1,1304 @@
+member,line_in_preview,record,key,value
+s-owned-pointer-entry-20261005/run-c/console.log,2148,field,args,0
+s-owned-pointer-entry-20261005/run-c/console.log,2148,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2148,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2149,observation,text,S_SLOT_MODEL btf=canonical function=tear_down_vmas id=45910 error=0 args=4 result_bytes=8 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2149,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2149,field,function,tear_down_vmas
+s-owned-pointer-entry-20261005/run-c/console.log,2149,field,id,45910
+s-owned-pointer-entry-20261005/run-c/console.log,2149,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2149,field,args,4
+s-owned-pointer-entry-20261005/run-c/console.log,2149,field,result_bytes,8
+s-owned-pointer-entry-20261005/run-c/console.log,2149,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2150,observation,text,S_SLOT_MODEL btf=canonical function=terminate_walk id=45914 error=0 args=1 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2150,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2150,field,function,terminate_walk
+s-owned-pointer-entry-20261005/run-c/console.log,2150,field,id,45914
+s-owned-pointer-entry-20261005/run-c/console.log,2150,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2150,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2150,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2150,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2151,observation,text,S_SLOT_MODEL btf=canonical function=thread_group_cputime id=46047 error=0 args=2 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2151,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2151,field,function,thread_group_cputime
+s-owned-pointer-entry-20261005/run-c/console.log,2151,field,id,46047
+s-owned-pointer-entry-20261005/run-c/console.log,2151,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2151,field,args,2
+s-owned-pointer-entry-20261005/run-c/console.log,2151,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2151,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2152,observation,text,S_SLOT_MODEL btf=canonical function=thread_stack_free_rcu id=46053 error=0 args=1 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2152,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2152,field,function,thread_stack_free_rcu
+s-owned-pointer-entry-20261005/run-c/console.log,2152,field,id,46053
+s-owned-pointer-entry-20261005/run-c/console.log,2152,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2152,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2152,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2152,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2153,observation,text,S_SLOT_MODEL btf=canonical function=tick_handle_periodic id=46081 error=0 args=1 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2153,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2153,field,function,tick_handle_periodic
+s-owned-pointer-entry-20261005/run-c/console.log,2153,field,id,46081
+s-owned-pointer-entry-20261005/run-c/console.log,2153,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2153,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2153,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2153,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2154,observation,text,S_SLOT_MODEL btf=canonical function=tick_periodic id=46092 error=0 args=1 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2154,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2154,field,function,tick_periodic
+s-owned-pointer-entry-20261005/run-c/console.log,2154,field,id,46092
+s-owned-pointer-entry-20261005/run-c/console.log,2154,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2154,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2154,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2154,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2155,observation,text,S_SLOT_MODEL btf=canonical function=timekeeping_update_from_shadow id=0 error=-2 args=0 result_bytes=0 reason=missing_matching_btf
+s-owned-pointer-entry-20261005/run-c/console.log,2155,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2155,field,function,timekeeping_update_from_shadow
+s-owned-pointer-entry-20261005/run-c/console.log,2155,field,id,0
+s-owned-pointer-entry-20261005/run-c/console.log,2155,field,error,-2
+s-owned-pointer-entry-20261005/run-c/console.log,2155,field,args,0
+s-owned-pointer-entry-20261005/run-c/console.log,2155,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2155,field,reason,missing_matching_btf
+s-owned-pointer-entry-20261005/run-c/console.log,2156,observation,text,S_SLOT_MODEL btf=canonical function=timestamp_truncate id=46175 error=-22 args=0 result_bytes=0 reason=aggregate_result
+s-owned-pointer-entry-20261005/run-c/console.log,2156,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2156,field,function,timestamp_truncate
+s-owned-pointer-entry-20261005/run-c/console.log,2156,field,id,46175
+s-owned-pointer-entry-20261005/run-c/console.log,2156,field,error,-22
+s-owned-pointer-entry-20261005/run-c/console.log,2156,field,args,0
+s-owned-pointer-entry-20261005/run-c/console.log,2156,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2156,field,reason,aggregate_result
+s-owned-pointer-entry-20261005/run-c/console.log,2157,observation,text,S_SLOT_MODEL btf=canonical function=tlb_finish_mmu id=46193 error=0 args=1 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2157,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2157,field,function,tlb_finish_mmu
+s-owned-pointer-entry-20261005/run-c/console.log,2157,field,id,46193
+s-owned-pointer-entry-20261005/run-c/console.log,2157,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2157,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2157,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2157,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2158,observation,text,S_SLOT_MODEL btf=canonical function=tlb_flush_mmu id=46194 error=0 args=1 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2158,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2158,field,function,tlb_flush_mmu
+s-owned-pointer-entry-20261005/run-c/console.log,2158,field,id,46194
+s-owned-pointer-entry-20261005/run-c/console.log,2158,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2158,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2158,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2158,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2159,observation,text,S_SLOT_MODEL btf=canonical function=tlb_remove_table id=46201 error=0 args=2 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2159,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2159,field,function,tlb_remove_table
+s-owned-pointer-entry-20261005/run-c/console.log,2159,field,id,46201
+s-owned-pointer-entry-20261005/run-c/console.log,2159,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2159,field,args,2
+s-owned-pointer-entry-20261005/run-c/console.log,2159,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2159,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2160,observation,text,S_SLOT_MODEL btf=canonical function=tlb_remove_table_rcu id=46202 error=0 args=1 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2160,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2160,field,function,tlb_remove_table_rcu
+s-owned-pointer-entry-20261005/run-c/console.log,2160,field,id,46202
+s-owned-pointer-entry-20261005/run-c/console.log,2160,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2160,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2160,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2160,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2161,observation,text,S_SLOT_MODEL btf=canonical function=tlb_table_flush id=46208 error=0 args=1 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2161,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2161,field,function,tlb_table_flush
+s-owned-pointer-entry-20261005/run-c/console.log,2161,field,id,46208
+s-owned-pointer-entry-20261005/run-c/console.log,2161,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2161,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2161,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2161,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2162,observation,text,S_SLOT_MODEL btf=canonical function=to_shrink_list id=46244 error=0 args=2 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2162,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2162,field,function,to_shrink_list
+s-owned-pointer-entry-20261005/run-c/console.log,2162,field,id,46244
+s-owned-pointer-entry-20261005/run-c/console.log,2162,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2162,field,args,2
+s-owned-pointer-entry-20261005/run-c/console.log,2162,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2162,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2163,observation,text,S_SLOT_MODEL btf=canonical function=touch_atime id=46276 error=0 args=1 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2163,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2163,field,function,touch_atime
+s-owned-pointer-entry-20261005/run-c/console.log,2163,field,id,46276
+s-owned-pointer-entry-20261005/run-c/console.log,2163,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2163,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2163,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2163,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2164,observation,text,S_SLOT_MODEL btf=canonical function=tracefs_d_revalidate id=47414 error=0 args=4 result_bytes=4 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2164,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2164,field,function,tracefs_d_revalidate
+s-owned-pointer-entry-20261005/run-c/console.log,2164,field,id,47414
+s-owned-pointer-entry-20261005/run-c/console.log,2164,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2164,field,args,4
+s-owned-pointer-entry-20261005/run-c/console.log,2164,field,result_bytes,4
+s-owned-pointer-entry-20261005/run-c/console.log,2164,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2165,observation,text,S_SLOT_MODEL btf=canonical function=tracefs_permission id=47432 error=0 args=3 result_bytes=4 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2165,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2165,field,function,tracefs_permission
+s-owned-pointer-entry-20261005/run-c/console.log,2165,field,id,47432
+s-owned-pointer-entry-20261005/run-c/console.log,2165,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2165,field,args,3
+s-owned-pointer-entry-20261005/run-c/console.log,2165,field,result_bytes,4
+s-owned-pointer-entry-20261005/run-c/console.log,2165,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2166,observation,text,S_SLOT_MODEL btf=canonical function=tracefs_setattr id=47435 error=0 args=3 result_bytes=4 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2166,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2166,field,function,tracefs_setattr
+s-owned-pointer-entry-20261005/run-c/console.log,2166,field,id,47435
+s-owned-pointer-entry-20261005/run-c/console.log,2166,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2166,field,args,3
+s-owned-pointer-entry-20261005/run-c/console.log,2166,field,result_bytes,4
+s-owned-pointer-entry-20261005/run-c/console.log,2166,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2167,observation,text,S_SLOT_MODEL btf=canonical function=truncate_inode_pages_final id=47673 error=0 args=1 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2167,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2167,field,function,truncate_inode_pages_final
+s-owned-pointer-entry-20261005/run-c/console.log,2167,field,id,47673
+s-owned-pointer-entry-20261005/run-c/console.log,2167,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2167,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2167,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2167,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2168,observation,text,S_SLOT_MODEL btf=canonical function=truncate_inode_pages_range id=47674 error=0 args=3 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2168,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2168,field,function,truncate_inode_pages_range
+s-owned-pointer-entry-20261005/run-c/console.log,2168,field,id,47674
+s-owned-pointer-entry-20261005/run-c/console.log,2168,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2168,field,args,3
+s-owned-pointer-entry-20261005/run-c/console.log,2168,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2168,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2169,observation,text,S_SLOT_MODEL btf=canonical function=truncate_pagecache id=47676 error=0 args=2 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2169,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2169,field,function,truncate_pagecache
+s-owned-pointer-entry-20261005/run-c/console.log,2169,field,id,47676
+s-owned-pointer-entry-20261005/run-c/console.log,2169,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2169,field,args,2
+s-owned-pointer-entry-20261005/run-c/console.log,2169,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2169,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2170,observation,text,S_SLOT_MODEL btf=canonical function=truncate_setsize id=47678 error=0 args=2 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2170,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2170,field,function,truncate_setsize
+s-owned-pointer-entry-20261005/run-c/console.log,2170,field,id,47678
+s-owned-pointer-entry-20261005/run-c/console.log,2170,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2170,field,args,2
+s-owned-pointer-entry-20261005/run-c/console.log,2170,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2170,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2171,observation,text,S_SLOT_MODEL btf=canonical function=try_grab_folio id=47682 error=0 args=3 result_bytes=4 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2171,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2171,field,function,try_grab_folio
+s-owned-pointer-entry-20261005/run-c/console.log,2171,field,id,47682
+s-owned-pointer-entry-20261005/run-c/console.log,2171,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2171,field,args,3
+s-owned-pointer-entry-20261005/run-c/console.log,2171,field,result_bytes,4
+s-owned-pointer-entry-20261005/run-c/console.log,2171,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2172,observation,text,S_SLOT_MODEL btf=canonical function=try_release_thread_stack_to_cache id=47687 error=0 args=1 result_bytes=1 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2172,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2172,field,function,try_release_thread_stack_to_cache
+s-owned-pointer-entry-20261005/run-c/console.log,2172,field,id,47687
+s-owned-pointer-entry-20261005/run-c/console.log,2172,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2172,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2172,field,result_bytes,1
+s-owned-pointer-entry-20261005/run-c/console.log,2172,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2173,observation,text,S_SLOT_MODEL btf=canonical function=try_to_unlazy id=47698 error=0 args=1 result_bytes=1 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2173,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2173,field,function,try_to_unlazy
+s-owned-pointer-entry-20261005/run-c/console.log,2173,field,id,47698
+s-owned-pointer-entry-20261005/run-c/console.log,2173,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2173,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2173,field,result_bytes,1
+s-owned-pointer-entry-20261005/run-c/console.log,2173,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2174,observation,text,S_SLOT_MODEL btf=canonical function=try_to_wake_up id=47704 error=0 args=3 result_bytes=4 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2174,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2174,field,function,try_to_wake_up
+s-owned-pointer-entry-20261005/run-c/console.log,2174,field,id,47704
+s-owned-pointer-entry-20261005/run-c/console.log,2174,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2174,field,args,3
+s-owned-pointer-entry-20261005/run-c/console.log,2174,field,result_bytes,4
+s-owned-pointer-entry-20261005/run-c/console.log,2174,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2175,observation,text,S_SLOT_MODEL btf=canonical function=tsc_verify_tsc_adjust id=47730 error=0 args=1 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2175,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2175,field,function,tsc_verify_tsc_adjust
+s-owned-pointer-entry-20261005/run-c/console.log,2175,field,id,47730
+s-owned-pointer-entry-20261005/run-c/console.log,2175,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2175,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2175,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2175,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2176,observation,text,S_SLOT_MODEL btf=canonical function=ttwu_do_activate id=47746 error=0 args=4 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2176,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2176,field,function,ttwu_do_activate
+s-owned-pointer-entry-20261005/run-c/console.log,2176,field,id,47746
+s-owned-pointer-entry-20261005/run-c/console.log,2176,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2176,field,args,4
+s-owned-pointer-entry-20261005/run-c/console.log,2176,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2176,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2177,observation,text,S_SLOT_MODEL btf=canonical function=ttwu_queue_wakelist id=47747 error=0 args=3 result_bytes=1 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2177,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2177,field,function,ttwu_queue_wakelist
+s-owned-pointer-entry-20261005/run-c/console.log,2177,field,id,47747
+s-owned-pointer-entry-20261005/run-c/console.log,2177,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2177,field,args,3
+s-owned-pointer-entry-20261005/run-c/console.log,2177,field,result_bytes,1
+s-owned-pointer-entry-20261005/run-c/console.log,2177,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2178,observation,text,S_SLOT_MODEL btf=canonical function=tty_kref_put id=47807 error=0 args=1 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2178,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2178,field,function,tty_kref_put
+s-owned-pointer-entry-20261005/run-c/console.log,2178,field,id,47807
+s-owned-pointer-entry-20261005/run-c/console.log,2178,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2178,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2178,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2178,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2179,observation,text,S_SLOT_MODEL btf=canonical function=tty_ldisc_ref_wait id=47822 error=0 args=1 result_bytes=8 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2179,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2179,field,function,tty_ldisc_ref_wait
+s-owned-pointer-entry-20261005/run-c/console.log,2179,field,id,47822
+s-owned-pointer-entry-20261005/run-c/console.log,2179,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2179,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2179,field,result_bytes,8
+s-owned-pointer-entry-20261005/run-c/console.log,2179,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2180,observation,text,S_SLOT_MODEL btf=canonical function=tty_port_default_wakeup id=47854 error=0 args=1 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2180,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2180,field,function,tty_port_default_wakeup
+s-owned-pointer-entry-20261005/run-c/console.log,2180,field,id,47854
+s-owned-pointer-entry-20261005/run-c/console.log,2180,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2180,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2180,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2180,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2181,observation,text,S_SLOT_MODEL btf=canonical function=tty_port_tty_get id=47871 error=0 args=1 result_bytes=8 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2181,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2181,field,function,tty_port_tty_get
+s-owned-pointer-entry-20261005/run-c/console.log,2181,field,id,47871
+s-owned-pointer-entry-20261005/run-c/console.log,2181,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2181,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2181,field,result_bytes,8
+s-owned-pointer-entry-20261005/run-c/console.log,2181,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2182,observation,text,S_SLOT_MODEL btf=canonical function=tty_update_time id=47909 error=0 args=2 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2182,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2182,field,function,tty_update_time
+s-owned-pointer-entry-20261005/run-c/console.log,2182,field,id,47909
+s-owned-pointer-entry-20261005/run-c/console.log,2182,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2182,field,args,2
+s-owned-pointer-entry-20261005/run-c/console.log,2182,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2182,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2183,observation,text,S_SLOT_MODEL btf=canonical function=tty_wakeup id=47914 error=0 args=1 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2183,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2183,field,function,tty_wakeup
+s-owned-pointer-entry-20261005/run-c/console.log,2183,field,id,47914
+s-owned-pointer-entry-20261005/run-c/console.log,2183,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2183,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2183,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2183,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2184,observation,text,S_SLOT_MODEL btf=canonical function=tty_write_lock id=47916 error=0 args=2 result_bytes=4 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2184,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2184,field,function,tty_write_lock
+s-owned-pointer-entry-20261005/run-c/console.log,2184,field,id,47916
+s-owned-pointer-entry-20261005/run-c/console.log,2184,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2184,field,args,2
+s-owned-pointer-entry-20261005/run-c/console.log,2184,field,result_bytes,4
+s-owned-pointer-entry-20261005/run-c/console.log,2184,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2185,observation,text,S_SLOT_MODEL btf=canonical function=uart_flush_chars id=47953 error=0 args=1 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2185,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2185,field,function,uart_flush_chars
+s-owned-pointer-entry-20261005/run-c/console.log,2185,field,id,47953
+s-owned-pointer-entry-20261005/run-c/console.log,2185,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2185,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2185,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2185,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2186,observation,text,S_SLOT_MODEL btf=canonical function=uart_start id=48001 error=0 args=1 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2186,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2186,field,function,uart_start
+s-owned-pointer-entry-20261005/run-c/console.log,2186,field,id,48001
+s-owned-pointer-entry-20261005/run-c/console.log,2186,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2186,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2186,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2186,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2187,observation,text,S_SLOT_MODEL btf=canonical function=uart_write id=48015 error=0 args=3 result_bytes=8 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2187,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2187,field,function,uart_write
+s-owned-pointer-entry-20261005/run-c/console.log,2187,field,id,48015
+s-owned-pointer-entry-20261005/run-c/console.log,2187,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2187,field,args,3
+s-owned-pointer-entry-20261005/run-c/console.log,2187,field,result_bytes,8
+s-owned-pointer-entry-20261005/run-c/console.log,2187,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2188,observation,text,S_SLOT_MODEL btf=canonical function=uart_write_room id=48016 error=0 args=1 result_bytes=4 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2188,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2188,field,function,uart_write_room
+s-owned-pointer-entry-20261005/run-c/console.log,2188,field,id,48016
+s-owned-pointer-entry-20261005/run-c/console.log,2188,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2188,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2188,field,result_bytes,4
+s-owned-pointer-entry-20261005/run-c/console.log,2188,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2189,observation,text,S_SLOT_MODEL btf=canonical function=unlink_anon_vmas id=48101 error=0 args=1 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2189,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2189,field,function,unlink_anon_vmas
+s-owned-pointer-entry-20261005/run-c/console.log,2189,field,id,48101
+s-owned-pointer-entry-20261005/run-c/console.log,2189,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2189,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2189,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2189,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2190,observation,text,S_SLOT_MODEL btf=canonical function=unlink_file_vma_batch_add id=48102 error=0 args=2 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2190,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2190,field,function,unlink_file_vma_batch_add
+s-owned-pointer-entry-20261005/run-c/console.log,2190,field,id,48102
+s-owned-pointer-entry-20261005/run-c/console.log,2190,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2190,field,args,2
+s-owned-pointer-entry-20261005/run-c/console.log,2190,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2190,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2191,observation,text,S_SLOT_MODEL btf=canonical function=unlink_file_vma_batch_process id=48105 error=0 args=1 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2191,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2191,field,function,unlink_file_vma_batch_process
+s-owned-pointer-entry-20261005/run-c/console.log,2191,field,id,48105
+s-owned-pointer-entry-20261005/run-c/console.log,2191,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2191,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2191,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2191,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2192,observation,text,S_SLOT_MODEL btf=canonical function=unlock_page id=48112 error=0 args=1 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2192,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2192,field,function,unlock_page
+s-owned-pointer-entry-20261005/run-c/console.log,2192,field,id,48112
+s-owned-pointer-entry-20261005/run-c/console.log,2192,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2192,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2192,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2192,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2193,observation,text,S_SLOT_MODEL btf=canonical function=unmap_mapping_pages id=48121 error=0 args=4 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2193,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2193,field,function,unmap_mapping_pages
+s-owned-pointer-entry-20261005/run-c/console.log,2193,field,id,48121
+s-owned-pointer-entry-20261005/run-c/console.log,2193,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2193,field,args,4
+s-owned-pointer-entry-20261005/run-c/console.log,2193,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2193,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2194,observation,text,S_SLOT_MODEL btf=canonical function=unmap_region id=48125 error=0 args=1 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2194,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2194,field,function,unmap_region
+s-owned-pointer-entry-20261005/run-c/console.log,2194,field,id,48125
+s-owned-pointer-entry-20261005/run-c/console.log,2194,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2194,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2194,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2194,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2195,observation,text,S_SLOT_MODEL btf=canonical function=unmap_vmas id=48126 error=0 args=2 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2195,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2195,field,function,unmap_vmas
+s-owned-pointer-entry-20261005/run-c/console.log,2195,field,id,48126
+s-owned-pointer-entry-20261005/run-c/console.log,2195,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2195,field,args,2
+s-owned-pointer-entry-20261005/run-c/console.log,2195,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2195,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2196,observation,text,S_SLOT_MODEL btf=canonical function=unmapped_area_topdown id=48128 error=0 args=1 result_bytes=8 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2196,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2196,field,function,unmapped_area_topdown
+s-owned-pointer-entry-20261005/run-c/console.log,2196,field,id,48128
+s-owned-pointer-entry-20261005/run-c/console.log,2196,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2196,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2196,field,result_bytes,8
+s-owned-pointer-entry-20261005/run-c/console.log,2196,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2197,observation,text,S_SLOT_MODEL btf=canonical function=unshare_fd id=48186 error=0 args=2 result_bytes=4 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2197,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2197,field,function,unshare_fd
+s-owned-pointer-entry-20261005/run-c/console.log,2197,field,id,48186
+s-owned-pointer-entry-20261005/run-c/console.log,2197,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2197,field,args,2
+s-owned-pointer-entry-20261005/run-c/console.log,2197,field,result_bytes,4
+s-owned-pointer-entry-20261005/run-c/console.log,2197,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2198,observation,text,S_SLOT_MODEL btf=canonical function=unshare_files id=48187 error=0 args=0 result_bytes=4 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2198,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2198,field,function,unshare_files
+s-owned-pointer-entry-20261005/run-c/console.log,2198,field,id,48187
+s-owned-pointer-entry-20261005/run-c/console.log,2198,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2198,field,args,0
+s-owned-pointer-entry-20261005/run-c/console.log,2198,field,result_bytes,4
+s-owned-pointer-entry-20261005/run-c/console.log,2198,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2199,observation,text,S_SLOT_MODEL btf=canonical function=unshare_sighand id=48190 error=0 args=1 result_bytes=4 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2199,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2199,field,function,unshare_sighand
+s-owned-pointer-entry-20261005/run-c/console.log,2199,field,id,48190
+s-owned-pointer-entry-20261005/run-c/console.log,2199,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2199,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2199,field,result_bytes,4
+s-owned-pointer-entry-20261005/run-c/console.log,2199,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2200,observation,text,S_SLOT_MODEL btf=canonical function=unwind_deferred_task_exit id=48205 error=0 args=1 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2200,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2200,field,function,unwind_deferred_task_exit
+s-owned-pointer-entry-20261005/run-c/console.log,2200,field,id,48205
+s-owned-pointer-entry-20261005/run-c/console.log,2200,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2200,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2200,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2200,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2201,observation,text,S_SLOT_MODEL btf=canonical function=up_read id=48230 error=0 args=1 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2201,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2201,field,function,up_read
+s-owned-pointer-entry-20261005/run-c/console.log,2201,field,id,48230
+s-owned-pointer-entry-20261005/run-c/console.log,2201,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2201,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2201,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2201,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2202,observation,text,S_SLOT_MODEL btf=canonical function=up_write id=48231 error=0 args=1 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2202,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2202,field,function,up_write
+s-owned-pointer-entry-20261005/run-c/console.log,2202,field,id,48231
+s-owned-pointer-entry-20261005/run-c/console.log,2202,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2202,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2202,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2202,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2203,observation,text,S_SLOT_MODEL btf=canonical function=update_curr id=48235 error=0 args=1 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2203,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2203,field,function,update_curr
+s-owned-pointer-entry-20261005/run-c/console.log,2203,field,id,48235
+s-owned-pointer-entry-20261005/run-c/console.log,2203,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2203,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2203,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2203,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2204,observation,text,S_SLOT_MODEL btf=canonical function=update_curr_dl_se id=48238 error=0 args=3 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2204,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2204,field,function,update_curr_dl_se
+s-owned-pointer-entry-20261005/run-c/console.log,2204,field,id,48238
+s-owned-pointer-entry-20261005/run-c/console.log,2204,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2204,field,args,3
+s-owned-pointer-entry-20261005/run-c/console.log,2204,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2204,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2205,observation,text,S_SLOT_MODEL btf=canonical function=update_deadline id=48243 error=0 args=2 result_bytes=1 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2205,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2205,field,function,update_deadline
+s-owned-pointer-entry-20261005/run-c/console.log,2205,field,id,48243
+s-owned-pointer-entry-20261005/run-c/console.log,2205,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2205,field,args,2
+s-owned-pointer-entry-20261005/run-c/console.log,2205,field,result_bytes,1
+s-owned-pointer-entry-20261005/run-c/console.log,2205,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2206,observation,text,S_SLOT_MODEL btf=canonical function=update_dl_rq_load_avg id=48244 error=0 args=3 result_bytes=4 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2206,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2206,field,function,update_dl_rq_load_avg
+s-owned-pointer-entry-20261005/run-c/console.log,2206,field,id,48244
+s-owned-pointer-entry-20261005/run-c/console.log,2206,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2206,field,args,3
+s-owned-pointer-entry-20261005/run-c/console.log,2206,field,result_bytes,4
+s-owned-pointer-entry-20261005/run-c/console.log,2206,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2207,observation,text,S_SLOT_MODEL btf=canonical function=update_group_capacity id=48251 error=0 args=2 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2207,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2207,field,function,update_group_capacity
+s-owned-pointer-entry-20261005/run-c/console.log,2207,field,id,48251
+s-owned-pointer-entry-20261005/run-c/console.log,2207,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2207,field,args,2
+s-owned-pointer-entry-20261005/run-c/console.log,2207,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2207,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2208,observation,text,S_SLOT_MODEL btf=canonical function=update_other_load_avgs id=48260 error=0 args=1 result_bytes=1 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2208,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2208,field,function,update_other_load_avgs
+s-owned-pointer-entry-20261005/run-c/console.log,2208,field,id,48260
+s-owned-pointer-entry-20261005/run-c/console.log,2208,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2208,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2208,field,result_bytes,1
+s-owned-pointer-entry-20261005/run-c/console.log,2208,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2209,observation,text,S_SLOT_MODEL btf=canonical function=update_process_times id=48266 error=0 args=1 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2209,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2209,field,function,update_process_times
+s-owned-pointer-entry-20261005/run-c/console.log,2209,field,id,48266
+s-owned-pointer-entry-20261005/run-c/console.log,2209,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2209,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2209,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2209,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2210,observation,text,S_SLOT_MODEL btf=canonical function=update_rq_clock id=48272 error=0 args=1 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2210,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2210,field,function,update_rq_clock
+s-owned-pointer-entry-20261005/run-c/console.log,2210,field,id,48272
+s-owned-pointer-entry-20261005/run-c/console.log,2210,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2210,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2210,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2210,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2211,observation,text,S_SLOT_MODEL btf=canonical function=update_rt_rq_load_avg id=48273 error=0 args=3 result_bytes=4 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2211,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2211,field,function,update_rt_rq_load_avg
+s-owned-pointer-entry-20261005/run-c/console.log,2211,field,id,48273
+s-owned-pointer-entry-20261005/run-c/console.log,2211,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2211,field,args,3
+s-owned-pointer-entry-20261005/run-c/console.log,2211,field,result_bytes,4
+s-owned-pointer-entry-20261005/run-c/console.log,2211,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2212,observation,text,S_SLOT_MODEL btf=canonical function=update_se id=48276 error=0 args=2 result_bytes=8 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2212,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2212,field,function,update_se
+s-owned-pointer-entry-20261005/run-c/console.log,2212,field,id,48276
+s-owned-pointer-entry-20261005/run-c/console.log,2212,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2212,field,args,2
+s-owned-pointer-entry-20261005/run-c/console.log,2212,field,result_bytes,8
+s-owned-pointer-entry-20261005/run-c/console.log,2212,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2213,observation,text,S_SLOT_MODEL btf=canonical function=update_vsyscall id=48287 error=0 args=1 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2213,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2213,field,function,update_vsyscall
+s-owned-pointer-entry-20261005/run-c/console.log,2213,field,id,48287
+s-owned-pointer-entry-20261005/run-c/console.log,2213,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2213,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2213,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2213,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2214,observation,text,S_SLOT_MODEL btf=canonical function=update_wall_time id=48289 error=0 args=0 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2214,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2214,field,function,update_wall_time
+s-owned-pointer-entry-20261005/run-c/console.log,2214,field,id,48289
+s-owned-pointer-entry-20261005/run-c/console.log,2214,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2214,field,args,0
+s-owned-pointer-entry-20261005/run-c/console.log,2214,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2214,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2215,observation,text,S_SLOT_MODEL btf=canonical function=uprobe_clear_state id=48297 error=0 args=1 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2215,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2215,field,function,uprobe_clear_state
+s-owned-pointer-entry-20261005/run-c/console.log,2215,field,id,48297
+s-owned-pointer-entry-20261005/run-c/console.log,2215,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2215,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2215,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2215,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2216,observation,text,S_SLOT_MODEL btf=canonical function=uprobe_copy_process id=48300 error=0 args=2 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2216,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2216,field,function,uprobe_copy_process
+s-owned-pointer-entry-20261005/run-c/console.log,2216,field,id,48300
+s-owned-pointer-entry-20261005/run-c/console.log,2216,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2216,field,args,2
+s-owned-pointer-entry-20261005/run-c/console.log,2216,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2216,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2217,observation,text,S_SLOT_MODEL btf=canonical function=uprobe_deny_signal id=48302 error=0 args=0 result_bytes=1 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2217,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2217,field,function,uprobe_deny_signal
+s-owned-pointer-entry-20261005/run-c/console.log,2217,field,id,48302
+s-owned-pointer-entry-20261005/run-c/console.log,2217,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2217,field,args,0
+s-owned-pointer-entry-20261005/run-c/console.log,2217,field,result_bytes,1
+s-owned-pointer-entry-20261005/run-c/console.log,2217,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2218,observation,text,S_SLOT_MODEL btf=canonical function=uprobe_end_dup_mmap id=48306 error=0 args=0 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2218,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2218,field,function,uprobe_end_dup_mmap
+s-owned-pointer-entry-20261005/run-c/console.log,2218,field,id,48306
+s-owned-pointer-entry-20261005/run-c/console.log,2218,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2218,field,args,0
+s-owned-pointer-entry-20261005/run-c/console.log,2218,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2218,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2219,observation,text,S_SLOT_MODEL btf=canonical function=uprobe_free_utask id=48311 error=0 args=1 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2219,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2219,field,function,uprobe_free_utask
+s-owned-pointer-entry-20261005/run-c/console.log,2219,field,id,48311
+s-owned-pointer-entry-20261005/run-c/console.log,2219,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2219,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2219,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2219,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2220,observation,text,S_SLOT_MODEL btf=canonical function=uprobe_mmap id=48316 error=0 args=1 result_bytes=4 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2220,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2220,field,function,uprobe_mmap
+s-owned-pointer-entry-20261005/run-c/console.log,2220,field,id,48316
+s-owned-pointer-entry-20261005/run-c/console.log,2220,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2220,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2220,field,result_bytes,4
+s-owned-pointer-entry-20261005/run-c/console.log,2220,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2221,observation,text,S_SLOT_MODEL btf=canonical function=uprobe_munmap id=48320 error=0 args=3 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2221,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2221,field,function,uprobe_munmap
+s-owned-pointer-entry-20261005/run-c/console.log,2221,field,id,48320
+s-owned-pointer-entry-20261005/run-c/console.log,2221,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2221,field,args,3
+s-owned-pointer-entry-20261005/run-c/console.log,2221,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2221,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2222,observation,text,S_SLOT_MODEL btf=canonical function=uprobe_start_dup_mmap id=48329 error=0 args=0 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2222,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2222,field,function,uprobe_start_dup_mmap
+s-owned-pointer-entry-20261005/run-c/console.log,2222,field,id,48329
+s-owned-pointer-entry-20261005/run-c/console.log,2222,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2222,field,args,0
+s-owned-pointer-entry-20261005/run-c/console.log,2222,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2222,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2223,observation,text,S_SLOT_MODEL btf=canonical function=user_disable_single_step id=48511 error=0 args=1 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2223,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2223,field,function,user_disable_single_step
+s-owned-pointer-entry-20261005/run-c/console.log,2223,field,id,48511
+s-owned-pointer-entry-20261005/run-c/console.log,2223,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2223,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2223,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2223,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2224,observation,text,S_SLOT_MODEL btf=canonical function=user_path_at id=48521 error=0 args=4 result_bytes=4 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2224,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2224,field,function,user_path_at
+s-owned-pointer-entry-20261005/run-c/console.log,2224,field,id,48521
+s-owned-pointer-entry-20261005/run-c/console.log,2224,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2224,field,args,4
+s-owned-pointer-entry-20261005/run-c/console.log,2224,field,result_bytes,4
+s-owned-pointer-entry-20261005/run-c/console.log,2224,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2225,observation,text,S_SLOT_MODEL btf=canonical function=va_alloc id=0 error=-2 args=0 result_bytes=0 reason=missing_matching_btf
+s-owned-pointer-entry-20261005/run-c/console.log,2225,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2225,field,function,va_alloc
+s-owned-pointer-entry-20261005/run-c/console.log,2225,field,id,0
+s-owned-pointer-entry-20261005/run-c/console.log,2225,field,error,-2
+s-owned-pointer-entry-20261005/run-c/console.log,2225,field,args,0
+s-owned-pointer-entry-20261005/run-c/console.log,2225,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2225,field,reason,missing_matching_btf
+s-owned-pointer-entry-20261005/run-c/console.log,2226,observation,text,S_SLOT_MODEL btf=canonical function=vdso_fault id=48619 error=0 args=3 result_bytes=4 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2226,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2226,field,function,vdso_fault
+s-owned-pointer-entry-20261005/run-c/console.log,2226,field,id,48619
+s-owned-pointer-entry-20261005/run-c/console.log,2226,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2226,field,args,3
+s-owned-pointer-entry-20261005/run-c/console.log,2226,field,result_bytes,4
+s-owned-pointer-entry-20261005/run-c/console.log,2226,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2227,observation,text,S_SLOT_MODEL btf=canonical function=vfree id=48652 error=0 args=1 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2227,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2227,field,function,vfree
+s-owned-pointer-entry-20261005/run-c/console.log,2227,field,id,48652
+s-owned-pointer-entry-20261005/run-c/console.log,2227,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2227,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2227,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2227,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2228,observation,text,S_SLOT_MODEL btf=canonical function=vfree_atomic id=48653 error=0 args=1 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2228,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2228,field,function,vfree_atomic
+s-owned-pointer-entry-20261005/run-c/console.log,2228,field,id,48653
+s-owned-pointer-entry-20261005/run-c/console.log,2228,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2228,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2228,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2228,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2229,observation,text,S_SLOT_MODEL btf=canonical function=vfs_create_mount id=48664 error=0 args=1 result_bytes=8 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2229,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2229,field,function,vfs_create_mount
+s-owned-pointer-entry-20261005/run-c/console.log,2229,field,id,48664
+s-owned-pointer-entry-20261005/run-c/console.log,2229,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2229,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2229,field,result_bytes,8
+s-owned-pointer-entry-20261005/run-c/console.log,2229,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2230,observation,text,S_SLOT_MODEL btf=canonical function=vfs_fstatat id=48677 error=0 args=4 result_bytes=4 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2230,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2230,field,function,vfs_fstatat
+s-owned-pointer-entry-20261005/run-c/console.log,2230,field,id,48677
+s-owned-pointer-entry-20261005/run-c/console.log,2230,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2230,field,args,4
+s-owned-pointer-entry-20261005/run-c/console.log,2230,field,result_bytes,4
+s-owned-pointer-entry-20261005/run-c/console.log,2230,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2231,observation,text,S_SLOT_MODEL btf=canonical function=vfs_get_tree id=48683 error=0 args=1 result_bytes=4 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2231,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2231,field,function,vfs_get_tree
+s-owned-pointer-entry-20261005/run-c/console.log,2231,field,id,48683
+s-owned-pointer-entry-20261005/run-c/console.log,2231,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2231,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2231,field,result_bytes,4
+s-owned-pointer-entry-20261005/run-c/console.log,2231,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2232,observation,text,S_SLOT_MODEL btf=canonical function=vfs_getattr_nosec id=48685 error=0 args=4 result_bytes=4 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2232,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2232,field,function,vfs_getattr_nosec
+s-owned-pointer-entry-20261005/run-c/console.log,2232,field,id,48685
+s-owned-pointer-entry-20261005/run-c/console.log,2232,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2232,field,args,4
+s-owned-pointer-entry-20261005/run-c/console.log,2232,field,result_bytes,4
+s-owned-pointer-entry-20261005/run-c/console.log,2232,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2233,observation,text,S_SLOT_MODEL btf=canonical function=vfs_parse_fs_param id=48704 error=0 args=2 result_bytes=4 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2233,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2233,field,function,vfs_parse_fs_param
+s-owned-pointer-entry-20261005/run-c/console.log,2233,field,id,48704
+s-owned-pointer-entry-20261005/run-c/console.log,2233,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2233,field,args,2
+s-owned-pointer-entry-20261005/run-c/console.log,2233,field,result_bytes,4
+s-owned-pointer-entry-20261005/run-c/console.log,2233,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2234,observation,text,S_SLOT_MODEL btf=canonical function=vfs_parse_fs_param_source id=48705 error=0 args=2 result_bytes=4 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2234,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2234,field,function,vfs_parse_fs_param_source
+s-owned-pointer-entry-20261005/run-c/console.log,2234,field,id,48705
+s-owned-pointer-entry-20261005/run-c/console.log,2234,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2234,field,args,2
+s-owned-pointer-entry-20261005/run-c/console.log,2234,field,result_bytes,4
+s-owned-pointer-entry-20261005/run-c/console.log,2234,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2235,observation,text,S_SLOT_MODEL btf=canonical function=vfs_parse_fs_qstr id=48706 error=0 args=3 result_bytes=4 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2235,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2235,field,function,vfs_parse_fs_qstr
+s-owned-pointer-entry-20261005/run-c/console.log,2235,field,id,48706
+s-owned-pointer-entry-20261005/run-c/console.log,2235,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2235,field,args,3
+s-owned-pointer-entry-20261005/run-c/console.log,2235,field,result_bytes,4
+s-owned-pointer-entry-20261005/run-c/console.log,2235,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2236,observation,text,S_SLOT_MODEL btf=canonical function=vfs_parse_monolithic_sep id=48707 error=0 args=3 result_bytes=4 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2236,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2236,field,function,vfs_parse_monolithic_sep
+s-owned-pointer-entry-20261005/run-c/console.log,2236,field,id,48707
+s-owned-pointer-entry-20261005/run-c/console.log,2236,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2236,field,args,3
+s-owned-pointer-entry-20261005/run-c/console.log,2236,field,result_bytes,4
+s-owned-pointer-entry-20261005/run-c/console.log,2236,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2237,observation,text,S_SLOT_MODEL btf=canonical function=vfs_read id=48711 error=0 args=4 result_bytes=8 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2237,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2237,field,function,vfs_read
+s-owned-pointer-entry-20261005/run-c/console.log,2237,field,id,48711
+s-owned-pointer-entry-20261005/run-c/console.log,2237,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2237,field,args,4
+s-owned-pointer-entry-20261005/run-c/console.log,2237,field,result_bytes,8
+s-owned-pointer-entry-20261005/run-c/console.log,2237,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2238,observation,text,S_SLOT_MODEL btf=canonical function=vfs_readlink id=48712 error=0 args=3 result_bytes=4 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2238,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2238,field,function,vfs_readlink
+s-owned-pointer-entry-20261005/run-c/console.log,2238,field,id,48712
+s-owned-pointer-entry-20261005/run-c/console.log,2238,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2238,field,args,3
+s-owned-pointer-entry-20261005/run-c/console.log,2238,field,result_bytes,4
+s-owned-pointer-entry-20261005/run-c/console.log,2238,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2239,observation,text,S_SLOT_MODEL btf=canonical function=vfs_statx id=48721 error=0 args=5 result_bytes=4 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2239,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2239,field,function,vfs_statx
+s-owned-pointer-entry-20261005/run-c/console.log,2239,field,id,48721
+s-owned-pointer-entry-20261005/run-c/console.log,2239,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2239,field,args,5
+s-owned-pointer-entry-20261005/run-c/console.log,2239,field,result_bytes,4
+s-owned-pointer-entry-20261005/run-c/console.log,2239,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2240,observation,text,S_SLOT_MODEL btf=canonical function=vfs_statx_path id=48722 error=0 args=4 result_bytes=4 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2240,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2240,field,function,vfs_statx_path
+s-owned-pointer-entry-20261005/run-c/console.log,2240,field,id,48722
+s-owned-pointer-entry-20261005/run-c/console.log,2240,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2240,field,args,4
+s-owned-pointer-entry-20261005/run-c/console.log,2240,field,result_bytes,4
+s-owned-pointer-entry-20261005/run-c/console.log,2240,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2241,observation,text,S_SLOT_MODEL btf=canonical function=vfs_write id=48728 error=0 args=4 result_bytes=8 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2241,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2241,field,function,vfs_write
+s-owned-pointer-entry-20261005/run-c/console.log,2241,field,id,48728
+s-owned-pointer-entry-20261005/run-c/console.log,2241,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2241,field,args,4
+s-owned-pointer-entry-20261005/run-c/console.log,2241,field,result_bytes,8
+s-owned-pointer-entry-20261005/run-c/console.log,2241,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2242,observation,text,S_SLOT_MODEL btf=canonical function=vm_area_alloc id=48772 error=0 args=1 result_bytes=8 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2242,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2242,field,function,vm_area_alloc
+s-owned-pointer-entry-20261005/run-c/console.log,2242,field,id,48772
+s-owned-pointer-entry-20261005/run-c/console.log,2242,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2242,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2242,field,result_bytes,8
+s-owned-pointer-entry-20261005/run-c/console.log,2242,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2243,observation,text,S_SLOT_MODEL btf=canonical function=vm_area_dup id=48775 error=0 args=1 result_bytes=8 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2243,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2243,field,function,vm_area_dup
+s-owned-pointer-entry-20261005/run-c/console.log,2243,field,id,48775
+s-owned-pointer-entry-20261005/run-c/console.log,2243,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2243,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2243,field,result_bytes,8
+s-owned-pointer-entry-20261005/run-c/console.log,2243,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2244,observation,text,S_SLOT_MODEL btf=canonical function=vm_area_free id=48776 error=0 args=1 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2244,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2244,field,function,vm_area_free
+s-owned-pointer-entry-20261005/run-c/console.log,2244,field,id,48776
+s-owned-pointer-entry-20261005/run-c/console.log,2244,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2244,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2244,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2244,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2245,observation,text,S_SLOT_MODEL btf=canonical function=vm_brk_flags id=48783 error=0 args=3 result_bytes=4 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2245,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2245,field,function,vm_brk_flags
+s-owned-pointer-entry-20261005/run-c/console.log,2245,field,id,48783
+s-owned-pointer-entry-20261005/run-c/console.log,2245,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2245,field,args,3
+s-owned-pointer-entry-20261005/run-c/console.log,2245,field,result_bytes,4
+s-owned-pointer-entry-20261005/run-c/console.log,2245,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2246,observation,text,S_SLOT_MODEL btf=canonical function=vm_mmap_pgoff id=48801 error=0 args=6 result_bytes=8 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2246,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2246,field,function,vm_mmap_pgoff
+s-owned-pointer-entry-20261005/run-c/console.log,2246,field,id,48801
+s-owned-pointer-entry-20261005/run-c/console.log,2246,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2246,field,args,6
+s-owned-pointer-entry-20261005/run-c/console.log,2246,field,result_bytes,8
+s-owned-pointer-entry-20261005/run-c/console.log,2246,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2247,observation,text,S_SLOT_MODEL btf=canonical function=vm_normal_page id=48804 error=0 args=3 result_bytes=8 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2247,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2247,field,function,vm_normal_page
+s-owned-pointer-entry-20261005/run-c/console.log,2247,field,id,48804
+s-owned-pointer-entry-20261005/run-c/console.log,2247,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2247,field,args,3
+s-owned-pointer-entry-20261005/run-c/console.log,2247,field,result_bytes,8
+s-owned-pointer-entry-20261005/run-c/console.log,2247,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2248,observation,text,S_SLOT_MODEL btf=canonical function=vm_stat_account id=48810 error=0 args=3 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2248,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2248,field,function,vm_stat_account
+s-owned-pointer-entry-20261005/run-c/console.log,2248,field,id,48810
+s-owned-pointer-entry-20261005/run-c/console.log,2248,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2248,field,args,3
+s-owned-pointer-entry-20261005/run-c/console.log,2248,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2248,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2249,observation,text,S_SLOT_MODEL btf=canonical function=vm_unmapped_area id=48816 error=0 args=1 result_bytes=8 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2249,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2249,field,function,vm_unmapped_area
+s-owned-pointer-entry-20261005/run-c/console.log,2249,field,id,48816
+s-owned-pointer-entry-20261005/run-c/console.log,2249,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2249,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2249,field,result_bytes,8
+s-owned-pointer-entry-20261005/run-c/console.log,2249,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2250,observation,text,S_SLOT_MODEL btf=canonical function=vma_complete id=48819 error=0 args=3 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2250,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2250,field,function,vma_complete
+s-owned-pointer-entry-20261005/run-c/console.log,2250,field,id,48819
+s-owned-pointer-entry-20261005/run-c/console.log,2250,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2250,field,args,3
+s-owned-pointer-entry-20261005/run-c/console.log,2250,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2250,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2251,observation,text,S_SLOT_MODEL btf=canonical function=vma_expand id=48822 error=0 args=1 result_bytes=4 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2251,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2251,field,function,vma_expand
+s-owned-pointer-entry-20261005/run-c/console.log,2251,field,id,48822
+s-owned-pointer-entry-20261005/run-c/console.log,2251,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2251,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2251,field,result_bytes,4
+s-owned-pointer-entry-20261005/run-c/console.log,2251,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2252,observation,text,S_SLOT_MODEL btf=canonical function=vma_interval_tree_augment_rotate id=48827 error=0 args=2 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2252,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2252,field,function,vma_interval_tree_augment_rotate
+s-owned-pointer-entry-20261005/run-c/console.log,2252,field,id,48827
+s-owned-pointer-entry-20261005/run-c/console.log,2252,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2252,field,args,2
+s-owned-pointer-entry-20261005/run-c/console.log,2252,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2252,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2253,observation,text,S_SLOT_MODEL btf=canonical function=vma_interval_tree_insert id=48828 error=0 args=2 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2253,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2253,field,function,vma_interval_tree_insert
+s-owned-pointer-entry-20261005/run-c/console.log,2253,field,id,48828
+s-owned-pointer-entry-20261005/run-c/console.log,2253,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2253,field,args,2
+s-owned-pointer-entry-20261005/run-c/console.log,2253,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2253,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2254,observation,text,S_SLOT_MODEL btf=canonical function=vma_interval_tree_insert_after id=48829 error=0 args=3 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2254,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2254,field,function,vma_interval_tree_insert_after
+s-owned-pointer-entry-20261005/run-c/console.log,2254,field,id,48829
+s-owned-pointer-entry-20261005/run-c/console.log,2254,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2254,field,args,3
+s-owned-pointer-entry-20261005/run-c/console.log,2254,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2254,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2255,observation,text,S_SLOT_MODEL btf=canonical function=vma_interval_tree_remove id=48832 error=0 args=2 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2255,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2255,field,function,vma_interval_tree_remove
+s-owned-pointer-entry-20261005/run-c/console.log,2255,field,id,48832
+s-owned-pointer-entry-20261005/run-c/console.log,2255,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2255,field,args,2
+s-owned-pointer-entry-20261005/run-c/console.log,2255,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2255,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2256,observation,text,S_SLOT_MODEL btf=canonical function=vma_link id=48840 error=0 args=2 result_bytes=4 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2256,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2256,field,function,vma_link
+s-owned-pointer-entry-20261005/run-c/console.log,2256,field,id,48840
+s-owned-pointer-entry-20261005/run-c/console.log,2256,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2256,field,args,2
+s-owned-pointer-entry-20261005/run-c/console.log,2256,field,result_bytes,4
+s-owned-pointer-entry-20261005/run-c/console.log,2256,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2257,observation,text,S_SLOT_MODEL btf=canonical function=vma_link_file id=48841 error=0 args=2 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2257,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2257,field,function,vma_link_file
+s-owned-pointer-entry-20261005/run-c/console.log,2257,field,id,48841
+s-owned-pointer-entry-20261005/run-c/console.log,2257,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2257,field,args,2
+s-owned-pointer-entry-20261005/run-c/console.log,2257,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2257,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2258,observation,text,S_SLOT_MODEL btf=canonical function=vma_merge_new_range id=48844 error=0 args=1 result_bytes=8 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2258,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2258,field,function,vma_merge_new_range
+s-owned-pointer-entry-20261005/run-c/console.log,2258,field,id,48844
+s-owned-pointer-entry-20261005/run-c/console.log,2258,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2258,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2258,field,result_bytes,8
+s-owned-pointer-entry-20261005/run-c/console.log,2258,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2259,observation,text,S_SLOT_MODEL btf=canonical function=vma_modify id=48848 error=0 args=1 result_bytes=8 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2259,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2259,field,function,vma_modify
+s-owned-pointer-entry-20261005/run-c/console.log,2259,field,id,48848
+s-owned-pointer-entry-20261005/run-c/console.log,2259,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2259,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2259,field,result_bytes,8
+s-owned-pointer-entry-20261005/run-c/console.log,2259,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2260,observation,text,S_SLOT_MODEL btf=canonical function=vma_modify_flags id=48849 error=0 args=6 result_bytes=8 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2260,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2260,field,function,vma_modify_flags
+s-owned-pointer-entry-20261005/run-c/console.log,2260,field,id,48849
+s-owned-pointer-entry-20261005/run-c/console.log,2260,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2260,field,args,6
+s-owned-pointer-entry-20261005/run-c/console.log,2260,field,result_bytes,8
+s-owned-pointer-entry-20261005/run-c/console.log,2260,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2261,observation,text,S_SLOT_MODEL btf=canonical function=vma_prepare id=48859 error=0 args=1 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2261,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2261,field,function,vma_prepare
+s-owned-pointer-entry-20261005/run-c/console.log,2261,field,id,48859
+s-owned-pointer-entry-20261005/run-c/console.log,2261,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2261,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2261,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2261,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2262,observation,text,S_SLOT_MODEL btf=canonical function=vma_set_page_prot id=48863 error=0 args=1 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2262,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2262,field,function,vma_set_page_prot
+s-owned-pointer-entry-20261005/run-c/console.log,2262,field,id,48863
+s-owned-pointer-entry-20261005/run-c/console.log,2262,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2262,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2262,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2262,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2263,observation,text,S_SLOT_MODEL btf=canonical function=vma_shrink id=48864 error=0 args=5 result_bytes=4 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2263,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2263,field,function,vma_shrink
+s-owned-pointer-entry-20261005/run-c/console.log,2263,field,id,48864
+s-owned-pointer-entry-20261005/run-c/console.log,2263,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2263,field,args,5
+s-owned-pointer-entry-20261005/run-c/console.log,2263,field,result_bytes,4
+s-owned-pointer-entry-20261005/run-c/console.log,2263,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2264,observation,text,S_SLOT_MODEL btf=canonical function=vma_wants_writenotify id=48867 error=0 args=2 result_bytes=1 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2264,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2264,field,function,vma_wants_writenotify
+s-owned-pointer-entry-20261005/run-c/console.log,2264,field,id,48867
+s-owned-pointer-entry-20261005/run-c/console.log,2264,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2264,field,args,2
+s-owned-pointer-entry-20261005/run-c/console.log,2264,field,result_bytes,1
+s-owned-pointer-entry-20261005/run-c/console.log,2264,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2265,observation,text,S_SLOT_MODEL btf=canonical function=vms_complete_munmap_vmas id=48919 error=0 args=2 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2265,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2265,field,function,vms_complete_munmap_vmas
+s-owned-pointer-entry-20261005/run-c/console.log,2265,field,id,48919
+s-owned-pointer-entry-20261005/run-c/console.log,2265,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2265,field,args,2
+s-owned-pointer-entry-20261005/run-c/console.log,2265,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2265,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2266,observation,text,S_SLOT_MODEL btf=canonical function=vms_gather_munmap_vmas id=48920 error=0 args=2 result_bytes=4 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2266,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2266,field,function,vms_gather_munmap_vmas
+s-owned-pointer-entry-20261005/run-c/console.log,2266,field,id,48920
+s-owned-pointer-entry-20261005/run-c/console.log,2266,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2266,field,args,2
+s-owned-pointer-entry-20261005/run-c/console.log,2266,field,result_bytes,4
+s-owned-pointer-entry-20261005/run-c/console.log,2266,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2267,observation,text,S_SLOT_MODEL btf=canonical function=vruntime_eligible id=48951 error=0 args=2 result_bytes=4 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2267,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2267,field,function,vruntime_eligible
+s-owned-pointer-entry-20261005/run-c/console.log,2267,field,id,48951
+s-owned-pointer-entry-20261005/run-c/console.log,2267,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2267,field,args,2
+s-owned-pointer-entry-20261005/run-c/console.log,2267,field,result_bytes,4
+s-owned-pointer-entry-20261005/run-c/console.log,2267,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2268,observation,text,S_SLOT_MODEL btf=canonical function=wait_consider_task id=49021 error=0 args=3 result_bytes=4 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2268,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2268,field,function,wait_consider_task
+s-owned-pointer-entry-20261005/run-c/console.log,2268,field,id,49021
+s-owned-pointer-entry-20261005/run-c/console.log,2268,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2268,field,args,3
+s-owned-pointer-entry-20261005/run-c/console.log,2268,field,result_bytes,4
+s-owned-pointer-entry-20261005/run-c/console.log,2268,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2269,observation,text,S_SLOT_MODEL btf=canonical function=wait_for_space id=49041 error=0 args=2 result_bytes=4 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2269,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2269,field,function,wait_for_space
+s-owned-pointer-entry-20261005/run-c/console.log,2269,field,id,49041
+s-owned-pointer-entry-20261005/run-c/console.log,2269,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2269,field,args,2
+s-owned-pointer-entry-20261005/run-c/console.log,2269,field,result_bytes,4
+s-owned-pointer-entry-20261005/run-c/console.log,2269,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2270,observation,text,S_SLOT_MODEL btf=canonical function=wake_up_new_task id=49076 error=0 args=1 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2270,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2270,field,function,wake_up_new_task
+s-owned-pointer-entry-20261005/run-c/console.log,2270,field,id,49076
+s-owned-pointer-entry-20261005/run-c/console.log,2270,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2270,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2270,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2270,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2271,observation,text,S_SLOT_MODEL btf=canonical function=wakeup_preempt id=49088 error=0 args=3 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2271,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2271,field,function,wakeup_preempt
+s-owned-pointer-entry-20261005/run-c/console.log,2271,field,id,49088
+s-owned-pointer-entry-20261005/run-c/console.log,2271,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2271,field,args,3
+s-owned-pointer-entry-20261005/run-c/console.log,2271,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2271,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2272,observation,text,S_SLOT_MODEL btf=canonical function=wakeup_preempt_fair id=49090 error=0 args=3 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2272,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2272,field,function,wakeup_preempt_fair
+s-owned-pointer-entry-20261005/run-c/console.log,2272,field,id,49090
+s-owned-pointer-entry-20261005/run-c/console.log,2272,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2272,field,args,3
+s-owned-pointer-entry-20261005/run-c/console.log,2272,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2272,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2273,observation,text,S_SLOT_MODEL btf=canonical function=wakeup_preempt_idle id=49091 error=0 args=3 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2273,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2273,field,function,wakeup_preempt_idle
+s-owned-pointer-entry-20261005/run-c/console.log,2273,field,id,49091
+s-owned-pointer-entry-20261005/run-c/console.log,2273,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2273,field,args,3
+s-owned-pointer-entry-20261005/run-c/console.log,2273,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2273,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2274,observation,text,S_SLOT_MODEL btf=canonical function=woken_wake_function id=49168 error=0 args=4 result_bytes=4 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2274,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2274,field,function,woken_wake_function
+s-owned-pointer-entry-20261005/run-c/console.log,2274,field,id,49168
+s-owned-pointer-entry-20261005/run-c/console.log,2274,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2274,field,args,4
+s-owned-pointer-entry-20261005/run-c/console.log,2274,field,result_bytes,4
+s-owned-pointer-entry-20261005/run-c/console.log,2274,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2275,observation,text,S_SLOT_MODEL btf=canonical function=worker_enter_idle id=49185 error=0 args=1 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2275,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2275,field,function,worker_enter_idle
+s-owned-pointer-entry-20261005/run-c/console.log,2275,field,id,49185
+s-owned-pointer-entry-20261005/run-c/console.log,2275,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2275,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2275,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2275,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2276,observation,text,S_SLOT_MODEL btf=canonical function=workingset_activation id=49191 error=0 args=1 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2276,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2276,field,function,workingset_activation
+s-owned-pointer-entry-20261005/run-c/console.log,2276,field,id,49191
+s-owned-pointer-entry-20261005/run-c/console.log,2276,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2276,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2276,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2276,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2277,observation,text,S_SLOT_MODEL btf=canonical function=would_dump id=49215 error=0 args=2 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2277,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2277,field,function,would_dump
+s-owned-pointer-entry-20261005/run-c/console.log,2277,field,id,49215
+s-owned-pointer-entry-20261005/run-c/console.log,2277,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2277,field,args,2
+s-owned-pointer-entry-20261005/run-c/console.log,2277,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2277,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2278,observation,text,S_SLOT_MODEL btf=canonical function=wq_worker_running id=49248 error=0 args=1 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2278,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2278,field,function,wq_worker_running
+s-owned-pointer-entry-20261005/run-c/console.log,2278,field,id,49248
+s-owned-pointer-entry-20261005/run-c/console.log,2278,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2278,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2278,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2278,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2279,observation,text,S_SLOT_MODEL btf=canonical function=wq_worker_sleeping id=49249 error=0 args=1 result_bytes=0 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2279,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2279,field,function,wq_worker_sleeping
+s-owned-pointer-entry-20261005/run-c/console.log,2279,field,id,49249
+s-owned-pointer-entry-20261005/run-c/console.log,2279,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2279,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2279,field,result_bytes,0
+s-owned-pointer-entry-20261005/run-c/console.log,2279,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2280,observation,text,S_SLOT_MODEL btf=canonical function=x64_setup_rt_frame id=49294 error=0 args=2 result_bytes=4 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2280,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2280,field,function,x64_setup_rt_frame
+s-owned-pointer-entry-20261005/run-c/console.log,2280,field,id,49294
+s-owned-pointer-entry-20261005/run-c/console.log,2280,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2280,field,args,2
+s-owned-pointer-entry-20261005/run-c/console.log,2280,field,result_bytes,4
+s-owned-pointer-entry-20261005/run-c/console.log,2280,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2281,observation,text,S_SLOT_MODEL btf=canonical function=xattr_resolve_name id=49484 error=0 args=2 result_bytes=8 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2281,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2281,field,function,xattr_resolve_name
+s-owned-pointer-entry-20261005/run-c/console.log,2281,field,id,49484
+s-owned-pointer-entry-20261005/run-c/console.log,2281,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2281,field,args,2
+s-owned-pointer-entry-20261005/run-c/console.log,2281,field,result_bytes,8
+s-owned-pointer-entry-20261005/run-c/console.log,2281,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2282,observation,text,S_SLOT_MODEL btf=canonical function=zap_other_threads id=49564 error=0 args=1 result_bytes=4 reason=accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2282,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2282,field,function,zap_other_threads
+s-owned-pointer-entry-20261005/run-c/console.log,2282,field,id,49564
+s-owned-pointer-entry-20261005/run-c/console.log,2282,field,error,0
+s-owned-pointer-entry-20261005/run-c/console.log,2282,field,args,1
+s-owned-pointer-entry-20261005/run-c/console.log,2282,field,result_bytes,4
+s-owned-pointer-entry-20261005/run-c/console.log,2282,field,reason,accepted
+s-owned-pointer-entry-20261005/run-c/console.log,2283,observation,text,S_SLOT_CENSUS btf=canonical total=1031 accepted=976 missing=18 rejected=37
+s-owned-pointer-entry-20261005/run-c/console.log,2283,field,btf,canonical
+s-owned-pointer-entry-20261005/run-c/console.log,2283,field,total,1031
+s-owned-pointer-entry-20261005/run-c/console.log,2283,field,accepted,976
+s-owned-pointer-entry-20261005/run-c/console.log,2283,field,missing,18
+s-owned-pointer-entry-20261005/run-c/console.log,2283,field,rejected,37
+s-owned-pointer-entry-20261005/run-c/console.log,2285,observation,text,processed 294 insns (limit 1000000) max_states_per_insn 2 total_states 9 peak_states 9 mark_read 0
+s-owned-pointer-entry-20261005/run-c/console.log,2487,observation,text,S_SLOT_ORDINARY_PASS calls=135168 errors=0
+s-owned-pointer-entry-20261005/run-c/console.log,2487,field,calls,135168
+s-owned-pointer-entry-20261005/run-c/console.log,2487,field,errors,0
+s-owned-pointer-entry-20261005/run-c/console.log,2488,observation,text,S_SLOT_COMPONENT_PASS parent_calls=1056 child_calls=33792 errors=0
+s-owned-pointer-entry-20261005/run-c/console.log,2488,field,parent_calls,1056
+s-owned-pointer-entry-20261005/run-c/console.log,2488,field,child_calls,33792
+s-owned-pointer-entry-20261005/run-c/console.log,2488,field,errors,0
+s-owned-pointer-entry-20261005/run-c/console.log,2522,observation,text,S_SLOT_PARALLEL_PASS workers=4 calls=262144 active=0 errors=0
+s-owned-pointer-entry-20261005/run-c/console.log,2522,field,workers,4
+s-owned-pointer-entry-20261005/run-c/console.log,2522,field,calls,262144
+s-owned-pointer-entry-20261005/run-c/console.log,2522,field,active,0
+s-owned-pointer-entry-20261005/run-c/console.log,2522,field,errors,0
+s-owned-pointer-entry-20261005/run-c/console.log,2721,observation,text,S_SLOT_STAGE_PASS acquisitions=33792 active=0 errors=0
+s-owned-pointer-entry-20261005/run-c/console.log,2721,field,acquisitions,33792
+s-owned-pointer-entry-20261005/run-c/console.log,2721,field,active,0
+s-owned-pointer-entry-20261005/run-c/console.log,2721,field,errors,0
+s-owned-pointer-entry-20261005/run-c/console.log,2723,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+s-owned-pointer-entry-20261005/run-c/console.log,2727,observation,text,S_SLOT_RECURSION_PASS logical_calls=7 rejected=7 counted_misses=7 active=0 errors=0
+s-owned-pointer-entry-20261005/run-c/console.log,2727,field,logical_calls,7
+s-owned-pointer-entry-20261005/run-c/console.log,2727,field,rejected,7
+s-owned-pointer-entry-20261005/run-c/console.log,2727,field,counted_misses,7
+s-owned-pointer-entry-20261005/run-c/console.log,2727,field,active,0
+s-owned-pointer-entry-20261005/run-c/console.log,2727,field,errors,0
+s-owned-pointer-entry-20261005/run-c/console.log,2729,observation,text,processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+s-owned-pointer-entry-20261005/run-c/console.log,2734,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+s-owned-pointer-entry-20261005/run-c/console.log,2738,observation,text,S_SLOT_DRAIN_PASS mode=2 call_ns=200058550 drain_ns=192087420 closed=EAGAIN fallback_equal=1
+s-owned-pointer-entry-20261005/run-c/console.log,2738,field,mode,2
+s-owned-pointer-entry-20261005/run-c/console.log,2738,field,call_ns,200058550
+s-owned-pointer-entry-20261005/run-c/console.log,2738,field,drain_ns,192087420
+s-owned-pointer-entry-20261005/run-c/console.log,2738,field,closed,EAGAIN
+s-owned-pointer-entry-20261005/run-c/console.log,2738,field,fallback_equal,1
+s-owned-pointer-entry-20261005/run-c/console.log,2739,observation,text,S_SLOT_REBIND_PASS mode=2 old_result=1684185300 new_result=1684185301 epoch=3 old_entries=2 active_at_publication=1 rollback=ESTALE
+s-owned-pointer-entry-20261005/run-c/console.log,2739,field,mode,2
+s-owned-pointer-entry-20261005/run-c/console.log,2739,field,old_result,1684185300
+s-owned-pointer-entry-20261005/run-c/console.log,2739,field,new_result,1684185301
+s-owned-pointer-entry-20261005/run-c/console.log,2739,field,epoch,3
+s-owned-pointer-entry-20261005/run-c/console.log,2739,field,old_entries,2
+s-owned-pointer-entry-20261005/run-c/console.log,2739,field,active_at_publication,1
+s-owned-pointer-entry-20261005/run-c/console.log,2739,field,rollback,ESTALE
+s-owned-pointer-entry-20261005/run-c/console.log,2740,observation,text,S_SLOT_STATS_PASS mode=2 calls=7 counted=7
+s-owned-pointer-entry-20261005/run-c/console.log,2740,field,mode,2
+s-owned-pointer-entry-20261005/run-c/console.log,2740,field,calls,7
+s-owned-pointer-entry-20261005/run-c/console.log,2740,field,counted,7
+s-owned-pointer-entry-20261005/run-c/console.log,2751,observation,text,S_SLOT_DRAIN_PASS mode=3 call_ns=200085770 drain_ns=204087500 closed=EAGAIN fallback_equal=1
+s-owned-pointer-entry-20261005/run-c/console.log,2751,field,mode,3
+s-owned-pointer-entry-20261005/run-c/console.log,2751,field,call_ns,200085770
+s-owned-pointer-entry-20261005/run-c/console.log,2751,field,drain_ns,204087500
+s-owned-pointer-entry-20261005/run-c/console.log,2751,field,closed,EAGAIN
+s-owned-pointer-entry-20261005/run-c/console.log,2751,field,fallback_equal,1
+s-owned-pointer-entry-20261005/run-c/console.log,2752,observation,text,S_SLOT_REBIND_PASS mode=3 old_result=1684185300 new_result=1684185301 epoch=5 old_entries=2 active_at_publication=1 rollback=ESTALE
+s-owned-pointer-entry-20261005/run-c/console.log,2752,field,mode,3
+s-owned-pointer-entry-20261005/run-c/console.log,2752,field,old_result,1684185300
+s-owned-pointer-entry-20261005/run-c/console.log,2752,field,new_result,1684185301
+s-owned-pointer-entry-20261005/run-c/console.log,2752,field,epoch,5
+s-owned-pointer-entry-20261005/run-c/console.log,2752,field,old_entries,2
+s-owned-pointer-entry-20261005/run-c/console.log,2752,field,active_at_publication,1
+s-owned-pointer-entry-20261005/run-c/console.log,2752,field,rollback,ESTALE
+s-owned-pointer-entry-20261005/run-c/console.log,2753,observation,text,S_SLOT_STATS_PASS mode=3 calls=7 counted=7
+s-owned-pointer-entry-20261005/run-c/console.log,2753,field,mode,3
+s-owned-pointer-entry-20261005/run-c/console.log,2753,field,calls,7
+s-owned-pointer-entry-20261005/run-c/console.log,2753,field,counted,7
+s-owned-pointer-entry-20261005/run-c/console.log,2764,observation,text,S_SLOT_COMPONENT_REBIND_PASS old_calls=1 new_calls=31 old_active=0 new_active=0 epoch=7 importer_reloads=0 errors=0
+s-owned-pointer-entry-20261005/run-c/console.log,2764,field,old_calls,1
+s-owned-pointer-entry-20261005/run-c/console.log,2764,field,new_calls,31
+s-owned-pointer-entry-20261005/run-c/console.log,2764,field,old_active,0
+s-owned-pointer-entry-20261005/run-c/console.log,2764,field,new_active,0
+s-owned-pointer-entry-20261005/run-c/console.log,2764,field,epoch,7
+s-owned-pointer-entry-20261005/run-c/console.log,2764,field,importer_reloads,0
+s-owned-pointer-entry-20261005/run-c/console.log,2764,field,errors,0
+s-owned-pointer-entry-20261005/run-c/console.log,2766,observation,text,processed 723 insns (limit 1000000) max_states_per_insn 4 total_states 16 peak_states 16 mark_read 0
+s-owned-pointer-entry-20261005/run-c/console.log,2770,observation,text,S_SLOT_STEPS_PASS logical_calls=38 jit_entries=114 active=0 errors=0 nested_child_calls=32
+s-owned-pointer-entry-20261005/run-c/console.log,2770,field,logical_calls,38
+s-owned-pointer-entry-20261005/run-c/console.log,2770,field,jit_entries,114
+s-owned-pointer-entry-20261005/run-c/console.log,2770,field,active,0
+s-owned-pointer-entry-20261005/run-c/console.log,2770,field,errors,0
+s-owned-pointer-entry-20261005/run-c/console.log,2770,field,nested_child_calls,32
+s-owned-pointer-entry-20261005/run-c/console.log,2771,observation,text,S_SLOT_SCOPE_PASS ordinary=0 importer=1 stepped=1
+s-owned-pointer-entry-20261005/run-c/console.log,2771,field,ordinary,0
+s-owned-pointer-entry-20261005/run-c/console.log,2771,field,importer,1
+s-owned-pointer-entry-20261005/run-c/console.log,2771,field,stepped,1
+s-owned-pointer-entry-20261005/run-c/console.log,2773,observation,text,processed 47 insns (limit 1000000) max_states_per_insn 1 total_states 3 peak_states 3 mark_read 0
+s-owned-pointer-entry-20261005/run-c/console.log,2777,observation,text,S_SLOT_SUBPROGRAM_STEPS_PASS logical_calls=38 jit_entries=76 active=0 errors=0 nested_child_calls=32 native_wrapper=1
+s-owned-pointer-entry-20261005/run-c/console.log,2777,field,logical_calls,38
+s-owned-pointer-entry-20261005/run-c/console.log,2777,field,jit_entries,76
+s-owned-pointer-entry-20261005/run-c/console.log,2777,field,active,0
+s-owned-pointer-entry-20261005/run-c/console.log,2777,field,errors,0
+s-owned-pointer-entry-20261005/run-c/console.log,2777,field,nested_child_calls,32
+s-owned-pointer-entry-20261005/run-c/console.log,2777,field,native_wrapper,1
+s-owned-pointer-entry-20261005/run-c/console.log,2779,observation,text,processed 23 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+s-owned-pointer-entry-20261005/run-c/console.log,2783,observation,text,S_SLOT_NATIVE_ABI_PASS compiled=1000 fallback=1000 wide_result=1 mixed_register_stack_struct=1 active=0
+s-owned-pointer-entry-20261005/run-c/console.log,2783,field,compiled,1000
+s-owned-pointer-entry-20261005/run-c/console.log,2783,field,fallback,1000
+s-owned-pointer-entry-20261005/run-c/console.log,2783,field,wide_result,1
+s-owned-pointer-entry-20261005/run-c/console.log,2783,field,mixed_register_stack_struct,1
+s-owned-pointer-entry-20261005/run-c/console.log,2783,field,active,0
+s-owned-pointer-entry-20261005/run-c/console.log,2785,observation,text,processed 27 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+s-owned-pointer-entry-20261005/run-c/console.log,2790,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+s-owned-pointer-entry-20261005/run-c/console.log,2799,observation,text,S_SLOT_TYPED_PASS aggregate_calls=1000 pointer_calls=1000 wrong_prototype_fallback=1000 attach_links=0 active=0
+s-owned-pointer-entry-20261005/run-c/console.log,2799,field,aggregate_calls,1000
+s-owned-pointer-entry-20261005/run-c/console.log,2799,field,pointer_calls,1000
+s-owned-pointer-entry-20261005/run-c/console.log,2799,field,wrong_prototype_fallback,1000
+s-owned-pointer-entry-20261005/run-c/console.log,2799,field,attach_links,0
+s-owned-pointer-entry-20261005/run-c/console.log,2799,field,active,0
+s-owned-pointer-entry-20261005/run-c/console.log,2808,observation,text,S_SLOT_COMPILER_ENTRY_PASS compiled=1000 fallback=0 actual_kbuild_definition=1 cpp_context_adapter=1 attach_links=0
+s-owned-pointer-entry-20261005/run-c/console.log,2808,field,compiled,1000
+s-owned-pointer-entry-20261005/run-c/console.log,2808,field,fallback,0
+s-owned-pointer-entry-20261005/run-c/console.log,2808,field,actual_kbuild_definition,1
+s-owned-pointer-entry-20261005/run-c/console.log,2808,field,cpp_context_adapter,1
+s-owned-pointer-entry-20261005/run-c/console.log,2808,field,attach_links,0
+s-owned-pointer-entry-20261005/run-c/console.log,2810,observation,text,processed 38 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+s-owned-pointer-entry-20261005/run-c/console.log,2847,observation,text,S_SLOT_TYPED_TIMING_PASS calls=33792 errors=0 fallbacks=0 attach_links=0 active=0
+s-owned-pointer-entry-20261005/run-c/console.log,2847,field,calls,33792
+s-owned-pointer-entry-20261005/run-c/console.log,2847,field,errors,0
+s-owned-pointer-entry-20261005/run-c/console.log,2847,field,fallbacks,0
+s-owned-pointer-entry-20261005/run-c/console.log,2847,field,attach_links,0
+s-owned-pointer-entry-20261005/run-c/console.log,2847,field,active,0
+s-owned-pointer-entry-20261005/run-c/console.log,2849,observation,text,processed 27 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+s-owned-pointer-entry-20261005/run-c/console.log,2854,observation,text,processed 17 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+s-owned-pointer-entry-20261005/run-c/console.log,2858,observation,text,S_SLOT_POINTER_CHANNEL_PASS calls=2000 borrowed_identity=1 null_result=1 wrong_channel=EPROTOTYPE active=0 fallbacks=0
+s-owned-pointer-entry-20261005/run-c/console.log,2858,field,calls,2000
+s-owned-pointer-entry-20261005/run-c/console.log,2858,field,borrowed_identity,1
+s-owned-pointer-entry-20261005/run-c/console.log,2858,field,null_result,1
+s-owned-pointer-entry-20261005/run-c/console.log,2858,field,wrong_channel,EPROTOTYPE
+s-owned-pointer-entry-20261005/run-c/console.log,2858,field,active,0
+s-owned-pointer-entry-20261005/run-c/console.log,2858,field,fallbacks,0
+s-owned-pointer-entry-20261005/run-c/console.log,2859,observation,text,S_SLOT_CONTEXT_LEASE_PASS aggregate_calls=1000 pointer_arg_calls=1000 pointer_result_calls=1000 null_result=1 active=0 fallbacks=0
+s-owned-pointer-entry-20261005/run-c/console.log,2859,field,aggregate_calls,1000
+s-owned-pointer-entry-20261005/run-c/console.log,2859,field,pointer_arg_calls,1000
+s-owned-pointer-entry-20261005/run-c/console.log,2859,field,pointer_result_calls,1000
+s-owned-pointer-entry-20261005/run-c/console.log,2859,field,null_result,1
+s-owned-pointer-entry-20261005/run-c/console.log,2859,field,active,0
+s-owned-pointer-entry-20261005/run-c/console.log,2859,field,fallbacks,0
+s-owned-pointer-entry-20261005/run-c/console.log,2861,observation,text,processed 23 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+s-owned-pointer-entry-20261005/run-c/console.log,2865,observation,text,S_SLOT_POINTER_CHANNEL_STALE_PASS calls=2000 native_equal=1 omitted_capture=1 omitted_store=1 active=0 fallbacks=0
+s-owned-pointer-entry-20261005/run-c/console.log,2865,field,calls,2000
+s-owned-pointer-entry-20261005/run-c/console.log,2865,field,native_equal,1
+s-owned-pointer-entry-20261005/run-c/console.log,2865,field,omitted_capture,1
+s-owned-pointer-entry-20261005/run-c/console.log,2865,field,omitted_store,1
+s-owned-pointer-entry-20261005/run-c/console.log,2865,field,active,0
+s-owned-pointer-entry-20261005/run-c/console.log,2865,field,fallbacks,0
+s-owned-pointer-entry-20261005/run-c/console.log,2866,observation,text,libbpf: prog 's_slot_program': BPF program load failed: -EINVAL
+s-owned-pointer-entry-20261005/run-c/console.log,2867,observation,text,libbpf: prog 's_slot_program': failed to load: -EINVAL
+s-owned-pointer-entry-20261005/run-c/console.log,2868,observation,text,libbpf: failed to load object '/pointer-result-negative.o'
+s-owned-pointer-entry-20261005/run-c/console.log,2869,observation,text,S_SLOT_POINTER_RESULT_VERIFIER_BEGIN path=/pointer-result-negative.o error=-22
+s-owned-pointer-entry-20261005/run-c/console.log,2869,field,path,/pointer-result-negative.o
+s-owned-pointer-entry-20261005/run-c/console.log,2869,field,error,-22
+s-owned-pointer-entry-20261005/run-c/console.log,2878,observation,text,processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+s-owned-pointer-entry-20261005/run-c/console.log,2880,observation,text,S_SLOT_POINTER_RESULT_VERIFIER_END
+s-owned-pointer-entry-20261005/run-c/console.log,2881,observation,text,S_SLOT_POINTER_RESULT_REJECT_PASS case=scalar expected_verifier_rejection=1
+s-owned-pointer-entry-20261005/run-c/console.log,2881,field,case,scalar
+s-owned-pointer-entry-20261005/run-c/console.log,2881,field,expected_verifier_rejection,1
+s-owned-pointer-entry-20261005/run-c/console.log,2882,observation,text,libbpf: prog 's_slot_program': BPF program load failed: -EACCES
+s-owned-pointer-entry-20261005/run-c/console.log,2883,observation,text,libbpf: prog 's_slot_program': failed to load: -EACCES
+s-owned-pointer-entry-20261005/run-c/console.log,2884,observation,text,libbpf: failed to load object '/pointer-return-stack.o'
+s-owned-pointer-entry-20261005/run-c/console.log,2885,observation,text,S_SLOT_POINTER_RESULT_VERIFIER_BEGIN path=/pointer-return-stack.o error=-13
+s-owned-pointer-entry-20261005/run-c/console.log,2885,field,path,/pointer-return-stack.o
+s-owned-pointer-entry-20261005/run-c/console.log,2885,field,error,-13
+s-owned-pointer-entry-20261005/run-c/console.log,2911,observation,text,"invalid kptr access, R1 type=fp expected=ptr_s_native_object or untrusted_ptr_s_native_object"
+s-owned-pointer-entry-20261005/run-c/console.log,2911,field,type,fp
+s-owned-pointer-entry-20261005/run-c/console.log,2911,field,expected,ptr_s_native_object
+s-owned-pointer-entry-20261005/run-c/console.log,2912,observation,text,processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+s-owned-pointer-entry-20261005/run-c/console.log,2915,observation,text,S_SLOT_POINTER_RESULT_REJECT_PASS case=stack expected_verifier_rejection=1
+s-owned-pointer-entry-20261005/run-c/console.log,2915,field,case,stack
+s-owned-pointer-entry-20261005/run-c/console.log,2915,field,expected_verifier_rejection,1
+s-owned-pointer-entry-20261005/run-c/console.log,2918,observation,text,libbpf: failed to load object '/pointer-return-forged.o'
+s-owned-pointer-entry-20261005/run-c/console.log,2919,observation,text,S_SLOT_POINTER_RESULT_VERIFIER_BEGIN path=/pointer-return-forged.o error=-13
+s-owned-pointer-entry-20261005/run-c/console.log,2919,field,path,/pointer-return-forged.o
+s-owned-pointer-entry-20261005/run-c/console.log,2919,field,error,-13
+s-owned-pointer-entry-20261005/run-c/console.log,2941,observation,text,"invalid kptr access, R1 type=scalar expected=ptr_s_native_object or untrusted_ptr_s_native_object"
+s-owned-pointer-entry-20261005/run-c/console.log,2941,field,type,scalar
+s-owned-pointer-entry-20261005/run-c/console.log,2941,field,expected,ptr_s_native_object
+s-owned-pointer-entry-20261005/run-c/console.log,2942,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+s-owned-pointer-entry-20261005/run-c/console.log,2945,observation,text,S_SLOT_POINTER_RESULT_REJECT_PASS case=forged expected_verifier_rejection=1
+s-owned-pointer-entry-20261005/run-c/console.log,2945,field,case,forged
+s-owned-pointer-entry-20261005/run-c/console.log,2945,field,expected_verifier_rejection,1
+s-owned-pointer-entry-20261005/run-c/console.log,2947,observation,text,processed 36 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+s-owned-pointer-entry-20261005/run-c/console.log,2951,observation,text,"S_SLOT_FAIL owned pointer identity, NULL and balanced native task references errno=117"
+s-owned-pointer-entry-20261005/run-c/console.log,2951,field,errno,117
+s-owned-pointer-entry-20261005/run-c/pointer-return-stack.disassembly.txt,16,observation,text,0000000000000040:  R_BPF_64_64	ebpfos_result
+s-owned-pointer-entry-20261005/run-c/pointer-return-stack.disassembly.txt,25,observation,text,0000000000000088:  R_BPF_64_64	ebpfos_result
+s-owned-pointer-entry-20261005/run-c/pointer-return-stack.disassembly.txt,28,observation,text,00000000000000a0:  R_BPF_64_32	bpf_ebpfos_component_pointer_result
+s-owned-pointer-entry-20261005/run-c/owned-omit.disassembly.txt,17,observation,text,0000000000000048:  R_BPF_64_64	ebpfos_result
+s-owned-pointer-entry-20261005/run-c/pointer-result-negative.disassembly.txt,1,repeated_observation,occurrences,3
+s-owned-pointer-entry-20261005/run-c/pointer-result-negative.disassembly.txt,1,repeated_observation,last_source_line,5
+s-owned-pointer-entry-20261005/run-c/pointer-result-negative.disassembly.txt,2,observation,text,/workspaces/repository/.build/tools/s-direct-slot/root/pointer-result-negative.o:	file format elf64-bpf
+s-owned-pointer-entry-20261005/run-c/pointer-result-negative.disassembly.txt,4,observation,text,Disassembly of section fentry/s_slot_pointer_body:
+s-owned-pointer-entry-20261005/run-c/pointer-result-negative.disassembly.txt,6,observation,text,0000000000000000 <s_slot_program>:
+s-owned-pointer-entry-20261005/run-c/pointer-result-negative.disassembly.txt,7,observation,text,0:	79 11 00 00 00 00 00 00	r1 = *(u64 *)(r1 + 0x0)
+s-owned-pointer-entry-20261005/run-c/pointer-result-negative.disassembly.txt,8,observation,text,1:	b7 02 00 00 00 00 00 00	r2 = 0x0
+s-owned-pointer-entry-20261005/run-c/pointer-result-negative.disassembly.txt,9,observation,text,2:	85 10 00 00 ff ff ff ff	call -0x1
+s-owned-pointer-entry-20261005/run-c/pointer-result-negative.disassembly.txt,10,observation,text,0000000000000010:  R_BPF_64_32	bpf_ebpfos_component_result
+s-owned-pointer-entry-20261005/run-c/pointer-result-negative.disassembly.txt,11,observation,text,3:	b4 00 00 00 00 00 00 00	w0 = 0x0
+s-owned-pointer-entry-20261005/run-c/pointer-result-negative.disassembly.txt,12,observation,text,4:	95 00 00 00 00 00 00 00	exit
+s-owned-pointer-entry-20261005/run-c/compiler-slot.json,0,json,s_slot_native_body.context_bytes,96
+s-owned-pointer-entry-20261005/run-c/compiler-slot.json,0,json,s_slot_native_body.context_words,12
+s-owned-pointer-entry-20261005/run-c/compiler-slot.json,0,json,s_slot_native_body.entry,ebpfos_function_entry
+s-owned-pointer-entry-20261005/run-c/compiler-slot.json,0,json,s_slot_native_body.result_bits,32
+s-owned-pointer-entry-20261005/run-c/compiler-slot.json,0,json,s_slot_native_body.role,43952
+s-owned-pointer-entry-20261005/run-c/owned-recapture.disassembly.txt,17,observation,text,0000000000000048:  R_BPF_64_64	ebpfos_result
+s-owned-pointer-entry-20261005/run-c/owned-recapture.disassembly.txt,38,observation,text,00000000000000d0:  R_BPF_64_64	ebpfos_result
+s-owned-pointer-entry-20261005/run-c/owned-recapture.disassembly.txt,41,observation,text,00000000000000e8:  R_BPF_64_32	bpf_ebpfos_component_pointer_result
+s-owned-pointer-entry-20261005/run-c/owned-recapture.disassembly.txt,59,observation,text,0000000000000150:  R_BPF_64_64	ebpfos_result
+s-owned-pointer-entry-20261005/run-c/owned-recapture.disassembly.txt,62,observation,text,0000000000000168:  R_BPF_64_32	bpf_ebpfos_component_pointer_result
+s-owned-pointer-entry-20261005/run-c/context-fault.disassembly.txt,43,observation,text,0000000000000078:  R_BPF_64_32	bpf_ebpfos_component_result
+s-owned-pointer-entry-20261005/run-c/typed-scalar.disassembly.txt,43,observation,text,0000000000000078:  R_BPF_64_32	bpf_ebpfos_component_result
+s-owned-pointer-entry-20261005/run-c/owned-borrowed.disassembly.txt,16,observation,text,0000000000000040:  R_BPF_64_64	ebpfos_result
+s-owned-pointer-entry-20261005/run-c/owned-borrowed.disassembly.txt,32,observation,text,00000000000000a8:  R_BPF_64_64	ebpfos_result
+s-owned-pointer-entry-20261005/run-c/owned-borrowed.disassembly.txt,35,observation,text,00000000000000c0:  R_BPF_64_32	bpf_ebpfos_component_pointer_result
+s-owned-pointer-entry-20261005/run-c/owned-step.disassembly.txt,17,observation,text,0000000000000048:  R_BPF_64_64	ebpfos_result
+s-owned-pointer-entry-20261005/run-c/owned-step.disassembly.txt,38,observation,text,00000000000000d0:  R_BPF_64_64	ebpfos_result
+s-owned-pointer-entry-20261005/run-c/owned-step.disassembly.txt,41,observation,text,00000000000000e8:  R_BPF_64_32	bpf_ebpfos_component_pointer_result
+s-owned-pointer-entry-20261005/run-c/compiler.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+s-owned-pointer-entry-20261005/run-c/context-next.disassembly.txt,44,observation,text,0000000000000080:  R_BPF_64_32	bpf_ebpfos_component_result
+s-owned-pointer-entry-20261005/run-c/typed-aggregate.disassembly.txt,32,observation,text,00000000000000c0:  R_BPF_64_32	bpf_ebpfos_component_result
+s-owned-pointer-entry-20261005/run-c/owned-hold.disassembly.txt,17,observation,text,0000000000000048:  R_BPF_64_64	ebpfos_result
+s-owned-pointer-entry-20261005/run-c/owned-hold.disassembly.txt,38,observation,text,00000000000000d0:  R_BPF_64_64	ebpfos_result
+s-owned-pointer-entry-20261005/run-c/owned-hold.disassembly.txt,41,observation,text,00000000000000e8:  R_BPF_64_32	bpf_ebpfos_component_pointer_result
+s-owned-pointer-entry-20261005/run-c/image-build.log,56,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#58)
+s-owned-pointer-entry-20261005/run-c/owned-return.disassembly.txt,17,observation,text,0000000000000048:  R_BPF_64_64	ebpfos_result
+s-owned-pointer-entry-20261005/run-c/owned-return.disassembly.txt,38,observation,text,00000000000000d0:  R_BPF_64_64	ebpfos_result
+s-owned-pointer-entry-20261005/run-c/owned-return.disassembly.txt,41,observation,text,00000000000000e8:  R_BPF_64_32	bpf_ebpfos_component_pointer_result
