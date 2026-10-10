@@ -28,7 +28,7 @@ For the later extractor, lazy body reading keeps preparation and inventory eager
 
 The default lazy reader and explicit `--lazy-input=false` comparison live in [component_link/link.cpp](../../tools/componentizer/component_link/link.cpp). [Design Compilation and P9](../design.md) owns per-function units and faithful whole-image scale. This host optimization changes neither verifier rules/budgets nor the frozen active batch's identity.
 
-The selected-unit reader lives in [batch_units.cpp](../../tools/componentizer/batch_units.cpp). The later comparison changes only the next normal frozen snapshot; it supplies no new canonical admission headline or reason to restart the sole active watcher. [Publication and retained cleanup](../history/wk-runs/wk-20261010T110731Z-lazy-unit-extraction.md).
+The selected-unit reader lives in [batch_units.cpp](../../tools/componentizer/whole_kernel/batch_units.cpp). The later comparison changes only the next normal frozen snapshot; it supplies no new canonical admission headline or reason to restart the sole active watcher. [Publication and retained cleanup](../history/wk-runs/wk-20261010T110731Z-lazy-unit-extraction.md).
 
 ## Notice it early
 

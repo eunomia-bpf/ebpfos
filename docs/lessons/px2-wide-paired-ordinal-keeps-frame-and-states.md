@@ -46,7 +46,7 @@ canonical input copy, kernel/product change or bytecode rewriting.
 
 ## Options and trade-offs
 
-The 32-bit form keeps smaller JIT/native entries here; the 64-bit form saves six processed instructions but keeps the same frame/state totals and adds three JIT bytes and 32 native bytes. Both preserve the tested guarded visits, whose counts cannot overflow either ordinal. Choosing a width by source spelling or slots alone ignores these measured costs. A advancing command pointer is a proposed different addressing design, not a tested improvement in this report. Generic Linux lowering would require actual source bounds/effects and broader compiler effort under [Design P2/P4/P6](../design.md); no runtime speed or admission gain follows from this fixture.
+The 32-bit form keeps smaller JIT/native entries here; the 64-bit form saves six processed instructions but keeps the same frame/state totals and adds three JIT bytes and 32 native bytes. Both preserve the tested guarded visits, whose counts cannot overflow either ordinal. Choosing a width by source spelling or slots alone ignores these measured costs. An advancing command pointer is a proposed different addressing design, not a tested improvement in this report. Generic Linux lowering would require actual source bounds/effects and broader compiler effort under [Design P2/P4/P6](../design.md); no runtime speed or admission gain follows from this fixture.
 
 ## Decision and rule location
 

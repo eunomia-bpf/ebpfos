@@ -6,7 +6,7 @@ A C++ helper can be visible at file scope yet hidden inside a class method with 
 
 On 2026-10-10, the first builds for [0cf6dff9](https://github.com/eunomia-bpf/ebpfos/commit/0cf6dff904b9e7208911bd89428af1b5762b3d3d) failed before the measured lazy-reader comparison. One attempt lacked repository libbpf include paths; the separate second failure was `batch_units.cpp:60:19: no viable conversion from llvm::Function to Value *` at `materialize(*f)`. Inside the class, lookup found `materialize(Value *value) override`, hiding the file-scope function-body helper. Raw `results/wk-20261010T110731Z/lazy-unit-extraction/build-second.log.gz` preserves that compiler error. The [analysis and adjacent CSV](../history/wk-runs/wk-20261010T110731Z-lazy-unit-extraction.md) retain both failures and the successful build.
 
-The committed fix names the helper `materializeBody`, while retaining LLVM's required `materialize(Value *)` override in [batch_units.cpp](../../tools/componentizer/batch_units.cpp). Eight host fixtures and the later 198-file readback passed. The selected 64-function comparison measured host extraction only; neither the failed build nor those controls supply KVM execution, new admission or a whole-image speedup. [Published scope](../history/wk-runs/wk-20261010T110731Z-lazy-unit-extraction.md).
+The committed fix names the helper `materializeBody`, while retaining LLVM's required `materialize(Value *)` override in [batch_units.cpp](../../tools/componentizer/whole_kernel/batch_units.cpp). Eight host fixtures and the later 198-file readback passed. The selected 64-function comparison measured host extraction only; neither the failed build nor those controls supply KVM execution, new admission or a whole-image speedup. [Published scope](../history/wk-runs/wk-20261010T110731Z-lazy-unit-extraction.md).
 
 ## Root cause
 
@@ -18,7 +18,7 @@ Explicitly qualifying the file-scope helper would preserve both interfaces at sm
 
 ## Decision and rule location
 
-The distinct helper name and required override live in [batch_units.cpp](../../tools/componentizer/batch_units.cpp). Faithful selected-body preparation remains under [Design Compilation](../design.md); [AGENTS.md](../../AGENTS.md) owns honest failed-build and execution reporting. No new gate or verifier rule is needed.
+The distinct helper name and required override live in [batch_units.cpp](../../tools/componentizer/whole_kernel/batch_units.cpp). Faithful selected-body preparation remains under [Design Compilation](../design.md); [AGENTS.md](../../AGENTS.md) owns honest failed-build and execution reporting. No new gate or verifier rule is needed.
 
 ## Notice it early
 
