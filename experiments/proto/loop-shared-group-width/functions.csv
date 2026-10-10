@@ -1,0 +1,9 @@
+style,name,translated_offset,translated_slots,jit_bytes
+inline,inline_entry,0,74,396
+inline,inline_recurrence,74,123,772
+group8,group8_entry,0,74,396
+group8,group8_recurrence,74,47,272
+group8,group8_body,121,28,195
+group16,group16_entry,0,74,396
+group16,group16_recurrence,74,76,458
+group16,group16_body,150,52,355
