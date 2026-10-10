@@ -1,0 +1,31 @@
+member,line_in_preview,record,key,value
+v-enclosing-6531-20261006/summary.json,0,json,composed.clusters[39].functions,1
+v-enclosing-6531-20261006/summary.json,0,json,admission_gain,0
+v-enclosing-6531-20261006/test-container.log,7,observation,text,"missing-helper PASS {'ambiguous_reads': 0, 'cast_prototype_supported': False, 'container_reads': 0, 'container_views': 0}"
+v-enclosing-6531-20261006/test-container.log,8,observation,text,"wrong-helper PASS {'ambiguous_reads': 0, 'cast_prototype_supported': False, 'container_reads': 0, 'container_views': 0}"
+v-enclosing-6531-20261006/test-container.log,9,observation,text,"helper-tag PASS {'ambiguous_reads': 0, 'cast_prototype_supported': False, 'container_reads': 0, 'container_views': 0}"
+v-enclosing-6531-20261006/test-container.log,10,observation,text,"bad-layout PASS {'ambiguous_reads': 1, 'cast_prototype_supported': True, 'container_reads': 1, 'container_views': 3}"
+v-enclosing-6531-20261006/test-container.log,11,observation,text,"ambiguous-parent PASS {'ambiguous_reads': 1, 'cast_prototype_supported': True, 'container_reads': 1, 'container_views': 3}"
+v-enclosing-6531-20261006/test-container.log,14,observation,text,2000 native differential inputs and original null guard PASS; host diagnostic only
+v-enclosing-6531-20261006/test-existing-types.log,1,observation,text,"{""call_parameters"": 0, ""container_relations"": 1, ""field_accesses"": 9, ""global_import_types"": 0, ""global_storage_roots"": 0, ""import_prototypes"": 0, ""integer_pointer_values"": 5, ""koperation_pointer_results"": 0, ""native_variable_pointer_results"": 0, ""pointer_values"": 19, ""prototypes"": 13, ""unused_pointer_operands"": 0}"
+v-enclosing-6531-20261006.tar.gz:artifact-counts,0,json,regular_files,2865
+v-enclosing-6531-20261006.tar.gz:artifact-counts,0,json,member_bytes,43835269
+v-enclosing-6531-20261006.tar.gz:artifact-counts,0,json,extensions..txt,5
+v-enclosing-6531-20261006.tar.gz:artifact-counts,0,json,extensions..pyc,2
+v-enclosing-6531-20261006.tar.gz:artifact-counts,0,json,extensions..json,906
+v-enclosing-6531-20261006.tar.gz:artifact-counts,0,json,extensions..py,15
+v-enclosing-6531-20261006.tar.gz:artifact-counts,0,json,extensions..log,912
+v-enclosing-6531-20261006.tar.gz:artifact-counts,0,json,extensions..stdout,893
+v-enclosing-6531-20261006.tar.gz:artifact-counts,0,json,extensions..tsv,12
+v-enclosing-6531-20261006.tar.gz:artifact-counts,0,json,extensions..o,47
+v-enclosing-6531-20261006.tar.gz:artifact-counts,0,json,extensions..cpp,24
+v-enclosing-6531-20261006.tar.gz:artifact-counts,0,json,extensions..so,20
+v-enclosing-6531-20261006.tar.gz:artifact-counts,0,json,extensions..h,14
+v-enclosing-6531-20261006.tar.gz:artifact-counts,0,json,extensions..sh,2
+v-enclosing-6531-20261006.tar.gz:artifact-counts,0,json,extensions.[no suffix],4
+v-enclosing-6531-20261006.tar.gz:artifact-counts,0,json,extensions..0,1
+v-enclosing-6531-20261006.tar.gz:artifact-counts,0,json,extensions..sha256,2
+v-enclosing-6531-20261006.tar.gz:artifact-counts,0,json,extensions..c,2
+v-enclosing-6531-20261006.tar.gz:artifact-counts,0,json,extensions..bc,4
+v-enclosing-6531-20261006.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,47
+v-enclosing-6531-20261006.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,20

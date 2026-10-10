@@ -1,36 +1,35 @@
 # v-fixed-array-outputs-20261008.tar.gz
 
-Reviewed 2026-10-10 from `results/v-fixed-array-outputs-20261008.tar.gz`; named run date 2026-10-08. No new execution.
+Recorded 2026-10-10 from `results/v-fixed-array-outputs-20261008.tar.gz`. Run date 2026-10-08 (name); lane V; stored allocation 499,712 bytes.
 
-## Scope
+The existing committed analysis describes the experiment and its inputs:
 
-Retained v fixed array outputs 20261008 experiment output.
-Original experiment context: [2026-10-10-v-verifier-rounds.md](../../../docs/history/2026-10-10-v-verifier-rounds.md).
+From [docs/history/2026-10-10-v-verifier-rounds.md](../../../docs/history/2026-10-10-v-verifier-rounds.md):
 
-Recorded invocation/tool observation (`v-fixed-array-outputs-20261008/readonly-regression/full-ir.log`):
+> Fixed-output raw: `results/v-fixed-array-outputs-20261008.tar.gz`
+> (`host/`, `readonly-regression/`, `record-regression/`, `differential/`,
+> `baseline/`, `core-*`, `whole-image-*.log`, `rule-checks.json`,
+> `differential-coverage.json`, `wk-observation.json`, compiler snapshots/patch).
+> Whole-image LLVM verification passed. Original `get_avenrun` source ABI,
+> instructions and executable bytes are unchanged; its execution and admission
+> remain unmeasured. WK owns whole-image admission; stock rules and limits remain.
 
-!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: "Ubuntu clang version 18.1.3 (1ubuntu1)", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !28, splitDebugInlining: false, nameTableKind: None)
+Recorded command/input/tool observations:
 
-Host contract controls explicitly decline stock admission claims. The CSV keeps each named control cohort, included/excluded shapes and byte/instruction-preservation observations separate. These checks do not establish KVM execution or admission of the source exports.
+- Link target: `raw absent at inspection; no output reconstructed` (target bytes were not followed).
 
-## Observations
+No admission or execution outcome was recoverable from the selected retained text. The extract records the available input/storage facts; it cannot support a successful experiment claim.
 
-| Raw member | Recorded field | Value |
-|---|---|---|
-| `v-fixed-array-outputs-20261008/host/summary.json` | `incompatible_source_type_rejected` | True |
-| `v-fixed-array-outputs-20261008/host/summary.json` | `literal_null_rejected` | True |
-| `v-fixed-array-outputs-20261008/readonly-regression/summary.json` | `incompatible_source_layout_rejected` | True |
-| `v-fixed-array-outputs-20261008/differential-coverage.json` | `differences` | 0 |
-| `v-fixed-array-outputs-20261008/differential/comparison.json` | `differences` | 0 |
-| `v-fixed-array-outputs-20261008/host/typed.log` | `diagnostic` | {"call_parameters":4,"container_relations":0,"field_accesses":2,"forward_enums":0,"global_storage_roots":0,"import_prototypes":0,"integer_pointer_values":1,"koperation_pointer_results":0,"loop_pointer_values":0,"pointer_ |
+Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
+Inspection listed 0 regular files and read 1 selected text members. Images, IR, BTF and objects were not copied. Log extracts use bounded head/tail previews; the CSV coordinates refer to those previews. They preserve key observations rather than large raw logs.
 
-[Key extract](v-fixed-array-outputs-20261008.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+Reader inspection version: 1.
 
-Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
+Extraction limitations; raw is retained for further review:
 
-Inspection streamed 166 regular members; 103 selected text observations. Images, IR/BTF and objects were not copied. Logs were streamed in full; selected key lines retain source line numbers. JSON over 32 MB and other non-log structured text over 2 MB remains unreviewed. Other text coordinates follow ANSI removal and CR-to-newline normalization, not byte positions.
+- No regular raw files available in this entry; link targets were not followed.
 
-## Retention
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
-Raw removed after this analysis and its CSV were pushed (commit `047570db`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
+CSV extracts: [v-fixed-array-outputs-20261008.tar.gz.001.csv](v-fixed-array-outputs-20261008.tar.gz.001.csv).

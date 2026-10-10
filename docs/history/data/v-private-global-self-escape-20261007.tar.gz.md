@@ -1,30 +1,47 @@
 # v-private-global-self-escape-20261007.tar.gz
 
-Reviewed 2026-10-10 from `results/v-private-global-self-escape-20261007.tar.gz`; named run date 2026-10-07. No new execution.
+Recorded 2026-10-10 from `results/v-private-global-self-escape-20261007.tar.gz`. Run date 2026-10-07 (name); lane V; stored allocation 36,864 bytes.
 
-## Scope
+The existing committed analysis describes the experiment and its inputs:
 
-Retained v private global self escape 20261007 experiment output.
-Original experiment context: [2026-10-10-v-verifier-rounds.md](../../../docs/history/2026-10-10-v-verifier-rounds.md).
+From [docs/history/2026-10-10-v-verifier-rounds.md](../../../docs/history/2026-10-10-v-verifier-rounds.md):
 
-No invocation was recovered from selected text; file labels identify scope, with original analysis linked where available. Tool/image identity is unknown unless recorded in the CSV.
+> - `results/v-percpu-capacity-2d3e88d-20261007.tar.gz`: final original/native/BPF
+>   artifacts, source/compiler/driver snapshots, full paired outputs and states.
+> - `results/v-percpu-capacity-canonical-admission-2d3e88d-20261007.tar.gz`:
+>   exact object, stock load, retained bodies and M2 joined outcome.
+> - `results/v-percpu-capacity-baseline-2d3e88d-20261007.tar.gz`: final whole-object
+>   source baseline and unmodified raw rejection.
+> - `results/v-private-global-facts-unit-20261007.tar.gz`: host compiler regression
+>   and excluded controls, plus the source BTF shape and original setter audit.
+> - `results/v-private-global-facts-final-unit-20261007.tar.gz`: final
+>   3,328-observation regression and exact-object re-emission with the corrected
+>   escape and signed-index rules.
+> - `results/v-private-global-self-escape-20261007.tar.gz`: observed pre-fix
+>   extra recoveries and IR, original plugin/source for the escape bug, and both
+>   control fixtures. The intermediate plugin used for the signed-index
+>   diagnostic was not retained.
+> - `results/v-percpu-capacity-scalar-view-2d3e88d-20261007.tar.gz`,
+>   `results/v-percpu-capacity-scalar-view-baseline-2d3e88d-20261007.tar.gz` and
+>   `results/v-percpu-capacity-scalar-view-canonical-2d3e88d-20261007.tar.gz`:
+>   superseded partial-layout diagnostics, excluded from final counts.
 
-Pre-fix host compiler diagnostics record changes=4 in each of two passes. The logs report recovery for `self_reader` and `signed_reader`, the escape and signed-index bugs described in the linked history. These are observed transformations, not successful tests, stock verdicts or negative-index execution.
+Recorded command/input/tool observations:
 
-## Observations
+- Link target: `raw absent at inspection; no output reconstructed` (target bytes were not followed).
 
-| Raw member | Recorded field | Value |
-|---|---|---|
-| Retained pre-fix pass logs | `PRIVATE_GLOBAL_FACTS changes` | 4; 4 |
-| Same logs | Stock admission / KVM execution | Not established |
+No admission or execution outcome was recoverable from the selected retained text. The extract records the available input/storage facts; it cannot support a successful experiment claim.
 
+Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-[Key extract](v-private-global-self-escape-20261007.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+Inspection listed 0 regular files and read 1 selected text members. Images, IR, BTF and objects were not copied. Log extracts use bounded head/tail previews; the CSV coordinates refer to those previews. They preserve key observations rather than large raw logs.
 
-Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
+Reader inspection version: 1.
 
-Inspection streamed 8 regular members; 2 selected text observations. Images, IR/BTF and objects were not copied. Logs were streamed in full; selected key lines retain source line numbers. JSON over 32 MB and other non-log structured text over 2 MB remains unreviewed. Other text coordinates follow ANSI removal and CR-to-newline normalization, not byte positions.
+Extraction limitations; raw is retained for further review:
 
-## Retention
+- No regular raw files available in this entry; link targets were not followed.
 
-Raw removed after this analysis and its CSV were pushed (commit `7fbc1e53`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
+
+CSV extracts: [v-private-global-self-escape-20261007.tar.gz.001.csv](v-private-global-self-escape-20261007.tar.gz.001.csv).

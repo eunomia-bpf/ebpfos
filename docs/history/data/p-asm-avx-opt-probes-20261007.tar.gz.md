@@ -1,35 +1,40 @@
 # p-asm-avx-opt-probes-20261007.tar.gz
 
-Reviewed 2026-10-10 from `results/p-asm-avx-opt-probes-20261007.tar.gz`; named run date 2026-10-07. No new execution.
+Recorded 2026-10-10 from `results/p-asm-avx-opt-probes-20261007.tar.gz`. Run date 2026-10-07 (name); lane P; stored allocation 192,512 bytes.
 
-## Scope
+The existing committed analysis describes the experiment and its inputs:
 
-Retained p asm avx opt probes 20261007 experiment output.
-Original experiment context: [constant-pointer-offsets.md](../../../docs/idioms/constant-pointer-offsets.md).
+From [docs/idioms/constant-pointer-offsets.md](../../../docs/idioms/constant-pointer-offsets.md):
 
-No invocation was recovered from selected text; file labels identify scope, with original analysis linked where available. Tool/image identity is unknown unless recorded in the CSV.
+> Assembly lifting represents machine registers as integers. LLVM consequently
+> sees read-only table loads through `inttoptr(ptrtoint(table) + offset)` and
+> does not fold them even after an exact-count loop is unrolled. The observed
+> AVX permutation pilot then spills beyond the stock BPF 512-byte stack limit.
+> Raw controls are in `results/p-asm-avx-opt-probes-20261007/`.
 
-Historical AVX probes retain stack-limit codegen errors and a native folded-pilot failure. A separate SSE log reports 1,024 paired cases, zero differences and canonical admission for private buffers; caller contexts are unmeasured. Late-log recovery also preserves two passing one-test host suites and the 10-iteration unrolling remark. This archive has no raw guest logs for that SSE summary; [its separate analysis](p-asm-blake-sse-folded-20261007.tar.gz.md) records the original control. The extract cap still limits other observations; no empty codegen log is treated as success.
+No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
 
-## Observations
+Observed results (source statements, including failed attempts):
 
-| Raw member | Recorded field | Value |
-|---|---|---|
-| `p-asm-avx-opt-probes-20261007/avx-folded-pilot.log` | `diagnostic` | raise RuntimeError(f'{mode} failed; see {path}') |
-| `p-asm-avx-opt-probes-20261007/avx-folded-pilot.log` | `diagnostic` | RuntimeError: native failed; see /workspaces/repository/results/p-asm-blake-avx-folded-20261007/native-kvm.log |
-| `p-asm-avx-opt-probes-20261007/unrolled-codegen.log` | `diagnostic` | error: /workspaces/repository/kernel/lib/crypto/x86/blake2s-core.S:210:0: in function blake2s_compress_avx512 void (i64, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per |
-| `p-asm-avx-opt-probes-20261007/unrolled-codegen.log` | `diagnostic` | error: <unknown>:0:0: in function blake2s_compress_avx512 void (i64, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can b |
-| `p-asm-avx-opt-probes-20261007/recovered-codegen.log` | `diagnostic` | error: /workspaces/repository/kernel/lib/crypto/x86/blake2s-core.S:210:0: in function blake2s_compress_avx512 void (i64, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per |
-| `p-asm-avx-opt-probes-20261007/recovered-codegen.log` | `diagnostic` | error: <unknown>:0:0: in function blake2s_compress_avx512 void (i64, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can b |
+- `p-asm-avx-opt-probes-20261007/avx-folded-pilot.log`: raise RuntimeError(f'{mode} failed; see {path}')
+- `p-asm-avx-opt-probes-20261007/avx-folded-pilot.log`: RuntimeError: native failed; see /workspaces/repository/results/p-asm-blake-avx-folded-20261007/native-kvm.log
+- `p-asm-avx-opt-probes-20261007/avx-pilot.log`: subprocess.CalledProcessError: Command '['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', '/workspaces/repository/.build/p-asm-blake-avx-tables/final.bc', '-o', '/workspaces/repository/.build/p-asm-blake-avx-tables/closure.o']' returned non-zero exit status 1.
+- `p-asm-avx-opt-probes-20261007.tar.gz:artifact-counts`: regular_files=22
+- `p-asm-avx-opt-probes-20261007.tar.gz:artifact-counts`: member_bytes=1602170
+- `p-asm-avx-opt-probes-20261007.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=2
 
+The extract contains 29 observation/field/table rows from 1 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
-[Key extract](p-asm-avx-opt-probes-20261007.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
+Inspection listed 22 regular files and read 14 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
-Inspection streamed 22 regular members; 13 selected text observations. Images, IR/BTF and objects were not copied. Logs were streamed in full; selected key lines retain source line numbers. JSON over 32 MB and other non-log structured text over 2 MB remains unreviewed. Other text coordinates follow ANSI removal and CR-to-newline normalization, not byte positions.
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-## Retention
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
 
-Raw retained: 1 extraction limitations. Key extract exceeded 900,000 bytes; raw retained. Full limitation fields are in the CSV.
+Reader inspection version: 9.
 
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
+
+CSV extracts: [p-asm-avx-opt-probes-20261007.tar.gz.001.csv](p-asm-avx-opt-probes-20261007.tar.gz.001.csv).

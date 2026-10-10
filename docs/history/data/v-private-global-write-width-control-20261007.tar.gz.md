@@ -1,30 +1,41 @@
 # v-private-global-write-width-control-20261007.tar.gz
 
-Reviewed 2026-10-10 from `results/v-private-global-write-width-control-20261007.tar.gz`; named run date 2026-10-07. No new execution.
+Recorded 2026-10-10 from `results/v-private-global-write-width-control-20261007.tar.gz`. Run date 2026-10-07 (name); lane V; stored allocation 45,056 bytes.
 
-## Scope
+The existing committed analysis describes the experiment and its inputs:
 
-Retained v private global write width control 20261007 experiment output.
-Original experiment context: [2026-10-10-v-verifier-rounds.md](../../../docs/history/2026-10-10-v-verifier-rounds.md).
+From [docs/history/2026-10-10-v-verifier-rounds.md](../../../docs/history/2026-10-10-v-verifier-rounds.md):
 
-No invocation was recovered from selected text; file labels identify scope, with original analysis linked where available. Tool/image identity is unknown unless recorded in the CSV.
+> - `results/v-percpu-update-initial-2d3e88d-20261007.tar.gz`: original source,
+>   compiler/driver snapshots, exact object, separate guest outputs, complete
+>   post-states and input-group accounting replay.
+> - `results/v-percpu-update-canonical-admission-2d3e88d-20261007.tar.gz`: exact
+>   object, stock load, all three retained bodies and M2's joined result.
+> - `results/v-percpu-update-baseline-2d3e88d-20261007.tar.gz`: source control,
+>   complete native output and raw stock rejection.
+> - `results/v-private-global-update-width-final-unit-20261007.tar.gz`: final compiler,
+>   all host controls, unit outcomes and both exact-object re-emission checks.
+> - `results/v-private-global-write-bound-control-20261007.tar.gz`: observed
+>   pre-bound recovery, its actual compiler/plugin and source diagnostic fixture.
+> - `results/v-private-global-write-width-control-20261007.tar.gz`: observed
+>   mixed-width recovery, its actual compiler/plugin and skipped-write fixture.
 
-Pre-width-fix host compiler diagnostics record changes=11 and recovery for `mixed_writer`. The linked history identifies the mismatched load width as an erroneous recovery later excluded; the host control skipped the write. This archive establishes no KVM execution.
+Recorded command/input/tool observations:
 
-## Observations
+- Link target: `raw absent at inspection; no output reconstructed` (target bytes were not followed).
 
-| Raw member | Recorded field | Value |
-|---|---|---|
-| Retained pre-fix pass logs | `PRIVATE_GLOBAL_FACTS changes` | 11 |
-| Same logs | Stock admission / KVM execution | Not established |
+No admission or execution outcome was recoverable from the selected retained text. The extract records the available input/storage facts; it cannot support a successful experiment claim.
 
+Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-[Key extract](v-private-global-write-width-control-20261007.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+Inspection listed 0 regular files and read 1 selected text members. Images, IR, BTF and objects were not copied. Log extracts use bounded head/tail previews; the CSV coordinates refer to those previews. They preserve key observations rather than large raw logs.
 
-Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
+Reader inspection version: 1.
 
-Inspection streamed 5 regular members; 1 selected text observations. Images, IR/BTF and objects were not copied. Logs were streamed in full; selected key lines retain source line numbers. JSON over 32 MB and other non-log structured text over 2 MB remains unreviewed. Other text coordinates follow ANSI removal and CR-to-newline normalization, not byte positions.
+Extraction limitations; raw is retained for further review:
 
-## Retention
+- No regular raw files available in this entry; link targets were not followed.
 
-Raw removed after this analysis and its CSV were pushed (commit `7fbc1e53`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
+
+CSV extracts: [v-private-global-write-width-control-20261007.tar.gz.001.csv](v-private-global-write-width-control-20261007.tar.gz.001.csv).

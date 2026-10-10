@@ -26,22 +26,26 @@ Observed results (source statements, including failed attempts):
 - `v-inline-containers-6531-20261006/btf-inline-containers-6531-20261006.tsv`: rows=1006
 - `v-inline-containers-6531-20261006/btf-inline-containers-6531-20261006.tsv`: counts.control_stage.built=790
 - `v-inline-containers-6531-20261006/btf-inline-containers-6531-20261006.tsv`: counts.control_stage.codegen=137
-- `v-inline-containers-6531-20261006/targets.tsv`: outcomes[38].reason=
-- `v-inline-containers-6531-20261006/targets.tsv`: outcomes[39].reason=
-- `v-inline-containers-6531-20261006/targets.tsv`: outcomes[40].reason=
+- `v-inline-containers-6531-20261006.tar.gz:artifact-counts`: member_bytes=67347037
+- `v-inline-containers-6531-20261006.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=4
+- `v-inline-containers-6531-20261006.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=82
 
-The extract contains 27,344 observation/field/table rows from 219 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 31,385 observation/field/table rows from 220 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Inspection listed 4,102 regular files and read 2,118 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 4,102 regular files and read 2,119 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Reader inspection version: 9.
 
 Extraction limitations; raw is retained for further review:
 
 - v-inline-containers-6531-20261006/native-noreturn-flags.tsv: no unambiguous named header; cells retained by position, column meanings need review
 
-CSV extracts: [v-inline-containers-6531-20261006.tar.gz.001.csv](v-inline-containers-6531-20261006.tar.gz.001.csv), [v-inline-containers-6531-20261006.tar.gz.002.csv](v-inline-containers-6531-20261006.tar.gz.002.csv), [v-inline-containers-6531-20261006.tar.gz.003.csv](v-inline-containers-6531-20261006.tar.gz.003.csv), [v-inline-containers-6531-20261006.tar.gz.004.csv](v-inline-containers-6531-20261006.tar.gz.004.csv).
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
+
+CSV extracts: [v-inline-containers-6531-20261006.tar.gz.001.csv](v-inline-containers-6531-20261006.tar.gz.001.csv), [v-inline-containers-6531-20261006.tar.gz.002.csv](v-inline-containers-6531-20261006.tar.gz.002.csv), [v-inline-containers-6531-20261006.tar.gz.003.csv](v-inline-containers-6531-20261006.tar.gz.003.csv), [v-inline-containers-6531-20261006.tar.gz.004.csv](v-inline-containers-6531-20261006.tar.gz.004.csv), [v-inline-containers-6531-20261006.tar.gz.005.csv](v-inline-containers-6531-20261006.tar.gz.005.csv).

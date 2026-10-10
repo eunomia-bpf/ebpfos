@@ -23,34 +23,29 @@ Recorded command/input/tool observations:
 Observed results (source statements, including failed attempts):
 
 - `v-list-predicates-2d3e88d-20261006/artifacts/compiler/cohort.tsv`: counts.first_failure.=1012
-- `v-list-predicates-2d3e88d-20261006/artifacts/compiler/native-btf-functions.txt`: __bpf_trace_bpf_xdp_link_attach_failed
+- `v-list-predicates-2d3e88d-20261006/artifacts/compiler/cohort.tsv`: outcomes[0].first_failure=
 - `v-list-predicates-2d3e88d-20261006/artifacts/compiler/canonical.json`: count=1012
 - `v-list-predicates-2d3e88d-20261006/artifacts/compiler/cohort.tsv`: rows=1012
-- `v-list-predicates-2d3e88d-20261006/whole-0.log`: module_asm_call	trace_event_raw_event_percpu_alloc_percpu_fail	preempt_schedule_notrace_thunk	preempt_schedule_notrace_thunk
-- `v-list-predicates-2d3e88d-20261006/whole-0.log`: module_asm_call	perf_trace_percpu_alloc_percpu_fail	preempt_schedule_notrace_thunk	preempt_schedule_notrace_thunk
-- `v-list-predicates-2d3e88d-20261006/whole-0.log`: module_asm_call	input_pass_values	preempt_schedule_thunk	preempt_schedule_thunk
+- `v-list-predicates-2d3e88d-20261006.tar.gz:artifact-counts`: member_bytes=303118467
+- `v-list-predicates-2d3e88d-20261006.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=18
+- `v-list-predicates-2d3e88d-20261006.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=6
 
-The extract contains 33,300 observation/field/table rows from 96 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 35,391 observation/field/table rows from 97 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Inspection listed 671 regular files and read 249 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 671 regular files and read 250 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Reader inspection version: 9.
 
 Extraction limitations; raw is retained for further review:
 
-- v-list-predicates-2d3e88d-20261006/artifacts/compiler/native-addresses.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - v-list-predicates-2d3e88d-20261006/artifacts/context-pairs.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- v-list-predicates-2d3e88d-20261006/artifacts/native-runtime/koperation-data/btf-bindings.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- v-list-predicates-2d3e88d-20261006/artifacts/native-runtime/koperation-data/opcode-manifest.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- v-list-predicates-2d3e88d-20261006/artifacts/native-runtime/koperation-ids.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- v-list-predicates-2d3e88d-20261006/artifacts/native-runtime/native-addresses.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- v-list-predicates-2d3e88d-20261006/artifacts/stale-native-runtime/koperation-data/btf-bindings.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- v-list-predicates-2d3e88d-20261006/artifacts/stale-native-runtime/koperation-data/opcode-manifest.tsv: no unambiguous named header; cells retained by position, column meanings need review
 
-12 limitations in total; large-text/table limitations are recorded in the CSV. The displayed list is abbreviated.
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
-CSV extracts: [v-list-predicates-2d3e88d-20261006.tar.gz.001.csv](v-list-predicates-2d3e88d-20261006.tar.gz.001.csv), [v-list-predicates-2d3e88d-20261006.tar.gz.002.csv](v-list-predicates-2d3e88d-20261006.tar.gz.002.csv), [v-list-predicates-2d3e88d-20261006.tar.gz.003.csv](v-list-predicates-2d3e88d-20261006.tar.gz.003.csv), [v-list-predicates-2d3e88d-20261006.tar.gz.004.csv](v-list-predicates-2d3e88d-20261006.tar.gz.004.csv), [v-list-predicates-2d3e88d-20261006.tar.gz.005.csv](v-list-predicates-2d3e88d-20261006.tar.gz.005.csv).
+CSV extracts: [v-list-predicates-2d3e88d-20261006.tar.gz.001.csv](v-list-predicates-2d3e88d-20261006.tar.gz.001.csv), [v-list-predicates-2d3e88d-20261006.tar.gz.002.csv](v-list-predicates-2d3e88d-20261006.tar.gz.002.csv), [v-list-predicates-2d3e88d-20261006.tar.gz.003.csv](v-list-predicates-2d3e88d-20261006.tar.gz.003.csv), [v-list-predicates-2d3e88d-20261006.tar.gz.004.csv](v-list-predicates-2d3e88d-20261006.tar.gz.004.csv), [v-list-predicates-2d3e88d-20261006.tar.gz.005.csv](v-list-predicates-2d3e88d-20261006.tar.gz.005.csv), [v-list-predicates-2d3e88d-20261006.tar.gz.006.csv](v-list-predicates-2d3e88d-20261006.tar.gz.006.csv).

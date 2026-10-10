@@ -1,30 +1,38 @@
 # u-kfifo-final-host-tests-20261007.tar.gz
 
-Reviewed 2026-10-10 from `results/u-kfifo-final-host-tests-20261007.tar.gz`; named run date 2026-10-07. No new execution.
+Recorded 2026-10-10 from `results/u-kfifo-final-host-tests-20261007.tar.gz`. Run date 2026-10-07 (name); lane U; stored allocation 4,096 bytes.
 
-## Scope
+The existing committed analysis describes the experiment and its inputs:
 
-Retained u kfifo final host tests 20261007 experiment output.
-Original experiment context: [2026-10-10-u-imports-rounds.md](../../../docs/history/2026-10-10-u-imports-rounds.md).
+From [docs/history/2026-10-10-u-imports-rounds.md](../../../docs/history/2026-10-10-u-imports-rounds.md):
 
-No invocation was recovered from selected text; file labels identify scope, with original analysis linked where available. Tool/image identity is unknown unless recorded in the CSV.
+> Archive: 376 files /47,518,996 payload bytes /16,014,359 compressed bytes;
+> SHA-256 `cf6b1147e00c2a1dd475bb5da3a06c0a7b81fc337e1cca377edd5193a398138a`.
+> It retains the six control/first-success objects cited above. After verification,
+> 283,988,878 bytes of unused intermediate/diagnostic IR and build outputs were
+> pruned, including the temporary textual inspection copy.
+>
+> Final 311-test M2 host rerun: `results/u-kfifo-final-host-tests-20261007.tar.gz`.
+> The main archive retains the preceding 308-test run; all tests pass in both.
+>
+> <a id="load-export-closures"></a>
 
-Retained-log reread recovers the unittest summary: 311 host tests in 44.558 seconds, ending in `OK`. Three bounded model summaries and the libbpf header warning are also extracted. These are host diagnostics; no KVM execution or stock admission is established.
+Recorded command/input/tool observations:
 
-## Observations
+- Link target: `raw absent at inspection; no output reconstructed` (target bytes were not followed).
 
-| Raw member | Recorded field | Value |
-|---|---|---|
-| `m2-host-tests.log` | Host tests / seconds / summary | 311 / 44.558 / OK |
-| Same log | Bounded event / interleaving / reference states | 1,061 / 17 / 5,138 |
+No admission or execution outcome was recoverable from the selected retained text. The extract records the available input/storage facts; it cannot support a successful experiment claim.
 
+Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-[Key extract](u-kfifo-final-host-tests-20261007.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+Inspection listed 0 regular files and read 1 selected text members. Images, IR, BTF and objects were not copied. Log extracts use bounded head/tail previews; the CSV coordinates refer to those previews. They preserve key observations rather than large raw logs.
 
-Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
+Reader inspection version: 1.
 
-Inspection streamed 1 regular members; 1 selected text observations. Images, IR/BTF and objects were not copied. Logs were streamed in full; selected key lines retain source line numbers. JSON over 32 MB and other non-log structured text over 2 MB remains unreviewed. Other text coordinates follow ANSI removal and CR-to-newline normalization, not byte positions.
+Extraction limitations; raw is retained for further review:
 
-## Retention
+- No regular raw files available in this entry; link targets were not followed.
 
-Raw removed after this analysis and its CSV were pushed (commit `98bb4e37`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
+
+CSV extracts: [u-kfifo-final-host-tests-20261007.tar.gz.001.csv](u-kfifo-final-host-tests-20261007.tar.gz.001.csv).

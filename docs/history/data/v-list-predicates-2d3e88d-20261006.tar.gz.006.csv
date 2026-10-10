@@ -1,0 +1,1259 @@
+member,line_in_preview,record,key,value
+v-list-predicates-2d3e88d-20261006/previous-source-config.json,0,json,steps[6].passes,"ebpfos-route-finalize-maps,verify"
+v-list-predicates-2d3e88d-20261006/previous-source-config.json,0,json,steps[7].stage,lower
+v-list-predicates-2d3e88d-20261006/previous-source-config.json,0,json,steps[7].plugins.length,1
+v-list-predicates-2d3e88d-20261006/previous-source-config.json,0,json,steps[7].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/subprograms.so
+v-list-predicates-2d3e88d-20261006/previous-source-config.json,0,json,steps[7].passes,"ebpfos-component-subprograms,verify"
+v-list-predicates-2d3e88d-20261006/previous-source-config.json,0,json,native_pahole,/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole
+v-list-predicates-2d3e88d-20261006/previous-source-config.json,0,json,program_type,TRACING
+v-list-predicates-2d3e88d-20261006/previous-source-config.json,0,json,entry_steps.length,1
+v-list-predicates-2d3e88d-20261006/previous-source-config.json,0,json,entry_steps[0].plugins.length,1
+v-list-predicates-2d3e88d-20261006/previous-source-config.json,0,json,entry_steps[0].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/route_publish.so
+v-list-predicates-2d3e88d-20261006/previous-source-config.json,0,json,entry_steps[0].passes,"ebpfos-route-publish-entry,verify"
+v-list-predicates-2d3e88d-20261006/previous-source-config.json,0,json,entry_steps[0].report,true
+v-list-predicates-2d3e88d-20261006/previous-source-config.json,0,json,btf_tool,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/cut-authority
+v-list-predicates-2d3e88d-20261006/previous-source-config.json,0,json,cut_authority,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/cut-authority
+v-list-predicates-2d3e88d-20261006/previous-source-config.json,0,json,argument_write_contracts,true
+v-list-predicates-2d3e88d-20261006/previous-source-config.json,0,json,filter_native_authority,false
+v-list-predicates-2d3e88d-20261006/previous-source-config.json,0,json,runtime_btf,/workspaces/canonical/20261006-2d3e88d9f/vmlinux
+v-list-predicates-2d3e88d-20261006/previous-source-config.json,0,json,native_abi,/workspaces/repository/.build/v-idioms-2d3e88d/native-abi.bc
+v-list-predicates-2d3e88d-20261006/previous-source-config.json,0,json,koperation_data,/workspaces/repository/results/v-type-idiom-pilots-2d3e88d-20261006/koperation-data
+v-list-predicates-2d3e88d-20261006/report.md,3,observation,text,Two real current-cohort functions now pass the native-list **predicate**
+v-list-predicates-2d3e88d-20261006/report.md,5,observation,text,"original bodies are compiled by existing C++ LLVM passes, stock admitted,"
+v-list-predicates-2d3e88d-20261006/report.md,13,observation,text,| Function | Idiom | Fresh stock admitted | Default BusyBox compiled calls | Focused compiled calls | Fallbacks |
+v-list-predicates-2d3e88d-20261006/report.md,16,observation,text,| `reusable_anon_vma` | Native-list singularity predicate; READ_ONCE pointer result | 1 | 14 | 250 | 0 |
+v-list-predicates-2d3e88d-20261006/report.md,21,observation,text,"Both have native-equal stdout, workload exit zero and first divergence **−1**."
+v-list-predicates-2d3e88d-20261006/report.md,46,observation,text,`ENOENT`: **3 admitted / 0 bound / 0 running**. Its symbol map still contains
+v-list-predicates-2d3e88d-20261006/report.md,47,observation,text,the previous two per-CPU binding records. These actual failed stock-load and
+v-list-predicates-2d3e88d-20261006/report.md,54,observation,text,"cohort, source BTF, ABI, pass binaries and supplied authority/context inputs"
+v-list-predicates-2d3e88d-20261006/report.md,79,observation,text,"exits**, no sidecars or invalid forms. Prior fixes for the 30 invalid forms"
+v-list-predicates-2d3e88d-20261006/report.md,84,observation,text,stock verified components.
+v-list-predicates-2d3e88d-20261006/report.md,102,observation,text,(a)/(b)/(c) 0/0/0. Native-list predicates: 2 admitted / 2 running.**
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,compiler_revision,3206638dcbc0d9df33a1fd5560e020b30b8b494e
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,native_var_plugin,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/native_var_debug.so
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,native_identity_tool,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/native-identity
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,entry_mode,typed-export
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,canonical_manifest,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/canonical.json
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,input,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,btf,/workspaces/canonical/20261006-2d3e88d9f/vmlinux
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,cohort,/workspaces/repository/results/v-list-predicates-2d3e88d-20261006/cohort.tsv
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,jobs,16
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,entry_plugin,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/route_entry.so
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,native_abi_plugin,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/route_native_abi.so
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,splitter,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/cut-splitter
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,native_addresses,/workspaces/repository/.build/v-idioms-2d3e88d/list-runtime/native-identities.tsv
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,native_btf_functions,/workspaces/repository/.build/v-idioms-2d3e88d/list-runtime/native-btf-functions.txt
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,kop_ids,/workspaces/repository/.build/v-idioms-2d3e88d/list-runtime/koperation-ids.tsv
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,env.P_X86_TABLE,/workspaces/canonical/20261006-2d3e88d9f/p-source-table.tsv
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,env.U_SECTION_FEATURES,/workspaces/canonical/20261006-2d3e88d9f/feature-bits.tsv
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,env.EBPFOS_NATIVE_ADDRESSES,/workspaces/repository/.build/v-idioms-2d3e88d/list-runtime/native-identities.tsv
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,env.EBPFOS_TYPE_BTF,/workspaces/repository/.build/v-idioms-2d3e88d/list-runtime/native-image/vmlinux
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,env.EBPFOS_ROUTE_RUNTIME_BTF,/workspaces/repository/.build/v-idioms-2d3e88d/list-runtime/native-image/vmlinux
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,lowering.sections,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/sections.so
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,lowering.machine,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/machine.so
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,lowering.context_pairs,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/context_pairs.so
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,lowering.lifter,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/lifter.so
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,whole_steps.length,1
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,whole_steps[0].plugins.length,2
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,whole_steps[0].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/indirect.so
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,whole_steps[0].plugins[1],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/module_asm.so
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,whole_steps[0].passes,"ebpfos-indirect-candidates,ebpfos-module-asm-return,verify"
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,pre_entry_steps.length,1
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,pre_entry_steps[0].stage,lower
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,pre_entry_steps[0].plugins.length,1
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,pre_entry_steps[0].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/btf_types.so
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,pre_entry_steps[0].passes,"ebpfos-btf-types,verify"
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,steps.length,8
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,steps[0].stage,lower
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,steps[0].plugins.length,1
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,steps[0].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/loops.so
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,steps[0].passes,"p-loop-iterators,p-loop-steps,verify"
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,steps[1].stage,link
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,steps[1].plugins.length,1
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,steps[1].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/indirect.so
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,steps[1].passes,"ebpfos-indirect-dispatch,verify"
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,steps[1].args.length,1
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,steps[1].args[0],-mtriple=bpf
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,steps[2].stage,lower
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,steps[2].plugins.length,1
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,steps[2].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/route_globals.so
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,steps[2].passes,"ebpfos-native-globals,globaldce,verify"
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,steps[3].stage,lower
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,steps[3].plugins.length,1
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,steps[3].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/btf_types.so
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,steps[3].passes,"ebpfos-btf-types,verify"
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,steps[4].stage,lower
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,steps[4].plugins.length,1
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,steps[4].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/abi.so
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,steps[4].passes,"ebpfos-pack-defined-return,ebpfos-pack-defined-abi,ebpfos-lower-wide-mul-compare,ebpfos-lower-wide-mul-shift,ebpfos-lower-const-tables,internalize,globaldce,verify"
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,steps[4].args.length,1
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,steps[4].args[0],"-internalize-public-api-list=ebpfos_function_entry,ebpfos_program,ebpfos_entry_license,i_native_calls"
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,steps[5].stage,lower
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,steps[5].plugins.length,1
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,steps[5].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/machine.so
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,steps[5].passes,"function(instcombine,dce),u-prune-unused-externs,verify"
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,steps[6].stage,lower
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,steps[6].plugins.length,1
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,steps[6].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/route_publish.so
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,steps[6].passes,"ebpfos-route-finalize-maps,verify"
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,steps[7].stage,lower
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,steps[7].plugins.length,1
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,steps[7].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/subprograms.so
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,steps[7].passes,"ebpfos-component-subprograms,verify"
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,native_pahole,/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,program_type,TRACING
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,entry_steps.length,1
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,entry_steps[0].plugins.length,1
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,entry_steps[0].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/route_publish.so
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,entry_steps[0].passes,"ebpfos-route-publish-entry,verify"
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,entry_steps[0].report,true
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,btf_tool,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/cut-authority
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,cut_authority,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/cut-authority
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,argument_write_contracts,true
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,filter_native_authority,false
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,runtime_btf,/workspaces/repository/.build/v-idioms-2d3e88d/list-runtime/native-image/vmlinux
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,native_abi,/workspaces/repository/.build/v-idioms-2d3e88d/list-pilots/native-abi.bc
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,koperation_data,/workspaces/repository/.build/v-idioms-2d3e88d/list-runtime/koperation-data
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,context_pairs,/workspaces/repository/.build/v-idioms-2d3e88d/list-pilots/context-pairs.tsv
+v-list-predicates-2d3e88d-20261006/runtime-config.json,0,json,native_identities,/workspaces/repository/.build/v-idioms-2d3e88d/list-runtime/native-identities.tsv
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,compiler_revision,3206638dcbc0d9df33a1fd5560e020b30b8b494e
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,native_var_plugin,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/native_var_debug.so
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,native_identity_tool,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/native-identity
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,entry_mode,typed-export
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,canonical_manifest,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/canonical.json
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,input,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,btf,/workspaces/canonical/20261006-2d3e88d9f/vmlinux
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,cohort,/workspaces/repository/results/v-list-predicates-2d3e88d-20261006/cohort.tsv
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,jobs,16
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,entry_plugin,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/route_entry.so
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,native_abi_plugin,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/route_native_abi.so
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,splitter,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/cut-splitter
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,native_addresses,/workspaces/repository/results/v-list-predicates-2d3e88d-20261006/native-identities.tsv
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,native_btf_functions,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/native-btf-functions.txt
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,kop_ids,/workspaces/canonical/20261006-2d3e88d9f/koperation-ids.tsv
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,env.P_X86_TABLE,/workspaces/canonical/20261006-2d3e88d9f/p-source-table.tsv
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,env.U_SECTION_FEATURES,/workspaces/canonical/20261006-2d3e88d9f/feature-bits.tsv
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,env.EBPFOS_NATIVE_ADDRESSES,/workspaces/repository/results/v-list-predicates-2d3e88d-20261006/native-identities.tsv
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,env.EBPFOS_TYPE_BTF,/workspaces/canonical/20261006-2d3e88d9f/vmlinux
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,env.EBPFOS_ROUTE_RUNTIME_BTF,/workspaces/canonical/20261006-2d3e88d9f/vmlinux
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,lowering.sections,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/sections.so
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,lowering.machine,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/machine.so
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,lowering.context_pairs,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/context_pairs.so
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,lowering.lifter,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/lifter.so
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,whole_steps.length,1
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,whole_steps[0].plugins.length,2
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,whole_steps[0].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/indirect.so
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,whole_steps[0].plugins[1],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/module_asm.so
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,whole_steps[0].passes,"ebpfos-indirect-candidates,ebpfos-module-asm-return,verify"
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,pre_entry_steps.length,1
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,pre_entry_steps[0].stage,lower
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,pre_entry_steps[0].plugins.length,1
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,pre_entry_steps[0].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/btf_types.so
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,pre_entry_steps[0].passes,"ebpfos-btf-types,verify"
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,steps.length,8
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,steps[0].stage,lower
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,steps[0].plugins.length,1
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,steps[0].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/loops.so
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,steps[0].passes,"p-loop-iterators,p-loop-steps,verify"
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,steps[1].stage,link
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,steps[1].plugins.length,1
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,steps[1].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/indirect.so
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,steps[1].passes,"ebpfos-indirect-dispatch,verify"
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,steps[1].args.length,1
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,steps[1].args[0],-mtriple=bpf
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,steps[2].stage,lower
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,steps[2].plugins.length,1
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,steps[2].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/route_globals.so
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,steps[2].passes,"ebpfos-native-globals,globaldce,verify"
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,steps[3].stage,lower
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,steps[3].plugins.length,1
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,steps[3].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/btf_types.so
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,steps[3].passes,"ebpfos-btf-types,verify"
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,steps[4].stage,lower
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,steps[4].plugins.length,1
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,steps[4].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/abi.so
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,steps[4].passes,"ebpfos-pack-defined-return,ebpfos-pack-defined-abi,ebpfos-lower-wide-mul-compare,ebpfos-lower-wide-mul-shift,ebpfos-lower-const-tables,internalize,globaldce,verify"
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,steps[4].args.length,1
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,steps[4].args[0],"-internalize-public-api-list=ebpfos_function_entry,ebpfos_program,ebpfos_entry_license,i_native_calls"
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,steps[5].stage,lower
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,steps[5].plugins.length,1
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,steps[5].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/machine.so
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,steps[5].passes,"function(instcombine,dce),u-prune-unused-externs,verify"
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,steps[6].stage,lower
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,steps[6].plugins.length,1
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,steps[6].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/route_publish.so
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,steps[6].passes,"ebpfos-route-finalize-maps,verify"
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,steps[7].stage,lower
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,steps[7].plugins.length,1
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,steps[7].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/subprograms.so
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,steps[7].passes,"ebpfos-component-subprograms,verify"
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,native_pahole,/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,program_type,TRACING
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,entry_steps.length,1
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,entry_steps[0].plugins.length,1
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,entry_steps[0].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/route_publish.so
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,entry_steps[0].passes,"ebpfos-route-publish-entry,verify"
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,entry_steps[0].report,true
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,btf_tool,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/cut-authority
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,cut_authority,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/cut-authority
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,argument_write_contracts,true
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,filter_native_authority,false
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,runtime_btf,/workspaces/canonical/20261006-2d3e88d9f/vmlinux
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,native_identities,/workspaces/repository/results/v-list-predicates-2d3e88d-20261006/native-identities.tsv
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,native_abi,/workspaces/repository/.build/v-idioms-2d3e88d/list-pilots/native-abi.bc
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,koperation_data,/workspaces/repository/results/v-list-predicates-2d3e88d-20261006/koperation-data
+v-list-predicates-2d3e88d-20261006/source-config.json,0,json,context_pairs,/workspaces/repository/.build/v-idioms-2d3e88d/list-pilots/context-pairs.tsv
+v-list-predicates-2d3e88d-20261006/source-cuts/bindings.tsv,0,json,rows,0
+v-list-predicates-2d3e88d-20261006/source-cuts/bindings.tsv,0,json,columns.length,4
+v-list-predicates-2d3e88d-20261006/source-cuts/bindings.tsv,0,json,columns[0],id
+v-list-predicates-2d3e88d-20261006/source-cuts/bindings.tsv,0,json,columns[1],callee
+v-list-predicates-2d3e88d-20261006/source-cuts/bindings.tsv,0,json,columns[2],binding
+v-list-predicates-2d3e88d-20261006/source-cuts/bindings.tsv,0,json,columns[3],native_address
+v-list-predicates-2d3e88d-20261006/source-cuts/bindings.tsv,0,json,malformed_rows,0
+v-list-predicates-2d3e88d-20261006/source-cuts/bindings.tsv,0,json,header_recognized,true
+v-list-predicates-2d3e88d-20261006/source-cuts/bindings.tsv,0,json,schema_known,true
+v-list-predicates-2d3e88d-20261006/source-cuts/bindings.tsv,0,json,schema_source,named header
+v-list-predicates-2d3e88d-20261006/source-cuts/bindings.tsv,0,json,outcomes.length,0
+v-list-predicates-2d3e88d-20261006/source-cuts/bindings.tsv,0,json,small_rows.length,0
+v-list-predicates-2d3e88d-20261006/source-cuts/functions.tsv,0,json,rows,20966
+v-list-predicates-2d3e88d-20261006/source-cuts/functions.tsv,0,json,columns.length,15
+v-list-predicates-2d3e88d-20261006/source-cuts/functions.tsv,0,json,columns[0],id
+v-list-predicates-2d3e88d-20261006/source-cuts/functions.tsv,0,json,columns[1],function
+v-list-predicates-2d3e88d-20261006/source-cuts/functions.tsv,0,json,columns[2],source
+v-list-predicates-2d3e88d-20261006/source-cuts/functions.tsv,0,json,columns[3],internal_calls
+v-list-predicates-2d3e88d-20261006/source-cuts/functions.tsv,0,json,columns[4],internal_callees
+v-list-predicates-2d3e88d-20261006/source-cuts/functions.tsv,0,json,columns[5],donor_calls
+v-list-predicates-2d3e88d-20261006/source-cuts/functions.tsv,0,json,columns[6],indirect_calls
+v-list-predicates-2d3e88d-20261006/source-cuts/functions.tsv,0,json,columns[7],asm_sites
+v-list-predicates-2d3e88d-20261006/source-cuts/functions.tsv,0,json,columns[8],closure_defs
+v-list-predicates-2d3e88d-20261006/source-cuts/functions.tsv,0,json,columns[9],native_imports
+v-list-predicates-2d3e88d-20261006/source-cuts/functions.tsv,0,json,columns[10],missing_btf_fallbacks
+v-list-predicates-2d3e88d-20261006/source-cuts/functions.tsv,0,json,columns[11],compiled_exports
+v-list-predicates-2d3e88d-20261006/source-cuts/functions.tsv,0,json,columns[12],constant_callback_args
+v-list-predicates-2d3e88d-20261006/source-cuts/functions.tsv,0,json,columns[13],unavailable_native_imports
+v-list-predicates-2d3e88d-20261006/source-cuts/functions.tsv,0,json,columns[14],unit
+v-list-predicates-2d3e88d-20261006/source-cuts/functions.tsv,0,json,malformed_rows,0
+v-list-predicates-2d3e88d-20261006/source-cuts/functions.tsv,0,json,header_recognized,true
+v-list-predicates-2d3e88d-20261006/source-cuts/functions.tsv,0,json,schema_known,true
+v-list-predicates-2d3e88d-20261006/source-cuts/functions.tsv,0,json,schema_source,named header
+v-list-predicates-2d3e88d-20261006/source-cuts/functions.tsv,0,json,outcomes.length,0
+v-list-predicates-2d3e88d-20261006/source-cuts/functions.tsv,0,json,numeric.internal_calls.count,20966
+v-list-predicates-2d3e88d-20261006/source-cuts/functions.tsv,0,json,numeric.internal_calls.min,0.0
+v-list-predicates-2d3e88d-20261006/source-cuts/functions.tsv,0,json,numeric.internal_calls.max,355.0
+v-list-predicates-2d3e88d-20261006/source-cuts/functions.tsv,0,json,numeric.internal_calls.sum,60344.0
+v-list-predicates-2d3e88d-20261006/source-cuts/functions.tsv,0,json,numeric.donor_calls.count,20966
+v-list-predicates-2d3e88d-20261006/source-cuts/functions.tsv,0,json,numeric.donor_calls.min,0.0
+v-list-predicates-2d3e88d-20261006/source-cuts/functions.tsv,0,json,numeric.donor_calls.max,17.0
+v-list-predicates-2d3e88d-20261006/source-cuts/functions.tsv,0,json,numeric.donor_calls.sum,1784.0
+v-list-predicates-2d3e88d-20261006/source-cuts/functions.tsv,0,json,numeric.indirect_calls.count,20966
+v-list-predicates-2d3e88d-20261006/source-cuts/functions.tsv,0,json,numeric.indirect_calls.min,0.0
+v-list-predicates-2d3e88d-20261006/source-cuts/functions.tsv,0,json,numeric.indirect_calls.max,85.0
+v-list-predicates-2d3e88d-20261006/source-cuts/functions.tsv,0,json,numeric.indirect_calls.sum,4070.0
+v-list-predicates-2d3e88d-20261006/source-cuts/functions.tsv,0,json,small_rows.length,0
+v-list-predicates-2d3e88d-20261006/stale-binding-diagnosis.json,0,json,stock_admitted,3
+v-list-predicates-2d3e88d-20261006/stale-binding-diagnosis.json,0,json,bound,0
+v-list-predicates-2d3e88d-20261006/stale-binding-diagnosis.json,0,json,running,0
+v-list-predicates-2d3e88d-20261006/stale-binding-diagnosis.json,0,json,bind_errno,2
+v-list-predicates-2d3e88d-20261006/stale-binding-diagnosis.json,0,json,expected_selection.length,3
+v-list-predicates-2d3e88d-20261006/stale-binding-diagnosis.json,0,json,expected_selection[0],is_mergeable_anon_vma
+v-list-predicates-2d3e88d-20261006/stale-binding-diagnosis.json,0,json,expected_selection[1],reusable_anon_vma
+v-list-predicates-2d3e88d-20261006/stale-binding-diagnosis.json,0,json,expected_selection[2],tracefs_d_revalidate
+v-list-predicates-2d3e88d-20261006/stale-binding-diagnosis.json,0,json,observed_records.length,2
+v-list-predicates-2d3e88d-20261006/stale-binding-diagnosis.json,0,json,observed_records[0],ebpfos_binding_record_9736bf48c46f
+v-list-predicates-2d3e88d-20261006/stale-binding-diagnosis.json,0,json,observed_records[1],ebpfos_binding_record_eb852116a74f
+v-list-predicates-2d3e88d-20261006/stale-binding-diagnosis.json,0,json,cause,Kbuild command did not depend on environment-read cohort/ABI pass inputs
+v-list-predicates-2d3e88d-20261006/stale-build/12391-entry.json,0,json,is_mergeable_anon_vma.arguments.length,2
+v-list-predicates-2d3e88d-20261006/stale-build/12391-entry.json,0,json,is_mergeable_anon_vma.arguments[0],ptr
+v-list-predicates-2d3e88d-20261006/stale-build/12391-entry.json,0,json,is_mergeable_anon_vma.arguments[1],i1
+v-list-predicates-2d3e88d-20261006/stale-build/12391-entry.json,0,json,is_mergeable_anon_vma.btf_func,44429
+v-list-predicates-2d3e88d-20261006/stale-build/12391-entry.json,0,json,is_mergeable_anon_vma.btf_proto,19576
+v-list-predicates-2d3e88d-20261006/stale-build/12391-entry.json,0,json,is_mergeable_anon_vma.entry,ebpfos_function_entry
+v-list-predicates-2d3e88d-20261006/stale-build/12391-entry.json,0,json,is_mergeable_anon_vma.entry_calling_convention,0
+v-list-predicates-2d3e88d-20261006/stale-build/12391-entry.json,0,json,is_mergeable_anon_vma.result,i1
+v-list-predicates-2d3e88d-20261006/stale-build/12391-entry.json,0,json,is_mergeable_anon_vma.source_calling_convention,8
+v-list-predicates-2d3e88d-20261006/stale-build/12391-program-entry.json,0,json,is_mergeable_anon_vma.argument_words,2
+v-list-predicates-2d3e88d-20261006/stale-build/12391-program-entry.json,0,json,is_mergeable_anon_vma.attach_btf_id,44429
+v-list-predicates-2d3e88d-20261006/stale-build/12391-program-entry.json,0,json,is_mergeable_anon_vma.entry,ebpfos_program
+v-list-predicates-2d3e88d-20261006/stale-build/12391-program-entry.json,0,json,is_mergeable_anon_vma.entry_mode,typed-export
+v-list-predicates-2d3e88d-20261006/stale-build/12391-program-entry.json,0,json,is_mergeable_anon_vma.expected_attach_type,24
+v-list-predicates-2d3e88d-20261006/stale-build/12391-program-entry.json,0,json,is_mergeable_anon_vma.program_type,26
+v-list-predicates-2d3e88d-20261006/stale-build/12391-program-entry.json,0,json,is_mergeable_anon_vma.role,44429
+v-list-predicates-2d3e88d-20261006/stale-build/12391-program-entry.json,0,json,is_mergeable_anon_vma.source,is_mergeable_anon_vma
+v-list-predicates-2d3e88d-20261006/stale-build/12391-program-entry.json,0,json,is_mergeable_anon_vma.typed_entry,ebpfos_function_entry
+v-list-predicates-2d3e88d-20261006/stale-build/12414-entry.json,0,json,reusable_anon_vma.arguments.length,3
+v-list-predicates-2d3e88d-20261006/stale-build/12414-entry.json,0,json,reusable_anon_vma.arguments[0],ptr
+v-list-predicates-2d3e88d-20261006/stale-build/12414-entry.json,0,json,reusable_anon_vma.arguments[1],ptr
+v-list-predicates-2d3e88d-20261006/stale-build/12414-entry.json,0,json,reusable_anon_vma.arguments[2],ptr
+v-list-predicates-2d3e88d-20261006/stale-build/12414-entry.json,0,json,reusable_anon_vma.btf_func,51590
+v-list-predicates-2d3e88d-20261006/stale-build/12414-entry.json,0,json,reusable_anon_vma.btf_proto,21439
+v-list-predicates-2d3e88d-20261006/stale-build/12414-entry.json,0,json,reusable_anon_vma.entry,ebpfos_function_entry
+v-list-predicates-2d3e88d-20261006/stale-build/12414-entry.json,0,json,reusable_anon_vma.entry_calling_convention,0
+v-list-predicates-2d3e88d-20261006/stale-build/12414-entry.json,0,json,reusable_anon_vma.result,ptr
+v-list-predicates-2d3e88d-20261006/stale-build/12414-entry.json,0,json,reusable_anon_vma.source_calling_convention,8
+v-list-predicates-2d3e88d-20261006/stale-build/12414-program-entry.json,0,json,reusable_anon_vma.argument_words,3
+v-list-predicates-2d3e88d-20261006/stale-build/12414-program-entry.json,0,json,reusable_anon_vma.attach_btf_id,51590
+v-list-predicates-2d3e88d-20261006/stale-build/12414-program-entry.json,0,json,reusable_anon_vma.entry,ebpfos_program
+v-list-predicates-2d3e88d-20261006/stale-build/12414-program-entry.json,0,json,reusable_anon_vma.entry_mode,typed-native-context
+v-list-predicates-2d3e88d-20261006/stale-build/12414-program-entry.json,0,json,reusable_anon_vma.expected_attach_type,24
+v-list-predicates-2d3e88d-20261006/stale-build/12414-program-entry.json,0,json,reusable_anon_vma.program_type,26
+v-list-predicates-2d3e88d-20261006/stale-build/12414-program-entry.json,0,json,reusable_anon_vma.role,51590
+v-list-predicates-2d3e88d-20261006/stale-build/12414-program-entry.json,0,json,reusable_anon_vma.source,reusable_anon_vma
+v-list-predicates-2d3e88d-20261006/stale-build/12414-program-entry.json,0,json,reusable_anon_vma.typed_entry,
+v-list-predicates-2d3e88d-20261006/stale-build/15029-entry.json,0,json,tracefs_d_revalidate.arguments.length,4
+v-list-predicates-2d3e88d-20261006/stale-build/15029-entry.json,0,json,tracefs_d_revalidate.arguments[0],ptr
+v-list-predicates-2d3e88d-20261006/stale-build/15029-entry.json,0,json,tracefs_d_revalidate.arguments[1],ptr
+v-list-predicates-2d3e88d-20261006/stale-build/15029-entry.json,0,json,tracefs_d_revalidate.arguments[2],ptr
+v-list-predicates-2d3e88d-20261006/stale-build/15029-entry.json,0,json,tracefs_d_revalidate.arguments[3],i32
+v-list-predicates-2d3e88d-20261006/stale-build/15029-entry.json,0,json,tracefs_d_revalidate.btf_func,56651
+v-list-predicates-2d3e88d-20261006/stale-build/15029-entry.json,0,json,tracefs_d_revalidate.btf_proto,22513
+v-list-predicates-2d3e88d-20261006/stale-build/15029-entry.json,0,json,tracefs_d_revalidate.entry,ebpfos_function_entry
+v-list-predicates-2d3e88d-20261006/stale-build/15029-entry.json,0,json,tracefs_d_revalidate.entry_calling_convention,0
+v-list-predicates-2d3e88d-20261006/stale-build/15029-entry.json,0,json,tracefs_d_revalidate.result,i32
+v-list-predicates-2d3e88d-20261006/stale-build/15029-entry.json,0,json,tracefs_d_revalidate.source_calling_convention,0
+v-list-predicates-2d3e88d-20261006/stale-build/15029-program-entry.json,0,json,tracefs_d_revalidate.argument_words,4
+v-list-predicates-2d3e88d-20261006/stale-build/15029-program-entry.json,0,json,tracefs_d_revalidate.attach_btf_id,56651
+v-list-predicates-2d3e88d-20261006/stale-build/15029-program-entry.json,0,json,tracefs_d_revalidate.entry,ebpfos_program
+v-list-predicates-2d3e88d-20261006/stale-build/15029-program-entry.json,0,json,tracefs_d_revalidate.entry_mode,typed-native-context
+v-list-predicates-2d3e88d-20261006/stale-build/15029-program-entry.json,0,json,tracefs_d_revalidate.expected_attach_type,24
+v-list-predicates-2d3e88d-20261006/stale-build/15029-program-entry.json,0,json,tracefs_d_revalidate.program_type,26
+v-list-predicates-2d3e88d-20261006/stale-build/15029-program-entry.json,0,json,tracefs_d_revalidate.role,56651
+v-list-predicates-2d3e88d-20261006/stale-build/15029-program-entry.json,0,json,tracefs_d_revalidate.source,tracefs_d_revalidate
+v-list-predicates-2d3e88d-20261006/stale-build/15029-program-entry.json,0,json,tracefs_d_revalidate.typed_entry,
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,compiler_revision,3206638dcbc0d9df33a1fd5560e020b30b8b494e
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,native_var_plugin,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/native_var_debug.so
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,native_identity_tool,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/native-identity
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,entry_mode,typed-export
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,canonical_manifest,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/canonical.json
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,input,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,btf,/workspaces/canonical/20261006-2d3e88d9f/vmlinux
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,cohort,/workspaces/repository/results/v-list-predicates-2d3e88d-20261006/cohort.tsv
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,jobs,16
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,entry_plugin,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/route_entry.so
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,native_abi_plugin,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/route_native_abi.so
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,splitter,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/cut-splitter
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,native_addresses,/workspaces/repository/.build/v-idioms-2d3e88d/list-runtime/native-identities.tsv
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,native_btf_functions,/workspaces/repository/.build/v-idioms-2d3e88d/list-runtime/native-btf-functions.txt
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,kop_ids,/workspaces/repository/.build/v-idioms-2d3e88d/list-runtime/koperation-ids.tsv
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,env.P_X86_TABLE,/workspaces/canonical/20261006-2d3e88d9f/p-source-table.tsv
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,env.U_SECTION_FEATURES,/workspaces/canonical/20261006-2d3e88d9f/feature-bits.tsv
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,env.EBPFOS_NATIVE_ADDRESSES,/workspaces/repository/.build/v-idioms-2d3e88d/list-runtime/native-identities.tsv
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,env.EBPFOS_TYPE_BTF,/workspaces/repository/.build/v-idioms-2d3e88d/list-runtime/native-image/vmlinux
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,env.EBPFOS_ROUTE_RUNTIME_BTF,/workspaces/repository/.build/v-idioms-2d3e88d/list-runtime/native-image/vmlinux
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,lowering.sections,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/sections.so
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,lowering.machine,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/machine.so
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,lowering.context_pairs,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/context_pairs.so
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,lowering.lifter,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/lifter.so
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,whole_steps.length,1
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,whole_steps[0].plugins.length,2
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,whole_steps[0].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/indirect.so
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,whole_steps[0].plugins[1],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/module_asm.so
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,whole_steps[0].passes,"ebpfos-indirect-candidates,ebpfos-module-asm-return,verify"
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,pre_entry_steps.length,1
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,pre_entry_steps[0].stage,lower
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,pre_entry_steps[0].plugins.length,1
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,pre_entry_steps[0].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/btf_types.so
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,pre_entry_steps[0].passes,"ebpfos-btf-types,verify"
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,steps.length,8
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,steps[0].stage,lower
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,steps[0].plugins.length,1
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,steps[0].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/loops.so
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,steps[0].passes,"p-loop-iterators,p-loop-steps,verify"
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,steps[1].stage,link
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,steps[1].plugins.length,1
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,steps[1].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/indirect.so
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,steps[1].passes,"ebpfos-indirect-dispatch,verify"
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,steps[1].args.length,1
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,steps[1].args[0],-mtriple=bpf
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,steps[2].stage,lower
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,steps[2].plugins.length,1
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,steps[2].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/route_globals.so
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,steps[2].passes,"ebpfos-native-globals,globaldce,verify"
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,steps[3].stage,lower
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,steps[3].plugins.length,1
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,steps[3].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/btf_types.so
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,steps[3].passes,"ebpfos-btf-types,verify"
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,steps[4].stage,lower
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,steps[4].plugins.length,1
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,steps[4].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/abi.so
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,steps[4].passes,"ebpfos-pack-defined-return,ebpfos-pack-defined-abi,ebpfos-lower-wide-mul-compare,ebpfos-lower-wide-mul-shift,ebpfos-lower-const-tables,internalize,globaldce,verify"
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,steps[4].args.length,1
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,steps[4].args[0],"-internalize-public-api-list=ebpfos_function_entry,ebpfos_program,ebpfos_entry_license,i_native_calls"
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,steps[5].stage,lower
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,steps[5].plugins.length,1
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,steps[5].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/machine.so
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,steps[5].passes,"function(instcombine,dce),u-prune-unused-externs,verify"
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,steps[6].stage,lower
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,steps[6].plugins.length,1
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,steps[6].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/route_publish.so
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,steps[6].passes,"ebpfos-route-finalize-maps,verify"
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,steps[7].stage,lower
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,steps[7].plugins.length,1
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,steps[7].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/subprograms.so
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,steps[7].passes,"ebpfos-component-subprograms,verify"
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,native_pahole,/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,program_type,TRACING
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,entry_steps.length,1
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,entry_steps[0].plugins.length,1
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,entry_steps[0].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/route_publish.so
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,entry_steps[0].passes,"ebpfos-route-publish-entry,verify"
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,entry_steps[0].report,true
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,btf_tool,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/cut-authority
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,cut_authority,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/cut-authority
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,argument_write_contracts,true
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,filter_native_authority,false
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,runtime_btf,/workspaces/repository/.build/v-idioms-2d3e88d/list-runtime/native-image/vmlinux
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,native_abi,/workspaces/repository/.build/v-idioms-2d3e88d/list-pilots/native-abi.bc
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,koperation_data,/workspaces/repository/.build/v-idioms-2d3e88d/list-runtime/koperation-data
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,context_pairs,/workspaces/repository/.build/v-idioms-2d3e88d/list-pilots/context-pairs.tsv
+v-list-predicates-2d3e88d-20261006/stale-build/effective-config.json,0,json,native_identities,/workspaces/repository/.build/v-idioms-2d3e88d/list-runtime/native-identities.tsv
+v-list-predicates-2d3e88d-20261006/stale-build-run-driver.log,36,repeated_observation,occurrences,2
+v-list-predicates-2d3e88d-20261006/stale-build-run-driver.log,36,repeated_observation,last_source_line,61
+v-list-predicates-2d3e88d-20261006/stale-build-run-driver.log,36,observation,text,"""note"": ""Exact admitted objects, native bindings emitted by LLVM."","
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,rows,3
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,columns.length,6
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,columns[0],id
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,columns[1],function
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,columns[2],stage
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,columns[3],reason
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,columns[4],entry
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,columns[5],object
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,malformed_rows,0
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,header_recognized,true
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,schema_known,true
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,schema_source,named header
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,counts.stage.built,3
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,counts.reason.,3
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,outcomes.length,3
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,outcomes[0].id,12391
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,outcomes[0].function,is_mergeable_anon_vma
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,outcomes[0].stage,built
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,outcomes[0].reason,
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,outcomes[0].entry,ebpfos_program
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,outcomes[1].id,12414
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,outcomes[1].function,reusable_anon_vma
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,outcomes[1].stage,built
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,outcomes[1].reason,
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,outcomes[1].entry,ebpfos_program
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,outcomes[2].id,15029
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,outcomes[2].function,tracefs_d_revalidate
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,outcomes[2].stage,built
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,outcomes[2].reason,
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,outcomes[2].entry,ebpfos_program
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,small_rows.length,3
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,small_rows[0].length,6
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,small_rows[0][0],12391
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,small_rows[0][1],is_mergeable_anon_vma
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,small_rows[0][2],built
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,small_rows[0][3],
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,small_rows[0][4],ebpfos_program
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,small_rows[0][5],/workspaces/repository/.build/v-idioms-2d3e88d/list-pilots/objects/12391.o
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,small_rows[1].length,6
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,small_rows[1][0],12414
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,small_rows[1][1],reusable_anon_vma
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,small_rows[1][2],built
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,small_rows[1][3],
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,small_rows[1][4],ebpfos_program
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,small_rows[1][5],/workspaces/repository/.build/v-idioms-2d3e88d/list-pilots/objects/12414.o
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,small_rows[2].length,6
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,small_rows[2][0],15029
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,small_rows[2][1],tracefs_d_revalidate
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,small_rows[2][2],built
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,small_rows[2][3],
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,small_rows[2][4],ebpfos_program
+v-list-predicates-2d3e88d-20261006/stale-composed-default/build.tsv,0,json,small_rows[2][5],/workspaces/repository/.build/v-idioms-2d3e88d/list-pilots/objects/15029.o
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composed-outcomes.tsv,0,json,rows,3
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composed-outcomes.tsv,0,json,columns.length,5
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composed-outcomes.tsv,0,json,columns[0],function
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composed-outcomes.tsv,0,json,columns[1],first_failure_stage
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composed-outcomes.tsv,0,json,columns[2],first_failure
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composed-outcomes.tsv,0,json,columns[3],detail
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composed-outcomes.tsv,0,json,columns[4],compiler_emitted
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composed-outcomes.tsv,0,json,malformed_rows,0
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composed-outcomes.tsv,0,json,header_recognized,true
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composed-outcomes.tsv,0,json,schema_known,true
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composed-outcomes.tsv,0,json,schema_source,named header
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composed-outcomes.tsv,0,json,counts.first_failure_stage.substitute,3
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composed-outcomes.tsv,0,json,counts.first_failure.installation_reject,3
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composed-outcomes.tsv,0,json,outcomes.length,3
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composed-outcomes.tsv,0,json,outcomes[0].function,is_mergeable_anon_vma
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composed-outcomes.tsv,0,json,outcomes[0].first_failure_stage,substitute
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composed-outcomes.tsv,0,json,outcomes[0].first_failure,installation_reject
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composed-outcomes.tsv,0,json,outcomes[0].compiler_emitted,1
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composed-outcomes.tsv,0,json,outcomes[1].function,reusable_anon_vma
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composed-outcomes.tsv,0,json,outcomes[1].first_failure_stage,substitute
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composed-outcomes.tsv,0,json,outcomes[1].first_failure,installation_reject
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composed-outcomes.tsv,0,json,outcomes[1].compiler_emitted,1
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composed-outcomes.tsv,0,json,outcomes[2].function,tracefs_d_revalidate
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composed-outcomes.tsv,0,json,outcomes[2].first_failure_stage,substitute
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composed-outcomes.tsv,0,json,outcomes[2].first_failure,installation_reject
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composed-outcomes.tsv,0,json,outcomes[2].compiler_emitted,1
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composed-outcomes.tsv,0,json,small_rows.length,3
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composed-outcomes.tsv,0,json,small_rows[0].length,5
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composed-outcomes.tsv,0,json,small_rows[0][0],is_mergeable_anon_vma
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composed-outcomes.tsv,0,json,small_rows[0][1],substitute
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composed-outcomes.tsv,0,json,small_rows[0][2],installation_reject
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composed-outcomes.tsv,0,json,small_rows[0][3],
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composed-outcomes.tsv,0,json,small_rows[0][4],1
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composed-outcomes.tsv,0,json,small_rows[1].length,5
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composed-outcomes.tsv,0,json,small_rows[1][0],reusable_anon_vma
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composed-outcomes.tsv,0,json,small_rows[1][1],substitute
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composed-outcomes.tsv,0,json,small_rows[1][2],installation_reject
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composed-outcomes.tsv,0,json,small_rows[1][3],
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composed-outcomes.tsv,0,json,small_rows[1][4],1
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composed-outcomes.tsv,0,json,small_rows[2].length,5
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composed-outcomes.tsv,0,json,small_rows[2][0],tracefs_d_revalidate
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composed-outcomes.tsv,0,json,small_rows[2][1],substitute
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composed-outcomes.tsv,0,json,small_rows[2][2],installation_reject
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composed-outcomes.tsv,0,json,small_rows[2][3],
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composed-outcomes.tsv,0,json,small_rows[2][4],1
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composition-load-summary.json,0,json,cohort,3
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composition-load-summary.json,0,json,built,3
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composition-load-summary.json,0,json,accepted,3
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composition-load-summary.json,0,json,load_attempted,3
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composition-load-summary.json,0,json,loaded,3
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composition-load-summary.json,0,json,bound,0
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composition-load-summary.json,0,json,running,0
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composition-load-summary.json,0,json,exercised,0
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composition-load-summary.json,0,json,compiled_calls,0
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composition-load-summary.json,0,json,fallbacks,0
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composition-load-summary.json,0,json,typed_lease_present,true
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composition-load-summary.json,0,json,native_control_equal,true
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composition-load-summary.json,0,json,component,true
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composition-load-summary.json,0,json,note,"Exact admitted objects, native bindings emitted by LLVM."
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composition-load-summary.json,0,json,workload_ok,true
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composition-load-summary.json,0,json,clusters.length,1
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composition-load-summary.json,0,json,clusters[0].stage,substitute
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composition-load-summary.json,0,json,clusters[0].failure,installation_reject
+v-list-predicates-2d3e88d-20261006/stale-composed-default/composition-load-summary.json,0,json,clusters[0].functions,3
+v-list-predicates-2d3e88d-20261006/stale-composed-default/console-recovery.json,0,json,.length,0
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest-command.json,0,json,.length,18
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest-command.json,0,json,[0],qemu-system-x86_64
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest-command.json,0,json,[1],-enable-kvm
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest-command.json,0,json,[2],-machine
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest-command.json,0,json,[3],q35
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest-command.json,0,json,[4],-cpu
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest-command.json,0,json,[5],host
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest-command.json,0,json,[6],-smp
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest-command.json,0,json,[7],4
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest-command.json,0,json,[8],-m
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest-command.json,0,json,[9],3072
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest-command.json,0,json,[10],-kernel
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest-command.json,0,json,[11],/workspaces/repository/.build/v-idioms-2d3e88d/list-runtime/native-image/arch/x86/boot/bzImage
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest-command.json,0,json,[12],-initrd
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest-command.json,0,json,[13],/workspaces/repository/.build/v-idioms-2d3e88d/guest/initramfs.cpio.gz
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest-command.json,0,json,[14],-append
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest-command.json,0,json,[15],"console=ttyS0 earlycon=uart,io,0x3f8,115200 init=/init panic=-1 loglevel=4 nokaslr"
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest-command.json,0,json,[16],-nographic
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest-command.json,0,json,[17],-no-reboot
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest-wire.log,47,repeated_observation,occurrences,3
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest-wire.log,47,repeated_observation,last_source_line,75
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest-wire.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56754d4f54-nzt58) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #2 SMP PREEMPT Tue Oct  6 22:15:34 UTC 2026"
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest-wire.log,31,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest-wire.log,33,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest-wire.log,41,observation,text,PROGRAM ebpfos_program PASS fd=7
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest-wire.log,41,field,fd,7
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest-wire.log,44,observation,text,processed 97 insns (limit 1000000) max_states_per_insn 0 total_states 9 peak_states 9 mark_read 0
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest-wire.log,47,observation,text,LOAD_RESULT 0
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest-wire.log,56,observation,text,PROGRAM ebpfos_program PASS fd=11
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest-wire.log,56,field,fd,11
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest-wire.log,58,observation,text,processed 223 insns (limit 1000000) max_states_per_insn 2 total_states 16 peak_states 17 mark_read 0
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest-wire.log,70,observation,text,PROGRAM ebpfos_program PASS fd=14
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest-wire.log,70,field,fd,14
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest-wire.log,72,observation,text,processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest-wire.log,81,observation,text,COMPOSED_RESULT substituted=0 exercised=0 compiled_calls=0 fallbacks=0 first_divergence=-1
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest-wire.log,81,field,substituted,0
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest-wire.log,81,field,exercised,0
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest-wire.log,81,field,compiled_calls,0
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest-wire.log,81,field,fallbacks,0
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest-wire.log,81,field,first_divergence,-1
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest.log,48,repeated_observation,occurrences,3
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest.log,48,repeated_observation,last_source_line,76
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest.log,10,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56754d4f54-nzt58) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #2 SMP PREEMPT Tue Oct  6 22:15:34 UTC 2026"
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest.log,32,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest.log,34,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest.log,42,observation,text,PROGRAM ebpfos_program PASS fd=7
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest.log,42,field,fd,7
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest.log,45,observation,text,processed 97 insns (limit 1000000) max_states_per_insn 0 total_states 9 peak_states 9 mark_read 0
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest.log,48,observation,text,LOAD_RESULT 0
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest.log,57,observation,text,PROGRAM ebpfos_program PASS fd=11
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest.log,57,field,fd,11
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest.log,59,observation,text,processed 223 insns (limit 1000000) max_states_per_insn 2 total_states 16 peak_states 17 mark_read 0
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest.log,71,observation,text,PROGRAM ebpfos_program PASS fd=14
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest.log,71,field,fd,14
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest.log,73,observation,text,processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest.log,82,observation,text,COMPOSED_RESULT substituted=0 exercised=0 compiled_calls=0 fallbacks=0 first_divergence=-1
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest.log,82,field,substituted,0
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest.log,82,field,exercised,0
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest.log,82,field,compiled_calls,0
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest.log,82,field,fallbacks,0
+v-list-predicates-2d3e88d-20261006/stale-composed-default/guest.log,82,field,first_divergence,-1
+v-list-predicates-2d3e88d-20261006/stale-composed-default/load-summary.json,0,json,cohort,3
+v-list-predicates-2d3e88d-20261006/stale-composed-default/load-summary.json,0,json,built,3
+v-list-predicates-2d3e88d-20261006/stale-composed-default/load-summary.json,0,json,accepted,3
+v-list-predicates-2d3e88d-20261006/stale-composed-default/load-summary.json,0,json,load_attempted,3
+v-list-predicates-2d3e88d-20261006/stale-composed-default/load-summary.json,0,json,loaded,3
+v-list-predicates-2d3e88d-20261006/stale-composed-default/load-summary.json,0,json,bound,0
+v-list-predicates-2d3e88d-20261006/stale-composed-default/load-summary.json,0,json,running,0
+v-list-predicates-2d3e88d-20261006/stale-composed-default/load-summary.json,0,json,exercised,0
+v-list-predicates-2d3e88d-20261006/stale-composed-default/load-summary.json,0,json,compiled_calls,0
+v-list-predicates-2d3e88d-20261006/stale-composed-default/load-summary.json,0,json,fallbacks,0
+v-list-predicates-2d3e88d-20261006/stale-composed-default/load-summary.json,0,json,typed_lease_present,true
+v-list-predicates-2d3e88d-20261006/stale-composed-default/load-summary.json,0,json,native_control_equal,true
+v-list-predicates-2d3e88d-20261006/stale-composed-default/load-summary.json,0,json,component,true
+v-list-predicates-2d3e88d-20261006/stale-composed-default/load-summary.json,0,json,note,"Exact admitted objects, native bindings emitted by LLVM."
+v-list-predicates-2d3e88d-20261006/stale-composed-default/load-summary.json,0,json,workload_ok,true
+v-list-predicates-2d3e88d-20261006/stale-composed-default/load-summary.json,0,json,clusters.length,1
+v-list-predicates-2d3e88d-20261006/stale-composed-default/load-summary.json,0,json,clusters[0].stage,substitute
+v-list-predicates-2d3e88d-20261006/stale-composed-default/load-summary.json,0,json,clusters[0].failure,installation_reject
+v-list-predicates-2d3e88d-20261006/stale-composed-default/load-summary.json,0,json,clusters[0].functions,3
+v-list-predicates-2d3e88d-20261006/stale-composed-default/stock-loads.tsv,0,json,rows,3
+v-list-predicates-2d3e88d-20261006/stale-composed-default/stock-loads.tsv,0,json,columns.length,5
+v-list-predicates-2d3e88d-20261006/stale-composed-default/stock-loads.tsv,0,json,columns[0],function
+v-list-predicates-2d3e88d-20261006/stale-composed-default/stock-loads.tsv,0,json,columns[1],accepted
+v-list-predicates-2d3e88d-20261006/stale-composed-default/stock-loads.tsv,0,json,columns[2],failure
+v-list-predicates-2d3e88d-20261006/stale-composed-default/stock-loads.tsv,0,json,columns[3],diagnostic_kind
+v-list-predicates-2d3e88d-20261006/stale-composed-default/stock-loads.tsv,0,json,columns[4],detail
+v-list-predicates-2d3e88d-20261006/stale-composed-default/stock-loads.tsv,0,json,malformed_rows,0
+v-list-predicates-2d3e88d-20261006/stale-composed-default/stock-loads.tsv,0,json,header_recognized,true
+v-list-predicates-2d3e88d-20261006/stale-composed-default/stock-loads.tsv,0,json,schema_known,true
+v-list-predicates-2d3e88d-20261006/stale-composed-default/stock-loads.tsv,0,json,schema_source,named header
+v-list-predicates-2d3e88d-20261006/stale-composed-default/stock-loads.tsv,0,json,counts.failure.,3
+v-list-predicates-2d3e88d-20261006/stale-composed-default/stock-loads.tsv,0,json,counts.diagnostic_kind.verifier,3
+v-list-predicates-2d3e88d-20261006/stale-composed-default/stock-loads.tsv,0,json,outcomes.length,3
+v-list-predicates-2d3e88d-20261006/stale-composed-default/stock-loads.tsv,0,json,outcomes[0].function,is_mergeable_anon_vma
+v-list-predicates-2d3e88d-20261006/stale-composed-default/stock-loads.tsv,0,json,outcomes[0].failure,
+v-list-predicates-2d3e88d-20261006/stale-composed-default/stock-loads.tsv,0,json,outcomes[1].function,reusable_anon_vma
+v-list-predicates-2d3e88d-20261006/stale-composed-default/stock-loads.tsv,0,json,outcomes[1].failure,
+v-list-predicates-2d3e88d-20261006/stale-composed-default/stock-loads.tsv,0,json,outcomes[2].function,tracefs_d_revalidate
+v-list-predicates-2d3e88d-20261006/stale-composed-default/stock-loads.tsv,0,json,outcomes[2].failure,
+v-list-predicates-2d3e88d-20261006/stale-composed-default/stock-loads.tsv,0,json,small_rows.length,3
+v-list-predicates-2d3e88d-20261006/stale-composed-default/stock-loads.tsv,0,json,small_rows[0].length,5
+v-list-predicates-2d3e88d-20261006/stale-composed-default/stock-loads.tsv,0,json,small_rows[0][0],is_mergeable_anon_vma
+v-list-predicates-2d3e88d-20261006/stale-composed-default/stock-loads.tsv,0,json,small_rows[0][1],1
+v-list-predicates-2d3e88d-20261006/stale-composed-default/stock-loads.tsv,0,json,small_rows[0][2],
+v-list-predicates-2d3e88d-20261006/stale-composed-default/stock-loads.tsv,0,json,small_rows[0][3],verifier
+v-list-predicates-2d3e88d-20261006/stale-composed-default/stock-loads.tsv,0,json,small_rows[0][4],
+v-list-predicates-2d3e88d-20261006/stale-composed-default/stock-loads.tsv,0,json,small_rows[1].length,5
+v-list-predicates-2d3e88d-20261006/stale-composed-default/stock-loads.tsv,0,json,small_rows[1][0],reusable_anon_vma
+v-list-predicates-2d3e88d-20261006/stale-composed-default/stock-loads.tsv,0,json,small_rows[1][1],1
+v-list-predicates-2d3e88d-20261006/stale-composed-default/stock-loads.tsv,0,json,small_rows[1][2],
+v-list-predicates-2d3e88d-20261006/stale-composed-default/stock-loads.tsv,0,json,small_rows[1][3],verifier
+v-list-predicates-2d3e88d-20261006/stale-composed-default/stock-loads.tsv,0,json,small_rows[1][4],
+v-list-predicates-2d3e88d-20261006/stale-composed-default/stock-loads.tsv,0,json,small_rows[2].length,5
+v-list-predicates-2d3e88d-20261006/stale-composed-default/stock-loads.tsv,0,json,small_rows[2][0],tracefs_d_revalidate
+v-list-predicates-2d3e88d-20261006/stale-composed-default/stock-loads.tsv,0,json,small_rows[2][1],1
+v-list-predicates-2d3e88d-20261006/stale-composed-default/stock-loads.tsv,0,json,small_rows[2][2],
+v-list-predicates-2d3e88d-20261006/stale-composed-default/stock-loads.tsv,0,json,small_rows[2][3],verifier
+v-list-predicates-2d3e88d-20261006/stale-composed-default/stock-loads.tsv,0,json,small_rows[2][4],
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,rows,3
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,columns.length,6
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,columns[0],id
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,columns[1],function
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,columns[2],stage
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,columns[3],reason
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,columns[4],entry
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,columns[5],object
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,malformed_rows,0
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,header_recognized,true
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,schema_known,true
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,schema_source,named header
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,counts.stage.built,3
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,counts.reason.,3
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,outcomes.length,3
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,outcomes[0].id,12391
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,outcomes[0].function,is_mergeable_anon_vma
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,outcomes[0].stage,built
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,outcomes[0].reason,
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,outcomes[0].entry,ebpfos_program
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,outcomes[1].id,12414
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,outcomes[1].function,reusable_anon_vma
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,outcomes[1].stage,built
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,outcomes[1].reason,
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,outcomes[1].entry,ebpfos_program
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,outcomes[2].id,15029
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,outcomes[2].function,tracefs_d_revalidate
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,outcomes[2].stage,built
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,outcomes[2].reason,
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,outcomes[2].entry,ebpfos_program
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,small_rows.length,3
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,small_rows[0].length,6
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,small_rows[0][0],12391
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,small_rows[0][1],is_mergeable_anon_vma
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,small_rows[0][2],built
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,small_rows[0][3],
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,small_rows[0][4],ebpfos_program
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,small_rows[0][5],/workspaces/repository/.build/v-idioms-2d3e88d/list-pilots/objects/12391.o
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,small_rows[1].length,6
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,small_rows[1][0],12414
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,small_rows[1][1],reusable_anon_vma
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,small_rows[1][2],built
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,small_rows[1][3],
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,small_rows[1][4],ebpfos_program
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,small_rows[1][5],/workspaces/repository/.build/v-idioms-2d3e88d/list-pilots/objects/12414.o
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,small_rows[2].length,6
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,small_rows[2][0],15029
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,small_rows[2][1],tracefs_d_revalidate
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,small_rows[2][2],built
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,small_rows[2][3],
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,small_rows[2][4],ebpfos_program
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/build.tsv,0,json,small_rows[2][5],/workspaces/repository/.build/v-idioms-2d3e88d/list-pilots/objects/15029.o
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composed-outcomes.tsv,0,json,rows,3
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composed-outcomes.tsv,0,json,columns.length,5
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composed-outcomes.tsv,0,json,columns[0],function
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composed-outcomes.tsv,0,json,columns[1],first_failure_stage
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composed-outcomes.tsv,0,json,columns[2],first_failure
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composed-outcomes.tsv,0,json,columns[3],detail
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composed-outcomes.tsv,0,json,columns[4],compiler_emitted
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composed-outcomes.tsv,0,json,malformed_rows,0
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composed-outcomes.tsv,0,json,header_recognized,true
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composed-outcomes.tsv,0,json,schema_known,true
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composed-outcomes.tsv,0,json,schema_source,named header
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composed-outcomes.tsv,0,json,counts.first_failure_stage.substitute,3
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composed-outcomes.tsv,0,json,counts.first_failure.installation_reject,3
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composed-outcomes.tsv,0,json,outcomes.length,3
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composed-outcomes.tsv,0,json,outcomes[0].function,is_mergeable_anon_vma
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composed-outcomes.tsv,0,json,outcomes[0].first_failure_stage,substitute
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composed-outcomes.tsv,0,json,outcomes[0].first_failure,installation_reject
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composed-outcomes.tsv,0,json,outcomes[0].compiler_emitted,1
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composed-outcomes.tsv,0,json,outcomes[1].function,reusable_anon_vma
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composed-outcomes.tsv,0,json,outcomes[1].first_failure_stage,substitute
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composed-outcomes.tsv,0,json,outcomes[1].first_failure,installation_reject
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composed-outcomes.tsv,0,json,outcomes[1].compiler_emitted,1
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composed-outcomes.tsv,0,json,outcomes[2].function,tracefs_d_revalidate
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composed-outcomes.tsv,0,json,outcomes[2].first_failure_stage,substitute
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composed-outcomes.tsv,0,json,outcomes[2].first_failure,installation_reject
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composed-outcomes.tsv,0,json,outcomes[2].compiler_emitted,1
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composed-outcomes.tsv,0,json,small_rows.length,3
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composed-outcomes.tsv,0,json,small_rows[0].length,5
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composed-outcomes.tsv,0,json,small_rows[0][0],is_mergeable_anon_vma
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composed-outcomes.tsv,0,json,small_rows[0][1],substitute
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composed-outcomes.tsv,0,json,small_rows[0][2],installation_reject
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composed-outcomes.tsv,0,json,small_rows[0][3],
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composed-outcomes.tsv,0,json,small_rows[0][4],1
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composed-outcomes.tsv,0,json,small_rows[1].length,5
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composed-outcomes.tsv,0,json,small_rows[1][0],reusable_anon_vma
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composed-outcomes.tsv,0,json,small_rows[1][1],substitute
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composed-outcomes.tsv,0,json,small_rows[1][2],installation_reject
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composed-outcomes.tsv,0,json,small_rows[1][3],
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composed-outcomes.tsv,0,json,small_rows[1][4],1
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composed-outcomes.tsv,0,json,small_rows[2].length,5
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composed-outcomes.tsv,0,json,small_rows[2][0],tracefs_d_revalidate
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composed-outcomes.tsv,0,json,small_rows[2][1],substitute
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composed-outcomes.tsv,0,json,small_rows[2][2],installation_reject
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composed-outcomes.tsv,0,json,small_rows[2][3],
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composed-outcomes.tsv,0,json,small_rows[2][4],1
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composition-load-summary.json,0,json,cohort,3
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composition-load-summary.json,0,json,built,3
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composition-load-summary.json,0,json,accepted,3
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composition-load-summary.json,0,json,load_attempted,3
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composition-load-summary.json,0,json,loaded,3
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composition-load-summary.json,0,json,bound,0
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composition-load-summary.json,0,json,running,0
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composition-load-summary.json,0,json,exercised,0
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composition-load-summary.json,0,json,compiled_calls,0
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composition-load-summary.json,0,json,fallbacks,0
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composition-load-summary.json,0,json,typed_lease_present,true
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composition-load-summary.json,0,json,native_control_equal,true
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composition-load-summary.json,0,json,component,true
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composition-load-summary.json,0,json,note,"Exact admitted objects, native bindings emitted by LLVM."
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composition-load-summary.json,0,json,workload_ok,true
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composition-load-summary.json,0,json,clusters.length,1
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composition-load-summary.json,0,json,clusters[0].stage,substitute
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composition-load-summary.json,0,json,clusters[0].failure,installation_reject
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/composition-load-summary.json,0,json,clusters[0].functions,3
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/console-recovery.json,0,json,.length,0
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest-command.json,0,json,.length,18
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest-command.json,0,json,[0],qemu-system-x86_64
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest-command.json,0,json,[1],-enable-kvm
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest-command.json,0,json,[2],-machine
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest-command.json,0,json,[3],q35
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest-command.json,0,json,[4],-cpu
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest-command.json,0,json,[5],host
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest-command.json,0,json,[6],-smp
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest-command.json,0,json,[7],4
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest-command.json,0,json,[8],-m
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest-command.json,0,json,[9],3072
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest-command.json,0,json,[10],-kernel
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest-command.json,0,json,[11],/workspaces/repository/.build/v-idioms-2d3e88d/list-runtime/native-image/arch/x86/boot/bzImage
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest-command.json,0,json,[12],-initrd
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest-command.json,0,json,[13],/workspaces/repository/.build/v-idioms-2d3e88d/guest/initramfs.cpio.gz
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest-command.json,0,json,[14],-append
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest-command.json,0,json,[15],"console=ttyS0 earlycon=uart,io,0x3f8,115200 init=/init panic=-1 loglevel=4 nokaslr"
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest-command.json,0,json,[16],-nographic
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest-command.json,0,json,[17],-no-reboot
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest-wire.log,46,repeated_observation,occurrences,3
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest-wire.log,46,repeated_observation,last_source_line,74
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest-wire.log,8,observation,text,"Booting from ROM...Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56754d4f54-nzt58) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #2 SMP PREEMPT Tue Oct  6 22:15:34 UTC 2026"
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest-wire.log,30,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest-wire.log,32,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest-wire.log,40,observation,text,PROGRAM ebpfos_program PASS fd=7
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest-wire.log,40,field,fd,7
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest-wire.log,43,observation,text,processed 97 insns (limit 1000000) max_states_per_insn 0 total_states 9 peak_states 9 mark_read 0
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest-wire.log,46,observation,text,LOAD_RESULT 0
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest-wire.log,55,observation,text,PROGRAM ebpfos_program PASS fd=11
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest-wire.log,55,field,fd,11
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest-wire.log,57,observation,text,processed 223 insns (limit 1000000) max_states_per_insn 2 total_states 16 peak_states 17 mark_read 0
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest-wire.log,69,observation,text,PROGRAM ebpfos_program PASS fd=14
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest-wire.log,69,field,fd,14
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest-wire.log,71,observation,text,processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest-wire.log,80,observation,text,COMPOSED_RESULT substituted=0 exercised=0 compiled_calls=0 fallbacks=0 first_divergence=-1
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest-wire.log,80,field,substituted,0
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest-wire.log,80,field,exercised,0
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest-wire.log,80,field,compiled_calls,0
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest-wire.log,80,field,fallbacks,0
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest-wire.log,80,field,first_divergence,-1
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest.log,48,repeated_observation,occurrences,3
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest.log,48,repeated_observation,last_source_line,76
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest.log,10,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56754d4f54-nzt58) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #2 SMP PREEMPT Tue Oct  6 22:15:34 UTC 2026"
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest.log,32,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest.log,34,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest.log,42,observation,text,PROGRAM ebpfos_program PASS fd=7
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest.log,42,field,fd,7
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest.log,45,observation,text,processed 97 insns (limit 1000000) max_states_per_insn 0 total_states 9 peak_states 9 mark_read 0
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest.log,48,observation,text,LOAD_RESULT 0
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest.log,57,observation,text,PROGRAM ebpfos_program PASS fd=11
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest.log,57,field,fd,11
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest.log,59,observation,text,processed 223 insns (limit 1000000) max_states_per_insn 2 total_states 16 peak_states 17 mark_read 0
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest.log,71,observation,text,PROGRAM ebpfos_program PASS fd=14
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest.log,71,field,fd,14
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest.log,73,observation,text,processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest.log,82,observation,text,COMPOSED_RESULT substituted=0 exercised=0 compiled_calls=0 fallbacks=0 first_divergence=-1
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest.log,82,field,substituted,0
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest.log,82,field,exercised,0
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest.log,82,field,compiled_calls,0
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest.log,82,field,fallbacks,0
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/guest.log,82,field,first_divergence,-1
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/load-summary.json,0,json,cohort,3
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/load-summary.json,0,json,built,3
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/load-summary.json,0,json,accepted,3
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/load-summary.json,0,json,load_attempted,3
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/load-summary.json,0,json,loaded,3
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/load-summary.json,0,json,bound,0
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/load-summary.json,0,json,running,0
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/load-summary.json,0,json,exercised,0
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/load-summary.json,0,json,compiled_calls,0
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/load-summary.json,0,json,fallbacks,0
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/load-summary.json,0,json,typed_lease_present,true
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/load-summary.json,0,json,native_control_equal,true
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/load-summary.json,0,json,component,true
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/load-summary.json,0,json,note,"Exact admitted objects, native bindings emitted by LLVM."
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/load-summary.json,0,json,workload_ok,true
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/load-summary.json,0,json,clusters.length,1
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/load-summary.json,0,json,clusters[0].stage,substitute
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/load-summary.json,0,json,clusters[0].failure,installation_reject
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/load-summary.json,0,json,clusters[0].functions,3
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/stock-loads.tsv,0,json,rows,3
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/stock-loads.tsv,0,json,columns.length,5
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/stock-loads.tsv,0,json,columns[0],function
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/stock-loads.tsv,0,json,columns[1],accepted
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/stock-loads.tsv,0,json,columns[2],failure
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/stock-loads.tsv,0,json,columns[3],diagnostic_kind
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/stock-loads.tsv,0,json,columns[4],detail
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/stock-loads.tsv,0,json,malformed_rows,0
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/stock-loads.tsv,0,json,header_recognized,true
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/stock-loads.tsv,0,json,schema_known,true
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/stock-loads.tsv,0,json,schema_source,named header
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/stock-loads.tsv,0,json,counts.failure.,3
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/stock-loads.tsv,0,json,counts.diagnostic_kind.verifier,3
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/stock-loads.tsv,0,json,outcomes.length,3
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/stock-loads.tsv,0,json,outcomes[0].function,is_mergeable_anon_vma
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/stock-loads.tsv,0,json,outcomes[0].failure,
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/stock-loads.tsv,0,json,outcomes[1].function,reusable_anon_vma
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/stock-loads.tsv,0,json,outcomes[1].failure,
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/stock-loads.tsv,0,json,outcomes[2].function,tracefs_d_revalidate
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/stock-loads.tsv,0,json,outcomes[2].failure,
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/stock-loads.tsv,0,json,small_rows.length,3
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/stock-loads.tsv,0,json,small_rows[0].length,5
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/stock-loads.tsv,0,json,small_rows[0][0],is_mergeable_anon_vma
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/stock-loads.tsv,0,json,small_rows[0][1],1
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/stock-loads.tsv,0,json,small_rows[0][2],
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/stock-loads.tsv,0,json,small_rows[0][3],verifier
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/stock-loads.tsv,0,json,small_rows[0][4],
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/stock-loads.tsv,0,json,small_rows[1].length,5
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/stock-loads.tsv,0,json,small_rows[1][0],reusable_anon_vma
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/stock-loads.tsv,0,json,small_rows[1][1],1
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/stock-loads.tsv,0,json,small_rows[1][2],
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/stock-loads.tsv,0,json,small_rows[1][3],verifier
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/stock-loads.tsv,0,json,small_rows[1][4],
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/stock-loads.tsv,0,json,small_rows[2].length,5
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/stock-loads.tsv,0,json,small_rows[2][0],tracefs_d_revalidate
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/stock-loads.tsv,0,json,small_rows[2][1],1
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/stock-loads.tsv,0,json,small_rows[2][2],
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/stock-loads.tsv,0,json,small_rows[2][3],verifier
+v-list-predicates-2d3e88d-20261006/stale-composed-focused/stock-loads.tsv,0,json,small_rows[2][4],
+v-list-predicates-2d3e88d-20261006/stale-form-audit.json,0,json,objects,3
+v-list-predicates-2d3e88d-20261006/stale-form-audit.json,0,json,functions,7
+v-list-predicates-2d3e88d-20261006/stale-form-audit.json,0,json,published_exits,3
+v-list-predicates-2d3e88d-20261006/stale-form-audit.json,0,json,koperation_sidecars,0
+v-list-predicates-2d3e88d-20261006/stale-form-audit.json,0,json,noreturn_terminals.length,0
+v-list-predicates-2d3e88d-20261006/stale-form-audit.json,0,json,failures.length,0
+v-list-predicates-2d3e88d-20261006/stale-form-audit.json,0,json,object_sha256.is_mergeable_anon_vma,21b5c7fa79d09758de82531658fae2be37339fb3fa75d3140b1aa9fa3062cdda
+v-list-predicates-2d3e88d-20261006/stale-form-audit.json,0,json,object_sha256.reusable_anon_vma,960b842f1a16d812def386a85918ed6acf8e2c700e89372255c6665e51e4691c
+v-list-predicates-2d3e88d-20261006/stale-form-audit.json,0,json,object_sha256.tracefs_d_revalidate,c3aed0403c879d76b55bd3aef872e378a321d8fa0877bab325b6d36c82261168
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,rows,3
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,columns.length,6
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,columns[0],id
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,columns[1],function
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,columns[2],stage
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,columns[3],reason
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,columns[4],entry
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,columns[5],object
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,malformed_rows,0
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,header_recognized,true
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,schema_known,true
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,schema_source,named header
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,counts.stage.built,3
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,counts.reason.,3
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,outcomes.length,3
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,outcomes[0].id,12391
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,outcomes[0].function,is_mergeable_anon_vma
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,outcomes[0].stage,built
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,outcomes[0].reason,
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,outcomes[0].entry,ebpfos_program
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,outcomes[1].id,12414
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,outcomes[1].function,reusable_anon_vma
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,outcomes[1].stage,built
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,outcomes[1].reason,
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,outcomes[1].entry,ebpfos_program
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,outcomes[2].id,15029
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,outcomes[2].function,tracefs_d_revalidate
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,outcomes[2].stage,built
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,outcomes[2].reason,
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,outcomes[2].entry,ebpfos_program
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,small_rows.length,3
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,small_rows[0].length,6
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,small_rows[0][0],12391
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,small_rows[0][1],is_mergeable_anon_vma
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,small_rows[0][2],built
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,small_rows[0][3],
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,small_rows[0][4],ebpfos_program
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,small_rows[0][5],/workspaces/repository/.build/v-idioms-2d3e88d/list-pilots/objects/12391.o
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,small_rows[1].length,6
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,small_rows[1][0],12414
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,small_rows[1][1],reusable_anon_vma
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,small_rows[1][2],built
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,small_rows[1][3],
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,small_rows[1][4],ebpfos_program
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,small_rows[1][5],/workspaces/repository/.build/v-idioms-2d3e88d/list-pilots/objects/12414.o
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,small_rows[2].length,6
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,small_rows[2][0],15029
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,small_rows[2][1],tracefs_d_revalidate
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,small_rows[2][2],built
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,small_rows[2][3],
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,small_rows[2][4],ebpfos_program
+v-list-predicates-2d3e88d-20261006/stale-load/build.tsv,0,json,small_rows[2][5],/workspaces/repository/.build/v-idioms-2d3e88d/list-pilots/objects/15029.o
+v-list-predicates-2d3e88d-20261006/stale-load/console-recovery.json,0,json,.length,0
+v-list-predicates-2d3e88d-20261006/stale-load/guest-command.json,0,json,.length,18
+v-list-predicates-2d3e88d-20261006/stale-load/guest-command.json,0,json,[0],qemu-system-x86_64
+v-list-predicates-2d3e88d-20261006/stale-load/guest-command.json,0,json,[1],-enable-kvm
+v-list-predicates-2d3e88d-20261006/stale-load/guest-command.json,0,json,[2],-machine
+v-list-predicates-2d3e88d-20261006/stale-load/guest-command.json,0,json,[3],q35
+v-list-predicates-2d3e88d-20261006/stale-load/guest-command.json,0,json,[4],-cpu
+v-list-predicates-2d3e88d-20261006/stale-load/guest-command.json,0,json,[5],host
+v-list-predicates-2d3e88d-20261006/stale-load/guest-command.json,0,json,[6],-smp
+v-list-predicates-2d3e88d-20261006/stale-load/guest-command.json,0,json,[7],4
+v-list-predicates-2d3e88d-20261006/stale-load/guest-command.json,0,json,[8],-m
+v-list-predicates-2d3e88d-20261006/stale-load/guest-command.json,0,json,[9],3072
+v-list-predicates-2d3e88d-20261006/stale-load/guest-command.json,0,json,[10],-kernel
+v-list-predicates-2d3e88d-20261006/stale-load/guest-command.json,0,json,[11],/workspaces/repository/.build/v-idioms-2d3e88d/list-runtime/native-image/arch/x86/boot/bzImage
+v-list-predicates-2d3e88d-20261006/stale-load/guest-command.json,0,json,[12],-initrd
+v-list-predicates-2d3e88d-20261006/stale-load/guest-command.json,0,json,[13],/workspaces/repository/.build/v-idioms-2d3e88d/guest/initramfs.cpio.gz
+v-list-predicates-2d3e88d-20261006/stale-load/guest-command.json,0,json,[14],-append
+v-list-predicates-2d3e88d-20261006/stale-load/guest-command.json,0,json,[15],"console=ttyS0 earlycon=uart,io,0x3f8,115200 init=/init panic=-1 loglevel=4 nokaslr"
+v-list-predicates-2d3e88d-20261006/stale-load/guest-command.json,0,json,[16],-nographic
+v-list-predicates-2d3e88d-20261006/stale-load/guest-command.json,0,json,[17],-no-reboot
+v-list-predicates-2d3e88d-20261006/stale-load/guest-wire.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56754d4f54-nzt58) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #2 SMP PREEMPT Tue Oct  6 22:15:34 UTC 2026"
+v-list-predicates-2d3e88d-20261006/stale-load/guest-wire.log,31,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+v-list-predicates-2d3e88d-20261006/stale-load/guest-wire.log,33,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+v-list-predicates-2d3e88d-20261006/stale-load/guest.log,47,repeated_observation,occurrences,2
+v-list-predicates-2d3e88d-20261006/stale-load/guest.log,47,repeated_observation,last_source_line,71
+v-list-predicates-2d3e88d-20261006/stale-load/guest.log,48,repeated_observation,occurrences,3
+v-list-predicates-2d3e88d-20261006/stale-load/guest.log,48,repeated_observation,last_source_line,72
+v-list-predicates-2d3e88d-20261006/stale-load/guest.log,10,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56754d4f54-nzt58) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #2 SMP PREEMPT Tue Oct  6 22:15:34 UTC 2026"
+v-list-predicates-2d3e88d-20261006/stale-load/guest.log,32,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+v-list-predicates-2d3e88d-20261006/stale-load/guest.log,34,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+v-list-predicates-2d3e88d-20261006/stale-load/guest.log,44,observation,text,processed 97 insns (limit 1000000) max_states_per_insn 0 total_states 9 peak_states 9 mark_read 0
+v-list-predicates-2d3e88d-20261006/stale-load/guest.log,47,observation,text,PROGRAM ebpfos_program PASS fd=4
+v-list-predicates-2d3e88d-20261006/stale-load/guest.log,47,field,fd,4
+v-list-predicates-2d3e88d-20261006/stale-load/guest.log,48,observation,text,LOAD_RESULT 0
+v-list-predicates-2d3e88d-20261006/stale-load/guest.log,56,observation,text,processed 223 insns (limit 1000000) max_states_per_insn 2 total_states 16 peak_states 17 mark_read 0
+v-list-predicates-2d3e88d-20261006/stale-load/guest.log,59,observation,text,PROGRAM ebpfos_program PASS fd=5
+v-list-predicates-2d3e88d-20261006/stale-load/guest.log,59,field,fd,5
+v-list-predicates-2d3e88d-20261006/stale-load/guest.log,68,observation,text,processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+v-list-predicates-2d3e88d-20261006/stale-load/load-summary.json,0,json,cohort,3
+v-list-predicates-2d3e88d-20261006/stale-load/load-summary.json,0,json,built,3
+v-list-predicates-2d3e88d-20261006/stale-load/load-summary.json,0,json,accepted,3
+v-list-predicates-2d3e88d-20261006/stale-load/load-summary.json,0,json,load_attempted,3
+v-list-predicates-2d3e88d-20261006/stale-load/load-summary.json,0,json,loaded,3
+v-list-predicates-2d3e88d-20261006/stale-load/load-summary.json,0,json,bound,0
+v-list-predicates-2d3e88d-20261006/stale-load/load-summary.json,0,json,running,0
+v-list-predicates-2d3e88d-20261006/stale-load/load-summary.json,0,json,exercised,0
+v-list-predicates-2d3e88d-20261006/stale-load/load-summary.json,0,json,compiled_calls,0
+v-list-predicates-2d3e88d-20261006/stale-load/load-summary.json,0,json,fallbacks,0
+v-list-predicates-2d3e88d-20261006/stale-load/load-summary.json,0,json,typed_lease_present,true
+v-list-predicates-2d3e88d-20261006/stale-load/load-summary.json,0,json,native_control_equal,true
+v-list-predicates-2d3e88d-20261006/stale-load/load-summary.json,0,json,component,true
+v-list-predicates-2d3e88d-20261006/stale-load/load-summary.json,0,json,note,Stock FENTRY load without attach. No native bindings installed; zero bound calls/fallbacks and native control equality are not composed execution.
+v-list-predicates-2d3e88d-20261006/stale-load/stock-loads.tsv,0,json,rows,3
+v-list-predicates-2d3e88d-20261006/stale-load/stock-loads.tsv,0,json,columns.length,5
+v-list-predicates-2d3e88d-20261006/stale-load/stock-loads.tsv,0,json,columns[0],function
+v-list-predicates-2d3e88d-20261006/stale-load/stock-loads.tsv,0,json,columns[1],accepted
+v-list-predicates-2d3e88d-20261006/stale-load/stock-loads.tsv,0,json,columns[2],failure
+v-list-predicates-2d3e88d-20261006/stale-load/stock-loads.tsv,0,json,columns[3],diagnostic_kind
+v-list-predicates-2d3e88d-20261006/stale-load/stock-loads.tsv,0,json,columns[4],detail
+v-list-predicates-2d3e88d-20261006/stale-load/stock-loads.tsv,0,json,malformed_rows,0
+v-list-predicates-2d3e88d-20261006/stale-load/stock-loads.tsv,0,json,header_recognized,true
+v-list-predicates-2d3e88d-20261006/stale-load/stock-loads.tsv,0,json,schema_known,true
+v-list-predicates-2d3e88d-20261006/stale-load/stock-loads.tsv,0,json,schema_source,named header
+v-list-predicates-2d3e88d-20261006/stale-load/stock-loads.tsv,0,json,counts.failure.,3
+v-list-predicates-2d3e88d-20261006/stale-load/stock-loads.tsv,0,json,counts.diagnostic_kind.verifier,3
+v-list-predicates-2d3e88d-20261006/stale-load/stock-loads.tsv,0,json,outcomes.length,3
+v-list-predicates-2d3e88d-20261006/stale-load/stock-loads.tsv,0,json,outcomes[0].function,is_mergeable_anon_vma
+v-list-predicates-2d3e88d-20261006/stale-load/stock-loads.tsv,0,json,outcomes[0].failure,
+v-list-predicates-2d3e88d-20261006/stale-load/stock-loads.tsv,0,json,outcomes[1].function,reusable_anon_vma
+v-list-predicates-2d3e88d-20261006/stale-load/stock-loads.tsv,0,json,outcomes[1].failure,
+v-list-predicates-2d3e88d-20261006/stale-load/stock-loads.tsv,0,json,outcomes[2].function,tracefs_d_revalidate
+v-list-predicates-2d3e88d-20261006/stale-load/stock-loads.tsv,0,json,outcomes[2].failure,
+v-list-predicates-2d3e88d-20261006/stale-load/stock-loads.tsv,0,json,small_rows.length,3
+v-list-predicates-2d3e88d-20261006/stale-load/stock-loads.tsv,0,json,small_rows[0].length,5
+v-list-predicates-2d3e88d-20261006/stale-load/stock-loads.tsv,0,json,small_rows[0][0],is_mergeable_anon_vma
+v-list-predicates-2d3e88d-20261006/stale-load/stock-loads.tsv,0,json,small_rows[0][1],1
+v-list-predicates-2d3e88d-20261006/stale-load/stock-loads.tsv,0,json,small_rows[0][2],
+v-list-predicates-2d3e88d-20261006/stale-load/stock-loads.tsv,0,json,small_rows[0][3],verifier
+v-list-predicates-2d3e88d-20261006/stale-load/stock-loads.tsv,0,json,small_rows[0][4],
+v-list-predicates-2d3e88d-20261006/stale-load/stock-loads.tsv,0,json,small_rows[1].length,5
+v-list-predicates-2d3e88d-20261006/stale-load/stock-loads.tsv,0,json,small_rows[1][0],reusable_anon_vma
+v-list-predicates-2d3e88d-20261006/stale-load/stock-loads.tsv,0,json,small_rows[1][1],1
+v-list-predicates-2d3e88d-20261006/stale-load/stock-loads.tsv,0,json,small_rows[1][2],
+v-list-predicates-2d3e88d-20261006/stale-load/stock-loads.tsv,0,json,small_rows[1][3],verifier
+v-list-predicates-2d3e88d-20261006/stale-load/stock-loads.tsv,0,json,small_rows[1][4],
+v-list-predicates-2d3e88d-20261006/stale-load/stock-loads.tsv,0,json,small_rows[2].length,5
+v-list-predicates-2d3e88d-20261006/stale-load/stock-loads.tsv,0,json,small_rows[2][0],tracefs_d_revalidate
+v-list-predicates-2d3e88d-20261006/stale-load/stock-loads.tsv,0,json,small_rows[2][1],1
+v-list-predicates-2d3e88d-20261006/stale-load/stock-loads.tsv,0,json,small_rows[2][2],
+v-list-predicates-2d3e88d-20261006/stale-load/stock-loads.tsv,0,json,small_rows[2][3],verifier
+v-list-predicates-2d3e88d-20261006/stale-load/stock-loads.tsv,0,json,small_rows[2][4],
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-3.log,10584,repeated_observation,occurrences,4
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-3.log,10584,repeated_observation,last_source_line,10786
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-3.log,10585,repeated_observation,occurrences,4
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-3.log,10585,repeated_observation,last_source_line,10787
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-3.log,10586,repeated_observation,occurrences,4
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-3.log,10586,repeated_observation,last_source_line,10788
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-3.log,10587,repeated_observation,occurrences,4
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-3.log,10587,repeated_observation,last_source_line,10789
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-3.log,4870,observation,text,vmlinux.o: warning: objtool: .eh_frame+0xbeb8: data relocation to !ENDBR: __do_trace_x86_fpu_xstate_check_failed+0x0
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-3.log,6642,observation,text,vmlinux.o: warning: objtool: .eh_frame+0x54b34: data relocation to !ENDBR: bpf_selem_unlink_nofail+0x0
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-3.log,7049,observation,text,vmlinux.o: warning: objtool: .eh_frame+0x67530: data relocation to !ENDBR: __do_trace_mm_vmscan_kswapd_reclaim_fail+0x0
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-3.log,7116,observation,text,vmlinux.o: warning: objtool: .eh_frame+0x6aab4: data relocation to !ENDBR: __do_trace_percpu_alloc_percpu_fail+0x0
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-3.log,8238,observation,text,vmlinux.o: warning: objtool: .eh_frame+0xa95f4: data relocation to !ENDBR: tty_ldisc_failto+0x0
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-3.log,8410,observation,text,vmlinux.o: warning: objtool: .eh_frame+0xb16dc: data relocation to !ENDBR: __dev_probe_failed+0x0
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-3.log,8499,observation,text,vmlinux.o: warning: objtool: .eh_frame+0xb7bd4: data relocation to !ENDBR: input_pass_values+0x0
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-3.log,8565,observation,text,vmlinux.o: warning: objtool: .eh_frame+0xbb1c8: data relocation to !ENDBR: alps_passthrough_mode_v2+0x0
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-3.log,8572,observation,text,vmlinux.o: warning: objtool: .eh_frame+0xbb310: data relocation to !ENDBR: alps_passthrough_mode_v3+0x0
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-3.log,10493,observation,text,Ignoring variable 'ebpfos_result_service_ids': DWARF has no matching ELF storage
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-3.log,10584,observation,text,Ignoring variable '__TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT': DWARF has no matching ELF storage
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-3.log,10585,observation,text,Ignoring variable 'TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT': DWARF has no matching ELF storage
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-3.log,10586,observation,text,Ignoring variable '__TRACE_SYSTEM____GFP_NOFAIL_BIT': DWARF has no matching ELF storage
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-3.log,10587,observation,text,Ignoring variable 'TRACE_SYSTEM____GFP_NOFAIL_BIT': DWARF has no matching ELF storage
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-3.log,12565,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#2)
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,.length,4
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[0].length,12
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[0][0],nice
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[0][1],-n
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[0][2],10
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[0][3],make
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[0][4],-C
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[0][5],/workspaces/repository/.build/v-idioms-2d3e88d/native/kernel-src
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[0][6],O=/workspaces/repository/.build/v-idioms-2d3e88d/native/kernel-build
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[0][7],LLVM=1
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[0][8],PAHOLE=/workspaces/repository/scripts/pahole-globals.sh
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[0][9],LD=/workspaces/repository/scripts/lld-native-vars.sh
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[0][10],EBPFOS_CUT_TRACING_IMPORTS_INCLUDE=/workspaces/repository/.build/v-idioms-2d3e88d/list-pilots/native-imports.inc
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[0][11],olddefconfig
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[1].length,13
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[1][0],nice
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[1][1],-n
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[1][2],10
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[1][3],make
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[1][4],-C
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[1][5],/workspaces/repository/.build/v-idioms-2d3e88d/native/kernel-src
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[1][6],O=/workspaces/repository/.build/v-idioms-2d3e88d/native/kernel-build
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[1][7],LLVM=1
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[1][8],PAHOLE=/workspaces/repository/scripts/pahole-globals.sh
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[1][9],LD=/workspaces/repository/scripts/lld-native-vars.sh
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[1][10],EBPFOS_CUT_TRACING_IMPORTS_INCLUDE=/workspaces/repository/.build/v-idioms-2d3e88d/list-pilots/native-imports.inc
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[1][11],-j16
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[1][12],prepare
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[2].length,13
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[2][0],nice
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[2][1],-n
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[2][2],10
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[2][3],make
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[2][4],-C
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[2][5],/workspaces/repository/.build/v-idioms-2d3e88d/native/kernel-src
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[2][6],O=/workspaces/repository/.build/v-idioms-2d3e88d/native/kernel-build
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[2][7],LLVM=1
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[2][8],PAHOLE=/workspaces/repository/scripts/pahole-globals.sh
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[2][9],LD=/workspaces/repository/scripts/lld-native-vars.sh
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[2][10],EBPFOS_CUT_TRACING_IMPORTS_INCLUDE=/workspaces/repository/.build/v-idioms-2d3e88d/list-pilots/native-imports.inc
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[2][11],M=/workspaces/repository/.build/v-idioms-2d3e88d/native/owner
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[2][12],cohort_bindings.o
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[3].length,15
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[3][0],nice
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[3][1],-n
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[3][2],10
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[3][3],make
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[3][4],-C
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[3][5],/workspaces/repository/.build/v-idioms-2d3e88d/native/kernel-src
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[3][6],O=/workspaces/repository/.build/v-idioms-2d3e88d/native/kernel-build
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[3][7],LLVM=1
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[3][8],PAHOLE=/workspaces/repository/scripts/pahole-globals.sh
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[3][9],LD=/workspaces/repository/scripts/lld-native-vars.sh
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[3][10],EBPFOS_CUT_TRACING_IMPORTS_INCLUDE=/workspaces/repository/.build/v-idioms-2d3e88d/list-pilots/native-imports.inc
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[3][11],-j16
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[3][12],KCFLAGS=-fpass-plugin=/workspaces/repository/.build/v-idioms-2d3e88d/compiler/route_entry.so -fpass-plugin=/workspaces/repository/.build/v-idioms-2d3e88d/compiler/route_binding.so -fpass-plugin=/workspaces/repository/.build/v-idioms-2d3e88d/compiler/route_registry.so
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[3][13],KBUILD_VMLINUX_OBJS=built-in.a lib/lib.a arch/x86/lib/lib.a /workspaces/repository/.build/v-idioms-2d3e88d/native/owner/cohort_bindings.o
+v-list-predicates-2d3e88d-20261006/stale-native-build/native-build-command.json,0,json,[3][14],bzImage
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,compiler_revision,3206638dcbc0d9df33a1fd5560e020b30b8b494e
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,native_var_plugin,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/native_var_debug.so
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,native_identity_tool,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/native-identity
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,entry_mode,typed-export
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,canonical_manifest,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/canonical.json
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,input,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,btf,/workspaces/canonical/20261006-2d3e88d9f/vmlinux
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,cohort,/workspaces/repository/results/v-list-predicates-2d3e88d-20261006/cohort.tsv
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,jobs,16
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,entry_plugin,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/route_entry.so
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,native_abi_plugin,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/route_native_abi.so
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,splitter,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/cut-splitter
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,native_addresses,/workspaces/repository/.build/v-idioms-2d3e88d/list-runtime/native-identities.tsv
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,native_btf_functions,/workspaces/repository/.build/v-idioms-2d3e88d/list-runtime/native-btf-functions.txt
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,kop_ids,/workspaces/repository/.build/v-idioms-2d3e88d/list-runtime/koperation-ids.tsv
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,env.P_X86_TABLE,/workspaces/canonical/20261006-2d3e88d9f/p-source-table.tsv
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,env.U_SECTION_FEATURES,/workspaces/canonical/20261006-2d3e88d9f/feature-bits.tsv
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,env.EBPFOS_NATIVE_ADDRESSES,/workspaces/repository/.build/v-idioms-2d3e88d/list-runtime/native-identities.tsv
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,env.EBPFOS_TYPE_BTF,/workspaces/repository/.build/v-idioms-2d3e88d/list-runtime/native-image/vmlinux
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,env.EBPFOS_ROUTE_RUNTIME_BTF,/workspaces/repository/.build/v-idioms-2d3e88d/list-runtime/native-image/vmlinux
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,lowering.sections,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/sections.so
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,lowering.machine,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/machine.so
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,lowering.context_pairs,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/context_pairs.so
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,lowering.lifter,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/lifter.so
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,whole_steps.length,1
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,whole_steps[0].plugins.length,2
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,whole_steps[0].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/indirect.so
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,whole_steps[0].plugins[1],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/module_asm.so
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,whole_steps[0].passes,"ebpfos-indirect-candidates,ebpfos-module-asm-return,verify"
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,pre_entry_steps.length,1
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,pre_entry_steps[0].stage,lower
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,pre_entry_steps[0].plugins.length,1
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,pre_entry_steps[0].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/btf_types.so
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,pre_entry_steps[0].passes,"ebpfos-btf-types,verify"
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,steps.length,8
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,steps[0].stage,lower
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,steps[0].plugins.length,1
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,steps[0].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/loops.so
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,steps[0].passes,"p-loop-iterators,p-loop-steps,verify"
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,steps[1].stage,link
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,steps[1].plugins.length,1
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,steps[1].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/indirect.so
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,steps[1].passes,"ebpfos-indirect-dispatch,verify"
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,steps[1].args.length,1
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,steps[1].args[0],-mtriple=bpf
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,steps[2].stage,lower
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,steps[2].plugins.length,1
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,steps[2].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/route_globals.so
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,steps[2].passes,"ebpfos-native-globals,globaldce,verify"
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,steps[3].stage,lower
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,steps[3].plugins.length,1
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,steps[3].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/btf_types.so
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,steps[3].passes,"ebpfos-btf-types,verify"
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,steps[4].stage,lower
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,steps[4].plugins.length,1
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,steps[4].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/abi.so
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,steps[4].passes,"ebpfos-pack-defined-return,ebpfos-pack-defined-abi,ebpfos-lower-wide-mul-compare,ebpfos-lower-wide-mul-shift,ebpfos-lower-const-tables,internalize,globaldce,verify"
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,steps[4].args.length,1
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,steps[4].args[0],"-internalize-public-api-list=ebpfos_function_entry,ebpfos_program,ebpfos_entry_license,i_native_calls"
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,steps[5].stage,lower
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,steps[5].plugins.length,1
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,steps[5].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/machine.so
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,steps[5].passes,"function(instcombine,dce),u-prune-unused-externs,verify"
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,steps[6].stage,lower
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,steps[6].plugins.length,1
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,steps[6].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/route_publish.so
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,steps[6].passes,"ebpfos-route-finalize-maps,verify"
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,steps[7].stage,lower
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,steps[7].plugins.length,1
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,steps[7].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/subprograms.so
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,steps[7].passes,"ebpfos-component-subprograms,verify"
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,native_pahole,/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,program_type,TRACING
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,entry_steps.length,1
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,entry_steps[0].plugins.length,1
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,entry_steps[0].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/route_publish.so
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,entry_steps[0].passes,"ebpfos-route-publish-entry,verify"
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,entry_steps[0].report,true
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,btf_tool,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/cut-authority
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,cut_authority,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/cut-authority
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,argument_write_contracts,true
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,filter_native_authority,false
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,runtime_btf,/workspaces/repository/.build/v-idioms-2d3e88d/list-runtime/native-image/vmlinux
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,native_abi,/workspaces/repository/.build/v-idioms-2d3e88d/list-pilots/native-abi.bc
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,koperation_data,/workspaces/repository/.build/v-idioms-2d3e88d/list-runtime/koperation-data
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,context_pairs,/workspaces/repository/.build/v-idioms-2d3e88d/list-pilots/context-pairs.tsv
+v-list-predicates-2d3e88d-20261006/stale-runtime-config.json,0,json,native_identities,/workspaces/repository/.build/v-idioms-2d3e88d/list-runtime/native-identities.tsv
+v-list-predicates-2d3e88d-20261006/whole-0.log,4898,repeated_observation,occurrences,4
+v-list-predicates-2d3e88d-20261006/whole-0.log,4898,repeated_observation,last_source_line,4901
+v-list-predicates-2d3e88d-20261006/whole-0.log,264,observation,text,indirect_candidates	__traceiter_x86_fpu_xstate_check_failed	263	388	type
+v-list-predicates-2d3e88d-20261006/whole-0.log,278,observation,text,indirect_candidates	__do_trace_x86_fpu_xstate_check_failed	277	740	static:__SCK__tp_func_x86_fpu_xstate_check_failed:type
+v-list-predicates-2d3e88d-20261006/whole-0.log,727,observation,text,indirect_candidates	hw_failure_emergency_action_func	726	161	type
+v-list-predicates-2d3e88d-20261006/whole-0.log,1564,observation,text,indirect_candidates	__traceiter_bpf_xdp_link_attach_failed	1563	388	type
+v-list-predicates-2d3e88d-20261006/whole-0.log,1802,observation,text,indirect_candidates	bpf_ebpfos_component_pointer_result	1801	807	type
+v-list-predicates-2d3e88d-20261006/whole-0.log,1804,observation,text,indirect_candidates	ebpfos_step_result_reset	1803	807	type
+v-list-predicates-2d3e88d-20261006/whole-0.log,2051,observation,text,indirect_candidates	__traceiter_mm_vmscan_kswapd_reclaim_fail	2050	35	type
+v-list-predicates-2d3e88d-20261006/whole-0.log,2061,observation,text,indirect_candidates	__do_trace_mm_vmscan_kswapd_reclaim_fail	2060	27	static:__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail:type
+v-list-predicates-2d3e88d-20261006/whole-0.log,2087,observation,text,indirect_candidates	__traceiter_percpu_alloc_percpu_fail	2086	4	type
+v-list-predicates-2d3e88d-20261006/whole-0.log,2090,observation,text,indirect_candidates	__do_trace_percpu_alloc_percpu_fail	2089	2	static:__SCK__tp_func_percpu_alloc_percpu_fail:type
+v-list-predicates-2d3e88d-20261006/whole-0.log,2940,observation,text,indirect_candidates	tty_ldisc_failto	2939	2	struct.tty_ldisc_ops:2
+v-list-predicates-2d3e88d-20261006/whole-0.log,3619,observation,text,indirect_candidates	input_pass_values	3618	74	type
+v-list-predicates-2d3e88d-20261006/whole-0.log,3620,observation,text,indirect_candidates	input_pass_values	3619	74	type
+v-list-predicates-2d3e88d-20261006/whole-0.log,4734,observation,text,module_asm_call	trace_event_raw_event_bpf_xdp_link_attach_failed	preempt_schedule_notrace_thunk	preempt_schedule_notrace_thunk
+v-list-predicates-2d3e88d-20261006/whole-0.log,4735,observation,text,module_asm_call	perf_trace_bpf_xdp_link_attach_failed	preempt_schedule_notrace_thunk	preempt_schedule_notrace_thunk
+v-list-predicates-2d3e88d-20261006/whole-0.log,4898,observation,text,module_asm_call	bpf_selem_unlink_nofail	preempt_schedule_thunk	preempt_schedule_thunk
+v-list-predicates-2d3e88d-20261006/whole-0.log,5150,observation,text,module_asm_call	trace_event_raw_event_mm_vmscan_kswapd_reclaim_fail	preempt_schedule_notrace_thunk	preempt_schedule_notrace_thunk
+v-list-predicates-2d3e88d-20261006/whole-0.log,5151,observation,text,module_asm_call	perf_trace_mm_vmscan_kswapd_reclaim_fail	preempt_schedule_notrace_thunk	preempt_schedule_notrace_thunk
+v-list-predicates-2d3e88d-20261006/whole-0.log,5193,observation,text,module_asm_call	trace_event_raw_event_percpu_alloc_percpu_fail	preempt_schedule_notrace_thunk	preempt_schedule_notrace_thunk
+v-list-predicates-2d3e88d-20261006/whole-0.log,5194,observation,text,module_asm_call	perf_trace_percpu_alloc_percpu_fail	preempt_schedule_notrace_thunk	preempt_schedule_notrace_thunk
+v-list-predicates-2d3e88d-20261006/whole-0.log,5777,observation,text,module_asm_call	input_pass_values	preempt_schedule_thunk	preempt_schedule_thunk
+v-list-predicates-2d3e88d-20261006/workload-build-command.json,0,json,.length,8
+v-list-predicates-2d3e88d-20261006/workload-build-command.json,0,json,[0],gcc
+v-list-predicates-2d3e88d-20261006/workload-build-command.json,0,json,[1],-O2
+v-list-predicates-2d3e88d-20261006/workload-build-command.json,0,json,[2],-Wall
+v-list-predicates-2d3e88d-20261006/workload-build-command.json,0,json,[3],-Wextra
+v-list-predicates-2d3e88d-20261006/workload-build-command.json,0,json,[4],-static
+v-list-predicates-2d3e88d-20261006/workload-build-command.json,0,json,[5],experiments/v-verifier/list_predicate_workload.c
+v-list-predicates-2d3e88d-20261006/workload-build-command.json,0,json,[6],-o
+v-list-predicates-2d3e88d-20261006/workload-build-command.json,0,json,[7],.build/v-idioms-2d3e88d/v-list-workload
+v-list-predicates-2d3e88d-20261006.tar.gz:artifact-counts,0,json,regular_files,671
+v-list-predicates-2d3e88d-20261006.tar.gz:artifact-counts,0,json,member_bytes,303118467
+v-list-predicates-2d3e88d-20261006.tar.gz:artifact-counts,0,json,extensions..log,192
+v-list-predicates-2d3e88d-20261006.tar.gz:artifact-counts,0,json,extensions..cpp,41
+v-list-predicates-2d3e88d-20261006.tar.gz:artifact-counts,0,json,extensions..so,18
+v-list-predicates-2d3e88d-20261006.tar.gz:artifact-counts,0,json,extensions..h,120
+v-list-predicates-2d3e88d-20261006.tar.gz:artifact-counts,0,json,extensions..json,59
+v-list-predicates-2d3e88d-20261006.tar.gz:artifact-counts,0,json,extensions..tsv,44
+v-list-predicates-2d3e88d-20261006.tar.gz:artifact-counts,0,json,extensions.[no suffix],10
+v-list-predicates-2d3e88d-20261006.tar.gz:artifact-counts,0,json,extensions..txt,13
+v-list-predicates-2d3e88d-20261006.tar.gz:artifact-counts,0,json,extensions..c,8
+v-list-predicates-2d3e88d-20261006.tar.gz:artifact-counts,0,json,extensions..bc,4
+v-list-predicates-2d3e88d-20261006.tar.gz:artifact-counts,0,json,extensions..inc,1
+v-list-predicates-2d3e88d-20261006.tar.gz:artifact-counts,0,json,extensions..cmd,1
+v-list-predicates-2d3e88d-20261006.tar.gz:artifact-counts,0,json,extensions..o,7
+v-list-predicates-2d3e88d-20261006.tar.gz:artifact-counts,0,json,extensions..stdout,122
+v-list-predicates-2d3e88d-20261006.tar.gz:artifact-counts,0,json,extensions..map,2
+v-list-predicates-2d3e88d-20261006.tar.gz:artifact-counts,0,json,extensions..config,2
+v-list-predicates-2d3e88d-20261006.tar.gz:artifact-counts,0,json,extensions..py,13
+v-list-predicates-2d3e88d-20261006.tar.gz:artifact-counts,0,json,extensions..sh,6
+v-list-predicates-2d3e88d-20261006.tar.gz:artifact-counts,0,json,extensions..sha256,6
+v-list-predicates-2d3e88d-20261006.tar.gz:artifact-counts,0,json,extensions..md,2
+v-list-predicates-2d3e88d-20261006.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,18
+v-list-predicates-2d3e88d-20261006.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,6

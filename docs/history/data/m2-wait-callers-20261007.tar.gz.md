@@ -1,37 +1,46 @@
 # m2-wait-callers-20261007.tar.gz
 
-Reviewed 2026-10-10 from `results/m2-wait-callers-20261007.tar.gz`; named run date 2026-10-07. No new execution.
+Recorded 2026-10-10 from `results/m2-wait-callers-20261007.tar.gz`. Run date 2026-10-07 (name); lane M2; stored allocation 147,456 bytes.
 
-## Scope
+The existing committed analysis describes the experiment and its inputs:
 
-Retained m2 wait callers 20261007 experiment output.
-Original experiment context: [2026-10-10-m2-busybox-set-rounds.md](../../../docs/history/2026-10-10-m2-busybox-set-rounds.md), [m2-closure-measurement-rounds.md](../../../docs/history/m2-closure-measurement-rounds.md), [WAIT-CALLERS.md](../../../experiments/m2-busybox-set/WAIT-CALLERS.md).
+From [docs/history/2026-10-10-m2-busybox-set-rounds.md](../../../docs/history/2026-10-10-m2-busybox-set-rounds.md):
 
-No invocation was recovered from selected text; file labels identify scope, with original analysis linked where available. Tool/image identity is unknown unless recorded in the CSV.
+> Reproduction:
+>
+> ```sh
+> python3 -m unittest discover -s experiments/m2-busybox-set -p test_wait_liveness.py -v
+> python3 experiments/m2-busybox-set/wait_callers.py \
+>   --out results/m2-wait-callers-20261007
+> ```
+>
+> Raw: `results/m2-wait-callers-20261007.tar.gz`, including all local values, witness paths, selected names and analysis logs. Every archive payload is read back and hash-checked before expanded own output is removed. Python only orchestrates LLVM and reads JSON; no source/IR text parsing or product generation.
 
-Historical declared-wait caller review: 275 direct witnesses were checked. Host reread preserves both suites: 13 tests in 7.493s failed once (`13 != 12`); later 19 tests in 14.736s ended `OK`. The key extract still has its original cap limitation. These are syntactic/host diagnostics, not a restart or drain-completeness proof.
+No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
 
-## Observations
+Observed results (source statements, including failed attempts):
 
-| Raw member | Recorded field | Value |
-|---|---|---|
-| `direct-tests.log` | Host tests / failure count | 13 / 1 |
-| `tests.log` | Later host tests / summary | 19 / OK |
-| `m2-wait-callers-20261007/summary.json` | `without_selected_calls_but_local_unknowns.account_pipe_buffers.indirect_sites` | 0 |
-| `m2-wait-callers-20261007/summary.json` | `without_selected_calls_but_local_unknowns.account_pipe_buffers.assembly_sites` | 1 |
-| `m2-wait-callers-20261007/tests.log` | `diagnostic` | test_nested_caller_retains_own_state_and_future_result (test_wait_liveness.CallerLivenessTests.test_nested_caller_retains_own_state_and_future_result) ... ok |
-| `m2-wait-callers-20261007/tests.log` | `diagnostic` | test_pass_does_not_change_ir (test_wait_liveness.CallerLivenessTests.test_pass_does_not_change_ir) ... ok |
-| `m2-wait-callers-20261007/tests.log` | `diagnostic` | test_invoke_preserves_old_value_not_result (test_wait_liveness.LivenessTests.test_invoke_preserves_old_value_not_result) ... ok |
-| `m2-wait-callers-20261007/tests.log` | `diagnostic` | test_result_is_not_available_before_wait (test_wait_liveness.LivenessTests.test_result_is_not_available_before_wait) ... ok |
+- `m2-wait-callers-20261007/direct-tests.log`: test_summary_counts_occurrences_not_unique_values (test_wait_liveness.LivenessTests.test_summary_counts_occurrences_not_unique_values) ... FAIL
+- `m2-wait-callers-20261007/direct-tests.log`: FAIL: test_summary_counts_occurrences_not_unique_values (test_wait_liveness.LivenessTests.test_summary_counts_occurrences_not_unique_values)
+- `m2-wait-callers-20261007/WAIT-CALLERS.md`: The read-only C++ LLVM18 pass `ebpfos-wait-caller-liveness` computes reverse direct-call reachability from the original sixteen scheduling API names, including aliases/casts and compiler suffixes. A breadth-first witness ends at the first API encountered; recursive cycles with a path to an API are retained with a finite witness. Cycles without a known path add no invented scheduling call. It does not traverse callback tables, indirect calls, assembly transfers or missing bodies.
+- `m2-wait-callers-20261007/WAIT-CALLERS.md`: Caller selection is the published pipe entries and ramfs/tmpfs/tty file-operation entries, plus the twenty switching-related source roots and four wait helpers. The larger construction/lifecycle entry sets are not fully scanned here. Each selected caller is scanned at every direct call whose callee has a known API path. Scheduling in error, allocation, logging or otherwise infeasible source paths is included; this syntactic overapproximation establishes neither actual suspension nor sleep permission.
+- `m2-wait-callers-20261007/WAIT-CALLERS.md`: The existing edge-aware backwards SSA fixed point records values used after each call; the future call result and current arguments stay separate. Dominating allocas are observations, not live memory or escape proofs. Opaque pointers and partial debug labels supply no object identity, bounds or relocation authority. Unknown targets can hide more waits; absence from this inventory cannot certify a caller nonblocking or safe to retire. No code/lowering, restart ABI, migration, admission or compiled drain/runtime is generated.
+- `m2-wait-callers-20261007/tests.log`: test_result_is_not_available_before_wait (test_wait_liveness.LivenessTests.test_result_is_not_available_before_wait) ... ok
+- `m2-wait-callers-20261007.tar.gz:artifact-counts`: regular_files=32
+- `m2-wait-callers-20261007.tar.gz:artifact-counts`: member_bytes=1944012
 
+The extract contains 48,201 observation/field/table rows from 12 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
-[Key extract](m2-wait-callers-20261007.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
+Inspection listed 32 regular files and read 26 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
-Inspection streamed 32 regular members; 25 selected text observations. Images, IR/BTF and objects were not copied. Logs were streamed in full; selected key lines retain source line numbers. JSON over 32 MB and other non-log structured text over 2 MB remains unreviewed. Other text coordinates follow ANSI removal and CR-to-newline normalization, not byte positions.
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-## Retention
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
 
-Raw retained: 1 extraction limitations. Key extract exceeded 900,000 bytes; raw retained. Full limitation fields are in the CSV.
+Reader inspection version: 9.
 
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
+
+CSV extracts: [m2-wait-callers-20261007.tar.gz.001.csv](m2-wait-callers-20261007.tar.gz.001.csv), [m2-wait-callers-20261007.tar.gz.002.csv](m2-wait-callers-20261007.tar.gz.002.csv), [m2-wait-callers-20261007.tar.gz.003.csv](m2-wait-callers-20261007.tar.gz.003.csv), [m2-wait-callers-20261007.tar.gz.004.csv](m2-wait-callers-20261007.tar.gz.004.csv), [m2-wait-callers-20261007.tar.gz.005.csv](m2-wait-callers-20261007.tar.gz.005.csv), [m2-wait-callers-20261007.tar.gz.006.csv](m2-wait-callers-20261007.tar.gz.006.csv).

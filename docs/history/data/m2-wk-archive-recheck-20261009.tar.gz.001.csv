@@ -541,3 +541,10 @@ m2-wk-archive-recheck-20261009/joined-summary.json,0,json,batch_comparison.admis
 m2-wk-archive-recheck-20261009/joined-summary.json,0,json,batch_comparison.closures_added,17
 m2-wk-archive-recheck-20261009/joined-summary.json,0,json,batch_comparison.closures_removed,0
 m2-wk-archive-recheck-20261009/joined-summary.json,0,json,batch_comparison.shared_state_visibility_changed,false
+m2-wk-archive-recheck-20261009.tar.gz:artifact-counts,0,json,regular_files,11
+m2-wk-archive-recheck-20261009.tar.gz:artifact-counts,0,json,member_bytes,142417
+m2-wk-archive-recheck-20261009.tar.gz:artifact-counts,0,json,extensions..md,2
+m2-wk-archive-recheck-20261009.tar.gz:artifact-counts,0,json,extensions.[no suffix],1
+m2-wk-archive-recheck-20261009.tar.gz:artifact-counts,0,json,extensions..json,3
+m2-wk-archive-recheck-20261009.tar.gz:artifact-counts,0,json,extensions..tsv,1
+m2-wk-archive-recheck-20261009.tar.gz:artifact-counts,0,json,extensions..py,4

@@ -1,30 +1,53 @@
 # m2-assembly-dependencies-20261007.tar.gz
 
-Reviewed 2026-10-10 from `results/m2-assembly-dependencies-20261007.tar.gz`; named run date 2026-10-07. No new execution.
+Recorded 2026-10-10 from `results/m2-assembly-dependencies-20261007.tar.gz`. Run date 2026-10-07 (name); lane M2; stored allocation 503,808 bytes.
 
-## Scope
+The existing committed analysis describes the experiment and its inputs:
 
-Retained m2 assembly dependencies 20261007 experiment output.
-Original experiment context: [2026-10-10-m2-busybox-set-rounds.md](../../../docs/history/2026-10-10-m2-busybox-set-rounds.md), [m2-closure-measurement-rounds.md](../../../docs/history/m2-closure-measurement-rounds.md), [ASSEMBLY-CALLS.md](../../../experiments/m2-busybox-set/ASSEMBLY-CALLS.md).
+From [tools/componentizer/idioms/README.md](../../../tools/componentizer/idioms/README.md):
 
-No invocation was recovered from selected text; file labels identify scope, with original analysis linked where available. Tool/image identity is unknown unless recorded in the CSV.
+> `assembly_calls.cpp` reads the original x86_64 module without changing it.
+> LLVM MC instruction descriptors identify calls and branches, including those
+> in alternative sections. Single-symbol targets are recorded with their opcode
+> and expression; register/memory/immediate/arithmetic targets remain unresolved.
+> Local/temporary labels do not add callee edges. Module assembly is inventoried
+> separately, without inventing an IR caller for its instructions.
+>
+> ```sh
+> python3 experiments/m2-busybox-set/assembly_calls.py \
+>   --out results/m2-assembly-dependencies-20261007 --publish
+> python3 tools/componentizer/idioms/test_assembly_calls.py \
+>   --census .build/m2-idiom-census/assembly-calls
+> ```
+>
+> The milestone runner includes this census by default; `--reuse-assembly`
+> uses a completed structured input. The supplemental dependency envelope adds
+> observed named transfers and all of their known dependencies but leaves every
+> assembly site open. Raw LLVM operand templates are not expanded or bound to
+> fake registers or CPU state. Parser failure, unexpanded-template and data
+> emission flags are retained; literal targets from partial blocks are possible
+> dependencies only. Embedded bytes are not disassembled. Successful MC parsing
+> is neither semantic instruction lifting nor a KOperation/stock admission proof.
+> The original headline/conditional-coverage graph is unchanged. This repairs
+> the observed omission of assembly callees from plain LLVM call-graph reports;
+> it generates no code, dispatch, native binding or authority.
 
-## Observations
+Recorded command/input/tool observations:
 
-| Raw member | Recorded field | Value |
-|---|---|---|
-| `m2-assembly-dependencies-20261007/canonical.json` | `count` | 1012 |
-| `m2-assembly-dependencies-20261007/ASSEMBLY-CALLS.md` | `diagnostic` | **2150 inline sites in 1515 functions expose 11 named control-transfer dependencies.** These are additional static obligations, not admitted calls or exact dynamic closures. |
-| `m2-assembly-dependencies-20261007/ASSEMBLY-CALLS.md` | `diagnostic` | Its transfer records and parser/data flags are retained in the raw report. They are not attributed to individual IR entries or omitted from a claimed complete decoded closure. No new KVM or switching result is claimed. |
-| `m2-assembly-dependencies-20261007/fixture-controls.log` | `diagnostic` | 16 inline cases + module call, unknown/partial/data controls, deterministic output and unchanged input: pass |
-| `m2-assembly-dependencies-20261007/assembly-calls-summary.json` | `module_assembly.instruction_count` | 281 |
+- Link target: `raw absent at inspection; no output reconstructed` (target bytes were not followed).
 
-[Key extract](m2-assembly-dependencies-20261007.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+No admission or execution outcome was recoverable from the selected retained text. The extract records the available input/storage facts; it cannot support a successful experiment claim.
 
-Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
+Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Inspection streamed 16 regular members; 9 selected text observations. Images, IR/BTF and objects were not copied. Original inspection skipped the 14,698,532-byte assembly JSON under its then-current text bound; that member has now been fully parsed in memory. Other recorded scope remains unchanged. Line coordinates refer to the inspected text after ANSI removal and CR-to-newline normalization, not raw byte positions.
+Inspection listed 0 regular files and read 1 selected text members. Images, IR, BTF and objects were not copied. Log extracts use bounded head/tail previews; the CSV coordinates refer to those previews. They preserve key observations rather than large raw logs.
 
-## Retention
+Reader inspection version: 1.
 
-Raw removed after this analysis and its CSV were pushed (commit `047570db`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
+Extraction limitations; raw is retained for further review:
+
+- No regular raw files available in this entry; link targets were not followed.
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
+
+CSV extracts: [m2-assembly-dependencies-20261007.tar.gz.001.csv](m2-assembly-dependencies-20261007.tar.gz.001.csv).

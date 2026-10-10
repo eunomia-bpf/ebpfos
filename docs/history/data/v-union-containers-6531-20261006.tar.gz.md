@@ -40,22 +40,26 @@ Observed results (source statements, including failed attempts):
 - `v-union-containers-6531-20261006/10604-control-origins.log`: {"call_parameters":0,"container_relations":0,"field_accesses":19,"global_import_types":0,"global_storage_roots":0,"import_prototypes":10,"integer_pointer_values":0,"koperation_pointer_results":0,"loop_pointer_values":0,"native_variable_pointer_results":0,"pointer_values":32,"prototypes":0,"unused_pointer_operands":0}
 - `v-union-containers-6531-20261006/11177-control-origins.log`: {"call_parameters":0,"container_relations":0,"field_accesses":17,"global_import_types":0,"global_storage_roots":0,"import_prototypes":2,"integer_pointer_values":0,"koperation_pointer_results":0,"loop_pointer_values":0,"native_variable_pointer_results":0,"pointer_values":9,"prototypes":0,"unused_pointer_operands":0}
 - `v-union-containers-6531-20261006/12133-control-origins.log`: {"call_parameters":0,"container_relations":0,"field_accesses":0,"global_import_types":0,"global_storage_roots":0,"import_prototypes":2,"integer_pointer_values":1,"koperation_pointer_results":0,"loop_pointer_values":0,"native_variable_pointer_results":0,"pointer_values":2,"prototypes":0,"unused_pointer_operands":0}
-- `v-union-containers-6531-20261006/union-tests.log`: types {'call_parameters': 0, 'container_relations': 0, 'field_accesses': 8, 'global_import_types': 0, 'global_storage_roots': 0, 'import_prototypes': 0, 'integer_pointer_values': 2, 'koperation_pointer_results': 0, 'loop_pointer_values': 0, 'native_variable_pointer_results': 0, 'pointer_values': 16, 'prototypes': 0, 'unused_pointer_operands': 0}
-- `v-union-containers-6531-20261006/union-tests.log`: union and nested union embedding, zero offset and volatile reads recovered; pointer/array alternatives, bitfields, wrong offsets and atomic accesses excluded; source guards/stores and read attributes preserved; idempotent; 2000 native differential pairs PASS; host diagnostic only
-- `v-union-containers-6531-20261006/void-regressions.log`: load and call native facts survive void aliases; genuine void return excluded; 2000 native differential inputs PASS; host diagnostic only
+- `v-union-containers-6531-20261006.tar.gz:artifact-counts`: member_bytes=89672857
+- `v-union-containers-6531-20261006.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=8
+- `v-union-containers-6531-20261006.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=110
 
-The extract contains 29,585 observation/field/table rows from 263 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 33,628 observation/field/table rows from 264 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Inspection listed 5,091 regular files and read 2,622 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 5,091 regular files and read 2,623 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Reader inspection version: 9.
 
 Extraction limitations; raw is retained for further review:
 
 - v-union-containers-6531-20261006/native-noreturn-flags.tsv: no unambiguous named header; cells retained by position, column meanings need review
 
-CSV extracts: [v-union-containers-6531-20261006.tar.gz.001.csv](v-union-containers-6531-20261006.tar.gz.001.csv), [v-union-containers-6531-20261006.tar.gz.002.csv](v-union-containers-6531-20261006.tar.gz.002.csv), [v-union-containers-6531-20261006.tar.gz.003.csv](v-union-containers-6531-20261006.tar.gz.003.csv), [v-union-containers-6531-20261006.tar.gz.004.csv](v-union-containers-6531-20261006.tar.gz.004.csv).
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
+
+CSV extracts: [v-union-containers-6531-20261006.tar.gz.001.csv](v-union-containers-6531-20261006.tar.gz.001.csv), [v-union-containers-6531-20261006.tar.gz.002.csv](v-union-containers-6531-20261006.tar.gz.002.csv), [v-union-containers-6531-20261006.tar.gz.003.csv](v-union-containers-6531-20261006.tar.gz.003.csv), [v-union-containers-6531-20261006.tar.gz.004.csv](v-union-containers-6531-20261006.tar.gz.004.csv), [v-union-containers-6531-20261006.tar.gz.005.csv](v-union-containers-6531-20261006.tar.gz.005.csv).

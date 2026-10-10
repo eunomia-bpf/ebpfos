@@ -1,0 +1,30 @@
+member,line_in_preview,record,key,value
+p-asm-avx-opt-probes-20261007/loop-count-regression.log,3,observation,text,Ran 1 test in 6.840s
+p-asm-avx-opt-probes-20261007/loop-count-regression.log,5,observation,text,OK
+p-asm-avx-opt-probes-20261007/pointer-tests.log,3,observation,text,Ran 1 test in 6.906s
+p-asm-avx-opt-probes-20261007/pointer-tests.log,5,observation,text,OK
+p-asm-avx-opt-probes-20261007/avx-folded-pilot.log,11,observation,text,raise RuntimeError(f'{mode} failed; see {path}')
+p-asm-avx-opt-probes-20261007/avx-folded-pilot.log,12,observation,text,RuntimeError: native failed; see /workspaces/repository/results/p-asm-blake-avx-folded-20261007/native-kvm.log
+p-asm-avx-opt-probes-20261007/avx-pilot.log,14,observation,text,"subprocess.CalledProcessError: Command '['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', '/workspaces/repository/.build/p-asm-blake-avx-tables/final.bc', '-o', '/workspaces/repository/.build/p-asm-blake-avx-tables/closure.o']' returned non-zero exit status 1."
+p-asm-avx-opt-probes-20261007/avx-pilot.log,14,field,mtriple,"bpf',"
+p-asm-avx-opt-probes-20261007/avx-pilot.log,14,field,mcpu,"v3',"
+p-asm-avx-opt-probes-20261007/avx-pilot.log,14,field,filetype,"obj',"
+p-asm-avx-opt-probes-20261007/unrolled-codegen.log,1,repeated_observation,occurrences,2037
+p-asm-avx-opt-probes-20261007/unrolled-codegen.log,1,repeated_observation,last_source_line,6610
+p-asm-avx-opt-probes-20261007/unrolled-codegen.log,505,repeated_observation,occurrences,167
+p-asm-avx-opt-probes-20261007/unrolled-codegen.log,505,repeated_observation,last_source_line,6130
+p-asm-avx-opt-probes-20261007/unrolled-codegen.log,1,observation,text,"error: /workspaces/repository/kernel/lib/crypto/x86/blake2s-core.S:210:0: in function blake2s_compress_avx512 void (i64, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+p-asm-avx-opt-probes-20261007/unrolled-codegen.log,505,observation,text,"error: <unknown>:0:0: in function blake2s_compress_avx512 void (i64, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+p-asm-avx-opt-probes-20261007/recovered-codegen.log,1,repeated_observation,occurrences,466
+p-asm-avx-opt-probes-20261007/recovered-codegen.log,1,repeated_observation,last_source_line,1465
+p-asm-avx-opt-probes-20261007/recovered-codegen.log,274,repeated_observation,occurrences,23
+p-asm-avx-opt-probes-20261007/recovered-codegen.log,274,repeated_observation,last_source_line,1291
+p-asm-avx-opt-probes-20261007/recovered-codegen.log,1,observation,text,"error: /workspaces/repository/kernel/lib/crypto/x86/blake2s-core.S:210:0: in function blake2s_compress_avx512 void (i64, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+p-asm-avx-opt-probes-20261007/recovered-codegen.log,274,observation,text,"error: <unknown>:0:0: in function blake2s_compress_avx512 void (i64, i32): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+p-asm-avx-opt-probes-20261007.tar.gz:artifact-counts,0,json,regular_files,22
+p-asm-avx-opt-probes-20261007.tar.gz:artifact-counts,0,json,member_bytes,1602170
+p-asm-avx-opt-probes-20261007.tar.gz:artifact-counts,0,json,extensions..log,13
+p-asm-avx-opt-probes-20261007.tar.gz:artifact-counts,0,json,extensions..o,2
+p-asm-avx-opt-probes-20261007.tar.gz:artifact-counts,0,json,extensions..bc,4
+p-asm-avx-opt-probes-20261007.tar.gz:artifact-counts,0,json,extensions..ll,3
+p-asm-avx-opt-probes-20261007.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,2

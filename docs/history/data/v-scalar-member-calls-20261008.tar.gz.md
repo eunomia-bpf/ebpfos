@@ -1,36 +1,34 @@
 # v-scalar-member-calls-20261008.tar.gz
 
-Reviewed 2026-10-10 from `results/v-scalar-member-calls-20261008.tar.gz`; named run date 2026-10-08. No new execution.
+Recorded 2026-10-10 from `results/v-scalar-member-calls-20261008.tar.gz`. Run date 2026-10-08 (name); lane V; stored allocation 921,600 bytes.
 
-## Scope
+The existing committed analysis describes the experiment and its inputs:
 
-Retained v scalar member calls 20261008 experiment output.
-Original experiment context: [2026-10-10-v-verifier-rounds.md](../../../docs/history/2026-10-10-v-verifier-rounds.md).
+From [docs/history/2026-10-10-v-verifier-rounds.md](../../../docs/history/2026-10-10-v-verifier-rounds.md):
 
-Recorded invocation/tool observation (`v-scalar-member-calls-20261008/baseline-static-call.log`):
+> Scalar-member raw: `results/v-scalar-member-calls-20261008.tar.gz`
+> (`host-final/`, `record-regression/`, `byte-regression/`, `differential/`,
+> `differential-coverage.json`, `core-*`, `whole-*.log`, `baseline-*.log`,
+> `wk-observation.json`, compiler snapshots/patch, `initial-static-check-failure/`).
+> Whole-image LLVM verification passed; tag counts are unchanged and do not
+> measure contract strength. Original core admission/execution remain unmeasured.
 
-0.	Program arguments: opt-18 -load-pass-plugin=.build/v-scalar-member-calls-20261008/subprograms.so -passes=ebpfos-component-subprograms,verify .build/v-scalar-member-calls-20261008/baseline.bc -disable-output
+Recorded command/input/tool observations:
 
-Host type/effect controls explicitly decline stock admission claims. The CSV retains each original control cohort, counts, exclusions and preservation checks separately. Byte or metadata agreement does not establish guest execution or admission of source exports.
+- Link target: `raw absent at inspection; no output reconstructed` (target bytes were not followed).
 
-## Observations
+No admission or execution outcome was recoverable from the selected retained text. The extract records the available input/storage facts; it cannot support a successful experiment claim.
 
-| Raw member | Recorded field | Value |
-|---|---|---|
-| `v-scalar-member-calls-20261008/host-final/summary.json` | `incompatible_source_layout_rejected` | True |
-| `v-scalar-member-calls-20261008/byte-regression/summary.json` | `incompatible_source_type_rejected` | True |
-| `v-scalar-member-calls-20261008/byte-regression/summary.json` | `literal_null_rejected` | True |
-| `v-scalar-member-calls-20261008/differential-coverage.json` | `differences` | 0 |
-| `v-scalar-member-calls-20261008/differential/comparison.json` | `differences` | 0 |
-| `v-scalar-member-calls-20261008/whole-image.log` | `diagnostic` | {"call_parameters":8350,"container_relations":74,"field_accesses":87085,"forward_enums":4,"global_storage_roots":6788,"import_prototypes":0,"integer_pointer_values":3181,"koperation_pointer_results":0,"loop_pointer_value |
+Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
+Inspection listed 0 regular files and read 1 selected text members. Images, IR, BTF and objects were not copied. Log extracts use bounded head/tail previews; the CSV coordinates refer to those previews. They preserve key observations rather than large raw logs.
 
-[Key extract](v-scalar-member-calls-20261008.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+Reader inspection version: 1.
 
-Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
+Extraction limitations; raw is retained for further review:
 
-Inspection streamed 214 regular members; 124 selected text observations. Images, IR/BTF and objects were not copied. Logs were streamed in full; selected key lines retain source line numbers. JSON over 32 MB and other non-log structured text over 2 MB remains unreviewed. Other text coordinates follow ANSI removal and CR-to-newline normalization, not byte positions.
+- No regular raw files available in this entry; link targets were not followed.
 
-## Retention
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
-Raw removed after this analysis and its CSV were pushed (commit `1122a547`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
+CSV extracts: [v-scalar-member-calls-20261008.tar.gz.001.csv](v-scalar-member-calls-20261008.tar.gz.001.csv).

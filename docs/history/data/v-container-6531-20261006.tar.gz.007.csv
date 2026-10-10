@@ -1,0 +1,1313 @@
+member,line_in_preview,record,key,value
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[750][0],vfs_statx
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[750][1],0
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[750][2],native_kfunc_permission
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[750][3],verifier
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[750][4],calling kernel function filename_lookup is not allowed
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[751].length,5
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[751][0],vfs_statx_path
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[751][1],0
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[751][2],native_kfunc_permission
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[751][3],verifier
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[751][4],calling kernel function vfs_getattr_nosec is not allowed
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[752].length,5
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[752][0],vfs_write
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[752][1],0
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[752][2],native_kfunc_permission
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[752][3],verifier
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[752][4],calling kernel function rw_verify_area is not allowed
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[753].length,5
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[753][0],vm_area_alloc
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[753][1],0
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[753][2],native_kfunc_permission
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[753][3],verifier
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[753][4],calling kernel function kmem_cache_alloc_noprof is not allowed
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[754].length,5
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[754][0],vm_area_dup
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[754][1],0
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[754][2],native_kfunc_permission
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[754][3],verifier
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[754][4],calling kernel function kmem_cache_alloc_noprof is not allowed
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[755].length,5
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[755][0],vm_area_free
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[755][1],0
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[755][2],native_kfunc_permission
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[755][3],verifier
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[755][4],calling kernel function kref_put is not allowed
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[756].length,5
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[756][0],vm_normal_page
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[756][1],0
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[756][2],other_verifier_or_interleaved
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[756][3],verifier
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[756][4],"invalid kptr access, R1 type=scalar expected=ptr_page or untrusted_ptr_page"
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[757].length,5
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[757][0],vm_stat_account
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[757][1],0
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[757][2],other_verifier_or_interleaved
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[757][3],verifier
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[757][4],8: (7b) *(u64 *)(r1 +296) = r4
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[758].length,5
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[758][0],vm_unmapped_area
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[758][1],0
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[758][2],native_kfunc_permission
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[758][3],verifier
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[758][4],calling kernel function unmapped_area_topdown is not allowed
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[759].length,5
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[759][0],vma_complete
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[759][1],0
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[759][2],native_kfunc_permission
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[759][3],verifier
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[759][4],calling kernel function vma_interval_tree_insert is not allowed
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[760].length,5
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[760][0],vma_expand
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[760][1],0
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[760][2],native_kfunc_permission
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[760][3],verifier
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[760][4],calling kernel function __vma_start_write is not allowed
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[761].length,5
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[761][0],vma_interval_tree_augment_rotate
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[761][1],0
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[761][2],typed_container_offset
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[761][3],verifier
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[761][4],access beyond struct rb_node at off 24 size 8
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[762].length,5
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[762][0],vma_interval_tree_insert
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[762][1],0
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[762][2],typed_container_offset
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[762][3],verifier
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[762][4],access beyond struct rb_node at off 24 size 8
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[763].length,5
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[763][0],vma_interval_tree_insert_after
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[763][1],0
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[763][2],typed_container_offset
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[763][3],verifier
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[763][4],access beyond struct rb_node at off 24 size 8
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[764].length,5
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[764][0],vma_interval_tree_remove
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[764][1],0
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[764][2],bounds_or_loop
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[764][3],verifier
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[764][4],infinite loop detected at insn 23
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[765].length,5
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[765][0],vma_link
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[765][1],0
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[765][2],native_kfunc_permission
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[765][3],verifier
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[765][4],calling kernel function mas_preallocate is not allowed
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[766].length,5
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[766][0],vma_link_file
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[766][1],0
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[766][2],native_kfunc_permission
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[766][3],verifier
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[766][4],calling kernel function down_write is not allowed
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[767].length,5
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[767][0],vma_merge_new_range
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[767][1],0
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[767][2],other_verifier_or_interleaved
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[767][3],verifier
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[767][4],46: (63) *(u32 *)(r7 +112) = r1
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[768].length,5
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[768][0],vma_modify
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[768][1],0
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[768][2],other_verifier_or_interleaved
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[768][3],verifier
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[768][4],62: (63) *(u32 *)(r9 +112) = r1
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[769].length,5
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[769][0],vma_modify_flags
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[769][1],0
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[769][2],native_kfunc_permission
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[769][3],verifier
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[769][4],calling kernel function vma_modify is not allowed
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[770].length,5
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[770][0],vma_prepare
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[770][1],0
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[770][2],native_kfunc_permission
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[770][3],verifier
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[770][4],calling kernel function uprobe_munmap is not allowed
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[771].length,5
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[771][0],vma_set_page_prot
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[771][1],0
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[771][2],native_kfunc_permission
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[771][3],verifier
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[771][4],calling kernel function vma_wants_writenotify is not allowed
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[772].length,5
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[772][0],vma_shrink
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[772][1],0
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[772][2],other_verifier_or_interleaved
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[772][3],verifier
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[772][4],40: (7b) *(u64 *)(r6 +8) = r3
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[773].length,5
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[773][0],vma_wants_writenotify
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[773][1],0
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[773][2],native_kfunc_permission
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[773][3],verifier
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[773][4],calling kernel function vma_fs_can_writeback is not allowed
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[774].length,5
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[774][0],vms_complete_munmap_vmas
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[774][1],0
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[774][2],scalar_dereference
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[774][3],verifier
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[774][4],R4 invalid mem access 'scalar'
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[775].length,5
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[775][0],vms_gather_munmap_vmas
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[775][1],0
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[775][2],native_kfunc_permission
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[775][3],verifier
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[775][4],calling kernel function __split_vma is not allowed
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[776].length,5
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[776][0],vruntime_eligible
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[776][1],1
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[776][2],
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[776][3],verifier
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[776][4],
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[777].length,5
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[777][0],wait_consider_task
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[777][1],0
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[777][2],other_verifier_or_interleaved
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[777][3],verifier
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[777][4],74: (63) *(u32 *)(r7 +80) = r1
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[778].length,5
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[778][0],wait_for_space
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[778][1],0
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[778][2],scalar_dereference
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[778][3],verifier
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[778][4],R2 invalid mem access 'scalar'
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[779].length,5
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[779][0],wake_up_new_task
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[779][1],0
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[779][2],native_kfunc_permission
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[779][3],verifier
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[779][4],calling kernel function _raw_spin_lock_irqsave is not allowed
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[780].length,5
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[780][0],wakeup_preempt
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[780][1],0
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[780][2],native_kfunc_permission
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[780][3],verifier
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[780][4],calling kernel function wakeup_preempt_dl is not allowed
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[781].length,5
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[781][0],wakeup_preempt_idle
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[781][1],0
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[781][2],native_kfunc_permission
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[781][3],verifier
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[781][4],calling kernel function __resched_curr is not allowed
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[782].length,5
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[782][0],woken_wake_function
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[782][1],0
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[782][2],other_verifier_or_interleaved
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[782][3],verifier
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[782][4],arg#3 reference type('UNKNOWN ') size cannot be determined: -22
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[783].length,5
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[783][0],worker_enter_idle
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[783][1],0
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[783][2],other_verifier_or_interleaved
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[783][3],verifier
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[783][4],23: (63) *(u32 *)(r1 +128) = r2
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[784].length,5
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[784][0],workingset_activation
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[784][1],0
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[784][2],other_verifier_or_interleaved
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[784][3],verifier
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[784][4],"18: (db) r0 = atomic64_fetch_add((u64 *)(r1 +0), r0)"
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[785].length,5
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[785][0],would_dump
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[785][1],0
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[785][2],native_kfunc_permission
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[785][3],verifier
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[785][4],calling kernel function inode_permission is not allowed
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[786].length,5
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[786][0],wq_worker_running
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[786][1],0
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[786][2],scalar_dereference
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[786][3],verifier
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[786][4],R6 invalid mem access 'scalar'
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[787].length,5
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[787][0],wq_worker_sleeping
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[787][1],0
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[787][2],scalar_dereference
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[787][3],verifier
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[787][4],R9 invalid mem access 'scalar'
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[788].length,5
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[788][0],xattr_resolve_name
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[788][1],0
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[788][2],other_verifier_or_interleaved
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[788][3],verifier
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[788][4],"invalid kptr access, R0 type=scalar expected=ptr_xattr_handler or untrusted_ptr_xattr_handler"
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[789].length,5
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[789][0],zap_other_threads
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[789][1],0
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[789][2],other_verifier_or_interleaved
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[789][3],verifier
+v-container-6531-20261006/stock/stock-loads.tsv,0,json,small_rows[789][4],18: (63) *(u32 *)(r1 +112) = r9
+v-container-6531-20261006/stock-comparison.json,0,json,classes.c,590
+v-container-6531-20261006/stock-comparison.json,0,json,classes.b,43
+v-container-6531-20261006/stock-comparison.json,0,json,classes.a,135
+v-container-6531-20261006/stock-comparison.json,0,json,clusters.native_kfunc_permission,270
+v-container-6531-20261006/stock-comparison.json,0,json,clusters.other_verifier_or_interleaved,294
+v-container-6531-20261006/stock-comparison.json,0,json,clusters.native_readonly_access,17
+v-container-6531-20261006/stock-comparison.json,0,json,clusters.typed_container_offset,47
+v-container-6531-20261006/stock-comparison.json,0,json,clusters.pointer_integer_operation,13
+v-container-6531-20261006/stock-comparison.json,0,json,clusters.bounds_or_loop,13
+v-container-6531-20261006/stock-comparison.json,0,json,clusters.unsupported_call_abi,23
+v-container-6531-20261006/stock-comparison.json,0,json,clusters.scalar_dereference,83
+v-container-6531-20261006/stock-comparison.json,0,json,clusters.koperation_permission,3
+v-container-6531-20261006/stock-comparison.json,0,json,clusters.unknown_effect_pointer,5
+v-container-6531-20261006/stock-comparison.json,0,json,changes.length,78
+v-container-6531-20261006/stock-comparison.json,0,json,changes[0].function,__cleanup_sighand
+v-container-6531-20261006/stock-comparison.json,0,json,changes[0].before.function,__cleanup_sighand
+v-container-6531-20261006/stock-comparison.json,0,json,changes[0].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[0].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[0].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[0].before.detail,access beyond struct spinlock at off 0 size 2080
+v-container-6531-20261006/stock-comparison.json,0,json,changes[0].after.function,__cleanup_sighand
+v-container-6531-20261006/stock-comparison.json,0,json,changes[0].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[0].after.failure,other_verifier_or_interleaved
+v-container-6531-20261006/stock-comparison.json,0,json,changes[0].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[0].after.detail,"14: (c3) r1 = atomic_fetch_add((u32 *)(r7 +4), r1)"
+v-container-6531-20261006/stock-comparison.json,0,json,changes[1].function,__do_wait
+v-container-6531-20261006/stock-comparison.json,0,json,changes[1].before.function,__do_wait
+v-container-6531-20261006/stock-comparison.json,0,json,changes[1].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[1].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[1].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[1].before.detail,access beyond the end of member wo_type (mend:4) in struct wait_opts with off 0 size 88
+v-container-6531-20261006/stock-comparison.json,0,json,changes[1].after.function,__do_wait
+v-container-6531-20261006/stock-comparison.json,0,json,changes[1].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[1].after.failure,other_verifier_or_interleaved
+v-container-6531-20261006/stock-comparison.json,0,json,changes[1].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[1].after.detail,17: (63) *(u32 *)(r6 +80) = r1
+v-container-6531-20261006/stock-comparison.json,0,json,changes[2].function,__put_anon_vma
+v-container-6531-20261006/stock-comparison.json,0,json,changes[2].before.function,__put_anon_vma
+v-container-6531-20261006/stock-comparison.json,0,json,changes[2].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[2].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[2].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[2].before.detail,cannot access ptr member root with moff 0 in struct anon_vma with off 0 size 88
+v-container-6531-20261006/stock-comparison.json,0,json,changes[2].after.function,__put_anon_vma
+v-container-6531-20261006/stock-comparison.json,0,json,changes[2].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[2].after.failure,native_kfunc_permission
+v-container-6531-20261006/stock-comparison.json,0,json,changes[2].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[2].after.detail,calling kernel function down_write is not allowed
+v-container-6531-20261006/stock-comparison.json,0,json,changes[3].function,__update_load_avg_blocked_se
+v-container-6531-20261006/stock-comparison.json,0,json,changes[3].before.function,__update_load_avg_blocked_se
+v-container-6531-20261006/stock-comparison.json,0,json,changes[3].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[3].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[3].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[3].before.detail,access beyond struct load_weight at off 0 size 256
+v-container-6531-20261006/stock-comparison.json,0,json,changes[3].after.function,__update_load_avg_blocked_se
+v-container-6531-20261006/stock-comparison.json,0,json,changes[3].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[3].after.failure,other_verifier_or_interleaved
+v-container-6531-20261006/stock-comparison.json,0,json,changes[3].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[3].after.detail,21: (7b) *(u64 *)(r7 +192) = r1
+v-container-6531-20261006/stock-comparison.json,0,json,changes[4].function,__update_load_avg_se
+v-container-6531-20261006/stock-comparison.json,0,json,changes[4].before.function,__update_load_avg_se
+v-container-6531-20261006/stock-comparison.json,0,json,changes[4].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[4].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[4].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[4].before.detail,access beyond struct load_weight at off 0 size 256
+v-container-6531-20261006/stock-comparison.json,0,json,changes[4].after.function,__update_load_avg_se
+v-container-6531-20261006/stock-comparison.json,0,json,changes[4].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[4].after.failure,other_verifier_or_interleaved
+v-container-6531-20261006/stock-comparison.json,0,json,changes[4].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[4].after.detail,21: (7b) *(u64 *)(r7 +192) = r1
+v-container-6531-20261006/stock-comparison.json,0,json,changes[5].function,__x64_sys_arch_prctl
+v-container-6531-20261006/stock-comparison.json,0,json,changes[5].before.function,__x64_sys_arch_prctl
+v-container-6531-20261006/stock-comparison.json,0,json,changes[5].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[5].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[5].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[5].before.detail,access beyond the end of member r15 (mend:8) in struct pt_regs with off 0 size 168
+v-container-6531-20261006/stock-comparison.json,0,json,changes[5].after.function,__x64_sys_arch_prctl
+v-container-6531-20261006/stock-comparison.json,0,json,changes[5].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[5].after.failure,scalar_dereference
+v-container-6531-20261006/stock-comparison.json,0,json,changes[5].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[5].after.detail,R4 invalid mem access 'scalar'
+v-container-6531-20261006/stock-comparison.json,0,json,changes[6].function,__x64_sys_clone
+v-container-6531-20261006/stock-comparison.json,0,json,changes[6].before.function,__x64_sys_clone
+v-container-6531-20261006/stock-comparison.json,0,json,changes[6].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[6].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[6].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[6].before.detail,access beyond the end of member r15 (mend:8) in struct pt_regs with off 0 size 168
+v-container-6531-20261006/stock-comparison.json,0,json,changes[6].after.function,__x64_sys_clone
+v-container-6531-20261006/stock-comparison.json,0,json,changes[6].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[6].after.failure,native_kfunc_permission
+v-container-6531-20261006/stock-comparison.json,0,json,changes[6].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[6].after.detail,calling kernel function kernel_clone is not allowed
+v-container-6531-20261006/stock-comparison.json,0,json,changes[7].function,__x64_sys_close
+v-container-6531-20261006/stock-comparison.json,0,json,changes[7].before.function,__x64_sys_close
+v-container-6531-20261006/stock-comparison.json,0,json,changes[7].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[7].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[7].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[7].before.detail,access beyond the end of member r15 (mend:8) in struct pt_regs with off 0 size 168
+v-container-6531-20261006/stock-comparison.json,0,json,changes[7].after.function,__x64_sys_close
+v-container-6531-20261006/stock-comparison.json,0,json,changes[7].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[7].after.failure,native_kfunc_permission
+v-container-6531-20261006/stock-comparison.json,0,json,changes[7].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[7].after.detail,calling kernel function file_close_fd is not allowed
+v-container-6531-20261006/stock-comparison.json,0,json,changes[8].function,__x64_sys_dup2
+v-container-6531-20261006/stock-comparison.json,0,json,changes[8].before.function,__x64_sys_dup2
+v-container-6531-20261006/stock-comparison.json,0,json,changes[8].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[8].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[8].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[8].before.detail,access beyond the end of member r15 (mend:8) in struct pt_regs with off 0 size 168
+v-container-6531-20261006/stock-comparison.json,0,json,changes[8].after.function,__x64_sys_dup2
+v-container-6531-20261006/stock-comparison.json,0,json,changes[8].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[8].after.failure,scalar_dereference
+v-container-6531-20261006/stock-comparison.json,0,json,changes[8].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[8].after.detail,R4 invalid mem access 'scalar'
+v-container-6531-20261006/stock-comparison.json,0,json,changes[9].function,__x64_sys_execve
+v-container-6531-20261006/stock-comparison.json,0,json,changes[9].before.function,__x64_sys_execve
+v-container-6531-20261006/stock-comparison.json,0,json,changes[9].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[9].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[9].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[9].before.detail,access beyond the end of member r15 (mend:8) in struct pt_regs with off 0 size 168
+v-container-6531-20261006/stock-comparison.json,0,json,changes[9].after.function,__x64_sys_execve
+v-container-6531-20261006/stock-comparison.json,0,json,changes[9].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[9].after.failure,native_kfunc_permission
+v-container-6531-20261006/stock-comparison.json,0,json,changes[9].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[9].after.detail,calling kernel function do_getname is not allowed
+v-container-6531-20261006/stock-comparison.json,0,json,changes[10].function,__x64_sys_exit_group
+v-container-6531-20261006/stock-comparison.json,0,json,changes[10].before.function,__x64_sys_exit_group
+v-container-6531-20261006/stock-comparison.json,0,json,changes[10].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[10].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[10].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[10].before.detail,access beyond the end of member r15 (mend:8) in struct pt_regs with off 0 size 168
+v-container-6531-20261006/stock-comparison.json,0,json,changes[10].after.function,__x64_sys_exit_group
+v-container-6531-20261006/stock-comparison.json,0,json,changes[10].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[10].after.failure,native_kfunc_permission
+v-container-6531-20261006/stock-comparison.json,0,json,changes[10].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[10].after.detail,calling kernel function do_group_exit is not allowed
+v-container-6531-20261006/stock-comparison.json,0,json,changes[11].function,__x64_sys_getrandom
+v-container-6531-20261006/stock-comparison.json,0,json,changes[11].before.function,__x64_sys_getrandom
+v-container-6531-20261006/stock-comparison.json,0,json,changes[11].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[11].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[11].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[11].before.detail,access beyond the end of member r15 (mend:8) in struct pt_regs with off 0 size 168
+v-container-6531-20261006/stock-comparison.json,0,json,changes[11].after.function,__x64_sys_getrandom
+v-container-6531-20261006/stock-comparison.json,0,json,changes[11].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[11].after.failure,native_kfunc_permission
+v-container-6531-20261006/stock-comparison.json,0,json,changes[11].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[11].after.detail,calling kernel function wait_for_random_bytes is not allowed
+v-container-6531-20261006/stock-comparison.json,0,json,changes[12].function,__x64_sys_mount
+v-container-6531-20261006/stock-comparison.json,0,json,changes[12].before.function,__x64_sys_mount
+v-container-6531-20261006/stock-comparison.json,0,json,changes[12].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[12].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[12].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[12].before.detail,access beyond the end of member r15 (mend:8) in struct pt_regs with off 0 size 168
+v-container-6531-20261006/stock-comparison.json,0,json,changes[12].after.function,__x64_sys_mount
+v-container-6531-20261006/stock-comparison.json,0,json,changes[12].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[12].after.failure,native_kfunc_permission
+v-container-6531-20261006/stock-comparison.json,0,json,changes[12].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[12].after.detail,calling kernel function strndup_user is not allowed
+v-container-6531-20261006/stock-comparison.json,0,json,changes[13].function,__x64_sys_newfstatat
+v-container-6531-20261006/stock-comparison.json,0,json,changes[13].before.function,__x64_sys_newfstatat
+v-container-6531-20261006/stock-comparison.json,0,json,changes[13].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[13].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[13].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[13].before.detail,access beyond the end of member r15 (mend:8) in struct pt_regs with off 0 size 168
+v-container-6531-20261006/stock-comparison.json,0,json,changes[13].after.function,__x64_sys_newfstatat
+v-container-6531-20261006/stock-comparison.json,0,json,changes[13].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[13].after.failure,native_kfunc_permission
+v-container-6531-20261006/stock-comparison.json,0,json,changes[13].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[13].after.detail,calling kernel function vfs_fstatat is not allowed
+v-container-6531-20261006/stock-comparison.json,0,json,changes[14].function,__x64_sys_openat
+v-container-6531-20261006/stock-comparison.json,0,json,changes[14].before.function,__x64_sys_openat
+v-container-6531-20261006/stock-comparison.json,0,json,changes[14].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[14].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[14].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[14].before.detail,access beyond the end of member r15 (mend:8) in struct pt_regs with off 0 size 168
+v-container-6531-20261006/stock-comparison.json,0,json,changes[14].after.function,__x64_sys_openat
+v-container-6531-20261006/stock-comparison.json,0,json,changes[14].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[14].after.failure,native_kfunc_permission
+v-container-6531-20261006/stock-comparison.json,0,json,changes[14].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[14].after.detail,calling kernel function do_sys_open is not allowed
+v-container-6531-20261006/stock-comparison.json,0,json,changes[15].function,__x64_sys_sendfile64
+v-container-6531-20261006/stock-comparison.json,0,json,changes[15].before.function,__x64_sys_sendfile64
+v-container-6531-20261006/stock-comparison.json,0,json,changes[15].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[15].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[15].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[15].before.detail,access beyond the end of member r15 (mend:8) in struct pt_regs with off 0 size 168
+v-container-6531-20261006/stock-comparison.json,0,json,changes[15].after.function,__x64_sys_sendfile64
+v-container-6531-20261006/stock-comparison.json,0,json,changes[15].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[15].after.failure,native_kfunc_permission
+v-container-6531-20261006/stock-comparison.json,0,json,changes[15].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[15].after.detail,calling kernel function _copy_from_user is not allowed
+v-container-6531-20261006/stock-comparison.json,0,json,changes[16].function,__x64_sys_symlink
+v-container-6531-20261006/stock-comparison.json,0,json,changes[16].before.function,__x64_sys_symlink
+v-container-6531-20261006/stock-comparison.json,0,json,changes[16].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[16].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[16].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[16].before.detail,access beyond the end of member r15 (mend:8) in struct pt_regs with off 0 size 168
+v-container-6531-20261006/stock-comparison.json,0,json,changes[16].after.function,__x64_sys_symlink
+v-container-6531-20261006/stock-comparison.json,0,json,changes[16].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[16].after.failure,native_kfunc_permission
+v-container-6531-20261006/stock-comparison.json,0,json,changes[16].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[16].after.detail,calling kernel function do_getname is not allowed
+v-container-6531-20261006/stock-comparison.json,0,json,changes[17].function,_raw_read_lock
+v-container-6531-20261006/stock-comparison.json,0,json,changes[17].before.function,_raw_read_lock
+v-container-6531-20261006/stock-comparison.json,0,json,changes[17].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[17].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[17].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[17].before.detail,access beyond struct (anon) at off 0 size 8
+v-container-6531-20261006/stock-comparison.json,0,json,changes[17].after.function,_raw_read_lock
+v-container-6531-20261006/stock-comparison.json,0,json,changes[17].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[17].after.failure,other_verifier_or_interleaved
+v-container-6531-20261006/stock-comparison.json,0,json,changes[17].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[17].after.detail,"15: (c3) r1 = atomic_fetch_add((u32 *)(r7 +0), r1)"
+v-container-6531-20261006/stock-comparison.json,0,json,changes[18].function,add_wait_queue
+v-container-6531-20261006/stock-comparison.json,0,json,changes[18].before.function,add_wait_queue
+v-container-6531-20261006/stock-comparison.json,0,json,changes[18].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[18].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[18].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[18].before.detail,access beyond struct spinlock at off 0 size 24
+v-container-6531-20261006/stock-comparison.json,0,json,changes[18].after.function,add_wait_queue
+v-container-6531-20261006/stock-comparison.json,0,json,changes[18].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[18].after.failure,other_verifier_or_interleaved
+v-container-6531-20261006/stock-comparison.json,0,json,changes[18].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[18].after.detail,17: (63) *(u32 *)(r8 +0) = r1
+v-container-6531-20261006/stock-comparison.json,0,json,changes[19].function,anon_vma_interval_tree_insert
+v-container-6531-20261006/stock-comparison.json,0,json,changes[19].before.function,anon_vma_interval_tree_insert
+v-container-6531-20261006/stock-comparison.json,0,json,changes[19].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[19].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[19].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[19].before.detail,cannot access ptr member vma with moff 0 in struct anon_vma_chain with off 0 size 64
+v-container-6531-20261006/stock-comparison.json,0,json,changes[19].after.function,anon_vma_interval_tree_insert
+v-container-6531-20261006/stock-comparison.json,0,json,changes[19].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[19].after.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[19].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[19].after.detail,access beyond struct rb_node at off 24 size 8
+v-container-6531-20261006/stock-comparison.json,0,json,changes[20].function,anon_vma_interval_tree_remove
+v-container-6531-20261006/stock-comparison.json,0,json,changes[20].before.function,anon_vma_interval_tree_remove
+v-container-6531-20261006/stock-comparison.json,0,json,changes[20].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[20].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[20].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[20].before.detail,cannot access ptr member vma with moff 0 in struct anon_vma_chain with off 0 size 64
+v-container-6531-20261006/stock-comparison.json,0,json,changes[20].after.function,anon_vma_interval_tree_remove
+v-container-6531-20261006/stock-comparison.json,0,json,changes[20].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[20].after.failure,bounds_or_loop
+v-container-6531-20261006/stock-comparison.json,0,json,changes[20].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[20].after.detail,infinite loop detected at insn 25
+v-container-6531-20261006/stock-comparison.json,0,json,changes[21].function,apic_ack_edge
+v-container-6531-20261006/stock-comparison.json,0,json,changes[21].before.function,apic_ack_edge
+v-container-6531-20261006/stock-comparison.json,0,json,changes[21].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[21].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[21].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[21].before.detail,access beyond the end of member mask (mend:4) in struct irq_data with off 0 size 56
+v-container-6531-20261006/stock-comparison.json,0,json,changes[21].after.function,apic_ack_edge
+v-container-6531-20261006/stock-comparison.json,0,json,changes[21].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[21].after.failure,native_kfunc_permission
+v-container-6531-20261006/stock-comparison.json,0,json,changes[21].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[21].after.detail,calling kernel function __vector_schedule_cleanup is not allowed
+v-container-6531-20261006/stock-comparison.json,0,json,changes[22].function,arch_do_signal_or_restart
+v-container-6531-20261006/stock-comparison.json,0,json,changes[22].before.function,arch_do_signal_or_restart
+v-container-6531-20261006/stock-comparison.json,0,json,changes[22].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[22].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[22].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[22].before.detail,access beyond the end of member r15 (mend:8) in struct pt_regs with off 0 size 168
+v-container-6531-20261006/stock-comparison.json,0,json,changes[22].after.function,arch_do_signal_or_restart
+v-container-6531-20261006/stock-comparison.json,0,json,changes[22].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[22].after.failure,native_kfunc_permission
+v-container-6531-20261006/stock-comparison.json,0,json,changes[22].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[22].after.detail,calling kernel function get_signal is not allowed
+v-container-6531-20261006/stock-comparison.json,0,json,changes[23].function,begin_new_exec
+v-container-6531-20261006/stock-comparison.json,0,json,changes[23].before.function,begin_new_exec
+v-container-6531-20261006/stock-comparison.json,0,json,changes[23].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[23].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[23].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[23].before.detail,cannot access ptr member vma with moff 0 in struct linux_binprm with off 0 size 408
+v-container-6531-20261006/stock-comparison.json,0,json,changes[23].after.function,begin_new_exec
+v-container-6531-20261006/stock-comparison.json,0,json,changes[23].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[23].after.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[23].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[23].after.detail,access beyond struct vfsmount at off 200 size 8
+v-container-6531-20261006/stock-comparison.json,0,json,changes[24].function,do_close_on_exec
+v-container-6531-20261006/stock-comparison.json,0,json,changes[24].before.function,do_close_on_exec
+v-container-6531-20261006/stock-comparison.json,0,json,changes[24].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[24].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[24].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[24].before.detail,access beyond struct (anon) at off 0 size 704
+v-container-6531-20261006/stock-comparison.json,0,json,changes[24].after.function,do_close_on_exec
+v-container-6531-20261006/stock-comparison.json,0,json,changes[24].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[24].after.failure,other_verifier_or_interleaved
+v-container-6531-20261006/stock-comparison.json,0,json,changes[24].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[24].after.detail,R1 must be referenced or trusted
+v-container-6531-20261006/stock-comparison.json,0,json,changes[25].function,do_sigaction
+v-container-6531-20261006/stock-comparison.json,0,json,changes[25].before.function,do_sigaction
+v-container-6531-20261006/stock-comparison.json,0,json,changes[25].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[25].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[25].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[25].before.detail,cannot access ptr member sa_handler with moff 0 in struct sigaction with off 0 size 32
+v-container-6531-20261006/stock-comparison.json,0,json,changes[25].after.function,do_sigaction
+v-container-6531-20261006/stock-comparison.json,0,json,changes[25].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[25].after.failure,scalar_dereference
+v-container-6531-20261006/stock-comparison.json,0,json,changes[25].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[25].after.detail,R6 invalid mem access 'scalar'
+v-container-6531-20261006/stock-comparison.json,0,json,changes[26].function,down_write
+v-container-6531-20261006/stock-comparison.json,0,json,changes[26].before.function,down_write
+v-container-6531-20261006/stock-comparison.json,0,json,changes[26].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[26].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[26].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[26].before.detail,access beyond struct (anon) at off 0 size 32
+v-container-6531-20261006/stock-comparison.json,0,json,changes[26].after.function,down_write
+v-container-6531-20261006/stock-comparison.json,0,json,changes[26].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[26].after.failure,other_verifier_or_interleaved
+v-container-6531-20261006/stock-comparison.json,0,json,changes[26].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[26].after.detail,"16: (db) r0 = atomic64_cmpxchg((u64 *)(r7 +0), r0, r1)"
+v-container-6531-20261006/stock-comparison.json,0,json,changes[27].function,down_write_killable
+v-container-6531-20261006/stock-comparison.json,0,json,changes[27].before.function,down_write_killable
+v-container-6531-20261006/stock-comparison.json,0,json,changes[27].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[27].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[27].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[27].before.detail,access beyond struct (anon) at off 0 size 32
+v-container-6531-20261006/stock-comparison.json,0,json,changes[27].after.function,down_write_killable
+v-container-6531-20261006/stock-comparison.json,0,json,changes[27].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[27].after.failure,other_verifier_or_interleaved
+v-container-6531-20261006/stock-comparison.json,0,json,changes[27].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[27].after.detail,"19: (db) r0 = atomic64_cmpxchg((u64 *)(r7 +0), r0, r1)"
+v-container-6531-20261006/stock-comparison.json,0,json,changes[28].function,downgrade_write
+v-container-6531-20261006/stock-comparison.json,0,json,changes[28].before.function,downgrade_write
+v-container-6531-20261006/stock-comparison.json,0,json,changes[28].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[28].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[28].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[28].before.detail,access beyond struct (anon) at off 0 size 32
+v-container-6531-20261006/stock-comparison.json,0,json,changes[28].after.function,downgrade_write
+v-container-6531-20261006/stock-comparison.json,0,json,changes[28].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[28].after.failure,other_verifier_or_interleaved
+v-container-6531-20261006/stock-comparison.json,0,json,changes[28].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[28].after.detail,"15: (db) r8 = atomic64_fetch_add((u64 *)(r7 +0), r8)"
+v-container-6531-20261006/stock-comparison.json,0,json,changes[29].function,filename_symlinkat
+v-container-6531-20261006/stock-comparison.json,0,json,changes[29].before.function,filename_symlinkat
+v-container-6531-20261006/stock-comparison.json,0,json,changes[29].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[29].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[29].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[29].before.detail,access beyond struct __filename_head at off 0 size 192
+v-container-6531-20261006/stock-comparison.json,0,json,changes[29].after.function,filename_symlinkat
+v-container-6531-20261006/stock-comparison.json,0,json,changes[29].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[29].after.failure,native_kfunc_permission
+v-container-6531-20261006/stock-comparison.json,0,json,changes[29].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[29].after.detail,calling kernel function filename_create is not allowed
+v-container-6531-20261006/stock-comparison.json,0,json,changes[30].function,finalize_exec
+v-container-6531-20261006/stock-comparison.json,0,json,changes[30].before.function,finalize_exec
+v-container-6531-20261006/stock-comparison.json,0,json,changes[30].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[30].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[30].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[30].before.detail,cannot access ptr member vma with moff 0 in struct linux_binprm with off 0 size 408
+v-container-6531-20261006/stock-comparison.json,0,json,changes[30].after.function,finalize_exec
+v-container-6531-20261006/stock-comparison.json,0,json,changes[30].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[30].after.failure,scalar_dereference
+v-container-6531-20261006/stock-comparison.json,0,json,changes[30].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[30].after.detail,R9 invalid mem access 'scalar'
+v-container-6531-20261006/stock-comparison.json,0,json,changes[31].function,finish_swait
+v-container-6531-20261006/stock-comparison.json,0,json,changes[31].before.function,finish_swait
+v-container-6531-20261006/stock-comparison.json,0,json,changes[31].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[31].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[31].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[31].before.detail,access beyond struct raw_spinlock at off 0 size 24
+v-container-6531-20261006/stock-comparison.json,0,json,changes[31].after.function,finish_swait
+v-container-6531-20261006/stock-comparison.json,0,json,changes[31].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[31].after.failure,native_kfunc_permission
+v-container-6531-20261006/stock-comparison.json,0,json,changes[31].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[31].after.detail,calling kernel function __do_trace_sched_set_state_tp is not allowed
+v-container-6531-20261006/stock-comparison.json,0,json,changes[32].function,finish_wait
+v-container-6531-20261006/stock-comparison.json,0,json,changes[32].before.function,finish_wait
+v-container-6531-20261006/stock-comparison.json,0,json,changes[32].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[32].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[32].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[32].before.detail,access beyond struct spinlock at off 0 size 24
+v-container-6531-20261006/stock-comparison.json,0,json,changes[32].after.function,finish_wait
+v-container-6531-20261006/stock-comparison.json,0,json,changes[32].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[32].after.failure,native_kfunc_permission
+v-container-6531-20261006/stock-comparison.json,0,json,changes[32].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[32].after.detail,calling kernel function __do_trace_sched_set_state_tp is not allowed
+v-container-6531-20261006/stock-comparison.json,0,json,changes[33].function,flush_sigqueue
+v-container-6531-20261006/stock-comparison.json,0,json,changes[33].before.function,flush_sigqueue
+v-container-6531-20261006/stock-comparison.json,0,json,changes[33].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[33].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[33].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[33].before.detail,access beyond struct list_head at off 0 size 24
+v-container-6531-20261006/stock-comparison.json,0,json,changes[33].after.function,flush_sigqueue
+v-container-6531-20261006/stock-comparison.json,0,json,changes[33].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[33].after.failure,other_verifier_or_interleaved
+v-container-6531-20261006/stock-comparison.json,0,json,changes[33].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[33].after.detail,14: (7b) *(u64 *)(r7 +16) = r1
+v-container-6531-20261006/stock-comparison.json,0,json,changes[34].function,free_fs_struct
+v-container-6531-20261006/stock-comparison.json,0,json,changes[34].before.function,free_fs_struct
+v-container-6531-20261006/stock-comparison.json,0,json,changes[34].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[34].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[34].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[34].before.detail,access beyond the end of member users (mend:4) in struct fs_struct with off 0 size 56
+v-container-6531-20261006/stock-comparison.json,0,json,changes[34].after.function,free_fs_struct
+v-container-6531-20261006/stock-comparison.json,0,json,changes[34].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[34].after.failure,native_kfunc_permission
+v-container-6531-20261006/stock-comparison.json,0,json,changes[34].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[34].after.detail,calling kernel function path_put is not allowed
+v-container-6531-20261006/stock-comparison.json,0,json,changes[35].function,free_pgtables
+v-container-6531-20261006/stock-comparison.json,0,json,changes[35].before.function,free_pgtables
+v-container-6531-20261006/stock-comparison.json,0,json,changes[35].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[35].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[35].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[35].before.detail,cannot access ptr member mm with moff 0 in struct mmu_gather with off 0 size 128
+v-container-6531-20261006/stock-comparison.json,0,json,changes[35].after.function,free_pgtables
+v-container-6531-20261006/stock-comparison.json,0,json,changes[35].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[35].after.failure,native_kfunc_permission
+v-container-6531-20261006/stock-comparison.json,0,json,changes[35].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[35].after.detail,calling kernel function flush_tlb_mm_range is not allowed
+v-container-6531-20261006/stock-comparison.json,0,json,changes[36].function,free_uid
+v-container-6531-20261006/stock-comparison.json,0,json,changes[36].before.function,free_uid
+v-container-6531-20261006/stock-comparison.json,0,json,changes[36].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[36].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[36].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[36].before.detail,access beyond struct refcount_struct at off 0 size 88
+v-container-6531-20261006/stock-comparison.json,0,json,changes[36].after.function,free_uid
+v-container-6531-20261006/stock-comparison.json,0,json,changes[36].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[36].after.failure,native_kfunc_permission
+v-container-6531-20261006/stock-comparison.json,0,json,changes[36].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[36].after.detail,calling kernel function refcount_dec_and_lock_irqsave is not allowed
+v-container-6531-20261006/stock-comparison.json,0,json,changes[37].function,handle_irq_event
+v-container-6531-20261006/stock-comparison.json,0,json,changes[37].before.function,handle_irq_event
+v-container-6531-20261006/stock-comparison.json,0,json,changes[37].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[37].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[37].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[37].before.detail,access beyond struct irq_common_data at off 0 size 448
+v-container-6531-20261006/stock-comparison.json,0,json,changes[37].after.function,handle_irq_event
+v-container-6531-20261006/stock-comparison.json,0,json,changes[37].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[37].after.failure,other_verifier_or_interleaved
+v-container-6531-20261006/stock-comparison.json,0,json,changes[37].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[37].after.detail,18: (63) *(u32 *)(r7 +124) = r1
+v-container-6531-20261006/stock-comparison.json,0,json,changes[38].function,handle_irq_event_percpu
+v-container-6531-20261006/stock-comparison.json,0,json,changes[38].before.function,handle_irq_event_percpu
+v-container-6531-20261006/stock-comparison.json,0,json,changes[38].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[38].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[38].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[38].before.detail,access beyond struct irq_common_data at off 0 size 448
+v-container-6531-20261006/stock-comparison.json,0,json,changes[38].after.function,handle_irq_event_percpu
+v-container-6531-20261006/stock-comparison.json,0,json,changes[38].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[38].after.failure,native_kfunc_permission
+v-container-6531-20261006/stock-comparison.json,0,json,changes[38].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[38].after.detail,calling kernel function __handle_irq_event_percpu is not allowed
+v-container-6531-20261006/stock-comparison.json,0,json,changes[39].function,kernel_clone
+v-container-6531-20261006/stock-comparison.json,0,json,changes[39].before.function,kernel_clone
+v-container-6531-20261006/stock-comparison.json,0,json,changes[39].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[39].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[39].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[39].before.detail,access beyond the end of member flags (mend:8) in struct kernel_clone_args with off 0 size 136
+v-container-6531-20261006/stock-comparison.json,0,json,changes[39].after.function,kernel_clone
+v-container-6531-20261006/stock-comparison.json,0,json,changes[39].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[39].after.failure,other_verifier_or_interleaved
+v-container-6531-20261006/stock-comparison.json,0,json,changes[39].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[39].after.detail,22: (7b) *(u64 *)(r9 +0) = r6
+v-container-6531-20261006/stock-comparison.json,0,json,changes[40].function,kmem_cache_return_sheaf
+v-container-6531-20261006/stock-comparison.json,0,json,changes[40].before.function,kmem_cache_return_sheaf
+v-container-6531-20261006/stock-comparison.json,0,json,changes[40].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[40].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[40].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[40].before.detail,cannot access ptr member cpu_sheaves with moff 0 in struct kmem_cache with off 0 size 192
+v-container-6531-20261006/stock-comparison.json,0,json,changes[40].after.function,kmem_cache_return_sheaf
+v-container-6531-20261006/stock-comparison.json,0,json,changes[40].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[40].after.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[40].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[40].after.detail,cannot access ptr member next with moff 0 in struct callback_head with off 0 size 4
+v-container-6531-20261006/stock-comparison.json,0,json,changes[41].function,kvfree_rcu_cb
+v-container-6531-20261006/stock-comparison.json,0,json,changes[41].before.function,kvfree_rcu_cb
+v-container-6531-20261006/stock-comparison.json,0,json,changes[41].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[41].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[41].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[41].before.detail,cannot access ptr member next with moff 0 in struct callback_head with off 0 size 16
+v-container-6531-20261006/stock-comparison.json,0,json,changes[41].after.function,kvfree_rcu_cb
+v-container-6531-20261006/stock-comparison.json,0,json,changes[41].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[41].after.failure,pointer_integer_operation
+v-container-6531-20261006/stock-comparison.json,0,json,changes[41].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[41].after.detail,R7 bitwise operator &= on pointer prohibited
+v-container-6531-20261006/stock-comparison.json,0,json,changes[42].function,ldsem_down_read
+v-container-6531-20261006/stock-comparison.json,0,json,changes[42].before.function,ldsem_down_read
+v-container-6531-20261006/stock-comparison.json,0,json,changes[42].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[42].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[42].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[42].before.detail,access beyond struct (anon) at off 0 size 48
+v-container-6531-20261006/stock-comparison.json,0,json,changes[42].after.function,ldsem_down_read
+v-container-6531-20261006/stock-comparison.json,0,json,changes[42].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[42].after.failure,other_verifier_or_interleaved
+v-container-6531-20261006/stock-comparison.json,0,json,changes[42].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[42].after.detail,"18: (db) r6 = atomic64_fetch_add((u64 *)(r1 +0), r6)"
+v-container-6531-20261006/stock-comparison.json,0,json,changes[43].function,mount_capable
+v-container-6531-20261006/stock-comparison.json,0,json,changes[43].before.function,mount_capable
+v-container-6531-20261006/stock-comparison.json,0,json,changes[43].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[43].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[43].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[43].before.detail,cannot access ptr member ops with moff 0 in struct fs_context with off 0 size 144
+v-container-6531-20261006/stock-comparison.json,0,json,changes[43].after.function,mount_capable
+v-container-6531-20261006/stock-comparison.json,0,json,changes[43].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[43].after.failure,scalar_dereference
+v-container-6531-20261006/stock-comparison.json,0,json,changes[43].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[43].after.detail,R9 invalid mem access 'scalar'
+v-container-6531-20261006/stock-comparison.json,0,json,changes[44].function,move_page_tables
+v-container-6531-20261006/stock-comparison.json,0,json,changes[44].before.function,move_page_tables
+v-container-6531-20261006/stock-comparison.json,0,json,changes[44].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[44].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[44].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[44].before.detail,cannot access ptr member old with moff 0 in struct pagetable_move_control with off 0 size 56
+v-container-6531-20261006/stock-comparison.json,0,json,changes[44].after.function,move_page_tables
+v-container-6531-20261006/stock-comparison.json,0,json,changes[44].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[44].after.failure,native_kfunc_permission
+v-container-6531-20261006/stock-comparison.json,0,json,changes[44].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[44].after.detail,calling kernel function can_align_down is not allowed
+v-container-6531-20261006/stock-comparison.json,0,json,changes[45].function,pipe_lock
+v-container-6531-20261006/stock-comparison.json,0,json,changes[45].before.function,pipe_lock
+v-container-6531-20261006/stock-comparison.json,0,json,changes[45].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[45].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[45].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[45].before.detail,access beyond struct mutex at off 0 size 168
+v-container-6531-20261006/stock-comparison.json,0,json,changes[45].after.function,pipe_lock
+v-container-6531-20261006/stock-comparison.json,0,json,changes[45].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[45].after.failure,other_verifier_or_interleaved
+v-container-6531-20261006/stock-comparison.json,0,json,changes[45].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[45].after.detail,"41: (db) r0 = atomic64_cmpxchg((u64 *)(r7 +0), r0, r4)"
+v-container-6531-20261006/stock-comparison.json,0,json,changes[46].function,pipe_unlock
+v-container-6531-20261006/stock-comparison.json,0,json,changes[46].before.function,pipe_unlock
+v-container-6531-20261006/stock-comparison.json,0,json,changes[46].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[46].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[46].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[46].before.detail,access beyond struct mutex at off 0 size 168
+v-container-6531-20261006/stock-comparison.json,0,json,changes[46].after.function,pipe_unlock
+v-container-6531-20261006/stock-comparison.json,0,json,changes[46].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[46].after.failure,other_verifier_or_interleaved
+v-container-6531-20261006/stock-comparison.json,0,json,changes[46].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[46].after.detail,"42: (db) r0 = atomic64_cmpxchg((u64 *)(r7 +0), r0, r2)"
+v-container-6531-20261006/stock-comparison.json,0,json,changes[47].function,prepare_to_swait_event
+v-container-6531-20261006/stock-comparison.json,0,json,changes[47].before.function,prepare_to_swait_event
+v-container-6531-20261006/stock-comparison.json,0,json,changes[47].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[47].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[47].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[47].before.detail,access beyond struct raw_spinlock at off 0 size 24
+v-container-6531-20261006/stock-comparison.json,0,json,changes[47].after.function,prepare_to_swait_event
+v-container-6531-20261006/stock-comparison.json,0,json,changes[47].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[47].after.failure,native_kfunc_permission
+v-container-6531-20261006/stock-comparison.json,0,json,changes[47].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[47].after.detail,calling kernel function _raw_spin_lock_irqsave is not allowed
+v-container-6531-20261006/stock-comparison.json,0,json,changes[48].function,prepare_to_wait_event
+v-container-6531-20261006/stock-comparison.json,0,json,changes[48].before.function,prepare_to_wait_event
+v-container-6531-20261006/stock-comparison.json,0,json,changes[48].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[48].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[48].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[48].before.detail,access beyond struct spinlock at off 0 size 24
+v-container-6531-20261006/stock-comparison.json,0,json,changes[48].after.function,prepare_to_wait_event
+v-container-6531-20261006/stock-comparison.json,0,json,changes[48].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[48].after.failure,native_kfunc_permission
+v-container-6531-20261006/stock-comparison.json,0,json,changes[48].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[48].after.detail,calling kernel function _raw_spin_lock_irqsave is not allowed
+v-container-6531-20261006/stock-comparison.json,0,json,changes[49].function,put_files_struct
+v-container-6531-20261006/stock-comparison.json,0,json,changes[49].before.function,put_files_struct
+v-container-6531-20261006/stock-comparison.json,0,json,changes[49].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[49].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[49].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[49].before.detail,access beyond struct (anon) at off 0 size 704
+v-container-6531-20261006/stock-comparison.json,0,json,changes[49].after.function,put_files_struct
+v-container-6531-20261006/stock-comparison.json,0,json,changes[49].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[49].after.failure,other_verifier_or_interleaved
+v-container-6531-20261006/stock-comparison.json,0,json,changes[49].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[49].after.detail,"13: (c3) r3 = atomic_fetch_add((u32 *)(r1 +0), r3)"
+v-container-6531-20261006/stock-comparison.json,0,json,changes[50].function,putname
+v-container-6531-20261006/stock-comparison.json,0,json,changes[50].before.function,putname
+v-container-6531-20261006/stock-comparison.json,0,json,changes[50].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[50].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[50].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[50].before.detail,access beyond struct __filename_head at off 0 size 192
+v-container-6531-20261006/stock-comparison.json,0,json,changes[50].after.function,putname
+v-container-6531-20261006/stock-comparison.json,0,json,changes[50].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[50].after.failure,other_verifier_or_interleaved
+v-container-6531-20261006/stock-comparison.json,0,json,changes[50].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[50].after.detail,19: (63) *(u32 *)(r7 +8) = r1
+v-container-6531-20261006/stock-comparison.json,0,json,changes[51].function,queue_work_on
+v-container-6531-20261006/stock-comparison.json,0,json,changes[51].before.function,queue_work_on
+v-container-6531-20261006/stock-comparison.json,0,json,changes[51].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[51].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[51].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[51].before.detail,access beyond struct list_head at off 0 size 320
+v-container-6531-20261006/stock-comparison.json,0,json,changes[51].after.function,queue_work_on
+v-container-6531-20261006/stock-comparison.json,0,json,changes[51].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[51].after.failure,other_verifier_or_interleaved
+v-container-6531-20261006/stock-comparison.json,0,json,changes[51].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[51].after.detail,"25: (db) r1 = atomic64_fetch_or((u64 *)(r7 +0), r1)"
+v-container-6531-20261006/stock-comparison.json,0,json,changes[52].function,restore_altstack
+v-container-6531-20261006/stock-comparison.json,0,json,changes[52].before.function,restore_altstack
+v-container-6531-20261006/stock-comparison.json,0,json,changes[52].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[52].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[52].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[52].before.detail,cannot access ptr member ss_sp with moff 0 in struct sigaltstack with off 0 size 24
+v-container-6531-20261006/stock-comparison.json,0,json,changes[52].after.function,restore_altstack
+v-container-6531-20261006/stock-comparison.json,0,json,changes[52].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[52].after.failure,native_kfunc_permission
+v-container-6531-20261006/stock-comparison.json,0,json,changes[52].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[52].after.detail,calling kernel function _copy_from_user is not allowed
+v-container-6531-20261006/stock-comparison.json,0,json,changes[53].function,sched_balance_trigger
+v-container-6531-20261006/stock-comparison.json,0,json,changes[53].before.function,sched_balance_trigger
+v-container-6531-20261006/stock-comparison.json,0,json,changes[53].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[53].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[53].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[53].before.detail,access beyond the end of member nr_running (mend:4) in struct rq with off 0 size 2944
+v-container-6531-20261006/stock-comparison.json,0,json,changes[53].after.function,sched_balance_trigger
+v-container-6531-20261006/stock-comparison.json,0,json,changes[53].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[53].after.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[53].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[53].after.detail,"R3 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+v-container-6531-20261006/stock-comparison.json,0,json,changes[54].function,serial8250_handle_irq
+v-container-6531-20261006/stock-comparison.json,0,json,changes[54].before.function,serial8250_handle_irq
+v-container-6531-20261006/stock-comparison.json,0,json,changes[54].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[54].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[54].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[54].before.detail,access beyond struct spinlock at off 0 size 528
+v-container-6531-20261006/stock-comparison.json,0,json,changes[54].after.function,serial8250_handle_irq
+v-container-6531-20261006/stock-comparison.json,0,json,changes[54].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[54].after.failure,native_kfunc_permission
+v-container-6531-20261006/stock-comparison.json,0,json,changes[54].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[54].after.detail,calling kernel function _raw_spin_lock_irqsave is not allowed
+v-container-6531-20261006/stock-comparison.json,0,json,changes[55].function,setup_new_exec
+v-container-6531-20261006/stock-comparison.json,0,json,changes[55].before.function,setup_new_exec
+v-container-6531-20261006/stock-comparison.json,0,json,changes[55].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[55].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[55].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[55].before.detail,cannot access ptr member vma with moff 0 in struct linux_binprm with off 0 size 408
+v-container-6531-20261006/stock-comparison.json,0,json,changes[55].after.function,setup_new_exec
+v-container-6531-20261006/stock-comparison.json,0,json,changes[55].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[55].after.failure,scalar_dereference
+v-container-6531-20261006/stock-comparison.json,0,json,changes[55].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[55].after.detail,R7 invalid mem access 'scalar'
+v-container-6531-20261006/stock-comparison.json,0,json,changes[56].function,shmem_init_fs_context
+v-container-6531-20261006/stock-comparison.json,0,json,changes[56].before.function,shmem_init_fs_context
+v-container-6531-20261006/stock-comparison.json,0,json,changes[56].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[56].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[56].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[56].before.detail,cannot access ptr member ops with moff 0 in struct fs_context with off 0 size 144
+v-container-6531-20261006/stock-comparison.json,0,json,changes[56].after.function,shmem_init_fs_context
+v-container-6531-20261006/stock-comparison.json,0,json,changes[56].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[56].after.failure,native_kfunc_permission
+v-container-6531-20261006/stock-comparison.json,0,json,changes[56].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[56].after.detail,calling kernel function __kmalloc_cache_noprof is not allowed
+v-container-6531-20261006/stock-comparison.json,0,json,changes[57].function,shrink_dentry_list
+v-container-6531-20261006/stock-comparison.json,0,json,changes[57].before.function,shrink_dentry_list
+v-container-6531-20261006/stock-comparison.json,0,json,changes[57].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[57].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[57].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[57].before.detail,cannot access ptr member next with moff 0 in struct list_head with off 0 size 16
+v-container-6531-20261006/stock-comparison.json,0,json,changes[57].after.function,shrink_dentry_list
+v-container-6531-20261006/stock-comparison.json,0,json,changes[57].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[57].after.failure,other_verifier_or_interleaved
+v-container-6531-20261006/stock-comparison.json,0,json,changes[57].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[57].after.detail,R1 must be referenced or trusted
+v-container-6531-20261006/stock-comparison.json,0,json,changes[58].function,signal_setup_done
+v-container-6531-20261006/stock-comparison.json,0,json,changes[58].before.function,signal_setup_done
+v-container-6531-20261006/stock-comparison.json,0,json,changes[58].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[58].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[58].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[58].before.detail,access beyond struct k_sigaction at off 0 size 88
+v-container-6531-20261006/stock-comparison.json,0,json,changes[58].after.function,signal_setup_done
+v-container-6531-20261006/stock-comparison.json,0,json,changes[58].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[58].after.failure,native_kfunc_permission
+v-container-6531-20261006/stock-comparison.json,0,json,changes[58].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[58].after.detail,calling kernel function force_sigsegv is not allowed
+v-container-6531-20261006/stock-comparison.json,0,json,changes[59].function,swake_up_locked
+v-container-6531-20261006/stock-comparison.json,0,json,changes[59].before.function,swake_up_locked
+v-container-6531-20261006/stock-comparison.json,0,json,changes[59].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[59].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[59].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[59].before.detail,access beyond struct raw_spinlock at off 0 size 24
+v-container-6531-20261006/stock-comparison.json,0,json,changes[59].after.function,swake_up_locked
+v-container-6531-20261006/stock-comparison.json,0,json,changes[59].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[59].after.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[59].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[59].after.detail,R9 is ptr_list_head invalid negative access: off=-8
+v-container-6531-20261006/stock-comparison.json,0,json,changes[60].function,swake_up_one
+v-container-6531-20261006/stock-comparison.json,0,json,changes[60].before.function,swake_up_one
+v-container-6531-20261006/stock-comparison.json,0,json,changes[60].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[60].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[60].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[60].before.detail,access beyond struct raw_spinlock at off 0 size 24
+v-container-6531-20261006/stock-comparison.json,0,json,changes[60].after.function,swake_up_one
+v-container-6531-20261006/stock-comparison.json,0,json,changes[60].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[60].after.failure,native_kfunc_permission
+v-container-6531-20261006/stock-comparison.json,0,json,changes[60].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[60].after.detail,calling kernel function _raw_spin_lock_irqsave is not allowed
+v-container-6531-20261006/stock-comparison.json,0,json,changes[61].function,tlb_finish_mmu
+v-container-6531-20261006/stock-comparison.json,0,json,changes[61].before.function,tlb_finish_mmu
+v-container-6531-20261006/stock-comparison.json,0,json,changes[61].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[61].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[61].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[61].before.detail,cannot access ptr member mm with moff 0 in struct mmu_gather with off 0 size 128
+v-container-6531-20261006/stock-comparison.json,0,json,changes[61].after.function,tlb_finish_mmu
+v-container-6531-20261006/stock-comparison.json,0,json,changes[61].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[61].after.failure,other_verifier_or_interleaved
+v-container-6531-20261006/stock-comparison.json,0,json,changes[61].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[61].after.detail,17: (7b) *(u64 *)(r7 +16) = r1
+v-container-6531-20261006/stock-comparison.json,0,json,changes[62].function,tlb_flush_mmu
+v-container-6531-20261006/stock-comparison.json,0,json,changes[62].before.function,tlb_flush_mmu
+v-container-6531-20261006/stock-comparison.json,0,json,changes[62].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[62].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[62].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[62].before.detail,cannot access ptr member mm with moff 0 in struct mmu_gather with off 0 size 128
+v-container-6531-20261006/stock-comparison.json,0,json,changes[62].after.function,tlb_flush_mmu
+v-container-6531-20261006/stock-comparison.json,0,json,changes[62].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[62].after.failure,native_kfunc_permission
+v-container-6531-20261006/stock-comparison.json,0,json,changes[62].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[62].after.detail,calling kernel function flush_tlb_mm_range is not allowed
+v-container-6531-20261006/stock-comparison.json,0,json,changes[63].function,tty_kref_put
+v-container-6531-20261006/stock-comparison.json,0,json,changes[63].before.function,tty_kref_put
+v-container-6531-20261006/stock-comparison.json,0,json,changes[63].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[63].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[63].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[63].before.detail,access beyond struct kref at off 0 size 616
+v-container-6531-20261006/stock-comparison.json,0,json,changes[63].after.function,tty_kref_put
+v-container-6531-20261006/stock-comparison.json,0,json,changes[63].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[63].after.failure,other_verifier_or_interleaved
+v-container-6531-20261006/stock-comparison.json,0,json,changes[63].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[63].after.detail,"15: (c3) r1 = atomic_fetch_add((u32 *)(r7 +0), r1)"
+v-container-6531-20261006/stock-comparison.json,0,json,changes[64].function,tty_wakeup
+v-container-6531-20261006/stock-comparison.json,0,json,changes[64].before.function,tty_wakeup
+v-container-6531-20261006/stock-comparison.json,0,json,changes[64].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[64].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[64].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[64].before.detail,access beyond struct kref at off 0 size 616
+v-container-6531-20261006/stock-comparison.json,0,json,changes[64].after.function,tty_wakeup
+v-container-6531-20261006/stock-comparison.json,0,json,changes[64].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[64].after.failure,native_kfunc_permission
+v-container-6531-20261006/stock-comparison.json,0,json,changes[64].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[64].after.detail,calling kernel function tty_ldisc_ref is not allowed
+v-container-6531-20261006/stock-comparison.json,0,json,changes[65].function,tty_write_lock
+v-container-6531-20261006/stock-comparison.json,0,json,changes[65].before.function,tty_write_lock
+v-container-6531-20261006/stock-comparison.json,0,json,changes[65].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[65].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[65].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[65].before.detail,access beyond struct kref at off 0 size 616
+v-container-6531-20261006/stock-comparison.json,0,json,changes[65].after.function,tty_write_lock
+v-container-6531-20261006/stock-comparison.json,0,json,changes[65].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[65].after.failure,native_kfunc_permission
+v-container-6531-20261006/stock-comparison.json,0,json,changes[65].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[65].after.detail,calling kernel function mutex_trylock is not allowed
+v-container-6531-20261006/stock-comparison.json,0,json,changes[66].function,unmap_region
+v-container-6531-20261006/stock-comparison.json,0,json,changes[66].before.function,unmap_region
+v-container-6531-20261006/stock-comparison.json,0,json,changes[66].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[66].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[66].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[66].before.detail,cannot access ptr member mas with moff 0 in struct unmap_desc with off 0 size 72
+v-container-6531-20261006/stock-comparison.json,0,json,changes[66].after.function,unmap_region
+v-container-6531-20261006/stock-comparison.json,0,json,changes[66].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[66].after.failure,native_kfunc_permission
+v-container-6531-20261006/stock-comparison.json,0,json,changes[66].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[66].after.detail,calling kernel function __tlb_gather_mmu is not allowed
+v-container-6531-20261006/stock-comparison.json,0,json,changes[67].function,unmap_vmas
+v-container-6531-20261006/stock-comparison.json,0,json,changes[67].before.function,unmap_vmas
+v-container-6531-20261006/stock-comparison.json,0,json,changes[67].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[67].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[67].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[67].before.detail,cannot access ptr member mm with moff 0 in struct mmu_gather with off 0 size 128
+v-container-6531-20261006/stock-comparison.json,0,json,changes[67].after.function,unmap_vmas
+v-container-6531-20261006/stock-comparison.json,0,json,changes[67].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[67].after.failure,native_kfunc_permission
+v-container-6531-20261006/stock-comparison.json,0,json,changes[67].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[67].after.detail,calling kernel function __zap_vma_range is not allowed
+v-container-6531-20261006/stock-comparison.json,0,json,changes[68].function,unmapped_area_topdown
+v-container-6531-20261006/stock-comparison.json,0,json,changes[68].before.function,unmapped_area_topdown
+v-container-6531-20261006/stock-comparison.json,0,json,changes[68].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[68].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[68].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[68].before.detail,access beyond the end of member flags (mend:8) in struct vm_unmapped_area_info with off 0 size 56
+v-container-6531-20261006/stock-comparison.json,0,json,changes[68].after.function,unmapped_area_topdown
+v-container-6531-20261006/stock-comparison.json,0,json,changes[68].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[68].after.failure,scalar_dereference
+v-container-6531-20261006/stock-comparison.json,0,json,changes[68].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[68].after.detail,R2 invalid mem access 'scalar'
+v-container-6531-20261006/stock-comparison.json,0,json,changes[69].function,up_read
+v-container-6531-20261006/stock-comparison.json,0,json,changes[69].before.function,up_read
+v-container-6531-20261006/stock-comparison.json,0,json,changes[69].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[69].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[69].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[69].before.detail,access beyond struct (anon) at off 0 size 32
+v-container-6531-20261006/stock-comparison.json,0,json,changes[69].after.function,up_read
+v-container-6531-20261006/stock-comparison.json,0,json,changes[69].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[69].after.failure,other_verifier_or_interleaved
+v-container-6531-20261006/stock-comparison.json,0,json,changes[69].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[69].after.detail,"15: (db) r1 = atomic64_fetch_add((u64 *)(r7 +0), r1)"
+v-container-6531-20261006/stock-comparison.json,0,json,changes[70].function,up_write
+v-container-6531-20261006/stock-comparison.json,0,json,changes[70].before.function,up_write
+v-container-6531-20261006/stock-comparison.json,0,json,changes[70].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[70].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[70].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[70].before.detail,access beyond struct (anon) at off 0 size 32
+v-container-6531-20261006/stock-comparison.json,0,json,changes[70].after.function,up_write
+v-container-6531-20261006/stock-comparison.json,0,json,changes[70].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[70].after.failure,other_verifier_or_interleaved
+v-container-6531-20261006/stock-comparison.json,0,json,changes[70].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[70].after.detail,15: (7b) *(u64 *)(r7 +8) = r1
+v-container-6531-20261006/stock-comparison.json,0,json,changes[71].function,update_dl_rq_load_avg
+v-container-6531-20261006/stock-comparison.json,0,json,changes[71].before.function,update_dl_rq_load_avg
+v-container-6531-20261006/stock-comparison.json,0,json,changes[71].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[71].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[71].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[71].before.detail,access beyond the end of member nr_running (mend:4) in struct rq with off 0 size 2944
+v-container-6531-20261006/stock-comparison.json,0,json,changes[71].after.function,update_dl_rq_load_avg
+v-container-6531-20261006/stock-comparison.json,0,json,changes[71].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[71].after.failure,other_verifier_or_interleaved
+v-container-6531-20261006/stock-comparison.json,0,json,changes[71].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[71].after.detail,22: (7b) *(u64 *)(r7 +2752) = r1
+v-container-6531-20261006/stock-comparison.json,0,json,changes[72].function,update_group_capacity
+v-container-6531-20261006/stock-comparison.json,0,json,changes[72].before.function,update_group_capacity
+v-container-6531-20261006/stock-comparison.json,0,json,changes[72].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[72].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[72].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[72].before.detail,cannot access ptr member parent with moff 0 in struct sched_domain with off 0 size 168
+v-container-6531-20261006/stock-comparison.json,0,json,changes[72].after.function,update_group_capacity
+v-container-6531-20261006/stock-comparison.json,0,json,changes[72].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[72].after.failure,other_verifier_or_interleaved
+v-container-6531-20261006/stock-comparison.json,0,json,changes[72].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[72].after.detail,35: (7b) *(u64 *)(r5 +32) = r0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[73].function,update_other_load_avgs
+v-container-6531-20261006/stock-comparison.json,0,json,changes[73].before.function,update_other_load_avgs
+v-container-6531-20261006/stock-comparison.json,0,json,changes[73].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[73].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[73].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[73].before.detail,access beyond the end of member nr_running (mend:4) in struct rq with off 0 size 2944
+v-container-6531-20261006/stock-comparison.json,0,json,changes[73].after.function,update_other_load_avgs
+v-container-6531-20261006/stock-comparison.json,0,json,changes[73].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[73].after.failure,native_kfunc_permission
+v-container-6531-20261006/stock-comparison.json,0,json,changes[73].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[73].after.detail,calling kernel function update_rt_rq_load_avg is not allowed
+v-container-6531-20261006/stock-comparison.json,0,json,changes[74].function,update_rq_clock
+v-container-6531-20261006/stock-comparison.json,0,json,changes[74].before.function,update_rq_clock
+v-container-6531-20261006/stock-comparison.json,0,json,changes[74].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[74].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[74].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[74].before.detail,access beyond the end of member nr_running (mend:4) in struct rq with off 0 size 2944
+v-container-6531-20261006/stock-comparison.json,0,json,changes[74].after.function,update_rq_clock
+v-container-6531-20261006/stock-comparison.json,0,json,changes[74].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[74].after.failure,other_verifier_or_interleaved
+v-container-6531-20261006/stock-comparison.json,0,json,changes[74].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[74].after.detail,18: (63) *(u32 *)(r7 +2528) = r1
+v-container-6531-20261006/stock-comparison.json,0,json,changes[75].function,update_rt_rq_load_avg
+v-container-6531-20261006/stock-comparison.json,0,json,changes[75].before.function,update_rt_rq_load_avg
+v-container-6531-20261006/stock-comparison.json,0,json,changes[75].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[75].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[75].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[75].before.detail,access beyond the end of member nr_running (mend:4) in struct rq with off 0 size 2944
+v-container-6531-20261006/stock-comparison.json,0,json,changes[75].after.function,update_rt_rq_load_avg
+v-container-6531-20261006/stock-comparison.json,0,json,changes[75].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[75].after.failure,other_verifier_or_interleaved
+v-container-6531-20261006/stock-comparison.json,0,json,changes[75].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[75].after.detail,22: (7b) *(u64 *)(r7 +2688) = r1
+v-container-6531-20261006/stock-comparison.json,0,json,changes[76].function,vm_unmapped_area
+v-container-6531-20261006/stock-comparison.json,0,json,changes[76].before.function,vm_unmapped_area
+v-container-6531-20261006/stock-comparison.json,0,json,changes[76].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[76].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[76].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[76].before.detail,access beyond the end of member flags (mend:8) in struct vm_unmapped_area_info with off 0 size 56
+v-container-6531-20261006/stock-comparison.json,0,json,changes[76].after.function,vm_unmapped_area
+v-container-6531-20261006/stock-comparison.json,0,json,changes[76].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[76].after.failure,native_kfunc_permission
+v-container-6531-20261006/stock-comparison.json,0,json,changes[76].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[76].after.detail,calling kernel function unmapped_area_topdown is not allowed
+v-container-6531-20261006/stock-comparison.json,0,json,changes[77].function,vma_expand
+v-container-6531-20261006/stock-comparison.json,0,json,changes[77].before.function,vma_expand
+v-container-6531-20261006/stock-comparison.json,0,json,changes[77].before.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[77].before.failure,typed_container_offset
+v-container-6531-20261006/stock-comparison.json,0,json,changes[77].before.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[77].before.detail,cannot access ptr member mm with moff 0 in struct vma_merge_struct with off 0 size 136
+v-container-6531-20261006/stock-comparison.json,0,json,changes[77].after.function,vma_expand
+v-container-6531-20261006/stock-comparison.json,0,json,changes[77].after.accepted,0
+v-container-6531-20261006/stock-comparison.json,0,json,changes[77].after.failure,native_kfunc_permission
+v-container-6531-20261006/stock-comparison.json,0,json,changes[77].after.diagnostic_kind,verifier
+v-container-6531-20261006/stock-comparison.json,0,json,changes[77].after.detail,calling kernel function __vma_start_write is not allowed
+v-container-6531-20261006/summary.json,0,json,canonical,6531fb1b5
+v-container-6531-20261006/summary.json,0,json,runtime,unified-db39f5fc
+v-container-6531-20261006/summary.json,0,json,compiler_base,db39f5fc
+v-container-6531-20261006/summary.json,0,json,candidate_source,8de8e4de
+v-container-6531-20261006/summary.json,0,json,cohort,1006
+v-container-6531-20261006/summary.json,0,json,freshly_recompiled,120
+v-container-6531-20261006/summary.json,0,json,recorded_outcomes_reused,886
+v-container-6531-20261006/summary.json,0,json,built,790
+v-container-6531-20261006/summary.json,0,json,accepted,22
+v-container-6531-20261006/summary.json,0,json,classes.control.c,526
+v-container-6531-20261006/summary.json,0,json,classes.control.b,41
+v-container-6531-20261006/summary.json,0,json,classes.control.a,201
+v-container-6531-20261006/summary.json,0,json,classes.candidate.c,590
+v-container-6531-20261006/summary.json,0,json,classes.candidate.b,43
+v-container-6531-20261006/summary.json,0,json,classes.candidate.a,135
+v-container-6531-20261006/summary.json,0,json,target_accepted,0
+v-container-6531-20261006/summary.json,0,json,target_classes.a,54
+v-container-6531-20261006/summary.json,0,json,target_classes.c,64
+v-container-6531-20261006/summary.json,0,json,target_classes.b,2
+v-container-6531-20261006/summary.json,0,json,first_container_error_cleared,73
+v-container-6531-20261006/summary.json,0,json,target_executable_equal,120
+v-container-6531-20261006/summary.json,0,json,target_whole_equal,42
+v-container-6531-20261006/summary.json,0,json,admission_gain,0
+v-container-6531-20261006/summary.json,0,json,composed_gain,0
+v-container-6531-20261006/summary.json,0,json,composed.cohort,1006
+v-container-6531-20261006/summary.json,0,json,composed.built,790
+v-container-6531-20261006/summary.json,0,json,composed.accepted,22
+v-container-6531-20261006/summary.json,0,json,composed.load_attempted,22
+v-container-6531-20261006/summary.json,0,json,composed.loaded,22
+v-container-6531-20261006/summary.json,0,json,composed.bound,22
+v-container-6531-20261006/summary.json,0,json,composed.running,21
+v-container-6531-20261006/summary.json,0,json,composed.exercised,21
+v-container-6531-20261006/summary.json,0,json,composed.compiled_calls,4957
+v-container-6531-20261006/summary.json,0,json,composed.fallbacks,0
+v-container-6531-20261006/summary.json,0,json,composed.typed_lease_present,true
+v-container-6531-20261006/summary.json,0,json,composed.native_control_equal,true
+v-container-6531-20261006/summary.json,0,json,composed.component,true
+v-container-6531-20261006/summary.json,0,json,composed.note,"Exact admitted objects, native bindings emitted by LLVM."
+v-container-6531-20261006/summary.json,0,json,composed.workload_ok,true
+v-container-6531-20261006/summary.json,0,json,composed.clusters.length,40
+v-container-6531-20261006/summary.json,0,json,composed.clusters[0].stage,load
+v-container-6531-20261006/summary.json,0,json,composed.clusters[0].failure,native_kfunc_permission
+v-container-6531-20261006/summary.json,0,json,composed.clusters[0].functions,270
+v-container-6531-20261006/summary.json,0,json,composed.clusters[1].stage,load
+v-container-6531-20261006/summary.json,0,json,composed.clusters[1].failure,store_at_verifier_log_end
+v-container-6531-20261006/summary.json,0,json,composed.clusters[1].functions,89
+v-container-6531-20261006/summary.json,0,json,composed.clusters[2].stage,load
+v-container-6531-20261006/summary.json,0,json,composed.clusters[2].failure,scalar_dereference
+v-container-6531-20261006/summary.json,0,json,composed.clusters[2].functions,83
+v-container-6531-20261006/summary.json,0,json,composed.clusters[3].stage,load
+v-container-6531-20261006/summary.json,0,json,composed.clusters[3].failure,atomic_at_verifier_log_end
+v-container-6531-20261006/summary.json,0,json,composed.clusters[3].functions,56
+v-container-6531-20261006/summary.json,0,json,composed.clusters[4].stage,load
+v-container-6531-20261006/summary.json,0,json,composed.clusters[4].failure,typed_container_offset
+v-container-6531-20261006/summary.json,0,json,composed.clusters[4].functions,47
+v-container-6531-20261006/summary.json,0,json,composed.clusters[5].stage,load
+v-container-6531-20261006/summary.json,0,json,composed.clusters[5].failure,other_verifier_or_interleaved
+v-container-6531-20261006/summary.json,0,json,composed.clusters[5].functions,40
+v-container-6531-20261006/summary.json,0,json,composed.clusters[6].stage,codegen
+v-container-6531-20261006/summary.json,0,json,composed.clusters[6].failure,call_argument_limit
+v-container-6531-20261006/summary.json,0,json,composed.clusters[6].functions,38
+v-container-6531-20261006/summary.json,0,json,composed.clusters[7].stage,load
+v-container-6531-20261006/summary.json,0,json,composed.clusters[7].failure,scalar_for_pointer_argument
+v-container-6531-20261006/summary.json,0,json,composed.clusters[7].functions,31
+v-container-6531-20261006/summary.json,0,json,composed.clusters[8].stage,codegen
+v-container-6531-20261006/summary.json,0,json,composed.clusters[8].failure,<inline asm>:1:2: error: invalid register/token name
+v-container-6531-20261006/summary.json,0,json,composed.clusters[8].functions,28
+v-container-6531-20261006/summary.json,0,json,composed.clusters[9].stage,load
+v-container-6531-20261006/summary.json,0,json,composed.clusters[9].failure,btf_argument_type_incomplete
+v-container-6531-20261006/summary.json,0,json,composed.clusters[9].functions,27
+v-container-6531-20261006/summary.json,0,json,composed.clusters[10].stage,entry
+v-container-6531-20261006/summary.json,0,json,composed.clusters[10].failure,LLVM ERROR: publish_entry_nonstruct_pointer_result
+v-container-6531-20261006/summary.json,0,json,composed.clusters[10].functions,26
+v-container-6531-20261006/summary.json,0,json,composed.clusters[11].stage,load
+v-container-6531-20261006/summary.json,0,json,composed.clusters[11].failure,unsupported_call_abi
+v-container-6531-20261006/summary.json,0,json,composed.clusters[11].functions,23
+v-container-6531-20261006/summary.json,0,json,composed.clusters[12].stage,codegen
+v-container-6531-20261006/summary.json,0,json,composed.clusters[12].failure,bpf_stack_limit
+v-container-6531-20261006/summary.json,0,json,composed.clusters[12].functions,22
+v-container-6531-20261006/summary.json,0,json,composed.clusters[13].stage,load
+v-container-6531-20261006/summary.json,0,json,composed.clusters[13].failure,recursive_bpf_call
+v-container-6531-20261006/summary.json,0,json,composed.clusters[13].functions,22
+v-container-6531-20261006/summary.json,0,json,composed.clusters[14].stage,entry
+v-container-6531-20261006/summary.json,0,json,composed.clusters[14].failure,native_btf_function_count_0
+v-container-6531-20261006/summary.json,0,json,composed.clusters[14].functions,18
+v-container-6531-20261006/summary.json,0,json,composed.clusters[15].stage,load
+v-container-6531-20261006/summary.json,0,json,composed.clusters[15].failure,kernel_call_limit
+v-container-6531-20261006/summary.json,0,json,composed.clusters[15].functions,18
+v-container-6531-20261006/summary.json,0,json,composed.clusters[16].stage,load
+v-container-6531-20261006/summary.json,0,json,composed.clusters[16].failure,native_readonly_access
+v-container-6531-20261006/summary.json,0,json,composed.clusters[16].functions,17
+v-container-6531-20261006/summary.json,0,json,composed.clusters[17].stage,codegen
+v-container-6531-20261006/summary.json,0,json,composed.clusters[17].failure,register_constraint_output:{cx}
+v-container-6531-20261006/summary.json,0,json,composed.clusters[17].functions,15
+v-container-6531-20261006/summary.json,0,json,composed.clusters[18].stage,entry
+v-container-6531-20261006/summary.json,0,json,composed.clusters[18].failure,native_argument_count
+v-container-6531-20261006/summary.json,0,json,composed.clusters[18].functions,14
+v-container-6531-20261006/summary.json,0,json,composed.clusters[19].stage,load
+v-container-6531-20261006/summary.json,0,json,composed.clusters[19].failure,bounds_or_loop
+v-container-6531-20261006/summary.json,0,json,composed.clusters[19].functions,13
+v-container-6531-20261006/summary.json,0,json,composed.clusters[20].stage,load
+v-container-6531-20261006/summary.json,0,json,composed.clusters[20].failure,pointer_integer_operation
+v-container-6531-20261006/summary.json,0,json,composed.clusters[20].functions,13
+v-container-6531-20261006/summary.json,0,json,composed.clusters[21].stage,extract
+v-container-6531-20261006/summary.json,0,json,composed.clusters[21].failure,unavailable_native_import
+v-container-6531-20261006/summary.json,0,json,composed.clusters[21].functions,11
+v-container-6531-20261006/summary.json,0,json,composed.clusters[22].stage,codegen
+v-container-6531-20261006/summary.json,0,json,composed.clusters[22].failure,return_size_limit
+v-container-6531-20261006/summary.json,0,json,composed.clusters[22].functions,10
+v-container-6531-20261006/summary.json,0,json,composed.clusters[23].stage,codegen
+v-container-6531-20261006/summary.json,0,json,composed.clusters[23].failure,register_constraint_output:{rsp}
+v-container-6531-20261006/summary.json,0,json,composed.clusters[23].functions,8
+v-container-6531-20261006/summary.json,0,json,composed.clusters[24].stage,load
+v-container-6531-20261006/summary.json,0,json,composed.clusters[24].failure,nullable_pointer_access
+v-container-6531-20261006/summary.json,0,json,composed.clusters[24].functions,7
+v-container-6531-20261006/summary.json,0,json,composed.clusters[25].stage,load
+v-container-6531-20261006/summary.json,0,json,composed.clusters[25].failure,unknown_effect_pointer
+v-container-6531-20261006/summary.json,0,json,composed.clusters[25].functions,5
+v-container-6531-20261006/summary.json,0,json,composed.clusters[26].stage,entry
+v-container-6531-20261006/summary.json,0,json,composed.clusters[26].failure,native_parameter_type
+v-container-6531-20261006/summary.json,0,json,composed.clusters[26].functions,4
+v-container-6531-20261006/summary.json,0,json,composed.clusters[27].stage,codegen
+v-container-6531-20261006/summary.json,0,json,composed.clusters[27].failure,"error: invalid operand in inline asm: 'shrl $$12,${0:k}"
+v-container-6531-20261006/summary.json,0,json,composed.clusters[27].functions,4
+v-container-6531-20261006/summary.json,0,json,composed.clusters[28].stage,load
+v-container-6531-20261006/summary.json,0,json,composed.clusters[28].failure,global_argument_type_unsupported
+v-container-6531-20261006/summary.json,0,json,composed.clusters[28].functions,4
+v-container-6531-20261006/summary.json,0,json,composed.clusters[29].stage,lower
+v-container-6531-20261006/summary.json,0,json,composed.clusters[29].failure,invalid_no_cfi_record
+v-container-6531-20261006/summary.json,0,json,composed.clusters[29].functions,3
+v-container-6531-20261006/summary.json,0,json,composed.clusters[30].stage,codegen
+v-container-6531-20261006/summary.json,0,json,composed.clusters[30].failure,dynamic_stack_allocation
+v-container-6531-20261006/summary.json,0,json,composed.clusters[30].functions,3
+v-container-6531-20261006/summary.json,0,json,composed.clusters[31].stage,codegen
+v-container-6531-20261006/summary.json,0,json,composed.clusters[31].failure,register_constraint_input:{ax}
+v-container-6531-20261006/summary.json,0,json,composed.clusters[31].functions,3
+v-container-6531-20261006/summary.json,0,json,composed.clusters[32].stage,codegen
+v-container-6531-20261006/summary.json,0,json,composed.clusters[32].failure,register_constraint_input:{cx}
+v-container-6531-20261006/summary.json,0,json,composed.clusters[32].functions,3
+v-container-6531-20261006/summary.json,0,json,composed.clusters[33].stage,load
+v-container-6531-20261006/summary.json,0,json,composed.clusters[33].failure,koperation_permission
+v-container-6531-20261006/summary.json,0,json,composed.clusters[33].functions,3
+v-container-6531-20261006/summary.json,0,json,composed.clusters[34].stage,entry
+v-container-6531-20261006/summary.json,0,json,composed.clusters[34].failure,native_return_type
+v-container-6531-20261006/summary.json,0,json,composed.clusters[34].functions,2
+v-container-6531-20261006/summary.json,0,json,composed.clusters[35].stage,lower
+v-container-6531-20261006/summary.json,0,json,composed.clusters[35].failure,"LLVM ERROR: Broken module found, compilation aborted!"
+v-container-6531-20261006/summary.json,0,json,composed.clusters[35].functions,1
+v-container-6531-20261006/summary.json,0,json,composed.clusters[36].stage,codegen
+v-container-6531-20261006/summary.json,0,json,composed.clusters[36].failure,"error: invalid operand in inline asm: 'movl %es,${0:k}' at line 2149298455"
+v-container-6531-20261006/summary.json,0,json,composed.clusters[36].functions,1
+v-container-6531-20261006/summary.json,0,json,composed.clusters[37].stage,codegen
+v-container-6531-20261006/summary.json,0,json,composed.clusters[37].failure,"error: invalid operand in inline asm: 'movl %fs,${0:k}' at line 2148203989"
+v-container-6531-20261006/summary.json,0,json,composed.clusters[37].functions,1
+v-container-6531-20261006/summary.json,0,json,composed.clusters[38].stage,codegen
+v-container-6531-20261006/summary.json,0,json,composed.clusters[38].failure,register_constraint_output:{ax}
+v-container-6531-20261006/summary.json,0,json,composed.clusters[38].functions,1
+v-container-6531-20261006/summary.json,0,json,composed.clusters[39].stage,workload
+v-container-6531-20261006/summary.json,0,json,composed.clusters[39].failure,not_exercised
+v-container-6531-20261006/summary.json,0,json,composed.clusters[39].functions,1
+v-container-6531-20261006/summary.json,0,json,form_audit.objects,790
+v-container-6531-20261006/summary.json,0,json,form_audit.functions,2639
+v-container-6531-20261006/summary.json,0,json,form_audit.published_exits,790
+v-container-6531-20261006/summary.json,0,json,form_audit.koperation_sidecars,50
+v-container-6531-20261006/summary.json,0,json,form_audit.noreturn_terminals.length,1
+v-container-6531-20261006/summary.json,0,json,form_audit.noreturn_terminals[0].length,3
+v-container-6531-20261006/summary.json,0,json,form_audit.noreturn_terminals[0][0],__get_user_pages
+v-container-6531-20261006/summary.json,0,json,form_audit.noreturn_terminals[0][1],__get_user_pages
+v-container-6531-20261006/summary.json,0,json,form_audit.noreturn_terminals[0][2],bpf_ebpfos_effect_fatal_bug
+v-container-6531-20261006/summary.json,0,json,form_audit.failures.length,0
+v-container-6531-20261006/syscall-control-guest.txt,4,observation,text,libbpf: prog 'ebpfos_program': BPF program load failed: -EINVAL
+v-container-6531-20261006/syscall-control-guest.txt,5,observation,text,libbpf: prog 'ebpfos_program': failed to load: -EINVAL
+v-container-6531-20261006/syscall-control-guest.txt,6,observation,text,libbpf: failed to load object '/objects/1320__unit__closure.o'
+v-container-6531-20261006/syscall-control-guest.txt,15,observation,text,Caller passes invalid args into func#2 ('__x64_sys_arch_prctl')
+v-container-6531-20261006/syscall-control-guest.txt,16,observation,text,processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+v-container-6531-20261006/syscall-control-guest.txt,19,observation,text,PROGRAM ebpfos_program FAIL fd=-2
+v-container-6531-20261006/syscall-control-guest.txt,19,field,fd,-2
+v-container-6531-20261006/syscall-control-guest.txt,20,observation,text,LOAD_RESULT -22
+v-container-6531-20261006/test-abi-debug.log,1,observation,text,producer result argument named; private/global BTF matches callable visibility; idempotent; executable bytes unchanged
+v-container-6531-20261006/test-abi-finalizer.log,1,observation,text,producer result argument named; private/global BTF matches callable visibility; idempotent; executable bytes unchanged
+v-container-6531-20261006.tar.gz:artifact-counts,0,json,regular_files,5770
+v-container-6531-20261006.tar.gz:artifact-counts,0,json,member_bytes,280080380
+v-container-6531-20261006.tar.gz:artifact-counts,0,json,extensions..txt,12
+v-container-6531-20261006.tar.gz:artifact-counts,0,json,extensions..so,20
+v-container-6531-20261006.tar.gz:artifact-counts,0,json,extensions..py,12
+v-container-6531-20261006.tar.gz:artifact-counts,0,json,extensions..log,2238
+v-container-6531-20261006.tar.gz:artifact-counts,0,json,extensions..stdout,2214
+v-container-6531-20261006.tar.gz:artifact-counts,0,json,extensions..json,1059
+v-container-6531-20261006.tar.gz:artifact-counts,0,json,extensions..tsv,19
+v-container-6531-20261006.tar.gz:artifact-counts,0,json,extensions..o,120
+v-container-6531-20261006.tar.gz:artifact-counts,0,json,extensions..cpp,29
+v-container-6531-20261006.tar.gz:artifact-counts,0,json,extensions..h,31
+v-container-6531-20261006.tar.gz:artifact-counts,0,json,extensions.[no suffix],4
+v-container-6531-20261006.tar.gz:artifact-counts,0,json,extensions..sha256,2
+v-container-6531-20261006.tar.gz:artifact-counts,0,json,extensions..jsonl,1
+v-container-6531-20261006.tar.gz:artifact-counts,0,json,extensions..bc,5
+v-container-6531-20261006.tar.gz:artifact-counts,0,json,extensions..gz,1
+v-container-6531-20261006.tar.gz:artifact-counts,0,json,extensions..c,2
+v-container-6531-20261006.tar.gz:artifact-counts,0,json,extensions..sh,1
+v-container-6531-20261006.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,20
+v-container-6531-20261006.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,120

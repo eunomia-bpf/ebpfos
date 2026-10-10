@@ -34,23 +34,26 @@ Observed results (source statements, including failed attempts):
 - `v-pointer-merges-6531-20261006/archive-content.sha256.json`: compiler/btf_container_pass.cpp=622d1d629bd801ad959498f90b9a8ebfa47c64e41049fba221e0518feb9e6b18
 - `v-pointer-merges-6531-20261006/archive-content.sha256.json`: compiler/btf_type_pass.cpp=0cdbe1839e4f6159d9d19922785b12fdf60df7286f49fdf2dd362f2b129404a9
 - `v-pointer-merges-6531-20261006/archive-content.sha256.json`: driver/compose_admitted.c=2d5b31ddb3b16785bf7005dbecbdfe387c7cc0c5cf25c8a7dcfb611780f26e92
-- `v-pointer-merges-6531-20261006/whole-0.log`: indirect_candidates	tty_ldisc_failto	2934	2	struct.tty_ldisc_ops:2
-- `v-pointer-merges-6531-20261006/whole-0.log`: indirect_candidates	input_pass_values	3613	74	type
-- `v-pointer-merges-6531-20261006/whole-0.log`: indirect_candidates	input_pass_values	3614	74	type
+- `v-pointer-merges-6531-20261006.tar.gz:artifact-counts`: member_bytes=84557342
+- `v-pointer-merges-6531-20261006.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=21
+- `v-pointer-merges-6531-20261006.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=84
 
-The extract contains 55,285 observation/field/table rows from 1171 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 61,342 observation/field/table rows from 1172 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Inspection listed 8,096 regular files and read 4,561 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 8,096 regular files and read 4,562 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Reader inspection version: 9.
 
 Extraction limitations; raw is retained for further review:
 
-- v-pointer-merges-6531-20261006/compiler/native-addresses.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - v-pointer-merges-6531-20261006/native-noreturn-flags.tsv: no unambiguous named header; cells retained by position, column meanings need review
 
-CSV extracts: [v-pointer-merges-6531-20261006.tar.gz.001.csv](v-pointer-merges-6531-20261006.tar.gz.001.csv), [v-pointer-merges-6531-20261006.tar.gz.002.csv](v-pointer-merges-6531-20261006.tar.gz.002.csv), [v-pointer-merges-6531-20261006.tar.gz.003.csv](v-pointer-merges-6531-20261006.tar.gz.003.csv), [v-pointer-merges-6531-20261006.tar.gz.004.csv](v-pointer-merges-6531-20261006.tar.gz.004.csv), [v-pointer-merges-6531-20261006.tar.gz.005.csv](v-pointer-merges-6531-20261006.tar.gz.005.csv), [v-pointer-merges-6531-20261006.tar.gz.006.csv](v-pointer-merges-6531-20261006.tar.gz.006.csv), [v-pointer-merges-6531-20261006.tar.gz.007.csv](v-pointer-merges-6531-20261006.tar.gz.007.csv).
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
+
+CSV extracts: [v-pointer-merges-6531-20261006.tar.gz.001.csv](v-pointer-merges-6531-20261006.tar.gz.001.csv), [v-pointer-merges-6531-20261006.tar.gz.002.csv](v-pointer-merges-6531-20261006.tar.gz.002.csv), [v-pointer-merges-6531-20261006.tar.gz.003.csv](v-pointer-merges-6531-20261006.tar.gz.003.csv), [v-pointer-merges-6531-20261006.tar.gz.004.csv](v-pointer-merges-6531-20261006.tar.gz.004.csv), [v-pointer-merges-6531-20261006.tar.gz.005.csv](v-pointer-merges-6531-20261006.tar.gz.005.csv), [v-pointer-merges-6531-20261006.tar.gz.006.csv](v-pointer-merges-6531-20261006.tar.gz.006.csv), [v-pointer-merges-6531-20261006.tar.gz.007.csv](v-pointer-merges-6531-20261006.tar.gz.007.csv), [v-pointer-merges-6531-20261006.tar.gz.008.csv](v-pointer-merges-6531-20261006.tar.gz.008.csv).
