@@ -1,36 +1,15 @@
-# px1-pipe-growth-writer-chain-20261010a
+# Two added pipe slots resume two already sleeping writers
 
-Recorded 2026-10-10 from `results/px1-pipe-growth-writer-chain-20261010a`. Run date 2026-10-10 (name); lane PX1. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/px1-pipe-growth-writer-chain-20261010a/`. Native GCC/G++ 13.3 module/client run four-vCPU/512-MiB QEMU 8.2.2 KVM on existing Linux 7.1.8-b809cfaaf37b-dirty #63. [Commands](px1-pipe-growth-writer-chain-20261010a.commands.csv) preserve the actual runner invocation. [Cases](px1-pipe-growth-writer-chain-20261010a.cases.csv) retain two/three writers, short/page chunks, two hold durations and repetitions, parked/grown/held/joined snapshots, actual thread results, byte history and successful guest exit.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is px1 pipe growth writer chain 20261010a. The commands, tables and diagnostics below define the recoverable scope.
+The client fills a two-slot pipe with old pages. Native worker threads each enter one real `kernel_write`, initially sleeping on original exclusive wait entries in observed queue order. Growth to four slots, before any read, lets the first two writers finish and consumes both new slots even for short chunks. With a third writer, its original waiter/function remains parked across the held interval; only a subsequent read releases it. Final joined threads each return their requested write length, and draining through EOF retains old pages followed by the worker payloads in the observed order.
 
-Recorded command/input/tool observations:
+The [serial reassembly](px1-pipe-growth-writer-chain-20261010a.serial-reassembly.csv) retains an input-device notice interrupting received bytes and a watchdog notice interrupting a completion field. Only their exact insertions are removed from the complete console; the line-filtered summary alone omits continuation fields. The reconstructed fields agree with the producer's independently extracted cases. The watchdog cause remains untraced.
 
-- `px1-pipe-growth-writer-chain-20261010a/console.log.gz`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+The observer takes native mutex/wait locks for snapshots and edits no pipe or wait fields. Persistent completion and real thread joins precede release of its private writer reference, allowing the client's later close to produce EOF. Page IDs distinguish original pages from new ones only during their owned lifetimes. These snapshots show observed state and ordered instrumented windows, without counting every wake callback or tracing every intermediate scheduling event.
 
-Observed results (source statements, including failed attempts):
+Current assessment: this native control retains wake/progress consequences of finite ring capacity; numeric free bytes do not replace slot occupancy or entered-write ownership. It establishes no general fairness/FIFO proof, arbitrary concurrent history, allocation failure, eBPF replacement, old-code retirement, stock admission, timing guarantee or WK gain. The [prior sleeping-write record](px1-sleeping-pipe-ring-resize-20261010b.md) retains the related one-writer control; the [observer ownership lesson](../../lessons/inherited-barrier-pipe-writers-hid-child-failure.md) explains why its private writer reference must be released before EOF.
 
-- `px1-pipe-growth-writer-chain-20261010a/summary.txt`: PX1_ROW index=0 writers=2 chunk_bytes=1 hold_ms=3 repeat=0 worker0_pid=74 worker0_calls=1 worker0_returns=1 worker0_result=1 worker0_begin_ns=738179280 worker0_end_ns=738780490 worker1_pid=75 worker1_calls=1 worker1_returns=1 worker1_result=1 worker1_begin_ns=738575050 worker1_end_ns=738822980 worker2_pid=0 worker2_calls=0 worker2_returns=0 worker2_result=0 worker2_begin_ns=0 worker2_end_ns=0 parked_ring_size=2 parked_max_usage=2 parked_nr_accounted=2 parked_head=2 parked_tail=0 parked_slots=2 parked_bytes=8192 parked_ring_changed=0 parked_waiters=2 parked_waiter_mask=3 parked_done_mask=0 parked_observed_ns=738704630 parked_wait0_st
-- `px1-pipe-growth-writer-chain-20261010a/summary.txt`: PX1_ROW index=1 writers=2 chunk_bytes=1 hold_ms=3 repeat=1 worker0_pid=76 worker0_calls=1 worker0_returns=1 worker0_result=1 worker0_begin_ns=901566300 worker0_end_ns=902093180 worker1_pid=77 worker1_calls=1 worker1_returns=1 worker1_result=1 worker1_begin_ns=901878030 worker1_end_ns=902121060 worker2_pid=0 worker2_calls=0 worker2_returns=0 worker2_result=0 worker2_begin_ns=0 worker2_end_ns=0 parked_ring_size=2 parked_max_usage=2 parked_nr_accounted=2 parked_head=2 parked_tail=0 parked_slots=2 parked_bytes=8192 parked_ring_changed=0 parked_waiters=2 parked_waiter_mask=3 parked_done_mask=0 parked_observed_ns=902047520 parked_wait0_st
-- `px1-pipe-growth-writer-chain-20261010a/summary.txt`: PX1_ROW index=2 writers=2 chunk_bytes=1 hold_ms=20 repeat=0 worker0_pid=79 worker0_calls=1 worker0_returns=1 worker0_result=1 worker0_begin_ns=1060734370 worker0_end_ns=1061868850 worker1_pid=80 worker1_calls=1 worker1_returns=1 worker1_result=1 worker1_begin_ns=1061526180 worker1_end_ns=1062316550 worker2_pid=0 worker2_calls=0 worker2_returns=0 worker2_result=0 worker2_begin_ns=0 worker2_end_ns=0 parked_ring_size=2 parked_max_usage=2 parked_nr_accounted=2 parked_head=2 parked_tail=0 parked_slots=2 parked_bytes=8192 parked_ring_changed=0 parked_waiters=2 parked_waiter_mask=3 parked_done_mask=0 parked_observed_ns=1061591710 parked_wa
-- `px1-pipe-growth-writer-chain-20261010a/summary.txt.gz`: PX1_CLIENT cases=24 writes=60 completed_by_growth=48 held_writers=12 received_bytes=278688 status=pass
-- `px1-pipe-growth-writer-chain-20261010a/summary.txt.gz`: [    5.141631] PX1_RESULT cases=24 status=pass
-- `px1-pipe-growth-writer-chain-20261010a/summary.txt.gz`: PX1_EXIT=0
+Storage, date and raw status are in the [index](INDEX.md). Raw retirement follows publication of the analysis and all extracts, subject to age and active-use limits. No compiler or guest ran for this data review.
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 6 regular files and read 7 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 11.
-
-Table format revision: 2.
-
-CSV extracts: [px1-pipe-growth-writer-chain-20261010a.001.csv](px1-pipe-growth-writer-chain-20261010a.001.csv), [px1-pipe-growth-writer-chain-20261010a.002.csv](px1-pipe-growth-writer-chain-20261010a.002.csv), [px1-pipe-growth-writer-chain-20261010a.003.csv](px1-pipe-growth-writer-chain-20261010a.003.csv).
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.

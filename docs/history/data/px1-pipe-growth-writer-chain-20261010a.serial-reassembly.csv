@@ -1,0 +1,5 @@
+source,inserted_fragment,interpretation
+console.log.gz,"[    1.270460] input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input3
+",exact kernel notice removed solely to join interrupted user record
+console.log.gz,"[    2.416466] clocksource: Watchdog remote CPU 3 read timed out
+",exact kernel notice removed solely to join interrupted user record
