@@ -1,11 +1,23 @@
 # Parsed BTF does not make a kernel call available
 
+Resolved BTF types and function IDs do not establish that the stock verifier
+allows a call at a particular boot stage. Bootstrap needs the relevant
+registration as well as type data, and registration still leaves ownership
+and execution-context checks intact.
+
+## What happened
+
 The [early BTF prototype](../../experiments/proto/bootstrap-btf-kfunc/README.md)
 parsed the native test kernel's 2,418,571-byte BTF before workqueue
 initialization. Both RCU function IDs had already been resolved at image link
 time. A two-instruction constant component admitted and executed at all seven
 boot observations, so the allocator, verifier and JIT could perform this small
 load throughout the test.
+On 2026-10-10 [71f5e770](https://github.com/eunomia-bpf/ebpfos/commit/71f5e770)
+recorded Clang/LLD 18.1.3 and pahole 1.25, source kernel `c8da94d59`,
+guest `Linux 7.1.8-px3-boot-btf #1 SMP PREEMPT`, four-vCPU KVM/512 MiB.
+The native carrier uses image-linked BTF IDs and existing `bpf_check`/JIT,
+executing admitted programs directly without descriptor publication.
 
 Nevertheless, the four-instruction balanced RCU component rejected with
 `-EACCES` and `calling kernel function bpf_rcu_read_lock is not allowed` at
@@ -18,15 +30,55 @@ the unowned unlock rejected with `unmatched rcu read unlock`, and the unfinished
 scope rejected at `BPF_EXIT`, both with `-EINVAL`. Registration did not bypass
 the verifier's RCU state checks.
 
-Bootstrap planning must include allowed-call registration, not merely BTF
-parsing and symbol binding. The observed late initcall position is an existing
-Linux initialization order, not a proof that registration inherently requires
-all preceding boot services. This control did not move registration earlier
-or measure the prerequisites of pointer-taking or sleepable calls. The native
-RCU witnesses are not single-instruction KOperations or an end-state runtime.
-
 One four-vCPU KVM boot produced 28 admission observations and nine admitted
 executions. The print-only verifier diagnostic observer changed no admission
 rule, analysis or budget. Exact source/compiler identity, overlay and compressed
 serial evidence are in
 `results/px3-bootstrap-btf-kfunc-20261010-02/`.
+All nine admitted executions preserved IRQ/preemption state; invalid scopes
+never executed. The [history report](../history/2026-10-10-proto-bootstrap-btf-kfunc-rounds.md)
+retains the full controls. Initial native build failure remains in run `-01`.
+
+## Root cause
+
+BTF describes a callable type, while allowed-call registration determines
+whether this program kind may invoke it. The before/after observation keeps
+bytecode and IDs equal and isolates that registration dependency. Ownership
+checks then distinguish balanced scopes from unowned or unfinished ones.
+The observed late initcall position is Linux's existing initialization
+order, not proof that registration needs every preceding boot service.
+
+## Options and trade-offs
+
+Waiting for stock registration preserves acceptance and scope checks but
+cannot establish an earlier bootstrap handoff. Moving registration earlier
+could preserve its semantics only after establishing actual dependencies;
+that was not tested, especially for pointer-taking or sleepable calls.
+Pre-admitted self-contained code avoids this load-time dependency but does
+not admit new components. A native loader witness helps isolate dependencies
+at experimental effort; it is not the compiled verifier/runtime required
+by [Design P1/P3/P7/P8](../design.md). Weakening allowed-call or RCU checks
+would not meet that design. Console diagnostics make boot timestamps
+unsuitable for latency comparisons; no bootstrap speed claim is made.
+
+## Decision and rule location
+
+[Design Bootstrap and context typing](../design.md) owns the end-state
+handoff and compiled runtime; [AGENTS.md](../../AGENTS.md) keeps stock
+semantics unchanged. Registration remains in place in this diagnostic.
+Native multi-instruction RCU witnesses are not KOperations. Complete
+bootstrap dependencies and an all-eBPF verifier/JIT remain unestablished.
+
+## Notice it early
+
+Check call allowance at the actual stage and program kind, separately from
+BTF parsing and symbol IDs. Use balanced, unowned and unfinished scope
+controls before/after registration, execute only admitted objects and retain
+the real image identity. Avoid treating initcall order as a proven dependency.
+
+## Related lessons
+
+[Pre-admitted code versus loading](bootstrap-code-and-loader-dependencies.md),
+[descriptor publication dependency](bootstrap-file-descriptor-publication.md),
+[inherited protection versus local release](inherited-protection-and-local-unlock.md),
+[instruction format](native-bpf-instruction-array.md).
