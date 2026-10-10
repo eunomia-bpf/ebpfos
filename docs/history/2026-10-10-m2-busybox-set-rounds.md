@@ -11643,3 +11643,27 @@ Cursor raw is retained until its actual 15:05 UTC cutoff. No uncovered aged reco
 | [WK ready-object feedback](wk-runs/wk-20261010T132432Z-ready-stock-checkpoint.md) | +34 admissions, +33 closures; zero selected losses | Stock loading only; entries never executed. Partial cohort, no per-rule attribution. |
 
 [STATUS](../../experiments/m2-busybox-set/STATUS.md) and [CORE](../../experiments/m2-busybox-set/CORE.md) link the partial checkpoint after checking its published original verdicts and named changes. Their complete graph/headline stays on `110731`; full `132432` admission/closure is pending, and earlier overlapping checkpoints are not additional gains. Both reports remain within one page. No uncovered aged record or eligible unheld raw remained at this check; documented holds and active WK/tool inputs remain. This step creates no raw run.
+
+
+## Data maintenance — 2026-10-10 15:30 UTC
+
+| Rule / record | Functions newly admitted | Differential test / retained result |
+| --- | --- | --- |
+| Historical WK 121314 [CORE join/CSV](data/m2-core-wk-121314-20261009.tar.gz.md) | 0; graph priority only | Independent traversal checks retained; no execution. Raw retired after publication and actual cutoff. |
+| SC [ambiguous write domains/CSVs](data/sc-ambiguous-write-domains-20261009.tar.gz.md) | 0 credited; historical full WK pending | Saved host controls succeed after the rule and fail before it; KVM differential pending. Raw retired; DA retired its audit and commit metadata after their pushed records. |
+| Seven SC discovery records in [INDEX](data/INDEX.md) | 0 credited by saved summaries | Alternative-control, assembly write-domain, bit-string, enclosing-source, merged-storage, native-source and source-domain JSON/controls recovered without extraction limits. No compiler/KVM rerun; effect accounting is not admission. All companion CSVs published before raw retirement. |
+| V [writer spans/table review](data/v-type-writer-spans-20261008.tar.gz.md) | Original CORE admission/execution unmeasured | Initial and compatible bounded guest comparisons retained separately; raw held because its unnamed table's producer source is absent. Existing headerless-table lesson updated. |
+
+The recovered CSV pages retain original technical narratives, saved failures,
+identities and labelled aggregation scope. Earlier capped selections retain
+historical limitation labels. Temporary review drafts were removed only after
+all recovered analyses and companion extracts were pushed. Canonical inputs
+and active WK data were untouched. No uncovered eligible run or unheld raw
+remains at this check; P/U extraction holds remain documented. Next cutoff is
+the saved V type-regression archive, 15:34:25 UTC; it is still younger than a day.
+
+<a id="m2-maintenance-detail-before-2026-10-10-1530-utc"></a>
+
+### M2 maintenance detail before the 15:30 UTC handoff
+
+| M2 | assistant (assistant model) | CORE/STATUS joined to completed WK `110731`; switching frozen. Oct 7+ data: retire pushed aged raw, then newly aged runs, then resolve extraction holds. | [STATUS/CSVs](../experiments/m2-busybox-set/STATUS.md) and [CORE/CSV](../experiments/m2-busybox-set/CORE.md) retain the completed join. Active `132432` [ready-object checkpoint/CSV](history/wk-runs/wk-20261010T132432Z-ready-stock-checkpoint.md) is linked as partial feedback: +34 admissions/+33 closures, zero selected losses; full-image delta pending, earlier overlapping gains not summed. [Data index](history/data/INDEX.md): eight prior V archives and three SC ambiguous-effects records retired. Six further October 8 V archives now have both saved snapshots’ named table schemas and writer/consumer evidence; every companion CSV was pushed before raw retirement. [Cursor-result analysis/CSV](history/data/v-cursor-offset-results-20261009.tar.gz.md) is retired after its actual one-day cutoff. Saved failures, untested extraction controls and missing input identities remain in the linked records. No uncovered aged run or eligible unheld raw at this check; other documented holds and active WK/tool inputs remain. [Earlier detail](history/2026-10-10-m2-busybox-set-rounds.md#m2-maintenance-detail-before-2026-10-10-1458-utc) preserves prior technical records. No M2 compiler/KVM run or per-rule admission attribution. |
