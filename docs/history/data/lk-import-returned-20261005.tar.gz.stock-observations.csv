@@ -1,0 +1,17 @@
+source,line,record,object,program,symbol,linkage,comparisons,cpus,rc,object_programs,programs_loaded,admitted_functions,global,static,member_copies,verification_load_wall_ns,per_call_cost,composed_count,execution,active,LK_COMPONENT_GUEST_EXIT
+kvm/console.log,10,"c[?7l[2J[    0.000000] Linux version 7.1.8-00303-g48cdc9785170 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #108 SMP PREEMPT_DYNAMIC Mon Oct  5 03:50:19 UTC 2026",,,,,,,,,,,,,,,,,,,
+kvm/console.log,400,LK_COMPONENT_CPUS 4,,,,,,,,,,,,,,,,,,,
+kvm/console.log,401,LK_COMPONENT_LIBBPF v1.8,,,,,,,,,,,,,,,,,,,
+kvm/console.log,402,LK_COMPONENT_FLAGS 0,,,,,,,,,,,,,,,,,,,
+kvm/console.log,405,LK_COMPONENT_VERIFIER_BEGIN object=/object-0.o program=root,/object-0.o,root,,,,,,,,,,,,,,,,,
+kvm/console.log,407,verification time 255 usec,,,,,,,,,,,,,,,,,,,
+kvm/console.log,411,LK_COMPONENT_VERIFIER_END,,,,,,,,,,,,,,,,,,,
+kvm/console.log,412,LK_COMPONENT_FUNCTION program=root symbol=root linkage=1,,root,root,1,,,,,,,,,,,,,,,
+kvm/console.log,413,LK_COMPONENT_FUNCTION program=root symbol=first linkage=1,,root,first,1,,,,,,,,,,,,,,,
+kvm/console.log,414,LK_COMPONENT_FUNCTION program=root symbol=middle linkage=1,,root,middle,1,,,,,,,,,,,,,,,
+kvm/console.log,415,LK_COMPONENT_FUNCTION program=root symbol=imported linkage=1,,root,imported,1,,,,,,,,,,,,,,,
+kvm/console.log,416,LK_COMPONENT_EXECUTION program=root comparisons=24 cpus=4,,root,,,24,4,,,,,,,,,,,,,
+kvm/console.log,417,LK_COMPONENT_RESULT object=/object-0.o rc=0 object_programs=1 programs_loaded=1 admitted_functions=4 global=4 static=0 member_copies=4 verification_load_wall_ns=1175910 per_call_cost=unmeasured composed_count=0 execution=fixture_test_run comparisons=24,/object-0.o,,,,24,,0,1,1,4,4,0,4,1175910,unmeasured,0,fixture_test_run,,
+kvm/console.log,418,LK_COMPONENT_TOTAL programs_loaded=1 active=1 admitted_functions=4 per_call_cost=unmeasured composed_count=0 execution=fixture_test_run comparisons=24,,,,,24,,,,1,4,,,,,unmeasured,0,fixture_test_run,1,
+kvm/console.log,419,LK_COMPONENT_DIAGNOSTIC_DONE,,,,,,,,,,,,,,,,,,,
+kvm/console.log,421,LK_COMPONENT_GUEST_EXIT=0,,,,,,,,,,,,,,,,,,,0
