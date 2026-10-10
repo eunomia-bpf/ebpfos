@@ -1,5 +1,7 @@
 # m2-busybox-merged-20261003.tar.gz
 
+Extract review, 2026-10-10: numbered verifier instructions/register states and IR dump lines were removed from the committed key-data extract. Verdicts, named counts/timings, failure reasons and recorded tool/input observations remain. This review used the saved CSV; it does not claim a fresh read of removed raw data.
+
 Recorded 2026-10-10 from `results/m2-busybox-merged-20261003.tar.gz`. Run date 2026-10-03 (name); lane M2; stored allocation 53,215,232 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
@@ -47,7 +49,7 @@ Observed results (source statements, including failed attempts):
 - `m2-busybox-merged-20261003/retry/guests/0/guest.log`: processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
 - `m2-busybox-merged-20261003/retry/guests/0/guest.log`: Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000100
 
-The extract contains 47,905 observation/field/table rows from 122 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 17,322 observation/field/table rows from 122 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
@@ -66,4 +68,4 @@ Extraction limitations; raw is retained for further review:
 
 116 limitations in total; large-text/table limitations are recorded in the CSV. The displayed list is abbreviated.
 
-CSV extracts: [m2-busybox-merged-20261003.tar.gz.001.csv](m2-busybox-merged-20261003.tar.gz.001.csv), [m2-busybox-merged-20261003.tar.gz.002.csv](m2-busybox-merged-20261003.tar.gz.002.csv), [m2-busybox-merged-20261003.tar.gz.003.csv](m2-busybox-merged-20261003.tar.gz.003.csv), [m2-busybox-merged-20261003.tar.gz.004.csv](m2-busybox-merged-20261003.tar.gz.004.csv), [m2-busybox-merged-20261003.tar.gz.005.csv](m2-busybox-merged-20261003.tar.gz.005.csv).
+CSV extracts: [m2-busybox-merged-20261003.tar.gz.key-001.csv](m2-busybox-merged-20261003.tar.gz.key-001.csv), [m2-busybox-merged-20261003.tar.gz.key-002.csv](m2-busybox-merged-20261003.tar.gz.key-002.csv).
