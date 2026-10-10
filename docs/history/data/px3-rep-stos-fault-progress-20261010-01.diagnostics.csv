@@ -1,0 +1,5 @@
+member,record,field,value
+linux-console.log.gz,export_scope,LOGS_END_present,False
+linux-summary.txt.gz,guest_exit,saved_status,PX3_EXIT=0
+raw_directory,export_scope,decoded_guest_archive_present,False
+linux-console.log.gz,export_scope,case_verdict,no complete decoded workload export; no case outcome reconstructed

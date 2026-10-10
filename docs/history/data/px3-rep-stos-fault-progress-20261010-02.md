@@ -1,37 +1,15 @@
 # px3-rep-stos-fault-progress-20261010-02
 
-Recorded 2026-10-10 from `results/px3-rep-stos-fault-progress-20261010-02`. Run date 2026-10-10 (name); lane PX3. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Raw: `results/px3-rep-stos-fault-progress-20261010-02`. Date 2026-10-10; lane PX3. Storage, age and availability are in the [inventory](INDEX.md).
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is px3 rep stos fault progress 20261010 02. The commands, tables and diagnostics below define the recoverable scope.
+The later native REP STOSQ control runs forward/backward stores in preemption-disabled task scopes and actual pinned hard timers. The fixture has a mapped page with absent upper/lower neighbors and normal, partial-fault and zero-count input families. The guest is native Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63, GCC 13.3.0 / GNU ld 2.42; frozen module headers and QEMU/KVM commands are retained. The worker binds to CPU 1 before waking.
 
-Recorded command/input/tool observations:
+The [per-case CSV](px3-rep-stos-fault-progress-20261010-02.cases.csv) shows changed words, destination/count progress, stored value, DF, exception-frame state, faults, context and elapsed time. Captured progress agrees with completed stores, including prefixes retained before a page fault; zero count performs no store. The native fixup reports status and preserves the observed remaining count/destination, and ambient DF is clear after continuation. Saved result/exit report success with no bad-word, context or timeout errors. This review checks the complete guest archive's gzip checksum and parsed aggregates; it does not rerun the guest. Timings include native observer/fixup and guest overhead. This bounded native assembly result supplies no BPF lowering, stock admission, WK gain, compiled component execution or general fault/ordering proof. It does not retroactively complete the first attempt's missing export.
 
-- `px3-rep-stos-fault-progress-20261010-02/linux-console.log.gz`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
-- `px3-rep-stos-fault-progress-20261010-02/guest-logs.tar.gz:kernel.log`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
-
-Observed results (source statements, including failed attempts):
-
-- `px3-rep-stos-fault-progress-20261010-02/probe-disassembly.log.gz`: 31c: R_X86_64_PLT32	__stack_chk_fail-0x4
-- `px3-rep-stos-fault-progress-20261010-02/build.log.gz`: 31c: R_X86_64_PLT32	__stack_chk_fail-0x4
-- `px3-rep-stos-fault-progress-20261010-02/linux-summary.txt.gz`: PX3_EXIT=0
-- `px3-rep-stos-fault-progress-20261010-02/guest-logs.tar.gz:kernel.log`: [    2.048900] PX3_STOS_CASE context=1 direction=1 mode=3 trial=31 task_cpu=1 task_pc=1 cpu=1 pc=65538 hard=65536 irq_disabled=1 pf_disabled=0 cpu_after=1 pc_after=65538 hard_after=65536 irq_after=1 pf_after=0 input_offset=-8 input_count=1 value=8319119876378817311 output_value=8319119876378817311 output_offset=-8 remaining=1 advance=0 returned_df=1 ambient_df=0 changed_words=0 bad_words=0 window_offset=0 word0=11936128518282651045 word1=11936128518282651045 word2=11936128518282651045 word3=11936128518282651045 fault=1 entries=1 pf_error=2 fault_offset=-8 frame_offset=-8 frame_count=1 frame_value=8319119876378817311 saved_df=1 saved
-- `px3-rep-stos-fault-progress-20261010-02/guest-logs.tar.gz:kernel.log`: [    2.048905] PX3_STOS_RESULT cases=512 interrupts=256 faults=256 successes=256 stores=768 failures=0
-- `px3-rep-stos-fault-progress-20261010-02/guest-logs.tar.gz:kernel.log`: [    2.088022] busybox (74) used greatest stack depth: 13352 bytes left
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 13 regular files and read 9 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
+CSV extracts: [px3-rep-stos-fault-progress-20261010-02.001.csv](px3-rep-stos-fault-progress-20261010-02.001.csv), [px3-rep-stos-fault-progress-20261010-02.002.csv](px3-rep-stos-fault-progress-20261010-02.002.csv), [px3-rep-stos-fault-progress-20261010-02.003.csv](px3-rep-stos-fault-progress-20261010-02.003.csv), [px3-rep-stos-fault-progress-20261010-02.cases.csv](px3-rep-stos-fault-progress-20261010-02.cases.csv). They retain key data and failed attempts within their saved scope. This review ran no compiler or guest and copied no images, IR or BTF.
 
 Reader inspection version: 9.
 
 Table format revision: 2.
 
-CSV extracts: [px3-rep-stos-fault-progress-20261010-02.001.csv](px3-rep-stos-fault-progress-20261010-02.001.csv), [px3-rep-stos-fault-progress-20261010-02.002.csv](px3-rep-stos-fault-progress-20261010-02.002.csv), [px3-rep-stos-fault-progress-20261010-02.003.csv](px3-rep-stos-fault-progress-20261010-02.003.csv).
+Key-data format revision: 2.
