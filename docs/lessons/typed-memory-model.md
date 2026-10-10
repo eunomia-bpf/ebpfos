@@ -53,3 +53,5 @@ When another contract repeats the same bounds/provenance shape, compare the actu
 ## Related lessons
 
 [loaded pointer is scalar](loaded-pointer-is-scalar.md), [percpu delta](percpu-delta.md), [function type safety units](function-type-safety-units.md).
+
+[9dd339fb](https://github.com/eunomia-bpf/ebpfos/commit/9dd339fb)'s 2026-10-10 update integrates the published fault-status and dependent-store observations into the model options; it executes no new test and authorizes no verifier change. The later-in-this-review [warmed-PTE control](pte-fence-versus-tlb-invalidation.md) supplies a separate native distinction: PTE bytes, memory ordering and effective translation are different facts. Type/layout bounds alone establish neither current physical destination nor complete object lifetime. That control tests no compiled KOperation or pointer-store contract and therefore does not select a model option.
