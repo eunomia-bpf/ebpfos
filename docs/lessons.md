@@ -303,6 +303,7 @@ The [ownership and reporting review](history/2026-10-10-lessons-ownership-and-re
 
 ## Measurement
 
+- [Exported bytecode normalizes fault-protected load modes](lessons/translated-bytecode-load-modes.md) — The public instruction dump rewrote internal probe modes, so ordinary exported loads did not settle native fault behavior.
 - [The FUSE daemon was assigned slower host cores](lessons/heterogeneous-core-baseline-placement.md) — Equal CPU counts do not give equal processing capacity on a host with different core classes.
 - [The reported Mean was not the mean of rank rates](lessons/slowest-rank-throughput-aggregate.md) — A benchmark’s Mean column can summarize its own aggregate statistic rather than average individual worker rates.
 - [mdtest could report a rate after failed stat operations](lessons/mdtest-warnings-counted-as-work.md) — A benchmark that warns and continues after an operation failure can still include intended work in its throughput denominator.
