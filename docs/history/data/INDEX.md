@@ -1427,26 +1427,26 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | sc-indirect-20261007.tar.gz | 152,084,480 | 2026-10-07 | SC: sc-indirect-20261007 | [analysis](sc-indirect-20261007.tar.gz.md) | [CSV](sc-indirect-20261007.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
 | sc-object-effects-20261007.tar.gz | 80,969,728 | 2026-10-07 | SC: sc-object-effects-20261007 | [analysis](sc-object-effects-20261007.tar.gz.md) | [CSV](sc-object-effects-20261007.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
 | sc-object-effects-kvm-20261007.tar.gz | 17,850,368 | 2026-10-07 | SC: sc-object-effects-kvm-20261007 | [analysis](sc-object-effects-kvm-20261007.tar.gz.md) | [CSV](sc-object-effects-kvm-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
-| sc-ops-kvm-20261007.tar.gz | 11,509,760 | 2026-10-07 | SC: sc-ops-kvm-20261007 |  |  | retained archive |
-| sc-ops-kvm-data-20261007.tar.gz | 11,505,664 | 2026-10-07 | SC: sc-ops-kvm-data-20261007 |  |  | retained archive |
-| sc-ops-kvm-entry-20261007.tar.gz | 11,505,664 | 2026-10-07 | SC: sc-ops-kvm-entry-20261007 |  |  | retained archive |
-| sc-ops-kvm-parameters-20261007.tar.gz | 11,509,760 | 2026-10-07 | SC: sc-ops-kvm-parameters-20261007 |  |  | retained archive |
-| sc-ops-kvm-publication-20261007.tar.gz | 17,711,104 | 2026-10-07 | SC: sc-ops-kvm-publication-20261007 |  |  | retained archive |
-| sc-registration-effects-20261007.tar.gz | 40,828,928 | 2026-10-07 | SC: sc-registration-effects-20261007 |  |  | retained archive |
-| sc-source-effects-20261007.tar.gz | 206,245,888 | 2026-10-07 | SC: sc-source-effects-20261007 |  |  | retained archive |
-| sc-source-effects-kvm-20261007.tar.gz | 17,760,256 | 2026-10-07 | SC: sc-source-effects-kvm-20261007 |  |  | retained archive |
-| sc-static-fields-20261007.tar.gz | 85,057,536 | 2026-10-07 | SC: sc-static-fields-20261007 |  |  | retained archive |
-| sc-static-fields-kvm-20261007.tar.gz | 17,444,864 | 2026-10-07 | SC: sc-static-fields-kvm-20261007 |  |  | retained archive |
-| u-asm-effect-removal-20261007.tar.gz | 4,096 | 2026-10-07 | U: u-asm-effect-removal-20261007 |  |  | retained archive |
-| u-bitmap-array-closures-20261007.tar.gz | 376,832 | 2026-10-07 | U: u-bitmap-array-closures-20261007 |  |  | retained archive |
-| u-bitmap-range-closures-20261007.tar.gz | 192,512 | 2026-10-07 | U: u-bitmap-range-closures-20261007 |  |  | retained archive |
-| u-bitmap-shift-closures-20261007.tar.gz | 5,046,272 | 2026-10-07 | U: u-bitmap-shift-closures-20261007 |  |  | retained archive |
-| u-bitmap-write-closures-20261007.tar.gz | 2,609,152 | 2026-10-07 | U: u-bitmap-write-closures-20261007 |  |  | retained archive |
-| u-borrow-writes-closures-20261007.tar.gz | 40,960 | 2026-10-07 | U: u-borrow-writes-closures-20261007 |  |  | retained archive |
-| u-buffer-closures-20261007.tar.gz | 573,440 | 2026-10-07 | U: u-buffer-closures-20261007 |  |  | retained archive |
-| u-byte-read-closures-20261007.tar.gz | 745,472 | 2026-10-07 | U: u-byte-read-closures-20261007 |  |  | retained archive |
-| u-component-arena-removal-20261007.tar.gz | 8,192 | 2026-10-07 | U: u-component-arena-removal-20261007 |  |  | retained archive |
-| u-context-diagnostic-20261007.tar.gz | 8,192 | 2026-10-07 | U: u-context-diagnostic-20261007 |  |  | retained archive |
+| sc-ops-kvm-20261007.tar.gz | 11,509,760 | 2026-10-07 | SC: sc-ops-kvm-20261007 | [analysis](sc-ops-kvm-20261007.tar.gz.md) | [CSV](sc-ops-kvm-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| sc-ops-kvm-data-20261007.tar.gz | 11,505,664 | 2026-10-07 | SC: sc-ops-kvm-data-20261007 | [analysis](sc-ops-kvm-data-20261007.tar.gz.md) | [CSV](sc-ops-kvm-data-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| sc-ops-kvm-entry-20261007.tar.gz | 11,505,664 | 2026-10-07 | SC: sc-ops-kvm-entry-20261007 | [analysis](sc-ops-kvm-entry-20261007.tar.gz.md) | [CSV](sc-ops-kvm-entry-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| sc-ops-kvm-parameters-20261007.tar.gz | 11,509,760 | 2026-10-07 | SC: sc-ops-kvm-parameters-20261007 | [analysis](sc-ops-kvm-parameters-20261007.tar.gz.md) | [CSV](sc-ops-kvm-parameters-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| sc-ops-kvm-publication-20261007.tar.gz | 17,711,104 | 2026-10-07 | SC: sc-ops-kvm-publication-20261007 | [analysis](sc-ops-kvm-publication-20261007.tar.gz.md) | [CSV](sc-ops-kvm-publication-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| sc-registration-effects-20261007.tar.gz | 40,828,928 | 2026-10-07 | SC: sc-registration-effects-20261007 | [analysis](sc-registration-effects-20261007.tar.gz.md) | [CSV](sc-registration-effects-20261007.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| sc-source-effects-20261007.tar.gz | 206,245,888 | 2026-10-07 | SC: sc-source-effects-20261007 | [analysis](sc-source-effects-20261007.tar.gz.md) | [CSV](sc-source-effects-20261007.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| sc-source-effects-kvm-20261007.tar.gz | 17,760,256 | 2026-10-07 | SC: sc-source-effects-kvm-20261007 | [analysis](sc-source-effects-kvm-20261007.tar.gz.md) | [CSV](sc-source-effects-kvm-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| sc-static-fields-20261007.tar.gz | 85,057,536 | 2026-10-07 | SC: sc-static-fields-20261007 | [analysis](sc-static-fields-20261007.tar.gz.md) | [CSV](sc-static-fields-20261007.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| sc-static-fields-kvm-20261007.tar.gz | 17,444,864 | 2026-10-07 | SC: sc-static-fields-kvm-20261007 | [analysis](sc-static-fields-kvm-20261007.tar.gz.md) | [CSV](sc-static-fields-kvm-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-asm-effect-removal-20261007.tar.gz | 4,096 | 2026-10-07 | U: u-asm-effect-removal-20261007 | [analysis](u-asm-effect-removal-20261007.tar.gz.md) | [CSV](u-asm-effect-removal-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-bitmap-array-closures-20261007.tar.gz | 376,832 | 2026-10-07 | U: u-bitmap-array-closures-20261007 | [analysis](u-bitmap-array-closures-20261007.tar.gz.md) | [CSV](u-bitmap-array-closures-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-bitmap-range-closures-20261007.tar.gz | 192,512 | 2026-10-07 | U: u-bitmap-range-closures-20261007 | [analysis](u-bitmap-range-closures-20261007.tar.gz.md) | [CSV](u-bitmap-range-closures-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-bitmap-shift-closures-20261007.tar.gz | 5,046,272 | 2026-10-07 | U: u-bitmap-shift-closures-20261007 | [analysis](u-bitmap-shift-closures-20261007.tar.gz.md) | [CSV](u-bitmap-shift-closures-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-bitmap-write-closures-20261007.tar.gz | 2,609,152 | 2026-10-07 | U: u-bitmap-write-closures-20261007 | [analysis](u-bitmap-write-closures-20261007.tar.gz.md) | [CSV](u-bitmap-write-closures-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-borrow-writes-closures-20261007.tar.gz | 40,960 | 2026-10-07 | U: u-borrow-writes-closures-20261007 | [analysis](u-borrow-writes-closures-20261007.tar.gz.md) | [CSV](u-borrow-writes-closures-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-buffer-closures-20261007.tar.gz | 573,440 | 2026-10-07 | U: u-buffer-closures-20261007 | [analysis](u-buffer-closures-20261007.tar.gz.md) | [CSV](u-buffer-closures-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-byte-read-closures-20261007.tar.gz | 745,472 | 2026-10-07 | U: u-byte-read-closures-20261007 | [analysis](u-byte-read-closures-20261007.tar.gz.md) | [CSV](u-byte-read-closures-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-component-arena-removal-20261007.tar.gz | 8,192 | 2026-10-07 | U: u-component-arena-removal-20261007 | [analysis](u-component-arena-removal-20261007.tar.gz.md) | [CSV](u-component-arena-removal-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-context-diagnostic-20261007.tar.gz | 8,192 | 2026-10-07 | U: u-context-diagnostic-20261007 | [analysis](u-context-diagnostic-20261007.tar.gz.md) | [CSV](u-context-diagnostic-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | u-coupled-bounds-20261007.tar.gz | 5,251,072 | 2026-10-07 | U: u-coupled-bounds-20261007 |  |  | retained archive |
 | u-cut-selector-removal-20261007.tar.gz | 4,096 | 2026-10-07 | U: u-cut-selector-removal-20261007 |  |  | retained archive |
 | u-descriptor-route-removal-20261007.tar.gz | 8,192 | 2026-10-07 | U: u-descriptor-route-removal-20261007 |  |  | retained archive |
