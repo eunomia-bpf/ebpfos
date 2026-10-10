@@ -421,3 +421,7 @@ recorded root verdict,admitted,put_dec_full8,1,boolean,limited-verdict-reuse/per
 measurement limit,errno,put_dec_full8,28,errno,limited-verdict-reuse/per-function.jsonl.gz
 recorded root verdict,not_checked,__ebpfos_null_args___btf_resolve_size_3_4_5_6,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
 measurement limit,errno,__ebpfos_null_args___btf_resolve_size_3_4_5_6,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+published payload cleanup,removed_files,results/wk-20261010T065157Z/limited-verdict-reuse/load-objects,203,files,limited-verdict-reuse/cleanup-audit.json.gz
+published payload cleanup,removed_bytes,results/wk-20261010T065157Z/limited-verdict-reuse/load-objects,7102415,bytes,limited-verdict-reuse/cleanup-audit.json.gz
+published payload cleanup,removed_files,.build/wk-whole-kernel/limited-verdict-reuse-065157,1,files,limited-verdict-reuse/cleanup-audit.json.gz
+published payload cleanup,removed_bytes,.build/wk-whole-kernel/limited-verdict-reuse-065157,3880232,bytes,limited-verdict-reuse/cleanup-audit.json.gz
