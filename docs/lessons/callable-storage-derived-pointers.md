@@ -8,18 +8,7 @@ On 2026-10-10 [c981adb4](https://github.com/eunomia-bpf/ebpfos/commit/c981adb4) 
 
 The C++ source-effect control is compiler evidence. It ran no KVM program and claims no whole-image admission gain. The lessons review did not rerun it.
 
-A later SC control reproduced the same omission through integer address
-arithmetic and narrowing casts. A retained native declaration classified the
-decoded address as data with an empty callback domain even though its source
-allocation carried an unaligned code-address store. The repair retains the
-refusal through numeric SSA operations, without recovering pointer identity.
-Evidence: `results/sc-integer-address-erasure-20261010.tar.gz`,
-`baseline-control.json`, `final-control.json`, `checks.json` and frozen sources.
-The initial control also placed its declaration at the checked store: LLVM's
-value-dominance API makes a definition unavailable inside itself. Moving the
-declaration before the use exposed the actual omission. The LLVM 18 API
-comment is retained as `dominators-excerpt.txt`; the product dominance test
-was unchanged.
+The later numeric representation failure and its initially masked control are separate lessons: [numeric code-storage origin](numeric-code-storage-origin.md) and [declaration dominance](dominance-self-use-control.md).
 
 ## Root cause
 
