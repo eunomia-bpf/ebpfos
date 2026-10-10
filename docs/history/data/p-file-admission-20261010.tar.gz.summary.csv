@@ -1,0 +1,2 @@
+selected,compiled,admitted,named_admissions,original_ir_bodies,new_differential_execution,whole_image_run,wk_delta_pending
+10,8,2,"[""rdmsr_safe_regs"", ""wrmsr_safe_regs""]",0,False,False,True
