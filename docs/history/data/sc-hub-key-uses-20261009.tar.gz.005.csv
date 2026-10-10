@@ -7022,3 +7022,20 @@ sc-hub-key-uses-20261009/summary.json,0,json,wk_baseline.clock_compiled_roots_bl
 sc-hub-key-uses-20261009/summary.json,0,json,final_source.pass.cpp,56145f27981f741da52d1572c5ddd4d6f06df10544cbd7a12e83145f20330446
 sc-hub-key-uses-20261009/summary.json,0,json,final_source.indirect_calls.h,084a9feaa98ed937664872a6f116b66c9ab9718a978fa1732104823053ac631e
 sc-hub-key-uses-20261009/summary.json,0,json,final_source.test_object_types.cpp,69fca6359b29a0f6b81745d435772e86d3b86702595af7ba60dcc91d7137cb21
+sc-hub-key-uses-20261009.tar.gz:artifact-counts,0,json,regular_files,911
+sc-hub-key-uses-20261009.tar.gz:artifact-counts,0,json,member_bytes,45451936
+sc-hub-key-uses-20261009.tar.gz:artifact-counts,0,json,extensions..md,2
+sc-hub-key-uses-20261009.tar.gz:artifact-counts,0,json,extensions.[no suffix],14
+sc-hub-key-uses-20261009.tar.gz:artifact-counts,0,json,extensions..cpp,258
+sc-hub-key-uses-20261009.tar.gz:artifact-counts,0,json,extensions..log,30
+sc-hub-key-uses-20261009.tar.gz:artifact-counts,0,json,extensions..h,267
+sc-hub-key-uses-20261009.tar.gz:artifact-counts,0,json,extensions..json,116
+sc-hub-key-uses-20261009.tar.gz:artifact-counts,0,json,extensions..jsonl,6
+sc-hub-key-uses-20261009.tar.gz:artifact-counts,0,json,extensions..diff,2
+sc-hub-key-uses-20261009.tar.gz:artifact-counts,0,json,extensions..bc,123
+sc-hub-key-uses-20261009.tar.gz:artifact-counts,0,json,extensions..o,34
+sc-hub-key-uses-20261009.tar.gz:artifact-counts,0,json,extensions..btf,12
+sc-hub-key-uses-20261009.tar.gz:artifact-counts,0,json,extensions..so,1
+sc-hub-key-uses-20261009.tar.gz:artifact-counts,0,json,extensions..ll,46
+sc-hub-key-uses-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,34
+sc-hub-key-uses-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,1

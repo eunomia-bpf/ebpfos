@@ -28,18 +28,22 @@ Observed results (source statements, including failed attempts):
 - `sc-private-callback-dependencies-20261009/controls/argument_taken_fixture-bindings.json`: callback_refusals[0].reason=callback_prototype_mismatch
 - `sc-private-callback-dependencies-20261009/controls/baseline-bindings.json`: callback_refusals[0].reason=callback_prototype_mismatch
 - `sc-private-callback-dependencies-20261009/controls/argument_taken_fixture-bindings.json`: write_effects.unattributed_by_reason.opaque_indirect_memory_effect=7
-- `sc-private-callback-dependencies-20261009/manifest.json`: core-array-errors.log=696bc39e788bfdbab70edee2509dcb55ed89d2274ebb6e4593f4b7c62b1bffce
-- `sc-private-callback-dependencies-20261009/manifest.json`: baseline/static_calls/pass.cpp=56145f27981f741da52d1572c5ddd4d6f06df10544cbd7a12e83145f20330446
-- `sc-private-callback-dependencies-20261009/manifest.json`: final/tools/componentizer/static_calls/pass.cpp=1c05e8cb93e33036be7a0a19d2796637ea7abe73c8432eb6d95814e23f8eb5c1
+- `sc-private-callback-dependencies-20261009.tar.gz:artifact-counts`: member_bytes=12734429
+- `sc-private-callback-dependencies-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=2
+- `sc-private-callback-dependencies-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=34
 
-The extract contains 37,978 observation/field/table rows from 111 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 37,997 observation/field/table rows from 112 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Inspection listed 447 regular files and read 129 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 447 regular files and read 130 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Reader inspection version: 9.
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [sc-private-callback-dependencies-20261009.tar.gz.001.csv](sc-private-callback-dependencies-20261009.tar.gz.001.csv), [sc-private-callback-dependencies-20261009.tar.gz.002.csv](sc-private-callback-dependencies-20261009.tar.gz.002.csv), [sc-private-callback-dependencies-20261009.tar.gz.003.csv](sc-private-callback-dependencies-20261009.tar.gz.003.csv), [sc-private-callback-dependencies-20261009.tar.gz.004.csv](sc-private-callback-dependencies-20261009.tar.gz.004.csv), [sc-private-callback-dependencies-20261009.tar.gz.005.csv](sc-private-callback-dependencies-20261009.tar.gz.005.csv), [sc-private-callback-dependencies-20261009.tar.gz.006.csv](sc-private-callback-dependencies-20261009.tar.gz.006.csv).

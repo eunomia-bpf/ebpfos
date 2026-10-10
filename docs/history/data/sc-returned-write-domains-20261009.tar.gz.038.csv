@@ -1,4 +1,11 @@
 member,line_in_preview,record,key,value
+sc-returned-write-domains-20261009/candidate-indirect_calls-controls/cross_field_fixture.json,0,json,fields[4].sources[1].value.origins[0].file,results/sc-returned-write-domains-20261009/compiler/indirect_calls/fixture.c
+sc-returned-write-domains-20261009/candidate-indirect_calls-controls/cross_field_fixture.json,0,json,fields[4].sources[1].value.origins[0].function,copy_object
+sc-returned-write-domains-20261009/candidate-indirect_calls-controls/cross_field_fixture.json,0,json,fields[4].sources[1].value.origins[0].instruction,3
+sc-returned-write-domains-20261009/candidate-indirect_calls-controls/cross_field_fixture.json,0,json,fields[4].sources[1].value.origins[0].kind,field_effect
+sc-returned-write-domains-20261009/candidate-indirect_calls-controls/cross_field_fixture.json,0,json,fields[4].sources[1].value.origins[0].line,75
+sc-returned-write-domains-20261009/candidate-indirect_calls-controls/cross_field_fixture.json,0,json,fields[4].sources[1].value.origins[0].member,0
+sc-returned-write-domains-20261009/candidate-indirect_calls-controls/cross_field_fixture.json,0,json,fields[4].sources[1].value.origins[0].name,struct object_methods.run
 sc-returned-write-domains-20261009/candidate-indirect_calls-controls/cross_field_fixture.json,0,json,fields[4].sources[1].value.origins[0].record,56
 sc-returned-write-domains-20261009/candidate-indirect_calls-controls/cross_field_fixture.json,0,json,fields[4].sources[1].value.origins[0].source_object,object_add
 sc-returned-write-domains-20261009/candidate-indirect_calls-controls/cross_field_fixture.json,0,json,fields[4].sources[1].value.unknown.length,1
@@ -6797,10 +6804,3 @@ sc-returned-write-domains-20261009/candidate-indirect_calls-controls/observed-ca
 sc-returned-write-domains-20261009/candidate-indirect_calls-controls/observed-callback-discovery.json,0,json,fields[0].sources[1].byte_offset,0
 sc-returned-write-domains-20261009/candidate-indirect_calls-controls/observed-callback-discovery.json,0,json,fields[0].sources[1].global,source_xor
 sc-returned-write-domains-20261009/candidate-indirect_calls-controls/observed-callback-discovery.json,0,json,fields[0].sources[1].kind,initializer
-sc-returned-write-domains-20261009/candidate-indirect_calls-controls/observed-callback-discovery.json,0,json,fields[0].sources[1].value.allows_null,false
-sc-returned-write-domains-20261009/candidate-indirect_calls-controls/observed-callback-discovery.json,0,json,fields[0].sources[1].value.constant,true
-sc-returned-write-domains-20261009/candidate-indirect_calls-controls/observed-callback-discovery.json,0,json,fields[0].sources[1].value.known_functions.length,1
-sc-returned-write-domains-20261009/candidate-indirect_calls-controls/observed-callback-discovery.json,0,json,fields[0].sources[1].value.known_functions[0],xor_value
-sc-returned-write-domains-20261009/candidate-indirect_calls-controls/observed-callback-discovery.json,0,json,fields[0].sources[1].value.operand,@xor_value
-sc-returned-write-domains-20261009/candidate-indirect_calls-controls/observed-callback-discovery.json,0,json,fields[0].sources[1].value.origins.length,0
-sc-returned-write-domains-20261009/candidate-indirect_calls-controls/observed-callback-discovery.json,0,json,fields[0].sources[1].value.unknown.length,0

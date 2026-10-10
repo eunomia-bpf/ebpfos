@@ -1,4 +1,12 @@
 member,line_in_preview,record,key,value
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[205].targets[358],perf_trace_pstate_sample
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[205].targets[359],perf_trace_purge_vmap_area_lazy
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[205].targets[360],perf_trace_rcu_stall_warning
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[205].targets[361],perf_trace_rcu_utilization
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[205].targets[362],perf_trace_reclaim_retry_zone
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[205].targets[363],perf_trace_rss_stat
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[205].targets[364],perf_trace_sched_kthread_stop
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[205].targets[365],perf_trace_sched_kthread_stop_ret
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[205].targets[366],perf_trace_sched_kthread_work_execute_end
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[205].targets[367],perf_trace_sched_kthread_work_execute_start
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[205].targets[368],perf_trace_sched_kthread_work_queue_work
@@ -7701,10 +7709,3 @@ sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[217].ta
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[217].targets[93],__bpf_trace_mm_shrink_slab_end
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[217].targets[94],__bpf_trace_mm_shrink_slab_start
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[217].targets[95],__bpf_trace_mm_vmscan_direct_reclaim_begin_template
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[217].targets[96],__bpf_trace_mm_vmscan_direct_reclaim_end_template
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[217].targets[97],__bpf_trace_mm_vmscan_kswapd_clear_hopeless
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[217].targets[98],__bpf_trace_mm_vmscan_kswapd_reclaim_fail
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[217].targets[99],__bpf_trace_mm_vmscan_kswapd_sleep
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[217].targets[100],__bpf_trace_mm_vmscan_kswapd_wake
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[217].targets[101],__bpf_trace_mm_vmscan_lru_isolate
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[217].targets[102],__bpf_trace_mm_vmscan_lru_shrink_active

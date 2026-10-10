@@ -1,4 +1,11 @@
 member,line_in_preview,record,key,value
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[135].targets[540],trace_event_raw_event_mm_vmscan_kswapd_wake
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[135].targets[541],trace_event_raw_event_mm_vmscan_lru_isolate
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[135].targets[542],trace_event_raw_event_mm_vmscan_lru_shrink_active
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[135].targets[543],trace_event_raw_event_mm_vmscan_lru_shrink_inactive
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[135].targets[544],trace_event_raw_event_mm_vmscan_node_reclaim_begin
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[135].targets[545],trace_event_raw_event_mm_vmscan_reclaim_pages
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[135].targets[546],trace_event_raw_event_mm_vmscan_throttled
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[135].targets[547],trace_event_raw_event_mm_vmscan_wakeup_kswapd
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[135].targets[548],trace_event_raw_event_mm_vmscan_write_folio
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[135].targets[549],trace_event_raw_event_mmap_lock
@@ -7710,11 +7717,3 @@ sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[147].ta
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[147].targets[287],perf_trace_initcall_start
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[147].targets[288],perf_trace_ipi_send_cpu
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[147].targets[289],perf_trace_ipi_send_cpumask
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[147].targets[290],perf_trace_irq_handler_entry
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[147].targets[291],perf_trace_irq_handler_exit
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[147].targets[292],perf_trace_irq_matrix_cpu
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[147].targets[293],perf_trace_irq_matrix_global
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[147].targets[294],perf_trace_irq_matrix_global_update
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[147].targets[295],perf_trace_itimer_expire
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[147].targets[296],perf_trace_itimer_state
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[147].targets[297],perf_trace_kfree

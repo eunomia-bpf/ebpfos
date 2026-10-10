@@ -1,4 +1,12 @@
 member,line_in_preview,record,key,value
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[147].targets[290],perf_trace_irq_handler_entry
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[147].targets[291],perf_trace_irq_handler_exit
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[147].targets[292],perf_trace_irq_matrix_cpu
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[147].targets[293],perf_trace_irq_matrix_global
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[147].targets[294],perf_trace_irq_matrix_global_update
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[147].targets[295],perf_trace_itimer_expire
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[147].targets[296],perf_trace_itimer_state
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[147].targets[297],perf_trace_kfree
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[147].targets[298],perf_trace_kmalloc
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[147].targets[299],perf_trace_kmem_cache_alloc
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[147].targets[300],perf_trace_kmem_cache_free
@@ -7700,11 +7708,3 @@ sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[159].ta
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[159].targets[28],__bpf_trace_dma_alloc_sgt
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[159].targets[29],__bpf_trace_dma_free_class
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[159].targets[30],__bpf_trace_dma_free_sgt
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[159].targets[31],__bpf_trace_dma_map
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[159].targets[32],__bpf_trace_dma_map_sg
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[159].targets[33],__bpf_trace_dma_map_sg_err
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[159].targets[34],__bpf_trace_dma_sync_sg
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[159].targets[35],__bpf_trace_dma_sync_single
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[159].targets[36],__bpf_trace_dma_unmap
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[159].targets[37],__bpf_trace_dma_unmap_sg
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[159].targets[38],__bpf_trace_emulate_vsyscall

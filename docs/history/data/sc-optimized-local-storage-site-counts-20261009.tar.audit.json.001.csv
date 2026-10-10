@@ -9,3 +9,6 @@ sc-optimized-local-storage-site-counts-20261009.tar.audit.json,0,json,member_has
 sc-optimized-local-storage-site-counts-20261009.tar.audit.json,0,json,member_hashes.report.diff,2806498c93d667e34899fa256ff57d0ecbbeee501d8e397b9c8829ea55699bf2
 sc-optimized-local-storage-site-counts-20261009.tar.audit.json,0,json,member_hashes.summary.json,6038c102bd2009acd4d8da331a8b72225b9cbf85e0d29c20090e0ac841f3771c
 sc-optimized-local-storage-site-counts-20261009.tar.audit.json,0,json,member_hashes.count.py,26e2f0fe2643bf1be4e6d2781ff213f062f13d044561d74b91354f7f435a07b9
+sc-optimized-local-storage-site-counts-20261009.tar.audit.json:artifact-counts,0,json,regular_files,1
+sc-optimized-local-storage-site-counts-20261009.tar.audit.json:artifact-counts,0,json,member_bytes,692
+sc-optimized-local-storage-site-counts-20261009.tar.audit.json:artifact-counts,0,json,extensions..json,1

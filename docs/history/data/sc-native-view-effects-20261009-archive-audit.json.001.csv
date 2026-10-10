@@ -64,3 +64,6 @@ sc-native-view-effects-20261009-archive-audit.json,0,json,owned_files.tools/comp
 sc-native-view-effects-20261009-archive-audit.json,0,json,owned_files.tools/componentizer/static_calls/test_object_types.cpp,c9f131aced4c898c1ba4426351281602b3536a4ec1b671f447a67ac16ff73a0d
 sc-native-view-effects-20261009-archive-audit.json,0,json,owned_files.experiments/sc-static-calls/STATUS.md,7b9224cbbf6270b1a73c1d3eb2731c58987733b94b8c59519f7721b962b7f2e6
 sc-native-view-effects-20261009-archive-audit.json,0,json,owned_files.experiments/sc-static-calls/PRIORITY.md,e07f30a8e0de55c7224dfd29c63adeb1d62772482e8499e357f9f5d76929f8b9
+sc-native-view-effects-20261009-archive-audit.json:artifact-counts,0,json,regular_files,1
+sc-native-view-effects-20261009-archive-audit.json:artifact-counts,0,json,member_bytes,3369
+sc-native-view-effects-20261009-archive-audit.json:artifact-counts,0,json,extensions..json,1

@@ -1,4 +1,11 @@
 member,line_in_preview,record,key,value
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[217].targets[96],__bpf_trace_mm_vmscan_direct_reclaim_end_template
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[217].targets[97],__bpf_trace_mm_vmscan_kswapd_clear_hopeless
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[217].targets[98],__bpf_trace_mm_vmscan_kswapd_reclaim_fail
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[217].targets[99],__bpf_trace_mm_vmscan_kswapd_sleep
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[217].targets[100],__bpf_trace_mm_vmscan_kswapd_wake
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[217].targets[101],__bpf_trace_mm_vmscan_lru_isolate
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[217].targets[102],__bpf_trace_mm_vmscan_lru_shrink_active
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[217].targets[103],__bpf_trace_mm_vmscan_lru_shrink_inactive
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[217].targets[104],__bpf_trace_mm_vmscan_node_reclaim_begin
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[217].targets[105],__bpf_trace_mm_vmscan_reclaim_pages
@@ -7711,11 +7718,3 @@ sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[228].ta
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[228].targets[502],trace_event_raw_event_irq_matrix_global
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[228].targets[503],trace_event_raw_event_irq_matrix_global_update
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[228].targets[504],trace_event_raw_event_itimer_expire
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[228].targets[505],trace_event_raw_event_itimer_state
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[228].targets[506],trace_event_raw_event_kfree
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[228].targets[507],trace_event_raw_event_kmalloc
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[228].targets[508],trace_event_raw_event_kmem_cache_alloc
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[228].targets[509],trace_event_raw_event_kmem_cache_free
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[228].targets[510],trace_event_raw_event_ma_op
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[228].targets[511],trace_event_raw_event_ma_read
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[228].targets[512],trace_event_raw_event_ma_write

@@ -1,4 +1,13 @@
 member,line_in_preview,record,key,value
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[343].targets[121],__bpf_trace_pelt_cfs_tp
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[343].targets[122],__bpf_trace_pelt_dl_tp
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[343].targets[123],__bpf_trace_pelt_hw_tp
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[343].targets[124],__bpf_trace_pelt_irq_tp
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[343].targets[125],__bpf_trace_pelt_rt_tp
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[343].targets[126],__bpf_trace_pelt_se_tp
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[343].targets[127],__bpf_trace_percpu_alloc_percpu
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[343].targets[128],__bpf_trace_percpu_alloc_percpu_fail
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[343].targets[129],__bpf_trace_percpu_create_chunk
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[343].targets[130],__bpf_trace_percpu_destroy_chunk
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[343].targets[131],__bpf_trace_percpu_free_percpu
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[343].targets[132],__bpf_trace_pm_qos_update
@@ -7707,11 +7716,3 @@ sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[354].ta
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[354].targets[531],trace_event_raw_event_mm_setup_per_zone_lowmem_reserve
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[354].targets[532],trace_event_raw_event_mm_setup_per_zone_wmarks
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[354].targets[533],trace_event_raw_event_mm_shrink_slab_end
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[354].targets[534],trace_event_raw_event_mm_shrink_slab_start
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[354].targets[535],trace_event_raw_event_mm_vmscan_direct_reclaim_begin_template
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[354].targets[536],trace_event_raw_event_mm_vmscan_direct_reclaim_end_template
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[354].targets[537],trace_event_raw_event_mm_vmscan_kswapd_clear_hopeless
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[354].targets[538],trace_event_raw_event_mm_vmscan_kswapd_reclaim_fail
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[354].targets[539],trace_event_raw_event_mm_vmscan_kswapd_sleep
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[354].targets[540],trace_event_raw_event_mm_vmscan_kswapd_wake
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[354].targets[541],trace_event_raw_event_mm_vmscan_lru_isolate

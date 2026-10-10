@@ -1,4 +1,11 @@
 member,line_in_preview,record,key,value
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[170].targets[450],trace_event_raw_event_cdev_update
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[170].targets[451],trace_event_raw_event_console
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[170].targets[452],trace_event_raw_event_contention_begin
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[170].targets[453],trace_event_raw_event_contention_end
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[170].targets[454],trace_event_raw_event_cpu
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[170].targets[455],trace_event_raw_event_cpu_frequency_limits
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[170].targets[456],trace_event_raw_event_cpu_idle_miss
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[170].targets[457],trace_event_raw_event_cpu_latency_qos_request
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[170].targets[458],trace_event_raw_event_cpuhp_enter
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[170].targets[459],trace_event_raw_event_cpuhp_exit
@@ -7704,10 +7711,3 @@ sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[182].ta
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[182].targets[191],__bpf_trace_vector_alloc
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[182].targets[192],__bpf_trace_vector_alloc_managed
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[182].targets[193],__bpf_trace_vector_config
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[182].targets[194],__bpf_trace_vector_free_moved
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[182].targets[195],__bpf_trace_vector_mod
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[182].targets[196],__bpf_trace_vector_reserve
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[182].targets[197],__bpf_trace_vector_setup
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[182].targets[198],__bpf_trace_vector_teardown
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[182].targets[199],__bpf_trace_vm_unmapped_area
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[182].targets[200],__bpf_trace_wake_reaper

@@ -5,3 +5,6 @@ sc-hub-key-uses-20261009.tar.audit.json,0,json,sha256,b93a1189517c143f6e49e48fa6
 sc-hub-key-uses-20261009.tar.audit.json,0,json,audited_files,910
 sc-hub-key-uses-20261009.tar.audit.json,0,json,expanded_bytes,45303374
 sc-hub-key-uses-20261009.tar.audit.json,0,json,gzip_crc,pass
+sc-hub-key-uses-20261009.tar.audit.json:artifact-counts,0,json,regular_files,1
+sc-hub-key-uses-20261009.tar.audit.json:artifact-counts,0,json,member_bytes,236
+sc-hub-key-uses-20261009.tar.audit.json:artifact-counts,0,json,extensions..json,1

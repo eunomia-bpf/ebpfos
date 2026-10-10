@@ -1,4 +1,11 @@
 member,line_in_preview,record,key,value
+sc-returned-write-domains-20261009/candidate-static_calls-controls/descriptor_other_field_write.json,0,json,bindings[1].update_sites[0].value.operand,update_from:instruction:4
+sc-returned-write-domains-20261009/candidate-static_calls-controls/descriptor_other_field_write.json,0,json,bindings[1].update_sites[0].value.origins.length,5
+sc-returned-write-domains-20261009/candidate-static_calls-controls/descriptor_other_field_write.json,0,json,bindings[1].update_sites[0].value.origins[0].address,update_from:argument:2
+sc-returned-write-domains-20261009/candidate-static_calls-controls/descriptor_other_field_write.json,0,json,bindings[1].update_sites[0].value.origins[0].base,update_from:argument:2
+sc-returned-write-domains-20261009/candidate-static_calls-controls/descriptor_other_field_write.json,0,json,bindings[1].update_sites[0].value.origins[0].btf_type,26
+sc-returned-write-domains-20261009/candidate-static_calls-controls/descriptor_other_field_write.json,0,json,bindings[1].update_sites[0].value.origins[0].byte_offset,0
+sc-returned-write-domains-20261009/candidate-static_calls-controls/descriptor_other_field_write.json,0,json,bindings[1].update_sites[0].value.origins[0].directory,/workspaces/repository
 sc-returned-write-domains-20261009/candidate-static_calls-controls/descriptor_other_field_write.json,0,json,bindings[1].update_sites[0].value.origins[0].file,results/sc-returned-write-domains-20261009/compiler/static_calls/paired_field_fixture.c
 sc-returned-write-domains-20261009/candidate-static_calls-controls/descriptor_other_field_write.json,0,json,bindings[1].update_sites[0].value.origins[0].function,update_from
 sc-returned-write-domains-20261009/candidate-static_calls-controls/descriptor_other_field_write.json,0,json,bindings[1].update_sites[0].value.origins[0].instruction,4
@@ -5938,11 +5945,3 @@ sc-returned-write-domains-20261009/candidate-static_calls-controls/key_weak_cont
 sc-returned-write-domains-20261009/candidate-static_calls-controls/key_weak_control.json,0,json,unassociated_updates[0].key.origins[0].btf_type,17
 sc-returned-write-domains-20261009/candidate-static_calls-controls/key_weak_control.json,0,json,unassociated_updates[0].key.origins[0].byte_offset,0
 sc-returned-write-domains-20261009/candidate-static_calls-controls/key_weak_control.json,0,json,unassociated_updates[0].key.origins[0].directory,/workspaces/repository
-sc-returned-write-domains-20261009/candidate-static_calls-controls/key_weak_control.json,0,json,unassociated_updates[0].key.origins[0].file,results/sc-returned-write-domains-20261009/compiler/static_calls/effect_fixture.c
-sc-returned-write-domains-20261009/candidate-static_calls-controls/key_weak_control.json,0,json,unassociated_updates[0].key.origins[0].function,weak_destination_update
-sc-returned-write-domains-20261009/candidate-static_calls-controls/key_weak_control.json,0,json,unassociated_updates[0].key.origins[0].instruction,1
-sc-returned-write-domains-20261009/candidate-static_calls-controls/key_weak_control.json,0,json,unassociated_updates[0].key.origins[0].kind,load
-sc-returned-write-domains-20261009/candidate-static_calls-controls/key_weak_control.json,0,json,unassociated_updates[0].key.origins[0].line,43
-sc-returned-write-domains-20261009/candidate-static_calls-controls/key_weak_control.json,0,json,unassociated_updates[0].key.origins[1].kind,value
-sc-returned-write-domains-20261009/candidate-static_calls-controls/key_weak_control.json,0,json,unassociated_updates[0].key.origins[1].operand,@__SCK__red
-sc-returned-write-domains-20261009/candidate-static_calls-controls/key_weak_control.json,0,json,unassociated_updates[0].key.unknown.length,2

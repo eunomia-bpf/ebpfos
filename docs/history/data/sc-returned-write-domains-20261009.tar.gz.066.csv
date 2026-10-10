@@ -1,4 +1,13 @@
 member,line_in_preview,record,key,value
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[367].targets[271],perf_trace_exceptions
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[367].targets[272],perf_trace_exit_mmap
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[367].targets[273],perf_trace_file_check_and_advance_wb_err
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[367].targets[274],perf_trace_filemap_set_wb_err
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[367].targets[275],perf_trace_fill_mg_cmtime
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[367].targets[276],perf_trace_finish_task_reaping
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[367].targets[277],perf_trace_free_vmap_area_noflush
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[367].targets[278],perf_trace_global_dirty_state
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[367].targets[279],perf_trace_guest_halt_poll_ns
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[367].targets[280],perf_trace_hrtimer_class
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[367].targets[281],perf_trace_hrtimer_expire_entry
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[367].targets[282],perf_trace_hrtimer_rearm
@@ -7276,11 +7285,3 @@ sc-returned-write-domains-20261009/candidate-static.json,0,json,unassociated_upd
 sc-returned-write-domains-20261009/candidate-static.json,0,json,unassociated_updates[3].destination.known_keys[202],__SCK__tp_func_sched_overutilized_tp
 sc-returned-write-domains-20261009/candidate-static.json,0,json,unassociated_updates[3].destination.known_keys[203],__SCK__tp_func_sched_pi_setprio
 sc-returned-write-domains-20261009/candidate-static.json,0,json,unassociated_updates[3].destination.known_keys[204],__SCK__tp_func_sched_prepare_exec
-sc-returned-write-domains-20261009/candidate-static.json,0,json,unassociated_updates[3].destination.known_keys[205],__SCK__tp_func_sched_process_exec
-sc-returned-write-domains-20261009/candidate-static.json,0,json,unassociated_updates[3].destination.known_keys[206],__SCK__tp_func_sched_process_exit
-sc-returned-write-domains-20261009/candidate-static.json,0,json,unassociated_updates[3].destination.known_keys[207],__SCK__tp_func_sched_process_fork
-sc-returned-write-domains-20261009/candidate-static.json,0,json,unassociated_updates[3].destination.known_keys[208],__SCK__tp_func_sched_process_free
-sc-returned-write-domains-20261009/candidate-static.json,0,json,unassociated_updates[3].destination.known_keys[209],__SCK__tp_func_sched_process_wait
-sc-returned-write-domains-20261009/candidate-static.json,0,json,unassociated_updates[3].destination.known_keys[210],__SCK__tp_func_sched_set_need_resched_tp
-sc-returned-write-domains-20261009/candidate-static.json,0,json,unassociated_updates[3].destination.known_keys[211],__SCK__tp_func_sched_set_state_tp
-sc-returned-write-domains-20261009/candidate-static.json,0,json,unassociated_updates[3].destination.known_keys[212],__SCK__tp_func_sched_stat_runtime

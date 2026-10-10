@@ -33,3 +33,6 @@ sc-register-state-effects-20261009-archive-audit.json,0,json,owned_files.tools/c
 sc-register-state-effects-20261009-archive-audit.json,0,json,owned_files.tools/componentizer/indirect_calls/README.md,2ba4035c2794ce7d77826934af0e2195f7bce6418ce1c3c67d99ec76f4026287
 sc-register-state-effects-20261009-archive-audit.json,0,json,owned_files.experiments/sc-static-calls/STATUS.md,a6076b07b2724189a7e5c1c62daadc308116c292193f82e743688df423afe6a8
 sc-register-state-effects-20261009-archive-audit.json,0,json,owned_files.experiments/sc-static-calls/PRIORITY.md,266e9d36fdf60fed1114d24a3da6ea8f550b3039d6e94d947c9af10b7dd64a67
+sc-register-state-effects-20261009-archive-audit.json:artifact-counts,0,json,regular_files,1
+sc-register-state-effects-20261009-archive-audit.json:artifact-counts,0,json,member_bytes,2163
+sc-register-state-effects-20261009-archive-audit.json:artifact-counts,0,json,extensions..json,1

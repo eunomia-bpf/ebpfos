@@ -1,4 +1,10 @@
 member,line_in_preview,record,key,value
+sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1814].function,perf_trace_xdp_cpumap_enqueue
+sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1814].lowering_status,not_lowered
+sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1815].function,trace_event_raw_event_xdp_bulk_tx
+sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1815].lowering_status,not_lowered
+sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1816].function,trace_event_raw_event_xdp_bulk_tx
+sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1816].lowering_status,not_lowered
 sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1817].function,perf_trace_xdp_bulk_tx
 sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1817].lowering_status,not_lowered
 sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1818].function,perf_trace_xdp_bulk_tx
@@ -5447,9 +5453,3 @@ sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inp
 sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4539].lowering_status,not_lowered
 sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4540].function,trace_event_raw_event_amd_pstate_epp_perf
 sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4540].lowering_status,not_lowered
-sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4541].function,trace_event_raw_event_amd_pstate_epp_perf
-sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4541].lowering_status,not_lowered
-sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4542].function,perf_trace_amd_pstate_epp_perf
-sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4542].lowering_status,not_lowered
-sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4543].function,perf_trace_amd_pstate_epp_perf
-sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4543].lowering_status,not_lowered

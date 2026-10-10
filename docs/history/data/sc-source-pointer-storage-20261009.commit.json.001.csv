@@ -9,3 +9,6 @@ sc-source-pointer-storage-20261009.commit.json,0,json,candidate_deferred,true
 sc-source-pointer-storage-20261009.commit.json,0,json,product_cpp_unchanged,true
 sc-source-pointer-storage-20261009.commit.json,0,json,two_failed_checks_preserved,true
 sc-source-pointer-storage-20261009.commit.json,0,json,archive_verified,true
+sc-source-pointer-storage-20261009.commit.json:artifact-counts,0,json,regular_files,1
+sc-source-pointer-storage-20261009.commit.json:artifact-counts,0,json,member_bytes,404
+sc-source-pointer-storage-20261009.commit.json:artifact-counts,0,json,extensions..json,1

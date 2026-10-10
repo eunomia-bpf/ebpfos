@@ -1,4 +1,13 @@
 member,line_in_preview,record,key,value
+sc-returned-write-domains-20261009/candidate-fields.json,0,json,write_effects.scoped_unknown_writes[532].fields[0].name,struct .implementation
+sc-returned-write-domains-20261009/candidate-fields.json,0,json,write_effects.scoped_unknown_writes[532].fields[0].record,11394
+sc-returned-write-domains-20261009/candidate-fields.json,0,json,write_effects.scoped_unknown_writes[532].file,kernel-src/drivers/acpi/acpica/excreate.c
+sc-returned-write-domains-20261009/candidate-fields.json,0,json,write_effects.scoped_unknown_writes[532].function,acpi_ex_create_power_resource
+sc-returned-write-domains-20261009/candidate-fields.json,0,json,write_effects.scoped_unknown_writes[532].instruction,24
+sc-returned-write-domains-20261009/candidate-fields.json,0,json,write_effects.scoped_unknown_writes[532].line,379
+sc-returned-write-domains-20261009/candidate-fields.json,0,json,write_effects.scoped_unknown_writes[532].reason,unmapped_code_residence
+sc-returned-write-domains-20261009/candidate-fields.json,0,json,write_effects.scoped_unknown_writes[532].value,acpi_ex_create_power_resource:instruction:22
+sc-returned-write-domains-20261009/candidate-fields.json,0,json,write_effects.scoped_unknown_writes[533].address,acpi_ex_create_power_resource:instruction:31
 sc-returned-write-domains-20261009/candidate-fields.json,0,json,write_effects.scoped_unknown_writes[533].btf_object,30534
 sc-returned-write-domains-20261009/candidate-fields.json,0,json,write_effects.scoped_unknown_writes[533].bytes,4
 sc-returned-write-domains-20261009/candidate-fields.json,0,json,write_effects.scoped_unknown_writes[533].directory,/workspaces/repository/.build/m2-canonical-de109
@@ -6434,11 +6443,3 @@ sc-returned-write-domains-20261009/candidate-indirect_calls-controls/assembly-ov
 sc-returned-write-domains-20261009/candidate-indirect_calls-controls/assembly-overrun-bindings.json,0,json,unresolved_calls[2].function,copy_ops_caller
 sc-returned-write-domains-20261009/candidate-indirect_calls-controls/assembly-overrun-bindings.json,0,json,unresolved_calls[2].instruction,6
 sc-returned-write-domains-20261009/candidate-indirect_calls-controls/assembly-overrun-bindings.json,0,json,unresolved_calls[2].line,66
-sc-returned-write-domains-20261009/candidate-indirect_calls-controls/assembly-overrun-bindings.json,0,json,unresolved_calls[2].targets.length,2
-sc-returned-write-domains-20261009/candidate-indirect_calls-controls/assembly-overrun-bindings.json,0,json,unresolved_calls[2].targets[0],target_add
-sc-returned-write-domains-20261009/candidate-indirect_calls-controls/assembly-overrun-bindings.json,0,json,unresolved_calls[2].targets[1],target_xor
-sc-returned-write-domains-20261009/candidate-indirect_calls-controls/assembly-overrun-bindings.json,0,json,unresolved_calls[2].unknown.length,1
-sc-returned-write-domains-20261009/candidate-indirect_calls-controls/assembly-overrun-bindings.json,0,json,unresolved_calls[2].unknown[0],unattributed_memory_writes
-sc-returned-write-domains-20261009/candidate-indirect_calls-controls/assembly-overrun-bindings.json,0,json,unresolved_calls[3].directory,/workspaces/repository
-sc-returned-write-domains-20261009/candidate-indirect_calls-controls/assembly-overrun-bindings.json,0,json,unresolved_calls[3].fields.length,1
-sc-returned-write-domains-20261009/candidate-indirect_calls-controls/assembly-overrun-bindings.json,0,json,unresolved_calls[3].fields[0],struct object_destination.invoke

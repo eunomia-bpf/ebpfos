@@ -1,4 +1,13 @@
 member,line_in_preview,record,key,value
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[308].targets[218],__bpf_trace_x86_fpu
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[308].targets[219],__bpf_trace_x86_irq_vector
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[308].targets[220],__bpf_trace_xdp_bulk_tx
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[308].targets[221],__bpf_trace_xdp_cpumap_enqueue
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[308].targets[222],__bpf_trace_xdp_cpumap_kthread
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[308].targets[223],__bpf_trace_xdp_devmap_xmit
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[308].targets[224],__bpf_trace_xdp_exception
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[308].targets[225],__bpf_trace_xdp_redirect_template
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[308].targets[226],__traceiter_xdp_cpumap_kthread
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[308].targets[227],ftrace_filter_pid_sched_switch_probe
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[308].targets[228],ftrace_graph_probe_sched_switch
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[308].targets[229],ftrace_pid_follow_sched_process_exit
@@ -7700,11 +7709,3 @@ sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[319].ta
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[319].targets[621],trace_event_raw_event_wakeup_source
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[319].targets[622],trace_event_raw_event_wbc_class
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[319].targets[623],trace_event_raw_event_workqueue_activate_work
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[319].targets[624],trace_event_raw_event_workqueue_execute_end
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[319].targets[625],trace_event_raw_event_workqueue_execute_start
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[319].targets[626],trace_event_raw_event_workqueue_queue_work
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[319].targets[627],trace_event_raw_event_writeback_bdi_register
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[319].targets[628],trace_event_raw_event_writeback_class
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[319].targets[629],trace_event_raw_event_writeback_dirty_inode_template
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[319].targets[630],trace_event_raw_event_writeback_folio_template
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[319].targets[631],trace_event_raw_event_writeback_inode_template

@@ -46,3 +46,6 @@ sc-merge-flow-effects-20261009-archive-audit.json,0,json,owned_files.tools/compo
 sc-merge-flow-effects-20261009-archive-audit.json,0,json,owned_files.tools/componentizer/indirect_calls/README.md,904baaf741361d53dafb2416eaef547eb6c84d451538e487fa082758d3e6f6b4
 sc-merge-flow-effects-20261009-archive-audit.json,0,json,owned_files.experiments/sc-static-calls/STATUS.md,92b25652f6c6f8f085c8999a8e24363cf0e066cece010bcdd24b48d8eca3f2ec
 sc-merge-flow-effects-20261009-archive-audit.json,0,json,owned_files.experiments/sc-static-calls/PRIORITY.md,c52b89f9dd3a9887657e4de0f70910bfaf7044d82a71ddd218a4fdddb3160349
+sc-merge-flow-effects-20261009-archive-audit.json:artifact-counts,0,json,regular_files,1
+sc-merge-flow-effects-20261009-archive-audit.json:artifact-counts,0,json,member_bytes,2803
+sc-merge-flow-effects-20261009-archive-audit.json:artifact-counts,0,json,extensions..json,1

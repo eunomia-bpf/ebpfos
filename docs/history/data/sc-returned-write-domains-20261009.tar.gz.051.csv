@@ -1,4 +1,11 @@
 member,line_in_preview,record,key,value
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[182].targets[194],__bpf_trace_vector_free_moved
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[182].targets[195],__bpf_trace_vector_mod
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[182].targets[196],__bpf_trace_vector_reserve
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[182].targets[197],__bpf_trace_vector_setup
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[182].targets[198],__bpf_trace_vector_teardown
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[182].targets[199],__bpf_trace_vm_unmapped_area
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[182].targets[200],__bpf_trace_wake_reaper
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[182].targets[201],__bpf_trace_wakeup_source
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[182].targets[202],__bpf_trace_wbc_class
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[182].targets[203],__bpf_trace_workqueue_activate_work
@@ -7704,10 +7711,3 @@ sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[193].ta
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[193].targets[599],trace_event_raw_event_task_newtask
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[193].targets[600],trace_event_raw_event_task_prctl_unknown
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[193].targets[601],trace_event_raw_event_task_rename
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[193].targets[602],trace_event_raw_event_tasklet
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[193].targets[603],trace_event_raw_event_thermal_temperature
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[193].targets[604],trace_event_raw_event_thermal_zone_trip
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[193].targets[605],trace_event_raw_event_timer_base_idle
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[193].targets[606],trace_event_raw_event_timer_class
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[193].targets[607],trace_event_raw_event_timer_expire_entry
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[193].targets[608],trace_event_raw_event_timer_start

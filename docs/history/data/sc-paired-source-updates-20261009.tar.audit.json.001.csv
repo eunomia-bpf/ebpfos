@@ -6,3 +6,6 @@ sc-paired-source-updates-20261009.tar.audit.json,0,json,regular_files,3712
 sc-paired-source-updates-20261009.tar.audit.json,0,json,expanded_bytes,3114512994
 sc-paired-source-updates-20261009.tar.audit.json,0,json,member_hashes_verified,true
 sc-paired-source-updates-20261009.tar.audit.json,0,json,gzip_CRC_verified,true
+sc-paired-source-updates-20261009.tar.audit.json:artifact-counts,0,json,regular_files,1
+sc-paired-source-updates-20261009.tar.audit.json:artifact-counts,0,json,member_bytes,313
+sc-paired-source-updates-20261009.tar.audit.json:artifact-counts,0,json,extensions..json,1

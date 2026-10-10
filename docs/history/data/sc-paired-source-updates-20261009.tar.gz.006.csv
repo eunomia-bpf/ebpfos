@@ -1,4 +1,15 @@
 member,line_in_preview,record,key,value
+sc-paired-source-updates-20261009/baseline-indirect_calls-controls/argument_escape_fixture-bindings.json,0,json,write_effects.source_stack_objects[3].contains_callbacks,false
+sc-paired-source-updates-20261009/baseline-indirect_calls-controls/argument_escape_fixture-bindings.json,0,json,write_effects.source_stack_objects[3].function,singleton_flow
+sc-paired-source-updates-20261009/baseline-indirect_calls-controls/argument_escape_fixture-bindings.json,0,json,write_effects.source_stack_objects[3].instruction,1
+sc-paired-source-updates-20261009/baseline-indirect_calls-controls/argument_escape_fixture-bindings.json,0,json,write_effects.source_stack_objects[3].object,singleton_flow:instruction:1
+sc-paired-source-updates-20261009/baseline-indirect_calls-controls/argument_escape_fixture-bindings.json,0,json,write_effects.source_stack_objects[3].type,6
+sc-paired-source-updates-20261009/baseline-indirect_calls-controls/argument_escape_fixture-bindings.json,0,json,write_effects.source_stack_rejected,0
+sc-paired-source-updates-20261009/baseline-indirect_calls-controls/argument_escape_fixture-bindings.json,0,json,write_effects.unattributed_by_reason.opaque_indirect_memory_effect,4
+sc-paired-source-updates-20261009/baseline-indirect_calls-controls/argument_escape_fixture-bindings.json,0,json,write_effects.unattributed_writes,4
+sc-paired-source-updates-20261009/baseline-indirect_calls-controls/argument_escape_fixture-bindings.json,0,json,write_effects.varargs_data_writes,0
+sc-paired-source-updates-20261009/baseline-indirect_calls-controls/argument_escape_fixture-bindings.json,0,json,write_effects.varargs_no_memory,0
+sc-paired-source-updates-20261009/baseline-indirect_calls-controls/argument_escape_fixture.json,0,json,assembly_body_calls.length,0
 sc-paired-source-updates-20261009/baseline-indirect_calls-controls/argument_escape_fixture.json,0,json,callback_arguments.length,13
 sc-paired-source-updates-20261009/baseline-indirect_calls-controls/argument_escape_fixture.json,0,json,callback_arguments[0].argument,0
 sc-paired-source-updates-20261009/baseline-indirect_calls-controls/argument_escape_fixture.json,0,json,callback_arguments[0].directory,/workspaces/repository
@@ -6506,18 +6517,3 @@ sc-paired-source-updates-20261009/baseline-indirect_calls-controls/bytes-tables.
 sc-paired-source-updates-20261009/baseline-indirect_calls-controls/bytes-tables.json,0,json,fields[0].targets.length,2
 sc-paired-source-updates-20261009/baseline-indirect_calls-controls/bytes-tables.json,0,json,fields[0].targets[0],target_add
 sc-paired-source-updates-20261009/baseline-indirect_calls-controls/bytes-tables.json,0,json,fields[0].targets[1],target_xor
-sc-paired-source-updates-20261009/baseline-indirect_calls-controls/bytes-tables.json,0,json,fields[0].writers.length,2
-sc-paired-source-updates-20261009/baseline-indirect_calls-controls/bytes-tables.json,0,json,fields[0].writers[0],stack_ops_caller
-sc-paired-source-updates-20261009/baseline-indirect_calls-controls/bytes-tables.json,0,json,fields[0].writers[1],store_callback
-sc-paired-source-updates-20261009/baseline-indirect_calls-controls/bytes-tables.json,0,json,fields[1].closed,false
-sc-paired-source-updates-20261009/baseline-indirect_calls-controls/bytes-tables.json,0,json,fields[1].dispatchers.length,0
-sc-paired-source-updates-20261009/baseline-indirect_calls-controls/bytes-tables.json,0,json,fields[1].encoded,false
-sc-paired-source-updates-20261009/baseline-indirect_calls-controls/bytes-tables.json,0,json,fields[1].field,struct copied_operations.run
-sc-paired-source-updates-20261009/baseline-indirect_calls-controls/bytes-tables.json,0,json,fields[1].initializer_objects.length,1
-sc-paired-source-updates-20261009/baseline-indirect_calls-controls/bytes-tables.json,0,json,fields[1].initializer_objects[0],copied
-sc-paired-source-updates-20261009/baseline-indirect_calls-controls/bytes-tables.json,0,json,fields[1].member,0
-sc-paired-source-updates-20261009/baseline-indirect_calls-controls/bytes-tables.json,0,json,fields[1].prototype,18
-sc-paired-source-updates-20261009/baseline-indirect_calls-controls/bytes-tables.json,0,json,fields[1].readers.length,2
-sc-paired-source-updates-20261009/baseline-indirect_calls-controls/bytes-tables.json,0,json,fields[1].readers[0],copy_forward
-sc-paired-source-updates-20261009/baseline-indirect_calls-controls/bytes-tables.json,0,json,fields[1].readers[1],copy_ops_caller
-sc-paired-source-updates-20261009/baseline-indirect_calls-controls/bytes-tables.json,0,json,fields[1].record,39

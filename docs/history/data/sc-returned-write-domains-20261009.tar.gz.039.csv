@@ -1,4 +1,11 @@
 member,line_in_preview,record,key,value
+sc-returned-write-domains-20261009/candidate-indirect_calls-controls/observed-callback-discovery.json,0,json,fields[0].sources[1].value.allows_null,false
+sc-returned-write-domains-20261009/candidate-indirect_calls-controls/observed-callback-discovery.json,0,json,fields[0].sources[1].value.constant,true
+sc-returned-write-domains-20261009/candidate-indirect_calls-controls/observed-callback-discovery.json,0,json,fields[0].sources[1].value.known_functions.length,1
+sc-returned-write-domains-20261009/candidate-indirect_calls-controls/observed-callback-discovery.json,0,json,fields[0].sources[1].value.known_functions[0],xor_value
+sc-returned-write-domains-20261009/candidate-indirect_calls-controls/observed-callback-discovery.json,0,json,fields[0].sources[1].value.operand,@xor_value
+sc-returned-write-domains-20261009/candidate-indirect_calls-controls/observed-callback-discovery.json,0,json,fields[0].sources[1].value.origins.length,0
+sc-returned-write-domains-20261009/candidate-indirect_calls-controls/observed-callback-discovery.json,0,json,fields[0].sources[1].value.unknown.length,0
 sc-returned-write-domains-20261009/candidate-indirect_calls-controls/observed-callback-discovery.json,0,json,fields[0].targets.length,2
 sc-returned-write-domains-20261009/candidate-indirect_calls-controls/observed-callback-discovery.json,0,json,fields[0].targets[0].body_available,true
 sc-returned-write-domains-20261009/candidate-indirect_calls-controls/observed-callback-discovery.json,0,json,fields[0].targets[0].btf_compatible,true
@@ -7093,12 +7100,3 @@ sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[38].tar
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[38].targets[163],__bpf_trace_sched_stat_runtime
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[38].targets[164],__bpf_trace_sched_switch
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[38].targets[165],__bpf_trace_sched_update_nr_running_tp
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[38].targets[166],__bpf_trace_sched_util_est_cfs_tp
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[38].targets[167],__bpf_trace_sched_util_est_se_tp
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[38].targets[168],__bpf_trace_sched_wake_idle_without_ipi
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[38].targets[169],__bpf_trace_sched_wakeup_template
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[38].targets[170],__bpf_trace_signal_deliver
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[38].targets[171],__bpf_trace_signal_generate
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[38].targets[172],__bpf_trace_skip_task_reaping
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[38].targets[173],__bpf_trace_softirq
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[38].targets[174],__bpf_trace_start_task_reaping

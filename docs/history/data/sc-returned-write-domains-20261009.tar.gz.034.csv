@@ -1,4 +1,14 @@
 member,line_in_preview,record,key,value
+sc-returned-write-domains-20261009/candidate-fields.json,0,json,specializations[209].bound_arguments[0].target,flush_tlb_func
+sc-returned-write-domains-20261009/candidate-fields.json,0,json,specializations[209].bound_arguments[1].argument,4
+sc-returned-write-domains-20261009/candidate-fields.json,0,json,specializations[209].bound_arguments[1].kind,null
+sc-returned-write-domains-20261009/candidate-fields.json,0,json,specializations[209].bound_arguments[1].target,null
+sc-returned-write-domains-20261009/candidate-fields.json,0,json,specializations[209].dispatch_arguments.length,0
+sc-returned-write-domains-20261009/candidate-fields.json,0,json,specializations[209].function,__ebpfos_callback_209
+sc-returned-write-domains-20261009/candidate-fields.json,0,json,specializations[209].source,smp_call_function_many_cond
+sc-returned-write-domains-20261009/candidate-fields.json,0,json,specializations[210].bound_arguments.length,2
+sc-returned-write-domains-20261009/candidate-fields.json,0,json,specializations[210].bound_arguments[0].argument,1
+sc-returned-write-domains-20261009/candidate-fields.json,0,json,specializations[210].bound_arguments[0].kind,function
 sc-returned-write-domains-20261009/candidate-fields.json,0,json,specializations[210].bound_arguments[0].target,flush_tlb_func
 sc-returned-write-domains-20261009/candidate-fields.json,0,json,specializations[210].bound_arguments[1].argument,4
 sc-returned-write-domains-20261009/candidate-fields.json,0,json,specializations[210].bound_arguments[1].kind,function
@@ -7356,12 +7366,3 @@ sc-returned-write-domains-20261009/candidate-fields.json,0,json,write_effects.sc
 sc-returned-write-domains-20261009/candidate-fields.json,0,json,write_effects.scoped_unknown_writes[46].fields[0].member,16
 sc-returned-write-domains-20261009/candidate-fields.json,0,json,write_effects.scoped_unknown_writes[46].fields[0].name,struct pt_regs.ip
 sc-returned-write-domains-20261009/candidate-fields.json,0,json,write_effects.scoped_unknown_writes[46].fields[0].record,50306
-sc-returned-write-domains-20261009/candidate-fields.json,0,json,write_effects.scoped_unknown_writes[46].file,kernel-src/arch/x86/kernel/traps.c
-sc-returned-write-domains-20261009/candidate-fields.json,0,json,write_effects.scoped_unknown_writes[46].function,fixup_bad_iret
-sc-returned-write-domains-20261009/candidate-fields.json,0,json,write_effects.scoped_unknown_writes[46].instruction,5
-sc-returned-write-domains-20261009/candidate-fields.json,0,json,write_effects.scoped_unknown_writes[46].line,1097
-sc-returned-write-domains-20261009/candidate-fields.json,0,json,write_effects.scoped_unknown_writes[46].reason,memory_intrinsic
-sc-returned-write-domains-20261009/candidate-fields.json,0,json,write_effects.scoped_unknown_writes[47].address,perf_trace_x86_irq_vector:instruction:94
-sc-returned-write-domains-20261009/candidate-fields.json,0,json,write_effects.scoped_unknown_writes[47].btf_object,0
-sc-returned-write-domains-20261009/candidate-fields.json,0,json,write_effects.scoped_unknown_writes[47].bytes,8
-sc-returned-write-domains-20261009/candidate-fields.json,0,json,write_effects.scoped_unknown_writes[47].directory,/workspaces/repository/.build/m2-canonical-de109

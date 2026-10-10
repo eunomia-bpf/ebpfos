@@ -8,3 +8,6 @@ sc-register-state-effects-20261009-commit.json,0,json,owned_files.experiments/sc
 sc-register-state-effects-20261009-commit.json,0,json,pushed,true
 sc-register-state-effects-20261009-commit.json,0,json,origin_main,ca619493d6f492a45181d4316d6a0c72947926b6
 sc-register-state-effects-20261009-commit.json,0,json,archive_sha256,1f2f5a66d62663292b369669fef62963257fa81f688e940d3d68811c158f4f9e
+sc-register-state-effects-20261009-commit.json:artifact-counts,0,json,regular_files,1
+sc-register-state-effects-20261009-commit.json:artifact-counts,0,json,member_bytes,867
+sc-register-state-effects-20261009-commit.json:artifact-counts,0,json,extensions..json,1

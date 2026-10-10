@@ -41,3 +41,6 @@ sc-stack-code-transport-20261009-archive-audit.json,0,json,compiler_checks.fixed
 sc-stack-code-transport-20261009-archive-audit.json,0,json,compiler_checks.before_plugin_is_recorded_previous_plugin,true
 sc-stack-code-transport-20261009-archive-audit.json,0,json,compiler_checks.candidate_inputs_unchanged,true
 sc-stack-code-transport-20261009-archive-audit.json,0,json,owned_files.experiments/sc-static-calls/STATUS.md,1da306a5b2772498fba0828ed220059d1bad8055613f11aa2e98cd354964dbd0
+sc-stack-code-transport-20261009-archive-audit.json:artifact-counts,0,json,regular_files,1
+sc-stack-code-transport-20261009-archive-audit.json:artifact-counts,0,json,member_bytes,2021
+sc-stack-code-transport-20261009-archive-audit.json:artifact-counts,0,json,extensions..json,1

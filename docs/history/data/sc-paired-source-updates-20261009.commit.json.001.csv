@@ -8,3 +8,6 @@ sc-paired-source-updates-20261009.commit.json,0,json,archived_sources_match_comm
 sc-paired-source-updates-20261009.commit.json,0,json,archived_sources_match_commit.static_calls/test.py,47612d1a977503c795264e05f4e7e4176814abebeff2acf5a326e7cb12f0cf4b
 sc-paired-source-updates-20261009.commit.json,0,json,archive_member_hashes_verified,true
 sc-paired-source-updates-20261009.commit.json,0,json,expanded_raw_removed,true
+sc-paired-source-updates-20261009.commit.json:artifact-counts,0,json,regular_files,1
+sc-paired-source-updates-20261009.commit.json:artifact-counts,0,json,member_bytes,704
+sc-paired-source-updates-20261009.commit.json:artifact-counts,0,json,extensions..json,1

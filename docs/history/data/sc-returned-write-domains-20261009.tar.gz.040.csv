@@ -1,4 +1,13 @@
 member,line_in_preview,record,key,value
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[38].targets[166],__bpf_trace_sched_util_est_cfs_tp
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[38].targets[167],__bpf_trace_sched_util_est_se_tp
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[38].targets[168],__bpf_trace_sched_wake_idle_without_ipi
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[38].targets[169],__bpf_trace_sched_wakeup_template
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[38].targets[170],__bpf_trace_signal_deliver
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[38].targets[171],__bpf_trace_signal_generate
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[38].targets[172],__bpf_trace_skip_task_reaping
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[38].targets[173],__bpf_trace_softirq
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[38].targets[174],__bpf_trace_start_task_reaping
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[38].targets[175],__bpf_trace_suspend_resume
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[38].targets[176],__bpf_trace_swiotlb_bounced
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[38].targets[177],__bpf_trace_sys_enter
@@ -7769,11 +7778,3 @@ sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[51].tar
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[51].targets[614],trace_event_raw_event_vector_free_moved
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[51].targets[615],trace_event_raw_event_vector_mod
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[51].targets[616],trace_event_raw_event_vector_reserve
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[51].targets[617],trace_event_raw_event_vector_setup
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[51].targets[618],trace_event_raw_event_vector_teardown
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[51].targets[619],trace_event_raw_event_vm_unmapped_area
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[51].targets[620],trace_event_raw_event_wake_reaper
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[51].targets[621],trace_event_raw_event_wakeup_source
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[51].targets[622],trace_event_raw_event_wbc_class
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[51].targets[623],trace_event_raw_event_workqueue_activate_work
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[51].targets[624],trace_event_raw_event_workqueue_execute_end

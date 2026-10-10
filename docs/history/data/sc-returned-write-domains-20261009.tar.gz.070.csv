@@ -1,4 +1,15 @@
 member,line_in_preview,record,key,value
+sc-returned-write-domains-20261009/candidate3-fields.json,0,json,specializations[260].dispatch_arguments.length,0
+sc-returned-write-domains-20261009/candidate3-fields.json,0,json,specializations[260].function,__ebpfos_callback_260
+sc-returned-write-domains-20261009/candidate3-fields.json,0,json,specializations[260].source,smp_call_function_many_cond
+sc-returned-write-domains-20261009/candidate3-fields.json,0,json,specialized_call_sites.length,363
+sc-returned-write-domains-20261009/candidate3-fields.json,0,json,specialized_call_sites[0].caller,parse_early_options
+sc-returned-write-domains-20261009/candidate3-fields.json,0,json,specialized_call_sites[0].source,parse_args
+sc-returned-write-domains-20261009/candidate3-fields.json,0,json,specialized_call_sites[0].specialization,__ebpfos_callback_0
+sc-returned-write-domains-20261009/candidate3-fields.json,0,json,specialized_call_sites[1].caller,parse_early_param
+sc-returned-write-domains-20261009/candidate3-fields.json,0,json,specialized_call_sites[1].source,parse_args
+sc-returned-write-domains-20261009/candidate3-fields.json,0,json,specialized_call_sites[1].specialization,__ebpfos_callback_0
+sc-returned-write-domains-20261009/candidate3-fields.json,0,json,specialized_call_sites[2].caller,start_kernel
 sc-returned-write-domains-20261009/candidate3-fields.json,0,json,specialized_call_sites[2].source,parse_args
 sc-returned-write-domains-20261009/candidate3-fields.json,0,json,specialized_call_sites[2].specialization,__ebpfos_callback_1
 sc-returned-write-domains-20261009/candidate3-fields.json,0,json,specialized_call_sites[3].caller,start_kernel
@@ -7246,12 +7257,3 @@ sc-returned-write-domains-20261009/candidate3-fields.json,0,json,write_effects.s
 sc-returned-write-domains-20261009/candidate3-fields.json,0,json,write_effects.scoped_unknown_writes[68].fields.length,1
 sc-returned-write-domains-20261009/candidate3-fields.json,0,json,write_effects.scoped_unknown_writes[68].fields[0].erased_storage,true
 sc-returned-write-domains-20261009/candidate3-fields.json,0,json,write_effects.scoped_unknown_writes[68].fields[0].member,16
-sc-returned-write-domains-20261009/candidate3-fields.json,0,json,write_effects.scoped_unknown_writes[68].fields[0].name,struct pt_regs.ip
-sc-returned-write-domains-20261009/candidate3-fields.json,0,json,write_effects.scoped_unknown_writes[68].fields[0].record,50306
-sc-returned-write-domains-20261009/candidate3-fields.json,0,json,write_effects.scoped_unknown_writes[68].file,kernel-src/arch/x86/kernel/uprobes.c
-sc-returned-write-domains-20261009/candidate3-fields.json,0,json,write_effects.scoped_unknown_writes[68].function,branch_emulate_op
-sc-returned-write-domains-20261009/candidate3-fields.json,0,json,write_effects.scoped_unknown_writes[68].instruction,11
-sc-returned-write-domains-20261009/candidate3-fields.json,0,json,write_effects.scoped_unknown_writes[68].line,1332
-sc-returned-write-domains-20261009/candidate3-fields.json,0,json,write_effects.scoped_unknown_writes[68].reason,unmapped_code_residence
-sc-returned-write-domains-20261009/candidate3-fields.json,0,json,write_effects.scoped_unknown_writes[68].value,branch_emulate_op:instruction:10
-sc-returned-write-domains-20261009/candidate3-fields.json,0,json,write_effects.scoped_unknown_writes[69].address,branch_emulate_op:instruction:8

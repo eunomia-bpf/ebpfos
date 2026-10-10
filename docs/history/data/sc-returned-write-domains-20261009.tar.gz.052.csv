@@ -1,4 +1,11 @@
 member,line_in_preview,record,key,value
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[193].targets[602],trace_event_raw_event_tasklet
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[193].targets[603],trace_event_raw_event_thermal_temperature
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[193].targets[604],trace_event_raw_event_thermal_zone_trip
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[193].targets[605],trace_event_raw_event_timer_base_idle
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[193].targets[606],trace_event_raw_event_timer_class
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[193].targets[607],trace_event_raw_event_timer_expire_entry
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[193].targets[608],trace_event_raw_event_timer_start
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[193].targets[609],trace_event_raw_event_tlb_flush
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[193].targets[610],trace_event_raw_event_vector_activate
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[193].targets[611],trace_event_raw_event_vector_alloc
@@ -7716,11 +7723,3 @@ sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[205].ta
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[205].targets[355],perf_trace_percpu_destroy_chunk
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[205].targets[356],perf_trace_percpu_free_percpu
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[205].targets[357],perf_trace_pm_qos_update
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[205].targets[358],perf_trace_pstate_sample
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[205].targets[359],perf_trace_purge_vmap_area_lazy
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[205].targets[360],perf_trace_rcu_stall_warning
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[205].targets[361],perf_trace_rcu_utilization
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[205].targets[362],perf_trace_reclaim_retry_zone
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[205].targets[363],perf_trace_rss_stat
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[205].targets[364],perf_trace_sched_kthread_stop
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[205].targets[365],perf_trace_sched_kthread_stop_ret

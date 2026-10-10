@@ -5,3 +5,6 @@ sc-returned-write-domains-20261009.tar.audit.json,0,json,sha256,51cf5bd14a87c638
 sc-returned-write-domains-20261009.tar.audit.json,0,json,files_verified,1631
 sc-returned-write-domains-20261009.tar.audit.json,0,json,expanded_bytes,468814336
 sc-returned-write-domains-20261009.tar.audit.json,0,json,gzip_crc_valid,true
+sc-returned-write-domains-20261009.tar.audit.json:artifact-counts,0,json,regular_files,1
+sc-returned-write-domains-20261009.tar.audit.json:artifact-counts,0,json,member_bytes,275
+sc-returned-write-domains-20261009.tar.audit.json:artifact-counts,0,json,extensions..json,1

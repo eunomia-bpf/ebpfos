@@ -1,4 +1,12 @@
 member,line_in_preview,record,key,value
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[90].targets[21],__bpf_trace_csd_function
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[90].targets[22],__bpf_trace_csd_queue_cpu
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[90].targets[23],__bpf_trace_ctime
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[90].targets[24],__bpf_trace_ctime_ns_xchg
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[90].targets[25],__bpf_trace_dev_pm_qos_request
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[90].targets[26],__bpf_trace_devres
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[90].targets[27],__bpf_trace_dma_alloc_class
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[90].targets[28],__bpf_trace_dma_alloc_sgt
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[90].targets[29],__bpf_trace_dma_free_class
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[90].targets[30],__bpf_trace_dma_free_sgt
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[90].targets[31],__bpf_trace_dma_map
@@ -7767,10 +7775,3 @@ sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[101].ta
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[101].targets[490],trace_event_raw_event_hrtimer_expire_entry
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[101].targets[491],trace_event_raw_event_hrtimer_rearm
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[101].targets[492],trace_event_raw_event_hrtimer_setup
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[101].targets[493],trace_event_raw_event_hrtimer_start
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[101].targets[494],trace_event_raw_event_initcall_finish
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[101].targets[495],trace_event_raw_event_initcall_level
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[101].targets[496],trace_event_raw_event_initcall_start
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[101].targets[497],trace_event_raw_event_ipi_send_cpu
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[101].targets[498],trace_event_raw_event_ipi_send_cpumask
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[101].targets[499],trace_event_raw_event_irq_handler_entry

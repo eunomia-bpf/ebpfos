@@ -1,4 +1,13 @@
 member,line_in_preview,record,key,value
+sc-returned-write-domains-20261009/baseline-static.json,0,json,unassociated_updates[4].value.known_functions[187],__bpf_trace_timer_expire_entry
+sc-returned-write-domains-20261009/baseline-static.json,0,json,unassociated_updates[4].value.known_functions[188],__bpf_trace_timer_start
+sc-returned-write-domains-20261009/baseline-static.json,0,json,unassociated_updates[4].value.known_functions[189],__bpf_trace_tlb_flush
+sc-returned-write-domains-20261009/baseline-static.json,0,json,unassociated_updates[4].value.known_functions[190],__bpf_trace_vector_activate
+sc-returned-write-domains-20261009/baseline-static.json,0,json,unassociated_updates[4].value.known_functions[191],__bpf_trace_vector_alloc
+sc-returned-write-domains-20261009/baseline-static.json,0,json,unassociated_updates[4].value.known_functions[192],__bpf_trace_vector_alloc_managed
+sc-returned-write-domains-20261009/baseline-static.json,0,json,unassociated_updates[4].value.known_functions[193],__bpf_trace_vector_config
+sc-returned-write-domains-20261009/baseline-static.json,0,json,unassociated_updates[4].value.known_functions[194],__bpf_trace_vector_free_moved
+sc-returned-write-domains-20261009/baseline-static.json,0,json,unassociated_updates[4].value.known_functions[195],__bpf_trace_vector_mod
 sc-returned-write-domains-20261009/baseline-static.json,0,json,unassociated_updates[4].value.known_functions[196],__bpf_trace_vector_reserve
 sc-returned-write-domains-20261009/baseline-static.json,0,json,unassociated_updates[4].value.known_functions[197],__bpf_trace_vector_setup
 sc-returned-write-domains-20261009/baseline-static.json,0,json,unassociated_updates[4].value.known_functions[198],__bpf_trace_vector_teardown
@@ -8426,13 +8435,3 @@ sc-returned-write-domains-20261009/candidate-fields.json,0,json,specializations[
 sc-returned-write-domains-20261009/candidate-fields.json,0,json,specializations[209].bound_arguments.length,2
 sc-returned-write-domains-20261009/candidate-fields.json,0,json,specializations[209].bound_arguments[0].argument,1
 sc-returned-write-domains-20261009/candidate-fields.json,0,json,specializations[209].bound_arguments[0].kind,function
-sc-returned-write-domains-20261009/candidate-fields.json,0,json,specializations[209].bound_arguments[0].target,flush_tlb_func
-sc-returned-write-domains-20261009/candidate-fields.json,0,json,specializations[209].bound_arguments[1].argument,4
-sc-returned-write-domains-20261009/candidate-fields.json,0,json,specializations[209].bound_arguments[1].kind,null
-sc-returned-write-domains-20261009/candidate-fields.json,0,json,specializations[209].bound_arguments[1].target,null
-sc-returned-write-domains-20261009/candidate-fields.json,0,json,specializations[209].dispatch_arguments.length,0
-sc-returned-write-domains-20261009/candidate-fields.json,0,json,specializations[209].function,__ebpfos_callback_209
-sc-returned-write-domains-20261009/candidate-fields.json,0,json,specializations[209].source,smp_call_function_many_cond
-sc-returned-write-domains-20261009/candidate-fields.json,0,json,specializations[210].bound_arguments.length,2
-sc-returned-write-domains-20261009/candidate-fields.json,0,json,specializations[210].bound_arguments[0].argument,1
-sc-returned-write-domains-20261009/candidate-fields.json,0,json,specializations[210].bound_arguments[0].kind,function

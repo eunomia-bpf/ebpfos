@@ -1,4 +1,17 @@
 member,line_in_preview,record,key,value
+sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.callback_memory_clear_sites[53].fields[0].record,31094
+sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.callback_memory_clear_sites[53].file,kernel-src/drivers/acpi/tables.c
+sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.callback_memory_clear_sites[53].function,acpi_parse_madt_ioapic_entries
+sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.callback_memory_clear_sites[53].instruction,116
+sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.callback_memory_clear_sites[53].line,281
+sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.callback_memory_clear_sites[54].directory,/workspaces/repository/.build/m2-canonical-de109
+sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.callback_memory_clear_sites[54].fields.length,2
+sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.callback_memory_clear_sites[54].fields[0].field,struct sched_domain_topology_level.mask
+sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.callback_memory_clear_sites[54].fields[0].member,0
+sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.callback_memory_clear_sites[54].fields[0].record,52046
+sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.callback_memory_clear_sites[54].fields[1].field,struct sched_domain_topology_level.sd_flags
+sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.callback_memory_clear_sites[54].fields[1].member,1
+sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.callback_memory_clear_sites[54].fields[1].record,52046
 sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.callback_memory_clear_sites[54].file,kernel-src/arch/x86/kernel/smpboot.c
 sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.callback_memory_clear_sites[54].function,native_smp_cpus_done
 sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.callback_memory_clear_sites[54].instruction,9
@@ -7327,17 +7340,3 @@ sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.scop
 sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[235].address,bpf_mkdir:instruction:16
 sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[235].btf_object,43313
 sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[235].bytes,8
-sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[235].directory,/workspaces/repository/.build/m2-canonical-de109
-sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[235].fields.length,1
-sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[235].fields[0].member,1
-sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[235].fields[0].name,struct .free_inode
-sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[235].fields[0].record,117
-sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[235].file,kernel-src/kernel/bpf/inode.c
-sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[235].function,bpf_mkdir
-sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[235].instruction,17
-sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[235].line,162
-sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[235].reason,unmapped_code_residence
-sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[235].value,@simple_dir_operations
-sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[236].address,bpf_async_update_prog_callback:instruction:19
-sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[236].btf_object,32813
-sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[236].bytes,8

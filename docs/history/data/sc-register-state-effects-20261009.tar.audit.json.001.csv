@@ -10,3 +10,6 @@ sc-register-state-effects-20261009.tar.audit.json,0,json,full_gzip_crc_checked,t
 sc-register-state-effects-20261009.tar.audit.json,0,json,owned_source_and_reports_match_worktree,true
 sc-register-state-effects-20261009.tar.audit.json,0,json,canonical_inputs_not_copied,true
 sc-register-state-effects-20261009.tar.audit.json,0,json,expanded_directory_removed,true
+sc-register-state-effects-20261009.tar.audit.json:artifact-counts,0,json,regular_files,1
+sc-register-state-effects-20261009.tar.audit.json:artifact-counts,0,json,member_bytes,478
+sc-register-state-effects-20261009.tar.audit.json:artifact-counts,0,json,extensions..json,1

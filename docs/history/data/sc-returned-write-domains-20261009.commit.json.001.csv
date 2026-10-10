@@ -10,3 +10,6 @@ sc-returned-write-domains-20261009.commit.json,0,json,archive_audit.expanded_byt
 sc-returned-write-domains-20261009.commit.json,0,json,archive_audit.gzip_crc_valid,true
 sc-returned-write-domains-20261009.commit.json,0,json,candidate_installed,false
 sc-returned-write-domains-20261009.commit.json,0,json,expanded_removed,true
+sc-returned-write-domains-20261009.commit.json:artifact-counts,0,json,regular_files,1
+sc-returned-write-domains-20261009.commit.json:artifact-counts,0,json,member_bytes,499
+sc-returned-write-domains-20261009.commit.json:artifact-counts,0,json,extensions..json,1

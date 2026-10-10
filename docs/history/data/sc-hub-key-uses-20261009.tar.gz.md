@@ -16,19 +16,21 @@ Observed results (source statements, including failed attempts):
 - `sc-hub-key-uses-20261009/baseline-control.log`: private input interval failed or hid callback overlap
 - `sc-hub-key-uses-20261009/PRIORITY.md`: contains `summary.json`, `comparison.json` and `lost-scopes.json`.
 - `sc-hub-key-uses-20261009/STATUS.md`: | Rule | Functions newly admitted | Differential test |
-- `sc-hub-key-uses-20261009/summary.json`: comparison.store_count=96
-- `sc-hub-key-uses-20261009/summary.json`: comparison.pointer_value_count=263
-- `sc-hub-key-uses-20261009/summary.json`: final_source.pass.cpp=56145f27981f741da52d1572c5ddd4d6f06df10544cbd7a12e83145f20330446
+- `sc-hub-key-uses-20261009.tar.gz:artifact-counts`: member_bytes=45451936
+- `sc-hub-key-uses-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=34
+- `sc-hub-key-uses-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=1
 
-The extract contains 39,250 observation/field/table rows from 111 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 39,267 observation/field/table rows from 112 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Inspection listed 911 regular files and read 154 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 911 regular files and read 155 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Reader inspection version: 9.
 
 Extraction limitations; raw is retained for further review:
 
@@ -37,5 +39,7 @@ Extraction limitations; raw is retained for further review:
 - sc-hub-key-uses-20261009/candidate-caller-ranges.json: JSON parsing failed; preserved diagnostic lines only
 - sc-hub-key-uses-20261009/candidate3-caller-ranges.json: JSON parsing failed; preserved diagnostic lines only
 - sc-hub-key-uses-20261009/final-caller-ranges.json: JSON parsing failed; preserved diagnostic lines only
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [sc-hub-key-uses-20261009.tar.gz.001.csv](sc-hub-key-uses-20261009.tar.gz.001.csv), [sc-hub-key-uses-20261009.tar.gz.002.csv](sc-hub-key-uses-20261009.tar.gz.002.csv), [sc-hub-key-uses-20261009.tar.gz.003.csv](sc-hub-key-uses-20261009.tar.gz.003.csv), [sc-hub-key-uses-20261009.tar.gz.004.csv](sc-hub-key-uses-20261009.tar.gz.004.csv), [sc-hub-key-uses-20261009.tar.gz.005.csv](sc-hub-key-uses-20261009.tar.gz.005.csv).

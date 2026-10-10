@@ -1,4 +1,13 @@
 member,line_in_preview,record,key,value
+sc-returned-write-domains-20261009/candidate3-fields.json,0,json,write_effects.scoped_unknown_writes[68].fields[0].name,struct pt_regs.ip
+sc-returned-write-domains-20261009/candidate3-fields.json,0,json,write_effects.scoped_unknown_writes[68].fields[0].record,50306
+sc-returned-write-domains-20261009/candidate3-fields.json,0,json,write_effects.scoped_unknown_writes[68].file,kernel-src/arch/x86/kernel/uprobes.c
+sc-returned-write-domains-20261009/candidate3-fields.json,0,json,write_effects.scoped_unknown_writes[68].function,branch_emulate_op
+sc-returned-write-domains-20261009/candidate3-fields.json,0,json,write_effects.scoped_unknown_writes[68].instruction,11
+sc-returned-write-domains-20261009/candidate3-fields.json,0,json,write_effects.scoped_unknown_writes[68].line,1332
+sc-returned-write-domains-20261009/candidate3-fields.json,0,json,write_effects.scoped_unknown_writes[68].reason,unmapped_code_residence
+sc-returned-write-domains-20261009/candidate3-fields.json,0,json,write_effects.scoped_unknown_writes[68].value,branch_emulate_op:instruction:10
+sc-returned-write-domains-20261009/candidate3-fields.json,0,json,write_effects.scoped_unknown_writes[69].address,branch_emulate_op:instruction:8
 sc-returned-write-domains-20261009/candidate3-fields.json,0,json,write_effects.scoped_unknown_writes[69].btf_object,50306
 sc-returned-write-domains-20261009/candidate3-fields.json,0,json,write_effects.scoped_unknown_writes[69].bytes,8
 sc-returned-write-domains-20261009/candidate3-fields.json,0,json,write_effects.scoped_unknown_writes[69].directory,/workspaces/repository/.build/m2-canonical-de109
@@ -7052,12 +7061,3 @@ sc-returned-write-domains-20261009/candidate3-fields.json,0,json,write_effects.s
 sc-returned-write-domains-20261009/candidate3-fields.json,0,json,write_effects.scoped_unknown_writes[549].value,null
 sc-returned-write-domains-20261009/candidate3-fields.json,0,json,write_effects.scoped_unknown_writes[550].address,acpi_ex_acquire_mutex:instruction:73
 sc-returned-write-domains-20261009/candidate3-fields.json,0,json,write_effects.scoped_unknown_writes[550].btf_object,30534
-sc-returned-write-domains-20261009/candidate3-fields.json,0,json,write_effects.scoped_unknown_writes[550].bytes,8
-sc-returned-write-domains-20261009/candidate3-fields.json,0,json,write_effects.scoped_unknown_writes[550].directory,/workspaces/repository/.build/m2-canonical-de109
-sc-returned-write-domains-20261009/candidate3-fields.json,0,json,write_effects.scoped_unknown_writes[550].fields.length,1
-sc-returned-write-domains-20261009/candidate3-fields.json,0,json,write_effects.scoped_unknown_writes[550].fields[0].member,7
-sc-returned-write-domains-20261009/candidate3-fields.json,0,json,write_effects.scoped_unknown_writes[550].fields[0].name,struct acpi_object_notify_handler.handler
-sc-returned-write-domains-20261009/candidate3-fields.json,0,json,write_effects.scoped_unknown_writes[550].fields[0].record,30516
-sc-returned-write-domains-20261009/candidate3-fields.json,0,json,write_effects.scoped_unknown_writes[550].file,kernel-src/drivers/acpi/acpica/exmutex.c
-sc-returned-write-domains-20261009/candidate3-fields.json,0,json,write_effects.scoped_unknown_writes[550].function,acpi_ex_acquire_mutex
-sc-returned-write-domains-20261009/candidate3-fields.json,0,json,write_effects.scoped_unknown_writes[550].instruction,74

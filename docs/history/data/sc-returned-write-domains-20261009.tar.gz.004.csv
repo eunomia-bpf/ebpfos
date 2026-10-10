@@ -1,4 +1,18 @@
 member,line_in_preview,record,key,value
+sc-returned-write-domains-20261009/baseline-fields.json,0,json,write_effects.callback_memory_clear_sites[23].file,kernel-src/kernel/fork.c
+sc-returned-write-domains-20261009/baseline-fields.json,0,json,write_effects.callback_memory_clear_sites[23].function,__x64_sys_vfork
+sc-returned-write-domains-20261009/baseline-fields.json,0,json,write_effects.callback_memory_clear_sites[23].instruction,6
+sc-returned-write-domains-20261009/baseline-fields.json,0,json,write_effects.callback_memory_clear_sites[23].line,2822
+sc-returned-write-domains-20261009/baseline-fields.json,0,json,write_effects.callback_memory_clear_sites[24].directory,/workspaces/repository/.build/m2-canonical-de109
+sc-returned-write-domains-20261009/baseline-fields.json,0,json,write_effects.callback_memory_clear_sites[24].fields.length,1
+sc-returned-write-domains-20261009/baseline-fields.json,0,json,write_effects.callback_memory_clear_sites[24].fields[0].field,struct kernel_clone_args.fn
+sc-returned-write-domains-20261009/baseline-fields.json,0,json,write_effects.callback_memory_clear_sites[24].fields[0].member,17
+sc-returned-write-domains-20261009/baseline-fields.json,0,json,write_effects.callback_memory_clear_sites[24].fields[0].record,44620
+sc-returned-write-domains-20261009/baseline-fields.json,0,json,write_effects.callback_memory_clear_sites[24].file,kernel-src/kernel/fork.c
+sc-returned-write-domains-20261009/baseline-fields.json,0,json,write_effects.callback_memory_clear_sites[24].function,__x64_sys_clone
+sc-returned-write-domains-20261009/baseline-fields.json,0,json,write_effects.callback_memory_clear_sites[24].instruction,29
+sc-returned-write-domains-20261009/baseline-fields.json,0,json,write_effects.callback_memory_clear_sites[24].line,2855
+sc-returned-write-domains-20261009/baseline-fields.json,0,json,write_effects.callback_memory_clear_sites[25].directory,/workspaces/repository/.build/m2-canonical-de109
 sc-returned-write-domains-20261009/baseline-fields.json,0,json,write_effects.callback_memory_clear_sites[25].fields.length,1
 sc-returned-write-domains-20261009/baseline-fields.json,0,json,write_effects.callback_memory_clear_sites[25].fields[0].field,struct kernel_clone_args.fn
 sc-returned-write-domains-20261009/baseline-fields.json,0,json,write_effects.callback_memory_clear_sites[25].fields[0].member,17
@@ -7257,17 +7271,3 @@ sc-returned-write-domains-20261009/baseline-fields.json,0,json,write_effects.sco
 sc-returned-write-domains-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[210].btf_object,0
 sc-returned-write-domains-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[210].bytes,8
 sc-returned-write-domains-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[210].directory,/workspaces/repository/.build/m2-canonical-de109
-sc-returned-write-domains-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[210].fields.length,1
-sc-returned-write-domains-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[210].fields[0].erased_storage,true
-sc-returned-write-domains-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[210].fields[0].member,16
-sc-returned-write-domains-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[210].fields[0].name,struct pt_regs.ip
-sc-returned-write-domains-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[210].fields[0].record,50306
-sc-returned-write-domains-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[210].file,kernel-src/include/linux/perf_event.h
-sc-returned-write-domains-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[210].function,perf_trace_pstate_sample
-sc-returned-write-domains-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[210].instruction,111
-sc-returned-write-domains-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[210].line,1597
-sc-returned-write-domains-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[210].reason,unmapped_code_residence
-sc-returned-write-domains-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[210].value,perf_trace_pstate_sample:instruction:109
-sc-returned-write-domains-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[211].address,perf_trace_pm_qos_update:instruction:98
-sc-returned-write-domains-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[211].btf_object,0
-sc-returned-write-domains-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[211].bytes,8

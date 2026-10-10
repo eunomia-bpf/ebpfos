@@ -1,4 +1,18 @@
 member,line_in_preview,record,key,value
+sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[235].directory,/workspaces/repository/.build/m2-canonical-de109
+sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[235].fields.length,1
+sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[235].fields[0].member,1
+sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[235].fields[0].name,struct .free_inode
+sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[235].fields[0].record,117
+sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[235].file,kernel-src/kernel/bpf/inode.c
+sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[235].function,bpf_mkdir
+sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[235].instruction,17
+sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[235].line,162
+sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[235].reason,unmapped_code_residence
+sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[235].value,@simple_dir_operations
+sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[236].address,bpf_async_update_prog_callback:instruction:19
+sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[236].btf_object,32813
+sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[236].bytes,8
 sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[236].directory,/workspaces/repository/.build/m2-canonical-de109
 sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[236].fields.length,1
 sc-paired-source-updates-20261009/baseline-fields.json,0,json,write_effects.scoped_unknown_writes[236].fields[0].erased_storage,true
@@ -7134,14 +7148,3 @@ sc-paired-source-updates-20261009/baseline-indirect_calls-controls/argument_esca
 sc-paired-source-updates-20261009/baseline-indirect_calls-controls/argument_escape_fixture-bindings.json,0,json,write_effects.source_stack_objects[2].object,nullable_flow:instruction:2
 sc-paired-source-updates-20261009/baseline-indirect_calls-controls/argument_escape_fixture-bindings.json,0,json,write_effects.source_stack_objects[2].type,1
 sc-paired-source-updates-20261009/baseline-indirect_calls-controls/argument_escape_fixture-bindings.json,0,json,write_effects.source_stack_objects[3].bytes,4
-sc-paired-source-updates-20261009/baseline-indirect_calls-controls/argument_escape_fixture-bindings.json,0,json,write_effects.source_stack_objects[3].contains_callbacks,false
-sc-paired-source-updates-20261009/baseline-indirect_calls-controls/argument_escape_fixture-bindings.json,0,json,write_effects.source_stack_objects[3].function,singleton_flow
-sc-paired-source-updates-20261009/baseline-indirect_calls-controls/argument_escape_fixture-bindings.json,0,json,write_effects.source_stack_objects[3].instruction,1
-sc-paired-source-updates-20261009/baseline-indirect_calls-controls/argument_escape_fixture-bindings.json,0,json,write_effects.source_stack_objects[3].object,singleton_flow:instruction:1
-sc-paired-source-updates-20261009/baseline-indirect_calls-controls/argument_escape_fixture-bindings.json,0,json,write_effects.source_stack_objects[3].type,6
-sc-paired-source-updates-20261009/baseline-indirect_calls-controls/argument_escape_fixture-bindings.json,0,json,write_effects.source_stack_rejected,0
-sc-paired-source-updates-20261009/baseline-indirect_calls-controls/argument_escape_fixture-bindings.json,0,json,write_effects.unattributed_by_reason.opaque_indirect_memory_effect,4
-sc-paired-source-updates-20261009/baseline-indirect_calls-controls/argument_escape_fixture-bindings.json,0,json,write_effects.unattributed_writes,4
-sc-paired-source-updates-20261009/baseline-indirect_calls-controls/argument_escape_fixture-bindings.json,0,json,write_effects.varargs_data_writes,0
-sc-paired-source-updates-20261009/baseline-indirect_calls-controls/argument_escape_fixture-bindings.json,0,json,write_effects.varargs_no_memory,0
-sc-paired-source-updates-20261009/baseline-indirect_calls-controls/argument_escape_fixture.json,0,json,assembly_body_calls.length,0

@@ -1,4 +1,12 @@
 member,line_in_preview,record,key,value
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[51].targets[617],trace_event_raw_event_vector_setup
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[51].targets[618],trace_event_raw_event_vector_teardown
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[51].targets[619],trace_event_raw_event_vm_unmapped_area
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[51].targets[620],trace_event_raw_event_wake_reaper
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[51].targets[621],trace_event_raw_event_wakeup_source
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[51].targets[622],trace_event_raw_event_wbc_class
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[51].targets[623],trace_event_raw_event_workqueue_activate_work
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[51].targets[624],trace_event_raw_event_workqueue_execute_end
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[51].targets[625],trace_event_raw_event_workqueue_execute_start
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[51].targets[626],trace_event_raw_event_workqueue_queue_work
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[51].targets[627],trace_event_raw_event_writeback_bdi_register
@@ -7783,11 +7791,3 @@ sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[64].tar
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[64].targets[426],perf_trace_writeback_single_inode_template
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[64].targets[427],perf_trace_writeback_work_class
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[64].targets[428],perf_trace_writeback_write_inode_template
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[64].targets[429],perf_trace_x86_fpu
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[64].targets[430],perf_trace_x86_irq_vector
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[64].targets[431],perf_trace_xdp_bulk_tx
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[64].targets[432],perf_trace_xdp_cpumap_enqueue
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[64].targets[433],perf_trace_xdp_cpumap_kthread
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[64].targets[434],perf_trace_xdp_devmap_xmit
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[64].targets[435],perf_trace_xdp_exception
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[64].targets[436],perf_trace_xdp_redirect_template

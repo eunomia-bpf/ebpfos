@@ -4,3 +4,6 @@ sc-private-callback-dependencies-20261009.commit.json,0,json,pushed_to,origin/ma
 sc-private-callback-dependencies-20261009.commit.json,0,json,archive,results/sc-private-callback-dependencies-20261009.tar.gz
 sc-private-callback-dependencies-20261009.commit.json,0,json,archive_sha256,3cdd4a3192fdfa590fa67dd02f1a05ecef00e270c5d23580395d5c1ebce7c85b
 sc-private-callback-dependencies-20261009.commit.json,0,json,verification,frozen compiler suites and focused canonical LLVM verification passed; WK acceptance and differential pending
+sc-private-callback-dependencies-20261009.commit.json:artifact-counts,0,json,regular_files,1
+sc-private-callback-dependencies-20261009.commit.json:artifact-counts,0,json,member_bytes,381
+sc-private-callback-dependencies-20261009.commit.json:artifact-counts,0,json,extensions..json,1

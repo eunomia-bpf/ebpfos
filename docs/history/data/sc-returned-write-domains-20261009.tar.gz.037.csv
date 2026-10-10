@@ -1,4 +1,12 @@
 member,line_in_preview,record,key,value
+sc-returned-write-domains-20261009/candidate-indirect_calls-controls/assembly-overrun-bindings.json,0,json,unresolved_calls[2].targets.length,2
+sc-returned-write-domains-20261009/candidate-indirect_calls-controls/assembly-overrun-bindings.json,0,json,unresolved_calls[2].targets[0],target_add
+sc-returned-write-domains-20261009/candidate-indirect_calls-controls/assembly-overrun-bindings.json,0,json,unresolved_calls[2].targets[1],target_xor
+sc-returned-write-domains-20261009/candidate-indirect_calls-controls/assembly-overrun-bindings.json,0,json,unresolved_calls[2].unknown.length,1
+sc-returned-write-domains-20261009/candidate-indirect_calls-controls/assembly-overrun-bindings.json,0,json,unresolved_calls[2].unknown[0],unattributed_memory_writes
+sc-returned-write-domains-20261009/candidate-indirect_calls-controls/assembly-overrun-bindings.json,0,json,unresolved_calls[3].directory,/workspaces/repository
+sc-returned-write-domains-20261009/candidate-indirect_calls-controls/assembly-overrun-bindings.json,0,json,unresolved_calls[3].fields.length,1
+sc-returned-write-domains-20261009/candidate-indirect_calls-controls/assembly-overrun-bindings.json,0,json,unresolved_calls[3].fields[0],struct object_destination.invoke
 sc-returned-write-domains-20261009/candidate-indirect_calls-controls/assembly-overrun-bindings.json,0,json,unresolved_calls[3].file,results/sc-returned-write-domains-20261009/compiler/indirect_calls/fixture.c
 sc-returned-write-domains-20261009/candidate-indirect_calls-controls/assembly-overrun-bindings.json,0,json,unresolved_calls[3].function,object_copy_caller
 sc-returned-write-domains-20261009/candidate-indirect_calls-controls/assembly-overrun-bindings.json,0,json,unresolved_calls[3].instruction,4
@@ -6636,10 +6644,3 @@ sc-returned-write-domains-20261009/candidate-indirect_calls-controls/cross_field
 sc-returned-write-domains-20261009/candidate-indirect_calls-controls/cross_field_fixture.json,0,json,fields[4].sources[1].value.operand,copy_object:instruction:3
 sc-returned-write-domains-20261009/candidate-indirect_calls-controls/cross_field_fixture.json,0,json,fields[4].sources[1].value.origins.length,1
 sc-returned-write-domains-20261009/candidate-indirect_calls-controls/cross_field_fixture.json,0,json,fields[4].sources[1].value.origins[0].directory,/workspaces/repository
-sc-returned-write-domains-20261009/candidate-indirect_calls-controls/cross_field_fixture.json,0,json,fields[4].sources[1].value.origins[0].file,results/sc-returned-write-domains-20261009/compiler/indirect_calls/fixture.c
-sc-returned-write-domains-20261009/candidate-indirect_calls-controls/cross_field_fixture.json,0,json,fields[4].sources[1].value.origins[0].function,copy_object
-sc-returned-write-domains-20261009/candidate-indirect_calls-controls/cross_field_fixture.json,0,json,fields[4].sources[1].value.origins[0].instruction,3
-sc-returned-write-domains-20261009/candidate-indirect_calls-controls/cross_field_fixture.json,0,json,fields[4].sources[1].value.origins[0].kind,field_effect
-sc-returned-write-domains-20261009/candidate-indirect_calls-controls/cross_field_fixture.json,0,json,fields[4].sources[1].value.origins[0].line,75
-sc-returned-write-domains-20261009/candidate-indirect_calls-controls/cross_field_fixture.json,0,json,fields[4].sources[1].value.origins[0].member,0
-sc-returned-write-domains-20261009/candidate-indirect_calls-controls/cross_field_fixture.json,0,json,fields[4].sources[1].value.origins[0].name,struct object_methods.run

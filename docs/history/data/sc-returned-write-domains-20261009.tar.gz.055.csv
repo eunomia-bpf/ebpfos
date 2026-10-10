@@ -1,4 +1,12 @@
 member,line_in_preview,record,key,value
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[228].targets[505],trace_event_raw_event_itimer_state
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[228].targets[506],trace_event_raw_event_kfree
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[228].targets[507],trace_event_raw_event_kmalloc
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[228].targets[508],trace_event_raw_event_kmem_cache_alloc
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[228].targets[509],trace_event_raw_event_kmem_cache_free
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[228].targets[510],trace_event_raw_event_ma_op
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[228].targets[511],trace_event_raw_event_ma_read
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[228].targets[512],trace_event_raw_event_ma_write
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[228].targets[513],trace_event_raw_event_mark_victim
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[228].targets[514],trace_event_raw_event_mem_connect
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[228].targets[515],trace_event_raw_event_mem_disconnect
@@ -7717,12 +7725,3 @@ sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[247].ta
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[247].targets[181],__bpf_trace_task_rename
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[247].targets[182],__bpf_trace_tasklet
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[247].targets[183],__bpf_trace_thermal_temperature
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[247].targets[184],__bpf_trace_thermal_zone_trip
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[247].targets[185],__bpf_trace_timer_base_idle
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[247].targets[186],__bpf_trace_timer_class
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[247].targets[187],__bpf_trace_timer_expire_entry
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[247].targets[188],__bpf_trace_timer_start
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[247].targets[189],__bpf_trace_tlb_flush
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[247].targets[190],__bpf_trace_vector_activate
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[247].targets[191],__bpf_trace_vector_alloc
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[247].targets[192],__bpf_trace_vector_alloc_managed

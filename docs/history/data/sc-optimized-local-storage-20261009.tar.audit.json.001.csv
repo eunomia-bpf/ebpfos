@@ -7,3 +7,6 @@ sc-optimized-local-storage-20261009.tar.audit.json,0,json,raw_bytes,318467805
 sc-optimized-local-storage-20261009.tar.audit.json,0,json,member_hashes_match,true
 sc-optimized-local-storage-20261009.tar.audit.json,0,json,gzip_crc_pass,true
 sc-optimized-local-storage-20261009.tar.audit.json,0,json,canonical_copied,false
+sc-optimized-local-storage-20261009.tar.audit.json:artifact-counts,0,json,regular_files,1
+sc-optimized-local-storage-20261009.tar.audit.json:artifact-counts,0,json,member_bytes,331
+sc-optimized-local-storage-20261009.tar.audit.json:artifact-counts,0,json,extensions..json,1

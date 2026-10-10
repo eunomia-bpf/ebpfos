@@ -1,4 +1,12 @@
 member,line_in_preview,record,key,value
+sc-returned-write-domains-20261009/candidate-static_calls-controls/key_weak_control.json,0,json,unassociated_updates[0].key.origins[0].file,results/sc-returned-write-domains-20261009/compiler/static_calls/effect_fixture.c
+sc-returned-write-domains-20261009/candidate-static_calls-controls/key_weak_control.json,0,json,unassociated_updates[0].key.origins[0].function,weak_destination_update
+sc-returned-write-domains-20261009/candidate-static_calls-controls/key_weak_control.json,0,json,unassociated_updates[0].key.origins[0].instruction,1
+sc-returned-write-domains-20261009/candidate-static_calls-controls/key_weak_control.json,0,json,unassociated_updates[0].key.origins[0].kind,load
+sc-returned-write-domains-20261009/candidate-static_calls-controls/key_weak_control.json,0,json,unassociated_updates[0].key.origins[0].line,43
+sc-returned-write-domains-20261009/candidate-static_calls-controls/key_weak_control.json,0,json,unassociated_updates[0].key.origins[1].kind,value
+sc-returned-write-domains-20261009/candidate-static_calls-controls/key_weak_control.json,0,json,unassociated_updates[0].key.origins[1].operand,@__SCK__red
+sc-returned-write-domains-20261009/candidate-static_calls-controls/key_weak_control.json,0,json,unassociated_updates[0].key.unknown.length,2
 sc-returned-write-domains-20261009/candidate-static_calls-controls/key_weak_control.json,0,json,unassociated_updates[0].key.unknown[0],mutable_memory
 sc-returned-write-domains-20261009/candidate-static_calls-controls/key_weak_control.json,0,json,unassociated_updates[0].key.unknown[1],unresolved_value
 sc-returned-write-domains-20261009/candidate-static_calls-controls/key_weak_control.json,0,json,unassociated_updates[0].line,43
@@ -7747,14 +7755,3 @@ sc-returned-write-domains-20261009/candidate3-fields.json,0,json,specializations
 sc-returned-write-domains-20261009/candidate3-fields.json,0,json,specializations[260].bound_arguments[1].argument,4
 sc-returned-write-domains-20261009/candidate3-fields.json,0,json,specializations[260].bound_arguments[1].kind,null
 sc-returned-write-domains-20261009/candidate3-fields.json,0,json,specializations[260].bound_arguments[1].target,null
-sc-returned-write-domains-20261009/candidate3-fields.json,0,json,specializations[260].dispatch_arguments.length,0
-sc-returned-write-domains-20261009/candidate3-fields.json,0,json,specializations[260].function,__ebpfos_callback_260
-sc-returned-write-domains-20261009/candidate3-fields.json,0,json,specializations[260].source,smp_call_function_many_cond
-sc-returned-write-domains-20261009/candidate3-fields.json,0,json,specialized_call_sites.length,363
-sc-returned-write-domains-20261009/candidate3-fields.json,0,json,specialized_call_sites[0].caller,parse_early_options
-sc-returned-write-domains-20261009/candidate3-fields.json,0,json,specialized_call_sites[0].source,parse_args
-sc-returned-write-domains-20261009/candidate3-fields.json,0,json,specialized_call_sites[0].specialization,__ebpfos_callback_0
-sc-returned-write-domains-20261009/candidate3-fields.json,0,json,specialized_call_sites[1].caller,parse_early_param
-sc-returned-write-domains-20261009/candidate3-fields.json,0,json,specialized_call_sites[1].source,parse_args
-sc-returned-write-domains-20261009/candidate3-fields.json,0,json,specialized_call_sites[1].specialization,__ebpfos_callback_0
-sc-returned-write-domains-20261009/candidate3-fields.json,0,json,specialized_call_sites[2].caller,start_kernel

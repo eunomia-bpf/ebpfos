@@ -8,3 +8,6 @@ sc-merge-flow-effects-20261009-commit.json,0,json,owned_files.experiments/sc-sta
 sc-merge-flow-effects-20261009-commit.json,0,json,pushed,true
 sc-merge-flow-effects-20261009-commit.json,0,json,origin_main,7e39e82ded7fe3e24366de90ee7b571af82fee55
 sc-merge-flow-effects-20261009-commit.json,0,json,archive_sha256,588ef3ce6c66852b36923320af3d866edd700d2d3bb4e7f899821f2e9320b576
+sc-merge-flow-effects-20261009-commit.json:artifact-counts,0,json,regular_files,1
+sc-merge-flow-effects-20261009-commit.json:artifact-counts,0,json,member_bytes,852
+sc-merge-flow-effects-20261009-commit.json:artifact-counts,0,json,extensions..json,1

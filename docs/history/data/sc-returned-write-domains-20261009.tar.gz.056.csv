@@ -1,4 +1,13 @@
 member,line_in_preview,record,key,value
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[247].targets[184],__bpf_trace_thermal_zone_trip
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[247].targets[185],__bpf_trace_timer_base_idle
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[247].targets[186],__bpf_trace_timer_class
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[247].targets[187],__bpf_trace_timer_expire_entry
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[247].targets[188],__bpf_trace_timer_start
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[247].targets[189],__bpf_trace_tlb_flush
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[247].targets[190],__bpf_trace_vector_activate
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[247].targets[191],__bpf_trace_vector_alloc
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[247].targets[192],__bpf_trace_vector_alloc_managed
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[247].targets[193],__bpf_trace_vector_config
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[247].targets[194],__bpf_trace_vector_free_moved
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[247].targets[195],__bpf_trace_vector_mod
@@ -7702,12 +7711,3 @@ sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[258].ta
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[258].targets[589],trace_event_raw_event_sched_wakeup_template
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[258].targets[590],trace_event_raw_event_signal_deliver
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[258].targets[591],trace_event_raw_event_signal_generate
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[258].targets[592],trace_event_raw_event_skip_task_reaping
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[258].targets[593],trace_event_raw_event_softirq
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[258].targets[594],trace_event_raw_event_start_task_reaping
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[258].targets[595],trace_event_raw_event_suspend_resume
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[258].targets[596],trace_event_raw_event_swiotlb_bounced
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[258].targets[597],trace_event_raw_event_sys_enter
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[258].targets[598],trace_event_raw_event_sys_exit
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[258].targets[599],trace_event_raw_event_task_newtask
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[258].targets[600],trace_event_raw_event_task_prctl_unknown

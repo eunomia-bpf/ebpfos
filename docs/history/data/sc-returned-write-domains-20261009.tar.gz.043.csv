@@ -1,4 +1,12 @@
 member,line_in_preview,record,key,value
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[76].targets[236],perf_trace_balance_dirty_pages
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[76].targets[237],perf_trace_bdi_dirty_ratelimit
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[76].targets[238],perf_trace_bpf_trace_printk
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[76].targets[239],perf_trace_bpf_xdp_link_attach_failed
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[76].targets[240],perf_trace_cap_capable
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[76].targets[241],perf_trace_cdev_update
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[76].targets[242],perf_trace_console
+sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[76].targets[243],perf_trace_contention_begin
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[76].targets[244],perf_trace_contention_end
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[76].targets[245],perf_trace_cpu
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[76].targets[246],perf_trace_cpu_frequency_limits
@@ -7769,11 +7777,3 @@ sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[90].tar
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[90].targets[18],__bpf_trace_cpuhp_enter
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[90].targets[19],__bpf_trace_cpuhp_exit
 sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[90].targets[20],__bpf_trace_cpuhp_multi_enter
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[90].targets[21],__bpf_trace_csd_function
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[90].targets[22],__bpf_trace_csd_queue_cpu
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[90].targets[23],__bpf_trace_ctime
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[90].targets[24],__bpf_trace_ctime_ns_xchg
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[90].targets[25],__bpf_trace_dev_pm_qos_request
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[90].targets[26],__bpf_trace_devres
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[90].targets[27],__bpf_trace_dma_alloc_class
-sc-returned-write-domains-20261009/candidate-static.json,0,json,bindings[90].targets[28],__bpf_trace_dma_alloc_sgt

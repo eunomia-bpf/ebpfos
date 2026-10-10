@@ -2251,3 +2251,8 @@ sc-optimized-local-storage-site-counts-20261009/summary.json,0,json,input_archiv
 sc-optimized-local-storage-site-counts-20261009/summary.json,0,json,correction,"Previous summary compared complete JSON records, so counted 116 refined existing sites as removed plus added. Distinct site counts supersede that summary. Compiler verification, targets and dispatches are unchanged."
 sc-optimized-local-storage-site-counts-20261009/summary.json,0,json,credited_admissions,0
 sc-optimized-local-storage-site-counts-20261009/summary.json,0,json,differential,not executed; WK pending
+sc-optimized-local-storage-site-counts-20261009.tar.gz:artifact-counts,0,json,regular_files,5
+sc-optimized-local-storage-site-counts-20261009.tar.gz:artifact-counts,0,json,member_bytes,1130656
+sc-optimized-local-storage-site-counts-20261009.tar.gz:artifact-counts,0,json,extensions..json,3
+sc-optimized-local-storage-site-counts-20261009.tar.gz:artifact-counts,0,json,extensions..py,1
+sc-optimized-local-storage-site-counts-20261009.tar.gz:artifact-counts,0,json,extensions..diff,1

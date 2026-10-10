@@ -3,3 +3,6 @@ sc-private-callback-dependencies-20261009.tar.gz.audit.json,0,json,archive,resul
 sc-private-callback-dependencies-20261009.tar.gz.audit.json,0,json,sha256,3cdd4a3192fdfa590fa67dd02f1a05ecef00e270c5d23580395d5c1ebce7c85b
 sc-private-callback-dependencies-20261009.tar.gz.audit.json,0,json,bytes,3767688
 sc-private-callback-dependencies-20261009.tar.gz.audit.json,0,json,audited_files,446
+sc-private-callback-dependencies-20261009.tar.gz.audit.json:artifact-counts,0,json,regular_files,1
+sc-private-callback-dependencies-20261009.tar.gz.audit.json:artifact-counts,0,json,member_bytes,200
+sc-private-callback-dependencies-20261009.tar.gz.audit.json:artifact-counts,0,json,extensions..json,1

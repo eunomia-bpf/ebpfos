@@ -7,3 +7,6 @@ sc-optimized-local-storage-site-counts-20261009.commit.json,0,json,paths[1],expe
 sc-optimized-local-storage-site-counts-20261009.commit.json,0,json,archive_sha256,02c54a699bf31fb3f84bd3c50970216b921b603a5d3bcb7c154ff0486f732bdd
 sc-optimized-local-storage-site-counts-20261009.commit.json,0,json,original_product_commit,4e3a2f29
 sc-optimized-local-storage-site-counts-20261009.commit.json,0,json,correction,Counts only; no compiler changes
+sc-optimized-local-storage-site-counts-20261009.commit.json:artifact-counts,0,json,regular_files,1
+sc-optimized-local-storage-site-counts-20261009.commit.json:artifact-counts,0,json,member_bytes,367
+sc-optimized-local-storage-site-counts-20261009.commit.json:artifact-counts,0,json,extensions..json,1

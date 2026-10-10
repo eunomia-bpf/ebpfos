@@ -38,3 +38,6 @@ sc-integer-source-effects-20261009-archive-audit.json,0,json,compiler_checks.can
 sc-integer-source-effects-20261009-archive-audit.json,0,json,compiler_checks.new_effect_ledger_scope_uses_native_callback_fields,true
 sc-integer-source-effects-20261009-archive-audit.json,0,json,compiler_checks.unit_exact_bits_dominance_and_native_overlay_refusals_pass,true
 sc-integer-source-effects-20261009-archive-audit.json,0,json,compiler_checks.candidate_discarded_for_zero_canonical_effect_delta,true
+sc-integer-source-effects-20261009-archive-audit.json:artifact-counts,0,json,regular_files,1
+sc-integer-source-effects-20261009-archive-audit.json:artifact-counts,0,json,member_bytes,2086
+sc-integer-source-effects-20261009-archive-audit.json:artifact-counts,0,json,extensions..json,1

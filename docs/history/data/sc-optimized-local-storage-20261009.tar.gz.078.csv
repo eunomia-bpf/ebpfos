@@ -1,0 +1,39 @@
+member,line_in_preview,record,key,value
+sc-optimized-local-storage-20261009/wk-status-at-check.md,12,observation,text,"| codegen: x86 inline assembly reached BPF backend (invalid register/token name: 3650, register constraint {ax}: 240, flag constraint {@cc..}: 181, register constraint {cx}: 181, invalid operand: 139, other register constraint: 38) | 4448 | P | field write, possible write, unknown effects…: 288 | `BUG_func`, `___d_drop`, `___migrate_enable` |"
+sc-optimized-local-storage-20261009/wk-status-at-check.md,13,observation,text,"| types: LLVM ERROR: unresolved indirect call target set before BPF code generation | 2166 | SC | indirect call, unknown loop bound, pointer walk: 317 | `ZSTD_DCtx_loadDictionary_advanced`, `ZSTD_DCtx_refDDict`, `ZSTD_DCtx_reset` |"
+sc-optimized-local-storage-20261009/wk-status-at-check.md,16,observation,text,"| pointer_provenance: # invalid mem access 'mem_or_null' | 181 | V | field write: 35 | `FSE_initDState`, `LZ4_decompress_fast_continue`, `LZ4_decompress_safe_continue` |"
+sc-optimized-local-storage-20261009/wk-status-at-check.md,17,observation,text,"| loop_bound: infinite loop detected at insn # | 174 | U | unknown loop bound: 43 | `__acpi_acquire_global_lock`, `__find_event_file`, `__genradix_iter_peek` |"
+sc-optimized-local-storage-20261009/wk-status-at-check.md,19,observation,text,"| pointer_provenance: # invalid mem access 'scalar' | 149 | V | none: 30 | `ZSTD_DDictHashSet_emplaceDDict`, `__absent_pages_in_range`, `__device_links_queue_sync_state` |"
+sc-optimized-local-storage-20261009/wk-status-at-check.md,22,observation,text,"| codegen: unsupported argument ABI | 94 | V | possible write: 10 | `HUF_readDTableX1_wksp`, `HUF_readDTableX2_wksp`, `HUF_readStats` |"
+sc-optimized-local-storage-20261009/wk-status-at-check.md,23,observation,text,"| offset_bounds: # unbounded memory access, make sure to bounds check any such access | 74 | V | none: 33 | `HUF_selectDecoder`, `__bitmap_and`, `__bitmap_andnot` |"
+sc-optimized-local-storage-20261009/wk-status-at-check.md,24,observation,text,"| pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first | 73 | V | field write: 9 | `HUF_fillDTableX2ForWeight`, `LZ4_decompress_fast`, `LZ4_decompress_fast_extDict` |"
+sc-optimized-local-storage-20261009/wk-status-at-check.md,25,observation,text,"| offset_bounds: math between map_value pointer and register with unbounded min value is not allowed | 64 | V | per CPU: 30 | `__futex_hash`, `acpi_cpc_valid`, `acpi_get_processor_handle` |"
+sc-optimized-local-storage-20261009/wk-status-at-check.md,26,observation,text,"| linked_types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object | 59 | V | possible write: 16 | `ZSTD_initStaticDCtx`, `ZSTD_initStaticDStream`, `__dequeue_entity` |"
+sc-optimized-local-storage-20261009/wk-status-at-check.md,28,observation,text,"| verifier_limit: BPF program is too large. Processed # insn | 52 | U | none: 21 | `__bitmap_weight`, `__bitmap_weight_and`, `__bitmap_weight_andnot` |"
+sc-optimized-local-storage-20261009/wk-status-at-check.md,29,observation,text,"| memory_bounds: invalid access to map value, value_size=# off=# size=# | 42 | V | none: 16 | `acpi_duplicate_processor_id`, `acpi_get_entry_length`, `acpi_ps_get_arg` |"
+sc-optimized-local-storage-20261009/wk-status-at-check.md,29,field,value_size,#
+sc-optimized-local-storage-20261009/wk-status-at-check.md,29,field,off,#
+sc-optimized-local-storage-20261009/wk-status-at-check.md,29,field,size,#
+sc-optimized-local-storage-20261009/wk-status-at-check.md,34,observation,text,"U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call bindings/CALLX. Closure-complete conjoins own-body admissions over the recorded graph, including auxiliaries; open edges block it. Full rankings: `results/wk-20261009T121314Z/summary.json.gz`; compressed per-function records/KVM logs alongside. Completed runs discard objects/units and retain compressed logs; only two completed raw runs remain."
+sc-optimized-local-storage-20261009/wk-status-at-check.md,36,observation,text,"Audit: 115 KVM archives, 13,947 complete loads; six incomplete records retried individually; 194 failed loads retain named successes. Raw-log audit agrees with independent recomputation. Named deltas: `results/wk-20261009T121314Z/function-delta.json.gz`."
+sc-optimized-local-storage-20261009/wk-status-at-check.md,38,observation,text,"Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores). `wk-20261009T151459Z`: **13,890/20,965 compiled (+91; 123 gained/32 lost)**; stock admission/closure pending, stock KVM verification active. Compiler failures: typed CPU/context assembly storage 3,609 (P with U); unresolved call targets 2,168 (SC); unimplemented opcode 106 (U); backend inline assembly 0 (earlier diagnostics). Preparation: previously admitted `proc_pid_arch_status` and `seq_put_decimal_ull` fail nonnull typing (V); own-body verdicts pending. Watcher PID 1720869 remains running."
+sc-optimized-local-storage-20261009.tar.gz:artifact-counts,0,json,regular_files,631
+sc-optimized-local-storage-20261009.tar.gz:artifact-counts,0,json,member_bytes,318566864
+sc-optimized-local-storage-20261009.tar.gz:artifact-counts,0,json,extensions..py,11
+sc-optimized-local-storage-20261009.tar.gz:artifact-counts,0,json,extensions..so,5
+sc-optimized-local-storage-20261009.tar.gz:artifact-counts,0,json,extensions..h,190
+sc-optimized-local-storage-20261009.tar.gz:artifact-counts,0,json,extensions..md,3
+sc-optimized-local-storage-20261009.tar.gz:artifact-counts,0,json,extensions..c,46
+sc-optimized-local-storage-20261009.tar.gz:artifact-counts,0,json,extensions..ll,52
+sc-optimized-local-storage-20261009.tar.gz:artifact-counts,0,json,extensions..cpp,27
+sc-optimized-local-storage-20261009.tar.gz:artifact-counts,0,json,extensions..json,129
+sc-optimized-local-storage-20261009.tar.gz:artifact-counts,0,json,extensions.[no suffix],4
+sc-optimized-local-storage-20261009.tar.gz:artifact-counts,0,json,extensions..log,13
+sc-optimized-local-storage-20261009.tar.gz:artifact-counts,0,json,extensions..tsv,1
+sc-optimized-local-storage-20261009.tar.gz:artifact-counts,0,json,extensions..gz,1
+sc-optimized-local-storage-20261009.tar.gz:artifact-counts,0,json,extensions..bc,116
+sc-optimized-local-storage-20261009.tar.gz:artifact-counts,0,json,extensions..o,27
+sc-optimized-local-storage-20261009.tar.gz:artifact-counts,0,json,extensions..btf,5
+sc-optimized-local-storage-20261009.tar.gz:artifact-counts,0,json,extensions..diff,1
+sc-optimized-local-storage-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,5
+sc-optimized-local-storage-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,27
