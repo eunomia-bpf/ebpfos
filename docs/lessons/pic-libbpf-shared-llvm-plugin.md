@@ -12,19 +12,25 @@ The older [C++ caller-context retry](../history/data/lk-caller-context-cpp-20261
 
 ## Root cause
 
-The library objects did not satisfy the shared consumer's position-independent link requirements. This is a host build mismatch, not evidence of a Linux, BTF or verifier defect. [Recorded prerequisite](../../tests/typed-pointer-stores/README.md).
+The library objects did not satisfy the shared consumer's position-independent link requirements. This is a host build mismatch, not evidence of a Linux, BTF or verifier defect. [Recorded prerequisite](../../tests/typed-pointer-stores/README.md). The October 5 fixture likewise produced source bitcode without `-fPIC`; applying that option only to the later shared-library command did not supply suitable input relocation assumptions. The [whole historical fixture at 22e36a0b9](https://github.com/eunomia-bpf/ebpfos/blob/22e36a0b9f2d9724b518547e69d4ffc8531f0faa/tools/componentizer/component_link/test-caller-context.py) and [failed host command](../history/data/lk-caller-context-cpp-20261005.tar.gz.attempts.csv) establish this preparation error separately from its BPF backend and guest tests.
 
 ## Options and trade-offs
 
 Using existing PIC objects preserves the same libbpf C API with little preparation work. Rebuilding a PIC archive costs build time and a small output. Dynamic linking adds an actual runtime library/version dependency; a standalone executable changes packaging and invocation. None solves the pointer-store safety argument or demonstrates kernel performance. These choices fit [Design C++ LLVM/libbpf compilation](../design.md), without Python product generation or canonical IR/BTF/image copies.
 
+For the October 5 controlled native oracle, `-Bsymbolic` retained the already compiled fixture but bound its definitions locally, sacrificing symbol interposition. Producing PIC bitcode from the start retains ordinary shared-library binding with a small rebuild; a standalone oracle would avoid shared-library packaging but require a different invocation harness. None changes Linux source semantics in the BPF object or supplies a stock-verifier repair. The archived fixture compared unchanged executable sections across its linkage retry; the [separate guest verdicts](../history/data/lk-caller-context-cpp-20261005.tar.gz.guest-verdicts.csv) show the global rejection and static admission, with per-call cost unmeasured. Local oracle binding must not be generalized to Linux exports whose interposition matters. [Historical commands](https://github.com/eunomia-bpf/ebpfos/blob/22e36a0b9f2d9724b518547e69d4ffc8531f0faa/tools/componentizer/component_link/test-caller-context.py), [recovery analysis](../history/data/lk-caller-context-cpp-20261005.tar.gz.md).
+
 ## Decision and rule location
 
 The [diagnostic README](../../tests/typed-pointer-stores/README.md) owns its PIC recipe; [AGENTS.md](../../AGENTS.md) owns preparation/execution evidence and disk use. The later candidate is still stopped on a wrong-value admission. A working plugin link did not validate it. [Outcome](../../experiments/u-imports/typed-pointer-stores-20261010.md).
 
+The October 5 host failure was repaired in the archived controlled oracle by local binding; the [current fixture](../../tools/componentizer/component_link/test-caller-context.py) requests PIC during bitcode production. That preparation problem is closed for the fixture. Complete compiled Linux closure and runtime performance remain separate open obligations in [the design](../design.md); the bounded native oracle does not establish them. [Recovered scope](../history/data/lk-caller-context-cpp-20261005.tar.gz.md).
+
 ## Notice it early
 
 Link the small plugin before launching a guest. Inspect the object form of static dependencies and retain the first linker diagnostic, separately from program emission and admission. [Failed host attempts](../../experiments/u-imports/typed-pointer-stores-20261010.md).
+
+For a bitcode-based oracle, inspect the source compilation options as well as the final link command. A host `R_X86_64_PC32` failure precedes guest execution; confirm whether local binding is intentional before accepting `-Bsymbolic`. [October 5 preparation evidence](../history/data/lk-caller-context-cpp-20261005.tar.gz.attempts.csv).
 
 ## Related lessons
 
