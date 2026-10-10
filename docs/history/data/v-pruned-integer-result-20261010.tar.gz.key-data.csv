@@ -1,0 +1,28 @@
+name,metric,value,unit,raw_file
+rule,compiler_rule,normalizePrunedIntegerResultABI,name,source/value_debug.h
+WK,containing_admission_delta,pending,status,publication-context.json
+WK,expected_named_gain,1,functions,publication-context.json
+canonical-stock-before,rc,-22,count,stock/9099-before.json
+canonical-stock-before,global_functions,0,count,stock/9099-before.json
+canonical-stock-before,load_instructions,33,count,stock/9099-before.json
+canonical-stock-before,processed,8,instructions,stock/9099-before.verifier
+canonical-stock-after,rc,0,count,stock/9099-after.json
+canonical-stock-after,global_functions,2,count,stock/9099-after.json
+canonical-stock-after,load_instructions,33,count,stock/9099-after.json
+canonical-stock-after,processed,39,instructions,stock/9099-after.verifier
+arg_join_imprecise,independent_global_safe,1,verdict,stock/9099-after.verifier
+differential,paired_cases,4096,count,differential/comparison.json
+differential,differences,0,count,differential/comparison.json
+differential,input_seed_stride,65537,count,differential/comparison.json
+differential,distinct_results,45,count,differential/comparison.json
+differential,scalar_argument_1_mask,15,bits,differential/commands.json
+differential,scalar_argument_3_mask,15,bits,differential/commands.json
+host-final,host_diagnostic_pairs,260,count,host-final/summary.json
+host-final,differences,0,count,host-final/summary.json
+driver-complete,host_diagnostic_pairs,1050,count,driver-complete/summary.json
+driver-complete,differences,0,count,driver-complete/summary.json
+BTF,return_and_argument_kinds,"[1, 1, 1, 1, 1]",description,btf-prototype.json
+BTF,return_and_argument_bytes,"[8, 8, 2, 8, 2]",description,btf-prototype.json
+BTF,global_linkage,1,description,btf-prototype.json
+integrity,unchanged_executable_sections,true,description,integrity.json
+integrity,unchanged_native_source_body,true,description,integrity.json
