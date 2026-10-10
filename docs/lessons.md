@@ -302,6 +302,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Infrastructure
 
+- [Available dependencies were incompatible with the historical workload](lessons/third-party-dependency-abi-drift.md) — A package name or successful configure step does not establish that old workload code, generated bindings and runtime libraries use compatible APIs and ABIs.
+- [Two manifest entries tried to mount the same visible path](lessons/alias-manifest-duplicate-destinations.md) — A trace can contain multiple logical records for one namespace destination.
 - [Internal data-map lookup accepted the ELF section name](lessons/internal-data-map-section-lookup.md) — A guessed generated map prefix failed after load while `.data` selected the actual internal storage.
 - [An interrupted incremental build left unusable kernel products](lessons/interrupted-build-intermediates.md) — Existing generated output is not necessarily a completed build product.
 - [The guest PATH selected a wrapper instead of the tested executable](lessons/runtime-path-resolved-wrapper.md) — A command name can resolve to a different implementation inside the guest.

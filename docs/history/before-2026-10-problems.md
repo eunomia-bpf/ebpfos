@@ -17,6 +17,8 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **06-15:** [An installed tool lacked the required checkpoint feature](../lessons/tool-presence-without-required-feature.md) — Feature observation repaired; original checkpoint unavailable, route retired.
 - **06-15:** [Dirty status did not preserve an experimental implementation](../lessons/unrecorded-experiment-patch.md) — Exact dirty patch remains unavailable; historical experiment cannot be reproduced exactly.
 - **06-16:** [Different source directories changed the build oracle](../lessons/differential-build-source-paths.md) — Same-tree oracle repaired; preprocessing scope retained.
+- **06-16:** [Two manifest entries tried to mount the same visible path](../lessons/alias-manifest-duplicate-destinations.md) — Directory/name deduplication repaired the recorded bind-mount harness.
+- **06-30:** [Available dependencies were incompatible with the historical workload](../lessons/third-party-dependency-abi-drift.md) — Compatibility scoped; original IndexFS remained unavailable, retired workload.
 - **07-25:** [Archiving a document removed a live orchestration input](../lessons/cleanup-external-document-consumers.md) — Fixed in the recorded scope.
 - **07-25:** [Checks without a safety property obstructed delivery](../lessons/unnecessary-admission-gates.md) — Removed; retain checks for real safety properties or observed bugs.
 - **07-27:** [Coarse CPU ticks and pending releases mismeasured daemon work](../lessons/daemon-resource-window.md) — Fixed in the recorded scope.
