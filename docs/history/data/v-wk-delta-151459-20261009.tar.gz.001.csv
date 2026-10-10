@@ -1467,3 +1467,6 @@ v-wk-delta-151459-20261009.tar.gz:artifact-counts,0,json,regular_files,10
 v-wk-delta-151459-20261009.tar.gz:artifact-counts,0,json,member_bytes,61805
 v-wk-delta-151459-20261009.tar.gz:artifact-counts,0,json,extensions..gz,3
 v-wk-delta-151459-20261009.tar.gz:artifact-counts,0,json,extensions..json,7
+v-wk-delta-151459-20261009.tar.gz,0,retention,raw_availability,removed by another lane after evidence publication; no M2 deletion
+v-wk-delta-151459-20261009.tar.gz,0,retention,publication_before_removal,fa02d946
+v-wk-delta-151459-20261009.tar.gz,0,retention,published_retirement_record,e7462b0ef
