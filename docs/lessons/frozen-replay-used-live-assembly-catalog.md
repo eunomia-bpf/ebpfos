@@ -69,6 +69,20 @@ failed diagnostics and corrected evidence remain in the same raw control.
 
 ## Notice it early
 
+The later 2026-10-10 corrected invocation, published in
+[fc28346bd](https://github.com/eunomia-bpf/ebpfos/commit/fc28346bd702655db2f1c2ea6610931896db8baa),
+actually restores the complete prepared-input hash and all 21,309 inventory
+rows/8,173,020 bytes, then changes only the one plugin artifact. This closes
+the start-input comparison, not the pending complete replay clock or stock
+delta. [Start analysis and CSV](../history/wk-runs/wk-20261010T155611Z-start.md).
+Its active payload stays intact. The invalid attempt's separately published
+[cleanup and CSV](../history/wk-runs/wk-20261010T152947Z-cleanup.md) remove
+4,371 generated/control files, 826,915,322 bytes, after the repair evidence
+was pushed. Compressed partial rows, actual controls and diagnostics survive;
+ZIP bundling checks original gzip member bytes before deleting duplicates.
+This is retention work, with no new compiler-stage or KVM load. The remaining
+partial 3,342 rows/2,068 emitting bodies do not become a complete result.
+
 Compare the actual prepared input and complete inventory before attributing
 an artifact-only replay. Freeze the generated producer output used by the
 baseline, rather than inferring unchanged input from the canonical filenames.
