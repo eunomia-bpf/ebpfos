@@ -5,7 +5,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = next(p for p in Path(__file__).resolve().parents if (p / 'AGENTS.md').is_file())
 LINK = ROOT / '.build/lk-component-linker/link'
 INVENTORY = ROOT / '.build/lk-component-linker/scope-inventory'
 with tempfile.TemporaryDirectory() as directory:

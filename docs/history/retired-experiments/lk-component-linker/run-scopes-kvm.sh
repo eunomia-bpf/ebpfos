@@ -1,6 +1,6 @@
 #!/bin/sh
 set -eu
-root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
+root=$(git -C "$(dirname -- "$0")" rev-parse --show-toplevel)
 image=$(realpath "${1:?existing kernel image required}")
 result=$(realpath -m "${2:?raw results directory required}")
 source=$(realpath "${3:-$root/experiments/lk-component-linker/scope-fixture.bpf.c}")

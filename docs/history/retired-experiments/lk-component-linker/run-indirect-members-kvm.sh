@@ -1,7 +1,7 @@
 #!/bin/sh
 # Stock execution of compiler-produced callback fixtures, not native publication.
 set -eu
-root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
+root=$(git -C "$(dirname -- "$0")" rev-parse --show-toplevel)
 image=$(realpath "${1:?retained kernel image}")
 result=$(realpath "${2:?fixture results directory}")
 work=$root/.build/lk-component-linker/indirect-member-guest

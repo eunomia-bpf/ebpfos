@@ -1,6 +1,6 @@
 #!/bin/sh
 set -eu
-root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
+root=$(git -C "$(dirname -- "$0")" rev-parse --show-toplevel)
 image=$(realpath "${1:?existing kernel image required}")
 object=$(realpath "${2:?compiled division fixture required}")
 result=$(realpath -m "${3:?raw result directory required}")
