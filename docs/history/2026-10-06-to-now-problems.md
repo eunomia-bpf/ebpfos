@@ -1,5 +1,7 @@
 # October 6–10 problems and lessons
 
+The [stored values, source calls and surviving owners follow-up](2026-10-10-lessons-store-and-source-values-followup.md) continues through source `a9022fc1`: four new individual traps, five completed current records and five related updates, with its CSV and separate later-publication index check. It preserves earlier source and execution scopes.
+
 The [bootstrap, dispatch and mapping-owner follow-up](2026-10-10-lessons-bootstrap-and-dispatch-followup.md) continues through source `c8dff9d0`, with five completed current lessons, two related updates and separate later-publication index checks. It preserves earlier source and execution scopes.
 
 The [memory and mappings follow-up](2026-10-10-lessons-memory-and-mappings-followup.md)
