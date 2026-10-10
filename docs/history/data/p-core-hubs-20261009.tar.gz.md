@@ -1,35 +1,38 @@
-# p-core-hubs-20261009.tar.gz
+# Core hub assembly requirements: historical diagnosis
 
-Recorded 2026-10-10 from `results/p-core-hubs-20261009.tar.gz`. Run date 2026-10-09 (name); lane P; stored allocation 2,404,352 bytes.
+Raw: `results/p-core-hubs-20261009.tar.gz`.
+[Key extract](p-core-hubs-20261009.tar.gz.001.csv) preserves hub failures,
+commands, compiler/plugin/input identities, controls and the earlier analysis.
+This archive review ran no compiler, verifier or guest.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is p core hubs 20261009. The commands, tables and diagnostics below define the recoverable scope.
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Report unbound assembly requirements in the normal compiler pipeline | Zero; none of the three checked hubs compiled | Host MC and WK reporting controls recorded; execution was not performed because fault-instruction lowering was unavailable. |
 
-Recorded command/input/tool observations:
+`sized_strscpy` retains MOV64rm Linux exception recovery type 20, requiring
+recovery-register state. `copy_from_kernel_nofault` retains typed CPU/context
+storage requirements plus type-3 exception recovery for 64/32/16/8-bit loads.
+`_prb_read_valid` retains segmented MOV32rm needing typed CPU/context storage.
+These remain open compiler requirements, not stock-verifier admissions.
+Earlier backend failures are retained: invalid register/token names and
+failure to allocate output register constraint `q` in the frozen source unit.
 
-- `p-core-hubs-20261009/copy_from_kernel_nofault-previous-codegen.log`: 0.	Program arguments: llc-18 -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/wk-whole-kernel/20261009T091650Z/source-units/11056/types.bc -o /workspaces/repository/.build/wk-whole-kernel/20261009T091650Z/source-units/11056/program.o
-- `p-core-hubs-20261009/versions.log`: Ubuntu clang version 18.1.3 (1ubuntu1)
+The saved controls report 62 host MC checks and 37 WK reporting checks. A
+concurrent U source snapshot failed the existing pointer-template control;
+the experiment used committed `asm_inline_lifter.h`, retained the initial
+probe's source/binary and preserved shared U files. LLVM identifies Ubuntu
+18.1.3; the extract records the exact build command and inputs, including
+historical WK `091650`/`121314` references. The saved statement that `121314`
+was still loading is historical, not today's WK status or rule attribution.
 
-Observed results (source statements, including failed attempts):
+The CSV preserves selected full-log observations and their source positions.
+Repeated identical lines retain counts and first/last coordinates, not the
+ordering of repetitions. Artifact classifications are build diagnostics;
+missing guest execution remains missing. Canonical IR/BTF/images were not
+copied. No whole-image round, new stock-image result or BusyBox run is claimed.
 
-- `p-core-hubs-20261009/_prb_read_valid-previous-codegen.log`: <inline asm>:1:2: error: invalid register/token name
-- `p-core-hubs-20261009/copy_from_kernel_nofault-previous-codegen.log`: error: couldn't allocate output register for constraint 'q' at line 2156315724
-- `p-core-hubs-20261009/copy_from_kernel_nofault-previous-codegen.log`: 1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/.build/wk-whole-kernel/20261009T091650Z/source-units/11056/types.bc'.
-- `p-core-hubs-20261009.tar.gz:artifact-counts`: regular_files=444
-- `p-core-hubs-20261009.tar.gz:artifact-counts`: member_bytes=6574903
-- `p-core-hubs-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=2
+## Retention
 
-The extract contains 202 observation/field/table rows from 5 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 444 regular files and read 21 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Reader inspection version: 9.
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [p-core-hubs-20261009.tar.gz.001.csv](p-core-hubs-20261009.tar.gz.001.csv).
+No unresolved extract schema or documented input consumer holds this raw.
+It remains until its analysis and CSV are pushed and the archive is older
+than a day.
