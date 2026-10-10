@@ -43,3 +43,13 @@ cleanup/actual_image_config_btf_unchanged,true,cleanup.json.gz
 cleanup/raw_logs_and_interruption_retained,true,cleanup.json.gz
 cleanup/canonical_assets_copied,false,cleanup.json.gz
 cleanup/parent_active_inputs_removed,false,cleanup.json.gz
+report_control/scope,"""host-only synthetic report identity using the completed actual image; no L1 row or KVM result""",report-image-control.json.gz; report-image-tests.log.gz
+report_control/before_label,"""Canonical LLVM 18.1.3 IR; stock verifier on L1 image SHA256 `2c01257669ea` KVM, limits unchanged. """,report-image-control.json.gz; report-image-tests.log.gz
+report_control/after_label,"""Canonical LLVM 18.1.3 IR; Linux L1 verifier, image SHA256 `2c01257669ea` KVM, limits unchanged. """,report-image-control.json.gz; report-image-tests.log.gz
+report_control/before_command_literal,"""Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores).""",report-image-control.json.gz; report-image-tests.log.gz
+report_control/after_command,"""python3 experiments/wk-whole-kernel/run.py --watch --kernel-build /workspaces/repository/.build/wk-typed-store-094d11884/image""",report-image-control.json.gz; report-image-tests.log.gz
+report_control/host_tests_passed,124,report-image-control.json.gz; report-image-tests.log.gz
+report_control/host_test_seconds,0.617,report-image-control.json.gz; report-image-tests.log.gz
+report_control/kvm_calls,0,report-image-control.json.gz; report-image-tests.log.gz
+report_control/counts_recomputed,false,report-image-control.json.gz; report-image-tests.log.gz
+report_control/actual_image_sha256,"""2c01257669eaa8e031f08b74790628626bd6a1b57a1f5248620a2f4911e3ca58""",report-image-control.json.gz; report-image-tests.log.gz

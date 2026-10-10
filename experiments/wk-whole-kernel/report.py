@@ -5,6 +5,7 @@ import gzip
 import json
 from pathlib import Path
 import re
+import shlex
 import tarfile
 from retention import RawDirectory, load_records
 
@@ -18,10 +19,15 @@ def verifier_image_label(run):
         with gzip.open(path, 'rt') as stream: identity = json.load(stream)
         if identity.get('kernel_build'):
             image = identity['input']['image.bzImage']
-            if identity.get('stock_baseline'):
-                return f'Canonical LLVM 18.1.3 IR; approved typed-store L1 verifier, image SHA256 `{image[:12]}` KVM, limits unchanged. '
-            return f'Canonical LLVM 18.1.3 IR; stock verifier on L1 image SHA256 `{image[:12]}` KVM, limits unchanged. '
+            return f'Canonical LLVM 18.1.3 IR; Linux L1 verifier, image SHA256 `{image[:12]}` KVM, limits unchanged. '
     return 'Canonical LLVM 18.1.3 IR/BTF; stock Linux `2d3e88d9f` KVM, limits unchanged. '
+
+
+def rerun_command(identity):
+    argv = ['python3', 'experiments/wk-whole-kernel/run.py', '--watch']
+    if identity.get('kernel_build'):
+        argv.extend(['--kernel-build', str(identity['kernel_build'])])
+    return shlex.join(argv)
 
 
 def refresh_failure_diagnostics(run, rows):
@@ -543,7 +549,7 @@ def publish(run, rows, inventory, limit, auxiliary=()):
     elif previous and not previous[-1].get('shared_state_external',False) and not limit:
         header += 'The delta also includes the batch repair preserving shared-state visibility; it cannot be attributed to one owner rule.\n\n'
     header += (verifier_image_label(run) +
-        'Own-body admission is the stock named global-function success, even when a later callee rejects the load. '
+        'Own-body admission is this verifier’s named global-function success, even when a later callee rejects the load. '
         'Real callee bodies remain global, except compiler-kept static helpers checked in caller context. '
         'Missing bodies/bindings and checks stopped before this body are unmeasured, not caller rejections; no placeholders. '
         'Test entries are never executed.\n\n')
@@ -585,7 +591,7 @@ def publish(run, rows, inventory, limit, auxiliary=()):
         f'per-function table and subprogram verdicts alongside compressed KVM logs. '
         'Completed runs bundle compiler logs, rows and link records as ZIPs of original gzip members '
         'and discard load objects/units; only two completed raw runs remain, with historical comparison tables retained.\n\n'
-        'Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores).')
+        f'Rerun: `{rerun_command(identity)}` (all cores).')
     if (ROOT/'.build/wk-whole-kernel/single-pass-benchmark.json').exists():
         header += ' Single-pass loop-rule timing queued after initial cache population.'
     header += '\n'

@@ -135,10 +135,14 @@ with both original verdicts in `kernel-comparison-functions.jsonl.gz` and
 both-arm analysis/CSV beside the L1 run's history record. Subsequent watch
 rounds use current compiler changes on L1. This measures the image/BTF delta,
 including other L1 additions, rather than isolating the typed-store rule.
-The comparison is pending: U removed its candidate after the
-[decisive wrong-null admission](../u-imports/typed-pointer-stores-20261010.md).
-Stock remains selected until a corrected rule lands; host report tests supply
-no L1 admission claim.
+The corrected generic rule is pushed as kernel `094d11884`. WK's
+[clean committed-image build and CSV](../../docs/history/wk-runs/wk-typed-store-image-094d11884.md)
+retain the unchanged canonical configuration and limits, excluding U's private
+execution fixture. Its request switches the sole controller at the current
+stock arm's completed audit boundary. The paired result remains pending;
+host build/report controls supply no L1 admission claim. Reports retain their
+actual image in the rerun command, so later L1 compiler-change rounds keep
+that verifier rather than silently selecting canonical stock.
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 

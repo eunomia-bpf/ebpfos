@@ -5,6 +5,7 @@ import gzip
 import json
 from pathlib import Path
 import shutil
+import shlex
 import tempfile
 from types import SimpleNamespace
 import unittest
@@ -56,6 +57,26 @@ class ImageSelection(unittest.TestCase):
             label = report.verifier_image_label(directory)
             self.assertIn('abcdef123456', label)
             self.assertNotIn('2d3e88d9f', label)
+            self.assertIn('Linux L1 verifier', label)
+            self.assertNotIn('stock verifier', label)
+
+    def test_canonical_rerun_keeps_default_stock_image(self):
+        argv = shlex.split(report.rerun_command(dict(kernel_build=None)))
+        self.assertEqual(argv, ['python3', 'experiments/wk-whole-kernel/run.py', '--watch'])
+
+    def test_subsequent_l1_rerun_keeps_actual_image(self):
+        build = '/workspaces/repository/.build/owned image'
+        argv = shlex.split(report.rerun_command(dict(kernel_build=build)))
+        self.assertEqual(argv[argv.index('--kernel-build') + 1], build)
+        self.assertNotIn('--compare-stock', argv)
+
+    def test_paired_arm_rerun_adopts_current_compiler_on_same_image(self):
+        identity = dict(kernel_build='/tmp/l1', stock_baseline='/tmp/stock', compiler_snapshot='/tmp/stock')
+        argv = shlex.split(report.rerun_command(identity))
+        self.assertIn('--watch', argv)
+        self.assertIn('/tmp/l1', argv)
+        self.assertNotIn('--compare-stock', argv)
+        self.assertNotIn('--resume-verification', argv)
 
 
 def kvm(args):
