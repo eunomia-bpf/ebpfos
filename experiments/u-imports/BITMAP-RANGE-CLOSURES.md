@@ -37,6 +37,6 @@ are not a claim of isolation between every C subobject in the map.
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-Recorded raw evidence: `results/u-bitmap-range-closures-20261007`, [results/u-bitmap-range-closures-20261007.tar.gz](../../results/u-bitmap-range-closures-20261007.tar.gz).
+Recorded raw evidence: `results/u-bitmap-range-closures-20261007`, [results/u-bitmap-range-closures-20261007.tar.gz (record)](../../docs/history/data/u-bitmap-range-closures-20261007.tar.gz.md).
 
 [Full technical record and rounds](../../docs/history/2026-10-10-u-imports-rounds.md#bitmap-range-closures).

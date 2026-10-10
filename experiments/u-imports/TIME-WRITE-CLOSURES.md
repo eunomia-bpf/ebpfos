@@ -39,6 +39,6 @@ ranges, then compares its original-source output with eBPF.
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-Recorded raw evidence: [results/u-time-write-closures-20261007.tar.gz](../../results/u-time-write-closures-20261007.tar.gz), `results/u-time-write-closures-20261007`.
+Recorded raw evidence: [results/u-time-write-closures-20261007.tar.gz (record)](../../docs/history/data/u-time-write-closures-20261007.tar.gz.md), `results/u-time-write-closures-20261007`.
 
 [Full technical record and rounds](../../docs/history/2026-10-10-u-imports-rounds.md#time-write-closures).
