@@ -318,6 +318,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Recorded arena aliases were absent from the page tables](lessons/arena-aliases-missing-page-tables.md) — The generated successor halted on addresses described but never mapped.
 - [Canonical inputs disappeared from /tmp](lessons/canonical-inputs-tmp.md) — Lost exact IR and traces prevented comparable reruns.
 - [Concurrent builds changed the artifacts a round was using](lessons/shared-build-output-races.md) — Shared library/image outputs raced and resume overwrote an initial failure log.
+- [Kernel callback signature propagation](lessons/kernel-callback-signature.md) — Update every implementation and forwarding caller before measuring a coherent build.
 - [A frozen compiler build omitted headers and flattened their paths](lessons/frozen-compiler-header-layout.md) — Cold builds and poisoned reused directories exposed missing dependencies and include precedence.
 - [The persistent vmlinux no longer matched the saved image](lessons/changed-vmlinux.md) — A changed ELF could not redefine the canonical function denominator.
 - [One process OOM killed the whole Workspace](lessons/workspace-group-oom.md) — cgroup group-kill policy enlarged the impact of competing compiler jobs.
@@ -327,6 +328,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Kernel wording triggered an agent-session risk flag](lessons/agent-session-wording.md) — The recorded tooling interruption required clearer compiler and OS descriptions.
 - [Reused output directories retained an obsolete optional report](lessons/stale-output-files.md) — Absent input left old candidate-opcodes.tsv looking current.
 - [Missing assertion command](lessons/missing-check-command.md) — A search execution error cannot stand for absence of a forbidden pattern.
+- [Unwired compiler differentials](lessons/unwired-regression-tests.md) — Aggregate success only covers tests actually built and invoked.
 - [TSV output corrupted original assembly fields](lessons/report-field-quoting.md) — Tabs, newlines and quotes needed byte-preserving quoting.
 - [Archiving runners can break repository lookup](lessons/archive-relocation.md) — Relocation changed the meaning of fixed-depth repository lookup.
 - [Reset info buffer lengths before requesting only JIT bytes](lessons/jit-info-buffer-query.md) — The first info query left a translated-length request active without a translated output buffer.
