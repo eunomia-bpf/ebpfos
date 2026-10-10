@@ -1,36 +1,15 @@
-# px1-pipe-ring-resize-cache-20261010a
+# Replacing an empty pipe ring preserves separately owned cached pages
 
-Recorded 2026-10-10 from `results/px1-pipe-ring-resize-cache-20261010a`. Run date 2026-10-10 (name); lane PX1. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/px1-pipe-ring-resize-cache-20261010a/`. GCC/G++ 13.3.0/GNU ld 2.42 builds a native module/C++ client; QEMU 8.2.2 runs four-vCPU/512-MiB KVM on Linux 7.1.8-00269-gb809cfaaf37b-dirty #63 SMP PREEMPT_DYNAMIC. No BPF program or verifier load executes.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is px1 pipe ring resize cache 20261010a. The commands, tables and diagnostics below define the recoverable scope.
+Fresh ordinary pipes consume one/two full anonymous pages, then resize their empty buffer ring to the same size, shrink it, grow it, or shrink then grow. Mutex-held snapshots observe live ring addresses, queue/operations fields, both page-cache slots and reference ownership. Native `synchronize_rcu` precedes a later write and complete drain. The observer retains integer page IDs without adding references or dereferencing saved addresses; original pages remain owned by queue/cache/reuse throughout comparisons.
 
-Recorded command/input/tool observations:
+The [cases, snapshots, histories and timing](px1-pipe-ring-resize-cache-20261010a.cases.csv) show every measured resize replacing the ring, including same-size requests, while preserving cached-page identity, order and ownership. A one-slot ring can coexist with both cache slots populated. Grace changes neither; the next write consumes the first cached page into a fresh buffer while leaving any second cached page intact. Every returned history and EOF agrees. Current ring slots with null operations do not establish absence of owned pages or callback targets elsewhere.
 
-- `px1-pipe-ring-resize-cache-20261010a/console.log.gz`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+Exact serial reassembly records retain mouse/keyboard/watchdog and TSC-instability insertions; raw remains unchanged. See the [serial lesson](../../lessons/interleaved-serial-records.md). Measurements use kernel/user monotonic clocks, but ordered timestamps and retained clock notices establish no timing accuracy or general latency bound.
 
-Observed results (source statements, including failed attempts):
+Current assessment: the [producer analysis](../../../experiments/proto/pipe-ring-resize-cache/analysis.md) and [ring/cache lesson](../../lessons/px1-pipe-ring-resize-preserves-cache.md) distinguish child-array replacement from all state reachable through the parent object. This sequential native control tests no occupied/failed resize, resource pressure, concurrent users, BTF layout migration, compiled switch or code retirement. There is no isolated resize cost or WK gain.
 
-- `px1-pipe-ring-resize-cache-20261010a/summary.txt`: PX1_ROW index=0 warm_pages=1 path=0 rewrite_bytes=1 repeat=0 seed_ring_size=2 seed_max_usage=2 seed_nr_accounted=2 seed_head=1 seed_tail=0 seed_slots=1 seed_bytes=4096 seed_ring_changed=0 seed_ops_in_ring=1 seed_offset0=0 seed_len0=4096 seed_flags0=16 seed_refs0=1 seed_id0=1 seed_offset1=0 seed_len1=0 seed_flags1=0 seed_refs1=0 seed_id1=0 seed_cached=0 seed_cache0_id=0 seed_cache0_refs=0 seed_cache1_id=0 seed_cache1_refs=0 empty_ring_size=2 empty_max_usage=2 empty_nr_accounted=2 empty_head=1 empty_tail=1 empty_slots=0 empty_bytes=0 empty_ring_changed=0 empty_ops_in_ring=0 empty_offset0=0 empty_len0=0 empty_flags0=0 empty_refs0=0 emp
-- `px1-pipe-ring-resize-cache-20261010a/summary.txt`: PX1_ROW index=1 warm_pages=1 path=0 rewrite_bytes=1 repeat=1 seed_ring_size=2 seed_max_usage=2 seed_nr_accounted=2 seed_head=1 seed_tail=0 seed_slots=1 seed_bytes=4096 seed_ring_changed=0 seed_ops_in_ring=1 seed_offset0=0 seed_len0=4096 seed_flags0=16 seed_refs0=1 seed_id0=1 seed_offset1=0 seed_len1=0 seed_flags1=0 seed_refs1=0 seed_id1=0 seed_cached=0 seed_cache0_id=0 seed_cache0_refs=0 seed_cache1_id=0 seed_cache1_refs=0 empty_ring_size=2 empty_max_usage=2 empty_nr_accounted=2 empty_head=1 empty_tail=1 empty_slots=0 empty_bytes=0 empty_ring_changed=0 empty_ops_in_ring=0 empty_offset0=0 empty_len0=0 empty_flags0=0 empty_refs0=0 emp
-- `px1-pipe-ring-resize-cache-20261010a/summary.txt`: PX1_ROW index=2 warm_pages=1 path=0 rewrite_bytes=7 repeat=0 seed_ring_size=2 seed_max_usage=2 seed_nr_accounted=2 seed_head=1 seed_tail=0 seed_slots=1 seed_bytes=4096 seed_ring_changed=0 seed_ops_in_ring=1 seed_offset0=0 seed_len0=4096 seed_flags0=16 seed_refs0=1 seed_id0=1 seed_offset1=0 seed_len1=0 seed_flags1=0 seed_refs1=0 seed_id1=0 seed_cached=0 seed_cache0_id=0 seed_cache0_refs=0 seed_cache1_id=0 seed_cache1_refs=0 empty_ring_size=2 empty_max_usage=2 empty_nr_accounted=2 empty_head=1 empty_tail=1 empty_slots=0 empty_bytes=0 empty_ring_changed=0 empty_ops_in_ring=0 empty_offset0=0 empty_len0=0 empty_flags0=0 empty_refs0=0 emp
-- `px1-pipe-ring-resize-cache-20261010a/summary.txt.gz`: PX1_CLIENT cases=48 resize_calls=60 two_cached_one_slot=12 cache_reuses=48 received_bytes=360576 status=pass
-- `px1-pipe-ring-resize-cache-20261010a/summary.txt.gz`: [    6.537171] PX1_RESULT cases=48 calls=336 graces=48 ring_changes=60 status=pass
-- `px1-pipe-ring-resize-cache-20261010a/summary.txt.gz`: PX1_EXIT=0
+Storage, date and raw status are in the [index](INDEX.md). Young raw remains retained. No compiler or guest ran for this data review.
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 7 regular files and read 8 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 11.
-
-Table format revision: 2.
-
-CSV extracts: [px1-pipe-ring-resize-cache-20261010a.001.csv](px1-pipe-ring-resize-cache-20261010a.001.csv), [px1-pipe-ring-resize-cache-20261010a.002.csv](px1-pipe-ring-resize-cache-20261010a.002.csv), [px1-pipe-ring-resize-cache-20261010a.003.csv](px1-pipe-ring-resize-cache-20261010a.003.csv).
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.
