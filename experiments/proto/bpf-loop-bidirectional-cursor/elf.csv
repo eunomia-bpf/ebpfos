@@ -1,0 +1,3 @@
+entry,instructions,slots,conditional_branches,direct_calls,call_order
+cursor_guard_inline,61,64,12,8,inline_rec6;inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2
+ordinal_guard_inline,59,62,11,8,inline_rec6;inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2
