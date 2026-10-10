@@ -211,6 +211,7 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 
 ## Components and switching
 
+- [A cached FUSE open could finish after withdrawal acknowledgement](lessons/cached-open-revocation-linearization.md) — Checking a dynamic permission only in lookup misses opens through a cached inode.
 - [Deleting a selection rule exposed the ordinary lower file](lessons/removed-selection-rule-exposed-lower-file.md) — Withdrawing a selected target by removing its policy rule does not hide the pathname when missing rules mean PASS.
 - [A list-wide robust offset could not describe two lock layouts](lessons/px1-robust-futex-mixed-offsets.md) — One head offset stranded a mixed-layout lock or changed an unrelated owner-matching field.
 - [A bad earlier robust node suppressed later cleanup](lessons/px1-robust-futex-traversal-fault.md) — Inaccessible or unwritable preceding nodes prevented cleanup of an accessible later lock and its pending root.
@@ -315,6 +316,8 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 
 ## Measurement
 
+- [A preloaded-policy lifecycle was not a cold-start result](lessons/preloaded-policy-lifecycle-versus-cold-start.md) — A lifecycle measurement that excludes one-time policy load and attach can be valid for many volumes sharing an existing policy.
+- [Child polling could quantize short loader timing](lessons/polling-process-completion-quantized-loader-time.md) — A coarse polling loop measures the delay before the parent notices child exit as well as the child workload.
 - [Retained likelihood weights did not change this BPF loop](lessons/px2-loop-branch-likelihood.md) — Likelihood metadata survived in IR while emitted loop bytes and measured verifier work stayed identical across hints.
 - [A probe setup error could satisfy the expected syscall errno](lessons/probe-setup-error-masqueraded-as-operation-errno.md) — A missing-path probe is invalid if it fails before performing the pathname operation.
 - [Live directory snapshots were counted as cumulative object creation](lessons/live-namespace-inventory-versus-cumulative-object-churn.md) — A namespace snapshot counts objects still visible at observation time.

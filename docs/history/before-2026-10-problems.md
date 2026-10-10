@@ -205,6 +205,7 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **08-02:** [Cached FUSE backing descriptors exceeded inherited file limits](../lessons/fuse-descriptor-cache-inherited-rlimits.md) — Protocol closed incomplete; actual guest resource limits remain necessary for a new comparison.
 - **08-02:** [The direct loader wrote valid progress to stderr](../lessons/progress-on-stderr-versus-application-failure.md) — Source-specific transcripts repaired; three bounded loader boots completed.
 - **08-02:** [Successful printing masked a failed report expression](../lessons/command-substitution-error-masked-by-output.md) — Derived report failure propagated; original completed raw root preserved.
+- **08-02:** [Child polling could quantize short loader timing](../lessons/polling-process-completion-quantized-loader-time.md) — Event-driven completion replaced the reviewed coarse-polling hazard.
 - **08-07:** [The FUSE baseline cached more than the focal policy objects](../lessons/fuse-cache-scope-confound.md) — Performance credit withdrawn; matched cache scope required.
 - **08-07:** [An invalidation reply did not establish pathname withdrawal](../lessons/fuse-invalidation-visible-state.md) — Fixed in the recorded scope.
 - **08-07:** [The phase sum was reported as complete lifecycle time](../lessons/active-phase-sum-versus-lifecycle-wall-time.md) — Primary metric corrected to wall span before KVM admission.
@@ -212,9 +213,11 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **08-07:** [Live directory snapshots were counted as cumulative object creation](../lessons/live-namespace-inventory-versus-cumulative-object-churn.md) — Live counts distinguished from unmeasured cumulative creation history.
 - **08-07:** [Deleting a selection rule exposed the ordinary lower file](../lessons/removed-selection-rule-exposed-lower-file.md) — Explicit HIDE repaired recorded withdrawal; no macro speedup established.
 - **08-07:** [A probe setup error could satisfy the expected syscall errno](../lessons/probe-setup-error-masqueraded-as-operation-errno.md) — Probe stage domains separated before fresh KVM validation.
+- **08-07:** [A cached FUSE open could finish after withdrawal acknowledgement](../lessons/cached-open-revocation-linearization.md) — Historical open/update ordering repaired; pathname withdrawal required separate invalidation.
 - **08-08:** [An ext4 mount could still have memory-backed or shared-host storage](../lessons/benchmark-storage-backing.md) — Backing ambiguity identified; mount type alone supplied no performance control.
 - **08-08:** [A fresh ext4 filesystem was not an empty directory](../lessons/ext4-lost-found-cleanup.md) — Fixed in the recorded scope.
 - **08-08:** [Unmount success was rejected by the wrong mountpoint exit code](../lessons/mountpoint-exit-status-contract.md) — Fixed in the recorded scope.
+- **08-08:** [A preloaded-policy lifecycle was not a cold-start result](../lessons/preloaded-policy-lifecycle-versus-cold-start.md) — Valid preloaded 256-path crossover; cold-start and universal advantages withheld.
 - **08-15:** [Catch-up reported success without replaying work](../lessons/catchup-success-without-progress.md) — No-progress contract repaired in the historical streaming provider.
 - **08-15:** [File-byte continuity did not establish complete file semantics](../lessons/file-byte-contract-metadata.md) — Narrow contract declared; complete compiled Linux file semantics remain **open**.
 - **08-15:** [A prefix of the final file could still be a stale read](../lessons/final-prefix-stale-read.md) — Oracle design corrected; no observed corrupted read was claimed.
