@@ -534,6 +534,8 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 
 ## Infrastructure
 
+- [Cached compiler bytes lost their executable mode](lessons/cached-output-lost-executable-mode.md) — Identical restored driver bytes were unusable until build-cache reuse restored executable permissions.
+- [A zero-byte cached output interrupted a whole-image replay](lessons/damaged-generated-cache-output.md) — Retained invalid bytes triggered producer recomputation; interrupted replay time remained explicitly incomplete.
 - [A cgroup-wide clear coupled supposedly independent registry tests](lessons/clear-scope-coupled-independent-tests.md) — An operation that clears an entire registry cannot be treated as removing one test object when several independent test cells share that registry.
 - [The filesystem check searched a header-shaped string in data rows](lessons/findmnt-header-versus-data-column.md) — A table parser can reject the correct mounted filesystem by searching for its column heading beside the value.
 - [One metadata lock serialized independent cache input reads](lessons/cache-global-hash-lock.md) — Moving hashing outside the digest-map lock restored independent reads without a measured whole-image speedup.

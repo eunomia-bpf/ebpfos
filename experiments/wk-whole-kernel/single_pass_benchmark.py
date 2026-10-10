@@ -63,7 +63,7 @@ def timed_status(status, data):
     text=status.replace(' Single-pass loop-rule timing queued after initial cache population.','')
     lines=compact_paragraphs(text).splitlines()
     for n,line in enumerate(lines):
-        if line.startswith(('Content-addressed rerun:', 'Initial compile-cache population:')):
+        if line.startswith(('Content-addressed rerun:', 'Initial compile-cache population:', 'Initial cache population:')):
             lines[n]=line+' '+timing_line(data)
             return '\n'.join(lines)+'\n'
     return '\n'.join(lines)+'\n\n'+timing_line(data)+'\n'
@@ -106,8 +106,18 @@ def pending(args, runner=None):
     replay.compiler_snapshot=baseline;replay.plugin_replacements={plugin:replacement}
     started=time.monotonic()
     print(f'sequential single-pass benchmark: {plugin}; baseline {baseline}',flush=True)
-    with measured_phases(run) as phases:
-        run.run_once(replay)
+    try:
+        with measured_phases(run) as phases:
+            run.run_once(replay)
+    except Exception as error:
+        interrupted = run.CACHE.run if run.CACHE is not None else baseline
+        run.packed(interrupted/'single-pass-interrupted.json.gz',json.dumps(dict(
+            complete=False,baseline=str(baseline.relative_to(run.ROOT)),plugin=plugin,
+            elapsed_seconds=time.monotonic()-started,phase_seconds=phases,
+            failure=dict(type=type(error).__name__,message=str(error)),
+            scope='interrupted replay; no completed whole-image timing')).encode())
+        running.rename(running.with_suffix('.failed.json'))
+        raise
     elapsed=time.monotonic()-started;measured=run.CACHE.run
     with gzip.open(measured/'cache-metrics.json.gz','rt') as f: metrics=json.load(f)
     with gzip.open(measured/'summary.json.gz','rt') as f: summary=json.load(f)

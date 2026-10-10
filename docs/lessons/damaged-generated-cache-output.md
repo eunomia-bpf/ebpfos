@@ -23,6 +23,14 @@ the evidence. The interrupted trial's 728.401 seconds are partial compilation
 time, not completed incremental admission timing. The repair control is host
 compilation only; KVM load preparation and admission remain outstanding.
 
+The exception also left the replay queue's `.running.json` marker behind;
+`pending()` only consumes the original `.json` name, so the replay was no
+longer queued. The harness now retains explicitly incomplete phase/error
+evidence and renames interrupted requests as failed. A separately queued
+fresh trial follows the current canonical batch; it does not silently turn
+a warm recovery into the original trial's end-to-end time. The interrupted
+marker regression checks retained failure evidence and no publication.
+
 Stopping preserves strict content validation but delays feedback until
 manual recovery. Recomputing a damaged generated output retains strict
 validation and avoids discarding other unchanged results, at the cost of

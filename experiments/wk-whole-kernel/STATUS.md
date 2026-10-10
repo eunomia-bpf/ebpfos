@@ -6,7 +6,7 @@ Previous full-run delta (same IR/BTF/guest): compiled -42 (17 gained/59 lost); o
 
 LLVM 18.1.3/canonical IR/BTF; stock `2d3e88d9f` KVM, unchanged limits. Named-global success counts despite later callee load rejection. Real callees stay global; static compiler helpers use caller context. Missing bodies/bindings and pre-body stops: unmeasured. No placeholders/entry execution.
 
-Initial cache population: 11315.8s before reporting/audit; 10208 reused stock loads/3796 new KVM loads. Cached logs: identical named-body/closure audit. Single-pass trial `033216` interrupted after 728.4s at 21,321/21,322 compile rows by a zero-byte generated cache output; repaired `putname` completes compilation, but admission timing remains unmeasured. Cache output recovery and executable modes repaired; newer compiler batch `035509` active.
+Initial cache population: 11315.8s before reporting/audit; 10208 reused stock loads/3796 new KVM loads. Cached logs: identical named-body/closure audit. Single-pass trial `033216` interrupted after 728.4s at 21,321/21,322 compile rows by a zero-byte generated cache output; repaired `putname` completes compilation, but admission timing remains unmeasured. Cache output recovery and executable modes repaired; newer compiler batch `035509` active, followed by a separately timed fresh one-plugin comparison.
 
 | Normalized cause | Functions | Owner |
 |---|---:|---|
