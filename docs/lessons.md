@@ -16,6 +16,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Separate census and execution pipelines produced incomparable counts](lessons/two-pipelines.md) — One compiler path needed to carry the same source object through measurement.
 - [Per-message fixes did not generalize Linux idioms](lessons/idiom-census-before-patches.md) — Generic designs must distinguish candidate patterns from actual failure causes.
 - [Static-call trampolines are mutable bindings](lessons/static-call-bindings.md) — Decoding an initial trampoline target did not close Linux’s runtime target set.
+- [One LLVM module did not contain every possible callback](lessons/module-local-callback-closure.md) — A linked two-module counterexample disproved signature-wide dispatch over one module’s candidates.
 - [LLVM callx was not stock-verifier input](lessons/indirect-callx.md) — Function-pointer calls require a closed, typed dispatch before BPF code generation.
 - [Native call ABIs exceeded BPF registers and return forms](lessons/bpf-call-abi.md) — Wide arguments and aggregate returns needed generic compiler lowering.
 - [Unlifted x86 constraints reached LLVM BPF](lessons/assembly-backend-residue.md) — Register and condition-code errors were lifting failures, not verifier rejections.
@@ -37,7 +38,6 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [An iterator exhaustion edge left loop exit PHIs incomplete](lessons/checkpoint-exit-phi.md) — Added cleanup predecessors needed the source's last-iteration values.
 - [Bounded lowering truncated valid Linux I/O](lessons/loop-caps-short-io.md) — Source quantum limits needed faithful continuation rather than shorter results.
 - [Correct source types disappeared during LLVM transformations](lessons/debug-type-recovery.md) — Metadata repair needed to preserve compile units, scopes and actual optimized ABIs.
-- [Substring parsing changed unsigned BTF enums into signed values](lessons/btf-integer-encoding.md) — The SIGNED test also matched UNSIGNED in 28 historical signatures.
 - [Substring parsing changed unsigned BTF enums into signed values](lessons/btf-integer-encoding.md) — The SIGNED test also matched UNSIGNED in 28 historical signatures.
 - [Stale purity attributes erased real call effects](lessons/optimizer-attributes-effects.md) — Dead returns and old memory(none) promises did not justify removing work.
 - [Debug storage extents did not always match linked ELF](lessons/btf-storage-extent.md) — Discarded variables, duplicate DATASEC entries and pre-LTO sizes broke BTF loads.
@@ -83,12 +83,12 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Arena acceptance did not prove object memory safety](lessons/arena-confinement.md) — Confinement and successful casts left type, lifetime and fault semantics unresolved.
 - [An arena free call returned without freeing the intended page](lessons/arena-free-representation.md) — Address-space conversion changed the value consumed by the allocator.
 - [A zero-delta atomic read selected a rejected arena instruction](lessons/arena-atomic-read-selection.md) — Constant and runtime operands selected different atomic opcodes and contracts.
-- [A zero-delta atomic read selected a rejected arena instruction](lessons/arena-atomic-read-selection.md) — Constant and runtime operands selected different atomic opcodes and contracts.
 - [Pointer-return functions could not be BTF-global](lessons/pointer-return-globals.md) — Static caller-context checks remained necessary for real pointer returns.
 - [Admitted faulting reads could return zero](lessons/fault-semantics.md) — JIT exception recovery differed from native Linux fault behavior.
 - [Privileged admission tolerated uninitialized stack reads](lessons/privileged-stack-reads.md) — A privilege-dependent load verdict did not establish defined source behavior.
 - [A callable prototype did not establish its execution context](lessons/execution-context.md) — Sleeping, IRQ, RCU and per-CPU contracts had to come from real callers.
 - [Address arithmetic equality did not create pointer authority](lessons/pointer-roundtrip-origin.md) — Round-trip and tag rules needed a complete original pointer graph.
+- [A copied object's address was not the original Linux address](lessons/address-representation-substitution.md) — Map and arena address substitutions changed physical-address calculations and object identity.
 - [A numeric counter or free call did not prove lifetime](lessons/allocation-reference-protocols.md) — Owning producers, aliases and cleanup paths had to compile together.
 - [Global helpers lost caller-held preemption and RCU state](lessons/global-scope-effects.md) — Independent prototype checks could not transfer scope effects across the call.
 - [Source inventories did not establish exclusive ownership](lessons/source-census-authority.md) — Missing pointer members, interior aliases and ambiguous views limited discovery claims.
@@ -123,8 +123,6 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Unregistering callbacks did not retire every code reference](lessons/effect-ledger-retirement.md) — Queued, executing and rearming effects needed separate holders and inverses.
 - [Opaque pointers hid incompatible source layouts](lessons/stale-pointee-layouts.md) — Equal entry ABIs and equal record sizes did not make linked callers compatible.
 - [Equal storage layouts concealed different pointer tags](lessons/btf-pointer-tag-versions.md) — Dropped user/RCU tags collided in type versions and migration contracts.
-- [Equal storage layouts concealed different pointer tags](lessons/btf-pointer-tag-versions.md) — Dropped user/RCU tags collided in type versions and migration contracts.
-- [An exclusive component lease prevented shared arena methods](lessons/arena-map-lease-sharing.md) — Ordinary arena sharing worked while a project lease rejected the second method.
 - [An exclusive component lease prevented shared arena methods](lessons/arena-map-lease-sharing.md) — Ordinary arena sharing worked while a project lease rejected the second method.
 - [Path selection was not implementation ownership](lessons/namei-ownership-boundary.md) — The original VFS hook solved a narrower problem than replaceable OS components.
 - [Executing pre-admitted code has fewer dependencies than loading new code](lessons/bootstrap-code-and-loader-dependencies.md) — executing already-admitted self-contained code and loading a new component have different prerequisite closures.
@@ -154,6 +152,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [A recreated timer timeout did not retain its original expiry](lessons/px1-timer-deadline-state.md) — Restarting the full duration after migration shifted an outstanding one-shot deadline.
 - [A passed deadline was still an outstanding notification](lessons/px1-overdue-timer-notification.md) — Skipping the overdue rearm lost the event even though its payload and expiry were retained.
 - [One periodic timer notification contained several expiries](lessons/px1-periodic-expiry-count.md) — Restoring phase still lost progress when the reader counted readiness instead of Linux’s expiry count.
+- [Restoring a timerfd schedule did not restore its unread count](lessons/px1-timer-disarm-unread-count.md) — Disarming cleared accumulated expiries that the saved deadline and interval did not contain.
+- [Placed code and fault lookup records outlived their retirement check](lessons/jit-placement-concurrent-lifetime.md) — Three kernel oopses coexisted with a passing concurrent-placement probe.
 
 
 ## Measurement
@@ -163,6 +163,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [A resolved name was counted before its targets were followed](lessons/barrier-dependency-closure.md) — Static-call graph correction reduced an apparent 4,998 removals to 53.
 - [A -524 test-run return was not execution](lessons/test-run-not-execution.md) — Stock admission and unsupported syscall test-run needed separate results.
 - [Synthetic probes were counted as source admission](lessons/source-less-admissions.md) — Specialized or empty entries did not establish the original function body.
+- [The verifier checked a different program from the one executed](lessons/verified-executed-program-divergence.md) — Substituted pointer values and missing calls invalidated the successor’s claimed verifier progress.
 - [Different cohorts and recipes were compared as one compiler delta](lessons/measurement-identity-drift.md) — Changing inputs, source selection or execution windows invalidated causal gains.
 - [Interrupted or interleaved serial output changed verdict accounting](lessons/guest-output-attribution.md) — Missing records and printk fragments were not compiler rejections.
 - [Stale BTF IDs could bind the wrong KOperation](lessons/descriptor-id-drift.md) — Raw load success with an old numeric descriptor was not semantic admission.
