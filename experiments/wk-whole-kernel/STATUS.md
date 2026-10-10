@@ -6,12 +6,7 @@ Delta, same IR/BTF/guest: compiled -42 (17 gained/59 lost); own-body admitted -1
 
 LLVM 18.1.3/canonical IR/BTF; stock `2d3e88d9f` KVM, unchanged limits. Named-global verdicts count despite later callee rejection. Real callees stay global; static compiler helpers use caller context. Body/binding gaps and pre-body stops: unmeasured. No placeholders/entry execution.
 
-Cache population: 11315.8s excluding report/audit; 10208 reused stock loads,
-3796 new KVM loads; identical cached named-body/closure audit.
-Trial `033216`: stopped at 728.4s, 21,321/21,322 compile rows, zero-byte
-cache output. Repaired `putname` compiles; admission timing unmeasured.
-Cache output/executable modes repaired. Batch `035509` active;
-fresh, separately timed one-plugin comparison follows.
+Cache population: 11315.8s excluding report/audit; 10208 reused stock loads, 3796 new KVM loads; identical cached named-body/closure audit. Trial `033216`: stopped at 728.4s, 21,321/21,322 compile rows, zero-byte cache output. Repaired `putname` compiles; admission timing unmeasured. Cache output/executable modes repaired. Batch `035509` active; fresh, separately timed one-plugin comparison follows.
 
 | Normalized cause | Functions | Owner |
 |---|---:|---|
@@ -36,14 +31,8 @@ fresh, separately timed one-plugin comparison follows.
 | verifier_limit: BPF program is too large. Processed # insn | 64 | U |
 | linked_types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object | 63 | V |
 
-Blocked compiled functions (overlap): uncompiled `sized_strscpy` 8910 (P),
-`copy_from_kernel_nofault` 8895 (U), `_prb_read_valid` 8892 (U),
-`__mod_zone_page_state` 8891 (U); unavailable body/binding
-`__ebpfos_bound_apic_call_read` 8895 (SC).
-Unresolved compiled-function externs (SC): `acpi_fwnode_device_is_available` 14;
-`rcu_sr_normal_gp_cleanup_work` 11; `ftrace_stub` 9.
+Blocked compiled functions (overlap): uncompiled `sized_strscpy` 8910 (P), `copy_from_kernel_nofault` 8895 (U), `_prb_read_valid` 8892 (U), `__mod_zone_page_state` 8891 (U); unavailable body/binding `__ebpfos_bound_apic_call_read` 8895 (SC). Unresolved compiled-function externs (SC): `acpi_fwnode_device_is_available` 14; `rcu_sr_normal_gp_cleanup_work` 11; `ftrace_stub` 9.
 
-Closure-complete conjoins recorded source/auxiliary verdicts; open edges block it. `results/wk-20261010T001808Z/summary.json.gz` retains ranks; adjacent per-function/verdict tables and compressed KVM logs. Completed logs/rows/link records: gzip-member ZIPs; objects/units discarded. Two completed raw runs/history retained. Cache repair evidence: `results/wk-cache-faults-20261010/`.
+Closure-complete conjoins recorded source/auxiliary verdicts; open edges block it. `results/wk-20261010T001808Z/summary.json.gz` retains ranks; adjacent per-function/verdict tables and compressed KVM logs. Completed logs/rows/link records: gzip-member ZIPs; objects/units discarded. Two completed raw runs/history retained. Cache repair evidence: `results/wk-cache-faults-20261010/`. Abandoned trial `033216` retains its compilation-only table/log bundles; generated object/unit payloads removed (2.67 GB).
 
-[Full report/rounds](../../docs/history/2026-10-10-wk-whole-kernel-rounds.md#cache-recovery-report-before-condensation).
-[Cleanup audit](../../results/docs-cleanup-wk-cache-recovery-report-20261010.tar.gz); [CSV](cleanup-wk-cache-recovery-report.csv).
+[Full report/rounds](../../docs/history/2026-10-10-wk-whole-kernel-rounds.md#cache-recovery-report-before-condensation). [Cleanup audit](../../results/docs-cleanup-wk-cache-recovery-report-20261010.tar.gz); [CSV](cleanup-wk-cache-recovery-report.csv). [Cache controls/data](../../docs/history/2026-10-10-wk-cache-controls.md).

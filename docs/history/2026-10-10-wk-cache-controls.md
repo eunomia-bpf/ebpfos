@@ -35,9 +35,15 @@ its types stage, reused the other stages, and compiled in 1.958 seconds.
 The repaired compile checkpoint has 21,322 rows and 14,077 emitted bodies;
 all admission fields remain unmeasured. The compressed
 `wk-20261010T033216Z/compile-checkpoint.jsonl.gz` preserves every row.
-After this analysis and extract are pushed, the abandoned trial's generated
-objects, units and build scratch can be discarded while retaining compressed
-compiler logs and row bundles. This is diagnostic compilation, not admission.
+After this analysis and extract were pushed in `dcc9204f`, compaction retained
+the compiler logs and rows in gzip-member ZIPs, then discarded the abandoned
+trial's generated objects, units and build scratch. The cleanup removed
+2,670,581,665 bytes of object/unit payload; the checkpoint is 1,216,795
+compressed bytes. Its control and result are
+`results/wk-cache-faults-20261010/compact-interrupted.py.gz` and
+`interrupted-compaction.json.gz`. The 329.414-second operational clock includes
+waiting for evidence publication; it is not incremental compilation timing.
+This is diagnostic compilation, not admission.
 
 The same executable-mode defect stopped warm build attempts under
 `results/wk-20261010T034428Z/`, `wk-20261010T034830Z/`,

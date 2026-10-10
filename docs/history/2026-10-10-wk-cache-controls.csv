@@ -35,3 +35,6 @@ wk-20261010T035055Z,warm tool restoration failure,completed,False,boolean,compre
 wk-20261010T035138Z,warm tool restoration failure,completed,False,boolean,compressed build logs and watcher excerpt
 wk-20261010T035245Z,warm tool restoration failure,completed,False,boolean,compressed build logs and watcher excerpt
 wk-20261010T035406Z,warm tool restoration failure,completed,False,boolean,compressed build logs and watcher excerpt
+wk-cache-faults-20261010,abandoned compile checkpoint cleanup,compressed_table_bytes,1216795,bytes,interrupted-compaction.json.gz
+wk-cache-faults-20261010,abandoned compile checkpoint cleanup,generated_payload_bytes_removed,2670581665,bytes,interrupted-compaction.json.gz
+wk-cache-faults-20261010,cleanup includes publication wait,elapsed_seconds,329.41352048236877,seconds,interrupted-compaction.json.gz
