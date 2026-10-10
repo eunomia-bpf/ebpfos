@@ -862,7 +862,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Root reads did not test ConfigMap’s permission behavior](lessons/configmap-consumer-credentials.md) — Mapped ownership and retained supplementary groups invalidated the initial permission oracle.
 - [An unused post-destroy lookup had disabled the baseline’s normal cache](lessons/sandboxfs-baseline-cache-ttl.md) — Immediate disappearance was outside the Bazel workload but forced sandboxfs metadata caching off.
 - [The FUSE baseline cached more than the focal policy objects](lessons/fuse-cache-scope-confound.md) — Alternating boots could not remove a systematic lower-filesystem and page-fault asymmetry.
-- [Recording teardown did not establish when it happened](lessons/continuation-teardown-event-order.md) — The descriptor-continuation oracle needed teardown between directory open and the first relative operation.
+- [Recording teardown did not establish when it happened](lessons/continuation-teardown-event-order.md) — Event order alone was insufficient; later scoped KVM continuation retained object identities and zero post-teardown policy deltas.
 - [A typed helper result did not prove single-instruction emission](lessons/typed-helper-versus-instruction-emission.md) — The per-CPU control’s JIT still called a native selector despite accepted pointer typing.
 - [Zero BPF stack storage still produced a machine frame](lessons/px2-jit-zero-stack-frames.md) — The stock x86 JIT’s prologue and epilogue remained even for tiny stackless BPF callees.
 - [Early boot clock differences hid loader work](lessons/early-boot-timing-resolution.md) — Zero durations before the clocksource switch did not show free verification or JIT compilation.
@@ -1068,7 +1068,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [A nested timeout left two completed QEMU guests alive](lessons/nested-timeout-process-group-cleanup.md) — Nested timeout groups require cleanup of the actual owned guest.
 - [A queued experiment worker vanished without an exit record](lessons/unrecorded-orchestrator-termination.md) — Durable phase outcomes enabled bounded resume without inventing a stopping cause.
 - [A control attempt failed before constructing its guest image](lessons/undiagnosed-initramfs-preparation-failure.md) — A pre-guest initramfs failure remains undiagnosed and cannot become a verifier verdict.
-- [The guest root did not provide a writable mountpoint parent](lessons/guest-mountpoint-parent.md) — The portal preflight failed before either controller when it tried to create a directory under /mnt.
+- [The guest root did not provide a writable mountpoint parent](lessons/guest-mountpoint-parent.md) — Both VFS fixtures needed a writable guest parent; relocating scratch preserved ext4 but did not make later failed runs valid.
 - [A raw BTF fixture did not tell libbpf its pointer width](lessons/raw-btf-pointer-width-inference.md) — A custom integer name left architecture inference unknown despite a 64-bit host.
 - [An L1 image from another configuration had different source layouts](lessons/configured-btf-layout-cohort.md) — Reusing a NET-enabled build for NET-disabled canonical IR produced missing field descriptions.
 - [Separate globals did not form the assumed userspace structure](lessons/px2-global-map-layout.md) — Equal map size concealed different ELF offsets for the harness’s fields.

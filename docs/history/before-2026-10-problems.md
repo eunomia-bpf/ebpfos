@@ -154,9 +154,9 @@ Reading completed: [coverage analysis and 940-path register](before-2026-10-read
 - **07-31:** [A conditional subshell suppressed Bash failure exit](../lessons/conditional-subshell-errexit.md) — Host failure propagation repaired with a missing-image injection.
 - **07-31:** [A live KCSAN gauge was counted as cumulative activity](../lessons/live-gauge-versus-cumulative-engagement.md) — Gauge and cumulative activity separated; sanitizer proof remains **open**.
 - **07-31:** [Tracer arrival order did not define syscall real-time order](../lessons/tracer-arrival-versus-real-time.md) — Oracle ordering corrected in design; traced scope remained bounded.
-- **08-01:** [Recording teardown did not establish when it happened](../lessons/continuation-teardown-event-order.md) — Fixed in the recorded scope.
+- **08-01:** [Recording teardown did not establish when it happened](../lessons/continuation-teardown-event-order.md) — Ordering, raw identity and per-operation observation repaired; three-boot descriptor continuation passed, compiled switching/lifetime proof remains open.
 - **08-01:** [Internal device numbers did not match the userspace map-key ABI](../lessons/device-number-abi-encoding.md) — Encoding repaired; later scoped KVM action engagement passed, full comparison invalid; compound ABI specification remains open.
-- **08-01:** [The guest root did not provide a writable mountpoint parent](../lessons/guest-mountpoint-parent.md) — Fixed in the recorded scope.
+- **08-01:** [The guest root did not provide a writable mountpoint parent](../lessons/guest-mountpoint-parent.md) — Both fixture paths relocated to writable /tmp while retaining ext4; later capture/comparison failures keep their separate verdicts.
 - **08-01:** [A variable-length directory record used the wrong header size](../lessons/variable-dirent-header-size.md) — Historical parser repaired in host smoke; no performance result for that repair.
 - **08-01:** [The first-after-update sample followed an earlier state probe](../lessons/first-after-acknowledgement-was-already-probed.md) — Historical observation order repaired; later paired run remained invalid for resources.
 - **08-01:** [Review findings used the wrong data domain and execution state](../lessons/review-data-domain-and-execution-order.md) — False review findings withdrawn; later real ownership failure retained.
