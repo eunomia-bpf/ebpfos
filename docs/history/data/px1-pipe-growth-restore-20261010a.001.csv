@@ -1,0 +1,24 @@
+member,line_in_preview,record,key,value
+px1-pipe-growth-restore-20261010a/build-failure.json.gz,0,json,stage,native-module-build
+px1-pipe-growth-restore-20261010a/build-failure.json.gz,0,json,command.length,8
+px1-pipe-growth-restore-20261010a/build-failure.json.gz,0,json,command[0],make
+px1-pipe-growth-restore-20261010a/build-failure.json.gz,0,json,command[1],-s
+px1-pipe-growth-restore-20261010a/build-failure.json.gz,0,json,command[2],-C
+px1-pipe-growth-restore-20261010a/build-failure.json.gz,0,json,command[3],/workspaces/repository/kernel
+px1-pipe-growth-restore-20261010a/build-failure.json.gz,0,json,command[4],O=/workspaces/repository/.build/kvm-test-kernel-x86_64
+px1-pipe-growth-restore-20261010a/build-failure.json.gz,0,json,command[5],M=/workspaces/repository/results/px1-pipe-growth-restore-20261010a/px1-2r2298jc/module
+px1-pipe-growth-restore-20261010a/build-failure.json.gz,0,json,command[6],-j2
+px1-pipe-growth-restore-20261010a/build-failure.json.gz,0,json,command[7],modules
+px1-pipe-growth-restore-20261010a/build-failure.json.gz,0,json,returncode,2
+px1-pipe-growth-restore-20261010a/build-failure.json.gz,0,json,frame_bytes,2280
+px1-pipe-growth-restore-20261010a/build-failure.json.gz,0,json,limit_bytes,2048
+px1-pipe-growth-restore-20261010a/build-failure.json.gz,0,json,guest_ran,false
+px1-pipe-growth-restore-20261010a/build.log.gz,2,observation,text,probe.c:200:1: error: the frame size of 2280 bytes is larger than 2048 bytes [-Werror=frame-larger-than=]
+px1-pipe-growth-restore-20261010a/build.log.gz,2,field,Werror,frame-larger-than=]
+px1-pipe-growth-restore-20261010a/build.log.gz,6,observation,text,make[3]: *** [/workspaces/repository/kernel/scripts/Makefile.build:289: probe.o] Error 1
+px1-pipe-growth-restore-20261010a/build.log.gz,7,observation,text,make[2]: *** [/workspaces/repository/kernel/Makefile:2165: .] Error 2
+px1-pipe-growth-restore-20261010a/build.log.gz,8,observation,text,make[1]: *** [/workspaces/repository/kernel/Makefile:248: __sub-make] Error 2
+px1-pipe-growth-restore-20261010a/build.log.gz,9,observation,text,make: *** [Makefile:248: __sub-make] Error 2
+px1-pipe-growth-restore-20261010a:artifact-counts,0,json,regular_files,5
+px1-pipe-growth-restore-20261010a:artifact-counts,0,json,member_bytes,4146
+px1-pipe-growth-restore-20261010a:artifact-counts,0,json,extensions..gz,5
