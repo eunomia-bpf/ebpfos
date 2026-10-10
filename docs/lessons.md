@@ -332,6 +332,7 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 
 ## Measurement
 
+- [A transaction emitter could label a direct control as policy work](lessons/transaction-emitter-lost-control-stream-role.md) — A shared transaction helper can execute the correct operations but emit the wrong role when it assumes every call belongs to the policy-view stream.
 - [A terminal register-initialization failure became an empty diagnostic](lessons/unreadable-register-diagnostic.md) — WK recovered an omitted stock unreadable-register message without changing the rejection or source ABI.
 - [Different diagnostic wording could reject equal source outcomes](lessons/prose-detail-versus-semantic-outcome.md) — A differential comparator that treats diagnostic prose as the semantic result can reject two arms that satisfy the same object-identity contract.
 - [Head and tail previews omitted the middle of diagnostic logs](lessons/bounded-log-previews.md) — Bounded full-log extraction preserves middle diagnostics and distinguishes source coordinates from preview coordinates.

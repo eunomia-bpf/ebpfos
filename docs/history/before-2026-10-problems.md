@@ -176,6 +176,7 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-29:** [A copied testsuite was mistaken for a Spindle cache](../lessons/copied-test-tree-versus-source-created-cache.md) — Source-created cache engagement validated in the August 2 three-boot loader slice; broader staging remains outside its scope.
 - **07-29:** [The staged-object inventory omitted twenty TLS libraries](../lessons/staged-object-inventory-omitted-loader-dependencies.md) — All 47 payloads observed in three August 2 boots; production loader breadth remains outside the result.
 - **07-29:** [Runtime packaging did not preserve compiled absolute paths](../lessons/embedded-build-paths-in-runtime-bundle.md) — Repaired pinned bundle executed in three August 2 boots with temporary mounts cleaned.
+- **07-29:** [A paired toolchain start did not prove execution overlap](../lessons/concurrent-worker-overlap.md) — Paired-start scope retained; measured overlap was absent from that source result.
 - **07-30:** [Delaying verification did not repair asynchronous vCPU pinning](../lessons/vcpu-affinity-control.md) — Replacement pinning/read-back observed; original QMP server-close cause remains open historically.
 - **07-30:** [One read did not establish complete payload contents](../lessons/single-read-versus-complete-payload.md) — Both historical controllers repaired and bounded complete-byte source comparison passed.
 - **07-30:** [mdtest could report a rate after failed stat operations](../lessons/mdtest-warnings-counted-as-work.md) — Historical protocol repaired; initial guest attempts executed no mdtest phases.
@@ -208,6 +209,7 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **08-01:** [Review findings used the wrong data domain and execution state](../lessons/review-data-domain-and-execution-order.md) — False review findings withdrawn; later real ownership failure retained.
 - **08-01:** [The filesystem check searched a header-shaped string in data rows](../lessons/findmnt-header-versus-data-column.md) — Host parser corrected against captured data; failed preflight preserved.
 - **08-01:** [Different diagnostic wording could reject equal source outcomes](../lessons/prose-detail-versus-semantic-outcome.md) — Pre-formal comparator wording repaired; actual source values remain required.
+- **08-01:** [A transaction emitter could label a direct control as policy work](../lessons/transaction-emitter-lost-control-stream-role.md) — Stream role made explicit; closed resource-invalid run received no performance credit.
 - **08-02:** [A missing preload library did not identify the plugin doing translation](../lessons/dmtcp-internal-plugin-activation.md) — Fixed in the recorded scope.
 - **08-02:** [DMTCP private state could not use the host-shared result filesystem](../lessons/dmtcp-shared-result-mapping.md) — Fixed in the recorded scope.
 - **08-02:** [A remaining process-group member did not establish a live Spindle process](../lessons/process-group-zombie-completion.md) — Fixed in the recorded scope.
