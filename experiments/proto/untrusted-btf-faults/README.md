@@ -1,8 +1,5 @@
 # Untrusted BTF reads at unmapped kernel addresses
 
-Question: does an admitted typed field read preserve an exception load's
-value and status when the address is genuinely unmapped?
-
 Setup: a native test module allocates one `vmalloc` page, confirms the next
 guard page is unmapped with `vmalloc_to_page`, and invokes two stock raw
 tracepoint programs. One reads the first 64-bit field of `timespec64` through
@@ -31,22 +28,13 @@ the read. A plain C cast still rejects as `invalid mem access 'scalar'`;
 a store through the typed result rejects with `only read is supported`.
 Both negative controls return `-EACCES` and are never executed.
 
-What it teaches: stock fault recovery can keep a read safe while losing the
-source fault observation. A field value of zero cannot distinguish a valid
-zero from this fault. A value-plus-status KOperation needs its own faithful
-exception contract; neither replacing it with a field read nor adding the
-helper preserves the native initialized destination in this control.
-Read admission also does not establish object lifetime or write authority.
-This measures scalar 64-bit reads at fixed addresses, not concurrent
-reclamation, interrupts, NMI, every pointer class or an eBPF kernel boot.
+Open: safe stock reads lose source fault observation; zero conflates valid zero/fault. Field/helper substitutions do not preserve initialized native destination; value/status KOperations need faithful exception contracts. Admission proves neither lifetime nor write authority. Fixed scalar 64-bit reads only: no reclamation, interrupts/NMI, universal pointer or boot claim.
 
-The first run additionally tried a native NULL load and oopsed at
+First run: native NULL load oops at
 `native_load+0xf`: SMAP rejects a supervisor access to the user address range
-before exception-table lookup. The compiled NULL read was never reached.
-The final fixture therefore studies kernel-range addresses. Run 02's guest
+before exception-table lookup. Compiled NULL read unexecuted; final fixture uses kernel addresses. Run 02's guest
 passed; its initial report parser expected the word `write` in the store
-rejection, whereas the stock message is `only read is supported`. That parser
-was corrected and the same saved guest output was reprocessed successfully.
+rejection, whereas the stock message is `only read is supported`. Parser fixed; saved guest output reprocessed successfully.
 
 Image: existing Linux `7.1.8-00269-gb809cfaaf37b-dirty`, build #63,
 GCC 13.3 / GNU ld 2.42. Components: Clang 18.1.3, BPF v3; controller:
@@ -60,8 +48,5 @@ The committed [CSV extract](measurements.csv) retains both runs' admission
 verdicts, component sizes, final native and compiled values, and completion
 counts; run 01 is explicitly marked as an incomplete native oops.
 
-Reproduce from the repository root:
 
-```sh
-python3 experiments/proto/untrusted-btf-faults/run.py --out results/px3-btf-fault-repeat
-```
+[Full report/reproduction](../../../docs/history/2026-10-10-proto-untrusted-btf-faults-rounds.md). [Cleanup audit](../../../results/docs-cleanup-untrusted-btf-faults-20261010.tar.gz); [CSV](cleanup-untrusted-btf-faults.csv).
