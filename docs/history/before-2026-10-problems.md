@@ -13,6 +13,9 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **06-13:** [BTF generation crashed with the default debug format](../lessons/btf-generator-debug-format-crash.md) — DWARF4 retained BTF and repaired the historical build; exact generator defect remains undiagnosed.
 - **06-13:** [Repeated run-ID expansion could split host and guest outputs](../lessons/recursive-run-id-expansion.md) — Invocation-stable run ID repaired the reported output-path hazard.
 - **06-13:** [The generic cgroup runner treated policy PASS as denial](../lessons/cgroup-runner-return-contract.md) — Return convention handled explicitly in the retired action runner.
+- **06-13:** [Clang combined byte writes into a wider context store](../lessons/coalesced-context-stores.md) — Safe output widths repaired in the retired custom context ABI; stock target remains unchanged.
+- **06-13:** [Kernel command-line text was counted as a panic](../lessons/kernel-commandline-versus-failure-record.md) — Historical false panic matches repaired; full raw logs retained.
+- **06-13:** [The static-library target omitted changed source dependencies](../lessons/static-library-source-dependencies.md) — Actual libbpf source prerequisites added to the reusable archive.
 - **06-15:** [A quantile of batch averages was called syscall tail latency](../lessons/batch-quantiles-versus-call-latency.md) — Batch-mean scope corrected; individual syscall tails were not measured.
 - **06-15:** [A basename or broad parent rule selected the wrong sibling](../lessons/path-selection-key-scope.md) — Fixed in the recorded scope.
 - **06-15:** [Several policy objects did not establish a need for programmable selection](../lessons/policy-count-without-algorithmic-necessity.md) — Necessity claim withheld; the old selection route was retired.

@@ -110,6 +110,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Verification model
 
+- [Clang combined byte writes into a wider context store](lessons/coalesced-context-stores.md) — Source assignments written one byte at a time do not require the compiler to emit byte stores.
 - [The generic cgroup runner treated policy PASS as denial](lessons/cgroup-runner-return-contract.md) — Reusing a subsystem runner also reuses its return-value convention.
 - [Private BPF stacks depended on the real entry's recursion guard](lessons/private-stack-entry-guard.md) — Per-program per-CPU storage needed the measured entry's guard to avoid nested aliasing.
 - [Caller bounds did not constrain an independently verified global loop](lessons/px2-global-loop-caller-bounds.md) — Masked caller inputs did not bound the stock global callee's independently checked scalar.
@@ -374,6 +375,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Infrastructure
 
+- [The static-library target omitted changed source dependencies](lessons/static-library-source-dependencies.md) — A runner can link an existing library archive even after its source has changed when the build graph omits those dependencies.
+- [Kernel command-line text was counted as a panic](lessons/kernel-commandline-versus-failure-record.md) — Searching boot logs for a failure word can match configuration text rather than a failure event.
 - [Repeated run-ID expansion could split host and guest outputs](lessons/recursive-run-id-expansion.md) — A dynamically generated Make variable can produce different values at separate expansions.
 - [BTF generation crashed with the default debug format](lessons/btf-generator-debug-format-crash.md) — A kernel compiler build can reach BTF generation and crash in the debug-information tool.
 - [Citations remained undefined without a bibliography command](lessons/missing-bibliography-command.md) — A bibliography database does not make citations render by itself.
