@@ -25,7 +25,7 @@ LLVM selection completed, but MC lowering and complete machine closure did not. 
 | `v-user-memory-clamp-closure-20261007/source-closure.tsv` | `counts.kind.definition` | 2 |
 
 
-[Key extract](v-user-memory-clamp-closure-20261007.tar.gz.key.csv): 488 rows, 52,892 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+[Key extract](v-user-memory-clamp-closure-20261007.tar.gz.key.csv): 490 rows, 53,104 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 

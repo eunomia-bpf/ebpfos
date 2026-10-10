@@ -25,7 +25,7 @@ Host type/effect controls explicitly decline stock admission claims. The CSV ret
 | `v-scalar-member-calls-20261008/whole-image.log` | `diagnostic` | {"call_parameters":8350,"container_relations":74,"field_accesses":87085,"forward_enums":4,"global_storage_roots":6788,"import_prototypes":0,"integer_pointer_values":3181,"koperation_pointer_results":0,"loop_pointer_value |
 
 
-[Key extract](v-scalar-member-calls-20261008.tar.gz.key.csv): 1,163 rows, 132,303 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+[Key extract](v-scalar-member-calls-20261008.tar.gz.key.csv): 1,193 rows, 135,545 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 

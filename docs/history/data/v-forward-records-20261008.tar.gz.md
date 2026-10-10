@@ -25,7 +25,7 @@ Host type/effect controls explicitly decline stock admission claims. The CSV ret
 | `v-forward-records-20261008/baseline.log` | `diagnostic` | RuntimeError: bpf-export-linkage failed; see raw log |
 
 
-[Key extract](v-forward-records-20261008.tar.gz.key.csv): 1,771 rows, 196,721 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+[Key extract](v-forward-records-20261008.tar.gz.key.csv): 1,813 rows, 200,807 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 

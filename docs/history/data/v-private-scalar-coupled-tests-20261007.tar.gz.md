@@ -17,7 +17,7 @@ Host scalar-coupling control: 8,192 inputs, zero differences and idempotence; th
 | `v-private-scalar-coupled-tests-20261007/summary.json` | `differences` | 0 |
 
 
-[Key extract](v-private-scalar-coupled-tests-20261007.tar.gz.key.csv): 16 rows, 1,484 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+[Key extract](v-private-scalar-coupled-tests-20261007.tar.gz.key.csv): 18 rows, 1,699 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 
