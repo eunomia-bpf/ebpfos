@@ -1,25 +1,9 @@
 # px3-cmpxchg16b-alignment-faults-20261010-02
 
-Recorded 2026-10-10 from `results/px3-cmpxchg16b-alignment-faults-20261010-02`. Run date 2026-10-10 (name); lane PX3. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Reviewed 2026-10-10. Raw: `results/px3-cmpxchg16b-alignment-faults-20261010-02/`. Storage and availability are in the [index](INDEX.md).
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is px3 cmpxchg16b alignment faults 20261010 02. The commands, tables and diagnostics below define the recoverable scope.
+This native four-vCPU KVM control executes locked 16-byte compare/exchange on aligned and misaligned kernel buffers, with matching and mismatching comparison values, in task and actual hard-timer contexts. It records compare operands, returned register values, memory contents, faults, guard bytes and context state. The saved guest exits zero and its result marker reports no expected-outcome failures. No BPF compiler, admission or compiled component execution is demonstrated.
 
-Recorded command/input/tool observations:
+The [supplemental CSV](px3-cmpxchg16b-alignment-faults-20261010-02.diagnostics.csv) preserves the complete retained kernel member's setup, cases and result fields with source lines, plus the archive error and guest exit. Structured cases are unique by context/mode/trial; their fault and exchange totals reproduce the result marker. The aligned controls distinguish comparison failure from successful replacement; misaligned controls report recoverable instruction faults even when the comparison value mismatches. Buffers and code remain allocated, so this supplies no user-copy, replacement or general memory-lifetime proof. Instruction timing includes the measured wrapper/recovery path; hard-timer waiting also includes the requested delay.
 
-- Inspection scope: `inspection stopped: ReadError('unexpected end of data')`.
-
-No admission or execution outcome was recoverable from the selected retained text. The extract records the available input/storage facts; it cannot support a successful experiment claim.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 0 regular files and read 1 selected text members. Images, IR, BTF and objects were not copied. Log extracts use bounded head/tail previews; the CSV coordinates refer to those previews. They preserve key observations rather than large raw logs.
-
-Key-data format revision: 2.
-
-Reader inspection version: 1.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- No regular raw files were inspected; excluded targets and absent raw supply no execution evidence.
-
-CSV extracts: [px3-cmpxchg16b-alignment-faults-20261010-02.001.csv](px3-cmpxchg16b-alignment-faults-20261010-02.001.csv).
+The nested tar stream supplies complete declared CPU and kernel log members, then fails with `ReadError: unexpected end of data`. The first whole-run reader discarded these already-readable observations when enumeration failed; its original [error extract](px3-cmpxchg16b-alignment-faults-20261010-02.001.csv) remains intact. This targeted read recovers selected structured observations without asserting full archive integrity or reconstructing missing bytes. The compressed console also retains an interleaved shutdown notice; its causal role is unestablished here. Raw remains held pending complete archive review/recovery. No guest was rerun and no raw member was installed on disk.
