@@ -6,6 +6,8 @@ A child can execute inherited policy while still lacking ownership of the policy
 
 On 2026-08-01 [021c016b](https://github.com/eunomia-bpf/ebpfos/commit/021c016b) records a KVM semantic-continuation setup failing before all S01–S16 cases. The controller configured the child’s exact parent before loading policy and planned attachment at the root. Raw: `results/experiments/semantic-continuation-preflight/20260801T130000Z-semantic-preflight-v2`.
 
+The earlier July 27 [global-parent implementation review](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-27-namei-ext-global-parent-fast-path-implementation.md) found a detach/scope-update ownership race in the debugfs update path. The repair held cgroup_mutex before scope_mutex and revalidated that the cgroup still directly owned the attachment while updating scope. This was a source-review hazard, not an executed detach race or memory-corruption result. Registering at the right owner is insufficient if that ownership can disappear between checking it and publishing the registration; serializing with the actual detach owner costs locking work while preserving the lifecycle.
+
 ## Root cause
 
 The exact-parent API required the current cgroup to own its attached policy; inherited execution and matching map keys did not provide that ownership.

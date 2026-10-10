@@ -121,6 +121,7 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-27:** [Redirect treated a positive VFS hash return as failure](../lessons/vfs-hash-negative-error-convention.md) — Source return convention repaired in the retired redirect implementation.
 - **07-27:** [Sequence publication needed a non-sleeping writer on PREEMPT_RT](../lessons/rcu-sequence-writer-preemption.md) — Review hazard repaired; PREEMPT_RT stress execution not established.
 - **07-27:** [A registry counter error could bypass required dispatch](../lessons/negative-filter-counter-fail-open.md) — Conservative counter handling repaired; exceptional arithmetic execution remains unestablished.
+- **07-27:** [Inherited execution did not make the child the policy owner](../lessons/cgroup-registration-owner-order.md) — Fixed in the recorded scope.
 - **07-28:** [A context field address was not an allowed map-key pointer](../lessons/context-field-as-helper-key.md) — Fixed in the recorded scope.
 - **07-28:** [A passing unchanged-mapping test missed DMTCP’s restart scan bug](../lessons/dmtcp-restart-buffer-scan.md) — Fixed in the recorded scope.
 - **07-28:** [The guest PATH selected a wrapper instead of the tested executable](../lessons/runtime-path-resolved-wrapper.md) — Fixed in the recorded scope.
@@ -170,7 +171,6 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-31:** [The analyzer required states the workload never forced readers to see](../lessons/scheduled-state-coverage.md) — Fixed in the recorded scope.
 - **07-31:** [BTF did not imply an fexit attachment site existed](../lessons/tracing-btf-without-ftrace-site.md) — Fixed in the recorded scope.
 - **07-31:** [A faster workload overwhelmed its complete-history capture](../lessons/unbounded-evidence-capture.md) — Fixed in the recorded scope.
-- **08-01:** [Inherited execution did not make the child the policy owner](../lessons/cgroup-registration-owner-order.md) — Fixed in the recorded scope.
 - **08-01:** [Recording teardown did not establish when it happened](../lessons/continuation-teardown-event-order.md) — Fixed in the recorded scope.
 - **08-01:** [Internal device numbers did not match the userspace map-key ABI](../lessons/device-number-abi-encoding.md) — Fixed in the recorded scope.
 - **08-01:** [The guest root did not provide a writable mountpoint parent](../lessons/guest-mountpoint-parent.md) — Fixed in the recorded scope.

@@ -6,6 +6,8 @@ Having several samples does not mean a confidence interval has been calculated. 
 
 The [June 15 performance review](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-06-15-eval-osdi-performance-review-revision.md) found has_confidence_interval inferred from sample count. It separated repetition budget from an actual interval artifact and kept the interval field false until calculation existed. The [tail implementation](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-06-15-eval-osdi-tail-latency-artifact.md) subsequently computed sample statistics and a mean interval using awk because local jq lacked sqrt. `results/eval-osdi/paper/20260615T-tail-artifact-pilot/` contained 70 rows across 35 groups, only two rows per group; its calculated intervals remained pilot-scale plumbing, not a release performance conclusion.
 
+The July 28 [readdir preflight review](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-28-rq2-fxmark-readdir-preflight-result-review.md) retained a degenerate single-block interval rather than treating it as uncertainty over independent boots. A calculated interval such as [0.967, 0.967] from one block does not supply the planned ten-block inference. The formal matrix and stopping rule remained unchanged despite unfavorable preflight direction; a preflight was diagnostic, not a sample-selection opportunity.
+
 ## Root cause
 
 The first predicate substituted input availability for completed statistical analysis. The review directly identifies that substitution; interval validity also depends on the stated sampling unit and method.
