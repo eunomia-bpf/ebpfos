@@ -236,6 +236,8 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 
 ## Components and switching
 
+- [Deleting a POSIX timer did not drain its running callback](lessons/px1-posix-timer-running-callback.md) — A stopped one-shot registration left its entered callback using captured old state while a replacement completed.
+- [One timer registration left three active callbacks](lessons/px1-periodic-callback-multiplicity.md) — Periodic overlap required observing every entered invocation rather than one registration or the first completion.
 - [The publication model excluded new operations after rollback](lessons/model-excluded-post-rollback-acquisition.md) — A model cannot establish post-rollback service if its transition guards prohibit acquiring a new operation after rollback.
 - [One action vocabulary did not guarantee lookup/readdir agreement](lessons/shared-actions-without-lookup-readdir-coherence.md) — A kernel can offer the same policy actions at lookup and directory iteration while a policy applies inconsistent rules at those two sites.
 - [A bounded owner-death walk made list order observable](lessons/px1-robust-futex-bounded-order.md) — Swapping boundary nodes preserved words and membership but changed cleanup and wake identities at Linux's traversal limit.
