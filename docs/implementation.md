@@ -68,7 +68,7 @@ raw outputs compressed.
 | LS | assistant (assistant model) | Current-era review through source `fad15c6a`: four further individual traps, five current runtime records completed and nine related records updated; current compiler/runtime work first; manual index edits preserve concurrent entries/removals; CSV extracts beside fifteen review analyses | [Entry/transport review, CSV and checks](history/2026-10-10-lessons-entry-and-transport-followup.md), [preceding review](history/2026-10-10-lessons-bindings-and-joins-followup.md) and [October 6–10 problems](history/2026-10-06-to-now-problems.md); 7,282 history files, 32 idioms and 44 design revisions revisited; 423 reviewed structures checked, historical/live availability separated; later source findings remain for the next continuation |
 | PX1 | assistant (assistant model) | Prototypes: components, switching and the runtime (live replacement, layout migration, effect ledger, waits, rollback, per-process views) | `experiments/proto/<name>/README.md` per prototype; lessons when they teach one |
 | PX2 | assistant (assistant model) | Prototypes: verification and code generation (largest core functions, code quality, dispatch cost, typed-pointer model gap, loops, stack) | Same |
-| PX3 | assistant (assistant model) | Prototypes: machine operations, entry and bootstrap; thirty-four measured controls published, follow-up questions below | [PX3 measurements](#px3-prototypes) |
+| PX3 | assistant (assistant model) | Prototypes: machine operations, entry and bootstrap; thirty-five measured controls published, follow-up questions below | [PX3 measurements](#px3-prototypes) |
 | H1 | assistant (assistant model) | Pre-October review complete: 1,203 full commit bodies and 940 whole-document paths; latest call/failure/build audit adds three distinct problems and extends three existing compiler/OS lessons | [282 chronological targets](history/before-2026-10-problems.md): 279 detailed lessons and three unrelated-topic summaries; 99 original summary mappings retained; links, sections, dates, introduction count, unique index entries and 701 parent/two kernel Git objects checked; no new results or execution claims |
 | H2 | assistant (assistant model) | October 1–6 history review: whole archives, active records, 2,031 parent and 252 kernel commit bodies, historical designs and final census; intermediate primary-design and early-lane records reviewed; latest whole review of 33 supplemental I/W/Y revisions adds two individual problems and extends four existing lessons | [319 dated entries linking 272 lesson files](history/2026-10-01-to-06-problems.md); links, sections, date order, unique index entries, Git evidence paths and exact historical text checked; small explicit-path commits pushed; no new results or execution claims |
 | DA | assistant (assistant model) | Retained-data review: 2,484 entries inventoried; dated records and CSV extracts pushed in small batches; full guest-log streaming and a saved-table audit recorded; current compiler/runtime work remains separate | [Data index](history/data/INDEX.md); more than 660 records prepared, 6.61 GiB raw freed; 38 deleted runs have explicit saved-cell recovery limits; remaining records and retained-raw rereads continue |
@@ -78,7 +78,7 @@ raw outputs compressed.
 
 ## PX3 prototypes
 
-Thirty-three controls measured and published individually on 2026-10-10. Native code
+Thirty-five controls measured and published individually on 2026-10-10. Native code
 and entry carriers are confined to the experiments; these are prototype
 observations, not WK admission gains or whole-kernel execution claims.
 Every README gives its exact scope, image/compiler identity and compressed
@@ -120,12 +120,13 @@ raw path. Raw logs are compressed; inputs and images were read in place.
 | [SYSCALL machine handoff](../experiments/proto/syscall-machine-handoff/README.md) | 64 real CPL-3 round trips / 192 native calls: SYSCALL selects kernel privilege but retains user GS/CR3/RSP; SWAPGS alone reads the other physical page and still places scratch on the user stack. Explicit CR3/RSP selection yields 64 correct calls and zero extra user-stack changes. Native-only, broad fixture mappings; no Linux ABI/isolation or BPF admission claim. |
 | [NMI during syscall handoff](../experiments/proto/nmi-syscall-handoff/README.md) | 256 actual NMIs during 64 CPL-3 round trips: GS-only handling makes 64 wrong-page reads and places scratch on user storage in 96 entries. IST plus kernel CR3 yields 128 correct reads and zero changed user bytes. All interrupted GS/CR3/RSP/selectors restore. Native-only shared mappings; no Linux entry, private BPF stack or isolation claim. |
 | [Queued NMI and IST reuse](../experiments/proto/nmi-queued-ist/README.md) | 64 pairs / 128 actual KVM NMIs: queued requests remain pending and blocked through the first assembly tail; second frames save the original main RIP/RSP. All bodies reuse the same IST scratch address, with depth one and 128 intact word sets. Native-only nonfaulting returns; exceptions and private BPF stacks remain open. |
+| [Exception return inside NMI](../experiments/proto/nmi-exception-return/README.md) | 128 actual NMIs / 64 UD2 faults: exception IRETQ permits depth-two NMI entry while outer locals/frame remain live. Fixed IST overwrites four outer words and 12 saved-frame words in all 32 trials; separate IST storage preserves both in 32 controls. Both halt before outer return; native-only, no complete NMI protocol or BPF admission claim. |
 
 Next prototype questions: loading earlier than the measured pre-workqueue
 point; prerequisites for registering pointer-taking and sleepable calls earlier
 in bootstrap; actual
 task-register typing and user writes at syscall entry; parent replacement
-during protected reads; completion-publication ordering after old-page stores; exception-return unblocking during an active NMI; private-stack entry under NMI and nested subprogram
+during protected reads; completion-publication ordering after old-page stores; private-stack entry under NMI and nested subprogram
 calls; acquire/release controls on a weaker
 memory model. These are still open and should remain small controls, with the raw
 limitations stated.
