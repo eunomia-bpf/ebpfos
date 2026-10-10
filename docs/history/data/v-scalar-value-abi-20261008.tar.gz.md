@@ -1,0 +1,37 @@
+# v-scalar-value-abi-20261008.tar.gz
+
+Reviewed 2026-10-10 from `results/v-scalar-value-abi-20261008.tar.gz`; named run date 2026-10-08. No new execution.
+
+## Scope
+
+Retained v scalar value abi 20261008 experiment output.
+Original experiment context: [2026-10-10-v-verifier-rounds.md](../../../docs/history/2026-10-10-v-verifier-rounds.md).
+
+Recorded invocation/tool observation (`v-scalar-values-20261008/host/packed-ir.log`):
+
+!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: "Ubuntu clang version 18.1.3 (1ubuntu1)", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)
+
+Host type/effect controls explicitly decline stock admission claims. The CSV retains each original control cohort, counts, exclusions and preservation checks separately. Byte or metadata agreement does not establish guest execution or admission of source exports.
+
+## Observations
+
+| Raw member | Recorded field | Value |
+|---|---|---|
+| `v-scalar-values-20261008/host/summary.json` | `typed_linker_refuses_erased_record_mismatch` | True |
+| `v-scalar-values-20261008/differential-with-data/comparison.json` | `differences` | 0 |
+| `v-scalar-values-20261008/host/units.tsv` | `rows` | 2 |
+| `v-scalar-values-20261008/rule-checks.json` | `host.typed_linker_refuses_erased_record_mismatch` | True |
+| `v-scalar-values-20261008/rule-checks.json` | `differential.paired_cases` | 4096 |
+| `v-scalar-values-20261008/rule-checks.json` | `differential.differences` | 0 |
+
+
+[Key extract](v-scalar-value-abi-20261008.tar.gz.key.csv): 3,629 rows, 467,145 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+
+Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
+
+Inspection streamed 78 regular members; 57 selected text observations. Images, IR/BTF and objects were not copied. Logs were streamed in full; selected key lines retain source line numbers. JSON over 32 MB and other non-log structured text over 2 MB remains unreviewed. Other text coordinates follow ANSI removal and CR-to-newline normalization, not byte positions.
+
+## Retention
+
+Analysis and CSV must be pushed before raw removal. The index records whether the raw remains retained or was removed after publication.
+
