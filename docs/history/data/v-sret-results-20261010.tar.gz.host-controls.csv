@@ -1,0 +1,4 @@
+source,host_pairs,differences,exclusions,matching_link,incompatible_links_rejected,idempotent,native_return_abi_unchanged,integer_sret_sizes,native_abi_unchanged,parameter_indices_shifted,stock_admission_claim,incompatible_link_rejected
+v-sret-results-20261010/host-register-results/summary.json,1031,0,"[""escape"", ""pointer"", ""floating"", ""tail_target"", ""tail_caller"", ""wrong_member_width"", ""wrong_result_extent"", ""wrong_compact_extent"", ""no_debug"", ""expression_gap"", ""expression_width"", ""expression_signed""]",2,3,True,True,,,,,
+v-sret-results-20261010/host-sret-complete/summary.json,,,"[""wrong-extent"", ""capture"", ""read-result"", ""no-debug"", ""pointer"", ""floating"", ""escaped""]",1,2,True,,"[24, 36]",True,True,False,
+v-sret-results-20261010/host-sret-linked/summary.json,,,"[""wrong-extent"", ""capture"", ""read-result"", ""no-debug"", ""pointer"", ""floating"", ""escaped""]",1,,True,,"[24, 36]",True,True,False,1

@@ -1,0 +1,6 @@
+source,guest_banner,scope
+v-sret-results-20261010/differential/bpf-kvm.log,,"saved original guest output, not a new DA execution"
+v-sret-results-20261010/differential/native-kvm.log,,"saved original guest output, not a new DA execution"
+v-sret-results-20261010/differential-wide/bpf-kvm.log,,"saved original guest output, not a new DA execution"
+v-sret-results-20261010/differential-wide/native-kvm.log,,"saved original guest output, not a new DA execution"
+v-sret-results-20261010/stock/serial.log,,"saved original guest output, not a new DA execution"

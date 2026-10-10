@@ -1,0 +1,27 @@
+source,stage,outcome,diagnostic
+v-sret-results-20261010/12835-before-final-codegen.log,codegen build_open_how,aggregate returns unsupported,"error: <unknown>:0:0: in function build_open_how void (ptr, i32, i16): aggregate returns are not supported
+
+"
+v-sret-results-20261010/19649-before-final-codegen.log,codegen rtc_ktime_to_tm,aggregate returns unsupported,"error: <unknown>:0:0: in function rtc_ktime_to_tm void (ptr, i64): aggregate returns are not supported
+
+"
+v-sret-results-20261010/build-abi.log,host plugin build,LLVM debug-array iterator addition rejected,"In file included from tools/componentizer/abi_debug_pass.cpp:4:
+In file included from tools/componentizer/component_link/value_debug.h:7:
+tools/componentizer/component_link/../idioms/integer_result_abi.h:194:36: error: invalid operands to binary expression ('iterator' and 'int')
+  194 |     types.append(signature.begin() + 1, signature.end());
+      |                  ~~~~~~~~~~~~~~~~~ ^ ~
+/usr/lib/llvm-18/include/llvm/ADT/APInt.h:2126:14: note: candidate function not viable: no known conversion from 'iterator' to 'APInt' for 1st argument
+ 2126 | inline APInt operator+(APInt a, uint64_t RHS) {
+      |              ^         ~~~~~~~
+/usr/lib/llvm-18/include/llvm/ADT/Twine.h:554:16: note: candidate function not viable: no known conversion from 'iterator' to 'const Twine' for 1st argument
+  554 |   inline Twine operator+(const Twine &LHS, const Twine &RHS) {
+      |                ^         ~~~~~~~~~~~~~~~~
+/usr/lib/llvm-18/include/llvm/ADT/Twine.h:561:16: note: candidate function not viable: no known conversion from 'iterator' to 'const char *' for 1st argument
+  561 |   inline Twine operator+(const char *LHS, const StringRef &RHS) {
+      |                ^         ~~~~~~~~~~~~~~~
+/"
+v-sret-results-20261010/host-sret/no-debug.log,initial no-debug control,invalid LLVM IR before exclusion control,"opt-18: results/v-sret-results-20261010/host-sret/no-debug.ll:12:3: error: expected metadata after comma
+  store i64 %1, ptr %0, align 8,, !tbaa !24
+  ^
+"
+v-sret-results-20261010/host-sret-complete/no-debug.log,completed no-debug control,no diagnostic retained,

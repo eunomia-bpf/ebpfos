@@ -1,0 +1,5 @@
+# A malformed no-debug fixture failed before testing the intended exclusion
+
+The [integer structure-return run](../history/data/v-sret-results-20261010.tar.gz.md) retains an initial `host-sret/no-debug.log` failure: `store i64 %1, ptr %0, align 8,, !tbaa !24`. LLVM rejects the duplicate comma while parsing IR, before the pass can test missing debug information. The [attempt extract](../history/data/v-sret-results-20261010.tar.gz.attempts.csv) keeps that failure separate from completed host controls.
+
+The archived fixture writer and current [test](../../tools/componentizer/idioms/test_integer_sret_abi.py) instead use `opt-18 -strip-debug` on bitcode to construct valid no-debug input. Its completed summary lists the no-debug exclusion. Preserve a syntax failure as a failed fixture attempt; it cannot count as successful rejection of the intended source shape. Use LLVM transformations to remove metadata while retaining valid IR syntax. This is host test construction evidence, not another guest execution or admission result. LS owns the lesson index.

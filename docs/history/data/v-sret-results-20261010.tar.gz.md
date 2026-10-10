@@ -1,48 +1,15 @@
-# v-sret-results-20261010.tar.gz
+# Integer structure-return ABI, stock admission and returned-record comparison
 
-Recorded 2026-10-10 from `results/v-sret-results-20261010.tar.gz`. Run date 2026-10-10 (name); lane V. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/v-sret-results-20261010.tar.gz`. Clang/LLVM 18.1.3 selects original Linux `build_open_how` and `rtc_ktime_to_tm` bodies from canonical `20261006-2d3e88d9f` IR. LLVM BPF rejects their native aggregate-return convention even when the IR function returns void through an `sret` output parameter. The generic integer-record rule removes that native ABI attribute consistently from declarations and definitions, retains explicit output writes and call operands, and supplies compiler-owned output extent and parameter metadata. It preserves the logical C result type.
 
-The existing committed document records experiment context and inputs:
+The [attempt extract](v-sret-results-20261010.tar.gz.attempts.csv) retains the initial code-generation failures, LLVM debug-array iterator build failure and malformed no-debug fixture. The [iterator lesson](../../lessons/llvm-debug-arrays-need-iterator-copy.md) and [fixture lesson](../../lessons/debug-removal-invalidated-ir-fixture.md) describe their repairs. Successful host controls remain [separate](v-sret-results-20261010.tar.gz.host-controls.csv): native ABI and idempotence, shifted parameter indices, matching linkage and incompatible/unsupported shapes. These host tests are diagnostics, not guest admission.
 
-From [experiments/v-verifier/INTEGER-SRET-ABI-20261010.md](../../../experiments/v-verifier/INTEGER-SRET-ABI-20261010.md):
+The [outcomes](v-sret-results-20261010.tar.gz.outcomes.csv) retain stock admission of `build_open_how` on canonical Linux #10 with unchanged verifier and budgets. The recorded nonzero errno accompanies a successful loader return and is not a failed load. Native/BPF differential runs use four-vCPU KVM on canonical native #10 and separate BPF #108; the [guest observations](v-sret-results-20261010.tar.gz.guest-scope.csv) preserve those identities. After lowering, both selected bodies emit code, but no stock admission or execution of `rtc_ktime_to_tm` is retained.
 
-> Canonical stock/native Linux 7.1.8 #10; separate eBPF execution on Linux
-> 7.1.8-00303-g48cdc9785170 #108. LLVM 18.1.3/BPF v3; verifier rules and limits
-> unchanged. No full-image run or RTC execution was performed by this lane.
-> Key CSV. Raw:
-> `results/v-sret-results-20261010.tar.gz`, including stock logs, both sampled
-> corpora, build failures, corrected recipes and host diagnostics. Archive hash
-> and size are in the CSV; canonical IR/BTF/images remain referenced in place.
+The narrower and wider differential samples remain distinct in the outcome extract. Both compare returned record bytes without observed differences; the wider sample exercises nonzero mode and path records absent from the initial narrow sample. The constant wrapper return word describes observed extent, not the record contents. This recurrence is documented in the [input-sampling lesson](../../lessons/multivariate-input-sampling.md).
 
-Recorded command/input/tool observations:
+Current assessment: this is bounded evidence that the integer-record output convention can compile and admit this original Linux body while retaining its sampled returned record. It is neither exhaustive equivalence nor admission of pointer-containing aggregates, a whole-kernel boot or a measured WK gain. The [producer report](../../../experiments/v-verifier/INTEGER-SRET-ABI-20261010.md) and [BPF call-ABI lesson](../../lessons/bpf-call-abi.md) describe the supported rule. The earlier [preparation record](v-sret-results-20261010.md) is a separate snapshot.
 
-- `v-sret-results-20261010/host-register-results/after.log`: !2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: "Ubuntu clang version 18.1.3 (1ubuntu1)", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !12, splitDebugInlining: false, nameTableKind: None)
-- `v-sret-results-20261010/host-register-results/after.log`: !19 = !{!"Ubuntu clang version 18.1.3 (1ubuntu1)"}
-- `v-sret-results-20261010/host-register-results/before.log`: !2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: "Ubuntu clang version 18.1.3 (1ubuntu1)", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !12, splitDebugInlining: false, nameTableKind: None)
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
-Observed results (source statements, including failed attempts):
-
-- `v-sret-results-20261010/12835-after-types.log`: LLVM ERROR: Could not load library '/workspaces/repository/.build/v-sret-results-20261010/abi-current.so': /workspaces/repository/.build/v-sret-results-20261010/abi-current.so: cannot open shared object file: No such file or directory
-- `v-sret-results-20261010/12835-before-codegen.log`: error: <unknown>:0:0: in function build_open_how void (ptr, i32, i16): aggregate returns are not supported
-- `v-sret-results-20261010/12835-after-final-types.log`: {"call_parameters":0,"container_relations":0,"field_accesses":0,"fixed_memory_equalities":0,"forward_enums":0,"global_storage_roots":0,"import_prototypes":0,"integer_pointer_values":0,"koperation_pointer_results":0,"loop_pointer_values":0,"pointer_exchanges":0,"pointer_values":0,"prototypes":0,"read_chain_loads":0,"same_object_pointer_differences":0,"unused_pointer_operands":0,"user_address_copies":0}
-- `v-sret-results-20261010/host-sret-linked/wrong-extent.log`: void_result_abi shared
-- `v-sret-results-20261010/host-sret-linked.log`: {"integer_sret_sizes": [24, 36], "native_abi_unchanged": true, "idempotent": true, "exclusions": ["wrong-extent", "capture", "read-result", "no-debug", "pointer", "floating", "escaped"], "matching_link": 1, "incompatible_link_rejected": 1, "parameter_indices_shifted": true, "stock_admission_claim": false}
-- `v-sret-results-20261010/host-sret.log`: subprocess.CalledProcessError: Command '['opt-18', '-mtriple=bpf', '-load-pass-plugin=/workspaces/repository/.build/v-sret-results-20261010/abi-current.so', '-passes=ebpfos-abi-debug,verify', 'results/v-sret-results-20261010/host-sret/no-debug.ll', '-o', 'results/v-sret-results-20261010/host-sret/no-debug.bc']' returned non-zero exit status 1.
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 559 regular files and read 233 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-CSV extracts: [v-sret-results-20261010.tar.gz.001.csv](v-sret-results-20261010.tar.gz.001.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
