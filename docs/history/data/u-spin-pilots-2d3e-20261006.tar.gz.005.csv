@@ -1,0 +1,745 @@
+member,line_in_preview,record,key,value
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[1].length,7
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[1][0],PUSHF64
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[1][1],PUSHF64
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[1][2],9c
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[1][3],pushf64
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[1][4],bpf_ebpfos_kop_pushf64
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[1][5],bpf_ebpfos_x86_pushf64
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[1][6],u64()
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[2].length,7
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[2][0],CLI
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[2][1],CLI
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[2][2],fa
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[2][3],cli_save
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[2][4],bpf_ebpfos_kop_cli_save
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[2][5],bpf_local_irq_save
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[2][6],void(unsigned long*)
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[3].length,7
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[3][0],POPF64
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[3][1],POPF64
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[3][2],9d
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[3][3],popf64_restore
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[3][4],bpf_ebpfos_kop_popf64_restore
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[3][5],bpf_local_irq_restore
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[3][6],void(unsigned long*)
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[4].length,7
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[4][0],STI
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[4][1],STI
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[4][2],fb
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[4][3],sti_restore
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[4][4],bpf_ebpfos_kop_sti_restore
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[4][5],bpf_local_irq_restore
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[4][6],void(unsigned long*)
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[5].length,7
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[5][0],MOV64rc
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[5][1],MOV64rc
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[5][2],0f20d8
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[5][3],read_cr3
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[5][4],bpf_ebpfos_kop_read_cr3
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[5][5],bpf_ebpfos_x86_read_cr3
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[5][6],u64()
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[6].length,7
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[6][0],READ_CR0
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[6][1],MOV64rc
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[6][2],0f20c0
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[6][3],read_cr0
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[6][4],bpf_ebpfos_kop_read_cr0
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[6][5],bpf_ebpfos_x86_read_cr0
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[6][6],u64()
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[7].length,7
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[7][0],READ_CR2
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[7][1],MOV64rc
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[7][2],0f20d0
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[7][3],read_cr2
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[7][4],bpf_ebpfos_kop_read_cr2
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[7][5],bpf_ebpfos_x86_read_cr2
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[7][6],u64()
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[8].length,7
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[8][0],READ_CR4
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[8][1],MOV64rc
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[8][2],0f20e0
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[8][3],read_cr4
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[8][4],bpf_ebpfos_kop_read_cr4
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[8][5],bpf_ebpfos_x86_read_cr4
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[8][6],u64()
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[9].length,7
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[9][0],RELOAD_CR3
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[9][1],MOV64cr
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[9][2],0f22d8
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[9][3],reload_cr3
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[9][4],bpf_ebpfos_kop_reload_cr3
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[9][5],bpf_ebpfos_x86_reload_cr3
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[9][6],u64()
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[10].length,7
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[10][0],RDTSC
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[10][1],RDTSC
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[10][2],0f31
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[10][3],rdtsc
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[10][4],bpf_ebpfos_kop_rdtsc
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[10][5],bpf_ebpfos_x86_rdtsc
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[10][6],u64()
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[11].length,7
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[11][0],RDTSCP
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[11][1],RDTSCP
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[11][2],0f01f9
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[11][3],rdtscp
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[11][4],bpf_ebpfos_kop_rdtscp
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[11][5],bpf_ebpfos_x86_rdtscp
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[11][6],u64(u32*)
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[12].length,7
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[12][0],RDSEED64
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[12][1],RDSEED64r
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[12][2],480fc7f8
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[12][3],rdseed64
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[12][4],bpf_ebpfos_kop_rdseed64
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[12][5],bpf_ebpfos_x86_rdseed64
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[12][6],u64(u8*)
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[13].length,7
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[13][0],CPUID
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[13][1],CPUID
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[13][2],0fa2
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[13][3],cpuid
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[13][4],bpf_ebpfos_kop_cpuid
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[13][5],bpf_ebpfos_x86_cpuid
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[13][6],"u64(u32,u32,u64*)"
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[14].length,7
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[14][0],CLFLUSH
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[14][1],CLFLUSH
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[14][2],0fae3f
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[14][3],clflush
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[14][4],bpf_ebpfos_kop_clflush
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[14][5],bpf_ebpfos_x86_clflush
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[14][6],u64(u8*)
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[15].length,7
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[15][0],CLFLUSHOPT
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[15][1],CLFLUSHOPT
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[15][2],660fae3f
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[15][3],clflushopt
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[15][4],bpf_ebpfos_kop_clflushopt
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[15][5],bpf_ebpfos_x86_clflushopt
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[15][6],u64(u8*)
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[16].length,7
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[16][0],CLWB
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[16][1],CLWB
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[16][2],660fae37
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[16][3],clwb
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[16][4],bpf_ebpfos_kop_clwb
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[16][5],bpf_ebpfos_x86_clwb
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[16][6],u64(u8*)
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[17].length,7
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[17][0],INVLPG
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[17][1],INVLPG
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[17][2],0f013f
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[17][3],invlpg
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[17][4],bpf_ebpfos_kop_invlpg
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[17][5],bpf_ebpfos_x86_invlpg
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[17][6],u64(u64)
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[18].length,7
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[18][0],PREFETCHT0
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[18][1],PREFETCHT0
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[18][2],0f180f
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[18][3],prefetcht0
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[18][4],bpf_ebpfos_kop_prefetcht0
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[18][5],bpf_ebpfos_x86_prefetcht0
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[18][6],u64(u8*)
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[19].length,7
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[19][0],PREFETCHW
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[19][1],PREFETCHW
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[19][2],0f0d0f
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[19][3],prefetchw
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[19][4],bpf_ebpfos_kop_prefetchw
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[19][5],bpf_ebpfos_x86_prefetchw
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[19][6],u64(u8*)
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[20].length,7
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[20][0],PTR_TAG_PARTS
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[20][1],AND64ri8
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[20][2],"4883e101,4883e103,4883e107"
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[20][3],ptr_tag_parts
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[20][4],bpf_ebpfos_kop_ptr_tag_parts
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[20][5],-
+u-spin-pilots-2d3e-20261006/control/koperation-data/btf-bindings.tsv,0,json,small_rows[20][6],"void*(void*,u64,u64*)"
+u-spin-pilots-2d3e-20261006/control/koperation-data/core-btf-bindings.tsv,0,json,rows,9
+u-spin-pilots-2d3e-20261006/control/koperation-data/core-btf-bindings.tsv,0,json,columns.length,2
+u-spin-pilots-2d3e-20261006/control/koperation-data/core-btf-bindings.tsv,0,json,columns[0],operation
+u-spin-pilots-2d3e-20261006/control/koperation-data/core-btf-bindings.tsv,0,json,columns[1],descriptor
+u-spin-pilots-2d3e-20261006/control/koperation-data/core-btf-bindings.tsv,0,json,malformed_rows,0
+u-spin-pilots-2d3e-20261006/control/koperation-data/core-btf-bindings.tsv,0,json,header_recognized,true
+u-spin-pilots-2d3e-20261006/control/koperation-data/core-btf-bindings.tsv,0,json,schema_known,true
+u-spin-pilots-2d3e-20261006/control/koperation-data/core-btf-bindings.tsv,0,json,schema_source,named header
+u-spin-pilots-2d3e-20261006/control/koperation-data/core-btf-bindings.tsv,0,json,outcomes.length,0
+u-spin-pilots-2d3e-20261006/control/koperation-data/core-btf-bindings.tsv,0,json,small_rows.length,9
+u-spin-pilots-2d3e-20261006/control/koperation-data/core-btf-bindings.tsv,0,json,small_rows[0].length,2
+u-spin-pilots-2d3e-20261006/control/koperation-data/core-btf-bindings.tsv,0,json,small_rows[0][0],xadd64
+u-spin-pilots-2d3e-20261006/control/koperation-data/core-btf-bindings.tsv,0,json,small_rows[0][1],bpf_ebpfos_kop_xadd64
+u-spin-pilots-2d3e-20261006/control/koperation-data/core-btf-bindings.tsv,0,json,small_rows[1].length,2
+u-spin-pilots-2d3e-20261006/control/koperation-data/core-btf-bindings.tsv,0,json,small_rows[1][0],atomic64
+u-spin-pilots-2d3e-20261006/control/koperation-data/core-btf-bindings.tsv,0,json,small_rows[1][1],bpf_ebpfos_kop_atomic64
+u-spin-pilots-2d3e-20261006/control/koperation-data/core-btf-bindings.tsv,0,json,small_rows[2].length,2
+u-spin-pilots-2d3e-20261006/control/koperation-data/core-btf-bindings.tsv,0,json,small_rows[2][0],atomic32
+u-spin-pilots-2d3e-20261006/control/koperation-data/core-btf-bindings.tsv,0,json,small_rows[2][1],bpf_ebpfos_kop_atomic32
+u-spin-pilots-2d3e-20261006/control/koperation-data/core-btf-bindings.tsv,0,json,small_rows[3].length,2
+u-spin-pilots-2d3e-20261006/control/koperation-data/core-btf-bindings.tsv,0,json,small_rows[3][0],bit64
+u-spin-pilots-2d3e-20261006/control/koperation-data/core-btf-bindings.tsv,0,json,small_rows[3][1],bpf_ebpfos_kop_bit64
+u-spin-pilots-2d3e-20261006/control/koperation-data/core-btf-bindings.tsv,0,json,small_rows[4].length,2
+u-spin-pilots-2d3e-20261006/control/koperation-data/core-btf-bindings.tsv,0,json,small_rows[4][0],compiler_barrier
+u-spin-pilots-2d3e-20261006/control/koperation-data/core-btf-bindings.tsv,0,json,small_rows[4][1],bpf_ebpfos_kop_compiler_barrier
+u-spin-pilots-2d3e-20261006/control/koperation-data/core-btf-bindings.tsv,0,json,small_rows[5].length,2
+u-spin-pilots-2d3e-20261006/control/koperation-data/core-btf-bindings.tsv,0,json,small_rows[5][0],tzcnt64
+u-spin-pilots-2d3e-20261006/control/koperation-data/core-btf-bindings.tsv,0,json,small_rows[5][1],bpf_ebpfos_kop_tzcnt64
+u-spin-pilots-2d3e-20261006/control/koperation-data/core-btf-bindings.tsv,0,json,small_rows[6].length,2
+u-spin-pilots-2d3e-20261006/control/koperation-data/core-btf-bindings.tsv,0,json,small_rows[6][0],load32
+u-spin-pilots-2d3e-20261006/control/koperation-data/core-btf-bindings.tsv,0,json,small_rows[6][1],bpf_ebpfos_kop_load32
+u-spin-pilots-2d3e-20261006/control/koperation-data/core-btf-bindings.tsv,0,json,small_rows[7].length,2
+u-spin-pilots-2d3e-20261006/control/koperation-data/core-btf-bindings.tsv,0,json,small_rows[7][0],current_task
+u-spin-pilots-2d3e-20261006/control/koperation-data/core-btf-bindings.tsv,0,json,small_rows[7][1],bpf_ebpfos_kop_current_task
+u-spin-pilots-2d3e-20261006/control/koperation-data/core-btf-bindings.tsv,0,json,small_rows[8].length,2
+u-spin-pilots-2d3e-20261006/control/koperation-data/core-btf-bindings.tsv,0,json,small_rows[8][0],cmp_mask
+u-spin-pilots-2d3e-20261006/control/koperation-data/core-btf-bindings.tsv,0,json,small_rows[8][1],bpf_ebpfos_kop_cmp_mask
+u-spin-pilots-2d3e-20261006/control/outcomes.tsv,0,json,rows,2
+u-spin-pilots-2d3e-20261006/control/outcomes.tsv,0,json,columns.length,4
+u-spin-pilots-2d3e-20261006/control/outcomes.tsv,0,json,columns[0],function
+u-spin-pilots-2d3e-20261006/control/outcomes.tsv,0,json,columns[1],first_failure_stage
+u-spin-pilots-2d3e-20261006/control/outcomes.tsv,0,json,columns[2],first_failure
+u-spin-pilots-2d3e-20261006/control/outcomes.tsv,0,json,columns[3],detail
+u-spin-pilots-2d3e-20261006/control/outcomes.tsv,0,json,malformed_rows,0
+u-spin-pilots-2d3e-20261006/control/outcomes.tsv,0,json,header_recognized,true
+u-spin-pilots-2d3e-20261006/control/outcomes.tsv,0,json,schema_known,true
+u-spin-pilots-2d3e-20261006/control/outcomes.tsv,0,json,schema_source,named header
+u-spin-pilots-2d3e-20261006/control/outcomes.tsv,0,json,counts.first_failure_stage.,2
+u-spin-pilots-2d3e-20261006/control/outcomes.tsv,0,json,counts.first_failure.,2
+u-spin-pilots-2d3e-20261006/control/outcomes.tsv,0,json,outcomes.length,2
+u-spin-pilots-2d3e-20261006/control/outcomes.tsv,0,json,outcomes[0].function,d_instantiate
+u-spin-pilots-2d3e-20261006/control/outcomes.tsv,0,json,outcomes[0].first_failure_stage,
+u-spin-pilots-2d3e-20261006/control/outcomes.tsv,0,json,outcomes[0].first_failure,
+u-spin-pilots-2d3e-20261006/control/outcomes.tsv,0,json,outcomes[1].function,ptrace_may_access
+u-spin-pilots-2d3e-20261006/control/outcomes.tsv,0,json,outcomes[1].first_failure_stage,
+u-spin-pilots-2d3e-20261006/control/outcomes.tsv,0,json,outcomes[1].first_failure,
+u-spin-pilots-2d3e-20261006/control/outcomes.tsv,0,json,small_rows.length,2
+u-spin-pilots-2d3e-20261006/control/outcomes.tsv,0,json,small_rows[0].length,4
+u-spin-pilots-2d3e-20261006/control/outcomes.tsv,0,json,small_rows[0][0],d_instantiate
+u-spin-pilots-2d3e-20261006/control/outcomes.tsv,0,json,small_rows[0][1],
+u-spin-pilots-2d3e-20261006/control/outcomes.tsv,0,json,small_rows[0][2],
+u-spin-pilots-2d3e-20261006/control/outcomes.tsv,0,json,small_rows[0][3],
+u-spin-pilots-2d3e-20261006/control/outcomes.tsv,0,json,small_rows[1].length,4
+u-spin-pilots-2d3e-20261006/control/outcomes.tsv,0,json,small_rows[1][0],ptrace_may_access
+u-spin-pilots-2d3e-20261006/control/outcomes.tsv,0,json,small_rows[1][1],
+u-spin-pilots-2d3e-20261006/control/outcomes.tsv,0,json,small_rows[1][2],
+u-spin-pilots-2d3e-20261006/control/outcomes.tsv,0,json,small_rows[1][3],
+u-spin-pilots-2d3e-20261006/control/13359-entry.json,0,json,d_instantiate.arguments.length,2
+u-spin-pilots-2d3e-20261006/control/13359-entry.json,0,json,d_instantiate.arguments[0],ptr
+u-spin-pilots-2d3e-20261006/control/13359-entry.json,0,json,d_instantiate.arguments[1],ptr
+u-spin-pilots-2d3e-20261006/control/13359-entry.json,0,json,d_instantiate.btf_func,37228
+u-spin-pilots-2d3e-20261006/control/13359-entry.json,0,json,d_instantiate.btf_proto,17507
+u-spin-pilots-2d3e-20261006/control/13359-entry.json,0,json,d_instantiate.entry,ebpfos_function_entry
+u-spin-pilots-2d3e-20261006/control/13359-entry.json,0,json,d_instantiate.entry_calling_convention,0
+u-spin-pilots-2d3e-20261006/control/13359-entry.json,0,json,d_instantiate.result,void
+u-spin-pilots-2d3e-20261006/control/13359-entry.json,0,json,d_instantiate.source_calling_convention,0
+u-spin-pilots-2d3e-20261006/control/console-recovery.json,0,json,.length,0
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,compiler_revision,3206638dcbc0d9df33a1fd5560e020b30b8b494e
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,native_var_plugin,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/native_var_debug.so
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,native_identity_tool,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/native-identity
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,entry_mode,typed-export
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,canonical_manifest,/workspaces/canonical/20261006-2d3e88d9f/canonical.json
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,input,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,btf,/workspaces/canonical/20261006-2d3e88d9f/vmlinux
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,cohort,/workspaces/repository/.build/u-spin-pilots-2d3e/cohort.tsv
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,jobs,2
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,entry_plugin,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/route_entry.so
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,native_abi_plugin,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/route_native_abi.so
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,splitter,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/cut-splitter
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,native_addresses,/workspaces/repository/.build/u-spin-pilots-2d3e/runtime-inputs/native-identities.tsv
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,native_btf_functions,/workspaces/repository/.build/u-spin-pilots-2d3e/runtime-inputs/native-btf-functions.txt
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,kop_ids,/workspaces/repository/.build/u-spin-pilots-2d3e/runtime-inputs/koperation-ids.tsv
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,env.P_X86_TABLE,/workspaces/canonical/20261006-2d3e88d9f/p-source-table.tsv
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,env.U_SECTION_FEATURES,/workspaces/canonical/20261006-2d3e88d9f/feature-bits.tsv
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,env.EBPFOS_NATIVE_ADDRESSES,/workspaces/repository/.build/u-spin-pilots-2d3e/runtime-inputs/native-identities.tsv
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,env.EBPFOS_TYPE_BTF,/workspaces/repository/.build/u-spin-pilots-2d3e/runtime-inputs/native-image/vmlinux
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,env.EBPFOS_ROUTE_RUNTIME_BTF,/workspaces/repository/.build/u-spin-pilots-2d3e/runtime-inputs/native-image/vmlinux
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,lowering.sections,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/sections.so
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,lowering.machine,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/machine.so
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,lowering.lifter,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/lifter.so
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,whole_steps.length,1
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,whole_steps[0].plugins.length,2
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,whole_steps[0].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/indirect.so
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,whole_steps[0].plugins[1],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/module_asm.so
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,whole_steps[0].passes,"ebpfos-indirect-candidates,ebpfos-module-asm-return,verify"
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,pre_entry_steps.length,1
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,pre_entry_steps[0].stage,lower
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,pre_entry_steps[0].plugins.length,1
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,pre_entry_steps[0].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/btf_types.so
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,pre_entry_steps[0].passes,"ebpfos-btf-types,verify"
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,steps.length,8
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,steps[0].stage,lower
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,steps[0].plugins.length,1
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,steps[0].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/loops.so
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,steps[0].passes,"p-loop-iterators,p-loop-steps,verify"
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,steps[1].stage,link
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,steps[1].plugins.length,1
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,steps[1].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/indirect.so
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,steps[1].passes,"ebpfos-indirect-dispatch,verify"
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,steps[1].args.length,1
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,steps[1].args[0],-mtriple=bpf
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,steps[2].stage,lower
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,steps[2].plugins.length,1
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,steps[2].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/route_globals.so
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,steps[2].passes,"ebpfos-native-globals,globaldce,verify"
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,steps[3].stage,lower
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,steps[3].plugins.length,1
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,steps[3].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/btf_types.so
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,steps[3].passes,"ebpfos-btf-types,verify"
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,steps[4].stage,lower
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,steps[4].plugins.length,1
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,steps[4].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/abi.so
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,steps[4].passes,"ebpfos-pack-defined-return,ebpfos-pack-defined-abi,ebpfos-lower-wide-mul-compare,ebpfos-lower-wide-mul-shift,ebpfos-lower-const-tables,internalize,globaldce,verify"
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,steps[4].args.length,1
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,steps[4].args[0],"-internalize-public-api-list=ebpfos_function_entry,ebpfos_program,ebpfos_entry_license,i_native_calls"
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,steps[5].stage,lower
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,steps[5].plugins.length,1
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,steps[5].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/machine.so
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,steps[5].passes,"function(instcombine,dce),u-prune-unused-externs,verify"
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,steps[6].stage,lower
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,steps[6].plugins.length,1
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,steps[6].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/route_publish.so
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,steps[6].passes,"ebpfos-route-finalize-maps,verify"
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,steps[7].stage,lower
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,steps[7].plugins.length,1
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,steps[7].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/subprograms.so
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,steps[7].passes,"ebpfos-component-subprograms,verify"
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,native_pahole,/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,program_type,TRACING
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,entry_steps.length,1
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,entry_steps[0].plugins.length,1
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,entry_steps[0].plugins[0],/workspaces/repository/.build/v-idioms-2d3e88d/compiler/route_publish.so
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,entry_steps[0].passes,"ebpfos-route-publish-entry,verify"
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,entry_steps[0].report,true
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,load_command.length,9
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,load_command[0],python3
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,load_command[1],/workspaces/repository/runtime/run_unified_load.py
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,load_command[2],--image
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,load_command[3],/workspaces/repository/.build/u-spin-pilots-2d3e/runtime-inputs/native-image/arch/x86/boot/bzImage
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,load_command[4],--component
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,load_command[5],--libbpf
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,load_command[6],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,load_command[7],--work
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,load_command[8],/workspaces/repository/.build/u-spin-pilots-2d3e/control-admission
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,btf_tool,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/cut-authority
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,cut_authority,/workspaces/repository/.build/v-idioms-2d3e88d/compiler/cut-authority
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,argument_write_contracts,true
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,filter_native_authority,false
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,koperation_data,/workspaces/repository/results/u-spin-pilots-2d3e-20261006/control/koperation-data
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,runtime_btf,/workspaces/repository/.build/u-spin-pilots-2d3e/runtime-inputs/native-image/vmlinux
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,native_identities,/workspaces/repository/.build/u-spin-pilots-2d3e/runtime-inputs/native-identities.tsv
+u-spin-pilots-2d3e-20261006/control/compiler-config.json,0,json,native_abi,/workspaces/repository/.build/u-spin-pilots-2d3e/control/native-abi.bc
+u-spin-pilots-2d3e-20261006/control/13359-program-entry.json,0,json,d_instantiate.argument_words,2
+u-spin-pilots-2d3e-20261006/control/13359-program-entry.json,0,json,d_instantiate.attach_btf_id,37228
+u-spin-pilots-2d3e-20261006/control/13359-program-entry.json,0,json,d_instantiate.entry,ebpfos_program
+u-spin-pilots-2d3e-20261006/control/13359-program-entry.json,0,json,d_instantiate.entry_mode,typed-native-context
+u-spin-pilots-2d3e-20261006/control/13359-program-entry.json,0,json,d_instantiate.expected_attach_type,24
+u-spin-pilots-2d3e-20261006/control/13359-program-entry.json,0,json,d_instantiate.program_type,26
+u-spin-pilots-2d3e-20261006/control/13359-program-entry.json,0,json,d_instantiate.role,37228
+u-spin-pilots-2d3e-20261006/control/13359-program-entry.json,0,json,d_instantiate.source,d_instantiate
+u-spin-pilots-2d3e-20261006/control/13359-program-entry.json,0,json,d_instantiate.typed_entry,
+u-spin-pilots-2d3e-20261006/control/load-summary.json,0,json,cohort,2
+u-spin-pilots-2d3e-20261006/control/load-summary.json,0,json,built,2
+u-spin-pilots-2d3e-20261006/control/load-summary.json,0,json,accepted,0
+u-spin-pilots-2d3e-20261006/control/load-summary.json,0,json,load_attempted,2
+u-spin-pilots-2d3e-20261006/control/load-summary.json,0,json,loaded,0
+u-spin-pilots-2d3e-20261006/control/load-summary.json,0,json,bound,0
+u-spin-pilots-2d3e-20261006/control/load-summary.json,0,json,running,0
+u-spin-pilots-2d3e-20261006/control/load-summary.json,0,json,exercised,0
+u-spin-pilots-2d3e-20261006/control/load-summary.json,0,json,compiled_calls,0
+u-spin-pilots-2d3e-20261006/control/load-summary.json,0,json,fallbacks,0
+u-spin-pilots-2d3e-20261006/control/load-summary.json,0,json,typed_lease_present,true
+u-spin-pilots-2d3e-20261006/control/load-summary.json,0,json,native_control_equal,true
+u-spin-pilots-2d3e-20261006/control/load-summary.json,0,json,component,true
+u-spin-pilots-2d3e-20261006/control/load-summary.json,0,json,note,Stock FENTRY load without attach. No native bindings installed; zero bound calls/fallbacks and native control equality are not composed execution.
+u-spin-pilots-2d3e-20261006/control/native-declarations.json,0,json,d_instantiate,declared
+u-spin-pilots-2d3e-20261006/control/native-declarations.json,0,json,ptrace_may_access,declared
+u-spin-pilots-2d3e-20261006/control/summary.json,0,json,cohort,2
+u-spin-pilots-2d3e-20261006/control/summary.json,0,json,built,2
+u-spin-pilots-2d3e-20261006/control/summary.json,0,json,accepted,null
+u-spin-pilots-2d3e-20261006/control/summary.json,0,json,loaded,null
+u-spin-pilots-2d3e-20261006/control/summary.json,0,json,running,null
+u-spin-pilots-2d3e-20261006/control/summary.json,0,json,compiled_calls,null
+u-spin-pilots-2d3e-20261006/control/summary.json,0,json,fallbacks,null
+u-spin-pilots-2d3e-20261006/control/stock-loads.tsv,0,json,rows,2
+u-spin-pilots-2d3e-20261006/control/stock-loads.tsv,0,json,columns.length,5
+u-spin-pilots-2d3e-20261006/control/stock-loads.tsv,0,json,columns[0],function
+u-spin-pilots-2d3e-20261006/control/stock-loads.tsv,0,json,columns[1],accepted
+u-spin-pilots-2d3e-20261006/control/stock-loads.tsv,0,json,columns[2],failure
+u-spin-pilots-2d3e-20261006/control/stock-loads.tsv,0,json,columns[3],diagnostic_kind
+u-spin-pilots-2d3e-20261006/control/stock-loads.tsv,0,json,columns[4],detail
+u-spin-pilots-2d3e-20261006/control/stock-loads.tsv,0,json,malformed_rows,0
+u-spin-pilots-2d3e-20261006/control/stock-loads.tsv,0,json,header_recognized,true
+u-spin-pilots-2d3e-20261006/control/stock-loads.tsv,0,json,schema_known,true
+u-spin-pilots-2d3e-20261006/control/stock-loads.tsv,0,json,schema_source,named header
+u-spin-pilots-2d3e-20261006/control/stock-loads.tsv,0,json,counts.failure.native_kfunc_permission,2
+u-spin-pilots-2d3e-20261006/control/stock-loads.tsv,0,json,counts.diagnostic_kind.verifier,2
+u-spin-pilots-2d3e-20261006/control/stock-loads.tsv,0,json,outcomes.length,2
+u-spin-pilots-2d3e-20261006/control/stock-loads.tsv,0,json,outcomes[0].function,d_instantiate
+u-spin-pilots-2d3e-20261006/control/stock-loads.tsv,0,json,outcomes[0].failure,native_kfunc_permission
+u-spin-pilots-2d3e-20261006/control/stock-loads.tsv,0,json,outcomes[1].function,ptrace_may_access
+u-spin-pilots-2d3e-20261006/control/stock-loads.tsv,0,json,outcomes[1].failure,native_kfunc_permission
+u-spin-pilots-2d3e-20261006/control/stock-loads.tsv,0,json,small_rows.length,2
+u-spin-pilots-2d3e-20261006/control/stock-loads.tsv,0,json,small_rows[0].length,5
+u-spin-pilots-2d3e-20261006/control/stock-loads.tsv,0,json,small_rows[0][0],d_instantiate
+u-spin-pilots-2d3e-20261006/control/stock-loads.tsv,0,json,small_rows[0][1],0
+u-spin-pilots-2d3e-20261006/control/stock-loads.tsv,0,json,small_rows[0][2],native_kfunc_permission
+u-spin-pilots-2d3e-20261006/control/stock-loads.tsv,0,json,small_rows[0][3],verifier
+u-spin-pilots-2d3e-20261006/control/stock-loads.tsv,0,json,small_rows[0][4],calling kernel function _raw_spin_lock is not allowed
+u-spin-pilots-2d3e-20261006/control/stock-loads.tsv,0,json,small_rows[1].length,5
+u-spin-pilots-2d3e-20261006/control/stock-loads.tsv,0,json,small_rows[1][0],ptrace_may_access
+u-spin-pilots-2d3e-20261006/control/stock-loads.tsv,0,json,small_rows[1][1],0
+u-spin-pilots-2d3e-20261006/control/stock-loads.tsv,0,json,small_rows[1][2],native_kfunc_permission
+u-spin-pilots-2d3e-20261006/control/stock-loads.tsv,0,json,small_rows[1][3],verifier
+u-spin-pilots-2d3e-20261006/control/stock-loads.tsv,0,json,small_rows[1][4],calling kernel function _raw_spin_lock is not allowed
+u-spin-pilots-2d3e-20261006/control/build.tsv,0,json,rows,2
+u-spin-pilots-2d3e-20261006/control/build.tsv,0,json,columns.length,6
+u-spin-pilots-2d3e-20261006/control/build.tsv,0,json,columns[0],id
+u-spin-pilots-2d3e-20261006/control/build.tsv,0,json,columns[1],function
+u-spin-pilots-2d3e-20261006/control/build.tsv,0,json,columns[2],stage
+u-spin-pilots-2d3e-20261006/control/build.tsv,0,json,columns[3],reason
+u-spin-pilots-2d3e-20261006/control/build.tsv,0,json,columns[4],entry
+u-spin-pilots-2d3e-20261006/control/build.tsv,0,json,columns[5],object
+u-spin-pilots-2d3e-20261006/control/build.tsv,0,json,malformed_rows,0
+u-spin-pilots-2d3e-20261006/control/build.tsv,0,json,header_recognized,true
+u-spin-pilots-2d3e-20261006/control/build.tsv,0,json,schema_known,true
+u-spin-pilots-2d3e-20261006/control/build.tsv,0,json,schema_source,named header
+u-spin-pilots-2d3e-20261006/control/build.tsv,0,json,counts.stage.built,2
+u-spin-pilots-2d3e-20261006/control/build.tsv,0,json,counts.reason.,2
+u-spin-pilots-2d3e-20261006/control/build.tsv,0,json,outcomes.length,2
+u-spin-pilots-2d3e-20261006/control/build.tsv,0,json,outcomes[0].id,13359
+u-spin-pilots-2d3e-20261006/control/build.tsv,0,json,outcomes[0].function,d_instantiate
+u-spin-pilots-2d3e-20261006/control/build.tsv,0,json,outcomes[0].stage,built
+u-spin-pilots-2d3e-20261006/control/build.tsv,0,json,outcomes[0].reason,
+u-spin-pilots-2d3e-20261006/control/build.tsv,0,json,outcomes[0].entry,ebpfos_program
+u-spin-pilots-2d3e-20261006/control/build.tsv,0,json,outcomes[1].id,3127
+u-spin-pilots-2d3e-20261006/control/build.tsv,0,json,outcomes[1].function,ptrace_may_access
+u-spin-pilots-2d3e-20261006/control/build.tsv,0,json,outcomes[1].stage,built
+u-spin-pilots-2d3e-20261006/control/build.tsv,0,json,outcomes[1].reason,
+u-spin-pilots-2d3e-20261006/control/build.tsv,0,json,outcomes[1].entry,ebpfos_program
+u-spin-pilots-2d3e-20261006/control/build.tsv,0,json,small_rows.length,2
+u-spin-pilots-2d3e-20261006/control/build.tsv,0,json,small_rows[0].length,6
+u-spin-pilots-2d3e-20261006/control/build.tsv,0,json,small_rows[0][0],13359
+u-spin-pilots-2d3e-20261006/control/build.tsv,0,json,small_rows[0][1],d_instantiate
+u-spin-pilots-2d3e-20261006/control/build.tsv,0,json,small_rows[0][2],built
+u-spin-pilots-2d3e-20261006/control/build.tsv,0,json,small_rows[0][3],
+u-spin-pilots-2d3e-20261006/control/build.tsv,0,json,small_rows[0][4],ebpfos_program
+u-spin-pilots-2d3e-20261006/control/build.tsv,0,json,small_rows[0][5],/workspaces/repository/.build/u-spin-pilots-2d3e/control/objects/13359.o
+u-spin-pilots-2d3e-20261006/control/build.tsv,0,json,small_rows[1].length,6
+u-spin-pilots-2d3e-20261006/control/build.tsv,0,json,small_rows[1][0],3127
+u-spin-pilots-2d3e-20261006/control/build.tsv,0,json,small_rows[1][1],ptrace_may_access
+u-spin-pilots-2d3e-20261006/control/build.tsv,0,json,small_rows[1][2],built
+u-spin-pilots-2d3e-20261006/control/build.tsv,0,json,small_rows[1][3],
+u-spin-pilots-2d3e-20261006/control/build.tsv,0,json,small_rows[1][4],ebpfos_program
+u-spin-pilots-2d3e-20261006/control/build.tsv,0,json,small_rows[1][5],/workspaces/repository/.build/u-spin-pilots-2d3e/control/objects/3127.o
+u-spin-pilots-2d3e-20261006/control/guest-command.json,0,json,.length,18
+u-spin-pilots-2d3e-20261006/control/guest-command.json,0,json,[0],qemu-system-x86_64
+u-spin-pilots-2d3e-20261006/control/guest-command.json,0,json,[1],-enable-kvm
+u-spin-pilots-2d3e-20261006/control/guest-command.json,0,json,[2],-machine
+u-spin-pilots-2d3e-20261006/control/guest-command.json,0,json,[3],q35
+u-spin-pilots-2d3e-20261006/control/guest-command.json,0,json,[4],-cpu
+u-spin-pilots-2d3e-20261006/control/guest-command.json,0,json,[5],host
+u-spin-pilots-2d3e-20261006/control/guest-command.json,0,json,[6],-smp
+u-spin-pilots-2d3e-20261006/control/guest-command.json,0,json,[7],4
+u-spin-pilots-2d3e-20261006/control/guest-command.json,0,json,[8],-m
+u-spin-pilots-2d3e-20261006/control/guest-command.json,0,json,[9],3072
+u-spin-pilots-2d3e-20261006/control/guest-command.json,0,json,[10],-kernel
+u-spin-pilots-2d3e-20261006/control/guest-command.json,0,json,[11],/workspaces/repository/.build/u-spin-pilots-2d3e/runtime-inputs/native-image/arch/x86/boot/bzImage
+u-spin-pilots-2d3e-20261006/control/guest-command.json,0,json,[12],-initrd
+u-spin-pilots-2d3e-20261006/control/guest-command.json,0,json,[13],/workspaces/repository/.build/u-spin-pilots-2d3e/control-admission/initramfs.cpio.gz
+u-spin-pilots-2d3e-20261006/control/guest-command.json,0,json,[14],-append
+u-spin-pilots-2d3e-20261006/control/guest-command.json,0,json,[15],"console=ttyS0 earlycon=uart,io,0x3f8,115200 init=/init panic=-1 loglevel=4 nokaslr"
+u-spin-pilots-2d3e-20261006/control/guest-command.json,0,json,[16],-nographic
+u-spin-pilots-2d3e-20261006/control/guest-command.json,0,json,[17],-no-reboot
+u-spin-pilots-2d3e-20261006/build.tsv,0,json,rows,2
+u-spin-pilots-2d3e-20261006/build.tsv,0,json,columns.length,6
+u-spin-pilots-2d3e-20261006/build.tsv,0,json,columns[0],id
+u-spin-pilots-2d3e-20261006/build.tsv,0,json,columns[1],function
+u-spin-pilots-2d3e-20261006/build.tsv,0,json,columns[2],stage
+u-spin-pilots-2d3e-20261006/build.tsv,0,json,columns[3],reason
+u-spin-pilots-2d3e-20261006/build.tsv,0,json,columns[4],entry
+u-spin-pilots-2d3e-20261006/build.tsv,0,json,columns[5],object
+u-spin-pilots-2d3e-20261006/build.tsv,0,json,malformed_rows,0
+u-spin-pilots-2d3e-20261006/build.tsv,0,json,header_recognized,true
+u-spin-pilots-2d3e-20261006/build.tsv,0,json,schema_known,true
+u-spin-pilots-2d3e-20261006/build.tsv,0,json,schema_source,named header
+u-spin-pilots-2d3e-20261006/build.tsv,0,json,counts.stage.built,2
+u-spin-pilots-2d3e-20261006/build.tsv,0,json,counts.reason.,2
+u-spin-pilots-2d3e-20261006/build.tsv,0,json,outcomes.length,2
+u-spin-pilots-2d3e-20261006/build.tsv,0,json,outcomes[0].id,13359
+u-spin-pilots-2d3e-20261006/build.tsv,0,json,outcomes[0].function,d_instantiate
+u-spin-pilots-2d3e-20261006/build.tsv,0,json,outcomes[0].stage,built
+u-spin-pilots-2d3e-20261006/build.tsv,0,json,outcomes[0].reason,
+u-spin-pilots-2d3e-20261006/build.tsv,0,json,outcomes[0].entry,ebpfos_program
+u-spin-pilots-2d3e-20261006/build.tsv,0,json,outcomes[1].id,3127
+u-spin-pilots-2d3e-20261006/build.tsv,0,json,outcomes[1].function,ptrace_may_access
+u-spin-pilots-2d3e-20261006/build.tsv,0,json,outcomes[1].stage,built
+u-spin-pilots-2d3e-20261006/build.tsv,0,json,outcomes[1].reason,
+u-spin-pilots-2d3e-20261006/build.tsv,0,json,outcomes[1].entry,ebpfos_program
+u-spin-pilots-2d3e-20261006/build.tsv,0,json,small_rows.length,2
+u-spin-pilots-2d3e-20261006/build.tsv,0,json,small_rows[0].length,6
+u-spin-pilots-2d3e-20261006/build.tsv,0,json,small_rows[0][0],13359
+u-spin-pilots-2d3e-20261006/build.tsv,0,json,small_rows[0][1],d_instantiate
+u-spin-pilots-2d3e-20261006/build.tsv,0,json,small_rows[0][2],built
+u-spin-pilots-2d3e-20261006/build.tsv,0,json,small_rows[0][3],
+u-spin-pilots-2d3e-20261006/build.tsv,0,json,small_rows[0][4],ebpfos_program
+u-spin-pilots-2d3e-20261006/build.tsv,0,json,small_rows[0][5],/workspaces/repository/.build/u-spin-pilots-2d3e/unified/objects/13359.o
+u-spin-pilots-2d3e-20261006/build.tsv,0,json,small_rows[1].length,6
+u-spin-pilots-2d3e-20261006/build.tsv,0,json,small_rows[1][0],3127
+u-spin-pilots-2d3e-20261006/build.tsv,0,json,small_rows[1][1],ptrace_may_access
+u-spin-pilots-2d3e-20261006/build.tsv,0,json,small_rows[1][2],built
+u-spin-pilots-2d3e-20261006/build.tsv,0,json,small_rows[1][3],
+u-spin-pilots-2d3e-20261006/build.tsv,0,json,small_rows[1][4],ebpfos_program
+u-spin-pilots-2d3e-20261006/build.tsv,0,json,small_rows[1][5],/workspaces/repository/.build/u-spin-pilots-2d3e/unified/objects/3127.o
+u-spin-pilots-2d3e-20261006/invalid-projection.json,0,json,case,task_struct offset 1 is not a raw_spinlock member
+u-spin-pilots-2d3e-20261006/invalid-projection.json,0,json,exit_code,1
+u-spin-pilots-2d3e-20261006/invalid-projection.json,0,json,passed,true
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,.length,4
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[0].length,14
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[0][0],nice
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[0][1],-n
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[0][2],10
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[0][3],make
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[0][4],-C
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[0][5],/workspaces/repository/.build/u-effect-active/work/native/kernel-src
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[0][6],O=/workspaces/repository/.build/u-effect-active/work/native/kernel-build
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[0][7],LLVM=1
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[0][8],PAHOLE=/workspaces/repository/scripts/pahole-globals.sh
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[0][9],LD=/workspaces/repository/scripts/lld-native-vars.sh
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[0][10],EBPFOS_CUT_TRACING_IMPORTS_INCLUDE=/workspaces/repository/.build/u-spin-pilots-2d3e/unified/native-imports.inc
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[0][11],EBPFOS_CONTEXT_DEFS_INCLUDE=/workspaces/repository/.build/u-spin-pilots-2d3e/spin-defs.inc
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[0][12],EBPFOS_CONTEXT_IDS_INCLUDE=/workspaces/repository/.build/u-spin-pilots-2d3e/spin-ids.inc
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[0][13],olddefconfig
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[1].length,15
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[1][0],nice
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[1][1],-n
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[1][2],10
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[1][3],make
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[1][4],-C
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[1][5],/workspaces/repository/.build/u-effect-active/work/native/kernel-src
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[1][6],O=/workspaces/repository/.build/u-effect-active/work/native/kernel-build
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[1][7],LLVM=1
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[1][8],PAHOLE=/workspaces/repository/scripts/pahole-globals.sh
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[1][9],LD=/workspaces/repository/scripts/lld-native-vars.sh
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[1][10],EBPFOS_CUT_TRACING_IMPORTS_INCLUDE=/workspaces/repository/.build/u-spin-pilots-2d3e/unified/native-imports.inc
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[1][11],EBPFOS_CONTEXT_DEFS_INCLUDE=/workspaces/repository/.build/u-spin-pilots-2d3e/spin-defs.inc
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[1][12],EBPFOS_CONTEXT_IDS_INCLUDE=/workspaces/repository/.build/u-spin-pilots-2d3e/spin-ids.inc
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[1][13],-j16
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[1][14],prepare
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[2].length,15
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[2][0],nice
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[2][1],-n
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[2][2],10
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[2][3],make
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[2][4],-C
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[2][5],/workspaces/repository/.build/u-effect-active/work/native/kernel-src
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[2][6],O=/workspaces/repository/.build/u-effect-active/work/native/kernel-build
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[2][7],LLVM=1
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[2][8],PAHOLE=/workspaces/repository/scripts/pahole-globals.sh
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[2][9],LD=/workspaces/repository/scripts/lld-native-vars.sh
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[2][10],EBPFOS_CUT_TRACING_IMPORTS_INCLUDE=/workspaces/repository/.build/u-spin-pilots-2d3e/unified/native-imports.inc
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[2][11],EBPFOS_CONTEXT_DEFS_INCLUDE=/workspaces/repository/.build/u-spin-pilots-2d3e/spin-defs.inc
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[2][12],EBPFOS_CONTEXT_IDS_INCLUDE=/workspaces/repository/.build/u-spin-pilots-2d3e/spin-ids.inc
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[2][13],M=/workspaces/repository/.build/u-effect-active/work/native/owner
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[2][14],cohort_bindings.o
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[3].length,17
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[3][0],nice
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[3][1],-n
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[3][2],10
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[3][3],make
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[3][4],-C
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[3][5],/workspaces/repository/.build/u-effect-active/work/native/kernel-src
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[3][6],O=/workspaces/repository/.build/u-effect-active/work/native/kernel-build
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[3][7],LLVM=1
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[3][8],PAHOLE=/workspaces/repository/scripts/pahole-globals.sh
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[3][9],LD=/workspaces/repository/scripts/lld-native-vars.sh
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[3][10],EBPFOS_CUT_TRACING_IMPORTS_INCLUDE=/workspaces/repository/.build/u-spin-pilots-2d3e/unified/native-imports.inc
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[3][11],EBPFOS_CONTEXT_DEFS_INCLUDE=/workspaces/repository/.build/u-spin-pilots-2d3e/spin-defs.inc
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[3][12],EBPFOS_CONTEXT_IDS_INCLUDE=/workspaces/repository/.build/u-spin-pilots-2d3e/spin-ids.inc
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[3][13],-j16
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[3][14],KCFLAGS=-fpass-plugin=/workspaces/repository/.build/v-idioms-2d3e88d/compiler/route_entry.so -fpass-plugin=/workspaces/repository/.build/v-idioms-2d3e88d/compiler/route_binding.so -fpass-plugin=/workspaces/repository/.build/v-idioms-2d3e88d/compiler/route_registry.so
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[3][15],KBUILD_VMLINUX_OBJS=built-in.a lib/lib.a arch/x86/lib/lib.a /workspaces/repository/.build/u-effect-active/work/native/owner/cohort_bindings.o
+u-spin-pilots-2d3e-20261006/native/native-build-command.json,0,json,[3][16],bzImage
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,4675,repeated_observation,occurrences,3
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,4675,repeated_observation,last_source_line,829083
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,48776,repeated_observation,occurrences,19
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,48776,repeated_observation,last_source_line,50830
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,51072,repeated_observation,occurrences,9
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,51072,repeated_observation,last_source_line,54698
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,54023,repeated_observation,occurrences,4
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,54023,repeated_observation,last_source_line,1023525
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,104110,repeated_observation,occurrences,3
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,104110,repeated_observation,last_source_line,1022934
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,201973,repeated_observation,occurrences,2
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,201973,repeated_observation,last_source_line,971821
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,683455,repeated_observation,occurrences,2
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,683455,repeated_observation,last_source_line,838506
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,843531,repeated_observation,occurrences,2
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,843531,repeated_observation,last_source_line,964308
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1411864,repeated_observation,occurrences,4
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1411864,repeated_observation,last_source_line,1412066
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1411865,repeated_observation,occurrences,4
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1411865,repeated_observation,last_source_line,1412067
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1411866,repeated_observation,occurrences,4
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1411866,repeated_observation,last_source_line,1412068
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1411867,repeated_observation,occurrences,4
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1411867,repeated_observation,last_source_line,1412069
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,4675,observation,text,500 | sta  t301i | c# d_e_failnwea y_s__aicnqluiinree sc(l.a.s.s)_ #        #___naacmqeu#i#r_ets _ccltaxs_sl_o#c#k_(n_a_mVeA#_#A_RcGoSn_s_t)r
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,42693,observation,text,st)  CC      kernel/panic.o
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,48776,observation,text,In file included from /workspaces/repository/.build/u-effect-active/work/native/kernel-src/kernel/panic.c:14:
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,49219,observation,text,19 | class_raw_spinIn file included from l/workspaces/repository/.build/u-effect-active/work/native/kernel-src/kernel/panic.co:c14k:
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,49273,observation,text,/workspaces/repository/.build/u-effect-active/work/native/kernel-src/include/linux/args.h:26:27In file included from :/workspaces/repository/.build/u-effect-active/work/native/kernel-src/kernel/panic.c :note: 14expanded from macro 'CONCATENATE':
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,49340,observation,text,"229 | D  E548C | LDAERCEL_ALROEC_KL_OGCUKA_RGDU_A1R_DA_T1T_RAST(TtRaSs(kr_alwo_cskp,i n_l_oacckq_uniersetse(d&,_ T_-_>aaclqluoicr_elso(c_kT)),,  ____rreelleeaasseess((&*(*(r(aswIn file included from t_/workspaces/repository/.build/u-effect-active/work/native/kernel-src/kernel/panic.crs:up14ci:"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,49423,observation,text,"554 | DECLARE_LOCK_GUARD_1_ATTRS(raw_spinlock_irq, __acquires(_TIn file included from )/workspaces/repository/.build/u-effect-active/work/native/kernel-src/kernel/panic.c,: 14_:"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,49506,observation,text,"585 | #define DEFINE_LOCK_GUARD_1_COND(X...) CONCATENATE(DEFINE_LOCK_GUARD_1_COND_, COUNT_ARGS(X)In file included from )/workspaces/repository/.build/u-effect-active/work/native/kernel-src/kernel/panic.c(:X14):"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,49574,observation,text,"561 | __DEFINE_UNLOCK_GUARD(_nameIn file included from ,/workspaces/repository/.build/u-effect-active/work/native/kernel-src/kernel/panic.c :_14t:"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,49655,observation,text,294 | static __always_inline class_##_nameIn file included from #/workspaces/repository/.build/u-effect-active/work/native/kernel-src/kernel/panic.c#:_14t:
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,49705,observation,text,"14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS__In file included from )/workspaces/repository/.build/u-effect-active/work/native/kernel-src/kernel/panic.c):)14"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,49767,observation,text,578 | DEFINE_LOCK_GUARIn file included from D/workspaces/repository/.build/u-effect-active/work/native/kernel-src/kernel/panic.c_:114_:
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,49819,observation,text,In file included from In file included from /workspaces/repository/.build/u-effect-active/work/native/kernel-src/kernel/panic.c/workspaces/repository/.build/u-effect-active/work/native/kernel-src/arch/x86/lib/csum-wrappers_64.c::149:
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,49950,observation,text,14 | # define __ctx_btf_acquires(...) __attribute_In file included from _/workspaces/repository/.build/u-effect-active/work/native/kernel-src/kernel/panic.c(:(14b:
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,50018,observation,text,"14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire:"" #__VA_ARGS_In file included from _/workspaces/repository/.build/u-effect-active/work/native/kernel-src/kernel/panic.c):)14):"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,50080,observation,text,603 | DEFINEIn file included from _/workspaces/repository/.build/u-effect-active/work/native/kernel-src/kernel/panic.cL:O14C:
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,51072,observation,text,In file included from /workspaces/repository/.build/u-effect-active/work/native/kernel-src/kernel/panic.c:15:
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,54023,observation,text,"500 | st   a14t | i#c  d_e_failnwea y_s__citnxl_ibntef _calcaqsusi_r#e#s_(n.a.m.e)# #___ta tctlraisbsu_t#e#___n(a(mbet#f#__dceocnls_ttraugc(t""ocro(n_tteyxpte_ a*clq)u i\r"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,54494,observation,text,"561 | __DEFINE_UNLOCK_GUARD(_name, _type, _unlock, __VIn file included from AIn file included from /workspaces/repository/.build/u-effect-active/work/native/kernel-src/kernel/panic.c_/workspaces/repository/.build/u-effect-active/work/native/kernel-src/arch/x86/mm/ioremap.c:A:15R10:"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,57792,observation,text,s_##_name#  #115_ | tD classIn file included from E_/workspaces/repository/.build/u-effect-active/work/native/kernel-src/kernel/panic.cC#:L#_15An:
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,104110,observation,text,294 | st  a168t | i#c  d_e_failnwea y_s__aicnqluiinree sc_lcatsxs__l#o#c_kn(a.m.e.#)# __t_ cctlxa_sbst_f#_#a_cnqaumier#e#se(x_t_#V#A__cAoRnGsSt_r_u)c
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,133425,observation,text,| stat  i301 | c# d_e_failnwea y_s__aicnqluiirense(In file included from  ./workspaces/repository/.build/u-effect-active/work/native/kernel-src/mm/folio-compat.cc.:l.8:
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,191050,observation,text,"{""ptrace_may_access"":{""arguments"":[""ptr"",""i32""],""btf_func"":50356,""btf_proto"":21107,""entry"":""ebpfos_entry_0cfecb817455"",""entry_calling_convention"":0,""result"":""i1"",""source_calling_convention"":0}}"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,201973,observation,text,"294 | st  a561t | i_c_ D_E_FaIlNwEa_yUsN_LiOnClKi_nGeU AcRlDa(s_sn_a#m#e_,n a_mtey#p#e_,t  _culnalsosc_k#,# __n_aVmAe_#A#ReGxSt_#_#)_       c        o\n"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,212572,observation,text,500 | sta  t301i | c# d_e_failnwea y_s__aicnqluiinrIn file included from ee/workspaces/repository/.build/u-effect-active/work/native/kernel-src/drivers/tty/tty_ioctl.c s:c(14l.:
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,286633,observation,text,"at   i25 | c# d_e_failnwea y_s__CiOnNlCiAnTe(a,  bc) laa ## b"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,291149,observation,text,"iC      nIn file included from K| l/workspaces/repository/.build/u-effect-active/work/native/kernel-src/drivers/acpi/resource.c_                                                ^o:G{""d_instantiate"":{""arguments"":[""ptr"",""ptr""],""btf_func"":37228,""btf_proto"":17507,""entry"":""ebpfos_entry_ec84fe174d52"",""entry_calling_convention"":0,""result"":""void"",""source_calling_convention"":0}}"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,334729,observation,text,"tat   i26 | c# d_e_failwnaeys _CiOnlNiCnAeT EcNlAaTsEs(_a#,# _bn)a m_e_#C#O_NtC AclTa(sas_#,# _bna)me"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,345172,observation,text,500 | st  at301i | c# d_e_failnwea y_s__aicnqluiinree sc(l.a.s.s)_ #        #___naacmqeu#i#r_ets _ccltaxs_sl_o#c#k_(n_a_mVeA#_#A_RcGoSn_s_t)r
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,467253,observation,text,294 | sta  t301i | c# d_e_failnwea y_s__aicnqluiinree sc(l.a.s.s)_ #        #___naacmqeu#i#r_ets _ccltaxs_sl_o#c#k_(n_a_mVeA#_#AeRxGtS#_#__)c
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,467301,observation,text,"255 | D_E_FaIlNwEa_yLsO_CiKn_lGiUnAeR D_1_COND(mutex, _intr, mutex_lock_interruptible(_T->lock), _RET == 0)"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,540550,observation,text,"K_GUAR  D561_ | 1_(_lDoEcFaIlN_Et_rUyNlLoOcCkK__iGnUiAtR,D (l_oncaamle_,t r_ytlyopcek,_ t_,u nllooccakl,_ t_r_yVlAo_cAkR_GiSn_i_t)(       _        T\-"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,542647,observation,text,"585500 |  | #sdteafitniec  D_E_FaIlNwEa_yLsO_CiKn_lGiUnAeR Dc_l1a_sCsO_N#D#(_Xn.a.m.e)# #C_OtN CcAlTaEsNsA_T#E#(_DnEaFmIeN#E#__LcOoCnKs_tGrUuAcRtDo_r1(__CtOyNpDe_ ,* lC)O U\N"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,544052,observation,text,"stat  i571c |  D_E_FaIlNwEa_yLsO_CiKn_lGiUnAeR Dc_l1a(srsa_w#_#s_pnianmleo#c#k__ti rcqlsaasvse_,# #r_anwa_msep#i#nelxotc#k#__tc,o"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,558338,observation,text,"stat  i666c |  D_E_FaIlNwEa_yLsO_CiKn_lGiUnAeR Dc_l1a(swsr_i#t#e__nlaomcek#_#i_rtq scalvaes,s _r#w#l_oncakm_et#,#"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,558543,observation,text,500 | st  a168t | i#c  d_e_failnwea y_s__aicnqluiinree sc_lcatsxs__l#o#c_kn(a.m.e.#)# __t_ cctlxa_sbst_f#_#a_cnqaumier#e#s_(c_o_nVsAt_rAuRcGtSo__r)(
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,644955,observation,text,500 | sta  t585i | c# d_e_failnwea yDsE_FiInNlEi_nLeO CcKl_aGsUsA_R#D#__1n_aCmOeN#D#(_Xt. .c.l)a sCsO_N#C#A_TnEaNmAeT#E#(_DcEoFnIsNtEr_uLcOtCoKr_(G_UtAyRpDe_ 1*_lC)O N\D
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,660309,observation,text,"tat  i660c |  D_E_FaIlNwEa_yLsO_CiKn_lGiUnAeR Dc_l1a(swsr_i#t#e__nlaomcek#_#i_rtq ,c lrawslso_c#k#__tn,a"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,683455,observation,text,"585   | 500# | dsetfaitniec  D_E_FaIlNwEa_yLsO_CiKn_lGiUnAeR Dc_l1a_sCsO_N#D#(_Xn.a.m.e)# #C_OtN CcAlTaEsNsA_T#E#(_DnEaFmIeN#E#__LcOoCnKs_tGrUuAcRtDo_r1(__CtOyNpDe_ ,* lC)O U\N"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,688513,observation,text,"585   | 500# | dsetfaitniec  D_E_FaIlNwEa_yLsO_CiKn_lGiUnAeR Dc_l1a_sCsO_N#D#(X_.n.a.m)e #C#O_NtC AcTlEaNsAsT_E#(#D_EnFaImNeE#_#L_OcCoKn_sGtUrAuRcDt_o1r_(C_OtNyDp_e,  *ClO)U N\T"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,773276,observation,text,"fe  i  s148n571( | e | *c         (l_Esa_XtscTrstEu_xNcr_Dtab_ wtCr_fLws_A_paSsicSenq_mluCaoiOpcrNhkeDo_s(ri(_er.n q.a*_.m*c)e)o ,_n_ Ts__)tae)rtx"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,780183,observation,text,"27 | cl  a561s | s___lDoEcFaIlN_Et_rUyNlLoOcCkK__iGnUiAtR_Dc(o_nnsatmreu,c t_or"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,790281,observation,text,500 |    s14ta | t#ic  d_e_failwnays_inelin e c_lass_##_n_acme#t#_xt class__##_name##_cobntsft_rucatcor(_tqyupie *l) r\e
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,843531,observation,text,"500 | st  a561t | i_c_ D_E_FaIlNwEa_yUsN_LiOnClKi_nGeU AcRlDa(s_sn_a#m#e_,n a_mtey#p#e_,t  _culnalsosc_k#,# __n_aVmAe_#A#R_GcSo_n_s)t       r        u\c"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,849338,observation,text,"500 | stat  i557c |  D_E_FaIlNwEa_yLsO_CiKn_lGiUnAeR Dc_l1a_sCsO_N#D#(_rnaawm_es#p#i_ntl occlka_sisr_q#,# __ntarmye,# #r_acwo_nssptirnu_cttroyrlIn file included from (o/workspaces/repository/.build/u-effect-active/work/native/kernel-src/arch/x86/kernel/smp.c:_c14:"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,857836,observation,text,"sta   t26i | c# d_e_failnwea yCsO_NiCnAlTiEnNeA TcEl(aas,s _b#)# __n_aCmOeN#C#A_Tt( ac,l abs)s"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,922434,observation,text,"500 | st   a14t | i#c  d_e_failnwea y_s__citnxl_ibntef _calcaqsusi_r##e_sn(a.m.e.#)# __t_ actltarsisb_u#t#e__n_a(m(eb#t#f__cdoencslt_rtuacgt(o""rc(o_nttyepxet _*alc)q u\i"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,962571,observation,text,"_1_AT  T561R | S_(_lDoEcFaIlN_El_oUcNkL_OiCrKq_,G U_A_RaDc(q_uniarmees,( __Tt)y,p e_,_ r_eulnelaosceks,( *_(_lVoAc_aAlR_GlSo_c_k)_       t         \_"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,967037,observation,text,"D_E_FaIlNwEa_yLsO_CiKn_lGiUnAeR Dc_l1a_sCsO_N#D#(_Xn.a.m.e)# #C_OtN CcAlTaEsNsA_T#E#(_DnEaFmIeN#E#__LcOoCnKs_tGrUuAcRtDo_r1(__CtOyNpDe_ ,* lC)O U\N"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,984862,observation,text,"ta   t25i | c# d_e_failnwea y_s__CiOnNlCiAnTe( ac,l abs)s _a# ##_#nIn file included from  a/workspaces/repository/.build/u-effect-active/work/native/kernel-src/lib/bitrev.cbm:"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1023251,observation,text,".) CON  C500A | TsEtNaAtTiEc( D_E_FaIlNwEa_yLsO_CiKn_lGiUnAeR Dc_l1a_sCsO_N#D#__,n aCmOeU#N#T__tA RcGlSa(sXs)_)#(#X_)n"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1058873,observation,text,"sta   t26i | c# d_e_failnwea ysC_OiNnlCiAne clTass_E##N_AnTaEm(e##_t cala,ss_ #b#)_nam e##__const_ructor(_typCe *Ol) \"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1110368,observation,text,| stat  i301 | c# d_e_failnwea y_s__aicnqluiinree sc(l.a.s.s)_ #        #___naacmqeu#i#r_ets _ccltaxs_sl_o#c#k_(n_a_mVeA#_#AeRxt##_construcGtS__)
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1118573,observation,text,"ta   t25i | c# d_e_failnwea y_s__CiOnNlCiAnTe( ac,l abs)s _a# ##_#n abm"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1249255,observation,text,"stat  i254c |  D_E_FaIlNwEa_yLsO_CiKn_lGiUnAeR Dc_l1a_sCsO_N#D#(_mnuatmeex#,# __tt rcyl,a smsu_t#e#x__ntarmyel#o#c_kc(o_nTs-t>rluocctko)r)("
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1294832,observation,text,| sta  t301i | c# d_e_failwnaey s___ianclqiunier ecsl(a.s.s._)# #        __n_aamceq#u#i_rte sc_lcatsxs__l#o#c_kn(a_m_eV#A#__AcRoGnSs_t_r)u
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1363972,observation,text,"CK_GUAR  D561_ | 1_(_lDoEcFaIlN_El_oUcNkL,O ClKo_cGaUlA_RlDo(c_kn_atm e_,_ p_etrycppeu,,"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1404589,observation,text,vmlinux.o: warning: objtool: .eh_frame+0xbe78: data relocation to !ENDBR: __do_trace_x86_fpu_xstate_check_failed+0x0
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1406361,observation,text,vmlinux.o: warning: objtool: .eh_frame+0x54b04: data relocation to !ENDBR: bpf_selem_unlink_nofail+0x0
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1406768,observation,text,vmlinux.o: warning: objtool: .eh_frame+0x67568: data relocation to !ENDBR: __do_trace_mm_vmscan_kswapd_reclaim_fail+0x0
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1406835,observation,text,vmlinux.o: warning: objtool: .eh_frame+0x6aaec: data relocation to !ENDBR: __do_trace_percpu_alloc_percpu_fail+0x0
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1407957,observation,text,vmlinux.o: warning: objtool: .eh_frame+0xa9674: data relocation to !ENDBR: tty_ldisc_failto+0x0
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1408129,observation,text,vmlinux.o: warning: objtool: .eh_frame+0xb175c: data relocation to !ENDBR: __dev_probe_failed+0x0
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1408218,observation,text,vmlinux.o: warning: objtool: .eh_frame+0xb7c54: data relocation to !ENDBR: input_pass_values+0x0
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1408284,observation,text,vmlinux.o: warning: objtool: .eh_frame+0xbb248: data relocation to !ENDBR: alps_passthrough_mode_v2+0x0
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1408291,observation,text,vmlinux.o: warning: objtool: .eh_frame+0xbb390: data relocation to !ENDBR: alps_passthrough_mode_v3+0x0
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1411773,observation,text,Ignoring variable 'ebpfos_result_service_ids': DWARF has no matching ELF storage
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1411864,observation,text,Ignoring variable '__TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT': DWARF has no matching ELF storage
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1411865,observation,text,Ignoring variable 'TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT': DWARF has no matching ELF storage
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1411866,observation,text,Ignoring variable '__TRACE_SYSTEM____GFP_NOFAIL_BIT': DWARF has no matching ELF storage
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1411867,observation,text,Ignoring variable 'TRACE_SYSTEM____GFP_NOFAIL_BIT': DWARF has no matching ELF storage
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1412373,observation,text,CC      arch/x86/boot/compressed/error.o
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1412438,observation,text,"541 | DEFINE_LOCK_GUARD_1_COND(raw_spinlock, _try, raw_spin_trylock(_TIn file included from -/workspaces/repository/.build/u-effect-active/work/native/kernel-src/arch/x86/boot/compressed/error.c>:l7o:"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1412510,observation,text,"14 | # define __ctx_btf_acquires(...) __attribute__((btf_decl_tag(In file included from ""/workspaces/repository/.build/u-effect-active/work/native/kernel-src/arch/x86/boot/compressed/error.cc:o7n:"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1412600,observation,text,In file included from /workspaces/repository/.build/u-effect-active/work/native/kernel-src/arch/x86/boot/compressed/error.c:7:
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1412657,observation,text,168 | # define __  a538c | qDuEiCrLeAsR_Ec_tLxO_ClKo_cGkU(A.R.D._)1 ___ctAxT_TbIn file included from Rt/workspaces/repository/.build/u-effect-active/work/native/kernel-src/arch/x86/boot/compressed/error.cSf:(_acquires(7r_:
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1412858,observation,text,"S(raw_spin  l568o | cDkE_CtLrAyR,E __L_OaCcKq_uGiUrAeRsDIn file included from (_/workspaces/repository/.build/u-effect-active/work/native/kernel-src/arch/x86/boot/compressed/error.c_1:T_7)A:"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1413204,observation,text,kwi__  585 | nnsIn file included from #define DEFINE_LOCK_GUARD_1_COND(X...) CONCATENATE(DEeep/workspaces/repository/.build/u-effect-active/work/native/kernel-src/arch/x86/boot/compressed/error.cF si:I_tn7N_el:
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1413470,observation,text,o    /workspaces/repository/.build/u-effect-active/work/native/kernel-src/arch/x86/boot/compressed/error.cr*  64 | :(l554c7_) | lass_spinlock_try_constructor
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1413823,observation,text,In file included from _  iT:/workspaces/repository/.build/u-effect-active/work/native/kernel-src/arch/x86/boot/compressed/error.cC616 | rT14:ODeR:7NEsS49:
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1414067,observation,text,"cIn file included from e_In file included from k/workspaces/repository/.build/u-effect-active/work/native/kernel-src/arch/x86/boot/compressed/error.c a/workspaces/repository/.build/u-effect-active/work/native/kernel-src/arch/x86/include/asm/msr.h_t:cc:,"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1414496,observation,text,"lt_,oeV   c_A657 | _In file included from k__Dt/workspaces/repository/.build/u-effect-active/work/native/kernel-src/arch/x86/boot/compressed/error.c:_(AEy7:"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1414606,observation,text,"rEs(a/workspaces/repository/.build/u-effect-active/work/native/kernel-src/include/linux/args.hC(Xw:L.._26A..sIn file included from :RE_LOCK_GUARD_1_ATTRS(write_lock_irq, _..p/workspaces/repository/.build/u-effect-active/work/native/kernel-src/arch/x86/boot/compressed/error.c27_))i::a  n7:"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1414696,observation,text,E#q_In file included from (<scratch space>:51:1: note: #uE/workspaces/repository/.build/u-effect-active/work/native/kernel-src/arch/x86/boot/compressed/error.c:Dexpanded from here
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1414843,observation,text,wtaX_#w  Ts#_674 | Ep_sDNicpEDnoiC_In file included from lnnLC/workspaces/repository/.build/u-effect-active/work/native/kernel-src/arch/x86/boot/compressed/error.c:oslAL7:
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1414906,observation,text,/workspaces/repository/.build/u-effect-active/work/native/kernel-src/arch/x86/boot/compressed/error.c:
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1415017,observation,text,R(In file included from R/workspaces/repository/.build/u-effect-active/work/native/kernel-src/include/linux/cleanup.hD__/workspaces/repository/.build/u-effect-active/work/native/kernel-src/arch/x86/boot/compressed/error.cG:(V:S500_A7:
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1415084,observation,text,NE_U  N561L | O_C_In file included from KD/workspaces/repository/.build/u-effect-active/work/native/kernel-src/arch/x86/boot/compressed/error.c_E:GF7:
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1415174,observation,text,quire  s168_ | c#t xd_elfoicnkIn file included from e(/workspaces/repository/.build/u-effect-active/work/native/kernel-src/arch/x86/boot/compressed/error.c: .7:
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1415239,observation,text,/workspaces/repository/.build/u-effect-active/work/native/kernel-src/arch/x86/boot/compressed/error.csexpanded from macro '__acquires_ctx_lock'R  :p
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1415315,observation,text,"_N_   DA_26 | ETc#FEtdI(xeNa_fE,bi_tf_nU aeNbc L)qCO uOC_iNK_rC_CeAGUOsTAN(ERC.NDA.A(T.T_()Ena (a,_am _,ebaIn file included from  ,)t/workspaces/repository/.build/u-effect-active/work/native/kernel-src/arch/x86/boot/compressed/error.cb"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1415383,observation,text,aDlE  wF294aI | yNssEtIn file included from __a/workspaces/repository/.build/u-effect-active/work/native/kernel-src/arch/x86/boot/compressed/error.ciLt:nOi7lCc:
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1415441,observation,text,us/workspaces/repository/.build/u-effect-active/work/native/kernel-src/include/linux/args.hit:rr25esIn file included from u:(/workspaces/repository/.build/u-effect-active/work/native/kernel-src/arch/x86/boot/compressed/error.c:c24.7:
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1415522,observation,text,qLO301u<scratch space>C | i:K#r70_de:In file included from Ges1/workspaces/repository/.build/u-effect-active/work/native/kernel-src/arch/x86/boot/compressed/error.c:Uf(:7:
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1415592,observation,text,"w_Caa   Kyc14_s_q | Ginu#Uli AirdRneeDesf_ (in1cl.e_a. _As._Ts)ctT_ xR#__bS#_t(_af_rnataamtcwerqu_#iis#brep_usitt(n ce.ll_.oa_.cs() ks(___b_i#tatn#fti_name#_rt#exdi,t#eb #cut__le_In file included from c__a/workspaces/repository/.build/u-effect-active/work/native/kernel-src/arch/x86/boot/compressed/error.cot_c:na(q7:"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1415660,observation,text,"mmi  301 | eer#,,ede  sfi__(ntt_eyyp_ _peV_eIn file included from ,Aa,/workspaces/repository/.build/u-effect-active/work/native/kernel-src/arch/x86/boot/compressed/error.c _c :_Aq_7:"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1415756,observation,text,kq_In file included from ui/workspaces/repository/.build/u-effect-active/work/native/kernel-src/arch/x86/boot/compressed/error.c:in7:
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1415883,observation,text,_nuic/workspaces/repository/.build/u-effect-active/work/native/kernel-src/include/linux/spinlock.hnIn file included from erl:548:49: a/workspaces/repository/.build/u-effect-active/work/native/kernel-src/arch/x86/boot/compressed/error.c: esass_spinlock_irq_constructor
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1417102,observation,text,t(sr(<scratch space>:In file included from   (ubIn file included from 114/workspaces/repository/.build/u-effect-active/work/native/kernel-src/arch/x86/boot/compressed/error.c:638 | _ctf_/workspaces/repository/.build/u-effect-active/work/native/kernel-src/arch/x86/boot/compressed/cmdline.c:7:
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1417247,observation,text,i/workspaces/repository/.build/u-effect-active/work/native/kernel-src/arch/x86/boot/compressed/error.c:ft _n  113 | 7i _lc:
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1417362,observation,text,"cD42_LOCK_GUARD_1(mutex, struct mutex, mutex_lock(_T->lockVq/workspaces/repository/.build/u-effect-active/work/native/kernel-src/include/linux/compiler-context-analysis.hE:In file included from )Aui:301:26: note: CLARE_LOCK_GU /workspaces/repository/.build/u-effect-active/work/native/kernel-src/arch/x86/boot/compressed/error.c:,_rexpanded from macro '__acquires'"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1417520,observation,text,"uIn file included from u""Gires(.../workspaces/repository/.build/u-effect-active/work/native/kernel-src/include/linux/compiler-context-analysis.h:301:26: note: /workspaces/repository/.build/u-effect-active/work/native/kernel-src/arch/x86/boot/compressed/error.c:t UA)expanded from macro '__acquires'"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1418096,observation,text,",_n G  aCU561 | mOA_eUR_#NDDE#T_F__1IcA_NE_UoIn file included from RCNn/workspaces/repository/.build/u-effect-active/work/native/kernel-src/arch/x86/boot/compressed/error.cGOLs:SNOCt7:"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1418149,observation,text,"a  113 | note: ,cIn file included from expanded from macro '__CONCAT' l/workspaces/repository/.build/u-effect-active/work/native/kernel-src/arch/x86/boot/compressed/error.c:"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1418224,observation,text,o C/workspaces/repository/.build/u-effect-active/work/native/kernel-src/arch/x86/boot/compressed/error.c      | c_K:        ^k__7:
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1418284,observation,text,/workspaces/repository/.build/u-effect-active/work/native/kernel-src/arch/x86/boot/compressed/error.c_Vs
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1418390,observation,text,In file included from 14nR/workspaces/repository/.build/u-effect-active/work/native/kernel-src/arch/x86/boot/compressed/error.c:  lG:49623ocS7: | k_:
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1418774,observation,text,CeIn file included from __acquires_ctx_lock(__Kf/workspaces/repository/.build/u-effect-active/work/native/kernel-src/arch/x86/include/asm/elf.hIn file included from V_i:/workspaces/repository/.build/u-effect-active/work/native/kernel-src/arch/x86/boot/compressed/error.c:A_ARGS__)
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1420833,observation,text,et  s#561_# | c__tc_xoD_nElsFotIcrNkuE(c_.tU.oN.rL)(O _C_iK_In file included from n_c/workspaces/repository/.build/u-effect-active/work/native/kernel-src/arch/x86/boot/compressed/error.c:iGt7:
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1420883,observation,text,"__/workspaces/repository/.build/u-effect-active/work/native/kernel-src/include/linux/rwsem.htt:a 278gc:(l46In file included from ""a:/workspaces/repository/.build/u-effect-active/work/native/kernel-src/arch/x86/boot/compressed/error.c:cs 7oswarning: :"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1420924,observation,text,"te ,r w__ksielmla,p hdoIn file included from or/workspaces/repository/.build/u-effect-active/work/native/kernel-src/arch/x86/boot/compressed/error.cwe:n 7:"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1420967,observation,text,N/workspaces/repository/.build/u-effect-active/work/native/kernel-src/arch/x86/boot/compressed/error.c/workspaces/repository/.build/u-effect-active/work/native/kernel-src/include/linux/compiler-context-analysis.h:14:49: note: expanded from macro '__ctx_btf_acquires'
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1421041,observation,text,"D_CLASS_C  282 | ODNEDCL(ARE__LnOaCmK_GUARD_eIn file included from 1_AT,/workspaces/repository/.build/u-effect-active/work/native/kernel-src/arch/x86/boot/compressed/error.cTRS(rwsem_init, __acquires(_T), __releases(*(struc :t rw_semaphore **)_T))"
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1421105,observation,text,In file included from /workspaces/repository/.build/u-effect-active/work/native/kernel-src/arch/x86/boot/compressed/error.c:In file included from 7:
+u-spin-pilots-2d3e-20261006/native/native-build-3.log,1422816,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#4)
+u-spin-pilots-2d3e-20261006/whole-0.log,4898,repeated_observation,occurrences,4
+u-spin-pilots-2d3e-20261006/whole-0.log,4898,repeated_observation,last_source_line,4901
+u-spin-pilots-2d3e-20261006/whole-0.log,264,observation,text,indirect_candidates	__traceiter_x86_fpu_xstate_check_failed	263	388	type
+u-spin-pilots-2d3e-20261006/whole-0.log,278,observation,text,indirect_candidates	__do_trace_x86_fpu_xstate_check_failed	277	740	static:__SCK__tp_func_x86_fpu_xstate_check_failed:type
+u-spin-pilots-2d3e-20261006/whole-0.log,727,observation,text,indirect_candidates	hw_failure_emergency_action_func	726	161	type
+u-spin-pilots-2d3e-20261006/whole-0.log,1564,observation,text,indirect_candidates	__traceiter_bpf_xdp_link_attach_failed	1563	388	type
+u-spin-pilots-2d3e-20261006/whole-0.log,1802,observation,text,indirect_candidates	bpf_ebpfos_component_pointer_result	1801	807	type
+u-spin-pilots-2d3e-20261006/whole-0.log,1804,observation,text,indirect_candidates	ebpfos_step_result_reset	1803	807	type
+u-spin-pilots-2d3e-20261006/whole-0.log,2051,observation,text,indirect_candidates	__traceiter_mm_vmscan_kswapd_reclaim_fail	2050	35	type
+u-spin-pilots-2d3e-20261006/whole-0.log,2061,observation,text,indirect_candidates	__do_trace_mm_vmscan_kswapd_reclaim_fail	2060	27	static:__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail:type
+u-spin-pilots-2d3e-20261006/whole-0.log,2087,observation,text,indirect_candidates	__traceiter_percpu_alloc_percpu_fail	2086	4	type
+u-spin-pilots-2d3e-20261006/whole-0.log,2090,observation,text,indirect_candidates	__do_trace_percpu_alloc_percpu_fail	2089	2	static:__SCK__tp_func_percpu_alloc_percpu_fail:type
+u-spin-pilots-2d3e-20261006/whole-0.log,2940,observation,text,indirect_candidates	tty_ldisc_failto	2939	2	struct.tty_ldisc_ops:2
+u-spin-pilots-2d3e-20261006/whole-0.log,3619,observation,text,indirect_candidates	input_pass_values	3618	74	type
+u-spin-pilots-2d3e-20261006/whole-0.log,3620,observation,text,indirect_candidates	input_pass_values	3619	74	type
+u-spin-pilots-2d3e-20261006/whole-0.log,4734,observation,text,module_asm_call	trace_event_raw_event_bpf_xdp_link_attach_failed	preempt_schedule_notrace_thunk	preempt_schedule_notrace_thunk
+u-spin-pilots-2d3e-20261006/whole-0.log,4735,observation,text,module_asm_call	perf_trace_bpf_xdp_link_attach_failed	preempt_schedule_notrace_thunk	preempt_schedule_notrace_thunk
+u-spin-pilots-2d3e-20261006/whole-0.log,4898,observation,text,module_asm_call	bpf_selem_unlink_nofail	preempt_schedule_thunk	preempt_schedule_thunk
+u-spin-pilots-2d3e-20261006/whole-0.log,5150,observation,text,module_asm_call	trace_event_raw_event_mm_vmscan_kswapd_reclaim_fail	preempt_schedule_notrace_thunk	preempt_schedule_notrace_thunk
+u-spin-pilots-2d3e-20261006/whole-0.log,5151,observation,text,module_asm_call	perf_trace_mm_vmscan_kswapd_reclaim_fail	preempt_schedule_notrace_thunk	preempt_schedule_notrace_thunk
+u-spin-pilots-2d3e-20261006/whole-0.log,5193,observation,text,module_asm_call	trace_event_raw_event_percpu_alloc_percpu_fail	preempt_schedule_notrace_thunk	preempt_schedule_notrace_thunk
+u-spin-pilots-2d3e-20261006/whole-0.log,5194,observation,text,module_asm_call	perf_trace_percpu_alloc_percpu_fail	preempt_schedule_notrace_thunk	preempt_schedule_notrace_thunk
+u-spin-pilots-2d3e-20261006/whole-0.log,5777,observation,text,module_asm_call	input_pass_values	preempt_schedule_thunk	preempt_schedule_thunk
+u-spin-pilots-2d3e-20261006/guest-command.json,0,json,.length,18
+u-spin-pilots-2d3e-20261006/guest-command.json,0,json,[0],qemu-system-x86_64
+u-spin-pilots-2d3e-20261006/guest-command.json,0,json,[1],-enable-kvm
+u-spin-pilots-2d3e-20261006/guest-command.json,0,json,[2],-machine
+u-spin-pilots-2d3e-20261006/guest-command.json,0,json,[3],q35
+u-spin-pilots-2d3e-20261006/guest-command.json,0,json,[4],-cpu
+u-spin-pilots-2d3e-20261006/guest-command.json,0,json,[5],host
+u-spin-pilots-2d3e-20261006/guest-command.json,0,json,[6],-smp
+u-spin-pilots-2d3e-20261006/guest-command.json,0,json,[7],4
+u-spin-pilots-2d3e-20261006/guest-command.json,0,json,[8],-m
+u-spin-pilots-2d3e-20261006/guest-command.json,0,json,[9],3072
+u-spin-pilots-2d3e-20261006/guest-command.json,0,json,[10],-kernel
+u-spin-pilots-2d3e-20261006/guest-command.json,0,json,[11],/workspaces/repository/.build/u-spin-pilots-2d3e/runtime-inputs/native-image/arch/x86/boot/bzImage
+u-spin-pilots-2d3e-20261006/guest-command.json,0,json,[12],-initrd
+u-spin-pilots-2d3e-20261006/guest-command.json,0,json,[13],/workspaces/repository/.build/u-spin-pilots-2d3e/admission/initramfs.cpio.gz
+u-spin-pilots-2d3e-20261006/guest-command.json,0,json,[14],-append
+u-spin-pilots-2d3e-20261006/guest-command.json,0,json,[15],"console=ttyS0 earlycon=uart,io,0x3f8,115200 init=/init panic=-1 loglevel=4 nokaslr"
+u-spin-pilots-2d3e-20261006/guest-command.json,0,json,[16],-nographic
+u-spin-pilots-2d3e-20261006/guest-command.json,0,json,[17],-no-reboot

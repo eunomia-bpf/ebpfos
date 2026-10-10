@@ -1,0 +1,46 @@
+# u-tagged-btf-fix-20261006.tar.gz
+
+Recorded 2026-10-10 from `results/u-tagged-btf-fix-20261006.tar.gz`. Run date 2026-10-06 (name); lane U; stored allocation 94,208 bytes.
+
+The existing committed analysis describes the experiment and its inputs:
+
+From [experiments/u-imports/EFFECT-BTF-RECONCILIATION.md](../../../experiments/u-imports/EFFECT-BTF-RECONCILIATION.md):
+
+> The final-image table now emits **two raw-spinlock pairs and four kfunc IDs**,
+> matching the generated definitions used for the instrumented image byte for
+> byte. The image SHA-256 is
+> `b52235807a62030c9f800fa9785af05dd21f60b30e9f4b75fbafd26e0a2e6cc1`.
+> Host evidence, BTF records, build command and logs:
+> `results/u-tagged-btf-fix-20261006.tar.gz`. The 981-root matching-image
+> codegen and four-vCPU stock-KVM admission are running separately in
+> `results/u-tagged-context-20261005/`; this step has **no measured admission
+> or composition delta yet**. The latest completed U round remains 761
+> compiled / 20 admitted / 17 clean running on the older 1,009-root dd9ff
+> cohort, which is not a same-image control for this change.
+
+No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+
+Observed results (source statements, including failed attempts):
+
+- `u-tagged-btf-fix-20261006/native-build-3.log.gz`: vmlinux.o: warning: objtool: .eh_frame+0xc6e0: data relocation to !ENDBR: __do_trace_x86_fpu_xstate_check_failed+0x0
+- `u-tagged-btf-fix-20261006/native-build-3.log.gz`: vmlinux.o: warning: objtool: .eh_frame+0x5ac9c: data relocation to !ENDBR: bpf_selem_unlink_nofail+0x0
+- `u-tagged-btf-fix-20261006/native-build-3.log.gz`: vmlinux.o: warning: objtool: .eh_frame+0x6e298: data relocation to !ENDBR: __do_trace_mm_vmscan_kswapd_reclaim_fail+0x0
+- `u-tagged-btf-fix-20261006/native-build-3.log.gz`: Ignoring variable 'TRACE_SYSTEM____GFP_NOFAIL_BIT': DWARF has no matching ELF storage
+- `u-tagged-btf-fix-20261006/native-build-3.log.gz`: Kernel: arch/x86/boot/bzImage is ready  (#2)
+- `u-tagged-btf-fix-20261006/pairs.tsv`: rows=3
+
+The extract contains 112 observation/field/table rows from 2 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+
+Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
+
+Inspection listed 12 regular files and read 11 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+
+Reader inspection version: 8.
+
+Extraction limitations; raw is retained for further review:
+
+- u-tagged-btf-fix-20261006/pairs.tsv: no unambiguous named header; cells retained by position, column meanings need review
+
+CSV extracts: [u-tagged-btf-fix-20261006.tar.gz.001.csv](u-tagged-btf-fix-20261006.tar.gz.001.csv).

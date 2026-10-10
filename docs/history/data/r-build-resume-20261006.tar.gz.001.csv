@@ -1,0 +1,16 @@
+member,line_in_preview,record,key,value
+r-build-resume-20261006/diagnostic.json,0,json,host_diagnostic,true
+r-build-resume-20261006/diagnostic.json,0,json,active_results,results/m2-unified-c850-20261006
+r-build-resume-20261006/diagnostic.json,0,json,partial_rows,408
+r-build-resume-20261006/diagnostic.json,0,json,stages.built,301
+r-build-resume-20261006/diagnostic.json,0,json,stages.codegen,67
+r-build-resume-20261006/diagnostic.json,0,json,stages.entry,31
+r-build-resume-20261006/diagnostic.json,0,json,stages.extract,7
+r-build-resume-20261006/diagnostic.json,0,json,stages.lower,2
+r-build-resume-20261006/diagnostic.json,0,json,rejection,incomplete build: cannot reuse a partial cohort
+r-build-resume-20261006/diagnostic.json,0,json,latest_execution,results/r-guest-deadline-20261006.tar.gz
+r-build-resume-20261006/diagnostic.json,0,json,compiled,755
+r-build-resume-20261006/diagnostic.json,0,json,admitted,23
+r-build-resume-20261006/diagnostic.json,0,json,composed,21
+r-build-resume-20261006/diagnostic.json,0,json,new_execution,false
+r-build-resume-20261006/host-tests.log,4,observation,text,"...{""cohort"": 2, ""paired_baseline"": false, ""seed_admitted_names"": 2, ""baseline_compiled"": null, ""compiled"": 2, ""baseline_admitted"": null, ""admitted"": 1, ""running"": 0, ""compiled_calls"": 0, ""fallbacks"": 0, ""native_control_equal"": true}"

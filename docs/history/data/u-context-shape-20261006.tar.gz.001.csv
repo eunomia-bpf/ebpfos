@@ -1,0 +1,10 @@
+member,line_in_preview,record,key,value
+u-context-shape-20261006/post_entry_before.symbols.txt,5,observation,text,U bpf_ebpfos_component_pointer_result
+u-context-shape-20261006/post_entry_shape.symbols.txt,5,observation,text,U bpf_ebpfos_component_pointer_result
+u-context-shape-20261006/wrong_address.symbols.txt,5,observation,text,U bpf_ebpfos_component_pointer_result
+u-context-shape-20261006/manifest.json,0,json,pin,9acfc86b3
+u-context-shape-20261006/manifest.json,0,json,unit,___task_rq_lock (4304)
+u-context-shape-20261006/manifest.json,0,json,post_entry,"after BTF type, entry, publish, early section, and machine LLVM passes"
+u-context-shape-20261006/manifest.json,0,json,image_sha256,347b8170534432798c10e49ea022370da4998710b43ce1bc54199ad5bd65817b
+u-context-shape-20261006/manifest.json,0,json,result,metadata prototype nodes are cloned by entry passes; BTF object shape and exact native address allow acquire/release lowering; changed address does not
+u-context-shape-20261006/manifest.json,0,json,scope,host LLVM verification only; stock admission pending

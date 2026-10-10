@@ -1,0 +1,5 @@
+member,line_in_preview,record,key,value
+u-cut-direct-pairs-20261006/manifest.json,0,json,pin,9acfc86b3
+u-cut-direct-pairs-20261006/manifest.json,0,json,image_sha256,347b8170534432798c10e49ea022370da4998710b43ce1bc54199ad5bd65817b
+u-cut-direct-pairs-20261006/manifest.json,0,json,unit,list_lru_del (11854)
+u-cut-direct-pairs-20261006/manifest.json,0,json,claim,"fixed-address direct-native lock pair is rewritten; changed exact-image address refuses rewrite; host proof only, no guest admission claim"

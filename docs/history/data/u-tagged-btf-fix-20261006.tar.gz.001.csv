@@ -1,0 +1,113 @@
+member,line_in_preview,record,key,value
+u-tagged-btf-fix-20261006/native-build-3.log.gz,11636,repeated_observation,occurrences,4
+u-tagged-btf-fix-20261006/native-build-3.log.gz,11636,repeated_observation,last_source_line,11838
+u-tagged-btf-fix-20261006/native-build-3.log.gz,11637,repeated_observation,occurrences,4
+u-tagged-btf-fix-20261006/native-build-3.log.gz,11637,repeated_observation,last_source_line,11839
+u-tagged-btf-fix-20261006/native-build-3.log.gz,11638,repeated_observation,occurrences,4
+u-tagged-btf-fix-20261006/native-build-3.log.gz,11638,repeated_observation,last_source_line,11840
+u-tagged-btf-fix-20261006/native-build-3.log.gz,11639,repeated_observation,occurrences,4
+u-tagged-btf-fix-20261006/native-build-3.log.gz,11639,repeated_observation,last_source_line,11841
+u-tagged-btf-fix-20261006/native-build-3.log.gz,4872,observation,text,vmlinux.o: warning: objtool: .eh_frame+0xc6e0: data relocation to !ENDBR: __do_trace_x86_fpu_xstate_check_failed+0x0
+u-tagged-btf-fix-20261006/native-build-3.log.gz,6668,observation,text,vmlinux.o: warning: objtool: .eh_frame+0x5ac9c: data relocation to !ENDBR: bpf_selem_unlink_nofail+0x0
+u-tagged-btf-fix-20261006/native-build-3.log.gz,7077,observation,text,vmlinux.o: warning: objtool: .eh_frame+0x6e298: data relocation to !ENDBR: __do_trace_mm_vmscan_kswapd_reclaim_fail+0x0
+u-tagged-btf-fix-20261006/native-build-3.log.gz,7152,observation,text,vmlinux.o: warning: objtool: .eh_frame+0x72140: data relocation to !ENDBR: __do_trace_percpu_alloc_percpu_fail+0x0
+u-tagged-btf-fix-20261006/native-build-3.log.gz,8316,observation,text,vmlinux.o: warning: objtool: .eh_frame+0xbafb8: data relocation to !ENDBR: tty_ldisc_failto+0x0
+u-tagged-btf-fix-20261006/native-build-3.log.gz,8499,observation,text,vmlinux.o: warning: objtool: .eh_frame+0xc391c: data relocation to !ENDBR: __dev_probe_failed+0x0
+u-tagged-btf-fix-20261006/native-build-3.log.gz,8590,observation,text,vmlinux.o: warning: objtool: .eh_frame+0xc9ef8: data relocation to !ENDBR: input_pass_values+0x0
+u-tagged-btf-fix-20261006/native-build-3.log.gz,8656,observation,text,vmlinux.o: warning: objtool: .eh_frame+0xcd4e4: data relocation to !ENDBR: alps_passthrough_mode_v2+0x0
+u-tagged-btf-fix-20261006/native-build-3.log.gz,8663,observation,text,vmlinux.o: warning: objtool: .eh_frame+0xcd62c: data relocation to !ENDBR: alps_passthrough_mode_v3+0x0
+u-tagged-btf-fix-20261006/native-build-3.log.gz,11545,observation,text,Ignoring variable 'ebpfos_result_service_ids': DWARF has no matching ELF storage
+u-tagged-btf-fix-20261006/native-build-3.log.gz,11636,observation,text,Ignoring variable '__TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT': DWARF has no matching ELF storage
+u-tagged-btf-fix-20261006/native-build-3.log.gz,11637,observation,text,Ignoring variable 'TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT': DWARF has no matching ELF storage
+u-tagged-btf-fix-20261006/native-build-3.log.gz,11638,observation,text,Ignoring variable '__TRACE_SYSTEM____GFP_NOFAIL_BIT': DWARF has no matching ELF storage
+u-tagged-btf-fix-20261006/native-build-3.log.gz,11639,observation,text,Ignoring variable 'TRACE_SYSTEM____GFP_NOFAIL_BIT': DWARF has no matching ELF storage
+u-tagged-btf-fix-20261006/native-build-3.log.gz,15539,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#2)
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,.length,4
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[0].length,14
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[0][0],nice
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[0][1],-n
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[0][2],10
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[0][3],make
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[0][4],-C
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[0][5],/workspaces/repository/.build/u-effect-active/work/native/kernel-src
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[0][6],O=/workspaces/repository/.build/u-effect-active/work/native/kernel-build
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[0][7],LLVM=1
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[0][8],PAHOLE=/workspaces/repository/scripts/pahole-globals.sh
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[0][9],LD=/workspaces/repository/scripts/lld-native-vars.sh
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[0][10],EBPFOS_CUT_TRACING_IMPORTS_INCLUDE=/workspaces/repository/.build/u-effect-active/work/authority-bootstrap.inc
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[0][11],EBPFOS_CONTEXT_DEFS_INCLUDE=/workspaces/repository/.build/u-effect-active/tagged-defs.inc
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[0][12],EBPFOS_CONTEXT_IDS_INCLUDE=/workspaces/repository/.build/u-effect-active/tagged-ids.inc
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[0][13],olddefconfig
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[1].length,15
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[1][0],nice
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[1][1],-n
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[1][2],10
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[1][3],make
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[1][4],-C
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[1][5],/workspaces/repository/.build/u-effect-active/work/native/kernel-src
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[1][6],O=/workspaces/repository/.build/u-effect-active/work/native/kernel-build
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[1][7],LLVM=1
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[1][8],PAHOLE=/workspaces/repository/scripts/pahole-globals.sh
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[1][9],LD=/workspaces/repository/scripts/lld-native-vars.sh
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[1][10],EBPFOS_CUT_TRACING_IMPORTS_INCLUDE=/workspaces/repository/.build/u-effect-active/work/authority-bootstrap.inc
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[1][11],EBPFOS_CONTEXT_DEFS_INCLUDE=/workspaces/repository/.build/u-effect-active/tagged-defs.inc
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[1][12],EBPFOS_CONTEXT_IDS_INCLUDE=/workspaces/repository/.build/u-effect-active/tagged-ids.inc
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[1][13],-j4
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[1][14],prepare
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[2].length,15
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[2][0],nice
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[2][1],-n
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[2][2],10
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[2][3],make
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[2][4],-C
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[2][5],/workspaces/repository/.build/u-effect-active/work/native/kernel-src
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[2][6],O=/workspaces/repository/.build/u-effect-active/work/native/kernel-build
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[2][7],LLVM=1
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[2][8],PAHOLE=/workspaces/repository/scripts/pahole-globals.sh
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[2][9],LD=/workspaces/repository/scripts/lld-native-vars.sh
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[2][10],EBPFOS_CUT_TRACING_IMPORTS_INCLUDE=/workspaces/repository/.build/u-effect-active/work/authority-bootstrap.inc
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[2][11],EBPFOS_CONTEXT_DEFS_INCLUDE=/workspaces/repository/.build/u-effect-active/tagged-defs.inc
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[2][12],EBPFOS_CONTEXT_IDS_INCLUDE=/workspaces/repository/.build/u-effect-active/tagged-ids.inc
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[2][13],M=/workspaces/repository/.build/u-effect-active/work/native/owner
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[2][14],cohort_bindings.o
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[3].length,17
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[3][0],nice
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[3][1],-n
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[3][2],10
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[3][3],make
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[3][4],-C
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[3][5],/workspaces/repository/.build/u-effect-active/work/native/kernel-src
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[3][6],O=/workspaces/repository/.build/u-effect-active/work/native/kernel-build
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[3][7],LLVM=1
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[3][8],PAHOLE=/workspaces/repository/scripts/pahole-globals.sh
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[3][9],LD=/workspaces/repository/scripts/lld-native-vars.sh
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[3][10],EBPFOS_CUT_TRACING_IMPORTS_INCLUDE=/workspaces/repository/.build/u-effect-active/work/authority-bootstrap.inc
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[3][11],EBPFOS_CONTEXT_DEFS_INCLUDE=/workspaces/repository/.build/u-effect-active/tagged-defs.inc
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[3][12],EBPFOS_CONTEXT_IDS_INCLUDE=/workspaces/repository/.build/u-effect-active/tagged-ids.inc
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[3][13],-j4
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[3][14],KCFLAGS=-fpass-plugin=/workspaces/repository/.build/u-effect-active/compiler/route_entry.so -fpass-plugin=/workspaces/repository/.build/u-effect-active/compiler/route_binding.so -fpass-plugin=/workspaces/repository/.build/u-effect-active/compiler/route_registry.so
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[3][15],KBUILD_VMLINUX_OBJS=built-in.a lib/lib.a arch/x86/lib/lib.a /workspaces/repository/.build/u-effect-active/work/native/owner/cohort_bindings.o
+u-tagged-btf-fix-20261006/native-build-command.json,0,json,[3][16],bzImage
+u-tagged-btf-fix-20261006/pairs.tsv,0,json,rows,3
+u-tagged-btf-fix-20261006/pairs.tsv,0,json,columns.length,3
+u-tagged-btf-fix-20261006/pairs.tsv,0,json,columns[0],column_1
+u-tagged-btf-fix-20261006/pairs.tsv,0,json,columns[1],column_2
+u-tagged-btf-fix-20261006/pairs.tsv,0,json,columns[2],column_3
+u-tagged-btf-fix-20261006/pairs.tsv,0,json,malformed_rows,0
+u-tagged-btf-fix-20261006/pairs.tsv,0,json,header_recognized,false
+u-tagged-btf-fix-20261006/pairs.tsv,0,json,schema_known,false
+u-tagged-btf-fix-20261006/pairs.tsv,0,json,schema_source,unknown
+u-tagged-btf-fix-20261006/pairs.tsv,0,json,outcomes.length,0
+u-tagged-btf-fix-20261006/pairs.tsv,0,json,small_rows.length,3
+u-tagged-btf-fix-20261006/pairs.tsv,0,json,small_rows[0].length,3
+u-tagged-btf-fix-20261006/pairs.tsv,0,json,small_rows[0][0],acquire
+u-tagged-btf-fix-20261006/pairs.tsv,0,json,small_rows[0][1],release
+u-tagged-btf-fix-20261006/pairs.tsv,0,json,small_rows[0][2],pointer_type
+u-tagged-btf-fix-20261006/pairs.tsv,0,json,small_rows[1].length,3
+u-tagged-btf-fix-20261006/pairs.tsv,0,json,small_rows[1][0],_raw_spin_lock
+u-tagged-btf-fix-20261006/pairs.tsv,0,json,small_rows[1][1],_raw_spin_unlock
+u-tagged-btf-fix-20261006/pairs.tsv,0,json,small_rows[1][2],struct raw_spinlock
+u-tagged-btf-fix-20261006/pairs.tsv,0,json,small_rows[2].length,3
+u-tagged-btf-fix-20261006/pairs.tsv,0,json,small_rows[2][0],_raw_spin_lock_irq
+u-tagged-btf-fix-20261006/pairs.tsv,0,json,small_rows[2][1],_raw_spin_unlock_irq
+u-tagged-btf-fix-20261006/pairs.tsv,0,json,small_rows[2][2],struct raw_spinlock

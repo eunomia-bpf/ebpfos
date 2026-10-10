@@ -1,0 +1,8 @@
+member,line_in_preview,record,key,value
+r-build-retention-20261006/retention.json,0,json,expanded_objects,790
+r-build-retention-20261006/retention.json,0,json,archives.objects.archive,/workspaces/repository/.build/r-current-round/unified/objects.tar.gz
+r-build-retention-20261006/retention.json,0,json,archives.objects.bytes,212291977
+r-build-retention-20261006/retention.json,0,json,metric_change.built,0
+r-build-retention-20261006/retention.json,0,json,metric_change.admitted,0
+r-build-retention-20261006/retention.json,0,json,metric_change.running,0
+r-build-retention-20261006/retention.json,0,json,execution_evidence,results/r-unified-6531-20261006.tar.gz
