@@ -1,0 +1,47 @@
+source,offset,inserted_fragment
+checks.txt.gz,0,"libbpf: elf: skipping unrecognized data section(4) .stack_sizes
+"
+checks.txt.gz,64,"libbpf: elf: skipping relo section(5) .rel.stack_sizes for section(4) .stack_sizes
+"
+checks.txt.gz,147,"libbpf: elf: skipping unrecognized data section(8) .stack_sizes
+"
+checks.txt.gz,211,"libbpf: elf: skipping relo section(9) .rel.stack_sizes for section(8) .stack_sizes
+"
+checks.txt.gz,294,"libbpf: prog 'raw1_entry': BPF program load failed: -EACCES
+"
+checks.txt.gz,354,"libbpf: prog 'raw1_entry': failed to load: -EACCES
+"
+checks.txt.gz,405,"libbpf: failed to load object '/objects/0.o'
+"
+checks.txt.gz,450,"libbpf: elf: skipping unrecognized data section(4) .stack_sizes
+"
+checks.txt.gz,514,"libbpf: elf: skipping relo section(5) .rel.stack_sizes for section(4) .stack_sizes
+"
+checks.txt.gz,597,"libbpf: elf: skipping unrecognized data section(8) .stack_sizes
+"
+checks.txt.gz,661,"libbpf: elf: skipping relo section(9) .rel.stack_sizes for section(8) .stack_sizes
+"
+checks.txt.gz,4840,"libbpf: elf: skipping unrecognized data section(4) .stack_sizes
+"
+checks.txt.gz,4904,"libbpf: elf: skipping relo section(5) .rel.stack_sizes for section(4) .stack_sizes
+"
+checks.txt.gz,4987,"libbpf: elf: skipping unrecognized data section(8) .stack_sizes
+"
+checks.txt.gz,5051,"libbpf: elf: skipping relo section(9) .rel.stack_sizes for section(8) .stack_sizes
+"
+checks.txt.gz,5134,"libbpf: elf: skipping unrecognized data section(4) .stack_sizes
+"
+checks.txt.gz,5198,"libbpf: elf: skipping relo section(5) .rel.stack_sizes for section(4) .stack_sizes
+"
+checks.txt.gz,5281,"libbpf: elf: skipping unrecognized data section(8) .stack_sizes
+"
+checks.txt.gz,5345,"libbpf: elf: skipping relo section(9) .rel.stack_sizes for section(8) .stack_sizes
+"
+checks.txt.gz,9524,"libbpf: elf: skipping unrecognized data section(4) .stack_sizes
+"
+checks.txt.gz,9588,"libbpf: elf: skipping relo section(5) .rel.stack_sizes for section(4) .stack_sizes
+"
+checks.txt.gz,9671,"libbpf: elf: skipping unrecognized data section(8) .stack_sizes
+"
+checks.txt.gz,9735,"libbpf: elf: skipping relo section(9) .rel.stack_sizes for section(8) .stack_sizes
+"

@@ -1,34 +1,17 @@
-# proto-bpf-record-loop-continuation-20261010
+# Stock verification and execution of saved record-loop state
 
-Recorded 2026-10-10 from `results/proto-bpf-record-loop-continuation-20261010`. Run date 2026-10-10 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/proto-bpf-record-loop-continuation-20261010/`. Clang/LLVM 18.1.3 builds BPF v3 C entries and native counterparts with optimization, debug information, no jump tables and no strict-overflow assumption; a C++ libbpf harness runs in one one-vCPU KVM guest with canonical Linux 7.1.8 #10, built October 6. Stock verifier, JIT and budgets remain unchanged. Entries reload scalar continuation fields from known data-map storage, use a static record-pointer dispatcher and call global recurrences.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is proto bpf record loop continuation 20261010. The commands, tables and diagnostics below define the recoverable scope.
+The [admission extract](proto-bpf-record-loop-continuation-20261010.admission.csv) shows the unchecked one-visit step rejecting on an unbounded command cursor, rather than processed-work exhaustion. Checked quanta of 1/4/16/40 admit after capturing and checking `cursor <= end <= 255`. These checks define the fixture's public state domain; they are not a source-derived Linux precondition or an automatic compiler repair. Successful logs retain aggregate work, without full paths or per-function verification costs.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+The [workload checks](proto-bpf-record-loop-continuation-20261010.checks.csv), [malformed-state controls](proto-bpf-record-loop-continuation-20261010.negatives.csv) and [execution summary](proto-bpf-record-loop-continuation-20261010.execution.csv) preserve native/BPF final and reentry-boundary comparisons against the single-visit oracle. Accepted BPF and native forms agree on scalar progress and unchanged inputs; malformed states return without effects. Rejected unchecked BPF never executes. Zero-count and already-completed entries are no-ops. These are untimed syscall-triggered checks, not a measurement of compiled-runtime reentry.
 
-Observed results (source statements, including failed attempts):
+The [optimized signatures](proto-bpf-record-loop-continuation-20261010.signatures.csv) distinguish source BTF from physical arguments: LLVM specializes each static step's constant map address away while retaining variable field loads. Record dispatchers keep their physical pointer argument. This is scalar continuation in known map storage, not independent typed-pointer transport. The [cursor-domain lesson](../../lessons/px2-bpf-continuation-needs-cursor-domain.md) keeps that distinction.
 
-- `proto-bpf-record-loop-continuation-20261010/collector-failure.txt.gz`: Initial extraction: ValueError: dictionary update sequence element #7 has length 1; 2 is required
-- `proto-bpf-record-loop-continuation-20261010/checks.txt.gz`: libbpf: prog 'raw1_entry': BPF program load failed: -EACCES
-- `proto-bpf-record-loop-continuation-20261010/checks.txt.gz`: libbpf: prog 'raw1_entry': failed to load: -EACCES
-- `proto-bpf-record-loop-continuation-20261010/btf-functions.csv.gz`: numeric.arg_count.min=1.0
-- `proto-bpf-record-loop-continuation-20261010/btf-functions.csv.gz`: numeric.arg_count.max=2.0
-- `proto-bpf-record-loop-continuation-20261010/btf-functions.csv.gz`: numeric.arg_count.sum=31.0
+The [host reader attempts](proto-bpf-record-loop-continuation-20261010.host-reader.csv) retain two failures before the corrected BTF reader handles void return type zero before concrete-type resolution. No BPF fixture was rebuilt for that reporting fix; the [void-sentinel lesson](../../lessons/btf-void-return-classification.md) applies. Initial extraction also failed when libbpf stderr split existing workload text. The [removed spans](proto-bpf-record-loop-continuation-20261010.stderr-spans.csv) preserve exact original offsets and fragments; removing them only in a parsing view matches the retained recovered stdout without supplying any data. The [mixed-stream lesson](../../lessons/stderr-contaminated-data-table.md) applies.
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+Current assessment: bounding step work does not establish bounds for a reloaded cursor. The changed entry contract and single-visit countdown differ from the earlier grouped whole-loop experiment, so this is not an isolated splitting-cost comparison or a general threshold. No BPF cycle timing, intermediate-effect/fault/concurrency proof, lock/IRQ/RCU continuation rule, original Linux body admission or WK gain follows.
 
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
-Inspection listed 203 regular files and read 6 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-CSV extracts: [proto-bpf-record-loop-continuation-20261010.001.csv](proto-bpf-record-loop-continuation-20261010.001.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.

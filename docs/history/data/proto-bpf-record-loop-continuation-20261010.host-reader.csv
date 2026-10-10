@@ -1,0 +1,4 @@
+attempt,source,rc,completed_function_rows
+initial,first-btf-reader-output.gz,5,9
+void-check-only,second-btf-reader-output.gz,5,9
+corrected,btf-reader-output.gz,0,23

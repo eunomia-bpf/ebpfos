@@ -1,0 +1,2 @@
+source,guest,rc,stage,admitted,correct_batches,native_batches,native_boundaries,bpf_boundaries,negatives
+results.json.gz,"[""Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux""]",0,bpf-record-loop-continuation,4,16384,20480,1246816,720464,20

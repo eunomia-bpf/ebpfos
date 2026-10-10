@@ -1,0 +1,6 @@
+source,parsing_view_line,entry,rc,errno,processed,limit,max_states_per_insn,total_states,peak_states,mark_read,translated_slots,jit_bytes
+checks.txt.gz,1,raw1,-13,13,31,1000000,0,2,2,0,,
+checks.txt.gz,18,checked1,0,22,3987,1000000,4,81,81,0,662,3942
+checks.txt.gz,40,checked4,0,22,4660,1000000,4,109,109,0,680,4013
+checks.txt.gz,62,checked16,0,22,10012,1000000,10,211,163,0,680,4013
+checks.txt.gz,84,checked40,0,22,17961,1000000,23,489,186,0,680,4013
