@@ -88,8 +88,11 @@ int main(int argc, char **argv) {
     if (columns.size() != 4 || columns[3] != "same_ir_function") continue;
     Function *root = module->getFunction(columns[1]);
     Function *target = module->getFunction(columns[2]);
-    if (!root || !target || root->isDeclaration() || target->isDeclaration()) {
-      errs() << "missing defined IR function in " << line << '\n';
+    // The source use of an imported callback is observable without its body.
+    // File assembly can supply that body later; requiring it here prevents
+    // this diagnostic from explaining the very import it is tracing.
+    if (!root || !target || root->isDeclaration()) {
+      errs() << "missing defined root or callback symbol in " << line << '\n';
       return 1;
     }
     std::set<std::tuple<std::string, std::string, std::string>> uses;

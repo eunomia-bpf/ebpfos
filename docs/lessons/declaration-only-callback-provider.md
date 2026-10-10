@@ -8,6 +8,15 @@ On October 4 at 22:57 UTC, 41cde869 removed the declaration-only ftrace_stub fro
 
 ## Root cause
 
+On 2026-10-10 the source-use audit hit the opposite diagnostic restriction:
+it refused to trace `ftrace_stub` because canonical IR contains a declaration,
+although WK's assembly phase supplies its compiled body. The repaired C++
+audit observes symbol uses without claiming a provider. Twelve preceding rows
+stay identical; it completes 34 selected roots, of which 30 directly reference
+globals with the callback initializer. [Scoped analysis and CSV](../../experiments/sc-static-calls/CODE-ADDRESS-IMPORTS.md)
+cite `results/sc-code-address-imports-20261010.tar.gz`. This is a host diagnostic
+repair, with no new stock admission, closed target set or execution claim.
+
 The generator added every assigned table's callback symbols to member_set without using the PPLAN signature record's import/definition kind. The source repair collects all kinds per symbol and excludes a symbol only when its set is exactly import. Inference: symbol presence in a slot was treated as presence of its body. A declaration in one unit must also not erase a genuine definition in another. [Whole dated status](https://github.com/eunomia-bpf/ebpfos/blob/41cde869/experiments/m3-components/STATUS.md), [source repair and cross-unit controls](https://github.com/eunomia-bpf/ebpfos/commit/41cde869), [whole README contract](https://github.com/eunomia-bpf/ebpfos/blob/41cde869/experiments/m3-components/README.md).
 
 ## Options and trade-offs
