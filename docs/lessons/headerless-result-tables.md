@@ -27,3 +27,10 @@ Positional retention is less convenient and preserves the actual cells.
 The report reader is [results-records.py](../../scripts/results-records.py).
 The publication-before-deletion rule remains in
 [AGENTS.md](../../AGENTS.md); LS owns the lesson index.
+
+The initial audit corrected 198 confirmed headerless tables in 59 runs. In
+38 of those runs, raw had already been removed after the earlier records were
+pushed. Each affected analysis now links its header-audit CSV, distinguishes
+restored first records from later inferred-key coordinates, and identifies
+possible duplicate-key loss. Cleanup was held during this audit. These counts
+refer to that audit snapshot, not a claim that every later table was reviewed.

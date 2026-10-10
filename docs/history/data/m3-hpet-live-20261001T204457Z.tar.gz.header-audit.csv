@@ -1,0 +1,3 @@
+member,old_count_excluding_first,corrected_records,first_data_record,duplicate_inferred_keys,recovery_limit,raw_status
+m3-hpet-live-20261001T204457Z/irq/x86/sources/drivers/char/hpet/forms.tsv,81,82,"[""module_asm"", ""LnNlY3Rpb24JIi5pbml0Y2FsbDYuaW5pdCIsICJhIgkJ"", """", """", ""<module>"", ""1"", ""module""]",1,some later cells may have been overwritten by duplicate inferred keys,raw already removed; no fresh reread
+m3-hpet-live-20261001T204457Z/irq/route.tsv,0,1,"[""hpet_interrupt"", ""hpet_lock"", ""0"", ""48"", ""96"", ""8"", ""32"", ""32"", ""40"", ""64"", ""72"", ""8"", ""14"", ""14""]",1,first record restored; later cells retain inferred-key coordinates,raw already removed; no fresh reread

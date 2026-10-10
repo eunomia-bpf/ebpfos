@@ -26,6 +26,20 @@ FIELDS = ["run", "bytes", "allocated_bytes", "date", "date_source", "lane",
           "freed_bytes"]
 
 
+def named_header(cells):
+    known = {"function", "name", "symbol", "root", "status", "verdict", "result", "admitted", "cause",
+             "failure", "kind", "category", "opcode", "idiom", "reason", "pass", "fail", "index", "id",
+             "variant", "mode", "case", "phase", "count", "value", "type", "field", "offset", "size",
+             "bytes", "time", "elapsed", "duration", "component", "path", "source", "operation", "seq",
+             "cpu", "event", "number", "module", "site", "caller", "callee", "experiment", "metric",
+             "item", "target", "table", "object", "import", "link_unit", "pattern", "semantic_class",
+             "form_id", "form_sha256", "object_type", "type_version", "entry", "program", "test"}
+    if not cells or not all(cells) or len(set(cells)) != len(cells):
+        return False
+    identifiers = all(re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*", h) for h in cells)
+    return identifiers and cells[0].lower() in known
+
+
 def utc(timestamp):
     return dt.datetime.fromtimestamp(timestamp, dt.timezone.utc).isoformat()
 
@@ -158,9 +172,20 @@ def inspect(names):
                         reader = csv.reader((line.decode("utf-8", errors="replace") for line in stream),
                                             delimiter="\t" if base.endswith(".tsv") else ",")
                         first = next(reader, [])
-                        recognized = sum(bool(re.fullmatch(r"(?:function|name|symbol|root|status|verdict|result|admitted|cause|failure|kind|category|opcode|idiom|reason|pass|fail|index|id|variant|mode|case|phase|count|value|type|field|offset|size|bytes|time|elapsed|duration|.*_(?:ns|us|ms|count|bytes|insns))", h, re.I)) for h in first)
-                        has_header = bool(first) and recognized >= 2 and all(first) and len(set(first)) == len(first)
+                        has_header = named_header(first)
                         header = first if has_header else [f"column_{i+1}" for i in range(len(first))]
+                        schema_known = has_header
+                        variable_width = False
+                        schema_source = "named header" if has_header else "unknown"
+                        if not has_header and len(first) == 7 and first[0] in {"module_asm", "asm", "intrinsic"}:
+                            header = ["kind", "asm_or_intrinsic_b64", "constraints_b64", "signature_b64", "function", "side_effect", "call_kind"]
+                            schema_known = True
+                            schema_source = "tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py"
+                        elif not has_header and first and first[0] == "E2IR":
+                            header = ["marker", "record_kind", "module", "function"]
+                            schema_known = True
+                            variable_width = True
+                            schema_source = "tools/ownership/ir_pass.cpp and scale_report.py: read_raw"
                         if not has_header and first:
                             import itertools
                             reader = itertools.chain([first], reader)
@@ -179,7 +204,7 @@ def inspect(names):
                         malformed = 0
                         for cells in reader:
                             count += 1
-                            malformed += int(len(cells) != len(header))
+                            malformed += int(len(cells) < 3 if variable_width else len(cells) != len(header))
                             if count <= 1000:
                                 small_rows.append(cells)
                             for i, h in numeric_fields:
@@ -204,6 +229,7 @@ def inspect(names):
                                 outcomes.append({h: cells[i] if i < len(cells) else None for i, h in selected_fields})
                     summary = {"rows": count, "columns": header, "malformed_rows": malformed,
                                "header_recognized": has_header,
+                               "schema_known": schema_known, "schema_source": schema_source,
                                "counts": {h: dict(c) for h, c in counters.items()}, "outcomes": outcomes,
                                "numeric": numeric, "small_rows": small_rows if count <= 1000 else []}
                     observations.append((member_name, "table_summary", json.dumps(summary)))
@@ -243,7 +269,7 @@ def inspect(names):
             else:
                 read_member(name, path.stat().st_size, lambda: path.open("rb"))
         output = Path("/tmp") / ("ebpfos-da-" + name.replace("/", "_") + ".json")
-        output.write_text(json.dumps({"run": name, "inspection_version": 3, "members": members, "observations": observations}, indent=2))
+        output.write_text(json.dumps({"run": name, "inspection_version": 4, "members": members, "observations": observations}, indent=2))
         print(name, len(members), "members;", len(observations), "text observations;", output, flush=True)
 
 
@@ -300,7 +326,7 @@ def analyze(names):
                     start = len(values)
                     if kind == "table_summary" and parsed.get("malformed_rows", 0):
                         limitations.append(f"{member}: {parsed['malformed_rows']} rows disagree with the table header")
-                    if kind == "table_summary" and not parsed.get("header_recognized", True):
+                    if kind == "table_summary" and not parsed.get("schema_known", parsed.get("header_recognized", True)):
                         limitations.append(f"{member}: no unambiguous named header; cells retained by position, column meanings need review")
                     def flatten(value, key=""):
                         if isinstance(value, dict):
