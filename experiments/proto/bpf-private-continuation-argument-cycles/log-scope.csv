@@ -1,0 +1,8 @@
+entry,admitted,log_bytes,log_lines,memory_failures,work_limits
+first1,1,178,2,,0
+last1,1,178,2,,0
+first4,1,177,2,,0
+last4,1,177,2,,0
+first16,1,178,2,,0
+last16,1,178,2,,0
+empty,1,97,1,,0
