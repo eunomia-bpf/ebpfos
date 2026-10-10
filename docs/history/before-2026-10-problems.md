@@ -25,7 +25,7 @@ Reading completed: [coverage analysis and 940-path register](before-2026-10-read
 - **06-14:** [Archive hashes were recorded without checking the input](../lessons/recorded-checksum-without-validation.md) — Historical fetch recipe repaired; no corrupted input established.
 - **06-14:** [The summary omitted newly executed policy tests](../lessons/summary-omits-executed-tests.md) — Historical report repaired; full workload execution remains **open**.
 - **06-14:** [Nginx’s default worker owner did not fit the mapped guest filesystem](../lessons/nginx-mapped-guest-ownership.md) — Fixed in the recorded scope.
-- **06-14:** [A runtime checksum was not an independent mutation witness](../lessons/self-reported-forensic-witness.md) — Observation design corrected; review was not an executed mutation experiment.
+- **06-14:** [A runtime checksum was not an independent mutation witness](../lessons/self-reported-forensic-witness.md) — August direct map-byte controls witnessed failed private imports; final summaries were not a timeline or compiled switching proof.
 - **06-14:** [Historical workload reproduction and oracle limits](../lessons/historical-workload-oracles.md) — June 14–August 2; 57 old setup/fixture/application problems summarized. Some external failures remain historically unresolved; these workloads are retired, with no current compiler obligation inferred.
 - **06-15:** [A basename or broad parent rule selected the wrong sibling](../lessons/path-selection-key-scope.md) — Fixed in the recorded scope.
 - **06-15:** [Several policy objects did not establish a need for programmable selection](../lessons/policy-count-without-algorithmic-necessity.md) — Necessity claim withheld; the old selection route was retired.
@@ -186,7 +186,7 @@ Reading completed: [coverage analysis and 940-path register](before-2026-10-read
 - **08-16:** [Overlapping session snapshots were treated as divergent tasks](../lessons/append-only-session-merge-collisions.md) — Identical/prefix versions accepted with originals retained; no lost-task or current image-availability claim.
 - **08-16:** [A readable metadata file still depended on its parent directory](../lessons/readable-file-versus-directory-search-permissions.md) — Parent mode made explicit; old directory mode/read outcome historically **open**, no current access failure established.
 - **08-17:** [An oracle required initial values after the protocol had advanced](../lessons/protocol-oracle-phase-state.md) — Fixed in the recorded scope.
-- **08-18:** [Read calls advanced the call sequence without changing file state](../lessons/call-sequence-state-frontier.md) — Fixed in the recorded scope.
+- **08-18:** [Read calls advanced the call sequence without changing file state](../lessons/call-sequence-state-frontier.md) — Role-state comparisons corrected; August conversion preflight repeated the distinction; compiled runtime obligations remain **open**.
 - **08-18:** [Reader failure after writer commit could invite a duplicate append](../lessons/committed-writer-reader-recovery.md) — Fixed in the recorded scope.
 - **08-18:** [Closing descriptors did not reclaim BPF objects immediately](../lessons/deferred-bpf-object-destruction.md) — Eventual-destruction oracle repaired; synchronous reclamation not claimed.
 - **08-18:** [Generated dependency files retained the old workspace path](../lessons/dependency-files-old-workspace.md) — Fixed in the recorded scope.
