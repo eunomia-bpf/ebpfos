@@ -1,0 +1,69 @@
+# Reloading the runner kept its imported cache policy old
+
+Reloading a Python orchestration module does not reload the modules it imports.
+A completed-run handoff can therefore use new runner code with an old cache
+class and save policy, even when the live snapshot is transferred correctly.
+
+## What happened
+
+On 2026-10-10, [5d6b7a9b](https://github.com/eunomia-bpf/ebpfos/commit/5d6b7a9b)
+recorded the [cache-policy reload control](../history/wk-runs/wk-20261010T103220Z-cache-reload.md)
+and its [CSV](../history/wk-runs/wk-20261010T103220Z-cache-reload.csv).
+The real handoff reloaded `run.py`, but its already imported `cache` module
+still supplied the old class. A fixture that updated the module file reproduced
+this: before repair the class remained identical and the one-test control failed.
+
+Reloading `cache` before `run` at the existing completed-baseline boundary
+obtained a fresh class and retained the transferred runner state. All 27 host
+cache/controller tests passed. The new class saved and read a synthetic
+8,388,607-byte saturated log, preserving its bytes and explicit ENOSPC label.
+Raw `results/wk-20261010T103220Z/cache-reload-control/` retains before/after
+logs, sources and result data. No compiler call or KVM load ran. The active
+replay was neither restarted nor hot-reloaded; its own timer and verdicts
+remain observations of its actual loaded code.
+
+## Root cause
+
+Python retains imported module objects when their importer is reloaded.
+Correct live-state transfer answers which snapshot is used, but does not
+establish which dependency implementation supplies the next cache policy.
+[The failed control and actual handoff repair](https://github.com/eunomia-bpf/ebpfos/commit/5d6b7a9b).
+
+## Options and trade-offs
+
+- Reload only the runner. This costs little and preserves its state, but the
+  measured control retains the old policy and cannot exercise the intended
+  new limited-log behavior.
+- Reload the dependency before its importer at the completed-run boundary.
+  This needs a small orchestration change and dependency-specific control;
+  it adopts the repaired policy without changing live workers or compiler
+  inputs. It does not retroactively update an active measurement.
+- Restart the process. This also refreshes imports, with process setup and
+  explicit snapshot-transfer effort; restarting an active replay would interrupt
+  its timing recipe and need to be reported as another attempt.
+
+These choices affect offline experiment orchestration, not Linux behavior,
+stock verifier semantics or a runtime code cache. Synthetic log retention is
+not admission evidence, and no end-to-end speed benefit was measured. The
+boundary preserves [design P9 and Measurement](../design.md).
+
+## Decision and rule location
+
+[single_pass_benchmark.py](../../experiments/wk-whole-kernel/single_pass_benchmark.py)
+reloads `cache` before `run` after baseline completion, with no live workers.
+The regression is `test_cli_reload_refreshes_cache_policy_before_new_runner`
+in [test_cache.py](../../experiments/wk-whole-kernel/test_cache.py).
+[AGENTS.md](../../AGENTS.md) owns honest operation and execution evidence;
+the linked analysis distinguishes the host control from the active replay.
+
+## Notice it early
+
+Exercise the actual handoff with an already imported old dependency, update
+its module file, and verify the new class and relevant policy behavior as well
+as transferred state. Keep code adoption and measured operation counts separate.
+
+## Related lessons
+
+[CLI module identity and state](python-main-module-state.md),
+[offline evidence cache validity](offline-cache-validity.md),
+[interrupted replay requests](interrupted-replay-request.md).

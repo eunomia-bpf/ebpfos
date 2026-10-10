@@ -1048,6 +1048,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Isolated test snapshots omitted runtime dependencies](lessons/test-snapshot-runtime-fixtures.md) — Isolated functions and C++ include snapshots missed runtime globals or fixture files.
 - [A declaration placed at its own checked use hid the real bug](lessons/dominance-self-use-control.md) — An unrelated LLVM value-availability refusal prevented a compiler control from exercising the intended omission.
 - [Importing the CLI module duplicated its live orchestration state](lessons/python-main-module-state.md) — A second run-module instance had no active cache, so queued replay was silently skipped.
+- [Reloading the runner kept its imported cache policy old](lessons/runner-reload-kept-old-cache-policy.md) — Correct runner state transfer still used an old imported dependency until the completed-run handoff reloaded it explicitly.
 - [A probe’s unsequenced counter update changed its branch target](lessons/probe-backedge-sequencing.md) — Two generated backedges reset the visit counter; the same latent index dependency was removed from the minimal probe.
 - [An arena probe cast a map immediate instead of its mapped address](lessons/arena-probe-address-origin.md) — The wrong input address made a coherence failure uninterpretable.
 - [A store-only BPF probe still needed a defined return register](lessons/probe-defined-return-register.md) — An unwritten R0 rejected the second arena probe after the first defect was fixed.
