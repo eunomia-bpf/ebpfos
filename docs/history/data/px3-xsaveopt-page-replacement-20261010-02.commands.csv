@@ -1,0 +1,70 @@
+record,detail
+commands.json.gz,"[
+  [
+    ""git"",
+    ""-C"",
+    ""/workspaces/repository/kernel"",
+    ""archive"",
+    ""b809cfaaf37b"",
+    ""Makefile"",
+    ""Kbuild"",
+    ""include"",
+    ""arch/x86"",
+    ""scripts"",
+    ""mm/vmalloc.c""
+  ],
+  [
+    ""make"",
+    ""-s"",
+    ""-C"",
+    ""/workspaces/repository/results/px3-xsaveopt-page-replacement-20261010-02/build-d1p2dvdm/source"",
+    ""O=/workspaces/repository/results/px3-xsaveopt-page-replacement-20261010-02/build-d1p2dvdm/prepared"",
+    ""M=/workspaces/repository/results/px3-xsaveopt-page-replacement-20261010-02/build-d1p2dvdm/module"",
+    ""-j2"",
+    ""modules""
+  ],
+  [
+    ""objdump"",
+    ""-dr"",
+    ""/workspaces/repository/results/px3-xsaveopt-page-replacement-20261010-02/build-d1p2dvdm/module/probe.o""
+  ],
+  [
+    ""gcc"",
+    ""--version""
+  ],
+  [
+    ""uname"",
+    ""-a""
+  ],
+  [
+    ""qemu-system-x86_64"",
+    ""--version""
+  ]
+]
+"
+linux-command.json.gz,"[
+  ""qemu-system-x86_64"",
+  ""-enable-kvm"",
+  ""-cpu"",
+  ""host"",
+  ""-smp"",
+  ""4"",
+  ""-m"",
+  ""512"",
+  ""-kernel"",
+  ""/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage"",
+  ""-initrd"",
+  ""/workspaces/repository/results/px3-xsaveopt-page-replacement-20261010-02/px3-1mzz_r5e/initrd.gz"",
+  ""-append"",
+  ""console=ttyS0 loglevel=6 panic=-1 kunit.enable=0 init=/init log_buf_len=8M"",
+  ""-nographic"",
+  ""-no-reboot""
+]
+"
+host-kernel.log.gz,"Linux coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv 6.8.0-124-generic #124-Ubuntu SMP PREEMPT_DYNAMIC Tue May 26 13:00:45 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+"
+image-compiler.h.gz,"#define UTS_MACHINE		""x86_64""
+#define LINUX_COMPILE_BY	""root""
+#define LINUX_COMPILE_HOST	""coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5""
+#define LINUX_COMPILER		""gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42""
+"

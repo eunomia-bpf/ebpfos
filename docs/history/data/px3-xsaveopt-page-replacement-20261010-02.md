@@ -1,37 +1,13 @@
-# px3-xsaveopt-page-replacement-20261010-02
+# XSAVEOPT retains standard restore history across a fixed-address page change
 
-Recorded 2026-10-10 from `results/px3-xsaveopt-page-replacement-20261010-02`. Run date 2026-10-10 (name); lane PX3. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/px3-xsaveopt-page-replacement-20261010-02/`, after the [first build failure](px3-xsaveopt-page-replacement-20261010-01.md). [Commands](px3-xsaveopt-page-replacement-20261010-02.commands.csv) identify an actual four-vCPU, 512-MiB AMD KVM native module using the existing Linux #63 image and frozen b809cfaaf37b headers. The CPU-1 task owns FPU state and disables interrupts for the assembly window. Canonical inputs are referenced in place. No BPF or verifier runs.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is px3 xsaveopt page replacement 20261010 02. The commands, tables and diagnostics below define the recoverable scope.
+[Measurements](px3-xsaveopt-page-replacement-20261010-02.measurements.csv) preserve standard/compacted restore history, selected save masks, fillers, trials, unchanged versus replaced physical page and an optional same-value YMM0 reload. Unlike the [virtual-alias control](px3-xsaveopt-virtual-aliases-20261010-01.md), restore and optimized save use the same virtual address. A private vmap mapping is switched to a distinct already allocated page using a PTE store, MFENCE and INVLPG. A page marker and observed PTE frame validate the effective translation; the nonselected page remains unchanged. Original PTE/translation and original register state are restored before ordinary C resumes; no deliberately overwritten state image is restored.
 
-Recorded command/input/tool observations:
+The [audit groups](px3-xsaveopt-page-replacement-20261010-02.audit-groups.csv) show standard-history/no-reload optimized saves retaining filler even after the physical page changes. Compacted history or a same-value vector-register reload causes selected words to refresh in this processor control. Fresh XSAVE supplies the current-state reference. The [read-only audit](px3-xsaveopt-page-replacement-20261010-02.audit.csv) reconstructs sampled images in memory and validates raw scalar fields, change bitmaps, PTE frames/markers, matched before images, nonselected-page preservation, context, flags, inputs, restoration and guest success. No canonical image or reconstructed state image is copied to disk.
 
-- `px3-xsaveopt-page-replacement-20261010-02/linux-console.log.gz`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
-- `px3-xsaveopt-page-replacement-20261010-02/guest-logs.tar.gz:kernel.log`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+Current assessment: this observed omission depends on restore history and linear address, rather than on the physical destination retaining the prior saved payload. Same-value register writes can change later optimized-save effects without changing sampled live register values. Conservative stores remain permitted elsewhere; byte changes do not reveal writes of identical bytes. This extends the [restore-history lesson](../../lessons/xsaveopt-destination-depends-on-restore-history.md). Timings include image preparation, remapping/invalidation, snapshots and both saves, so they establish no isolated opcode/remap price. Larger layouts, remote mappings, altered-image restoration, faults and interrupt-side ownership remain untested. Producer final assessment is pending and raw retains a completion hold.
 
-Observed results (source statements, including failed attempts):
+Storage, date and raw status are in the [index](INDEX.md). Raw retirement follows publication of the analysis and all extracts, subject to age and active-use limits. No compiler or guest ran for this data review.
 
-- `px3-xsaveopt-page-replacement-20261010-02/probe-disassembly.log.gz`: 56f: R_X86_64_PLT32	__stack_chk_fail-0x4
-- `px3-xsaveopt-page-replacement-20261010-02/build.log.gz`: 56f: R_X86_64_PLT32	__stack_chk_fail-0x4
-- `px3-xsaveopt-page-replacement-20261010-02/linux-summary.txt.gz`: PX3_EXIT=0
-- `px3-xsaveopt-page-replacement-20261010-02/guest-logs.tar.gz:kernel.log`: [    2.648831] busybox (71) used greatest stack depth: 13808 bytes left
-- `px3-xsaveopt-page-replacement-20261010-02/guest-logs.tar.gz:kernel.log`: [    2.885492] PX3_SAVE_REMAP_RESULT cases=384 save_instructions=768 failures=0
-- `px3-xsaveopt-page-replacement-20261010-02/guest-logs.tar.gz:kernel.log`: [    2.885939] busybox (74) used greatest stack depth: 13488 bytes left
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 16 regular files and read 11 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 11.
-
-Table format revision: 2.
-
-CSV extracts: [px3-xsaveopt-page-replacement-20261010-02.001.csv](px3-xsaveopt-page-replacement-20261010-02.001.csv), [px3-xsaveopt-page-replacement-20261010-02.002.csv](px3-xsaveopt-page-replacement-20261010-02.002.csv).
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.
