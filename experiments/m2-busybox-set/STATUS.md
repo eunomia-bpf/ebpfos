@@ -1,38 +1,27 @@
-# BusyBox kernel: whole-image measurement
+# BusyBox kernel: completed WK measurement
 
-**Canonical WK `132432`: own-body admitted 2,904/20,965 (13.85%); closure-complete 2,696/20,965 (12.86%).** All-eBPF boot/BusyBox untested.
+**WK `162136`: own-body admitted 2,910/20,965; closure-complete 2,699/20,965.** All-eBPF boot/BusyBox untested.
 
-| Metric | Canonical `132432` | Prior-plugin replay `155611` |
-| --- | ---: | ---: |
-| Original IR measured / compiled | 20,965 / 13,932 | 20,965 / 13,932 |
-| Own-body admitted / closure-complete | 2904 / 2696 | 2909 / 2695 |
-| Common-core measured / compiled / admitted / closed (of 1928) | 1926 / 779 / 73 / 59 | 1926 / 779 / 73 / 59 |
+| Metric | Previous `132432` | Completed `162136` | Prior-plugin replay `155611` |
+| --- | ---: | ---: | ---: |
+| Original IR measured / compiled | 20,965 / 13,932 | 20,965 / 13,964 | 20,965 / 13,932 |
+| Own-body admitted / closure-complete | 2904 / 2696 | 2910 / 2699 | 2909 / 2695 |
+| Frozen CORE measured / compiled / admitted / closed (of 1928) | 1926 / 779 / 73 / 59 | 1926 / 782 / 73 / 59 | 1926 / 779 / 73 / 59 |
 
-The replay changes only `loop-counts.so`, which contains two passes; no isolated heuristic attribution. Six bodies gain admission: `early_memblock`, `err_pos`, `filter_assign_type`, `init_rootfs`, `regex_match_middle`, `strict_iomem`. `tk_xtime_add` loses admission and closure. None belongs to the common core. The recorded dependency graphs match exactly. WK retains `132432` as canonical and returns to current sources; these are separate cohorts. [WK comparison/CSV](../../docs/history/wk-runs/wk-20261010T155611Z-delta.md) retains named verdicts, causes, timing and input context.
-
-Canonical LLVM 18.1.3 IR/BTF; stock guest image `b068d04e3e74`, BTF `2148e80a7b61`, unchanged limits. Inputs: `/workspaces/canonical/20261006-2d3e88d9f/`; no canonical copies. Canonical auxiliary measured/compiled/admitted: 344/217/10. Frozen image: 21,462 ELF names, including 497 absent from original IR; 20,984 image names measured, 2,704 closed including auxiliaries. Persistent ELF changes are not recounted.
-
-## Main canonical failure stages
-
-| Stage | Functions | Leading class |
-| --- | ---: | --- |
-| libbpf_failure | 9507 | unresolved_symbol: 9489; elf_section: 18 |
-| assembly-requirements | 4623 | typed CPU/context storage binding: 3711 |
-| types | 2168 | unresolved indirect target set: 2168 |
-| verifier_failure | 1077 | pointer_provenance: 374 |
-| not_checked | 379 | load_entry: 379 |
-| codegen | 242 | unimplemented opcode: 109 |
-| link_failure | 64 | linked_types: 64 |
-| not_global | 1 | global_linkage: 1 |
-
-[CORE](CORE.md) and [counts CSV](STATUS-132432-counts.csv) join original/auxiliary named stock verdicts through every reachable body and cycle; missing bodies/open targets block callers. Both closure counts agree independently with WK. Named-body admission can precede later callee rejection; unchecked bodies add no admission. Entries are never executed; source equivalence remains untested.
+Canonical LLVM 18.1.3 IR/BTF and stock Linux `2d3e88d9f`; image `b068d04e3e74`, BTF `2148e80a7b61`, unchanged limits. Inputs remain at `/workspaces/canonical/20261006-2d3e88d9f/`. Current auxiliary measured/compiled/admitted: 355/228/11. No canonical copies.
 
 | Rule / comparison | Functions newly admitted | Differential test |
 | --- | --- | --- |
-| Canonical full-batch change from `110731` | 38 gained, 0 lost; no per-rule attribution | Owner representative native/eBPF KVM test required |
-| Prior-plugin replay versus canonical | 6 gained, 1 lost; net +5; closures −1 | Saved stock KVM verdict comparison; no entry execution or new M2 run |
-| Current-source `162136` selected results | `build_open_how`; separate repaired RTC pair admitted/closed | [WK fourth selection/CSV](../../docs/history/wk-runs/wk-20261010T162136Z-early-gains-4.md), [RTC repair/CSV](../../docs/history/wk-runs/wk-20261010T162136Z-driver-sret-storage.md); [V separate KVM oracle/CSV](../v-verifier/INTEGER-SRET-ABI-20261010.md) preserves returned bytes |
+| Completed current-source change versus `132432` | 6 gained, 0 lost; closures +3; multiple rules | [WK analysis/CSV](../../docs/history/wk-runs/wk-20261010T162136Z.md); load only; no per-rule attribution |
+| Prior-plugin replay versus `132432` | 6 gained, 1 lost; net +5; closures −1 | [Separate WK cohort/CSV](../../docs/history/wk-runs/wk-20261010T155611Z-delta.md); no entry execution |
+| Separate physical SRet measurement-entry repair | `rtc_ktime_to_tm` / `rtc_time64_to_tm` admitted/closed | [WK repair/CSV](../../docs/history/wk-runs/wk-20261010T162136Z-driver-sret-storage.md); unchanged Linux instructions; parent rows untouched |
 
-The [current-source compiler checkpoint/CSV](../../docs/history/wk-runs/wk-20261010T162136Z-compiler-checkpoint.md) emits 32 additional originals without losses. All three bodies are outside CORE. RTC repair preserves Linux instructions; parent rows stay unchanged. Partial loads do not replace the completed canonical/replay join above or isolate a rule.
+Completed admission gains: `acpi_is_pnp_device`, `build_open_how`, `copy_cpu_funcs`, `in_gate_area`, `set_sched_topology`, `topology_reset_possible_cpus_up`. Closure gains: `build_open_how`, `copy_cpu_funcs`, `topology_reset_possible_cpus_up`. All six lie outside frozen CORE. [Named changes CSV](STATUS-162136-changes.csv) retains compilation gains too.
 
-Raw: `results/wk-20261010T132432Z/`, `results/wk-20261010T155611Z/`. [Canonical WK analysis/CSV](../../docs/history/wk-runs/wk-20261010T132432Z.md); [changed names CSV](STATUS-132432-changes.csv); [history](../../docs/history/2026-10-10-m2-busybox-set-rounds.md). Historical fixtures add no coverage. [IDIOMS](IDIOMS.md) and [switching obligations](../../docs/idioms/component-switching.md) remain frozen; P10/VIEWS/model extensions deferred.
+The parent RTC entry still stops before its named-body check; the separate repair is not added to these full-run totals. [V separate native/eBPF oracle/CSV](../v-verifier/INTEGER-SRET-ABI-20261010.md) preserves all open-how return bytes. Other owners' representative differential obligations remain; stock admission is not source equivalence or execution.
+
+Main normalized barriers: dependency not compiled 9490; typed CPU/context storage assembly 3711; unresolved indirect target set 2168. [WK STATUS](../wk-whole-kernel/STATUS.md) retains cause/callee rankings; [counts CSV](STATUS-162136-counts.csv) preserves stages and input context.
+
+[CORE](CORE.md) joins WK's saved original/auxiliary per-function rows to its frozen `132432` membership; no reranking. Current row closure flags are WK's full-graph result; missing/open bodies add no admission. [Frozen CORE verdict CSV](CORE-162136-verdicts.csv). Raw: `results/wk-20261010T162136Z/`. [Previous reports/history](../../docs/history/2026-10-10-m2-busybox-set-rounds.md#core-and-status-before-completed-wk-162136-join).
+
+[IDIOMS](IDIOMS.md) and [switching obligations](../../docs/idioms/component-switching.md) remain frozen; P10/VIEWS/model extensions deferred. M2 read saved records only, with no compiler, verifier or guest run.

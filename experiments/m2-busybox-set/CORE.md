@@ -22,11 +22,11 @@ The lock, schedule, printing and allocation families share a 1,501-function depe
 
 Completed prior-plugin replay `155611` has the identical graph and unchanged core counts: 73 admitted / 59 closed. All seven names with changed admission/closure verdicts are outside this core. [WK comparison/CSV](../../docs/history/wk-runs/wk-20261010T155611Z-delta.md) retains the six admission gains and `tk_xtime_add` loss; canonical baseline remains `132432`.
 
-Core own-body admission is 73; closure-complete is 59, over this graph's 1,928 image members. [STATUS](STATUS.md) joins named stock outcomes.
+Completed WK `162136` joins 1,926 measured frozen image members: 782 compiled, 73 admitted, 59 closed. [Current verdict CSV](CORE-162136-verdicts.csv) retains original/auxiliary scope and absent rows; current closure flags come from WK's full graph, without reranking this frozen membership. [STATUS](STATUS.md) joins named stock outcomes.
 
-WK's [fourth early selection/CSV](../../docs/history/wk-runs/wk-20261010T162136Z-early-gains-4.md) admits/closes `build_open_how`. Its RTC entry stop is repaired by [physical SRet sizing/CSV](../../docs/history/wk-runs/wk-20261010T162136Z-driver-sret-storage.md): `rtc_ktime_to_tm` and `rtc_time64_to_tm` admit/close with unchanged Linux instructions. All three are outside this core. Parent verdicts and full-run totals remain pending; completed core counts stay unchanged.
+Completed `162136` adds six admissions and three closures, all outside this frozen core. [WK analysis/CSV](../../docs/history/wk-runs/wk-20261010T162136Z.md) supplies the full result. Its parent RTC entry remains unchecked; the [separate sizing repair/CSV](../../docs/history/wk-runs/wk-20261010T162136Z-driver-sret-storage.md) admits/closes both RTC bodies with unchanged Linux instructions and is not added to parent totals.
 
-[Core CSV](CORE-132432.csv) preserves membership, reach and obstruction fields; [counts CSV](STATUS-132432-counts.csv) includes graph measurements. [WK analysis/CSV](../../docs/history/wk-runs/wk-20261010T132432Z.md) records the source batch. [Previous core](../../docs/history/2026-10-10-m2-busybox-set-rounds.md#core-and-status-before-completed-wk-132432-join) preserves the prior graph.
+[Core CSV](CORE-132432.csv) preserves membership, reach and obstruction fields; [historical counts CSV](STATUS-132432-counts.csv) retains graph measurements; [current counts](STATUS-162136-counts.csv) retain the verdict join. [WK analysis/CSV](../../docs/history/wk-runs/wk-20261010T132432Z.md) records the source batch. [Previous core](../../docs/history/2026-10-10-m2-busybox-set-rounds.md#core-and-status-before-completed-wk-132432-join) preserves the prior graph.
 
 SCC reach bitsets agree with independent traversal of 31 actual image roots. No execution or semantic equivalence follows from these report checks.
 
