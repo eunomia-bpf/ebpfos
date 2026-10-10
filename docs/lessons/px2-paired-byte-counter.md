@@ -1,5 +1,11 @@
 # An 8-bit countdown lost admission despite a 0–31 source range
 
+A source range that fits in a byte does not guarantee that BPF code generation preserves a verifier-visible progress relation. Separate masked and carried register values can make a small countdown much harder to verify, even though the source computation remains bounded.
+
+## What happened
+
+On 2026-10-10 [8b98e50e](https://github.com/eunomia-bpf/ebpfos/commit/8b98e50e) retained the admitted controls and all failed byte-counter loads below. This lane did not rerun them.
+
 [Prototype and analysis](../../experiments/proto/paired-byte-counter/README.md),
 [eight-row CSV](../../experiments/proto/paired-byte-counter/results.csv), raw
 `results/proto-paired-byte-counter-20261010/`. LLVM 18.1.3/O2/BPF v3,
@@ -12,13 +18,15 @@ at 0–31 and never decrements zero. Four u32 programs admitted and matched
 16,384 native cases; all four u8 programs failed. No byte-counter execution
 result or JIT size was obtained.
 
+## Root cause
+
 LLVM retained an i8 loop-carried value. The BPF backend decremented `w2`,
 then copied it to `w5`, masked the copy with 255 and tested that copy for
 zero. This added two loop instructions, growing callee slots 19→21 and
 whole-program emitted slots 81→83. The 64-bit arguments, paired arithmetic
 and odd tail stayed unchanged; caller bytes matched before relocation.
 Retained rejection traces show `w2` near wrapped 32-bit values while the
-continuing branch refines `w5` to nonzero low-byte ranges. This supports a
+continuing branch refines `w5` to nonzero low-byte ranges. Inference: this supports a
 loss of the useful relation between the carried counter and the exit test;
 it does not establish an unsound verifier analysis or incorrect execution.
 
@@ -43,5 +51,22 @@ The [32-bit counter control](px2-paired-counter-width.md) saved JIT bytes
 without changing proof work; narrowing further to a byte instead enlarged
 code and lost admission. A compiler must inspect the generated progress
 value and exit test, not choose a width solely from the source range.
+
+## Options and trade-offs
+
+Retaining the 32-bit internal counter preserved source work and admitted in all measured caller forms. Narrowing it to eight bits requires extra low-byte operations here and lost stock admission, so source representability alone does not justify this choice. A faithful generic canonicalization could keep the tested progress value related to the carried value, but would require its own semantic argument and code/admission controls; no such product repair was demonstrated. Raising the pending-path budget would weaken the required stock model. [Design P2/P3/P4](../design.md) requires preserving Linux work and existing verifier limits, while P6 needs execution measurements unavailable for these rejected byte programs.
+
+## Decision and rule location
+
+The [prototype](../../experiments/proto/paired-byte-counter/README.md) remains a negative control, with no product narrowing rule or WK credit. [Design Measurement](../design.md) and [AGENTS.md](../../AGENTS.md) own failed-load scope and unchanged stock semantics.
+
+## Notice it early
+
+Follow the register used by the exit branch and the register carried to the next iteration, including copies, masks and spills. Retain the terminal diagnostic separately from earlier BTF warnings. Check buffer saturation and actual errno before interpreting proof budgets; a short statistics-only retry can clarify the same rejection without changing bytecode or limits.
+
+## Related lessons
+
+[Paired counter width](px2-paired-counter-width.md), [checked index copy](truncated-index-check-copy.md), [verifier log capacity](px2-verifier-log-capacity.md), [unreadable-register diagnostics](unreadable-register-diagnostic.md).
+
 No verifier budget or semantics changed, and no product rule/WK gain was
 claimed. Single retry verification times are observations, not a benchmark.

@@ -151,6 +151,7 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 
 ## Verification model
 
+- [An 8-bit countdown lost admission despite a 0–31 source range](lessons/px2-paired-byte-counter.md) — Byte narrowing added a masked exit-test copy and reached the stock pending-path limit.
 - [Narrowing a paired-loop counter saved six JIT bytes with unchanged proof work](lessons/px2-paired-counter-width.md) — A 32-bit internal counter reduced native code size while retaining the measured verifier work and scalar arguments.
 - [The negative load oracle expected the wrong verifier errno](lessons/negative-verifier-test-wrong-errno.md) — A rejected program does not necessarily return EPERM.
 - [SMAP can reject an access before exception-table lookup](lessons/smap-before-exception-fixup.md) — A native NULL access oopsed before fixup lookup, so address class and entry flags belong to the access contract.
@@ -340,7 +341,6 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 
 
 
-- [An 8-bit countdown lost admission despite a 0–31 source range](lessons/px2-paired-byte-counter.md).
 
 ## Measurement
 
