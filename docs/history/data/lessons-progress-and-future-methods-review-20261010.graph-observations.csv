@@ -1,0 +1,41 @@
+source,kind,function,item,before,after,detail
+scoped-metrics.json.gz:selected_nonedge_rows,inventory,native_apic_icr_read,callees,3,3,0
+scoped-metrics.json.gz:selected_nonedge_rows,inventory,native_apic_icr_read,unresolved_calls,2,2,unchanged
+scoped-metrics.json.gz:selected_nonedge_rows,inventory,native_apic_icr_read,assembly_sites,0,0,unchanged
+scoped-metrics.json.gz:selected_nonedge_rows,inventory,setup_local_APIC,callees,26,26,0
+scoped-metrics.json.gz:selected_nonedge_rows,inventory,setup_local_APIC,unresolved_calls,16,16,unchanged
+scoped-metrics.json.gz:selected_nonedge_rows,inventory,setup_local_APIC,assembly_sites,4,4,unchanged
+scoped-metrics.json.gz:selected_nonedge_rows,inventory,update_static_calls,callees,34,47,13
+scoped-metrics.json.gz:selected_nonedge_rows,inventory,update_static_calls,unresolved_calls,0,0,unchanged
+scoped-metrics.json.gz:selected_nonedge_rows,inventory,update_static_calls,assembly_sites,0,0,unchanged
+scoped-metrics.json.gz:selected_nonedge_rows,inventory,apic_install_driver,callees,21,21,0
+scoped-metrics.json.gz:selected_nonedge_rows,inventory,apic_install_driver,unresolved_calls,0,0,unchanged
+scoped-metrics.json.gz:selected_nonedge_rows,inventory,apic_install_driver,assembly_sites,0,0,unchanged
+scoped-metrics.json.gz:selected_nonedge_rows,inventory,ttwu_do_activate,callees,6,656,650
+scoped-metrics.json.gz:selected_nonedge_rows,inventory,ttwu_do_activate,unresolved_calls,1,1,unchanged
+scoped-metrics.json.gz:selected_nonedge_rows,inventory,ttwu_do_activate,assembly_sites,1,1,unchanged
+scoped-metrics.json.gz:selected_nonedge_rows,inventory,__schedule,callees,64,714,650
+scoped-metrics.json.gz:selected_nonedge_rows,inventory,__schedule,unresolved_calls,7,7,unchanged
+scoped-metrics.json.gz:selected_nonedge_rows,inventory,__schedule,assembly_sites,21,21,unchanged
+scoped-metrics.json.gz:selected_nonedge_rows,inventory,ktime_get_with_offset,callees,1,1,0
+scoped-metrics.json.gz:selected_nonedge_rows,inventory,ktime_get_with_offset,unresolved_calls,1,1,unchanged
+scoped-metrics.json.gz:selected_nonedge_rows,inventory,ktime_get_with_offset,assembly_sites,5,5,unchanged
+scoped-metrics.json.gz:selected_nonedge_rows,inventory,__alloc_pages_noprof,callees,1,1,0
+scoped-metrics.json.gz:selected_nonedge_rows,inventory,__alloc_pages_noprof,unresolved_calls,0,0,unchanged
+scoped-metrics.json.gz:selected_nonedge_rows,inventory,__alloc_pages_noprof,assembly_sites,0,0,unchanged
+scoped-metrics.json.gz:selected_nonedge_rows,collector,apic_install_driver,added_candidates,0,0,includes direct-call redundancy
+scoped-metrics.json.gz:selected_nonedge_rows,collector,setup_local_APIC,added_candidates,0,3,includes direct-call redundancy
+scoped-metrics.json.gz:selected_nonedge_rows,collector,native_apic_icr_read,added_candidates,0,2,includes direct-call redundancy
+scoped-metrics.json.gz:selected_nonedge_rows,collector,update_static_calls,added_candidates,0,13,includes direct-call redundancy
+scoped-metrics.json.gz:selected_nonedge_rows,collector,__schedule,added_candidates,0,650,includes direct-call redundancy
+scoped-metrics.json.gz:selected_nonedge_rows,collector,ttwu_do_activate,added_candidates,0,650,includes direct-call redundancy
+scoped-metrics.json.gz:selected_nonedge_rows,collector,__alloc_pages_noprof,added_candidates,0,0,includes direct-call redundancy
+scoped-metrics.json.gz:selected_nonedge_rows,collector,ktime_get_with_offset,added_candidates,0,0,includes direct-call redundancy
+scoped-metrics.json.gz:selected_nonedge_rows,control,control-after.log,verdict,not run,pass,host compiler only
+scoped-metrics.json.gz:selected_nonedge_rows,control,lazy-controls.log,verdict,not run,pass,host compiler only
+scoped-metrics.json.gz:selected_nonedge_rows,control,selection-controls.log,verdict,not run,pass,host compiler only
+scoped-metrics.json.gz:selected_nonedge_rows,control,context-controls.log,verdict,not run,pass,host compiler only
+scoped-metrics.json.gz:selected_nonedge_rows,binding,__SCK__apic_call_read,known_targets,2,2,unchanged
+scoped-metrics.json.gz:selected_nonedge_rows,binding,__SCK__apic_call_read,closed,False,False,unassociated_update_sites;unattributed_memory_writes
+scoped-metrics.json.gz:selected_nonedge_rows,binding,struct clocksource.read,known_targets,5,5,unchanged
+scoped-metrics.json.gz:selected_nonedge_rows,binding,struct clocksource.read,closed,False,False,unattributed_memory_writes
