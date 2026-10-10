@@ -1,0 +1,4 @@
+style,dispatch,comparison,left_rc,right_rc,translated_slots_delta,jit_bytes_delta,entry_jit_bytes_delta,processed_delta,max_states_per_insn_delta,total_states_delta,peak_states_delta
+inline,guard,s31_minus_u31,0,0,-4,-18,-18,-32406,-2,167,81
+inline,guard,s32_minus_u32,0,0,-4,-18,-18,-55775,1,19,34
+inline,guard,s33_minus_u33,0,0,-4,-18,-18,-55775,1,19,34

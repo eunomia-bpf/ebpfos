@@ -1,0 +1,7 @@
+entry,shape,max_visits,count_bits,visit_group_width,odd_placement,command_addressing,command_ordinal_bits,command_ordinal_signedness,dispatch,style,rc,errno,verifier_tail,translated_slots,jit_bytes,entry_jit_bytes,processed,limit,max_states_per_insn,total_states,peak_states,mark_read
+u31_guard_inline,u31,31,64,2,first,unmasked-ordinal,32,unsigned,guard,inline,0,22,,751,4294,750,655876,1000000,45,17294,678,0
+u32_guard_inline,u32,32,64,2,first,unmasked-ordinal,32,unsigned,guard,inline,0,22,,751,4294,750,757348,1000000,47,20105,696,0
+u33_guard_inline,u33,33,64,2,first,unmasked-ordinal,32,unsigned,guard,inline,0,22,,751,4294,750,757348,1000000,47,20105,696,0
+s31_guard_inline,s31,31,64,2,first,unmasked-ordinal,32,signed,guard,inline,0,22,,747,4276,732,623470,1000000,43,17461,759,0
+s32_guard_inline,s32,32,64,2,first,unmasked-ordinal,32,signed,guard,inline,0,22,,747,4276,732,701573,1000000,48,20124,730,0
+s33_guard_inline,s33,33,64,2,first,unmasked-ordinal,32,signed,guard,inline,0,22,,747,4276,732,701573,1000000,48,20124,730,0
