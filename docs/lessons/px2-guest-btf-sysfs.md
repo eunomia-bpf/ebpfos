@@ -12,6 +12,8 @@ until the initramfs mounted sysfs; the image already had BTF. Evidence:
 `results/proto-typed-memory-gap-sysfs-20261010/`. The prototype mounts sysfs before
 calibration, so missing guest filesystem setup is not mistaken for absent types.
 
+An earlier October 4 instance appears in the [whole S era report](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/s-composed-perf/README.md): `lazy-root/` lacked the fixture’s sysfs mount and libbpf could not read vmlinux BTF. The corrected fixture mounted sysfs/proc; `lazy-root-fixed/` observed 36 native fallbacks before publication and 47 compiled calls afterward, epoch 1/provider 3, with successful drain. Raw directories are under `results/s-root-entry-20261004/`; the report’s surrounding direct-entry comparison uses its own unchanged image, so this is neither a new canonical admission nor a BusyBox speedup. This was a missing guest filesystem dependency, not absent kernel BTF. Checking the mount before rebuilding avoids substantial image work and preserves the oracle/verifier identity. The native function route is retired in [design](../design.md), while mounted BTF discovery remains relevant to current diagnostics.
+
 ## Root cause
 
 The initramfs had not mounted sysfs before calibration. Mounting it exposed the BTF already present in the image.
