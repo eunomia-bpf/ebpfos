@@ -1,61 +1,17 @@
-# u-nullable-store-20261010.tar.gz
+# Strict pointer-store control rejects unchecked nullable destinations
 
-Recorded 2026-10-10 from `results/u-nullable-store-20261010.tar.gz`. Run date 2026-10-10 (name); lane U. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/u-nullable-store-20261010.tar.gz`, the producer's archive of `results/u-nullable-store-20261010/`. [The completed strict-control analysis](../../../experiments/u-imports/typed-store-nullable-destination-20261010.md) and [all-writer field analysis](../../../experiments/u-imports/pointer-field-facts-20261010.md) analyze its final guest and host results. [The initial preparation record](u-nullable-store-20261010.md) remains an earlier snapshot: the `bpf_reg_state.off` API failure was repaired using this pin's `var_off` before guest execution. Producer archival removes the directory outside DA; it receives no DA freed-space credit.
 
-The existing committed document records experiment context and inputs:
+Four-vCPU KVM runs LLVM 18.1.3/pahole 1.31 with the approved generic typed-store diagnostic based on kernel 070ca0e24090c5b801ef2430b8fe1a87b7a513c2 and canonical configuration plus existing L1 options. The candidate Linux #2 and separate canonical native image retain distinct identities. This control changes typed-store checks while preserving verifier budgets; it is not an unchanged-stock-verifier claim. The diagnostic's private execution fixture must remain separate from any generic kernel/product rule.
 
-From [tests/typed-pointer-stores/README.md](../../../tests/typed-pointer-stores/README.md):
+[Verdicts](u-nullable-store-20261010.tar.gz.verdicts.csv) retain actual validated globals and decisive messages. Publishing NULL, reloading it and writing through it rejects; explicit original-source NULL checks permit admitted controls. Wrong scalar/type/authority/address-space/partial stores and expired lifetime/reference cases reject. Final canonical LRU reaches an actual unchecked nullable-destination refusal; hlist addition retains pointer-or-NULL arithmetic refusal, hlist deletion is unmeasured because `kfree` is unresolved, and integer parent pointers in the rbtree retain scalar refusals. Load-only negative controls are separate from executed admitted functions; no compiler NULL guards were inserted into canonical bodies.
 
-> ```sh
-> python3 -P tests/typed-pointer-stores/run.py \
->   --canonical /workspaces/canonical/20261006-2d3e88d9f \
->   --image .build/u-nullable-store-kernel/arch/x86/boot/bzImage \
->   --btf .build/u-nullable-store-kernel/vmlinux \
->   --types-plugin .build/u-nullable-store-control/types.so \
->   --build .build/u-nullable-store-control \
->   --out results/u-nullable-store-20261010
-> ```
+[Initial/final summaries](u-nullable-store-20261010.tar.gz.summary.csv) preserve the failed initial authority extraction and final fixed-array-slot enumeration, separate writer cases and the false aggregate `writer_match`. That aggregate remains false because LRU has no admitted BPF execution; it does not negate the separate explicitly source-checked insertion match. [Differential observations](u-nullable-store-20261010.tar.gz.differential.csv) preserve actual matched native/BPF two-level reads and checked insertion topology/effect snapshots. They do not turn the rejected LRU into current acceptance or prove arbitrary concurrent histories.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+[Field facts](u-nullable-store-20261010.tar.gz.field-facts.csv) are C++ host analysis only. NULL/initializer/poison, partial/bulk/assembly writes and unresolved aliases conservatively retain nullable candidates. Canonical `list_sort` actually stores NULL to `list_head.next`, defeating blanket non-null publication. Effective nullability stays conservative pending shared all-writer checks and verified construction/publication; these facts grant no extra verifier authority or admission. Existing [typed memory](../../lessons/typed-memory-model.md), [nullable destination](../../lessons/nullable-reload-is-not-a-valid-write-destination.md) and [register layout](../../lessons/verifier-register-layout-is-version-specific.md) retain the observed traps.
 
-Observed results (source statements, including failed attempts):
+Current assessment: the recorded unsafe nullable-reload counterexample now rejects, while bounded explicitly checked read/insertion controls execute. General storage emission, verified construction/publication and containing WK admission remain separate unfinished work. No per-pattern trust waiver, stock-verifier weakening, boot or BusyBox gain follows. The completed producer analyses release the preparation hold. Positional field-facts tables still need source-schema review; oversized host-log lines are not fully extracted. The [reader limits](u-nullable-store-20261010.tar.gz.reader-limits.csv) and generic positional extracts in the index retain those limits. Raw remains held for that review; no field meaning is guessed from positional values.
 
-- `u-nullable-store-20261010/candidate.serial.log`: libbpf: prog 'control': BPF program load failed: -EACCES
-- `u-nullable-store-20261010/candidate.serial.log`: libbpf: prog 'control': failed to load: -EACCES
-- `u-nullable-store-20261010/candidate.serial.log`: BPF input=0 result=0 rc=0
-- `u-nullable-store-20261010/candidate.serial.log`: BPF input=1 result=0 rc=0
-- `u-nullable-store-20261010/candidate.serial.log`: BPF input=2 result=0 rc=0
-- `u-nullable-store-20261010/verdicts.json`: cases[48].admitted=0
-- `u-nullable-store-20261010/verdicts.json`: cases[49].verdict=admitted
-- `u-nullable-store-20261010/verdicts.json`: cases[49].admitted=1
+Storage, date and raw status are in the [index](INDEX.md). Raw retirement follows publication of the analysis and all extracts, subject to age and active-use limits. No compiler or guest ran for this data review.
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 252 regular files and read 185 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 11.
-
-Table format revision: 2.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- u-nullable-store-20261010/field-fact-checks/asm-facts.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- u-nullable-store-20261010/field-fact-checks/bulk-facts.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- u-nullable-store-20261010/field-fact-checks/external-initializer-facts.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- u-nullable-store-20261010/field-fact-checks/initializer-facts.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- u-nullable-store-20261010/field-fact-checks/nonnull-facts.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- u-nullable-store-20261010/field-fact-checks/null-writer-facts.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- u-nullable-store-20261010/field-fact-checks/partial-facts.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- u-nullable-store-20261010/field-fact-checks/poison-facts.tsv: no unambiguous named header; cells retained by position, column meanings need review
-
-12 limitations in total; large-text/table limitations are recorded in the CSV. The displayed list is abbreviated.
-
-CSV extracts: [u-nullable-store-20261010.tar.gz.001.csv](u-nullable-store-20261010.tar.gz.001.csv), [u-nullable-store-20261010.tar.gz.002.csv](u-nullable-store-20261010.tar.gz.002.csv), [u-nullable-store-20261010.tar.gz.003.csv](u-nullable-store-20261010.tar.gz.003.csv), [u-nullable-store-20261010.tar.gz.004.csv](u-nullable-store-20261010.tar.gz.004.csv), [u-nullable-store-20261010.tar.gz.005.csv](u-nullable-store-20261010.tar.gz.005.csv), [u-nullable-store-20261010.tar.gz.006.csv](u-nullable-store-20261010.tar.gz.006.csv), [u-nullable-store-20261010.tar.gz.007.csv](u-nullable-store-20261010.tar.gz.007.csv), [u-nullable-store-20261010.tar.gz.008.csv](u-nullable-store-20261010.tar.gz.008.csv), [u-nullable-store-20261010.tar.gz.009.csv](u-nullable-store-20261010.tar.gz.009.csv), [u-nullable-store-20261010.tar.gz.010.csv](u-nullable-store-20261010.tar.gz.010.csv), [u-nullable-store-20261010.tar.gz.011.csv](u-nullable-store-20261010.tar.gz.011.csv), [u-nullable-store-20261010.tar.gz.012.csv](u-nullable-store-20261010.tar.gz.012.csv), [u-nullable-store-20261010.tar.gz.013.csv](u-nullable-store-20261010.tar.gz.013.csv), [u-nullable-store-20261010.tar.gz.014.csv](u-nullable-store-20261010.tar.gz.014.csv), [u-nullable-store-20261010.tar.gz.015.csv](u-nullable-store-20261010.tar.gz.015.csv), [u-nullable-store-20261010.tar.gz.016.csv](u-nullable-store-20261010.tar.gz.016.csv), [u-nullable-store-20261010.tar.gz.017.csv](u-nullable-store-20261010.tar.gz.017.csv), [u-nullable-store-20261010.tar.gz.018.csv](u-nullable-store-20261010.tar.gz.018.csv), [u-nullable-store-20261010.tar.gz.019.csv](u-nullable-store-20261010.tar.gz.019.csv), [u-nullable-store-20261010.tar.gz.020.csv](u-nullable-store-20261010.tar.gz.020.csv).
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.
