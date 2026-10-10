@@ -1,0 +1,263 @@
+kind,rule,function,outcome,value,detail,raw
+assembly_body,packed-logical,copy_mc_enhanced_fast_string,unavailable,0,REP MOVSB exception recovery requires its image descriptor,diagnostics/packed-all.json
+assembly_body,packed-logical,__switch_to_asm,unavailable,0,function reads incoming state not bound by its caller ABI: unbound.register.4,diagnostics/packed-all.json
+assembly_body,packed-logical,blake2s_compress_avx512,lifted,1,,diagnostics/packed-all.json
+assembly_body,packed-logical,blake2s_compress_ssse3,lifted,1,,diagnostics/packed-all.json
+assembly_body,packed-logical,asm_load_gs_index,unavailable,0,"exception recovery required at offset 3: type/data 1, fixup section .entry.text offset 5196",diagnostics/packed-all.json
+assembly_body,packed-logical,ibt_selftest,unavailable,0,symbolic data relocation requires typed data binding,diagnostics/packed-all.json
+assembly_body,packed-logical,int3_selftest_asm,unavailable,0,unsupported opcode (semantics or KOperation required): INT3,diagnostics/packed-all.json
+assembly_body,packed-logical,copy_to_nontemporal,unavailable,0,fault MOV requires its image descriptor,diagnostics/packed-all.json
+assembly_body,packed-logical,csum_partial_copy_generic,unavailable,0,fault MOV requires its image descriptor,diagnostics/packed-all.json
+assembly_body,packed-logical,asm_acpi_mp_play_dead,unavailable,0,unresolved external/indirect branch: ,diagnostics/packed-all.json
+assembly_body,packed-logical,rdmsr_safe_regs,unavailable,0,safe RDMSR requires its image descriptor,diagnostics/packed-all.json
+assembly_body,packed-logical,wrmsr_safe_regs,unavailable,0,safe WRMSR requires its image descriptor,diagnostics/packed-all.json
+assembly_body,packed-logical,__memcpy,lifted,1,,diagnostics/packed-all.json
+assembly_body,packed-logical,__pi_startup_64_load_idt,unavailable,0,non-general-purpose memory base requires typed data binding,diagnostics/packed-all.json
+assembly_body,packed-logical,copy_page,lifted,1,,diagnostics/packed-all.json
+assembly_body,packed-logical,sha256_ni_finup2x,unavailable,0,indexed local memory access lacks a proved frame bound at pc.2042,diagnostics/packed-all.json
+assembly_body,packed-logical,sha256_ni_transform,lifted,1,,diagnostics/packed-all.json
+assembly_body,packed-logical,sha256_transform_avx,lifted,1,,diagnostics/packed-all.json
+assembly_body,packed-logical,sha256_transform_rorx,lifted,1,,diagnostics/packed-all.json
+assembly_body,packed-logical,sha256_transform_ssse3,lifted,1,,diagnostics/packed-all.json
+assembly_body,packed-logical,write_ibpb,unavailable,0,symbolic data relocation requires typed data binding,diagnostics/packed-all.json
+assembly_body,packed-logical,__WARN_trap,unavailable,0,unsupported declared ABI,diagnostics/packed-all.json
+assembly_body,packed-logical,__clear_pages_unrolled,lifted,1,,diagnostics/packed-all.json
+assembly_body,packed-logical,__fentry__,lifted,1,,diagnostics/packed-all.json
+assembly_body,packed-logical,__get_user_1,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/packed-all.json
+assembly_body,packed-logical,__get_user_2,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/packed-all.json
+assembly_body,packed-logical,__get_user_4,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/packed-all.json
+assembly_body,packed-logical,__get_user_8,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/packed-all.json
+assembly_body,packed-logical,__get_user_nocheck_1,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/packed-all.json
+assembly_body,packed-logical,__get_user_nocheck_2,unavailable,0,no observed caller ABI,diagnostics/packed-all.json
+assembly_body,packed-logical,__get_user_nocheck_4,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/packed-all.json
+assembly_body,packed-logical,__get_user_nocheck_8,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/packed-all.json
+assembly_body,packed-logical,__memmove,lifted,1,,diagnostics/packed-all.json
+assembly_body,packed-logical,__memset,lifted,1,,diagnostics/packed-all.json
+assembly_body,packed-logical,__pi___startup_64,unavailable,0,no observed caller ABI,diagnostics/packed-all.json
+assembly_body,packed-logical,__pi_memcpy,lifted,1,,diagnostics/packed-all.json
+assembly_body,packed-logical,__pi_memset,lifted,1,,diagnostics/packed-all.json
+assembly_body,packed-logical,__pi_startup_64_setup_gdt_idt,unavailable,0,no observed caller ABI,diagnostics/packed-all.json
+assembly_body,packed-logical,__put_user_1,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/packed-all.json
+assembly_body,packed-logical,__put_user_2,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/packed-all.json
+assembly_body,packed-logical,__put_user_4,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/packed-all.json
+assembly_body,packed-logical,__put_user_8,unavailable,0,incompatible single-call register ABIs,diagnostics/packed-all.json
+assembly_body,packed-logical,__put_user_nocheck_1,unavailable,0,no observed caller ABI,diagnostics/packed-all.json
+assembly_body,packed-logical,__put_user_nocheck_2,unavailable,0,no observed caller ABI,diagnostics/packed-all.json
+assembly_body,packed-logical,__put_user_nocheck_4,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/packed-all.json
+assembly_body,packed-logical,__put_user_nocheck_8,unavailable,0,incompatible single-call register ABIs,diagnostics/packed-all.json
+assembly_body,packed-logical,__static_call_return,lifted,1,,diagnostics/packed-all.json
+assembly_body,packed-logical,__sw_hweight32,lifted,1,,diagnostics/packed-all.json
+assembly_body,packed-logical,__sw_hweight64,lifted,1,,diagnostics/packed-all.json
+assembly_body,packed-logical,arch_bpf_timed_may_goto,unavailable,0,local frame call requires stack argument and escape analysis,diagnostics/packed-all.json
+assembly_body,packed-logical,clear_bhb_loop,unavailable,0,call requires a linked scalar C register ABI,diagnostics/packed-all.json
+assembly_body,packed-logical,compat_sys_epoll_pwait,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/packed-all.json
+assembly_body,packed-logical,compat_sys_epoll_pwait2,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/packed-all.json
+assembly_body,packed-logical,compat_sys_fadvise64_64,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/packed-all.json
+assembly_body,packed-logical,compat_sys_fanotify_mark,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/packed-all.json
+assembly_body,packed-logical,compat_sys_get_robust_list,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/packed-all.json
+assembly_body,packed-logical,compat_sys_getitimer,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/packed-all.json
+assembly_body,packed-logical,compat_sys_getsockopt,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/packed-all.json
+assembly_body,packed-logical,compat_sys_io_pgetevents,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/packed-all.json
+assembly_body,packed-logical,compat_sys_io_pgetevents_time64,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/packed-all.json
+assembly_body,packed-logical,compat_sys_io_setup,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/packed-all.json
+assembly_body,packed-logical,compat_sys_io_submit,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/packed-all.json
+assembly_body,packed-logical,compat_sys_ipc,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/packed-all.json
+assembly_body,packed-logical,compat_sys_kexec_load,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/packed-all.json
+assembly_body,packed-logical,compat_sys_keyctl,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/packed-all.json
+assembly_body,packed-logical,compat_sys_mq_getsetattr,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/packed-all.json
+assembly_body,packed-logical,compat_sys_mq_notify,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/packed-all.json
+assembly_body,packed-logical,compat_sys_mq_open,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/packed-all.json
+assembly_body,packed-logical,compat_sys_msgctl,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/packed-all.json
+assembly_body,packed-logical,compat_sys_msgrcv,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/packed-all.json
+assembly_body,packed-logical,compat_sys_msgsnd,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/packed-all.json
+assembly_body,packed-logical,compat_sys_old_msgctl,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/packed-all.json
+assembly_body,packed-logical,compat_sys_old_semctl,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/packed-all.json
+assembly_body,packed-logical,compat_sys_old_shmctl,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/packed-all.json
+assembly_body,packed-logical,compat_sys_open_by_handle_at,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/packed-all.json
+assembly_body,packed-logical,compat_sys_ppoll_time32,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/packed-all.json
+assembly_body,packed-logical,compat_sys_process_vm_readv,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/packed-all.json
+assembly_body,packed-logical,compat_sys_process_vm_writev,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/packed-all.json
+assembly_body,packed-logical,compat_sys_pselect6_time32,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/packed-all.json
+assembly_body,packed-logical,compat_sys_recv,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/packed-all.json
+assembly_body,packed-logical,compat_sys_recvfrom,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/packed-all.json
+assembly_body,packed-logical,compat_sys_recvmmsg_time32,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/packed-all.json
+assembly_body,packed-logical,compat_sys_recvmmsg_time64,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/packed-all.json
+assembly_body,packed-logical,compat_sys_recvmsg,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/packed-all.json
+assembly_body,packed-logical,compat_sys_rt_sigtimedwait_time32,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/packed-all.json
+assembly_body,packed-logical,compat_sys_s390_ipc,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/packed-all.json
+assembly_body,packed-logical,compat_sys_semctl,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/packed-all.json
+assembly_body,packed-logical,compat_sys_sendmmsg,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/packed-all.json
+assembly_body,packed-logical,compat_sys_sendmsg,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/packed-all.json
+assembly_body,packed-logical,compat_sys_set_robust_list,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/packed-all.json
+assembly_body,packed-logical,compat_sys_setitimer,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/packed-all.json
+assembly_body,packed-logical,compat_sys_setsockopt,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/packed-all.json
+assembly_body,packed-logical,compat_sys_shmat,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/packed-all.json
+assembly_body,packed-logical,compat_sys_shmctl,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/packed-all.json
+assembly_body,packed-logical,compat_sys_signalfd,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/packed-all.json
+assembly_body,packed-logical,compat_sys_signalfd4,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/packed-all.json
+assembly_body,packed-logical,compat_sys_socketcall,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/packed-all.json
+assembly_body,packed-logical,compat_sys_timer_create,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/packed-all.json
+assembly_body,packed-logical,copy_page_regs,lifted,1,,diagnostics/packed-all.json
+assembly_body,packed-logical,ftrace_caller,unavailable,0,symbolic data relocation requires typed data binding,diagnostics/packed-all.json
+assembly_body,packed-logical,ftrace_regs_caller,unavailable,0,symbolic data relocation requires typed data binding,diagnostics/packed-all.json
+assembly_body,packed-logical,ftrace_stub,lifted,1,,diagnostics/packed-all.json
+assembly_body,packed-logical,ftrace_stub_direct_tramp,unavailable,0,no observed caller ABI,diagnostics/packed-all.json
+assembly_body,packed-logical,ftrace_stub_graph,lifted,1,,diagnostics/packed-all.json
+assembly_body,packed-logical,int3_selftest_callee,lifted,1,,diagnostics/packed-all.json
+assembly_body,packed-logical,memcpy,lifted,1,,diagnostics/packed-all.json
+assembly_body,packed-logical,memcpy_orig,lifted,1,,diagnostics/packed-all.json
+assembly_body,packed-logical,memmove,lifted,1,,diagnostics/packed-all.json
+assembly_body,packed-logical,memset,lifted,1,,diagnostics/packed-all.json
+assembly_body,packed-logical,memset_orig,lifted,1,,diagnostics/packed-all.json
+assembly_body,packed-logical,native_save_fl,unavailable,0,no observed caller ABI,diagnostics/packed-all.json
+assembly_body,packed-logical,nop_func,lifted,1,,diagnostics/packed-all.json
+assembly_body,packed-logical,preempt_schedule_notrace_thunk,lifted,1,,diagnostics/packed-all.json
+assembly_body,packed-logical,preempt_schedule_thunk,lifted,1,,diagnostics/packed-all.json
+assembly_body,packed-logical,rep_movs_alternative,unavailable,0,fault MOV requires its image descriptor,diagnostics/packed-all.json
+assembly_body,packed-logical,rep_stos_alternative,unavailable,0,fault MOV requires its image descriptor,diagnostics/packed-all.json
+assembly_body,packed-logical,sev_verify_cbit,unavailable,0,no observed caller ABI,diagnostics/packed-all.json
+assembly_body,packed-logical,this_cpu_cmpxchg16b_emu,unavailable,0,no observed caller ABI,diagnostics/packed-all.json
+assembly_body,packed-logical,verify_cpu,unavailable,0,no observed caller ABI,diagnostics/packed-all.json
+assembly_body,packed-logical,warn_thunk_thunk,unavailable,0,no observed caller ABI,diagnostics/packed-all.json
+mc_count,packed-logical,,selected,120,,diagnostics/packed-all.json
+mc_count,packed-logical,,lifted,29,,diagnostics/packed-all.json
+mc_count,packed-logical,,assembly_aliases,47,,diagnostics/packed-all.json
+mc_count,packed-logical,,unavailable,44,,diagnostics/packed-all.json
+mc_count,packed-logical,,native_inline_register_sites,79,,diagnostics/packed-all.json
+assembly_body,paired-memory,copy_mc_enhanced_fast_string,unavailable,0,REP MOVSB exception recovery requires its image descriptor,diagnostics/pair-all.json
+assembly_body,paired-memory,__switch_to_asm,unavailable,0,function reads incoming state not bound by its caller ABI: unbound.register.4,diagnostics/pair-all.json
+assembly_body,paired-memory,blake2s_compress_avx512,lifted,1,,diagnostics/pair-all.json
+assembly_body,paired-memory,blake2s_compress_ssse3,lifted,1,,diagnostics/pair-all.json
+assembly_body,paired-memory,asm_load_gs_index,unavailable,0,"exception recovery required at offset 3: type/data 1, fixup section .entry.text offset 5196",diagnostics/pair-all.json
+assembly_body,paired-memory,ibt_selftest,unavailable,0,symbolic data relocation requires typed data binding,diagnostics/pair-all.json
+assembly_body,paired-memory,int3_selftest_asm,unavailable,0,unsupported opcode (semantics or KOperation required): INT3,diagnostics/pair-all.json
+assembly_body,paired-memory,copy_to_nontemporal,unavailable,0,fault MOV requires its image descriptor,diagnostics/pair-all.json
+assembly_body,paired-memory,csum_partial_copy_generic,unavailable,0,fault MOV requires its image descriptor,diagnostics/pair-all.json
+assembly_body,paired-memory,asm_acpi_mp_play_dead,unavailable,0,unresolved external/indirect branch: ,diagnostics/pair-all.json
+assembly_body,paired-memory,rdmsr_safe_regs,unavailable,0,safe RDMSR requires its image descriptor,diagnostics/pair-all.json
+assembly_body,paired-memory,wrmsr_safe_regs,unavailable,0,safe WRMSR requires its image descriptor,diagnostics/pair-all.json
+assembly_body,paired-memory,__memcpy,lifted,1,,diagnostics/pair-all.json
+assembly_body,paired-memory,__pi_startup_64_load_idt,unavailable,0,non-general-purpose memory base requires typed data binding,diagnostics/pair-all.json
+assembly_body,paired-memory,copy_page,lifted,1,,diagnostics/pair-all.json
+assembly_body,paired-memory,sha256_ni_finup2x,unavailable,0,indexed local memory access lacks a proved frame bound at pc.2042,diagnostics/pair-all.json
+assembly_body,paired-memory,sha256_ni_transform,lifted,1,,diagnostics/pair-all.json
+assembly_body,paired-memory,sha256_transform_avx,lifted,1,,diagnostics/pair-all.json
+assembly_body,paired-memory,sha256_transform_rorx,lifted,1,,diagnostics/pair-all.json
+assembly_body,paired-memory,sha256_transform_ssse3,lifted,1,,diagnostics/pair-all.json
+assembly_body,paired-memory,write_ibpb,unavailable,0,symbolic data relocation requires typed data binding,diagnostics/pair-all.json
+assembly_body,paired-memory,__WARN_trap,unavailable,0,unsupported declared ABI,diagnostics/pair-all.json
+assembly_body,paired-memory,__clear_pages_unrolled,lifted,1,,diagnostics/pair-all.json
+assembly_body,paired-memory,__fentry__,lifted,1,,diagnostics/pair-all.json
+assembly_body,paired-memory,__get_user_1,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/pair-all.json
+assembly_body,paired-memory,__get_user_2,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/pair-all.json
+assembly_body,paired-memory,__get_user_4,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/pair-all.json
+assembly_body,paired-memory,__get_user_8,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/pair-all.json
+assembly_body,paired-memory,__get_user_nocheck_1,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/pair-all.json
+assembly_body,paired-memory,__get_user_nocheck_2,unavailable,0,no observed caller ABI,diagnostics/pair-all.json
+assembly_body,paired-memory,__get_user_nocheck_4,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/pair-all.json
+assembly_body,paired-memory,__get_user_nocheck_8,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/pair-all.json
+assembly_body,paired-memory,__memmove,lifted,1,,diagnostics/pair-all.json
+assembly_body,paired-memory,__memset,lifted,1,,diagnostics/pair-all.json
+assembly_body,paired-memory,__pi___startup_64,unavailable,0,no observed caller ABI,diagnostics/pair-all.json
+assembly_body,paired-memory,__pi_memcpy,lifted,1,,diagnostics/pair-all.json
+assembly_body,paired-memory,__pi_memset,lifted,1,,diagnostics/pair-all.json
+assembly_body,paired-memory,__pi_startup_64_setup_gdt_idt,unavailable,0,no observed caller ABI,diagnostics/pair-all.json
+assembly_body,paired-memory,__put_user_1,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/pair-all.json
+assembly_body,paired-memory,__put_user_2,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/pair-all.json
+assembly_body,paired-memory,__put_user_4,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/pair-all.json
+assembly_body,paired-memory,__put_user_8,unavailable,0,incompatible single-call register ABIs,diagnostics/pair-all.json
+assembly_body,paired-memory,__put_user_nocheck_1,unavailable,0,no observed caller ABI,diagnostics/pair-all.json
+assembly_body,paired-memory,__put_user_nocheck_2,unavailable,0,no observed caller ABI,diagnostics/pair-all.json
+assembly_body,paired-memory,__put_user_nocheck_4,unavailable,0,unsupported opcode (semantics or KOperation required): STAC,diagnostics/pair-all.json
+assembly_body,paired-memory,__put_user_nocheck_8,unavailable,0,incompatible single-call register ABIs,diagnostics/pair-all.json
+assembly_body,paired-memory,__static_call_return,lifted,1,,diagnostics/pair-all.json
+assembly_body,paired-memory,__sw_hweight32,lifted,1,,diagnostics/pair-all.json
+assembly_body,paired-memory,__sw_hweight64,lifted,1,,diagnostics/pair-all.json
+assembly_body,paired-memory,arch_bpf_timed_may_goto,unavailable,0,local frame call requires stack argument and escape analysis,diagnostics/pair-all.json
+assembly_body,paired-memory,clear_bhb_loop,unavailable,0,call requires a linked scalar C register ABI,diagnostics/pair-all.json
+assembly_body,paired-memory,compat_sys_epoll_pwait,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/pair-all.json
+assembly_body,paired-memory,compat_sys_epoll_pwait2,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/pair-all.json
+assembly_body,paired-memory,compat_sys_fadvise64_64,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/pair-all.json
+assembly_body,paired-memory,compat_sys_fanotify_mark,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/pair-all.json
+assembly_body,paired-memory,compat_sys_get_robust_list,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/pair-all.json
+assembly_body,paired-memory,compat_sys_getitimer,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/pair-all.json
+assembly_body,paired-memory,compat_sys_getsockopt,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/pair-all.json
+assembly_body,paired-memory,compat_sys_io_pgetevents,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/pair-all.json
+assembly_body,paired-memory,compat_sys_io_pgetevents_time64,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/pair-all.json
+assembly_body,paired-memory,compat_sys_io_setup,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/pair-all.json
+assembly_body,paired-memory,compat_sys_io_submit,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/pair-all.json
+assembly_body,paired-memory,compat_sys_ipc,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/pair-all.json
+assembly_body,paired-memory,compat_sys_kexec_load,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/pair-all.json
+assembly_body,paired-memory,compat_sys_keyctl,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/pair-all.json
+assembly_body,paired-memory,compat_sys_mq_getsetattr,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/pair-all.json
+assembly_body,paired-memory,compat_sys_mq_notify,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/pair-all.json
+assembly_body,paired-memory,compat_sys_mq_open,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/pair-all.json
+assembly_body,paired-memory,compat_sys_msgctl,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/pair-all.json
+assembly_body,paired-memory,compat_sys_msgrcv,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/pair-all.json
+assembly_body,paired-memory,compat_sys_msgsnd,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/pair-all.json
+assembly_body,paired-memory,compat_sys_old_msgctl,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/pair-all.json
+assembly_body,paired-memory,compat_sys_old_semctl,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/pair-all.json
+assembly_body,paired-memory,compat_sys_old_shmctl,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/pair-all.json
+assembly_body,paired-memory,compat_sys_open_by_handle_at,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/pair-all.json
+assembly_body,paired-memory,compat_sys_ppoll_time32,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/pair-all.json
+assembly_body,paired-memory,compat_sys_process_vm_readv,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/pair-all.json
+assembly_body,paired-memory,compat_sys_process_vm_writev,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/pair-all.json
+assembly_body,paired-memory,compat_sys_pselect6_time32,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/pair-all.json
+assembly_body,paired-memory,compat_sys_recv,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/pair-all.json
+assembly_body,paired-memory,compat_sys_recvfrom,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/pair-all.json
+assembly_body,paired-memory,compat_sys_recvmmsg_time32,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/pair-all.json
+assembly_body,paired-memory,compat_sys_recvmmsg_time64,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/pair-all.json
+assembly_body,paired-memory,compat_sys_recvmsg,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/pair-all.json
+assembly_body,paired-memory,compat_sys_rt_sigtimedwait_time32,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/pair-all.json
+assembly_body,paired-memory,compat_sys_s390_ipc,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/pair-all.json
+assembly_body,paired-memory,compat_sys_semctl,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/pair-all.json
+assembly_body,paired-memory,compat_sys_sendmmsg,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/pair-all.json
+assembly_body,paired-memory,compat_sys_sendmsg,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/pair-all.json
+assembly_body,paired-memory,compat_sys_set_robust_list,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/pair-all.json
+assembly_body,paired-memory,compat_sys_setitimer,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/pair-all.json
+assembly_body,paired-memory,compat_sys_setsockopt,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/pair-all.json
+assembly_body,paired-memory,compat_sys_shmat,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/pair-all.json
+assembly_body,paired-memory,compat_sys_shmctl,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/pair-all.json
+assembly_body,paired-memory,compat_sys_signalfd,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/pair-all.json
+assembly_body,paired-memory,compat_sys_signalfd4,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/pair-all.json
+assembly_body,paired-memory,compat_sys_socketcall,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/pair-all.json
+assembly_body,paired-memory,compat_sys_timer_create,assembly alias,0,alias requires prototype-compatible linking to existing IR body,diagnostics/pair-all.json
+assembly_body,paired-memory,copy_page_regs,lifted,1,,diagnostics/pair-all.json
+assembly_body,paired-memory,ftrace_caller,unavailable,0,symbolic data relocation requires typed data binding,diagnostics/pair-all.json
+assembly_body,paired-memory,ftrace_regs_caller,unavailable,0,symbolic data relocation requires typed data binding,diagnostics/pair-all.json
+assembly_body,paired-memory,ftrace_stub,lifted,1,,diagnostics/pair-all.json
+assembly_body,paired-memory,ftrace_stub_direct_tramp,unavailable,0,no observed caller ABI,diagnostics/pair-all.json
+assembly_body,paired-memory,ftrace_stub_graph,lifted,1,,diagnostics/pair-all.json
+assembly_body,paired-memory,int3_selftest_callee,lifted,1,,diagnostics/pair-all.json
+assembly_body,paired-memory,memcpy,lifted,1,,diagnostics/pair-all.json
+assembly_body,paired-memory,memcpy_orig,lifted,1,,diagnostics/pair-all.json
+assembly_body,paired-memory,memmove,lifted,1,,diagnostics/pair-all.json
+assembly_body,paired-memory,memset,lifted,1,,diagnostics/pair-all.json
+assembly_body,paired-memory,memset_orig,lifted,1,,diagnostics/pair-all.json
+assembly_body,paired-memory,native_save_fl,unavailable,0,no observed caller ABI,diagnostics/pair-all.json
+assembly_body,paired-memory,nop_func,lifted,1,,diagnostics/pair-all.json
+assembly_body,paired-memory,preempt_schedule_notrace_thunk,lifted,1,,diagnostics/pair-all.json
+assembly_body,paired-memory,preempt_schedule_thunk,lifted,1,,diagnostics/pair-all.json
+assembly_body,paired-memory,rep_movs_alternative,unavailable,0,fault MOV requires its image descriptor,diagnostics/pair-all.json
+assembly_body,paired-memory,rep_stos_alternative,unavailable,0,fault MOV requires its image descriptor,diagnostics/pair-all.json
+assembly_body,paired-memory,sev_verify_cbit,unavailable,0,no observed caller ABI,diagnostics/pair-all.json
+assembly_body,paired-memory,this_cpu_cmpxchg16b_emu,unavailable,0,no observed caller ABI,diagnostics/pair-all.json
+assembly_body,paired-memory,verify_cpu,unavailable,0,no observed caller ABI,diagnostics/pair-all.json
+assembly_body,paired-memory,warn_thunk_thunk,unavailable,0,no observed caller ABI,diagnostics/pair-all.json
+mc_count,paired-memory,,selected,120,,diagnostics/pair-all.json
+mc_count,paired-memory,,lifted,29,,diagnostics/pair-all.json
+mc_count,paired-memory,,assembly_aliases,47,,diagnostics/pair-all.json
+mc_count,paired-memory,,unavailable,44,,diagnostics/pair-all.json
+mc_count,paired-memory,,native_inline_register_sites,79,,diagnostics/pair-all.json
+spill_count,baseline,sha256_transform_rorx,not_compiled,66,LLVM 18.1.3 stop-before=prologepilog; stack limit remains 512 bytes,diagnostics/baseline-rorx.mir
+spill_count,packed-logical,sha256_transform_rorx,not_compiled,78,LLVM 18.1.3 stop-before=prologepilog; stack limit remains 512 bytes,diagnostics/candidate-rorx.mir
+spill_count,paired-memory,sha256_transform_rorx,not_compiled,72,LLVM 18.1.3 stop-before=prologepilog; stack limit remains 512 bytes,diagnostics/pair-rorx.mir
+wk_call_failure,existing,__emulate_vsyscall,not_compiled,0,opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,results/wk-20261010T110731Z/per-function.jsonl.gz
+wk_call_failure,existing,genregs_set,not_compiled,0,opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,results/wk-20261010T110731Z/per-function.jsonl.gz
+wk_call_failure,existing,__x64_sys_capget,not_compiled,0,opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,results/wk-20261010T110731Z/per-function.jsonl.gz
+wk_call_failure,existing,__x64_sys_capset,not_compiled,0,opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,results/wk-20261010T110731Z/per-function.jsonl.gz
+wk_call_failure,existing,__x64_sys_sendfile64,not_compiled,0,opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,results/wk-20261010T110731Z/per-function.jsonl.gz
+wk_call_failure,existing,copy_strings,not_compiled,0,opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,results/wk-20261010T110731Z/per-function.jsonl.gz
+wk_call_failure,existing,__x64_sys_mount,not_compiled,0,opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,results/wk-20261010T110731Z/per-function.jsonl.gz
+wk_call_failure,existing,con_set_trans_old,not_compiled,0,opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,results/wk-20261010T110731Z/per-function.jsonl.gz
+scope,both trials withheld,sha256_transform_rorx,newly_compiled,0,No stock load or KVM execution; no product rules published,diagnostics/scope-console.log;diagnostics/pair-scope-console.log

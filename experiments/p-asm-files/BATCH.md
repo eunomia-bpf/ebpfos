@@ -7,7 +7,20 @@ U owns routing.
 
 | Rule | Functions newly admitted | Differential test |
 |---|---|---|
+| Withheld SIMD representation trials: packed XOR/OR; paired memory words | **0 compiled or admitted gains.** SHA RORX still exceeds the 512-byte stack limit; spill slots 66 → 78 and 66 → 72. Both all-120 MC runs retain 29 definitions/47 aliases/44 unavailable, no lost definitions | No execution: neither trial is published as a product rule |
 | Residual diagnostics retain the object decoder's refusal when assembler byte directives produce no recording-parser instructions | **0.** Two original failures now name `TPAUSE` and `XSHA256`; their instruction effects still need lowerings. The TPAUSE hub blocks 8,565 compiled closures in WK `110731` (overlapping count) | Diagnostic-only: seven host methods pass, including encoded opcodes, truncated bytes and unknown entry state. Both originals' intermediate IR is byte-identical; no new instruction semantics or KVM execution |
+
+[Vector-pressure CSV](vector-pressure-20261010.csv) cites
+[`results/p-vector-pressure-20261010.tar.gz`](../../results/p-vector-pressure-20261010.tar.gz)
+(expanded `results/p-vector-pressure-20261010/`). LLVM 18.1.3, frozen WK
+`110731` stages; only `sha256_transform_rorx` receives scoped backend checks.
+Raw retains both rejected headers, binaries, overlays, pre-frame MIR and
+failed setup attempts. The eight first-failure CALL owners were inspected
+from the actual canonical input's named inventory; their register-ABI
+user-copy bodies remain unavailable. No product semantics changed, no stock
+load or KVM execution, and no separate whole-image compile/load batch.
+Completed WK has no P-owned admission loss; U/V obligations at the core hubs
+remain open. WK alone supplies the full-image effect of published rules.
 
 [Encoded-refusal CSV](encoded-refusals-20261010.csv) cites
 [`results/p-encoded-refusals-20261010.tar.gz`](../../results/p-encoded-refusals-20261010.tar.gz)

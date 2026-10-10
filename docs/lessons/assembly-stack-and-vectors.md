@@ -16,6 +16,8 @@ The [October 10 packed-state check/CSV](../../experiments/p-asm-files/vector-phi
 
 ## Options and trade-offs
 
+The [subsequent vector-pressure CSV](../../experiments/p-asm-files/vector-pressure-20261010.csv), raw `results/p-vector-pressure-20261010.tar.gz` (expanded `results/p-vector-pressure-20261010/`), tests two narrower representation changes on the same LLVM 18.1.3/WK `110731` pipeline. Direct packed qword XOR/OR increases SHA RORX's pre-frame spill slots from 66 to 78; paired SIMD memory reads/writes increase them to 72. Both still fail code generation at the unchanged 512-byte limit. Each all-120 MC run preserves 29 definitions, 47 aliases and 44 unavailable bodies, but that says nothing about backend admission. Both trials are withheld; no stock load or execution is claimed. Bitwise equivalence and fewer IR operations do not establish a smaller allocated frame. Inspect the actual backend result before publishing such a rule.
+
 Raising the stack budget is forbidden. Blind per-CPU spill storage changes reentrancy, interrupt and ownership behavior. Proving nonoverlapping lifetimes or scalarizing constant/private data can reduce frames without changing source effects, with compiler effort. Splitting into compiled resumable steps needs continuation/context proof and may cost calls. P3/P4/P6 requires real stock limits and measured code quality.
 
 ## Decision and rule location
