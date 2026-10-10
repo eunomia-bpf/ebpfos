@@ -14,6 +14,10 @@ site. Evidence: `results/p-combined-cr3-20261010.tar.gz`,
 `controls-first.log` and `controls-final.log`; [counts](../../experiments/p-asm-files/combined-cr3-20261010.csv).
 This does not supply fault semantics for control-register entry code.
 
+On October 3 at 21:41 UTC, [52a3e325](https://github.com/eunomia-bpf/ebpfos/commit/52a3e325eea72a99dc5b978b972c544f2f187630) recorded the scalar `EX_TYPE_UACCESS` load lowering. Its [whole source report](https://github.com/eunomia-bpf/ebpfos/blob/52a3e325eea72a99dc5b978b972c544f2f187630/experiments/u-imports/SECTION-CONVENTIONS-EXCEPTION.md) identifies the handler as type 3 and explicitly notes that `copy_from_kernel_nofault` uses it too. The handler number does not identify the pointer's address domain. Five roots each had four loads lowered; the named stage `canonical-ex4` stayed 260 emitted/94 admitted out of 999, with unrelated object outcomes exchanged. Raw: `results/u-sections-20261003/{canonical-ex4,ex-focused}/`. Those load-only synthetic entries establish no execution of the original fault path.
+
+The October 10 [0124220c recovery](https://github.com/eunomia-bpf/ebpfos/blob/0124220c66fd791a5dfb5a6f9e804095382db93c/docs/history/data/u-sections-20261003.tar.gz.md) called this “type-4 exception lowering.” That label disagrees with the source report; the recovery analysis now says scalar-load exception lowering. No cause for the mislabel is established, and the saved stage name is not a header-defined handler number. The later [conditional-effect lesson](nofault-reader-effect-order.md) records the separate repair for an unnecessary second read. These are reporting and effect-order distinctions, not a changed kernel exception definition. [Current recovery and saved data](../history/data/u-sections-20261003.tar.gz.md).
+
 ## Root cause
 
 The separate [safe MSR storage-effect lesson](safe-msr-callback-effects.md) records [3b74b97b](https://github.com/eunomia-bpf/ebpfos/commit/3b74b97b)'s 2026-10-10 classification: unchecked logging handlers retain their effects, while valid safe register-output recovery narrows storage effects. Host analysis is not instruction execution or fault recovery.
@@ -30,6 +34,8 @@ return barrier; successful family comparisons do not cover real faults/MCE.
 ## Options and trade-offs
 
 A generic zero-on-fault rule is cheap and may be verifier-friendly, but loses source errors or readability preconditions. Keeping raw assembly preserves source intent but blocks BPF codegen. Interpreting the kernel’s actual section conventions costs compiler effort and permits precise instruction lowerings or KOperations. It fits P1/P4; fault tests must compare partial outputs and recovery status, and performance is still measured per family.
+
+Selecting a reader solely from this handler number is cheap but can choose the wrong address space. Retaining the actual source address domain and the configured handler's register/status/fixup behavior requires pointer and CFG analysis; trying both nofault readers additionally needs faithful conditional effects and cannot establish general instruction-fault equivalence. Correcting a prose label costs only reporting work and preserves the stock verdicts; no runtime performance gain follows. Today's [Design P4, Compilation and Verification](../design.md) requires source-faithful exception behavior, and complete compiled fault recovery remains **open** in [implementation.md](../implementation.md). [Recorded scalar-load scope](../../experiments/u-imports/SECTION-CONVENTIONS-EXCEPTION.md).
 
 ## Decision and rule location
 
