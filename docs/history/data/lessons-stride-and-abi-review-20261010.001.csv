@@ -1,0 +1,213 @@
+member,line_in_preview,record,key,value
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,summary.source,900c0998e01c77c1fbb3ab16cc83b589e1850f59
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,summary.base,609e1b7badf4412fcac25c2324c9ed4af52a2682
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,summary.delta_commits,58
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,summary.parent_commits,6577
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,summary.era_commits,3519
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,summary.history_files,12283
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,summary.history_markdown,3270
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,summary.idiom_files,32
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,summary.design_changes,45
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,summary.delta_design_changes,0
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,summary.expanded_bytes_including_designs,6044783929
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,summary.changed_history_idiom_paths,71
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,records.length,12315
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs.length,45
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[0].commit,84d7786fcd7a4180c8c558034b4069d5f6130988
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[0].bytes,25043
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[0].exists,true
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[1].commit,6243b3af87a57b879b204394e93372459510eac5
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[1].bytes,23803
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[1].exists,true
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[2].commit,ce08e6a5cf1f0e183a512443a69e4ec90491c817
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[2].bytes,23652
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[2].exists,true
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[3].commit,3ef891ece9ef43d299a66229164aac654de5a4b5
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[3].bytes,22789
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[3].exists,true
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[4].commit,3ccb12e387022a4c52af38ec862849a12130eca8
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[4].bytes,22050
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[4].exists,true
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[5].commit,2b4ae4d7f7db1c9793aacd2015754cc0d883b9b2
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[5].bytes,21301
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[5].exists,true
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[6].commit,7a03732b5b286b4bc5c790713b3025f103f7a60a
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[6].bytes,17026
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[6].exists,true
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[7].commit,b741552c9b8cc7f1b5f9e035f8452dbef2c22e4b
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[7].bytes,15317
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[7].exists,true
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[8].commit,342f87467b5ad5f648a01952d6a6f5f705150290
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[8].bytes,12274
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[8].exists,true
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[9].commit,d26c66864c557549bb1934c0218b1bf000f0edf9
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[9].bytes,12090
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[9].exists,true
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[10].commit,4fc6ead13addfc3ff6a61d34c64148c3a3bde032
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[10].bytes,9466
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[10].exists,true
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[11].commit,c2f61029bb69ef5d146c1322e1b0605a69b0d923
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[11].bytes,23162
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[11].exists,true
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[12].commit,f21b7b53657e668993f73ec3f34d9ffc0e37f163
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[12].bytes,21305
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[12].exists,true
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[13].commit,11276922002b5b2c9c12688296fba8fa012a8aa8
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[13].bytes,20406
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[13].exists,true
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[14].commit,5ad06bb3e2511ffec8b9a4c37fe7550a0b287c04
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[14].bytes,20138
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[14].exists,true
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[15].commit,914c7349cf4017d12c6e1e3af0a9e406d661f422
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[15].bytes,19864
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[15].exists,true
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[16].commit,0a25d0552667ebc9aa46281a386863cad5534040
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[16].bytes,19861
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[16].exists,true
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[17].commit,8e61b2bbde083586395485d1ab195dc55679d1fa
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[17].bytes,19064
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[17].exists,true
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[18].commit,90b5ecb76a33e11cee1c0f3fa9c1685e9f868906
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[18].bytes,17998
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[18].exists,true
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[19].commit,369b8a7b03f81e6e21533a29d2b33fdb6fa64ca2
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[19].bytes,17866
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[19].exists,true
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[20].commit,90b0e7c9c0d423dc0edab11eb1a2e274c8e430fd
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[20].bytes,17865
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[20].exists,true
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[21].commit,bc7f51ea44667faf4b6132fd4a54b49a7c5d524d
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[21].bytes,17756
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[21].exists,true
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[22].commit,e764194333cc0a015b7eb3e5d2de92ea5e9d3238
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[22].bytes,17126
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[22].exists,true
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[23].commit,1997f434b10095e893aa660cc731d45262c11af4
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[23].bytes,15895
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[23].exists,true
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[24].commit,5835e09043a5a7799ae93cc6ee6d2d117151a649
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[24].bytes,14945
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[24].exists,true
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[25].commit,3ad21d2b52eb5641d9d2480e86bdec484906e916
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[25].bytes,14233
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[25].exists,true
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[26].commit,fe0445b2d7aa07d55c4e03200041ad34cd03bca6
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[26].bytes,12795
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[26].exists,true
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[27].commit,10322c0ba88804b0d1a52c74a54bc75cb3584da7
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[27].bytes,12879
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[27].exists,true
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[28].commit,a1afd7ce876532bd680c457f32a37cad46530c26
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[28].bytes,14369
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[28].exists,true
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[29].commit,52643a7eaff39b150dbd6ec11c09480b627df24e
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[29].bytes,12575
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[29].exists,true
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[30].commit,ab01173550624ac086f014f2f00dd7463e9caf9f
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[30].bytes,11736
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[30].exists,true
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[31].commit,446112ed6c675ee6c99b55659c210e9c97199009
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[31].bytes,11737
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[31].exists,true
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[32].commit,a3355f02df4135fdddfa1a49cca33b9eedb94e12
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[32].bytes,10587
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[32].exists,true
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[33].commit,bd4f4bf4f5b48acf18c792a9e144b899e0cbdaa1
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[33].bytes,10065
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[33].exists,true
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[34].commit,2c22453f63897fbbb1d607c30f1ec3fa21e32bfe
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[34].bytes,9552
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[34].exists,true
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[35].commit,ceac5b206f258ca4aa051cda637c82a0aa9fad58
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[35].bytes,4866
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[35].exists,true
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[36].commit,e83b68e5ff7a277b3e5b2e5473e6a9b65375c9d6
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[36].bytes,4547
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[36].exists,true
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[37].commit,cc08ab005963cfcec43128773bf779e22f97c959
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[37].bytes,4296
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[37].exists,true
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[38].commit,1e9d979e8551a4d57a5ac97a614d21a1f4d794b7
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[38].bytes,0
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[38].exists,false
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[39].commit,d8a39e530d59a78f70c4697f10854d95335fd766
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[39].bytes,8720
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[39].exists,true
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[40].commit,45d2f0f0c145d39121006669fb2ea4196eeb7940
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[40].bytes,8522
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[40].exists,true
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[41].commit,8c26e08fa1a58ef815db37163c005e87a944b3be
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[41].bytes,6180
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[41].exists,true
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[42].commit,623fcce6346cf37d8d6477c8abad3dd59dfed98d
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[42].bytes,6157
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[42].exists,true
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[43].commit,79d7dd9ce82c7f3dc570126d268800f1baa37262
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[43].bytes,5823
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[43].exists,true
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[44].commit,179e642a7bdce118edd28ad2df8c7d8180caf7bf
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[44].bytes,5807
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,designs[44].exists,true
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,chronology.length,6577
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology.length,58
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[0],36948ace55070b18dcd3777bc41ff8ff26f4a6da 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[1],e636357802c59d2d667ee5bd55cf3c30535aa9bb 2026-10-10 docs(plan): record tree replay retirement and shared index attribution
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[2],1ea1367a0d841da109c3bdb894d27d22e58cbb4a 2026-10-10 docs: recover state-image metadata path permission repair
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[3],387f257a09621e95671875156d9ee60337f82532 2026-10-10 proto: measure captured runtime stride and constant-stride loops
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[4],a6dc9fe60dd02bf5ec3d25cfd56958f8a8ab2b55 2026-10-10 docs: recover parent and kernel repository access setup
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[5],fdd7586d856296a7faf962248c51e8dfb2b69673 2026-10-10 asm: lift ordinary non-temporal stores by MC opcode
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[6],25e8d97ccc6410f9fe2617020f6146fa7672f929 2026-10-10 docs: separate annotated wrapper eligibility from scalar record transport
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[7],5ae026dac256ce444f61b1c699ca52f15438a18f 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[8],b444245891b6bf1bafd1fe4bf5981014fb30c38b 2026-10-10 docs(data): publish retirement continuation and closing run assessments
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[9],2a4e22a9513d28e79c0f222696fd14f2f02f6496 2026-10-10 docs: record August build and workspace problem cross-check
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[10],aa1e764f3ac8a81e1c4cc66446b8f791c3e34917 2026-10-10 docs: separate sentinel values from callback destination spans
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[11],8985a09fd833919660f10c16e3cbd8e6a7e28467 2026-10-10 docs(data): record 1 retained runs through 2026-10-10
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[12],2f9f057d3694123c8cbdc809c11ec27cfcee1cf6 2026-10-10 PX1: measure destination alignment during native user-copy retry
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[13],c224f2e11fdf285521417b83f7485b1171372f45 2026-10-10 docs(data): recover saved embedding-layout summaries and trace schema
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[14],462c6d080483f1cac2ba83d7fc130f032c413ea0 2026-10-10 docs: complete device command and in-flight transfer lessons
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[15],1f8a344c7db4df7e821b057a654da4b68896958a 2026-10-10 docs: record October review limits on averages and layout upgrades
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[16],56faf0c639c3e53163cba366bf3cd68927e611dd 2026-10-10 docs(data): retire published embedding-layout raw evidence
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[17],7fdb5306a11d50b4edd19ab4e5997a7bcec40a28 2026-10-10 docs(data): index embedding-layout extract and retirement
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[18],d73a04f1096852fafb560e6d9bca8462450d8daa 2026-10-10 docs: retain October capability comparison corrections
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[19],f8d10e786742b65d212f612037427a5228802a84 2026-10-10 docs(plan): record M2 embedding evidence retirement through 10:04 UTC
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[20],178a9d4a2a25ea45df3e15defc28d95edc652a41 2026-10-10 docs: separate last-fault fixture checks from native copy byte history
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[21],5fe650548cbc00ba927025c913da226bce718d23 2026-10-10 docs(data): record 1 retained runs through 2026-10-10
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[22],61079cb3054145d2634bc7aad70f2a75956fc6be 2026-10-10 proto: measure zero-stride traversal with an independent visit count
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[23],e4c6ed268fa33b397980c3045a6fc0b8dffa0468 2026-10-10 docs(data): recover saved address-layout summaries and trace schema
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[24],b3be38ded629397efe6c7c50015efdad080641a9 2026-10-10 docs(data): retire published address-layout raw evidence
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[25],15df015e91b323c82297b46ccdf247d5e1665ccc 2026-10-10 docs: complete zero-precheck and captured-bound compiler lessons
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[26],5a3e3d967d962d2424abe0c0acf70794b19ee3f0 2026-10-10 docs: complete October 1–6 whole-history reading audit
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[27],908f57e56362b963837dc07be246e7b871383228 2026-10-10 docs(data): index address-layout extract and retirement
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[28],ec57f80ed4a00eb4367e5dca91f80386b0c905d5 2026-10-10 docs: complete nested guest-log evidence lesson
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[29],cc0348528eed3752737ebeae8ca398500ae2c94a 2026-10-10 docs(data): condense byte-clobber records before their retirement cutoff
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[30],1997fd3430e628b09df06923de539ec451129ec6 2026-10-10 proto: distinguish DMA interrupt status from transfer completion
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[31],aac6397bb3a5c27e8172be5858c499734d5f68cf 2026-10-10 docs: complete operand versus whole-call effect lesson
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[32],735082f090a1ee32cf6c404f7fd76841bb218863 2026-10-10 docs: restore five committed runtime and loop index lines
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[33],5c9d5d239e25edfadfc5884f9ca4a2e3b28947c6 2026-10-10 docs(data): resolve NAPI route holds and preserve IRQ observations
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[34],196cd6115fc0cbe39f3a6d8942dc136a0b7b81e4 2026-10-10 docs(data): retire newly aged byte-clobber evidence
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[35],d34d2dc5258b714a8b37819264d0e1623925a8f8 2026-10-10 docs(data): record cleanup of 2 published raw entries
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[36],312ed8a5ae6c464124898dd5b4a916e696388461 2026-10-10 docs: distinguish final conversion summaries from event order
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[37],6b0c20d4bdce19d3ad316d6ec10abde2d568c1d0 2026-10-10 docs(data): index byte-clobber raw retirement
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[38],5563d325f1cfe3c785971eadfe60000f60233286 2026-10-10 docs(data): record 3 retained runs through 2026-10-10
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[39],165d86c4a9fde7d62c55a0f46066c0d52dbbd2da 2026-10-10 docs: retain actual private-import effects and frontier diagnostics
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[40],e6958cac5663612280510a15e8f1fb6cf04c99d2 2026-10-10 docs(plan): record M2 raw retirement through 10:10 UTC
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[41],724a99a278f5f9a63e9aeaf3193233a183e98d6a 2026-10-10 docs: record reverted call-table checks and binding assumptions
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[42],505191ecaf944cb0132087b59d6defd74d8f8754 2026-10-10 docs: publish complete-effects copy and device review with data
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[43],55a1501b317ae31a98a222b1681f07d02102a850 2026-10-10 docs: separate installed headers from Kbuild intermediate outputs
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[44],2c13d1a5976694f31f8d2bab92cc81325e6e9016 2026-10-10 proto: measure counted forward and backward cursor admission
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[45],6c133619ed4c3cb4eedd7ef5390084a587cdf3c7 2026-10-10 PX1: measure short-copy counts and padding after retry unmap
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[46],8fa5f16aa276eae90aacc645b72fc7324847d9e7 2026-10-10 docs: bring lessons lane status to complete-effects review cut
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[47],38dc5f1b880010206b07ba32ee4b73ac49f00020 2026-10-10 docs(data): resolve oldest KOperation archive table formats
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[48],1c70d4fb80481f5ace052a7e6d83186320850163 2026-10-10 docs(data): record cleanup of 1 published raw entries
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[49],f8027272b62348aaa915b8e76cdf780de4e21d36 2026-10-10 Recover unused formal slots in split-record prototypes
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[50],977f7cf585bb67046e764adfcc109dccefed577a 2026-10-10 docs(data): record 1 retained runs through 2026-10-10
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[51],abfef00a29e014044b9b370d659dddfca8f07f00 2026-10-10 proto: separate interrupt synchronization from DMA completion
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[52],27d508e56e4373327e60ac6cceb7e09dc0b45b3d 2026-10-10 Record verified split-record raw archive identity
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[53],0df18484e46816182fc1fb31745118fdaca4a78a 2026-10-10 U: execute typed LRU and stop on admitted NULL destination
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[54],a6830bfafdeab1eab452c220983539c80555ab50 2026-10-10 docs: distinguish Kbuild flag classification from preserved Linux effects
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[55],b3f1c6040dff0f90db58d360c7babcd516a14a6b 2026-10-10 U: retire verified typed-store control raw and inactive builds
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[56],7f906208c83c2011300a8b3a110889ccd18fed53 2026-10-10 docs: checkpoint August compiler runtime and build history audit
+lessons-stride-and-abi-review-20261010/source-inventory.json.gz,0,json,delta_chronology[57],900c0998e01c77c1fbb3ab16cc83b589e1850f59 2026-10-10 docs(data): condense published XADD records before aged retirement
+lessons-stride-and-abi-review-20261010:artifact-counts,0,json,regular_files,1
+lessons-stride-and-abi-review-20261010:artifact-counts,0,json,member_bytes,731338
+lessons-stride-and-abi-review-20261010:artifact-counts,0,json,extensions..gz,1
