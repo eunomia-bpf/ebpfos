@@ -208,6 +208,7 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 
 ## Components and switching
 
+- [Deleting a selection rule exposed the ordinary lower file](lessons/removed-selection-rule-exposed-lower-file.md) — Withdrawing a selected target by removing its policy rule does not hide the pathname when missing rules mean PASS.
 - [A list-wide robust offset could not describe two lock layouts](lessons/px1-robust-futex-mixed-offsets.md) — One head offset stranded a mixed-layout lock or changed an unrelated owner-matching field.
 - [A bad earlier robust node suppressed later cleanup](lessons/px1-robust-futex-traversal-fault.md) — Inaccessible or unwritable preceding nodes prevented cleanup of an accessible later lock and its pending root.
 - [Selecting a generation root pinned old directory descriptors](lessons/generation-root-selection-pinned-directory-descriptor.md) — Replacing a logical root with an entire generation directory changes what later openat calls through an old directory descriptor see.
@@ -312,6 +313,7 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 
 ## Measurement
 
+- [A probe setup error could satisfy the expected syscall errno](lessons/probe-setup-error-masqueraded-as-operation-errno.md) — A missing-path probe is invalid if it fails before performing the pathname operation.
 - [Live directory snapshots were counted as cumulative object creation](lessons/live-namespace-inventory-versus-cumulative-object-churn.md) — A namespace snapshot counts objects still visible at observation time.
 - [An untimed correctness audit perturbed later timed samples](lessons/correctness-audit-perturbed-later-timing.md) — Moving an exhaustive audit outside one sample timer is insufficient when that audit runs before later samples.
 - [The phase sum was reported as complete lifecycle time](lessons/active-phase-sum-versus-lifecycle-wall-time.md) — The sum of timed active phases does not necessarily equal elapsed time from lifecycle start to completion.

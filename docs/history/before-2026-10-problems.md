@@ -210,6 +210,8 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **08-07:** [The phase sum was reported as complete lifecycle time](../lessons/active-phase-sum-versus-lifecycle-wall-time.md) — Primary metric corrected to wall span before KVM admission.
 - **08-07:** [An untimed correctness audit perturbed later timed samples](../lessons/correctness-audit-perturbed-later-timing.md) — Audits deferred beyond all timed conditions; no quantified perturbation claimed.
 - **08-07:** [Live directory snapshots were counted as cumulative object creation](../lessons/live-namespace-inventory-versus-cumulative-object-churn.md) — Live counts distinguished from unmeasured cumulative creation history.
+- **08-07:** [Deleting a selection rule exposed the ordinary lower file](../lessons/removed-selection-rule-exposed-lower-file.md) — Explicit HIDE repaired recorded withdrawal; no macro speedup established.
+- **08-07:** [A probe setup error could satisfy the expected syscall errno](../lessons/probe-setup-error-masqueraded-as-operation-errno.md) — Probe stage domains separated before fresh KVM validation.
 - **08-08:** [An ext4 mount could still have memory-backed or shared-host storage](../lessons/benchmark-storage-backing.md) — Backing ambiguity identified; mount type alone supplied no performance control.
 - **08-08:** [A fresh ext4 filesystem was not an empty directory](../lessons/ext4-lost-found-cleanup.md) — Fixed in the recorded scope.
 - **08-08:** [Unmount success was rejected by the wrong mountpoint exit code](../lessons/mountpoint-exit-status-contract.md) — Fixed in the recorded scope.
