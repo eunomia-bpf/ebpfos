@@ -10,6 +10,7 @@
 #include "user_address_values.h"
 #include "read_loads.h"
 #include "checked_read_body.h"
+#include "record_representation_transfers.h"
 #include "llvm/Analysis/TargetTransformInfo.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/IRBuilder.h"
@@ -283,6 +284,10 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
     if(function->isDeclaration() || function->hasFnAttribute("ebpfos.scalar-tail"))continue;
     DominatorTree dominance(*function);
     for(Argument &argument:function->args()) {
+      // A complete record-copy source already carries its source byte extent.
+      // Expanding it here would erase the transfer graph used by that existing
+      // ABI and make later read outlining mistake it for an address-word slot.
+      if(recordRepresentationReader(argument))continue;
       auto profile=function->getAttributes().getParamAttr(argument.getArgNo(),"ebpfos.address.value");
       bool prepared=profile.isStringAttribute() && profile.getValueAsString()=="read";
       SmallPtrSet<LoadInst *,32> copyReads;
@@ -368,6 +373,7 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
     auto signature = scope->getType()->getTypeArray();
     for (Argument &argument : old->args()) {
       if (!argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace()) continue;
+      if (recordRepresentationReader(argument)) continue;
       bool eligible = true, observed = false;
       bool unused = unusedAddressArgument(argument);
       auto descriptor = old->getAttributes().getParamAttr(argument.getArgNo(), "ebpfos.address.value");

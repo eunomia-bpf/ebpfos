@@ -396,6 +396,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Infrastructure
 
+- [A process matcher selected its own shell command](lessons/process-command-text-self-match.md) — Literal search strings in the invoking shell matched its own argument text.
 - [A debug fragment covered the entire variable and invalidated the fixture](lessons/debug-fragment-whole-variable.md) — LLVM rejected the metadata control before it could test whether a valid partial source description was usable.
 - [Build cleanup failed under the redirected directory view](lessons/cleanup-under-redirected-directory-view.md) — A cleanup traversal can observe a policy’s virtual names rather than the physical build tree it was written to remove.
 - [Host benchmark overrides were not forwarded to guest Make](lessons/host-knobs-not-forwarded-to-guest.md) — An orchestration variable set on the host does not automatically configure a new Make invocation inside a VM.

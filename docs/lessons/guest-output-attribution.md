@@ -38,6 +38,14 @@ On 10-03 [f0683884](https://github.com/eunomia-bpf/ebpfos/commit/f0683884) caugh
 
 ## Root cause
 
+The 2026-10-10 U copy regression control completed all 512 compiled outputs and
+its success marker, but a poweroff printk interrupted one base64 line in the
+verifier-log archive. Removing exactly that observed message recovered the
+archive with valid gzip CRC and all expected tar members. The original serial
+stream and recovery record remain in `results/u-copy-regression-20261010.tar.gz`;
+the reproducer suppresses printk during transfer. This is transport recovery,
+not a missing or inferred verifier verdict.
+
 The transport lost or interleaved evidence after or during a real load. Inference: failure to observe a complete record was confused with a semantic verdict.
 
 ## Options and trade-offs
