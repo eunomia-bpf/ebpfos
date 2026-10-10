@@ -17,6 +17,8 @@ Observed results (source statements, including failed attempts):
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
+This snapshot contains preparation for the countdown/progress loop fixture. The [proto-bpf-loop-countdown-progress-20261010.001.csv](proto-bpf-loop-countdown-progress-20261010.001.csv) preserves available input/storage facts. No load or execution verdict was retained at inspection. Raw remains available for analysis of completed output; this partial record supplies no successful compilation, admission, timing or execution claim.
+
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
 Inspection listed 103 regular files and read 3 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
