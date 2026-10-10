@@ -4,6 +4,17 @@ A selected subset can provide useful stock-verifier feedback while the complete 
 
 For current work, the completed [162136 report and CSV](../history/wk-runs/wk-20261010T162136Z.md) supersede that batch's pending headline: **13,964 compiled / 2,910 own-body admitted / 2,699 closure-complete**, of 20,965 originals, net **+32 / +6 / +3** against [132432](../history/wk-runs/wk-20261010T132432Z.md). Multiple artifacts changed; the entries were loaded, never executed. Its 6,571.791795-second pre-report cache clock excludes reporting, audit and publication; no complete single-plugin clock was measured for this batch. The earlier 1,520.383-second one-plugin replay belongs to 132432, not this result.
 
+The later [audited 162136 delta/CSV](../history/wk-runs/wk-20261010T162136Z-delta.md),
+published on 2026-10-10 in [989f26b1](https://github.com/eunomia-bpf/ebpfos/commit/989f26b16332594328a2528b1db63a1c80cf01ae),
+supplies the final multi-artifact controller clock: **7,047.635 seconds /
+117.46 minutes**, including report, audit and normal publication, excluding
+source-key preflight and later collection/cleanup. It does not turn the earlier
+pre-report snapshot into complete timing. Frozen CORE stays 73 admitted / 59
+closed: all six admission gains are outside it. The [181917 start/CSV](../history/wk-runs/wk-20261010T181917Z-start.md)
+changes eight compiler artifacts and newly consumes canonical `linker.map`;
+it retains matching canonical IR/BTF/stock image and supplies no next-run
+verdict at this review's fixed source `5f221e8d`.
+
 The [fourth selected checkpoint](../history/wk-runs/wk-20261010T162136Z-early-gains-4.md) covers all 32 compilation gains but finds only one selected admission and closed leaf, 27 dependency stops, two named rejections and two stops before body checking. Selecting compilation gains cannot explain every gain or detect admission regressions among previously compiled functions. The separate later [RTC entry repair](../history/wk-runs/wk-20261010T162136Z-driver-sret-storage.md) admits two real bodies; it changes the driver after the full batch froze and is not extra credit in that batch. These are dated results, while the detailed earlier checkpoints below retain their original scope.
 
 ## What happened

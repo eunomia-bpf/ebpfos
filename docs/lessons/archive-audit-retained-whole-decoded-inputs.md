@@ -43,6 +43,18 @@ the existing whole-input retention problem and adds no new verifier rule.
 
 Keeping an entire decoded archive simplifies later access but increases memory and repeated decoding. Streaming complete records reduces that storage at the cost of pending-record bookkeeping; incomplete killed-loader records still need the existing retry handling. Stopping at tar end alone could miss a bad gzip trailer, so the reader must finish the compressed stream. A faster diagnostic that drops members or changes named attribution would not preserve the measured evidence. These Python audit choices change no Linux semantics, BPF bodies, stock rules/budgets or runtime performance. They fit [Design P9 and Measurement](../design.md): reuse exact retained evidence and measure host costs separately from incremental compiler time.
 
+For the previous-run comparison, retaining three sets of source names is
+sufficient for gained/lost admissions and closures; retaining each prior row's
+full dependency arrays adds memory without changing that question. A set-only
+projection is unsuitable for the current graph/closure audit, which still
+needs its complete rows. Sharing the streaming reader costs less duplicated
+orchestration and retains direct/archive/bundled-history handling, at full-stream
+decoding and validation cost. [The selected patch and controls](https://github.com/eunomia-bpf/ebpfos/commit/e139739f68b885b8ffb50ad4118b23eb845562ed)
+check actual named sets and a damaged trailing gzip footer even after the
+selected name. The measured RSS reduction belongs to this host audit; it
+neither relaxes verifier checks nor demonstrates kernel runtime speed or the
+few-minute whole-image target. [Complete saved-input comparison/CSV](../history/wk-runs/wk-20261010T181917Z-audit-gradient-control.md).
+
 ## Decision and rule location
 
 Streaming is shared by WK's offline audit and report. The first control retains 53 passing batch tests; the report extension retains 116 passing WK host tests, including interleaved/incomplete triplets, concatenated gzip boundaries and corrupt/truncated footers. Those controls and full saved-run equality supply host evidence, not fresh KVM execution. [AGENTS.md](../../AGENTS.md) owns the existing raw-retention and honest-scope rule; no new verifier gate is added.
@@ -50,6 +62,12 @@ Streaming is shared by WK's offline audit and report. The first control retains 
 ## Notice it early
 
 Measure complete-process peak memory and archive decode passes, and inspect how long completed records remain live. Compare all named verdicts and members with the old reader. Retain failed instrumentation separately, and test damaged trailing data beyond tar's end marker.
+
+Before keeping prior row dictionaries, identify whether the consumer needs
+their graph or only name membership. Check named gained/lost sets as well as
+totals, and keep current-row audits complete. The
+[previous-gradient control](../history/wk-runs/wk-20261010T181917Z-audit-gradient-control.md)
+demonstrates why the two consumers need different retained data.
 
 ## Related lessons
 
