@@ -87,6 +87,15 @@ console/error and separate recovered archive; full gzip checksum validation
 passes. The README and 55-row CSV retain all cases and the exact notice.
 No original decoded archive existed and no guest was rerun.
 
+The [EDU interrupt identity control](../../experiments/proto/device-irq-completion-identity/README.md)
+completed 48 cases / 144 transfers / 64 hard-IRQ entries and exited zero
+before the exact `[   16.620004] reboot: Power down` insertion broke base64
+decoding. Raw `results/px3-device-irq-completion-identity-20261010-01/`
+retains the unchanged console/error and separate recovered archive with
+full gzip checksum validation. Its README and 119-row CSV retain every
+entry/case and the exact notice. No original decoded archive existed and
+no guest was rerun; this recurrence adds no broader filtering rule.
+
 ## Related lessons
 
 [Guest output attribution](guest-output-attribution.md), [report field quoting](report-field-quoting.md), [late futex waker](px1-futex-address-reuse.md), [unmapped futex waiter](px1-futex-unmap-registration.md), [early clock resolution](early-boot-timing-resolution.md).
