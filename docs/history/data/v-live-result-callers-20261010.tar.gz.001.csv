@@ -1,0 +1,587 @@
+member,line_in_preview,record,key,value
+v-live-result-callers-20261010/after-types.log,2,observation,text,"{""call_parameters"":4,""container_relations"":0,""field_accesses"":5,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":9,""prototypes"":0,""read_chain_loads"":8,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-live-result-callers-20261010/after-types.log,2,json_log_field,call_parameters,4
+v-live-result-callers-20261010/after-types.log,2,json_log_field,container_relations,0
+v-live-result-callers-20261010/after-types.log,2,json_log_field,field_accesses,5
+v-live-result-callers-20261010/after-types.log,2,json_log_field,fixed_memory_equalities,0
+v-live-result-callers-20261010/after-types.log,2,json_log_field,forward_enums,0
+v-live-result-callers-20261010/after-types.log,2,json_log_field,global_storage_roots,0
+v-live-result-callers-20261010/after-types.log,2,json_log_field,import_prototypes,0
+v-live-result-callers-20261010/after-types.log,2,json_log_field,integer_pointer_values,0
+v-live-result-callers-20261010/after-types.log,2,json_log_field,koperation_pointer_results,0
+v-live-result-callers-20261010/after-types.log,2,json_log_field,loop_pointer_values,0
+v-live-result-callers-20261010/after-types.log,2,json_log_field,pointer_exchanges,0
+v-live-result-callers-20261010/after-types.log,2,json_log_field,pointer_values,9
+v-live-result-callers-20261010/after-types.log,2,json_log_field,prototypes,0
+v-live-result-callers-20261010/after-types.log,2,json_log_field,read_chain_loads,8
+v-live-result-callers-20261010/after-types.log,2,json_log_field,same_object_pointer_differences,0
+v-live-result-callers-20261010/after-types.log,2,json_log_field,unused_pointer_operands,0
+v-live-result-callers-20261010/after-types.log,2,json_log_field,user_address_copies,0
+v-live-result-callers-20261010/after-types.log,4,observation,text,pruned_integer_result_abi arg_join_imprecise
+v-live-result-callers-20261010/after-types.log,6,observation,text,INTEGER_RESULT_ABI fill_from_stack bytes=16
+v-live-result-callers-20261010/after-types.log,6,field,bytes,16
+v-live-result-callers-20261010/before-types.log,2,observation,text,"{""call_parameters"":4,""container_relations"":0,""field_accesses"":5,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":9,""prototypes"":0,""read_chain_loads"":8,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-live-result-callers-20261010/before-types.log,2,json_log_field,call_parameters,4
+v-live-result-callers-20261010/before-types.log,2,json_log_field,container_relations,0
+v-live-result-callers-20261010/before-types.log,2,json_log_field,field_accesses,5
+v-live-result-callers-20261010/before-types.log,2,json_log_field,fixed_memory_equalities,0
+v-live-result-callers-20261010/before-types.log,2,json_log_field,forward_enums,0
+v-live-result-callers-20261010/before-types.log,2,json_log_field,global_storage_roots,0
+v-live-result-callers-20261010/before-types.log,2,json_log_field,import_prototypes,0
+v-live-result-callers-20261010/before-types.log,2,json_log_field,integer_pointer_values,0
+v-live-result-callers-20261010/before-types.log,2,json_log_field,koperation_pointer_results,0
+v-live-result-callers-20261010/before-types.log,2,json_log_field,loop_pointer_values,0
+v-live-result-callers-20261010/before-types.log,2,json_log_field,pointer_exchanges,0
+v-live-result-callers-20261010/before-types.log,2,json_log_field,pointer_values,9
+v-live-result-callers-20261010/before-types.log,2,json_log_field,prototypes,0
+v-live-result-callers-20261010/before-types.log,2,json_log_field,read_chain_loads,8
+v-live-result-callers-20261010/before-types.log,2,json_log_field,same_object_pointer_differences,0
+v-live-result-callers-20261010/before-types.log,2,json_log_field,unused_pointer_operands,0
+v-live-result-callers-20261010/before-types.log,2,json_log_field,user_address_copies,0
+v-live-result-callers-20261010/before-types.log,4,observation,text,INTEGER_RESULT_ABI fill_from_stack bytes=16
+v-live-result-callers-20261010/before-types.log,4,field,bytes,16
+v-live-result-callers-20261010/commands.json,0,json,.length,15
+v-live-result-callers-20261010/commands.json,0,json,[0].label,build-abi
+v-live-result-callers-20261010/commands.json,0,json,[0].argv.length,19
+v-live-result-callers-20261010/commands.json,0,json,[0].argv[0],clang++-18
+v-live-result-callers-20261010/commands.json,0,json,[0].argv[1],-O2
+v-live-result-callers-20261010/commands.json,0,json,[0].argv[2],-I/usr/lib/llvm-18/include
+v-live-result-callers-20261010/commands.json,0,json,[0].argv[3],-std=c++17
+v-live-result-callers-20261010/commands.json,0,json,[0].argv[4],-fno-exceptions
+v-live-result-callers-20261010/commands.json,0,json,[0].argv[5],-funwind-tables
+v-live-result-callers-20261010/commands.json,0,json,[0].argv[6],-D_GNU_SOURCE
+v-live-result-callers-20261010/commands.json,0,json,[0].argv[7],-D__STDC_CONSTANT_MACROS
+v-live-result-callers-20261010/commands.json,0,json,[0].argv[8],-D__STDC_FORMAT_MACROS
+v-live-result-callers-20261010/commands.json,0,json,[0].argv[9],-D__STDC_LIMIT_MACROS
+v-live-result-callers-20261010/commands.json,0,json,[0].argv[10],-L/usr/lib/llvm-18/lib
+v-live-result-callers-20261010/commands.json,0,json,[0].argv[11],-lLLVM-18
+v-live-result-callers-20261010/commands.json,0,json,[0].argv[12],-std=c++17
+v-live-result-callers-20261010/commands.json,0,json,[0].argv[13],-shared
+v-live-result-callers-20261010/commands.json,0,json,[0].argv[14],-fPIC
+v-live-result-callers-20261010/commands.json,0,json,[0].argv[15],"-Wl,-z,defs"
+v-live-result-callers-20261010/commands.json,0,json,[0].argv[16],/workspaces/repository/tools/componentizer/abi_debug_pass.cpp
+v-live-result-callers-20261010/commands.json,0,json,[0].argv[17],-o
+v-live-result-callers-20261010/commands.json,0,json,[0].argv[18],/workspaces/repository/.build/v-live-result-callers-20261010/abi.so
+v-live-result-callers-20261010/commands.json,0,json,[0].rc,0
+v-live-result-callers-20261010/commands.json,0,json,[1].label,source
+v-live-result-callers-20261010/commands.json,0,json,[1].argv.length,11
+v-live-result-callers-20261010/commands.json,0,json,[1].argv[0],/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/linker
+v-live-result-callers-20261010/commands.json,0,json,[1].argv[1],--input
+v-live-result-callers-20261010/commands.json,0,json,[1].argv[2],/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/prepared/linked.bc
+v-live-result-callers-20261010/commands.json,0,json,[1].argv[3],--members
+v-live-result-callers-20261010/commands.json,0,json,[1].argv[4],/workspaces/repository/.build/v-live-result-callers-20261010/members
+v-live-result-callers-20261010/commands.json,0,json,[1].argv[5],--entry
+v-live-result-callers-20261010/commands.json,0,json,[1].argv[6],fill_from_stack
+v-live-result-callers-20261010/commands.json,0,json,[1].argv[7],--out
+v-live-result-callers-20261010/commands.json,0,json,[1].argv[8],/workspaces/repository/.build/v-live-result-callers-20261010/source.bc
+v-live-result-callers-20261010/commands.json,0,json,[1].argv[9],--graph
+v-live-result-callers-20261010/commands.json,0,json,[1].argv[10],/workspaces/repository/.build/v-live-result-callers-20261010/graph.tsv
+v-live-result-callers-20261010/commands.json,0,json,[1].rc,0
+v-live-result-callers-20261010/commands.json,0,json,[2].label,driver
+v-live-result-callers-20261010/commands.json,0,json,[2].argv.length,9
+v-live-result-callers-20261010/commands.json,0,json,[2].argv[0],/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/driver
+v-live-result-callers-20261010/commands.json,0,json,[2].argv[1],--input
+v-live-result-callers-20261010/commands.json,0,json,[2].argv[2],/workspaces/repository/.build/v-live-result-callers-20261010/source.bc
+v-live-result-callers-20261010/commands.json,0,json,[2].argv[3],--entry
+v-live-result-callers-20261010/commands.json,0,json,[2].argv[4],fill_from_stack
+v-live-result-callers-20261010/commands.json,0,json,[2].argv[5],--btf
+v-live-result-callers-20261010/commands.json,0,json,[2].argv[6],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+v-live-result-callers-20261010/commands.json,0,json,[2].argv[7],--out
+v-live-result-callers-20261010/commands.json,0,json,[2].argv[8],/workspaces/repository/.build/v-live-result-callers-20261010/driver.bc
+v-live-result-callers-20261010/commands.json,0,json,[2].rc,0
+v-live-result-callers-20261010/commands.json,0,json,[3].label,before-idioms
+v-live-result-callers-20261010/commands.json,0,json,[3].argv.length,8
+v-live-result-callers-20261010/commands.json,0,json,[3].argv[0],opt-18
+v-live-result-callers-20261010/commands.json,0,json,[3].argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/sections.so
+v-live-result-callers-20261010/commands.json,0,json,[3].argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/clamp.so
+v-live-result-callers-20261010/commands.json,0,json,[3].argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/fences.so
+v-live-result-callers-20261010/commands.json,0,json,[3].argv[4],"-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+v-live-result-callers-20261010/commands.json,0,json,[3].argv[5],/workspaces/repository/.build/v-live-result-callers-20261010/driver.bc
+v-live-result-callers-20261010/commands.json,0,json,[3].argv[6],-o
+v-live-result-callers-20261010/commands.json,0,json,[3].argv[7],/workspaces/repository/.build/v-live-result-callers-20261010/before/idioms.bc
+v-live-result-callers-20261010/commands.json,0,json,[3].rc,0
+v-live-result-callers-20261010/commands.json,0,json,[4].label,before-assembly
+v-live-result-callers-20261010/commands.json,0,json,[4].argv.length,7
+v-live-result-callers-20261010/commands.json,0,json,[4].argv[0],opt-18
+v-live-result-callers-20261010/commands.json,0,json,[4].argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/kop-bindings.so
+v-live-result-callers-20261010/commands.json,0,json,[4].argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/assembly.so
+v-live-result-callers-20261010/commands.json,0,json,[4].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+v-live-result-callers-20261010/commands.json,0,json,[4].argv[4],/workspaces/repository/.build/v-live-result-callers-20261010/before/idioms.bc
+v-live-result-callers-20261010/commands.json,0,json,[4].argv[5],-o
+v-live-result-callers-20261010/commands.json,0,json,[4].argv[6],/workspaces/repository/.build/v-live-result-callers-20261010/before/assembly.bc
+v-live-result-callers-20261010/commands.json,0,json,[4].rc,0
+v-live-result-callers-20261010/commands.json,0,json,[5].label,before-optimize
+v-live-result-callers-20261010/commands.json,0,json,[5].argv.length,19
+v-live-result-callers-20261010/commands.json,0,json,[5].argv[0],opt-18
+v-live-result-callers-20261010/commands.json,0,json,[5].argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/assembly.so
+v-live-result-callers-20261010/commands.json,0,json,[5].argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/memory.so
+v-live-result-callers-20261010/commands.json,0,json,[5].argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/bounds.so
+v-live-result-callers-20261010/commands.json,0,json,[5].argv[4],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/cttz.so
+v-live-result-callers-20261010/commands.json,0,json,[5].argv[5],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/returns.so
+v-live-result-callers-20261010/commands.json,0,json,[5].argv[6],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/induction.so
+v-live-result-callers-20261010/commands.json,0,json,[5].argv[7],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/loop-counts.so
+v-live-result-callers-20261010/commands.json,0,json,[5].argv[8],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/offsets.so
+v-live-result-callers-20261010/commands.json,0,json,[5].argv[9],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/scaled.so
+v-live-result-callers-20261010/commands.json,0,json,[5].argv[10],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/rounded.so
+v-live-result-callers-20261010/commands.json,0,json,[5].argv[11],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/identities.so
+v-live-result-callers-20261010/commands.json,0,json,[5].argv[12],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/roundtrips.so
+v-live-result-callers-20261010/commands.json,0,json,[5].argv[13],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/tables.so
+v-live-result-callers-20261010/commands.json,0,json,[5].argv[14],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/scalar-switches.so
+v-live-result-callers-20261010/commands.json,0,json,[5].argv[15],"-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"
+v-live-result-callers-20261010/commands.json,0,json,[5].argv[16],/workspaces/repository/.build/v-live-result-callers-20261010/before/assembly.bc
+v-live-result-callers-20261010/commands.json,0,json,[5].argv[17],-o
+v-live-result-callers-20261010/commands.json,0,json,[5].argv[18],/workspaces/repository/.build/v-live-result-callers-20261010/before/optimize.bc
+v-live-result-callers-20261010/commands.json,0,json,[5].rc,0
+v-live-result-callers-20261010/commands.json,0,json,[6].label,before-types
+v-live-result-callers-20261010/commands.json,0,json,[6].argv.length,11
+v-live-result-callers-20261010/commands.json,0,json,[6].argv[0],opt-18
+v-live-result-callers-20261010/commands.json,0,json,[6].argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/types.so
+v-live-result-callers-20261010/commands.json,0,json,[6].argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/abi.so
+v-live-result-callers-20261010/commands.json,0,json,[6].argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/arg-packets.so
+v-live-result-callers-20261010/commands.json,0,json,[6].argv[4],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/subprograms.so
+v-live-result-callers-20261010/commands.json,0,json,[6].argv[5],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/fences.so
+v-live-result-callers-20261010/commands.json,0,json,[6].argv[6],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/wide-integers.so
+v-live-result-callers-20261010/commands.json,0,json,[6].argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-live-result-callers-20261010/commands.json,0,json,[6].argv[8],/workspaces/repository/.build/v-live-result-callers-20261010/before/optimize.bc
+v-live-result-callers-20261010/commands.json,0,json,[6].argv[9],-o
+v-live-result-callers-20261010/commands.json,0,json,[6].argv[10],/workspaces/repository/.build/v-live-result-callers-20261010/before/types.bc
+v-live-result-callers-20261010/commands.json,0,json,[6].rc,0
+v-live-result-callers-20261010/commands.json,0,json,[7].label,before-assembly-requirements
+v-live-result-callers-20261010/commands.json,0,json,[7].argv.length,6
+v-live-result-callers-20261010/commands.json,0,json,[7].argv[0],opt-18
+v-live-result-callers-20261010/commands.json,0,json,[7].argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/assembly.so
+v-live-result-callers-20261010/commands.json,0,json,[7].argv[2],"-passes=p-x86-require-lowered,verify"
+v-live-result-callers-20261010/commands.json,0,json,[7].argv[3],/workspaces/repository/.build/v-live-result-callers-20261010/before/types.bc
+v-live-result-callers-20261010/commands.json,0,json,[7].argv[4],-o
+v-live-result-callers-20261010/commands.json,0,json,[7].argv[5],/workspaces/repository/.build/v-live-result-callers-20261010/before/assembly-requirements.bc
+v-live-result-callers-20261010/commands.json,0,json,[7].rc,0
+v-live-result-callers-20261010/commands.json,0,json,[8].label,before-codegen
+v-live-result-callers-20261010/commands.json,0,json,[8].argv.length,7
+v-live-result-callers-20261010/commands.json,0,json,[8].argv[0],llc-18
+v-live-result-callers-20261010/commands.json,0,json,[8].argv[1],-mtriple=bpf
+v-live-result-callers-20261010/commands.json,0,json,[8].argv[2],-mcpu=v3
+v-live-result-callers-20261010/commands.json,0,json,[8].argv[3],-filetype=obj
+v-live-result-callers-20261010/commands.json,0,json,[8].argv[4],/workspaces/repository/.build/v-live-result-callers-20261010/before/assembly-requirements.bc
+v-live-result-callers-20261010/commands.json,0,json,[8].argv[5],-o
+v-live-result-callers-20261010/commands.json,0,json,[8].argv[6],/workspaces/repository/.build/v-live-result-callers-20261010/before/program.o
+v-live-result-callers-20261010/commands.json,0,json,[8].rc,0
+v-live-result-callers-20261010/commands.json,0,json,[9].label,after-idioms
+v-live-result-callers-20261010/commands.json,0,json,[9].argv.length,8
+v-live-result-callers-20261010/commands.json,0,json,[9].argv[0],opt-18
+v-live-result-callers-20261010/commands.json,0,json,[9].argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/sections.so
+v-live-result-callers-20261010/commands.json,0,json,[9].argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/clamp.so
+v-live-result-callers-20261010/commands.json,0,json,[9].argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/fences.so
+v-live-result-callers-20261010/commands.json,0,json,[9].argv[4],"-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+v-live-result-callers-20261010/commands.json,0,json,[9].argv[5],/workspaces/repository/.build/v-live-result-callers-20261010/driver.bc
+v-live-result-callers-20261010/commands.json,0,json,[9].argv[6],-o
+v-live-result-callers-20261010/commands.json,0,json,[9].argv[7],/workspaces/repository/.build/v-live-result-callers-20261010/after/idioms.bc
+v-live-result-callers-20261010/commands.json,0,json,[9].rc,0
+v-live-result-callers-20261010/commands.json,0,json,[10].label,after-assembly
+v-live-result-callers-20261010/commands.json,0,json,[10].argv.length,7
+v-live-result-callers-20261010/commands.json,0,json,[10].argv[0],opt-18
+v-live-result-callers-20261010/commands.json,0,json,[10].argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/kop-bindings.so
+v-live-result-callers-20261010/commands.json,0,json,[10].argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/assembly.so
+v-live-result-callers-20261010/commands.json,0,json,[10].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+v-live-result-callers-20261010/commands.json,0,json,[10].argv[4],/workspaces/repository/.build/v-live-result-callers-20261010/after/idioms.bc
+v-live-result-callers-20261010/commands.json,0,json,[10].argv[5],-o
+v-live-result-callers-20261010/commands.json,0,json,[10].argv[6],/workspaces/repository/.build/v-live-result-callers-20261010/after/assembly.bc
+v-live-result-callers-20261010/commands.json,0,json,[10].rc,0
+v-live-result-callers-20261010/commands.json,0,json,[11].label,after-optimize
+v-live-result-callers-20261010/commands.json,0,json,[11].argv.length,19
+v-live-result-callers-20261010/commands.json,0,json,[11].argv[0],opt-18
+v-live-result-callers-20261010/commands.json,0,json,[11].argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/assembly.so
+v-live-result-callers-20261010/commands.json,0,json,[11].argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/memory.so
+v-live-result-callers-20261010/commands.json,0,json,[11].argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/bounds.so
+v-live-result-callers-20261010/commands.json,0,json,[11].argv[4],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/cttz.so
+v-live-result-callers-20261010/commands.json,0,json,[11].argv[5],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/returns.so
+v-live-result-callers-20261010/commands.json,0,json,[11].argv[6],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/induction.so
+v-live-result-callers-20261010/commands.json,0,json,[11].argv[7],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/loop-counts.so
+v-live-result-callers-20261010/commands.json,0,json,[11].argv[8],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/offsets.so
+v-live-result-callers-20261010/commands.json,0,json,[11].argv[9],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/scaled.so
+v-live-result-callers-20261010/commands.json,0,json,[11].argv[10],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/rounded.so
+v-live-result-callers-20261010/commands.json,0,json,[11].argv[11],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/identities.so
+v-live-result-callers-20261010/commands.json,0,json,[11].argv[12],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/roundtrips.so
+v-live-result-callers-20261010/commands.json,0,json,[11].argv[13],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/tables.so
+v-live-result-callers-20261010/commands.json,0,json,[11].argv[14],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/scalar-switches.so
+v-live-result-callers-20261010/commands.json,0,json,[11].argv[15],"-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"
+v-live-result-callers-20261010/commands.json,0,json,[11].argv[16],/workspaces/repository/.build/v-live-result-callers-20261010/after/assembly.bc
+v-live-result-callers-20261010/commands.json,0,json,[11].argv[17],-o
+v-live-result-callers-20261010/commands.json,0,json,[11].argv[18],/workspaces/repository/.build/v-live-result-callers-20261010/after/optimize.bc
+v-live-result-callers-20261010/commands.json,0,json,[11].rc,0
+v-live-result-callers-20261010/commands.json,0,json,[12].label,after-types
+v-live-result-callers-20261010/commands.json,0,json,[12].argv.length,11
+v-live-result-callers-20261010/commands.json,0,json,[12].argv[0],opt-18
+v-live-result-callers-20261010/commands.json,0,json,[12].argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/types.so
+v-live-result-callers-20261010/commands.json,0,json,[12].argv[2],-load-pass-plugin=/workspaces/repository/.build/v-live-result-callers-20261010/abi.so
+v-live-result-callers-20261010/commands.json,0,json,[12].argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/arg-packets.so
+v-live-result-callers-20261010/commands.json,0,json,[12].argv[4],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/subprograms.so
+v-live-result-callers-20261010/commands.json,0,json,[12].argv[5],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/fences.so
+v-live-result-callers-20261010/commands.json,0,json,[12].argv[6],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/wide-integers.so
+v-live-result-callers-20261010/commands.json,0,json,[12].argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-live-result-callers-20261010/commands.json,0,json,[12].argv[8],/workspaces/repository/.build/v-live-result-callers-20261010/after/optimize.bc
+v-live-result-callers-20261010/commands.json,0,json,[12].argv[9],-o
+v-live-result-callers-20261010/commands.json,0,json,[12].argv[10],/workspaces/repository/.build/v-live-result-callers-20261010/after/types.bc
+v-live-result-callers-20261010/commands.json,0,json,[12].rc,0
+v-live-result-callers-20261010/commands.json,0,json,[13].label,after-assembly-requirements
+v-live-result-callers-20261010/commands.json,0,json,[13].argv.length,6
+v-live-result-callers-20261010/commands.json,0,json,[13].argv[0],opt-18
+v-live-result-callers-20261010/commands.json,0,json,[13].argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/assembly.so
+v-live-result-callers-20261010/commands.json,0,json,[13].argv[2],"-passes=p-x86-require-lowered,verify"
+v-live-result-callers-20261010/commands.json,0,json,[13].argv[3],/workspaces/repository/.build/v-live-result-callers-20261010/after/types.bc
+v-live-result-callers-20261010/commands.json,0,json,[13].argv[4],-o
+v-live-result-callers-20261010/commands.json,0,json,[13].argv[5],/workspaces/repository/.build/v-live-result-callers-20261010/after/assembly-requirements.bc
+v-live-result-callers-20261010/commands.json,0,json,[13].rc,0
+v-live-result-callers-20261010/commands.json,0,json,[14].label,after-codegen
+v-live-result-callers-20261010/commands.json,0,json,[14].argv.length,7
+v-live-result-callers-20261010/commands.json,0,json,[14].argv[0],llc-18
+v-live-result-callers-20261010/commands.json,0,json,[14].argv[1],-mtriple=bpf
+v-live-result-callers-20261010/commands.json,0,json,[14].argv[2],-mcpu=v3
+v-live-result-callers-20261010/commands.json,0,json,[14].argv[3],-filetype=obj
+v-live-result-callers-20261010/commands.json,0,json,[14].argv[4],/workspaces/repository/.build/v-live-result-callers-20261010/after/assembly-requirements.bc
+v-live-result-callers-20261010/commands.json,0,json,[14].argv[5],-o
+v-live-result-callers-20261010/commands.json,0,json,[14].argv[6],/workspaces/repository/.build/v-live-result-callers-20261010/after/program.o
+v-live-result-callers-20261010/commands.json,0,json,[14].rc,0
+v-live-result-callers-20261010/graph.tsv.gz,0,json,rows,1
+v-live-result-callers-20261010/graph.tsv.gz,0,json,columns.length,3
+v-live-result-callers-20261010/graph.tsv.gz,0,json,columns[0],caller
+v-live-result-callers-20261010/graph.tsv.gz,0,json,columns[1],callee
+v-live-result-callers-20261010/graph.tsv.gz,0,json,columns[2],kind
+v-live-result-callers-20261010/graph.tsv.gz,0,json,malformed_rows,0
+v-live-result-callers-20261010/graph.tsv.gz,0,json,header_recognized,true
+v-live-result-callers-20261010/graph.tsv.gz,0,json,preface.length,0
+v-live-result-callers-20261010/graph.tsv.gz,0,json,schema_known,true
+v-live-result-callers-20261010/graph.tsv.gz,0,json,schema_source,named header
+v-live-result-callers-20261010/graph.tsv.gz,0,json,counts.kind.compiled_direct,1
+v-live-result-callers-20261010/graph.tsv.gz,0,json,outcomes.length,0
+v-live-result-callers-20261010/graph.tsv.gz,0,json,small_rows.length,1
+v-live-result-callers-20261010/graph.tsv.gz,0,json,small_rows[0].length,3
+v-live-result-callers-20261010/graph.tsv.gz,0,json,small_rows[0][0],fill_from_stack
+v-live-result-callers-20261010/graph.tsv.gz,0,json,small_rows[0][1],arg_join_imprecise
+v-live-result-callers-20261010/graph.tsv.gz,0,json,small_rows[0][2],compiled_direct
+v-live-result-callers-20261010/identity.json,0,json,source_key,f546addfb2415b33f0bb52a6242a17b3a493e1516248a7b4722fdc06e5d16ce1
+v-live-result-callers-20261010/identity.json,0,json,input.linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+v-live-result-callers-20261010/identity.json,0,json,input.vmlinux.btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+v-live-result-callers-20261010/identity.json,0,json,input.image.bzImage,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-live-result-callers-20261010/identity.json,0,json,input.p-source-table.tsv,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+v-live-result-callers-20261010/identity.json,0,json,input.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+v-live-result-callers-20261010/identity.json,0,json,compiler.clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+v-live-result-callers-20261010/identity.json,0,json,compiler.roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+v-live-result-callers-20261010/identity.json,0,json,compiler.tables.so,04dfde2148a23e005f5d14f2bc6a31c6a4631ded417ebea134ea38f34525fc17
+v-live-result-callers-20261010/identity.json,0,json,compiler.types.so,eb91076ed1281152ca4cd5887bcbb5c0455baa97f6992785f23bba8c21809230
+v-live-result-callers-20261010/identity.json,0,json,compiler.memory.so,0199bababd227f70013d6f06f2c2b946bc7e83c14b7148b0cb67cdf194860b93
+v-live-result-callers-20261010/identity.json,0,json,compiler.returns.so,87a5ab519d6e5146352e1ac8b5be6bb820303f0fb306c221ccfaff9bdf12937c
+v-live-result-callers-20261010/identity.json,0,json,compiler.scalar-switches.so,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a
+v-live-result-callers-20261010/identity.json,0,json,compiler.fences.so,b97e8f36e7e295de1fbac8809c424ff81b1f8a9e11d1413e85e7fa5cc1ae6a23
+v-live-result-callers-20261010/identity.json,0,json,compiler.kop-bindings.so,43728616bcf14224736aae3f2416b2c0958fc911eff3115c5914f633a5ec0f7c
+v-live-result-callers-20261010/identity.json,0,json,compiler.loader,228f9723013f3be899e99ff582287cf53aaab4f35830cfd051ac855c1091f805
+v-live-result-callers-20261010/identity.json,0,json,compiler.linker,ffabe1d2a17100565608a817710747afaa97bbef8ca5d234f367526cb0da8c86
+v-live-result-callers-20261010/identity.json,0,json,compiler.asm-files.so,eebb7812996baf5e09d315082574bd5295e37e8cb861dfe3173565e9abeb341b
+v-live-result-callers-20261010/identity.json,0,json,compiler.wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+v-live-result-callers-20261010/identity.json,0,json,compiler.loop-counts.so,fcdfd7aa2c4b9b276eff11a330984bfa65d2b701e06ada0ade92c848f1b9fc7a
+v-live-result-callers-20261010/identity.json,0,json,compiler.cttz.so,bb763a84bab88aab597b7950349d1d3bd1aeff2e015ae4942b83cedddcb61650
+v-live-result-callers-20261010/identity.json,0,json,compiler.bindings.so,5caaffbc49d242b7bb37586d8237b69e6deac45ecf6c468415f9fe8072a030ef
+v-live-result-callers-20261010/identity.json,0,json,compiler.arg-packets.so,8e331149e5835d5cde7c1c5a95e2fced2f97cb3991dfc4f15165a8ea83d91d43
+v-live-result-callers-20261010/identity.json,0,json,compiler.subprograms.so,5ae111a9d494996f0ad4335eb71125fafd0796f36df282e12f4687fefb09badf
+v-live-result-callers-20261010/identity.json,0,json,compiler.offsets.so,31006ca3d2f8522555aeb665a9a47c5e59b1091a67851e2b639af9aff1c9617e
+v-live-result-callers-20261010/identity.json,0,json,compiler.abi.so,f7db67d355ca6370aa62e161dcc10c9be4aeda07a6aca15b31321c657d43d081
+v-live-result-callers-20261010/identity.json,0,json,compiler.induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+v-live-result-callers-20261010/identity.json,0,json,compiler.result-codec,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55
+v-live-result-callers-20261010/identity.json,0,json,compiler.units,b577df71a173b53a0edf6d3a71ac1eca6521deeeacca4927350479726a117b74
+v-live-result-callers-20261010/identity.json,0,json,compiler.driver,846bde61bf0d71b405c78526610470f21ec8cc621ede04823be8c65eccba653f
+v-live-result-callers-20261010/identity.json,0,json,compiler.rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+v-live-result-callers-20261010/identity.json,0,json,compiler.bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+v-live-result-callers-20261010/identity.json,0,json,compiler.assembly.so,3c0e8e8e973660bd2549cd3073d1c6c049ec6181201a3b011927da811bf5bf13
+v-live-result-callers-20261010/identity.json,0,json,compiler.identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+v-live-result-callers-20261010/identity.json,0,json,compiler.sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+v-live-result-callers-20261010/identity.json,0,json,compiler.scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+v-live-result-callers-20261010/identity.json,0,json,kernel_build,null
+v-live-result-callers-20261010/identity.json,0,json,llvm,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-live-result-callers-20261010/identity.json,0,json,git,482b7191594bdb3e92f65ae72b1784434c1a2be8
+v-live-result-callers-20261010/identity.json,0,json,measurement_protocol.verifier_log_level,2
+v-live-result-callers-20261010/identity.json,0,json,measurement_protocol.section_layout,ordinary BPF sections
+v-live-result-callers-20261010/identity.json,0,json,compiler_snapshot,null
+v-live-result-callers-20261010/identity.json,0,json,stock_baseline,null
+v-live-result-callers-20261010/identity.json,0,json,lowering_stages.length,5
+v-live-result-callers-20261010/identity.json,0,json,lowering_stages[0].length,3
+v-live-result-callers-20261010/identity.json,0,json,lowering_stages[0][0],idioms
+v-live-result-callers-20261010/identity.json,0,json,lowering_stages[0][1].length,3
+v-live-result-callers-20261010/identity.json,0,json,lowering_stages[0][1][0],sections
+v-live-result-callers-20261010/identity.json,0,json,lowering_stages[0][1][1],clamp
+v-live-result-callers-20261010/identity.json,0,json,lowering_stages[0][1][2],fences
+v-live-result-callers-20261010/identity.json,0,json,lowering_stages[0][2],"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+v-live-result-callers-20261010/identity.json,0,json,lowering_stages[1].length,3
+v-live-result-callers-20261010/identity.json,0,json,lowering_stages[1][0],assembly
+v-live-result-callers-20261010/identity.json,0,json,lowering_stages[1][1].length,2
+v-live-result-callers-20261010/identity.json,0,json,lowering_stages[1][1][0],kop-bindings
+v-live-result-callers-20261010/identity.json,0,json,lowering_stages[1][1][1],assembly
+v-live-result-callers-20261010/identity.json,0,json,lowering_stages[1][2],"ebpfos-koperation-bindings,p-x86-lower,verify"
+v-live-result-callers-20261010/identity.json,0,json,lowering_stages[2].length,3
+v-live-result-callers-20261010/identity.json,0,json,lowering_stages[2][0],optimize
+v-live-result-callers-20261010/identity.json,0,json,lowering_stages[2][1].length,14
+v-live-result-callers-20261010/identity.json,0,json,lowering_stages[2][1][0],assembly
+v-live-result-callers-20261010/identity.json,0,json,lowering_stages[2][1][1],memory
+v-live-result-callers-20261010/identity.json,0,json,lowering_stages[2][1][2],bounds
+v-live-result-callers-20261010/identity.json,0,json,lowering_stages[2][1][3],cttz
+v-live-result-callers-20261010/identity.json,0,json,lowering_stages[2][1][4],returns
+v-live-result-callers-20261010/identity.json,0,json,lowering_stages[2][1][5],induction
+v-live-result-callers-20261010/identity.json,0,json,lowering_stages[2][1][6],loop-counts
+v-live-result-callers-20261010/identity.json,0,json,lowering_stages[2][1][7],offsets
+v-live-result-callers-20261010/identity.json,0,json,lowering_stages[2][1][8],scaled
+v-live-result-callers-20261010/identity.json,0,json,lowering_stages[2][1][9],rounded
+v-live-result-callers-20261010/identity.json,0,json,lowering_stages[2][1][10],identities
+v-live-result-callers-20261010/identity.json,0,json,lowering_stages[2][1][11],roundtrips
+v-live-result-callers-20261010/identity.json,0,json,lowering_stages[2][1][12],tables
+v-live-result-callers-20261010/identity.json,0,json,lowering_stages[2][1][13],scalar-switches
+v-live-result-callers-20261010/identity.json,0,json,lowering_stages[2][2],"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"
+v-live-result-callers-20261010/identity.json,0,json,lowering_stages[3].length,3
+v-live-result-callers-20261010/identity.json,0,json,lowering_stages[3][0],types
+v-live-result-callers-20261010/identity.json,0,json,lowering_stages[3][1].length,6
+v-live-result-callers-20261010/identity.json,0,json,lowering_stages[3][1][0],types
+v-live-result-callers-20261010/identity.json,0,json,lowering_stages[3][1][1],abi
+v-live-result-callers-20261010/identity.json,0,json,lowering_stages[3][1][2],arg-packets
+v-live-result-callers-20261010/identity.json,0,json,lowering_stages[3][1][3],subprograms
+v-live-result-callers-20261010/identity.json,0,json,lowering_stages[3][1][4],fences
+v-live-result-callers-20261010/identity.json,0,json,lowering_stages[3][1][5],wide-integers
+v-live-result-callers-20261010/identity.json,0,json,lowering_stages[3][2],"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-live-result-callers-20261010/identity.json,0,json,lowering_stages[4].length,3
+v-live-result-callers-20261010/identity.json,0,json,lowering_stages[4][0],assembly-requirements
+v-live-result-callers-20261010/identity.json,0,json,lowering_stages[4][1].length,1
+v-live-result-callers-20261010/identity.json,0,json,lowering_stages[4][1][0],assembly
+v-live-result-callers-20261010/identity.json,0,json,lowering_stages[4][2],"p-x86-require-lowered,verify"
+v-live-result-callers-20261010/manifest.json,0,json,.length,46
+v-live-result-callers-20261010/manifest.json,0,json,[0].path,abi-source.gz
+v-live-result-callers-20261010/manifest.json,0,json,[0].bytes,2228
+v-live-result-callers-20261010/manifest.json,0,json,[0].sha256,e4b884636cd5be44298c3a9d9305cb5376f0d2c7dd570898cf4e101e987a3896
+v-live-result-callers-20261010/manifest.json,0,json,[1].path,abi.so.gz
+v-live-result-callers-20261010/manifest.json,0,json,[1].bytes,111401
+v-live-result-callers-20261010/manifest.json,0,json,[1].sha256,218d25bb2009ea8640a041698f039e1e9840e774b6cf63a8e54a4584a96a857a
+v-live-result-callers-20261010/manifest.json,0,json,[2].path,after-assembly-requirements.bc.gz
+v-live-result-callers-20261010/manifest.json,0,json,[2].bytes,76779
+v-live-result-callers-20261010/manifest.json,0,json,[2].sha256,9fb6847ea74c4d074608630db6e0bcf059807174ba80c36d28000440f2c3370b
+v-live-result-callers-20261010/manifest.json,0,json,[3].path,after-assembly-requirements.log
+v-live-result-callers-20261010/manifest.json,0,json,[3].bytes,0
+v-live-result-callers-20261010/manifest.json,0,json,[3].sha256,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-live-result-callers-20261010/manifest.json,0,json,[4].path,after-assembly.bc.gz
+v-live-result-callers-20261010/manifest.json,0,json,[4].bytes,76227
+v-live-result-callers-20261010/manifest.json,0,json,[4].sha256,c4ccc7ade53bf55e22ef699f2b0876bdfd528a226e6590b50a482507a0a69803
+v-live-result-callers-20261010/manifest.json,0,json,[5].path,after-assembly.log
+v-live-result-callers-20261010/manifest.json,0,json,[5].bytes,161
+v-live-result-callers-20261010/manifest.json,0,json,[5].sha256,ff29d38da24d0badd065a5cdcc65f8fc6973f1d0503fbfefdd627e0844f6b270
+v-live-result-callers-20261010/manifest.json,0,json,[6].path,after-codegen.log
+v-live-result-callers-20261010/manifest.json,0,json,[6].bytes,0
+v-live-result-callers-20261010/manifest.json,0,json,[6].sha256,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-live-result-callers-20261010/manifest.json,0,json,[7].path,after-idioms.bc.gz
+v-live-result-callers-20261010/manifest.json,0,json,[7].bytes,76998
+v-live-result-callers-20261010/manifest.json,0,json,[7].sha256,8a8517c50522080da3a703447c145ac9ae79b58b13aa95e2c8a40f7884802e95
+v-live-result-callers-20261010/manifest.json,0,json,[8].path,after-idioms.log
+v-live-result-callers-20261010/manifest.json,0,json,[8].bytes,101
+v-live-result-callers-20261010/manifest.json,0,json,[8].sha256,4a195056bf054f6eca928e21f4e8872fc5dbd1d79f3bb7778036e873f8381a06
+v-live-result-callers-20261010/manifest.json,0,json,[9].path,after-optimize.bc.gz
+v-live-result-callers-20261010/manifest.json,0,json,[9].bytes,74526
+v-live-result-callers-20261010/manifest.json,0,json,[9].sha256,15b96096eb92ac6ef394e0e0440a90df3e11557d3f583b203a98c857cd5b3df4
+v-live-result-callers-20261010/manifest.json,0,json,[10].path,after-optimize.log
+v-live-result-callers-20261010/manifest.json,0,json,[10].bytes,381
+v-live-result-callers-20261010/manifest.json,0,json,[10].sha256,4b6d5f01939a0ea663c56d875d00f192a2b7194ad10414225bdfb97291057e48
+v-live-result-callers-20261010/manifest.json,0,json,[11].path,after-program.o.gz
+v-live-result-callers-20261010/manifest.json,0,json,[11].bytes,8606
+v-live-result-callers-20261010/manifest.json,0,json,[11].sha256,2b6618d4130d824b489bbb94379267811ca99d4b1bb3ca47a34d1263d234a9d0
+v-live-result-callers-20261010/manifest.json,0,json,[12].path,after-types.bc.gz
+v-live-result-callers-20261010/manifest.json,0,json,[12].bytes,76759
+v-live-result-callers-20261010/manifest.json,0,json,[12].sha256,115c3a4aa13fe531f164dee8ba22c6310b2ca8a95b2d1a685d61984c72c3c0a6
+v-live-result-callers-20261010/manifest.json,0,json,[13].path,after-types.log
+v-live-result-callers-20261010/manifest.json,0,json,[13].bytes,795
+v-live-result-callers-20261010/manifest.json,0,json,[13].sha256,cccc39ad05632d3e52d4e9e24c31fe24d645c7eff2c7f64bfe5739719c239aa2
+v-live-result-callers-20261010/manifest.json,0,json,[14].path,analyze.py
+v-live-result-callers-20261010/manifest.json,0,json,[14].bytes,3204
+v-live-result-callers-20261010/manifest.json,0,json,[14].sha256,dcde22eaa1030e3d85829ff5493a151f3edbabcaab3cc5a6e154376463240f53
+v-live-result-callers-20261010/manifest.json,0,json,[15].path,before-assembly-requirements.bc.gz
+v-live-result-callers-20261010/manifest.json,0,json,[15].bytes,76614
+v-live-result-callers-20261010/manifest.json,0,json,[15].sha256,bbc43dac7cc67713ed28c2374701e04a519e71ecccde1a72bb5255927290212c
+v-live-result-callers-20261010/manifest.json,0,json,[16].path,before-assembly-requirements.log
+v-live-result-callers-20261010/manifest.json,0,json,[16].bytes,0
+v-live-result-callers-20261010/manifest.json,0,json,[16].sha256,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-live-result-callers-20261010/manifest.json,0,json,[17].path,before-assembly.bc.gz
+v-live-result-callers-20261010/manifest.json,0,json,[17].bytes,76227
+v-live-result-callers-20261010/manifest.json,0,json,[17].sha256,c4ccc7ade53bf55e22ef699f2b0876bdfd528a226e6590b50a482507a0a69803
+v-live-result-callers-20261010/manifest.json,0,json,[18].path,before-assembly.log
+v-live-result-callers-20261010/manifest.json,0,json,[18].bytes,161
+v-live-result-callers-20261010/manifest.json,0,json,[18].sha256,ff29d38da24d0badd065a5cdcc65f8fc6973f1d0503fbfefdd627e0844f6b270
+v-live-result-callers-20261010/manifest.json,0,json,[19].path,before-codegen.log
+v-live-result-callers-20261010/manifest.json,0,json,[19].bytes,0
+v-live-result-callers-20261010/manifest.json,0,json,[19].sha256,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-live-result-callers-20261010/manifest.json,0,json,[20].path,before-idioms.bc.gz
+v-live-result-callers-20261010/manifest.json,0,json,[20].bytes,76998
+v-live-result-callers-20261010/manifest.json,0,json,[20].sha256,8a8517c50522080da3a703447c145ac9ae79b58b13aa95e2c8a40f7884802e95
+v-live-result-callers-20261010/manifest.json,0,json,[21].path,before-idioms.log
+v-live-result-callers-20261010/manifest.json,0,json,[21].bytes,101
+v-live-result-callers-20261010/manifest.json,0,json,[21].sha256,4a195056bf054f6eca928e21f4e8872fc5dbd1d79f3bb7778036e873f8381a06
+v-live-result-callers-20261010/manifest.json,0,json,[22].path,before-optimize.bc.gz
+v-live-result-callers-20261010/manifest.json,0,json,[22].bytes,74526
+v-live-result-callers-20261010/manifest.json,0,json,[22].sha256,15b96096eb92ac6ef394e0e0440a90df3e11557d3f583b203a98c857cd5b3df4
+v-live-result-callers-20261010/manifest.json,0,json,[23].path,before-optimize.log
+v-live-result-callers-20261010/manifest.json,0,json,[23].bytes,381
+v-live-result-callers-20261010/manifest.json,0,json,[23].sha256,4b6d5f01939a0ea663c56d875d00f192a2b7194ad10414225bdfb97291057e48
+v-live-result-callers-20261010/manifest.json,0,json,[24].path,before-program.o.gz
+v-live-result-callers-20261010/manifest.json,0,json,[24].bytes,8632
+v-live-result-callers-20261010/manifest.json,0,json,[24].sha256,a962ec31b79719cee16e925043e923d643ef35fd285c7865ea726c04ccb62389
+v-live-result-callers-20261010/manifest.json,0,json,[25].path,before-types.bc.gz
+v-live-result-callers-20261010/manifest.json,0,json,[25].bytes,76596
+v-live-result-callers-20261010/manifest.json,0,json,[25].sha256,85103c1e8310d8ede50b51ac14b8863f1bad64f6b8d10de6a57184795adb358a
+v-live-result-callers-20261010/manifest.json,0,json,[26].path,before-types.log
+v-live-result-callers-20261010/manifest.json,0,json,[26].bytes,700
+v-live-result-callers-20261010/manifest.json,0,json,[26].sha256,c39a7ca7d2895c5215720dffd6c9956c618665083964d03e020f70987b33a3b6
+v-live-result-callers-20261010/manifest.json,0,json,[27].path,build-abi.log
+v-live-result-callers-20261010/manifest.json,0,json,[27].bytes,0
+v-live-result-callers-20261010/manifest.json,0,json,[27].sha256,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-live-result-callers-20261010/manifest.json,0,json,[28].path,check.py
+v-live-result-callers-20261010/manifest.json,0,json,[28].bytes,2852
+v-live-result-callers-20261010/manifest.json,0,json,[28].sha256,476c3b1689bdc17d0d85faefb0e78abe031bdadc0b8e247d7b67e46de48df7f4
+v-live-result-callers-20261010/manifest.json,0,json,[29].path,commands.json
+v-live-result-callers-20261010/manifest.json,0,json,[29].bytes,12049
+v-live-result-callers-20261010/manifest.json,0,json,[29].sha256,dc882f46ba07b0be4b2f75cbb45004a9dddd2b72ca4837f7123132fc61a27eab
+v-live-result-callers-20261010/manifest.json,0,json,[30].path,driver.bc.gz
+v-live-result-callers-20261010/manifest.json,0,json,[30].bytes,76933
+v-live-result-callers-20261010/manifest.json,0,json,[30].sha256,d993588558f7b2fee2e3444b79fefd5dde0047a5ea41eb806258d598da87421f
+v-live-result-callers-20261010/manifest.json,0,json,[31].path,driver.log
+v-live-result-callers-20261010/manifest.json,0,json,[31].bytes,0
+v-live-result-callers-20261010/manifest.json,0,json,[31].sha256,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-live-result-callers-20261010/manifest.json,0,json,[32].path,frozen-abi.so.gz
+v-live-result-callers-20261010/manifest.json,0,json,[32].bytes,110310
+v-live-result-callers-20261010/manifest.json,0,json,[32].sha256,e9058a5ca416059eeaca62854743cdffe7bc57ed5afea83c427d520cca88bb78
+v-live-result-callers-20261010/manifest.json,0,json,[33].path,graph.tsv.gz
+v-live-result-callers-20261010/manifest.json,0,json,[33].bytes,78
+v-live-result-callers-20261010/manifest.json,0,json,[33].sha256,51fc0593a70bdc4fa781079701a21f039068dd487d14e7f25bc08b0243c204af
+v-live-result-callers-20261010/manifest.json,0,json,[34].path,identity.json
+v-live-result-callers-20261010/manifest.json,0,json,[34].bytes,6723
+v-live-result-callers-20261010/manifest.json,0,json,[34].sha256,26002fea5c0f715820e028a3efae75adbf722570f11299c8129a9c961894b2f6
+v-live-result-callers-20261010/manifest.json,0,json,[35].path,kvm/0.serial.gz
+v-live-result-callers-20261010/manifest.json,0,json,[35].bytes,644283
+v-live-result-callers-20261010/manifest.json,0,json,[35].sha256,3c994d765bf7fc82963a09927855921c3a473c6cd2fca84ed6afdecff9582d8f
+v-live-result-callers-20261010/manifest.json,0,json,[36].path,kvm/0.tar.gz
+v-live-result-callers-20261010/manifest.json,0,json,[36].bytes,670840
+v-live-result-callers-20261010/manifest.json,0,json,[36].sha256,d1f0e791de1c3d492ff19d70e5f6eb8d69754d8b4cfc2c6cb156c536e8a01a3f
+v-live-result-callers-20261010/manifest.json,0,json,[37].path,load-objects/1.o.gz
+v-live-result-callers-20261010/manifest.json,0,json,[37].bytes,8632
+v-live-result-callers-20261010/manifest.json,0,json,[37].sha256,69cd374ccb3a044163eec54b43a502aee2d2d368e3340724812620cba98d71fe
+v-live-result-callers-20261010/manifest.json,0,json,[38].path,load-objects/2.o.gz
+v-live-result-callers-20261010/manifest.json,0,json,[38].bytes,8606
+v-live-result-callers-20261010/manifest.json,0,json,[38].sha256,2b6618d4130d824b489bbb94379267811ca99d4b1bb3ca47a34d1263d234a9d0
+v-live-result-callers-20261010/manifest.json,0,json,[39].path,loader.gz
+v-live-result-callers-20261010/manifest.json,0,json,[39].bytes,1713393
+v-live-result-callers-20261010/manifest.json,0,json,[39].sha256,34bf0fcf06a4f4a87cfd79cb634f74890ab30ad5803eead3298268f3d3b623e9
+v-live-result-callers-20261010/manifest.json,0,json,[40].path,members.gz
+v-live-result-callers-20261010/manifest.json,0,json,[40].bytes,55
+v-live-result-callers-20261010/manifest.json,0,json,[40].sha256,9251b7b28fd2f623353b048f6ab47d6d4ff1225b8bd6528715107de21675ce62
+v-live-result-callers-20261010/manifest.json,0,json,[41].path,result-source.gz
+v-live-result-callers-20261010/manifest.json,0,json,[41].bytes,7251
+v-live-result-callers-20261010/manifest.json,0,json,[41].sha256,aa0cfdba56cdfae26f7db13352c779a07b1c6a31e408ae2ab147224562802c6d
+v-live-result-callers-20261010/manifest.json,0,json,[42].path,sections.json
+v-live-result-callers-20261010/manifest.json,0,json,[42].bytes,634
+v-live-result-callers-20261010/manifest.json,0,json,[42].sha256,ae301d0b90939f12db54f3006ddc9da1e2e8bf67fc8c42ee6c39d71075ce716c
+v-live-result-callers-20261010/manifest.json,0,json,[43].path,source.bc.gz
+v-live-result-callers-20261010/manifest.json,0,json,[43].bytes,24166996
+v-live-result-callers-20261010/manifest.json,0,json,[43].sha256,6dde0dd66ba9943e9a441b5b1d989fd622b582e662f82d80b8625fdfe7e9552a
+v-live-result-callers-20261010/manifest.json,0,json,[44].path,source.log
+v-live-result-callers-20261010/manifest.json,0,json,[44].bytes,0
+v-live-result-callers-20261010/manifest.json,0,json,[44].sha256,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+v-live-result-callers-20261010/manifest.json,0,json,[45].path,stock.json
+v-live-result-callers-20261010/manifest.json,0,json,[45].bytes,15016600
+v-live-result-callers-20261010/manifest.json,0,json,[45].sha256,60b711291c221957f1adeab626ad9e2384044f0b128d397d03db991b92fb7c9c
+v-live-result-callers-20261010/sections.json,0,json,.length,4
+v-live-result-callers-20261010/sections.json,0,json,[0].variant,before
+v-live-result-callers-20261010/sections.json,0,json,[0].section,.text
+v-live-result-callers-20261010/sections.json,0,json,[0].bytes,3752
+v-live-result-callers-20261010/sections.json,0,json,[0].sha256,7d03be0111e906d3de31a759201bd8c9584f115632ba76a8e6576c28f8bd6dea
+v-live-result-callers-20261010/sections.json,0,json,[1].variant,before
+v-live-result-callers-20261010/sections.json,0,json,[1].section,syscall
+v-live-result-callers-20261010/sections.json,0,json,[1].bytes,192
+v-live-result-callers-20261010/sections.json,0,json,[1].sha256,780f8f059b1318c6d46a1ccb1a86e6809210bcac1b4ced7060d3c04e082899c5
+v-live-result-callers-20261010/sections.json,0,json,[2].variant,after
+v-live-result-callers-20261010/sections.json,0,json,[2].section,.text
+v-live-result-callers-20261010/sections.json,0,json,[2].bytes,3752
+v-live-result-callers-20261010/sections.json,0,json,[2].sha256,7d03be0111e906d3de31a759201bd8c9584f115632ba76a8e6576c28f8bd6dea
+v-live-result-callers-20261010/sections.json,0,json,[3].variant,after
+v-live-result-callers-20261010/sections.json,0,json,[3].section,syscall
+v-live-result-callers-20261010/sections.json,0,json,[3].bytes,192
+v-live-result-callers-20261010/sections.json,0,json,[3].sha256,780f8f059b1318c6d46a1ccb1a86e6809210bcac1b4ced7060d3c04e082899c5
+v-live-result-callers-20261010/stock.json,0,json,1.rc,-22
+v-live-result-callers-20261010/stock.json,0,json,1.errno,22
+v-live-result-callers-20261010/stock.json,0,json,1.stage,load
+v-live-result-callers-20261010/stock.json,0,json,1.load_instructions,492
+v-live-result-callers-20261010/stock.json,0,json,1.global_functions,0
+v-live-result-callers-20261010/stock.json,0,json,1.verifier_log,"Caller passes invalid args into func#5 ('__wk_btf_6172675f6a6f696e5f696d70726563697365')
+processed 12001 insns (limit 1000000) max_states_per_insn 4 total_states 155 peak_states 155 mark_read 0"
+v-live-result-callers-20261010/stock.json,0,json,1.libbpf_log,"libbpf: elf: skipping unrecognized data section(23) .eh_frame
+libbpf: elf: skipping relo section(24) .rel.eh_frame for section(23) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+libbpf: prog '__wk_load_test': failed to load: -EINVAL
+libbpf: failed to load object '/objects/1.o'
+"
+v-live-result-callers-20261010/stock.json,0,json,2.rc,-28
+v-live-result-callers-20261010/stock.json,0,json,2.errno,28
+v-live-result-callers-20261010/stock.json,0,json,2.stage,load
+v-live-result-callers-20261010/stock.json,0,json,2.load_instructions,492
+v-live-result-callers-20261010/stock.json,0,json,2.global_functions,0
+v-live-result-callers-20261010/stock.json,0,json,2.verifier_log,processed 130564 insns (limit 1000000) max_states_per_insn 10 total_states 1726 peak_states 1226 mark_read 0
+v-live-result-callers-20261010/stock.json,0,json,2.libbpf_log,"libbpf: elf: skipping unrecognized data section(23) .eh_frame
+libbpf: elf: skipping relo section(24) .rel.eh_frame for section(23) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -ENOSPC
+libbpf: prog '__wk_load_test': failed to load: -ENOSPC
+libbpf: failed to load object '/objects/2.o'
+"
+v-live-result-callers-20261010.tar.gz:artifact-counts,0,json,regular_files,47
+v-live-result-callers-20261010.tar.gz:artifact-counts,0,json,member_bytes,43351854
+v-live-result-callers-20261010.tar.gz:artifact-counts,0,json,extensions..gz,25
+v-live-result-callers-20261010.tar.gz:artifact-counts,0,json,extensions..log,15
+v-live-result-callers-20261010.tar.gz:artifact-counts,0,json,extensions..py,2
+v-live-result-callers-20261010.tar.gz:artifact-counts,0,json,extensions..json,5
