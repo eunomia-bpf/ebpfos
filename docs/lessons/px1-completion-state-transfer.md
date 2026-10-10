@@ -55,3 +55,9 @@ Compare more than the first readiness result. Include zero, multiple events,
 already-consumed state and `complete_all`, then record several actual waits
 and the count after each. Keep the old producer boundary explicit before
 calling state copying a complete replacement protocol.
+
+## Later saved-producer control
+
+The [saved-producer record](../history/data/px1-completion-old-producer-20261010a.md) now measures a separate boundary that the original exclusive-use fixture left untested. Exact count copying retains the initial token but a producer holding the old completion pointer sends its later event to old storage. The replacement waiter expires. Unchanged and explicitly retargeted native controls deliver that event. Its linked CSV retains the actual captured target, active target, queue membership and both objects' final counts.
+
+The original fixture's state-copy result remains valid under its exclusive-use assumptions. This later control shows why a complete replacement protocol also needs producer-reference ownership: field copying does not redirect future operations. Both objects/code stay resident, and the retargeting is explicitly synchronized; no arbitrary handle migration or reclamation proof follows.
