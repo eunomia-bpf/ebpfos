@@ -214,6 +214,8 @@ The [effects and context review](history/2026-10-10-lessons-effects-and-context-
 - [An extra count bit restored iteration and increased proof work](lessons/px2-loop-thirtytwo-wide.md) — Widening the defined count restored a backward jump and increased proof work while changing the tested range.
 - [Retaining both loops did not give larger groups a uniform proof benefit](lessons/px2-loop-wide-grouping.md) — At a common bound the measured grouping benefit still depended on linkage and caller order.
 - [Intermediate volatile writes changed the cost of grouping steps](lessons/px2-loop-volatile-grouping.md) — Retained stores prevented arithmetic folding and increased proof work despite fewer states.
+- [Shared volatile steps saved text but changed proof costs](lessons/px2-loop-volatile-outlining.md) — Shared steps shrank JIT text while increasing static proof work and adding unmeasured runtime calls.
+- [A larger shared effectful body reduced proof work while growing text](lessons/px2-loop-volatile-group-outlining.md) — Sharing whole groups reduced verification work but grew text relative to sharing each step.
 
 - [Explicit page-fault disabling is a count, not an interrupt-context flag](lessons/pagefault-disable-inheritance.md) — Native and compiled read controls preserved inherited nesting while distinguishing atomic context and fault-handler state.
 - [A failed native nofault copy did not retain its initialized destination](lessons/nofault-copy-error-destination.md) — The actual error path invalidated an oracle borrowed from a hand-written MOV.

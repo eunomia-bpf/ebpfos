@@ -7,7 +7,7 @@ Neither result measures execution latency.
 
 ## What happened
 
-On 2026-10-10 the
+On 2026-10-10 [df0a7bcb](https://github.com/eunomia-bpf/ebpfos/commit/df0a7bcb)'s
 [prototype and analysis](../../experiments/proto/loop-volatile-outlining/README.md)
 and [eight-row CSV](../../experiments/proto/loop-volatile-outlining/results.csv)
 recorded unchanged stock Linux 7.1.8 #10 in one-vCPU/4-GiB KVM, using
@@ -71,6 +71,7 @@ global checks; whole-load admission is a different observation.
 ## Related lessons
 
 [Volatile grouping](px2-loop-volatile-grouping.md),
+[whole-group outlining](px2-loop-volatile-group-outlining.md),
 [cold outlining](px2-cold-outlining-proof-work.md),
 [call-live spills](px2-call-live-value-spills.md),
 [named global attribution](global-verification-attribution.md),
