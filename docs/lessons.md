@@ -1029,7 +1029,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 - [A reduced reproducer omitted the provenance relation machinery](lessons/minimal-fixture-omitted-provenance-relations.md) — A small fixture that reproduces a call shape may still omit the analysis inputs needed to run the real pass.
 - [A shadowed local variable stopped slab image generation](lessons/generator-variable-shadowing.md) — An orchestration generator can fail before producing an image because a local variable accidentally replaces another value.
-- [Whole-image cleanup lacked publication of its analysis and CSV](lessons/raw-retention-before-data-publication.md) — Required explicit-path data publication now precedes raw deletion; publication failure retains the payloads.
+- [Whole-image cleanup lacked publication of its analysis and CSV](lessons/raw-retention-before-data-publication.md) — September test cleanup could erase its sole console; October retention publishes analysis/CSV before deletion and preserves payloads on publication failure.
 - [Refreshing absent raw replaced published observations](lessons/refresh-overwrote-published-observations.md) — A later absence-marker refresh deleted recovered key fields and misdescribed the retired archive as reread.
 - [A data refresh deleted CSVs still owned by live reports](lessons/refresh-deleted-report-owned-extracts.md) — A retained-raw refresh removed core and verdict tables that its generic replacement did not reproduce.
 - [QEMU exit status was confused with the guest outcome](lessons/qemu-exit-ignored-after-success-markers.md) — Interpret emulator, debug-device and monitor outcomes through their actual producer.

@@ -1,8 +1,12 @@
 # Whole-image cleanup lacked publication of its analysis and CSV
 
-Retaining raw summaries and per-function tables does not satisfy the project's separate requirement to publish an analysis and small CSV before raw deletion. An automatic cleanup path can omit that publication even when manual diagnostic cleanup followed the rule.
+Raw output can disappear when a test's exit trap removes its temporary console or a whole-image retention operation deletes its payloads before data publication. Printing a log or retaining an uncommitted summary does not establish that its evidence will survive. Today's requirement is a pushed analysis and adjacent small CSV before raw deletion. The September case below is an inspected cleanup risk, not a witnessed lost run; the October case records an actual retention-path repair. [Historical runner](https://github.com/eunomia-bpf/ebpfos/blob/a33e42c6b7ef6ee12c9dd89b0c9a058b9ac98117/tests/source-state-component/run-kvm.sh), [current rule](../../AGENTS.md).
 
 ## What happened
+
+An earlier instance is in the 2026-09-25 [a33e42c6 runner addition](https://github.com/eunomia-bpf/ebpfos/commit/a33e42c6b7ef6ee12c9dd89b0c9a058b9ac98117), 02:23 UTC. Its whole 47-line shell script creates a temporary directory and installs an EXIT/HUP/INT/TERM trap that deletes it recursively. QEMU's combined output goes only to that directory's `console.log`. After the 90-second four-vCPU KVM attempt, the runner prints the log, checks the PASS marker and decoded debug-exit status, and exits; cleanup therefore applies to a failed marker/status check as well as success. It has no retained results-directory argument or analysis/data publication step. An external caller could save stdout, but neither the addition nor [02d81ac0's deletion](https://github.com/eunomia-bpf/ebpfos/commit/02d81ac0cdeecb6c81af2bd818b9f393b9af0651), eight minutes later, identifies such a capture or any executed run. Inference: invoking this script without external retention would remove its only on-disk console before independent review. No actual historical data loss or failed guest is claimed.
+
+The September demonstration was withdrawn as non-production; its generated methods and limited source claim are covered separately by [source admission scope](source-less-admissions.md). That withdrawal does not establish execution or repair the general evidence-retention property. The analysis/CSV publication requirement used to assess today's handling lives in current [AGENTS.md Execution evidence](../../AGENTS.md); it is not presented as an already implemented September publisher.
 
 On 2026-10-10 [ca4f41fe](https://github.com/eunomia-bpf/ebpfos/commit/ca4f41fe), inspection of WK's active runner found `finish_run` publishing
 only `STATUS.md` before `retention.prune` removed generated objects/units and
@@ -33,9 +37,13 @@ The later [compact-archive lesson](compact-archive-lost-report-metadata.md) reco
 
 ## Root cause
 
+The September runner gave disposable binaries/initramfs and irreplaceable attempt output one cleanup lifetime. Its unconditional trap owns the log even after a failed verdict; printing that log is only a possible external capture channel. This is a source-derived risk, unlike an identified missing raw archive. [Whole runner](https://github.com/eunomia-bpf/ebpfos/blob/a33e42c6b7ef6ee12c9dd89b0c9a058b9ac98117/tests/source-state-component/run-kvm.sh).
+
 The successful run's status-publication path and the automatic raw-retention path did not implement the analysis/CSV ordering that the manual interrupted-trial cleanup used. Raw availability could therefore change without the required committed data record. The source repair and refused-publication host control support this diagnosis; this lesson does not claim that an unrecorded KVM run was replayed.
 
 ## Options and trade-offs
+
+A temporary exit trap cheaply reclaims test binaries and the generated initramfs but also discards the console if they share a directory. An explicit caller capture can preserve the printed stream at small disk cost, provided failure/interruption paths actually retain it. Keeping compressed raw logs outside disposable build storage and publishing their analysis/key CSV costs orchestration and repository work, while making the original failure reviewable. This concerns test infrastructure, not Linux behavior or stock-verifier acceptance; it supplies no runtime speedup and fits today's [design Measurement](../design.md) and [shared-work/evidence rules](../../AGENTS.md). Copying canonical IR, BTF or images is unnecessary for retaining a small console. [Historical cleanup mechanism](https://github.com/eunomia-bpf/ebpfos/blob/a33e42c6b7ef6ee12c9dd89b0c9a058b9ac98117/tests/source-state-component/run-kvm.sh).
 
 Manual publication is simple but easy to omit on automatic runs. Integrating
 the existing repository publication work adds small metadata files and git
@@ -50,6 +58,8 @@ Leaving summaries uncommitted is less work but does not preserve the required re
 [AGENTS.md Execution evidence](../../AGENTS.md) owns the publication-before-deletion rule. [WK retention](../../experiments/wk-whole-kernel/retention.py) invokes the existing analysis/CSV publisher before removing payloads. The repair adds no product admission policy.
 
 ## Notice it early
+
+Inspect where stdout/stderr are first written and which exit trap owns that path. A proposed failing-marker control should leave the original console available independently of terminal scrollback; publication failure must retain the raw payload. These are proposed retention checks, not KVM runs performed by this history lane. The September runner has no executed witness here. [Authored path and trap](https://github.com/eunomia-bpf/ebpfos/blob/a33e42c6b7ef6ee12c9dd89b0c9a058b9ac98117/tests/source-state-component/run-kvm.sh).
 
 Refuse the publisher while fixture objects are still present, and verify every affected raw directory survives. Check partial, completed and timed records separately, including CSV size and explicit paths. Do not equate a STATUS commit with publication of the execution analysis and key data.
 
