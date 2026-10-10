@@ -23,6 +23,7 @@ Current results stay under `experiments/`. Complete technical content and round 
 | Self-rearming work prototype | [Record](2026-10-10-proto-rearming-work-migration-rounds.md) |
 | Self-rearming rollback prototype | [Record](2026-10-10-proto-rearming-work-rollback-rounds.md) |
 | Work reopening prototype | [Record](2026-10-10-proto-work-reopen-race-rounds.md) |
+| Work request prototype | [Record](2026-10-10-proto-work-request-coalescing-rounds.md) |
 | Core-size prototype | [Rounds](2026-10-10-proto-core-verifier-size-rounds.md) |
 
 ## Stopped experiments

@@ -1,69 +1,47 @@
 # Workqueue scheduling does not count requests
 
-**Question.** Can the return value of `queue_work` account for distinct
-requests arriving during a callback switch, including arrivals while its
-work item is disabled?
+**Native diagnostic; zero eBPF admission credit.** Four-vCPU KVM Linux
+`7.1.8-00269-gb809cfaaf37b-dirty`, GCC 13.3.0, QEMU 8.2.2. A blocker holds a
+private ordered queue. Four threads each submit 1,024 distinct IDs/payloads
+with work already pending, then another 4,096 requests after disabling/canceling
+the pending invocation. Join producers, rebind to a new native body, enable,
+queue once, release and drain. Both bodies share the FIFO consumer.
 
-**Setup.** Native GPL module in four-vCPU KVM Linux
-`7.1.8-00269-gb809cfaaf37b-dirty`, GCC 13.3.0, QEMU 8.2.2. A private ordered
-queue is held by a blocker. Seed one pending work item, then four native
-kernel threads each submit 1,024 distinct request IDs and payloads. Disable
-the item, canceling its pending invocation, and submit another 4,096 requests.
-Join every producer, bind the callback to a new native body, enable and queue
-the item once, release the blocker and drain. Check every ID and payload,
-including missing and duplicated deliveries.
-
-Compare a negative policy that stores a request only if `queue_work` returns
-true with four repetitions that put every request in a locked FIFO before
-attempting scheduling. The callback drains that FIFO. The two bodies use the
-same consumer; separate counters identify which version executed. The test
-defines each submitted ID as a request that must be retained; Linux's enqueue
-API itself supplies no such request-acceptance contract.
-
-**Result.** All five cases produced their expected result, and the module
-unloaded without warnings.
-
-| Observation, per case | Store on successful enqueue | Retain requests independently |
+| Observation, per case | Store on successful enqueue | Retain in locked FIFO before scheduling |
 |---|---:|---:|
-| False returns while already pending | 4,096 | 4,096 |
+| False returns while pending | 4,096 | 4,096 |
 | False returns while disabled | 4,096 | 4,096 |
-| Stored requests | 0 | 8,192 |
-| Delivered requests | 0 | 8,192 |
+| Stored / delivered requests | 0 / 0 | 8,192 / 8,192 |
 | Missing requests | 8,192 | 0 |
 | Duplicates or wrong payloads | 0 | 0 |
 | Old/new callback invocations | 0/1 | 0/1 |
 
-All 32,768 requests in the four retained cases were delivered exactly once.
-Pending-item cancellation took 0.45–0.91 microseconds; no callback was executing
-at that point. Rebinding, enabling and draining 8,192 retained requests took
-137.36–303.58 microseconds, including release and scheduling. The pending and
-disabled producer phases took 0.424–0.854 and 0.483–0.665 ms, respectively,
-including thread creation and joining. These timings describe this run;
-they do not measure ordinary call overhead or establish latency bounds.
+All five cases match expectations: one negative and four retained repetitions.
+All 32,768 retained requests arrive exactly once. Module unload reports no
+warnings. This fixture defines each submitted ID as a retained request;
+Linux's enqueue API supplies no such request-acceptance contract.
 
-**What it teaches.** The same false scheduling result describes an already
-pending work item and a disabled one. It neither counts requests nor identifies
-their payloads. Canceling an invocation need not cancel requests held in the
-source's own queue. Here one explicit resumption processes the retained queue
-after rebinding, without replaying enqueue attempts as logical requests.
+Pending cancellation takes 0.45–0.91 µs with no callback executing. Rebind,
+enable and drain take 137.36–303.58 µs per 8,192 requests, including release
+and scheduling. Pending/disabled producer phases take 0.424–0.854 /
+0.483–0.665 ms including thread creation/join. These measurements establish
+neither ordinary-call cost nor latency bounds.
 
-This is a native diagnostic with an explicit request registry and two retained
-code bodies. All producers finish before resumption. It does not test arrivals
-at reopening, overflow or backpressure, self-requeue, layout migration,
-arbitrary registration discovery, individual code unloading, or eBPF admission.
-At cleanup both callback containers and the entry were cleared, the queue was
-destroyed and request storage freed.
+A false enqueue return identifies neither request count nor payloads.
+Canceling an invocation leaves independently retained source requests intact;
+one explicit resumption drains them without replaying scheduling attempts as requests.
 
-**Raw.** `results/px1-work-requests-20261010a/`: `console.log.gz`,
-`build.log.gz`, `compiler-qemu.txt.gz`, `commands.json`, `summary.txt` and
-`analysis.json`. The existing image was read in place and temporary module
-and initramfs files were removed.
+**Open:** both native bodies remain allocated; producers finish before
+resumption. Reopening arrivals, overflow/backpressure, self-requeue, layout
+migration, arbitrary registration discovery, code unloading and eBPF admission
+are untested. Cleanup clears containers/entry, destroys the queue and frees requests.
 
-```sh
-python3 experiments/proto/rcu-function-switch/run.py \
-  --probe experiments/proto/work-request-coalescing \
-  --out results/px1-work-requests-new
-```
+| Rule | Functions newly admitted | Differential test |
+|---|---|---|
+| Native independent-request retention control | 0 | Expected IDs/payloads checked; eBPF comparison unrun |
 
-Follow-up question: can a producer arriving during reopening leave a retained
-request stranded if the switch's last empty-queue check races with its enqueue?
+[Raw console/build logs, identities, commands and analysis](../../../results/px1-work-requests-20261010a/).
+Image read in place; temporary module/initramfs removed.
+[Full record, command and follow-up question](../../../docs/history/2026-10-10-proto-work-request-coalescing-rounds.md).
+[Request-accounting lesson](../../../docs/lessons/px1-work-enqueue-not-request.md).
+[Preservation audit](../../../results/docs-cleanup-work-request-coalescing-20261010.tar.gz).
