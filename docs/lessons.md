@@ -26,6 +26,9 @@ The [entry and transport review](history/2026-10-10-lessons-entry-and-transport-
 
 ## Compilation and lifting
 
+- [One undecoded native extent blocked a complete incoming-register proof](lessons/incomplete-native-caller-index.md) — An actual LKGS decoder gap retained unknown entry facts instead of treating missing native calls as absent.
+- [A linker-map address did not identify executable instructions](lessons/linker-map-data-as-code.md) — ELF symbol and section classification distinguished machine code from allocated data before native caller decoding.
+
 - [LLVM users did not include every native use of a function address](lessons/native-caller-address-escapes.md) — Assembly-installed addresses required conservative escape checks before propagating native caller register facts.
 
 - [A component call was modeled as an exact forwarding wrapper](lessons/caller-callee-contracts-are-distinct.md) — Preserve the caller's computations while checking the actual callee ABI.
