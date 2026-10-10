@@ -26,11 +26,15 @@ On October 1 [E3's whole README](https://github.com/eunomia-bpf/ebpfos/blob/2fd1
 
 On October 5 S’s unused-pointer contract comparison rebuilt and tested the nineteen previously accepted providers. Its baseline guest completed correctly, but the reporter was given the full prior load table for this nineteen-row subset. The reporter was replayed with the matching filtered table, without another guest run; the failed invocation and raw guests remain in `results/s-unused-pointer-contract-20261005.tar.gz`. Both arms built, admitted, reloaded and bound nineteen providers; exercised/clean running moved 17/16 to 17/17, and native fallbacks 17 to zero. The other 975 roots of the preceding 994-root full round were not rebuilt in this check. [Whole S subset report](https://github.com/eunomia-bpf/ebpfos/blob/8975dffb/experiments/s-composed-perf/README.md#unused-pointer-contracts-on-the-matching-busybox-image-2026-10-05), [8975dffb](https://github.com/eunomia-bpf/ebpfos/commit/8975dffb).
 
+On October 1 U’s inventory at `results/u-imports-repro-20261001/` differed from its earlier guest objects at `results/u-imports-20261001/`: a concurrent architecture-port edit changed pipe’s mutex-initializer import between runs. The guest admitted the pointer-free `round_pipe_size` control, while eventfd, pipe, brd and dummy probes stopped on unresolved sections or imports. The later same-day status distinguishes 149 import occurrences/117 names before the concurrent changes from 172/123 in `results/u-imports-final-20261001/`. Those inventory counts describe candidate imports, not newly admitted or executing components. [October 1 whole U README](https://github.com/eunomia-bpf/ebpfos/blob/12078e06/experiments/u-imports/README.md), [later same-day status](https://github.com/eunomia-bpf/ebpfos/blob/2e82eb01/experiments/u-imports/STATUS.md).
+
 ## Root cause
 
 Inference: shared names and totals concealed changed experiment inputs. More observed calls can come from a different measurement window, not improved code.
 
 This recurrence mismatched report input scope with the already executed provider subset. It did not establish a guest failure or a new full-cohort admission result. The report identifies the wrong table directly; why that table was selected is unestablished. [Whole S subset report](https://github.com/eunomia-bpf/ebpfos/blob/8975dffb/experiments/s-composed-perf/README.md#unused-pointer-contracts-on-the-matching-busybox-image-2026-10-05), [8975dffb](https://github.com/eunomia-bpf/ebpfos/commit/8975dffb).
+
+The inventory and guest probe consumed different source-derived objects because architecture changes landed between them. The report names the changed pipe import; the later total movement includes other input changes and does not isolate that one edit. [October 1 whole U README](https://github.com/eunomia-bpf/ebpfos/blob/12078e06/experiments/u-imports/README.md), [later same-day status](https://github.com/eunomia-bpf/ebpfos/blob/2e82eb01/experiments/u-imports/STATUS.md).
 
 ## Options and trade-offs
 
@@ -40,17 +44,23 @@ Recording the bytes actually built and the dirty-source limitation preserves thi
 
 Replaying the reporter over the matching filtered load table costs little and retains the original completed KVM evidence. Repeating the guest solely for this input mistake spends shared resources and changes the observation window; using the full table would misstate the denominator. A new complete round is needed to establish whole-cohort changes, at much greater compilation and load effort. This is orchestration repair with unchanged Linux behavior and stock admission; no runtime timing was sampled in the subset check. [Whole S subset report](https://github.com/eunomia-bpf/ebpfos/blob/8975dffb/experiments/s-composed-perf/README.md#unused-pointer-contracts-on-the-matching-busybox-image-2026-10-05), [8975dffb](https://github.com/eunomia-bpf/ebpfos/commit/8975dffb).
 
+Retaining the earlier guest objects’ scope and naming the later inventory costs reporting effort and avoids assigning execution to untested objects. A matching rebuild and guest retry can test the newer objects but consumes shared compilation/load resources; merely replacing old inventory totals cannot do so. Preserving actual configured Linux layouts matters to typed imports and today’s compiled closures. Stock verification remains unchanged, and candidate-count growth measures neither runtime speed nor admission. [October 1 whole U README](https://github.com/eunomia-bpf/ebpfos/blob/12078e06/experiments/u-imports/README.md), [later same-day status](https://github.com/eunomia-bpf/ebpfos/blob/2e82eb01/experiments/u-imports/STATUS.md).
+
 ## Decision and rule location
 
 [Design Measurement](../design.md) requires a full rerun for canonical changes; [AGENTS.md](../../AGENTS.md) requires real compiler/verifier identities.
 
 The historical decision corrected the report input and kept subset and full-round claims separate. [Design Measurement](../design.md) owns comparable scope, and [AGENTS.md Execution evidence](../../AGENTS.md) owns honest retained failures; neither requires a product identity gate for a report-table mistake. [Whole S subset report](https://github.com/eunomia-bpf/ebpfos/blob/8975dffb/experiments/s-composed-perf/README.md#unused-pointer-contracts-on-the-matching-busybox-image-2026-10-05), [8975dffb](https://github.com/eunomia-bpf/ebpfos/commit/8975dffb).
 
+The historical report explicitly separates the earlier guest probe and later inventory; all four component paths remain unexecuted there. [Design Compilation and Measurement](../design.md) requires source-derived closures and honest scoped comparisons; [AGENTS.md](../../AGENTS.md) owns actual compiler/verifier reporting. [October 1 whole U README](https://github.com/eunomia-bpf/ebpfos/blob/12078e06/experiments/u-imports/README.md), [later same-day status](https://github.com/eunomia-bpf/ebpfos/blob/2e82eb01/experiments/u-imports/STATUS.md).
+
 ## Notice it early
 
 Check denominators, actual compiler/pass recipe, image/BTF and workload scope before subtracting counts. Label projections and combined changes.
 
 Compare the selected provider names with the rows consumed by the reporter before interpreting totals. A completed guest can remain valid when report generation fails; record the corrected replay separately from execution. [Whole S subset report](https://github.com/eunomia-bpf/ebpfos/blob/8975dffb/experiments/s-composed-perf/README.md#unused-pointer-contracts-on-the-matching-busybox-image-2026-10-05), [8975dffb](https://github.com/eunomia-bpf/ebpfos/commit/8975dffb).
+
+Record which built objects supplied the import inventory and which supplied the guest. A concurrent initializer change can alter undefined symbols even when the translation-unit names stay the same; compare the actual inputs before crediting later counts to an earlier probe. [October 1 whole U README](https://github.com/eunomia-bpf/ebpfos/blob/12078e06/experiments/u-imports/README.md), [later same-day status](https://github.com/eunomia-bpf/ebpfos/blob/2e82eb01/experiments/u-imports/STATUS.md).
 
 ## Related lessons
 
