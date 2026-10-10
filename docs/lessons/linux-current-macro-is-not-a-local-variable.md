@@ -66,3 +66,19 @@ guest, and retain the failed attempt separately from successful execution.
 [Memory exchange atomicity](memory-xchg-is-atomic-without-lock-prefix.md),
 [actual module compiler](px1-module-compiler.md),
 [configured machine features](configured-machine-features.md).
+
+## Another header collision: a private barrier function
+
+The [exit-RCU prototype](../../experiments/proto/exit-rcu-descendants/analysis.md)
+repeats the same preprocessing trap with a function name: `barrier(void)`
+collides with Linux's function-like `barrier()` macro in `compiler.h`.
+The first native Kbuild emits five error notices and exits through make
+status 2; no guest runs. Renaming only the private helper and three calls
+to `drain_barrier` preserves Linux's actual macro and source context.
+The subsequent KVM guest passes 36 cases and 84 callbacks. Raw
+`results/px1-exit-rcu-descendants-20261010a/` retains the original source,
+build log, failure metadata and runner traceback; the successful guest is
+`results/px1-exit-rcu-descendants-20261010b/`. The adjacent
+[50-record CSV](../../experiments/proto/exit-rcu-descendants/measurements.csv)
+keeps the complete diagnostics separate from execution results. This
+recurrence adds no naming rule or verifier claim.

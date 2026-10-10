@@ -271,3 +271,12 @@ from both guests. Raw `results/px1-user-join-exit-release-20261010a/` and
 `results/px1-user-join-exit-release-20261010b/` remain unchanged. Neither
 notice is discarded as evidence, the stack message is not treated as a
 failure, and no broad filter or guest rerun was used for extraction.
+
+The [exit-RCU descendant control](../../experiments/proto/exit-rcu-descendants/analysis.md)
+retains a watchdog notice splitting case 14's `cb1_queued_ns`. Inspection
+of the complete console preceded extraction; only that exact CRLF fragment
+is removed at checked case/neighbor positions in a parsing copy. Its
+50-record CSV keeps the notice as JSON and all 125 original case fields.
+Raw `results/px1-exit-rcu-descendants-20261010b/` remains unchanged;
+line-filtered summary output alone loses the continuation. No broad filter
+or guest rerun was used to recover it.

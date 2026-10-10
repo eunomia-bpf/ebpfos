@@ -31,3 +31,36 @@ Inventory queued work, active frames and every rearm path. Distinguish readiness
 ## Related lessons
 
 [switching rollback state](switching-rollback-state.md), [static call bindings](static-call-bindings.md), [execution context](execution-context.md).
+
+## Exit callbacks can produce work after task death and a callback barrier
+
+The [native exit-RCU prototype](../../experiments/proto/exit-rcu-descendants/analysis.md)
+queues a finite chain of 1/2/4 ordinary RCU callbacks from the actual final
+file release of an exiting user thread. The corrected four-vCPU KVM guest
+passes 36 cases and 84 callbacks. Every root was queued before, but began
+after, a measured `synchronize_rcu()` following final worker switch-out.
+All 48 descendants were queued after the worker's terminal snapshot.
+Task exit and reader quiescence do not erase those queued code pointers.
+
+One `rcu_barrier()` completes every single-callback case but leaves the
+chain incomplete in 16 cases; 30 invocations begin after it returns.
+The native source explicitly permits callback reposting and places barrier
+callbacks after existing per-CPU callbacks. Future registrations from a
+preceding callback need their own accounting. Retirement must close or
+account for these producers before its drain can establish the desired
+closure. This control allows the finite chain and uses 2–5 barriers per
+case, including an extra barrier after the last end marker, rather than
+pretending a marker before C return establishes frame completion.
+
+All callback payloads match and final counts equal depth. The recorded
+softirq context cannot sleep. Native code stays resident; no code is
+retired or compiled to eBPF, and a finite chain supplies no general rearm
+liveness proof. Actual image/toolchain identities and clock notices remain
+in the analysis. The first host build collided with Linux's `barrier()`
+macro and ran no guest; the private helper was renamed before the KVM run.
+Raw `results/px1-exit-rcu-descendants-20261010a/` and
+`results/px1-exit-rcu-descendants-20261010b/`, with their
+[50-record CSV](../../experiments/proto/exit-rcu-descendants/measurements.csv),
+retain both attempts and the complete callback/barrier history. This is a
+measured recurrence of the existing producer/drain obligation in
+[Design Safety](../design.md#safety), not a new admission or runtime gate.
