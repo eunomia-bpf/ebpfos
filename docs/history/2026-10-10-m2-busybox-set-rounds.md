@@ -11844,3 +11844,23 @@ survive, while schema meaning remains unresolved.
 ### M2 maintenance detail before this data handoff
 
 | M2 | assistant (assistant model) | CORE/STATUS joined to completed WK `132432`; switching frozen. Oct 7+ data: retire pushed aged raw, then newly aged runs, then resolve extraction holds. | One-page [STATUS/CSVs](../../experiments/m2-busybox-set/STATUS.md) and [CORE/CSV](../../experiments/m2-busybox-set/CORE.md): 2,904 original own-body admissions / 2,696 closures; +38/+37 with no losses against `110731`, no per-rule attribution. Recorded CORE is 1,928 image members with 73 admitted/59 closed; five scheduling/thunk names rejoin it. [Data index](data/INDEX.md): thirteen more raw inputs retired by M2 after every extract pushed, including seven recovered SC discovery archives and newly aged V regression/code-transport records. [Writer-span review](data/v-type-writer-spans-20261008.tar.gz.md) preserves every positional table cell and both bounded comparisons; schema remains unresolved and shared cleanup already retired raw. No uncovered aged run or eligible unheld raw at the check; P/U extraction holds and active WK/tool inputs remain. [Earlier detail](2026-10-10-m2-busybox-set-rounds.md#m2-maintenance-detail-before-2026-10-10-1540-utc) preserves prior technical records. No M2 compiler/KVM run; boot/BusyBox remains untested. |
+
+
+## Deferred stack-code record preparation — 2026-10-10 15:58 UTC
+
+| Rule / record | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| [Fixed native stack-code transport](data/sc-stack-code-transport-20261009.tar.gz.md) | 0; candidate deferred, no canonical effect delta | Saved final host control passes candidate and fails baseline; no KVM differential or original Linux execution. |
+
+The archive and its audit/commit reports are condensed to one page. Every
+previous technical narrative remains in the existing CSVs, with all companion
+pages linked through the data index. The saved decision keeps the candidate
+unshipped and its owned source restored; the existing zero-gain lesson now
+links this earlier control. No compiler, verifier or guest was launched and
+no canonical input was copied. WK's latest completed result remains `132432`;
+its newer replay is incomplete and supplies no replacement CORE/STATUS join.
+
+All three short analyses and extracts are pushed before retirement. Raw
+remains until the actual archive/audit cutoffs, 16:01:20/21 UTC, and commit
+record cutoff, 16:05:25 UTC. These are prepared upcoming records, not completed
+retirements. Active WK data remains owned by WK.
