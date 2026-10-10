@@ -4154,6 +4154,7 @@ v-global-address-words-20261009/compiler-source-after/tools/componentizer/migrat
 v-global-address-words-20261009/compiler-source-after/tools/componentizer/migrate/rules.tsv,0,json,columns[0],column_1
 v-global-address-words-20261009/compiler-source-after/tools/componentizer/migrate/rules.tsv,0,json,malformed_rows,0
 v-global-address-words-20261009/compiler-source-after/tools/componentizer/migrate/rules.tsv,0,json,header_recognized,false
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/migrate/rules.tsv,0,json,preface.length,0
 v-global-address-words-20261009/compiler-source-after/tools/componentizer/migrate/rules.tsv,0,json,schema_known,false
 v-global-address-words-20261009/compiler-source-after/tools/componentizer/migrate/rules.tsv,0,json,schema_source,unknown
 v-global-address-words-20261009/compiler-source-after/tools/componentizer/migrate/rules.tsv,0,json,outcomes.length,0
@@ -4211,6 +4212,7 @@ v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_
 v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,columns[1],column_2
 v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,malformed_rows,0
 v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,header_recognized,false
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,preface.length,0
 v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,schema_known,false
 v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,schema_source,unknown
 v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,outcomes.length,0
@@ -4298,6 +4300,7 @@ v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_
 v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[6],abi
 v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,malformed_rows,0
 v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,header_recognized,true
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,preface.length,0
 v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,schema_known,true
 v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,schema_source,named header
 v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.PUSHF64,1
@@ -4482,6 +4485,7 @@ v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_
 v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,columns[7],lowering_status
 v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,malformed_rows,0
 v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,header_recognized,true
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,preface.length,0
 v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,schema_known,true
 v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,schema_source,named header
 v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,counts.mc_opcode.MOV64rr,4615
@@ -6646,6 +6650,3 @@ v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_
 v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1078].function,__mutex_unlock_slowpath
 v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1078].lowering_status,not_lowered
 v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1079].function,ww_mutex_trylock
-v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1079].lowering_status,not_lowered
-v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1080].function,ww_mutex_trylock
-v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1080].lowering_status,not_lowered

@@ -1,4 +1,7 @@
 member,line_in_preview,record,key,value
+v-loaded-address-joins-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2076].function,htab_map_update_elem_in_place
+v-loaded-address-joins-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2076].lowering_status,not_lowered
+v-loaded-address-joins-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2077].function,htab_map_update_elem_in_place
 v-loaded-address-joins-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2077].lowering_status,not_lowered
 v-loaded-address-joins-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2078].function,bpf_fd_htab_map_lookup_elem
 v-loaded-address-joins-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2078].lowering_status,not_lowered
@@ -5018,6 +5021,3 @@ v-loaded-address-joins-20261009/baseline-source/tools/componentizer/whole_kernel
 v-loaded-address-joins-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4585].lowering_status,not_lowered
 v-loaded-address-joins-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4586].function,__radix_tree_preload
 v-loaded-address-joins-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4586].lowering_status,not_lowered
-v-loaded-address-joins-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4587].function,seq_buf_to_user
-v-loaded-address-joins-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4587].lowering_status,not_lowered
-v-loaded-address-joins-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4588].function,seq_buf_to_user

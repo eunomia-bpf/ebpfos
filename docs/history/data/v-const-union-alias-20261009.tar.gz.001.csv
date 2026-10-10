@@ -483,6 +483,7 @@ v-const-union-alias-20261009/core-input/functions-0.tsv,0,json,columns[3],indire
 v-const-union-alias-20261009/core-input/functions-0.tsv,0,json,columns[4],assembly
 v-const-union-alias-20261009/core-input/functions-0.tsv,0,json,malformed_rows,0
 v-const-union-alias-20261009/core-input/functions-0.tsv,0,json,header_recognized,true
+v-const-union-alias-20261009/core-input/functions-0.tsv,0,json,preface.length,0
 v-const-union-alias-20261009/core-input/functions-0.tsv,0,json,schema_known,true
 v-const-union-alias-20261009/core-input/functions-0.tsv,0,json,schema_source,named header
 v-const-union-alias-20261009/core-input/functions-0.tsv,0,json,outcomes.length,0
@@ -1550,6 +1551,7 @@ v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/ko
 v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,columns[1],column_2
 v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,malformed_rows,0
 v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,header_recognized,false
+v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,preface.length,0
 v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,schema_known,false
 v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,schema_source,unknown
 v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,outcomes.length,0
@@ -1641,6 +1643,7 @@ v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/ko
 v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,columns[10],host_guard
 v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,malformed_rows,0
 v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,header_recognized,true
+v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,preface.length,0
 v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,schema_known,true
 v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,schema_source,named header
 v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,counts.mc_opcode.PAUSE,1
@@ -1978,6 +1981,7 @@ v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/ko
 v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,columns[7],lowering_status
 v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,malformed_rows,0
 v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,header_recognized,true
+v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,preface.length,0
 v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,schema_known,true
 v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,schema_source,named header
 v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,counts.mc_opcode.MOV64rr,4615
@@ -5764,6 +5768,3 @@ v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/ko
 v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1889].function,bpf_obj_get_info_by_fd
 v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1889].lowering_status,not_lowered
 v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1890].function,bpf_obj_get_info_by_fd
-v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1890].lowering_status,not_lowered
-v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1891].function,bpf_obj_get_info_by_fd
-v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1891].lowering_status,not_lowered

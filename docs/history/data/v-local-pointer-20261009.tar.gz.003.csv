@@ -1,4 +1,18 @@
 member,line_in_preview,record,key,value
+v-local-pointer-20261009/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4209].function,iter_xarray_get_pages
+v-local-pointer-20261009/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4209].lowering_status,not_lowered
+v-local-pointer-20261009/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4210].function,iter_xarray_get_pages
+v-local-pointer-20261009/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4210].lowering_status,not_lowered
+v-local-pointer-20261009/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4211].function,iov_iter_extract_xarray_pages
+v-local-pointer-20261009/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4211].lowering_status,not_lowered
+v-local-pointer-20261009/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4212].function,iov_iter_extract_xarray_pages
+v-local-pointer-20261009/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4212].lowering_status,not_lowered
+v-local-pointer-20261009/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4213].function,copy_page_to_iter_nofault
+v-local-pointer-20261009/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4213].lowering_status,not_lowered
+v-local-pointer-20261009/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4214].function,copy_page_to_iter_nofault
+v-local-pointer-20261009/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4214].lowering_status,not_lowered
+v-local-pointer-20261009/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4215].function,_copy_to_iter
+v-local-pointer-20261009/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4215].lowering_status,not_lowered
 v-local-pointer-20261009/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4216].function,_copy_to_iter
 v-local-pointer-20261009/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4216].lowering_status,not_lowered
 v-local-pointer-20261009/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4217].function,_copy_to_iter
@@ -809,6 +823,7 @@ v-local-pointer-20261009/compiler-source/componentizer/whole_kernel/koperation-i
 v-local-pointer-20261009/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[6],abi
 v-local-pointer-20261009/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,malformed_rows,0
 v-local-pointer-20261009/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,header_recognized,true
+v-local-pointer-20261009/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,preface.length,0
 v-local-pointer-20261009/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,schema_known,true
 v-local-pointer-20261009/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,schema_source,named header
 v-local-pointer-20261009/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.PUSHF64,1
@@ -1056,6 +1071,7 @@ v-local-pointer-20261009/compiler-source/componentizer/migrate/rules.tsv,0,json,
 v-local-pointer-20261009/compiler-source/componentizer/migrate/rules.tsv,0,json,columns[0],column_1
 v-local-pointer-20261009/compiler-source/componentizer/migrate/rules.tsv,0,json,malformed_rows,0
 v-local-pointer-20261009/compiler-source/componentizer/migrate/rules.tsv,0,json,header_recognized,false
+v-local-pointer-20261009/compiler-source/componentizer/migrate/rules.tsv,0,json,preface.length,0
 v-local-pointer-20261009/compiler-source/componentizer/migrate/rules.tsv,0,json,schema_known,false
 v-local-pointer-20261009/compiler-source/componentizer/migrate/rules.tsv,0,json,schema_source,unknown
 v-local-pointer-20261009/compiler-source/componentizer/migrate/rules.tsv,0,json,outcomes.length,0
@@ -1109,6 +1125,7 @@ v-local-pointer-20261009/invoke-before/functions-0.tsv,0,json,columns[3],indirec
 v-local-pointer-20261009/invoke-before/functions-0.tsv,0,json,columns[4],assembly
 v-local-pointer-20261009/invoke-before/functions-0.tsv,0,json,malformed_rows,0
 v-local-pointer-20261009/invoke-before/functions-0.tsv,0,json,header_recognized,true
+v-local-pointer-20261009/invoke-before/functions-0.tsv,0,json,preface.length,0
 v-local-pointer-20261009/invoke-before/functions-0.tsv,0,json,schema_known,true
 v-local-pointer-20261009/invoke-before/functions-0.tsv,0,json,schema_source,named header
 v-local-pointer-20261009/invoke-before/functions-0.tsv,0,json,outcomes.length,0
@@ -1579,6 +1596,7 @@ v-local-pointer-20261009/host-storage-final/bad-table.tsv,0,json,columns[0],func
 v-local-pointer-20261009/host-storage-final/bad-table.tsv,0,json,columns[1],unit
 v-local-pointer-20261009/host-storage-final/bad-table.tsv,0,json,malformed_rows,0
 v-local-pointer-20261009/host-storage-final/bad-table.tsv,0,json,header_recognized,true
+v-local-pointer-20261009/host-storage-final/bad-table.tsv,0,json,preface.length,0
 v-local-pointer-20261009/host-storage-final/bad-table.tsv,0,json,schema_known,true
 v-local-pointer-20261009/host-storage-final/bad-table.tsv,0,json,schema_source,named header
 v-local-pointer-20261009/host-storage-final/bad-table.tsv,0,json,outcomes.length,0
@@ -1608,6 +1626,7 @@ v-local-pointer-20261009/host-storage-final/good-graph.tsv,0,json,columns[1],cal
 v-local-pointer-20261009/host-storage-final/good-graph.tsv,0,json,columns[2],kind
 v-local-pointer-20261009/host-storage-final/good-graph.tsv,0,json,malformed_rows,0
 v-local-pointer-20261009/host-storage-final/good-graph.tsv,0,json,header_recognized,true
+v-local-pointer-20261009/host-storage-final/good-graph.tsv,0,json,preface.length,0
 v-local-pointer-20261009/host-storage-final/good-graph.tsv,0,json,schema_known,true
 v-local-pointer-20261009/host-storage-final/good-graph.tsv,0,json,schema_source,named header
 v-local-pointer-20261009/host-storage-final/good-graph.tsv,0,json,counts.kind.compiled_direct,1
@@ -1629,6 +1648,7 @@ v-local-pointer-20261009/host-storage-final/bad-units/functions-0.tsv,0,json,col
 v-local-pointer-20261009/host-storage-final/bad-units/functions-0.tsv,0,json,columns[4],assembly
 v-local-pointer-20261009/host-storage-final/bad-units/functions-0.tsv,0,json,malformed_rows,0
 v-local-pointer-20261009/host-storage-final/bad-units/functions-0.tsv,0,json,header_recognized,true
+v-local-pointer-20261009/host-storage-final/bad-units/functions-0.tsv,0,json,preface.length,0
 v-local-pointer-20261009/host-storage-final/bad-units/functions-0.tsv,0,json,schema_known,true
 v-local-pointer-20261009/host-storage-final/bad-units/functions-0.tsv,0,json,schema_source,named header
 v-local-pointer-20261009/host-storage-final/bad-units/functions-0.tsv,0,json,outcomes.length,0
@@ -1694,6 +1714,7 @@ v-local-pointer-20261009/host-storage-final/good-table.tsv,0,json,columns[0],fun
 v-local-pointer-20261009/host-storage-final/good-table.tsv,0,json,columns[1],unit
 v-local-pointer-20261009/host-storage-final/good-table.tsv,0,json,malformed_rows,0
 v-local-pointer-20261009/host-storage-final/good-table.tsv,0,json,header_recognized,true
+v-local-pointer-20261009/host-storage-final/good-table.tsv,0,json,preface.length,0
 v-local-pointer-20261009/host-storage-final/good-table.tsv,0,json,schema_known,true
 v-local-pointer-20261009/host-storage-final/good-table.tsv,0,json,schema_source,named header
 v-local-pointer-20261009/host-storage-final/good-table.tsv,0,json,outcomes.length,0
@@ -1713,6 +1734,7 @@ v-local-pointer-20261009/host-storage-final/good-units/functions-0.tsv,0,json,co
 v-local-pointer-20261009/host-storage-final/good-units/functions-0.tsv,0,json,columns[4],assembly
 v-local-pointer-20261009/host-storage-final/good-units/functions-0.tsv,0,json,malformed_rows,0
 v-local-pointer-20261009/host-storage-final/good-units/functions-0.tsv,0,json,header_recognized,true
+v-local-pointer-20261009/host-storage-final/good-units/functions-0.tsv,0,json,preface.length,0
 v-local-pointer-20261009/host-storage-final/good-units/functions-0.tsv,0,json,schema_known,true
 v-local-pointer-20261009/host-storage-final/good-units/functions-0.tsv,0,json,schema_source,named header
 v-local-pointer-20261009/host-storage-final/good-units/functions-0.tsv,0,json,outcomes.length,0
@@ -2116,6 +2138,7 @@ v-local-pointer-20261009/host-chain/bad-table.tsv,0,json,columns[0],function
 v-local-pointer-20261009/host-chain/bad-table.tsv,0,json,columns[1],unit
 v-local-pointer-20261009/host-chain/bad-table.tsv,0,json,malformed_rows,0
 v-local-pointer-20261009/host-chain/bad-table.tsv,0,json,header_recognized,true
+v-local-pointer-20261009/host-chain/bad-table.tsv,0,json,preface.length,0
 v-local-pointer-20261009/host-chain/bad-table.tsv,0,json,schema_known,true
 v-local-pointer-20261009/host-chain/bad-table.tsv,0,json,schema_source,named header
 v-local-pointer-20261009/host-chain/bad-table.tsv,0,json,outcomes.length,0
@@ -2145,6 +2168,7 @@ v-local-pointer-20261009/host-chain/good-graph.tsv,0,json,columns[1],callee
 v-local-pointer-20261009/host-chain/good-graph.tsv,0,json,columns[2],kind
 v-local-pointer-20261009/host-chain/good-graph.tsv,0,json,malformed_rows,0
 v-local-pointer-20261009/host-chain/good-graph.tsv,0,json,header_recognized,true
+v-local-pointer-20261009/host-chain/good-graph.tsv,0,json,preface.length,0
 v-local-pointer-20261009/host-chain/good-graph.tsv,0,json,schema_known,true
 v-local-pointer-20261009/host-chain/good-graph.tsv,0,json,schema_source,named header
 v-local-pointer-20261009/host-chain/good-graph.tsv,0,json,counts.kind.compiled_direct,1
@@ -2166,6 +2190,7 @@ v-local-pointer-20261009/host-chain/bad-units/functions-0.tsv,0,json,columns[3],
 v-local-pointer-20261009/host-chain/bad-units/functions-0.tsv,0,json,columns[4],assembly
 v-local-pointer-20261009/host-chain/bad-units/functions-0.tsv,0,json,malformed_rows,0
 v-local-pointer-20261009/host-chain/bad-units/functions-0.tsv,0,json,header_recognized,true
+v-local-pointer-20261009/host-chain/bad-units/functions-0.tsv,0,json,preface.length,0
 v-local-pointer-20261009/host-chain/bad-units/functions-0.tsv,0,json,schema_known,true
 v-local-pointer-20261009/host-chain/bad-units/functions-0.tsv,0,json,schema_source,named header
 v-local-pointer-20261009/host-chain/bad-units/functions-0.tsv,0,json,outcomes.length,0
@@ -2231,6 +2256,7 @@ v-local-pointer-20261009/host-chain/good-table.tsv,0,json,columns[0],function
 v-local-pointer-20261009/host-chain/good-table.tsv,0,json,columns[1],unit
 v-local-pointer-20261009/host-chain/good-table.tsv,0,json,malformed_rows,0
 v-local-pointer-20261009/host-chain/good-table.tsv,0,json,header_recognized,true
+v-local-pointer-20261009/host-chain/good-table.tsv,0,json,preface.length,0
 v-local-pointer-20261009/host-chain/good-table.tsv,0,json,schema_known,true
 v-local-pointer-20261009/host-chain/good-table.tsv,0,json,schema_source,named header
 v-local-pointer-20261009/host-chain/good-table.tsv,0,json,outcomes.length,0
@@ -2250,6 +2276,7 @@ v-local-pointer-20261009/host-chain/good-units/functions-0.tsv,0,json,columns[3]
 v-local-pointer-20261009/host-chain/good-units/functions-0.tsv,0,json,columns[4],assembly
 v-local-pointer-20261009/host-chain/good-units/functions-0.tsv,0,json,malformed_rows,0
 v-local-pointer-20261009/host-chain/good-units/functions-0.tsv,0,json,header_recognized,true
+v-local-pointer-20261009/host-chain/good-units/functions-0.tsv,0,json,preface.length,0
 v-local-pointer-20261009/host-chain/good-units/functions-0.tsv,0,json,schema_known,true
 v-local-pointer-20261009/host-chain/good-units/functions-0.tsv,0,json,schema_source,named header
 v-local-pointer-20261009/host-chain/good-units/functions-0.tsv,0,json,outcomes.length,0
@@ -2653,6 +2680,7 @@ v-local-pointer-20261009/host-chain-final/bad-table.tsv,0,json,columns[0],functi
 v-local-pointer-20261009/host-chain-final/bad-table.tsv,0,json,columns[1],unit
 v-local-pointer-20261009/host-chain-final/bad-table.tsv,0,json,malformed_rows,0
 v-local-pointer-20261009/host-chain-final/bad-table.tsv,0,json,header_recognized,true
+v-local-pointer-20261009/host-chain-final/bad-table.tsv,0,json,preface.length,0
 v-local-pointer-20261009/host-chain-final/bad-table.tsv,0,json,schema_known,true
 v-local-pointer-20261009/host-chain-final/bad-table.tsv,0,json,schema_source,named header
 v-local-pointer-20261009/host-chain-final/bad-table.tsv,0,json,outcomes.length,0
@@ -2682,6 +2710,7 @@ v-local-pointer-20261009/host-chain-final/good-graph.tsv,0,json,columns[1],calle
 v-local-pointer-20261009/host-chain-final/good-graph.tsv,0,json,columns[2],kind
 v-local-pointer-20261009/host-chain-final/good-graph.tsv,0,json,malformed_rows,0
 v-local-pointer-20261009/host-chain-final/good-graph.tsv,0,json,header_recognized,true
+v-local-pointer-20261009/host-chain-final/good-graph.tsv,0,json,preface.length,0
 v-local-pointer-20261009/host-chain-final/good-graph.tsv,0,json,schema_known,true
 v-local-pointer-20261009/host-chain-final/good-graph.tsv,0,json,schema_source,named header
 v-local-pointer-20261009/host-chain-final/good-graph.tsv,0,json,counts.kind.compiled_direct,1
@@ -2703,6 +2732,7 @@ v-local-pointer-20261009/host-chain-final/bad-units/functions-0.tsv,0,json,colum
 v-local-pointer-20261009/host-chain-final/bad-units/functions-0.tsv,0,json,columns[4],assembly
 v-local-pointer-20261009/host-chain-final/bad-units/functions-0.tsv,0,json,malformed_rows,0
 v-local-pointer-20261009/host-chain-final/bad-units/functions-0.tsv,0,json,header_recognized,true
+v-local-pointer-20261009/host-chain-final/bad-units/functions-0.tsv,0,json,preface.length,0
 v-local-pointer-20261009/host-chain-final/bad-units/functions-0.tsv,0,json,schema_known,true
 v-local-pointer-20261009/host-chain-final/bad-units/functions-0.tsv,0,json,schema_source,named header
 v-local-pointer-20261009/host-chain-final/bad-units/functions-0.tsv,0,json,outcomes.length,0
@@ -2768,6 +2798,7 @@ v-local-pointer-20261009/host-chain-final/good-table.tsv,0,json,columns[0],funct
 v-local-pointer-20261009/host-chain-final/good-table.tsv,0,json,columns[1],unit
 v-local-pointer-20261009/host-chain-final/good-table.tsv,0,json,malformed_rows,0
 v-local-pointer-20261009/host-chain-final/good-table.tsv,0,json,header_recognized,true
+v-local-pointer-20261009/host-chain-final/good-table.tsv,0,json,preface.length,0
 v-local-pointer-20261009/host-chain-final/good-table.tsv,0,json,schema_known,true
 v-local-pointer-20261009/host-chain-final/good-table.tsv,0,json,schema_source,named header
 v-local-pointer-20261009/host-chain-final/good-table.tsv,0,json,outcomes.length,0
@@ -2787,6 +2818,7 @@ v-local-pointer-20261009/host-chain-final/good-units/functions-0.tsv,0,json,colu
 v-local-pointer-20261009/host-chain-final/good-units/functions-0.tsv,0,json,columns[4],assembly
 v-local-pointer-20261009/host-chain-final/good-units/functions-0.tsv,0,json,malformed_rows,0
 v-local-pointer-20261009/host-chain-final/good-units/functions-0.tsv,0,json,header_recognized,true
+v-local-pointer-20261009/host-chain-final/good-units/functions-0.tsv,0,json,preface.length,0
 v-local-pointer-20261009/host-chain-final/good-units/functions-0.tsv,0,json,schema_known,true
 v-local-pointer-20261009/host-chain-final/good-units/functions-0.tsv,0,json,schema_source,named header
 v-local-pointer-20261009/host-chain-final/good-units/functions-0.tsv,0,json,outcomes.length,0
@@ -3353,6 +3385,7 @@ v-local-pointer-20261009/host-chain-graphs/bad-table.tsv,0,json,columns[0],funct
 v-local-pointer-20261009/host-chain-graphs/bad-table.tsv,0,json,columns[1],unit
 v-local-pointer-20261009/host-chain-graphs/bad-table.tsv,0,json,malformed_rows,0
 v-local-pointer-20261009/host-chain-graphs/bad-table.tsv,0,json,header_recognized,true
+v-local-pointer-20261009/host-chain-graphs/bad-table.tsv,0,json,preface.length,0
 v-local-pointer-20261009/host-chain-graphs/bad-table.tsv,0,json,schema_known,true
 v-local-pointer-20261009/host-chain-graphs/bad-table.tsv,0,json,schema_source,named header
 v-local-pointer-20261009/host-chain-graphs/bad-table.tsv,0,json,outcomes.length,0
@@ -3382,6 +3415,7 @@ v-local-pointer-20261009/host-chain-graphs/good-graph.tsv,0,json,columns[1],call
 v-local-pointer-20261009/host-chain-graphs/good-graph.tsv,0,json,columns[2],kind
 v-local-pointer-20261009/host-chain-graphs/good-graph.tsv,0,json,malformed_rows,0
 v-local-pointer-20261009/host-chain-graphs/good-graph.tsv,0,json,header_recognized,true
+v-local-pointer-20261009/host-chain-graphs/good-graph.tsv,0,json,preface.length,0
 v-local-pointer-20261009/host-chain-graphs/good-graph.tsv,0,json,schema_known,true
 v-local-pointer-20261009/host-chain-graphs/good-graph.tsv,0,json,schema_source,named header
 v-local-pointer-20261009/host-chain-graphs/good-graph.tsv,0,json,counts.kind.compiled_direct,1
@@ -3403,6 +3437,7 @@ v-local-pointer-20261009/host-chain-graphs/bad-units/functions-0.tsv,0,json,colu
 v-local-pointer-20261009/host-chain-graphs/bad-units/functions-0.tsv,0,json,columns[4],assembly
 v-local-pointer-20261009/host-chain-graphs/bad-units/functions-0.tsv,0,json,malformed_rows,0
 v-local-pointer-20261009/host-chain-graphs/bad-units/functions-0.tsv,0,json,header_recognized,true
+v-local-pointer-20261009/host-chain-graphs/bad-units/functions-0.tsv,0,json,preface.length,0
 v-local-pointer-20261009/host-chain-graphs/bad-units/functions-0.tsv,0,json,schema_known,true
 v-local-pointer-20261009/host-chain-graphs/bad-units/functions-0.tsv,0,json,schema_source,named header
 v-local-pointer-20261009/host-chain-graphs/bad-units/functions-0.tsv,0,json,outcomes.length,0
@@ -3468,6 +3503,7 @@ v-local-pointer-20261009/host-chain-graphs/good-table.tsv,0,json,columns[0],func
 v-local-pointer-20261009/host-chain-graphs/good-table.tsv,0,json,columns[1],unit
 v-local-pointer-20261009/host-chain-graphs/good-table.tsv,0,json,malformed_rows,0
 v-local-pointer-20261009/host-chain-graphs/good-table.tsv,0,json,header_recognized,true
+v-local-pointer-20261009/host-chain-graphs/good-table.tsv,0,json,preface.length,0
 v-local-pointer-20261009/host-chain-graphs/good-table.tsv,0,json,schema_known,true
 v-local-pointer-20261009/host-chain-graphs/good-table.tsv,0,json,schema_source,named header
 v-local-pointer-20261009/host-chain-graphs/good-table.tsv,0,json,outcomes.length,0
@@ -3487,6 +3523,7 @@ v-local-pointer-20261009/host-chain-graphs/good-units/functions-0.tsv,0,json,col
 v-local-pointer-20261009/host-chain-graphs/good-units/functions-0.tsv,0,json,columns[4],assembly
 v-local-pointer-20261009/host-chain-graphs/good-units/functions-0.tsv,0,json,malformed_rows,0
 v-local-pointer-20261009/host-chain-graphs/good-units/functions-0.tsv,0,json,header_recognized,true
+v-local-pointer-20261009/host-chain-graphs/good-units/functions-0.tsv,0,json,preface.length,0
 v-local-pointer-20261009/host-chain-graphs/good-units/functions-0.tsv,0,json,schema_known,true
 v-local-pointer-20261009/host-chain-graphs/good-units/functions-0.tsv,0,json,schema_source,named header
 v-local-pointer-20261009/host-chain-graphs/good-units/functions-0.tsv,0,json,outcomes.length,0

@@ -9,6 +9,7 @@ v-type-closures-2d3e88d-20261006/closure.tsv,0,json,columns[1],callee
 v-type-closures-2d3e88d-20261006/closure.tsv,0,json,columns[2],kind
 v-type-closures-2d3e88d-20261006/closure.tsv,0,json,malformed_rows,0
 v-type-closures-2d3e88d-20261006/closure.tsv,0,json,header_recognized,true
+v-type-closures-2d3e88d-20261006/closure.tsv,0,json,preface.length,0
 v-type-closures-2d3e88d-20261006/closure.tsv,0,json,schema_known,true
 v-type-closures-2d3e88d-20261006/closure.tsv,0,json,schema_source,named header
 v-type-closures-2d3e88d-20261006/closure.tsv,0,json,counts.kind.definition,2
@@ -1249,6 +1250,7 @@ v-type-closures-2d3e88d-20261006/final-closure.tsv,0,json,columns[1],callee
 v-type-closures-2d3e88d-20261006/final-closure.tsv,0,json,columns[2],kind
 v-type-closures-2d3e88d-20261006/final-closure.tsv,0,json,malformed_rows,0
 v-type-closures-2d3e88d-20261006/final-closure.tsv,0,json,header_recognized,true
+v-type-closures-2d3e88d-20261006/final-closure.tsv,0,json,preface.length,0
 v-type-closures-2d3e88d-20261006/final-closure.tsv,0,json,schema_known,true
 v-type-closures-2d3e88d-20261006/final-closure.tsv,0,json,schema_source,named header
 v-type-closures-2d3e88d-20261006/final-closure.tsv,0,json,counts.kind.definition,5
@@ -1445,6 +1447,7 @@ v-type-closures-2d3e88d-20261006/source-closure.tsv,0,json,columns[1],callee
 v-type-closures-2d3e88d-20261006/source-closure.tsv,0,json,columns[2],kind
 v-type-closures-2d3e88d-20261006/source-closure.tsv,0,json,malformed_rows,0
 v-type-closures-2d3e88d-20261006/source-closure.tsv,0,json,header_recognized,true
+v-type-closures-2d3e88d-20261006/source-closure.tsv,0,json,preface.length,0
 v-type-closures-2d3e88d-20261006/source-closure.tsv,0,json,schema_known,true
 v-type-closures-2d3e88d-20261006/source-closure.tsv,0,json,schema_source,named header
 v-type-closures-2d3e88d-20261006/source-closure.tsv,0,json,counts.kind.definition,2
@@ -1486,6 +1489,7 @@ v-type-closures-2d3e88d-20261006/type-sizes.tsv,0,json,columns[0],column_1
 v-type-closures-2d3e88d-20261006/type-sizes.tsv,0,json,columns[1],column_2
 v-type-closures-2d3e88d-20261006/type-sizes.tsv,0,json,malformed_rows,0
 v-type-closures-2d3e88d-20261006/type-sizes.tsv,0,json,header_recognized,false
+v-type-closures-2d3e88d-20261006/type-sizes.tsv,0,json,preface.length,0
 v-type-closures-2d3e88d-20261006/type-sizes.tsv,0,json,schema_known,false
 v-type-closures-2d3e88d-20261006/type-sizes.tsv,0,json,schema_source,unknown
 v-type-closures-2d3e88d-20261006/type-sizes.tsv,0,json,outcomes.length,0

@@ -3179,6 +3179,7 @@ v-integer-input-reads-20261009/control-artifacts/before/inventory/functions-0.ts
 v-integer-input-reads-20261009/control-artifacts/before/inventory/functions-0.tsv,0,json,columns[4],assembly
 v-integer-input-reads-20261009/control-artifacts/before/inventory/functions-0.tsv,0,json,malformed_rows,0
 v-integer-input-reads-20261009/control-artifacts/before/inventory/functions-0.tsv,0,json,header_recognized,true
+v-integer-input-reads-20261009/control-artifacts/before/inventory/functions-0.tsv,0,json,preface.length,0
 v-integer-input-reads-20261009/control-artifacts/before/inventory/functions-0.tsv,0,json,schema_known,true
 v-integer-input-reads-20261009/control-artifacts/before/inventory/functions-0.tsv,0,json,schema_source,named header
 v-integer-input-reads-20261009/control-artifacts/before/inventory/functions-0.tsv,0,json,outcomes.length,0
@@ -3222,6 +3223,7 @@ v-integer-input-reads-20261009/control-artifacts/before/v_read_integer_ordered/f
 v-integer-input-reads-20261009/control-artifacts/before/v_read_integer_ordered/functions-0.tsv,0,json,columns[4],assembly
 v-integer-input-reads-20261009/control-artifacts/before/v_read_integer_ordered/functions-0.tsv,0,json,malformed_rows,0
 v-integer-input-reads-20261009/control-artifacts/before/v_read_integer_ordered/functions-0.tsv,0,json,header_recognized,true
+v-integer-input-reads-20261009/control-artifacts/before/v_read_integer_ordered/functions-0.tsv,0,json,preface.length,0
 v-integer-input-reads-20261009/control-artifacts/before/v_read_integer_ordered/functions-0.tsv,0,json,schema_known,true
 v-integer-input-reads-20261009/control-artifacts/before/v_read_integer_ordered/functions-0.tsv,0,json,schema_source,named header
 v-integer-input-reads-20261009/control-artifacts/before/v_read_integer_ordered/functions-0.tsv,0,json,outcomes.length,0
@@ -3241,6 +3243,7 @@ v-integer-input-reads-20261009/control-artifacts/before/v_read_integer_word/func
 v-integer-input-reads-20261009/control-artifacts/before/v_read_integer_word/functions-0.tsv,0,json,columns[4],assembly
 v-integer-input-reads-20261009/control-artifacts/before/v_read_integer_word/functions-0.tsv,0,json,malformed_rows,0
 v-integer-input-reads-20261009/control-artifacts/before/v_read_integer_word/functions-0.tsv,0,json,header_recognized,true
+v-integer-input-reads-20261009/control-artifacts/before/v_read_integer_word/functions-0.tsv,0,json,preface.length,0
 v-integer-input-reads-20261009/control-artifacts/before/v_read_integer_word/functions-0.tsv,0,json,schema_known,true
 v-integer-input-reads-20261009/control-artifacts/before/v_read_integer_word/functions-0.tsv,0,json,schema_source,named header
 v-integer-input-reads-20261009/control-artifacts/before/v_read_integer_word/functions-0.tsv,0,json,outcomes.length,0
@@ -3260,6 +3263,7 @@ v-integer-input-reads-20261009/control-artifacts/after/inventory/functions-0.tsv
 v-integer-input-reads-20261009/control-artifacts/after/inventory/functions-0.tsv,0,json,columns[4],assembly
 v-integer-input-reads-20261009/control-artifacts/after/inventory/functions-0.tsv,0,json,malformed_rows,0
 v-integer-input-reads-20261009/control-artifacts/after/inventory/functions-0.tsv,0,json,header_recognized,true
+v-integer-input-reads-20261009/control-artifacts/after/inventory/functions-0.tsv,0,json,preface.length,0
 v-integer-input-reads-20261009/control-artifacts/after/inventory/functions-0.tsv,0,json,schema_known,true
 v-integer-input-reads-20261009/control-artifacts/after/inventory/functions-0.tsv,0,json,schema_source,named header
 v-integer-input-reads-20261009/control-artifacts/after/inventory/functions-0.tsv,0,json,outcomes.length,0
@@ -3303,6 +3307,7 @@ v-integer-input-reads-20261009/control-artifacts/after/v_read_integer_ordered/fu
 v-integer-input-reads-20261009/control-artifacts/after/v_read_integer_ordered/functions-0.tsv,0,json,columns[4],assembly
 v-integer-input-reads-20261009/control-artifacts/after/v_read_integer_ordered/functions-0.tsv,0,json,malformed_rows,0
 v-integer-input-reads-20261009/control-artifacts/after/v_read_integer_ordered/functions-0.tsv,0,json,header_recognized,true
+v-integer-input-reads-20261009/control-artifacts/after/v_read_integer_ordered/functions-0.tsv,0,json,preface.length,0
 v-integer-input-reads-20261009/control-artifacts/after/v_read_integer_ordered/functions-0.tsv,0,json,schema_known,true
 v-integer-input-reads-20261009/control-artifacts/after/v_read_integer_ordered/functions-0.tsv,0,json,schema_source,named header
 v-integer-input-reads-20261009/control-artifacts/after/v_read_integer_ordered/functions-0.tsv,0,json,outcomes.length,0
@@ -3322,6 +3327,7 @@ v-integer-input-reads-20261009/control-artifacts/after/v_read_integer_word/funct
 v-integer-input-reads-20261009/control-artifacts/after/v_read_integer_word/functions-0.tsv,0,json,columns[4],assembly
 v-integer-input-reads-20261009/control-artifacts/after/v_read_integer_word/functions-0.tsv,0,json,malformed_rows,0
 v-integer-input-reads-20261009/control-artifacts/after/v_read_integer_word/functions-0.tsv,0,json,header_recognized,true
+v-integer-input-reads-20261009/control-artifacts/after/v_read_integer_word/functions-0.tsv,0,json,preface.length,0
 v-integer-input-reads-20261009/control-artifacts/after/v_read_integer_word/functions-0.tsv,0,json,schema_known,true
 v-integer-input-reads-20261009/control-artifacts/after/v_read_integer_word/functions-0.tsv,0,json,schema_source,named header
 v-integer-input-reads-20261009/control-artifacts/after/v_read_integer_word/functions-0.tsv,0,json,outcomes.length,0
@@ -4000,6 +4006,7 @@ v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_k
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,columns[1],column_2
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,malformed_rows,0
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,header_recognized,false
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,preface.length,0
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,schema_known,false
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,schema_source,unknown
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,outcomes.length,0
@@ -4091,6 +4098,7 @@ v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_k
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,columns[10],host_guard
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,malformed_rows,0
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,header_recognized,true
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,preface.length,0
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,schema_known,true
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,schema_source,named header
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,counts.mc_opcode.PAUSE,1
@@ -4428,6 +4436,7 @@ v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_k
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,columns[7],lowering_status
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,malformed_rows,0
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,header_recognized,true
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,preface.length,0
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,schema_known,true
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,schema_source,named header
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,counts.mc_opcode.MOV64rr,4615
@@ -6595,9 +6604,3 @@ v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_k
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1079].lowering_status,not_lowered
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1080].function,ww_mutex_trylock
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1080].lowering_status,not_lowered
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1081].function,ww_mutex_lock_interruptible
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1081].lowering_status,not_lowered
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1082].function,ww_mutex_lock_interruptible
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1082].lowering_status,not_lowered
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1083].function,__ww_mutex_lock
-v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1083].lowering_status,not_lowered

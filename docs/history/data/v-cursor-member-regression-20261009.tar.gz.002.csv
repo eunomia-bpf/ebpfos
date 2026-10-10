@@ -1,4 +1,7 @@
 member,line_in_preview,record,key,value
+v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1288].function,trace_event_raw_event_dma_alloc_class
+v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1288].lowering_status,not_lowered
+v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1289].function,trace_event_raw_event_dma_alloc_class
 v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1289].lowering_status,not_lowered
 v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1290].function,perf_trace_dma_alloc_class
 v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1290].lowering_status,not_lowered
@@ -4897,6 +4900,3 @@ v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_ke
 v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[3737].function,trace_event_raw_event_writeback_dirty_inode_template
 v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[3737].lowering_status,not_lowered
 v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[3738].function,perf_trace_writeback_dirty_inode_template
-v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[3738].lowering_status,not_lowered
-v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[3739].function,perf_trace_writeback_dirty_inode_template
-v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[3739].lowering_status,not_lowered

@@ -1,4 +1,7 @@
 member,line_in_preview,record,key,value
+sc-paired-source-updates-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1891].function,bpf_obj_get_info_by_fd
+sc-paired-source-updates-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1891].lowering_status,not_lowered
+sc-paired-source-updates-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1892].function,bpf_obj_get_info_by_fd
 sc-paired-source-updates-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1892].lowering_status,not_lowered
 sc-paired-source-updates-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1893].function,bpf_obj_get_info_by_fd
 sc-paired-source-updates-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1893].lowering_status,not_lowered
@@ -5460,6 +5463,7 @@ sc-paired-source-updates-20261009/baseline-compiler/whole_kernel/koperation-inpu
 sc-paired-source-updates-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,columns[10],host_guard
 sc-paired-source-updates-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,malformed_rows,0
 sc-paired-source-updates-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,header_recognized,true
+sc-paired-source-updates-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,preface.length,0
 sc-paired-source-updates-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,schema_known,true
 sc-paired-source-updates-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,schema_source,named header
 sc-paired-source-updates-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,counts.mc_opcode.PAUSE,1
@@ -5488,7 +5492,3 @@ sc-paired-source-updates-20261009/baseline-compiler/whole_kernel/koperation-inpu
 sc-paired-source-updates-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[0][3],f390
 sc-paired-source-updates-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[0][4],f39031c0
 sc-paired-source-updates-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[0][5],return_zero
-sc-paired-source-updates-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[0][6],32a287c7ed51c7937122ef585ae13c2e8ef734a0a80308fbbf55806df580ba37
-sc-paired-source-updates-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[0][7],bpf_ebpfos_kop_compiler_barrier
-sc-paired-source-updates-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[0][8],void()
-sc-paired-source-updates-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,small_rows[0][9],bind_recipe_abi

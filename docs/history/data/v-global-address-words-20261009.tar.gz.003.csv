@@ -1,4 +1,7 @@
 member,line_in_preview,record,key,value
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[3504].function,__d_obtain_alias
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[3504].lowering_status,not_lowered
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[3505].function,__d_obtain_alias
 v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[3505].lowering_status,not_lowered
 v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[3506].function,__d_lookup
 v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[3506].lowering_status,not_lowered
@@ -2234,6 +2237,7 @@ v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_
 v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,columns[10],host_guard
 v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,malformed_rows,0
 v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,header_recognized,true
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,preface.length,0
 v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,schema_known,true
 v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,schema_source,named header
 v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,counts.mc_opcode.PAUSE,1
@@ -2575,6 +2579,7 @@ v-global-address-words-20261009/control-artifacts/after/inventory/functions-0.ts
 v-global-address-words-20261009/control-artifacts/after/inventory/functions-0.tsv,0,json,columns[4],assembly
 v-global-address-words-20261009/control-artifacts/after/inventory/functions-0.tsv,0,json,malformed_rows,0
 v-global-address-words-20261009/control-artifacts/after/inventory/functions-0.tsv,0,json,header_recognized,true
+v-global-address-words-20261009/control-artifacts/after/inventory/functions-0.tsv,0,json,preface.length,0
 v-global-address-words-20261009/control-artifacts/after/inventory/functions-0.tsv,0,json,schema_known,true
 v-global-address-words-20261009/control-artifacts/after/inventory/functions-0.tsv,0,json,schema_source,named header
 v-global-address-words-20261009/control-artifacts/after/inventory/functions-0.tsv,0,json,outcomes.length,0
@@ -2618,6 +2623,7 @@ v-global-address-words-20261009/control-artifacts/after/v_read_global_ordered/fu
 v-global-address-words-20261009/control-artifacts/after/v_read_global_ordered/functions-0.tsv,0,json,columns[4],assembly
 v-global-address-words-20261009/control-artifacts/after/v_read_global_ordered/functions-0.tsv,0,json,malformed_rows,0
 v-global-address-words-20261009/control-artifacts/after/v_read_global_ordered/functions-0.tsv,0,json,header_recognized,true
+v-global-address-words-20261009/control-artifacts/after/v_read_global_ordered/functions-0.tsv,0,json,preface.length,0
 v-global-address-words-20261009/control-artifacts/after/v_read_global_ordered/functions-0.tsv,0,json,schema_known,true
 v-global-address-words-20261009/control-artifacts/after/v_read_global_ordered/functions-0.tsv,0,json,schema_source,named header
 v-global-address-words-20261009/control-artifacts/after/v_read_global_ordered/functions-0.tsv,0,json,outcomes.length,0
@@ -2637,6 +2643,7 @@ v-global-address-words-20261009/control-artifacts/after/v_read_global_word/funct
 v-global-address-words-20261009/control-artifacts/after/v_read_global_word/functions-0.tsv,0,json,columns[4],assembly
 v-global-address-words-20261009/control-artifacts/after/v_read_global_word/functions-0.tsv,0,json,malformed_rows,0
 v-global-address-words-20261009/control-artifacts/after/v_read_global_word/functions-0.tsv,0,json,header_recognized,true
+v-global-address-words-20261009/control-artifacts/after/v_read_global_word/functions-0.tsv,0,json,preface.length,0
 v-global-address-words-20261009/control-artifacts/after/v_read_global_word/functions-0.tsv,0,json,schema_known,true
 v-global-address-words-20261009/control-artifacts/after/v_read_global_word/functions-0.tsv,0,json,schema_source,named header
 v-global-address-words-20261009/control-artifacts/after/v_read_global_word/functions-0.tsv,0,json,outcomes.length,0
@@ -2656,6 +2663,7 @@ v-global-address-words-20261009/control-artifacts/before/inventory/functions-0.t
 v-global-address-words-20261009/control-artifacts/before/inventory/functions-0.tsv,0,json,columns[4],assembly
 v-global-address-words-20261009/control-artifacts/before/inventory/functions-0.tsv,0,json,malformed_rows,0
 v-global-address-words-20261009/control-artifacts/before/inventory/functions-0.tsv,0,json,header_recognized,true
+v-global-address-words-20261009/control-artifacts/before/inventory/functions-0.tsv,0,json,preface.length,0
 v-global-address-words-20261009/control-artifacts/before/inventory/functions-0.tsv,0,json,schema_known,true
 v-global-address-words-20261009/control-artifacts/before/inventory/functions-0.tsv,0,json,schema_source,named header
 v-global-address-words-20261009/control-artifacts/before/inventory/functions-0.tsv,0,json,outcomes.length,0
@@ -2699,6 +2707,7 @@ v-global-address-words-20261009/control-artifacts/before/v_read_global_ordered/f
 v-global-address-words-20261009/control-artifacts/before/v_read_global_ordered/functions-0.tsv,0,json,columns[4],assembly
 v-global-address-words-20261009/control-artifacts/before/v_read_global_ordered/functions-0.tsv,0,json,malformed_rows,0
 v-global-address-words-20261009/control-artifacts/before/v_read_global_ordered/functions-0.tsv,0,json,header_recognized,true
+v-global-address-words-20261009/control-artifacts/before/v_read_global_ordered/functions-0.tsv,0,json,preface.length,0
 v-global-address-words-20261009/control-artifacts/before/v_read_global_ordered/functions-0.tsv,0,json,schema_known,true
 v-global-address-words-20261009/control-artifacts/before/v_read_global_ordered/functions-0.tsv,0,json,schema_source,named header
 v-global-address-words-20261009/control-artifacts/before/v_read_global_ordered/functions-0.tsv,0,json,outcomes.length,0
@@ -2718,6 +2727,7 @@ v-global-address-words-20261009/control-artifacts/before/v_read_global_word/func
 v-global-address-words-20261009/control-artifacts/before/v_read_global_word/functions-0.tsv,0,json,columns[4],assembly
 v-global-address-words-20261009/control-artifacts/before/v_read_global_word/functions-0.tsv,0,json,malformed_rows,0
 v-global-address-words-20261009/control-artifacts/before/v_read_global_word/functions-0.tsv,0,json,header_recognized,true
+v-global-address-words-20261009/control-artifacts/before/v_read_global_word/functions-0.tsv,0,json,preface.length,0
 v-global-address-words-20261009/control-artifacts/before/v_read_global_word/functions-0.tsv,0,json,schema_known,true
 v-global-address-words-20261009/control-artifacts/before/v_read_global_word/functions-0.tsv,0,json,schema_source,named header
 v-global-address-words-20261009/control-artifacts/before/v_read_global_word/functions-0.tsv,0,json,outcomes.length,0
@@ -2959,6 +2969,7 @@ v-global-address-words-20261009/core-artifacts/after/apic_mem_wait_icr_idle/func
 v-global-address-words-20261009/core-artifacts/after/apic_mem_wait_icr_idle/functions-0.tsv,0,json,columns[4],assembly
 v-global-address-words-20261009/core-artifacts/after/apic_mem_wait_icr_idle/functions-0.tsv,0,json,malformed_rows,0
 v-global-address-words-20261009/core-artifacts/after/apic_mem_wait_icr_idle/functions-0.tsv,0,json,header_recognized,true
+v-global-address-words-20261009/core-artifacts/after/apic_mem_wait_icr_idle/functions-0.tsv,0,json,preface.length,0
 v-global-address-words-20261009/core-artifacts/after/apic_mem_wait_icr_idle/functions-0.tsv,0,json,schema_known,true
 v-global-address-words-20261009/core-artifacts/after/apic_mem_wait_icr_idle/functions-0.tsv,0,json,schema_source,named header
 v-global-address-words-20261009/core-artifacts/after/apic_mem_wait_icr_idle/functions-0.tsv,0,json,outcomes.length,0
@@ -2978,6 +2989,7 @@ v-global-address-words-20261009/core-artifacts/after/early_ioremap_pmd/functions
 v-global-address-words-20261009/core-artifacts/after/early_ioremap_pmd/functions-0.tsv,0,json,columns[4],assembly
 v-global-address-words-20261009/core-artifacts/after/early_ioremap_pmd/functions-0.tsv,0,json,malformed_rows,0
 v-global-address-words-20261009/core-artifacts/after/early_ioremap_pmd/functions-0.tsv,0,json,header_recognized,true
+v-global-address-words-20261009/core-artifacts/after/early_ioremap_pmd/functions-0.tsv,0,json,preface.length,0
 v-global-address-words-20261009/core-artifacts/after/early_ioremap_pmd/functions-0.tsv,0,json,schema_known,true
 v-global-address-words-20261009/core-artifacts/after/early_ioremap_pmd/functions-0.tsv,0,json,schema_source,named header
 v-global-address-words-20261009/core-artifacts/after/early_ioremap_pmd/functions-0.tsv,0,json,outcomes.length,0
@@ -2997,6 +3009,7 @@ v-global-address-words-20261009/core-artifacts/after/gup_fast_fallback/functions
 v-global-address-words-20261009/core-artifacts/after/gup_fast_fallback/functions-0.tsv,0,json,columns[4],assembly
 v-global-address-words-20261009/core-artifacts/after/gup_fast_fallback/functions-0.tsv,0,json,malformed_rows,0
 v-global-address-words-20261009/core-artifacts/after/gup_fast_fallback/functions-0.tsv,0,json,header_recognized,true
+v-global-address-words-20261009/core-artifacts/after/gup_fast_fallback/functions-0.tsv,0,json,preface.length,0
 v-global-address-words-20261009/core-artifacts/after/gup_fast_fallback/functions-0.tsv,0,json,schema_known,true
 v-global-address-words-20261009/core-artifacts/after/gup_fast_fallback/functions-0.tsv,0,json,schema_source,named header
 v-global-address-words-20261009/core-artifacts/after/gup_fast_fallback/functions-0.tsv,0,json,outcomes.length,0
@@ -3016,6 +3029,7 @@ v-global-address-words-20261009/core-artifacts/after/ip6_compressed_string/funct
 v-global-address-words-20261009/core-artifacts/after/ip6_compressed_string/functions-0.tsv,0,json,columns[4],assembly
 v-global-address-words-20261009/core-artifacts/after/ip6_compressed_string/functions-0.tsv,0,json,malformed_rows,0
 v-global-address-words-20261009/core-artifacts/after/ip6_compressed_string/functions-0.tsv,0,json,header_recognized,true
+v-global-address-words-20261009/core-artifacts/after/ip6_compressed_string/functions-0.tsv,0,json,preface.length,0
 v-global-address-words-20261009/core-artifacts/after/ip6_compressed_string/functions-0.tsv,0,json,schema_known,true
 v-global-address-words-20261009/core-artifacts/after/ip6_compressed_string/functions-0.tsv,0,json,schema_source,named header
 v-global-address-words-20261009/core-artifacts/after/ip6_compressed_string/functions-0.tsv,0,json,outcomes.length,0
@@ -3035,6 +3049,7 @@ v-global-address-words-20261009/core-artifacts/after/krealloc_node_align_noprof/
 v-global-address-words-20261009/core-artifacts/after/krealloc_node_align_noprof/functions-0.tsv,0,json,columns[4],assembly
 v-global-address-words-20261009/core-artifacts/after/krealloc_node_align_noprof/functions-0.tsv,0,json,malformed_rows,0
 v-global-address-words-20261009/core-artifacts/after/krealloc_node_align_noprof/functions-0.tsv,0,json,header_recognized,true
+v-global-address-words-20261009/core-artifacts/after/krealloc_node_align_noprof/functions-0.tsv,0,json,preface.length,0
 v-global-address-words-20261009/core-artifacts/after/krealloc_node_align_noprof/functions-0.tsv,0,json,schema_known,true
 v-global-address-words-20261009/core-artifacts/after/krealloc_node_align_noprof/functions-0.tsv,0,json,schema_source,named header
 v-global-address-words-20261009/core-artifacts/after/krealloc_node_align_noprof/functions-0.tsv,0,json,outcomes.length,0
@@ -3054,6 +3069,7 @@ v-global-address-words-20261009/core-artifacts/after/native_apic_mem_read/functi
 v-global-address-words-20261009/core-artifacts/after/native_apic_mem_read/functions-0.tsv,0,json,columns[4],assembly
 v-global-address-words-20261009/core-artifacts/after/native_apic_mem_read/functions-0.tsv,0,json,malformed_rows,0
 v-global-address-words-20261009/core-artifacts/after/native_apic_mem_read/functions-0.tsv,0,json,header_recognized,true
+v-global-address-words-20261009/core-artifacts/after/native_apic_mem_read/functions-0.tsv,0,json,preface.length,0
 v-global-address-words-20261009/core-artifacts/after/native_apic_mem_read/functions-0.tsv,0,json,schema_known,true
 v-global-address-words-20261009/core-artifacts/after/native_apic_mem_read/functions-0.tsv,0,json,schema_source,named header
 v-global-address-words-20261009/core-artifacts/after/native_apic_mem_read/functions-0.tsv,0,json,outcomes.length,0
@@ -3073,6 +3089,7 @@ v-global-address-words-20261009/core-artifacts/before/apic_mem_wait_icr_idle/fun
 v-global-address-words-20261009/core-artifacts/before/apic_mem_wait_icr_idle/functions-0.tsv,0,json,columns[4],assembly
 v-global-address-words-20261009/core-artifacts/before/apic_mem_wait_icr_idle/functions-0.tsv,0,json,malformed_rows,0
 v-global-address-words-20261009/core-artifacts/before/apic_mem_wait_icr_idle/functions-0.tsv,0,json,header_recognized,true
+v-global-address-words-20261009/core-artifacts/before/apic_mem_wait_icr_idle/functions-0.tsv,0,json,preface.length,0
 v-global-address-words-20261009/core-artifacts/before/apic_mem_wait_icr_idle/functions-0.tsv,0,json,schema_known,true
 v-global-address-words-20261009/core-artifacts/before/apic_mem_wait_icr_idle/functions-0.tsv,0,json,schema_source,named header
 v-global-address-words-20261009/core-artifacts/before/apic_mem_wait_icr_idle/functions-0.tsv,0,json,outcomes.length,0
@@ -3092,6 +3109,7 @@ v-global-address-words-20261009/core-artifacts/before/early_ioremap_pmd/function
 v-global-address-words-20261009/core-artifacts/before/early_ioremap_pmd/functions-0.tsv,0,json,columns[4],assembly
 v-global-address-words-20261009/core-artifacts/before/early_ioremap_pmd/functions-0.tsv,0,json,malformed_rows,0
 v-global-address-words-20261009/core-artifacts/before/early_ioremap_pmd/functions-0.tsv,0,json,header_recognized,true
+v-global-address-words-20261009/core-artifacts/before/early_ioremap_pmd/functions-0.tsv,0,json,preface.length,0
 v-global-address-words-20261009/core-artifacts/before/early_ioremap_pmd/functions-0.tsv,0,json,schema_known,true
 v-global-address-words-20261009/core-artifacts/before/early_ioremap_pmd/functions-0.tsv,0,json,schema_source,named header
 v-global-address-words-20261009/core-artifacts/before/early_ioremap_pmd/functions-0.tsv,0,json,outcomes.length,0
@@ -3111,6 +3129,7 @@ v-global-address-words-20261009/core-artifacts/before/gup_fast_fallback/function
 v-global-address-words-20261009/core-artifacts/before/gup_fast_fallback/functions-0.tsv,0,json,columns[4],assembly
 v-global-address-words-20261009/core-artifacts/before/gup_fast_fallback/functions-0.tsv,0,json,malformed_rows,0
 v-global-address-words-20261009/core-artifacts/before/gup_fast_fallback/functions-0.tsv,0,json,header_recognized,true
+v-global-address-words-20261009/core-artifacts/before/gup_fast_fallback/functions-0.tsv,0,json,preface.length,0
 v-global-address-words-20261009/core-artifacts/before/gup_fast_fallback/functions-0.tsv,0,json,schema_known,true
 v-global-address-words-20261009/core-artifacts/before/gup_fast_fallback/functions-0.tsv,0,json,schema_source,named header
 v-global-address-words-20261009/core-artifacts/before/gup_fast_fallback/functions-0.tsv,0,json,outcomes.length,0
@@ -3130,6 +3149,7 @@ v-global-address-words-20261009/core-artifacts/before/ip6_compressed_string/func
 v-global-address-words-20261009/core-artifacts/before/ip6_compressed_string/functions-0.tsv,0,json,columns[4],assembly
 v-global-address-words-20261009/core-artifacts/before/ip6_compressed_string/functions-0.tsv,0,json,malformed_rows,0
 v-global-address-words-20261009/core-artifacts/before/ip6_compressed_string/functions-0.tsv,0,json,header_recognized,true
+v-global-address-words-20261009/core-artifacts/before/ip6_compressed_string/functions-0.tsv,0,json,preface.length,0
 v-global-address-words-20261009/core-artifacts/before/ip6_compressed_string/functions-0.tsv,0,json,schema_known,true
 v-global-address-words-20261009/core-artifacts/before/ip6_compressed_string/functions-0.tsv,0,json,schema_source,named header
 v-global-address-words-20261009/core-artifacts/before/ip6_compressed_string/functions-0.tsv,0,json,outcomes.length,0
@@ -3149,6 +3169,7 @@ v-global-address-words-20261009/core-artifacts/before/krealloc_node_align_noprof
 v-global-address-words-20261009/core-artifacts/before/krealloc_node_align_noprof/functions-0.tsv,0,json,columns[4],assembly
 v-global-address-words-20261009/core-artifacts/before/krealloc_node_align_noprof/functions-0.tsv,0,json,malformed_rows,0
 v-global-address-words-20261009/core-artifacts/before/krealloc_node_align_noprof/functions-0.tsv,0,json,header_recognized,true
+v-global-address-words-20261009/core-artifacts/before/krealloc_node_align_noprof/functions-0.tsv,0,json,preface.length,0
 v-global-address-words-20261009/core-artifacts/before/krealloc_node_align_noprof/functions-0.tsv,0,json,schema_known,true
 v-global-address-words-20261009/core-artifacts/before/krealloc_node_align_noprof/functions-0.tsv,0,json,schema_source,named header
 v-global-address-words-20261009/core-artifacts/before/krealloc_node_align_noprof/functions-0.tsv,0,json,outcomes.length,0
@@ -3168,6 +3189,7 @@ v-global-address-words-20261009/core-artifacts/before/native_apic_mem_read/funct
 v-global-address-words-20261009/core-artifacts/before/native_apic_mem_read/functions-0.tsv,0,json,columns[4],assembly
 v-global-address-words-20261009/core-artifacts/before/native_apic_mem_read/functions-0.tsv,0,json,malformed_rows,0
 v-global-address-words-20261009/core-artifacts/before/native_apic_mem_read/functions-0.tsv,0,json,header_recognized,true
+v-global-address-words-20261009/core-artifacts/before/native_apic_mem_read/functions-0.tsv,0,json,preface.length,0
 v-global-address-words-20261009/core-artifacts/before/native_apic_mem_read/functions-0.tsv,0,json,schema_known,true
 v-global-address-words-20261009/core-artifacts/before/native_apic_mem_read/functions-0.tsv,0,json,schema_source,named header
 v-global-address-words-20261009/core-artifacts/before/native_apic_mem_read/functions-0.tsv,0,json,outcomes.length,0

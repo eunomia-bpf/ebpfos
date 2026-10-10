@@ -1,4 +1,18 @@
 member,line_in_preview,record,key,value
+v-integer-input-reads-20261009/after-pack.log,2031,observation,text,pointer_result_abi date_str
+v-integer-input-reads-20261009/after-pack.log,2032,observation,text,pointer_result_abi time_str
+v-integer-input-reads-20261009/after-pack.log,2033,observation,text,pointer_result_abi special_hex_number
+v-integer-input-reads-20261009/after-pack.log,2034,observation,text,pointer_result_abi ip6_addr_string
+v-integer-input-reads-20261009/after-pack.log,2035,observation,text,pointer_result_abi ip4_addr_string
+v-integer-input-reads-20261009/after-pack.log,2036,observation,text,pointer_result_abi ip4_addr_string_sa
+v-integer-input-reads-20261009/after-pack.log,2037,observation,text,pointer_result_abi ip6_addr_string_sa
+v-integer-input-reads-20261009/after-pack.log,2038,observation,text,pointer_result_abi ip6_compressed_string
+v-integer-input-reads-20261009/after-pack.log,2039,observation,text,pointer_result_abi ip6_string
+v-integer-input-reads-20261009/after-pack.log,2040,observation,text,pointer_result_abi ip4_string
+v-integer-input-reads-20261009/after-pack.log,2041,observation,text,pointer_result_abi put_dec_trunc8
+v-integer-input-reads-20261009/after-pack.log,2042,observation,text,pointer_result_abi range_string
+v-integer-input-reads-20261009/after-pack.log,2043,observation,text,pointer_result_abi resource_string
+v-integer-input-reads-20261009/after-pack.log,2044,observation,text,pointer_result_abi hex_range
 v-integer-input-reads-20261009/after-pack.log,2045,observation,text,pointer_result_abi put_dec
 v-integer-input-reads-20261009/after-pack.log,2046,observation,text,pointer_result_abi put_dec_full8
 v-integer-input-reads-20261009/after-pack.log,2047,observation,text,pointer_result_abi xas_store
@@ -411,6 +425,7 @@ v-integer-input-reads-20261009/core-artifacts/before/native_apic_mem_read/functi
 v-integer-input-reads-20261009/core-artifacts/before/native_apic_mem_read/functions-0.tsv,0,json,columns[4],assembly
 v-integer-input-reads-20261009/core-artifacts/before/native_apic_mem_read/functions-0.tsv,0,json,malformed_rows,0
 v-integer-input-reads-20261009/core-artifacts/before/native_apic_mem_read/functions-0.tsv,0,json,header_recognized,true
+v-integer-input-reads-20261009/core-artifacts/before/native_apic_mem_read/functions-0.tsv,0,json,preface.length,0
 v-integer-input-reads-20261009/core-artifacts/before/native_apic_mem_read/functions-0.tsv,0,json,schema_known,true
 v-integer-input-reads-20261009/core-artifacts/before/native_apic_mem_read/functions-0.tsv,0,json,schema_source,named header
 v-integer-input-reads-20261009/core-artifacts/before/native_apic_mem_read/functions-0.tsv,0,json,outcomes.length,0
@@ -430,6 +445,7 @@ v-integer-input-reads-20261009/core-artifacts/before/ip6_compressed_string/funct
 v-integer-input-reads-20261009/core-artifacts/before/ip6_compressed_string/functions-0.tsv,0,json,columns[4],assembly
 v-integer-input-reads-20261009/core-artifacts/before/ip6_compressed_string/functions-0.tsv,0,json,malformed_rows,0
 v-integer-input-reads-20261009/core-artifacts/before/ip6_compressed_string/functions-0.tsv,0,json,header_recognized,true
+v-integer-input-reads-20261009/core-artifacts/before/ip6_compressed_string/functions-0.tsv,0,json,preface.length,0
 v-integer-input-reads-20261009/core-artifacts/before/ip6_compressed_string/functions-0.tsv,0,json,schema_known,true
 v-integer-input-reads-20261009/core-artifacts/before/ip6_compressed_string/functions-0.tsv,0,json,schema_source,named header
 v-integer-input-reads-20261009/core-artifacts/before/ip6_compressed_string/functions-0.tsv,0,json,outcomes.length,0
@@ -449,6 +465,7 @@ v-integer-input-reads-20261009/core-artifacts/before/apic_mem_wait_icr_idle/func
 v-integer-input-reads-20261009/core-artifacts/before/apic_mem_wait_icr_idle/functions-0.tsv,0,json,columns[4],assembly
 v-integer-input-reads-20261009/core-artifacts/before/apic_mem_wait_icr_idle/functions-0.tsv,0,json,malformed_rows,0
 v-integer-input-reads-20261009/core-artifacts/before/apic_mem_wait_icr_idle/functions-0.tsv,0,json,header_recognized,true
+v-integer-input-reads-20261009/core-artifacts/before/apic_mem_wait_icr_idle/functions-0.tsv,0,json,preface.length,0
 v-integer-input-reads-20261009/core-artifacts/before/apic_mem_wait_icr_idle/functions-0.tsv,0,json,schema_known,true
 v-integer-input-reads-20261009/core-artifacts/before/apic_mem_wait_icr_idle/functions-0.tsv,0,json,schema_source,named header
 v-integer-input-reads-20261009/core-artifacts/before/apic_mem_wait_icr_idle/functions-0.tsv,0,json,outcomes.length,0
@@ -468,6 +485,7 @@ v-integer-input-reads-20261009/core-artifacts/after/native_apic_mem_read/functio
 v-integer-input-reads-20261009/core-artifacts/after/native_apic_mem_read/functions-0.tsv,0,json,columns[4],assembly
 v-integer-input-reads-20261009/core-artifacts/after/native_apic_mem_read/functions-0.tsv,0,json,malformed_rows,0
 v-integer-input-reads-20261009/core-artifacts/after/native_apic_mem_read/functions-0.tsv,0,json,header_recognized,true
+v-integer-input-reads-20261009/core-artifacts/after/native_apic_mem_read/functions-0.tsv,0,json,preface.length,0
 v-integer-input-reads-20261009/core-artifacts/after/native_apic_mem_read/functions-0.tsv,0,json,schema_known,true
 v-integer-input-reads-20261009/core-artifacts/after/native_apic_mem_read/functions-0.tsv,0,json,schema_source,named header
 v-integer-input-reads-20261009/core-artifacts/after/native_apic_mem_read/functions-0.tsv,0,json,outcomes.length,0
@@ -487,6 +505,7 @@ v-integer-input-reads-20261009/core-artifacts/after/ip6_compressed_string/functi
 v-integer-input-reads-20261009/core-artifacts/after/ip6_compressed_string/functions-0.tsv,0,json,columns[4],assembly
 v-integer-input-reads-20261009/core-artifacts/after/ip6_compressed_string/functions-0.tsv,0,json,malformed_rows,0
 v-integer-input-reads-20261009/core-artifacts/after/ip6_compressed_string/functions-0.tsv,0,json,header_recognized,true
+v-integer-input-reads-20261009/core-artifacts/after/ip6_compressed_string/functions-0.tsv,0,json,preface.length,0
 v-integer-input-reads-20261009/core-artifacts/after/ip6_compressed_string/functions-0.tsv,0,json,schema_known,true
 v-integer-input-reads-20261009/core-artifacts/after/ip6_compressed_string/functions-0.tsv,0,json,schema_source,named header
 v-integer-input-reads-20261009/core-artifacts/after/ip6_compressed_string/functions-0.tsv,0,json,outcomes.length,0
@@ -506,6 +525,7 @@ v-integer-input-reads-20261009/core-artifacts/after/apic_mem_wait_icr_idle/funct
 v-integer-input-reads-20261009/core-artifacts/after/apic_mem_wait_icr_idle/functions-0.tsv,0,json,columns[4],assembly
 v-integer-input-reads-20261009/core-artifacts/after/apic_mem_wait_icr_idle/functions-0.tsv,0,json,malformed_rows,0
 v-integer-input-reads-20261009/core-artifacts/after/apic_mem_wait_icr_idle/functions-0.tsv,0,json,header_recognized,true
+v-integer-input-reads-20261009/core-artifacts/after/apic_mem_wait_icr_idle/functions-0.tsv,0,json,preface.length,0
 v-integer-input-reads-20261009/core-artifacts/after/apic_mem_wait_icr_idle/functions-0.tsv,0,json,schema_known,true
 v-integer-input-reads-20261009/core-artifacts/after/apic_mem_wait_icr_idle/functions-0.tsv,0,json,schema_source,named header
 v-integer-input-reads-20261009/core-artifacts/after/apic_mem_wait_icr_idle/functions-0.tsv,0,json,outcomes.length,0

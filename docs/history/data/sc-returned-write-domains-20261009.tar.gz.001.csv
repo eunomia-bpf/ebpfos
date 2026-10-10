@@ -2565,6 +2565,7 @@ sc-returned-write-domains-20261009/baseline-compiler/migrate/rules.tsv,0,json,co
 sc-returned-write-domains-20261009/baseline-compiler/migrate/rules.tsv,0,json,columns[0],column_1
 sc-returned-write-domains-20261009/baseline-compiler/migrate/rules.tsv,0,json,malformed_rows,0
 sc-returned-write-domains-20261009/baseline-compiler/migrate/rules.tsv,0,json,header_recognized,false
+sc-returned-write-domains-20261009/baseline-compiler/migrate/rules.tsv,0,json,preface.length,0
 sc-returned-write-domains-20261009/baseline-compiler/migrate/rules.tsv,0,json,schema_known,false
 sc-returned-write-domains-20261009/baseline-compiler/migrate/rules.tsv,0,json,schema_source,unknown
 sc-returned-write-domains-20261009/baseline-compiler/migrate/rules.tsv,0,json,outcomes.length,0
@@ -2623,6 +2624,7 @@ sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inp
 sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,columns[1],column_2
 sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,malformed_rows,0
 sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,header_recognized,false
+sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,preface.length,0
 sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,schema_known,false
 sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,schema_source,unknown
 sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,outcomes.length,0
@@ -2710,6 +2712,7 @@ sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inp
 sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[6],abi
 sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,malformed_rows,0
 sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,header_recognized,true
+sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,preface.length,0
 sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,schema_known,true
 sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,schema_source,named header
 sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.PUSHF64,1
@@ -2894,6 +2897,7 @@ sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inp
 sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,columns[7],lowering_status
 sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,malformed_rows,0
 sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,header_recognized,true
+sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,preface.length,0
 sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,schema_known,true
 sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,schema_source,named header
 sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,counts.mc_opcode.MOV64rr,4615
@@ -6524,6 +6528,3 @@ sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inp
 sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1811].function,trace_event_raw_event_xdp_cpumap_enqueue
 sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1811].lowering_status,not_lowered
 sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1812].function,trace_event_raw_event_xdp_cpumap_enqueue
-sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1812].lowering_status,not_lowered
-sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1813].function,perf_trace_xdp_cpumap_enqueue
-sc-returned-write-domains-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1813].lowering_status,not_lowered

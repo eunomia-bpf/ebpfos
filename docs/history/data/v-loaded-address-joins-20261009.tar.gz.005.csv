@@ -1,4 +1,11 @@
 member,line_in_preview,record,key,value
+v-loaded-address-joins-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4525].lowering_status,not_lowered
+v-loaded-address-joins-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4526].function,therm_throt_device_show_package_power_limit_count
+v-loaded-address-joins-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4526].lowering_status,not_lowered
+v-loaded-address-joins-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4527].function,therm_throt_device_show_package_power_limit_count
+v-loaded-address-joins-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4527].lowering_status,not_lowered
+v-loaded-address-joins-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4528].function,therm_throt_device_show_package_throttle_total_time_ms
+v-loaded-address-joins-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4528].lowering_status,not_lowered
 v-loaded-address-joins-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4529].function,therm_throt_device_show_package_throttle_total_time_ms
 v-loaded-address-joins-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4529].lowering_status,not_lowered
 v-loaded-address-joins-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4530].function,therm_throt_device_show_package_throttle_max_time_ms
@@ -183,6 +190,7 @@ v-loaded-address-joins-20261009/compiler-source/tools/componentizer/whole_kernel
 v-loaded-address-joins-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[6],abi
 v-loaded-address-joins-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,malformed_rows,0
 v-loaded-address-joins-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,header_recognized,true
+v-loaded-address-joins-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,preface.length,0
 v-loaded-address-joins-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,schema_known,true
 v-loaded-address-joins-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,schema_source,named header
 v-loaded-address-joins-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.PUSHF64,1
@@ -429,6 +437,7 @@ v-loaded-address-joins-20261009/compiler-source/tools/componentizer/migrate/rule
 v-loaded-address-joins-20261009/compiler-source/tools/componentizer/migrate/rules.tsv,0,json,columns[0],column_1
 v-loaded-address-joins-20261009/compiler-source/tools/componentizer/migrate/rules.tsv,0,json,malformed_rows,0
 v-loaded-address-joins-20261009/compiler-source/tools/componentizer/migrate/rules.tsv,0,json,header_recognized,false
+v-loaded-address-joins-20261009/compiler-source/tools/componentizer/migrate/rules.tsv,0,json,preface.length,0
 v-loaded-address-joins-20261009/compiler-source/tools/componentizer/migrate/rules.tsv,0,json,schema_known,false
 v-loaded-address-joins-20261009/compiler-source/tools/componentizer/migrate/rules.tsv,0,json,schema_source,unknown
 v-loaded-address-joins-20261009/compiler-source/tools/componentizer/migrate/rules.tsv,0,json,outcomes.length,0

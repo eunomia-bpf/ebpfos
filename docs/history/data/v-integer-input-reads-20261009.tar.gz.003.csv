@@ -1,4 +1,10 @@
 member,line_in_preview,record,key,value
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[3518].lowering_status,not_lowered
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[3519].function,d_alloc_parallel
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[3519].lowering_status,not_lowered
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[3520].function,d_alloc_parallel
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[3520].lowering_status,not_lowered
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[3521].function,d_alloc_parallel
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[3521].lowering_status,not_lowered
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[3522].function,d_alloc_parallel
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[3522].lowering_status,not_lowered
@@ -2198,6 +2204,7 @@ v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_k
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[6],abi
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,malformed_rows,0
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,header_recognized,true
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,preface.length,0
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,schema_known,true
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,schema_source,named header
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.PUSHF64,1
@@ -2447,6 +2454,7 @@ v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/migrate
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/migrate/rules.tsv,0,json,columns[0],column_1
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/migrate/rules.tsv,0,json,malformed_rows,0
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/migrate/rules.tsv,0,json,header_recognized,false
+v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/migrate/rules.tsv,0,json,preface.length,0
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/migrate/rules.tsv,0,json,schema_known,false
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/migrate/rules.tsv,0,json,schema_source,unknown
 v-integer-input-reads-20261009/compiler-source-after/tools/componentizer/migrate/rules.tsv,0,json,outcomes.length,0
@@ -6681,17 +6689,3 @@ v-integer-input-reads-20261009/after-pack.log,2027,observation,text,pointer_resu
 v-integer-input-reads-20261009/after-pack.log,2028,observation,text,pointer_result_abi rtc_str
 v-integer-input-reads-20261009/after-pack.log,2029,observation,text,pointer_result_abi timespec64_str
 v-integer-input-reads-20261009/after-pack.log,2030,observation,text,pointer_result_abi time64_str
-v-integer-input-reads-20261009/after-pack.log,2031,observation,text,pointer_result_abi date_str
-v-integer-input-reads-20261009/after-pack.log,2032,observation,text,pointer_result_abi time_str
-v-integer-input-reads-20261009/after-pack.log,2033,observation,text,pointer_result_abi special_hex_number
-v-integer-input-reads-20261009/after-pack.log,2034,observation,text,pointer_result_abi ip6_addr_string
-v-integer-input-reads-20261009/after-pack.log,2035,observation,text,pointer_result_abi ip4_addr_string
-v-integer-input-reads-20261009/after-pack.log,2036,observation,text,pointer_result_abi ip4_addr_string_sa
-v-integer-input-reads-20261009/after-pack.log,2037,observation,text,pointer_result_abi ip6_addr_string_sa
-v-integer-input-reads-20261009/after-pack.log,2038,observation,text,pointer_result_abi ip6_compressed_string
-v-integer-input-reads-20261009/after-pack.log,2039,observation,text,pointer_result_abi ip6_string
-v-integer-input-reads-20261009/after-pack.log,2040,observation,text,pointer_result_abi ip4_string
-v-integer-input-reads-20261009/after-pack.log,2041,observation,text,pointer_result_abi put_dec_trunc8
-v-integer-input-reads-20261009/after-pack.log,2042,observation,text,pointer_result_abi range_string
-v-integer-input-reads-20261009/after-pack.log,2043,observation,text,pointer_result_abi resource_string
-v-integer-input-reads-20261009/after-pack.log,2044,observation,text,pointer_result_abi hex_range

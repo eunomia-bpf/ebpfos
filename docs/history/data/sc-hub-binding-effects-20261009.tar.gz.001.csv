@@ -2301,6 +2301,7 @@ sc-hub-binding-effects-20261009/baseline-compiler/migrate/rules.tsv,0,json,colum
 sc-hub-binding-effects-20261009/baseline-compiler/migrate/rules.tsv,0,json,columns[0],column_1
 sc-hub-binding-effects-20261009/baseline-compiler/migrate/rules.tsv,0,json,malformed_rows,0
 sc-hub-binding-effects-20261009/baseline-compiler/migrate/rules.tsv,0,json,header_recognized,false
+sc-hub-binding-effects-20261009/baseline-compiler/migrate/rules.tsv,0,json,preface.length,0
 sc-hub-binding-effects-20261009/baseline-compiler/migrate/rules.tsv,0,json,schema_known,false
 sc-hub-binding-effects-20261009/baseline-compiler/migrate/rules.tsv,0,json,schema_source,unknown
 sc-hub-binding-effects-20261009/baseline-compiler/migrate/rules.tsv,0,json,outcomes.length,0
@@ -2359,6 +2360,7 @@ sc-hub-binding-effects-20261009/baseline-compiler/whole_kernel/koperation-inputs
 sc-hub-binding-effects-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,columns[1],column_2
 sc-hub-binding-effects-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,malformed_rows,0
 sc-hub-binding-effects-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,header_recognized,false
+sc-hub-binding-effects-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,preface.length,0
 sc-hub-binding-effects-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,schema_known,false
 sc-hub-binding-effects-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,schema_source,unknown
 sc-hub-binding-effects-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,outcomes.length,0
@@ -2446,6 +2448,7 @@ sc-hub-binding-effects-20261009/baseline-compiler/whole_kernel/koperation-inputs
 sc-hub-binding-effects-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[6],abi
 sc-hub-binding-effects-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,malformed_rows,0
 sc-hub-binding-effects-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,header_recognized,true
+sc-hub-binding-effects-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,preface.length,0
 sc-hub-binding-effects-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,schema_known,true
 sc-hub-binding-effects-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,schema_source,named header
 sc-hub-binding-effects-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.PUSHF64,1
@@ -2630,6 +2633,7 @@ sc-hub-binding-effects-20261009/baseline-compiler/whole_kernel/koperation-inputs
 sc-hub-binding-effects-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,columns[7],lowering_status
 sc-hub-binding-effects-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,malformed_rows,0
 sc-hub-binding-effects-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,header_recognized,true
+sc-hub-binding-effects-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,preface.length,0
 sc-hub-binding-effects-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,schema_known,true
 sc-hub-binding-effects-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,schema_source,named header
 sc-hub-binding-effects-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,counts.mc_opcode.MOV64rr,4615
@@ -6505,6 +6509,3 @@ sc-hub-binding-effects-20261009/baseline-compiler/whole_kernel/koperation-inputs
 sc-hub-binding-effects-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1933].lowering_status,not_lowered
 sc-hub-binding-effects-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1934].function,bpf_task_fd_query_copy
 sc-hub-binding-effects-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1934].lowering_status,not_lowered
-sc-hub-binding-effects-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1935].function,bpf_task_fd_query_copy
-sc-hub-binding-effects-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1935].lowering_status,not_lowered
-sc-hub-binding-effects-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1936].function,bpf_task_fd_query_copy

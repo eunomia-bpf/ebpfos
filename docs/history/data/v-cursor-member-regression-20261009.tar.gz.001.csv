@@ -2455,6 +2455,7 @@ v-cursor-member-regression-20261009/graph.tsv,0,json,columns[1],callee
 v-cursor-member-regression-20261009/graph.tsv,0,json,columns[2],kind
 v-cursor-member-regression-20261009/graph.tsv,0,json,malformed_rows,0
 v-cursor-member-regression-20261009/graph.tsv,0,json,header_recognized,true
+v-cursor-member-regression-20261009/graph.tsv,0,json,preface.length,0
 v-cursor-member-regression-20261009/graph.tsv,0,json,schema_known,true
 v-cursor-member-regression-20261009/graph.tsv,0,json,schema_source,named header
 v-cursor-member-regression-20261009/graph.tsv,0,json,counts.kind.indirect_or_machine,1
@@ -2895,6 +2896,7 @@ v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_ke
 v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,columns[1],column_2
 v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,malformed_rows,0
 v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,header_recognized,false
+v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,preface.length,0
 v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,schema_known,false
 v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,schema_source,unknown
 v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,outcomes.length,0
@@ -2986,6 +2988,7 @@ v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_ke
 v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,columns[10],host_guard
 v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,malformed_rows,0
 v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,header_recognized,true
+v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,preface.length,0
 v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,schema_known,true
 v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,schema_source,named header
 v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,counts.mc_opcode.PAUSE,1
@@ -3323,6 +3326,7 @@ v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_ke
 v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,columns[7],lowering_status
 v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,malformed_rows,0
 v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,header_recognized,true
+v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,preface.length,0
 v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,schema_known,true
 v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,schema_source,named header
 v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,counts.mc_opcode.MOV64rr,4615
@@ -5904,6 +5908,3 @@ v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_ke
 v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1286].lowering_status,not_lowered
 v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1287].function,perf_trace_dma_alloc_sgt
 v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1287].lowering_status,not_lowered
-v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1288].function,trace_event_raw_event_dma_alloc_class
-v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1288].lowering_status,not_lowered
-v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1289].function,trace_event_raw_event_dma_alloc_class
