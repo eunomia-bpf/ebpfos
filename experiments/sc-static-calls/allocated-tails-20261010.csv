@@ -1,0 +1,34 @@
+function,instruction,kind,span_before,span_after,fields_before,fields_after,data_before,data_after,changed,newly_admitted,admission_status,differential
+tracepoint_add_func,121,memory,0,1,,56706:0:struct tracepoint_func.func:erased,0,0,1,,pending_WK,not_run
+tracepoint_add_func,123,store,0,1,,56706:0:struct tracepoint_func.func:erased,0,0,1,,pending_WK,not_run
+tracepoint_add_func,163,memory,0,0,,,0,0,0,,pending_WK,not_run
+tracepoint_add_func,191,memory,0,0,,,0,0,0,,pending_WK,not_run
+tracepoint_add_func,193,store,0,0,,,0,0,0,,pending_WK,not_run
+tracepoint_add_func,234,store,1,1,,,1,1,0,,pending_WK,not_run
+tracepoint_add_func,256,store,1,1,,,1,1,0,,pending_WK,not_run
+tracepoint_add_func,264,store,1,1,,,1,1,0,,pending_WK,not_run
+tracepoint_add_func,281,store,1,1,,,1,1,0,,pending_WK,not_run
+tracepoint_add_func,284,store,1,1,,,1,1,0,,pending_WK,not_run
+tracepoint_add_func,285,store,1,1,,,1,1,0,,pending_WK,not_run
+tracepoint_add_func,311,store,1,1,35487:1:struct callback_head.func,35487:1:struct callback_head.func,0,0,0,,pending_WK,not_run
+tracepoint_add_func,322,store,1,1,35487:1:struct callback_head.func,35487:1:struct callback_head.func,0,0,0,,pending_WK,not_run
+tracepoint_probe_unregister,182,memory,0,0,,,0,0,0,,pending_WK,not_run
+tracepoint_probe_unregister,195,store,0,0,,,0,0,0,,pending_WK,not_run
+tracepoint_probe_unregister,208,store,1,1,56706:0:struct tracepoint_func.func:erased,56706:0:struct tracepoint_func.func:erased,0,0,0,,pending_WK,not_run
+tracepoint_probe_unregister,240,store,1,1,,,1,1,0,,pending_WK,not_run
+tracepoint_probe_unregister,285,store,1,1,,,1,1,0,,pending_WK,not_run
+tracepoint_probe_unregister,304,store,1,1,,,1,1,0,,pending_WK,not_run
+tracepoint_probe_unregister,315,store,1,1,,,1,1,0,,pending_WK,not_run
+tracepoint_probe_unregister,318,store,1,1,,,1,1,0,,pending_WK,not_run
+tracepoint_probe_unregister,319,store,1,1,,,1,1,0,,pending_WK,not_run
+tracepoint_probe_unregister,332,store,1,1,,,1,1,0,,pending_WK,not_run
+tracepoint_probe_unregister,335,store,1,1,,,1,1,0,,pending_WK,not_run
+tracepoint_probe_unregister,336,store,1,1,,,1,1,0,,pending_WK,not_run
+tracepoint_probe_unregister,353,store,1,1,,,1,1,0,,pending_WK,not_run
+tracepoint_probe_unregister,356,store,1,1,,,1,1,0,,pending_WK,not_run
+tracepoint_probe_unregister,357,store,1,1,,,1,1,0,,pending_WK,not_run
+tracepoint_probe_unregister,383,store,1,1,35487:1:struct callback_head.func,35487:1:struct callback_head.func,0,0,0,,pending_WK,not_run
+tracepoint_probe_unregister,394,store,1,1,35487:1:struct callback_head.func,35487:1:struct callback_head.func,0,0,0,,pending_WK,not_run
+compiler_controls,,source_type_suite,,,,,,,,,host_only,not_run
+compiler_controls,,dispatch_IR_verify,,,,,,,,,host_only,not_run
+publication,,shared_index_collision_recovered,,,,,,,,,host_workflow,not_run

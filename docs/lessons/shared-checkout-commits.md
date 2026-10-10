@@ -23,6 +23,15 @@ On 2026-10-10 [d532a557f](https://github.com/eunomia-bpf/ebpfos/commit/d532a557f
 
 ## Root cause
 
+The [SC allocated-tail step](../../experiments/sc-static-calls/ALLOCATED-TAILS-20261010.md)
+hit this again: a precheck returned exit 1, but its tool cell continued with
+later staging calls. The index then contained eleven SC paths and eight
+foreign paths. SC reversed only its index hunk and unstaged only its paths;
+the foreign eight were published separately in `efc6267c6`. Subsequent staging
+checks handle nonzero return codes before making dependent calls. Raw
+`results/sc-allocated-tails-20261010.tar.gz` (`staging-collision.json`) retains
+the observed status/counts and the separately committed foreign path list.
+
 On 2026-10-10 [cc7bba40c](https://github.com/eunomia-bpf/ebpfos/commit/cc7bba40c)
 captured a concurrent U-row update while committing SC's row in the shared
 `docs/implementation.md`. SC's scoped audit does not validate that U-row claim.

@@ -64,15 +64,42 @@ struct IndirectAnalysis {
     AssumptionCache assumptions;
     DominatorTree dominators;
     LazyValueInfo values;
+    std::set<BasicBlock *> cyclic;
     explicit RangeContext(Function &function):assumptions(function),
       dominators(function),
-      values(&assumptions,&function.getParent()->getDataLayout()) {}
+      values(&assumptions,&function.getParent()->getDataLayout()) {
+      // Include irreducible cycles too. A condition evaluated in a cycle
+      // can differ between the incoming PHI edge and its later use.
+      for(auto it=scc_begin(&function);!it.isAtEnd();++it)
+        if(it.hasCycle())cyclic.insert(it->begin(),it->end());
+    }
   };
   // Source effects are discovered before lowering mutates IR. Keep each
   // instruction's path facts separate; a guard in another block is no bound.
   std::map<Function *,std::unique_ptr<RangeContext>> ranges;
   std::set<Value *> rangePath;
   unsigned rangeVisits=0;
+  bool incompatibleIncoming(PHINode *phi,BasicBlock *incoming,Instruction *use,RangeContext &context) {
+    if(context.cyclic.count(phi->getParent()))return false;
+    for(auto *node=context.dominators.getNode(incoming);node;node=node->getIDom()) {
+      auto *branch=dyn_cast<BranchInst>(node->getBlock()->getTerminator());
+      if(!branch || !branch->isConditional() || branch->getSuccessor(0)==branch->getSuccessor(1))continue;
+      auto *condition=branch->getCondition();
+      if(auto *definition=dyn_cast<Instruction>(condition))
+        if(context.cyclic.count(definition->getParent()) || !context.dominators.dominates(definition,phi))continue;
+      for(unsigned edge=0;edge<2;++edge) {
+        if(!context.dominators.dominates(BasicBlockEdge(branch->getParent(),branch->getSuccessor(edge)),incoming))continue;
+        for(auto *later=context.dominators.getNode(use->getParent());later;later=later->getIDom()) {
+          auto *test=dyn_cast<BranchInst>(later->getBlock()->getTerminator());
+          if(test && test->isConditional() && test->getCondition()==condition &&
+             test->getSuccessor(0)!=test->getSuccessor(1) &&
+             context.dominators.dominates(BasicBlockEdge(test->getParent(),test->getSuccessor(1-edge)),use->getParent()))
+            return true;
+        }
+      }
+    }
+    return false;
+  }
   ConstantRange sourceRange(Value *value,Instruction *use,unsigned depth=0) {
     auto result=computeConstantRange(value,false);
     if(!use || depth>=24 || ++rangeVisits>512 || !rangePath.insert(value).second)return result;
@@ -153,14 +180,47 @@ struct IndirectAnalysis {
     }
     if(auto *phi=dyn_cast<PHINode>(value)) {
       auto incoming=ConstantRange::getEmpty(value->getType()->getIntegerBitWidth());
-      for(unsigned index=0;index<phi->getNumIncomingValues();++index)
+      for(unsigned index=0;index<phi->getNumIncomingValues();++index) {
+        if(incompatibleIncoming(phi,phi->getIncomingBlock(index),use,*context))continue;
         incoming=incoming.unionWith(sourceRange(phi->getIncomingValue(index),
           phi->getIncomingBlock(index)->getTerminator(),depth+1));
+      }
       result=result.intersectWith(incoming);
     }
-    if(auto *bits=dyn_cast<BinaryOperator>(value);bits && bits->getOpcode()==Instruction::And)
-      result=result.intersectWith(sourceRange(bits->getOperand(0),use,depth+1).binaryOp(
-        Instruction::And,sourceRange(bits->getOperand(1),use,depth+1)));
+    if(auto *bits=dyn_cast<BinaryOperator>(value)) {
+      auto opcode=bits->getOpcode();
+      if(opcode==Instruction::Add || opcode==Instruction::Sub || opcode==Instruction::Mul ||
+         opcode==Instruction::And || opcode==Instruction::Or || opcode==Instruction::Xor)
+        result=result.intersectWith(sourceRange(bits->getOperand(0),use,depth+1).binaryOp(
+          opcode,sourceRange(bits->getOperand(1),use,depth+1)));
+    }
+    if(auto *call=dyn_cast<IntrinsicInst>(value);
+       call && ConstantRange::isIntrinsicSupported(call->getIntrinsicID())) {
+      SmallVector<ConstantRange,4> operands;
+      for(auto &argument:call->args()) {
+        if(!argument->getType()->isIntegerTy())return result;
+        operands.push_back(sourceRange(argument,use,depth+1));
+      }
+      result=result.intersectWith(ConstantRange::intrinsic(call->getIntrinsicID(),operands));
+    }
+    if(auto *extract=dyn_cast<ExtractValueInst>(value);
+       extract && extract->getNumIndices()==1) {
+      auto *call=dyn_cast<IntrinsicInst>(extract->getAggregateOperand());
+      if(call && call->getIntrinsicID()==Intrinsic::umul_with_overflow) {
+        auto left=sourceRange(call->getArgOperand(0),use,depth+1);
+        auto right=sourceRange(call->getArgOperand(1),use,depth+1);
+        if(*extract->idx_begin()==0)result=result.intersectWith(left.multiply(right));
+        else if(*extract->idx_begin()==1 && left.unsignedMulMayOverflow(right)==ConstantRange::OverflowResult::NeverOverflows)
+          result=result.intersectWith(ConstantRange(APInt(1,0)));
+      }
+    }
+    if(auto *select=dyn_cast<SelectInst>(value)) {
+      auto condition=sourceRange(select->getCondition(),use,depth+1);
+      auto selected=ConstantRange::getEmpty(value->getType()->getIntegerBitWidth());
+      if(condition.contains(APInt(1,1)))selected=selected.unionWith(sourceRange(select->getTrueValue(),use,depth+1));
+      if(condition.contains(APInt(1,0)))selected=selected.unionWith(sourceRange(select->getFalseValue(),use,depth+1));
+      result=result.intersectWith(selected);
+    }
     return result;
   }
   ConstantRange integerRange(Value *value,bool signedRange,Instruction *use) {
@@ -834,6 +894,84 @@ struct IndirectAnalysis {
     return !leaves.empty();
   }
   using SpanVisitor=std::function<bool(unsigned,int64_t,uint64_t)>;
+  std::optional<bool> allocatedFlexibleSpan(Value *base,int64_t offset,uint64_t bytes,
+                                            Instruction *use,const SpanVisitor &visit) {
+    auto *allocation=dyn_cast<CallBase>(base);
+    if(!allocation || !use || offset<0 || !bytes || allocation->getFunction()!=use->getFunction())return {};
+    auto attribute=allocation->getFnAttr(Attribute::AllocSize);
+    if(!attribute.isValid())return {};
+    std::set<unsigned> records;
+    bool shifted=false,flexible=false;
+    // Every actual declaration constrains the allocated storage. A cast's
+    // physical LLVM name cannot select a native tail or hide another view.
+    for(auto *views:{&a.sourceViews,&a.effectSourceViews}) {
+      auto found=views->find(base);if(found==views->end())continue;
+      for(auto &view:found->second)if(spanViewApplies(view,use)) {
+        shifted |= view.offset!=0;records.insert(a.btf.strip(view.record));
+      }
+    }
+    if(unsigned root=a.objectType(base))records.insert(a.btf.strip(root));
+    for(unsigned record:records) {
+      auto *type=a.btf.type(record);
+      if(!type || !btf_is_struct(type) || !btf_vlen(type))continue;
+      auto *tail=a.btf.type(a.btf.strip(btf_members(type)[btf_vlen(type)-1].type));
+      flexible |= tail && btf_is_array(tail) && !btf_array(tail)->nelems;
+    }
+    // Other allocated objects retain the existing ordinary span rules.
+    if(!flexible)return {};
+    uint64_t end;
+    if(__builtin_add_overflow(uint64_t(offset),bytes,&end) || end>INT64_MAX)return false;
+    if(llvm::all_of(records,[&](unsigned record) {
+      auto extent=btf__resolve_size(a.btf.data,record);
+      return extent>=0 && end<=uint64_t(extent);
+    }))return {};
+    if(shifted)return false;
+    auto &context=ranges[use->getFunction()];
+    if(!context)context=std::make_unique<RangeContext>(*use->getFunction());
+    if(!context->dominators.dominates(allocation,use))return false;
+    auto arguments=attribute.getAllocSizeArgs();
+    auto range=[&](unsigned index)->std::optional<ConstantRange> {
+      if(index>=allocation->arg_size())return {};
+      auto *value=allocation->getArgOperand(index);
+      if(!value->getType()->isIntegerTy() || value->getType()->getIntegerBitWidth()>64)return {};
+      return integerRange(value,false,use).zextOrTrunc(64);
+    };
+    auto capacity=range(arguments.first);if(!capacity || capacity->isEmptySet())return false;
+    if(arguments.second) {
+      auto count=range(*arguments.second);
+      if(!count || count->isEmptySet() ||
+         capacity->unsignedMulMayOverflow(*count)!=ConstantRange::OverflowResult::NeverOverflows)return false;
+      capacity=capacity->multiply(*count);
+    }
+    if(capacity->getUnsignedMin().ult(APInt(64,end)))return false;
+    for(unsigned record:records) {
+      auto *type=a.btf.type(record);
+      if(!type || !btf_is_struct(type) || !btf_vlen(type))return false;
+      unsigned member=btf_vlen(type)-1;
+      auto tail=btf_members(type)[member];
+      auto *array=a.btf.type(a.btf.strip(tail.type));
+      auto element=array && btf_is_array(array) ? btf__resolve_size(a.btf.data,btf_array(array)->type) : -1;
+      // Only a terminal zero-length array at the complete prefix's end has
+      // this storage shape. BTF describes its stride, never its capacity.
+      if(!array || !btf_is_array(array) || btf_array(array)->nelems || element<=0 ||
+         btf_member_bitfield_size(type,member) || uint64_t(btf_member_bit_offset(type,member))!=uint64_t(type->size)*8 ||
+         erasedCodeFields.count({record,member}))return false;
+      uint64_t start=offset,prefix=type->size;
+      if(start<prefix && !visit(record,start,std::min(end,prefix)-start))return false;
+      if(end<=prefix)continue;
+      start=std::max(start,prefix)-prefix;
+      uint64_t length=end-prefix-start,first=start/element,last=(start+length-1)/element;
+      unsigned item=btf_array(array)->type;
+      if(first==last) {
+        if(!visit(item,start%element,length))return false;
+      } else if(!visit(item,start%element,element-start%element) ||
+                !visit(item,0,(start+length-1)%element+1) ||
+                (last>first+1 && !visit(item,0,element)))return false;
+    }
+    // Effect attribution only: no IR, pointer authority or callee identity
+    // changes, and erased/overlapping callback fields remain visited.
+    return true;
+  }
   bool effectContainsRecord(Value *base,unsigned record,int64_t at,Instruction *use) {
     bool present=false;
     auto found=a.effectSourceViews.find(base);if(found==a.effectSourceViews.end())return false;
@@ -909,6 +1047,7 @@ struct IndirectAnalysis {
     if(!a.recordAddressSafe(address,[&](Value *index){return integerRange(index,true,use);},bytes,displacement))return false;
     int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(address,offset,a.m.getDataLayout());
     if(__builtin_add_overflow(offset,displacement,&offset))return false;
+    if(auto allocated=allocatedFlexibleSpan(base,offset,bytes,use,visit))return *allocated;
     if(a.mergeValue(base)) {
       if(spanMerges.size()>=24 || !spanMerges.insert(base).second)return false;
       std::set<Value *> leaves,merges;bool valid=spanInputs(base,leaves,merges);
@@ -1218,6 +1357,9 @@ struct IndirectAnalysis {
     int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(address,offset,a.m.getDataLayout());
     if(__builtin_add_overflow(offset,displacement,&offset))return false;
     if(erasedCodeObjects.count(base))return false;
+    if(auto allocated=allocatedFlexibleSpan(base,offset,bytes,use,[&](unsigned type,int64_t at,uint64_t width) {
+      return at>=0 && dataSpan(type,at,width);
+    }))return *allocated;
     std::optional<bool> effectView;
     auto views=a.effectSourceViews.find(base);
     if(views!=a.effectSourceViews.end()) {

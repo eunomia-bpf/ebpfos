@@ -25,6 +25,13 @@ sets remain unchanged. [Analysis and scope](../../experiments/sc-static-calls/ef
 
 ## Root cause
 
+A later [allocated-tail source check](../../experiments/sc-static-calls/ALLOCATED-TAILS-20261010.md)
+recovers one span from the allocator's `allocsize` contract, acyclic PHI path
+facts and the native flexible element layout. The write remains assigned to
+erased callback storage, rather than excluded as data. Two other sentinel
+spans remain unresolved; WK admission and KVM differential results are pending.
+This adds the missing destination facts; NULL itself supplies none of them.
+
 The remaining source views do not establish a complete destination span for
 three of the selected sentinel writes. Recognizing their NULL values cannot
 recover missing object/field facts. This is a recorded unresolved prerequisite,

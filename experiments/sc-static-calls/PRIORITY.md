@@ -81,6 +81,12 @@ Earlier local-address repair: `results/sc-key-escape-20261010.tar.gz` (two of
 67 hub rows changed; 804 core rows unchanged). APIC's external key's visible
 users do not prove exclusivity.
 
+[Allocated-tail effects](ALLOCATED-TAILS-20261010.md) additionally scope the
+initial probe copy and NULL terminator to erased `tracepoint_func.func`
+storage. Twenty-eight other focused summaries and all selected IR are
+unchanged; both leading target sets remain open. Admission and differential
+results await WK/KVM.
+
 Raw ranking: `results/sc-core-container-effects-20261010.tar.gz` (`priority/`).
 Target replay: `results/sc-hub-verdicts-20261010.tar.gz`
 (`bindings.json`, `verdicts.json`, `hubs.json`, `checks.json`, `check.py`).

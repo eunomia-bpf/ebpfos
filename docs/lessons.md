@@ -59,6 +59,9 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Returning from initramfs unpack did not finish file release](lessons/initramfs-writers-outlived-unpack.md) — September 20 removed file-release calls; September 23 restored them in source, with no recorded exec witness.
 - [Compiling the script handler did not register it for exec](lessons/compiled-script-handler-was-not-registered.md) — Script registration added in source; actual compiled script launch remains **open**.
 - [A descriptor store needed its complete destination span](lessons/descriptor-store-complete-destination-span.md) — Exact ten-byte writes permit data-only attribution while short, crossing and callback-overlaid destinations stay unresolved.
+- [LLVM's overflow result is a scoped enum](lessons/llvm-overflow-result-is-a-scoped-enum.md) — Qualified API syntax repaired a failed allocation-range build.
+- [BTF union members start at zero](lessons/btf-union-members-start-at-zero.md) — A nested struct retains the callback offset after libbpf rejects a nonzero union member.
+- [A negative control used a proven-dead select arm](lessons/negative-control-used-a-proven-dead-arm.md) — An independent input keeps the oversized length feasible; the proven-small path is checked separately.
 - [A control used an unavailable ElementType constructor](lessons/llvm-elementtype-attribute-construction.md) — The LLVM 18 typed-attribute API repaired a failed host control without removing its assembly operand contract.
 - [One auto declaration tried to deduce two LLVM pointer types](lessons/mixed-auto-declarator-types.md) — Separate declarations repaired a host control whose IntegerType and PointerType results could not share auto deduction.
 - [STI's following instruction is part of its interrupt effect](lessons/sti-delay-versus-enabled-if.md) — Native pending-timer windows distinguish enabled IF from the instruction boundary that permits entry.

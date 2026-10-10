@@ -68,6 +68,132 @@ int main(int argc,char **argv) {
     outs()<<"Descriptor stores retain all 10 bytes: data span excludes callback effects; short, crossing and callback-overlay spans keep writes; source attributes retained: pass\n";
   }
   {
+    Module tails("allocated_native_tail_controls",context);
+    tails.setDataLayout(module->getDataLayout());
+    auto *owner=Function::Create(FunctionType::get(Type::getVoidTy(context),
+      {Type::getInt1Ty(context),Type::getInt64Ty(context)},false),
+      GlobalValue::ExternalLinkage,"allocated_tail_writer",tails);
+    auto block=[&](StringRef name){return BasicBlock::Create(context,name,owner);};
+    auto *entry=block("entry"),*small=block("small"),*large=block("large"),*join=block("join");
+    auto *inside=block("inside"),*exit=block("exit");
+    IRBuilder<> builder(entry);
+    builder.CreateCondBr(owner->getArg(0),small,large);
+    builder.SetInsertPoint(small);builder.CreateBr(join);
+    builder.SetInsertPoint(large);builder.CreateBr(join);
+    builder.SetInsertPoint(join);
+    auto *count=builder.CreatePHI(builder.getInt64Ty(),2);
+    count->addIncoming(builder.getInt64(2),small);count->addIncoming(owner->getArg(1),large);
+    auto *multiply=Intrinsic::getDeclaration(&tails,Intrinsic::umul_with_overflow,{builder.getInt64Ty()});
+    auto *saturate=Intrinsic::getDeclaration(&tails,Intrinsic::uadd_sat,{builder.getInt64Ty()});
+    auto *product=builder.CreateCall(multiply,{count,builder.getInt64(24)});
+    auto *amount=builder.CreateSelect(builder.CreateExtractValue(product,1),builder.getInt64(-1),
+      builder.CreateCall(saturate,{builder.CreateExtractValue(product,0),builder.getInt64(16)}));
+    auto *allocate=Function::Create(FunctionType::get(builder.getPtrTy(),{builder.getInt64Ty(),builder.getInt64Ty()},false),
+      GlobalValue::ExternalLinkage,"allocate_source_object",tails);
+    allocate->addFnAttr(Attribute::getWithAllocSizeArgs(context,0,std::nullopt));
+    auto *object=builder.CreateCall(allocate,{amount,builder.getInt64(1)});
+    auto *before=builder.CreateStore(builder.getInt64(0),builder.CreateGEP(builder.getInt8Ty(),object,builder.getInt64(48)));
+    builder.CreateCondBr(owner->getArg(0),inside,exit);
+    builder.SetInsertPoint(inside);
+    auto *data=builder.CreateGEP(builder.getInt8Ty(),object,builder.getInt64(48));
+    auto *code=builder.CreateGEP(builder.getInt8Ty(),object,builder.getInt64(40));
+    auto *write=builder.CreateStore(builder.getInt64(0),data);
+    auto *codeWrite=builder.CreateStore(ConstantPointerNull::get(builder.getPtrTy()),code);
+    auto *fixed=builder.CreateCall(allocate,{builder.getInt64(64),builder.getInt64(1)});
+    auto *fixedUse=builder.CreateStore(builder.getInt64(0),builder.CreateGEP(builder.getInt8Ty(),fixed,builder.getInt64(48)));
+    auto *wrapped=builder.CreateMul(owner->getArg(1),builder.getInt64(24));
+    builder.CreateBr(exit);builder.SetInsertPoint(exit);builder.CreateRetVoid();
+    Analysis tailSource(tails,argv[2],false);
+    int word=btf__add_int(tailSource.btf.data,"tail_word",8,0);
+    unsigned callback=btf_members(tailSource.btf.type(expected))[0].type;
+    int item=btf__add_struct(tailSource.btf.data,"tail_element",24);
+    if(word<0 || item<0 || btf__add_field(tailSource.btf.data,"callback",callback,0,0)<0 ||
+       btf__add_field(tailSource.btf.data,"data",word,64,0)<0 ||
+       btf__add_field(tailSource.btf.data,"other",word,128,0)<0)return 2;
+    auto parent=[&](unsigned element,StringRef name,uint64_t bitOffset=128) {
+      int array=btf__add_array(tailSource.btf.data,word,element,0);
+      int record=btf__add_struct(tailSource.btf.data,name.str().c_str(),16);
+      if(array<0 || record<0 || btf__add_field(tailSource.btf.data,"head",word,0,0)<0 ||
+         btf__add_field(tailSource.btf.data,"other",word,64,0)<0 ||
+         btf__add_field(tailSource.btf.data,"items",array,bitOffset,0)<0)return -1;
+      return record;
+    };
+    int record=parent(item,"tail_parent");if(record<0)return 2;
+    tailSource.sourceViews[object].push_back({object,0,unsigned(record),{object}});
+    tailSource.sourceViews[fixed].push_back({fixed,0,unsigned(record),{fixed}});
+    IndirectAnalysis effects(tailSource);std::set<IndirectAnalysis::Field> fields;
+    auto expectedSize=ConstantRange(APInt(64,64));
+    auto refuse=[&](Value *base,int64_t at,uint64_t bytes,Instruction *use) {
+      fields.clear();return !effects.nonCodeSpan(base,bytes,at,use) &&
+        !effects.writeSpanFields(base,bytes,at,use,fields);
+    };
+    if(effects.integerRange(amount,false,write)!=expectedSize ||
+       effects.integerRange(amount,false,before)==expectedSize ||
+       !effects.nonCodeSpan(data,8,0,write) || effects.nonCodeSpan(code,8,0,codeWrite) ||
+       !effects.writeSpanFields(code,8,0,codeWrite,fields) ||
+       fields!=std::set<IndirectAnalysis::Field>{{unsigned(item),0}} ||
+       !refuse(object,48,8,before) || !refuse(object,57,8,write) ||
+       !refuse(object,-1,8,write) || !refuse(object,INT64_MAX,8,write) ||
+       effects.integerRange(wrapped,false,write)==ConstantRange(APInt(64,48)))return 1;
+    json::Object row;
+    if(!effects.scopeUnknownWrite(code,8,codeWrite,row) ||
+       !effects.fields.at({unsigned(item),0}).unknown.count("unresolved_field_write"))return 1;
+    // Both allocsize operands contribute; a wrapping product supplies no
+    // capacity, and an unrelated data view cannot conceal code storage.
+    allocate->removeFnAttr(Attribute::AllocSize);
+    allocate->addFnAttr(Attribute::getWithAllocSizeArgs(context,0,1));
+    fixed->setArgOperand(0,builder.getInt64(8));fixed->setArgOperand(1,builder.getInt64(8));
+    if(!effects.nonCodeSpan(fixed,8,48,fixedUse))return 1;
+    fixed->setArgOperand(1,builder.getInt64(4));
+    if(!refuse(fixed,48,8,fixedUse))return 1;
+    fixed->setArgOperand(0,builder.getInt64(-1));fixed->setArgOperand(1,builder.getInt64(2));
+    if(!refuse(fixed,48,8,fixedUse))return 1;
+    allocate->removeFnAttr(Attribute::AllocSize);
+    if(!refuse(fixed,48,8,fixedUse))return 1;
+    allocate->addFnAttr(Attribute::getWithAllocSizeArgs(context,0,std::nullopt));
+    fixed->setArgOperand(0,builder.getInt64(64));
+    int overlayItem=btf__add_struct(tailSource.btf.data,"tail_overlay_item",24);
+    if(overlayItem<0 || btf__add_field(tailSource.btf.data,"word",word,0,0)<0 ||
+       btf__add_field(tailSource.btf.data,"callback",callback,64,0)<0 ||
+       btf__add_field(tailSource.btf.data,"other",word,128,0)<0)return 2;
+    int overlap=btf__add_union(tailSource.btf.data,"tail_overlay",24);
+    if(overlap<0 || btf__add_field(tailSource.btf.data,"data",item,0,0)<0 ||
+       btf__add_field(tailSource.btf.data,"overlay",overlayItem,0,0)<0)return 2;
+    int overlayParent=parent(overlap,"tail_overlay_parent");if(overlayParent<0)return 2;
+    tailSource.effectSourceViews[fixed].push_back({fixed,0,unsigned(overlayParent),{fixed}});
+    fields.clear();
+    if(effects.nonCodeSpan(fixed,8,48,fixedUse) || !effects.writeSpanFields(fixed,8,48,fixedUse,fields) ||
+       !fields.count({unsigned(overlayItem),1}))return 1;
+    tailSource.effectSourceViews[fixed].clear();
+    effects.erasedCodeFields.insert({unsigned(item),1});
+    if(effects.nonCodeSpan(fixed,8,48,fixedUse))return 1;
+    effects.erasedCodeFields.erase({unsigned(item),1});
+    int malformed=parent(item,"tail_bad_prefix",64);if(malformed<0)return 2;
+    tailSource.effectSourceViews[fixed].push_back({fixed,0,unsigned(malformed),{fixed}});
+    if(!refuse(fixed,48,8,fixedUse))return 1;
+    tailSource.effectSourceViews[fixed].clear();
+    // A changing condition from a cycle cannot prune earlier PHI inputs.
+    auto *cycling=Function::Create(FunctionType::get(builder.getVoidTy(),{builder.getInt64Ty()},false),
+      GlobalValue::ExternalLinkage,"cyclic_condition_control",tails);
+    auto *seed=BasicBlock::Create(context,"seed",cycling),*header=BasicBlock::Create(context,"header",cycling);
+    auto *left=BasicBlock::Create(context,"left",cycling),*right=BasicBlock::Create(context,"right",cycling);
+    auto *merge=BasicBlock::Create(context,"merge",cycling),*finish=BasicBlock::Create(context,"finish",cycling);
+    builder.SetInsertPoint(seed);builder.CreateBr(header);builder.SetInsertPoint(header);
+    auto *step=builder.CreatePHI(builder.getInt64Ty(),2);step->addIncoming(builder.getInt64(0),seed);
+    auto *changing=builder.CreateICmpEQ(step,builder.getInt64(0));builder.CreateCondBr(changing,left,right);
+    builder.SetInsertPoint(left);builder.CreateBr(merge);builder.SetInsertPoint(right);builder.CreateBr(merge);
+    builder.SetInsertPoint(merge);auto *remember=builder.CreatePHI(builder.getInt64Ty(),2);
+    remember->addIncoming(builder.getInt64(2),left);remember->addIncoming(cycling->getArg(0),right);
+    auto *next=builder.CreateAdd(step,builder.getInt64(1));step->addIncoming(next,merge);
+    builder.CreateCondBr(builder.CreateICmpULT(next,builder.getInt64(3)),header,finish);
+    auto *accepted=BasicBlock::Create(context,"accepted",cycling),*done=BasicBlock::Create(context,"done",cycling);
+    builder.SetInsertPoint(finish);builder.CreateCondBr(changing,accepted,done);
+    builder.SetInsertPoint(accepted);auto *cyclicUse=builder.CreateRetVoid();
+    builder.SetInsertPoint(done);builder.CreateRetVoid();
+    if(effects.integerRange(remember,false,cyclicUse)==ConstantRange(APInt(64,2)) || verifyModule(tails,&errs()))return 1;
+    outs()<<"Acyclic PHI path facts and checked allocation sizes bound native flexible tails; callback/erased overlays, overruns, missing contracts, malformed tails and cyclic predicates stay protected: pass\n";
+  }
+  {
     auto *physical=add->getValueType();
     auto bytes=module->getDataLayout().getTypeAllocSize(physical).getFixedValue();
     int word=btf__add_int(source.btf.data,"zero_projection_word",8,0);
@@ -152,7 +278,8 @@ int main(int argc,char **argv) {
     }
     errs()<<"Native fixed-array elements and first flexible-tail element identify containers; bounds and nominal identity remain separate: pass\n";
   }
-  auto *function=Function::Create(FunctionType::get(Type::getVoidTy(context),{Type::getInt1Ty(context)},false),
+  auto *function=Function::Create(FunctionType::get(Type::getVoidTy(context),
+    {Type::getInt1Ty(context),Type::getInt1Ty(context)},false),
     GlobalValue::InternalLinkage,"object_type_controls",*module);
   auto *entry=BasicBlock::Create(context,"entry",function);
   auto *loop=BasicBlock::Create(context,"loop",function);
@@ -801,8 +928,12 @@ int main(int argc,char **argv) {
   auto *overrunLength=builder.CreateSelect(condition,builder.getInt64(16),builder.getInt64(17));
   auto *overrunClear=builder.CreateMemSet(prefixOverrun,builder.getInt8(0),overrunLength,Align(1));
   auto *codeClear=builder.CreateMemSet(localView,builder.getInt8(0),prefixLength,Align(1));
-  auto *wrappedLength=builder.CreateSelect(condition,builder.getInt64(-1),builder.getInt64(4));
+  // The loop exits only when condition is false. Use an independent input
+  // for the unsafe arm, and separately check the proven-small select.
+  auto *wrappedLength=builder.CreateSelect(function->getArg(1),builder.getInt64(-1),builder.getInt64(4));
   auto *wrappedClear=builder.CreateMemSet(plainBits,builder.getInt8(0),wrappedLength,Align(1));
+  auto *knownLength=builder.CreateSelect(condition,builder.getInt64(-1),builder.getInt64(4));
+  auto *knownClear=builder.CreateMemSet(plainBits,builder.getInt8(0),knownLength,Align(1));
   // Readonly, noncapturing calls do not open a private stack writer set.
   // Each alias argument must satisfy both properties; ordering and opaque
   // effects elsewhere in the callee are still separate source effects.
@@ -870,7 +1001,7 @@ int main(int argc,char **argv) {
      localEffects.callEffects(boundedCopy).writes || localEffects.callEffects(boundedCopy).reads ||
      !localEffects.callEffects(overrunClear).writes ||
      !localEffects.callEffects(codeClear).writes ||
-     !localEffects.callEffects(wrappedClear).writes)return 1;
+     !localEffects.callEffects(wrappedClear).writes || localEffects.callEffects(knownClear).writes)return 1;
   // Selecting a local address for a bounded observer does not publish it.
   // The foreign address retains its own unknown storage domain, and every
   // use of the selected local alternative must remain within the allocation.
