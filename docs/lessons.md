@@ -817,6 +817,8 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Infrastructure
 
+- [Linking a few functions still read every image body](lessons/eager-image-reading-for-selected-functions.md) — Lazy body materialization reduced selected host link time while preserving actual prototypes, storage and output bytes.
+- [Report workers need an importable module](lessons/report-worker-module-import.md) — A dynamic module alias failed multiprocessing lookup after inventory publication; the normal CLI completed the report batch.
 - [A scoped compiler replay omitted the stage's BTF input](lessons/scoped-compiler-stage-environment.md) — Replaying command text without its required BTF environment stopped preparation before the intended compiler comparison.
 - [Package member order did not establish the declared file](lessons/package-member-order-versus-declared-section.md) — Section lookup removed positional selection but left an inferred producer/loader prefix mismatch.
 - [A fixed boot reservation did not follow generated image size](lessons/fixed-boot-reservation-versus-generated-image.md) — Both QEMU paths now derive reservation capacity from actual image bytes; no overflow execution was recorded.
