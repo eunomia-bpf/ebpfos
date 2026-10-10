@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Compiler controls; execution is separately recorded by the KVM runner."""
 import argparse
+from collections import Counter
 import json
 import os
 from pathlib import Path
@@ -62,7 +63,13 @@ def main():
         entry=next(r for r in effects['fields'] if r['field']=='struct operations.run')
         assert entry['closed']==(kind in {'read','bound-read','register'})
         assert entry['encoded']==(kind=='register')
+        assert bool(entry['unknown']) != entry['closed']
+        assert isinstance(entry['nullable'], bool)
         counts=effects['write_effects']
+        writes=counts['unattributed_write_sites']
+        assert len(writes)==counts['unattributed_writes']
+        assert dict(Counter(r['reason'] for r in writes))==counts['unattributed_by_reason']
+        assert all(r['function'] and isinstance(r['instruction'], int) for r in writes)
         if kind in {'read','bound-read'}:
             assert counts['mc_assembly_read_only']==1
         elif kind in {'write','bound-write','unclobbered-write'}:

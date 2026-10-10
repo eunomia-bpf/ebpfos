@@ -1,0 +1,4 @@
+control,fields,unattributed_writes,site_count_matches,reason_counts_match,discovery_sites_identical,unknown_and_null_retained,report_IR_identical,KVM_executed
+fixture,9,0,pass,pass,pass,pass,pass,no
+clobber_fixture,1,2,pass,pass,pass,pass,pass,no
+opaque_fixture,1,1,pass,pass,pass,pass,pass,no

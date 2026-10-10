@@ -11,6 +11,7 @@
 | Keep local addresses confined through bounded read-only merges | Pending WK; two false writer effects removed | Not executed |
 | Follow native record elements in arrays when recovering callback containers | Pending WK; two callback producers recovered | Not executed |
 | Retain target-set reports with WK's cached call preparation | 0; evidence retention only | Eight host orchestration checks; KVM not executed |
+| Retain individual unknown writes in field publication reports | 0; [evidence retention](write-sites.md) | Three existing host compiler controls; KVM not executed |
 
 The source type walk now follows fixed-array record elements and the first
 record in a flexible tail. The canonical tracepoint registration writer gains

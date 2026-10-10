@@ -517,6 +517,7 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
         array(sourceValues,sourceType,"__ebpfos_field_sources"),integer(sourceValues.size())}));
       publication.push_back(json::Object{{"record",field.first},{"member",field.second},{"field",analysis.name(field)},
         {"prototype",r.prototype},{"closed",r.unknown.empty()},{"encoded",bool(selected.count(field))},
+        {"unknown",strings(r.unknown)},{"nullable",r.nullable},
         {"targets",strings(targetNames)},{"writers",strings(writerNames)},{"initializer_objects",strings(ownerNames)},
         {"readers",strings(readerNames)},{"dispatchers",strings(dispatcherNames)},{"source_fields",std::move(sourceFields)}});
     }
@@ -653,7 +654,8 @@ struct IndirectLower:PassInfoMixin<IndirectLower> {
         {"assembly_body_calls",analysis.assemblyBodyCallRows()},
         {"scoped_unknown_writes",std::move(analysis.scopedWrites)},
         {"unattributed_writes",analysis.unattributedWrites.size()},
-        {"unattributed_by_reason",std::move(counts)}};
+        {"unattributed_by_reason",std::move(counts)},
+        {"unattributed_write_sites",std::move(analysis.unattributedWrites)}};
       std::error_code error;raw_fd_ostream out(report,error);
       if(error)report_fatal_error("cannot write field publication report");
       out<<formatv("{0:2}\n",json::Value(json::Object{{"schema",1},{"specializations",std::move(specialization.records)},
