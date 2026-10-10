@@ -6,6 +6,6 @@ The [completed archive analysis](sc-registration-pairs-20261010.tar.gz.md) and [
 
 Current assessment: the snapshot remains an earlier host query, not another completed experiment. Known initializer pairs are not closed callback sets, executed registrations, stock admission, safe runtime replacement or WK gains. Completed later source controls supply its assessment without rewriting its missing original invocation.
 
-Storage, date and raw status are in the [index](INDEX.md). Young raw remains retained. No compiler or guest ran for this data review.
+Storage, date and raw status are in the [index](INDEX.md). The producing lane removed the directory; no DA freed-space credit is assigned. No compiler or guest ran for this data review.
 
 Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.
