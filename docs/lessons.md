@@ -46,6 +46,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Compilation and lifting
 
+- [An incomplete JIT relocation export looked complete](lessons/incomplete-jit-relocation-export.md) — Missing-record paths made explicit; allocation-failure/overflow execution controls remain **open historically**, and the private placement route is retired.
 - [Repeated component analysis rebuilt shared facts](lessons/repeated-component-analysis-scans.md) — Historical indexing and scoped caches; build benefit unmeasured, full-kernel efficiency remains an objective.
 - [A combined CR3 reload needed the complete assembly-site contract](lessons/combined-cr3-source-site-contract.md) — One LLVM assembly call contained both instructions; operand and section controls separated scoped admission from retained-image family execution.
 - [A repeated store fault retained completed work and register progress](lessons/rep-fault-register-progress.md) — Bounded native REP stores retained their completed prefix, remaining count and next destination after faults.
