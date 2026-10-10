@@ -6,6 +6,8 @@ Arena pointers allowed translations rejected for ordinary typed pointers, but en
 
 The [successor retrospective](../history/successor-retrospective.md) records casts used to bypass pointer ALU restrictions. The 2026-10-01 [arena fault probe](../history/toolchain-before-end-state/arena-compat-probes/arena-fault-semantics.md), raw `results/arena-fault-semantics-final-20261001/`, read zero from an unpopulated page and found a store did not persist. The [core study](../history/before-end-state/core-design.md) explicitly limits compatibility to isolation; [4fc6ead1](https://github.com/eunomia-bpf/ebpfos/commit/4fc6ead1) removed arena tiers on 2026-10-06.
 
+On 2026-09-19 [f5b05884](https://github.com/eunomia-bpf/ebpfos/commit/f5b05884) corrected the bounded-memset comment claiming its final-byte arena store proved the dynamic span. That verifier path did not perform a buffer-extent check. The actual length bound was the explicit unsigned R3 comparison mirrored in emitted machine code. Removing the compare as redundant would have removed the only bound. [5bd7f588](https://github.com/eunomia-bpf/ebpfos/commit/5bd7f588) also withdrew arena_bytes/8 as a distinct-node traversal proof. These are different missing object facts under the same confinement-versus-safety trap; no arena cast establishes native bounds or lifetime.
+
 ## Root cause
 
 Inference: pointer arithmetic acceptance was substituted for typed object bounds and native behavior. The observed unpopulated-page behavior is scoped to the probe, not every arena fault case.

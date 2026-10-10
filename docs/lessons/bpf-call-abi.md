@@ -29,6 +29,8 @@ body compile. Evidence: [the short type-rule table](../../experiments/v-verifier
 and `results/v-pure-results-20261010.tar.gz` (frozen compilers, three selected
 Linux bodies, host checks and separate KVM logs). Whole-image deltas await WK.
 
+On 2026-09-21 [57c2acfd](https://github.com/eunomia-bpf/ebpfos/commit/57c2acfd) extracted copy_strings with its ordinary (i32, ptr, ptr) ABI while the component kernel entry supplied only R1 pointing to a 304-byte frame. The first instruction failed R3 !read_ok. A frame adapter and actual pseudo-call-derived func_info moved the four-vCPU diagnostic to a later 507,983-instruction loop-complexity rejection. This was correction of an entry ABI mismatch, not stock admission of copy_strings or authorization for a native bridge. The final 09-29/30 chain remained nine frames against eight; [e40a3a1](https://github.com/eunomia-bpf/ebpfos/commit/e40a3a1) rewrote call/jump structure but had only a host EPERM attempt, not a passing stock KVM gate.
+
 ## Root cause
 
 BPF calls pass at most five register arguments on the studied backend; Linux’s native calling convention can use more and return aggregates. Inference: representing the IR prototype as if native ABI support transferred directly to BPF created the mismatch.
