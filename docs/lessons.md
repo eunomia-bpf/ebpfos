@@ -96,6 +96,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [A zero-delta atomic read selected a rejected arena instruction](lessons/arena-atomic-read-selection.md) — Constant and runtime operands selected different atomic opcodes and contracts.
 - [Pointer-return functions could not be BTF-global](lessons/pointer-return-globals.md) — Static caller-context checks remained necessary for real pointer returns.
 - [Admitted faulting reads could return zero](lessons/fault-semantics.md) — JIT exception recovery differed from native Linux fault behavior.
+- [A compiled exception path lacked the guest’s unwind support](lessons/bpf-exception-unwinder-support.md) — Noreturn terminal emission and configured bpf_throw support failed independently.
 - [Privileged admission tolerated uninitialized stack reads](lessons/privileged-stack-reads.md) — A privilege-dependent load verdict did not establish defined source behavior.
 - [A callable prototype did not establish its execution context](lessons/execution-context.md) — Sleeping, IRQ, RCU and per-CPU contracts had to come from real callers.
 - [Address arithmetic equality did not create pointer authority](lessons/pointer-roundtrip-origin.md) — Round-trip and tag rules needed a complete original pointer graph.
@@ -203,6 +204,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Restoring a base archive overwrote newer compiled objects](lessons/archive-overlay-order.md) — Wrong extraction order replaced 66 deltas before the replay was corrected.
 - [Two assembly scanners classified the same instruction differently](lessons/assembly-census-class-parity.md) — Correct totals concealed inconsistent subtotals and stale prose.
 - [Interrupted or interleaved serial output changed verdict accounting](lessons/guest-output-attribution.md) — Missing records and printk fragments were not compiler rejections.
+- [A concurrent probe shared progress and lost observations](lessons/probe-counter-concurrency.md) — Per-CPU progress and atomic test accounting repaired bounded loop fixtures.
 - [Stale BTF IDs could bind the wrong KOperation](lessons/descriptor-id-drift.md) — Raw load success with an old numeric descriptor was not semantic admission.
 - [An adapter or fixture failure was not an application result](lessons/workload-oracle-boundaries.md) — Earlier workload repairs showed why complete semantic observations matter.
 - [Background packets contaminated a deterministic network oracle](lessons/network-background-counters.md) — Device counters included ARP and IPv6 frames outside the submitted trace.
