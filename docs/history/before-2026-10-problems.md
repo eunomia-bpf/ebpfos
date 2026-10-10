@@ -151,6 +151,7 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-28:** [An unreadable error log was treated as containing no error](../lessons/unreadable-log-treated-as-no-error.md) — Tri-state log observation repaired before dependency execution.
 - **07-28:** [The worker I/O probe ran before nginx started](../lessons/worker-probe-before-worker-start.md) — Worker probe moved after actual process/readiness prerequisites.
 - **07-28:** [The negative load oracle expected the wrong verifier errno](../lessons/negative-verifier-test-wrong-errno.md) — Historical load errno oracle corrected; no universal stock errno claim.
+- **07-28:** [Public suite lists disagreed with executable evidence levels](../lessons/suite-registry-versus-executed-workloads.md) — Suite and public status consolidated; aggregate names supply no formal-result credit.
 - **07-29:** [Root reads did not test ConfigMap’s permission behavior](../lessons/configmap-consumer-credentials.md) — Fixed in the recorded scope.
 - **07-29:** [The oracle parser required a JUnit attribute pytest did not emit](../lessons/optional-junit-file-attribute.md) — Fixed in the recorded scope.
 - **07-29:** [Readdir policy invocations exceeded the names returned](../lessons/readdir-candidate-retries.md) — Fixed in the recorded scope.

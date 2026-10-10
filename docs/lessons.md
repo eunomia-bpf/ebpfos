@@ -685,6 +685,7 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 
 ## Process
 
+- [Public suite lists disagreed with executable evidence levels](lessons/suite-registry-versus-executed-workloads.md) — Separate lists of suite targets, cleanup, clean-source prerequisites and README status can disagree.
 - [Review findings used the wrong data domain and execution state](lessons/review-data-domain-and-execution-order.md) — A review can report a blocker when it mistakes a mask for a count, a per-boot assertion for an aggregate, or a reused variable’s later value for its earlier state.
 - [Renaming an unchanged protocol would reset its attempt history](lessons/renamed-protocol-reset-attempt-budget.md) — A new target or result-family name does not make an unchanged experiment scientifically distinct.
 - [Several documents appeared to own the current claims](lessons/competing-current-claim-documents.md) — Keeping old plans and drafts at active entry points can leave several incompatible descriptions of the project looking authoritative, even when routing comments point to the newest one.
