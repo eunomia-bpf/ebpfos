@@ -396,6 +396,8 @@ The [loop and retirement review](history/2026-10-10-lessons-loop-and-retirement-
 
 ## Measurement
 
+- [A call-binding report counted unknown writes but omitted their source sites](lessons/field-binding-write-site-publication.md) — Publishing existing store rows and unknown reasons made unresolved binding counts attributable without changing target decisions.
+
 - [Inlining broke a shape assertion while preserving its safety discriminator](lessons/optimization-shape-versus-semantic-negative-control.md) — A test that requires an intermediate call to remain can fail after valid inlining even when the intended negative safety property is still enforced.
 - [Register assignments were mistaken for result fields](lessons/verifier-register-traces-versus-key-data.md) — Guest key-data parsing excluded verifier register-state tokens that had been mistaken for published measurements.
 

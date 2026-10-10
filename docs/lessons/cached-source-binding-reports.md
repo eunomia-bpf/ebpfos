@@ -8,15 +8,7 @@ On 2026-10-10 [aab7fbff](https://github.com/eunomia-bpf/ebpfos/commit/aab7fbff) 
 
 A host control seeds that older recipe, requires one recomputation, then restores byte-identical reports at a different build path without another invocation. The [eight-check CSV](../../experiments/sc-static-calls/wk-binding-report-controls-20261010.csv), [SC analysis](../../experiments/sc-static-calls/STATUS.md) and `results/sc-wk-binding-reports-20261010.tar.gz` retain the control. Preparation was mocked; no compiler or KVM execution or admission gain was measured.
 
-WK `035509` then retained both reports, but field publication omitted the
-individual 19,377 unassociated writes and the fields' unknown reasons and NULL
-possibility. Aggregate counts still could not identify the writers keeping
-APIC and clock open. The C++ publication report now retains the existing
-analysis rows. Three existing compiler controls reproduce discovery's exact
-write rows and reason counts and produce identical IR with reporting enabled
-or disabled. [Analysis and CSV](../../experiments/sc-static-calls/write-sites.md)
-cite `results/sc-field-write-sites-20261010.tar.gz`; no admission gain or KVM
-execution is claimed.
+The distinct 2026-10-10 [write-site publication trap](field-binding-write-site-publication.md) occurred after WK retained both reports: aggregate counts still omitted the individual stores and reasons needed to locate open field bindings.
 
 ## Root cause
 

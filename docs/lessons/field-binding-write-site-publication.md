@@ -1,0 +1,29 @@
+# A call-binding report counted unknown writes but omitted their source sites
+
+A report can preserve an aggregate unresolved-write count while omitting the individual stores, reasons and NULL possibility needed to find the actual call-binding barrier. Cached reports are useful only if publication retains the analysis facts needed by the next compiler repair.
+
+## What happened
+
+On 2026-10-10 [7188b6d4](https://github.com/eunomia-bpf/ebpfos/commit/7188b6d4) records WK `035509` retaining static and field binding reports, but the field publication contains only counts for 19,377 unassociated writes. APIC and clock targets remain open; counts alone cannot identify the writers. The C++ pass now publishes its existing unassociated rows, field unknown reasons and NULL possibility. [The analysis](../../experiments/sc-static-calls/write-sites.md), [three-control CSV](../../experiments/sc-static-calls/field-write-sites-20261010.csv) and [WK count extract](../../experiments/sc-static-calls/field-write-sites-WK-20261010.csv) retain the scope.
+
+Three existing host compiler controls reproduce discovery's exact write rows (0/2/1), reproduce reason counts and emit byte-identical IR with reporting enabled or disabled. Raw `results/sc-field-write-sites-20261010.tar.gz` retains frozen source, IR/BTF/reports, commands and the initial assertion failure. No target-set or dispatch decision changes, no KVM control runs and no admission gain is measured. This lane did not rerun those checks.
+
+## Root cause
+
+Publication reduced existing analysis rows to aggregate counts. The information was available in the compiler, but the report boundary discarded it. This is distinct from failing to request or cache the reports: even a correctly restored report can omit the source evidence required to explain an unresolved target set.
+
+## Options and trade-offs
+
+Counts are compact but cannot locate a writer. Reanalyzing older IR costs work and may describe a different preparation. Publishing the existing rows adds bounded host output and reporting effort without changing Linux semantics, stock acceptance or runtime performance. Dumping unrelated full IR increases storage and review effort without necessarily answering the binding question. The selected C++ report change fits [Design P2/P9/Measurement](../design.md); a reported candidate store is not a closed target set, permission or admission verdict.
+
+## Decision and rule location
+
+[Field binding publication](../../tools/componentizer/indirect_calls/lower.h) retains the existing discovery evidence. [Design mutable call bindings](../design.md) owns closed verified target sets; [Implementation](../implementation.md) owns cause-first repairs. No new product authority or admission condition was added.
+
+## Notice it early
+
+Compare discovery rows with the published report, including unassociated stores, unknown reasons and possible NULL. Check that reporting preserves emitted IR. Before proposing a target-set repair, locate the actual writers behind the aggregate count and keep later unresolved barriers visible.
+
+## Related lessons
+
+[Cached binding reports](cached-source-binding-reports.md), [static-call bindings](static-call-bindings.md), [cause-first clustering](failure-cause-clustering.md), [source census authority](source-census-authority.md).
