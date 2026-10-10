@@ -146,7 +146,7 @@ producer's `439f16f41` line was already in the fixed-source index. The failed
 uniqueness check and blame evidence are retained; this was a missed exact-target
 search, not a concurrent insertion. The original producer line is preserved.
 Four later
-lesson bodies are read only for indexing: [group reversal](../lessons/px2-group-reversal-does-not-select-argument-order.md),
+lesson bodies are read only for indexing: [group reversal](../lessons/px2-resident-jit-timing-spread.md#px2-group-reversal-does-not-select-argument-order),
 [vmalloc declaration](../lessons/vmalloc-page-lookup-needs-mm-header.md),
 [XSAVE zero mask](../lessons/xsave-zero-mask-still-needs-header-memory.md) and
 [XRSTOR header/selection](../lessons/xrstor-selection-keeps-header-and-mxcsr-obligations.md).
