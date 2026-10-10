@@ -63,7 +63,7 @@ retain two sign extensions and BPF shifts left/arithmetic-right by 32 before
 each map-base addition. Wide BPF advances a map pointer one byte ahead by two,
 reading group commands at offsets -1/0. Both keep 64-bit countdowns and spills
 at -8/-16. Both have zero frontend signed-add `nsw` flags and zero optimized
-`inbounds` GEPs; the wide optimized ordinal additions are plain `add i64`.
+`inbounds` GEP instructions (fixed-address constant expressions remain); the wide optimized ordinal additions are plain `add i64`.
 Other range-proved arithmetic still has overflow annotations. Addressing and
 layout change together; no single LLVM pass or verifier pruning cause is isolated.
 
@@ -77,8 +77,8 @@ and [frontend](frontend.csv) retain unchanged dispatch structure.
 
 **What it teaches:** A signed 64-bit ordinal recovers pointer progress with the
 kernel overflow flag retained, saving BPF/JIT text and processed work without
-saving spills; native text grows 16 bytes. Pointer progress here does not require
-source ordinal `nsw` or `inbounds` annotations in the saved IR. This is no generic
+saving spills; native text grows 16 bytes. Pointer progress is emitted despite plain ordinal additions and plain
+variable-address GEP instructions; fixed-address constant expressions retain `inbounds`. This is no generic
 Linux rewrite, speedup or WK gain. Next question: does an explicit command pointer
 under the same flag emit a smaller loop than this wide integer ordinal?
 
@@ -97,3 +97,5 @@ python3 experiments/proto/bpf-loop-paired-kernel-ordinal-width/extract.py --out 
 python3 experiments/proto/bpf-loop-paired-kernel-ordinal-width/inspect-loops.py --out results/proto-bpf-loop-paired-kernel-ordinal-width-NEW --csv-dir experiments/proto/bpf-loop-paired-kernel-ordinal-width
 ```
 The last command also needs the retained preceding raw for its byte comparison.
+
+The [later pointer comparison](../bpf-loop-paired-kernel-command-pointer/README.md) corrects this report's former broad annotation claim: [counts](../bpf-loop-paired-kernel-command-pointer/annotation-scope.csv) show five runtime `inbounds` constant operands per entry, despite zero such instructions. The saved IR and original instruction counts are unchanged.
