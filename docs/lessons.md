@@ -130,6 +130,7 @@ The [effects and context review](history/2026-10-10-lessons-effects-and-context-
 - [More loop coverage exceeded the BPF stack limit](lessons/iterator-scope-stack-growth.md) — Disjoint source leaves could reuse iterator storage after balanced cleanup.
 - [A map progress counter did not establish loop termination](lessons/loop-progress-in-external-storage.md) — A bounded local ordinal admitted the fixture while arbitrary live drains remained outside compiled code.
 - [Equivalent loop counts lost verifier index bounds](lessons/loop-scalar-range.md) — Pointer-loop normalization could break a scalar countdown that already carried useful bounds.
+- [A declared array did not prove the callee's returned offset](lessons/callee-return-bounds-before-masking.md) — The v49 return span came from the callee and caller guard; array extent alone could not justify an identity mask.
 - [Clang split the checked array index before the memory access](lessons/checked-sum-address-reassociation.md) — A check of a sum must still describe the value used to form the memory address.
 - [A valid FIFO occupancy check did not establish the copy index bound](lessons/kfifo-variable-copy-bounds.md) — Specialized local copies passed while persistent variable-length copies still rejected.
 - [Re-entering a loop could reload a value the source captured once](lessons/checkpoint-scalar-snapshots.md) — Mutable pre-loop loads and calls needed retained scalar snapshots.
@@ -382,6 +383,7 @@ The [effects and context review](history/2026-10-10-lessons-effects-and-context-
 - [Copying matching fields did not preserve their state meaning](lessons/state-layout-versus-meaning.md) — Equal-layout counter reversal passed copying and loading but failed the FIFO invariant.
 - [A migration parser silently omitted the object's pointer member](lessons/migration-parser-omitted-members.md) — Recognizing some fields cannot establish a complete migration layout; unsupported members must remain visible.
 - [Rollback from a stale snapshot lost completed work](lessons/switching-rollback-state.md) — Abort must preserve post-drain state and new arrivals.
+- [The rollback witness completed an old call but could not start a new one](lessons/rollback-witness-without-fresh-acquisition.md) — A reopened gate still had a phase guard blocking fresh calls; a pre-acquired completion witness missed it.
 - [Clearing drain state suppressed the final reader’s wakeup](lessons/gate-abort-final-wakeup.md) — An aborted drain retained a sleeping waiter after its admission flag cleared.
 - [Unregistering callbacks did not retire every code reference](lessons/effect-ledger-retirement.md) — Queued, executing and rearming effects needed separate holders and inverses.
 - [Opaque pointers hid incompatible source layouts](lessons/stale-pointee-layouts.md) — Equal entry ABIs and equal record sizes did not make linked callers compatible.
