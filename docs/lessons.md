@@ -52,6 +52,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Source alignment and verifier storage rules are different obligations](lessons/source-alignment-versus-verifier-storage.md) — Unlocked x86 word instructions allow addresses that the stock BPF stack rules can still reject.
 - [Kernel module flags misaligned the separate userspace oracle](lessons/native-oracle-module-stack-alignment.md) — The kernel’s eight-byte stack override was incompatible with the wrapper’s libc calls.
 - [Weak alignment split a full-width per-CPU read](lessons/source-load-width-and-alignment.md) — Alignment one changed a source eight-byte GS read into byte loads.
+- [LLVM inbounds did not bound a native array member](lessons/array-member-bounds-versus-allocation.md) — A variable address could reach an adjacent callback while remaining inside its allocation.
 
 
 ## Verification model
@@ -202,6 +203,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Parsing the guest Makefile eagerly queried source Git](lessons/eager-make-guest-identity.md) — A deferred variable avoided identity lookup until the value was actually needed.
 - [A PTY put the VM launcher into a stopped process group](lessons/pty-background-guest-launch.md) — The timeout expired without guest execution because QEMU inherited a controlling terminal.
 - [The guest root did not provide a writable mountpoint parent](lessons/guest-mountpoint-parent.md) — The portal preflight failed before either controller when it tried to create a directory under /mnt.
+- [A raw BTF fixture did not tell libbpf its pointer width](lessons/raw-btf-pointer-width-inference.md) — A custom integer name left architecture inference unknown despite a 64-bit host.
 
 
 ## Process

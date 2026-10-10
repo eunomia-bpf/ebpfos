@@ -8,21 +8,9 @@ On 2026-10-10 [c981adb4](https://github.com/eunomia-bpf/ebpfos/commit/c981adb4) 
 
 The C++ source-effect control is compiler evidence. It ran no KVM program and claims no whole-image admission gain. The lessons review did not rerun it.
 
-A subsequent SC control found another lost effect: a variable `inbounds` GEP
-into a native integer array classified a write as data with an empty callback
-domain even when the index reached the adjacent callback in the same object.
-Requiring source index bounds refuses that classification and keeps bounded
-indices accepted. Nine exclusions in three core allocator writers reopen;
-all 587 pointer-value rows are unchanged. Evidence:
-`results/sc-array-index-effects-20261010.tar.gz`, `baseline-control.json`,
-`final-control.json` and `checks.json`. No KVM execution or admission gain.
-
 ## Root cause
 
 The derived-pointer path trusted a native record stride/type without retaining the originating object’s unresolved code-transport effect.
-The array recurrence treated a declaration's element count as a bound on the
-runtime index. LLVM `inbounds` constrains the whole allocation, so it does not
-exclude writes into adjacent fields.
 
 ## Options and trade-offs
 
@@ -38,4 +26,4 @@ Store a code address through an unaligned view, derive a variable-stride record 
 
 ## Related lessons
 
-[indirect callx](indirect-callx.md), [source census authority](source-census-authority.md), [pointer roundtrip origin](pointer-roundtrip-origin.md).
+[array member bounds versus allocation](array-member-bounds-versus-allocation.md), [indirect callx](indirect-callx.md), [source census authority](source-census-authority.md), [pointer roundtrip origin](pointer-roundtrip-origin.md).

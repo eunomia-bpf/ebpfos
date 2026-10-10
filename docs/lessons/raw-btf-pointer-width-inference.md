@@ -1,0 +1,27 @@
+# A raw BTF fixture did not tell libbpf its pointer width
+
+Raw BTF does not carry an architecture pointer width directly. A hand-built fixture can lack the fundamental type information libbpf uses to infer it, even on a 64-bit host.
+
+## What happened
+
+On 2026-10-10 [ee0b236f](https://github.com/eunomia-bpf/ebpfos/commit/ee0b236f) records the SC raw-BTF control failing its pointer-size comparison. Libbpf returned zero with only a custom integer name and eight after adding an eight-byte fundamental `unsigned long`. Evidence: `results/sc-array-index-effects-20261010.tar.gz`, `unknown-pointer-width.json`, `known-pointer-width.json`, `pointer-width-failure.log`, `pointer-width.cpp`. [Configured libbpf code](../../kernel/tools/lib/bpf/btf.c) documents `btf__pointer_size` inference. The host stayed 64-bit; no KVM or product acceptance change was involved.
+
+## Root cause
+
+The fixture’s metadata did not supply the type spelling/size needed by that inference. Host width was not a substitute for the input BTF’s ABI.
+
+## Options and trade-offs
+
+Guessing the host width would conceal mismatched input ABIs. Providing a faithful fundamental type or an explicit width where the real format/API supports it costs small fixture effort. Preserving an unknown-width failure is safer than silently accepting it. This supports P2/P4’s exact metadata, leaves stock verification unchanged, and has no measured runtime cost.
+
+## Decision and rule location
+
+The SC fixture metadata was corrected; the product comparison was unchanged. [Design Compilation](../design.md) owns matching input layouts and [AGENTS.md](../../AGENTS.md) owns real producer identities.
+
+## Notice it early
+
+Query pointer width from the actual input BTF before interpreting pointer fields; test unknown metadata independently from a known eight-byte control.
+
+## Related lessons
+
+[btf storage extent](btf-storage-extent.md), [debug type recovery](debug-type-recovery.md), [measurement identity drift](measurement-identity-drift.md).
