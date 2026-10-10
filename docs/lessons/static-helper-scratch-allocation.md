@@ -1,6 +1,6 @@
-# A helper scratch slot became a dynamic BPF stack allocation
+# Fixed storage lost its entry-block placement or occupied too many scratch slots
 
-A fixed-size temporary allocated inside a conditional or loop can still reach the BPF backend as a dynamic stack allocation. The slot's placement and lifetime are compiler obligations distinct from its byte size.
+Fixed-size storage can become a dynamic BPF allocation when a lifter emits it at a conditional callsite or an ABI clone inserts a new entry before it. Repeated fixed temporaries can also overflow the earlier storage pass's frame. Placement, lifetime and safe reuse are compiler obligations distinct from byte size. The dated controls below distinguish these manifestations and their next failures.
 
 ## What happened
 
@@ -10,21 +10,31 @@ The distinct 2026-10-10 stack-reuse failure is recorded in [scalar argument pack
 
 The 2026-10-03 [I Steps 3–4](../history/toolchain-before-end-state/orphaned-bindings/i-indirect/STATUS.md) exposed 874 native dispatch branches each allocating a four-byte counter lookup key. The arena pass spilled the large frame before later optimization; `__hrtimer_run_queues` then failed `EBUSY`, processed zero instructions, because the added allocation introduced an exclusive-map conflict. Reusing one key-zero slot per function preserved all target comparisons/calls/counters: helper consumption was synchronous. The same frozen 999-root comparison recovered that admission and retained every control object/admission, finishing 272/96 versus 257/94; no composed gain. Raw: `results/i-indirect-20261003/{step3,step3-isolated-retry,step4}/`. Inference: per-site fixed temporaries remained simultaneously live to an earlier storage pass. Reuse is valid only with the evidenced synchronous consumption; nested or escaping uses need distinct storage/lifetime analysis.
 
+On 2026-10-05, 40e7c774 repaired the defined-call ABI clone by moving only original entry-block static allocations into its new prologue. A same-input ksys_mmap_pgoff control failed dynamic stack allocation; the candidate emitted BPF with no callx, R11 or invalid terminal forms, then failed stock KVM loading on missing __ebpfos_packed_vm_mmap_pgoff BTF. The 100,000-input native differential is a host diagnostic. Together with earlier form repairs, all thirty targeted retries emitted valid forms and none admitted; the selected census stayed 891/221. Raw: results/v-type-lowering-20261004.tar.gz. [Dated V status and ABI evidence](https://github.com/eunomia-bpf/ebpfos/blob/40e7c774/experiments/v-verifier/STATUS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/40e7c774).
+
 ## Root cause
 
 The report attributes the failure to non-entry alloca placement. Inference: successful opcode lifting hid a later backend storage restriction until a conditional source call exercised it.
+
+The report locates the failure at the clone's newly inserted entry. Inference: allocation size was preserved but its compiler placement contract was lost. [Dated V status and ABI evidence](https://github.com/eunomia-bpf/ebpfos/blob/40e7c774/experiments/v-verifier/STATUS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/40e7c774).
 
 ## Options and trade-offs
 
 An entry-block slot has a static lifetime, with frame pressure that must remain within stock constraints. Distinct slots preserve nested callsites; sharing requires a nonoverlap proof. Moving storage into shared maps or per-CPU memory adds reentrancy, IRQ and ownership obligations and is not a free fix. Inlining can remove some temporaries but increase code/proof work. Static IR placement fits [Design Compilation and P3/P4](../design.md); no source memory operation or division arithmetic needs changing.
 
+Moving proven original static allocas preserves their source lifetime and costs a small compiler change; it retains normal stock frame limits. Hoisting originally conditional or variable allocations changes storage behavior and is excluded. Shared map scratch adds nesting, IRQ and ownership obligations. Inlining everything can increase frames and proof work. None supplies the missing callee or a performance result; today's compiled-call design still needs faithful ABI storage. [Dated V status and ABI evidence](https://github.com/eunomia-bpf/ebpfos/blob/40e7c774/experiments/v-verifier/STATUS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/40e7c774).
+
 ## Decision and rule location
 
 The lifter used static entry storage. [Design P4 and AGENTS.md safety invariant](../../AGENTS.md) require faithful lowering and unchanged limits. Division-by-zero and quotient-overflow fault cases were outside this control and remain separate obligations; 200,000 defined-domain inputs do not prove them.
 
+The C++ ABI clone preserves original static entry storage and leaves conditional/dynamic allocation in place. [Design Compilation](../design.md) and [AGENTS.md Safety invariant](../../AGENTS.md) own faithful lowering and unchanged stock limits. The placement defect was fixed; full source stack/callee admission remains **open**. [Dated V status and ABI evidence](https://github.com/eunomia-bpf/ebpfos/blob/40e7c774/experiments/v-verifier/STATUS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/40e7c774).
+
 ## Notice it early
 
 Compile conditional and loop callsites, inspect alloca placement after inlining, and measure the resulting frame. Separate an unsupported dynamic allocation from an oversized static frame.
+
+Inspect the first block after ABI cloning and again after inlining. Pair original-entry fixed allocations with conditional and variable-size negative controls, then retain the next real loader/verifier result. [Dated V status and ABI evidence](https://github.com/eunomia-bpf/ebpfos/blob/40e7c774/experiments/v-verifier/STATUS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/40e7c774).
 
 ## Related lessons
 

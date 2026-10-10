@@ -309,8 +309,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Optimization reconstructed an unsupported dynamic copy intrinsic](lessons/memory-loop-idiom-reformation.md) — O2 recreated memcpy or overlapping memmove after the first expansion.
 - [Bit-count IR returned to an unsupported backend operation](lessons/bit-count-backend-reformation.md) — BSR/TZCNT needed source zero semantics and final target-codegen checks.
 - [A valid high-alignment copy crashed LLVM’s BPF expander](lessons/bpf-memcpy-access-alignment.md) — Supported access alignment preserved full copies while large lengths still needed loops.
-- [A helper scratch slot became a dynamic BPF stack allocation](lessons/static-helper-scratch-allocation.md) — DIV remainder storage at conditional callsites failed backend emission.
-- [An ABI prologue made an originally static stack allocation dynamic](lessons/static-alloca-prologue-placement.md) — Preserve original fixed-entry storage when cloning an ABI prologue.
+- [Fixed storage lost its entry-block placement or occupied too many scratch slots](lessons/static-helper-scratch-allocation.md) — Entry placement preserved fixed allocations; synchronous scratch reuse avoided a separate frame spill.
 - [Redundant stack saves emitted an invalid BPF register](lessons/fixed-frame-stacksave-r11.md) — Fixed entry frames retained stacksave/restore that selected R11 moves.
 - [Compiler helpers lacked callable ELF symbols](lessons/compiler-subprogram-symbols.md) — Late lowering needed private FUNC symbols and actual lowered-ABI BTF.
 - [Generated calls lacked emitted BTF declarations](lessons/generated-call-btf-declarations.md) — Correct LLVM names and types did not supply loader-visible external-call metadata.
