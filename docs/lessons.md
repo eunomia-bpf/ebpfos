@@ -319,6 +319,8 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Verification model
 
+- [Component metadata checks rejected ordinary KOperation loads](lessons/component-metadata-check-broke-unsealed-koperations.md) — Nonzero component-authority metadata was imposed on unsealed descriptors; the requirement was restricted to the component mode that needed it.
+- [A descriptor family did not describe each KOperation payload](lessons/koperation-descriptor-versus-call-payload.md) — Descriptor-table aggregation missed per-call requirements and repeated instances; exact payload requirements were retained before proof expansion.
 - [JIT failure could expose restored KOperation calls to the interpreter](lessons/koperation-jit-failure-fallback.md) — KOperation descriptors required JIT execution after proof expansion; the printed fallback label did not inject a failed JIT.
 - [A KOperation proof lacked a closed control-flow region](lessons/koperation-proof-control-flow.md) — Escaping branches and entry after the payload instruction broke proof/emission correspondence; boundary validation added before expansion.
 - [Excluding an access changed an expected open binding](lessons/source-domain-exclusion-closed-open-binding.md) — A deferred source-effect candidate reduced unknown writes but failed an existing overrun control; its source-domain conflict and zero credited admissions remain explicit.
