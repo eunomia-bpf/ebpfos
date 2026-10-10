@@ -1,0 +1,27 @@
+# Failed batch registration retained its successful prefix
+
+A control helper that performs several registry writes is not an atomic publication merely because it returns one status. A later failed path lookup can leave earlier registered objects reachable and referenced; callers must account for those effects before reporting cleanup or retrying. The [August 8 functional record](https://github.com/eunomia-bpf/ebpfos/blob/f899d583/docs/tmp/2026-08-08-target-registration-batch-functional.md) demonstrates this behavior in the retired VFS registry.
+
+## What happened
+
+The [August 8 plan](https://github.com/eunomia-bpf/ebpfos/blob/1d2af5c1/docs/tmp/2026-08-08-kubernetes-configmap-setup-batching-plan.md) rejected a one-element-only test of the new multi-entry helper. Its [implementation](https://github.com/eunomia-bpf/ebpfos/blob/f899d583/runner/src/namei_ext_harness.c) validates argument pointers and IDs, then one child enters the target cgroup, opens the control FD and writes each opened target in order. A missing second path stops the child; the helper does not undo the first registration. The [functional source](https://github.com/eunomia-bpf/ebpfos/blob/f899d583/tests/functional/namei_ext_functional.c) therefore observes policy-selected ID 1 before clearing and requires IDs 2–4 absent. After clear all four must be absent; separate success, clear and reuse phases require all four registered objects to appear again.
+
+The [KVM record](https://github.com/eunomia-bpf/ebpfos/blob/f899d583/docs/tmp/2026-08-08-target-registration-batch-functional.md) reports those controls passing in `results/phase1/20260808T140941Z-target-batch-functional`, on kernel `b07117a3cb41826a34af5ca61e3e2c81dade793f`, release `7.1.0-rc7-gb07117a3cb41`. This is a deliberately observed successful prefix followed by explicit cleanup, not a reported escaped reference or unexecuted leak claim. The [subsequent integration](https://github.com/eunomia-bpf/ebpfos/blob/1f529c3a/docs/tmp/2026-08-08-kubernetes-configmap-setup-batching-implementation.md) marks cleanup responsibility before invoking the batch so any partial result takes the ordinary clear path. No new run or raw recovery occurred in this history lane.
+
+## Root cause
+
+The [helper](https://github.com/eunomia-bpf/ebpfos/blob/f899d583/runner/src/namei_ext_harness.c) batches process/control overhead while retaining independent kernel writes. Up-front argument validation does not resolve every path, and closing temporary target/control FDs does not undo already accepted registry entries. Failure and zero published effects are different states. The functional control above supplies the actual partial-state observation; the report attributes path retention to the existing kernel operation rather than a new batch ABI.
+
+## Options and trade-offs
+
+Caller-owned clear is simple for a dedicated empty registry and preserves the existing per-write ABI, but must run after any possibly partial invocation and report cleanup failure. Clearing a shared registry could remove unrelated entries; the [plan](https://github.com/eunomia-bpf/ebpfos/blob/1d2af5c1/docs/tmp/2026-08-08-kubernetes-configmap-setup-batching-plan.md) and functional test use a separate cgroup. Precise per-entry undo could preserve unrelated state at greater bookkeeping and concurrency effort. An atomic kernel batch would require a new publication/rollback contract; the plan rejected that ABI expansion because repeated writes already supported the intended helper optimization. Returning partial success would require a different caller contract rather than treating the old error as a complete rollback.
+
+These choices preserve Linux object/reference behavior and do not alter verifier semantics or establish stock compilation of the registry. The helper can reduce process and polling work; its bounded timing diagnostic belongs to the [evaluation summary](historical-evaluation-harnesses.md), not a kernel insert-speed or compiler-performance claim. Today's [design P4/P5 and Safety](../design.md) requires faithful source effects and owned rollback in compiled components. Recreating the native policy hook or treating every failed Linux multi-step operation as atomically undone would violate that scope.
+
+## Decision and rule location
+
+The historical helper retained hard failure and caller-owned cleanup of potentially partial registration; the [integration record](https://github.com/eunomia-bpf/ebpfos/blob/1f529c3a/docs/tmp/2026-08-08-kubernetes-configmap-setup-batching-implementation.md) owns that implementation decision. [Design Safety](../design.md) owns current effect-ledger reversal and failed component publication, while [AGENTS.md](../../AGENTS.md) owns bounded execution evidence. The historical successful-prefix control is closed in its tested registry; complete compiled publication and rollback remain open product work, with no new universal cleanup rule.
+
+## Notice it early
+
+Fail after a real first write and observe the registry before cleanup; a failure before any write cannot test partial rollback. Observe absence after cleanup and reuse afterward, and keep cleanup scoped to objects the operation owns. The [functional record and source](https://github.com/eunomia-bpf/ebpfos/blob/f899d583/docs/tmp/2026-08-08-target-registration-batch-functional.md) demonstrate that sequence. See also [partial quiesce cleanup](failed-quiesce-partial-gates.md), which concerns acquired call gates rather than published target objects.
