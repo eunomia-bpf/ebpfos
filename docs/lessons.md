@@ -24,8 +24,10 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Non-text section sequences looked like executable instructions](lessons/nontext-sections.md) — Section data and push/pop directives needed interpretation before MC binding.
 - [MC expressions outlived their parser context](lessons/mc-parser-lifetime.md) — Release-mode comparisons missed a real compiler use-after-free.
 - [Instruction values alone did not preserve machine effects](lessons/machine-flags-and-atomicity.md) — Flags, widths, addresses, DF and LOCK semantics needed explicit lifting.
+- [A replacement wrapper changed the caller observed by source code](lessons/source-caller-observations.md) — RETURNADDR needed the source caller context across nested and resumable calls.
 - [Feature selection and the native oracle had to match the guest](lessons/configured-machine-features.md) — Configured alternatives and unsupported AVX instructions limited conclusions.
 - [Lifting vector code exposed BPF stack limits](lessons/assembly-stack-and-vectors.md) — Emitted IR was progress, but large private frames still failed stock-scale compilation.
+- [Optimization reconstructed an unsupported dynamic copy intrinsic](lessons/memory-loop-idiom-reformation.md) — O2 recreated memcpy or overlapping memmove after the first expansion.
 - [A helper scratch slot became a dynamic BPF stack allocation](lessons/static-helper-scratch-allocation.md) — DIV remainder storage at conditional callsites failed backend emission.
 - [Equivalent loop counts lost verifier index bounds](lessons/loop-scalar-range.md) — Pointer-loop normalization could break a scalar countdown that already carried useful bounds.
 - [Re-entering a loop could reload a value the source captured once](lessons/checkpoint-scalar-snapshots.md) — Mutable pre-loop loads and calls needed retained scalar snapshots.
@@ -69,6 +71,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 - [L1/L2/L3 compatibility layers changed the proof goal](lessons/compatibility-layering.md) — Arena-isolated compatibility components preserved an intermediate architecture rather than typed static safety.
 - [Runtime fallback did not supply static admission](lessons/native-fallback.md) — Checked entry and native fallback transferred unresolved compiler obligations to execution.
+- [A rejected entry returned zero without recording its fault](lessons/entry-rejection-status.md) — An unwind placeholder escaped as success until invocation-local fault propagation was fixed.
 - [Per-variable CPU arrays changed Linux addresses](lessons/percpu-instance-arrays.md) — A verifier-friendly representation broke the in-place per-CPU design.
 - [BTF did not accept a pointer to a DATASEC](lessons/btf-datasec-pointer.md) — The per-CPU extent loaded, but its proposed producer prototype failed BTF validation.
 - [this_cpu_off was a delta, not a typed section base](lessons/percpu-delta.md) — A read-only slot and scalar relocation value could not grant section access.
@@ -111,6 +114,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Per-call staging changed shared-object semantics](lessons/copy-in-staging.md) — Copy-in and delayed writeback obscured aliasing, partial effects and concurrent visibility.
 - [Component grouping could not define safety authority](lessons/function-type-safety-units.md) — Functions and types replaced components as the safety and layout units.
 - [A finite model was not a compiled switching proof](lessons/switching-proof-scope.md) — Conditional models exposed obligations before any complete subsystem executed.
+- [Copying matching fields did not preserve their state meaning](lessons/state-layout-versus-meaning.md) — Equal-layout counter reversal passed copying and loading but failed the FIFO invariant.
 - [Rollback from a stale snapshot lost completed work](lessons/switching-rollback-state.md) — Abort must preserve post-drain state and new arrivals.
 - [Unregistering callbacks did not retire every code reference](lessons/effect-ledger-retirement.md) — Queued, executing and rearming effects needed separate holders and inverses.
 - [Opaque pointers hid incompatible source layouts](lessons/stale-pointee-layouts.md) — Equal entry ABIs and equal record sizes did not make linked callers compatible.
