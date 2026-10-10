@@ -745,6 +745,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [The manifest graph was mistaken for the compiled collection’s calls](lessons/compiled-import-graph.md) — Absent imports and local definitions invented dependencies while a real refused import escaped standalone checks.
 - [An indirect target was absent from the import decision table](lessons/indirect-import-authority-omission.md) — Record an indirect declaration’s actual import decision even when no source fallback body is available.
 - [Native entries and argument slots solved the wrong ABI](lessons/native-caller-bridges.md) — Native marshalling machinery did not establish compiled component callers.
+- [A resumable compiler entry could not replace an ordinary source call](lessons/resumable-entry-versus-ordinary-call.md) — Entry-only handoff needed its actual checkpoint contract; ordinary callers refused and scalar guest runs supplied no resumable admission.
 - [Publication selected the root instead of the implementation](lessons/program-root-versus-typed-export.md) — Successful load and interface checks did not prove the runtime called its typed export.
 - [Tracing and ops-table hooks were not a general replacement runtime](lessons/substitution-hooks.md) — ftrace, fentry, freplace and struct_ops had distinct context and lifetime limits.
 - [jit_subprogs did not link separately verified programs into one kernel image](lessons/jit-subprograms-versus-whole-image-linking.md) — Within-load JIT relocation is not a generic cross-load component linker.
