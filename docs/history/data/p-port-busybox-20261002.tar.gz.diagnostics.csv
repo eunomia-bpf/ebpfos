@@ -1,0 +1,106 @@
+member,source_line,record,key,value
+p-port-busybox-20261002/control/coverage.tsv,1,schema,columns,link_unit	id	function	source	internal_calls	internal_callees	donor_calls	indirect_calls	asm_sites	closure_defs	bpf_codegen	guest_load	verified	first_failure	koperation_classes	evidence
+p-port-busybox-20261002/control/coverage.tsv,0,summary,bpf_codegen.fail,921
+p-port-busybox-20261002/control/coverage.tsv,0,summary,bpf_codegen.pass,109
+p-port-busybox-20261002/control/coverage.tsv,0,summary,guest_load.fail,94
+p-port-busybox-20261002/control/coverage.tsv,0,summary,guest_load.not_run,921
+p-port-busybox-20261002/control/coverage.tsv,0,summary,guest_load.pass,15
+p-port-busybox-20261002/control/coverage.tsv,0,summary,verified.fail,94
+p-port-busybox-20261002/control/coverage.tsv,0,summary,verified.not_run,921
+p-port-busybox-20261002/control/coverage.tsv,0,summary,verified.pass,15
+p-port-busybox-20261002/control/coverage.tsv,0,summary,first_failure.,15
+p-port-busybox-20261002/control/coverage.tsv,0,summary,first_failure.bpf_call_abi,2
+p-port-busybox-20261002/control/coverage.tsv,0,summary,first_failure.builtin_memcpy,1
+p-port-busybox-20261002/control/coverage.tsv,0,summary,first_failure.unmapped_inline_asm,20
+p-port-busybox-20261002/control/coverage.tsv,0,summary,first_failure.unmapped_x86_operation,898
+p-port-busybox-20261002/control/coverage.tsv,0,summary,first_failure.unresolved_external_btf,19
+p-port-busybox-20261002/control/coverage.tsv,0,summary,first_failure.verifier_invalid_access,66
+p-port-busybox-20261002/control/coverage.tsv,0,summary,first_failure.verifier_pointer_type,9
+p-port-busybox-20261002/port-btf-paired/coverage.tsv,1,schema,columns,link_unit	id	function	source	internal_calls	internal_callees	donor_calls	indirect_calls	asm_sites	closure_defs	bpf_codegen	guest_load	verified	first_failure	koperation_classes	evidence
+p-port-busybox-20261002/port-btf-paired/coverage.tsv,0,summary,bpf_codegen.fail,919
+p-port-busybox-20261002/port-btf-paired/coverage.tsv,0,summary,bpf_codegen.pass,111
+p-port-busybox-20261002/port-btf-paired/coverage.tsv,0,summary,guest_load.fail,96
+p-port-busybox-20261002/port-btf-paired/coverage.tsv,0,summary,guest_load.not_run,919
+p-port-busybox-20261002/port-btf-paired/coverage.tsv,0,summary,guest_load.pass,15
+p-port-busybox-20261002/port-btf-paired/coverage.tsv,0,summary,verified.fail,96
+p-port-busybox-20261002/port-btf-paired/coverage.tsv,0,summary,verified.not_run,919
+p-port-busybox-20261002/port-btf-paired/coverage.tsv,0,summary,verified.pass,15
+p-port-busybox-20261002/port-btf-paired/coverage.tsv,0,summary,first_failure.,15
+p-port-busybox-20261002/port-btf-paired/coverage.tsv,0,summary,first_failure.bpf_call_abi,2
+p-port-busybox-20261002/port-btf-paired/coverage.tsv,0,summary,first_failure.builtin_memcpy,1
+p-port-busybox-20261002/port-btf-paired/coverage.tsv,0,summary,first_failure.unmapped_inline_asm,20
+p-port-busybox-20261002/port-btf-paired/coverage.tsv,0,summary,first_failure.unmapped_x86_operation,896
+p-port-busybox-20261002/port-btf-paired/coverage.tsv,0,summary,first_failure.unresolved_external_btf,19
+p-port-busybox-20261002/port-btf-paired/coverage.tsv,0,summary,first_failure.verifier_invalid_access,68
+p-port-busybox-20261002/port-btf-paired/coverage.tsv,0,summary,first_failure.verifier_pointer_type,9
+p-port-busybox-20261002/effect-ids.tsv,1,image_function,operation,io_port_read8
+p-port-busybox-20261002/effect-ids.tsv,1,image_function,btf_function_id,29634
+p-port-busybox-20261002/effect-ids.tsv,2,image_function,operation,io_port_write8
+p-port-busybox-20261002/effect-ids.tsv,2,image_function,btf_function_id,29635
+p-port-busybox-20261002/comparison.tsv,2,earlier_comparison,function,io_serial_in
+p-port-busybox-20261002/comparison.tsv,2,earlier_comparison,control_bpf_codegen,fail
+p-port-busybox-20261002/comparison.tsv,2,earlier_comparison,control_guest_load,not_run
+p-port-busybox-20261002/comparison.tsv,2,earlier_comparison,control_verified,not_run
+p-port-busybox-20261002/comparison.tsv,2,earlier_comparison,control_first_failure,unmapped_x86_operation
+p-port-busybox-20261002/comparison.tsv,2,earlier_comparison,port_bpf_codegen,pass
+p-port-busybox-20261002/comparison.tsv,2,earlier_comparison,port_guest_load,fail
+p-port-busybox-20261002/comparison.tsv,2,earlier_comparison,port_verified,fail
+p-port-busybox-20261002/comparison.tsv,2,earlier_comparison,port_first_failure,unresolved_external_btf
+p-port-busybox-20261002/comparison.tsv,3,earlier_comparison,function,io_serial_out
+p-port-busybox-20261002/comparison.tsv,3,earlier_comparison,control_bpf_codegen,fail
+p-port-busybox-20261002/comparison.tsv,3,earlier_comparison,control_guest_load,not_run
+p-port-busybox-20261002/comparison.tsv,3,earlier_comparison,control_verified,not_run
+p-port-busybox-20261002/comparison.tsv,3,earlier_comparison,control_first_failure,unmapped_x86_operation
+p-port-busybox-20261002/comparison.tsv,3,earlier_comparison,port_bpf_codegen,pass
+p-port-busybox-20261002/comparison.tsv,3,earlier_comparison,port_guest_load,fail
+p-port-busybox-20261002/comparison.tsv,3,earlier_comparison,port_verified,fail
+p-port-busybox-20261002/comparison.tsv,3,earlier_comparison,port_first_failure,unresolved_external_btf
+p-port-busybox-20261002/pass-revision.txt,1,captured_input,pass_revision,01a20ed97cd46f34e7514fc578c90ee0a78b6d2d
+p-port-busybox-20261002/port-btf-paired/inputs.json,0,captured_input,revision,01a20ed97cd46f34e7514fc578c90ee0a78b6d2d
+p-port-busybox-20261002/port-btf-paired/inputs.json,0,captured_input,ir,/tmp/p-port-lto-20261002/lto-vmlinux.o.0.4.opt.bc
+p-port-busybox-20261002/port-btf-paired/inputs.json,0,captured_input,image,/tmp/p-trap-kernel-build-20261002/arch/x86/boot/bzImage
+p-port-busybox-20261002/port-btf-paired/inputs.json,0,captured_input,link_unit,vmlinux
+p-port-busybox-20261002/port-btf-paired/inputs.json,0,captured_input,case_timeout,60
+p-port-busybox-20261002/port-btf-paired/inputs.json,0,captured_input,clang,Ubuntu clang version 18.1.3 (1ubuntu1)
+p-port-busybox-20261002/port-btf-paired/inputs.json,0,captured_input,llc,Ubuntu LLVM version 18.1.3
+p-port-busybox-20261002/port-btf-paired/inputs.json,0,captured_input,kop_ids_sha256,671db1277a0c1fa5320d66eeaf22883cc5a5f23b741afe80dc69b9e5413b7efa
+p-port-busybox-20261002/port-btf-paired/inputs.json,0,captured_input,normalize_btf_lines,True
+p-port-busybox-20261002/port-btf-paired/inputs.json,0,captured_input,prune_dead_data,False
+p-port-busybox-20261002/port-btf-paired/inputs.json,0,captured_input,pack_defined_abi,True
+p-port-busybox-20261002/port-btf-paired/inputs.json,0,captured_input,pack_defined_return,True
+p-port-busybox-20261002/port-btf-paired/inputs.json,0,captured_input,lower_wide_mul_compare,True
+p-port-busybox-20261002/port-btf-paired/inputs.json,0,captured_input,machine_imports,False
+p-port-busybox-20261002/control/inputs.json,0,captured_input,revision,01a20ed97cd46f34e7514fc578c90ee0a78b6d2d
+p-port-busybox-20261002/control/inputs.json,0,captured_input,ir,/tmp/p-port-lto-20261002/lto-vmlinux.o.0.4.opt.bc
+p-port-busybox-20261002/control/inputs.json,0,captured_input,image,/tmp/p-trap-kernel-build-20261002/arch/x86/boot/bzImage
+p-port-busybox-20261002/control/inputs.json,0,captured_input,link_unit,vmlinux
+p-port-busybox-20261002/control/inputs.json,0,captured_input,case_timeout,60
+p-port-busybox-20261002/control/inputs.json,0,captured_input,clang,Ubuntu clang version 18.1.3 (1ubuntu1)
+p-port-busybox-20261002/control/inputs.json,0,captured_input,llc,Ubuntu LLVM version 18.1.3
+p-port-busybox-20261002/control/inputs.json,0,captured_input,kop_ids_sha256,671db1277a0c1fa5320d66eeaf22883cc5a5f23b741afe80dc69b9e5413b7efa
+p-port-busybox-20261002/control/inputs.json,0,captured_input,normalize_btf_lines,True
+p-port-busybox-20261002/control/inputs.json,0,captured_input,prune_dead_data,False
+p-port-busybox-20261002/control/inputs.json,0,captured_input,pack_defined_abi,True
+p-port-busybox-20261002/control/inputs.json,0,captured_input,pack_defined_return,True
+p-port-busybox-20261002/control/inputs.json,0,captured_input,lower_wide_mul_compare,True
+p-port-busybox-20261002/control/inputs.json,0,captured_input,machine_imports,False
+p-port-busybox-20261002/port-btf-paired/guests/0/guest.log,51961,guest_port_diagnostic,text,OBJECT /objects/18118__unit__closure.o
+p-port-busybox-20261002/port-btf-paired/guests/0/guest.log,51992,guest_port_diagnostic,text,libbpf: extern (func ksym) 'bpf_ebpfos_effect_io_port_read8': resolved to vmlinux [29634]
+p-port-busybox-20261002/port-btf-paired/guests/0/guest.log,51997,guest_port_diagnostic,text,libbpf: prog 'f_probe_entry': failed to load: -13
+p-port-busybox-20261002/port-btf-paired/guests/0/guest.log,52006,guest_port_diagnostic,text,  0: (b7) r1 = 0
+p-port-busybox-20261002/port-btf-paired/guests/0/guest.log,52021,guest_port_diagnostic,text,  0: (b7) r1 = 0
+p-port-busybox-20261002/port-btf-paired/guests/0/guest.log,52035,guest_port_diagnostic,text,      0: ...345.... (b7) r1 = 0
+p-port-busybox-20261002/port-btf-paired/guests/0/guest.log,52047,guest_port_diagnostic,text,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+p-port-busybox-20261002/port-btf-paired/guests/0/guest.log,52050,guest_port_diagnostic,text,0: (b7) r1 = 0                        ; R1=0
+p-port-busybox-20261002/port-btf-paired/guests/0/guest.log,52059,guest_port_diagnostic,text,R1 invalid mem access 'scalar'
+p-port-busybox-20261002/port-btf-paired/guests/0/guest.log,52060,guest_port_diagnostic,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-port-busybox-20261002/port-btf-paired/guests/0/guest.log,52069,guest_port_diagnostic,text,OBJECT /objects/18125__unit__closure.o
+p-port-busybox-20261002/port-btf-paired/guests/0/guest.log,52100,guest_port_diagnostic,text,libbpf: extern (func ksym) 'bpf_ebpfos_effect_io_port_write8': resolved to vmlinux [29635]
+p-port-busybox-20261002/port-btf-paired/guests/0/guest.log,52105,guest_port_diagnostic,text,libbpf: prog 'f_probe_entry': failed to load: -13
+p-port-busybox-20261002/port-btf-paired/guests/0/guest.log,52114,guest_port_diagnostic,text,  0: (b7) r1 = 0
+p-port-busybox-20261002/port-btf-paired/guests/0/guest.log,52131,guest_port_diagnostic,text,  0: (b7) r1 = 0
+p-port-busybox-20261002/port-btf-paired/guests/0/guest.log,52147,guest_port_diagnostic,text,      0: ....45.... (b7) r1 = 0
+p-port-busybox-20261002/port-btf-paired/guests/0/guest.log,52161,guest_port_diagnostic,text,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+p-port-busybox-20261002/port-btf-paired/guests/0/guest.log,52164,guest_port_diagnostic,text,0: (b7) r1 = 0                        ; R1=0
+p-port-busybox-20261002/port-btf-paired/guests/0/guest.log,52174,guest_port_diagnostic,text,R1 invalid mem access 'scalar'
+p-port-busybox-20261002/port-btf-paired/guests/0/guest.log,52175,guest_port_diagnostic,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
