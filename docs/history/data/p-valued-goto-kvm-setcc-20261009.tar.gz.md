@@ -1,31 +1,25 @@
-# p-valued-goto-kvm-setcc-20261009.tar.gz
+# Valued assembly goto: saved KVM comparison
 
-Recorded 2026-10-10 from `results/p-valued-goto-kvm-setcc-20261009.tar.gz`. Run date 2026-10-09 (name); lane P; stored allocation 106,496 bytes.
+Raw: `results/p-valued-goto-kvm-setcc-20261009.tar.gz`. Key data: [p-valued-goto-kvm-setcc-20261009.tar.gz.001.csv](p-valued-goto-kvm-setcc-20261009.tar.gz.001.csv).
+The original observations, saved summary/check fields and
+previous analysis's technical details remain in CSV. This review ran no
+compiler, verifier or guest.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is p valued goto kvm setcc 20261009. The commands, tables and diagnostics below define the recoverable scope.
+| Rule | Functions newly admitted | Differential test / saved outcome |
+| --- | --- | --- |
+| Valued `asm goto` and explicit SETC byte results | Fixture driver admitted; no Linux-function/WK credit | Saved separate native/eBPF KVM boots: 1,024 pairs, zero differences. |
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+## Current result and open problems
 
-Observed results (source statements, including failed attempts):
+The saved commands use clang-18, opt-18 `p-x86-lower,default<O2>,verify` and llc-18/BPF v3. Native/admission boots name canonical `20261006-2d3e88d9f`; BPF execution names the separate U image `.build/u-endstate-kernel/arch/x86/boot/bzImage`. The saved record does not supply image digests. Stock verification processes 920 instructions under its unchanged limit. Observed fields cover successors, tied RAX results, explicit SETC, memory clobbers and subsequent string transfers with clear direction flag. This is a sequential fixture comparison, with no fault recovery, whole-kernel execution or semantic proof.
 
-- `p-valued-goto-kvm-setcc-20261009/admission-verifier.log`: processed 920 insns (limit 1000000) max_states_per_insn 6 total_states 92 peak_states 66 mark_read 0
-- `p-valued-goto-kvm-setcc-20261009/bpf-verifier.log`: processed 920 insns (limit 1000000) max_states_per_insn 6 total_states 92 peak_states 66 mark_read 0
-- `p-valued-goto-kvm-setcc-20261009.tar.gz:artifact-counts`: regular_files=19
-- `p-valued-goto-kvm-setcc-20261009.tar.gz:artifact-counts`: member_bytes=208552
-- `p-valued-goto-kvm-setcc-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=1
+The extracts preserve selected observations and source coordinates; identical
+repetitions retain occurrence/first-last information without their full order.
+Artifact/ELF classifications remain build diagnostics. No saved success token
+extends the workload oracle or establishes concurrent behavior or BusyBox.
 
-The extract contains 157 observation/field/table rows from 4 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+## Retention
 
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 19 regular files and read 17 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Reader inspection version: 9.
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [p-valued-goto-kvm-setcc-20261009.tar.gz.001.csv](p-valued-goto-kvm-setcc-20261009.tar.gz.001.csv).
+The raw was removed after its earlier analysis and companion CSVs were
+pushed, as recorded in [INDEX](INDEX.md). Historical raw paths identify the
+original run; this condensation uses the published extract and claims no rerun.

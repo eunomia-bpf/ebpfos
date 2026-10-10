@@ -1302,3 +1302,4 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Concurrent Git operations needed explicit-path commits and retries](lessons/shared-checkout-commits.md) — Index locks and remote ref races occurred during this documentation lane.
 - [Adding timing overflowed the compact cause-ranked report](lessons/report-timing-page-budget.md) — Appending another section exceeded the existing one-page publication limit.
 - [A repeated report appended an inherited timing as another current result](lessons/repeated-report-inherited-timing.md) — Repeated formatting must replace the generated annotation while preserving prior raw timing and distinguishing a queued replay from a measurement.
+- [Native asm-goto flag outputs need a working oracle](lessons/asm-goto-native-flag-output.md) — The saved initial native flag-output mismatch remains distinct from the later explicit SETC comparison.
