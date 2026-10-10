@@ -78,3 +78,5 @@ docs/history/data/sc-code-transport-fields-20261009-archive-audit.json.md,30,pri
 docs/history/data/sc-code-transport-fields-20261009-archive-audit.json.md,31,prior_analysis,text,"This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here."
 docs/history/data/sc-code-transport-fields-20261009-archive-audit.json.md,32,prior_analysis,text,
 docs/history/data/sc-code-transport-fields-20261009-archive-audit.json.md,33,prior_analysis,text,CSV extracts: [sc-code-transport-fields-20261009-archive-audit.json.001.csv](sc-code-transport-fields-20261009-archive-audit.json.001.csv).
+sc-code-transport-fields-20261009-archive-audit.json,0,retention,freed_allocated_bytes,4096
+sc-code-transport-fields-20261009-archive-audit.json,0,retention,deleted_after_pushed_commit,4dd39fe3e02d044e5fa39623d0ddfae31308b529
