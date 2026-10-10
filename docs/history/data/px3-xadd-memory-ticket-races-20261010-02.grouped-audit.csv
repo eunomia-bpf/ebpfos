@@ -1,0 +1,5 @@
+source,group,cases,operations,loss_cases,duplicate_cases,lost,duplicates,final_minimum,final_maximum,minimum_unique,maximum_unique,observed_returns_beyond_final,within_worker_duplicates
+audit-summary.json.gz:grouped_results,mode0_width4,16,65536,16,16,44410,44033,1024,2967,1073,2967,6,0
+audit-summary.json.gz:grouped_results,mode0_width8,16,65536,16,16,47515,47147,1024,1575,1049,1575,10,256
+audit-summary.json.gz:grouped_results,mode1_width4,16,65536,0,0,0,0,4096,4096,4096,4096,0,0
+audit-summary.json.gz:grouped_results,mode1_width8,16,65536,0,0,0,0,4096,4096,4096,4096,0,0

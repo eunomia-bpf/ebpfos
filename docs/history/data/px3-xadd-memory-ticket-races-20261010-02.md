@@ -1,41 +1,13 @@
-# px3-xadd-memory-ticket-races-20261010-02
+# Memory XADD needs LOCK to allocate unique shared tickets
 
-Recorded 2026-10-10 from `results/px3-xadd-memory-ticket-races-20261010-02`. Run date 2026-10-10 (name); lane PX3. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/px3-xadd-memory-ticket-races-20261010-02/`. GCC/G++ 13.3.0 and GNU ld 2.42 build against frozen `b809cfaaf37b` headers. QEMU 8.2.2 runs four-vCPU/512-MiB KVM on existing Linux 7.1.8-00269-gb809cfaaf37b-dirty #63 SMP PREEMPT_DYNAMIC; the guest reports AMD EPYC 7R12. This is native execution, with no LLVM/BPF/verifier/JIT result. The [producer report](../../../experiments/proto/xadd-memory-ticket-races/README.md) retains disassembly and the complete ticket audit.
 
-The existing committed document records experiment context and inputs:
+Four pinned workers begin together and each performs a fixed loop of XADD increments on aligned ordinary RAM. Unprefixed and explicit LOCK forms run at narrow and wide widths. Each worker saves the complete returned register into private storage; release/acquire completion and joins precede export. Guards, context and narrow high halves are checked. There is no inner-loop synchronization or forced mid-instruction schedule.
 
-Experiment context and CSV data: [experiments/proto/xadd-memory-ticket-races/README.md](../../../experiments/proto/xadd-memory-ticket-races/README.md).
+The [guest records](px3-xadd-memory-ticket-races-20261010-02.records.csv) and [trial audit](px3-xadd-memory-ticket-races-20261010-02.trial-audit.csv) preserve final counters, unique tickets, missing values and failures. LOCK returns every expected old value once and reaches the expected final count. Unprefixed trials lose increments and repeat tickets; these are distinct quantities. The [grouped audit](px3-xadd-memory-ticket-races-20261010-02.grouped-audit.csv) preserves their observed distributions. The [worker streams](px3-xadd-memory-ticket-races-20261010-02.worker-streams.csv) show returns beyond the final counter snapshot and some repeated/decreasing returns within a worker: that final snapshot is not an upper bound on values already returned. Narrow returned registers are zero-extended while memory's upper half is retained. Flags are unmeasured.
 
-Recorded command/input/tool observations:
+Current assessment: the [shared-ticket lesson](../../lessons/memory-xadd-needs-lock-for-shared-tickets.md) accurately distinguishes unprefixed read/modify/write from LOCK semantics. The failed [first build](px3-xadd-memory-ticket-races-20261010-01.md) remains separate. No fault/MMIO/unaligned behavior, universal race frequency, software expansion equivalence, interrupt entry or compiled replacement is established. Worker timings include the loop, ticket stores, dispatch clocks, scheduling and contention; the unlocked form does different work semantically and cannot establish a performance advantage, instruction-cycle cost, native/BPF overhead or WK gain.
 
-- `px3-xadd-memory-ticket-races-20261010-02/linux-console.log.gz`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
-- `px3-xadd-memory-ticket-races-20261010-02/guest-logs.tar.gz:kernel.log`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
-Observed results (source statements, including failed attempts):
-
-- `px3-xadd-memory-ticket-races-20261010-02/audit-summary.json.gz`: totals.failures=0
-- `px3-xadd-memory-ticket-races-20261010-02/probe-disassembly.log.gz`: 441: R_X86_64_PLT32	__stack_chk_fail-0x4
-- `px3-xadd-memory-ticket-races-20261010-02/linux-summary.txt.gz`: PX3_DUMP bytes=2097152
-- `px3-xadd-memory-ticket-races-20261010-02/linux-summary.txt.gz`: PX3_EXIT=0
-- `px3-xadd-memory-ticket-races-20261010-02/audit-summary.json.gz`: totals.cases=64
-- `px3-xadd-memory-ticket-races-20261010-02/guest-logs.tar.gz:kernel.log`: [    0.535920] busybox (71) used greatest stack depth: 13848 bytes left
-- `px3-xadd-memory-ticket-races-20261010-02/guest-logs.tar.gz:kernel.log`: [    0.546016] busybox (76) used greatest stack depth: 13352 bytes left
-- `px3-xadd-memory-ticket-races-20261010-02/guest-logs.tar.gz:kernel.log`: [    0.573109] PX3_XADDMEM_RESULT cases=64 operations=262144 loss_cases=32 duplicate_cases=32 lost=91925 duplicates=91180 export_bytes=2097152 failures=0
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 18 regular files and read 12 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-CSV extracts: [px3-xadd-memory-ticket-races-20261010-02.001.csv](px3-xadd-memory-ticket-races-20261010-02.001.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
