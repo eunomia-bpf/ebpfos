@@ -6,6 +6,14 @@ Kernel exception metadata describes what a fault does to status, values and cont
 
 The starting lessons cites [7ebc90da](https://github.com/eunomia-bpf/ebpfos/commit/7ebc90da), [87fc5a70](https://github.com/eunomia-bpf/ebpfos/commit/87fc5a70) and [032cd541](https://github.com/eunomia-bpf/ebpfos/commit/032cd541): type 3 reports fault status, type 20 zero-pads a word load whose first word must be readable, and type 9 covers MSR access. The [P KOperation archive](../history/2026-10-10-p-planner-kop-opcodes-rounds.md) and [user-copy design](../idioms/user-copies.md) retain October instruction/section requirements.
 
+The 2026-10-10 combined CR3 matcher initially used the MC parser's default
+mode, which returned two instructions while ignoring an attached `__ex_table`
+section. Its negative control caught the lost metadata. The final rule uses
+instruction-only parsing with strict instruction metadata and refuses that
+site. Evidence: `results/p-combined-cr3-20261010.tar.gz`,
+`controls-first.log` and `controls-final.log`; [counts](../../experiments/p-asm-files/combined-cr3-20261010.csv).
+This does not supply fault semantics for control-register entry code.
+
 ## Root cause
 
 The separate [safe MSR storage-effect lesson](safe-msr-callback-effects.md) records [3b74b97b](https://github.com/eunomia-bpf/ebpfos/commit/3b74b97b)'s 2026-10-10 classification: unchecked logging handlers retain their effects, while valid safe register-output recovery narrows storage effects. Host analysis is not instruction execution or fault recovery.

@@ -1,0 +1,16 @@
+scope,function_or_metric,before,after,detail
+scoped,bpf_ebpfos_x86_reload_cr3,assembly-requirements,compiled; stock admitted,canonical; 4 original BPF instructions; 6 load-object instructions; 5 processed
+scoped,new_original_admissions,0,1,one affected original; WK full delta pending
+differential,matching_pairs,0,1024,separate native/BPF KVM guests; two BPF GP forms; no differences
+differential,differences,,0,live values and CR3 equality only
+host,new_contract_shapes,,27,15 GP positives; 9 opcode/section negatives; 3 contract negatives; 3 methods pass
+host,existing_refusal_methods,,6,pass
+failed_setup,canonical_native_transport,,-524,admitted; no comparison case executed
+failed_setup,permissive_metadata_parser,accepted __ex_table,refused,corrected before product publication
+failed_setup,mixed_header_plugins,LLVM allocation crash,coherent build passes,inferred weak-helper interposition; not a verifier failure
+wk,completed_compiled,,13885,073245; no attribution to this rule
+wk,completed_admitted,,2856,073245; no attribution to this rule
+wk,completed_closure_complete,,2650,073245; no attribution to this rule
+assembly,prior_all120_definitions,,35,previous REP word batch; not rerun for inline-only matcher
+assembly,prior_all120_aliases,,47,previous batch
+assembly,prior_all120_unavailable,,38,previous batch; plus one call-context variant; 79 inline bindings

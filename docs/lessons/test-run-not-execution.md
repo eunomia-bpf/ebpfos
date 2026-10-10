@@ -23,6 +23,14 @@ On 2026-09-19 [79ffd64e](https://github.com/eunomia-bpf/ebpfos/commit/79ffd64e) 
 The 2026-10-10 P register-alternative control again admitted on canonical Linux, then returned `-524` before its first case. The same source control executed 1,024 pairs with zero differences using the existing test-run-enabled L1 image and a separate native guest. Canonical invocation remains unexecuted; the original `clear_page` load has a separate missing-global failure. Both attempts: `results/p-call-registers-20261010.tar.gz`; [key CSV](../../experiments/p-asm-files/call-registers-20261010.csv).
 
 September 29 [1aa7fd418](https://github.com/eunomia-bpf/ebpfos/commit/1aa7fd41873d03118b32b8c8629ef1ecd581a790) added an opt-in scalar test-run to the compiler: argument zero in context at byte 40, two supplied inputs and comparison against the API's 32-bit retval. The patch limits expected values to UINT32_MAX; it adds the driver, not a matching retained executed result. Separately, [756df51c](https://github.com/eunomia-bpf/ebpfos/commit/756df51cfddba893a3f28971d43e50a283e3dc6d) extracts and force-inlines the retained nsecs_to_jiffies64 body into a provider and invokes it through the then-modified component root-call API. The whole [513386e6 stdout](https://github.com/eunomia-bpf/ebpfos/blob/513386e6ed3576fa4cb2456ecba4b5d0711d2254/results/component-canonical-nsecs-call-kunit-kvm-20260929/stdout.log) records four CPUs, dirty Linux 7.1.8-g7c7ed6284272, a NET-enabled guest, conversion/provider/caller values 9/16 and 18/25 for inputs 8,000,000 and 40,000,000, state 10, invalid-target ENOENT, and guest/debug exit 0. Its whole stderr contains the cpio block count. This is a retained executed diagnostic on a different modified kernel, not a new run, stock closure admission or BusyBox success; the [whole README](https://github.com/eunomia-bpf/ebpfos/blob/513386e6/tests/component-call-execution/README.md) states that limit.
+The 2026-10-10 combined CR3 oracle transport likewise loaded on canonical
+Linux but returned `-524` before any comparison case. Separate native/BPF
+guests on retained L1 `070ca0e24` execute 1,024 matching pairs. The original
+kernel function has a separate canonical stock admission, with no canonical
+execution claim. Evidence: `results/p-combined-cr3-20261010.tar.gz`,
+`differential-final/native-execution.log`, `differential-matching/` and
+`scoped/verdict.json`; [CSV](../../experiments/p-asm-files/combined-cr3-20261010.csv).
+
 ## Root cause
 
 The configured test-run facility differed from the admission path. Inference: one success flag could conceal that the body never ran.

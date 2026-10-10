@@ -107,6 +107,7 @@ static const koperation_data::OpcodeRecipe *matchTimestampKoperation(
     CallBase *call, InlineAsm *assembly);
 static int matchReadCrKoperation(CallBase *call, InlineAsm *assembly);
 static CallBase *matchReloadCr3Koperation(CallBase *read, InlineAsm *assembly);
+static bool matchCombinedReloadCr3Koperation(CallBase *call, InlineAsm *assembly);
 
 struct Inventory : PassInfoMixin<Inventory> {
   PreservedAnalyses run(Module &M, ModuleAnalysisManager &) {
@@ -174,6 +175,8 @@ struct Inventory : PassInfoMixin<Inventory> {
             bool reloadWrite = false;
             bool reloadRead = reloadCr3BtfId &&
                               matchReloadCr3Koperation(call, assembly);
+            bool reloadCombined = reloadCr3BtfId &&
+                                  matchCombinedReloadCr3Koperation(call, assembly);
             if (reloadCr3BtfId) {
               auto *prior = dyn_cast_or_null<CallBase>(
                   call->getPrevNonDebugInstruction());
@@ -182,7 +185,7 @@ struct Inventory : PassInfoMixin<Inventory> {
                   reloadWrite = matchReloadCr3Koperation(prior, priorAsm) == call;
             }
             if (ready && ((timestamp && timestampBtfIds[timestamp->id == "RDTSCP"]) ||
-                          reloadRead || reloadWrite ||
+                          reloadRead || reloadWrite || reloadCombined ||
                           (crNumber >= 0 && readCrBtfIds[crNumber]) ||
                           (pushf64BtfId &&
                            matchPushfPopKoperation(call, assembly)) ||
@@ -786,6 +789,52 @@ static bool liftReadCrKoperation(CallBase *call, InlineAsm *assembly,
 // One MOV64cr is safe only when its entire source is the immediately
 // preceding MOV64rc from this CPU. The KOperation reads CR3 again at the
 // write point, so no BPF scalar can select a page table.
+static bool matchCombinedReloadCr3Koperation(CallBase *call, InlineAsm *assembly) {
+  if (!isa<CallInst>(call) || !call->getType()->isVoidTy() || call->arg_size() ||
+      call->getNumOperandBundles() || !assembly->hasSideEffects() ||
+      assembly->canThrow() || assembly->getDialect()!=InlineAsm::AD_ATT)
+    return false;
+  std::set<unsigned> clobbered;
+  for (const auto &constraint:assembly->ParseConstraints()) {
+    if (constraint.Type!=InlineAsm::isClobber || constraint.Codes.size()!=1 ||
+        constraint.isIndirect || constraint.isMultipleAlternative) return false;
+    StringRef code=constraint.Codes.front();
+    if (code=="{memory}" || code=="{dirflag}" || code=="{fpsr}" ||
+        code=="{flags}" || code=="{cc}") continue;
+    if (!code.consume_front("{") || !code.consume_back("}")) return false;
+    auto reg=asm_lifter::machineRegister(code.upper());
+    if (!reg) return false;
+    clobbered.insert(reg->index);
+  }
+  SmallVector<MCInst> instructions;
+  std::unique_ptr<MCRegisterInfo> registers;
+  std::unique_ptr<MCInstrInfo> opcodes;
+  if (!asm_lifter::parse(assembly->getAsmString(),instructions,registers,opcodes,{},true,true) ||
+      instructions.size()!=2) return false;
+  const auto &read=instructions[0], &write=instructions[1];
+  if (opcodes->getName(read.getOpcode())!="MOV64rc" ||
+      opcodes->getName(write.getOpcode())!="MOV64cr" ||
+      read.getFlags() || write.getFlags() ||
+      read.getNumOperands()!=2 || write.getNumOperands()!=2) return false;
+  for (const auto *inst:{&read,&write})
+    for (const auto &operand:*inst) if (!operand.isReg()) return false;
+  auto temporary=asm_lifter::machineRegister(registers->getName(read.getOperand(0).getReg()));
+  return temporary && temporary->bits==64 && temporary->index!=4 &&
+      clobbered.count(temporary->index) &&
+      StringRef(registers->getName(read.getOperand(1).getReg()))=="CR3" &&
+      StringRef(registers->getName(write.getOperand(0).getReg()))=="CR3" &&
+      read.getOperand(0).getReg()==write.getOperand(1).getReg();
+}
+
+static bool liftCombinedReloadCr3Koperation(CallBase *call, InlineAsm *assembly,
+                                          unsigned btfId) {
+  if (!btfId || !matchCombinedReloadCr3Koperation(call,assembly)) return false;
+  IRBuilder<> builder(call);builder.SetCurrentDebugLocation(call->getDebugLoc());
+  emitKoperation(builder,btfId,btfId,{},64);
+  call->eraseFromParent();
+  return true;
+}
+
 static CallBase *matchReloadCr3Koperation(CallBase *read, InlineAsm *assembly) {
   if (matchReadCrKoperation(read, assembly) != 3) return nullptr;
   auto *write = dyn_cast_or_null<CallBase>(read->getNextNonDebugInstruction());
@@ -1246,7 +1295,10 @@ struct Lower : PassInfoMixin<Lower> {
             ++changed; continue;
           }
           if (x86Source && liftReloadCr3Koperation(call, assembly, reloadCr3BtfId,
-                                                 pendingReloadWrites)) {
+                                                  pendingReloadWrites)) {
+            ++changed; continue;
+          }
+          if (x86Source && liftCombinedReloadCr3Koperation(call, assembly, reloadCr3BtfId)) {
             ++changed; continue;
           }
           if (x86Source && liftReadCrKoperation(call, assembly, readCrBtfIds)) {

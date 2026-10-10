@@ -5,6 +5,25 @@ Completed WK `073245`: **13,885/20,965 compiled; 2,856 own-body admitted;
 Execution rows compare native/BPF separately in KVM. Retired CPU arrays violate design;
 U owns routing.
 
+| Rule | Functions newly admitted | Differential test |
+|---|---|---|
+| MC `MOV64rc; MOV64cr` in one void asm site, same declared GP clobber, current CR3 only | **1 scoped canonical original:** `bpf_ebpfos_x86_reload_cr3`, 4 instructions. WK full delta pending | **1,024 matching KVM pairs**; RAX/R10 BPF forms, live scalars and unchanged CR3; 27 new host contract shapes and six refusal methods pass |
+
+[Combined-CR3 CSV](combined-cr3-20261010.csv) cites
+[`results/p-combined-cr3-20261010.tar.gz`](../../results/p-combined-cr3-20261010.tar.gz)
+(expanded run `results/p-combined-cr3-20261010/`): frozen WK `073245` stages,
+LLVM 18.1.3, canonical 25-descriptor BTF in both scoped arms. The baseline
+refuses `MOV64rc`; stock KVM validates the candidate's named global body,
+with unchanged limits. The family runs separately on retained L1 `070ca0e24`:
+native Linux's unchanged CR3 read/reload functions are called through a test
+transport; BPF executes the MC-lifted pair. Canonical test-run returned `-524`
+before any case. TLB invalidation, interrupts and task switches are untested.
+A metadata-negative failure and mixed-header plugin crash are retained; strict
+MC parsing and a coherent binding-plugin rebuild repair them. No P-owned loss
+in completed WK; core hubs still need descriptor/type or U GS rules. This
+inline-only change does not rerun the prior all-120 **35/47/38 plus one variant**
+overlay. No separate whole-image compilation/load batch; WK measures its gain.
+
 [MC-index CSV](mc-index-20261010.csv) cites
 [`results/p-mc-index-20261010.tar.gz`](../../results/p-mc-index-20261010.tar.gz)
 (expanded run `results/p-mc-index-20261010/`): primary LLVM 18.1.3, isolated MC

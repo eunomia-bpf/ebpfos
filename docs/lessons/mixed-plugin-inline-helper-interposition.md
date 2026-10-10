@@ -18,6 +18,17 @@ plugin first. `plugin-symbols.json` records the weak helper exports. Symbol
 interposition is the inferred cause of that difference; it was not a stock
 rejection of a converted prototype.
 
+The 2026-10-10 CR3 family replay paired a frozen binding plugin with a new
+assembly plugin and crashed with LLVM's `out of memory`. Its stack crosses
+`koperation_data::encode` in the old plugin and `opcodeEncodings` /
+`lookupBoundOpcode` in the new one. Rebuilding the binding plugin from the
+same header snapshot removes the crash; the family then executes 1,024
+matching KVM pairs. Mixed helper definitions are the inferred cause, not a
+traced dynamic lookup. Both scoped compiler arms use that same rebuilt
+binding plugin. Evidence: `results/p-combined-cr3-20261010.tar.gz`,
+`differential/lift.log`, `compiler-snapshot.tar.gz` and
+`differential-matching/`; [counts](../../experiments/p-asm-files/combined-cr3-20261010.csv).
+
 ## Root cause
 
 The shared helper's source and the helper selected by a process containing several plugins could differ. Weak exports plus standalone/combined behavior support the interposition diagnosis, but do not directly trace every dynamic symbol lookup. A standalone success therefore cannot establish the combined process's actual rule. [Retained diagnostic](../../experiments/v-verifier/INTEGER-FIELD-OBSERVATIONS-20261010.md).
