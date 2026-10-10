@@ -216,7 +216,9 @@ int main(int argc, char **argv) {
       original->getReturnType()->getIntegerBitWidth() > 64) return 2;
   DenseMap<unsigned,MemoryDescription> memory;
   for (Argument &arg : original->args()) {
-    if (arg.getType()->isIntegerTy(32) || arg.getType()->isIntegerTy(64)) continue;
+    // The request word is cast to the exact source integer width below.
+    if (arg.getType()->isIntegerTy() &&
+        arg.getType()->getIntegerBitWidth() <= 64) continue;
     // An ignored pointer needs no fixture pointee. Test NULL and an aligned
     // caller frame, without fabricating data for an observed source argument.
     if (!arg.getType()->isPointerTy() || arg.getType()->getPointerAddressSpace()!=0 ||
