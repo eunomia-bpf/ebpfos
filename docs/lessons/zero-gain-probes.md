@@ -17,7 +17,7 @@ Product edits were removed. No stock admission or KVM differential was run.
 Raw: `results/sc-hub-key-domains-20261010.tar.gz` (`summary.json`, `checks.json`,
 baseline/candidate schema and field comparisons).
 
-A subsequent C++ probe checked SSA transport of literal function addresses
+On 2026-10-10 [be7b2bbb](https://github.com/eunomia-bpf/ebpfos/commit/be7b2bbb), a subsequent C++ probe checked SSA transport of literal function addresses
 through PHI/select, freeze, casts, pointer offsets and integer operations.
 All 316 stores in 14 APIC, clock, tracepoint and core memory functions matched
 the current producer classification. SC withheld the product change before

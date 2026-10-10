@@ -23,6 +23,8 @@ The later WK `033216` trial still used the frozen packet plugin (`c9720afb`), so
 
 ## Root cause
 
+On 2026-10-10 [936c15ad](https://github.com/eunomia-bpf/ebpfos/commit/936c15ad) adds WK's own partial `035509` rows to the [integration CSV](../../experiments/u-imports/packet-wk-integration-20261010.csv): `event_trace_init_fields` emits 221 instructions and `show_stat` 1,061, both with verification pending. This corroborates integration in the active compiler snapshot, rather than a completed admission delta or exclusive attribution to the packet repair.
+
 The packets contained only scalar copies, were read-only/noncaptured by the packed callee and loaded at callee entry, yet lacked the lifetime information that would allow sequential stack reuse. This is distinct from allocating a fixed temporary at a dynamic callsite.
 
 ## Options and trade-offs

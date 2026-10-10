@@ -24,6 +24,8 @@ The control's setup and emission findings have their own files: [configuration/l
 
 Evidence: [84fbdb97](https://github.com/eunomia-bpf/ebpfos/commit/84fbdb97), `results/u-typed-memory-20261010.tar.gz` (failed attempts, corrected serial/verifier logs, configuration identity, BPF and JIT exports), retained `results/u-typed-memory-20261010/summary.json`.
 
+On 2026-10-10 [5e82142b](https://github.com/eunomia-bpf/ebpfos/commit/5e82142b) records the [memory-model options](../idioms/memory-model.md) and [evidence CSV](../idioms/memory-model-evidence.csv). Corrected archived U logs independently validate trusted/untrusted globals; PX2's earlier optional-BTF static fallback does not establish those contracts. Valid-object `device_is_bound` outputs match 64/64 separate native/BPF cases. Invalid pointers were not executed; type bounds alone still establish neither lifetime nor native fault equivalence. The 4,216 first-failure candidates are a screening pool from completed WK 001808, not expected admissions, and overlapping blocked closure ranks cannot be added. No option was implemented or authorized by this document.
+
 ## Root cause
 
 Inference: local pattern coverage was growing around the same provenance and write-authority mismatch. The contracts’ scoped successes do not establish a general shared-memory model.
@@ -32,9 +34,13 @@ Inference: local pattern coverage was growing around the same provenance and wri
 
 More narrow rules are practical for closed fixtures but increase effort and exclusions without necessarily preserving general Linux sharing. Broadly trusted memory is convenient and unsound without type, extent, lifetime and exact source writes. A coherent typed-object model with a small stock KVM control clarifies feasibility before compiler rollout; it fits P3/P4 and avoids copies, but acceptance and performance remain open.
 
+The later options make the design conflict explicit. Generic contracts using existing stock pointer/reference rules are compatible with P3, but their whole-kernel reach is unknown. A value-aware, lifetime-aware pointer-store verifier extension could preserve Linux addresses/layouts and plain accesses, but changes P3's unchanged-verifier requirement and needs a design decision before implementation. Arena-style confinement alone does not protect field values/lifetime and changes storage/addressing assumptions. BPF-allocated objects/kptr slots enforce particular reference transfers but change allocation/layout operations and do not type every ordinary pointer field. Each costs substantial compiler/safety work; all runtime and verification costs and admission fractions remain unmeasured. The proposed decisive negative/positive KVM matrix is explicitly unexecuted.
+
 ## Decision and rule location
 
 [Implementation lane rules and U memory-model task](../implementation.md) require the half-page rule and stock control; [design function/type authority](../design.md) remains the required property.
+
+The [idiom options](../idioms/memory-model.md) are a recommendation for a future design decision, not a change to [Design P3](../design.md) or permission to extend the verifier. The unsafe destination-only candidate remains removed. Current work must retain the stock safety invariant in [AGENTS.md](../../AGENTS.md).
 
 ## Notice it early
 

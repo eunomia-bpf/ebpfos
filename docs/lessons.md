@@ -394,6 +394,8 @@ The [state and cache review](history/2026-10-10-lessons-state-and-cache-followup
 
 ## Measurement
 
+- [An unroll request left an admitted bounded inspection loop](lessons/unroll-request-retained-loop.md) — Final bytecode and stock logs established the retained loop despite source unroll hints and compiler warnings.
+
 - [A fixed update quota ignored grace-period and sanitizer cost](lessons/operation-quota-ignored-grace-period-cost.md) — A large operation quota can make a correctness experiment impractical when each update waits for an RCU grace period and the sanitizer slows execution.
 - [The mechanism defined its own successful workload class](lessons/mechanism-defined-success-domain.md) — A design cannot demonstrate useful coverage by defining eligible workloads as exactly those its mechanism can express.
 - [BPF-lowered IR was not a native differential oracle](lessons/bpf-specific-ir-native-retarget.md) — A failed x86 retargeting attempt left the independent oracle to the original control bitcode in a separate native guest.
