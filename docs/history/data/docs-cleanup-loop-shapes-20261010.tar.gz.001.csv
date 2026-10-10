@@ -1,0 +1,33 @@
+member,line_in_preview,record,key,value
+original-README.md,12,observation,text,| Shape | Load | BPF instructions | Processed instructions / total states |
+original-README.md,14,observation,text,"| fixed count 32 | admitted, named global success | 12 | 197 / 5 |"
+original-README.md,15,observation,text,"| input count clamped to 32 | admitted, named global success | 18 | 547 / 12 |"
+original-README.md,16,observation,text,"| unconstrained 64-bit count | rejected at 1,000,001 processed | 12 | 1,000,001 / 9,806 |"
+original-README.md,17,observation,text,"| shift right until zero | admitted, named global success | 10 | 326 / 5 |"
+original-README.md,18,observation,text,"| 32-bit recurrence until zero | rejected at 1,000,001 processed | 10 | 1,000,001 / 10,002 |"
+original-README.md,19,observation,text,"| recurrence, at most 32 retries | admitted, named global success | 13 | 227 / 6 |"
+original-README.md,20,observation,text,"| indexed walk until sentinel | rejected at 1,000,001 processed | 15 | 1,000,001 / 9,618 |"
+original-README.md,21,observation,text,"| indexed walk, at most 32 links | admitted, named global success | 18 | 321 / 6 |"
+original-README.md,23,observation,text,Counts include the entry and real shape body. The rejected runs' verbose logs
+original-README.md,33,observation,text,"For re-entry, an admitted BPF step performs a 32-bit recurrence, saves value,"
+original-README.md,58,observation,text,All five timing fixtures were admitted and actually executed.
+current-README.md,7,observation,text,| Shape | Load | BPF instructions | Processed instructions / total states |
+current-README.md,9,observation,text,"| fixed count 32 | admitted, named global success | 12 | 197 / 5 |"
+current-README.md,10,observation,text,"| input count clamped to 32 | admitted, named global success | 18 | 547 / 12 |"
+current-README.md,11,observation,text,"| unconstrained 64-bit count | rejected at 1,000,001 processed | 12 | 1,000,001 / 9,806 |"
+current-README.md,12,observation,text,"| shift right until zero | admitted, named global success | 10 | 326 / 5 |"
+current-README.md,13,observation,text,"| 32-bit recurrence until zero | rejected at 1,000,001 processed | 10 | 1,000,001 / 10,002 |"
+current-README.md,14,observation,text,"| recurrence, at most 32 retries | admitted, named global success | 13 | 227 / 6 |"
+current-README.md,15,observation,text,"| indexed walk until sentinel | rejected at 1,000,001 processed | 15 | 1,000,001 / 9,618 |"
+current-README.md,16,observation,text,"| indexed walk, at most 32 links | admitted, named global success | 18 | 321 / 6 |"
+current-README.md,25,observation,text,"finishes exactly 4,096 iterations. All five timing fixtures were admitted and"
+current-README.md,43,observation,text,| Rule | Functions newly admitted | Differential test |
+preservation.json,0,json,original_path,experiments/proto/loop-shapes/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-loop-shapes-rounds.md
+preservation.json,0,json,original_sha256,36dde2be4ecae8c622f60b327fe5509f5be456a9d80c725e6b184acc5e8df007
+preservation.json,0,json,original_words,569
+preservation.json,0,json,current_words,453
+preservation.json,0,json,original_preserved_verbatim,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0

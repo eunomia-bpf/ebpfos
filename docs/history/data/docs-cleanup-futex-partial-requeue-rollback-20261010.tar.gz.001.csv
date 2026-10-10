@@ -1,0 +1,19 @@
+member,line_in_preview,record,key,value
+original-index.md,40,observation,text,| Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
+current-index.md,40,observation,text,| Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
+original-report.md,26,observation,text,**Result:** all 32 diagnostic cases passed; all 192 threads joined and final
+original-report.md,58,observation,text,counts would miss this failed restoration.
+original-report.md,69,observation,text,partial summary are unchanged. Results untracked; existing image read in place;
+current-report.md,20,observation,text,**Result:** 32 cases pass; 192 threads joined; final wakes find zero registrations.
+current-report.md,47,observation,text,identity/position; equal words/counts miss failed restoration.
+current-report.md,59,observation,text,only from parsing view and checks all records. Raw/runner's partial summary
+preservation.json,0,json,original_path,experiments/proto/futex-partial-requeue-rollback/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-futex-partial-requeue-rollback-rounds.md
+preservation.json,0,json,original_sha256,ed9876f8f26c83cbd80bb1843042fe6b21e419b021e8446572f75d7ae8363e72
+preservation.json,0,json,original_words,662
+preservation.json,0,json,current_words,489
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0
+preservation.json,0,json,existing_lessons_indexed.length,0

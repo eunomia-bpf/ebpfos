@@ -1,0 +1,24 @@
+member,line_in_preview,record,key,value
+original-report.md,13,observation,text,"Clang 18's direct acquire/release version failed compilation, so the executed"
+original-report.md,20,observation,text,Result: independent acquire-load and release-store compiler controls both
+original-report.md,21,observation,text,"failed selection (`AtomicLoad`/`AtomicStore`, return code 1). The input LLVM"
+original-report.md,43,observation,text,"does expose the protocol error, even when the reader uses stronger ordering."
+original-report.md,45,observation,text,"acquire/release lowering, or a result for another architecture."
+original-report.md,49,observation,text,native/BPF disassembly and `summary.json`. Preliminary compiler control is
+original-report.md,50,observation,text,"in `-01/`. Native trials passed in `-02/`, but a shutdown printk corrupted"
+current-report.md,19,observation,text,Independent acquire-load/release-store controls both fail `AtomicLoad`/
+current-report.md,38,observation,text,Reversed publication exposes protocol error even with stronger reader ordering.
+current-report.md,42,observation,text,| Rule | Functions newly admitted | Differential test |
+current-report.md,46,observation,text,"[Passing separate guest consoles, verifier/kernel archives, compiler/IR/disassembly and summary](../../../results/px3-message-publication-20261010-03/);"
+current-report.md,48,observation,text,[passed native trials with shutdown-printk archive corruption](../../../results/px3-message-publication-20261010-02/).
+references.txt,1,observation,text,"docs/implementation.md:101:| [Message publication](../experiments/proto/message-publication/README.md) | Direct acquire-load/release-store fail Clang 18 BPF v3 selection. A stronger 58-instruction/299-byte component and native acquire/release show zero stale reads; deliberately reversed publication exposes 7,164/807 native/compiled stale reads. Compiler-order-only x86 controls are also clean, so they do not distinguish barrier fidelity. |"
+preservation.json,0,json,original_path,experiments/proto/message-publication/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-message-publication-rounds.md
+preservation.json,0,json,original_sha256,a6b0e7dcb66c5758ec159938b16683bda2707d413b36ed780608b8eaae8f44e7
+preservation.json,0,json,original_words,501
+preservation.json,0,json,current_words,380
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0
+preservation.json,0,json,existing_lessons_indexed.length,0

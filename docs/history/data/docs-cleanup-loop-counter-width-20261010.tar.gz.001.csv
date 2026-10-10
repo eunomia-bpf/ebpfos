@@ -1,0 +1,26 @@
+member,line_in_preview,record,key,value
+original-index.md,40,observation,text,| Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
+current-index.md,40,observation,text,| Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
+original-report.md,8,observation,text,"Eight branches select mask, mixed seed and result addition, then make one"
+original-report.md,9,observation,text,shared call. Both scalar arguments and the result stay 64-bit. The callee
+original-report.md,19,observation,text,"**Result:** All eight loads passed and each matched 4,096 native cases:"
+original-report.md,28,observation,text,"| Mask assignment | Linkage | Processed instructions, either width | Total / peak states, either width | Max states/instruction | JIT bytes, 64 / 32 |"
+original-report.md,36,observation,text,"was reached; processed-instruction limit is 1,000,000. Complete level-one"
+original-report.md,38,observation,text,"zero; saved errno 22 is retained from libbpf probing, not a failed load."
+original-report.md,52,observation,text,native comparison output and audited summary. The initial host report
+original-report.md,55,observation,text,runner/summary plus final sources. No guest program or measurement changed.
+current-report.md,3,observation,text,"**No WK gain or product rule.** Eight programs: ascending `[1,3,7,15,23,31,47,63]`/reversed masks × local 32/64-bit arithmetic × static/global linkage. Eight branches select mask, mixed seed and result addition before one shared call. Arguments/result stay 64-bit; callee masks count with 63, then repeats unsigned `x = x * 1664525 + 1013904223`. Noinline, unrolling disabled. Either width represents all iterations; masks define toy semantics, not Linux work limits."
+current-report.md,7,observation,text,"**Eight loads passed; 4,096 native cases each, 32,768 total.** Every object: 71 emitted/translated slots, nine-slot/two-argument callee, one shared call in optimized IR/machine code. Caller bytes match across widths before relocation; callee bytes match within linkage pairs. Narrow versions retain i32 counter in IR and 32-bit mask, zero test, initialization, increment/comparison in emitted/loaded BPF. Recurrence stays 64-bit."
+current-report.md,9,observation,text,"| Mask assignment | Linkage | Processed instructions, either width | Total / peak states, either width | Max states/instruction | JIT bytes, 64 / 32 |"
+current-report.md,16,observation,text,"Four globals report independent recurrence success; no stock limit reached (processed limit 1,000,000). Complete level-one logs: 101 bytes/static, 169/global. Load return zero; saved errno 22 is retained from libbpf probing, not failed load. Inputs: every branch, counts 0–63/large counts with same low bits, four seeds, large selectors; fields unchanged. Cycles/load time unmeasured; bounded execution checks only."
+current-report.md,20,observation,text,"**Evidence:** [compressed sources, IR, objects/disassembly, commands, KVM/verifier logs, translated BPF, native outputs and audited summary](../../../results/proto-loop-counter-width-20261010/) (~2.7 MiB). Initial host report inspected first IR definition instead of named static callee; audit.py corrects metadata from saved IR and retains original runner/summary plus final sources. Guest program/measurements unchanged. Canonical image/library read in place; no whole-image compile/load."
+preservation.json,0,json,original_path,experiments/proto/loop-counter-width/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-loop-counter-width-rounds.md
+preservation.json,0,json,original_sha256,7fd0275b305eb5b538a861e424e684777c3bb4b78c4dfeb67c345b58852ee1c7
+preservation.json,0,json,original_words,561
+preservation.json,0,json,current_words,390
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0
+preservation.json,0,json,existing_lessons_indexed.length,0

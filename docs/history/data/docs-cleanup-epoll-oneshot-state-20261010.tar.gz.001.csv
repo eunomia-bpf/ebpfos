@@ -1,0 +1,18 @@
+member,line_in_preview,record,key,value
+original-report.md,21,observation,text,"**Result:** all 80 cases pass their stated checks, including 48 unwanted events."
+original-report.md,34,observation,text,suppresses that replay but leaves an active hangup/error watch; closing a pipe
+original-report.md,55,observation,text,**Limits:** native Linux diagnostic; zero eBPF functions admitted. The retain
+current-report.md,5,observation,text,"**Result:** all 80 checks pass, including 48 unwanted events. References remain quiet until explicit rearm."
+current-report.md,15,observation,text,ADD/MOD force `EPOLLERR | EPOLLHUP`: original masks immediately replay unread `EPOLLIN`; observed masks suppress read replay but activate hangup/error reporting. Closing pipe writers produces the eight hangups per observed-mask policy. Replay policies disable again after delivery; retained watches stay disabled. Cookies match policy; retain keeps its old cookie until rearm.
+current-report.md,21,observation,text,| Rule | Functions newly admitted | Differential test |
+preservation.json,0,json,original_path,experiments/proto/epoll-oneshot-state/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-epoll-oneshot-state-rounds.md
+preservation.json,0,json,original_sha256,91509359fbbb7223c629727b5011b2e3fdd1bdbd822505c8b19115d60a18d890
+preservation.json,0,json,original_words,571
+preservation.json,0,json,current_words,359
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0
+preservation.json,0,json,existing_lessons_indexed.length,1
+preservation.json,0,json,existing_lessons_indexed[0],lessons/px1-epoll-oneshot-rearm.md

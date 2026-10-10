@@ -1,0 +1,15 @@
+member,line_in_preview,record,key,value
+original-report.md,22,observation,text,"**Result:** all 32 cases passed; 96 threads joined without timeout/error, final"
+original-report.md,66,observation,text,surviving wait's timeout outcome or instead return a memory-access error?
+current-report.md,20,observation,text,"**Result:** 32 cases pass; 96 threads joined without errors/timeouts, final"
+current-report.md,43,observation,text,Automatic signal restart after unmap remains untested: timeout or memory-access error?
+preservation.json,0,json,original_path,experiments/proto/futex-unmapped-waiter/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-futex-unmapped-waiter-rounds.md
+preservation.json,0,json,original_sha256,260c05c144e4d321294263c4c4cc04b9573af73d75733034580e232cfb53df56
+preservation.json,0,json,original_words,546
+preservation.json,0,json,current_words,445
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0
+preservation.json,0,json,existing_lessons_indexed.length,0

@@ -1,0 +1,22 @@
+member,line_in_preview,record,key,value
+original-index.md,40,observation,text,| Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
+current-index.md,40,observation,text,| Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
+original-report.md,9,observation,text,"**Result:** All six loaded; every global retains named independent `recurrence` success. Each matched 4,096 native C++ oracle cases executed in KVM, **24,576 total**, with count/seed/selector fields preserved."
+original-report.md,11,observation,text,"| Bound assignment | Emitted / translated slots | Processed instructions, static / global | Total / peak states, static | Total / peak states, global | JIT bytes |"
+original-report.md,17,observation,text,"Variable bounds leave the global/static gap at **298 or 287 processed instructions**, compared with one for the uniform control. Mapping the same set of masks to reversed branch indices changes static work by eleven instructions and three total states; global work stays equal. Maximum states per instruction are 4 for variable-bound statics, 3 otherwise. Whole-program statistics do not identify the exact number of callee analyses or the first explored branch. Remapping bounds also changes each selector's operation; this is not a comparison of equivalent programs differing only in layout."
+original-report.md,23,observation,text,"**Raw:** [results/proto-branch-loop-bounds-20261010/](../../../results/proto-branch-loop-bounds-20261010/) (~2.7 MiB, compressed): executed sources/runner, optimized IR, exact objects/symbols/disassembly, pair byte comparisons in the summary, loader builds, KVM serial/archive, full verifier logs, all native comparisons and results. Canonical image/library read in place; no canonical IR/BTF/image copy or whole-image batch."
+current-report.md,17,observation,text,**Result:** six load; each global independently verifies named `recurrence`.
+current-report.md,21,observation,text,"| Bound assignment | Emitted / translated slots | Processed instructions, static / global | Total / peak states, static | Total / peak states, global | JIT bytes |"
+current-report.md,27,observation,text,"Variable-bound global/static gaps: **298/287 processed instructions**, uniform"
+current-report.md,52,observation,text,"pair byte comparisons/summary, loader builds, KVM serial/archive, full verifier"
+current-report.md,53,observation,text,"logs, every native comparison/result. Canonical image/library read in place;"
+preservation.json,0,json,original_path,experiments/proto/branch-loop-bounds/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-branch-loop-bounds-rounds.md
+preservation.json,0,json,original_sha256,4fb6ae836b3c1dbbdcdd6310cd2a059fc5aba3e96cb728ff14146f3c5ac6b0f9
+preservation.json,0,json,original_words,608
+preservation.json,0,json,current_words,436
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0
+preservation.json,0,json,existing_lessons_indexed.length,0

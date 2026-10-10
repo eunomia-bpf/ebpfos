@@ -1,0 +1,29 @@
+member,line_in_preview,record,key,value
+original-report.md,4,observation,text,"deadline, or return to the original address and timeout arguments?"
+original-report.md,9,observation,text,"all 7, and result records. Two child processes use shared, non-PI futexes:"
+original-report.md,21,observation,text,**Result:** all 32 cases passed their stated controls.
+original-report.md,23,observation,text,"| Policy | First return | Key after restart/retry | Final result | Total wait, ms |"
+original-report.md,25,observation,text,| Stop/continue | No user return before timeout | Original | ETIMEDOUT | 200.11–200.25 |
+original-report.md,34,observation,text,"again before timeout; they are measurements, not the proposed migration protocol."
+original-report.md,38,observation,text,Relative replay adds 80.20–80.49 ms compared with its reference's own elapsed
+original-report.md,39,observation,text,wait. Stop/continue preserves duration within −117 to +29 us of reference;
+original-report.md,42,observation,text,included in the original timeout. Application deadline uses recorded call start;
+original-report.md,52,observation,text,change both queue identity and timeout. The new-address/deadline retry preserves
+current-report.md,7,observation,text,**Result:** all 32 controls pass.
+current-report.md,9,observation,text,"| Policy | First return | Key after restart/retry | Final result | Total wait, ms |"
+current-report.md,11,observation,text,| Stop/continue | No user return before timeout | Original | ETIMEDOUT | 200.11–200.25 |
+current-report.md,16,observation,text,"Stop/continue enters `restart_syscall` (219); explicit retries use `futex` (202). Non-waking probes find one old-to-new move for automatic/relative restart, zero for replacement retry; the latter then moves one new-to-old. These probes alter registrations before timeout, not a proposed protocol. Handled-only cases leave no waiter. All 64 children exit/reap normally; words stay 7; final wakes find zero."
+current-report.md,18,observation,text,"Relative replay adds 80.20–80.49 ms versus reference. Stop/continue differs −117 to +29 us; replacement/deadline retry −125 to +123 us. References span 200.12–200.39 ms; stopped interval 20.34–21.55 ms counts toward timeout. Deadline uses recorded call start, includes setup/clock/scheduling; no exact internal-deadline equality or latency bound. Initial requeue 2.21–558.04 us (outlier retained); probes 1.86–11.23 us. No per-call switch cost measured."
+current-report.md,20,observation,text,| Rule | Functions newly admitted | Differential test |
+references.txt,1,observation,text,"docs/lessons/futex-handled-signal-restart.md:7:In the 2026-10-10 [bf6c82f2 control](https://github.com/eunomia-bpf/ebpfos/commit/bf6c82f2), handled `SIGUSR1` with `SA_RESTART` returned `EINTR` in all 24 handled shared-futex cases. The eight without explicit retry finished at 80.30–80.46 ms and left no waiter. Explicit new-address/original-deadline retries continued to timeout near 200 ms, preserving those two fields but changing the handled-only API outcome. Evidence: [report](../../experiments/proto/futex-signal-restart/README.md), `results/px1-futex-signal-restart-20261010a/console.log.gz`, and its x86 signal-source analysis. All 64 reference/candidate children were reaped; this native process test admitted no eBPF function."
+references.txt,2,observation,text,"docs/lessons/futex-relative-timeout-replay.md:7:On 2026-10-10 [bf6c82f2](https://github.com/eunomia-bpf/ebpfos/commit/bf6c82f2) interrupted native shared-futex waits about 80 ms into an original 200 ms timeout. Eight explicit old-address/full-duration retries finished at 280.40–280.71 ms, 80.20–80.49 ms later than their independent reference duration. Eight replacement-address retries using the original monotonic deadline finished at 200.13–200.40 ms. Kernel stop/continue also retained the original duration while restoring the old address. Evidence: [signal-restart report](../../experiments/proto/futex-signal-restart/README.md), `results/px1-futex-signal-restart-20261010a/console.log.gz`. Storage remained live; no code was replaced or eBPF admitted."
+preservation.json,0,json,original_path,experiments/proto/futex-signal-restart/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-futex-signal-restart-rounds.md
+preservation.json,0,json,original_sha256,0204d5c9f1ec49dc538f8367a22f5c3a83e8c9aa26a9c247c4adeaa1bd57dce5
+preservation.json,0,json,original_words,573
+preservation.json,0,json,current_words,370
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0
+preservation.json,0,json,existing_lessons_indexed.length,0

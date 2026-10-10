@@ -1,0 +1,22 @@
+member,line_in_preview,record,key,value
+original-report.md,11,observation,text,verifier path selects the stock x86 JIT. Only successfully admitted code is
+original-report.md,22,observation,text,Result: all five direct admissions passed in KVM. Each processed two BPF
+original-report.md,24,observation,text,three-instruction bad-pointer component was rejected with `-EACCES` at every
+original-report.md,31,observation,text,| Stage | Boot clock reading | Admission duration | Bad-pointer rejection |
+original-report.md,39,observation,text,"These are single boot observations. Early duration readings were zero, before"
+original-report.md,57,observation,text,"compressed console/build logs, saved config, commands and five-stage summary."
+current-report.md,12,observation,text,"stock x86 JIT at five stages; only admitted code executes, preemption disabled."
+current-report.md,16,observation,text,| Stage | Boot clock | Admission duration | Bad-pointer rejection |
+current-report.md,41,observation,text,| Rule | Functions newly admitted | Differential test |
+current-report.md,43,observation,text,| Native boot-stage admission control | 0 image functions | Constant result checked; bad pointer rejects at five stages |
+current-report.md,45,observation,text,[Passing logs/config/commands/summary](../../../results/px3-bootstrap-loader-20261010-02/);
+preservation.json,0,json,original_path,experiments/proto/bootstrap-loader-stages/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-bootstrap-loader-stages-rounds.md
+preservation.json,0,json,original_sha256,46234e789c0d263e1fb9ff6b5ded3deabe04d26498a4e6f2f2ff49fe38823e82
+preservation.json,0,json,original_words,607
+preservation.json,0,json,current_words,361
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0
+preservation.json,0,json,existing_lessons_indexed.length,0

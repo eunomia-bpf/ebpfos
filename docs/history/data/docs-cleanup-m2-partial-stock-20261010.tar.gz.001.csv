@@ -1,0 +1,29 @@
+member,line_in_preview,record,key,value
+original-STATUS.md,3,observation,text,"**Stock own-body admitted 2,829/20,965 (13.49%);"
+original-STATUS.md,11,observation,text,| Own-body admitted / closure-complete | 2829 / 2602 |
+original-STATUS.md,12,observation,text,| Auxiliary measured / compiled / admitted | 355 / 224 / 11 |
+original-STATUS.md,13,observation,text,| Common-core measured / compiled / admitted / closure-complete (of 1929) | 1927 / 779 / 64 / 53 |
+original-STATUS.md,29,observation,text,"| libbpf_failure | 9,491 | unresolved_symbol: 9,473; elf_section: 18 |"
+original-STATUS.md,31,observation,text,"| types | 2,168 | LLVM ERROR: unresolved indirect call target set before BPF code generation: 2,168 |"
+original-STATUS.md,32,observation,text,"| verifier_failure | 1,119 | pointer_provenance: 353 |"
+original-STATUS.md,35,observation,text,| link_failure | 68 | linked_types: 63 |
+original-STATUS.md,50,observation,text,| Rule | Functions newly admitted | Differential test |
+original-STATUS.md,52,observation,text,| M2 results join; no compiler change | 0 | Report arithmetic / saved KVM verdict comparison; no new execution |
+current-STATUS.md,3,observation,text,"**Stock own-body admitted 2,829/20,965 (13.49%);"
+current-STATUS.md,11,observation,text,| Own-body admitted / closure-complete | 2829 / 2602 |
+current-STATUS.md,12,observation,text,| Auxiliary measured / compiled / admitted | 355 / 224 / 11 |
+current-STATUS.md,13,observation,text,| Common-core measured / compiled / admitted / closure-complete (of 1929) | 1927 / 779 / 64 / 53 |
+current-STATUS.md,29,observation,text,"| libbpf_failure | 9,491 | unresolved_symbol: 9,473; elf_section: 18 |"
+current-STATUS.md,31,observation,text,"| types | 2,168 | LLVM ERROR: unresolved indirect call target set before BPF code generation: 2,168 |"
+current-STATUS.md,32,observation,text,"| verifier_failure | 1,119 | pointer_provenance: 353 |"
+current-STATUS.md,35,observation,text,| link_failure | 68 | linked_types: 63 |
+current-STATUS.md,50,observation,text,| Rule | Functions newly admitted | Differential test |
+current-STATUS.md,52,observation,text,| M2 results join; no compiler change | 0 | Report arithmetic / saved KVM verdict comparison; no new execution |
+checks.json,0,json,saved_completed_batch,wk-20261009T212020Z
+checks.json,0,json,source_admitted,2829
+checks.json,0,json,source_closed,2602
+checks.json,0,json,image_closed,2610
+checks.json,0,json,renderer_matches_saved_join,true
+checks.json,0,json,incomplete_batch_cannot_replace_headline,true
+checks.json,0,json,new_compiler_runs,0
+checks.json,0,json,new_kvm_runs,0

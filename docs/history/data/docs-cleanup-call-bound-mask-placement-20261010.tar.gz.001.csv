@@ -1,0 +1,18 @@
+member,line_in_preview,record,key,value
+original-index.md,40,observation,text,| Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
+current-index.md,40,observation,text,| Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
+original-report.md,9,observation,text,"**Result:** All eight loaded; all four globals retained named independent `recurrence` success. Each matched 4,096 native C++ oracle cases in KVM: **32,768 total**. Every object emitted and loaded 71 BPF instruction slots."
+original-report.md,11,observation,text,"| Mask assignment | AND placement | Callee arguments / slots | Processed instructions, static / global | Total / peak states, static | JIT bytes, either linkage |"
+current-report.md,7,observation,text,"**Eight loads passed; four globals retained named independent recurrence success.** Each matched 4,096 native C++ oracle cases: **32,768 total**. Every object: 71 emitted/loaded BPF slots."
+current-report.md,9,observation,text,"| Mask assignment | AND placement | Callee arguments / slots | Processed instructions, static / global | Total / peak states, static | JIT bytes, either linkage |"
+current-report.md,16,observation,text,"AND movement adds seven/eight static processed instructions; globals stay 381, total/peak states 11/11. Maximum states/instruction: 4 caller statics/descending callee static, 5 ascending callee static, 3 globals. Whole-program statistics cannot count callee visits; neither placement reaches stock limits. Cycles/load time unmeasured; one-byte JIT reduction establishes no speedup."
+preservation.json,0,json,original_path,experiments/proto/call-bound-mask-placement/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-call-bound-mask-placement-rounds.md
+preservation.json,0,json,original_sha256,42ef660ff71b833cc7edfda954329d7ffda1283e002890c1a2b9628e86bc297e
+preservation.json,0,json,original_words,655
+preservation.json,0,json,current_words,434
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0
+preservation.json,0,json,existing_lessons_indexed.length,0

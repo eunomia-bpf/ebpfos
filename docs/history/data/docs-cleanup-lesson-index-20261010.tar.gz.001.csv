@@ -1,0 +1,64 @@
+member,line_in_preview,record,key,value
+original-lessons.md,11,observation,text,"- [Assembly spelling is not an instruction semantics](lessons/exact-text-assembly.md) — Exact-text rules gave tiny gains and failed to cover operand, flag and section behavior."
+original-lessons.md,26,observation,text,- [Feature selection and the native oracle had to match the guest](lessons/configured-machine-features.md) — Configured alternatives and unsupported AVX instructions limited conclusions.
+original-lessons.md,27,observation,text,"- [Lifting vector code exposed BPF stack limits](lessons/assembly-stack-and-vectors.md) — Emitted IR was progress, but large private frames still failed stock-scale compilation."
+original-lessons.md,35,observation,text,- [Fault recovery does not supply a result value by itself](lessons/unmapped-load-register-retention.md) — The native fixup skipped an instruction and preserved the destination’s earlier value; explicit initialization produced zero.
+original-lessons.md,37,observation,text,"- [Safe MSR recovery preserves both value and error status](lessons/msr-safe-fault-status.md) — The invalid-MSR exception handler returned zero and -EIO, unlike ordinary MOV recovery."
+original-lessons.md,41,observation,text,- [A store-only BPF probe still needed a defined return register](lessons/probe-defined-return-register.md) — An unwritten R0 rejected the second arena probe after the first defect was fixed.
+original-lessons.md,42,observation,text,- [Compiler progress reached a missing state-map setup](lessons/loader-skipped-state-map.md) — A newly emitted jiffies user failed in guest loading because its component .bss map was absent.
+original-lessons.md,43,observation,text,- [Clang and llc used different stack-metadata option spellings](lessons/stack-metadata-tool-options.md) — An initial diagnostic failed before measuring frames because it passed the wrong tool option.
+original-lessons.md,46,observation,text,- [Nginx’s default worker owner did not fit the mapped guest filesystem](lessons/nginx-mapped-guest-ownership.md) — Physical validation failed on chown before pathname selection was exercised.
+original-lessons.md,50,observation,text,- [DMTCP private state could not use the host-shared result filesystem](lessons/dmtcp-shared-result-mapping.md) — MAP_SHARED failed before checkpoint when runtime backing files lived beside retained logs.
+original-lessons.md,51,observation,text,- [A remaining process-group member did not establish a live Spindle process](lessons/process-group-zombie-completion.md) — The source command finished but a process-group existence check rejected cleanup.
+original-lessons.md,52,observation,text,- [A fresh ext4 filesystem was not an empty directory](lessons/ext4-lost-found-cleanup.md) — The cleanup predicate rejected mkfs’s expected lost+found after all workload files were removed.
+original-lessons.md,53,observation,text,- [Unmount success was rejected by the wrong mountpoint exit code](lessons/mountpoint-exit-status-contract.md) — The harness expected 1 where util-linux reports 32 for an existing non-mountpoint.
+original-lessons.md,56,observation,text,- [A PTY put the VM launcher into a stopped process group](lessons/pty-background-guest-launch.md) — The timeout expired without guest execution because QEMU inherited a controlling terminal.
+original-lessons.md,57,observation,text,- [The guest root did not provide a writable mountpoint parent](lessons/guest-mountpoint-parent.md) — The portal preflight failed before either controller when it tried to create a directory under /mnt.
+original-lessons.md,67,observation,text,- [Adding kernel views before the core was admitted](lessons/scope-before-core.md) — Per-process kernel design widened scope before shared kernel dependencies compiled.
+original-lessons.md,71,observation,text,- [New rules accumulated while old admissions regressed](lessons/regressions-before-new-rules.md) — Broad pass cleanup and changed contracts could invalidate formerly admitted bodies.
+current-lessons.md,12,observation,text,"- [Assembly spelling is not an instruction semantics](lessons/exact-text-assembly.md) — Exact-text rules gave tiny gains and failed to cover operand, flag and section behavior."
+current-lessons.md,27,observation,text,- [Feature selection and the native oracle had to match the guest](lessons/configured-machine-features.md) — Configured alternatives and unsupported AVX instructions limited conclusions.
+current-lessons.md,28,observation,text,"- [Lifting vector code exposed BPF stack limits](lessons/assembly-stack-and-vectors.md) — Emitted IR was progress, but large private frames still failed stock-scale compilation."
+current-lessons.md,36,observation,text,- [Fault recovery does not supply a result value by itself](lessons/unmapped-load-register-retention.md) — The native fixup skipped an instruction and preserved the destination’s earlier value; explicit initialization produced zero.
+current-lessons.md,41,observation,text,- [A store-only BPF probe still needed a defined return register](lessons/probe-defined-return-register.md) — An unwritten R0 rejected the second arena probe after the first defect was fixed.
+current-lessons.md,42,observation,text,- [Compiler progress reached a missing state-map setup](lessons/loader-skipped-state-map.md) — A newly emitted jiffies user failed in guest loading because its component .bss map was absent.
+current-lessons.md,43,observation,text,- [Clang and llc used different stack-metadata option spellings](lessons/stack-metadata-tool-options.md) — An initial diagnostic failed before measuring frames because it passed the wrong tool option.
+current-lessons.md,46,observation,text,- [Nginx’s default worker owner did not fit the mapped guest filesystem](lessons/nginx-mapped-guest-ownership.md) — Physical validation failed on chown before pathname selection was exercised.
+current-lessons.md,50,observation,text,- [DMTCP private state could not use the host-shared result filesystem](lessons/dmtcp-shared-result-mapping.md) — MAP_SHARED failed before checkpoint when runtime backing files lived beside retained logs.
+current-lessons.md,51,observation,text,- [A remaining process-group member did not establish a live Spindle process](lessons/process-group-zombie-completion.md) — The source command finished but a process-group existence check rejected cleanup.
+current-lessons.md,52,observation,text,- [A fresh ext4 filesystem was not an empty directory](lessons/ext4-lost-found-cleanup.md) — The cleanup predicate rejected mkfs’s expected lost+found after all workload files were removed.
+current-lessons.md,53,observation,text,- [Unmount success was rejected by the wrong mountpoint exit code](lessons/mountpoint-exit-status-contract.md) — The harness expected 1 where util-linux reports 32 for an existing non-mountpoint.
+current-lessons.md,56,observation,text,- [A PTY put the VM launcher into a stopped process group](lessons/pty-background-guest-launch.md) — The timeout expired without guest execution because QEMU inherited a controlling terminal.
+current-lessons.md,57,observation,text,- [The guest root did not provide a writable mountpoint parent](lessons/guest-mountpoint-parent.md) — The portal preflight failed before either controller when it tried to create a directory under /mnt.
+current-lessons.md,67,observation,text,- [Adding kernel views before the core was admitted](lessons/scope-before-core.md) — Per-process kernel design widened scope before shared kernel dependencies compiled.
+current-lessons.md,71,observation,text,- [New rules accumulated while old admissions regressed](lessons/regressions-before-new-rules.md) — Broad pass cleanup and changed contracts could invalidate formerly admitted bodies.
+checks.json,0,json,restored_links.length,5
+checks.json,0,json,restored_links[0].url,lessons/px2-visible-callee-call-boundary.md
+checks.json,0,json,restored_links[0].group,Compilation and lifting
+checks.json,0,json,restored_links[0].line,"- [Seeing a callee did not remove its call-boundary spills](lessons/px2-visible-callee-call-boundary.md) — Retained calls kept spills; ordinary inlining removed them in the measured fixture.
+"
+checks.json,0,json,restored_links[0].lesson_sha256,ac0109006a6f2b0e5cd86f447fa947427783f4748c5222a8d1223ebd6d695e1f
+checks.json,0,json,restored_links[1].url,lessons/user-copy-partial-prefix.md
+checks.json,0,json,restored_links[1].group,Verification model
+checks.json,0,json,restored_links[1].line,"- [A user-copy helper lost the native prefix and byte count](lessons/user-copy-partial-prefix.md) — Seven partial reads retained native bytes that the stock helper cleared.
+"
+checks.json,0,json,restored_links[1].lesson_sha256,9e505fd304157628b4553079deffbeec163a154f98f5d900b0e5e16c17f6bf99
+checks.json,0,json,restored_links[2].url,lessons/user-memory-residency-and-sleeping.md
+checks.json,0,json,restored_links[2].group,Verification model
+checks.json,0,json,restored_links[2].line,"- [A valid user mapping still failed a nofault read](lessons/user-memory-residency-and-sleeping.md) — Faulting reads populated an untouched page; nofault reads failed without doing so.
+"
+checks.json,0,json,restored_links[2].lesson_sha256,1da517d2c5b46adcae6e0be80d10f888c360213bae7d3e4c3fa30d4a2911bc81
+checks.json,0,json,restored_links[3].url,lessons/px1-timer-deadline-state.md
+checks.json,0,json,restored_links[3].group,Components and switching
+checks.json,0,json,restored_links[3].line,"- [A recreated timeout did not retain its original expiry](lessons/px1-timer-deadline-state.md) — Restarting the interval shifted the deadline; skipping overdue notification lost delivery.
+"
+checks.json,0,json,restored_links[3].lesson_sha256,fd2433e1f8c834ab705fa5f51c271de2ca71a793dfe76cdd80fddb6f23dc157b
+checks.json,0,json,restored_links[4].url,lessons/px1-periodic-expiry-count.md
+checks.json,0,json,restored_links[4].group,Components and switching
+checks.json,0,json,restored_links[4].line,"- [One periodic notification contained several expiries](lessons/px1-periodic-expiry-count.md) — Preserving phase without the returned count still lost elapsed periods.
+"
+checks.json,0,json,restored_links[4].lesson_sha256,8a3f98f98d0c3df80f9fc74e9e0115d76f5ac5c006a6611b129ea6d010b8bff5
+checks.json,0,json,all_prior_index_content_retained,true
+checks.json,0,json,lesson_sources_unchanged,true
+checks.json,0,json,new_compiler_runs,0
+checks.json,0,json,new_kvm_runs,0

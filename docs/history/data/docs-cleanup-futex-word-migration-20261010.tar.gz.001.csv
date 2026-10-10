@@ -1,0 +1,23 @@
+member,line_in_preview,record,key,value
+original-report.md,9,observation,text,"with `FUTEX_WAIT_PRIVATE` on the original word, with a one-second timeout."
+original-report.md,21,observation,text,**Result:** all 40 cases passed their stated controls. The reference sees 8
+original-report.md,37,observation,text,"success. Retention, failed comparison and rollback update/wake the original and"
+original-report.md,38,observation,text,"match the reference. All 80 wait calls return 0, without timeout; tasks join,"
+original-report.md,41,observation,text,Forward requeue calls took 1.07–2.33 us; failed comparison 0.93–1.24 us;
+original-report.md,71,observation,text,address and timeout or retain the migrated key and remaining deadline?
+current-report.md,3,observation,text,"Native C++17, four-vCPU KVM Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63; GCC 13.3.0, QEMU 8.2.2. Two aligned atomic words at distinct addresses start at 7. Candidate waits once with `FUTEX_WAIT_PRIVATE`, one-second timeout. Proc confirms state S, original syscall address/operation and `futex_do_wait` before and after mutation. Independent reference updates its word to 8 and wakes one waiter."
+current-report.md,7,observation,text,**Result:** all 40 controls pass. Queue migration alone does not preserve the resumed caller's state.
+current-report.md,17,observation,text,"Copy-only publishes 8 at the replacement but leaves the task asleep 10.14–10.18 ms. Repair wakes the old key without changing its value. Requeue makes replacement progress wake the task, yet its saved original pointer still reads 7. Wait success is not predicate success. Reference always reads 8; retention/failure/rollback match it. All 80 wait calls return 0 without timeout; tasks join, later wakes find zero, live waiter count returns to zero."
+current-report.md,19,observation,text,"Observed microseconds: forward requeue 1.07–2.33; failed comparison 0.93–1.24; reverse 0.50–0.70; copy/requeue plus proc observation 14.13–18.62; rollback 14.66–15.44. Wake-to-completion: retained/requeued/abort/rollback 29.29–94.71, reference 31.71–83.98, repair 46.31–242.45. Includes clock/syscall/scheduling; no latency bounds."
+current-report.md,21,observation,text,| Rule | Functions newly admitted | Differential test |
+preservation.json,0,json,original_path,experiments/proto/futex-word-migration/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-futex-word-migration-rounds.md
+preservation.json,0,json,original_sha256,bd227827f654966543d7e284e16f1e3afe485fad2f93fc87e116ea0c21a28e88
+preservation.json,0,json,original_words,610
+preservation.json,0,json,current_words,382
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0
+preservation.json,0,json,existing_lessons_indexed.length,1
+preservation.json,0,json,existing_lessons_indexed[0],lessons/px1-futex-key-saved-pointer.md

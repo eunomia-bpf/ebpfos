@@ -1,0 +1,47 @@
+member,line_in_preview,record,key,value
+original-report.md,1,observation,text,# Outlining a cold error path
+original-report.md,12,observation,text,two bounded 16-iteration loops. That error path is either always inlined into
+original-report.md,18,observation,text,"per cohort: hot-only inputs, one error in 256 inputs, and all-error inputs."
+original-report.md,24,observation,text,**Result (2026-10-10).** Both versions passed unchanged stock verification:
+original-report.md,26,observation,text,| Placement | Processed verifier instructions | Total/peak states | Worker BPF stack | Worker JIT bytes | Total JIT bytes |
+original-report.md,28,observation,text,"| Error path inside worker | 49,427 | 596/589 | 128 bytes | 137 | 252 |"
+original-report.md,29,observation,text,"| Separate error function | 49,445 | 596/589 | 0 bytes | 55 | 284 |"
+original-report.md,31,observation,text,Maximum states per instruction were four; the processed-instruction limit
+original-report.md,32,observation,text,"remained 1,000,000. The outlined error function retains the 128-byte BPF frame"
+original-report.md,42,observation,text,| One error in 256 | 12.035 | 12.011 | +0.015 (−0.055 to +0.118) |
+original-report.md,47,observation,text,already independently verified; moving its small bounded loops into another
+original-report.md,49,observation,text,"grew by 32 JIT bytes, and the all-error workload became slower."
+original-report.md,52,observation,text,"spreads included zero, and its paired all-error penalty was 4.396 cycles rather"
+original-report.md,59,observation,text,**Raw paths.** `results/proto-cold-error-outlining-long-20261010/` and
+original-report.md,60,observation,text,"`results/proto-cold-error-outlining-20261010/` retain both guests, individual"
+original-report.md,62,observation,text,"BPF objects, exact JIT bytes/disassembly and result JSON, compressed (about"
+original-report.md,66,observation,text,python3 experiments/proto/cold-error-outlining/run.py --out results/proto-cold-error-outlining-NEW
+original-report.md,70,observation,text,branch prediction contribute to the changing all-error cost?
+current-report.md,1,observation,text,# Outlining a cold error path
+current-report.md,7,observation,text,volatile 128-byte array in two bounded 16-iteration loops. Error path is
+current-report.md,15,observation,text,Both variants pass stock verification; all 606 sums match native arithmetic.
+current-report.md,17,observation,text,| Placement | Processed instructions | Total/peak states | Worker BPF stack | Worker JIT bytes | Total JIT bytes |
+current-report.md,20,observation,text,"| Separate error function | 49,445 | 596/589 | 0 | 55 | 284 |"
+current-report.md,22,observation,text,"Max states/instruction: four; limit unchanged at 1,000,000. Outlined error"
+current-report.md,30,observation,text,| One error in 256 | 12.035 | 12.011 | +0.015 (−0.055 to +0.118) |
+current-report.md,34,observation,text,"processed instructions/32 JIT bytes, and establishes no hot speedup."
+current-report.md,36,observation,text,"all-error penalty 4.396 cycles versus 27.845. Batch size, code/private-stack"
+current-report.md,43,observation,text,| Rule | Functions newly admitted | Differential test |
+current-report.md,47,observation,text,"[4,096-input raw logs/diagnostics/samples](../../../results/proto-cold-error-outlining-long-20261010/);"
+current-report.md,48,observation,text,[512-input raw records](../../../results/proto-cold-error-outlining-20261010/)
+current-report.md,50,observation,text,[Full record and command](../../../docs/history/2026-10-10-proto-cold-error-outlining-rounds.md).
+current-report.md,52,observation,text,[Preservation audit](../../../results/docs-cleanup-cold-error-outlining-20261010.tar.gz).
+references.txt,1,observation,text,docs/lessons/performance-attribution.md:9:The 2026-10-10 [cold-error outlining control](../../experiments/proto/cold-error-outlining/README.md)
+references.txt,2,observation,text,"docs/lessons/px2-cold-outlining-proof-work.md:7:[4a2077ef](https://github.com/eunomia-bpf/ebpfos/commit/4a2077ef), the [cold-error outlining prototype](../../experiments/proto/cold-error-outlining/README.md),"
+references.txt,3,observation,text,experiments/proto/cold-error-outlining/README.md:66:python3 experiments/proto/cold-error-outlining/run.py --out results/proto-cold-error-outlining-NEW
+preservation.json,0,json,original_path,experiments/proto/cold-error-outlining/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-cold-error-outlining-rounds.md
+preservation.json,0,json,original_sha256,4ffc6bf09bd8d91e946fadf34d6e3627e9bf9e45fda1764a956869d61da57987
+preservation.json,0,json,original_words,608
+preservation.json,0,json,current_words,398
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0
+preservation.json,0,json,existing_lessons_indexed.length,1
+preservation.json,0,json,existing_lessons_indexed[0],lessons/px2-cold-outlining-proof-work.md

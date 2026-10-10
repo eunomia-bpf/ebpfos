@@ -1,0 +1,21 @@
+member,line_in_preview,record,key,value
+original-report.md,14,observation,text,is passed to Linux as an integer; old C++ code never dereferences retired storage.
+original-report.md,25,observation,text,**Result:** all 36 cases passed their stated controls; all 72 candidate/reference
+original-report.md,38,observation,text,duration is excluded. The late wake syscall took 15.39–27.65 us when it found
+original-report.md,63,observation,text,An initial analysis field-count error was corrected to an explicit field schema.
+current-report.md,3,observation,text,"Native C++17, four-vCPU KVM Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63; GCC 13.3.0, QEMU 8.2.2. Three private anonymous pages hold original/alternative/reference words. An old waker captures original address, held before syscall; original queue empty. Retain storage/create elsewhere, unmap/remap exact address before release, or finish/join waker before reuse. `MAP_FIXED_NOREPLACE` touches only freed mapping; integer address passed to Linux, no old C++ dereference."
+current-report.md,7,observation,text,**Result:** all 36 controls pass; 72 waiters/36 old wakers join; final wakes find zero registrations; mappings unmapped.
+current-report.md,15,observation,text,"Observed microseconds: unmap/remap/initialization 8.05–22.73 before drain, 9.83–49.72 after; old-waker release/join 29.91–139.28 (held duration excluded). Late wake finding new waiter 15.39–27.65; empty wakes 0.54–2.33. Release through observed resleep 115.07–324.97. Normal update/wake completion: candidates 23.38–114.72, references 20.90–155.44. Includes clock/syscall/scheduling; no retirement bound or per-call switch cost. Guest selected `kvm-clock`, later marked TSC unstable from inter-CPU skew; outliers retained."
+current-report.md,17,observation,text,| Rule | Functions newly admitted | Differential test |
+current-report.md,23,observation,text,"[Compressed raw](../../../results/px1-futex-address-reuse-20261010a/): console/build/identity/commands/analysis. Records 15/16 parsing removes four exact printk notices, including TSC notices; raw unchanged. Initial field-count error corrected to explicit schema. Image read in place; temporary executable/initramfs removed; no full batch. [Full report/reproduction/next question](../../../docs/history/2026-10-10-proto-futex-address-reuse-rounds.md). [Preservation audit](../../../results/docs-cleanup-futex-address-reuse-20261010.tar.gz)."
+preservation.json,0,json,original_path,experiments/proto/futex-address-reuse/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-futex-address-reuse-rounds.md
+preservation.json,0,json,original_sha256,5ef45319e4738ed34e4c8500739f42cdfc5a62b05c713a77c3ae401912b5929b
+preservation.json,0,json,original_words,629
+preservation.json,0,json,current_words,369
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0
+preservation.json,0,json,existing_lessons_indexed.length,1
+preservation.json,0,json,existing_lessons_indexed[0],lessons/px1-futex-address-reuse.md

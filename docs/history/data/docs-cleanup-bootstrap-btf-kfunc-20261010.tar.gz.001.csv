@@ -1,0 +1,27 @@
+member,line_in_preview,record,key,value
+original-index.md,40,observation,text,| Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
+current-index.md,40,observation,text,| Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
+original-report.md,13,observation,text,"It runs admitted programs directly, without publishing file descriptors."
+original-report.md,23,observation,text,**Result.** All 28 admission observations passed their controls:
+original-report.md,27,observation,text,"| First five points, through immediately before registration | Returns 74565 | `-EACCES` (-13), call not allowed | `-EACCES` (-13), call not allowed |"
+original-report.md,33,observation,text,pair is four instructions and 37 JIT bytes. All nine admitted executions
+original-report.md,34,observation,text,preserved IRQ and preemption state. The invalid scopes were never executed.
+original-report.md,37,observation,text,"No kernel warning, oops or panic appeared. Console diagnostics make the boot"
+original-report.md,56,observation,text,"config and build output, plus `summary.json` and the KVM command."
+current-report.md,8,observation,text,"It runs admitted programs directly, without publishing file descriptors."
+current-report.md,18,observation,text,**Result.** All 28 admission observations passed their controls:
+current-report.md,22,observation,text,"| First five points, through immediately before registration | Returns 74565 | `-EACCES` (-13), call not allowed | `-EACCES` (-13), call not allowed |"
+current-report.md,28,observation,text,pair is four instructions and 37 JIT bytes. All nine admitted executions
+current-report.md,29,observation,text,preserved IRQ and preemption state. The invalid scopes were never executed.
+current-report.md,32,observation,text,"No kernel warning, oops or panic appeared. Console diagnostics make the boot"
+current-report.md,51,observation,text,"config and build output, plus `summary.json` and the KVM command."
+preservation.json,0,json,original_path,experiments/proto/bootstrap-btf-kfunc/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-bootstrap-btf-kfunc-rounds.md
+preservation.json,0,json,original_sha256,9bcaade6292a72d222f0865ca59346d82c94b5f9c915dbfee413d7f6688b806e
+preservation.json,0,json,original_words,528
+preservation.json,0,json,current_words,488
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0
+preservation.json,0,json,existing_lessons_indexed.length,0

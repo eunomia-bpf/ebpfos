@@ -1,0 +1,18 @@
+member,line_in_preview,record,key,value
+original-report.md,9,observation,text,"Each sample warms 256 calls through its selected mode, then makes 256 calls through the shared indirect jump to self or cyclic sets of 1/8/64 foreign targets. Recovery is 0/1/2/16/256 calls through the selected mode, outside timing; zero enters the wrapper without a target call. The timed batch has sixteen calls, input 255. 101 rounds rotate forty cases and alternate self/foreign order; zero foreign targets compares identical histories. Brackets: `lfence; rdtsc` and `rdtscp; lfence`, no counter-read syscall after history. Elapsed **TSC ticks, not hardware CPU cycles**, including outer call, setup, accumulation and result store. Pairing is foreign versus self within each mode; modes are separate cases."
+original-report.md,11,observation,text,"**Result:** KVM matched 66,560 varied input/word/guard-byte checks and 8,080 history, recovery and timed sums each. Extra ticks for the whole sixteen-call batch: median (middle half of 101 pairs)."
+original-report.md,22,observation,text,"At 16/256 recovery calls, all medians were zero and middle halves included zero. At two or more, all three consecutive trial-group medians were also zero. All elapsed samples were multiples of 22 ticks, with most absolute medians 814 or 836. Every direct paired middle half included zero; smaller effects remain unresolved. Indirect zero-recovery ranges for 1/64 targets were positive, with positive medians in each trial group."
+original-report.md,24,observation,text,"**What it teaches:** The indirect short-batch effect survives removal of the timed C++ target-selection branch. Direct-path evidence is weaker at this granularity. The [earlier negative recovery differences](../native-history-recovery/README.md) did not recur even in indirect mode: batch instructions, addresses and execution window changed. Retain the full batch call structure. No isolated predictor/cache cause, individual jump price, universal recovery count or BPF admission/performance result. [Lesson](../../../docs/lessons/px2-direct-history-batch-context.md)."
+current-report.md,9,observation,text,"**Result:** 66,560 input/word/guard checks and 8,080 each history/recovery/timed sums match. Extra ticks/entire sixteen-call batch; median (middle half):"
+current-report.md,22,observation,text,| Rule | Functions newly admitted | Differential test |
+preservation.json,0,json,original_path,experiments/proto/native-direct-history/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-native-direct-history-rounds.md
+preservation.json,0,json,original_sha256,83e77f81f02d4bf23453df7c71fcd691b41aa77709bceed60df975f18b11a59b
+preservation.json,0,json,original_words,642
+preservation.json,0,json,current_words,476
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0
+preservation.json,0,json,existing_lessons_indexed.length,1
+preservation.json,0,json,existing_lessons_indexed[0],lessons/px2-direct-history-batch-context.md

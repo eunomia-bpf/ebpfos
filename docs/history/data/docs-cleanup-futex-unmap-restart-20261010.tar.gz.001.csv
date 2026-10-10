@@ -1,0 +1,22 @@
+member,line_in_preview,record,key,value
+original-index.md,40,observation,text,| Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
+current-index.md,40,observation,text,| Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
+original-report.md,4,observation,text,preserve the surviving wait's timeout outcome or return a memory-access error?
+original-report.md,10,observation,text,timeout; its controller observes actual sleep through proc state/syscall/address
+original-report.md,21,observation,text,**Result:** all 30 cases passed; 60 child processes were reaped and 30 candidate
+original-report.md,24,observation,text,"| Original address at restart | Stop/continue | Outcome, 6/6 | Elapsed wait, ms |"
+original-report.md,38,observation,text,from their reference's own duration by −189.25 to +601.87 us; the large retained
+current-report.md,7,observation,text,timeout; its controller observes actual sleep through proc state/syscall/address
+current-report.md,18,observation,text,**Result:** all 30 cases passed; 60 child processes were reaped and 30 candidate
+current-report.md,21,observation,text,"| Original address at restart | Stop/continue | Outcome, 6/6 | Elapsed wait, ms |"
+current-report.md,35,observation,text,from their reference's own duration by −189.25 to +601.87 us; the large retained
+preservation.json,0,json,original_path,experiments/proto/futex-unmap-restart/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-futex-unmap-restart-rounds.md
+preservation.json,0,json,original_sha256,88752b29fdbbe3036de8c7be1fdea7feae3647c0ceb623323b391dca140dd7e9
+preservation.json,0,json,original_words,511
+preservation.json,0,json,current_words,482
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0
+preservation.json,0,json,existing_lessons_indexed.length,0

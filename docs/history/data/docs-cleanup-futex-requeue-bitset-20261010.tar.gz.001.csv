@@ -1,0 +1,21 @@
+member,line_in_preview,record,key,value
+original-index.md,40,observation,text,| Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
+current-index.md,40,observation,text,| Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
+original-report.md,21,observation,text,"**Result:** all 32 cases passed, 128 waiter threads joined, final wakes found"
+original-report.md,31,observation,text,Every reference rejected mask 4 and selected waiter 2 then waiter 1. After the
+original-report.md,44,observation,text,clocksource watchdog timeout; it is retained in raw output.
+original-report.md,60,observation,text,checks all 32 complete records; raw and the runner's partial summary are unchanged.
+current-report.md,16,observation,text,**Result:** 32 cases pass; 128 waiter threads joined; final wakes find zero
+current-report.md,36,observation,text,Guest uses `kvm-clock`; remote-CPU clocksource watchdog timeout retained.
+current-report.md,53,observation,text,32 complete records; raw/runner's partial summary unchanged. Results untracked;
+preservation.json,0,json,original_path,experiments/proto/futex-requeue-bitset/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-futex-requeue-bitset-rounds.md
+preservation.json,0,json,original_sha256,db583454727c60b41eb07e9b3ac73a59f4392eec7a7aae60a0bda0df685bbaab
+preservation.json,0,json,original_words,580
+preservation.json,0,json,current_words,405
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0
+preservation.json,0,json,existing_lessons_indexed.length,1
+preservation.json,0,json,existing_lessons_indexed[0],lessons/px1-futex-wake-bitset-state.md

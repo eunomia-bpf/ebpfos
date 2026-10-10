@@ -1,0 +1,25 @@
+member,line_in_preview,record,key,value
+original-index.md,40,observation,text,| Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
+current-index.md,40,observation,text,| Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
+original-report.md,3,observation,text,**Question:** Does a caller's masked or constant count bound help the stock verifier when the loop is in a separately verified global function?
+original-report.md,9,observation,text,"**Result:** Four objects loaded; each matched 2,048 native C++ oracle cases in KVM, 8,192 total. Counts cover 0–63 and large raw values whose low bits cover the same range, crossed with sixteen seeds including wraparound values. The harness also checks that input count/seed remain unchanged. Rejected objects were not executed."
+original-report.md,11,observation,text,"| Callee / caller count | Emitted slots, whole object / callee | Stock verdict | Processed instructions | Total / peak states | Native matches |"
+original-report.md,22,observation,text,"Initial level-one logs filled their 32 MiB buffers for both rejects: `load_rc=-28` (`ENOSPC`), despite retained tails showing the 1,000,001-instruction limit. Only these two objects were re-loaded in a second stock KVM guest with `BPF_LOG_STATS` (level 4), a 1 MiB log and identical object bytes. Both returned `-7` (`E2BIG`), explicitly reporting the same processed count and states. Original buffer failures remain in raw evidence. Logging changed; program/verifier budgets did not."
+original-report.md,22,field,load_rc,-28`
+original-report.md,24,observation,text,"**What it teaches:** Ordinary scalar global prototypes did not carry either caller bound into independent loop verification. The same loop instructions passed in static caller context. Bounds visible in a global's own source also passed. This measures a compilation/verification partition constraint, not a proposed scalar-range contract or kernel admission gain. The guard/mask fixtures define different behavior for out-of-range callee inputs; inserting them into arbitrary kernel code would change semantics. They are source controls, not product lowerings or WK fixes. [Lesson](../../../docs/lessons/px2-global-loop-caller-bounds.md)."
+current-report.md,14,observation,text,"**Result:** four loaded objects match 2,048 native C++ cases each: 8,192 total."
+current-report.md,16,observation,text,seeds including wraparound; count/seed unchanged. Rejected objects never executed.
+current-report.md,18,observation,text,"| Callee / caller count | Emitted slots, object / callee | Stock verdict | Processed instructions | Total / peak states | Native matches |"
+current-report.md,34,observation,text,"1 MiB log. Both returned `-7` (`E2BIG`), explicitly same processed count/states."
+current-report.md,38,observation,text,into independent loop verification. Identical loops pass in static caller
+current-report.md,39,observation,text,context; source-bounded globals pass. Guard/mask controls differ for out-of-range
+preservation.json,0,json,original_path,experiments/proto/global-loop-bounds/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-global-loop-bounds-rounds.md
+preservation.json,0,json,original_sha256,1fbddeacfc75eb9ecfedd84ef33ff463c954db3001e2dc945e9a907d5378a0e9
+preservation.json,0,json,original_words,626
+preservation.json,0,json,current_words,471
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0
+preservation.json,0,json,existing_lessons_indexed.length,0

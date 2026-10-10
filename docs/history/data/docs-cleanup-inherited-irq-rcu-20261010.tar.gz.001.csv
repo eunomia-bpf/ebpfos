@@ -1,0 +1,19 @@
+member,line_in_preview,record,key,value
+original-report.md,7,observation,text,"result: bare, stock IRQ save/restore, and stock RCU lock/unlock. One load of"
+original-report.md,13,observation,text,unlock. Rejected functions are never executed. No verifier changes.
+original-report.md,15,observation,text,"Result: all 36,864 calls returned the expected value and preserved entry IRQ,"
+original-report.md,19,observation,text,negative functions failed admission with `EINVAL`; full verifier logs retain
+original-report.md,45,observation,text,"output/disassembly, console and the seven verifier logs, plus `summary.json`"
+current-report.md,42,observation,text,| Rule | Functions newly admitted | Differential test |
+current-report.md,46,observation,text,"[Raw compressed build/disassembly, console, seven verifier logs, summary and commands](../../../results/px3-inherited-irq-rcu-20261010-01/)."
+preservation.json,0,json,original_path,experiments/proto/inherited-irq-rcu/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-inherited-irq-rcu-rounds.md
+preservation.json,0,json,original_sha256,c65e2daac99d25858ad373ff16fb192eb62b6d88b305a463988e9acb948b6b56
+preservation.json,0,json,original_words,503
+preservation.json,0,json,current_words,380
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0
+preservation.json,0,json,existing_lessons_indexed.length,1
+preservation.json,0,json,existing_lessons_indexed[0],lessons/inherited-protection-and-local-unlock.md

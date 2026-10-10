@@ -1,0 +1,18 @@
+member,line_in_preview,record,key,value
+original-report.md,11,observation,text,"observable field, then mixes every input into that result. Inputs must remain"
+original-report.md,14,observation,text,pass. This measures a boundary where the caller lacks the callee's effects.
+original-report.md,23,observation,text,**Result (2026-10-10).**
+original-report.md,52,observation,text,and result JSON (about 1.8 MiB). Canonical inputs were read in place.
+current-report.md,7,observation,text,"with an observable field write, then mix inputs into the result. Caller sees"
+current-report.md,9,observation,text,another optimization pass.
+current-report.md,41,observation,text,| Rule | Functions newly admitted | Differential test |
+preservation.json,0,json,original_path,experiments/proto/call-live-values/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-call-live-values-rounds.md
+preservation.json,0,json,original_sha256,894fc1285c85549008967031b09a39a8cb32153a671040fd4b9bb7bda50dbfbb
+preservation.json,0,json,original_words,541
+preservation.json,0,json,current_words,403
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0
+preservation.json,0,json,existing_lessons_indexed.length,0

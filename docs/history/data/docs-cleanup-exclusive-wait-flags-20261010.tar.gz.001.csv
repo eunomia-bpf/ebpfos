@@ -1,0 +1,15 @@
+member,line_in_preview,record,key,value
+original-report.md,28,observation,text,**Result.** All 24 cases passed and unloaded without warnings. `wake_up`
+original-report.md,60,observation,text,"build and compiler/QEMU logs, `commands.json`, `summary.txt`, `analysis.json`."
+current-report.md,27,observation,text,All 24 cases pass; unload reports no warnings. `wake_up` returns **1 in every
+current-report.md,45,observation,text,| Rule | Functions newly admitted | Differential test |
+preservation.json,0,json,original_path,experiments/proto/exclusive-wait-flags/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-exclusive-wait-flags-rounds.md
+preservation.json,0,json,original_sha256,78ae76c7fc665538295d872513566fe14c678023819c80c7f094aa5120fe427d
+preservation.json,0,json,original_words,556
+preservation.json,0,json,current_words,389
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0
+preservation.json,0,json,existing_lessons_indexed.length,0

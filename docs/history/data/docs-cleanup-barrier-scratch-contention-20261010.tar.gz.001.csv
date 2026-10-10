@@ -1,0 +1,20 @@
+member,line_in_preview,record,key,value
+original-report.md,15,observation,text,"Result: 21 million operations, zero return errors or changes to nine"
+original-report.md,29,observation,text,"result accounting, interrupts and VM scheduling; host placement was"
+original-report.md,31,observation,text,summary; these costs do not isolate instruction latency.
+original-report.md,40,observation,text,"JIT bytes, consoles, verifier/kernel archives, all samples and summary. `-01/`"
+original-report.md,41,observation,text,"stopped after admission, before timing: a guessed internal map name failed."
+original-report.md,42,observation,text,Lookup by ELF section `.data` repaired setup; failed evidence remains.
+current-report.md,5,observation,text,"**Result:** 21 million operations, zero return errors/value changes across nine initialized words; CPUs preserved; four-worker intervals overlap. Stock admits 19 BPF instructions/98 JIT bytes; both disassemblies retain locked OR."
+current-report.md,15,observation,text,| Rule | Functions newly admitted | Differential test |
+current-report.md,21,observation,text,"First run admitted but stopped before timing: guessed `component.data` differed from libbpf's `componen.data`. ELF-section `.data` lookup repaired setup; [existing lesson](../../../docs/lessons/internal-data-map-section-lookup.md). [Failed raw](../../../results/px3-barrier-scratch-20261010-01/) retained; [successful compressed raw](../../../results/px3-barrier-scratch-20261010-02/) includes sources/build, native/BPF/JIT disassembly/bytes, consoles, verifier/kernel archives, samples/summary."
+preservation.json,0,json,original_path,experiments/proto/barrier-scratch-contention/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-barrier-scratch-contention-rounds.md
+preservation.json,0,json,original_sha256,58d1b09f978078ca195459c10caebad77725d40de670bcfe08b50077356611b3
+preservation.json,0,json,original_words,405
+preservation.json,0,json,current_words,340
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0
+preservation.json,0,json,existing_lessons_indexed.length,0

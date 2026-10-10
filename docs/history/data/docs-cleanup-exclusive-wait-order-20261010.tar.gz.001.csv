@@ -1,0 +1,14 @@
+member,line_in_preview,record,key,value
+original-report.md,28,observation,text,**Result.** All 24 cases passed and the module unloaded without warnings.
+original-report.md,57,observation,text,"build and compiler/QEMU logs, `commands.json`, `summary.txt`, `analysis.json`."
+current-report.md,23,observation,text,All 24 cases pass. Each first wake runs exactly one callback and consumes one
+current-report.md,41,observation,text,| Rule | Functions newly admitted | Differential test |
+preservation.json,0,json,original_path,experiments/proto/exclusive-wait-order/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-exclusive-wait-order-rounds.md
+preservation.json,0,json,original_sha256,5286a8a1488d3f90288af2b5b82e1a90abff57952e5166e8413b6198b37e46dc
+preservation.json,0,json,original_words,515
+preservation.json,0,json,current_words,369
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,changed_links_only_in_history,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0

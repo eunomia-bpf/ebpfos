@@ -1,0 +1,8 @@
+member,line_in_preview,record,key,value
+original-index.md,38,observation,text,| Cold error outlining prototype | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
+current-index.md,40,observation,text,| Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
+checks.json,0,json,original_words,494
+checks.json,0,json,current_words,472
+checks.json,0,json,all_record_links_preserved_in_order,true
+checks.json,0,json,compiler_runs,0
+checks.json,0,json,kvm_runs,0

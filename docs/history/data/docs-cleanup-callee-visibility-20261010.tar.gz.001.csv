@@ -1,0 +1,17 @@
+member,line_in_preview,record,key,value
+original-report.md,26,observation,text,oracle. The stock verifier admitted every program. Exact loaded JIT bytes and
+original-report.md,29,observation,text,**Result (2026-10-10).**
+original-report.md,58,observation,text,"bytes/disassembly, KVM serial/output, 606 samples and result JSON (about 1.8 MiB)."
+original-report.md,65,observation,text,Next question: how does outlining a cold error path change stock verifier
+current-report.md,41,observation,text,**Open:** effects of outlining cold error paths on verifier work/hot-path storage.
+current-report.md,43,observation,text,| Rule | Functions newly admitted | Differential test |
+preservation.json,0,json,original_path,experiments/proto/callee-visibility/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-callee-visibility-rounds.md
+preservation.json,0,json,original_sha256,e7349a95cd135435b13cefa2f9c25570634d96666b1e0b28e37c04192adc860b
+preservation.json,0,json,original_words,534
+preservation.json,0,json,current_words,388
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0
+preservation.json,0,json,existing_lessons_indexed.length,0

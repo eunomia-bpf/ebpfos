@@ -1,0 +1,20 @@
+member,line_in_preview,record,key,value
+original-report.md,21,observation,text,"**Result:** all 32 cases passed, including 16 controls with surviving old effects."
+original-report.md,23,observation,text,| Old-watch removal | DEL result | Watches after new ADD | Old events before/after new DEL | New events |
+original-report.md,51,observation,text,**Limits:** native Linux diagnostic; zero eBPF functions admitted. No code
+original-report.md,53,observation,text,"inherited/passed descriptors, sleeping consumer or edge-triggered/one-shot"
+current-report.md,9,observation,text,| Old-watch removal | DEL result | Watches after new ADD | Old events before/after new DEL | New events |
+current-report.md,21,observation,text,"All 32 cases pass, including 16 surviving-old-effect controls. Arm timers"
+current-report.md,40,observation,text,"passed descriptors, sleeping consumers and edge-triggered/one-shot watches"
+current-report.md,43,observation,text,| Rule | Functions newly admitted | Differential test |
+preservation.json,0,json,original_path,experiments/proto/epoll-timer-alias/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-epoll-timer-alias-rounds.md
+preservation.json,0,json,original_sha256,2a12fbfd6f9bdc5c4c606604c701e79b57ec7a1687a1f30e902b5e7be543668a
+preservation.json,0,json,original_words,552
+preservation.json,0,json,current_words,409
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0
+preservation.json,0,json,existing_lessons_indexed.length,1
+preservation.json,0,json,existing_lessons_indexed[0],lessons/px1-epoll-alias-watch-lifetime.md

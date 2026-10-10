@@ -1,0 +1,21 @@
+member,line_in_preview,record,key,value
+original-report.md,9,observation,text,"Time brackets are `lfence; rdtsc` and `rdtscp; lfence`, with no counter-read syscall between history and timing. Results are elapsed **TSC ticks, not hardware CPU cycles**; batch setup, calls, accumulation and the result store are included. For batch lengths 1/16/4,096, 101 rounds rotate fifteen cases and alternate self/changed-history measurement order. A zero-other-target case compares identical histories. No empty-bracket subtraction: paired differences use identical brackets."
+original-report.md,11,observation,text,"**Result:** All 66,560 varied unsigned input/word/guard-byte checks across 65 functions, 3,030 history sums and 3,030 timed sums matched the C++ oracle in KVM. Paired extra ticks for the *entire measured batch*, median (middle half of 101 pairs):"
+original-report.md,21,observation,text,"Self-history medians were 110–132 ticks for one call, 814 for sixteen, and 191,224 for 4,096. The sixteen-call penalties are 2.750 ticks/call for 1–8 other targets and 4.125 for 64. All recorded elapsed samples were multiples of 22 ticks; this observation does not identify the clock or hardware mechanism. One-call measurements cannot resolve a smaller penalty."
+original-report.md,23,observation,text,"The long 64-target result is 0.559 extra ticks/call overall, with a broad spread. Its three consecutive trial groups had medians 1,738/2,332/1,331 extra ticks; the final group's middle half crossed zero (-1,562 to 4,972). The long identical-history control also had a broad spread. This is not a stable universal per-call price."
+original-report.md,27,observation,text,"**Raw:** [results/proto-native-call-history-20261010/](../../../results/proto-native-call-history-20261010/) (~1.6 MiB, compressed): compiler/build commands, frozen measurement sources, object/executable, relocation and linked disassembly, function addresses, KVM identity/serial, every timing sample and summary. The canonical image was read in place; no IR, BTF or image copy and no whole-image batch."
+current-report.md,7,observation,text,"Brackets `lfence; rdtsc` / `rdtscp; lfence`, no intervening counter syscall. Elapsed **TSC ticks, not CPU cycles**; timed setup/calls/accumulation/store included. For 1/16/4,096-call batches, 101 rounds rotate fifteen cases/alternate pair order. Zero foreign targets compares identical histories; paired brackets, no empty-bracket subtraction."
+current-report.md,9,observation,text,"**Result:** 66,560 varied unsigned input/word/guard checks, 3,030 history sums and 3,030 timed sums match C++ oracle. Extra ticks per entire batch; median (middle half):"
+current-report.md,19,observation,text,"Self medians: 110–132/814/191,224 ticks for 1/16/4,096 calls. Sixteen-call penalties: 2.750 ticks/call (1–8 targets), 4.125 (64). All elapsed samples multiples of 22; no clock-mechanism inference; smaller one-call penalties unresolved. Long 64-target median 0.559 ticks/call; trial-group medians 1,738/2,332/1,331 ticks, final middle half −1,562–4,972. Long identical-history control also broad: no universal price."
+current-report.md,21,observation,text,| Rule | Functions newly admitted | Differential test |
+current-report.md,27,observation,text,"[Compressed raw](../../../results/proto-native-call-history-20261010/) (~1.6 MiB): sources/build, object/executable, relocations/disassembly/addresses, KVM identity/serial, every sample/summary. Canonical image read in place; no input copies/full batch. [Full report/reproduction/next question](../../../docs/history/2026-10-10-proto-native-call-history-rounds.md). [Preservation audit](../../../results/docs-cleanup-native-call-history-20261010.tar.gz)."
+preservation.json,0,json,original_path,experiments/proto/native-call-history/README.md
+preservation.json,0,json,history_path,docs/history/2026-10-10-proto-native-call-history-rounds.md
+preservation.json,0,json,original_sha256,c9a9d7baabf95273b7893df8f251f8e6337bcd6bbd112e6580a9b5a2b2878a45
+preservation.json,0,json,original_words,684
+preservation.json,0,json,current_words,425
+preservation.json,0,json,full_source_retained,true
+preservation.json,0,json,existing_path_retained,true
+preservation.json,0,json,new_compiler_runs,0
+preservation.json,0,json,new_kvm_runs,0
+preservation.json,0,json,existing_lessons_indexed.length,0
