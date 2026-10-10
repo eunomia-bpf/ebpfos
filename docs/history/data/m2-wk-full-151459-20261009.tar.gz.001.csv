@@ -622,3 +622,6 @@ m2-wk-full-151459-20261009.tar.gz:artifact-counts,0,json,extensions..md,1
 m2-wk-full-151459-20261009.tar.gz:artifact-counts,0,json,extensions..json,2
 m2-wk-full-151459-20261009.tar.gz:artifact-counts,0,json,extensions..tsv,3
 m2-wk-full-151459-20261009.tar.gz:artifact-counts,0,json,extensions..py,4
+m2-wk-full-151459-20261009.tar.gz,0,retention,raw_availability,removed by another lane after evidence publication; no M2 deletion
+m2-wk-full-151459-20261009.tar.gz,0,retention,publication_before_removal,530d8444
+m2-wk-full-151459-20261009.tar.gz,0,retention,published_retirement_record,463afa40c
