@@ -215,7 +215,7 @@ def inspect(names):
                 # Tables and JSON are parsed in later reviewed extraction;
                 # preserve a preview with explicit head/tail boundaries here.
                 structured_text = base.endswith((".json", ".jsonl", ".csv", ".tsv"))
-                observations.append((member_name, "text", content if structured_text or len(content) <= 12000
+                observations.append((member_name, "text", content if structured_text or base.endswith((".log", ".txt")) or len(content) <= 12000
                                      else content[:6000] + "\n[preview omits middle]\n" + content[-6000:]))
             if path.name.endswith((".tar.gz", ".tar.xz")):
                 with tarfile.open(path, "r|*") as archive:
@@ -232,7 +232,7 @@ def inspect(names):
             else:
                 read_member(name, path.stat().st_size, lambda: path.open("rb"))
         output = Path("/tmp") / ("ebpfos-da-" + name.replace("/", "_") + ".json")
-        output.write_text(json.dumps({"run": name, "members": members, "observations": observations}, indent=2))
+        output.write_text(json.dumps({"run": name, "inspection_version": 2, "members": members, "observations": observations}, indent=2))
         print(name, len(members), "members;", len(observations), "text observations;", output, flush=True)
 
 
@@ -435,9 +435,12 @@ def analyze(names):
                       "Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. "
                       "The observations do not enlarge the original experiment's claim or establish whole-kernel boot, "
                       "universal interleavings or a proof of semantic equivalence.", ""]
+        coordinate = ("Selected logs up to 2 MB were read in full; the CSV line column identifies their source lines. "
+                      if data.get("inspection_version", 1) >= 2 else
+                      "Log extracts use bounded head/tail previews; the CSV coordinates refer to those previews. ")
         lines += [f"Inspection listed {len(data['members']):,} regular files and read "
                   f"{len(data['observations']):,} selected text members. Images, IR, BTF and objects were not copied. "
-                  "Log extracts use bounded head/tail previews; the CSV coordinates refer to those previews. "
+                  + coordinate +
                   "They preserve key observations rather than large raw logs.", ""]
         if limitations:
             lines += ["Extraction limitations; raw is retained for further review:", ""]
