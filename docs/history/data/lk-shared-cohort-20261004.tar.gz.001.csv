@@ -357,6 +357,16 @@ lk-shared-cohort-20261004/vma-static/calls.tsv,0,json,small_rows[14].length,3
 lk-shared-cohort-20261004/vma-static/calls.tsv,0,json,small_rows[14][0],ebpfos_function_output
 lk-shared-cohort-20261004/vma-static/calls.tsv,0,json,small_rows[14][1],bpf_ebpfos_function_output
 lk-shared-cohort-20261004/vma-static/calls.tsv,0,json,small_rows[14][2],import_boundary
+lk-shared-cohort-20261004/linked-five-composed/console.log,321,repeated_observation,occurrences,2
+lk-shared-cohort-20261004/linked-five-composed/console.log,321,repeated_observation,last_source_line,2915
+lk-shared-cohort-20261004/linked-five-composed/console.log,385,repeated_observation,occurrences,7
+lk-shared-cohort-20261004/linked-five-composed/console.log,385,repeated_observation,last_source_line,3238
+lk-shared-cohort-20261004/linked-five-composed/console.log,386,repeated_observation,occurrences,7
+lk-shared-cohort-20261004/linked-five-composed/console.log,386,repeated_observation,last_source_line,3239
+lk-shared-cohort-20261004/linked-five-composed/console.log,3263,repeated_observation,occurrences,3
+lk-shared-cohort-20261004/linked-five-composed/console.log,3263,repeated_observation,last_source_line,3492
+lk-shared-cohort-20261004/linked-five-composed/console.log,3341,repeated_observation,occurrences,3
+lk-shared-cohort-20261004/linked-five-composed/console.log,3341,repeated_observation,last_source_line,3537
 lk-shared-cohort-20261004/linked-five-composed/console.log,9,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
 lk-shared-cohort-20261004/linked-five-composed/console.log,11,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
 lk-shared-cohort-20261004/linked-five-composed/console.log,114,observation,text,stack depth 0+0+0
@@ -365,39 +375,34 @@ lk-shared-cohort-20261004/linked-five-composed/console.log,321,observation,text,
 lk-shared-cohort-20261004/linked-five-composed/console.log,322,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
 lk-shared-cohort-20261004/linked-five-composed/console.log,385,observation,text,stack depth 8
 lk-shared-cohort-20261004/linked-five-composed/console.log,386,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-lk-shared-cohort-20261004/linked-five-composed/console.log,452,observation,text,stack depth 8
-lk-shared-cohort-20261004/linked-five-composed/console.log,453,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
 lk-shared-cohort-20261004/linked-five-composed/console.log,1313,observation,text,stack depth 0+0+0+0+0
 lk-shared-cohort-20261004/linked-five-composed/console.log,1314,observation,text,processed 160 insns (limit 1000000) max_states_per_insn 1 total_states 17 peak_states 17 mark_read 0
 lk-shared-cohort-20261004/linked-five-composed/console.log,2362,observation,text,stack depth 0+0+16+0+0
 lk-shared-cohort-20261004/linked-five-composed/console.log,2363,observation,text,processed 224 insns (limit 1000000) max_states_per_insn 1 total_states 23 peak_states 23 mark_read 0
-lk-shared-cohort-20261004/linked-five-composed/console.log,2915,observation,text,stack depth 0+0+0+0
 lk-shared-cohort-20261004/linked-five-composed/console.log,2916,observation,text,processed 133 insns (limit 1000000) max_states_per_insn 0 total_states 12 peak_states 12 mark_read 0
-lk-shared-cohort-20261004/linked-five-composed/console.log,2980,observation,text,stack depth 8
-lk-shared-cohort-20261004/linked-five-composed/console.log,2981,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-lk-shared-cohort-20261004/linked-five-composed/console.log,3042,observation,text,stack depth 8
-lk-shared-cohort-20261004/linked-five-composed/console.log,3043,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-lk-shared-cohort-20261004/linked-five-composed/console.log,3109,observation,text,stack depth 8
-lk-shared-cohort-20261004/linked-five-composed/console.log,3110,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-lk-shared-cohort-20261004/linked-five-composed/console.log,3171,observation,text,stack depth 8
-lk-shared-cohort-20261004/linked-five-composed/console.log,3172,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-lk-shared-cohort-20261004/linked-five-composed/console.log,3238,observation,text,stack depth 8
-lk-shared-cohort-20261004/linked-five-composed/console.log,3239,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+lk-shared-cohort-20261004/linked-five-composed/console.log,3252,observation,text,LK_PUBLISH expected=0 epoch=1 roles=2 rc=0 errno=0
+lk-shared-cohort-20261004/linked-five-composed/console.log,3252,field,expected,0
+lk-shared-cohort-20261004/linked-five-composed/console.log,3252,field,epoch,1
+lk-shared-cohort-20261004/linked-five-composed/console.log,3252,field,roles,2
+lk-shared-cohort-20261004/linked-five-composed/console.log,3252,field,rc,0
+lk-shared-cohort-20261004/linked-five-composed/console.log,3252,field,errno,0
+lk-shared-cohort-20261004/linked-five-composed/console.log,3253,observation,text,LK_PUBLISH expected=0 epoch=1 roles=3 rc=0 errno=0
+lk-shared-cohort-20261004/linked-five-composed/console.log,3253,field,expected,0
+lk-shared-cohort-20261004/linked-five-composed/console.log,3253,field,epoch,1
+lk-shared-cohort-20261004/linked-five-composed/console.log,3253,field,roles,3
+lk-shared-cohort-20261004/linked-five-composed/console.log,3253,field,rc,0
+lk-shared-cohort-20261004/linked-five-composed/console.log,3253,field,errno,0
 lk-shared-cohort-20261004/linked-five-composed/console.log,3263,observation,text,libbpf: BTF loading error: -EINVAL
 lk-shared-cohort-20261004/linked-five-composed/console.log,3338,observation,text,[24] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
 lk-shared-cohort-20261004/linked-five-composed/console.log,3338,field,type_id,0
 lk-shared-cohort-20261004/linked-five-composed/console.log,3338,field,linkage,1
 lk-shared-cohort-20261004/linked-five-composed/console.log,3341,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-lk-shared-cohort-20261004/linked-five-composed/console.log,3382,observation,text,libbpf: BTF loading error: -EINVAL
 lk-shared-cohort-20261004/linked-five-composed/console.log,3448,observation,text,[47] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
 lk-shared-cohort-20261004/linked-five-composed/console.log,3448,field,type_id,0
 lk-shared-cohort-20261004/linked-five-composed/console.log,3448,field,linkage,1
-lk-shared-cohort-20261004/linked-five-composed/console.log,3451,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-lk-shared-cohort-20261004/linked-five-composed/console.log,3492,observation,text,libbpf: BTF loading error: -EINVAL
 lk-shared-cohort-20261004/linked-five-composed/console.log,3534,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
 lk-shared-cohort-20261004/linked-five-composed/console.log,3534,field,type_id,0
 lk-shared-cohort-20261004/linked-five-composed/console.log,3534,field,linkage,1
-lk-shared-cohort-20261004/linked-five-composed/console.log,3537,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
 lk-shared-cohort-20261004/vma-left-static-kvm/console.log,9,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
 lk-shared-cohort-20261004/vma-left-static-kvm/console.log,11,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
 lk-shared-cohort-20261004/vma-left-static-kvm/console.log,16,observation,text,libbpf: prog 'lk_can_vma_merge_left_entry': BPF program load failed: -EINVAL
@@ -414,6 +419,8 @@ lk-shared-cohort-20261004/vma-global-kvm/console.log,17,observation,text,libbpf:
 lk-shared-cohort-20261004/vma-global-kvm/console.log,368,observation,text,Caller passes invalid args into func#2 ('can_vma_merge_left')
 lk-shared-cohort-20261004/vma-global-kvm/console.log,370,observation,text,stack depth 0+0+0+0+0
 lk-shared-cohort-20261004/vma-global-kvm/console.log,371,observation,text,processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+lk-shared-cohort-20261004/vma-left-helper-static-kvm/console.log,868,repeated_observation,occurrences,2
+lk-shared-cohort-20261004/vma-left-helper-static-kvm/console.log,868,repeated_observation,last_source_line,1292
 lk-shared-cohort-20261004/vma-left-helper-static-kvm/console.log,8,observation,text,"Booting from ROM...ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
 lk-shared-cohort-20261004/vma-left-helper-static-kvm/console.log,10,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
 lk-shared-cohort-20261004/vma-left-helper-static-kvm/console.log,15,observation,text,libbpf: prog 'lk_can_vma_merge_right_entry': BPF program load failed: -EINVAL
@@ -422,8 +429,27 @@ lk-shared-cohort-20261004/vma-left-helper-static-kvm/console.log,17,observation,
 lk-shared-cohort-20261004/vma-left-helper-static-kvm/console.log,868,observation,text,stack depth 0+0+0+0+0
 lk-shared-cohort-20261004/vma-left-helper-static-kvm/console.log,869,observation,text,processed 160 insns (limit 1000000) max_states_per_insn 1 total_states 17 peak_states 17 mark_read 0
 lk-shared-cohort-20261004/vma-left-helper-static-kvm/console.log,1290,observation,text,Caller passes invalid args into func#2 ('can_vma_merge_right')
-lk-shared-cohort-20261004/vma-left-helper-static-kvm/console.log,1292,observation,text,stack depth 0+0+0+0+0
 lk-shared-cohort-20261004/vma-left-helper-static-kvm/console.log,1293,observation,text,processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+lk-shared-cohort-20261004/vma-static-composed/console.log,866,repeated_observation,occurrences,4
+lk-shared-cohort-20261004/vma-static-composed/console.log,866,repeated_observation,last_source_line,9656
+lk-shared-cohort-20261004/vma-static-composed/console.log,867,repeated_observation,occurrences,4
+lk-shared-cohort-20261004/vma-static-composed/console.log,867,repeated_observation,last_source_line,9657
+lk-shared-cohort-20261004/vma-static-composed/console.log,1915,repeated_observation,occurrences,4
+lk-shared-cohort-20261004/vma-static-composed/console.log,1915,repeated_observation,last_source_line,10705
+lk-shared-cohort-20261004/vma-static-composed/console.log,1916,repeated_observation,occurrences,4
+lk-shared-cohort-20261004/vma-static-composed/console.log,1916,repeated_observation,last_source_line,10706
+lk-shared-cohort-20261004/vma-static-composed/console.log,2468,repeated_observation,occurrences,4
+lk-shared-cohort-20261004/vma-static-composed/console.log,2468,repeated_observation,last_source_line,11258
+lk-shared-cohort-20261004/vma-static-composed/console.log,2469,repeated_observation,occurrences,4
+lk-shared-cohort-20261004/vma-static-composed/console.log,2469,repeated_observation,last_source_line,11259
+lk-shared-cohort-20261004/vma-static-composed/console.log,2533,repeated_observation,occurrences,20
+lk-shared-cohort-20261004/vma-static-composed/console.log,2533,repeated_observation,last_source_line,11581
+lk-shared-cohort-20261004/vma-static-composed/console.log,2534,repeated_observation,occurrences,20
+lk-shared-cohort-20261004/vma-static-composed/console.log,2534,repeated_observation,last_source_line,11582
+lk-shared-cohort-20261004/vma-static-composed/console.log,2815,repeated_observation,occurrences,3
+lk-shared-cohort-20261004/vma-static-composed/console.log,2815,repeated_observation,last_source_line,3044
+lk-shared-cohort-20261004/vma-static-composed/console.log,2893,repeated_observation,occurrences,3
+lk-shared-cohort-20261004/vma-static-composed/console.log,2893,repeated_observation,last_source_line,3089
 lk-shared-cohort-20261004/vma-static-composed/console.log,9,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
 lk-shared-cohort-20261004/vma-static-composed/console.log,11,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
 lk-shared-cohort-20261004/vma-static-composed/console.log,866,observation,text,stack depth 0+0+0+0+0
@@ -434,61 +460,35 @@ lk-shared-cohort-20261004/vma-static-composed/console.log,2468,observation,text,
 lk-shared-cohort-20261004/vma-static-composed/console.log,2469,observation,text,processed 133 insns (limit 1000000) max_states_per_insn 0 total_states 12 peak_states 12 mark_read 0
 lk-shared-cohort-20261004/vma-static-composed/console.log,2533,observation,text,stack depth 8
 lk-shared-cohort-20261004/vma-static-composed/console.log,2534,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-lk-shared-cohort-20261004/vma-static-composed/console.log,2595,observation,text,stack depth 8
-lk-shared-cohort-20261004/vma-static-composed/console.log,2596,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-lk-shared-cohort-20261004/vma-static-composed/console.log,2662,observation,text,stack depth 8
-lk-shared-cohort-20261004/vma-static-composed/console.log,2663,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-lk-shared-cohort-20261004/vma-static-composed/console.log,2724,observation,text,stack depth 8
-lk-shared-cohort-20261004/vma-static-composed/console.log,2725,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-lk-shared-cohort-20261004/vma-static-composed/console.log,2791,observation,text,stack depth 8
-lk-shared-cohort-20261004/vma-static-composed/console.log,2792,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+lk-shared-cohort-20261004/vma-static-composed/console.log,2805,observation,text,LK_PUBLISH expected=0 epoch=1 roles=3 rc=0 errno=0
+lk-shared-cohort-20261004/vma-static-composed/console.log,2805,field,expected,0
+lk-shared-cohort-20261004/vma-static-composed/console.log,2805,field,epoch,1
+lk-shared-cohort-20261004/vma-static-composed/console.log,2805,field,roles,3
+lk-shared-cohort-20261004/vma-static-composed/console.log,2805,field,rc,0
+lk-shared-cohort-20261004/vma-static-composed/console.log,2805,field,errno,0
 lk-shared-cohort-20261004/vma-static-composed/console.log,2815,observation,text,libbpf: BTF loading error: -EINVAL
 lk-shared-cohort-20261004/vma-static-composed/console.log,2890,observation,text,[24] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
 lk-shared-cohort-20261004/vma-static-composed/console.log,2890,field,type_id,0
 lk-shared-cohort-20261004/vma-static-composed/console.log,2890,field,linkage,1
 lk-shared-cohort-20261004/vma-static-composed/console.log,2893,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-lk-shared-cohort-20261004/vma-static-composed/console.log,2934,observation,text,libbpf: BTF loading error: -EINVAL
 lk-shared-cohort-20261004/vma-static-composed/console.log,3000,observation,text,[47] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
 lk-shared-cohort-20261004/vma-static-composed/console.log,3000,field,type_id,0
 lk-shared-cohort-20261004/vma-static-composed/console.log,3000,field,linkage,1
-lk-shared-cohort-20261004/vma-static-composed/console.log,3003,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-lk-shared-cohort-20261004/vma-static-composed/console.log,3044,observation,text,libbpf: BTF loading error: -EINVAL
 lk-shared-cohort-20261004/vma-static-composed/console.log,3086,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
 lk-shared-cohort-20261004/vma-static-composed/console.log,3086,field,type_id,0
 lk-shared-cohort-20261004/vma-static-composed/console.log,3086,field,linkage,1
-lk-shared-cohort-20261004/vma-static-composed/console.log,3089,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-lk-shared-cohort-20261004/vma-static-composed/console.log,4002,observation,text,stack depth 0+0+0+0+0
-lk-shared-cohort-20261004/vma-static-composed/console.log,4003,observation,text,processed 160 insns (limit 1000000) max_states_per_insn 1 total_states 17 peak_states 17 mark_read 0
-lk-shared-cohort-20261004/vma-static-composed/console.log,5051,observation,text,stack depth 0+0+16+0+0
-lk-shared-cohort-20261004/vma-static-composed/console.log,5052,observation,text,processed 224 insns (limit 1000000) max_states_per_insn 1 total_states 23 peak_states 23 mark_read 0
-lk-shared-cohort-20261004/vma-static-composed/console.log,5604,observation,text,stack depth 0+0+0+0
-lk-shared-cohort-20261004/vma-static-composed/console.log,5605,observation,text,processed 133 insns (limit 1000000) max_states_per_insn 0 total_states 12 peak_states 12 mark_read 0
-lk-shared-cohort-20261004/vma-static-composed/console.log,5669,observation,text,stack depth 8
-lk-shared-cohort-20261004/vma-static-composed/console.log,5670,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-lk-shared-cohort-20261004/vma-static-composed/console.log,5731,observation,text,stack depth 8
-lk-shared-cohort-20261004/vma-static-composed/console.log,5732,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-lk-shared-cohort-20261004/vma-static-composed/console.log,5798,observation,text,stack depth 8
-lk-shared-cohort-20261004/vma-static-composed/console.log,5799,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-lk-shared-cohort-20261004/vma-static-composed/console.log,5860,observation,text,stack depth 8
-lk-shared-cohort-20261004/vma-static-composed/console.log,5861,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-lk-shared-cohort-20261004/vma-static-composed/console.log,5927,observation,text,stack depth 8
-lk-shared-cohort-20261004/vma-static-composed/console.log,5928,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-lk-shared-cohort-20261004/vma-static-composed/console.log,6829,observation,text,stack depth 0+0+0+0+0
-lk-shared-cohort-20261004/vma-static-composed/console.log,6830,observation,text,processed 160 insns (limit 1000000) max_states_per_insn 1 total_states 17 peak_states 17 mark_read 0
-lk-shared-cohort-20261004/vma-static-composed/console.log,7878,observation,text,stack depth 0+0+16+0+0
-lk-shared-cohort-20261004/vma-static-composed/console.log,7879,observation,text,processed 224 insns (limit 1000000) max_states_per_insn 1 total_states 23 peak_states 23 mark_read 0
-lk-shared-cohort-20261004/vma-static-composed/console.log,8431,observation,text,stack depth 0+0+0+0
-lk-shared-cohort-20261004/vma-static-composed/console.log,8432,observation,text,processed 133 insns (limit 1000000) max_states_per_insn 0 total_states 12 peak_states 12 mark_read 0
-lk-shared-cohort-20261004/vma-static-composed/console.log,8496,observation,text,stack depth 8
-lk-shared-cohort-20261004/vma-static-composed/console.log,8497,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-lk-shared-cohort-20261004/vma-static-composed/console.log,8558,observation,text,stack depth 8
-lk-shared-cohort-20261004/vma-static-composed/console.log,8559,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-lk-shared-cohort-20261004/vma-static-composed/console.log,8625,observation,text,stack depth 8
-lk-shared-cohort-20261004/vma-static-composed/console.log,8626,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-lk-shared-cohort-20261004/vma-static-composed/console.log,8687,observation,text,stack depth 8
-lk-shared-cohort-20261004/vma-static-composed/console.log,8688,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-lk-shared-cohort-20261004/vma-static-composed/console.log,8754,observation,text,stack depth 8
-lk-shared-cohort-20261004/vma-static-composed/console.log,8755,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+lk-shared-cohort-20261004/vma-static-composed/console.log,5937,observation,text,LK_PUBLISH expected=1 epoch=2 roles=3 rc=0 errno=0
+lk-shared-cohort-20261004/vma-static-composed/console.log,5937,field,expected,1
+lk-shared-cohort-20261004/vma-static-composed/console.log,5937,field,epoch,2
+lk-shared-cohort-20261004/vma-static-composed/console.log,5937,field,roles,3
+lk-shared-cohort-20261004/vma-static-composed/console.log,5937,field,rc,0
+lk-shared-cohort-20261004/vma-static-composed/console.log,5937,field,errno,0
+lk-shared-cohort-20261004/vma-static-composed/console.log,8764,observation,text,LK_PUBLISH expected=0 epoch=3 roles=3 rc=-1 errno=116
+lk-shared-cohort-20261004/vma-static-composed/console.log,8764,field,expected,0
+lk-shared-cohort-20261004/vma-static-composed/console.log,8764,field,epoch,3
+lk-shared-cohort-20261004/vma-static-composed/console.log,8764,field,roles,3
+lk-shared-cohort-20261004/vma-static-composed/console.log,8764,field,rc,-1
+lk-shared-cohort-20261004/vma-static-composed/console.log,8764,field,errno,116
 lk-shared-cohort-20261004/vma-static-composed/console.log,8769,observation,text,LK_COMPOSED phase=stale-rejected symbol=can_vma_merge_left calls=30 fallbacks=0 epoch=2 provider=57
 lk-shared-cohort-20261004/vma-static-composed/console.log,8769,field,phase,stale-rejected
 lk-shared-cohort-20261004/vma-static-composed/console.log,8769,field,symbol,can_vma_merge_left
@@ -707,22 +707,12 @@ lk-shared-cohort-20261004/vma-static-composed/console.log,8803,field,exercised,2
 lk-shared-cohort-20261004/vma-static-composed/console.log,8803,field,calls,980
 lk-shared-cohort-20261004/vma-static-composed/console.log,8803,field,fallbacks,0
 lk-shared-cohort-20261004/vma-static-composed/console.log,8803,field,native_imports,0
-lk-shared-cohort-20261004/vma-static-composed/console.log,9656,observation,text,stack depth 0+0+0+0+0
-lk-shared-cohort-20261004/vma-static-composed/console.log,9657,observation,text,processed 160 insns (limit 1000000) max_states_per_insn 1 total_states 17 peak_states 17 mark_read 0
-lk-shared-cohort-20261004/vma-static-composed/console.log,10705,observation,text,stack depth 0+0+16+0+0
-lk-shared-cohort-20261004/vma-static-composed/console.log,10706,observation,text,processed 224 insns (limit 1000000) max_states_per_insn 1 total_states 23 peak_states 23 mark_read 0
-lk-shared-cohort-20261004/vma-static-composed/console.log,11258,observation,text,stack depth 0+0+0+0
-lk-shared-cohort-20261004/vma-static-composed/console.log,11259,observation,text,processed 133 insns (limit 1000000) max_states_per_insn 0 total_states 12 peak_states 12 mark_read 0
-lk-shared-cohort-20261004/vma-static-composed/console.log,11323,observation,text,stack depth 8
-lk-shared-cohort-20261004/vma-static-composed/console.log,11324,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-lk-shared-cohort-20261004/vma-static-composed/console.log,11385,observation,text,stack depth 8
-lk-shared-cohort-20261004/vma-static-composed/console.log,11386,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-lk-shared-cohort-20261004/vma-static-composed/console.log,11452,observation,text,stack depth 8
-lk-shared-cohort-20261004/vma-static-composed/console.log,11453,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-lk-shared-cohort-20261004/vma-static-composed/console.log,11514,observation,text,stack depth 8
-lk-shared-cohort-20261004/vma-static-composed/console.log,11515,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-lk-shared-cohort-20261004/vma-static-composed/console.log,11581,observation,text,stack depth 8
-lk-shared-cohort-20261004/vma-static-composed/console.log,11582,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+lk-shared-cohort-20261004/vma-static-composed/console.log,11591,observation,text,LK_PUBLISH expected=2 epoch=3 roles=3 rc=0 errno=0
+lk-shared-cohort-20261004/vma-static-composed/console.log,11591,field,expected,2
+lk-shared-cohort-20261004/vma-static-composed/console.log,11591,field,epoch,3
+lk-shared-cohort-20261004/vma-static-composed/console.log,11591,field,roles,3
+lk-shared-cohort-20261004/vma-static-composed/console.log,11591,field,rc,0
+lk-shared-cohort-20261004/vma-static-composed/console.log,11591,field,errno,0
 lk-shared-cohort-20261004/vma-static-composed/console.log,11631,observation,text,LK_EPOCH_PASS importer_routes_reloaded=0
 lk-shared-cohort-20261004/vma-static-composed/console.log,11631,field,importer_routes_reloaded,0
 lk-shared-cohort-20261004/vma-static-composed/summary.json,0,json,raw_console,results/lk-shared-cohort-20261004/vma-static-composed/console.log
@@ -1124,6 +1114,22 @@ lk-shared-cohort-20261004/vma-static-composed/summary.json,0,json,reference_cost
 lk-shared-cohort-20261004/vma-static-composed/summary.json,0,json,reference_cost_ns.s_native_boundary[0],141
 lk-shared-cohort-20261004/vma-static-composed/summary.json,0,json,reference_cost_ns.s_native_boundary[1],149
 lk-shared-cohort-20261004/vma-static-composed/summary.json,0,json,reference_costs_same_image,false
+lk-shared-cohort-20261004/linked-five-final/console.log,114,repeated_observation,occurrences,4
+lk-shared-cohort-20261004/linked-five-final/console.log,114,repeated_observation,last_source_line,4668
+lk-shared-cohort-20261004/linked-five-final/console.log,115,repeated_observation,occurrences,4
+lk-shared-cohort-20261004/linked-five-final/console.log,115,repeated_observation,last_source_line,4669
+lk-shared-cohort-20261004/linked-five-final/console.log,321,repeated_observation,occurrences,5
+lk-shared-cohort-20261004/linked-five-final/console.log,321,repeated_observation,last_source_line,4875
+lk-shared-cohort-20261004/linked-five-final/console.log,322,repeated_observation,occurrences,4
+lk-shared-cohort-20261004/linked-five-final/console.log,322,repeated_observation,last_source_line,4876
+lk-shared-cohort-20261004/linked-five-final/console.log,385,repeated_observation,occurrences,13
+lk-shared-cohort-20261004/linked-five-final/console.log,385,repeated_observation,last_source_line,5006
+lk-shared-cohort-20261004/linked-five-final/console.log,386,repeated_observation,occurrences,13
+lk-shared-cohort-20261004/linked-five-final/console.log,386,repeated_observation,last_source_line,5007
+lk-shared-cohort-20261004/linked-five-final/console.log,3263,repeated_observation,occurrences,3
+lk-shared-cohort-20261004/linked-five-final/console.log,3263,repeated_observation,last_source_line,3487
+lk-shared-cohort-20261004/linked-five-final/console.log,3341,repeated_observation,occurrences,3
+lk-shared-cohort-20261004/linked-five-final/console.log,3341,repeated_observation,last_source_line,3532
 lk-shared-cohort-20261004/linked-five-final/console.log,9,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
 lk-shared-cohort-20261004/linked-five-final/console.log,11,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
 lk-shared-cohort-20261004/linked-five-final/console.log,114,observation,text,stack depth 0+0+0
@@ -1132,55 +1138,46 @@ lk-shared-cohort-20261004/linked-five-final/console.log,321,observation,text,sta
 lk-shared-cohort-20261004/linked-five-final/console.log,322,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
 lk-shared-cohort-20261004/linked-five-final/console.log,385,observation,text,stack depth 8
 lk-shared-cohort-20261004/linked-five-final/console.log,386,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-lk-shared-cohort-20261004/linked-five-final/console.log,452,observation,text,stack depth 8
-lk-shared-cohort-20261004/linked-five-final/console.log,453,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
 lk-shared-cohort-20261004/linked-five-final/console.log,1313,observation,text,stack depth 0+0+0+0+0
 lk-shared-cohort-20261004/linked-five-final/console.log,1314,observation,text,processed 160 insns (limit 1000000) max_states_per_insn 1 total_states 17 peak_states 17 mark_read 0
 lk-shared-cohort-20261004/linked-five-final/console.log,2362,observation,text,stack depth 0+0+16+0+0
 lk-shared-cohort-20261004/linked-five-final/console.log,2363,observation,text,processed 224 insns (limit 1000000) max_states_per_insn 1 total_states 23 peak_states 23 mark_read 0
-lk-shared-cohort-20261004/linked-five-final/console.log,2915,observation,text,stack depth 0+0+0+0
 lk-shared-cohort-20261004/linked-five-final/console.log,2916,observation,text,processed 133 insns (limit 1000000) max_states_per_insn 0 total_states 12 peak_states 12 mark_read 0
-lk-shared-cohort-20261004/linked-five-final/console.log,2980,observation,text,stack depth 8
-lk-shared-cohort-20261004/linked-five-final/console.log,2981,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-lk-shared-cohort-20261004/linked-five-final/console.log,3042,observation,text,stack depth 8
-lk-shared-cohort-20261004/linked-five-final/console.log,3043,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-lk-shared-cohort-20261004/linked-five-final/console.log,3109,observation,text,stack depth 8
-lk-shared-cohort-20261004/linked-five-final/console.log,3110,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-lk-shared-cohort-20261004/linked-five-final/console.log,3171,observation,text,stack depth 8
-lk-shared-cohort-20261004/linked-five-final/console.log,3172,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-lk-shared-cohort-20261004/linked-five-final/console.log,3238,observation,text,stack depth 8
-lk-shared-cohort-20261004/linked-five-final/console.log,3239,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+lk-shared-cohort-20261004/linked-five-final/console.log,3252,observation,text,LK_PUBLISH expected=0 epoch=1 roles=2 rc=0 errno=0
+lk-shared-cohort-20261004/linked-five-final/console.log,3252,field,expected,0
+lk-shared-cohort-20261004/linked-five-final/console.log,3252,field,epoch,1
+lk-shared-cohort-20261004/linked-five-final/console.log,3252,field,roles,2
+lk-shared-cohort-20261004/linked-five-final/console.log,3252,field,rc,0
+lk-shared-cohort-20261004/linked-five-final/console.log,3252,field,errno,0
+lk-shared-cohort-20261004/linked-five-final/console.log,3253,observation,text,LK_PUBLISH expected=0 epoch=1 roles=3 rc=0 errno=0
+lk-shared-cohort-20261004/linked-five-final/console.log,3253,field,expected,0
+lk-shared-cohort-20261004/linked-five-final/console.log,3253,field,epoch,1
+lk-shared-cohort-20261004/linked-five-final/console.log,3253,field,roles,3
+lk-shared-cohort-20261004/linked-five-final/console.log,3253,field,rc,0
+lk-shared-cohort-20261004/linked-five-final/console.log,3253,field,errno,0
 lk-shared-cohort-20261004/linked-five-final/console.log,3263,observation,text,libbpf: BTF loading error: -EINVAL
 lk-shared-cohort-20261004/linked-five-final/console.log,3338,observation,text,[24] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
 lk-shared-cohort-20261004/linked-five-final/console.log,3338,field,type_id,0
 lk-shared-cohort-20261004/linked-five-final/console.log,3338,field,linkage,1
 lk-shared-cohort-20261004/linked-five-final/console.log,3341,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-lk-shared-cohort-20261004/linked-five-final/console.log,3382,observation,text,libbpf: BTF loading error: -EINVAL
 lk-shared-cohort-20261004/linked-five-final/console.log,3448,observation,text,[47] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
 lk-shared-cohort-20261004/linked-five-final/console.log,3448,field,type_id,0
 lk-shared-cohort-20261004/linked-five-final/console.log,3448,field,linkage,1
-lk-shared-cohort-20261004/linked-five-final/console.log,3451,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-lk-shared-cohort-20261004/linked-five-final/console.log,3487,observation,text,libbpf: BTF loading error: -EINVAL
 lk-shared-cohort-20261004/linked-five-final/console.log,3529,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
 lk-shared-cohort-20261004/linked-five-final/console.log,3529,field,type_id,0
 lk-shared-cohort-20261004/linked-five-final/console.log,3529,field,linkage,1
-lk-shared-cohort-20261004/linked-five-final/console.log,3532,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-lk-shared-cohort-20261004/linked-five-final/console.log,3690,observation,text,stack depth 0+0+0
-lk-shared-cohort-20261004/linked-five-final/console.log,3691,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-lk-shared-cohort-20261004/linked-five-final/console.log,3897,observation,text,stack depth 0+0+0+0
-lk-shared-cohort-20261004/linked-five-final/console.log,3898,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-lk-shared-cohort-20261004/linked-five-final/console.log,3961,observation,text,stack depth 8
-lk-shared-cohort-20261004/linked-five-final/console.log,3962,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-lk-shared-cohort-20261004/linked-five-final/console.log,4028,observation,text,stack depth 8
-lk-shared-cohort-20261004/linked-five-final/console.log,4029,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-lk-shared-cohort-20261004/linked-five-final/console.log,4179,observation,text,stack depth 0+0+0
-lk-shared-cohort-20261004/linked-five-final/console.log,4180,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-lk-shared-cohort-20261004/linked-five-final/console.log,4386,observation,text,stack depth 0+0+0+0
-lk-shared-cohort-20261004/linked-five-final/console.log,4387,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-lk-shared-cohort-20261004/linked-five-final/console.log,4450,observation,text,stack depth 8
-lk-shared-cohort-20261004/linked-five-final/console.log,4451,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-lk-shared-cohort-20261004/linked-five-final/console.log,4517,observation,text,stack depth 8
-lk-shared-cohort-20261004/linked-five-final/console.log,4518,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+lk-shared-cohort-20261004/linked-five-final/console.log,4037,observation,text,LK_PUBLISH expected=1 epoch=2 roles=2 rc=0 errno=0
+lk-shared-cohort-20261004/linked-five-final/console.log,4037,field,expected,1
+lk-shared-cohort-20261004/linked-five-final/console.log,4037,field,epoch,2
+lk-shared-cohort-20261004/linked-five-final/console.log,4037,field,roles,2
+lk-shared-cohort-20261004/linked-five-final/console.log,4037,field,rc,0
+lk-shared-cohort-20261004/linked-five-final/console.log,4037,field,errno,0
+lk-shared-cohort-20261004/linked-five-final/console.log,4526,observation,text,LK_PUBLISH expected=0 epoch=3 roles=2 rc=-1 errno=116
+lk-shared-cohort-20261004/linked-five-final/console.log,4526,field,expected,0
+lk-shared-cohort-20261004/linked-five-final/console.log,4526,field,epoch,3
+lk-shared-cohort-20261004/linked-five-final/console.log,4526,field,roles,2
+lk-shared-cohort-20261004/linked-five-final/console.log,4526,field,rc,-1
+lk-shared-cohort-20261004/linked-five-final/console.log,4526,field,errno,116
 lk-shared-cohort-20261004/linked-five-final/console.log,4531,observation,text,LK_COMPOSED phase=stale-rejected symbol=inode_just_drop calls=4 fallbacks=0 epoch=2 provider=58
 lk-shared-cohort-20261004/linked-five-final/console.log,4531,field,phase,stale-rejected
 lk-shared-cohort-20261004/linked-five-final/console.log,4531,field,symbol,inode_just_drop
@@ -1409,14 +1406,12 @@ lk-shared-cohort-20261004/linked-five-final/console.log,4567,observation,text,LK
 lk-shared-cohort-20261004/linked-five-final/console.log,4567,field,phase,stale-rejected
 lk-shared-cohort-20261004/linked-five-final/console.log,4567,field,linked_exercised,5
 lk-shared-cohort-20261004/linked-five-final/console.log,4567,field,source_exercised,22
-lk-shared-cohort-20261004/linked-five-final/console.log,4668,observation,text,stack depth 0+0+0
-lk-shared-cohort-20261004/linked-five-final/console.log,4669,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-lk-shared-cohort-20261004/linked-five-final/console.log,4875,observation,text,stack depth 0+0+0+0
-lk-shared-cohort-20261004/linked-five-final/console.log,4876,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-lk-shared-cohort-20261004/linked-five-final/console.log,4939,observation,text,stack depth 8
-lk-shared-cohort-20261004/linked-five-final/console.log,4940,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-lk-shared-cohort-20261004/linked-five-final/console.log,5006,observation,text,stack depth 8
-lk-shared-cohort-20261004/linked-five-final/console.log,5007,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+lk-shared-cohort-20261004/linked-five-final/console.log,5015,observation,text,LK_PUBLISH expected=2 epoch=3 roles=2 rc=0 errno=0
+lk-shared-cohort-20261004/linked-five-final/console.log,5015,field,expected,2
+lk-shared-cohort-20261004/linked-five-final/console.log,5015,field,epoch,3
+lk-shared-cohort-20261004/linked-five-final/console.log,5015,field,roles,2
+lk-shared-cohort-20261004/linked-five-final/console.log,5015,field,rc,0
+lk-shared-cohort-20261004/linked-five-final/console.log,5015,field,errno,0
 lk-shared-cohort-20261004/linked-five-final/console.log,5057,observation,text,LK_EPOCH_PASS importer_routes_reloaded=0
 lk-shared-cohort-20261004/linked-five-final/console.log,5057,field,importer_routes_reloaded,0
 lk-shared-cohort-20261004/linked-five-final/report.log,1,observation,text,"{""programs_loaded"": 31, ""linked_members"": 5, ""global_members"": 1, ""static_members"": 4, ""paired_per_function_admitted"": 3, ""phases"": [{""phase"": ""initial"", ""programs"": 25, ""admitted_members"": 25, ""substituted"": 25, ""exercised"": 22, ""calls"": 866, ""fallbacks"": 0, ""native_imports"": 0, ""observed_linked_members"": 5, ""additional_observed_subprograms"": [""is_mergeable_anon_vma""], ""confirmed_source_functions"": 23}, {""phase"": ""replaced"", ""programs"": 25, ""admitted_members"": 25, ""substituted"": 25, ""exercised"": 22, ""calls"": 900, ""fallbacks"": 0, ""native_imports"": 0, ""observed_linked_members"": 5, ""additional_observed_subprograms"": [""is_mergeable_anon_vma""], ""confirmed_source_functions"": 23}, {""phase"": ""stale-rejected"", ""programs"": 25, ""admitted_members"": 25, ""substituted"": 25, ""exercised"": 21, ""calls"": 587, ""fallbacks"": 0, ""native_imports"": 0, ""observed_linked_members"": 5, ""additional_observed_subprograms"": [""is_mergeable_anon_vma""], ""confirmed_source_functions"": 22}, {""phase"": ""rollback"", ""programs"": 25, ""admitted_members"": 25, ""substituted"": 25, ""exercised"": 23, ""calls"": 955, ""fallbacks"": 0, ""native_imports"": 0, ""observed_linked_members"": 5, ""additional_observed_subprograms"": [""is_mergeable_anon_vma""], ""confirmed_source_functions"": 24}]}"
@@ -2146,3 +2141,12 @@ lk-shared-cohort-20261004/vma-global/calls.tsv,0,json,small_rows[14].length,3
 lk-shared-cohort-20261004/vma-global/calls.tsv,0,json,small_rows[14][0],ebpfos_function_output
 lk-shared-cohort-20261004/vma-global/calls.tsv,0,json,small_rows[14][1],bpf_ebpfos_function_output
 lk-shared-cohort-20261004/vma-global/calls.tsv,0,json,small_rows[14][2],import_boundary
+lk-shared-cohort-20261004.tar.gz:artifact-counts,0,json,regular_files,95
+lk-shared-cohort-20261004.tar.gz:artifact-counts,0,json,member_bytes,27595013
+lk-shared-cohort-20261004.tar.gz:artifact-counts,0,json,extensions..log,53
+lk-shared-cohort-20261004.tar.gz:artifact-counts,0,json,extensions..json,5
+lk-shared-cohort-20261004.tar.gz:artifact-counts,0,json,extensions..o,4
+lk-shared-cohort-20261004.tar.gz:artifact-counts,0,json,extensions..tsv,13
+lk-shared-cohort-20261004.tar.gz:artifact-counts,0,json,extensions..txt,6
+lk-shared-cohort-20261004.tar.gz:artifact-counts,0,json,extensions..sha256,14
+lk-shared-cohort-20261004.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,4

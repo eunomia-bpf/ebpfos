@@ -79,6 +79,8 @@ kvm-test-20261003T193137Z/component-irq-admission.log,2,observation,text,COMPONE
 kvm-test-20261003T193137Z/component-irq-admission.log,2,field,console,/workspaces/repository/results/kvm-test-20261003T193137Z/component-irq-admission/console.log
 kvm-test-20261003T193137Z/component-native-drain.log,2,observation,text,NATIVE_DRAIN_KVM_PASS console=/workspaces/repository/results/kvm-test-20261003T193137Z/component-native-drain/console.log
 kvm-test-20261003T193137Z/component-native-drain.log,2,field,console,/workspaces/repository/results/kvm-test-20261003T193137Z/component-native-drain/console.log
+kvm-test-20261003T193137Z/component-irq-admission/console.log,365,repeated_observation,occurrences,2
+kvm-test-20261003T193137Z/component-irq-admission/console.log,365,repeated_observation,last_source_line,367
 kvm-test-20261003T193137Z/component-irq-admission/console.log,8,observation,text,"Booting from ROM...[    0.000000] Linux version 7.1.8-00249-gad6798b016fd-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #58 SMP PREEMPT_DYNAMIC Sat Oct  3 19:36:13 UTC 2026"
 kvm-test-20261003T193137Z/component-irq-admission/console.log,351,observation,text,"[    1.240910] x86/mm: Checked W+X mappings: passed, no W+X pages found."
 kvm-test-20261003T193137Z/component-irq-admission/console.log,353,observation,text,[    1.254425] busybox (68) used greatest stack depth: 13848 bytes left
@@ -107,11 +109,6 @@ kvm-test-20261003T193137Z/component-irq-admission/console.log,365,field,provider
 kvm-test-20261003T193137Z/component-irq-admission/console.log,366,observation,text,COMPONENT_IRQ_IMPORT_FAULT_PASS epoch=2 candidate=V3
 kvm-test-20261003T193137Z/component-irq-admission/console.log,366,field,epoch,2
 kvm-test-20261003T193137Z/component-irq-admission/console.log,366,field,candidate,V3
-kvm-test-20261003T193137Z/component-irq-admission/console.log,367,observation,text,[    1.438023] COMPONENT_IRQ_ROUTE_PASS hardirq=1 epoch=2 status=9 provider=2
-kvm-test-20261003T193137Z/component-irq-admission/console.log,367,field,hardirq,1
-kvm-test-20261003T193137Z/component-irq-admission/console.log,367,field,epoch,2
-kvm-test-20261003T193137Z/component-irq-admission/console.log,367,field,status,9
-kvm-test-20261003T193137Z/component-irq-admission/console.log,367,field,provider,2
 kvm-test-20261003T193137Z/component-irq-admission/console.log,368,observation,text,[    1.509880] COMPONENT_IRQ_ROUTE_PASS hardirq=1 epoch=2 status=9 provider=2
 kvm-test-20261003T193137Z/component-irq-admission/console.log,368,field,hardirq,1
 kvm-test-20261003T193137Z/component-irq-admission/console.log,368,field,epoch,2
@@ -148,12 +145,11 @@ kvm-test-20261003T193137Z/component-multimap-lease/console.log,354,field,epoch,7
 kvm-test-20261003T193137Z/component-multimap-lease/console.log,354,field,missing_rejected,1
 kvm-test-20261003T193137Z/component-multimap-lease/console.log,354,field,duplicate_rejected,1
 kvm-test-20261003T193137Z/component-multimap-lease/console.log,354,field,metadata_ignored,1
+kvm-test-20261003T193137Z/component-replace.log,1,repeated_observation,occurrences,2
+kvm-test-20261003T193137Z/component-replace.log,1,repeated_observation,last_source_line,2
 kvm-test-20261003T193137Z/component-replace.log,1,observation,text,COMPONENT_CALL_PACKAGE_PASS descriptors=2 state=7
 kvm-test-20261003T193137Z/component-replace.log,1,field,descriptors,2
 kvm-test-20261003T193137Z/component-replace.log,1,field,state,7
-kvm-test-20261003T193137Z/component-replace.log,2,observation,text,COMPONENT_CALL_PACKAGE_PASS descriptors=2 state=7
-kvm-test-20261003T193137Z/component-replace.log,2,field,descriptors,2
-kvm-test-20261003T193137Z/component-replace.log,2,field,state,7
 kvm-test-20261003T193137Z/component-replace.log,4,observation,text,COMPONENT_REPLACE_KVM_PASS console=/workspaces/repository/results/kvm-test-20261003T193137Z/component-replace/console.log
 kvm-test-20261003T193137Z/component-replace.log,4,field,console,/workspaces/repository/results/kvm-test-20261003T193137Z/component-replace/console.log
 kvm-test-20261003T193137Z/component-replace/console.log,8,observation,text,"Booting from ROM...[    0.000000] Linux version 7.1.8-00249-gad6798b016fd-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #58 SMP PREEMPT_DYNAMIC Sat Oct  3 19:36:13 UTC 2026"
@@ -240,3 +236,11 @@ kvm-test-20261003T193137Z/component-call-nontail.log,356,field,epoch_publish,ATO
 kvm-test-20261003T193137Z/component-call-nontail.log,358,observation,text,COMPONENT_CALL_EXECUTION_EXIT_PASS guest_status=0 qemu_status=1
 kvm-test-20261003T193137Z/component-call-nontail.log,358,field,guest_status,0
 kvm-test-20261003T193137Z/component-call-nontail.log,358,field,qemu_status,1
+kvm-test-20261003T193137Z.tar.gz:artifact-counts,0,json,regular_files,53
+kvm-test-20261003T193137Z.tar.gz:artifact-counts,0,json,member_bytes,17469656
+kvm-test-20261003T193137Z.tar.gz:artifact-counts,0,json,extensions..log,18
+kvm-test-20261003T193137Z.tar.gz:artifact-counts,0,json,extensions..gz,3
+kvm-test-20261003T193137Z.tar.gz:artifact-counts,0,json,extensions.[no suffix],12
+kvm-test-20261003T193137Z.tar.gz:artifact-counts,0,json,extensions..bin,12
+kvm-test-20261003T193137Z.tar.gz:artifact-counts,0,json,extensions..o,8
+kvm-test-20261003T193137Z.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,8

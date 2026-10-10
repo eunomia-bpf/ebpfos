@@ -1,4 +1,18 @@
 member,line_in_preview,record,key,value
+lk-component-linker-20261004/current-manifest-plan.json,0,json,replacement_importers.struct:bpf_mem_cache[3],struct:bpf_mem_alloc
+lk-component-linker-20261004/current-manifest-plan.json,0,json,replacement_importers.struct:bpf_mem_cache[4],struct:htab_elem
+lk-component-linker-20261004/current-manifest-plan.json,0,json,replacement_importers.struct:bpf_mem_cache[5],struct:list_head
+lk-component-linker-20261004/current-manifest-plan.json,0,json,replacement_importers.struct:bpf_mem_cache[6],struct:lpm_trie
+lk-component-linker-20261004/current-manifest-plan.json,0,json,replacement_importers.struct:bpf_mem_cache[7],struct:lpm_trie_node
+lk-component-linker-20261004/current-manifest-plan.json,0,json,replacement_importers.struct:bpf_mount_opts.length,0
+lk-component-linker-20261004/current-manifest-plan.json,0,json,replacement_importers.struct:bpf_mprog_bundle.length,1
+lk-component-linker-20261004/current-manifest-plan.json,0,json,replacement_importers.struct:bpf_mprog_bundle[0],struct:list_head
+lk-component-linker-20261004/current-manifest-plan.json,0,json,replacement_importers.struct:bpf_perf_link.length,0
+lk-component-linker-20261004/current-manifest-plan.json,0,json,replacement_importers.struct:bpf_prog.length,5
+lk-component-linker-20261004/current-manifest-plan.json,0,json,replacement_importers.struct:bpf_prog[0],struct:bpf_insn
+lk-component-linker-20261004/current-manifest-plan.json,0,json,replacement_importers.struct:bpf_prog[1],struct:bpf_reg_state
+lk-component-linker-20261004/current-manifest-plan.json,0,json,replacement_importers.struct:bpf_prog[2],struct:bpf_verifier_state
+lk-component-linker-20261004/current-manifest-plan.json,0,json,replacement_importers.struct:bpf_prog[3],struct:pt_regs_offset
 lk-component-linker-20261004/current-manifest-plan.json,0,json,replacement_importers.struct:bpf_prog[4],struct:trace_event_functions
 lk-component-linker-20261004/current-manifest-plan.json,0,json,replacement_importers.struct:bpf_prog_array_item.length,3
 lk-component-linker-20261004/current-manifest-plan.json,0,json,replacement_importers.struct:bpf_prog_array_item[0],struct:list_head
@@ -4101,12 +4115,14 @@ lk-component-linker-20261004/signatures.tsv,0,json,schema_known,true
 lk-component-linker-20261004/signatures.tsv,0,json,schema_source,named header
 lk-component-linker-20261004/signatures.tsv,0,json,outcomes.length,0
 lk-component-linker-20261004/signatures.tsv,0,json,small_rows.length,0
+lk-component-linker-20261004/timing-global/console.log,191,repeated_observation,occurrences,2
+lk-component-linker-20261004/timing-global/console.log,191,repeated_observation,last_source_line,199
+lk-component-linker-20261004/timing-global/console.log,192,repeated_observation,occurrences,2
+lk-component-linker-20261004/timing-global/console.log,192,repeated_observation,last_source_line,200
 lk-component-linker-20261004/timing-global/console.log,182,observation,text,stack depth 0+0+0+0
 lk-component-linker-20261004/timing-global/console.log,183,observation,text,processed 31 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
 lk-component-linker-20261004/timing-global/console.log,191,observation,text,stack depth 0+0
 lk-component-linker-20261004/timing-global/console.log,192,observation,text,processed 8213 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
-lk-component-linker-20261004/timing-global/console.log,199,observation,text,stack depth 0+0
-lk-component-linker-20261004/timing-global/console.log,200,observation,text,processed 8213 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
 lk-component-linker-20261004/timing-global/console.log,309,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
 lk-component-linker-20261004/timing-global/console.log,383,observation,text,libbpf: prog 'lk_export': BPF program load failed: Invalid argument
 lk-component-linker-20261004/timing-global/console.log,384,observation,text,libbpf: prog 'lk_export': failed to load: -22
@@ -4226,6 +4242,8 @@ lk-component-linker-20261004/multi-entry-cohort/calls.tsv,0,json,small_rows[4][0
 lk-component-linker-20261004/multi-entry-cohort/calls.tsv,0,json,small_rows[4][1],native_smp_send_reschedule
 lk-component-linker-20261004/multi-entry-cohort/calls.tsv,0,json,small_rows[4][2],compiled_direct
 lk-component-linker-20261004/multi-entry-host.log,1,observation,text,LK_LINK_HOST_PASS
+lk-component-linker-20261004/plan-test.log,3,observation,text,Ran 2 tests in 0.000s
+lk-component-linker-20261004/plan-test.log,5,observation,text,OK
 lk-component-linker-20261004/task-compact/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
 lk-component-linker-20261004/task-compact/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/lk-component-linker/census/abi.bc -o /workspaces/repository/.build/lk-component-linker/census/component.o
 lk-component-linker-20261004/task-compact/codegen.log,4,field,mtriple,bpf
@@ -4352,18 +4370,22 @@ lk-component-linker-20261004/multi-entry-cohort-load/entry-calls.tsv,0,json,smal
 lk-component-linker-20261004/multi-entry-cohort-load/entry-calls.tsv,0,json,small_rows[5][0],lk_other
 lk-component-linker-20261004/multi-entry-cohort-load/entry-calls.tsv,0,json,small_rows[5][1],lk_import
 lk-component-linker-20261004/multi-entry-cohort-load/entry-calls.tsv,0,json,small_rows[5][2],compiled_direct
+lk-component-linker-20261004/multi-entry-cohort-load/console.log,200,repeated_observation,occurrences,3
+lk-component-linker-20261004/multi-entry-cohort-load/console.log,200,repeated_observation,last_source_line,327
+lk-component-linker-20261004/multi-entry-cohort-load/console.log,201,repeated_observation,occurrences,2
+lk-component-linker-20261004/multi-entry-cohort-load/console.log,201,repeated_observation,last_source_line,207
+lk-component-linker-20261004/multi-entry-cohort-load/console.log,221,repeated_observation,occurrences,2
+lk-component-linker-20261004/multi-entry-cohort-load/console.log,221,repeated_observation,last_source_line,227
+lk-component-linker-20261004/multi-entry-cohort-load/console.log,222,repeated_observation,occurrences,2
+lk-component-linker-20261004/multi-entry-cohort-load/console.log,222,repeated_observation,last_source_line,228
 lk-component-linker-20261004/multi-entry-cohort-load/console.log,8,observation,text,"Booting from ROM...ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
 lk-component-linker-20261004/multi-entry-cohort-load/console.log,10,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
 lk-component-linker-20261004/multi-entry-cohort-load/console.log,185,observation,text,stack depth 0+0+0+0
 lk-component-linker-20261004/multi-entry-cohort-load/console.log,186,observation,text,processed 31 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
 lk-component-linker-20261004/multi-entry-cohort-load/console.log,200,observation,text,stack depth 0+0
 lk-component-linker-20261004/multi-entry-cohort-load/console.log,201,observation,text,processed 5141 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
-lk-component-linker-20261004/multi-entry-cohort-load/console.log,206,observation,text,stack depth 0+0
-lk-component-linker-20261004/multi-entry-cohort-load/console.log,207,observation,text,processed 5141 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
 lk-component-linker-20261004/multi-entry-cohort-load/console.log,221,observation,text,stack depth 0+8
 lk-component-linker-20261004/multi-entry-cohort-load/console.log,222,observation,text,processed 5134 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
-lk-component-linker-20261004/multi-entry-cohort-load/console.log,227,observation,text,stack depth 0+8
-lk-component-linker-20261004/multi-entry-cohort-load/console.log,228,observation,text,processed 5134 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
 lk-component-linker-20261004/multi-entry-cohort-load/console.log,290,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
 lk-component-linker-20261004/multi-entry-cohort-load/console.log,300,observation,text,libbpf: prog 'lk_export': BPF program load failed: -EINVAL
 lk-component-linker-20261004/multi-entry-cohort-load/console.log,301,observation,text,libbpf: prog 'lk_export': failed to load: -EINVAL
@@ -4374,7 +4396,6 @@ lk-component-linker-20261004/multi-entry-cohort-load/console.log,318,observation
 lk-component-linker-20261004/multi-entry-cohort-load/console.log,319,observation,text,libbpf: prog 'lk_entry_native_send_call_func_single_ipi': BPF program load failed: -EACCES
 lk-component-linker-20261004/multi-entry-cohort-load/console.log,320,observation,text,libbpf: prog 'lk_entry_native_send_call_func_single_ipi': failed to load: -EACCES
 lk-component-linker-20261004/multi-entry-cohort-load/console.log,321,observation,text,libbpf: failed to load object '/census.o'
-lk-component-linker-20261004/multi-entry-cohort-load/console.log,327,observation,text,stack depth 0+0
 lk-component-linker-20261004/multi-entry-cohort-load/console.log,328,observation,text,processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
 lk-component-linker-20261004/multi-entry-cohort-load/console.log,334,observation,text,LK_FAIL load errno=16
 lk-component-linker-20261004/multi-entry-cohort-load/console.log,334,field,errno,16
@@ -4491,3 +4512,10 @@ lk-component-linker-20261004/fixture-calls.tsv,0,json,small_rows[4][1],lk_second
 lk-component-linker-20261004/fixture-calls.tsv,0,json,small_rows[4][2],compiled_direct
 lk-component-linker-20261004/multi-entry-host-final.log,1,observation,text,LK_LINK_HOST_PASS
 lk-component-linker-20261004/multi-entry-cohort-run.log,11,observation,text,"{""canonicalized_mov32"": 1, ""composed"": ""not_run"", ""entry_mode"": ""one_entry_per_member"", ""linked_admission"": ""not_run"", ""linked_codegen"": ""pass"", ""members"": [""native_send_call_func_single_ipi"", ""native_smp_send_reschedule""], ""object"": ""/workspaces/repository/.build/lk-component-linker/census/component.o"", ""per_function_admitted"": 2, ""per_function_compiled"": 2, ""scope"": ""explicit scalar subset, not a complete M3 component""}"
+lk-component-linker-20261004.tar.gz:artifact-counts,0,json,regular_files,291
+lk-component-linker-20261004.tar.gz:artifact-counts,0,json,member_bytes,21583901
+lk-component-linker-20261004.tar.gz:artifact-counts,0,json,extensions..txt,72
+lk-component-linker-20261004.tar.gz:artifact-counts,0,json,extensions..log,122
+lk-component-linker-20261004.tar.gz:artifact-counts,0,json,extensions..sha256,32
+lk-component-linker-20261004.tar.gz:artifact-counts,0,json,extensions..tsv,57
+lk-component-linker-20261004.tar.gz:artifact-counts,0,json,extensions..json,8

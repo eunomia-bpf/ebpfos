@@ -1,4 +1,6 @@
 member,line_in_preview,record,key,value
+m2-boot-features-cut-20261004/section-cut/ready-koperations/lowering-table.tsv,0,json,small_rows[488][9],1
+m2-boot-features-cut-20261004/section-cut/ready-koperations/lowering-table.tsv,0,json,small_rows[488][10],2
 m2-boot-features-cut-20261004/section-cut/ready-koperations/lowering-table.tsv,0,json,small_rows[488][11],module_export_metadata
 m2-boot-features-cut-20261004/section-cut/ready-koperations/lowering-table.tsv,0,json,small_rows[489].length,12
 m2-boot-features-cut-20261004/section-cut/ready-koperations/lowering-table.tsv,0,json,small_rows[489][0],490
@@ -8054,6 +8056,3 @@ m2-boot-features-cut-20261004/section-cut/preflight.tsv,0,json,small_rows[272].l
 m2-boot-features-cut-20261004/section-cut/preflight.tsv,0,json,small_rows[272][0],1505
 m2-boot-features-cut-20261004/section-cut/preflight.tsv,0,json,small_rows[272][1],1505
 m2-boot-features-cut-20261004/section-cut/preflight.tsv,0,json,small_rows[272][2],cpu_detect
-m2-boot-features-cut-20261004/section-cut/preflight.tsv,0,json,small_rows[272][3],
-m2-boot-features-cut-20261004/section-cut/preflight.tsv,0,json,small_rows[273].length,4
-m2-boot-features-cut-20261004/section-cut/preflight.tsv,0,json,small_rows[273][0],1506

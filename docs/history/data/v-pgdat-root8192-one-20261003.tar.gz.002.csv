@@ -1,4 +1,10 @@
 member,line_in_preview,record,key,value
+v-pgdat-root8192-one-20261003/machine-table.tsv,0,json,small_rows[743][1],asm
+v-pgdat-root8192-one-20261003/machine-table.tsv,0,json,small_rows[743][2],others
+v-pgdat-root8192-one-20261003/machine-table.tsv,0,json,small_rows[743][3],d3Jnc2Jhc2UgJDA=
+v-pgdat-root8192-one-20261003/machine-table.tsv,0,json,small_rows[743][4],cix+e21lbW9yeX0sfntkaXJmbGFnfSx+e2Zwc3J9LH57ZmxhZ3N9
+v-pgdat-root8192-one-20261003/machine-table.tsv,0,json,small_rows[743][5],dm9pZCAoaTY0KQ==
+v-pgdat-root8192-one-20261003/machine-table.tsv,0,json,small_rows[743][6],1
 v-pgdat-root8192-one-20261003/machine-table.tsv,0,json,small_rows[743][7],call
 v-pgdat-root8192-one-20261003/machine-table.tsv,0,json,small_rows[743][8],1
 v-pgdat-root8192-one-20261003/machine-table.tsv,0,json,small_rows[743][9],0
@@ -2823,3 +2829,19 @@ v-pgdat-root8192-one-20261003/inputs.json,0,json,lower_dynamic_memset,false
 v-pgdat-root8192-one-20261003/inputs.json,0,json,memset_revision,null
 v-pgdat-root8192-one-20261003/inputs.json,0,json,checked_output_root_revision,c713839afe03e70862c33df6f2a7b6d8cb1daf1e
 v-pgdat-root8192-one-20261003/inputs.json,0,json,global_data_probe,syscall
+v-pgdat-root8192-one-20261003.tar.gz:artifact-counts,0,json,regular_files,74
+v-pgdat-root8192-one-20261003.tar.gz:artifact-counts,0,json,member_bytes,22903404
+v-pgdat-root8192-one-20261003.tar.gz:artifact-counts,0,json,extensions..cpp,9
+v-pgdat-root8192-one-20261003.tar.gz:artifact-counts,0,json,extensions..so,9
+v-pgdat-root8192-one-20261003.tar.gz:artifact-counts,0,json,extensions..log,34
+v-pgdat-root8192-one-20261003.tar.gz:artifact-counts,0,json,extensions..tsv,9
+v-pgdat-root8192-one-20261003.tar.gz:artifact-counts,0,json,extensions..txt,4
+v-pgdat-root8192-one-20261003.tar.gz:artifact-counts,0,json,extensions..sha256,1
+v-pgdat-root8192-one-20261003.tar.gz:artifact-counts,0,json,extensions..json,2
+v-pgdat-root8192-one-20261003.tar.gz:artifact-counts,0,json,extensions..bc,1
+v-pgdat-root8192-one-20261003.tar.gz:artifact-counts,0,json,extensions..py,2
+v-pgdat-root8192-one-20261003.tar.gz:artifact-counts,0,json,extensions..o,1
+v-pgdat-root8192-one-20261003.tar.gz:artifact-counts,0,json,extensions..ll,1
+v-pgdat-root8192-one-20261003.tar.gz:artifact-counts,0,json,extensions.[no suffix],1
+v-pgdat-root8192-one-20261003.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,9
+v-pgdat-root8192-one-20261003.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,1

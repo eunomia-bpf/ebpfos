@@ -1,4 +1,5 @@
 member,line_in_preview,record,key,value
+m2-boot-features-cut-20261004/latest-40e/source-p-table.tsv,0,json,small_rows[960][11],unmapped
 m2-boot-features-cut-20261004/latest-40e/source-p-table.tsv,0,json,small_rows[961].length,12
 m2-boot-features-cut-20261004/latest-40e/source-p-table.tsv,0,json,small_rows[961][0],962
 m2-boot-features-cut-20261004/latest-40e/source-p-table.tsv,0,json,small_rows[961][1],asm
@@ -69,12 +70,12 @@ m2-boot-features-cut-20261004/latest-81e.log,9,field,input,"""\n"""
 m2-boot-features-cut-20261004/latest-81e.log,13,observation,text,subprocess.CalledProcessError: Command '['results/m2-boot-features-cut-20261004/latest-81e/mc-form-probe']' died with <Signals.SIGABRT: 6>.
 m2-boot-features-cut-20261004/latest-81e/koperation-ids.tsv,0,json,rows,16
 m2-boot-features-cut-20261004/latest-81e/koperation-ids.tsv,0,json,columns.length,2
-m2-boot-features-cut-20261004/latest-81e/koperation-ids.tsv,0,json,columns[0],column_1
-m2-boot-features-cut-20261004/latest-81e/koperation-ids.tsv,0,json,columns[1],column_2
+m2-boot-features-cut-20261004/latest-81e/koperation-ids.tsv,0,json,columns[0],operation
+m2-boot-features-cut-20261004/latest-81e/koperation-ids.tsv,0,json,columns[1],btf_id
 m2-boot-features-cut-20261004/latest-81e/koperation-ids.tsv,0,json,malformed_rows,0
 m2-boot-features-cut-20261004/latest-81e/koperation-ids.tsv,0,json,header_recognized,false
-m2-boot-features-cut-20261004/latest-81e/koperation-ids.tsv,0,json,schema_known,false
-m2-boot-features-cut-20261004/latest-81e/koperation-ids.tsv,0,json,schema_source,unknown
+m2-boot-features-cut-20261004/latest-81e/koperation-ids.tsv,0,json,schema_known,true
+m2-boot-features-cut-20261004/latest-81e/koperation-ids.tsv,0,json,schema_source,072b381e:tools/componentizer/plan/koperation_image_ids.sh printf output (historical operation descriptors)
 m2-boot-features-cut-20261004/latest-81e/koperation-ids.tsv,0,json,outcomes.length,0
 m2-boot-features-cut-20261004/latest-81e/koperation-ids.tsv,0,json,small_rows.length,16
 m2-boot-features-cut-20261004/latest-81e/koperation-ids.tsv,0,json,small_rows[0].length,2
@@ -9717,5 +9718,3 @@ m2-boot-features-cut-20261004/latest-81e/p-table.tsv,0,json,small_rows[734][0],7
 m2-boot-features-cut-20261004/latest-81e/p-table.tsv,0,json,small_rows[734][1],asm
 m2-boot-features-cut-20261004/latest-81e/p-table.tsv,0,json,small_rows[734][2],others
 m2-boot-features-cut-20261004/latest-81e/p-table.tsv,0,json,small_rows[734][3],bW92ICVkYjEsICQw
-m2-boot-features-cut-20261004/latest-81e/p-table.tsv,0,json,small_rows[734][4],PXIsfntkaXJmbGFnfSx+e2Zwc3J9LH57ZmxhZ3N9
-m2-boot-features-cut-20261004/latest-81e/p-table.tsv,0,json,small_rows[734][5],aTY0ICgp

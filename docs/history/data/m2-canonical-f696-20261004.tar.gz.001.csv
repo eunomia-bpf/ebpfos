@@ -3144,12 +3144,12 @@ m2-canonical-f696-20261004/prep/inventory/functions.tsv,0,json,numeric.indirect_
 m2-canonical-f696-20261004/prep/inventory/functions.tsv,0,json,small_rows.length,0
 m2-canonical-f696-20261004/prep/koperation-ids.tsv,0,json,rows,9
 m2-canonical-f696-20261004/prep/koperation-ids.tsv,0,json,columns.length,2
-m2-canonical-f696-20261004/prep/koperation-ids.tsv,0,json,columns[0],column_1
-m2-canonical-f696-20261004/prep/koperation-ids.tsv,0,json,columns[1],column_2
+m2-canonical-f696-20261004/prep/koperation-ids.tsv,0,json,columns[0],operation
+m2-canonical-f696-20261004/prep/koperation-ids.tsv,0,json,columns[1],btf_id
 m2-canonical-f696-20261004/prep/koperation-ids.tsv,0,json,malformed_rows,0
 m2-canonical-f696-20261004/prep/koperation-ids.tsv,0,json,header_recognized,false
-m2-canonical-f696-20261004/prep/koperation-ids.tsv,0,json,schema_known,false
-m2-canonical-f696-20261004/prep/koperation-ids.tsv,0,json,schema_source,unknown
+m2-canonical-f696-20261004/prep/koperation-ids.tsv,0,json,schema_known,true
+m2-canonical-f696-20261004/prep/koperation-ids.tsv,0,json,schema_source,072b381e:tools/componentizer/plan/koperation_image_ids.sh printf output (historical operation descriptors)
 m2-canonical-f696-20261004/prep/koperation-ids.tsv,0,json,outcomes.length,0
 m2-canonical-f696-20261004/prep/koperation-ids.tsv,0,json,small_rows.length,9
 m2-canonical-f696-20261004/prep/koperation-ids.tsv,0,json,small_rows[0].length,2
@@ -9539,4 +9539,3 @@ m2-canonical-f696-20261004/prep/frontier/whole-form-catalog.tsv,0,json,small_row
 m2-canonical-f696-20261004/prep/frontier/whole-form-catalog.tsv,0,json,small_rows[487].length,12
 m2-canonical-f696-20261004/prep/frontier/whole-form-catalog.tsv,0,json,small_rows[487][0],488
 m2-canonical-f696-20261004/prep/frontier/whole-form-catalog.tsv,0,json,small_rows[487][1],module_asm
-m2-canonical-f696-20261004/prep/frontier/whole-form-catalog.tsv,0,json,small_rows[487][2],others

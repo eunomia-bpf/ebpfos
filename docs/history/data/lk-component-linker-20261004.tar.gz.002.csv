@@ -1,4 +1,20 @@
 member,line_in_preview,record,key,value
+lk-component-linker-20261004/link-plan.json,0,json,dependency_order[554].components.length,1
+lk-component-linker-20261004/link-plan.json,0,json,dependency_order[554].components[0],struct:pfnmap_track_ctx
+lk-component-linker-20261004/link-plan.json,0,json,dependency_order[554].stubs_first,false
+lk-component-linker-20261004/link-plan.json,0,json,dependency_order[555].components.length,1
+lk-component-linker-20261004/link-plan.json,0,json,dependency_order[555].components[0],struct:pid
+lk-component-linker-20261004/link-plan.json,0,json,dependency_order[555].stubs_first,false
+lk-component-linker-20261004/link-plan.json,0,json,dependency_order[556].components.length,1
+lk-component-linker-20261004/link-plan.json,0,json,dependency_order[556].components[0],struct:pidfd_info
+lk-component-linker-20261004/link-plan.json,0,json,dependency_order[556].stubs_first,false
+lk-component-linker-20261004/link-plan.json,0,json,dependency_order[557].components.length,1
+lk-component-linker-20261004/link-plan.json,0,json,dependency_order[557].components[0],struct:pidfs_attr
+lk-component-linker-20261004/link-plan.json,0,json,dependency_order[557].stubs_first,false
+lk-component-linker-20261004/link-plan.json,0,json,dependency_order[558].components.length,1
+lk-component-linker-20261004/link-plan.json,0,json,dependency_order[558].components[0],struct:pipe_buffer
+lk-component-linker-20261004/link-plan.json,0,json,dependency_order[558].stubs_first,false
+lk-component-linker-20261004/link-plan.json,0,json,dependency_order[559].components.length,1
 lk-component-linker-20261004/link-plan.json,0,json,dependency_order[559].components[0],struct:platform_driver
 lk-component-linker-20261004/link-plan.json,0,json,dependency_order[559].stubs_first,false
 lk-component-linker-20261004/link-plan.json,0,json,dependency_order[560].components.length,1
@@ -6135,22 +6151,24 @@ lk-component-linker-20261004/multi-entry-final-timing/entry-calls.tsv,0,json,sma
 lk-component-linker-20261004/multi-entry-final-timing/entry-calls.tsv,0,json,small_rows[5][0],lk_other
 lk-component-linker-20261004/multi-entry-final-timing/entry-calls.tsv,0,json,small_rows[5][1],lk_import
 lk-component-linker-20261004/multi-entry-final-timing/entry-calls.tsv,0,json,small_rows[5][2],compiled_direct
+lk-component-linker-20261004/multi-entry-final-timing/console.log,198,repeated_observation,occurrences,4
+lk-component-linker-20261004/multi-entry-final-timing/console.log,198,repeated_observation,last_source_line,291
+lk-component-linker-20261004/multi-entry-final-timing/console.log,199,repeated_observation,occurrences,2
+lk-component-linker-20261004/multi-entry-final-timing/console.log,199,repeated_observation,last_source_line,205
+lk-component-linker-20261004/multi-entry-final-timing/console.log,286,repeated_observation,occurrences,2
+lk-component-linker-20261004/multi-entry-final-timing/console.log,286,repeated_observation,last_source_line,292
+lk-component-linker-20261004/multi-entry-final-timing/console.log,355,repeated_observation,occurrences,2
+lk-component-linker-20261004/multi-entry-final-timing/console.log,355,repeated_observation,last_source_line,440
 lk-component-linker-20261004/multi-entry-final-timing/console.log,183,observation,text,stack depth 0+0+0+0
 lk-component-linker-20261004/multi-entry-final-timing/console.log,184,observation,text,processed 31 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
 lk-component-linker-20261004/multi-entry-final-timing/console.log,198,observation,text,stack depth 0+0
 lk-component-linker-20261004/multi-entry-final-timing/console.log,199,observation,text,processed 5141 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
-lk-component-linker-20261004/multi-entry-final-timing/console.log,204,observation,text,stack depth 0+0
-lk-component-linker-20261004/multi-entry-final-timing/console.log,205,observation,text,processed 5141 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
-lk-component-linker-20261004/multi-entry-final-timing/console.log,285,observation,text,stack depth 0+0
 lk-component-linker-20261004/multi-entry-final-timing/console.log,286,observation,text,processed 5133 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
-lk-component-linker-20261004/multi-entry-final-timing/console.log,291,observation,text,stack depth 0+0
-lk-component-linker-20261004/multi-entry-final-timing/console.log,292,observation,text,processed 5133 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
 lk-component-linker-20261004/multi-entry-final-timing/console.log,355,observation,text,stack depth 0
 lk-component-linker-20261004/multi-entry-final-timing/console.log,356,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
 lk-component-linker-20261004/multi-entry-final-timing/console.log,432,observation,text,libbpf: prog 'lk_export': BPF program load failed: -EINVAL
 lk-component-linker-20261004/multi-entry-final-timing/console.log,433,observation,text,libbpf: prog 'lk_export': failed to load: -EINVAL
 lk-component-linker-20261004/multi-entry-final-timing/console.log,434,observation,text,libbpf: failed to load object '/export.o'
-lk-component-linker-20261004/multi-entry-final-timing/console.log,440,observation,text,stack depth 0
 lk-component-linker-20261004/multi-entry-final-timing/console.log,441,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
 lk-component-linker-20261004/multi-entry-final-timing/entry-layout.tsv,0,json,rows,3
 lk-component-linker-20261004/multi-entry-final-timing/entry-layout.tsv,0,json,columns.length,3
@@ -6416,16 +6434,17 @@ lk-component-linker-20261004/multi-entry-generic-stubs-timing/entry-calls.tsv,0,
 lk-component-linker-20261004/multi-entry-generic-stubs-timing/entry-calls.tsv,0,json,small_rows[5][0],lk_other
 lk-component-linker-20261004/multi-entry-generic-stubs-timing/entry-calls.tsv,0,json,small_rows[5][1],lk_import
 lk-component-linker-20261004/multi-entry-generic-stubs-timing/entry-calls.tsv,0,json,small_rows[5][2],compiled_direct
+lk-component-linker-20261004/multi-entry-generic-stubs-timing/console.log,198,repeated_observation,occurrences,4
+lk-component-linker-20261004/multi-entry-generic-stubs-timing/console.log,198,repeated_observation,last_source_line,291
+lk-component-linker-20261004/multi-entry-generic-stubs-timing/console.log,199,repeated_observation,occurrences,2
+lk-component-linker-20261004/multi-entry-generic-stubs-timing/console.log,199,repeated_observation,last_source_line,205
+lk-component-linker-20261004/multi-entry-generic-stubs-timing/console.log,286,repeated_observation,occurrences,2
+lk-component-linker-20261004/multi-entry-generic-stubs-timing/console.log,286,repeated_observation,last_source_line,292
 lk-component-linker-20261004/multi-entry-generic-stubs-timing/console.log,183,observation,text,stack depth 0+0+0+0
 lk-component-linker-20261004/multi-entry-generic-stubs-timing/console.log,184,observation,text,processed 31 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
 lk-component-linker-20261004/multi-entry-generic-stubs-timing/console.log,198,observation,text,stack depth 0+0
 lk-component-linker-20261004/multi-entry-generic-stubs-timing/console.log,199,observation,text,processed 5141 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
-lk-component-linker-20261004/multi-entry-generic-stubs-timing/console.log,204,observation,text,stack depth 0+0
-lk-component-linker-20261004/multi-entry-generic-stubs-timing/console.log,205,observation,text,processed 5141 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
-lk-component-linker-20261004/multi-entry-generic-stubs-timing/console.log,285,observation,text,stack depth 0+0
 lk-component-linker-20261004/multi-entry-generic-stubs-timing/console.log,286,observation,text,processed 5133 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
-lk-component-linker-20261004/multi-entry-generic-stubs-timing/console.log,291,observation,text,stack depth 0+0
-lk-component-linker-20261004/multi-entry-generic-stubs-timing/console.log,292,observation,text,processed 5133 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
 lk-component-linker-20261004/multi-entry-generic-stubs-timing/console.log,354,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
 lk-component-linker-20261004/multi-entry-generic-stubs-timing/console.log,430,observation,text,libbpf: prog 'lk_export': BPF program load failed: -EINVAL
 lk-component-linker-20261004/multi-entry-generic-stubs-timing/console.log,431,observation,text,libbpf: prog 'lk_export': failed to load: -EINVAL
@@ -6705,16 +6724,20 @@ lk-component-linker-20261004/multi-entry-timing-fixed/entry-calls.tsv,0,json,sma
 lk-component-linker-20261004/multi-entry-timing-fixed/entry-calls.tsv,0,json,small_rows[5][0],lk_other
 lk-component-linker-20261004/multi-entry-timing-fixed/entry-calls.tsv,0,json,small_rows[5][1],lk_import
 lk-component-linker-20261004/multi-entry-timing-fixed/entry-calls.tsv,0,json,small_rows[5][2],compiled_direct
+lk-component-linker-20261004/multi-entry-timing-fixed/console.log,198,repeated_observation,occurrences,2
+lk-component-linker-20261004/multi-entry-timing-fixed/console.log,198,repeated_observation,last_source_line,204
+lk-component-linker-20261004/multi-entry-timing-fixed/console.log,199,repeated_observation,occurrences,2
+lk-component-linker-20261004/multi-entry-timing-fixed/console.log,199,repeated_observation,last_source_line,205
+lk-component-linker-20261004/multi-entry-timing-fixed/console.log,285,repeated_observation,occurrences,2
+lk-component-linker-20261004/multi-entry-timing-fixed/console.log,285,repeated_observation,last_source_line,291
+lk-component-linker-20261004/multi-entry-timing-fixed/console.log,286,repeated_observation,occurrences,2
+lk-component-linker-20261004/multi-entry-timing-fixed/console.log,286,repeated_observation,last_source_line,292
 lk-component-linker-20261004/multi-entry-timing-fixed/console.log,183,observation,text,stack depth 0+0+0+0
 lk-component-linker-20261004/multi-entry-timing-fixed/console.log,184,observation,text,processed 31 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
 lk-component-linker-20261004/multi-entry-timing-fixed/console.log,198,observation,text,stack depth 0+0
 lk-component-linker-20261004/multi-entry-timing-fixed/console.log,199,observation,text,processed 5141 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
-lk-component-linker-20261004/multi-entry-timing-fixed/console.log,204,observation,text,stack depth 0+0
-lk-component-linker-20261004/multi-entry-timing-fixed/console.log,205,observation,text,processed 5141 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
 lk-component-linker-20261004/multi-entry-timing-fixed/console.log,285,observation,text,stack depth 0+8
 lk-component-linker-20261004/multi-entry-timing-fixed/console.log,286,observation,text,processed 5134 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
-lk-component-linker-20261004/multi-entry-timing-fixed/console.log,291,observation,text,stack depth 0+8
-lk-component-linker-20261004/multi-entry-timing-fixed/console.log,292,observation,text,processed 5134 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
 lk-component-linker-20261004/multi-entry-timing-fixed/console.log,354,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
 lk-component-linker-20261004/multi-entry-timing-fixed/console.log,430,observation,text,libbpf: prog 'lk_export': BPF program load failed: -EINVAL
 lk-component-linker-20261004/multi-entry-timing-fixed/console.log,431,observation,text,libbpf: prog 'lk_export': failed to load: -EINVAL
@@ -8508,19 +8531,3 @@ lk-component-linker-20261004/current-manifest-plan.json,0,json,components[31].al
 lk-component-linker-20261004/current-manifest-plan.json,0,json,components[31].all_members[115],inode_sync_complete
 lk-component-linker-20261004/current-manifest-plan.json,0,json,components[31].all_members[116],inode_unpin_lru_isolating
 lk-component-linker-20261004/current-manifest-plan.json,0,json,components[31].all_members[117],inode_update_time
-lk-component-linker-20261004/current-manifest-plan.json,0,json,components[31].all_members[118],insert_inode_locked
-lk-component-linker-20261004/current-manifest-plan.json,0,json,components[31].all_members[119],insert_inode_locked4
-lk-component-linker-20261004/current-manifest-plan.json,0,json,components[31].all_members[120],iput
-lk-component-linker-20261004/current-manifest-plan.json,0,json,components[31].all_members[121],iter_file_splice_write
-lk-component-linker-20261004/current-manifest-plan.json,0,json,components[31].all_members[122],kernfs_get_inode
-lk-component-linker-20261004/current-manifest-plan.json,0,json,components[31].all_members[123],kernfs_iop_get_link
-lk-component-linker-20261004/current-manifest-plan.json,0,json,components[31].all_members[124],kernfs_iop_getattr
-lk-component-linker-20261004/current-manifest-plan.json,0,json,components[31].all_members[125],kernfs_iop_listxattr
-lk-component-linker-20261004/current-manifest-plan.json,0,json,components[31].all_members[126],kernfs_iop_lookup
-lk-component-linker-20261004/current-manifest-plan.json,0,json,components[31].all_members[127],kernfs_iop_mkdir
-lk-component-linker-20261004/current-manifest-plan.json,0,json,components[31].all_members[128],kernfs_iop_permission
-lk-component-linker-20261004/current-manifest-plan.json,0,json,components[31].all_members[129],kernfs_iop_rename
-lk-component-linker-20261004/current-manifest-plan.json,0,json,components[31].all_members[130],kernfs_iop_rmdir
-lk-component-linker-20261004/current-manifest-plan.json,0,json,components[31].all_members[131],kernfs_iop_setattr
-lk-component-linker-20261004/current-manifest-plan.json,0,json,components[31].all_members[132],kernfs_refresh_inode
-lk-component-linker-20261004/current-manifest-plan.json,0,json,components[31].all_members[133],make_bad_inode

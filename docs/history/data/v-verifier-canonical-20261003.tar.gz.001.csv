@@ -958,3 +958,6 @@ v-verifier-canonical-20261003/counts.tsv,0,json,small_rows[58].length,3
 v-verifier-canonical-20261003/counts.tsv,0,json,small_rows[58][0],verifier_pointer_type
 v-verifier-canonical-20261003/counts.tsv,0,json,small_rows[58][1],only read is supported
 v-verifier-canonical-20261003/counts.tsv,0,json,small_rows[58][2],5
+v-verifier-canonical-20261003.tar.gz:artifact-counts,0,json,regular_files,2
+v-verifier-canonical-20261003.tar.gz:artifact-counts,0,json,member_bytes,15511
+v-verifier-canonical-20261003.tar.gz:artifact-counts,0,json,extensions..tsv,2

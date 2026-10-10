@@ -1,4 +1,83 @@
 member,line_in_preview,record,key,value
+lk-call-cost-20261004/copy-kvm-clock/console.log,7555,field,phase,stale-rejected
+lk-call-cost-20261004/copy-kvm-clock/console.log,7555,field,owner,can_vma_merge_right
+lk-call-cost-20261004/copy-kvm-clock/console.log,7555,field,target,is_mergeable_anon_vma
+lk-call-cost-20261004/copy-kvm-clock/console.log,7555,field,cpu,1
+lk-call-cost-20261004/copy-kvm-clock/console.log,7555,field,index,588
+lk-call-cost-20261004/copy-kvm-clock/console.log,7555,field,elapsed_ns,100
+lk-call-cost-20261004/copy-kvm-clock/console.log,7555,field,control_ns,50
+lk-call-cost-20261004/copy-kvm-clock/console.log,7556,observation,text,LK_TIME_SAMPLE phase=stale-rejected owner=can_vma_merge_right target=is_mergeable_anon_vma cpu=1 index=589 elapsed_ns=100 control_ns=50
+lk-call-cost-20261004/copy-kvm-clock/console.log,7556,field,phase,stale-rejected
+lk-call-cost-20261004/copy-kvm-clock/console.log,7556,field,owner,can_vma_merge_right
+lk-call-cost-20261004/copy-kvm-clock/console.log,7556,field,target,is_mergeable_anon_vma
+lk-call-cost-20261004/copy-kvm-clock/console.log,7556,field,cpu,1
+lk-call-cost-20261004/copy-kvm-clock/console.log,7556,field,index,589
+lk-call-cost-20261004/copy-kvm-clock/console.log,7556,field,elapsed_ns,100
+lk-call-cost-20261004/copy-kvm-clock/console.log,7556,field,control_ns,50
+lk-call-cost-20261004/copy-kvm-clock/console.log,7557,observation,text,LK_TIME_SAMPLE phase=stale-rejected owner=can_vma_merge_right target=is_mergeable_anon_vma cpu=1 index=590 elapsed_ns=100 control_ns=50
+lk-call-cost-20261004/copy-kvm-clock/console.log,7557,field,phase,stale-rejected
+lk-call-cost-20261004/copy-kvm-clock/console.log,7557,field,owner,can_vma_merge_right
+lk-call-cost-20261004/copy-kvm-clock/console.log,7557,field,target,is_mergeable_anon_vma
+lk-call-cost-20261004/copy-kvm-clock/console.log,7557,field,cpu,1
+lk-call-cost-20261004/copy-kvm-clock/console.log,7557,field,index,590
+lk-call-cost-20261004/copy-kvm-clock/console.log,7557,field,elapsed_ns,100
+lk-call-cost-20261004/copy-kvm-clock/console.log,7557,field,control_ns,50
+lk-call-cost-20261004/copy-kvm-clock/console.log,7558,observation,text,LK_TIME_SAMPLE phase=stale-rejected owner=can_vma_merge_right target=is_mergeable_anon_vma cpu=1 index=591 elapsed_ns=100 control_ns=50
+lk-call-cost-20261004/copy-kvm-clock/console.log,7558,field,phase,stale-rejected
+lk-call-cost-20261004/copy-kvm-clock/console.log,7558,field,owner,can_vma_merge_right
+lk-call-cost-20261004/copy-kvm-clock/console.log,7558,field,target,is_mergeable_anon_vma
+lk-call-cost-20261004/copy-kvm-clock/console.log,7558,field,cpu,1
+lk-call-cost-20261004/copy-kvm-clock/console.log,7558,field,index,591
+lk-call-cost-20261004/copy-kvm-clock/console.log,7558,field,elapsed_ns,100
+lk-call-cost-20261004/copy-kvm-clock/console.log,7558,field,control_ns,50
+lk-call-cost-20261004/copy-kvm-clock/console.log,7559,observation,text,LK_TIME_SAMPLE phase=stale-rejected owner=can_vma_merge_right target=is_mergeable_anon_vma cpu=1 index=592 elapsed_ns=110 control_ns=50
+lk-call-cost-20261004/copy-kvm-clock/console.log,7559,field,phase,stale-rejected
+lk-call-cost-20261004/copy-kvm-clock/console.log,7559,field,owner,can_vma_merge_right
+lk-call-cost-20261004/copy-kvm-clock/console.log,7559,field,target,is_mergeable_anon_vma
+lk-call-cost-20261004/copy-kvm-clock/console.log,7559,field,cpu,1
+lk-call-cost-20261004/copy-kvm-clock/console.log,7559,field,index,592
+lk-call-cost-20261004/copy-kvm-clock/console.log,7559,field,elapsed_ns,110
+lk-call-cost-20261004/copy-kvm-clock/console.log,7559,field,control_ns,50
+lk-call-cost-20261004/copy-kvm-clock/console.log,7560,observation,text,LK_TIME_SAMPLE phase=stale-rejected owner=can_vma_merge_right target=is_mergeable_anon_vma cpu=1 index=593 elapsed_ns=90 control_ns=50
+lk-call-cost-20261004/copy-kvm-clock/console.log,7560,field,phase,stale-rejected
+lk-call-cost-20261004/copy-kvm-clock/console.log,7560,field,owner,can_vma_merge_right
+lk-call-cost-20261004/copy-kvm-clock/console.log,7560,field,target,is_mergeable_anon_vma
+lk-call-cost-20261004/copy-kvm-clock/console.log,7560,field,cpu,1
+lk-call-cost-20261004/copy-kvm-clock/console.log,7560,field,index,593
+lk-call-cost-20261004/copy-kvm-clock/console.log,7560,field,elapsed_ns,90
+lk-call-cost-20261004/copy-kvm-clock/console.log,7560,field,control_ns,50
+lk-call-cost-20261004/copy-kvm-clock/console.log,7561,observation,text,LK_TIME_SAMPLE phase=stale-rejected owner=can_vma_merge_right target=is_mergeable_anon_vma cpu=1 index=594 elapsed_ns=100 control_ns=50
+lk-call-cost-20261004/copy-kvm-clock/console.log,7561,field,phase,stale-rejected
+lk-call-cost-20261004/copy-kvm-clock/console.log,7561,field,owner,can_vma_merge_right
+lk-call-cost-20261004/copy-kvm-clock/console.log,7561,field,target,is_mergeable_anon_vma
+lk-call-cost-20261004/copy-kvm-clock/console.log,7561,field,cpu,1
+lk-call-cost-20261004/copy-kvm-clock/console.log,7561,field,index,594
+lk-call-cost-20261004/copy-kvm-clock/console.log,7561,field,elapsed_ns,100
+lk-call-cost-20261004/copy-kvm-clock/console.log,7561,field,control_ns,50
+lk-call-cost-20261004/copy-kvm-clock/console.log,7562,observation,text,LK_TIME_SAMPLE phase=stale-rejected owner=can_vma_merge_right target=is_mergeable_anon_vma cpu=1 index=595 elapsed_ns=110 control_ns=40
+lk-call-cost-20261004/copy-kvm-clock/console.log,7562,field,phase,stale-rejected
+lk-call-cost-20261004/copy-kvm-clock/console.log,7562,field,owner,can_vma_merge_right
+lk-call-cost-20261004/copy-kvm-clock/console.log,7562,field,target,is_mergeable_anon_vma
+lk-call-cost-20261004/copy-kvm-clock/console.log,7562,field,cpu,1
+lk-call-cost-20261004/copy-kvm-clock/console.log,7562,field,index,595
+lk-call-cost-20261004/copy-kvm-clock/console.log,7562,field,elapsed_ns,110
+lk-call-cost-20261004/copy-kvm-clock/console.log,7562,field,control_ns,40
+lk-call-cost-20261004/copy-kvm-clock/console.log,7563,observation,text,LK_TIME_SAMPLE phase=stale-rejected owner=can_vma_merge_right target=is_mergeable_anon_vma cpu=1 index=596 elapsed_ns=100 control_ns=50
+lk-call-cost-20261004/copy-kvm-clock/console.log,7563,field,phase,stale-rejected
+lk-call-cost-20261004/copy-kvm-clock/console.log,7563,field,owner,can_vma_merge_right
+lk-call-cost-20261004/copy-kvm-clock/console.log,7563,field,target,is_mergeable_anon_vma
+lk-call-cost-20261004/copy-kvm-clock/console.log,7563,field,cpu,1
+lk-call-cost-20261004/copy-kvm-clock/console.log,7563,field,index,596
+lk-call-cost-20261004/copy-kvm-clock/console.log,7563,field,elapsed_ns,100
+lk-call-cost-20261004/copy-kvm-clock/console.log,7563,field,control_ns,50
+lk-call-cost-20261004/copy-kvm-clock/console.log,7564,observation,text,LK_TIME_SAMPLE phase=stale-rejected owner=can_vma_merge_right target=is_mergeable_anon_vma cpu=1 index=597 elapsed_ns=100 control_ns=50
+lk-call-cost-20261004/copy-kvm-clock/console.log,7564,field,phase,stale-rejected
+lk-call-cost-20261004/copy-kvm-clock/console.log,7564,field,owner,can_vma_merge_right
+lk-call-cost-20261004/copy-kvm-clock/console.log,7564,field,target,is_mergeable_anon_vma
+lk-call-cost-20261004/copy-kvm-clock/console.log,7564,field,cpu,1
+lk-call-cost-20261004/copy-kvm-clock/console.log,7564,field,index,597
+lk-call-cost-20261004/copy-kvm-clock/console.log,7564,field,elapsed_ns,100
+lk-call-cost-20261004/copy-kvm-clock/console.log,7564,field,control_ns,50
 lk-call-cost-20261004/copy-kvm-clock/console.log,7565,observation,text,LK_TIME_SAMPLE phase=stale-rejected owner=can_vma_merge_right target=is_mergeable_anon_vma cpu=1 index=598 elapsed_ns=90 control_ns=50
 lk-call-cost-20261004/copy-kvm-clock/console.log,7565,field,phase,stale-rejected
 lk-call-cost-20261004/copy-kvm-clock/console.log,7565,field,owner,can_vma_merge_right
@@ -60,10 +139,12 @@ lk-call-cost-20261004/copy-kvm-clock/console.log,7572,field,observers,0
 lk-call-cost-20261004/copy-kvm-clock/console.log,7572,field,output_equal,1
 lk-call-cost-20261004/copy-kvm-clock/console.log,7572,field,fallbacks,0
 lk-call-cost-20261004/copy-kvm-clock/console.log,7572,field,native_imports,0
-lk-call-cost-20261004/copy-kvm-clock/console.log,7673,observation,text,stack depth 0+0+0
-lk-call-cost-20261004/copy-kvm-clock/console.log,7674,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-lk-call-cost-20261004/copy-kvm-clock/console.log,7880,observation,text,stack depth 0+0+0+0
-lk-call-cost-20261004/copy-kvm-clock/console.log,7881,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+lk-call-cost-20261004/copy-kvm-clock/console.log,7898,observation,text,LK_PUBLISH expected=2 epoch=3 roles=2 rc=0 errno=0
+lk-call-cost-20261004/copy-kvm-clock/console.log,7898,field,expected,2
+lk-call-cost-20261004/copy-kvm-clock/console.log,7898,field,epoch,3
+lk-call-cost-20261004/copy-kvm-clock/console.log,7898,field,roles,2
+lk-call-cost-20261004/copy-kvm-clock/console.log,7898,field,rc,0
+lk-call-cost-20261004/copy-kvm-clock/console.log,7898,field,errno,0
 lk-call-cost-20261004/copy-kvm-clock/console.log,8926,observation,text,LK_EPOCH_PASS importer_routes_reloaded=0
 lk-call-cost-20261004/copy-kvm-clock/console.log,8926,field,importer_routes_reloaded,0
 lk-call-cost-20261004/copy-kvm-clock/timing-summary.tsv,0,json,rows,4000
@@ -764,6 +845,12 @@ lk-call-cost-20261004/clock-diagnostic/bindings.json,0,json,load_order[0],0
 lk-call-cost-20261004/clock-diagnostic/bindings.json,0,json,load_order[1],1
 lk-call-cost-20261004/clock-diagnostic/bindings.json,0,json,cycle_stubs,generated native L1 entry stubs exist before publication; cycles unmeasured
 lk-call-cost-20261004/clock-diagnostic/bindings.json,0,json,replacement,rebind exporter handle; importer programs remain loaded
+lk-call-cost-20261004/clock-diagnostic/console.log,321,repeated_observation,occurrences,2
+lk-call-cost-20261004/clock-diagnostic/console.log,321,repeated_observation,last_source_line,3804
+lk-call-cost-20261004/clock-diagnostic/console.log,3849,repeated_observation,occurrences,3
+lk-call-cost-20261004/clock-diagnostic/console.log,3849,repeated_observation,last_source_line,4073
+lk-call-cost-20261004/clock-diagnostic/console.log,3927,repeated_observation,occurrences,3
+lk-call-cost-20261004/clock-diagnostic/console.log,3927,repeated_observation,last_source_line,4118
 lk-call-cost-20261004/clock-diagnostic/console.log,9,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
 lk-call-cost-20261004/clock-diagnostic/console.log,11,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
 lk-call-cost-20261004/clock-diagnostic/console.log,114,observation,text,stack depth 0+0+0
@@ -774,23 +861,30 @@ lk-call-cost-20261004/clock-diagnostic/console.log,1758,observation,text,stack d
 lk-call-cost-20261004/clock-diagnostic/console.log,1759,observation,text,processed 287 insns (limit 1000000) max_states_per_insn 2 total_states 29 peak_states 29 mark_read 0
 lk-call-cost-20261004/clock-diagnostic/console.log,3251,observation,text,stack depth 0+0+40+0+8+0
 lk-call-cost-20261004/clock-diagnostic/console.log,3252,observation,text,processed 304 insns (limit 1000000) max_states_per_insn 3 total_states 31 peak_states 31 mark_read 0
-lk-call-cost-20261004/clock-diagnostic/console.log,3804,observation,text,stack depth 0+0+0+0
 lk-call-cost-20261004/clock-diagnostic/console.log,3805,observation,text,processed 133 insns (limit 1000000) max_states_per_insn 0 total_states 12 peak_states 12 mark_read 0
+lk-call-cost-20261004/clock-diagnostic/console.log,3838,observation,text,LK_PUBLISH expected=0 epoch=1 roles=2 rc=0 errno=0
+lk-call-cost-20261004/clock-diagnostic/console.log,3838,field,expected,0
+lk-call-cost-20261004/clock-diagnostic/console.log,3838,field,epoch,1
+lk-call-cost-20261004/clock-diagnostic/console.log,3838,field,roles,2
+lk-call-cost-20261004/clock-diagnostic/console.log,3838,field,rc,0
+lk-call-cost-20261004/clock-diagnostic/console.log,3838,field,errno,0
+lk-call-cost-20261004/clock-diagnostic/console.log,3839,observation,text,LK_PUBLISH expected=0 epoch=1 roles=3 rc=0 errno=0
+lk-call-cost-20261004/clock-diagnostic/console.log,3839,field,expected,0
+lk-call-cost-20261004/clock-diagnostic/console.log,3839,field,epoch,1
+lk-call-cost-20261004/clock-diagnostic/console.log,3839,field,roles,3
+lk-call-cost-20261004/clock-diagnostic/console.log,3839,field,rc,0
+lk-call-cost-20261004/clock-diagnostic/console.log,3839,field,errno,0
 lk-call-cost-20261004/clock-diagnostic/console.log,3849,observation,text,libbpf: BTF loading error: -EINVAL
 lk-call-cost-20261004/clock-diagnostic/console.log,3924,observation,text,[24] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
 lk-call-cost-20261004/clock-diagnostic/console.log,3924,field,type_id,0
 lk-call-cost-20261004/clock-diagnostic/console.log,3924,field,linkage,1
 lk-call-cost-20261004/clock-diagnostic/console.log,3927,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-lk-call-cost-20261004/clock-diagnostic/console.log,3968,observation,text,libbpf: BTF loading error: -EINVAL
 lk-call-cost-20261004/clock-diagnostic/console.log,4034,observation,text,[47] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
 lk-call-cost-20261004/clock-diagnostic/console.log,4034,field,type_id,0
 lk-call-cost-20261004/clock-diagnostic/console.log,4034,field,linkage,1
-lk-call-cost-20261004/clock-diagnostic/console.log,4037,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-lk-call-cost-20261004/clock-diagnostic/console.log,4073,observation,text,libbpf: BTF loading error: -EINVAL
 lk-call-cost-20261004/clock-diagnostic/console.log,4115,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
 lk-call-cost-20261004/clock-diagnostic/console.log,4115,field,type_id,0
 lk-call-cost-20261004/clock-diagnostic/console.log,4115,field,linkage,1
-lk-call-cost-20261004/clock-diagnostic/console.log,4118,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
 lk-call-cost-20261004/copy-100/bindings.json,0,json,bindings.length,0
 lk-call-cost-20261004/copy-100/bindings.json,0,json,dependency_order.length,2
 lk-call-cost-20261004/copy-100/bindings.json,0,json,dependency_order[0].components.length,1
@@ -804,6 +898,18 @@ lk-call-cost-20261004/copy-100/bindings.json,0,json,load_order[0],0
 lk-call-cost-20261004/copy-100/bindings.json,0,json,load_order[1],1
 lk-call-cost-20261004/copy-100/bindings.json,0,json,cycle_stubs,generated native L1 entry stubs exist before publication; cycles unmeasured
 lk-call-cost-20261004/copy-100/bindings.json,0,json,replacement,rebind exporter handle; importer programs remain loaded
+lk-call-cost-20261004/copy-100/console.log,114,repeated_observation,occurrences,4
+lk-call-cost-20261004/copy-100/console.log,114,repeated_observation,last_source_line,6522
+lk-call-cost-20261004/copy-100/console.log,115,repeated_observation,occurrences,4
+lk-call-cost-20261004/copy-100/console.log,115,repeated_observation,last_source_line,6523
+lk-call-cost-20261004/copy-100/console.log,321,repeated_observation,occurrences,5
+lk-call-cost-20261004/copy-100/console.log,321,repeated_observation,last_source_line,6729
+lk-call-cost-20261004/copy-100/console.log,322,repeated_observation,occurrences,4
+lk-call-cost-20261004/copy-100/console.log,322,repeated_observation,last_source_line,6730
+lk-call-cost-20261004/copy-100/console.log,3849,repeated_observation,occurrences,3
+lk-call-cost-20261004/copy-100/console.log,3849,repeated_observation,last_source_line,4073
+lk-call-cost-20261004/copy-100/console.log,3927,repeated_observation,occurrences,3
+lk-call-cost-20261004/copy-100/console.log,3927,repeated_observation,last_source_line,4118
 lk-call-cost-20261004/copy-100/console.log,9,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
 lk-call-cost-20261004/copy-100/console.log,11,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
 lk-call-cost-20261004/copy-100/console.log,114,observation,text,stack depth 0+0+0
@@ -814,31 +920,42 @@ lk-call-cost-20261004/copy-100/console.log,1758,observation,text,stack depth 0+0
 lk-call-cost-20261004/copy-100/console.log,1759,observation,text,processed 287 insns (limit 1000000) max_states_per_insn 2 total_states 29 peak_states 29 mark_read 0
 lk-call-cost-20261004/copy-100/console.log,3251,observation,text,stack depth 0+0+40+0+8+0
 lk-call-cost-20261004/copy-100/console.log,3252,observation,text,processed 304 insns (limit 1000000) max_states_per_insn 3 total_states 31 peak_states 31 mark_read 0
-lk-call-cost-20261004/copy-100/console.log,3804,observation,text,stack depth 0+0+0+0
 lk-call-cost-20261004/copy-100/console.log,3805,observation,text,processed 133 insns (limit 1000000) max_states_per_insn 0 total_states 12 peak_states 12 mark_read 0
+lk-call-cost-20261004/copy-100/console.log,3838,observation,text,LK_PUBLISH expected=0 epoch=1 roles=2 rc=0 errno=0
+lk-call-cost-20261004/copy-100/console.log,3838,field,expected,0
+lk-call-cost-20261004/copy-100/console.log,3838,field,epoch,1
+lk-call-cost-20261004/copy-100/console.log,3838,field,roles,2
+lk-call-cost-20261004/copy-100/console.log,3838,field,rc,0
+lk-call-cost-20261004/copy-100/console.log,3838,field,errno,0
+lk-call-cost-20261004/copy-100/console.log,3839,observation,text,LK_PUBLISH expected=0 epoch=1 roles=3 rc=0 errno=0
+lk-call-cost-20261004/copy-100/console.log,3839,field,expected,0
+lk-call-cost-20261004/copy-100/console.log,3839,field,epoch,1
+lk-call-cost-20261004/copy-100/console.log,3839,field,roles,3
+lk-call-cost-20261004/copy-100/console.log,3839,field,rc,0
+lk-call-cost-20261004/copy-100/console.log,3839,field,errno,0
 lk-call-cost-20261004/copy-100/console.log,3849,observation,text,libbpf: BTF loading error: -EINVAL
 lk-call-cost-20261004/copy-100/console.log,3924,observation,text,[24] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
 lk-call-cost-20261004/copy-100/console.log,3924,field,type_id,0
 lk-call-cost-20261004/copy-100/console.log,3924,field,linkage,1
 lk-call-cost-20261004/copy-100/console.log,3927,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-lk-call-cost-20261004/copy-100/console.log,3968,observation,text,libbpf: BTF loading error: -EINVAL
 lk-call-cost-20261004/copy-100/console.log,4034,observation,text,[47] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
 lk-call-cost-20261004/copy-100/console.log,4034,field,type_id,0
 lk-call-cost-20261004/copy-100/console.log,4034,field,linkage,1
-lk-call-cost-20261004/copy-100/console.log,4037,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-lk-call-cost-20261004/copy-100/console.log,4073,observation,text,libbpf: BTF loading error: -EINVAL
 lk-call-cost-20261004/copy-100/console.log,4115,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
 lk-call-cost-20261004/copy-100/console.log,4115,field,type_id,0
 lk-call-cost-20261004/copy-100/console.log,4115,field,linkage,1
-lk-call-cost-20261004/copy-100/console.log,4118,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-lk-call-cost-20261004/copy-100/console.log,4780,observation,text,stack depth 0+0+0
-lk-call-cost-20261004/copy-100/console.log,4781,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-lk-call-cost-20261004/copy-100/console.log,4987,observation,text,stack depth 0+0+0+0
-lk-call-cost-20261004/copy-100/console.log,4988,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-lk-call-cost-20261004/copy-100/console.log,5651,observation,text,stack depth 0+0+0
-lk-call-cost-20261004/copy-100/console.log,5652,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-lk-call-cost-20261004/copy-100/console.log,5858,observation,text,stack depth 0+0+0+0
-lk-call-cost-20261004/copy-100/console.log,5859,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+lk-call-cost-20261004/copy-100/console.log,5005,observation,text,LK_PUBLISH expected=1 epoch=2 roles=2 rc=0 errno=0
+lk-call-cost-20261004/copy-100/console.log,5005,field,expected,1
+lk-call-cost-20261004/copy-100/console.log,5005,field,epoch,2
+lk-call-cost-20261004/copy-100/console.log,5005,field,roles,2
+lk-call-cost-20261004/copy-100/console.log,5005,field,rc,0
+lk-call-cost-20261004/copy-100/console.log,5005,field,errno,0
+lk-call-cost-20261004/copy-100/console.log,5876,observation,text,LK_PUBLISH expected=0 epoch=3 roles=2 rc=-1 errno=116
+lk-call-cost-20261004/copy-100/console.log,5876,field,expected,0
+lk-call-cost-20261004/copy-100/console.log,5876,field,epoch,3
+lk-call-cost-20261004/copy-100/console.log,5876,field,roles,2
+lk-call-cost-20261004/copy-100/console.log,5876,field,rc,-1
+lk-call-cost-20261004/copy-100/console.log,5876,field,errno,116
 lk-call-cost-20261004/copy-100/console.log,5881,observation,text,LK_COMPOSED phase=stale-rejected symbol=inode_just_drop calls=4 fallbacks=0 epoch=2 provider=51
 lk-call-cost-20261004/copy-100/console.log,5881,field,phase,stale-rejected
 lk-call-cost-20261004/copy-100/console.log,5881,field,symbol,inode_just_drop
@@ -5114,10 +5231,12 @@ lk-call-cost-20261004/copy-100/console.log,6421,field,observers,0
 lk-call-cost-20261004/copy-100/console.log,6421,field,output_equal,1
 lk-call-cost-20261004/copy-100/console.log,6421,field,fallbacks,0
 lk-call-cost-20261004/copy-100/console.log,6421,field,native_imports,0
-lk-call-cost-20261004/copy-100/console.log,6522,observation,text,stack depth 0+0+0
-lk-call-cost-20261004/copy-100/console.log,6523,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-lk-call-cost-20261004/copy-100/console.log,6729,observation,text,stack depth 0+0+0+0
-lk-call-cost-20261004/copy-100/console.log,6730,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+lk-call-cost-20261004/copy-100/console.log,6747,observation,text,LK_PUBLISH expected=2 epoch=3 roles=2 rc=0 errno=0
+lk-call-cost-20261004/copy-100/console.log,6747,field,expected,2
+lk-call-cost-20261004/copy-100/console.log,6747,field,epoch,3
+lk-call-cost-20261004/copy-100/console.log,6747,field,roles,2
+lk-call-cost-20261004/copy-100/console.log,6747,field,rc,0
+lk-call-cost-20261004/copy-100/console.log,6747,field,errno,0
 lk-call-cost-20261004/copy-100/console.log,7293,observation,text,LK_EPOCH_PASS importer_routes_reloaded=0
 lk-call-cost-20261004/copy-100/console.log,7293,field,importer_routes_reloaded,0
 lk-call-cost-20261004/copy-100/timing-summary.tsv,0,json,rows,2000
@@ -6047,3 +6166,13 @@ lk-call-cost-20261004/dynamic-build/interfaces.json,0,json,imports[0].btf[0].btf
 lk-call-cost-20261004/dynamic-build/interfaces.json,0,json,imports[0].btf[0].prototype,"[""fn"",""typedef bool([\""INT\"",\""_Bool\"",1,\""BOOL\"",0,8])"",[""ptr(struct vma_merge_struct)"",""typedef bool([\""INT\"",\""_Bool\"",1,\""BOOL\"",0,8])""]]"
 lk-call-cost-20261004/dynamic-build/interfaces.json,0,json,imports[0].btf[0].type_versions.vma_merge_struct,ce53b60696247ffa717abaf809f8fa829c19f4aea3ed43d6177f2b59780c6520
 lk-call-cost-20261004/dynamic-build/interfaces.json,0,json,imports[0].bridge,bpf_ebpfos_component_import_8c8c5d124649
+lk-call-cost-20261004.tar.gz:artifact-counts,0,json,regular_files,149
+lk-call-cost-20261004.tar.gz:artifact-counts,0,json,member_bytes,24692470
+lk-call-cost-20261004.tar.gz:artifact-counts,0,json,extensions..log,70
+lk-call-cost-20261004.tar.gz:artifact-counts,0,json,extensions..o,3
+lk-call-cost-20261004.tar.gz:artifact-counts,0,json,extensions..tsv,21
+lk-call-cost-20261004.tar.gz:artifact-counts,0,json,extensions..json,25
+lk-call-cost-20261004.tar.gz:artifact-counts,0,json,extensions..txt,7
+lk-call-cost-20261004.tar.gz:artifact-counts,0,json,extensions..sha256,21
+lk-call-cost-20261004.tar.gz:artifact-counts,0,json,extensions..config,2
+lk-call-cost-20261004.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,3

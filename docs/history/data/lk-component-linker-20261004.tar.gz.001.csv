@@ -1,10 +1,12 @@
 member,line_in_preview,record,key,value
+lk-component-linker-20261004/timing-final/console.log,191,repeated_observation,occurrences,2
+lk-component-linker-20261004/timing-final/console.log,191,repeated_observation,last_source_line,199
+lk-component-linker-20261004/timing-final/console.log,192,repeated_observation,occurrences,2
+lk-component-linker-20261004/timing-final/console.log,192,repeated_observation,last_source_line,200
 lk-component-linker-20261004/timing-final/console.log,182,observation,text,stack depth 0+0+0+0
 lk-component-linker-20261004/timing-final/console.log,183,observation,text,processed 31 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
 lk-component-linker-20261004/timing-final/console.log,191,observation,text,stack depth 0+0
 lk-component-linker-20261004/timing-final/console.log,192,observation,text,processed 8213 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
-lk-component-linker-20261004/timing-final/console.log,199,observation,text,stack depth 0+0
-lk-component-linker-20261004/timing-final/console.log,200,observation,text,processed 8213 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
 lk-component-linker-20261004/timing-final/console.log,290,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
 lk-component-linker-20261004/timing-final/console.log,364,observation,text,libbpf: prog 'lk_export': BPF program load failed: -EINVAL
 lk-component-linker-20261004/timing-final/console.log,365,observation,text,libbpf: prog 'lk_export': failed to load: -EINVAL
@@ -45,6 +47,10 @@ lk-component-linker-20261004/timing-final/fixture-calls.tsv,0,json,small_rows[4]
 lk-component-linker-20261004/timing-final/fixture-calls.tsv,0,json,small_rows[4][2],compiled_direct
 lk-component-linker-20261004/multi-entry-host-stubs.log,2,observation,text,"!29 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !30, splitDebugInlining: false, nameTableKind: None)"
 lk-component-linker-20261004/host-test.log,1,observation,text,LK_LINK_HOST_PASS
+lk-component-linker-20261004/pinned-contract/console.log,50,repeated_observation,occurrences,2
+lk-component-linker-20261004/pinned-contract/console.log,50,repeated_observation,last_source_line,57
+lk-component-linker-20261004/pinned-contract/console.log,51,repeated_observation,occurrences,2
+lk-component-linker-20261004/pinned-contract/console.log,51,repeated_observation,last_source_line,58
 lk-component-linker-20261004/pinned-contract/console.log,8,observation,text,"Booting from ROM...ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
 lk-component-linker-20261004/pinned-contract/console.log,10,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
 lk-component-linker-20261004/pinned-contract/console.log,15,observation,text,libbpf: BTF loading error: -22
@@ -54,8 +60,6 @@ lk-component-linker-20261004/pinned-contract/console.log,40,observation,text,"li
 lk-component-linker-20261004/pinned-contract/console.log,43,observation,text,processed 35 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
 lk-component-linker-20261004/pinned-contract/console.log,50,observation,text,stack depth 0+0
 lk-component-linker-20261004/pinned-contract/console.log,51,observation,text,processed 8213 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
-lk-component-linker-20261004/pinned-contract/console.log,57,observation,text,stack depth 0+0
-lk-component-linker-20261004/pinned-contract/console.log,58,observation,text,processed 8213 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
 lk-component-linker-20261004/pinned-contract/console.log,133,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
 lk-component-linker-20261004/pinned-contract/console.log,141,observation,text,libbpf: prog 'lk_export': BPF program load failed: Invalid argument
 lk-component-linker-20261004/pinned-contract/console.log,142,observation,text,libbpf: prog 'lk_export': failed to load: -22
@@ -96,14 +100,16 @@ lk-component-linker-20261004/pinned-contract/fixture-calls.tsv,0,json,small_rows
 lk-component-linker-20261004/pinned-contract/fixture-calls.tsv,0,json,small_rows[4][0],lk_diagnostic
 lk-component-linker-20261004/pinned-contract/fixture-calls.tsv,0,json,small_rows[4][1],lk_second
 lk-component-linker-20261004/pinned-contract/fixture-calls.tsv,0,json,small_rows[4][2],compiled_direct
+lk-component-linker-20261004/pinned-final-census/console.log,194,repeated_observation,occurrences,2
+lk-component-linker-20261004/pinned-final-census/console.log,194,repeated_observation,last_source_line,202
+lk-component-linker-20261004/pinned-final-census/console.log,195,repeated_observation,occurrences,2
+lk-component-linker-20261004/pinned-final-census/console.log,195,repeated_observation,last_source_line,203
 lk-component-linker-20261004/pinned-final-census/console.log,8,observation,text,"Booting from ROM...ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
 lk-component-linker-20261004/pinned-final-census/console.log,10,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
 lk-component-linker-20261004/pinned-final-census/console.log,185,observation,text,stack depth 0+0+0+0
 lk-component-linker-20261004/pinned-final-census/console.log,186,observation,text,processed 31 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
 lk-component-linker-20261004/pinned-final-census/console.log,194,observation,text,stack depth 0+0
 lk-component-linker-20261004/pinned-final-census/console.log,195,observation,text,processed 8213 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
-lk-component-linker-20261004/pinned-final-census/console.log,202,observation,text,stack depth 0+0
-lk-component-linker-20261004/pinned-final-census/console.log,203,observation,text,processed 8213 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
 lk-component-linker-20261004/pinned-final-census/console.log,260,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
 lk-component-linker-20261004/pinned-final-census/console.log,268,observation,text,libbpf: prog 'lk_export': BPF program load failed: -EINVAL
 lk-component-linker-20261004/pinned-final-census/console.log,269,observation,text,libbpf: prog 'lk_export': failed to load: -EINVAL
@@ -155,14 +161,16 @@ lk-component-linker-20261004/pinned-final-census/fixture-calls.tsv,0,json,small_
 lk-component-linker-20261004/pinned-final-census/fixture-calls.tsv,0,json,small_rows[4][0],lk_diagnostic
 lk-component-linker-20261004/pinned-final-census/fixture-calls.tsv,0,json,small_rows[4][1],lk_second
 lk-component-linker-20261004/pinned-final-census/fixture-calls.tsv,0,json,small_rows[4][2],compiled_direct
+lk-component-linker-20261004/pinned-task-normalized/console.log,195,repeated_observation,occurrences,2
+lk-component-linker-20261004/pinned-task-normalized/console.log,195,repeated_observation,last_source_line,203
+lk-component-linker-20261004/pinned-task-normalized/console.log,196,repeated_observation,occurrences,2
+lk-component-linker-20261004/pinned-task-normalized/console.log,196,repeated_observation,last_source_line,204
 lk-component-linker-20261004/pinned-task-normalized/console.log,9,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
 lk-component-linker-20261004/pinned-task-normalized/console.log,11,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
 lk-component-linker-20261004/pinned-task-normalized/console.log,186,observation,text,stack depth 0+0+0+0
 lk-component-linker-20261004/pinned-task-normalized/console.log,187,observation,text,processed 31 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
 lk-component-linker-20261004/pinned-task-normalized/console.log,195,observation,text,stack depth 0+0
 lk-component-linker-20261004/pinned-task-normalized/console.log,196,observation,text,processed 8213 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
-lk-component-linker-20261004/pinned-task-normalized/console.log,203,observation,text,stack depth 0+0
-lk-component-linker-20261004/pinned-task-normalized/console.log,204,observation,text,processed 8213 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
 lk-component-linker-20261004/pinned-task-normalized/console.log,261,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
 lk-component-linker-20261004/pinned-task-normalized/console.log,269,observation,text,libbpf: prog 'lk_export': BPF program load failed: Invalid argument
 lk-component-linker-20261004/pinned-task-normalized/console.log,270,observation,text,libbpf: prog 'lk_export': failed to load: -22
@@ -209,14 +217,18 @@ lk-component-linker-20261004/pinned-task-normalized/fixture-calls.tsv,0,json,sma
 lk-component-linker-20261004/pinned-task-normalized/fixture-calls.tsv,0,json,small_rows[4][0],lk_diagnostic
 lk-component-linker-20261004/pinned-task-normalized/fixture-calls.tsv,0,json,small_rows[4][1],lk_second
 lk-component-linker-20261004/pinned-task-normalized/fixture-calls.tsv,0,json,small_rows[4][2],compiled_direct
+lk-component-linker-20261004/pinned-task-global/console.log,194,repeated_observation,occurrences,2
+lk-component-linker-20261004/pinned-task-global/console.log,194,repeated_observation,last_source_line,202
+lk-component-linker-20261004/pinned-task-global/console.log,195,repeated_observation,occurrences,2
+lk-component-linker-20261004/pinned-task-global/console.log,195,repeated_observation,last_source_line,203
+lk-component-linker-20261004/pinned-task-global/console.log,295,repeated_observation,occurrences,2
+lk-component-linker-20261004/pinned-task-global/console.log,295,repeated_observation,last_source_line,311
 lk-component-linker-20261004/pinned-task-global/console.log,8,observation,text,"Booting from ROM...ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
 lk-component-linker-20261004/pinned-task-global/console.log,10,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
 lk-component-linker-20261004/pinned-task-global/console.log,185,observation,text,stack depth 0+0+0+0
 lk-component-linker-20261004/pinned-task-global/console.log,186,observation,text,processed 31 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
 lk-component-linker-20261004/pinned-task-global/console.log,194,observation,text,stack depth 0+0
 lk-component-linker-20261004/pinned-task-global/console.log,195,observation,text,processed 8213 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
-lk-component-linker-20261004/pinned-task-global/console.log,202,observation,text,stack depth 0+0
-lk-component-linker-20261004/pinned-task-global/console.log,203,observation,text,processed 8213 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
 lk-component-linker-20261004/pinned-task-global/console.log,279,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
 lk-component-linker-20261004/pinned-task-global/console.log,287,observation,text,libbpf: prog 'lk_export': BPF program load failed: Invalid argument
 lk-component-linker-20261004/pinned-task-global/console.log,288,observation,text,libbpf: prog 'lk_export': failed to load: -22
@@ -227,7 +239,6 @@ lk-component-linker-20261004/pinned-task-global/console.log,304,observation,text
 lk-component-linker-20261004/pinned-task-global/console.log,305,observation,text,libbpf: failed to load object '/census.o'
 lk-component-linker-20261004/pinned-task-global/console.log,308,observation,text,Invalid line_info[2].insn_off:18 (prev_offset:18 prog->len:36)
 lk-component-linker-20261004/pinned-task-global/console.log,310,observation,text,stack depth 0+0+0
-lk-component-linker-20261004/pinned-task-global/console.log,311,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
 lk-component-linker-20261004/pinned-task-global/console.log,314,observation,text,LK_FAIL load errno=22
 lk-component-linker-20261004/pinned-task-global/console.log,314,field,errno,22
 lk-component-linker-20261004/pinned-task-global/compiler.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
@@ -263,14 +274,16 @@ lk-component-linker-20261004/pinned-task-global/fixture-calls.tsv,0,json,small_r
 lk-component-linker-20261004/pinned-task-global/fixture-calls.tsv,0,json,small_rows[4][0],lk_diagnostic
 lk-component-linker-20261004/pinned-task-global/fixture-calls.tsv,0,json,small_rows[4][1],lk_second
 lk-component-linker-20261004/pinned-task-global/fixture-calls.tsv,0,json,small_rows[4][2],compiled_direct
+lk-component-linker-20261004/pinned-global/console.log,195,repeated_observation,occurrences,2
+lk-component-linker-20261004/pinned-global/console.log,195,repeated_observation,last_source_line,203
+lk-component-linker-20261004/pinned-global/console.log,196,repeated_observation,occurrences,2
+lk-component-linker-20261004/pinned-global/console.log,196,repeated_observation,last_source_line,204
 lk-component-linker-20261004/pinned-global/console.log,9,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
 lk-component-linker-20261004/pinned-global/console.log,11,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
 lk-component-linker-20261004/pinned-global/console.log,186,observation,text,stack depth 0+0+0+0
 lk-component-linker-20261004/pinned-global/console.log,187,observation,text,processed 31 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
 lk-component-linker-20261004/pinned-global/console.log,195,observation,text,stack depth 0+0
 lk-component-linker-20261004/pinned-global/console.log,196,observation,text,processed 8213 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
-lk-component-linker-20261004/pinned-global/console.log,203,observation,text,stack depth 0+0
-lk-component-linker-20261004/pinned-global/console.log,204,observation,text,processed 8213 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
 lk-component-linker-20261004/pinned-global/console.log,280,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
 lk-component-linker-20261004/pinned-global/console.log,288,observation,text,libbpf: prog 'lk_export': BPF program load failed: Invalid argument
 lk-component-linker-20261004/pinned-global/console.log,289,observation,text,libbpf: prog 'lk_export': failed to load: -22
@@ -309,14 +322,16 @@ lk-component-linker-20261004/pinned-global/fixture-calls.tsv,0,json,small_rows[4
 lk-component-linker-20261004/pinned-global/fixture-calls.tsv,0,json,small_rows[4][0],lk_diagnostic
 lk-component-linker-20261004/pinned-global/fixture-calls.tsv,0,json,small_rows[4][1],lk_second
 lk-component-linker-20261004/pinned-global/fixture-calls.tsv,0,json,small_rows[4][2],compiled_direct
+lk-component-linker-20261004/pinned-task/console.log,195,repeated_observation,occurrences,2
+lk-component-linker-20261004/pinned-task/console.log,195,repeated_observation,last_source_line,203
+lk-component-linker-20261004/pinned-task/console.log,196,repeated_observation,occurrences,2
+lk-component-linker-20261004/pinned-task/console.log,196,repeated_observation,last_source_line,204
 lk-component-linker-20261004/pinned-task/console.log,9,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
 lk-component-linker-20261004/pinned-task/console.log,11,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
 lk-component-linker-20261004/pinned-task/console.log,186,observation,text,stack depth 0+0+0+0
 lk-component-linker-20261004/pinned-task/console.log,187,observation,text,processed 31 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
 lk-component-linker-20261004/pinned-task/console.log,195,observation,text,stack depth 0+0
 lk-component-linker-20261004/pinned-task/console.log,196,observation,text,processed 8213 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
-lk-component-linker-20261004/pinned-task/console.log,203,observation,text,stack depth 0+0
-lk-component-linker-20261004/pinned-task/console.log,204,observation,text,processed 8213 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
 lk-component-linker-20261004/pinned-task/console.log,280,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
 lk-component-linker-20261004/pinned-task/console.log,288,observation,text,libbpf: prog 'lk_export': BPF program load failed: Invalid argument
 lk-component-linker-20261004/pinned-task/console.log,289,observation,text,libbpf: prog 'lk_export': failed to load: -22
@@ -434,13 +449,15 @@ lk-component-linker-20261004/task-global/calls.tsv,0,json,small_rows[4].length,3
 lk-component-linker-20261004/task-global/calls.tsv,0,json,small_rows[4][0],lk_diagnostic
 lk-component-linker-20261004/task-global/calls.tsv,0,json,small_rows[4][1],native_smp_send_reschedule
 lk-component-linker-20261004/task-global/calls.tsv,0,json,small_rows[4][2],compiled_direct
+lk-component-linker-20261004/pinned-btf/console.log,26,repeated_observation,occurrences,2
+lk-component-linker-20261004/pinned-btf/console.log,26,repeated_observation,last_source_line,34
+lk-component-linker-20261004/pinned-btf/console.log,27,repeated_observation,occurrences,2
+lk-component-linker-20261004/pinned-btf/console.log,27,repeated_observation,last_source_line,35
 lk-component-linker-20261004/pinned-btf/console.log,8,observation,text,"Booting from ROM...ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
 lk-component-linker-20261004/pinned-btf/console.log,10,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
 lk-component-linker-20261004/pinned-btf/console.log,18,observation,text,processed 31 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
 lk-component-linker-20261004/pinned-btf/console.log,26,observation,text,stack depth 0+0
 lk-component-linker-20261004/pinned-btf/console.log,27,observation,text,processed 8213 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
-lk-component-linker-20261004/pinned-btf/console.log,34,observation,text,stack depth 0+0
-lk-component-linker-20261004/pinned-btf/console.log,35,observation,text,processed 8213 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
 lk-component-linker-20261004/pinned-btf/console.log,111,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
 lk-component-linker-20261004/pinned-btf/console.log,119,observation,text,libbpf: prog 'lk_export': BPF program load failed: Invalid argument
 lk-component-linker-20261004/pinned-btf/console.log,120,observation,text,libbpf: prog 'lk_export': failed to load: -22
@@ -479,6 +496,12 @@ lk-component-linker-20261004/pinned-btf/fixture-calls.tsv,0,json,small_rows[4].l
 lk-component-linker-20261004/pinned-btf/fixture-calls.tsv,0,json,small_rows[4][0],lk_diagnostic
 lk-component-linker-20261004/pinned-btf/fixture-calls.tsv,0,json,small_rows[4][1],lk_second
 lk-component-linker-20261004/pinned-btf/fixture-calls.tsv,0,json,small_rows[4][2],compiled_direct
+lk-component-linker-20261004/pinned-compact/console.log,50,repeated_observation,occurrences,2
+lk-component-linker-20261004/pinned-compact/console.log,50,repeated_observation,last_source_line,57
+lk-component-linker-20261004/pinned-compact/console.log,51,repeated_observation,occurrences,2
+lk-component-linker-20261004/pinned-compact/console.log,51,repeated_observation,last_source_line,58
+lk-component-linker-20261004/pinned-compact/console.log,133,repeated_observation,occurrences,2
+lk-component-linker-20261004/pinned-compact/console.log,133,repeated_observation,last_source_line,209
 lk-component-linker-20261004/pinned-compact/console.log,8,observation,text,"Booting from ROM...ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
 lk-component-linker-20261004/pinned-compact/console.log,10,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
 lk-component-linker-20261004/pinned-compact/console.log,15,observation,text,libbpf: BTF loading error: -22
@@ -488,10 +511,7 @@ lk-component-linker-20261004/pinned-compact/console.log,40,observation,text,"lib
 lk-component-linker-20261004/pinned-compact/console.log,43,observation,text,processed 35 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
 lk-component-linker-20261004/pinned-compact/console.log,50,observation,text,stack depth 0+0
 lk-component-linker-20261004/pinned-compact/console.log,51,observation,text,processed 8213 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
-lk-component-linker-20261004/pinned-compact/console.log,57,observation,text,stack depth 0+0
-lk-component-linker-20261004/pinned-compact/console.log,58,observation,text,processed 8213 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
 lk-component-linker-20261004/pinned-compact/console.log,133,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-lk-component-linker-20261004/pinned-compact/console.log,209,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
 lk-component-linker-20261004/pinned-compact/console.log,212,observation,text,LK_FAIL bad ABI admitted errno=22
 lk-component-linker-20261004/pinned-compact/console.log,212,field,errno,22
 lk-component-linker-20261004/pinned-compact/console.log,215,observation,text,Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000100
@@ -604,18 +624,19 @@ lk-component-linker-20261004/multi-entry-generic-stubs-pinned/entry-calls.tsv,0,
 lk-component-linker-20261004/multi-entry-generic-stubs-pinned/entry-calls.tsv,0,json,small_rows[5][0],lk_other
 lk-component-linker-20261004/multi-entry-generic-stubs-pinned/entry-calls.tsv,0,json,small_rows[5][1],lk_import
 lk-component-linker-20261004/multi-entry-generic-stubs-pinned/entry-calls.tsv,0,json,small_rows[5][2],compiled_direct
+lk-component-linker-20261004/multi-entry-generic-stubs-pinned/console.log,200,repeated_observation,occurrences,5
+lk-component-linker-20261004/multi-entry-generic-stubs-pinned/console.log,200,repeated_observation,last_source_line,327
+lk-component-linker-20261004/multi-entry-generic-stubs-pinned/console.log,201,repeated_observation,occurrences,2
+lk-component-linker-20261004/multi-entry-generic-stubs-pinned/console.log,201,repeated_observation,last_source_line,207
+lk-component-linker-20261004/multi-entry-generic-stubs-pinned/console.log,222,repeated_observation,occurrences,2
+lk-component-linker-20261004/multi-entry-generic-stubs-pinned/console.log,222,repeated_observation,last_source_line,228
 lk-component-linker-20261004/multi-entry-generic-stubs-pinned/console.log,8,observation,text,"Booting from ROM...ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
 lk-component-linker-20261004/multi-entry-generic-stubs-pinned/console.log,10,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
 lk-component-linker-20261004/multi-entry-generic-stubs-pinned/console.log,185,observation,text,stack depth 0+0+0+0
 lk-component-linker-20261004/multi-entry-generic-stubs-pinned/console.log,186,observation,text,processed 31 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
 lk-component-linker-20261004/multi-entry-generic-stubs-pinned/console.log,200,observation,text,stack depth 0+0
 lk-component-linker-20261004/multi-entry-generic-stubs-pinned/console.log,201,observation,text,processed 5141 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
-lk-component-linker-20261004/multi-entry-generic-stubs-pinned/console.log,206,observation,text,stack depth 0+0
-lk-component-linker-20261004/multi-entry-generic-stubs-pinned/console.log,207,observation,text,processed 5141 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
-lk-component-linker-20261004/multi-entry-generic-stubs-pinned/console.log,221,observation,text,stack depth 0+0
 lk-component-linker-20261004/multi-entry-generic-stubs-pinned/console.log,222,observation,text,processed 5133 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
-lk-component-linker-20261004/multi-entry-generic-stubs-pinned/console.log,227,observation,text,stack depth 0+0
-lk-component-linker-20261004/multi-entry-generic-stubs-pinned/console.log,228,observation,text,processed 5133 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
 lk-component-linker-20261004/multi-entry-generic-stubs-pinned/console.log,290,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
 lk-component-linker-20261004/multi-entry-generic-stubs-pinned/console.log,300,observation,text,libbpf: prog 'lk_export': BPF program load failed: -EINVAL
 lk-component-linker-20261004/multi-entry-generic-stubs-pinned/console.log,301,observation,text,libbpf: prog 'lk_export': failed to load: -EINVAL
@@ -626,7 +647,6 @@ lk-component-linker-20261004/multi-entry-generic-stubs-pinned/console.log,318,ob
 lk-component-linker-20261004/multi-entry-generic-stubs-pinned/console.log,319,observation,text,libbpf: prog 'lk_entry_native_send_call_func_single_ipi': BPF program load failed: -EACCES
 lk-component-linker-20261004/multi-entry-generic-stubs-pinned/console.log,320,observation,text,libbpf: prog 'lk_entry_native_send_call_func_single_ipi': failed to load: -EACCES
 lk-component-linker-20261004/multi-entry-generic-stubs-pinned/console.log,321,observation,text,libbpf: failed to load object '/census.o'
-lk-component-linker-20261004/multi-entry-generic-stubs-pinned/console.log,327,observation,text,stack depth 0+0
 lk-component-linker-20261004/multi-entry-generic-stubs-pinned/console.log,328,observation,text,processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
 lk-component-linker-20261004/multi-entry-generic-stubs-pinned/console.log,334,observation,text,LK_FAIL load errno=16
 lk-component-linker-20261004/multi-entry-generic-stubs-pinned/console.log,334,field,errno,16
@@ -709,6 +729,10 @@ lk-component-linker-20261004/multi-entry-generic-stubs-pinned/fixture-calls.tsv,
 lk-component-linker-20261004/multi-entry-generic-stubs-pinned/fixture-calls.tsv,0,json,small_rows[4][0],lk_diagnostic
 lk-component-linker-20261004/multi-entry-generic-stubs-pinned/fixture-calls.tsv,0,json,small_rows[4][1],lk_second
 lk-component-linker-20261004/multi-entry-generic-stubs-pinned/fixture-calls.tsv,0,json,small_rows[4][2],compiled_direct
+lk-component-linker-20261004/timing/console.log,47,repeated_observation,occurrences,2
+lk-component-linker-20261004/timing/console.log,47,repeated_observation,last_source_line,54
+lk-component-linker-20261004/timing/console.log,48,repeated_observation,occurrences,2
+lk-component-linker-20261004/timing/console.log,48,repeated_observation,last_source_line,55
 lk-component-linker-20261004/timing/console.log,12,observation,text,libbpf: BTF loading error: -22
 lk-component-linker-20261004/timing/console.log,34,observation,text,[11] FUNC lk_diagnostic type_id=8 Invalid arg#1
 lk-component-linker-20261004/timing/console.log,34,field,type_id,8
@@ -716,8 +740,6 @@ lk-component-linker-20261004/timing/console.log,37,observation,text,"libbpf: Err
 lk-component-linker-20261004/timing/console.log,40,observation,text,processed 35 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
 lk-component-linker-20261004/timing/console.log,47,observation,text,stack depth 0+0
 lk-component-linker-20261004/timing/console.log,48,observation,text,processed 8213 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
-lk-component-linker-20261004/timing/console.log,54,observation,text,stack depth 0+0
-lk-component-linker-20261004/timing/console.log,55,observation,text,processed 8213 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
 lk-component-linker-20261004/timing/console.log,163,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
 lk-component-linker-20261004/timing/console.log,237,observation,text,libbpf: prog 'lk_export': BPF program load failed: Invalid argument
 lk-component-linker-20261004/timing/console.log,238,observation,text,libbpf: prog 'lk_export': failed to load: -22
@@ -830,18 +852,22 @@ lk-component-linker-20261004/multi-entry-pinned/entry-calls.tsv,0,json,small_row
 lk-component-linker-20261004/multi-entry-pinned/entry-calls.tsv,0,json,small_rows[5][0],lk_other
 lk-component-linker-20261004/multi-entry-pinned/entry-calls.tsv,0,json,small_rows[5][1],lk_import
 lk-component-linker-20261004/multi-entry-pinned/entry-calls.tsv,0,json,small_rows[5][2],compiled_direct
+lk-component-linker-20261004/multi-entry-pinned/console.log,201,repeated_observation,occurrences,2
+lk-component-linker-20261004/multi-entry-pinned/console.log,201,repeated_observation,last_source_line,207
+lk-component-linker-20261004/multi-entry-pinned/console.log,202,repeated_observation,occurrences,2
+lk-component-linker-20261004/multi-entry-pinned/console.log,202,repeated_observation,last_source_line,208
+lk-component-linker-20261004/multi-entry-pinned/console.log,222,repeated_observation,occurrences,2
+lk-component-linker-20261004/multi-entry-pinned/console.log,222,repeated_observation,last_source_line,228
+lk-component-linker-20261004/multi-entry-pinned/console.log,223,repeated_observation,occurrences,2
+lk-component-linker-20261004/multi-entry-pinned/console.log,223,repeated_observation,last_source_line,229
 lk-component-linker-20261004/multi-entry-pinned/console.log,9,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
 lk-component-linker-20261004/multi-entry-pinned/console.log,11,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
 lk-component-linker-20261004/multi-entry-pinned/console.log,186,observation,text,stack depth 0+0+0+0
 lk-component-linker-20261004/multi-entry-pinned/console.log,187,observation,text,processed 31 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
 lk-component-linker-20261004/multi-entry-pinned/console.log,201,observation,text,stack depth 0+0
 lk-component-linker-20261004/multi-entry-pinned/console.log,202,observation,text,processed 5141 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
-lk-component-linker-20261004/multi-entry-pinned/console.log,207,observation,text,stack depth 0+0
-lk-component-linker-20261004/multi-entry-pinned/console.log,208,observation,text,processed 5141 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
 lk-component-linker-20261004/multi-entry-pinned/console.log,222,observation,text,stack depth 0+8
 lk-component-linker-20261004/multi-entry-pinned/console.log,223,observation,text,processed 5134 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
-lk-component-linker-20261004/multi-entry-pinned/console.log,228,observation,text,stack depth 0+8
-lk-component-linker-20261004/multi-entry-pinned/console.log,229,observation,text,processed 5134 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
 lk-component-linker-20261004/multi-entry-pinned/console.log,291,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
 lk-component-linker-20261004/multi-entry-pinned/console.log,301,observation,text,libbpf: prog 'lk_export': BPF program load failed: -EINVAL
 lk-component-linker-20261004/multi-entry-pinned/console.log,302,observation,text,libbpf: prog 'lk_export': failed to load: -EINVAL
@@ -926,12 +952,14 @@ lk-component-linker-20261004/multi-entry-pinned/fixture-calls.tsv,0,json,small_r
 lk-component-linker-20261004/multi-entry-pinned/fixture-calls.tsv,0,json,small_rows[4][0],lk_diagnostic
 lk-component-linker-20261004/multi-entry-pinned/fixture-calls.tsv,0,json,small_rows[4][1],lk_second
 lk-component-linker-20261004/multi-entry-pinned/fixture-calls.tsv,0,json,small_rows[4][2],compiled_direct
+lk-component-linker-20261004/timing-btf/console.log,191,repeated_observation,occurrences,2
+lk-component-linker-20261004/timing-btf/console.log,191,repeated_observation,last_source_line,199
+lk-component-linker-20261004/timing-btf/console.log,192,repeated_observation,occurrences,2
+lk-component-linker-20261004/timing-btf/console.log,192,repeated_observation,last_source_line,200
 lk-component-linker-20261004/timing-btf/console.log,182,observation,text,stack depth 0+0+0+0
 lk-component-linker-20261004/timing-btf/console.log,183,observation,text,processed 31 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
 lk-component-linker-20261004/timing-btf/console.log,191,observation,text,stack depth 0+0
 lk-component-linker-20261004/timing-btf/console.log,192,observation,text,processed 8213 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
-lk-component-linker-20261004/timing-btf/console.log,199,observation,text,stack depth 0+0
-lk-component-linker-20261004/timing-btf/console.log,200,observation,text,processed 8213 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
 lk-component-linker-20261004/timing-btf/console.log,309,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
 lk-component-linker-20261004/timing-btf/console.log,383,observation,text,libbpf: prog 'lk_export': BPF program load failed: Invalid argument
 lk-component-linker-20261004/timing-btf/console.log,384,observation,text,libbpf: prog 'lk_export': failed to load: -22
@@ -1169,6 +1197,10 @@ lk-component-linker-20261004/pinned/fixture-calls.tsv,0,json,small_rows[4].lengt
 lk-component-linker-20261004/pinned/fixture-calls.tsv,0,json,small_rows[4][0],lk_diagnostic
 lk-component-linker-20261004/pinned/fixture-calls.tsv,0,json,small_rows[4][1],lk_second
 lk-component-linker-20261004/pinned/fixture-calls.tsv,0,json,small_rows[4][2],compiled_direct
+lk-component-linker-20261004/pinned-final/console.log,50,repeated_observation,occurrences,2
+lk-component-linker-20261004/pinned-final/console.log,50,repeated_observation,last_source_line,57
+lk-component-linker-20261004/pinned-final/console.log,51,repeated_observation,occurrences,2
+lk-component-linker-20261004/pinned-final/console.log,51,repeated_observation,last_source_line,58
 lk-component-linker-20261004/pinned-final/console.log,8,observation,text,"Booting from ROM...ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
 lk-component-linker-20261004/pinned-final/console.log,10,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
 lk-component-linker-20261004/pinned-final/console.log,15,observation,text,libbpf: BTF loading error: -22
@@ -1178,8 +1210,6 @@ lk-component-linker-20261004/pinned-final/console.log,40,observation,text,"libbp
 lk-component-linker-20261004/pinned-final/console.log,43,observation,text,processed 35 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
 lk-component-linker-20261004/pinned-final/console.log,50,observation,text,stack depth 0+0
 lk-component-linker-20261004/pinned-final/console.log,51,observation,text,processed 8213 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
-lk-component-linker-20261004/pinned-final/console.log,57,observation,text,stack depth 0+0
-lk-component-linker-20261004/pinned-final/console.log,58,observation,text,processed 8213 insns (limit 1000000) max_states_per_insn 4 total_states 150 peak_states 150 mark_read 0
 lk-component-linker-20261004/pinned-final/console.log,133,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
 lk-component-linker-20261004/pinned-final/console.log,141,observation,text,libbpf: prog 'lk_export': BPF program load failed: Invalid argument
 lk-component-linker-20261004/pinned-final/console.log,142,observation,text,libbpf: prog 'lk_export': failed to load: -22
@@ -9353,19 +9383,3 @@ lk-component-linker-20261004/link-plan.json,0,json,dependency_order[552].stubs_f
 lk-component-linker-20261004/link-plan.json,0,json,dependency_order[553].components.length,1
 lk-component-linker-20261004/link-plan.json,0,json,dependency_order[553].components[0],struct:perf_text_poke_event
 lk-component-linker-20261004/link-plan.json,0,json,dependency_order[553].stubs_first,false
-lk-component-linker-20261004/link-plan.json,0,json,dependency_order[554].components.length,1
-lk-component-linker-20261004/link-plan.json,0,json,dependency_order[554].components[0],struct:pfnmap_track_ctx
-lk-component-linker-20261004/link-plan.json,0,json,dependency_order[554].stubs_first,false
-lk-component-linker-20261004/link-plan.json,0,json,dependency_order[555].components.length,1
-lk-component-linker-20261004/link-plan.json,0,json,dependency_order[555].components[0],struct:pid
-lk-component-linker-20261004/link-plan.json,0,json,dependency_order[555].stubs_first,false
-lk-component-linker-20261004/link-plan.json,0,json,dependency_order[556].components.length,1
-lk-component-linker-20261004/link-plan.json,0,json,dependency_order[556].components[0],struct:pidfd_info
-lk-component-linker-20261004/link-plan.json,0,json,dependency_order[556].stubs_first,false
-lk-component-linker-20261004/link-plan.json,0,json,dependency_order[557].components.length,1
-lk-component-linker-20261004/link-plan.json,0,json,dependency_order[557].components[0],struct:pidfs_attr
-lk-component-linker-20261004/link-plan.json,0,json,dependency_order[557].stubs_first,false
-lk-component-linker-20261004/link-plan.json,0,json,dependency_order[558].components.length,1
-lk-component-linker-20261004/link-plan.json,0,json,dependency_order[558].components[0],struct:pipe_buffer
-lk-component-linker-20261004/link-plan.json,0,json,dependency_order[558].stubs_first,false
-lk-component-linker-20261004/link-plan.json,0,json,dependency_order[559].components.length,1

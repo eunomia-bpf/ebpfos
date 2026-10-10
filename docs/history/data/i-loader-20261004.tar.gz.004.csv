@@ -1,4 +1,101 @@
 member,line_in_preview,record,key,value
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[22].length,4
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[22][0],4413
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[22][1],sched_balance_trigger
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[22][2],native_candidate
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[22][3],FFFFFFFF812987A0
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[23].length,4
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[23][0],4413
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[23][1],sched_clock_tick
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[23][2],native_candidate
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[23][3],FFFFFFFF812A32A0
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[24].length,4
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[24][0],4413
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[24][1],update_rq_clock
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[24][2],native_candidate
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[24][3],FFFFFFFF8128C6C0
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[25].length,4
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[25][0],4413
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[25][1],wq_worker_tick
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[25][2],native_candidate
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[25][3],FFFFFFFF8127B130
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[26].length,4
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[26][0],4413
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[26][1],_raw_spin_unlock
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[26][2],compiled_export
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[26][3],FFFFFFFF815C1AF0
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[27].length,4
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[27][0],4413
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[27][1],calc_global_load_tick
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[27][2],compiled_export
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[27][3],FFFFFFFF812A7340
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[28].length,4
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[28][0],4414
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[28][1],__schedule
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[28][2],native_candidate
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[28][3],FFFFFFFF815BB960
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[29].length,4
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[29][0],4414
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[29][1],_raw_spin_lock_irqsave
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[29][2],native_candidate
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[29][3],FFFFFFFF815C1B90
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[30].length,4
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[30][0],4414
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[30][1],_raw_spin_unlock_irqrestore
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[30][2],native_candidate
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[30][3],FFFFFFFF815C1A80
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[31].length,4
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[31][0],4463
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[31][1],__sched_balance_update_blocked_averages
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[31][2],native_candidate
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[31][3],FFFFFFFF81295FC0
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[32].length,4
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[32][0],4463
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[32][1],_raw_spin_lock
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[32][2],native_candidate
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[32][3],FFFFFFFF815C1C20
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[33].length,4
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[33][0],4463
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[33][1],pick_task_fair
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[33][2],native_candidate
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[33][3],FFFFFFFF812920B0
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[34].length,4
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[34][0],4463
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[34][1],prandom_u32_state
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[34][2],native_candidate
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[34][3],FFFFFFFF81486A00
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[35].length,4
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[35][0],4463
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[35][1],sched_balance_rq
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[35][2],native_candidate
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[35][3],FFFFFFFF81296030
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[36].length,4
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[36][0],4463
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[36][1],sched_clock
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[36][2],native_candidate
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[36][3],FFFFFFFF8122DCA0
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[37].length,4
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[37][0],4463
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[37][1],sched_clock_cpu
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[37][2],native_candidate
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[37][3],FFFFFFFF812A3360
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[38].length,4
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[38][0],4463
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[38][1],_raw_spin_unlock
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[38][2],compiled_export
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[38][3],FFFFFFFF815C1AF0
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[39].length,4
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[39][0],4464
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[39][1],__enqueue_entity
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[39][2],native_candidate
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[39][3],FFFFFFFF812944A0
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[40].length,4
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[40][0],4464
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[40][1],__update_load_avg_se
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[40][2],native_candidate
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[40][3],FFFFFFFF8129CA80
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[41].length,4
+i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[41][0],4464
 i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[41][1],update_cfs_rq_load_avg
 i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[41][2],native_candidate
 i-loader-20261004/dispatch-retry/stream/bindings.tsv,0,json,small_rows[41][3],FFFFFFFF81294B70
@@ -1282,12 +1379,15 @@ i-loader-20261004/dispatch-retry/work/12326/forms.tsv,0,json,counts.kind.asm,3
 i-loader-20261004/dispatch-retry/work/12326/forms.tsv,0,json,counts.call_kind.call,3
 i-loader-20261004/dispatch-retry/work/12326/forms.tsv,0,json,outcomes.length,0
 i-loader-20261004/dispatch-retry/work/12326/forms.tsv,0,json,small_rows.length,3
+i-loader-20261004/dispatch-retry/work/12579/arena_abi.log,517,repeated_observation,occurrences,2
+i-loader-20261004/dispatch-retry/work/12579/arena_abi.log,517,repeated_observation,last_source_line,1888
+i-loader-20261004/dispatch-retry/work/12579/arena_abi.log,640,repeated_observation,occurrences,2
+i-loader-20261004/dispatch-retry/work/12579/arena_abi.log,640,repeated_observation,last_source_line,2011
+i-loader-20261004/dispatch-retry/work/12579/arena_abi.log,655,repeated_observation,occurrences,2
+i-loader-20261004/dispatch-retry/work/12579/arena_abi.log,655,repeated_observation,last_source_line,2026
 i-loader-20261004/dispatch-retry/work/12579/arena_abi.log,517,observation,text,indirect_target	new_slab	error	native_import
 i-loader-20261004/dispatch-retry/work/12579/arena_abi.log,640,observation,text,indirect_target	new_slab	hw_failure_emergency_action_func	native_import
 i-loader-20261004/dispatch-retry/work/12579/arena_abi.log,655,observation,text,indirect_target	new_slab	iget_failed	native_import
-i-loader-20261004/dispatch-retry/work/12579/arena_abi.log,1888,observation,text,indirect_target	new_slab	error	native_import
-i-loader-20261004/dispatch-retry/work/12579/arena_abi.log,2011,observation,text,indirect_target	new_slab	hw_failure_emergency_action_func	native_import
-i-loader-20261004/dispatch-retry/work/12579/arena_abi.log,2026,observation,text,indirect_target	new_slab	iget_failed	native_import
 i-loader-20261004/dispatch-retry/work/12579/arena_abi.log,3259,observation,text,indirect_target	__SCT__amd_pmu_branch_add	error	native_import
 i-loader-20261004/dispatch-retry/work/12579/arena_abi.log,3382,observation,text,indirect_target	__SCT__amd_pmu_branch_add	hw_failure_emergency_action_func	native_import
 i-loader-20261004/dispatch-retry/work/12579/arena_abi.log,3397,observation,text,indirect_target	__SCT__amd_pmu_branch_add	iget_failed	native_import
@@ -5961,56 +6061,3 @@ i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63210,observation,text
 i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63211,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_seq_release	native_import
 i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63212,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_single_release_tr	native_import
 i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63213,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_stat_open	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63214,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_stat_release	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63215,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_time_stamp_mode_open	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63216,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_time_stamp_mode_show	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63217,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_trace_options_open	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63218,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_trace_options_show	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63219,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tramp_mremap	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63220,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	trigger_show	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63221,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tty_dev_name_to_number	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63222,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tty_do_resize	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63223,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tty_get_icount	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63224,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tty_ldiscs_seq_show	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63225,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tty_open	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63226,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tty_poll	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63227,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tty_release	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63228,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tty_set_termios	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63229,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tty_standard_install	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63230,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	uart_add_one_port	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63231,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	uart_get_icount	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63232,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	uart_get_info_user	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63233,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	uart_install	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63234,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	uart_open	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63235,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	uart_port_activate	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63236,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	uart_proc_show	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63237,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	uart_resume_port	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63238,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	uart_set_info_user	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63239,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	uart_suspend_port	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63240,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	umount_check	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63241,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	univ8250_console_setup	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63242,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	uptime_proc_show	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63243,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	uuid_parse	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63244,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vcs_open	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63245,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vcs_poll	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63246,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vcs_release	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63247,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vdso_mremap	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63248,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	version_proc_show	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63249,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vfs_dedupe_file_range	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63250,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vfs_fileattr_get	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63251,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vfs_get_fsid	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63252,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vfs_parse_fs_param	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63253,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vfs_parse_fs_param_source	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63254,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vfs_statfs	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63255,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vfs_utimes	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63256,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vmalloc_info_show	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63257,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vmstat_show	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63258,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vprintk	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63259,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vprintk_default	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63260,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vt_console_setup	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63261,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vt_resize	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63262,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	wq_affn_dfl_get	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63263,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	wq_affn_dfl_set	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63264,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ww_mutex_lock	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63265,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ww_mutex_lock_interruptible	native_import
-i-loader-20261004/dispatch-retry/work/13025/arena_abi.log,63266,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ww_mutex_trylock	native_import

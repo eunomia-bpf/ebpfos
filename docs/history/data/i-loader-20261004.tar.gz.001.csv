@@ -636,6 +636,18 @@ i-loader-20261004/dispatch-driver.log,1,observation,text,total=70 bpf=63 verifie
 i-loader-20261004/dispatch-driver.log,1,field,total,70
 i-loader-20261004/dispatch-driver.log,1,field,bpf,63
 i-loader-20261004/dispatch-driver.log,1,field,verified,0
+i-loader-20261004/dispatch-fixture/guest.log,357,repeated_observation,occurrences,6
+i-loader-20261004/dispatch-fixture/guest.log,357,repeated_observation,last_source_line,763
+i-loader-20261004/dispatch-fixture/guest.log,403,repeated_observation,occurrences,6
+i-loader-20261004/dispatch-fixture/guest.log,403,repeated_observation,last_source_line,808
+i-loader-20261004/dispatch-fixture/guest.log,412,repeated_observation,occurrences,6
+i-loader-20261004/dispatch-fixture/guest.log,412,repeated_observation,last_source_line,817
+i-loader-20261004/dispatch-fixture/guest.log,426,repeated_observation,occurrences,6
+i-loader-20261004/dispatch-fixture/guest.log,426,repeated_observation,last_source_line,831
+i-loader-20261004/dispatch-fixture/guest.log,429,repeated_observation,occurrences,6
+i-loader-20261004/dispatch-fixture/guest.log,429,repeated_observation,last_source_line,834
+i-loader-20261004/dispatch-fixture/guest.log,432,repeated_observation,occurrences,6
+i-loader-20261004/dispatch-fixture/guest.log,432,repeated_observation,last_source_line,837
 i-loader-20261004/dispatch-fixture/guest.log,9,observation,text,"[    0.000000] Linux version 7.1.8-00253-ge2aef8187f19-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #85 SMP PREEMPT_DYNAMIC Sat Oct  3 20:06:34 UTC 2026"
 i-loader-20261004/dispatch-fixture/guest.log,102,observation,text,"[    0.023116] Unknown kernel command line parameters ""nokaslr"", will be passed to user space."
 i-loader-20261004/dispatch-fixture/guest.log,351,observation,text,"[    1.208300] x86/mm: Checked W+X mappings: passed, no W+X pages found."
@@ -659,17 +671,6 @@ i-loader-20261004/dispatch-fixture/guest.log,436,field,case,0
 i-loader-20261004/dispatch-fixture/guest.log,436,field,retval,0
 i-loader-20261004/dispatch-fixture/guest.log,436,field,result,24
 i-loader-20261004/dispatch-fixture/guest.log,436,field,native_calls,0
-i-loader-20261004/dispatch-fixture/guest.log,439,observation,text,libbpf: BTF loading error: -EINVAL
-i-loader-20261004/dispatch-fixture/guest.log,484,observation,text,[31] STRUCT ebpfos_indirect_result size=16 vlen=2
-i-loader-20261004/dispatch-fixture/guest.log,484,field,size,16
-i-loader-20261004/dispatch-fixture/guest.log,484,field,vlen,2
-i-loader-20261004/dispatch-fixture/guest.log,493,observation,text,result type_id=15 bits_offset=128
-i-loader-20261004/dispatch-fixture/guest.log,493,field,type_id,15
-i-loader-20261004/dispatch-fixture/guest.log,493,field,bits_offset,128
-i-loader-20261004/dispatch-fixture/guest.log,507,observation,text,[32] FUNC fixture_invoke type_id=29 Invalid arg#3
-i-loader-20261004/dispatch-fixture/guest.log,507,field,type_id,29
-i-loader-20261004/dispatch-fixture/guest.log,510,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-i-loader-20261004/dispatch-fixture/guest.log,513,observation,text,processed 113 insns (limit 1000000) max_states_per_insn 1 total_states 11 peak_states 11 mark_read 0
 i-loader-20261004/dispatch-fixture/guest.log,516,observation,text,INDIRECT_TEST_RUN case=1 error=0
 i-loader-20261004/dispatch-fixture/guest.log,516,field,case,1
 i-loader-20261004/dispatch-fixture/guest.log,516,field,error,0
@@ -678,17 +679,6 @@ i-loader-20261004/dispatch-fixture/guest.log,517,field,case,1
 i-loader-20261004/dispatch-fixture/guest.log,517,field,retval,0
 i-loader-20261004/dispatch-fixture/guest.log,517,field,result,21
 i-loader-20261004/dispatch-fixture/guest.log,517,field,native_calls,0
-i-loader-20261004/dispatch-fixture/guest.log,520,observation,text,libbpf: BTF loading error: -EINVAL
-i-loader-20261004/dispatch-fixture/guest.log,565,observation,text,[31] STRUCT ebpfos_indirect_result size=16 vlen=2
-i-loader-20261004/dispatch-fixture/guest.log,565,field,size,16
-i-loader-20261004/dispatch-fixture/guest.log,565,field,vlen,2
-i-loader-20261004/dispatch-fixture/guest.log,574,observation,text,result type_id=15 bits_offset=128
-i-loader-20261004/dispatch-fixture/guest.log,574,field,type_id,15
-i-loader-20261004/dispatch-fixture/guest.log,574,field,bits_offset,128
-i-loader-20261004/dispatch-fixture/guest.log,588,observation,text,[32] FUNC fixture_invoke type_id=29 Invalid arg#3
-i-loader-20261004/dispatch-fixture/guest.log,588,field,type_id,29
-i-loader-20261004/dispatch-fixture/guest.log,591,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-i-loader-20261004/dispatch-fixture/guest.log,594,observation,text,processed 113 insns (limit 1000000) max_states_per_insn 1 total_states 11 peak_states 11 mark_read 0
 i-loader-20261004/dispatch-fixture/guest.log,597,observation,text,INDIRECT_TEST_RUN case=2 error=0
 i-loader-20261004/dispatch-fixture/guest.log,597,field,case,2
 i-loader-20261004/dispatch-fixture/guest.log,597,field,error,0
@@ -697,17 +687,6 @@ i-loader-20261004/dispatch-fixture/guest.log,598,field,case,2
 i-loader-20261004/dispatch-fixture/guest.log,598,field,retval,0
 i-loader-20261004/dispatch-fixture/guest.log,598,field,result,5036655358
 i-loader-20261004/dispatch-fixture/guest.log,598,field,native_calls,1
-i-loader-20261004/dispatch-fixture/guest.log,601,observation,text,libbpf: BTF loading error: -EINVAL
-i-loader-20261004/dispatch-fixture/guest.log,646,observation,text,[31] STRUCT ebpfos_indirect_result size=16 vlen=2
-i-loader-20261004/dispatch-fixture/guest.log,646,field,size,16
-i-loader-20261004/dispatch-fixture/guest.log,646,field,vlen,2
-i-loader-20261004/dispatch-fixture/guest.log,655,observation,text,result type_id=15 bits_offset=128
-i-loader-20261004/dispatch-fixture/guest.log,655,field,type_id,15
-i-loader-20261004/dispatch-fixture/guest.log,655,field,bits_offset,128
-i-loader-20261004/dispatch-fixture/guest.log,669,observation,text,[32] FUNC fixture_invoke type_id=29 Invalid arg#3
-i-loader-20261004/dispatch-fixture/guest.log,669,field,type_id,29
-i-loader-20261004/dispatch-fixture/guest.log,672,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-i-loader-20261004/dispatch-fixture/guest.log,675,observation,text,processed 113 insns (limit 1000000) max_states_per_insn 1 total_states 11 peak_states 11 mark_read 0
 i-loader-20261004/dispatch-fixture/guest.log,678,observation,text,INDIRECT_TEST_RUN case=3 error=0
 i-loader-20261004/dispatch-fixture/guest.log,678,field,case,3
 i-loader-20261004/dispatch-fixture/guest.log,678,field,error,0
@@ -716,17 +695,6 @@ i-loader-20261004/dispatch-fixture/guest.log,679,field,case,3
 i-loader-20261004/dispatch-fixture/guest.log,679,field,retval,-14
 i-loader-20261004/dispatch-fixture/guest.log,679,field,result,0
 i-loader-20261004/dispatch-fixture/guest.log,679,field,native_calls,0
-i-loader-20261004/dispatch-fixture/guest.log,682,observation,text,libbpf: BTF loading error: -EINVAL
-i-loader-20261004/dispatch-fixture/guest.log,727,observation,text,[31] STRUCT ebpfos_indirect_result size=16 vlen=2
-i-loader-20261004/dispatch-fixture/guest.log,727,field,size,16
-i-loader-20261004/dispatch-fixture/guest.log,727,field,vlen,2
-i-loader-20261004/dispatch-fixture/guest.log,736,observation,text,result type_id=15 bits_offset=128
-i-loader-20261004/dispatch-fixture/guest.log,736,field,type_id,15
-i-loader-20261004/dispatch-fixture/guest.log,736,field,bits_offset,128
-i-loader-20261004/dispatch-fixture/guest.log,750,observation,text,[32] FUNC fixture_invoke type_id=29 Invalid arg#3
-i-loader-20261004/dispatch-fixture/guest.log,750,field,type_id,29
-i-loader-20261004/dispatch-fixture/guest.log,753,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-i-loader-20261004/dispatch-fixture/guest.log,756,observation,text,processed 113 insns (limit 1000000) max_states_per_insn 1 total_states 11 peak_states 11 mark_read 0
 i-loader-20261004/dispatch-fixture/guest.log,759,observation,text,INDIRECT_TEST_RUN case=4 error=0
 i-loader-20261004/dispatch-fixture/guest.log,759,field,case,4
 i-loader-20261004/dispatch-fixture/guest.log,759,field,error,0
@@ -735,17 +703,6 @@ i-loader-20261004/dispatch-fixture/guest.log,760,field,case,4
 i-loader-20261004/dispatch-fixture/guest.log,760,field,retval,-14
 i-loader-20261004/dispatch-fixture/guest.log,760,field,result,0
 i-loader-20261004/dispatch-fixture/guest.log,760,field,native_calls,0
-i-loader-20261004/dispatch-fixture/guest.log,763,observation,text,libbpf: BTF loading error: -EINVAL
-i-loader-20261004/dispatch-fixture/guest.log,808,observation,text,[31] STRUCT ebpfos_indirect_result size=16 vlen=2
-i-loader-20261004/dispatch-fixture/guest.log,808,field,size,16
-i-loader-20261004/dispatch-fixture/guest.log,808,field,vlen,2
-i-loader-20261004/dispatch-fixture/guest.log,817,observation,text,result type_id=15 bits_offset=128
-i-loader-20261004/dispatch-fixture/guest.log,817,field,type_id,15
-i-loader-20261004/dispatch-fixture/guest.log,817,field,bits_offset,128
-i-loader-20261004/dispatch-fixture/guest.log,831,observation,text,[32] FUNC fixture_invoke type_id=29 Invalid arg#3
-i-loader-20261004/dispatch-fixture/guest.log,831,field,type_id,29
-i-loader-20261004/dispatch-fixture/guest.log,834,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-i-loader-20261004/dispatch-fixture/guest.log,837,observation,text,processed 113 insns (limit 1000000) max_states_per_insn 1 total_states 11 peak_states 11 mark_read 0
 i-loader-20261004/dispatch-fixture/guest.log,840,observation,text,INDIRECT_TEST_RUN case=5 error=0
 i-loader-20261004/dispatch-fixture/guest.log,840,field,case,5
 i-loader-20261004/dispatch-fixture/guest.log,840,field,error,0
@@ -851,7 +808,13 @@ i-loader-20261004/dispatch-inventory-retry/coverage.tsv,0,json,schema_known,true
 i-loader-20261004/dispatch-inventory-retry/coverage.tsv,0,json,schema_source,named header
 i-loader-20261004/dispatch-inventory-retry/coverage.tsv,0,json,counts.first_failure.llvm_error,1
 i-loader-20261004/dispatch-inventory-retry/coverage.tsv,0,json,counts.first_failure.,1
-i-loader-20261004/dispatch-inventory-retry/coverage.tsv,0,json,outcomes.length,0
+i-loader-20261004/dispatch-inventory-retry/coverage.tsv,0,json,outcomes.length,2
+i-loader-20261004/dispatch-inventory-retry/coverage.tsv,0,json,outcomes[0].id,927
+i-loader-20261004/dispatch-inventory-retry/coverage.tsv,0,json,outcomes[0].function,__common_interrupt
+i-loader-20261004/dispatch-inventory-retry/coverage.tsv,0,json,outcomes[0].first_failure,llvm_error
+i-loader-20261004/dispatch-inventory-retry/coverage.tsv,0,json,outcomes[1].id,2147
+i-loader-20261004/dispatch-inventory-retry/coverage.tsv,0,json,outcomes[1].function,apic_ack_irq
+i-loader-20261004/dispatch-inventory-retry/coverage.tsv,0,json,outcomes[1].first_failure,
 i-loader-20261004/dispatch-inventory-retry/coverage.tsv,0,json,numeric.internal_calls.count,2
 i-loader-20261004/dispatch-inventory-retry/coverage.tsv,0,json,numeric.internal_calls.min,1.0
 i-loader-20261004/dispatch-inventory-retry/coverage.tsv,0,json,numeric.internal_calls.max,3.0
@@ -9200,3 +9163,39 @@ i-loader-20261004/dispatch-inventory-retry/machine-table.tsv,0,json,small_rows[6
 i-loader-20261004/dispatch-inventory-retry/machine-table.tsv,0,json,small_rows[627][0],628
 i-loader-20261004/dispatch-inventory-retry/machine-table.tsv,0,json,small_rows[627][1],module_asm
 i-loader-20261004/dispatch-inventory-retry/machine-table.tsv,0,json,small_rows[627][2],others
+i-loader-20261004/dispatch-inventory-retry/machine-table.tsv,0,json,small_rows[627][3],LnNlY3Rpb24gIi5leHBvcnRfc3ltYm9sIiwiYSIgOyBfX2V4cG9ydF9zeW1ib2xfcHJvY19zeW1saW5rOiA7IC5hc2NpeiAiIiA7IC5hc2NpaSAiIiAiXDAiIDsgLmJhbGlnbiA4IDsgLnF1YWQgcHJvY19zeW1saW5rIDsgLnByZXZpb3Vz
+i-loader-20261004/dispatch-inventory-retry/machine-table.tsv,0,json,small_rows[627][4],
+i-loader-20261004/dispatch-inventory-retry/machine-table.tsv,0,json,small_rows[627][5],
+i-loader-20261004/dispatch-inventory-retry/machine-table.tsv,0,json,small_rows[627][6],1
+i-loader-20261004/dispatch-inventory-retry/machine-table.tsv,0,json,small_rows[627][7],module
+i-loader-20261004/dispatch-inventory-retry/machine-table.tsv,0,json,small_rows[627][8],1
+i-loader-20261004/dispatch-inventory-retry/machine-table.tsv,0,json,small_rows[627][9],1
+i-loader-20261004/dispatch-inventory-retry/machine-table.tsv,0,json,small_rows[627][10],1
+i-loader-20261004/dispatch-inventory-retry/machine-table.tsv,0,json,small_rows[627][11],module_export_metadata
+i-loader-20261004/dispatch-inventory-retry/machine-table.tsv,0,json,small_rows[628].length,12
+i-loader-20261004/dispatch-inventory-retry/machine-table.tsv,0,json,small_rows[628][0],629
+i-loader-20261004/dispatch-inventory-retry/machine-table.tsv,0,json,small_rows[628][1],module_asm
+i-loader-20261004/dispatch-inventory-retry/machine-table.tsv,0,json,small_rows[628][2],others
+i-loader-20261004/dispatch-inventory-retry/machine-table.tsv,0,json,small_rows[628][3],LnNlY3Rpb24gIi5leHBvcnRfc3ltYm9sIiwiYSIgOyBfX2V4cG9ydF9zeW1ib2xfcmFtX2FvcHM6IDsgLmFzY2l6ICIiIDsgLmFzY2lpICIiICJcMCIgOyAuYmFsaWduIDggOyAucXVhZCByYW1fYW9wcyA7IC5wcmV2aW91cw==
+i-loader-20261004/dispatch-inventory-retry/machine-table.tsv,0,json,small_rows[628][4],
+i-loader-20261004/dispatch-inventory-retry/machine-table.tsv,0,json,small_rows[628][5],
+i-loader-20261004/dispatch-inventory-retry/machine-table.tsv,0,json,small_rows[628][6],1
+i-loader-20261004/dispatch-inventory-retry/machine-table.tsv,0,json,small_rows[628][7],module
+i-loader-20261004/dispatch-inventory-retry/machine-table.tsv,0,json,small_rows[628][8],1
+i-loader-20261004/dispatch-inventory-retry/machine-table.tsv,0,json,small_rows[628][9],1
+i-loader-20261004/dispatch-inventory-retry/machine-table.tsv,0,json,small_rows[628][10],3
+i-loader-20261004/dispatch-inventory-retry/machine-table.tsv,0,json,small_rows[628][11],module_export_metadata
+i-loader-20261004/dispatch-inventory-retry/machine-table.tsv,0,json,small_rows[629].length,12
+i-loader-20261004/dispatch-inventory-retry/machine-table.tsv,0,json,small_rows[629][0],630
+i-loader-20261004/dispatch-inventory-retry/machine-table.tsv,0,json,small_rows[629][1],module_asm
+i-loader-20261004/dispatch-inventory-retry/machine-table.tsv,0,json,small_rows[629][2],others
+i-loader-20261004/dispatch-inventory-retry/machine-table.tsv,0,json,small_rows[629][3],LnNlY3Rpb24gIi5leHBvcnRfc3ltYm9sIiwiYSIgOyBfX2V4cG9ydF9zeW1ib2xfcmVnaXN0ZXJfY2hyZGV2X3JlZ2lvbjogOyAuYXNjaXogIiIgOyAuYXNjaWkgIiIgIlwwIiA7IC5iYWxpZ24gOCA7IC5xdWFkIHJlZ2lzdGVyX2NocmRldl9yZWdpb24gOyAucHJldmlvdXM=
+i-loader-20261004/dispatch-inventory-retry/machine-table.tsv,0,json,small_rows[629][4],
+i-loader-20261004/dispatch-inventory-retry/machine-table.tsv,0,json,small_rows[629][5],
+i-loader-20261004/dispatch-inventory-retry/machine-table.tsv,0,json,small_rows[629][6],1
+i-loader-20261004/dispatch-inventory-retry/machine-table.tsv,0,json,small_rows[629][7],module
+i-loader-20261004/dispatch-inventory-retry/machine-table.tsv,0,json,small_rows[629][8],1
+i-loader-20261004/dispatch-inventory-retry/machine-table.tsv,0,json,small_rows[629][9],1
+i-loader-20261004/dispatch-inventory-retry/machine-table.tsv,0,json,small_rows[629][10],1
+i-loader-20261004/dispatch-inventory-retry/machine-table.tsv,0,json,small_rows[629][11],module_export_metadata
+i-loader-20261004/dispatch-inventory-retry/machine-table.tsv,0,json,small_rows[630].length,12

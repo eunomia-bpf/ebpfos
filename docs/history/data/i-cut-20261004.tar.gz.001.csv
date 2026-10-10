@@ -81,7 +81,13 @@ i-cut-20261004/counter-control-two/coverage.tsv,0,json,schema_known,true
 i-cut-20261004/counter-control-two/coverage.tsv,0,json,schema_source,named header
 i-cut-20261004/counter-control-two/coverage.tsv,0,json,counts.first_failure.verifier_reject,1
 i-cut-20261004/counter-control-two/coverage.tsv,0,json,counts.first_failure.verifier_pointer_type,1
-i-cut-20261004/counter-control-two/coverage.tsv,0,json,outcomes.length,0
+i-cut-20261004/counter-control-two/coverage.tsv,0,json,outcomes.length,2
+i-cut-20261004/counter-control-two/coverage.tsv,0,json,outcomes[0].id,12021
+i-cut-20261004/counter-control-two/coverage.tsv,0,json,outcomes[0].function,do_mmap
+i-cut-20261004/counter-control-two/coverage.tsv,0,json,outcomes[0].first_failure,verifier_reject
+i-cut-20261004/counter-control-two/coverage.tsv,0,json,outcomes[1].id,13341
+i-cut-20261004/counter-control-two/coverage.tsv,0,json,outcomes[1].function,d_set_mounted
+i-cut-20261004/counter-control-two/coverage.tsv,0,json,outcomes[1].first_failure,verifier_pointer_type
 i-cut-20261004/counter-control-two/coverage.tsv,0,json,numeric.internal_calls.count,2
 i-cut-20261004/counter-control-two/coverage.tsv,0,json,numeric.internal_calls.min,6.0
 i-cut-20261004/counter-control-two/coverage.tsv,0,json,numeric.internal_calls.max,7.0
@@ -148,6 +154,12 @@ i-cut-20261004/counter-control-two/guests/0/cases.json,0,json,[1].unit,13341
 i-cut-20261004/counter-control-two/guests/0/cases.json,0,json,[1].function,unit
 i-cut-20261004/counter-control-two/guests/0/cases.json,0,json,[1].mode,closure
 i-cut-20261004/counter-control-two/guests/0/cases.json,0,json,[1].object,/workspaces/repository/results/i-cut-20261004/counter-control-two/objects/13341.o
+i-cut-20261004/counter-control-two/guests/0/guest.log,260,repeated_observation,occurrences,2
+i-cut-20261004/counter-control-two/guests/0/guest.log,260,repeated_observation,last_source_line,360
+i-cut-20261004/counter-control-two/guests/0/guest.log,261,repeated_observation,occurrences,2
+i-cut-20261004/counter-control-two/guests/0/guest.log,261,repeated_observation,last_source_line,361
+i-cut-20261004/counter-control-two/guests/0/guest.log,277,repeated_observation,occurrences,2
+i-cut-20261004/counter-control-two/guests/0/guest.log,277,repeated_observation,last_source_line,1399
 i-cut-20261004/counter-control-two/guests/0/guest.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 06:28:18 UTC 2026"
 i-cut-20261004/counter-control-two/guests/0/guest.log,170,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
 i-cut-20261004/counter-control-two/guests/0/guest.log,172,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
@@ -163,15 +175,11 @@ i-cut-20261004/counter-control-two/guests/0/guest.log,277,observation,text,PROGR
 i-cut-20261004/counter-control-two/guests/0/guest.log,277,field,fd,-2
 i-cut-20261004/counter-control-two/guests/0/guest.log,278,observation,text,LOAD_RESULT -22
 i-cut-20261004/counter-control-two/guests/0/guest.log,356,observation,text,"libbpf: object '13341__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-i-cut-20261004/counter-control-two/guests/0/guest.log,360,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-i-cut-20261004/counter-control-two/guests/0/guest.log,361,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 i-cut-20261004/counter-control-two/guests/0/guest.log,366,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
 i-cut-20261004/counter-control-two/guests/0/guest.log,367,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 i-cut-20261004/counter-control-two/guests/0/guest.log,368,observation,text,libbpf: failed to load object '/objects/13341__unit__closure.o'
 i-cut-20261004/counter-control-two/guests/0/guest.log,1395,observation,text,calling kernel function _raw_spin_lock is not allowed
 i-cut-20261004/counter-control-two/guests/0/guest.log,1396,observation,text,processed 59 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
-i-cut-20261004/counter-control-two/guests/0/guest.log,1399,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-i-cut-20261004/counter-control-two/guests/0/guest.log,1399,field,fd,-2
 i-cut-20261004/counter-control-two/guests/0/guest.log,1400,observation,text,LOAD_RESULT -13
 i-cut-20261004/counter-control-two/guests/0/guest.log,1408,observation,text,Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000100
 i-cut-20261004/counter-control-two/guests/0/guest.log,1408,field,exitcode,0x00000100
@@ -9739,9 +9747,3 @@ i-cut-20261004/counter-control-two/machine-table.tsv,0,json,small_rows[726][6],1
 i-cut-20261004/counter-control-two/machine-table.tsv,0,json,small_rows[726][7],call
 i-cut-20261004/counter-control-two/machine-table.tsv,0,json,small_rows[726][8],2
 i-cut-20261004/counter-control-two/machine-table.tsv,0,json,small_rows[726][9],0
-i-cut-20261004/counter-control-two/machine-table.tsv,0,json,small_rows[726][10],0
-i-cut-20261004/counter-control-two/machine-table.tsv,0,json,small_rows[726][11],unmapped
-i-cut-20261004/counter-control-two/machine-table.tsv,0,json,small_rows[727].length,12
-i-cut-20261004/counter-control-two/machine-table.tsv,0,json,small_rows[727][0],728
-i-cut-20261004/counter-control-two/machine-table.tsv,0,json,small_rows[727][1],asm
-i-cut-20261004/counter-control-two/machine-table.tsv,0,json,small_rows[727][2],others

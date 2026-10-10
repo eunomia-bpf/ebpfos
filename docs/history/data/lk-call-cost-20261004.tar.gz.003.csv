@@ -1,4 +1,55 @@
 member,line_in_preview,record,key,value
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6099,field,target,is_mergeable_anon_vma
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6099,field,cpu,1
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6099,field,index,2280
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6099,field,elapsed_ns,1200
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6099,field,control_ns,50
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6100,observation,text,LK_TIME_SAMPLE phase=stale-rejected owner=can_vma_merge_left target=is_mergeable_anon_vma cpu=1 index=2281 elapsed_ns=1180 control_ns=50
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6100,field,phase,stale-rejected
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6100,field,owner,can_vma_merge_left
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6100,field,target,is_mergeable_anon_vma
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6100,field,cpu,1
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6100,field,index,2281
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6100,field,elapsed_ns,1180
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6100,field,control_ns,50
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6101,observation,text,LK_TIME_SAMPLE phase=stale-rejected owner=can_vma_merge_left target=is_mergeable_anon_vma cpu=1 index=2282 elapsed_ns=1210 control_ns=50
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6101,field,phase,stale-rejected
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6101,field,owner,can_vma_merge_left
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6101,field,target,is_mergeable_anon_vma
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6101,field,cpu,1
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6101,field,index,2282
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6101,field,elapsed_ns,1210
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6101,field,control_ns,50
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6102,observation,text,LK_TIME_SAMPLE phase=stale-rejected owner=can_vma_merge_left target=is_mergeable_anon_vma cpu=1 index=2283 elapsed_ns=1360 control_ns=50
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6102,field,phase,stale-rejected
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6102,field,owner,can_vma_merge_left
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6102,field,target,is_mergeable_anon_vma
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6102,field,cpu,1
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6102,field,index,2283
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6102,field,elapsed_ns,1360
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6102,field,control_ns,50
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6103,observation,text,LK_TIME_SAMPLE phase=stale-rejected owner=can_vma_merge_left target=is_mergeable_anon_vma cpu=1 index=2284 elapsed_ns=1240 control_ns=50
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6103,field,phase,stale-rejected
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6103,field,owner,can_vma_merge_left
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6103,field,target,is_mergeable_anon_vma
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6103,field,cpu,1
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6103,field,index,2284
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6103,field,elapsed_ns,1240
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6103,field,control_ns,50
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6104,observation,text,LK_TIME_SAMPLE phase=stale-rejected owner=can_vma_merge_left target=is_mergeable_anon_vma cpu=1 index=2285 elapsed_ns=1240 control_ns=50
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6104,field,phase,stale-rejected
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6104,field,owner,can_vma_merge_left
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6104,field,target,is_mergeable_anon_vma
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6104,field,cpu,1
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6104,field,index,2285
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6104,field,elapsed_ns,1240
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6104,field,control_ns,50
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6105,observation,text,LK_TIME_SAMPLE phase=stale-rejected owner=can_vma_merge_left target=is_mergeable_anon_vma cpu=1 index=2286 elapsed_ns=1150 control_ns=50
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6105,field,phase,stale-rejected
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6105,field,owner,can_vma_merge_left
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6105,field,target,is_mergeable_anon_vma
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6105,field,cpu,1
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6105,field,index,2286
 lk-call-cost-20261004/dynamic-kvm-clock/console.log,6105,field,elapsed_ns,1150
 lk-call-cost-20261004/dynamic-kvm-clock/console.log,6105,field,control_ns,50
 lk-call-cost-20261004/dynamic-kvm-clock/console.log,6106,observation,text,LK_TIME_SAMPLE phase=stale-rejected owner=can_vma_merge_left target=is_mergeable_anon_vma cpu=1 index=2287 elapsed_ns=1220 control_ns=50
@@ -2574,8 +2625,12 @@ lk-call-cost-20261004/dynamic-kvm-clock/console.log,6427,field,observers,0
 lk-call-cost-20261004/dynamic-kvm-clock/console.log,6427,field,output_equal,1
 lk-call-cost-20261004/dynamic-kvm-clock/console.log,6427,field,fallbacks,0
 lk-call-cost-20261004/dynamic-kvm-clock/console.log,6427,field,native_imports,0
-lk-call-cost-20261004/dynamic-kvm-clock/console.log,6980,observation,text,stack depth 0+0+0+0
-lk-call-cost-20261004/dynamic-kvm-clock/console.log,6981,observation,text,processed 133 insns (limit 1000000) max_states_per_insn 0 total_states 12 peak_states 12 mark_read 0
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6992,observation,text,LK_PUBLISH expected=2 epoch=3 roles=1 rc=0 errno=0
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6992,field,expected,2
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6992,field,epoch,3
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6992,field,roles,1
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6992,field,rc,0
+lk-call-cost-20261004/dynamic-kvm-clock/console.log,6992,field,errno,0
 lk-call-cost-20261004/dynamic-kvm-clock/console.log,8020,observation,text,LK_EPOCH_PASS importer_routes_reloaded=0
 lk-call-cost-20261004/dynamic-kvm-clock/console.log,8020,field,importer_routes_reloaded,0
 lk-call-cost-20261004/dynamic-kvm-clock/timing-summary.tsv,0,json,rows,4000
@@ -3241,6 +3296,12 @@ lk-call-cost-20261004/copy-pinned/bindings.json,0,json,load_order[0],0
 lk-call-cost-20261004/copy-pinned/bindings.json,0,json,load_order[1],1
 lk-call-cost-20261004/copy-pinned/bindings.json,0,json,cycle_stubs,generated native L1 entry stubs exist before publication; cycles unmeasured
 lk-call-cost-20261004/copy-pinned/bindings.json,0,json,replacement,rebind exporter handle; importer programs remain loaded
+lk-call-cost-20261004/copy-pinned/console.log,320,repeated_observation,occurrences,2
+lk-call-cost-20261004/copy-pinned/console.log,320,repeated_observation,last_source_line,3803
+lk-call-cost-20261004/copy-pinned/console.log,3848,repeated_observation,occurrences,3
+lk-call-cost-20261004/copy-pinned/console.log,3848,repeated_observation,last_source_line,4072
+lk-call-cost-20261004/copy-pinned/console.log,3926,repeated_observation,occurrences,3
+lk-call-cost-20261004/copy-pinned/console.log,3926,repeated_observation,last_source_line,4117
 lk-call-cost-20261004/copy-pinned/console.log,8,observation,text,"Booting from ROM...ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
 lk-call-cost-20261004/copy-pinned/console.log,10,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
 lk-call-cost-20261004/copy-pinned/console.log,113,observation,text,stack depth 0+0+0
@@ -3251,23 +3312,30 @@ lk-call-cost-20261004/copy-pinned/console.log,1757,observation,text,stack depth 
 lk-call-cost-20261004/copy-pinned/console.log,1758,observation,text,processed 287 insns (limit 1000000) max_states_per_insn 2 total_states 29 peak_states 29 mark_read 0
 lk-call-cost-20261004/copy-pinned/console.log,3250,observation,text,stack depth 0+0+40+0+8+0
 lk-call-cost-20261004/copy-pinned/console.log,3251,observation,text,processed 304 insns (limit 1000000) max_states_per_insn 3 total_states 31 peak_states 31 mark_read 0
-lk-call-cost-20261004/copy-pinned/console.log,3803,observation,text,stack depth 0+0+0+0
 lk-call-cost-20261004/copy-pinned/console.log,3804,observation,text,processed 133 insns (limit 1000000) max_states_per_insn 0 total_states 12 peak_states 12 mark_read 0
+lk-call-cost-20261004/copy-pinned/console.log,3837,observation,text,LK_PUBLISH expected=0 epoch=1 roles=2 rc=0 errno=0
+lk-call-cost-20261004/copy-pinned/console.log,3837,field,expected,0
+lk-call-cost-20261004/copy-pinned/console.log,3837,field,epoch,1
+lk-call-cost-20261004/copy-pinned/console.log,3837,field,roles,2
+lk-call-cost-20261004/copy-pinned/console.log,3837,field,rc,0
+lk-call-cost-20261004/copy-pinned/console.log,3837,field,errno,0
+lk-call-cost-20261004/copy-pinned/console.log,3838,observation,text,LK_PUBLISH expected=0 epoch=1 roles=3 rc=0 errno=0
+lk-call-cost-20261004/copy-pinned/console.log,3838,field,expected,0
+lk-call-cost-20261004/copy-pinned/console.log,3838,field,epoch,1
+lk-call-cost-20261004/copy-pinned/console.log,3838,field,roles,3
+lk-call-cost-20261004/copy-pinned/console.log,3838,field,rc,0
+lk-call-cost-20261004/copy-pinned/console.log,3838,field,errno,0
 lk-call-cost-20261004/copy-pinned/console.log,3848,observation,text,libbpf: BTF loading error: -EINVAL
 lk-call-cost-20261004/copy-pinned/console.log,3923,observation,text,[24] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
 lk-call-cost-20261004/copy-pinned/console.log,3923,field,type_id,0
 lk-call-cost-20261004/copy-pinned/console.log,3923,field,linkage,1
 lk-call-cost-20261004/copy-pinned/console.log,3926,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-lk-call-cost-20261004/copy-pinned/console.log,3967,observation,text,libbpf: BTF loading error: -EINVAL
 lk-call-cost-20261004/copy-pinned/console.log,4033,observation,text,[47] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
 lk-call-cost-20261004/copy-pinned/console.log,4033,field,type_id,0
 lk-call-cost-20261004/copy-pinned/console.log,4033,field,linkage,1
-lk-call-cost-20261004/copy-pinned/console.log,4036,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-lk-call-cost-20261004/copy-pinned/console.log,4072,observation,text,libbpf: BTF loading error: -EINVAL
 lk-call-cost-20261004/copy-pinned/console.log,4114,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
 lk-call-cost-20261004/copy-pinned/console.log,4114,field,type_id,0
 lk-call-cost-20261004/copy-pinned/console.log,4114,field,linkage,1
-lk-call-cost-20261004/copy-pinned/console.log,4117,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
 lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,rows,1000
 lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,columns.length,8
 lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,columns[0],phase
@@ -10397,71 +10465,3 @@ lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[788][4],7
 lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[788][5],21100
 lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[788][6],27050
 lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[788][7],-5950
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[789].length,8
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[789][0],initial
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[789][1],can_vma_merge_left
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[789][2],is_mergeable_anon_vma
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[789][3],1
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[789][4],790
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[789][5],20820
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[789][6],18350
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[789][7],2470
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[790].length,8
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[790][0],initial
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[790][1],can_vma_merge_left
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[790][2],is_mergeable_anon_vma
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[790][3],1
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[790][4],791
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[790][5],21340
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[790][6],18330
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[790][7],3010
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[791].length,8
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[791][0],initial
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[791][1],can_vma_merge_left
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[791][2],is_mergeable_anon_vma
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[791][3],1
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[791][4],792
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[791][5],21510
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[791][6],18250
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[791][7],3260
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[792].length,8
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[792][0],initial
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[792][1],can_vma_merge_left
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[792][2],is_mergeable_anon_vma
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[792][3],1
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[792][4],793
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[792][5],21110
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[792][6],18320
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[792][7],2790
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[793].length,8
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[793][0],initial
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[793][1],can_vma_merge_left
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[793][2],is_mergeable_anon_vma
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[793][3],1
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[793][4],794
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[793][5],22410
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[793][6],18890
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[793][7],3520
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[794].length,8
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[794][0],initial
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[794][1],can_vma_merge_left
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[794][2],is_mergeable_anon_vma
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[794][3],1
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[794][4],795
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[794][5],23860
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[794][6],18180
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[794][7],5680
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[795].length,8
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[795][0],initial
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[795][1],can_vma_merge_left
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[795][2],is_mergeable_anon_vma
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[795][3],1
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[795][4],796
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[795][5],21650
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[795][6],18340
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[795][7],3310
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[796].length,8
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[796][0],initial
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[796][1],can_vma_merge_left
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[796][2],is_mergeable_anon_vma
-lk-call-cost-20261004/copy-pinned/timing-summary.tsv,0,json,small_rows[796][3],1

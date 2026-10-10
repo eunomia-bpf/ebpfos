@@ -5,6 +5,12 @@ lk-l1-components-20261004/superblock-mixed-kvm/console.log,121,observation,text,
 lk-l1-components-20261004/superblock-mixed-kvm/console.log,122,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 1 total_states 1 peak_states 1 mark_read 0
 lk-l1-components-20261004/superblock-mixed-kvm/console.log,328,observation,text,stack depth 0+0+0+0
 lk-l1-components-20261004/superblock-mixed-kvm/console.log,329,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+lk-l1-components-20261004/superblock-mixed-kvm/console.log,347,observation,text,LK_PUBLISH expected=0 epoch=1 roles=2 rc=0 errno=0
+lk-l1-components-20261004/superblock-mixed-kvm/console.log,347,field,expected,0
+lk-l1-components-20261004/superblock-mixed-kvm/console.log,347,field,epoch,1
+lk-l1-components-20261004/superblock-mixed-kvm/console.log,347,field,roles,2
+lk-l1-components-20261004/superblock-mixed-kvm/console.log,347,field,rc,0
+lk-l1-components-20261004/superblock-mixed-kvm/console.log,347,field,errno,0
 lk-l1-components-20261004/policy-epochs-composed25-run.log,1,observation,text,LK_BUNDLE_KVM_PASS /workspaces/repository/results/lk-l1-components-20261004/policy-epochs-composed25
 lk-l1-components-20261004/superblock-global-kvm/console.log,9,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
 lk-l1-components-20261004/superblock-global-kvm/console.log,11,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
@@ -137,35 +143,53 @@ lk-l1-components-20261004/superblock-mixed/calls.tsv,0,json,small_rows[6][0],ebp
 lk-l1-components-20261004/superblock-mixed/calls.tsv,0,json,small_rows[6][1],bpf_ebpfos_function_output
 lk-l1-components-20261004/superblock-mixed/calls.tsv,0,json,small_rows[6][2],import_boundary
 lk-l1-components-20261004/policy-epochs-final-run.log,1,observation,text,LK_BUNDLE_KVM_PASS /workspaces/repository/results/lk-l1-components-20261004/policy-epochs-final
+lk-l1-components-20261004/policy-epochs-composed25/console.log,114,repeated_observation,occurrences,4
+lk-l1-components-20261004/policy-epochs-composed25/console.log,114,repeated_observation,last_source_line,1496
+lk-l1-components-20261004/policy-epochs-composed25/console.log,115,repeated_observation,occurrences,4
+lk-l1-components-20261004/policy-epochs-composed25/console.log,115,repeated_observation,last_source_line,1497
+lk-l1-components-20261004/policy-epochs-composed25/console.log,321,repeated_observation,occurrences,4
+lk-l1-components-20261004/policy-epochs-composed25/console.log,321,repeated_observation,last_source_line,1703
+lk-l1-components-20261004/policy-epochs-composed25/console.log,322,repeated_observation,occurrences,4
+lk-l1-components-20261004/policy-epochs-composed25/console.log,322,repeated_observation,last_source_line,1704
+lk-l1-components-20261004/policy-epochs-composed25/console.log,350,repeated_observation,occurrences,3
+lk-l1-components-20261004/policy-epochs-composed25/console.log,350,repeated_observation,last_source_line,589
+lk-l1-components-20261004/policy-epochs-composed25/console.log,428,repeated_observation,occurrences,3
+lk-l1-components-20261004/policy-epochs-composed25/console.log,428,repeated_observation,last_source_line,634
 lk-l1-components-20261004/policy-epochs-composed25/console.log,9,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
 lk-l1-components-20261004/policy-epochs-composed25/console.log,11,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
 lk-l1-components-20261004/policy-epochs-composed25/console.log,114,observation,text,stack depth 0+0+0
 lk-l1-components-20261004/policy-epochs-composed25/console.log,115,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
 lk-l1-components-20261004/policy-epochs-composed25/console.log,321,observation,text,stack depth 0+0+0+0
 lk-l1-components-20261004/policy-epochs-composed25/console.log,322,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,340,observation,text,LK_PUBLISH expected=0 epoch=1 roles=2 rc=0 errno=0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,340,field,expected,0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,340,field,epoch,1
+lk-l1-components-20261004/policy-epochs-composed25/console.log,340,field,roles,2
+lk-l1-components-20261004/policy-epochs-composed25/console.log,340,field,rc,0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,340,field,errno,0
 lk-l1-components-20261004/policy-epochs-composed25/console.log,350,observation,text,libbpf: BTF loading error: -EINVAL
 lk-l1-components-20261004/policy-epochs-composed25/console.log,425,observation,text,[24] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
 lk-l1-components-20261004/policy-epochs-composed25/console.log,425,field,type_id,0
 lk-l1-components-20261004/policy-epochs-composed25/console.log,425,field,linkage,1
 lk-l1-components-20261004/policy-epochs-composed25/console.log,428,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-lk-l1-components-20261004/policy-epochs-composed25/console.log,479,observation,text,libbpf: BTF loading error: -EINVAL
 lk-l1-components-20261004/policy-epochs-composed25/console.log,545,observation,text,[47] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
 lk-l1-components-20261004/policy-epochs-composed25/console.log,545,field,type_id,0
 lk-l1-components-20261004/policy-epochs-composed25/console.log,545,field,linkage,1
-lk-l1-components-20261004/policy-epochs-composed25/console.log,548,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-lk-l1-components-20261004/policy-epochs-composed25/console.log,589,observation,text,libbpf: BTF loading error: -EINVAL
 lk-l1-components-20261004/policy-epochs-composed25/console.log,631,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
 lk-l1-components-20261004/policy-epochs-composed25/console.log,631,field,type_id,0
 lk-l1-components-20261004/policy-epochs-composed25/console.log,631,field,linkage,1
-lk-l1-components-20261004/policy-epochs-composed25/console.log,634,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-lk-l1-components-20261004/policy-epochs-composed25/console.log,784,observation,text,stack depth 0+0+0
-lk-l1-components-20261004/policy-epochs-composed25/console.log,785,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-lk-l1-components-20261004/policy-epochs-composed25/console.log,991,observation,text,stack depth 0+0+0+0
-lk-l1-components-20261004/policy-epochs-composed25/console.log,992,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-lk-l1-components-20261004/policy-epochs-composed25/console.log,1140,observation,text,stack depth 0+0+0
-lk-l1-components-20261004/policy-epochs-composed25/console.log,1141,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-lk-l1-components-20261004/policy-epochs-composed25/console.log,1347,observation,text,stack depth 0+0+0+0
-lk-l1-components-20261004/policy-epochs-composed25/console.log,1348,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1006,observation,text,LK_PUBLISH expected=1 epoch=2 roles=2 rc=0 errno=0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1006,field,expected,1
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1006,field,epoch,2
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1006,field,roles,2
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1006,field,rc,0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1006,field,errno,0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1362,observation,text,LK_PUBLISH expected=0 epoch=3 roles=2 rc=-1 errno=116
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1362,field,expected,0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1362,field,epoch,3
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1362,field,roles,2
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1362,field,rc,-1
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1362,field,errno,116
 lk-l1-components-20261004/policy-epochs-composed25/console.log,1367,observation,text,LK_COMPOSED phase=stale-rejected symbol=inode_just_drop calls=4 fallbacks=0 epoch=2 provider=53
 lk-l1-components-20261004/policy-epochs-composed25/console.log,1367,field,phase,stale-rejected
 lk-l1-components-20261004/policy-epochs-composed25/console.log,1367,field,symbol,inode_just_drop
@@ -355,10 +379,12 @@ lk-l1-components-20261004/policy-epochs-composed25/console.log,1395,field,exerci
 lk-l1-components-20261004/policy-epochs-composed25/console.log,1395,field,calls,836
 lk-l1-components-20261004/policy-epochs-composed25/console.log,1395,field,fallbacks,0
 lk-l1-components-20261004/policy-epochs-composed25/console.log,1395,field,native_imports,0
-lk-l1-components-20261004/policy-epochs-composed25/console.log,1496,observation,text,stack depth 0+0+0
-lk-l1-components-20261004/policy-epochs-composed25/console.log,1497,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-lk-l1-components-20261004/policy-epochs-composed25/console.log,1703,observation,text,stack depth 0+0+0+0
-lk-l1-components-20261004/policy-epochs-composed25/console.log,1704,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1718,observation,text,LK_PUBLISH expected=2 epoch=3 roles=2 rc=0 errno=0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1718,field,expected,2
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1718,field,epoch,3
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1718,field,roles,2
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1718,field,rc,0
+lk-l1-components-20261004/policy-epochs-composed25/console.log,1718,field,errno,0
 lk-l1-components-20261004/policy-epochs-composed25/console.log,1752,observation,text,LK_EPOCH_PASS importer_routes_reloaded=0
 lk-l1-components-20261004/policy-epochs-composed25/console.log,1752,field,importer_routes_reloaded,0
 lk-l1-components-20261004/policy-manifest-build/layout.tsv,0,json,rows,6
@@ -1173,35 +1199,53 @@ lk-l1-components-20261004/policy-final-build/calls.tsv,0,json,small_rows[6].leng
 lk-l1-components-20261004/policy-final-build/calls.tsv,0,json,small_rows[6][0],ebpfos_function_output
 lk-l1-components-20261004/policy-final-build/calls.tsv,0,json,small_rows[6][1],bpf_ebpfos_function_output
 lk-l1-components-20261004/policy-final-build/calls.tsv,0,json,small_rows[6][2],import_boundary
+lk-l1-components-20261004/policy-epochs-final/console.log,114,repeated_observation,occurrences,4
+lk-l1-components-20261004/policy-epochs-final/console.log,114,repeated_observation,last_source_line,1505
+lk-l1-components-20261004/policy-epochs-final/console.log,115,repeated_observation,occurrences,4
+lk-l1-components-20261004/policy-epochs-final/console.log,115,repeated_observation,last_source_line,1506
+lk-l1-components-20261004/policy-epochs-final/console.log,321,repeated_observation,occurrences,4
+lk-l1-components-20261004/policy-epochs-final/console.log,321,repeated_observation,last_source_line,1712
+lk-l1-components-20261004/policy-epochs-final/console.log,322,repeated_observation,occurrences,4
+lk-l1-components-20261004/policy-epochs-final/console.log,322,repeated_observation,last_source_line,1713
+lk-l1-components-20261004/policy-epochs-final/console.log,353,repeated_observation,occurrences,3
+lk-l1-components-20261004/policy-epochs-final/console.log,353,repeated_observation,last_source_line,592
+lk-l1-components-20261004/policy-epochs-final/console.log,431,repeated_observation,occurrences,3
+lk-l1-components-20261004/policy-epochs-final/console.log,431,repeated_observation,last_source_line,637
 lk-l1-components-20261004/policy-epochs-final/console.log,9,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
 lk-l1-components-20261004/policy-epochs-final/console.log,11,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
 lk-l1-components-20261004/policy-epochs-final/console.log,114,observation,text,stack depth 0+0+0
 lk-l1-components-20261004/policy-epochs-final/console.log,115,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
 lk-l1-components-20261004/policy-epochs-final/console.log,321,observation,text,stack depth 0+0+0+0
 lk-l1-components-20261004/policy-epochs-final/console.log,322,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+lk-l1-components-20261004/policy-epochs-final/console.log,343,observation,text,LK_PUBLISH expected=0 epoch=1 roles=2 rc=0 errno=0
+lk-l1-components-20261004/policy-epochs-final/console.log,343,field,expected,0
+lk-l1-components-20261004/policy-epochs-final/console.log,343,field,epoch,1
+lk-l1-components-20261004/policy-epochs-final/console.log,343,field,roles,2
+lk-l1-components-20261004/policy-epochs-final/console.log,343,field,rc,0
+lk-l1-components-20261004/policy-epochs-final/console.log,343,field,errno,0
 lk-l1-components-20261004/policy-epochs-final/console.log,353,observation,text,libbpf: BTF loading error: -EINVAL
 lk-l1-components-20261004/policy-epochs-final/console.log,428,observation,text,[24] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
 lk-l1-components-20261004/policy-epochs-final/console.log,428,field,type_id,0
 lk-l1-components-20261004/policy-epochs-final/console.log,428,field,linkage,1
 lk-l1-components-20261004/policy-epochs-final/console.log,431,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-lk-l1-components-20261004/policy-epochs-final/console.log,482,observation,text,libbpf: BTF loading error: -EINVAL
 lk-l1-components-20261004/policy-epochs-final/console.log,548,observation,text,[47] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
 lk-l1-components-20261004/policy-epochs-final/console.log,548,field,type_id,0
 lk-l1-components-20261004/policy-epochs-final/console.log,548,field,linkage,1
-lk-l1-components-20261004/policy-epochs-final/console.log,551,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-lk-l1-components-20261004/policy-epochs-final/console.log,592,observation,text,libbpf: BTF loading error: -EINVAL
 lk-l1-components-20261004/policy-epochs-final/console.log,634,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
 lk-l1-components-20261004/policy-epochs-final/console.log,634,field,type_id,0
 lk-l1-components-20261004/policy-epochs-final/console.log,634,field,linkage,1
-lk-l1-components-20261004/policy-epochs-final/console.log,637,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-lk-l1-components-20261004/policy-epochs-final/console.log,787,observation,text,stack depth 0+0+0
-lk-l1-components-20261004/policy-epochs-final/console.log,788,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-lk-l1-components-20261004/policy-epochs-final/console.log,994,observation,text,stack depth 0+0+0+0
-lk-l1-components-20261004/policy-epochs-final/console.log,995,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-lk-l1-components-20261004/policy-epochs-final/console.log,1146,observation,text,stack depth 0+0+0
-lk-l1-components-20261004/policy-epochs-final/console.log,1147,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-lk-l1-components-20261004/policy-epochs-final/console.log,1353,observation,text,stack depth 0+0+0+0
-lk-l1-components-20261004/policy-epochs-final/console.log,1354,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+lk-l1-components-20261004/policy-epochs-final/console.log,1012,observation,text,LK_PUBLISH expected=1 epoch=2 roles=2 rc=0 errno=0
+lk-l1-components-20261004/policy-epochs-final/console.log,1012,field,expected,1
+lk-l1-components-20261004/policy-epochs-final/console.log,1012,field,epoch,2
+lk-l1-components-20261004/policy-epochs-final/console.log,1012,field,roles,2
+lk-l1-components-20261004/policy-epochs-final/console.log,1012,field,rc,0
+lk-l1-components-20261004/policy-epochs-final/console.log,1012,field,errno,0
+lk-l1-components-20261004/policy-epochs-final/console.log,1371,observation,text,LK_PUBLISH expected=0 epoch=3 roles=2 rc=-1 errno=116
+lk-l1-components-20261004/policy-epochs-final/console.log,1371,field,expected,0
+lk-l1-components-20261004/policy-epochs-final/console.log,1371,field,epoch,3
+lk-l1-components-20261004/policy-epochs-final/console.log,1371,field,roles,2
+lk-l1-components-20261004/policy-epochs-final/console.log,1371,field,rc,-1
+lk-l1-components-20261004/policy-epochs-final/console.log,1371,field,errno,116
 lk-l1-components-20261004/policy-epochs-final/console.log,1376,observation,text,LK_COMPOSED phase=stale-rejected symbol=inode_just_drop calls=4 fallbacks=0 epoch=2 provider=53
 lk-l1-components-20261004/policy-epochs-final/console.log,1376,field,phase,stale-rejected
 lk-l1-components-20261004/policy-epochs-final/console.log,1376,field,symbol,inode_just_drop
@@ -1391,10 +1435,12 @@ lk-l1-components-20261004/policy-epochs-final/console.log,1404,field,exercised,2
 lk-l1-components-20261004/policy-epochs-final/console.log,1404,field,calls,859
 lk-l1-components-20261004/policy-epochs-final/console.log,1404,field,fallbacks,0
 lk-l1-components-20261004/policy-epochs-final/console.log,1404,field,native_imports,0
-lk-l1-components-20261004/policy-epochs-final/console.log,1505,observation,text,stack depth 0+0+0
-lk-l1-components-20261004/policy-epochs-final/console.log,1506,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-lk-l1-components-20261004/policy-epochs-final/console.log,1712,observation,text,stack depth 0+0+0+0
-lk-l1-components-20261004/policy-epochs-final/console.log,1713,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+lk-l1-components-20261004/policy-epochs-final/console.log,1730,observation,text,LK_PUBLISH expected=2 epoch=3 roles=2 rc=0 errno=0
+lk-l1-components-20261004/policy-epochs-final/console.log,1730,field,expected,2
+lk-l1-components-20261004/policy-epochs-final/console.log,1730,field,epoch,3
+lk-l1-components-20261004/policy-epochs-final/console.log,1730,field,roles,2
+lk-l1-components-20261004/policy-epochs-final/console.log,1730,field,rc,0
+lk-l1-components-20261004/policy-epochs-final/console.log,1730,field,errno,0
 lk-l1-components-20261004/policy-epochs-final/console.log,1764,observation,text,LK_EPOCH_PASS importer_routes_reloaded=0
 lk-l1-components-20261004/policy-epochs-final/console.log,1764,field,importer_routes_reloaded,0
 lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,raw_console,results/lk-l1-components-20261004/policy-epochs-final/console.log
@@ -1501,3 +1547,12 @@ lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,reference_cost
 lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,reference_cost_ns.s_native_boundary[0],141
 lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,reference_cost_ns.s_native_boundary[1],149
 lk-l1-components-20261004/policy-epochs-final/summary.json,0,json,reference_costs_same_image,false
+lk-l1-components-20261004.tar.gz:artifact-counts,0,json,regular_files,181
+lk-l1-components-20261004.tar.gz:artifact-counts,0,json,member_bytes,47158905
+lk-l1-components-20261004.tar.gz:artifact-counts,0,json,extensions..log,129
+lk-l1-components-20261004.tar.gz:artifact-counts,0,json,extensions..txt,5
+lk-l1-components-20261004.tar.gz:artifact-counts,0,json,extensions..sha256,10
+lk-l1-components-20261004.tar.gz:artifact-counts,0,json,extensions..o,7
+lk-l1-components-20261004.tar.gz:artifact-counts,0,json,extensions..tsv,28
+lk-l1-components-20261004.tar.gz:artifact-counts,0,json,extensions..json,2
+lk-l1-components-20261004.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,7

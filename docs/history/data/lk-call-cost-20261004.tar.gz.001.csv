@@ -236,6 +236,14 @@ lk-call-cost-20261004/dynamic-pinned/bindings.json,0,json,load_order[1],1
 lk-call-cost-20261004/dynamic-pinned/bindings.json,0,json,load_order[2],2
 lk-call-cost-20261004/dynamic-pinned/bindings.json,0,json,cycle_stubs,generated native L1 entry stubs exist before publication; cycles unmeasured
 lk-call-cost-20261004/dynamic-pinned/bindings.json,0,json,replacement,rebind exporter handle; importer programs remain loaded
+lk-call-cost-20261004/dynamic-pinned/console.log,566,repeated_observation,occurrences,2
+lk-call-cost-20261004/dynamic-pinned/console.log,566,repeated_observation,last_source_line,2193
+lk-call-cost-20261004/dynamic-pinned/console.log,2216,repeated_observation,occurrences,2
+lk-call-cost-20261004/dynamic-pinned/console.log,2216,repeated_observation,last_source_line,2217
+lk-call-cost-20261004/dynamic-pinned/console.log,2227,repeated_observation,occurrences,3
+lk-call-cost-20261004/dynamic-pinned/console.log,2227,repeated_observation,last_source_line,2451
+lk-call-cost-20261004/dynamic-pinned/console.log,2305,repeated_observation,occurrences,3
+lk-call-cost-20261004/dynamic-pinned/console.log,2305,repeated_observation,last_source_line,2496
 lk-call-cost-20261004/dynamic-pinned/console.log,9,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
 lk-call-cost-20261004/dynamic-pinned/console.log,11,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
 lk-call-cost-20261004/dynamic-pinned/console.log,566,observation,text,stack depth 0+0+0+0
@@ -246,23 +254,30 @@ lk-call-cost-20261004/dynamic-pinned/console.log,1865,observation,text,stack dep
 lk-call-cost-20261004/dynamic-pinned/console.log,1866,observation,text,processed 142 insns (limit 1000000) max_states_per_insn 1 total_states 13 peak_states 13 mark_read 0
 lk-call-cost-20261004/dynamic-pinned/console.log,1986,observation,text,stack depth 0+0+0
 lk-call-cost-20261004/dynamic-pinned/console.log,1987,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-lk-call-cost-20261004/dynamic-pinned/console.log,2193,observation,text,stack depth 0+0+0+0
 lk-call-cost-20261004/dynamic-pinned/console.log,2194,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+lk-call-cost-20261004/dynamic-pinned/console.log,2215,observation,text,LK_PUBLISH expected=0 epoch=1 roles=1 rc=0 errno=0
+lk-call-cost-20261004/dynamic-pinned/console.log,2215,field,expected,0
+lk-call-cost-20261004/dynamic-pinned/console.log,2215,field,epoch,1
+lk-call-cost-20261004/dynamic-pinned/console.log,2215,field,roles,1
+lk-call-cost-20261004/dynamic-pinned/console.log,2215,field,rc,0
+lk-call-cost-20261004/dynamic-pinned/console.log,2215,field,errno,0
+lk-call-cost-20261004/dynamic-pinned/console.log,2216,observation,text,LK_PUBLISH expected=0 epoch=1 roles=2 rc=0 errno=0
+lk-call-cost-20261004/dynamic-pinned/console.log,2216,field,expected,0
+lk-call-cost-20261004/dynamic-pinned/console.log,2216,field,epoch,1
+lk-call-cost-20261004/dynamic-pinned/console.log,2216,field,roles,2
+lk-call-cost-20261004/dynamic-pinned/console.log,2216,field,rc,0
+lk-call-cost-20261004/dynamic-pinned/console.log,2216,field,errno,0
 lk-call-cost-20261004/dynamic-pinned/console.log,2227,observation,text,libbpf: BTF loading error: -EINVAL
 lk-call-cost-20261004/dynamic-pinned/console.log,2302,observation,text,[24] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
 lk-call-cost-20261004/dynamic-pinned/console.log,2302,field,type_id,0
 lk-call-cost-20261004/dynamic-pinned/console.log,2302,field,linkage,1
 lk-call-cost-20261004/dynamic-pinned/console.log,2305,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-lk-call-cost-20261004/dynamic-pinned/console.log,2346,observation,text,libbpf: BTF loading error: -EINVAL
 lk-call-cost-20261004/dynamic-pinned/console.log,2412,observation,text,[47] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
 lk-call-cost-20261004/dynamic-pinned/console.log,2412,field,type_id,0
 lk-call-cost-20261004/dynamic-pinned/console.log,2412,field,linkage,1
-lk-call-cost-20261004/dynamic-pinned/console.log,2415,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-lk-call-cost-20261004/dynamic-pinned/console.log,2451,observation,text,libbpf: BTF loading error: -EINVAL
 lk-call-cost-20261004/dynamic-pinned/console.log,2493,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
 lk-call-cost-20261004/dynamic-pinned/console.log,2493,field,type_id,0
 lk-call-cost-20261004/dynamic-pinned/console.log,2493,field,linkage,1
-lk-call-cost-20261004/dynamic-pinned/console.log,2496,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
 lk-call-cost-20261004/dynamic-pinned/timing-summary.tsv,0,json,rows,1000
 lk-call-cost-20261004/dynamic-pinned/timing-summary.tsv,0,json,columns.length,8
 lk-call-cost-20261004/dynamic-pinned/timing-summary.tsv,0,json,columns[0],phase
@@ -9913,6 +9928,16 @@ lk-call-cost-20261004/dynamic-100/bindings.json,0,json,load_order[1],1
 lk-call-cost-20261004/dynamic-100/bindings.json,0,json,load_order[2],2
 lk-call-cost-20261004/dynamic-100/bindings.json,0,json,cycle_stubs,generated native L1 entry stubs exist before publication; cycles unmeasured
 lk-call-cost-20261004/dynamic-100/bindings.json,0,json,replacement,rebind exporter handle; importer programs remain loaded
+lk-call-cost-20261004/dynamic-100/console.log,566,repeated_observation,occurrences,5
+lk-call-cost-20261004/dynamic-100/console.log,566,repeated_observation,last_source_line,5830
+lk-call-cost-20261004/dynamic-100/console.log,567,repeated_observation,occurrences,4
+lk-call-cost-20261004/dynamic-100/console.log,567,repeated_observation,last_source_line,5831
+lk-call-cost-20261004/dynamic-100/console.log,2216,repeated_observation,occurrences,2
+lk-call-cost-20261004/dynamic-100/console.log,2216,repeated_observation,last_source_line,2217
+lk-call-cost-20261004/dynamic-100/console.log,2227,repeated_observation,occurrences,3
+lk-call-cost-20261004/dynamic-100/console.log,2227,repeated_observation,last_source_line,2451
+lk-call-cost-20261004/dynamic-100/console.log,2305,repeated_observation,occurrences,3
+lk-call-cost-20261004/dynamic-100/console.log,2305,repeated_observation,last_source_line,2496
 lk-call-cost-20261004/dynamic-100/console.log,9,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
 lk-call-cost-20261004/dynamic-100/console.log,11,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
 lk-call-cost-20261004/dynamic-100/console.log,566,observation,text,stack depth 0+0+0+0
@@ -9923,27 +9948,42 @@ lk-call-cost-20261004/dynamic-100/console.log,1865,observation,text,stack depth 
 lk-call-cost-20261004/dynamic-100/console.log,1866,observation,text,processed 142 insns (limit 1000000) max_states_per_insn 1 total_states 13 peak_states 13 mark_read 0
 lk-call-cost-20261004/dynamic-100/console.log,1986,observation,text,stack depth 0+0+0
 lk-call-cost-20261004/dynamic-100/console.log,1987,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-lk-call-cost-20261004/dynamic-100/console.log,2193,observation,text,stack depth 0+0+0+0
 lk-call-cost-20261004/dynamic-100/console.log,2194,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+lk-call-cost-20261004/dynamic-100/console.log,2215,observation,text,LK_PUBLISH expected=0 epoch=1 roles=1 rc=0 errno=0
+lk-call-cost-20261004/dynamic-100/console.log,2215,field,expected,0
+lk-call-cost-20261004/dynamic-100/console.log,2215,field,epoch,1
+lk-call-cost-20261004/dynamic-100/console.log,2215,field,roles,1
+lk-call-cost-20261004/dynamic-100/console.log,2215,field,rc,0
+lk-call-cost-20261004/dynamic-100/console.log,2215,field,errno,0
+lk-call-cost-20261004/dynamic-100/console.log,2216,observation,text,LK_PUBLISH expected=0 epoch=1 roles=2 rc=0 errno=0
+lk-call-cost-20261004/dynamic-100/console.log,2216,field,expected,0
+lk-call-cost-20261004/dynamic-100/console.log,2216,field,epoch,1
+lk-call-cost-20261004/dynamic-100/console.log,2216,field,roles,2
+lk-call-cost-20261004/dynamic-100/console.log,2216,field,rc,0
+lk-call-cost-20261004/dynamic-100/console.log,2216,field,errno,0
 lk-call-cost-20261004/dynamic-100/console.log,2227,observation,text,libbpf: BTF loading error: -EINVAL
 lk-call-cost-20261004/dynamic-100/console.log,2302,observation,text,[24] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
 lk-call-cost-20261004/dynamic-100/console.log,2302,field,type_id,0
 lk-call-cost-20261004/dynamic-100/console.log,2302,field,linkage,1
 lk-call-cost-20261004/dynamic-100/console.log,2305,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-lk-call-cost-20261004/dynamic-100/console.log,2346,observation,text,libbpf: BTF loading error: -EINVAL
 lk-call-cost-20261004/dynamic-100/console.log,2412,observation,text,[47] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
 lk-call-cost-20261004/dynamic-100/console.log,2412,field,type_id,0
 lk-call-cost-20261004/dynamic-100/console.log,2412,field,linkage,1
-lk-call-cost-20261004/dynamic-100/console.log,2415,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-lk-call-cost-20261004/dynamic-100/console.log,2451,observation,text,libbpf: BTF loading error: -EINVAL
 lk-call-cost-20261004/dynamic-100/console.log,2493,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
 lk-call-cost-20261004/dynamic-100/console.log,2493,field,type_id,0
 lk-call-cost-20261004/dynamic-100/console.log,2493,field,linkage,1
-lk-call-cost-20261004/dynamic-100/console.log,2496,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-lk-call-cost-20261004/dynamic-100/console.log,3610,observation,text,stack depth 0+0+0+0
-lk-call-cost-20261004/dynamic-100/console.log,3611,observation,text,processed 133 insns (limit 1000000) max_states_per_insn 0 total_states 12 peak_states 12 mark_read 0
-lk-call-cost-20261004/dynamic-100/console.log,4720,observation,text,stack depth 0+0+0+0
-lk-call-cost-20261004/dynamic-100/console.log,4721,observation,text,processed 133 insns (limit 1000000) max_states_per_insn 0 total_states 12 peak_states 12 mark_read 0
+lk-call-cost-20261004/dynamic-100/console.log,3622,observation,text,LK_PUBLISH expected=1 epoch=2 roles=1 rc=0 errno=0
+lk-call-cost-20261004/dynamic-100/console.log,3622,field,expected,1
+lk-call-cost-20261004/dynamic-100/console.log,3622,field,epoch,2
+lk-call-cost-20261004/dynamic-100/console.log,3622,field,roles,1
+lk-call-cost-20261004/dynamic-100/console.log,3622,field,rc,0
+lk-call-cost-20261004/dynamic-100/console.log,3622,field,errno,0
+lk-call-cost-20261004/dynamic-100/console.log,4732,observation,text,LK_PUBLISH expected=0 epoch=3 roles=1 rc=-1 errno=116
+lk-call-cost-20261004/dynamic-100/console.log,4732,field,expected,0
+lk-call-cost-20261004/dynamic-100/console.log,4732,field,epoch,3
+lk-call-cost-20261004/dynamic-100/console.log,4732,field,roles,1
+lk-call-cost-20261004/dynamic-100/console.log,4732,field,rc,-1
+lk-call-cost-20261004/dynamic-100/console.log,4732,field,errno,116
 lk-call-cost-20261004/dynamic-100/console.log,4737,observation,text,LK_COMPOSED phase=stale-rejected symbol=is_mergeable_anon_vma calls=5 fallbacks=0 epoch=2 provider=52
 lk-call-cost-20261004/dynamic-100/console.log,4737,field,phase,stale-rejected
 lk-call-cost-20261004/dynamic-100/console.log,4737,field,symbol,is_mergeable_anon_vma
@@ -10443,34 +10483,3 @@ lk-call-cost-20261004/dynamic-100/console.log,4805,field,cpu,0
 lk-call-cost-20261004/dynamic-100/console.log,4805,field,index,257
 lk-call-cost-20261004/dynamic-100/console.log,4805,field,elapsed_ns,1390
 lk-call-cost-20261004/dynamic-100/console.log,4805,field,control_ns,40
-lk-call-cost-20261004/dynamic-100/console.log,4806,observation,text,LK_TIME_SAMPLE phase=stale-rejected owner=can_vma_merge_left target=is_mergeable_anon_vma cpu=0 index=258 elapsed_ns=1500 control_ns=50
-lk-call-cost-20261004/dynamic-100/console.log,4806,field,phase,stale-rejected
-lk-call-cost-20261004/dynamic-100/console.log,4806,field,owner,can_vma_merge_left
-lk-call-cost-20261004/dynamic-100/console.log,4806,field,target,is_mergeable_anon_vma
-lk-call-cost-20261004/dynamic-100/console.log,4806,field,cpu,0
-lk-call-cost-20261004/dynamic-100/console.log,4806,field,index,258
-lk-call-cost-20261004/dynamic-100/console.log,4806,field,elapsed_ns,1500
-lk-call-cost-20261004/dynamic-100/console.log,4806,field,control_ns,50
-lk-call-cost-20261004/dynamic-100/console.log,4807,observation,text,LK_TIME_SAMPLE phase=stale-rejected owner=can_vma_merge_left target=is_mergeable_anon_vma cpu=0 index=259 elapsed_ns=1160 control_ns=50
-lk-call-cost-20261004/dynamic-100/console.log,4807,field,phase,stale-rejected
-lk-call-cost-20261004/dynamic-100/console.log,4807,field,owner,can_vma_merge_left
-lk-call-cost-20261004/dynamic-100/console.log,4807,field,target,is_mergeable_anon_vma
-lk-call-cost-20261004/dynamic-100/console.log,4807,field,cpu,0
-lk-call-cost-20261004/dynamic-100/console.log,4807,field,index,259
-lk-call-cost-20261004/dynamic-100/console.log,4807,field,elapsed_ns,1160
-lk-call-cost-20261004/dynamic-100/console.log,4807,field,control_ns,50
-lk-call-cost-20261004/dynamic-100/console.log,4808,observation,text,LK_TIME_SAMPLE phase=stale-rejected owner=can_vma_merge_left target=is_mergeable_anon_vma cpu=0 index=260 elapsed_ns=1020 control_ns=40
-lk-call-cost-20261004/dynamic-100/console.log,4808,field,phase,stale-rejected
-lk-call-cost-20261004/dynamic-100/console.log,4808,field,owner,can_vma_merge_left
-lk-call-cost-20261004/dynamic-100/console.log,4808,field,target,is_mergeable_anon_vma
-lk-call-cost-20261004/dynamic-100/console.log,4808,field,cpu,0
-lk-call-cost-20261004/dynamic-100/console.log,4808,field,index,260
-lk-call-cost-20261004/dynamic-100/console.log,4808,field,elapsed_ns,1020
-lk-call-cost-20261004/dynamic-100/console.log,4808,field,control_ns,40
-lk-call-cost-20261004/dynamic-100/console.log,4809,observation,text,LK_TIME_SAMPLE phase=stale-rejected owner=can_vma_merge_left target=is_mergeable_anon_vma cpu=0 index=261 elapsed_ns=1440 control_ns=40
-lk-call-cost-20261004/dynamic-100/console.log,4809,field,phase,stale-rejected
-lk-call-cost-20261004/dynamic-100/console.log,4809,field,owner,can_vma_merge_left
-lk-call-cost-20261004/dynamic-100/console.log,4809,field,target,is_mergeable_anon_vma
-lk-call-cost-20261004/dynamic-100/console.log,4809,field,cpu,0
-lk-call-cost-20261004/dynamic-100/console.log,4809,field,index,261
-lk-call-cost-20261004/dynamic-100/console.log,4809,field,elapsed_ns,1440

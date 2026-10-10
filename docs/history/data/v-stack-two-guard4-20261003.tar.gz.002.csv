@@ -1,4 +1,12 @@
 member,line_in_preview,record,key,value
+v-stack-two-guard4-20261003/machine-table.tsv,0,json,small_rows[759][8],2
+v-stack-two-guard4-20261003/machine-table.tsv,0,json,small_rows[759][9],0
+v-stack-two-guard4-20261003/machine-table.tsv,0,json,small_rows[759][10],0
+v-stack-two-guard4-20261003/machine-table.tsv,0,json,small_rows[759][11],unmapped
+v-stack-two-guard4-20261003/machine-table.tsv,0,json,small_rows[760].length,12
+v-stack-two-guard4-20261003/machine-table.tsv,0,json,small_rows[760][0],761
+v-stack-two-guard4-20261003/machine-table.tsv,0,json,small_rows[760][1],asm
+v-stack-two-guard4-20261003/machine-table.tsv,0,json,small_rows[760][2],others
 v-stack-two-guard4-20261003/machine-table.tsv,0,json,small_rows[760][3],bW92cQklcnNwLCAoJDMpCQkJCQptb3ZxCSQzLCAlcnNwCQkJCQpjYWxsIGlycV9lbnRlcl9yY3UJCQkJCm1vdnEJJDQsICVyZGkJCQkJCjE6IGNhbGwgJHsyOmN9CQkJCQoucHVzaHNlY3Rpb24gLmRpc2NhcmQuYW5ub3RhdGVfaW5zbiwgIk0iLCBAcHJvZ2JpdHMsIDg7IC5sb25nIDFiIC0gLiwgODsgLnBvcHNlY3Rpb24JCQkKY2FsbCBpcnFfZXhpdF9yY3UJCQkJCnBvcHEJJXJzcAkJCQkJCg==
 v-stack-two-guard4-20261003/machine-table.tsv,0,json,small_rows[760][4],PXtyMTF9LD17cnNwfSxpLHtyMTF9LHIse3IxMX0se3JzcH0sfntjY30sfntyYXh9LH57cmN4fSx+e3JkeH0sfntyc2l9LH57cmRpfSx+e3I4fSx+e3I5fSx+e3IxMH0sfnttZW1vcnl9LH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
 v-stack-two-guard4-20261003/machine-table.tsv,0,json,small_rows[760][5],eyBwdHIsIGk2NCB9IChwdHIsIHB0ciwgcHRyLCBwdHIsIGk2NCk=
@@ -2606,3 +2614,19 @@ v-stack-two-guard4-20261003/inputs.json,0,json,lower_dynamic_memset,false
 v-stack-two-guard4-20261003/inputs.json,0,json,memset_revision,null
 v-stack-two-guard4-20261003/inputs.json,0,json,checked_output_root_revision,c713839afe03e70862c33df6f2a7b6d8cb1daf1e
 v-stack-two-guard4-20261003/inputs.json,0,json,global_data_probe,syscall
+v-stack-two-guard4-20261003.tar.gz:artifact-counts,0,json,regular_files,59
+v-stack-two-guard4-20261003.tar.gz:artifact-counts,0,json,member_bytes,23353085
+v-stack-two-guard4-20261003.tar.gz:artifact-counts,0,json,extensions..cpp,9
+v-stack-two-guard4-20261003.tar.gz:artifact-counts,0,json,extensions..so,9
+v-stack-two-guard4-20261003.tar.gz:artifact-counts,0,json,extensions..log,20
+v-stack-two-guard4-20261003.tar.gz:artifact-counts,0,json,extensions..tsv,8
+v-stack-two-guard4-20261003.tar.gz:artifact-counts,0,json,extensions..txt,3
+v-stack-two-guard4-20261003.tar.gz:artifact-counts,0,json,extensions..sha256,1
+v-stack-two-guard4-20261003.tar.gz:artifact-counts,0,json,extensions..json,2
+v-stack-two-guard4-20261003.tar.gz:artifact-counts,0,json,extensions..bc,1
+v-stack-two-guard4-20261003.tar.gz:artifact-counts,0,json,extensions..py,2
+v-stack-two-guard4-20261003.tar.gz:artifact-counts,0,json,extensions..o,2
+v-stack-two-guard4-20261003.tar.gz:artifact-counts,0,json,extensions..ll,1
+v-stack-two-guard4-20261003.tar.gz:artifact-counts,0,json,extensions.[no suffix],1
+v-stack-two-guard4-20261003.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,9
+v-stack-two-guard4-20261003.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,2

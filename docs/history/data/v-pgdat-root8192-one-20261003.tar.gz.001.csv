@@ -475,6 +475,9 @@ v-pgdat-root8192-one-20261003/guests/0/guest.log,242,observation,text,libbpf: De
 v-pgdat-root8192-one-20261003/guests/0/guest.log,246,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
 v-pgdat-root8192-one-20261003/guests/0/guest.log,247,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-pgdat-root8192-one-20261003/guests/0/guest.log,248,observation,text,libbpf: failed to load object '/objects/11360__unit__closure.o'
+v-pgdat-root8192-one-20261003/guests/0/guest.log,475,observation,text,"R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+v-pgdat-root8192-one-20261003/guests/0/guest.log,475,field,type,scalar
+v-pgdat-root8192-one-20261003/guests/0/guest.log,475,field,expected,"percpu_ptr_,"
 v-pgdat-root8192-one-20261003/guests/0/guest.log,476,observation,text,processed 13 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
 v-pgdat-root8192-one-20261003/guests/0/guest.log,479,observation,text,PROGRAM f_probe_entry FAIL fd=-2
 v-pgdat-root8192-one-20261003/guests/0/guest.log,479,field,fd,-2
@@ -577,7 +580,10 @@ v-pgdat-root8192-one-20261003/coverage.tsv,0,json,header_recognized,true
 v-pgdat-root8192-one-20261003/coverage.tsv,0,json,schema_known,true
 v-pgdat-root8192-one-20261003/coverage.tsv,0,json,schema_source,named header
 v-pgdat-root8192-one-20261003/coverage.tsv,0,json,counts.first_failure.verifier_pointer_type,1
-v-pgdat-root8192-one-20261003/coverage.tsv,0,json,outcomes.length,0
+v-pgdat-root8192-one-20261003/coverage.tsv,0,json,outcomes.length,1
+v-pgdat-root8192-one-20261003/coverage.tsv,0,json,outcomes[0].id,11360
+v-pgdat-root8192-one-20261003/coverage.tsv,0,json,outcomes[0].function,mod_node_page_state
+v-pgdat-root8192-one-20261003/coverage.tsv,0,json,outcomes[0].first_failure,verifier_pointer_type
 v-pgdat-root8192-one-20261003/coverage.tsv,0,json,numeric.internal_calls.count,1
 v-pgdat-root8192-one-20261003/coverage.tsv,0,json,numeric.internal_calls.min,0.0
 v-pgdat-root8192-one-20261003/coverage.tsv,0,json,numeric.internal_calls.max,0.0
@@ -10308,9 +10314,3 @@ v-pgdat-root8192-one-20261003/machine-table.tsv,0,json,small_rows[742][10],0
 v-pgdat-root8192-one-20261003/machine-table.tsv,0,json,small_rows[742][11],unmapped
 v-pgdat-root8192-one-20261003/machine-table.tsv,0,json,small_rows[743].length,12
 v-pgdat-root8192-one-20261003/machine-table.tsv,0,json,small_rows[743][0],744
-v-pgdat-root8192-one-20261003/machine-table.tsv,0,json,small_rows[743][1],asm
-v-pgdat-root8192-one-20261003/machine-table.tsv,0,json,small_rows[743][2],others
-v-pgdat-root8192-one-20261003/machine-table.tsv,0,json,small_rows[743][3],d3Jnc2Jhc2UgJDA=
-v-pgdat-root8192-one-20261003/machine-table.tsv,0,json,small_rows[743][4],cix+e21lbW9yeX0sfntkaXJmbGFnfSx+e2Zwc3J9LH57ZmxhZ3N9
-v-pgdat-root8192-one-20261003/machine-table.tsv,0,json,small_rows[743][5],dm9pZCAoaTY0KQ==
-v-pgdat-root8192-one-20261003/machine-table.tsv,0,json,small_rows[743][6],1

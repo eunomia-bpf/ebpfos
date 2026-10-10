@@ -7410,12 +7410,12 @@ i-native-globals-20261004/native-decision-table.tsv,0,json,small_rows[820][6],ca
 i-native-globals-20261004/native-decision-table.tsv,0,json,small_rows[820][7],results/i-native-globals-20261004/native-guest/part-10/load/guest-0/guest.log
 i-native-globals-20261004/koperation-ids.tsv,0,json,rows,14
 i-native-globals-20261004/koperation-ids.tsv,0,json,columns.length,2
-i-native-globals-20261004/koperation-ids.tsv,0,json,columns[0],column_1
-i-native-globals-20261004/koperation-ids.tsv,0,json,columns[1],column_2
+i-native-globals-20261004/koperation-ids.tsv,0,json,columns[0],operation
+i-native-globals-20261004/koperation-ids.tsv,0,json,columns[1],btf_id
 i-native-globals-20261004/koperation-ids.tsv,0,json,malformed_rows,0
 i-native-globals-20261004/koperation-ids.tsv,0,json,header_recognized,false
-i-native-globals-20261004/koperation-ids.tsv,0,json,schema_known,false
-i-native-globals-20261004/koperation-ids.tsv,0,json,schema_source,unknown
+i-native-globals-20261004/koperation-ids.tsv,0,json,schema_known,true
+i-native-globals-20261004/koperation-ids.tsv,0,json,schema_source,072b381e:tools/componentizer/plan/koperation_image_ids.sh printf output (historical operation descriptors)
 i-native-globals-20261004/koperation-ids.tsv,0,json,outcomes.length,0
 i-native-globals-20261004/koperation-ids.tsv,0,json,small_rows.length,14
 i-native-globals-20261004/koperation-ids.tsv,0,json,small_rows[0].length,2
@@ -9909,4 +9909,3 @@ i-native-globals-20261004/features-exact/feature-bits.tsv,0,json,small_rows[608]
 i-native-globals-20261004/features-exact/feature-bits.tsv,0,json,small_rows[608][1],1
 i-native-globals-20261004/features-exact/feature-bits.tsv,0,json,small_rows[608][2],guest
 i-native-globals-20261004/features-exact/feature-bits.tsv,0,json,small_rows[609].length,3
-i-native-globals-20261004/features-exact/feature-bits.tsv,0,json,small_rows[609][0],606

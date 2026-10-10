@@ -1,4 +1,6 @@
 member,line_in_preview,record,key,value
+m2-boot-features-cut-20261004/latest-81e/source-p-table.tsv,0,json,small_rows[957][7],call
+m2-boot-features-cut-20261004/latest-81e/source-p-table.tsv,0,json,small_rows[957][8],1
 m2-boot-features-cut-20261004/latest-81e/source-p-table.tsv,0,json,small_rows[957][9],0
 m2-boot-features-cut-20261004/latest-81e/source-p-table.tsv,0,json,small_rows[957][10],0
 m2-boot-features-cut-20261004/latest-81e/source-p-table.tsv,0,json,small_rows[957][11],ir_mul32_wide
@@ -7935,5 +7937,3 @@ m2-boot-features-cut-20261004/section-cut/ready-koperations/lowering-table.tsv,0
 m2-boot-features-cut-20261004/section-cut/ready-koperations/lowering-table.tsv,0,json,small_rows[488][6],1
 m2-boot-features-cut-20261004/section-cut/ready-koperations/lowering-table.tsv,0,json,small_rows[488][7],module
 m2-boot-features-cut-20261004/section-cut/ready-koperations/lowering-table.tsv,0,json,small_rows[488][8],1
-m2-boot-features-cut-20261004/section-cut/ready-koperations/lowering-table.tsv,0,json,small_rows[488][9],1
-m2-boot-features-cut-20261004/section-cut/ready-koperations/lowering-table.tsv,0,json,small_rows[488][10],2
