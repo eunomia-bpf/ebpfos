@@ -537,7 +537,6 @@ The [delay and permission review](history/2026-10-10-lessons-delay-and-permissio
 - [A passing matrix could omit planned cases](lessons/passing-matrix-with-missing-cases.md) — A runner can report that all emitted cases passed while never emitting important cases from the intended workload.
 - [Aggregate operation latency included sample output](lessons/sample-output-inside-operation-timer.md) — A timer around an instrumented loop includes formatting and writing observations.
 - [A benchmark oracle contained an unnamed test placeholder](lessons/placeholder-test-name-oracle.md) — An expected-test list containing a placeholder cannot reliably name the behavior it intends to check.
-- [The evaluator passed a subset while the full test command failed](lessons/expected-test-subset-versus-whole-run.md) — Passing the declared fail-to-pass and pass-to-pass sets can coexist with failures elsewhere in the same test command.
 - [Reported task accuracy omitted an unfinished attempt](lessons/requested-versus-reported-task-denominator.md) — A harness summary can cover fewer tasks than the command requested.
 - [A published evaluation script contained a test-patch placeholder](lessons/trajectory-placeholder-test-patch.md) — Generated evaluation text can look complete while omitting the concrete test patch its correctness oracle needs.
 - [A zero container exit concealed a failed evaluator result](lessons/evaluator-failure-not-propagated-to-process-exit.md) — A wrapper or evaluation script can exit zero while its embedded test-result marker reports failure.
@@ -669,7 +668,6 @@ The [delay and permission review](history/2026-10-10-lessons-delay-and-permissio
 - [An interrupted replay left its request outside the pending queue](lessons/interrupted-replay-request.md) — The running marker stranded a failed request, requiring explicit incomplete evidence and a separate fresh timing trial.
 - [Equivalent JSON records produced different identity bytes](lessons/dictionary-order-dependent-record-digest.md) — A record digest depends on serialization bytes, not just the represented dictionary.
 - [Explanatory brackets were mistaken for literal log syntax](lessons/explanatory-notation-as-log-syntax.md) — A parser based on a prose example can reject real producer output when notation is mistaken for bytes.
-- [Passing application tests left a container behind](lessons/successful-tests-with-incomplete-cleanup.md) — A test suite’s application assertions can pass while its process or container cleanup is incomplete.
 - [Cached compiler bytes lost their executable mode](lessons/cached-output-lost-executable-mode.md) — Identical restored driver bytes were unusable until build-cache reuse restored executable permissions.
 - [A zero-byte cached output interrupted a whole-image replay](lessons/damaged-generated-cache-output.md) — Retained invalid bytes triggered producer recomputation; interrupted replay time remained explicitly incomplete.
 - [A cgroup-wide clear coupled supposedly independent registry tests](lessons/clear-scope-coupled-independent-tests.md) — An operation that clears an entire registry cannot be treated as removing one test object when several independent test cells share that registry.
@@ -682,7 +680,6 @@ The [delay and permission review](history/2026-10-10-lessons-delay-and-permissio
 - [Successful printing masked a failed report expression](lessons/command-substitution-error-masked-by-output.md) — A shell command that prints the result of a failed command substitution can itself succeed.
 - [Cached FUSE backing descriptors exceeded inherited file limits](lessons/fuse-descriptor-cache-inherited-rlimits.md) — An optimized FUSE baseline can retain a descriptor for each cached inode and exhaust its inherited open-file budget.
 - [A long guest command displaced the root-mount arguments](lessons/encoded-guest-command-truncated-boot-arguments.md) — Passing repeated long artifact paths through an encoded guest command can exhaust the kernel command line.
-- [The completion check required an event the runner never emitted](lessons/completion-event-name-drift.md) — Updating an evidence producer without updating its completion check can make the supported entrypoint fail after valid work.
 - [A successful open was emitted with the wrong result fields](lessons/history-event-field-order.md) — An operation can succeed while its evidence record assigns the result, device and inode to the wrong fields.
 - [A conditional subshell suppressed Bash failure exit](lessons/conditional-subshell-errexit.md) — A script can enable set -e yet continue past a failed command when its subshell is evaluated as the condition of an OR list.
 - [Forked children updated private error counters](lessons/fork-private-error-accounting.md) — A child can record a real output failure while the parent still sees zero errors.
@@ -704,7 +701,6 @@ The [delay and permission review](history/2026-10-10-lessons-delay-and-permissio
 - [A path was written into JSON without escaping](lessons/unescaped-path-in-json-observation.md) — A valid filesystem pathname can contain characters that require JSON escaping.
 - [A Boolean worker count aliased worker one in Python](lessons/boolean-aliased-integer-matrix-key.md) — Python Boolean values compare equal to integers zero and one.
 - [The FUSE directory callback ignored continuation offsets](lessons/fuse-readdir-offset-continuation.md) — A directory larger than one FUSE reply needs the callback to resume at the supplied offset.
-- [Quiet upstream harness mode discarded the restart assertion](lessons/upstream-harness-suppressed-assertion.md) — A failure code and timeout preserve that a test failed, but suppressing its stderr can discard the cause.
 - [A successful action wrote markers the exact oracle rejected](lessons/marker-newline-versus-exact-oracle.md) — An extra newline in a synchronization marker can make a successful application fail an exact string oracle.
 - [Guest Git rejection silently left kernel metadata empty](lessons/guest-git-ownership-empty-metadata.md) — A command substitution can yield an empty value after its subprocess fails while the surrounding recipe still succeeds.
 - [Old workload numbers named different current cases](lessons/reused-workload-numbering.md) — Reusing a short workload ID for a different operating-system workflow makes plans and result interpretation ambiguous.
@@ -728,8 +724,6 @@ The [delay and permission review](history/2026-10-10-lessons-delay-and-permissio
 - [Citations remained undefined without a bibliography command](lessons/missing-bibliography-command.md) — A bibliography database does not make citations render by itself.
 - [Fixing the Dockerfile path would have broken its build context](lessons/dockerfile-path-versus-build-context.md) — A Docker build’s Dockerfile location and input context are separate.
 - [The booted image lacked tools needed by the guest build](lessons/guest-image-without-build-tools.md) — A guest image that boots and accepts commands can still lack the compiler, build tool or matching headers required by an upstream workload.
-- [Tests inside a container required another container service](lessons/nested-test-service-dependencies.md) — A containerized test suite can depend on the ability to start further service containers.
-- [Mounted test inputs were unreadable by the container user](lessons/mounted-fixture-credentials.md) — A file readable by its host creator may be unreadable inside a container running as another user.
 - [A Make dry-run executed recursive recipes](lessons/recursive-make-dry-run.md) — GNU Make’s dry-run mode can execute recipe lines containing recursive Make invocations.
 - [A source wildcard compiled generated module files](lessons/generated-module-source-wildcard.md) — External kernel-module builds leave C files beside sources.
 - [A booted guest was not ready to run the workload](lessons/guest-boot-versus-service-readiness.md) — Cloud-init completion and a login prompt do not establish that the host can execute commands or access the shared filesystem inside a guest.
