@@ -90,6 +90,9 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 - [An iterator exhaustion edge left loop exit PHIs incomplete](lessons/checkpoint-exit-phi.md) — Added cleanup predecessors needed the source's last-iteration values.
 - [Bounded lowering truncated valid Linux I/O](lessons/loop-caps-short-io.md) — Source quantum limits needed faithful continuation rather than shorter results.
 - [Correct source types disappeared during LLVM transformations](lessons/debug-type-recovery.md) — Metadata repair needed to preserve compile units, scopes and actual optimized ABIs.
+- [Recursive native types were imported before their nodes were complete](lessons/recursive-debug-graph-construction.md) — Empty record merging and callback cycles lost distinct native graphs.
+- [Recursive type comparison revisited the same graph pairs](lessons/btf-graph-comparison-complexity.md) — Shared visited pairs repaired an abandoned exponential traversal.
+- [A recovered function prototype disagreed with its parameter nodes](lessons/recovered-parameter-node-consistency.md) — Signature repair also needed retained argument variables and debug uses updated.
 - [Cloned debug nodes stopped a structurally matching call rewrite](lessons/cloned-debug-prototype-identity.md) — Equivalent recreated type nodes failed an in-memory pointer comparison.
 - [Loop-carried pointer type recovery](lessons/pointer-type-recovery-cycles.md) — Validate every backedge under a known anchor before publishing a descriptive fact.
 - [Substring parsing changed unsigned BTF enums into signed values](lessons/btf-integer-encoding.md) — The SIGNED test also matched UNSIGNED in 28 historical signatures.
