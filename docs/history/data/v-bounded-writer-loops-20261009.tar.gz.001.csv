@@ -6713,3 +6713,5 @@ v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_
 v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1049].lowering_status,not_lowered
 v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1050].function,sched_update_asym_prefer_cpu
 v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1050].lowering_status,not_lowered
+v-bounded-writer-loops-20261009.tar.gz,0,retention,freed_allocated_bytes,13611008
+v-bounded-writer-loops-20261009.tar.gz,0,retention,deleted_after_pushed_commit,0ec7274f0014d140d40cc7762d6a3f93c65f0293

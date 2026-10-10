@@ -40,6 +40,4 @@ artifact classifications stay build diagnostics.
 
 ## Retention
 
-All six table-schema holds are resolved from the actual source. Raw remains
-until this analysis and every companion CSV are pushed and its actual
-archive/member timestamps are older than a day.
+Raw removed after this analysis and its CSV were pushed (commit `0ec7274f`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
