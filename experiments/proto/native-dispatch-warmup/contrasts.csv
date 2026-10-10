@@ -1,0 +1,7 @@
+cohort,style,comparison,median,q25,q75,minimum,maximum,positive_pairs
+zero,inline,tree_minus_table_warmup_cost,5.76953125,-12.0546875,11.109375,-207.828125,572.0625,53
+zero,shared,tree_minus_table_warmup_cost,6.80078125,-5.01953125,12.109375,-23.76171875,287.32421875,57
+small,inline,tree_minus_table_warmup_cost,0.640625,-11.4765625,11.41015625,-110.390625,333.1484375,51
+small,shared,tree_minus_table_warmup_cost,-2.1875,-5.8203125,9.5859375,-171.29296875,205.27734375,41
+groups,inline,tree_minus_table_warmup_cost,25.4921875,12.20703125,35.3125,-141.8046875,343.44921875,89
+groups,shared,tree_minus_table_warmup_cost,10.53515625,3.15234375,15.10546875,-272.80078125,276.8828125,78

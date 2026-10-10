@@ -1,0 +1,13 @@
+cohort,dispatch,order,comparison,median,q25,q75,minimum,maximum,positive_pairs
+zero,table,replayed,shared_minus_inline,6.99609375,5.78125,8.90625,-274.30078125,150.87890625,95
+zero,table,fresh,shared_minus_inline,2.91015625,1.57421875,4.63671875,-16.7578125,13.56640625,97
+zero,tree,replayed,shared_minus_inline,3.0625,2.30078125,3.5,-214.6640625,13.54296875,94
+zero,tree,fresh,shared_minus_inline,2.9609375,-0.359375,6.65234375,-546.640625,295.64453125,74
+small,table,replayed,shared_minus_inline,10.87109375,9.66015625,12.484375,-6.3359375,137.51171875,99
+small,table,fresh,shared_minus_inline,8.98046875,7.57421875,10.93359375,-116.50390625,138.3046875,98
+small,tree,replayed,shared_minus_inline,1.109375,0.46484375,2.25390625,-112.16015625,173.203125,87
+small,tree,fresh,shared_minus_inline,1.7109375,-2.3046875,6.62890625,-338.546875,191.234375,58
+groups,table,replayed,shared_minus_inline,3.515625,1.48828125,5.26953125,-238.01953125,268.515625,86
+groups,table,fresh,shared_minus_inline,2.9609375,0.7109375,4.47265625,-151.8515625,288.1328125,83
+groups,tree,replayed,shared_minus_inline,21.5859375,19.4296875,24.61328125,-125.609375,304.4453125,92
+groups,tree,fresh,shared_minus_inline,6.5703125,-0.19921875,18.03515625,-307.39453125,148.015625,74
