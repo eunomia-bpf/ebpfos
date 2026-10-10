@@ -32,6 +32,8 @@ The [entry/transport follow-up](2026-10-10-lessons-entry-and-transport-followup.
 continues through source `fad15c6a`, adding four distinct prototype/effect/transport traps, completing five current runtime records and updating nine related records, with an adjacent CSV and compressed source/check data. Later concurrent source work remains outside this boundary.
 The [entry-lifetimes follow-up](2026-10-10-lessons-entry-lifetimes-followup.md)
 continues through source `0c34d6d6`, adding six distinct arithmetic/caller/reporting traps, completing four current records and updating eight related records, with adjacent CSV and compressed source/check data. Later indexed prototype records retain their own evidence boundaries.
+The [return/sharing follow-up](2026-10-10-lessons-return-and-sharing-followup.md)
+continues through source `b1302b2c`, adding two distinct count-range/extract-cap traps, completing six current records and updating six related records, with adjacent CSV and compressed source/check data. Later indexed prototypes remain outside this source review.
 H1 owns [the pre-October collection](before-2026-10-problems.md); H2 owns
 [October 1–6](2026-10-01-to-06-problems.md). October 6 overlaps deliberately:
 H2 records the abandoned routes, while this review follows the end-state

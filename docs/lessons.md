@@ -26,6 +26,8 @@ The [entry and transport review](history/2026-10-10-lessons-entry-and-transport-
 
 The [entry-lifetimes review](history/2026-10-10-lessons-entry-lifetimes-followup.md) extends the source review through `0c34d6d6`: arithmetic loop summaries, native caller proof gaps, descriptor lookup and file lifetimes, partial NMI state and scoped preparation costs, with its adjacent CSV and retained compressed checks.
 
+The [return and sharing review](history/2026-10-10-lessons-return-and-sharing-followup.md) extends the source review through `b1302b2c`: NMI exception-return nesting, file owners across exit and exec, helper-placement measurements, count-range reformation and capped evidence extracts, with its adjacent CSV and retained compressed checks.
+
 ## Compilation and lifting
 
 - [A loaded numeric offset was mistaken for a pointer value](lessons/loaded-offset-versus-pointer-value.md) — Downstream address use did not distinguish scalar displacement from an independently known pointer base.
@@ -216,6 +218,8 @@ The [entry-lifetimes review](history/2026-10-10-lessons-entry-lifetimes-followup
 
 ## Verification model
 
+- [An exception return admitted another NMI onto a live IST stack](lessons/nmi-exception-return-live-stack.md) — Exception return allowed nesting before outer NMI completion, corrupting a reused IST stack in the fixed-top control.
+
 - [An exact source progress count lost its useful range in the final recipe](lessons/population-count-range-reformation.md) — Optimization reformed count and scan operations, leaving a faithful scoped candidate rejected under unchanged proof budgets.
 
 - [Normalizing GS in an NMI did not normalize the page tables or stack](lessons/nmi-partial-entry-stack-and-root.md) — A partial entry needed separate GS, root and stack ownership before hardware frames and compiled locals could be safe.
@@ -354,6 +358,9 @@ The [entry-lifetimes review](history/2026-10-10-lessons-entry-lifetimes-followup
 
 
 ## Components and switching
+
+- [Exec ends a sibling call without replacing a surviving file's operations](lessons/px1-pipe-reader-exec.md) — Successful exec removed an entered sibling while unflagged files retained their original layout and methods.
+- [A failed exec attempt is not a call or file lifetime boundary](lessons/px1-pipe-reader-exec-failure.md) — A failed exec attempt did not establish the successful-exec cleanup or descriptor-release boundary.
 
 - [A numeric descriptor can name a different object after syscall restart](lessons/px1-pipe-restart-fd-rebind.md) — A signal handler's fd replacement changed the fresh lookup made by automatic syscall restart.
 - [Process death does not release a file retained by another process](lessons/px1-pipe-reader-exit.md) — A dying task cleaned its wait while another process's file alias delayed release and object retirement.
@@ -504,6 +511,9 @@ The [entry-lifetimes review](history/2026-10-10-lessons-entry-lifetimes-followup
 
 
 ## Measurement
+
+- [Multiple distinct callers amortized a shared effectful body's text](lessons/px2-loop-shared-body-reuse.md) — Whole-program helper costs lost text for one tested caller and saved it for multiple distinct callers without timing or kernel-wide credit.
+- [One common ELF helper did not share JIT text across loaded entries](lessons/px2-entry-helper-text-sharing.md) — A helper shared in the object was still compiled into each separately loaded entry's JIT closure.
 
 - [Repeated early diagnostics left later small archive members unreported](lessons/extract-cap-hides-later-members.md) — A capped extract omitted later summaries until retained-member rereading recovered them without hiding earlier failures.
 
