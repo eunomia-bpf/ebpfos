@@ -1,6 +1,6 @@
 # Retained result records
 
-Inventory updated 2026-10-10T09:48:29.181366+00:00. 2744 entries.
+Inventory updated 2026-10-10T09:48:31.948854+00:00. 2744 entries.
 
 Recorded retained storage: 33,674,149,888 allocated bytes (31.361 GiB). Raw storage freed and recorded in this inventory: 48,971,137,024 allocated bytes (45.608 GiB).
 
@@ -2704,7 +2704,7 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | v-constant-fields-20261010.tar.gz | 19,410,944 | 2026-10-10 | V: v-constant-fields-20261010 | [v-constant-fields-20261010.tar.gz.md](../../../docs/history/data/v-constant-fields-20261010.tar.gz.md) | [v-constant-fields-20261010.tar.gz.001.csv](../../../docs/history/data/v-constant-fields-20261010.tar.gz.001.csv) | retained archive |
 | v-core-offsets-20261010.tar.gz | 12,853,248 | 2026-10-10 | V: v-core-offsets-20261010 | [v-core-offsets-20261010.tar.gz.md](../../../docs/history/data/v-core-offsets-20261010.tar.gz.md) | [v-core-offsets-20261010.tar.gz.001.csv](../../../docs/history/data/v-core-offsets-20261010.tar.gz.001.csv) | retained archive |
 | v-finite-loads-20261010.tar.gz | 15,192,064 | 2026-10-10 | V: v-finite-loads-20261010 | [v-finite-loads-20261010.tar.gz.md](../../../docs/history/data/v-finite-loads-20261010.tar.gz.md) | [v-finite-loads-20261010.tar.gz.001.csv](../../../docs/history/data/v-finite-loads-20261010.tar.gz.001.csv) | retained archive |
-| v-fragment-abi-20261010 | 4,096 | 2026-10-10 | V: v-fragment-abi-20261010 |  |  | retained directory |
+| v-fragment-abi-20261010 | 4,096 | 2026-10-10 | V: v-fragment-abi-20261010 | [v-fragment-abi-20261010.md](../../../docs/history/data/v-fragment-abi-20261010.md) | [v-fragment-abi-20261010.001.csv](../../../docs/history/data/v-fragment-abi-20261010.001.csv) | retained directory |
 | v-frozen-pointer-reads-20261010.tar.gz | 11,603,968 | 2026-10-10 | V: v-frozen-pointer-reads-20261010 | [v-frozen-pointer-reads-20261010.tar.gz.md](../../../docs/history/data/v-frozen-pointer-reads-20261010.tar.gz.md) | [v-frozen-pointer-reads-20261010.tar.gz.001.csv](../../../docs/history/data/v-frozen-pointer-reads-20261010.tar.gz.001.csv) | retained archive |
 | v-guard-regression-20261010.tar.gz | 7,249,920 | 2026-10-10 | V: v-guard-regression-20261010 | [v-guard-regression-20261010.tar.gz.md](../../../docs/history/data/v-guard-regression-20261010.tar.gz.md) | [v-guard-regression-20261010.tar.gz.001.csv](../../../docs/history/data/v-guard-regression-20261010.tar.gz.001.csv) | retained archive |
 | v-nested-tables-20261010.tar.gz | 12,148,736 | 2026-10-10 | V: v-nested-tables-20261010 | [v-nested-tables-20261010.tar.gz.md](../../../docs/history/data/v-nested-tables-20261010.tar.gz.md) | [v-nested-tables-20261010.tar.gz.001.csv](../../../docs/history/data/v-nested-tables-20261010.tar.gz.001.csv) | retained archive |
