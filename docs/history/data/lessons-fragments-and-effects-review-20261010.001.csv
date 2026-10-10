@@ -1,0 +1,273 @@
+member,line_in_preview,record,key,value
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths.length,25
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[0].path,docs/history/data/lessons-decoded-and-retried-review-20261010.md
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[0].paragraphs,6
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[1].path,docs/history/data/p-vector-pressure-20261010.tar.gz.md
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[1].paragraphs,17
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[2].path,docs/history/data/proto-bpf-loop-record-static-at-36-20261010.md
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[2].paragraphs,7
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[3].path,docs/history/data/proto-bpf-loop-record-static-eleventh-group-20261010.md
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[3].paragraphs,17
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[4].path,docs/history/data/px1-completion-retry-pipe-effect-20261010a.md
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[4].paragraphs,7
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[5].path,docs/history/data/px1-work-cancel-pipe-history-20261010a.md
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[5].paragraphs,18
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[6].path,docs/history/data/px3-negation-complement-carry-20261010-01.md
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[6].paragraphs,17
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[7].path,docs/history/data/px3-negation-complement-carry-20261010-02.md
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[7].paragraphs,18
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[8].path,docs/history/data/px3-parallel-bit-roundtrips-20261010-01.md
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[8].paragraphs,7
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[9].path,docs/history/data/sc-ambiguous-storage-effects-20261009-archive-audit.json.md
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[9].paragraphs,8
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[10].path,docs/history/data/sc-ambiguous-storage-effects-20261009-commit.json.md
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[10].paragraphs,8
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[11].path,docs/history/data/sc-ambiguous-storage-effects-20261009.tar.gz.md
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[11].paragraphs,8
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[12].path,docs/history/data/sc-merge-dispatch-20261010.md
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[12].paragraphs,15
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[13].path,docs/history/data/u-cut-register-20261004.tar.gz.md
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[13].paragraphs,8
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[14].path,docs/history/data/u-owned-fields-20261004.tar.gz.md
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[14].paragraphs,7
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[15].path,docs/history/data/u-register-audit-20261004.tar.gz.md
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[15].paragraphs,8
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[16].path,docs/history/data/v-arg-read-graphs-20261009.tar.gz.md
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[16].paragraphs,10
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[17].path,docs/history/data/v-byval-arguments-20261009.tar.gz.md
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[17].paragraphs,10
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[18].path,docs/history/data/v-chain-address-20261009.tar.gz.md
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[18].paragraphs,10
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[19].path,docs/history/data/v-cursor-offset-results-20261009.tar.gz.md
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[19].paragraphs,8
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[20].path,docs/history/data/v-entry-tags-20261009.tar.gz.md
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[20].paragraphs,10
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[21].path,docs/history/data/v-pointer-return-20261009.tar.gz.md
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[21].paragraphs,10
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[22].path,docs/history/data/v-promoted-pointer-fields-20261009.tar.gz.md
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[22].paragraphs,10
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[23].path,docs/history/data/v-read-address-abi-20261009.tar.gz.md
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[23].paragraphs,10
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[24].path,docs/history/data/v-type-abi-20261009.tar.gz.md
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,paths[24].paragraphs,10
+lessons-fragments-and-effects-review-20261010/changed-analysis-scope.json.gz,0,json,reading,Complete prose in named changed analyses; not INDEX/RETIREMENT prose.
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,summary.source,4a8490921b650d160f30969649ec46353000a106
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,summary.base,e5511de6d35547b5889747198b18d875dd0a01a8
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,summary.delta_commits,63
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,summary.parent_commits,7564
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,summary.era_commits,4506
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,summary.history_files,13240
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,summary.history_markdown,3505
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,summary.idiom_files,32
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,summary.design_changes,45
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,summary.delta_design_changes,0
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,summary.expanded_bytes_including_designs,6298608992
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,summary.changed_history_idiom_paths,95
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,records.length,13272
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs.length,45
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[0].commit,84d7786fcd7a4180c8c558034b4069d5f6130988
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[0].bytes,25043
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[0].exists,true
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[1].commit,6243b3af87a57b879b204394e93372459510eac5
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[1].bytes,23803
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[1].exists,true
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[2].commit,ce08e6a5cf1f0e183a512443a69e4ec90491c817
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[2].bytes,23652
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[2].exists,true
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[3].commit,3ef891ece9ef43d299a66229164aac654de5a4b5
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[3].bytes,22789
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[3].exists,true
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[4].commit,3ccb12e387022a4c52af38ec862849a12130eca8
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[4].bytes,22050
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[4].exists,true
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[5].commit,2b4ae4d7f7db1c9793aacd2015754cc0d883b9b2
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[5].bytes,21301
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[5].exists,true
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[6].commit,7a03732b5b286b4bc5c790713b3025f103f7a60a
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[6].bytes,17026
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[6].exists,true
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[7].commit,b741552c9b8cc7f1b5f9e035f8452dbef2c22e4b
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[7].bytes,15317
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[7].exists,true
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[8].commit,342f87467b5ad5f648a01952d6a6f5f705150290
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[8].bytes,12274
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[8].exists,true
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[9].commit,d26c66864c557549bb1934c0218b1bf000f0edf9
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[9].bytes,12090
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[9].exists,true
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[10].commit,4fc6ead13addfc3ff6a61d34c64148c3a3bde032
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[10].bytes,9466
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[10].exists,true
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[11].commit,c2f61029bb69ef5d146c1322e1b0605a69b0d923
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[11].bytes,23162
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[11].exists,true
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[12].commit,f21b7b53657e668993f73ec3f34d9ffc0e37f163
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[12].bytes,21305
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[12].exists,true
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[13].commit,11276922002b5b2c9c12688296fba8fa012a8aa8
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[13].bytes,20406
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[13].exists,true
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[14].commit,5ad06bb3e2511ffec8b9a4c37fe7550a0b287c04
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[14].bytes,20138
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[14].exists,true
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[15].commit,914c7349cf4017d12c6e1e3af0a9e406d661f422
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[15].bytes,19864
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[15].exists,true
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[16].commit,0a25d0552667ebc9aa46281a386863cad5534040
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[16].bytes,19861
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[16].exists,true
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[17].commit,8e61b2bbde083586395485d1ab195dc55679d1fa
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[17].bytes,19064
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[17].exists,true
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[18].commit,90b5ecb76a33e11cee1c0f3fa9c1685e9f868906
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[18].bytes,17998
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[18].exists,true
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[19].commit,369b8a7b03f81e6e21533a29d2b33fdb6fa64ca2
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[19].bytes,17866
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[19].exists,true
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[20].commit,90b0e7c9c0d423dc0edab11eb1a2e274c8e430fd
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[20].bytes,17865
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[20].exists,true
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[21].commit,bc7f51ea44667faf4b6132fd4a54b49a7c5d524d
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[21].bytes,17756
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[21].exists,true
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[22].commit,e764194333cc0a015b7eb3e5d2de92ea5e9d3238
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[22].bytes,17126
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[22].exists,true
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[23].commit,1997f434b10095e893aa660cc731d45262c11af4
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[23].bytes,15895
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[23].exists,true
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[24].commit,5835e09043a5a7799ae93cc6ee6d2d117151a649
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[24].bytes,14945
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[24].exists,true
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[25].commit,3ad21d2b52eb5641d9d2480e86bdec484906e916
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[25].bytes,14233
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[25].exists,true
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[26].commit,fe0445b2d7aa07d55c4e03200041ad34cd03bca6
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[26].bytes,12795
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[26].exists,true
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[27].commit,10322c0ba88804b0d1a52c74a54bc75cb3584da7
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[27].bytes,12879
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[27].exists,true
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[28].commit,a1afd7ce876532bd680c457f32a37cad46530c26
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[28].bytes,14369
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[28].exists,true
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[29].commit,52643a7eaff39b150dbd6ec11c09480b627df24e
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[29].bytes,12575
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[29].exists,true
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[30].commit,ab01173550624ac086f014f2f00dd7463e9caf9f
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[30].bytes,11736
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[30].exists,true
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[31].commit,446112ed6c675ee6c99b55659c210e9c97199009
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[31].bytes,11737
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[31].exists,true
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[32].commit,a3355f02df4135fdddfa1a49cca33b9eedb94e12
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[32].bytes,10587
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[32].exists,true
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[33].commit,bd4f4bf4f5b48acf18c792a9e144b899e0cbdaa1
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[33].bytes,10065
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[33].exists,true
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[34].commit,2c22453f63897fbbb1d607c30f1ec3fa21e32bfe
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[34].bytes,9552
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[34].exists,true
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[35].commit,ceac5b206f258ca4aa051cda637c82a0aa9fad58
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[35].bytes,4866
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[35].exists,true
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[36].commit,e83b68e5ff7a277b3e5b2e5473e6a9b65375c9d6
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[36].bytes,4547
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[36].exists,true
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[37].commit,cc08ab005963cfcec43128773bf779e22f97c959
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[37].bytes,4296
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[37].exists,true
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[38].commit,1e9d979e8551a4d57a5ac97a614d21a1f4d794b7
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[38].bytes,0
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[38].exists,false
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[39].commit,d8a39e530d59a78f70c4697f10854d95335fd766
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[39].bytes,8720
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[39].exists,true
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[40].commit,45d2f0f0c145d39121006669fb2ea4196eeb7940
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[40].bytes,8522
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[40].exists,true
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[41].commit,8c26e08fa1a58ef815db37163c005e87a944b3be
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[41].bytes,6180
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[41].exists,true
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[42].commit,623fcce6346cf37d8d6477c8abad3dd59dfed98d
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[42].bytes,6157
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[42].exists,true
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[43].commit,79d7dd9ce82c7f3dc570126d268800f1baa37262
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[43].bytes,5823
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[43].exists,true
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[44].commit,179e642a7bdce118edd28ad2df8c7d8180caf7bf
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[44].bytes,5807
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,designs[44].exists,true
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,chronology.length,7564
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology.length,63
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[0],066482176568b0d2601381e7dc66dc7d75cef3f0 2026-10-10 docs: retain IRQ source contracts and exact repaired-load causes
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[1],e314dcfec96e4705b8752bc41b6b92aae9f10203 2026-10-10 docs: record function BTF blocked by blanket load restrictions
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[2],3a048dbd7662a852746c824599e0408a012e1365 2026-10-10 docs(data): recover V entry and ABI table schemas
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[3],902fff5d63e9b422e1ebcacf6659e6f2bd6a3d96 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[4],0cb01c7b8602121542c6212dca12e717e58bef3e 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[5],a82701febc4193c014b560ca94e600ad09e6999b 2026-10-10 docs: retain producer attribution when BTF and program loads share a log
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[6],a1e45e6e4d6e19032fd69090ac1c81be18d8a54d 2026-10-10 wk: measure newly ready real-callee groups and record context bytes
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[7],d25e228e4c62d4f43340625874df8d0c87d12a9c 2026-10-10 docs: complete byte-decoder and input-local function lessons
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[8],8119ab2c49c4dfd130af920a75e4f4b931209020 2026-10-10 docs(data): index V entry and ABI schema recovery
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[9],e76bf8a14300c17fe9583d2dc4f36e98dc5fab32 2026-10-10 docs: record Q source-contract recovery coverage for October 1–6
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[10],e752e52e3d332124c3a7745cfa667d97c8b429a1 2026-10-10 docs(data): record retirement of V entry and ABI raw
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[11],6623fbe3e7be2f4667b524ccc93b2ac8a03ee653 2026-10-10 docs(data): index retired V entry and ABI archives
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[12],a8b0ccc7e13e513ed2edc518d8fa21d7433f8a30 2026-10-10 wk: retire published source-group checkpoint artifacts
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[13],b29a7522fceab25de15c28394073f126b6e81a5c 2026-10-10 docs: complete static pointer work and admission-boundary lessons
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[14],6f57aec1e5f502dae666b878e7857723ec480c3a 2026-10-10 docs: distinguish global verification frames from live runtime calls
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[15],c13af8bd2f0844d6f391dcff6c1f0d161323284c 2026-10-10 docs: complete stale-result retry and completed pipe-effect lesson
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[16],ed69896aa6affdf56daead850da34daf694b1647 2026-10-10 docs(data): preserve measured outcomes for lessons-decoded-and-retried-review-20261010
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[17],142f3f61c198015964889f856c4986d048c926d9 2026-10-10 docs(data): document retention reason for decoded and retried review
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[18],b085a720b606d000cae72ace941ec0953eb9caf5 2026-10-10 docs(data): preserve measured outcomes for proto-bpf-loop-record-static-at-36-20261010
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[19],ce26a5d9fbf5768c1fc765f994b3eba4dafa0218 2026-10-10 docs(data): preserve measured outcomes for px1-completion-retry-pipe-effect-20261010a
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[20],f7bbef09a1197899026e1f3f6504d2a02baa7446 2026-10-10 docs(data): recover read-graph and pointer-result schemas
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[21],3eca197dce5652f331b084a4fefe7484579a462e 2026-10-10 docs(data): preserve measured outcomes for px3-parallel-bit-roundtrips-20261010-01
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[22],4ecc336d4833bbcc899a7400125382e6380f5ace 2026-10-10 docs: complete BEXTR and parallel-bit lowering lessons
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[23],a94375c7117dc7cc5da6ef1c7f857a67d8518da3 2026-10-10 docs(data): index read-graph and pointer-result recovery
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[24],2e2eadd81288df2be88170269bce93ba1a89391d 2026-10-10 docs(data): record cleanup of 3 published raw entries
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[25],1e89b098050f060d42c4fc4b4e5c134fc476f298 2026-10-10 docs: record September BTF and diagnostic history coverage
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[26],a58ff8b01b46efd877a913888923a833d29bb8c1 2026-10-10 docs(data): reflect DA retirement in recovered V reports
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[27],663372093551d6ed94c13c8b4dffd7d403978d94 2026-10-10 docs(data): recover by-value and promoted-field schemas
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[28],dc429bde129d17b4dc5e8970179de4e10d2baa84 2026-10-10 docs: record October 1–6 publication follow-up coverage
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[29],f325b33bea7fbaf0231c3bdd3d4dbc0834b6d06c 2026-10-10 docs(data): index by-value and promoted-field recovery
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[30],ef9fd35100ac7c3f3fae49c1e04b03257855c68d 2026-10-10 fix(data): exclude empty table separators from malformed records
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[31],b425f173036e14314842a068faaf79d5b79384e0 2026-10-10 docs(data): record by-value and promoted-field raw retirement
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[32],289f3310e70254d899373b2a57b75efdd7454d81 2026-10-10 docs(data): index by-value and promoted-field raw retirement
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[33],d7c2fcf09cc89f9ed0abd1ed40245a7815cb46d4 2026-10-10 proto: measure static record-pointer dispatch at bounds 41-44
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[34],00dd75d254872283bc150504d8051e7b3dbe0036 2026-10-10 docs(data): condense saved cursor-offset evidence
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[35],a576879424558f1cb6b7b69989a92fdd9ed3fc83 2026-10-10 docs: complete record truncation and inventory race lessons
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[36],67d45fc11942927280862fd583a6c4e8588d211a 2026-10-10 docs: complete source-valid native oracle lesson
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[37],bf10d9595d97d3c7ea78448e06e64bd1f69a6e57 2026-10-10 docs(asm): record withheld SIMD spill-pressure trials
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[38],e4cc125042fada357c0cc9a29c77dbfe3d4a5985 2026-10-10 docs(data): retire newly aged SC ambiguous-effect raw
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[39],0621dd80d66f55407786481f02fe73c8d49f0341 2026-10-10 docs(data): index newly aged SC raw retirement
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[40],3e9f224afc031ba448097f30a4526be6cb1a06f9 2026-10-10 proto: measure negation expansion flags and carry consumers
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[41],"c054cad42c1d724e4f708ad2adde693e7062982e 2026-10-10 docs: distinguish role scope, capacity and fixture refusal causes"
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[42],e8fd04eb010f1ec8095689aa2441f02b13ebe0a7 2026-10-10 docs(data): retire aged SC publication metadata raw
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[43],445f5ac7647a175a7a1291c385fb549185375c8b 2026-10-10 docs(data): resolve retained U evidence for u-cut-register-20261004.tar.gz
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[44],b85997b3551c09e8831ade1c8c57b9797298a62d 2026-10-10 docs(data): record cleanup of 1 published raw entries
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[45],6ee14f179cdc80208248339cf8a4228587388e00 2026-10-10 docs(data): resolve retained U evidence for u-owned-fields-20261004.tar.gz
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[46],7eda0409601249f71aa0ffe1c4b29d61881b561f 2026-10-10 docs(data): record cleanup of 1 published raw entries
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[47],0877c930da87c4022c922d35638e038f947951f3 2026-10-10 docs(data): resolve retained U evidence for u-register-audit-20261004.tar.gz
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[48],2f0b1a47455733284fbb9fcad208901785a0d6f2 2026-10-10 docs: complete blank-separator reader lesson with retained table evidence
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[49],40ad77df89f0accf36c23f9763a9271f4eefd812 2026-10-10 docs(data): record cleanup of 1 published raw entries
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[50],b5b4bee422be25deb17b88468ddac102be702baa 2026-10-10 docs(data): index retired SC publication metadata
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[51],0d7dc35ee040fc1501552444af3fcb1428008a25 2026-10-10 proto: measure cancellation against completed pipe output
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[52],96a6319ebb6d0df66bcf376b66ff9ed68ffc89ce 2026-10-10 docs: publish decoded bytes and retry effects review evidence
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[53],7bc2ca6901a172173a51f4173ced20a059832987 2026-10-10 docs(data): clarify incomplete serial marker boundary
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[54],a43fc80e5393ed4468918640640a1fb26be63512 2026-10-10 docs: index decoded bytes and retry effects by hand
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[55],eda3ff2de1c52d0e50ccb90d3c1760e3ad398b49 2026-10-10 docs: separate continuation metadata placement from kernel execution
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[56],9cb0e24a5ac39363c705230f499d747f465f39d8 2026-10-10 docs(data): record V recovery and newly aged SC handoff
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[57],cf798ea321a0179b52b03f0e61c0220b230d6b76 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[58],703c675b7577d06f9dec645c4a0349c8f7e29552 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[59],23ca23509d10c5cb7ebe318dd68d265836345684 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[60],84bf27abff7eb92abbbe5d3d9a977e7948ac44e1 2026-10-10 docs: advance LS review source and published evidence
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[61],f14d6d57b02c17c98b7d0149a946b748c0c817a6 2026-10-10 Fix BTF types for scalarized global record fragments
+lessons-fragments-and-effects-review-20261010/source-inventory.json.gz,0,json,delta_chronology[62],4a8490921b650d160f30969649ec46353000a106 2026-10-10 docs: record September continuation and role-scope source coverage
+lessons-fragments-and-effects-review-20261010/full-delta-bodies.txt.gz,127,observation,text,docs: complete stale-result retry and completed pipe-effect lesson
+lessons-fragments-and-effects-review-20261010/full-delta-bodies.txt.gz,167,observation,text,docs(data): recover read-graph and pointer-result schemas
+lessons-fragments-and-effects-review-20261010/full-delta-bodies.txt.gz,191,observation,text,docs(data): index read-graph and pointer-result recovery
+lessons-fragments-and-effects-review-20261010:artifact-counts,0,json,regular_files,4
+lessons-fragments-and-effects-review-20261010:artifact-counts,0,json,member_bytes,826881
+lessons-fragments-and-effects-review-20261010:artifact-counts,0,json,extensions..gz,4

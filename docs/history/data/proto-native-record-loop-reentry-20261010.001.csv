@@ -1,0 +1,105 @@
+member,line_in_preview,record,key,value
+proto-native-record-loop-reentry-20261010/first-kvm-serial.txt.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""-enable-kvm"", ""-cpu"", ""host"", ""-smp"", ""1"", ""-m"", ""2048"", ""-kernel"", ""/workspaces/canonical/20261006-2d3e88d9f/image.bzImage"", ""-initrd"", ""/workspaces/repository/results/proto-native-record-loop-reentry-20261010/work/initramfs.gz"", ""-append"", ""console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init"", ""-nographic"", ""-no-reboot""], ""qemu_rc"": 0}"
+proto-native-record-loop-reentry-20261010/first-kvm-serial.txt.gz,1,json_log_field,qemu_rc,0
+proto-native-record-loop-reentry-20261010/first-kvm-serial.txt.gz,1,field,console,ttyS0
+proto-native-record-loop-reentry-20261010/first-kvm-serial.txt.gz,1,field,loglevel,3
+proto-native-record-loop-reentry-20261010/first-kvm-serial.txt.gz,1,field,panic,-1
+proto-native-record-loop-reentry-20261010/first-kvm-serial.txt.gz,1,field,kunit.enable,0
+proto-native-record-loop-reentry-20261010/first-kvm-serial.txt.gz,1,field,init,"/init"","
+proto-native-record-loop-reentry-20261010/first-kvm-serial.txt.gz,11,observation,text,Kernel panic - not syncing: Requested init /init failed (error -13).
+proto-native-record-loop-reentry-20261010/kvm-serial.txt.gz,1,observation,text,"{""argv"": [""qemu-system-x86_64"", ""-enable-kvm"", ""-cpu"", ""host"", ""-smp"", ""1"", ""-m"", ""2048"", ""-kernel"", ""/workspaces/canonical/20261006-2d3e88d9f/image.bzImage"", ""-initrd"", ""/workspaces/repository/results/proto-native-record-loop-reentry-20261010/work/initramfs.gz"", ""-append"", ""console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init"", ""-nographic"", ""-no-reboot""], ""qemu_rc"": 0}"
+proto-native-record-loop-reentry-20261010/kvm-serial.txt.gz,1,json_log_field,qemu_rc,0
+proto-native-record-loop-reentry-20261010/kvm-serial.txt.gz,1,field,console,ttyS0
+proto-native-record-loop-reentry-20261010/kvm-serial.txt.gz,1,field,loglevel,3
+proto-native-record-loop-reentry-20261010/kvm-serial.txt.gz,1,field,panic,-1
+proto-native-record-loop-reentry-20261010/kvm-serial.txt.gz,1,field,kunit.enable,0
+proto-native-record-loop-reentry-20261010/kvm-serial.txt.gz,1,field,init,"/init"","
+proto-native-record-loop-reentry-20261010/kvm-serial.txt.gz,32,observation,text,bugs		: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass retbleed smt_rsb ibpb_no_ret spectre_v2_user
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,execution.length,1
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,execution[0].kvm_runs,2
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,execution[0].native_checks,20480
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,execution[0].boundary_checks,704016
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,execution[0].timing_samples,5040
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,execution[0].repetitions,128
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,execution[0].trials,21
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,execution[0].continuation_bytes,24
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,execution[0].quanta,0;1;4;16;40
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,execution[0].timed_counts,44;128;255
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,execution[0].counter,PERF_COUNT_HW_CPU_CYCLES user-only; pinned guest CPU 0
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,execution[0].guest,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,execution[0].bpf_loads,0
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,execution[0].whole_image_batches,0
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,execution[0].completed_measurement_runs,1
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,attempts.length,2
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,attempts[0].attempt,1
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,attempts[0].raw,first-kvm-serial.txt.gz
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,attempts[0].qemu_rc,0
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,attempts[0].reached_userspace,0
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,attempts[0].benchmark_complete,0
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,attempts[0].initialization_error,Requested init /init failed (error -13)
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,attempts[0].executable_rebuilt,0
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,attempts[1].attempt,2
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,attempts[1].raw,kvm-serial.txt.gz
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,attempts[1].qemu_rc,0
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,attempts[1].reached_userspace,1
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,attempts[1].benchmark_complete,1
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,attempts[1].initialization_error,
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,attempts[1].executable_rebuilt,0
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,overview.length,8
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,overview[0].cohort,0
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,overview[0].quantum,1
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,overview[0].workloads,24
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,overview[0].median_workload_extra_cycles,1347.58203125
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,overview[0].min_workload_extra_cycles,396.8515625
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,overview[0].max_workload_extra_cycles,3322.7265625
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,overview[1].cohort,0
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,overview[1].quantum,4
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,overview[1].workloads,24
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,overview[1].median_workload_extra_cycles,405.91796875
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,overview[1].min_workload_extra_cycles,114.015625
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,overview[1].max_workload_extra_cycles,1220.671875
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,overview[2].cohort,0
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,overview[2].quantum,16
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,overview[2].workloads,24
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,overview[2].median_workload_extra_cycles,36.71484375
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,overview[2].min_workload_extra_cycles,-328.1328125
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,overview[2].max_workload_extra_cycles,602.203125
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,overview[3].cohort,0
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,overview[3].quantum,40
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,overview[3].workloads,24
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,overview[3].median_workload_extra_cycles,150.69921875
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,overview[3].min_workload_extra_cycles,-80.1796875
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,overview[3].max_workload_extra_cycles,1424.359375
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,overview[4].cohort,1
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,overview[4].quantum,1
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,overview[4].workloads,24
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,overview[4].median_workload_extra_cycles,2022.734375
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,overview[4].min_workload_extra_cycles,564.0703125
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,overview[4].max_workload_extra_cycles,4407.6328125
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,overview[5].cohort,1
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,overview[5].quantum,4
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,overview[5].workloads,24
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,overview[5].median_workload_extra_cycles,497.35546875
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,overview[5].min_workload_extra_cycles,84.6796875
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,overview[5].max_workload_extra_cycles,1262.0625
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,overview[6].cohort,1
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,overview[6].quantum,16
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,overview[6].workloads,24
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,overview[6].median_workload_extra_cycles,242.80078125
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,overview[6].min_workload_extra_cycles,47.2578125
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,overview[6].max_workload_extra_cycles,758.21875
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,overview[7].cohort,1
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,overview[7].quantum,40
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,overview[7].workloads,24
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,overview[7].median_workload_extra_cycles,89.5390625
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,overview[7].min_workload_extra_cycles,9.125
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,overview[7].max_workload_extra_cycles,557.4375
+proto-native-record-loop-reentry-20261010/results.json.gz,0,json,timings.length,240
+proto-native-record-loop-reentry-20261010/work/serial.txt,30,observation,text,bugs		: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass retbleed smt_rsb ibpb_no_ret spectre_v2_user
+proto-native-record-loop-reentry-20261010:artifact-counts,0,json,regular_files,48
+proto-native-record-loop-reentry-20261010:artifact-counts,0,json,member_bytes,17646862
+proto-native-record-loop-reentry-20261010:artifact-counts,0,json,extensions..gz,41
+proto-native-record-loop-reentry-20261010:artifact-counts,0,json,extensions..o,2
+proto-native-record-loop-reentry-20261010:artifact-counts,0,json,extensions..txt,1
+proto-native-record-loop-reentry-20261010:artifact-counts,0,json,extensions.[no suffix],4
+proto-native-record-loop-reentry-20261010:artifact-counts,0,json,elf_headers.class_2_machine_62_type_1,2
