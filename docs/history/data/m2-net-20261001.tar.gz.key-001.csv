@@ -1,0 +1,893 @@
+member,line_in_preview,record,key,value
+m2-net-20261001/netdev-route-build.log,143,observation,text,fixdep: error opening file: fs/.fs_context.o.d: No such file or directory
+m2-net-20261001/netdev-route-build.log,144,observation,text,make[4]: *** [/workspaces/repository/kernel/scripts/Makefile.build:289: fs/fs_context.o] Error 2
+m2-net-20261001/netdev-route-build.log,146,observation,text,make[3]: *** [/workspaces/repository/kernel/scripts/Makefile.build:548: fs] Error 2
+m2-net-20261001/netdev-route-build.log,211,observation,text,make[5]: *** [/workspaces/repository/kernel/scripts/Makefile.build:477: arch/x86/kernel/built-in.a] Error 123
+m2-net-20261001/netdev-route-build.log,212,observation,text,make[4]: *** [/workspaces/repository/kernel/scripts/Makefile.build:548: arch/x86/kernel] Error 2
+m2-net-20261001/netdev-route-build.log,213,observation,text,make[3]: *** [/workspaces/repository/kernel/scripts/Makefile.build:548: arch/x86] Error 2
+m2-net-20261001/netdev-route-build.log,250,observation,text,/workspaces/repository/kernel/kernel/ebpfos/netdev_route.c:259:9: error: implicit declaration of function ‘rtnl_lock’; did you mean ‘read_lock’? [-Werror=implicit-function-declaration]
+m2-net-20261001/netdev-route-build.log,250,field,Werror,implicit-function-declaration]
+m2-net-20261001/netdev-route-build.log,254,observation,text,/workspaces/repository/kernel/kernel/ebpfos/netdev_route.c:299:9: error: implicit declaration of function ‘rtnl_unlock’; did you mean ‘read_unlock’? [-Werror=implicit-function-declaration]
+m2-net-20261001/netdev-route-build.log,254,field,Werror,implicit-function-declaration]
+m2-net-20261001/netdev-route-build.log,259,observation,text,make[5]: *** [/workspaces/repository/kernel/scripts/Makefile.build:289: kernel/ebpfos/netdev_route.o] Error 1
+m2-net-20261001/netdev-route-build.log,260,observation,text,make[4]: *** [/workspaces/repository/kernel/scripts/Makefile.build:548: kernel/ebpfos] Error 2
+m2-net-20261001/netdev-route-build.log,336,observation,text,make[3]: *** [/workspaces/repository/kernel/scripts/Makefile.build:548: kernel] Error 2
+m2-net-20261001/netdev-route-build.log,337,observation,text,make[2]: *** [/workspaces/repository/kernel/Makefile:2165: .] Error 2
+m2-net-20261001/netdev-route-build.log,338,observation,text,make[1]: *** [/workspaces/repository/kernel/Makefile:248: __sub-make] Error 2
+m2-net-20261001/netdev-route-build.log,340,observation,text,make: *** [Makefile:248: __sub-make] Error 2
+m2-net-20261001/native-kvm/qemu-exit-code.txt,1,observation,text,0
+m2-net-20261001/native-kvm/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00118-g7cdde962e973-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #3 SMP PREEMPT_DYNAMIC Thu Oct  1 09:05:28 UTC 2026"
+m2-net-20261001/native-kvm/guest.log,330,observation,text,[    1.790492] Failed to execute /init (error -2)
+m2-net-20261001/native-kvm/guest.log,334,observation,text,[    1.792727] Kernel panic - not syncing: Requested init /init failed (error -2).
+m2-net-20261001/native-kvm/guest.log,348,observation,text,[    1.793659]  panic+0x5e/0x60
+m2-net-20261001/native-kvm/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m2-net-20261001/native-kvm/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m2-net-20261001/native-kvm/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/native-kvm/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/native-kvm/command.txt,3,observation,text,run=/workspaces/repository/results/m2-net-20261001/native-kvm
+m2-net-20261001/native-kvm/command.txt,3,field,run,/workspaces/repository/results/m2-net-20261001/native-kvm
+m2-net-20261001/veth-peer-final-kvm-2/qemu-exit-code.txt,1,observation,text,1
+m2-net-20261001/veth-peer-final-kvm-2/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #37 SMP PREEMPT_DYNAMIC Thu Oct  1 10:49:43 UTC 2026"
+m2-net-20261001/veth-peer-final-kvm-2/guest.log,342,observation,text,M2_STOCK_VERIFIER_PASS provider_fd=5
+m2-net-20261001/veth-peer-final-kvm-2/guest.log,342,field,provider_fd,5
+m2-net-20261001/veth-peer-final-kvm-2/guest.log,358,observation,text,M2_ORACLE_PASS packets=23 fault_rollback=1 component_entries=5
+m2-net-20261001/veth-peer-final-kvm-2/guest.log,358,field,packets,23
+m2-net-20261001/veth-peer-final-kvm-2/guest.log,358,field,fault_rollback,1
+m2-net-20261001/veth-peer-final-kvm-2/guest.log,358,field,component_entries,5
+m2-net-20261001/veth-peer-final-kvm-2/command.txt,1,observation,text,image=/workspaces/repository/results/m2-net-20261001/veth-final-snapshot/arch/x86/boot/bzImage
+m2-net-20261001/veth-peer-final-kvm-2/command.txt,1,field,image,/workspaces/repository/results/m2-net-20261001/veth-final-snapshot/arch/x86/boot/bzImage
+m2-net-20261001/veth-peer-final-kvm-2/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/veth-peer-final-kvm-2/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/veth-peer-final-kvm-2/command.txt,3,observation,text,run=/workspaces/repository/results/m2-net-20261001/veth-peer-final-kvm-2
+m2-net-20261001/veth-peer-final-kvm-2/command.txt,3,field,run,/workspaces/repository/results/m2-net-20261001/veth-peer-final-kvm-2
+m2-net-20261001/veth-iflink-source-kvm/qemu-exit-code.txt,1,observation,text,1
+m2-net-20261001/veth-iflink-source-kvm/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #39 SMP PREEMPT_DYNAMIC Thu Oct  1 11:05:28 UTC 2026"
+m2-net-20261001/veth-iflink-source-kvm/guest.log,340,observation,text,M2_STOCK_VERIFIER_PASS provider_fd=5
+m2-net-20261001/veth-iflink-source-kvm/guest.log,340,field,provider_fd,5
+m2-net-20261001/veth-iflink-source-kvm/guest.log,360,observation,text,M2_ORACLE_PASS packets=23 fault_rollback=1 component_entries=6
+m2-net-20261001/veth-iflink-source-kvm/guest.log,360,field,packets,23
+m2-net-20261001/veth-iflink-source-kvm/guest.log,360,field,fault_rollback,1
+m2-net-20261001/veth-iflink-source-kvm/guest.log,360,field,component_entries,6
+m2-net-20261001/veth-iflink-source-kvm/command.txt,1,observation,text,image=/workspaces/repository/results/m2-net-20261001/veth-iflink-snapshot/arch/x86/boot/bzImage
+m2-net-20261001/veth-iflink-source-kvm/command.txt,1,field,image,/workspaces/repository/results/m2-net-20261001/veth-iflink-snapshot/arch/x86/boot/bzImage
+m2-net-20261001/veth-iflink-source-kvm/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/veth-iflink-source-kvm/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/veth-iflink-source-kvm/command.txt,3,observation,text,run=/workspaces/repository/results/m2-net-20261001/veth-iflink-source-kvm
+m2-net-20261001/veth-iflink-source-kvm/command.txt,3,field,run,/workspaces/repository/results/m2-net-20261001/veth-iflink-source-kvm
+m2-net-20261001/veth-o1-inspect/command.txt,1,observation,text,"clang --target=bpf -mcpu=v3 -O1 -g -nostdinc -D__KERNEL__ -DPAGE_OFFSET=0UL -DMODULE '-DKBUILD_MODNAME=""veth""' -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/veth-o1-inspect/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/veth-o1-inspect/veth.d -S -emit-llvm /workspaces/repository/kernel/drivers/net/veth.c -o /workspaces/repository/results/m2-net-20261001/veth-o1-inspect/veth.ll"
+m2-net-20261001/veth-o1-inspect/command.txt,1,field,target,bpf
+m2-net-20261001/veth-o1-inspect/command.txt,1,field,mcpu,v3
+m2-net-20261001/veth-o1-inspect/command.txt,1,field,DPAGE_OFFSET,0UL
+m2-net-20261001/veth-o1-inspect/command.txt,1,field,DKBUILD_MODNAME,"""veth"""
+m2-net-20261001/veth-o1-inspect/command.txt,1,field,std,gnu11
+m2-net-20261001/veth-o1-inspect/arch/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+m2-net-20261001/veth-o1-inspect/arch/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
+m2-net-20261001/veth-o1-inspect/arch/clang-version.txt,3,observation,text,Thread model: posix
+m2-net-20261001/veth-o1-inspect/arch/clang-version.txt,4,observation,text,InstalledDir: /usr/bin
+m2-net-20261001/veth-o1-inspect/arch/bounds-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/veth-o1-inspect/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/veth-o1-inspect/arch/bounds.d -S /workspaces/repository/kernel/kernel/bounds.c -o /workspaces/repository/results/m2-net-20261001/veth-o1-inspect/arch/bounds.s
+m2-net-20261001/veth-o1-inspect/arch/bounds-command.txt,1,field,target,bpf
+m2-net-20261001/veth-o1-inspect/arch/bounds-command.txt,1,field,mcpu,v3
+m2-net-20261001/veth-o1-inspect/arch/bounds-command.txt,1,field,std,gnu11
+m2-net-20261001/veth-o1-inspect/arch/ir-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/veth-o1-inspect/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/veth-o1-inspect/arch/eventfd.d -S -emit-llvm /workspaces/repository/kernel/fs/eventfd.c -o /workspaces/repository/results/m2-net-20261001/veth-o1-inspect/arch/eventfd.ll
+m2-net-20261001/veth-o1-inspect/arch/ir-command.txt,1,field,target,bpf
+m2-net-20261001/veth-o1-inspect/arch/ir-command.txt,1,field,mcpu,v3
+m2-net-20261001/veth-o1-inspect/arch/ir-command.txt,1,field,std,gnu11
+m2-net-20261001/veth-o1-inspect/arch/rq-offsets-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/veth-o1-inspect/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/veth-o1-inspect/arch/rq-offsets.d -S /workspaces/repository/kernel/kernel/sched/rq-offsets.c -o /workspaces/repository/results/m2-net-20261001/veth-o1-inspect/arch/rq-offsets.s
+m2-net-20261001/veth-o1-inspect/arch/rq-offsets-command.txt,1,field,target,bpf
+m2-net-20261001/veth-o1-inspect/arch/rq-offsets-command.txt,1,field,mcpu,v3
+m2-net-20261001/veth-o1-inspect/arch/rq-offsets-command.txt,1,field,std,gnu11
+m2-net-20261001/route-native/qemu-exit-code.txt,1,observation,text,1
+m2-net-20261001/route-native/guest.log,13,observation,text,"[    0.000000] Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #14 SMP PREEMPT_DYNAMIC Thu Oct  1 09:48:14 UTC 2026"
+m2-net-20261001/route-native/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m2-net-20261001/route-native/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m2-net-20261001/route-native/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/route-native/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/route-native/command.txt,3,observation,text,run=/workspaces/repository/results/m2-net-20261001/route-native
+m2-net-20261001/route-native/command.txt,3,field,run,/workspaces/repository/results/m2-net-20261001/route-native
+m2-net-20261001/native-btf-stable/qemu-exit-code.txt,1,observation,text,1
+m2-net-20261001/native-btf-stable/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #7 SMP PREEMPT_DYNAMIC Thu Oct  1 09:22:05 UTC 2026"
+m2-net-20261001/native-btf-stable/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m2-net-20261001/native-btf-stable/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m2-net-20261001/native-btf-stable/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/native-btf-stable/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/native-btf-stable/command.txt,3,observation,text,run=/workspaces/repository/results/m2-net-20261001/native-btf-stable
+m2-net-20261001/native-btf-stable/command.txt,3,field,run,/workspaces/repository/results/m2-net-20261001/native-btf-stable
+m2-net-20261001/bpf-veth-abi-object-guard2/command.txt,1,observation,text,"clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -DPAGE_OFFSET=0UL -DMODULE '-DKBUILD_MODNAME=""veth""' -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-object-guard2/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -include /workspaces/repository/experiments/modules/net/arena-runtime.h -fpass-plugin=/workspaces/repository/results/m2-net-20261001/arena_abi_pass.so -MD -MF /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-object-guard2/veth.d -c /workspaces/repository/kernel/drivers/net/veth.c -o /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-object-guard2/veth.o"
+m2-net-20261001/bpf-veth-abi-object-guard2/command.txt,1,field,target,bpf
+m2-net-20261001/bpf-veth-abi-object-guard2/command.txt,1,field,mcpu,v3
+m2-net-20261001/bpf-veth-abi-object-guard2/command.txt,1,field,DPAGE_OFFSET,0UL
+m2-net-20261001/bpf-veth-abi-object-guard2/command.txt,1,field,DKBUILD_MODNAME,"""veth"""
+m2-net-20261001/bpf-veth-abi-object-guard2/command.txt,1,field,std,gnu11
+m2-net-20261001/bpf-veth-abi-object-guard2/command.txt,1,field,fpass-plugin,/workspaces/repository/results/m2-net-20261001/arena_abi_pass.so
+m2-net-20261001/bpf-veth-abi-object-guard2/arch/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+m2-net-20261001/bpf-veth-abi-object-guard2/arch/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
+m2-net-20261001/bpf-veth-abi-object-guard2/arch/clang-version.txt,3,observation,text,Thread model: posix
+m2-net-20261001/bpf-veth-abi-object-guard2/arch/clang-version.txt,4,observation,text,InstalledDir: /usr/bin
+m2-net-20261001/bpf-veth-abi-object-guard2/arch/bounds-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-object-guard2/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-object-guard2/arch/bounds.d -S /workspaces/repository/kernel/kernel/bounds.c -o /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-object-guard2/arch/bounds.s
+m2-net-20261001/bpf-veth-abi-object-guard2/arch/bounds-command.txt,1,field,target,bpf
+m2-net-20261001/bpf-veth-abi-object-guard2/arch/bounds-command.txt,1,field,mcpu,v3
+m2-net-20261001/bpf-veth-abi-object-guard2/arch/bounds-command.txt,1,field,std,gnu11
+m2-net-20261001/bpf-veth-abi-object-guard2/arch/object-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-object-guard2/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-object-guard2/arch/eventfd.d -c /workspaces/repository/kernel/fs/eventfd.c -o /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-object-guard2/arch/eventfd.o
+m2-net-20261001/bpf-veth-abi-object-guard2/arch/object-command.txt,1,field,target,bpf
+m2-net-20261001/bpf-veth-abi-object-guard2/arch/object-command.txt,1,field,mcpu,v3
+m2-net-20261001/bpf-veth-abi-object-guard2/arch/object-command.txt,1,field,std,gnu11
+m2-net-20261001/bpf-veth-abi-object-guard2/arch/rq-offsets-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-object-guard2/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-object-guard2/arch/rq-offsets.d -S /workspaces/repository/kernel/kernel/sched/rq-offsets.c -o /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-object-guard2/arch/rq-offsets.s
+m2-net-20261001/bpf-veth-abi-object-guard2/arch/rq-offsets-command.txt,1,field,target,bpf
+m2-net-20261001/bpf-veth-abi-object-guard2/arch/rq-offsets-command.txt,1,field,mcpu,v3
+m2-net-20261001/bpf-veth-abi-object-guard2/arch/rq-offsets-command.txt,1,field,std,gnu11
+m2-net-20261001/veth-iflink-image-build.log,57,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#39)
+m2-net-20261001/net-effects-build.log,62,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#10)
+m2-net-20261001/bpf-veth-abi-object/command.txt,1,observation,text,"clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -DPAGE_OFFSET=0UL -DMODULE '-DKBUILD_MODNAME=""veth""' -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-object/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -include /workspaces/repository/experiments/modules/net/arena-runtime.h -fpass-plugin=/workspaces/repository/results/m2-net-20261001/arena_abi_pass.so -MD -MF /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-object/veth.d -c /workspaces/repository/kernel/drivers/net/veth.c -o /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-object/veth.o"
+m2-net-20261001/bpf-veth-abi-object/command.txt,1,field,target,bpf
+m2-net-20261001/bpf-veth-abi-object/command.txt,1,field,mcpu,v3
+m2-net-20261001/bpf-veth-abi-object/command.txt,1,field,DPAGE_OFFSET,0UL
+m2-net-20261001/bpf-veth-abi-object/command.txt,1,field,DKBUILD_MODNAME,"""veth"""
+m2-net-20261001/bpf-veth-abi-object/command.txt,1,field,std,gnu11
+m2-net-20261001/bpf-veth-abi-object/command.txt,1,field,fpass-plugin,/workspaces/repository/results/m2-net-20261001/arena_abi_pass.so
+m2-net-20261001/bpf-veth-abi-object/arch/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+m2-net-20261001/bpf-veth-abi-object/arch/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
+m2-net-20261001/bpf-veth-abi-object/arch/clang-version.txt,3,observation,text,Thread model: posix
+m2-net-20261001/bpf-veth-abi-object/arch/clang-version.txt,4,observation,text,InstalledDir: /usr/bin
+m2-net-20261001/bpf-veth-abi-object/arch/bounds-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-object/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-object/arch/bounds.d -S /workspaces/repository/kernel/kernel/bounds.c -o /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-object/arch/bounds.s
+m2-net-20261001/bpf-veth-abi-object/arch/bounds-command.txt,1,field,target,bpf
+m2-net-20261001/bpf-veth-abi-object/arch/bounds-command.txt,1,field,mcpu,v3
+m2-net-20261001/bpf-veth-abi-object/arch/bounds-command.txt,1,field,std,gnu11
+m2-net-20261001/bpf-veth-abi-object/arch/object-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-object/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-object/arch/eventfd.d -c /workspaces/repository/kernel/fs/eventfd.c -o /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-object/arch/eventfd.o
+m2-net-20261001/bpf-veth-abi-object/arch/object-command.txt,1,field,target,bpf
+m2-net-20261001/bpf-veth-abi-object/arch/object-command.txt,1,field,mcpu,v3
+m2-net-20261001/bpf-veth-abi-object/arch/object-command.txt,1,field,std,gnu11
+m2-net-20261001/bpf-veth-abi-object/arch/rq-offsets-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-object/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-object/arch/rq-offsets.d -S /workspaces/repository/kernel/kernel/sched/rq-offsets.c -o /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-object/arch/rq-offsets.s
+m2-net-20261001/bpf-veth-abi-object/arch/rq-offsets-command.txt,1,field,target,bpf
+m2-net-20261001/bpf-veth-abi-object/arch/rq-offsets-command.txt,1,field,mcpu,v3
+m2-net-20261001/bpf-veth-abi-object/arch/rq-offsets-command.txt,1,field,std,gnu11
+m2-net-20261001/veth-peer-kvm-1/qemu-exit-code.txt,1,observation,text,1
+m2-net-20261001/veth-peer-kvm-1/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #24 SMP PREEMPT_DYNAMIC Thu Oct  1 10:25:38 UTC 2026"
+m2-net-20261001/veth-peer-kvm-1/guest.log,354,observation,text,M2_ORACLE_FAIL step=fault rollback errno=0 Success
+m2-net-20261001/veth-peer-kvm-1/guest.log,354,field,step,fault
+m2-net-20261001/veth-peer-kvm-1/guest.log,354,field,errno,0
+m2-net-20261001/veth-peer-kvm-1/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m2-net-20261001/veth-peer-kvm-1/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m2-net-20261001/veth-peer-kvm-1/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/veth-peer-kvm-1/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/veth-peer-kvm-1/command.txt,3,observation,text,run=/workspaces/repository/results/m2-net-20261001/veth-peer-kvm-1
+m2-net-20261001/veth-peer-kvm-1/command.txt,3,field,run,/workspaces/repository/results/m2-net-20261001/veth-peer-kvm-1
+m2-net-20261001/bpf-veth-abi-object-guard/compile.log,105,observation,text,/workspaces/repository/kernel/drivers/net/veth.c:1813:12: error: unsupported dynamic stack allocation
+m2-net-20261001/bpf-veth-abi-object-guard/compile.log,108,observation,text,/workspaces/repository/kernel/drivers/net/veth.c:1813:12: error: unsupported dynamic stack allocation
+m2-net-20261001/bpf-veth-abi-object-guard/compile.log,109,observation,text,/workspaces/repository/kernel/drivers/net/veth.c:1813:12: error: unsupported dynamic stack allocation
+m2-net-20261001/bpf-veth-abi-object-guard/compile.log,110,observation,text,/workspaces/repository/kernel/drivers/net/veth.c:959:12: error: unsupported dynamic stack allocation
+m2-net-20261001/bpf-veth-abi-object-guard/compile.log,113,observation,text,/workspaces/repository/kernel/drivers/net/veth.c:959:12: error: unsupported dynamic stack allocation
+m2-net-20261001/bpf-veth-abi-object-guard/compile.log,114,observation,text,/workspaces/repository/kernel/drivers/net/veth.c:959:12: error: unsupported dynamic stack allocation
+m2-net-20261001/bpf-veth-abi-object-guard/compile.log,115,observation,text,/workspaces/repository/kernel/drivers/net/veth.c:959:12: error: unsupported dynamic stack allocation
+m2-net-20261001/bpf-veth-abi-object-guard/compile.log,116,observation,text,/workspaces/repository/kernel/drivers/net/veth.c:959:12: error: unsupported dynamic stack allocation
+m2-net-20261001/bpf-veth-abi-object-guard/compile.log,117,observation,text,/workspaces/repository/kernel/drivers/net/veth.c:959:12: error: unsupported dynamic stack allocation
+m2-net-20261001/bpf-veth-abi-object-guard/command.txt,1,observation,text,"clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -DPAGE_OFFSET=0UL -DMODULE '-DKBUILD_MODNAME=""veth""' -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-object-guard/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -include /workspaces/repository/experiments/modules/net/arena-runtime.h -fpass-plugin=/workspaces/repository/results/m2-net-20261001/arena_abi_pass.so -MD -MF /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-object-guard/veth.d -c /workspaces/repository/kernel/drivers/net/veth.c -o /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-object-guard/veth.o"
+m2-net-20261001/bpf-veth-abi-object-guard/command.txt,1,field,target,bpf
+m2-net-20261001/bpf-veth-abi-object-guard/command.txt,1,field,mcpu,v3
+m2-net-20261001/bpf-veth-abi-object-guard/command.txt,1,field,DPAGE_OFFSET,0UL
+m2-net-20261001/bpf-veth-abi-object-guard/command.txt,1,field,DKBUILD_MODNAME,"""veth"""
+m2-net-20261001/bpf-veth-abi-object-guard/command.txt,1,field,std,gnu11
+m2-net-20261001/bpf-veth-abi-object-guard/command.txt,1,field,fpass-plugin,/workspaces/repository/results/m2-net-20261001/arena_abi_pass.so
+m2-net-20261001/bpf-veth-abi-object-guard/arch/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+m2-net-20261001/bpf-veth-abi-object-guard/arch/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
+m2-net-20261001/bpf-veth-abi-object-guard/arch/clang-version.txt,3,observation,text,Thread model: posix
+m2-net-20261001/bpf-veth-abi-object-guard/arch/clang-version.txt,4,observation,text,InstalledDir: /usr/bin
+m2-net-20261001/bpf-veth-abi-object-guard/arch/bounds-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-object-guard/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-object-guard/arch/bounds.d -S /workspaces/repository/kernel/kernel/bounds.c -o /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-object-guard/arch/bounds.s
+m2-net-20261001/bpf-veth-abi-object-guard/arch/bounds-command.txt,1,field,target,bpf
+m2-net-20261001/bpf-veth-abi-object-guard/arch/bounds-command.txt,1,field,mcpu,v3
+m2-net-20261001/bpf-veth-abi-object-guard/arch/bounds-command.txt,1,field,std,gnu11
+m2-net-20261001/bpf-veth-abi-object-guard/arch/object-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-object-guard/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-object-guard/arch/eventfd.d -c /workspaces/repository/kernel/fs/eventfd.c -o /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-object-guard/arch/eventfd.o
+m2-net-20261001/bpf-veth-abi-object-guard/arch/object-command.txt,1,field,target,bpf
+m2-net-20261001/bpf-veth-abi-object-guard/arch/object-command.txt,1,field,mcpu,v3
+m2-net-20261001/bpf-veth-abi-object-guard/arch/object-command.txt,1,field,std,gnu11
+m2-net-20261001/bpf-veth-abi-object-guard/arch/rq-offsets-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-object-guard/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-object-guard/arch/rq-offsets.d -S /workspaces/repository/kernel/kernel/sched/rq-offsets.c -o /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-object-guard/arch/rq-offsets.s
+m2-net-20261001/bpf-veth-abi-object-guard/arch/rq-offsets-command.txt,1,field,target,bpf
+m2-net-20261001/bpf-veth-abi-object-guard/arch/rq-offsets-command.txt,1,field,mcpu,v3
+m2-net-20261001/bpf-veth-abi-object-guard/arch/rq-offsets-command.txt,1,field,std,gnu11
+m2-net-20261001/veth-peer-kvm-5/qemu-exit-code.txt,1,observation,text,1
+m2-net-20261001/veth-peer-kvm-5/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #32 SMP PREEMPT_DYNAMIC Thu Oct  1 10:42:24 UTC 2026"
+m2-net-20261001/veth-peer-kvm-5/guest.log,344,observation,text,M2_STOCK_VERIFIER_PASS provider_fd=5
+m2-net-20261001/veth-peer-kvm-5/guest.log,344,field,provider_fd,5
+m2-net-20261001/veth-peer-kvm-5/guest.log,358,observation,text,M2_ORACLE_FAIL step=component counters errno=0 Success
+m2-net-20261001/veth-peer-kvm-5/guest.log,358,field,step,component
+m2-net-20261001/veth-peer-kvm-5/guest.log,358,field,errno,0
+m2-net-20261001/veth-peer-kvm-5/command.txt,1,observation,text,image=/workspaces/repository/results/m2-net-20261001/veth-diagnostic-snapshot/arch/x86/boot/bzImage
+m2-net-20261001/veth-peer-kvm-5/command.txt,1,field,image,/workspaces/repository/results/m2-net-20261001/veth-diagnostic-snapshot/arch/x86/boot/bzImage
+m2-net-20261001/veth-peer-kvm-5/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/veth-peer-kvm-5/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/veth-peer-kvm-5/command.txt,3,observation,text,run=/workspaces/repository/results/m2-net-20261001/veth-peer-kvm-5
+m2-net-20261001/veth-peer-kvm-5/command.txt,3,field,run,/workspaces/repository/results/m2-net-20261001/veth-peer-kvm-5
+m2-net-20261001/veth-advanced-plain-kvm/qemu-exit-code.txt,1,observation,text,1
+m2-net-20261001/veth-advanced-plain-kvm/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #38 SMP PREEMPT_DYNAMIC Thu Oct  1 10:56:57 UTC 2026"
+m2-net-20261001/veth-advanced-plain-kvm/guest.log,346,observation,text,M2_STOCK_VERIFIER_PASS provider_fd=5
+m2-net-20261001/veth-advanced-plain-kvm/guest.log,346,field,provider_fd,5
+m2-net-20261001/veth-advanced-plain-kvm/guest.log,358,observation,text,M2_ORACLE_PASS packets=23 fault_rollback=1 component_entries=5
+m2-net-20261001/veth-advanced-plain-kvm/guest.log,358,field,packets,23
+m2-net-20261001/veth-advanced-plain-kvm/guest.log,358,field,fault_rollback,1
+m2-net-20261001/veth-advanced-plain-kvm/guest.log,358,field,component_entries,5
+m2-net-20261001/veth-advanced-plain-kvm/command.txt,1,observation,text,image=/workspaces/repository/results/m2-net-20261001/veth-advanced-snapshot/arch/x86/boot/bzImage
+m2-net-20261001/veth-advanced-plain-kvm/command.txt,1,field,image,/workspaces/repository/results/m2-net-20261001/veth-advanced-snapshot/arch/x86/boot/bzImage
+m2-net-20261001/veth-advanced-plain-kvm/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/veth-advanced-plain-kvm/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/veth-advanced-plain-kvm/command.txt,3,observation,text,run=/workspaces/repository/results/m2-net-20261001/veth-advanced-plain-kvm
+m2-net-20261001/veth-advanced-plain-kvm/command.txt,3,field,run,/workspaces/repository/results/m2-net-20261001/veth-advanced-plain-kvm
+m2-net-20261001/takeover-clean/qemu-exit-code.txt,1,observation,text,1
+m2-net-20261001/takeover-clean/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #14 SMP PREEMPT_DYNAMIC Thu Oct  1 09:48:14 UTC 2026"
+m2-net-20261001/takeover-clean/guest.log,346,observation,text,M2_STOCK_VERIFIER_PASS provider_fd=5
+m2-net-20261001/takeover-clean/guest.log,346,field,provider_fd,5
+m2-net-20261001/takeover-clean/guest.log,356,observation,text,M2_ORACLE_PASS packets=20 fault_rollback=1 component_entries=5
+m2-net-20261001/takeover-clean/guest.log,356,field,packets,20
+m2-net-20261001/takeover-clean/guest.log,356,field,fault_rollback,1
+m2-net-20261001/takeover-clean/guest.log,356,field,component_entries,5
+m2-net-20261001/takeover-clean/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m2-net-20261001/takeover-clean/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m2-net-20261001/takeover-clean/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/takeover-clean/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/takeover-clean/command.txt,3,observation,text,run=/workspaces/repository/results/m2-net-20261001/takeover-clean
+m2-net-20261001/takeover-clean/command.txt,3,field,run,/workspaces/repository/results/m2-net-20261001/takeover-clean
+m2-net-20261001/dummy-all-final-regression-kvm/qemu-exit-code.txt,1,observation,text,1
+m2-net-20261001/dummy-all-final-regression-kvm/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #39 SMP PREEMPT_DYNAMIC Thu Oct  1 11:05:28 UTC 2026"
+m2-net-20261001/dummy-all-final-regression-kvm/guest.log,332,observation,text,M2_STOCK_VERIFIER_PASS provider_fd=5
+m2-net-20261001/dummy-all-final-regression-kvm/guest.log,332,field,provider_fd,5
+m2-net-20261001/dummy-all-final-regression-kvm/guest.log,356,observation,text,M2_ORACLE_PASS packets=20 fault_rollback=1 component_entries=22
+m2-net-20261001/dummy-all-final-regression-kvm/guest.log,356,field,packets,20
+m2-net-20261001/dummy-all-final-regression-kvm/guest.log,356,field,fault_rollback,1
+m2-net-20261001/dummy-all-final-regression-kvm/guest.log,356,field,component_entries,22
+m2-net-20261001/dummy-all-final-regression-kvm/command.txt,1,observation,text,image=/workspaces/repository/results/m2-net-20261001/veth-iflink-snapshot/arch/x86/boot/bzImage
+m2-net-20261001/dummy-all-final-regression-kvm/command.txt,1,field,image,/workspaces/repository/results/m2-net-20261001/veth-iflink-snapshot/arch/x86/boot/bzImage
+m2-net-20261001/dummy-all-final-regression-kvm/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/dummy-all-final-regression-kvm/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/dummy-all-final-regression-kvm/command.txt,3,observation,text,run=/workspaces/repository/results/m2-net-20261001/dummy-all-final-regression-kvm
+m2-net-20261001/dummy-all-final-regression-kvm/command.txt,3,field,run,/workspaces/repository/results/m2-net-20261001/dummy-all-final-regression-kvm
+m2-net-20261001/veth-peer-kvm-3/qemu-exit-code.txt,1,observation,text,1
+m2-net-20261001/veth-peer-kvm-3/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00142-ge8e495f9d4a1-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #26 SMP PREEMPT_DYNAMIC Thu Oct  1 10:28:09 UTC 2026"
+m2-net-20261001/veth-peer-kvm-3/guest.log,330,observation,text,Error: Unknown device type.
+m2-net-20261001/veth-peer-kvm-3/guest.log,350,observation,text,M2_ORACLE_FAIL step=attach errno=19 No such device
+m2-net-20261001/veth-peer-kvm-3/guest.log,350,field,step,attach
+m2-net-20261001/veth-peer-kvm-3/guest.log,350,field,errno,19
+m2-net-20261001/veth-peer-kvm-3/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m2-net-20261001/veth-peer-kvm-3/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m2-net-20261001/veth-peer-kvm-3/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/veth-peer-kvm-3/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/veth-peer-kvm-3/command.txt,3,observation,text,run=/workspaces/repository/results/m2-net-20261001/veth-peer-kvm-3
+m2-net-20261001/veth-peer-kvm-3/command.txt,3,field,run,/workspaces/repository/results/m2-net-20261001/veth-peer-kvm-3
+m2-net-20261001/veth-iflink-source-final-kvm/qemu-exit-code.txt,1,observation,text,1
+m2-net-20261001/veth-iflink-source-final-kvm/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #39 SMP PREEMPT_DYNAMIC Thu Oct  1 11:05:28 UTC 2026"
+m2-net-20261001/veth-iflink-source-final-kvm/guest.log,346,observation,text,M2_STOCK_VERIFIER_PASS provider_fd=5
+m2-net-20261001/veth-iflink-source-final-kvm/guest.log,346,field,provider_fd,5
+m2-net-20261001/veth-iflink-source-final-kvm/guest.log,360,observation,text,M2_ORACLE_PASS packets=23 fault_rollback=1 component_entries=6
+m2-net-20261001/veth-iflink-source-final-kvm/guest.log,360,field,packets,23
+m2-net-20261001/veth-iflink-source-final-kvm/guest.log,360,field,fault_rollback,1
+m2-net-20261001/veth-iflink-source-final-kvm/guest.log,360,field,component_entries,6
+m2-net-20261001/veth-iflink-source-final-kvm/command.txt,1,observation,text,image=/workspaces/repository/results/m2-net-20261001/veth-iflink-snapshot/arch/x86/boot/bzImage
+m2-net-20261001/veth-iflink-source-final-kvm/command.txt,1,field,image,/workspaces/repository/results/m2-net-20261001/veth-iflink-snapshot/arch/x86/boot/bzImage
+m2-net-20261001/veth-iflink-source-final-kvm/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/veth-iflink-source-final-kvm/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/veth-iflink-source-final-kvm/command.txt,3,observation,text,run=/workspaces/repository/results/m2-net-20261001/veth-iflink-source-final-kvm
+m2-net-20261001/veth-iflink-source-final-kvm/command.txt,3,field,run,/workspaces/repository/results/m2-net-20261001/veth-iflink-source-final-kvm
+m2-net-20261001/bpf-dummy-abi-object/command.txt,1,observation,text,"clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -DMODULE '-DKBUILD_MODNAME=""dummy""' -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/bpf-dummy-abi-object/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -include /workspaces/repository/experiments/modules/net/arena-runtime.h -fpass-plugin=/workspaces/repository/results/m2-net-20261001/arena_abi_pass.so -MD -MF /workspaces/repository/results/m2-net-20261001/bpf-dummy-abi-object/dummy.d -c /workspaces/repository/kernel/drivers/net/dummy.c -o /workspaces/repository/results/m2-net-20261001/bpf-dummy-abi-object/dummy.o"
+m2-net-20261001/bpf-dummy-abi-object/command.txt,1,field,target,bpf
+m2-net-20261001/bpf-dummy-abi-object/command.txt,1,field,mcpu,v3
+m2-net-20261001/bpf-dummy-abi-object/command.txt,1,field,DKBUILD_MODNAME,"""dummy"""
+m2-net-20261001/bpf-dummy-abi-object/command.txt,1,field,std,gnu11
+m2-net-20261001/bpf-dummy-abi-object/command.txt,1,field,fpass-plugin,/workspaces/repository/results/m2-net-20261001/arena_abi_pass.so
+m2-net-20261001/bpf-dummy-abi-object/arch/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+m2-net-20261001/bpf-dummy-abi-object/arch/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
+m2-net-20261001/bpf-dummy-abi-object/arch/clang-version.txt,3,observation,text,Thread model: posix
+m2-net-20261001/bpf-dummy-abi-object/arch/clang-version.txt,4,observation,text,InstalledDir: /usr/bin
+m2-net-20261001/bpf-dummy-abi-object/arch/bounds-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/bpf-dummy-abi-object/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/bpf-dummy-abi-object/arch/bounds.d -S /workspaces/repository/kernel/kernel/bounds.c -o /workspaces/repository/results/m2-net-20261001/bpf-dummy-abi-object/arch/bounds.s
+m2-net-20261001/bpf-dummy-abi-object/arch/bounds-command.txt,1,field,target,bpf
+m2-net-20261001/bpf-dummy-abi-object/arch/bounds-command.txt,1,field,mcpu,v3
+m2-net-20261001/bpf-dummy-abi-object/arch/bounds-command.txt,1,field,std,gnu11
+m2-net-20261001/bpf-dummy-abi-object/arch/object-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/bpf-dummy-abi-object/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/bpf-dummy-abi-object/arch/eventfd.d -c /workspaces/repository/kernel/fs/eventfd.c -o /workspaces/repository/results/m2-net-20261001/bpf-dummy-abi-object/arch/eventfd.o
+m2-net-20261001/bpf-dummy-abi-object/arch/object-command.txt,1,field,target,bpf
+m2-net-20261001/bpf-dummy-abi-object/arch/object-command.txt,1,field,mcpu,v3
+m2-net-20261001/bpf-dummy-abi-object/arch/object-command.txt,1,field,std,gnu11
+m2-net-20261001/bpf-dummy-abi-object/arch/rq-offsets-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/bpf-dummy-abi-object/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/bpf-dummy-abi-object/arch/rq-offsets.d -S /workspaces/repository/kernel/kernel/sched/rq-offsets.c -o /workspaces/repository/results/m2-net-20261001/bpf-dummy-abi-object/arch/rq-offsets.s
+m2-net-20261001/bpf-dummy-abi-object/arch/rq-offsets-command.txt,1,field,target,bpf
+m2-net-20261001/bpf-dummy-abi-object/arch/rq-offsets-command.txt,1,field,mcpu,v3
+m2-net-20261001/bpf-dummy-abi-object/arch/rq-offsets-command.txt,1,field,std,gnu11
+m2-net-20261001/veth-final-build.log,59,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#37)
+m2-net-20261001/native-kvm-4/qemu-exit-code.txt,1,observation,text,1
+m2-net-20261001/native-kvm-4/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00118-g7cdde962e973-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #4 SMP PREEMPT_DYNAMIC Thu Oct  1 09:07:20 UTC 2026"
+m2-net-20261001/native-kvm-4/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m2-net-20261001/native-kvm-4/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m2-net-20261001/native-kvm-4/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/native-kvm-4/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/native-kvm-4/command.txt,3,observation,text,run=/workspaces/repository/results/m2-net-20261001/native-kvm-4
+m2-net-20261001/native-kvm-4/command.txt,3,field,run,/workspaces/repository/results/m2-net-20261001/native-kvm-4
+m2-net-20261001/bpf-dummy-object/compile.log,85,observation,text,"/workspaces/repository/kernel/drivers/net/dummy.c:156:14: error: 0x61a074119330: i64 = GlobalAddress<ptr @alloc_netdev_mqs> 0, kernel/drivers/net/dummy.c:156:14 too many arguments"
+m2-net-20261001/bpf-dummy-object/compile.log,88,observation,text,6 warnings and 1 error generated.
+m2-net-20261001/bpf-dummy-object/command.txt,1,observation,text,"clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -DMODULE '-DKBUILD_MODNAME=""dummy""' -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/bpf-dummy-object/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/bpf-dummy-object/dummy.d -c /workspaces/repository/kernel/drivers/net/dummy.c -o /workspaces/repository/results/m2-net-20261001/bpf-dummy-object/dummy.o"
+m2-net-20261001/bpf-dummy-object/command.txt,1,field,target,bpf
+m2-net-20261001/bpf-dummy-object/command.txt,1,field,mcpu,v3
+m2-net-20261001/bpf-dummy-object/command.txt,1,field,DKBUILD_MODNAME,"""dummy"""
+m2-net-20261001/bpf-dummy-object/command.txt,1,field,std,gnu11
+m2-net-20261001/bpf-dummy-object/arch/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+m2-net-20261001/bpf-dummy-object/arch/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
+m2-net-20261001/bpf-dummy-object/arch/clang-version.txt,3,observation,text,Thread model: posix
+m2-net-20261001/bpf-dummy-object/arch/clang-version.txt,4,observation,text,InstalledDir: /usr/bin
+m2-net-20261001/bpf-dummy-object/arch/bounds-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/bpf-dummy-object/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/bpf-dummy-object/arch/bounds.d -S /workspaces/repository/kernel/kernel/bounds.c -o /workspaces/repository/results/m2-net-20261001/bpf-dummy-object/arch/bounds.s
+m2-net-20261001/bpf-dummy-object/arch/bounds-command.txt,1,field,target,bpf
+m2-net-20261001/bpf-dummy-object/arch/bounds-command.txt,1,field,mcpu,v3
+m2-net-20261001/bpf-dummy-object/arch/bounds-command.txt,1,field,std,gnu11
+m2-net-20261001/bpf-dummy-object/arch/object-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/bpf-dummy-object/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/bpf-dummy-object/arch/eventfd.d -c /workspaces/repository/kernel/fs/eventfd.c -o /workspaces/repository/results/m2-net-20261001/bpf-dummy-object/arch/eventfd.o
+m2-net-20261001/bpf-dummy-object/arch/object-command.txt,1,field,target,bpf
+m2-net-20261001/bpf-dummy-object/arch/object-command.txt,1,field,mcpu,v3
+m2-net-20261001/bpf-dummy-object/arch/object-command.txt,1,field,std,gnu11
+m2-net-20261001/bpf-dummy-object/arch/rq-offsets-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/bpf-dummy-object/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/bpf-dummy-object/arch/rq-offsets.d -S /workspaces/repository/kernel/kernel/sched/rq-offsets.c -o /workspaces/repository/results/m2-net-20261001/bpf-dummy-object/arch/rq-offsets.s
+m2-net-20261001/bpf-dummy-object/arch/rq-offsets-command.txt,1,field,target,bpf
+m2-net-20261001/bpf-dummy-object/arch/rq-offsets-command.txt,1,field,mcpu,v3
+m2-net-20261001/bpf-dummy-object/arch/rq-offsets-command.txt,1,field,std,gnu11
+m2-net-20261001/takeover-source-2/qemu-exit-code.txt,1,observation,text,1
+m2-net-20261001/takeover-source-2/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #15 SMP PREEMPT_DYNAMIC Thu Oct  1 09:54:37 UTC 2026"
+m2-net-20261001/takeover-source-2/guest.log,346,observation,text,M2_STOCK_VERIFIER_PASS provider_fd=5
+m2-net-20261001/takeover-source-2/guest.log,346,field,provider_fd,5
+m2-net-20261001/takeover-source-2/guest.log,356,observation,text,M2_ORACLE_PASS packets=20 fault_rollback=1 component_entries=5
+m2-net-20261001/takeover-source-2/guest.log,356,field,packets,20
+m2-net-20261001/takeover-source-2/guest.log,356,field,fault_rollback,1
+m2-net-20261001/takeover-source-2/guest.log,356,field,component_entries,5
+m2-net-20261001/takeover-source-2/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m2-net-20261001/takeover-source-2/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m2-net-20261001/takeover-source-2/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/takeover-source-2/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/takeover-source-2/command.txt,3,observation,text,run=/workspaces/repository/results/m2-net-20261001/takeover-source-2
+m2-net-20261001/takeover-source-2/command.txt,3,field,run,/workspaces/repository/results/m2-net-20261001/takeover-source-2
+m2-net-20261001/modules-stable-release.log,9,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#7)
+m2-net-20261001/bpf-dummy-ir/command.txt,1,observation,text,"clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -DMODULE '-DKBUILD_MODNAME=""dummy""' -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/bpf-dummy-ir/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/bpf-dummy-ir/dummy.d -S -emit-llvm /workspaces/repository/kernel/drivers/net/dummy.c -o /workspaces/repository/results/m2-net-20261001/bpf-dummy-ir/dummy.ll"
+m2-net-20261001/bpf-dummy-ir/command.txt,1,field,target,bpf
+m2-net-20261001/bpf-dummy-ir/command.txt,1,field,mcpu,v3
+m2-net-20261001/bpf-dummy-ir/command.txt,1,field,DKBUILD_MODNAME,"""dummy"""
+m2-net-20261001/bpf-dummy-ir/command.txt,1,field,std,gnu11
+m2-net-20261001/bpf-dummy-ir/arch/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+m2-net-20261001/bpf-dummy-ir/arch/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
+m2-net-20261001/bpf-dummy-ir/arch/clang-version.txt,3,observation,text,Thread model: posix
+m2-net-20261001/bpf-dummy-ir/arch/clang-version.txt,4,observation,text,InstalledDir: /usr/bin
+m2-net-20261001/bpf-dummy-ir/arch/bounds-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/bpf-dummy-ir/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/bpf-dummy-ir/arch/bounds.d -S /workspaces/repository/kernel/kernel/bounds.c -o /workspaces/repository/results/m2-net-20261001/bpf-dummy-ir/arch/bounds.s
+m2-net-20261001/bpf-dummy-ir/arch/bounds-command.txt,1,field,target,bpf
+m2-net-20261001/bpf-dummy-ir/arch/bounds-command.txt,1,field,mcpu,v3
+m2-net-20261001/bpf-dummy-ir/arch/bounds-command.txt,1,field,std,gnu11
+m2-net-20261001/bpf-dummy-ir/arch/ir-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/bpf-dummy-ir/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/bpf-dummy-ir/arch/eventfd.d -S -emit-llvm /workspaces/repository/kernel/fs/eventfd.c -o /workspaces/repository/results/m2-net-20261001/bpf-dummy-ir/arch/eventfd.ll
+m2-net-20261001/bpf-dummy-ir/arch/ir-command.txt,1,field,target,bpf
+m2-net-20261001/bpf-dummy-ir/arch/ir-command.txt,1,field,mcpu,v3
+m2-net-20261001/bpf-dummy-ir/arch/ir-command.txt,1,field,std,gnu11
+m2-net-20261001/bpf-dummy-ir/arch/rq-offsets-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/bpf-dummy-ir/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/bpf-dummy-ir/arch/rq-offsets.d -S /workspaces/repository/kernel/kernel/sched/rq-offsets.c -o /workspaces/repository/results/m2-net-20261001/bpf-dummy-ir/arch/rq-offsets.s
+m2-net-20261001/bpf-dummy-ir/arch/rq-offsets-command.txt,1,field,target,bpf
+m2-net-20261001/bpf-dummy-ir/arch/rq-offsets-command.txt,1,field,mcpu,v3
+m2-net-20261001/bpf-dummy-ir/arch/rq-offsets-command.txt,1,field,std,gnu11
+m2-net-20261001/bzimage-sync.log,50,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#6)
+m2-net-20261001/route-native-veth/qemu-exit-code.txt,1,observation,text,1
+m2-net-20261001/route-native-veth/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #17 SMP PREEMPT_DYNAMIC Thu Oct  1 10:00:19 UTC 2026"
+m2-net-20261001/route-native-veth/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m2-net-20261001/route-native-veth/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m2-net-20261001/route-native-veth/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/route-native-veth/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/route-native-veth/command.txt,3,observation,text,run=/workspaces/repository/results/m2-net-20261001/route-native-veth
+m2-net-20261001/route-native-veth/command.txt,3,field,run,/workspaces/repository/results/m2-net-20261001/route-native-veth
+m2-net-20261001/veth-peer-kvm-2/qemu-exit-code.txt,1,observation,text,1
+m2-net-20261001/veth-peer-kvm-2/guest.log,13,observation,text,"[    0.000000] Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #24 SMP PREEMPT_DYNAMIC Thu Oct  1 10:25:38 UTC 2026"
+m2-net-20261001/veth-peer-kvm-2/guest.log,347,observation,text,M2_STOCK_VERIFIER_PASS provider_fd=5
+m2-net-20261001/veth-peer-kvm-2/guest.log,347,field,provider_fd,5
+m2-net-20261001/veth-peer-kvm-2/guest.log,355,observation,text,M2_ORACLE_FAIL step=component counters errno=0 Success
+m2-net-20261001/veth-peer-kvm-2/guest.log,355,field,step,component
+m2-net-20261001/veth-peer-kvm-2/guest.log,355,field,errno,0
+m2-net-20261001/veth-peer-kvm-2/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m2-net-20261001/veth-peer-kvm-2/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m2-net-20261001/veth-peer-kvm-2/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/veth-peer-kvm-2/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/veth-peer-kvm-2/command.txt,3,observation,text,run=/workspaces/repository/results/m2-net-20261001/veth-peer-kvm-2
+m2-net-20261001/veth-peer-kvm-2/command.txt,3,field,run,/workspaces/repository/results/m2-net-20261001/veth-peer-kvm-2
+m2-net-20261001/veth-o0-inspect/command.txt,1,observation,text,"clang --target=bpf -mcpu=v3 -O0 -g -nostdinc -D__KERNEL__ -DPAGE_OFFSET=0UL -DMODULE '-DKBUILD_MODNAME=""veth""' -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/veth-o0-inspect/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/veth-o0-inspect/veth.d -S -emit-llvm /workspaces/repository/kernel/drivers/net/veth.c -o /workspaces/repository/results/m2-net-20261001/veth-o0-inspect/veth.ll"
+m2-net-20261001/veth-o0-inspect/command.txt,1,field,target,bpf
+m2-net-20261001/veth-o0-inspect/command.txt,1,field,mcpu,v3
+m2-net-20261001/veth-o0-inspect/command.txt,1,field,DPAGE_OFFSET,0UL
+m2-net-20261001/veth-o0-inspect/command.txt,1,field,DKBUILD_MODNAME,"""veth"""
+m2-net-20261001/veth-o0-inspect/command.txt,1,field,std,gnu11
+m2-net-20261001/veth-o0-inspect/arch/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+m2-net-20261001/veth-o0-inspect/arch/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
+m2-net-20261001/veth-o0-inspect/arch/clang-version.txt,3,observation,text,Thread model: posix
+m2-net-20261001/veth-o0-inspect/arch/clang-version.txt,4,observation,text,InstalledDir: /usr/bin
+m2-net-20261001/veth-o0-inspect/arch/bounds-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/veth-o0-inspect/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/veth-o0-inspect/arch/bounds.d -S /workspaces/repository/kernel/kernel/bounds.c -o /workspaces/repository/results/m2-net-20261001/veth-o0-inspect/arch/bounds.s
+m2-net-20261001/veth-o0-inspect/arch/bounds-command.txt,1,field,target,bpf
+m2-net-20261001/veth-o0-inspect/arch/bounds-command.txt,1,field,mcpu,v3
+m2-net-20261001/veth-o0-inspect/arch/bounds-command.txt,1,field,std,gnu11
+m2-net-20261001/veth-o0-inspect/arch/ir-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/veth-o0-inspect/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/veth-o0-inspect/arch/eventfd.d -S -emit-llvm /workspaces/repository/kernel/fs/eventfd.c -o /workspaces/repository/results/m2-net-20261001/veth-o0-inspect/arch/eventfd.ll
+m2-net-20261001/veth-o0-inspect/arch/ir-command.txt,1,field,target,bpf
+m2-net-20261001/veth-o0-inspect/arch/ir-command.txt,1,field,mcpu,v3
+m2-net-20261001/veth-o0-inspect/arch/ir-command.txt,1,field,std,gnu11
+m2-net-20261001/veth-o0-inspect/arch/rq-offsets-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/veth-o0-inspect/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/veth-o0-inspect/arch/rq-offsets.d -S /workspaces/repository/kernel/kernel/sched/rq-offsets.c -o /workspaces/repository/results/m2-net-20261001/veth-o0-inspect/arch/rq-offsets.s
+m2-net-20261001/veth-o0-inspect/arch/rq-offsets-command.txt,1,field,target,bpf
+m2-net-20261001/veth-o0-inspect/arch/rq-offsets-command.txt,1,field,mcpu,v3
+m2-net-20261001/veth-o0-inspect/arch/rq-offsets-command.txt,1,field,std,gnu11
+m2-net-20261001/veth-peer-diagnostic-build.log,53,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#26)
+m2-net-20261001/bpf-dummy-o0-ir/command.txt,1,observation,text,"clang --target=bpf -mcpu=v3 -O0 -g -nostdinc -D__KERNEL__ -DMODULE '-DKBUILD_MODNAME=""dummy""' -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/bpf-dummy-o0-ir/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/bpf-dummy-o0-ir/dummy.d -S -emit-llvm /workspaces/repository/kernel/drivers/net/dummy.c -o /workspaces/repository/results/m2-net-20261001/bpf-dummy-o0-ir/dummy.ll"
+m2-net-20261001/bpf-dummy-o0-ir/command.txt,1,field,target,bpf
+m2-net-20261001/bpf-dummy-o0-ir/command.txt,1,field,mcpu,v3
+m2-net-20261001/bpf-dummy-o0-ir/command.txt,1,field,DKBUILD_MODNAME,"""dummy"""
+m2-net-20261001/bpf-dummy-o0-ir/command.txt,1,field,std,gnu11
+m2-net-20261001/bpf-dummy-o0-ir/arch/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+m2-net-20261001/bpf-dummy-o0-ir/arch/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
+m2-net-20261001/bpf-dummy-o0-ir/arch/clang-version.txt,3,observation,text,Thread model: posix
+m2-net-20261001/bpf-dummy-o0-ir/arch/clang-version.txt,4,observation,text,InstalledDir: /usr/bin
+m2-net-20261001/bpf-dummy-o0-ir/arch/bounds-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/bpf-dummy-o0-ir/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/bpf-dummy-o0-ir/arch/bounds.d -S /workspaces/repository/kernel/kernel/bounds.c -o /workspaces/repository/results/m2-net-20261001/bpf-dummy-o0-ir/arch/bounds.s
+m2-net-20261001/bpf-dummy-o0-ir/arch/bounds-command.txt,1,field,target,bpf
+m2-net-20261001/bpf-dummy-o0-ir/arch/bounds-command.txt,1,field,mcpu,v3
+m2-net-20261001/bpf-dummy-o0-ir/arch/bounds-command.txt,1,field,std,gnu11
+m2-net-20261001/bpf-dummy-o0-ir/arch/ir-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/bpf-dummy-o0-ir/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/bpf-dummy-o0-ir/arch/eventfd.d -S -emit-llvm /workspaces/repository/kernel/fs/eventfd.c -o /workspaces/repository/results/m2-net-20261001/bpf-dummy-o0-ir/arch/eventfd.ll
+m2-net-20261001/bpf-dummy-o0-ir/arch/ir-command.txt,1,field,target,bpf
+m2-net-20261001/bpf-dummy-o0-ir/arch/ir-command.txt,1,field,mcpu,v3
+m2-net-20261001/bpf-dummy-o0-ir/arch/ir-command.txt,1,field,std,gnu11
+m2-net-20261001/bpf-dummy-o0-ir/arch/rq-offsets-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/bpf-dummy-o0-ir/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/bpf-dummy-o0-ir/arch/rq-offsets.d -S /workspaces/repository/kernel/kernel/sched/rq-offsets.c -o /workspaces/repository/results/m2-net-20261001/bpf-dummy-o0-ir/arch/rq-offsets.s
+m2-net-20261001/bpf-dummy-o0-ir/arch/rq-offsets-command.txt,1,field,target,bpf
+m2-net-20261001/bpf-dummy-o0-ir/arch/rq-offsets-command.txt,1,field,mcpu,v3
+m2-net-20261001/bpf-dummy-o0-ir/arch/rq-offsets-command.txt,1,field,std,gnu11
+m2-net-20261001/veth-version-build.log,1,observation,text,make: Entering directory '/workspaces/repository/kernel'
+m2-net-20261001/veth-version-build.log,2,observation,text,make[1]: Entering directory '/workspaces/repository/.build/kernel-x86_64'
+m2-net-20261001/veth-version-build.log,3,observation,text,SYNC    include/config/auto.conf.cmd
+m2-net-20261001/veth-version-build.log,4,observation,text,UPD     include/config/kernel.release
+m2-net-20261001/veth-version-build.log,5,observation,text,UPD     include/generated/utsrelease.h
+m2-net-20261001/veth-version-build.log,6,observation,text,DESCEND objtool
+m2-net-20261001/veth-version-build.log,7,observation,text,DESCEND bpf/resolve_btfids
+m2-net-20261001/veth-version-build.log,8,observation,text,INSTALL libsubcmd_headers
+m2-net-20261001/veth-version-build.log,9,observation,text,INSTALL libsubcmd_headers
+m2-net-20261001/veth-version-build.log,10,observation,text,CC      init/version.o
+m2-net-20261001/veth-version-build.log,11,observation,text,CC      kernel/sys.o
+m2-net-20261001/veth-version-build.log,12,observation,text,AR      init/built-in.a
+m2-net-20261001/veth-version-build.log,13,observation,text,CC      kernel/module/main.o
+m2-net-20261001/veth-version-build.log,14,observation,text,CC      drivers/base/firmware_loader/main.o
+m2-net-20261001/veth-version-build.log,15,observation,text,AR      drivers/base/firmware_loader/built-in.a
+m2-net-20261001/veth-version-build.log,16,observation,text,AR      drivers/base/built-in.a
+m2-net-20261001/veth-version-build.log,17,observation,text,AR      kernel/module/built-in.a
+m2-net-20261001/veth-version-build.log,18,observation,text,CC      kernel/ebpfos/admission.o
+m2-net-20261001/veth-version-build.log,19,observation,text,AR      drivers/built-in.a
+m2-net-20261001/veth-version-build.log,20,observation,text,AR      kernel/ebpfos/built-in.a
+m2-net-20261001/veth-version-build.log,21,observation,text,AR      kernel/built-in.a
+m2-net-20261001/veth-version-build.log,22,observation,text,AR      built-in.a
+m2-net-20261001/veth-version-build.log,23,observation,text,AR      vmlinux.a
+m2-net-20261001/veth-version-build.log,24,observation,text,LD      vmlinux.o
+m2-net-20261001/veth-version-build.log,25,observation,text,MODPOST Module.symvers
+m2-net-20261001/veth-version-build.log,26,observation,text,UPD     include/generated/utsversion.h
+m2-net-20261001/veth-version-build.log,27,observation,text,CC      init/version-timestamp.o
+m2-net-20261001/veth-version-build.log,28,observation,text,KSYMS   .tmp_vmlinux0.kallsyms.S
+m2-net-20261001/veth-version-build.log,29,observation,text,AS      .tmp_vmlinux0.kallsyms.o
+m2-net-20261001/veth-version-build.log,30,observation,text,LD      .tmp_vmlinux1
+m2-net-20261001/veth-version-build.log,31,observation,text,ld: vmlinux.o: in function `bpf_prog_test_run':
+m2-net-20261001/veth-version-build.log,32,observation,text,/workspaces/repository/kernel/kernel/bpf/syscall.c:4838:(.text+0x2219ae): undefined reference to `ebpfos_admission_meta_program'
+m2-net-20261001/veth-version-build.log,33,observation,text,ld: vmlinux.o: in function `kern_sys_bpf':
+m2-net-20261001/veth-version-build.log,34,observation,text,/workspaces/repository/kernel/kernel/bpf/syscall.c:6577:(.text+0x222e8e): undefined reference to `ebpfos_admission_meta_program'
+m2-net-20261001/veth-version-build.log,35,observation,text,make[3]: *** [/workspaces/repository/kernel/scripts/Makefile.vmlinux:72: vmlinux.unstripped] Error 1
+m2-net-20261001/veth-version-build.log,36,observation,text,make[2]: *** [/workspaces/repository/kernel/Makefile:1359: vmlinux] Error 2
+m2-net-20261001/veth-version-build.log,37,observation,text,make[1]: *** [/workspaces/repository/kernel/Makefile:248: __sub-make] Error 2
+m2-net-20261001/veth-version-build.log,38,observation,text,make[1]: Leaving directory '/workspaces/repository/.build/kernel-x86_64'
+m2-net-20261001/veth-version-build.log,39,observation,text,make: *** [Makefile:248: __sub-make] Error 2
+m2-net-20261001/veth-version-build.log,40,observation,text,make: Leaving directory '/workspaces/repository/kernel'
+m2-net-20261001/native-kvm-2/qemu-exit-code.txt,1,observation,text,1
+m2-net-20261001/native-kvm-2/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00118-g7cdde962e973-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #4 SMP PREEMPT_DYNAMIC Thu Oct  1 09:07:20 UTC 2026"
+m2-net-20261001/native-kvm-2/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m2-net-20261001/native-kvm-2/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m2-net-20261001/native-kvm-2/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/native-kvm-2/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/native-kvm-2/command.txt,3,observation,text,run=/workspaces/repository/results/m2-net-20261001/native-kvm-2
+m2-net-20261001/native-kvm-2/command.txt,3,field,run,/workspaces/repository/results/m2-net-20261001/native-kvm-2
+m2-net-20261001/veth-peer-kvm-7/qemu-exit-code.txt,1,observation,text,1
+m2-net-20261001/veth-peer-kvm-7/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #36 SMP PREEMPT_DYNAMIC Thu Oct  1 10:47:51 UTC 2026"
+m2-net-20261001/veth-peer-kvm-7/guest.log,342,observation,text,[    5.796843] ebpfos net route fault: error=-2 provider=0 status=0 pending=1
+m2-net-20261001/veth-peer-kvm-7/guest.log,342,field,error,-2
+m2-net-20261001/veth-peer-kvm-7/guest.log,342,field,provider,0
+m2-net-20261001/veth-peer-kvm-7/guest.log,342,field,status,0
+m2-net-20261001/veth-peer-kvm-7/guest.log,342,field,pending,1
+m2-net-20261001/veth-peer-kvm-7/guest.log,348,observation,text,M2_STOCK_VERIFIER_PASS provider_fd=5
+m2-net-20261001/veth-peer-kvm-7/guest.log,348,field,provider_fd,5
+m2-net-20261001/veth-peer-kvm-7/guest.log,358,observation,text,M2_ORACLE_PASS packets=23 fault_rollback=1 component_entries=5
+m2-net-20261001/veth-peer-kvm-7/guest.log,358,field,packets,23
+m2-net-20261001/veth-peer-kvm-7/guest.log,358,field,fault_rollback,1
+m2-net-20261001/veth-peer-kvm-7/guest.log,358,field,component_entries,5
+m2-net-20261001/veth-peer-kvm-7/command.txt,1,observation,text,image=/workspaces/repository/results/m2-net-20261001/veth-method-mask-snapshot/arch/x86/boot/bzImage
+m2-net-20261001/veth-peer-kvm-7/command.txt,1,field,image,/workspaces/repository/results/m2-net-20261001/veth-method-mask-snapshot/arch/x86/boot/bzImage
+m2-net-20261001/veth-peer-kvm-7/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/veth-peer-kvm-7/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/veth-peer-kvm-7/command.txt,3,observation,text,run=/workspaces/repository/results/m2-net-20261001/veth-peer-kvm-7
+m2-net-20261001/veth-peer-kvm-7/command.txt,3,field,run,/workspaces/repository/results/m2-net-20261001/veth-peer-kvm-7
+m2-net-20261001/veth-peer-kvm-4/qemu-exit-code.txt,1,observation,text,1
+m2-net-20261001/veth-peer-kvm-4/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #29 SMP PREEMPT_DYNAMIC Thu Oct  1 10:38:37 UTC 2026"
+m2-net-20261001/veth-peer-kvm-4/guest.log,350,observation,text,M2_STOCK_VERIFIER_PASS provider_fd=5
+m2-net-20261001/veth-peer-kvm-4/guest.log,350,field,provider_fd,5
+m2-net-20261001/veth-peer-kvm-4/guest.log,358,observation,text,M2_ORACLE_FAIL step=component counters errno=0 Success
+m2-net-20261001/veth-peer-kvm-4/guest.log,358,field,step,component
+m2-net-20261001/veth-peer-kvm-4/guest.log,358,field,errno,0
+m2-net-20261001/veth-peer-kvm-4/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m2-net-20261001/veth-peer-kvm-4/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m2-net-20261001/veth-peer-kvm-4/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/veth-peer-kvm-4/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/veth-peer-kvm-4/command.txt,3,observation,text,run=/workspaces/repository/results/m2-net-20261001/veth-peer-kvm-4
+m2-net-20261001/veth-peer-kvm-4/command.txt,3,field,run,/workspaces/repository/results/m2-net-20261001/veth-peer-kvm-4
+m2-net-20261001/kernel-build.log,160,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#3)
+m2-net-20261001/veth-source-xdp-kvm/qemu-exit-code.txt,1,observation,text,1
+m2-net-20261001/veth-source-xdp-kvm/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00156-gdffaffb6e134-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #43 SMP PREEMPT_DYNAMIC Thu Oct  1 12:09:38 UTC 2026"
+m2-net-20261001/veth-source-xdp-kvm/guest.log,340,observation,text,M2_STOCK_VERIFIER_PASS provider_fd=5
+m2-net-20261001/veth-source-xdp-kvm/guest.log,340,field,provider_fd,5
+m2-net-20261001/veth-source-xdp-kvm/guest.log,354,observation,text,M2_ORACLE_PASS packets=23 fault_rollback=1 component_entries=6
+m2-net-20261001/veth-source-xdp-kvm/guest.log,354,field,packets,23
+m2-net-20261001/veth-source-xdp-kvm/guest.log,354,field,fault_rollback,1
+m2-net-20261001/veth-source-xdp-kvm/guest.log,354,field,component_entries,6
+m2-net-20261001/veth-source-xdp-kvm/command.txt,1,observation,text,image=/workspaces/repository/results/m2-net-20261001/veth-source-snapshot/bzImage
+m2-net-20261001/veth-source-xdp-kvm/command.txt,1,field,image,/workspaces/repository/results/m2-net-20261001/veth-source-snapshot/bzImage
+m2-net-20261001/veth-source-xdp-kvm/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/veth-source-xdp-kvm/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/veth-source-xdp-kvm/command.txt,3,observation,text,run=/workspaces/repository/results/m2-net-20261001/veth-source-xdp-kvm
+m2-net-20261001/veth-source-xdp-kvm/command.txt,3,field,run,/workspaces/repository/results/m2-net-20261001/veth-source-xdp-kvm
+m2-net-20261001/dummy-nm-u.txt,3,observation,text,U __stack_chk_fail
+m2-net-20261001/veth-after-cleanup-build.log,373,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#28)
+m2-net-20261001/veth-source-kernel-build.log,185,observation,text,:548: kernel/ebpfos] Error 2
+m2-net-20261001/veth-next-lowering.log,1,observation,text,LLVM ERROR: unlowered kernel call in selected net method: veth_skb_is_eligible_for_gro
+m2-net-20261001/veth-next-lowering.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=results/m2-net-20261001/net_effect_pass.so -passes=ebpfos-net-effects,verify -S results/m2-net-20261001/veth-foreign-fields.ll -o results/m2-net-20261001/veth-net-effects.ll"
+m2-net-20261001/veth-next-lowering.log,4,field,load-pass-plugin,results/m2-net-20261001/net_effect_pass.so
+m2-net-20261001/veth-next-lowering.log,4,field,passes,"ebpfos-net-effects,verify"
+m2-net-20261001/veth-next-lowering.log,13,observation,text,"#8 0x00007dfd0a8c4a7e (anonymous namespace)::NetEffects::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) net_effect_pass.cpp:0:0"
+m2-net-20261001/veth-next-lowering.log,14,observation,text,"#9 0x00007dfd0a8c30d4 llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NetEffects, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) net_effect_pass.cpp:0:0"
+m2-net-20261001/veth-peer-kvm-6/qemu-exit-code.txt,1,observation,text,1
+m2-net-20261001/veth-peer-kvm-6/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #35 SMP PREEMPT_DYNAMIC Thu Oct  1 10:45:54 UTC 2026"
+m2-net-20261001/veth-peer-kvm-6/guest.log,350,observation,text,M2_STOCK_VERIFIER_PASS provider_fd=5
+m2-net-20261001/veth-peer-kvm-6/guest.log,350,field,provider_fd,5
+m2-net-20261001/veth-peer-kvm-6/guest.log,358,observation,text,M2_ORACLE_FAIL step=component counters errno=0 Success
+m2-net-20261001/veth-peer-kvm-6/guest.log,358,field,step,component
+m2-net-20261001/veth-peer-kvm-6/guest.log,358,field,errno,0
+m2-net-20261001/veth-peer-kvm-6/command.txt,1,observation,text,image=/workspaces/repository/results/m2-net-20261001/veth-warning-snapshot-2/arch/x86/boot/bzImage
+m2-net-20261001/veth-peer-kvm-6/command.txt,1,field,image,/workspaces/repository/results/m2-net-20261001/veth-warning-snapshot-2/arch/x86/boot/bzImage
+m2-net-20261001/veth-peer-kvm-6/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/veth-peer-kvm-6/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/veth-peer-kvm-6/command.txt,3,observation,text,run=/workspaces/repository/results/m2-net-20261001/veth-peer-kvm-6
+m2-net-20261001/veth-peer-kvm-6/command.txt,3,field,run,/workspaces/repository/results/m2-net-20261001/veth-peer-kvm-6
+m2-net-20261001/net-effects-source-build.log,60,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#15)
+m2-net-20261001/veth-source-plain-kvm/qemu-exit-code.txt,1,observation,text,1
+m2-net-20261001/veth-source-plain-kvm/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00156-gdffaffb6e134-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #43 SMP PREEMPT_DYNAMIC Thu Oct  1 12:09:38 UTC 2026"
+m2-net-20261001/veth-source-plain-kvm/guest.log,344,observation,text,M2_STOCK_VERIFIER_PASS provider_fd=5
+m2-net-20261001/veth-source-plain-kvm/guest.log,344,field,provider_fd,5
+m2-net-20261001/veth-source-plain-kvm/guest.log,358,observation,text,M2_ORACLE_PASS packets=23 fault_rollback=1 component_entries=6
+m2-net-20261001/veth-source-plain-kvm/guest.log,358,field,packets,23
+m2-net-20261001/veth-source-plain-kvm/guest.log,358,field,fault_rollback,1
+m2-net-20261001/veth-source-plain-kvm/guest.log,358,field,component_entries,6
+m2-net-20261001/veth-source-plain-kvm/command.txt,1,observation,text,image=/workspaces/repository/results/m2-net-20261001/veth-source-snapshot/bzImage
+m2-net-20261001/veth-source-plain-kvm/command.txt,1,field,image,/workspaces/repository/results/m2-net-20261001/veth-source-snapshot/bzImage
+m2-net-20261001/veth-source-plain-kvm/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/veth-source-plain-kvm/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/veth-source-plain-kvm/command.txt,3,observation,text,run=/workspaces/repository/results/m2-net-20261001/veth-source-plain-kvm
+m2-net-20261001/veth-source-plain-kvm/command.txt,3,field,run,/workspaces/repository/results/m2-net-20261001/veth-source-plain-kvm
+m2-net-20261001/veth-warning-image-build.log,24,observation,text,make[3]: *** [/workspaces/repository/kernel/scripts/Makefile.vmlinux:72: vmlinux.unstripped] Error 1
+m2-net-20261001/veth-warning-image-build.log,25,observation,text,make[2]: *** [/workspaces/repository/kernel/Makefile:1359: vmlinux] Error 2
+m2-net-20261001/veth-warning-image-build.log,26,observation,text,make[1]: *** [/workspaces/repository/kernel/Makefile:248: __sub-make] Error 2
+m2-net-20261001/veth-warning-image-build.log,28,observation,text,make: *** [Makefile:248: __sub-make] Error 2
+m2-net-20261001/native-kvm-3/qemu-exit-code.txt,1,observation,text,1
+m2-net-20261001/native-kvm-3/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00118-g7cdde962e973-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #4 SMP PREEMPT_DYNAMIC Thu Oct  1 09:07:20 UTC 2026"
+m2-net-20261001/native-kvm-3/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m2-net-20261001/native-kvm-3/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m2-net-20261001/native-kvm-3/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/native-kvm-3/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/native-kvm-3/command.txt,3,observation,text,run=/workspaces/repository/results/m2-net-20261001/native-kvm-3
+m2-net-20261001/native-kvm-3/command.txt,3,field,run,/workspaces/repository/results/m2-net-20261001/native-kvm-3
+m2-net-20261001/veth-nm-u.txt,18,observation,text,U __stack_chk_fail
+m2-net-20261001/veth-route-diagnostic-build.log,55,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#31)
+m2-net-20261001/veth-diagnostic-image-build.log,69,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#32)
+m2-net-20261001/bpf-veth-object/compile.log,79,observation,text,"/workspaces/repository/kernel/drivers/net/veth.c:1850:9: error: Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+m2-net-20261001/bpf-veth-object/compile.log,83,observation,text,"/workspaces/repository/kernel/drivers/net/veth.c:1846:3: error: Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+m2-net-20261001/bpf-veth-object/compile.log,87,observation,text,"/workspaces/repository/kernel/drivers/net/veth.c:1843:3: error: Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+m2-net-20261001/bpf-veth-object/compile.log,91,observation,text,"/workspaces/repository/kernel/drivers/net/veth.c:1855:12: error: Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+m2-net-20261001/bpf-veth-object/compile.log,95,observation,text,"/workspaces/repository/kernel/drivers/net/veth.c:1855:16: error: Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+m2-net-20261001/bpf-veth-object/compile.log,99,observation,text,"/workspaces/repository/kernel/drivers/net/veth.c:1858:11: error: Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+m2-net-20261001/bpf-veth-object/compile.log,103,observation,text,"/workspaces/repository/kernel/drivers/net/veth.c:1858:20: error: Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+m2-net-20261001/bpf-veth-object/compile.log,107,observation,text,"/workspaces/repository/kernel/drivers/net/veth.c:1861:2: error: Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+m2-net-20261001/bpf-veth-object/compile.log,114,observation,text,"/workspaces/repository/kernel/drivers/net/veth.c:1813:12: error: Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+m2-net-20261001/bpf-veth-object/compile.log,121,observation,text,"/workspaces/repository/kernel/include/linux/filter.h:709:25: error: Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+m2-net-20261001/bpf-veth-object/compile.log,123,observation,text,"709 |                 u64 duration, start = sched_clock();"
+m2-net-20261001/bpf-veth-object/compile.log,137,observation,text,"/workspaces/repository/tools/componentizer/arch/ebpf/include/asm/atomic.h:35:1: error: Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+m2-net-20261001/bpf-veth-object/compile.log,143,observation,text,"/workspaces/repository/kernel/include/linux/filter.h:716:12: error: Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+m2-net-20261001/bpf-veth-object/compile.log,147,observation,text,"fatal error: too many errors emitted, stopping now [-ferror-limit=]"
+m2-net-20261001/bpf-veth-object/compile.log,147,field,ferror-limit,]
+m2-net-20261001/bpf-veth-object/command.txt,1,observation,text,"clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -DPAGE_OFFSET=0UL -DMODULE '-DKBUILD_MODNAME=""veth""' -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/bpf-veth-object/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/bpf-veth-object/veth.d -c /workspaces/repository/kernel/drivers/net/veth.c -o /workspaces/repository/results/m2-net-20261001/bpf-veth-object/veth.o"
+m2-net-20261001/bpf-veth-object/command.txt,1,field,target,bpf
+m2-net-20261001/bpf-veth-object/command.txt,1,field,mcpu,v3
+m2-net-20261001/bpf-veth-object/command.txt,1,field,DPAGE_OFFSET,0UL
+m2-net-20261001/bpf-veth-object/command.txt,1,field,DKBUILD_MODNAME,"""veth"""
+m2-net-20261001/bpf-veth-object/command.txt,1,field,std,gnu11
+m2-net-20261001/bpf-veth-object/arch/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+m2-net-20261001/bpf-veth-object/arch/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
+m2-net-20261001/bpf-veth-object/arch/clang-version.txt,3,observation,text,Thread model: posix
+m2-net-20261001/bpf-veth-object/arch/clang-version.txt,4,observation,text,InstalledDir: /usr/bin
+m2-net-20261001/bpf-veth-object/arch/bounds-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/bpf-veth-object/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/bpf-veth-object/arch/bounds.d -S /workspaces/repository/kernel/kernel/bounds.c -o /workspaces/repository/results/m2-net-20261001/bpf-veth-object/arch/bounds.s
+m2-net-20261001/bpf-veth-object/arch/bounds-command.txt,1,field,target,bpf
+m2-net-20261001/bpf-veth-object/arch/bounds-command.txt,1,field,mcpu,v3
+m2-net-20261001/bpf-veth-object/arch/bounds-command.txt,1,field,std,gnu11
+m2-net-20261001/bpf-veth-object/arch/object-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/bpf-veth-object/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/bpf-veth-object/arch/eventfd.d -c /workspaces/repository/kernel/fs/eventfd.c -o /workspaces/repository/results/m2-net-20261001/bpf-veth-object/arch/eventfd.o
+m2-net-20261001/bpf-veth-object/arch/object-command.txt,1,field,target,bpf
+m2-net-20261001/bpf-veth-object/arch/object-command.txt,1,field,mcpu,v3
+m2-net-20261001/bpf-veth-object/arch/object-command.txt,1,field,std,gnu11
+m2-net-20261001/bpf-veth-object/arch/rq-offsets-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/bpf-veth-object/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/bpf-veth-object/arch/rq-offsets.d -S /workspaces/repository/kernel/kernel/sched/rq-offsets.c -o /workspaces/repository/results/m2-net-20261001/bpf-veth-object/arch/rq-offsets.s
+m2-net-20261001/bpf-veth-object/arch/rq-offsets-command.txt,1,field,target,bpf
+m2-net-20261001/bpf-veth-object/arch/rq-offsets-command.txt,1,field,mcpu,v3
+m2-net-20261001/bpf-veth-object/arch/rq-offsets-command.txt,1,field,std,gnu11
+m2-net-20261001/veth-method-mask-build.log,58,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#36)
+m2-net-20261001/kernel-build-stable-release.log,181,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#7)
+m2-net-20261001/veth-advanced-image-build.log,59,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#38)
+m2-net-20261001/netdev-busy-requeue-build.log,61,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#17)
+m2-net-20261001/netdev-route-build-2.log,377,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#13)
+m2-net-20261001/veth-xmit-lowering.log,1,observation,text,LLVM ERROR: unlowered kernel call in selected net method: skb_might_realloc
+m2-net-20261001/veth-xmit-lowering.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=results/m2-net-20261001/veth-iflink-source-build/net_effect_pass.so -passes=ebpfos-net-effects,verify -S results/m2-net-20261001/veth-iflink-source-build/source/veth.ll -o results/m2-net-20261001/veth-xmit-lowered.ll"
+m2-net-20261001/veth-xmit-lowering.log,4,field,load-pass-plugin,results/m2-net-20261001/veth-iflink-source-build/net_effect_pass.so
+m2-net-20261001/veth-xmit-lowering.log,4,field,passes,"ebpfos-net-effects,verify"
+m2-net-20261001/veth-xmit-lowering.log,13,observation,text,"#8 0x000079c695f0980d (anonymous namespace)::NetEffects::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) net_effect_pass.cpp:0:0"
+m2-net-20261001/veth-xmit-lowering.log,14,observation,text,"#9 0x000079c695f080d4 llvm::detail::PassModel<llvm::Module, (anonymous namespace)::NetEffects, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) net_effect_pass.cpp:0:0"
+m2-net-20261001/veth-o2-inspect/command.txt,1,observation,text,"clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -DPAGE_OFFSET=0UL -DMODULE '-DKBUILD_MODNAME=""veth""' -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/veth-o2-inspect/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/veth-o2-inspect/veth.d -S -emit-llvm /workspaces/repository/kernel/drivers/net/veth.c -o /workspaces/repository/results/m2-net-20261001/veth-o2-inspect/veth.ll"
+m2-net-20261001/veth-o2-inspect/command.txt,1,field,target,bpf
+m2-net-20261001/veth-o2-inspect/command.txt,1,field,mcpu,v3
+m2-net-20261001/veth-o2-inspect/command.txt,1,field,DPAGE_OFFSET,0UL
+m2-net-20261001/veth-o2-inspect/command.txt,1,field,DKBUILD_MODNAME,"""veth"""
+m2-net-20261001/veth-o2-inspect/command.txt,1,field,std,gnu11
+m2-net-20261001/veth-o2-inspect/arch/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+m2-net-20261001/veth-o2-inspect/arch/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
+m2-net-20261001/veth-o2-inspect/arch/clang-version.txt,3,observation,text,Thread model: posix
+m2-net-20261001/veth-o2-inspect/arch/clang-version.txt,4,observation,text,InstalledDir: /usr/bin
+m2-net-20261001/veth-o2-inspect/arch/bounds-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/veth-o2-inspect/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/veth-o2-inspect/arch/bounds.d -S /workspaces/repository/kernel/kernel/bounds.c -o /workspaces/repository/results/m2-net-20261001/veth-o2-inspect/arch/bounds.s
+m2-net-20261001/veth-o2-inspect/arch/bounds-command.txt,1,field,target,bpf
+m2-net-20261001/veth-o2-inspect/arch/bounds-command.txt,1,field,mcpu,v3
+m2-net-20261001/veth-o2-inspect/arch/bounds-command.txt,1,field,std,gnu11
+m2-net-20261001/veth-o2-inspect/arch/ir-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/veth-o2-inspect/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/veth-o2-inspect/arch/eventfd.d -S -emit-llvm /workspaces/repository/kernel/fs/eventfd.c -o /workspaces/repository/results/m2-net-20261001/veth-o2-inspect/arch/eventfd.ll
+m2-net-20261001/veth-o2-inspect/arch/ir-command.txt,1,field,target,bpf
+m2-net-20261001/veth-o2-inspect/arch/ir-command.txt,1,field,mcpu,v3
+m2-net-20261001/veth-o2-inspect/arch/ir-command.txt,1,field,std,gnu11
+m2-net-20261001/veth-o2-inspect/arch/rq-offsets-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/veth-o2-inspect/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/veth-o2-inspect/arch/rq-offsets.d -S /workspaces/repository/kernel/kernel/sched/rq-offsets.c -o /workspaces/repository/results/m2-net-20261001/veth-o2-inspect/arch/rq-offsets.s
+m2-net-20261001/veth-o2-inspect/arch/rq-offsets-command.txt,1,field,target,bpf
+m2-net-20261001/veth-o2-inspect/arch/rq-offsets-command.txt,1,field,mcpu,v3
+m2-net-20261001/veth-o2-inspect/arch/rq-offsets-command.txt,1,field,std,gnu11
+m2-net-20261001/dummy-all-kernel-build.log,52,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#20)
+m2-net-20261001/takeover-source-final/qemu-exit-code.txt,1,observation,text,1
+m2-net-20261001/takeover-source-final/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #16 SMP PREEMPT_DYNAMIC Thu Oct  1 09:57:26 UTC 2026"
+m2-net-20261001/takeover-source-final/guest.log,346,observation,text,M2_STOCK_VERIFIER_PASS provider_fd=5
+m2-net-20261001/takeover-source-final/guest.log,346,field,provider_fd,5
+m2-net-20261001/takeover-source-final/guest.log,356,observation,text,M2_ORACLE_PASS packets=20 fault_rollback=1 component_entries=5
+m2-net-20261001/takeover-source-final/guest.log,356,field,packets,20
+m2-net-20261001/takeover-source-final/guest.log,356,field,fault_rollback,1
+m2-net-20261001/takeover-source-final/guest.log,356,field,component_entries,5
+m2-net-20261001/takeover-source-final/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m2-net-20261001/takeover-source-final/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m2-net-20261001/takeover-source-final/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/takeover-source-final/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/takeover-source-final/command.txt,3,observation,text,run=/workspaces/repository/results/m2-net-20261001/takeover-source-final
+m2-net-20261001/takeover-source-final/command.txt,3,field,run,/workspaces/repository/results/m2-net-20261001/takeover-source-final
+m2-net-20261001/bpf-veth-abi-ir/command.txt,1,observation,text,"clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -DPAGE_OFFSET=0UL -DMODULE '-DKBUILD_MODNAME=""veth""' -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-ir/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -include /workspaces/repository/experiments/modules/net/arena-runtime.h -fpass-plugin=/workspaces/repository/results/m2-net-20261001/arena_abi_pass.so -MD -MF /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-ir/veth.d -S -emit-llvm /workspaces/repository/kernel/drivers/net/veth.c -o /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-ir/veth.ll"
+m2-net-20261001/bpf-veth-abi-ir/command.txt,1,field,target,bpf
+m2-net-20261001/bpf-veth-abi-ir/command.txt,1,field,mcpu,v3
+m2-net-20261001/bpf-veth-abi-ir/command.txt,1,field,DPAGE_OFFSET,0UL
+m2-net-20261001/bpf-veth-abi-ir/command.txt,1,field,DKBUILD_MODNAME,"""veth"""
+m2-net-20261001/bpf-veth-abi-ir/command.txt,1,field,std,gnu11
+m2-net-20261001/bpf-veth-abi-ir/command.txt,1,field,fpass-plugin,/workspaces/repository/results/m2-net-20261001/arena_abi_pass.so
+m2-net-20261001/bpf-veth-abi-ir/arch/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+m2-net-20261001/bpf-veth-abi-ir/arch/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
+m2-net-20261001/bpf-veth-abi-ir/arch/clang-version.txt,3,observation,text,Thread model: posix
+m2-net-20261001/bpf-veth-abi-ir/arch/clang-version.txt,4,observation,text,InstalledDir: /usr/bin
+m2-net-20261001/bpf-veth-abi-ir/arch/bounds-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-ir/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-ir/arch/bounds.d -S /workspaces/repository/kernel/kernel/bounds.c -o /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-ir/arch/bounds.s
+m2-net-20261001/bpf-veth-abi-ir/arch/bounds-command.txt,1,field,target,bpf
+m2-net-20261001/bpf-veth-abi-ir/arch/bounds-command.txt,1,field,mcpu,v3
+m2-net-20261001/bpf-veth-abi-ir/arch/bounds-command.txt,1,field,std,gnu11
+m2-net-20261001/bpf-veth-abi-ir/arch/ir-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-ir/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-ir/arch/eventfd.d -S -emit-llvm /workspaces/repository/kernel/fs/eventfd.c -o /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-ir/arch/eventfd.ll
+m2-net-20261001/bpf-veth-abi-ir/arch/ir-command.txt,1,field,target,bpf
+m2-net-20261001/bpf-veth-abi-ir/arch/ir-command.txt,1,field,mcpu,v3
+m2-net-20261001/bpf-veth-abi-ir/arch/ir-command.txt,1,field,std,gnu11
+m2-net-20261001/bpf-veth-abi-ir/arch/rq-offsets-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-ir/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-ir/arch/rq-offsets.d -S /workspaces/repository/kernel/kernel/sched/rq-offsets.c -o /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-ir/arch/rq-offsets.s
+m2-net-20261001/bpf-veth-abi-ir/arch/rq-offsets-command.txt,1,field,target,bpf
+m2-net-20261001/bpf-veth-abi-ir/arch/rq-offsets-command.txt,1,field,mcpu,v3
+m2-net-20261001/bpf-veth-abi-ir/arch/rq-offsets-command.txt,1,field,std,gnu11
+m2-net-20261001/takeover-source/qemu-exit-code.txt,1,observation,text,1
+m2-net-20261001/takeover-source/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #15 SMP PREEMPT_DYNAMIC Thu Oct  1 09:54:37 UTC 2026"
+m2-net-20261001/takeover-source/guest.log,346,observation,text,M2_STOCK_VERIFIER_PASS provider_fd=5
+m2-net-20261001/takeover-source/guest.log,346,field,provider_fd,5
+m2-net-20261001/takeover-source/guest.log,356,observation,text,M2_ORACLE_PASS packets=20 fault_rollback=1 component_entries=
+m2-net-20261001/takeover-source/guest.log,356,field,packets,20
+m2-net-20261001/takeover-source/guest.log,356,field,fault_rollback,1
+m2-net-20261001/takeover-source/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m2-net-20261001/takeover-source/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m2-net-20261001/takeover-source/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/takeover-source/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/takeover-source/command.txt,3,observation,text,run=/workspaces/repository/results/m2-net-20261001/takeover-source
+m2-net-20261001/takeover-source/command.txt,3,field,run,/workspaces/repository/results/m2-net-20261001/takeover-source
+m2-net-20261001/netdev-route-build-3.log,61,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#14)
+m2-net-20261001/dummy-all-kvm-2/qemu-exit-code.txt,1,observation,text,1
+m2-net-20261001/dummy-all-kvm-2/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #22 SMP PREEMPT_DYNAMIC Thu Oct  1 10:17:37 UTC 2026"
+m2-net-20261001/dummy-all-kvm-2/guest.log,342,observation,text,M2_STOCK_VERIFIER_PASS provider_fd=5
+m2-net-20261001/dummy-all-kvm-2/guest.log,342,field,provider_fd,5
+m2-net-20261001/dummy-all-kvm-2/guest.log,358,observation,text,M2_ORACLE_PASS packets=20 fault_rollback=1 component_entries=22
+m2-net-20261001/dummy-all-kvm-2/guest.log,358,field,packets,20
+m2-net-20261001/dummy-all-kvm-2/guest.log,358,field,fault_rollback,1
+m2-net-20261001/dummy-all-kvm-2/guest.log,358,field,component_entries,22
+m2-net-20261001/dummy-all-kvm-2/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m2-net-20261001/dummy-all-kvm-2/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m2-net-20261001/dummy-all-kvm-2/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/dummy-all-kvm-2/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/dummy-all-kvm-2/command.txt,3,observation,text,run=/workspaces/repository/results/m2-net-20261001/dummy-all-kvm-2
+m2-net-20261001/dummy-all-kvm-2/command.txt,3,field,run,/workspaces/repository/results/m2-net-20261001/dummy-all-kvm-2
+m2-net-20261001/bpf-veth-abi-ir-guard/command.txt,1,observation,text,"clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -DPAGE_OFFSET=0UL -DMODULE '-DKBUILD_MODNAME=""veth""' -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-ir-guard/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -include /workspaces/repository/experiments/modules/net/arena-runtime.h -fpass-plugin=/workspaces/repository/results/m2-net-20261001/arena_abi_pass.so -MD -MF /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-ir-guard/veth.d -S -emit-llvm /workspaces/repository/kernel/drivers/net/veth.c -o /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-ir-guard/veth.ll"
+m2-net-20261001/bpf-veth-abi-ir-guard/command.txt,1,field,target,bpf
+m2-net-20261001/bpf-veth-abi-ir-guard/command.txt,1,field,mcpu,v3
+m2-net-20261001/bpf-veth-abi-ir-guard/command.txt,1,field,DPAGE_OFFSET,0UL
+m2-net-20261001/bpf-veth-abi-ir-guard/command.txt,1,field,DKBUILD_MODNAME,"""veth"""
+m2-net-20261001/bpf-veth-abi-ir-guard/command.txt,1,field,std,gnu11
+m2-net-20261001/bpf-veth-abi-ir-guard/command.txt,1,field,fpass-plugin,/workspaces/repository/results/m2-net-20261001/arena_abi_pass.so
+m2-net-20261001/bpf-veth-abi-ir-guard/arch/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+m2-net-20261001/bpf-veth-abi-ir-guard/arch/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
+m2-net-20261001/bpf-veth-abi-ir-guard/arch/clang-version.txt,3,observation,text,Thread model: posix
+m2-net-20261001/bpf-veth-abi-ir-guard/arch/clang-version.txt,4,observation,text,InstalledDir: /usr/bin
+m2-net-20261001/bpf-veth-abi-ir-guard/arch/bounds-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-ir-guard/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-ir-guard/arch/bounds.d -S /workspaces/repository/kernel/kernel/bounds.c -o /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-ir-guard/arch/bounds.s
+m2-net-20261001/bpf-veth-abi-ir-guard/arch/bounds-command.txt,1,field,target,bpf
+m2-net-20261001/bpf-veth-abi-ir-guard/arch/bounds-command.txt,1,field,mcpu,v3
+m2-net-20261001/bpf-veth-abi-ir-guard/arch/bounds-command.txt,1,field,std,gnu11
+m2-net-20261001/bpf-veth-abi-ir-guard/arch/ir-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-ir-guard/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-ir-guard/arch/eventfd.d -S -emit-llvm /workspaces/repository/kernel/fs/eventfd.c -o /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-ir-guard/arch/eventfd.ll
+m2-net-20261001/bpf-veth-abi-ir-guard/arch/ir-command.txt,1,field,target,bpf
+m2-net-20261001/bpf-veth-abi-ir-guard/arch/ir-command.txt,1,field,mcpu,v3
+m2-net-20261001/bpf-veth-abi-ir-guard/arch/ir-command.txt,1,field,std,gnu11
+m2-net-20261001/bpf-veth-abi-ir-guard/arch/rq-offsets-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-ir-guard/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-ir-guard/arch/rq-offsets.d -S /workspaces/repository/kernel/kernel/sched/rq-offsets.c -o /workspaces/repository/results/m2-net-20261001/bpf-veth-abi-ir-guard/arch/rq-offsets.s
+m2-net-20261001/bpf-veth-abi-ir-guard/arch/rq-offsets-command.txt,1,field,target,bpf
+m2-net-20261001/bpf-veth-abi-ir-guard/arch/rq-offsets-command.txt,1,field,mcpu,v3
+m2-net-20261001/bpf-veth-abi-ir-guard/arch/rq-offsets-command.txt,1,field,std,gnu11
+m2-net-20261001/services-after-mutex-build.log,8,observation,text,make[4]: *** [/workspaces/repository/kernel/scripts/Makefile.build:548: kernel/ebpfos] Error 2
+m2-net-20261001/services-after-mutex-build.log,9,observation,text,make[3]: *** [/workspaces/repository/kernel/scripts/Makefile.build:548: kernel] Error 2
+m2-net-20261001/services-after-mutex-build.log,10,observation,text,make[2]: *** [/workspaces/repository/kernel/Makefile:2165: .] Error 2
+m2-net-20261001/services-after-mutex-build.log,11,observation,text,make[1]: *** [/workspaces/repository/kernel/Makefile:248: __sub-make] Error 2
+m2-net-20261001/services-after-mutex-build.log,13,observation,text,make: *** [Makefile:248: __sub-make] Error 2
+m2-net-20261001/foreign-effects-build.log,147,observation,text,fixdep: error opening file: fs/.nsfs.o.d: No such file or directory
+m2-net-20261001/foreign-effects-build.log,148,observation,text,make[4]: *** [/workspaces/repository/kernel/scripts/Makefile.build:289: fs/nsfs.o] Error 2
+m2-net-20261001/foreign-effects-build.log,150,observation,text,make[3]: *** [/workspaces/repository/kernel/scripts/Makefile.build:548: fs] Error 2
+m2-net-20261001/foreign-effects-build.log,156,observation,text,fixdep: error opening file: arch/x86/kernel/.ptrace.o.d: No such file or directory
+m2-net-20261001/foreign-effects-build.log,157,observation,text,make[5]: *** [/workspaces/repository/kernel/scripts/Makefile.build:289: arch/x86/kernel/ptrace.o] Error 2
+m2-net-20261001/foreign-effects-build.log,159,observation,text,make[4]: *** [/workspaces/repository/kernel/scripts/Makefile.build:548: arch/x86/kernel] Error 2
+m2-net-20261001/foreign-effects-build.log,160,observation,text,make[3]: *** [/workspaces/repository/kernel/scripts/Makefile.build:548: arch/x86] Error 2
+m2-net-20261001/foreign-effects-build.log,167,observation,text,make[5]: *** [/workspaces/repository/kernel/scripts/Makefile.build:477: kernel/sched/built-in.a] Error 123
+m2-net-20261001/foreign-effects-build.log,168,observation,text,make[4]: *** [/workspaces/repository/kernel/scripts/Makefile.build:548: kernel/sched] Error 2
+m2-net-20261001/foreign-effects-build.log,179,observation,text,make[3]: *** [/workspaces/repository/kernel/scripts/Makefile.build:548: kernel] Error 2
+m2-net-20261001/foreign-effects-build.log,190,observation,text,make[2]: *** [/workspaces/repository/kernel/Makefile:2165: .] Error 2
+m2-net-20261001/foreign-effects-build.log,191,observation,text,make[1]: *** [/workspaces/repository/kernel/Makefile:248: __sub-make] Error 2
+m2-net-20261001/foreign-effects-build.log,193,observation,text,make: *** [Makefile:248: __sub-make] Error 2
+m2-net-20261001/veth-peer-kernel-build.log,14,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#24)
+m2-net-20261001/net-effects-build-2.log,62,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#11)
+m2-net-20261001/veth-final-image-build.log,31,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#29)
+m2-net-20261001/veth-advanced-xdp-kvm-host.log,1,observation,text,/usr/bin/ld: /tmp/xdp-pass-5a70ef.o: Relocations in generic ELF (EM: 247)
+m2-net-20261001/veth-advanced-xdp-kvm-host.log,2,observation,text,/usr/bin/ld: /tmp/xdp-pass-5a70ef.o: Relocations in generic ELF (EM: 247)
+m2-net-20261001/veth-advanced-xdp-kvm-host.log,3,observation,text,/usr/bin/ld: /tmp/xdp-pass-5a70ef.o: Relocations in generic ELF (EM: 247)
+m2-net-20261001/veth-advanced-xdp-kvm-host.log,4,observation,text,/usr/bin/ld: /tmp/xdp-pass-5a70ef.o: Relocations in generic ELF (EM: 247)
+m2-net-20261001/veth-advanced-xdp-kvm-host.log,5,observation,text,/usr/bin/ld: /tmp/xdp-pass-5a70ef.o: Relocations in generic ELF (EM: 247)
+m2-net-20261001/veth-advanced-xdp-kvm-host.log,6,observation,text,/usr/bin/ld: /tmp/xdp-pass-5a70ef.o: Relocations in generic ELF (EM: 247)
+m2-net-20261001/veth-advanced-xdp-kvm-host.log,7,observation,text,/usr/bin/ld: /tmp/xdp-pass-5a70ef.o: Relocations in generic ELF (EM: 247)
+m2-net-20261001/veth-advanced-xdp-kvm-host.log,8,observation,text,/usr/bin/ld: /tmp/xdp-pass-5a70ef.o: error adding symbols: file in wrong format
+m2-net-20261001/veth-advanced-xdp-kvm-host.log,9,observation,text,collect2: error: ld returned 1 exit status
+m2-net-20261001/veth-advanced-xdp-kvm-host.log,10,observation,text,clang: error: linker (via gcc) command failed with exit code 1 (use -v to see invocation)
+m2-net-20261001/veth-source-kernel-rebuild.log,156,observation,text,CC      drivers/net/net_failover.o
+m2-net-20261001/veth-source-kernel-rebuild.log,361,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#43)
+m2-net-20261001/veth-peer-final-kvm/qemu-exit-code.txt,1,observation,text,1
+m2-net-20261001/veth-peer-final-kvm/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #37 SMP PREEMPT_DYNAMIC Thu Oct  1 10:49:43 UTC 2026"
+m2-net-20261001/veth-peer-final-kvm/guest.log,348,observation,text,M2_STOCK_VERIFIER_PASS provider_fd=5
+m2-net-20261001/veth-peer-final-kvm/guest.log,348,field,provider_fd,5
+m2-net-20261001/veth-peer-final-kvm/guest.log,358,observation,text,M2_ORACLE_PASS packets=23 fault_rollback=1 component_entries=5
+m2-net-20261001/veth-peer-final-kvm/guest.log,358,field,packets,23
+m2-net-20261001/veth-peer-final-kvm/guest.log,358,field,fault_rollback,1
+m2-net-20261001/veth-peer-final-kvm/guest.log,358,field,component_entries,5
+m2-net-20261001/veth-peer-final-kvm/command.txt,1,observation,text,image=/workspaces/repository/results/m2-net-20261001/veth-final-snapshot/arch/x86/boot/bzImage
+m2-net-20261001/veth-peer-final-kvm/command.txt,1,field,image,/workspaces/repository/results/m2-net-20261001/veth-final-snapshot/arch/x86/boot/bzImage
+m2-net-20261001/veth-peer-final-kvm/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/veth-peer-final-kvm/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/veth-peer-final-kvm/command.txt,3,observation,text,run=/workspaces/repository/results/m2-net-20261001/veth-peer-final-kvm
+m2-net-20261001/veth-peer-final-kvm/command.txt,3,field,run,/workspaces/repository/results/m2-net-20261001/veth-peer-final-kvm
+m2-net-20261001/veth-advanced-xdp-kvm-2/qemu-exit-code.txt,1,observation,text,1
+m2-net-20261001/veth-advanced-xdp-kvm-2/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #38 SMP PREEMPT_DYNAMIC Thu Oct  1 10:56:57 UTC 2026"
+m2-net-20261001/veth-advanced-xdp-kvm-2/guest.log,348,observation,text,M2_STOCK_VERIFIER_PASS provider_fd=5
+m2-net-20261001/veth-advanced-xdp-kvm-2/guest.log,348,field,provider_fd,5
+m2-net-20261001/veth-advanced-xdp-kvm-2/guest.log,360,observation,text,M2_ORACLE_PASS packets=23 fault_rollback=1 component_entries=5
+m2-net-20261001/veth-advanced-xdp-kvm-2/guest.log,360,field,packets,23
+m2-net-20261001/veth-advanced-xdp-kvm-2/guest.log,360,field,fault_rollback,1
+m2-net-20261001/veth-advanced-xdp-kvm-2/guest.log,360,field,component_entries,5
+m2-net-20261001/veth-advanced-xdp-kvm-2/command.txt,1,observation,text,image=/workspaces/repository/results/m2-net-20261001/veth-advanced-snapshot/arch/x86/boot/bzImage
+m2-net-20261001/veth-advanced-xdp-kvm-2/command.txt,1,field,image,/workspaces/repository/results/m2-net-20261001/veth-advanced-snapshot/arch/x86/boot/bzImage
+m2-net-20261001/veth-advanced-xdp-kvm-2/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/veth-advanced-xdp-kvm-2/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/veth-advanced-xdp-kvm-2/command.txt,3,observation,text,run=/workspaces/repository/results/m2-net-20261001/veth-advanced-xdp-kvm-2
+m2-net-20261001/veth-advanced-xdp-kvm-2/command.txt,3,field,run,/workspaces/repository/results/m2-net-20261001/veth-advanced-xdp-kvm-2
+m2-net-20261001/bpf-dummy-abi-object-guard/command.txt,1,observation,text,"clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -DMODULE '-DKBUILD_MODNAME=""dummy""' -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/bpf-dummy-abi-object-guard/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -include /workspaces/repository/experiments/modules/net/arena-runtime.h -fpass-plugin=/workspaces/repository/results/m2-net-20261001/arena_abi_pass.so -MD -MF /workspaces/repository/results/m2-net-20261001/bpf-dummy-abi-object-guard/dummy.d -c /workspaces/repository/kernel/drivers/net/dummy.c -o /workspaces/repository/results/m2-net-20261001/bpf-dummy-abi-object-guard/dummy.o"
+m2-net-20261001/bpf-dummy-abi-object-guard/command.txt,1,field,target,bpf
+m2-net-20261001/bpf-dummy-abi-object-guard/command.txt,1,field,mcpu,v3
+m2-net-20261001/bpf-dummy-abi-object-guard/command.txt,1,field,DKBUILD_MODNAME,"""dummy"""
+m2-net-20261001/bpf-dummy-abi-object-guard/command.txt,1,field,std,gnu11
+m2-net-20261001/bpf-dummy-abi-object-guard/command.txt,1,field,fpass-plugin,/workspaces/repository/results/m2-net-20261001/arena_abi_pass.so
+m2-net-20261001/bpf-dummy-abi-object-guard/arch/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+m2-net-20261001/bpf-dummy-abi-object-guard/arch/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
+m2-net-20261001/bpf-dummy-abi-object-guard/arch/clang-version.txt,3,observation,text,Thread model: posix
+m2-net-20261001/bpf-dummy-abi-object-guard/arch/clang-version.txt,4,observation,text,InstalledDir: /usr/bin
+m2-net-20261001/bpf-dummy-abi-object-guard/arch/bounds-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/bpf-dummy-abi-object-guard/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/bpf-dummy-abi-object-guard/arch/bounds.d -S /workspaces/repository/kernel/kernel/bounds.c -o /workspaces/repository/results/m2-net-20261001/bpf-dummy-abi-object-guard/arch/bounds.s
+m2-net-20261001/bpf-dummy-abi-object-guard/arch/bounds-command.txt,1,field,target,bpf
+m2-net-20261001/bpf-dummy-abi-object-guard/arch/bounds-command.txt,1,field,mcpu,v3
+m2-net-20261001/bpf-dummy-abi-object-guard/arch/bounds-command.txt,1,field,std,gnu11
+m2-net-20261001/bpf-dummy-abi-object-guard/arch/object-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/bpf-dummy-abi-object-guard/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/bpf-dummy-abi-object-guard/arch/eventfd.d -c /workspaces/repository/kernel/fs/eventfd.c -o /workspaces/repository/results/m2-net-20261001/bpf-dummy-abi-object-guard/arch/eventfd.o
+m2-net-20261001/bpf-dummy-abi-object-guard/arch/object-command.txt,1,field,target,bpf
+m2-net-20261001/bpf-dummy-abi-object-guard/arch/object-command.txt,1,field,mcpu,v3
+m2-net-20261001/bpf-dummy-abi-object-guard/arch/object-command.txt,1,field,std,gnu11
+m2-net-20261001/bpf-dummy-abi-object-guard/arch/rq-offsets-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/bpf-dummy-abi-object-guard/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/bpf-dummy-abi-object-guard/arch/rq-offsets.d -S /workspaces/repository/kernel/kernel/sched/rq-offsets.c -o /workspaces/repository/results/m2-net-20261001/bpf-dummy-abi-object-guard/arch/rq-offsets.s
+m2-net-20261001/bpf-dummy-abi-object-guard/arch/rq-offsets-command.txt,1,field,target,bpf
+m2-net-20261001/bpf-dummy-abi-object-guard/arch/rq-offsets-command.txt,1,field,mcpu,v3
+m2-net-20261001/bpf-dummy-abi-object-guard/arch/rq-offsets-command.txt,1,field,std,gnu11
+m2-net-20261001/dummy-all-kernel-build-2.log,61,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#21)
+m2-net-20261001/takeover-source-busy/qemu-exit-code.txt,1,observation,text,1
+m2-net-20261001/takeover-source-busy/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #17 SMP PREEMPT_DYNAMIC Thu Oct  1 10:00:19 UTC 2026"
+m2-net-20261001/takeover-source-busy/guest.log,346,observation,text,M2_STOCK_VERIFIER_PASS provider_fd=5
+m2-net-20261001/takeover-source-busy/guest.log,346,field,provider_fd,5
+m2-net-20261001/takeover-source-busy/guest.log,356,observation,text,M2_ORACLE_PASS packets=20 fault_rollback=1 component_entries=5
+m2-net-20261001/takeover-source-busy/guest.log,356,field,packets,20
+m2-net-20261001/takeover-source-busy/guest.log,356,field,fault_rollback,1
+m2-net-20261001/takeover-source-busy/guest.log,356,field,component_entries,5
+m2-net-20261001/takeover-source-busy/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m2-net-20261001/takeover-source-busy/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m2-net-20261001/takeover-source-busy/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/takeover-source-busy/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/takeover-source-busy/command.txt,3,observation,text,run=/workspaces/repository/results/m2-net-20261001/takeover-source-busy
+m2-net-20261001/takeover-source-busy/command.txt,3,field,run,/workspaces/repository/results/m2-net-20261001/takeover-source-busy
+m2-net-20261001/veth-source-gro-kvm/qemu-exit-code.txt,1,observation,text,1
+m2-net-20261001/veth-source-gro-kvm/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00156-gdffaffb6e134-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #43 SMP PREEMPT_DYNAMIC Thu Oct  1 12:09:38 UTC 2026"
+m2-net-20261001/veth-source-gro-kvm/guest.log,346,observation,text,M2_STOCK_VERIFIER_PASS provider_fd=5
+m2-net-20261001/veth-source-gro-kvm/guest.log,346,field,provider_fd,5
+m2-net-20261001/veth-source-gro-kvm/guest.log,360,observation,text,M2_ORACLE_PASS packets=23 fault_rollback=1 component_entries=6
+m2-net-20261001/veth-source-gro-kvm/guest.log,360,field,packets,23
+m2-net-20261001/veth-source-gro-kvm/guest.log,360,field,fault_rollback,1
+m2-net-20261001/veth-source-gro-kvm/guest.log,360,field,component_entries,6
+m2-net-20261001/veth-source-gro-kvm/command.txt,1,observation,text,image=/workspaces/repository/results/m2-net-20261001/veth-source-snapshot/bzImage
+m2-net-20261001/veth-source-gro-kvm/command.txt,1,field,image,/workspaces/repository/results/m2-net-20261001/veth-source-snapshot/bzImage
+m2-net-20261001/veth-source-gro-kvm/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/veth-source-gro-kvm/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/veth-source-gro-kvm/command.txt,3,observation,text,run=/workspaces/repository/results/m2-net-20261001/veth-source-gro-kvm
+m2-net-20261001/veth-source-gro-kvm/command.txt,3,field,run,/workspaces/repository/results/m2-net-20261001/veth-source-gro-kvm
+m2-net-20261001/veth-version-config.log,1,observation,text,make: Entering directory '/workspaces/repository/kernel'
+m2-net-20261001/veth-version-config.log,2,observation,text,make[1]: Entering directory '/workspaces/repository/.build/kernel-x86_64'
+m2-net-20261001/veth-version-config.log,3,observation,text,#
+m2-net-20261001/veth-version-config.log,4,observation,text,# No change to .config
+m2-net-20261001/veth-version-config.log,5,observation,text,#
+m2-net-20261001/veth-version-config.log,6,observation,text,make[1]: Leaving directory '/workspaces/repository/.build/kernel-x86_64'
+m2-net-20261001/veth-version-config.log,7,observation,text,make: Leaving directory '/workspaces/repository/kernel'
+m2-net-20261001/veth-advanced-gro-kvm/qemu-exit-code.txt,1,observation,text,1
+m2-net-20261001/veth-advanced-gro-kvm/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #38 SMP PREEMPT_DYNAMIC Thu Oct  1 10:56:57 UTC 2026"
+m2-net-20261001/veth-advanced-gro-kvm/guest.log,340,observation,text,M2_STOCK_VERIFIER_PASS provider_fd=5
+m2-net-20261001/veth-advanced-gro-kvm/guest.log,340,field,provider_fd,5
+m2-net-20261001/veth-advanced-gro-kvm/guest.log,358,observation,text,M2_ORACLE_PASS packets=23 fault_rollback=1 component_entries=5
+m2-net-20261001/veth-advanced-gro-kvm/guest.log,358,field,packets,23
+m2-net-20261001/veth-advanced-gro-kvm/guest.log,358,field,fault_rollback,1
+m2-net-20261001/veth-advanced-gro-kvm/guest.log,358,field,component_entries,5
+m2-net-20261001/veth-advanced-gro-kvm/command.txt,1,observation,text,image=/workspaces/repository/results/m2-net-20261001/veth-advanced-snapshot/arch/x86/boot/bzImage
+m2-net-20261001/veth-advanced-gro-kvm/command.txt,1,field,image,/workspaces/repository/results/m2-net-20261001/veth-advanced-snapshot/arch/x86/boot/bzImage
+m2-net-20261001/veth-advanced-gro-kvm/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/veth-advanced-gro-kvm/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/veth-advanced-gro-kvm/command.txt,3,observation,text,run=/workspaces/repository/results/m2-net-20261001/veth-advanced-gro-kvm
+m2-net-20261001/veth-advanced-gro-kvm/command.txt,3,field,run,/workspaces/repository/results/m2-net-20261001/veth-advanced-gro-kvm
+m2-net-20261001/bpf-veth-ir/command.txt,1,observation,text,"clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -DPAGE_OFFSET=0UL -DMODULE '-DKBUILD_MODNAME=""veth""' -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/bpf-veth-ir/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/bpf-veth-ir/veth.d -S -emit-llvm /workspaces/repository/kernel/drivers/net/veth.c -o /workspaces/repository/results/m2-net-20261001/bpf-veth-ir/veth.ll"
+m2-net-20261001/bpf-veth-ir/command.txt,1,field,target,bpf
+m2-net-20261001/bpf-veth-ir/command.txt,1,field,mcpu,v3
+m2-net-20261001/bpf-veth-ir/command.txt,1,field,DPAGE_OFFSET,0UL
+m2-net-20261001/bpf-veth-ir/command.txt,1,field,DKBUILD_MODNAME,"""veth"""
+m2-net-20261001/bpf-veth-ir/command.txt,1,field,std,gnu11
+m2-net-20261001/bpf-veth-ir/arch/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+m2-net-20261001/bpf-veth-ir/arch/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
+m2-net-20261001/bpf-veth-ir/arch/clang-version.txt,3,observation,text,Thread model: posix
+m2-net-20261001/bpf-veth-ir/arch/clang-version.txt,4,observation,text,InstalledDir: /usr/bin
+m2-net-20261001/bpf-veth-ir/arch/bounds-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/bpf-veth-ir/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/bpf-veth-ir/arch/bounds.d -S /workspaces/repository/kernel/kernel/bounds.c -o /workspaces/repository/results/m2-net-20261001/bpf-veth-ir/arch/bounds.s
+m2-net-20261001/bpf-veth-ir/arch/bounds-command.txt,1,field,target,bpf
+m2-net-20261001/bpf-veth-ir/arch/bounds-command.txt,1,field,mcpu,v3
+m2-net-20261001/bpf-veth-ir/arch/bounds-command.txt,1,field,std,gnu11
+m2-net-20261001/bpf-veth-ir/arch/ir-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/bpf-veth-ir/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/bpf-veth-ir/arch/eventfd.d -S -emit-llvm /workspaces/repository/kernel/fs/eventfd.c -o /workspaces/repository/results/m2-net-20261001/bpf-veth-ir/arch/eventfd.ll
+m2-net-20261001/bpf-veth-ir/arch/ir-command.txt,1,field,target,bpf
+m2-net-20261001/bpf-veth-ir/arch/ir-command.txt,1,field,mcpu,v3
+m2-net-20261001/bpf-veth-ir/arch/ir-command.txt,1,field,std,gnu11
+m2-net-20261001/bpf-veth-ir/arch/rq-offsets-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m2-net-20261001/bpf-veth-ir/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m2-net-20261001/bpf-veth-ir/arch/rq-offsets.d -S /workspaces/repository/kernel/kernel/sched/rq-offsets.c -o /workspaces/repository/results/m2-net-20261001/bpf-veth-ir/arch/rq-offsets.s
+m2-net-20261001/bpf-veth-ir/arch/rq-offsets-command.txt,1,field,target,bpf
+m2-net-20261001/bpf-veth-ir/arch/rq-offsets-command.txt,1,field,mcpu,v3
+m2-net-20261001/bpf-veth-ir/arch/rq-offsets-command.txt,1,field,std,gnu11
+m2-net-20261001/veth-warning-image-build-2.log,69,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#35)
+m2-net-20261001/native-btf-retry/qemu-exit-code.txt,1,observation,text,1
+m2-net-20261001/native-btf-retry/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00119-ge5f1ed9f621a-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #6 SMP PREEMPT_DYNAMIC Thu Oct  1 09:19:05 UTC 2026"
+m2-net-20261001/native-btf-retry/guest.log,340,observation,text,Error: Unknown device type.
+m2-net-20261001/native-btf-retry/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m2-net-20261001/native-btf-retry/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m2-net-20261001/native-btf-retry/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/native-btf-retry/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m2-net-20261001/native-btf-retry/command.txt,3,observation,text,run=/workspaces/repository/results/m2-net-20261001/native-btf-retry
+m2-net-20261001/native-btf-retry/command.txt,3,field,run,/workspaces/repository/results/m2-net-20261001/native-btf-retry

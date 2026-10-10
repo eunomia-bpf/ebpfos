@@ -5,7 +5,3 @@ m1-foreign-20261001/lowering.log,34,field,load-pass-plugin,/workspaces/repositor
 m1-foreign-20261001/lowering.log,34,field,passes,"ebpfos-foreign-handles,verify"
 m1-foreign-20261001/lowering.log,43,observation,text,"#8 0x00007c76bd0b6f5d (anonymous namespace)::ForeignHandles::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) foreign_handle_pass.cpp:0:0"
 m1-foreign-20261001/lowering.log,44,observation,text,"#9 0x00007c76bd0b49b4 llvm::detail::PassModel<llvm::Module, (anonymous namespace)::ForeignHandles, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) foreign_handle_pass.cpp:0:0"
-m1-foreign-20261001/front-end.log,1,observation,text,compile_exit=0 source=drivers/block/brd.c out=/workspaces/repository/results/m1-foreign-20261001/source
-m1-foreign-20261001/front-end.log,1,field,compile_exit,0
-m1-foreign-20261001/front-end.log,1,field,source,drivers/block/brd.c
-m1-foreign-20261001/front-end.log,1,field,out,/workspaces/repository/results/m1-foreign-20261001/source

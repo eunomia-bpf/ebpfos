@@ -1,36 +1,13 @@
 member,line_in_preview,record,key,value
-m3-batch-raise-20261001/compile-trial.log,7,observation,text,"subprocess.run(command, stdout=log, stderr=subprocess.STDOUT,"
-m3-batch-raise-20261001/compile-trial.log,7,field,stdout,"log,"
-m3-batch-raise-20261001/compile-trial.log,7,field,stderr,"subprocess.STDOUT,"
-m3-batch-raise-20261001/compile-trial.log,10,observation,text,"subprocess.CalledProcessError: Command '['nice', '-n', '10', 'make', '-C', '/workspaces/repository/kernel', 'O=/workspaces/repository/.build/kernel-x86_64', '-j4', 'bzImage', 'modules']' returned non-zero exit status 2."
-m3-batch-raise-20261001/compile-trial.log,10,field,O,"/workspaces/repository/.build/kernel-x86_64',"
-m3-batch-raise-20261001/mem-enabled.log,1,observation,text,compile_exit=1 source=drivers/char/mem.c out=/workspaces/repository/results/m3-batch-raise-20261001/mem-enabled
-m3-batch-raise-20261001/mem-enabled.log,1,field,compile_exit,1
-m3-batch-raise-20261001/mem-enabled.log,1,field,source,drivers/char/mem.c
-m3-batch-raise-20261001/mem-enabled.log,1,field,out,/workspaces/repository/results/m3-batch-raise-20261001/mem-enabled
 m3-batch-raise-20261001/final-batch.log,1,observation,text,compile drivers/block/brd.c: pass
 m3-batch-raise-20261001/final-batch.log,2,observation,text,compile drivers/net/dummy.c: pass
 m3-batch-raise-20261001/final-batch.log,3,observation,text,compile drivers/net/veth.c: pass
 m3-batch-raise-20261001/final-batch.log,6,observation,text,compile drivers/char/hw_random/core.c: pass
 m3-batch-raise-20261001/final-batch.log,7,observation,text,compile drivers/char/mem.c: pass
-m3-batch-raise-20261001/final-batch.log,13,observation,text,kvm char: rc=0
-m3-batch-raise-20261001/final-batch.log,13,field,rc,0
-m3-batch-raise-20261001/final-batch.log,14,observation,text,kvm dummy: rc=0
-m3-batch-raise-20261001/final-batch.log,14,field,rc,0
-m3-batch-raise-20261001/final-batch.log,15,observation,text,kvm veth: rc=0
-m3-batch-raise-20261001/final-batch.log,15,field,rc,0
-m3-batch-raise-20261001/final-batch.log,16,observation,text,kvm null_blk: rc=0
-m3-batch-raise-20261001/final-batch.log,16,field,rc,0
-m3-batch-raise-20261001/final-batch.log,17,observation,text,candidates=19 complete=6
-m3-batch-raise-20261001/final-batch.log,17,field,candidates,19
-m3-batch-raise-20261001/final-batch.log,17,field,complete,6
 m3-batch-raise-20261001/compile-trial2.log,1,observation,text,compile drivers/block/brd.c: pass
 m3-batch-raise-20261001/compile-trial2.log,2,observation,text,compile drivers/net/dummy.c: pass
 m3-batch-raise-20261001/compile-trial2.log,3,observation,text,compile drivers/net/veth.c: pass
 m3-batch-raise-20261001/compile-trial2.log,6,observation,text,compile drivers/char/hw_random/core.c: pass
-m3-batch-raise-20261001/compile-trial2.log,13,observation,text,candidates=19 complete=0
-m3-batch-raise-20261001/compile-trial2.log,13,field,candidates,19
-m3-batch-raise-20261001/compile-trial2.log,13,field,complete,0
 m3-batch-raise-20261001/compile-trial5.tsv,0,table,rows_excluding_header,19
 m3-batch-raise-20261001/compile-trial5.tsv,1,table_row,columns,"{""kind"": ""module"", ""candidate"": ""drivers/block/brd"", ""source"": ""drivers/block/brd.c"", ""shared_build"": ""m"", ""tu_compile"": ""pass"", ""package_compile"": ""not_run"", ""load"": ""not_run"", ""takeover"": ""not_run"", ""first_failure"": ""unmapped_method_imports"", ""evidence"": ""results/m3-batch-raise-20261001/compile-trial5/source/drivers/block/brd;results/m3-batch-raise-20261001/compile-trial5/package-probe/drivers/block/brd""}"
 m3-batch-raise-20261001/compile-trial5.tsv,2,table_row,columns,"{""kind"": ""module"", ""candidate"": ""drivers/net/dummy"", ""source"": ""drivers/net/dummy.c"", ""shared_build"": ""m"", ""tu_compile"": ""pass"", ""package_compile"": ""not_run"", ""load"": ""not_run"", ""takeover"": ""not_run"", ""first_failure"": """", ""evidence"": ""results/m3-batch-raise-20261001/compile-trial5/source/drivers/net/dummy""}"
@@ -52,42 +29,11 @@ m3-batch-raise-20261001/compile-trial5.tsv,17,table_row,columns,"{""kind"": ""fi
 m3-batch-raise-20261001/compile-trial5.tsv,18,table_row,columns,"{""kind"": ""file_class"", ""candidate"": ""drivers/char/virtio_console.c:port_fops"", ""source"": ""drivers/char/virtio_console.c"", ""shared_build"": ""vmlinux"", ""tu_compile"": ""fail"", ""package_compile"": ""not_run"", ""load"": ""not_run"", ""takeover"": ""not_run"", ""first_failure"": ""bpf_codegen"", ""evidence"": ""results/m3-batch-raise-20261001/compile-trial5/source/drivers/char/virtio_console""}"
 m3-batch-raise-20261001/compile-trial5.tsv,19,table_row,columns,"{""kind"": ""module"", ""candidate"": ""drivers/block/null_blk"", ""source"": ""drivers/block/null_blk/main.c"", ""shared_build"": ""m"", ""tu_compile"": ""fail"", ""package_compile"": ""not_run"", ""load"": ""not_run"", ""takeover"": ""not_run"", ""first_failure"": ""bpf_codegen"", ""evidence"": ""results/m3-batch-raise-20261001/compile-trial5/source/drivers/block/null_blk/main""}"
 m3-batch-raise-20261001/compile-trial3/planner-coverage.tsv,0,limitation,table,truncated preview; not a complete table
-m3-batch-raise-20261001/compile-trial3/inputs.txt,1,observation,text,planner_sha256=baaef0a6ea5eea6a60479ff9d87395dcd692ffd4e98d399b69d7a917ec66b716
-m3-batch-raise-20261001/compile-trial3/inputs.txt,1,field,planner_sha256,baaef0a6ea5eea6a60479ff9d87395dcd692ffd4e98d399b69d7a917ec66b716
-m3-batch-raise-20261001/compile-trial3/inputs.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
-m3-batch-raise-20261001/compile-trial3/inputs.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
 m3-batch-raise-20261001/compile-trial3/inputs.txt,3,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 m3-batch-raise-20261001/compile-trial2/planner-coverage.tsv,0,limitation,table,truncated preview; not a complete table
-m3-batch-raise-20261001/compile-trial2/inputs.txt,1,observation,text,planner_sha256=baaef0a6ea5eea6a60479ff9d87395dcd692ffd4e98d399b69d7a917ec66b716
-m3-batch-raise-20261001/compile-trial2/inputs.txt,1,field,planner_sha256,baaef0a6ea5eea6a60479ff9d87395dcd692ffd4e98d399b69d7a917ec66b716
-m3-batch-raise-20261001/compile-trial2/inputs.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
-m3-batch-raise-20261001/compile-trial2/inputs.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
 m3-batch-raise-20261001/compile-trial2/inputs.txt,3,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
-m3-batch-raise-20261001/mem-only.log,1,observation,text,compile_exit=1 source=drivers/char/mem.c out=/workspaces/repository/results/m3-batch-raise-20261001/mem-only
-m3-batch-raise-20261001/mem-only.log,1,field,compile_exit,1
-m3-batch-raise-20261001/mem-only.log,1,field,source,drivers/char/mem.c
-m3-batch-raise-20261001/mem-only.log,1,field,out,/workspaces/repository/results/m3-batch-raise-20261001/mem-only
 m3-batch-raise-20261001/compile-trial4/planner-coverage.tsv,0,limitation,table,truncated preview; not a complete table
-m3-batch-raise-20261001/compile-trial4/inputs.txt,1,observation,text,planner_sha256=baaef0a6ea5eea6a60479ff9d87395dcd692ffd4e98d399b69d7a917ec66b716
-m3-batch-raise-20261001/compile-trial4/inputs.txt,1,field,planner_sha256,baaef0a6ea5eea6a60479ff9d87395dcd692ffd4e98d399b69d7a917ec66b716
-m3-batch-raise-20261001/compile-trial4/inputs.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
-m3-batch-raise-20261001/compile-trial4/inputs.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
 m3-batch-raise-20261001/compile-trial4/inputs.txt,3,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
-m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/mem_fops/kbuild-metadata.txt,2,observation,text,"-DKBUILD_MODFILE=""drivers/char/mem"""
-m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/mem_fops/kbuild-metadata.txt,2,field,DKBUILD_MODFILE,"""drivers/char/mem"""
-m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/mem_fops/kbuild-metadata.txt,3,observation,text,"-DKBUILD_BASENAME=""mem"""
-m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/mem_fops/kbuild-metadata.txt,3,field,DKBUILD_BASENAME,"""mem"""
-m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/mem_fops/kbuild-metadata.txt,4,observation,text,"-DKBUILD_MODNAME=""mem"""
-m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/mem_fops/kbuild-metadata.txt,4,field,DKBUILD_MODNAME,"""mem"""
-m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/mem_fops/kbuild-metadata.txt,5,observation,text,-D__KBUILD_MODNAME=mem
-m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/mem_fops/kbuild-metadata.txt,5,field,D__KBUILD_MODNAME,mem
-m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/mem_fops/scaffold.log,1,observation,text,compile_exit=0
-m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/mem_fops/scaffold.log,1,field,compile_exit,0
-m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/mem_fops/compile.log,103,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
-m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/mem_fops/batch-runner.log,1,observation,text,compile_exit=0 source=drivers/char/mem.c out=/workspaces/repository/results/m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/mem_fops
-m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/mem_fops/batch-runner.log,1,field,compile_exit,0
-m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/mem_fops/batch-runner.log,1,field,source,drivers/char/mem.c
-m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/mem_fops/batch-runner.log,1,field,out,/workspaces/repository/results/m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/mem_fops
 m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/mem_fops/batch-command.json,0,json,.length,14
 m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/mem_fops/batch-command.json,0,json,[0],/usr/bin/python3
 m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/mem_fops/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/arch/ebpf/compile-source.py
@@ -112,7 +58,6 @@ m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/mem_fops/command
 m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/mem_fops/command.txt,1,field,DKBUILD_MODNAME,"""mem"""
 m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/mem_fops/command.txt,1,field,D__KBUILD_MODNAME,mem
 m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/mem_fops/command.txt,1,field,fpass-plugin,/workspaces/repository/results/m3-batch-raise-20261001/compile-trial4/arena_abi_pass.so
-m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/mem_fops/compile-attempt-0.log,103,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/mem_fops/arch/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/mem_fops/arch/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/mem_fops/arch/clang-version.txt,3,observation,text,Thread model: posix
@@ -129,25 +74,10 @@ m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/mem_fops/arch/rq
 m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/mem_fops/arch/rq-offsets-command.txt,1,field,target,bpf
 m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/mem_fops/arch/rq-offsets-command.txt,1,field,mcpu,v3
 m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/mem_fops/arch/rq-offsets-command.txt,1,field,std,gnu11
-m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/port_fops/kbuild-metadata.txt,2,observation,text,"-DKBUILD_MODFILE=""drivers/char/mem"""
-m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/port_fops/kbuild-metadata.txt,2,field,DKBUILD_MODFILE,"""drivers/char/mem"""
-m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/port_fops/kbuild-metadata.txt,3,observation,text,"-DKBUILD_BASENAME=""mem"""
-m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/port_fops/kbuild-metadata.txt,3,field,DKBUILD_BASENAME,"""mem"""
-m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/port_fops/kbuild-metadata.txt,4,observation,text,"-DKBUILD_MODNAME=""mem"""
-m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/port_fops/kbuild-metadata.txt,4,field,DKBUILD_MODNAME,"""mem"""
-m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/port_fops/kbuild-metadata.txt,5,observation,text,-D__KBUILD_MODNAME=mem
-m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/port_fops/kbuild-metadata.txt,5,field,D__KBUILD_MODNAME,mem
-m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/port_fops/scaffold.log,1,observation,text,compile_exit=0
-m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/port_fops/scaffold.log,1,field,compile_exit,0
-m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/port_fops/compile.log,103,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/port_fops/compile.log,110,observation,text,/workspaces/repository/kernel/drivers/char/mem.c:381:7: error: call to undeclared function '__put_user'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
 m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/port_fops/compile.log,117,observation,text,/workspaces/repository/kernel/drivers/char/mem.c:381:18: error: call to undeclared function 'inb'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
 m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/port_fops/compile.log,120,observation,text,/workspaces/repository/kernel/drivers/char/mem.c:401:7: error: call to undeclared function '__get_user'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
 m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/port_fops/compile.log,123,observation,text,/workspaces/repository/kernel/drivers/char/mem.c:406:3: error: call to undeclared function 'outb'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/port_fops/batch-runner.log,1,observation,text,compile_exit=1 source=drivers/char/mem.c out=/workspaces/repository/results/m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/port_fops
-m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/port_fops/batch-runner.log,1,field,compile_exit,1
-m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/port_fops/batch-runner.log,1,field,source,drivers/char/mem.c
-m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/port_fops/batch-runner.log,1,field,out,/workspaces/repository/results/m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/port_fops
 m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/port_fops/batch-command.json,0,json,.length,14
 m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/port_fops/batch-command.json,0,json,[0],/usr/bin/python3
 m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/port_fops/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/arch/ebpf/compile-source.py
@@ -172,7 +102,6 @@ m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/port_fops/comman
 m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/port_fops/command.txt,1,field,DKBUILD_MODNAME,"""mem"""
 m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/port_fops/command.txt,1,field,D__KBUILD_MODNAME,mem
 m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/port_fops/command.txt,1,field,fpass-plugin,/workspaces/repository/results/m3-batch-raise-20261001/compile-trial4/arena_abi_pass.so
-m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/port_fops/compile-attempt-0.log,103,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/port_fops/compile-attempt-0.log,110,observation,text,/workspaces/repository/kernel/drivers/char/mem.c:381:7: error: call to undeclared function '__put_user'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
 m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/port_fops/compile-attempt-0.log,117,observation,text,/workspaces/repository/kernel/drivers/char/mem.c:381:18: error: call to undeclared function 'inb'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
 m3-batch-raise-20261001/compile-trial4/class/drivers/char/mem.c/port_fops/compile-attempt-0.log,120,observation,text,/workspaces/repository/kernel/drivers/char/mem.c:401:7: error: call to undeclared function '__get_user'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
@@ -213,17 +142,6 @@ m3-batch-raise-20261001/compile-trial4.tsv,16,table_row,columns,"{""kind"": ""fi
 m3-batch-raise-20261001/compile-trial4.tsv,17,table_row,columns,"{""kind"": ""file_class"", ""candidate"": ""drivers/char/virtio_console.c:port_debugfs_fops"", ""source"": ""drivers/char/virtio_console.c"", ""shared_build"": ""vmlinux"", ""tu_compile"": ""fail"", ""package_compile"": ""not_run"", ""load"": ""not_run"", ""takeover"": ""not_run"", ""first_failure"": ""bpf_codegen"", ""evidence"": ""results/m3-batch-raise-20261001/compile-trial4/source/drivers/char/virtio_console""}"
 m3-batch-raise-20261001/compile-trial4.tsv,18,table_row,columns,"{""kind"": ""file_class"", ""candidate"": ""drivers/char/virtio_console.c:port_fops"", ""source"": ""drivers/char/virtio_console.c"", ""shared_build"": ""vmlinux"", ""tu_compile"": ""fail"", ""package_compile"": ""not_run"", ""load"": ""not_run"", ""takeover"": ""not_run"", ""first_failure"": ""bpf_codegen"", ""evidence"": ""results/m3-batch-raise-20261001/compile-trial4/source/drivers/char/virtio_console""}"
 m3-batch-raise-20261001/compile-trial4.tsv,19,table_row,columns,"{""kind"": ""module"", ""candidate"": ""drivers/block/null_blk"", ""source"": ""drivers/block/null_blk/main.c"", ""shared_build"": ""m"", ""tu_compile"": ""fail"", ""package_compile"": ""not_run"", ""load"": ""not_run"", ""takeover"": ""not_run"", ""first_failure"": ""bpf_codegen"", ""evidence"": ""results/m3-batch-raise-20261001/compile-trial4/source/drivers/block/null_blk/main""}"
-m3-batch-raise-20261001/mem-only/kbuild-metadata.txt,2,observation,text,"-DKBUILD_MODFILE=""drivers/char/mem"""
-m3-batch-raise-20261001/mem-only/kbuild-metadata.txt,2,field,DKBUILD_MODFILE,"""drivers/char/mem"""
-m3-batch-raise-20261001/mem-only/kbuild-metadata.txt,3,observation,text,"-DKBUILD_BASENAME=""mem"""
-m3-batch-raise-20261001/mem-only/kbuild-metadata.txt,3,field,DKBUILD_BASENAME,"""mem"""
-m3-batch-raise-20261001/mem-only/kbuild-metadata.txt,4,observation,text,"-DKBUILD_MODNAME=""mem"""
-m3-batch-raise-20261001/mem-only/kbuild-metadata.txt,4,field,DKBUILD_MODNAME,"""mem"""
-m3-batch-raise-20261001/mem-only/kbuild-metadata.txt,5,observation,text,-D__KBUILD_MODNAME=mem
-m3-batch-raise-20261001/mem-only/kbuild-metadata.txt,5,field,D__KBUILD_MODNAME,mem
-m3-batch-raise-20261001/mem-only/scaffold.log,1,observation,text,compile_exit=0
-m3-batch-raise-20261001/mem-only/scaffold.log,1,field,compile_exit,0
-m3-batch-raise-20261001/mem-only/compile.log,103,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 m3-batch-raise-20261001/mem-only/compile.log,117,observation,text,"/workspaces/repository/kernel/drivers/char/mem.c:448:9: error: 0x5c592a08b390: i64 = GlobalAddress<ptr @splice_from_pipe> 0, kernel/drivers/char/mem.c:448:9 too many arguments"
 m3-batch-raise-20261001/mem-only/compile.log,120,observation,text,11 warnings and 1 error generated.
 m3-batch-raise-20261001/mem-only/command.txt,1,observation,text,"clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m3-batch-raise-20261001/mem-only/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h '-DKBUILD_MODFILE=""drivers/char/mem""' '-DKBUILD_BASENAME=""mem""' '-DKBUILD_MODNAME=""mem""' -D__KBUILD_MODNAME=mem -MD -MF /workspaces/repository/results/m3-batch-raise-20261001/mem-only/source.d -c /workspaces/repository/kernel/drivers/char/mem.c -o /workspaces/repository/results/m3-batch-raise-20261001/mem-only/source.o"
@@ -234,7 +152,6 @@ m3-batch-raise-20261001/mem-only/command.txt,1,field,DKBUILD_MODFILE,"""drivers/
 m3-batch-raise-20261001/mem-only/command.txt,1,field,DKBUILD_BASENAME,"""mem"""
 m3-batch-raise-20261001/mem-only/command.txt,1,field,DKBUILD_MODNAME,"""mem"""
 m3-batch-raise-20261001/mem-only/command.txt,1,field,D__KBUILD_MODNAME,mem
-m3-batch-raise-20261001/mem-only/compile-attempt-0.log,103,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 m3-batch-raise-20261001/mem-only/compile-attempt-0.log,117,observation,text,"/workspaces/repository/kernel/drivers/char/mem.c:448:9: error: 0x5c592a08b390: i64 = GlobalAddress<ptr @splice_from_pipe> 0, kernel/drivers/char/mem.c:448:9 too many arguments"
 m3-batch-raise-20261001/mem-only/compile-attempt-0.log,120,observation,text,11 warnings and 1 error generated.
 m3-batch-raise-20261001/mem-only/arch/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
@@ -258,28 +175,11 @@ m3-batch-raise-20261001/compile-trial4.log,2,observation,text,compile drivers/ne
 m3-batch-raise-20261001/compile-trial4.log,3,observation,text,compile drivers/net/veth.c: pass
 m3-batch-raise-20261001/compile-trial4.log,6,observation,text,compile drivers/char/hw_random/core.c: pass
 m3-batch-raise-20261001/compile-trial4.log,7,observation,text,compile drivers/char/mem.c: pass
-m3-batch-raise-20261001/compile-trial4.log,13,observation,text,candidates=19 complete=0
-m3-batch-raise-20261001/compile-trial4.log,13,field,candidates,19
-m3-batch-raise-20261001/compile-trial4.log,13,field,complete,0
 m3-batch-raise-20261001/compile-trial3.log,1,observation,text,compile drivers/block/brd.c: pass
 m3-batch-raise-20261001/compile-trial3.log,2,observation,text,compile drivers/net/dummy.c: pass
 m3-batch-raise-20261001/compile-trial3.log,3,observation,text,compile drivers/net/veth.c: pass
 m3-batch-raise-20261001/compile-trial3.log,6,observation,text,compile drivers/char/hw_random/core.c: pass
 m3-batch-raise-20261001/compile-trial3.log,7,observation,text,compile drivers/char/mem.c: pass
-m3-batch-raise-20261001/compile-trial3.log,13,observation,text,candidates=19 complete=0
-m3-batch-raise-20261001/compile-trial3.log,13,field,candidates,19
-m3-batch-raise-20261001/compile-trial3.log,13,field,complete,0
-m3-batch-raise-20261001/mem-enabled/kbuild-metadata.txt,2,observation,text,"-DKBUILD_MODFILE=""drivers/char/mem"""
-m3-batch-raise-20261001/mem-enabled/kbuild-metadata.txt,2,field,DKBUILD_MODFILE,"""drivers/char/mem"""
-m3-batch-raise-20261001/mem-enabled/kbuild-metadata.txt,3,observation,text,"-DKBUILD_BASENAME=""mem"""
-m3-batch-raise-20261001/mem-enabled/kbuild-metadata.txt,3,field,DKBUILD_BASENAME,"""mem"""
-m3-batch-raise-20261001/mem-enabled/kbuild-metadata.txt,4,observation,text,"-DKBUILD_MODNAME=""mem"""
-m3-batch-raise-20261001/mem-enabled/kbuild-metadata.txt,4,field,DKBUILD_MODNAME,"""mem"""
-m3-batch-raise-20261001/mem-enabled/kbuild-metadata.txt,5,observation,text,-D__KBUILD_MODNAME=mem
-m3-batch-raise-20261001/mem-enabled/kbuild-metadata.txt,5,field,D__KBUILD_MODNAME,mem
-m3-batch-raise-20261001/mem-enabled/scaffold.log,1,observation,text,compile_exit=0
-m3-batch-raise-20261001/mem-enabled/scaffold.log,1,field,compile_exit,0
-m3-batch-raise-20261001/mem-enabled/compile.log,103,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 m3-batch-raise-20261001/mem-enabled/compile.log,110,observation,text,/workspaces/repository/kernel/drivers/char/mem.c:381:7: error: call to undeclared function '__put_user'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
 m3-batch-raise-20261001/mem-enabled/compile.log,117,observation,text,/workspaces/repository/kernel/drivers/char/mem.c:381:18: error: call to undeclared function 'inb'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
 m3-batch-raise-20261001/mem-enabled/compile.log,120,observation,text,/workspaces/repository/kernel/drivers/char/mem.c:401:7: error: call to undeclared function '__get_user'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
@@ -292,7 +192,6 @@ m3-batch-raise-20261001/mem-enabled/command.txt,1,field,DKBUILD_MODFILE,"""drive
 m3-batch-raise-20261001/mem-enabled/command.txt,1,field,DKBUILD_BASENAME,"""mem"""
 m3-batch-raise-20261001/mem-enabled/command.txt,1,field,DKBUILD_MODNAME,"""mem"""
 m3-batch-raise-20261001/mem-enabled/command.txt,1,field,D__KBUILD_MODNAME,mem
-m3-batch-raise-20261001/mem-enabled/compile-attempt-0.log,103,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 m3-batch-raise-20261001/mem-enabled/compile-attempt-0.log,110,observation,text,/workspaces/repository/kernel/drivers/char/mem.c:381:7: error: call to undeclared function '__put_user'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
 m3-batch-raise-20261001/mem-enabled/compile-attempt-0.log,117,observation,text,/workspaces/repository/kernel/drivers/char/mem.c:381:18: error: call to undeclared function 'inb'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
 m3-batch-raise-20261001/mem-enabled/compile-attempt-0.log,120,observation,text,/workspaces/repository/kernel/drivers/char/mem.c:401:7: error: call to undeclared function '__get_user'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
@@ -314,26 +213,7 @@ m3-batch-raise-20261001/mem-enabled/arch/rq-offsets-command.txt,1,field,target,b
 m3-batch-raise-20261001/mem-enabled/arch/rq-offsets-command.txt,1,field,mcpu,v3
 m3-batch-raise-20261001/mem-enabled/arch/rq-offsets-command.txt,1,field,std,gnu11
 m3-batch-raise-20261001/compile-trial5/planner-coverage.tsv,0,limitation,table,truncated preview; not a complete table
-m3-batch-raise-20261001/compile-trial5/inputs.txt,1,observation,text,planner_sha256=baaef0a6ea5eea6a60479ff9d87395dcd692ffd4e98d399b69d7a917ec66b716
-m3-batch-raise-20261001/compile-trial5/inputs.txt,1,field,planner_sha256,baaef0a6ea5eea6a60479ff9d87395dcd692ffd4e98d399b69d7a917ec66b716
-m3-batch-raise-20261001/compile-trial5/inputs.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
-m3-batch-raise-20261001/compile-trial5/inputs.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
 m3-batch-raise-20261001/compile-trial5/inputs.txt,3,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
-m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/mem_fops/kbuild-metadata.txt,2,observation,text,"-DKBUILD_MODFILE=""drivers/char/mem"""
-m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/mem_fops/kbuild-metadata.txt,2,field,DKBUILD_MODFILE,"""drivers/char/mem"""
-m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/mem_fops/kbuild-metadata.txt,3,observation,text,"-DKBUILD_BASENAME=""mem"""
-m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/mem_fops/kbuild-metadata.txt,3,field,DKBUILD_BASENAME,"""mem"""
-m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/mem_fops/kbuild-metadata.txt,4,observation,text,"-DKBUILD_MODNAME=""mem"""
-m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/mem_fops/kbuild-metadata.txt,4,field,DKBUILD_MODNAME,"""mem"""
-m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/mem_fops/kbuild-metadata.txt,5,observation,text,-D__KBUILD_MODNAME=mem
-m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/mem_fops/kbuild-metadata.txt,5,field,D__KBUILD_MODNAME,mem
-m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/mem_fops/scaffold.log,1,observation,text,compile_exit=0
-m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/mem_fops/scaffold.log,1,field,compile_exit,0
-m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/mem_fops/compile.log,103,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
-m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/mem_fops/batch-runner.log,1,observation,text,compile_exit=0 source=drivers/char/mem.c out=/workspaces/repository/results/m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/mem_fops
-m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/mem_fops/batch-runner.log,1,field,compile_exit,0
-m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/mem_fops/batch-runner.log,1,field,source,drivers/char/mem.c
-m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/mem_fops/batch-runner.log,1,field,out,/workspaces/repository/results/m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/mem_fops
 m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/mem_fops/batch-command.json,0,json,.length,14
 m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/mem_fops/batch-command.json,0,json,[0],/usr/bin/python3
 m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/mem_fops/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/arch/ebpf/compile-source.py
@@ -358,7 +238,6 @@ m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/mem_fops/command
 m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/mem_fops/command.txt,1,field,DKBUILD_MODNAME,"""mem"""
 m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/mem_fops/command.txt,1,field,D__KBUILD_MODNAME,mem
 m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/mem_fops/command.txt,1,field,fpass-plugin,/workspaces/repository/results/m3-batch-raise-20261001/compile-trial5/arena_abi_pass.so
-m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/mem_fops/compile-attempt-0.log,103,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/mem_fops/arch/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/mem_fops/arch/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/mem_fops/arch/clang-version.txt,3,observation,text,Thread model: posix
@@ -375,25 +254,10 @@ m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/mem_fops/arch/rq
 m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/mem_fops/arch/rq-offsets-command.txt,1,field,target,bpf
 m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/mem_fops/arch/rq-offsets-command.txt,1,field,mcpu,v3
 m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/mem_fops/arch/rq-offsets-command.txt,1,field,std,gnu11
-m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/port_fops/kbuild-metadata.txt,2,observation,text,"-DKBUILD_MODFILE=""drivers/char/mem"""
-m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/port_fops/kbuild-metadata.txt,2,field,DKBUILD_MODFILE,"""drivers/char/mem"""
-m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/port_fops/kbuild-metadata.txt,3,observation,text,"-DKBUILD_BASENAME=""mem"""
-m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/port_fops/kbuild-metadata.txt,3,field,DKBUILD_BASENAME,"""mem"""
-m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/port_fops/kbuild-metadata.txt,4,observation,text,"-DKBUILD_MODNAME=""mem"""
-m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/port_fops/kbuild-metadata.txt,4,field,DKBUILD_MODNAME,"""mem"""
-m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/port_fops/kbuild-metadata.txt,5,observation,text,-D__KBUILD_MODNAME=mem
-m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/port_fops/kbuild-metadata.txt,5,field,D__KBUILD_MODNAME,mem
-m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/port_fops/scaffold.log,1,observation,text,compile_exit=0
-m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/port_fops/scaffold.log,1,field,compile_exit,0
-m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/port_fops/compile.log,103,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/port_fops/compile.log,110,observation,text,/workspaces/repository/kernel/drivers/char/mem.c:381:7: error: call to undeclared function '__put_user'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
 m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/port_fops/compile.log,117,observation,text,/workspaces/repository/kernel/drivers/char/mem.c:381:18: error: call to undeclared function 'inb'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
 m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/port_fops/compile.log,120,observation,text,/workspaces/repository/kernel/drivers/char/mem.c:401:7: error: call to undeclared function '__get_user'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
 m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/port_fops/compile.log,123,observation,text,/workspaces/repository/kernel/drivers/char/mem.c:406:3: error: call to undeclared function 'outb'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/port_fops/batch-runner.log,1,observation,text,compile_exit=1 source=drivers/char/mem.c out=/workspaces/repository/results/m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/port_fops
-m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/port_fops/batch-runner.log,1,field,compile_exit,1
-m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/port_fops/batch-runner.log,1,field,source,drivers/char/mem.c
-m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/port_fops/batch-runner.log,1,field,out,/workspaces/repository/results/m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/port_fops
 m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/port_fops/batch-command.json,0,json,.length,14
 m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/port_fops/batch-command.json,0,json,[0],/usr/bin/python3
 m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/port_fops/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/arch/ebpf/compile-source.py
@@ -418,7 +282,6 @@ m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/port_fops/comman
 m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/port_fops/command.txt,1,field,DKBUILD_MODNAME,"""mem"""
 m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/port_fops/command.txt,1,field,D__KBUILD_MODNAME,mem
 m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/port_fops/command.txt,1,field,fpass-plugin,/workspaces/repository/results/m3-batch-raise-20261001/compile-trial5/arena_abi_pass.so
-m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/port_fops/compile-attempt-0.log,103,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/port_fops/compile-attempt-0.log,110,observation,text,/workspaces/repository/kernel/drivers/char/mem.c:381:7: error: call to undeclared function '__put_user'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
 m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/port_fops/compile-attempt-0.log,117,observation,text,/workspaces/repository/kernel/drivers/char/mem.c:381:18: error: call to undeclared function 'inb'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
 m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/port_fops/compile-attempt-0.log,120,observation,text,/workspaces/repository/kernel/drivers/char/mem.c:401:7: error: call to undeclared function '__get_user'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
@@ -439,10 +302,6 @@ m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/port_fops/arch/r
 m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/port_fops/arch/rq-offsets-command.txt,1,field,target,bpf
 m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/port_fops/arch/rq-offsets-command.txt,1,field,mcpu,v3
 m3-batch-raise-20261001/compile-trial5/class/drivers/char/mem.c/port_fops/arch/rq-offsets-command.txt,1,field,std,gnu11
-m3-batch-raise-20261001/compile-trial5/package-probe/drivers/char/mem.c/mem_fops/source-runner.log,1,observation,text,compile_exit=0 source=drivers/char/mem.c out=/workspaces/repository/results/m3-batch-raise-20261001/compile-trial5/package-probe/drivers/char/mem.c/mem_fops/source
-m3-batch-raise-20261001/compile-trial5/package-probe/drivers/char/mem.c/mem_fops/source-runner.log,1,field,compile_exit,0
-m3-batch-raise-20261001/compile-trial5/package-probe/drivers/char/mem.c/mem_fops/source-runner.log,1,field,source,drivers/char/mem.c
-m3-batch-raise-20261001/compile-trial5/package-probe/drivers/char/mem.c/mem_fops/source-runner.log,1,field,out,/workspaces/repository/results/m3-batch-raise-20261001/compile-trial5/package-probe/drivers/char/mem.c/mem_fops/source
 m3-batch-raise-20261001/compile-trial5/package-probe/drivers/char/mem.c/mem_fops/batch-command.json,0,json,.length,14
 m3-batch-raise-20261001/compile-trial5/package-probe/drivers/char/mem.c/mem_fops/batch-command.json,0,json,[0],/usr/bin/python3
 m3-batch-raise-20261001/compile-trial5/package-probe/drivers/char/mem.c/mem_fops/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/arch/ebpf/probe-ops-package.py
@@ -519,10 +378,6 @@ m3-batch-raise-20261001/compile-trial5/package-probe/drivers/char/mem.c/mem_fops
 m3-batch-raise-20261001/compile-trial5/package-probe/drivers/char/mem.c/mem_fops/report.json,0,json,unresolved.write_mem[12],xlate_dev_mem_ptr
 m3-batch-raise-20261001/compile-trial5/package-probe/drivers/char/mem.c/mem_fops/report.json,0,json,external_callbacks.length,0
 m3-batch-raise-20261001/compile-trial5/package-probe/drivers/char/mem.c/mem_fops/report.json,0,json,first_stop,unmapped_method_imports
-m3-batch-raise-20261001/compile-trial5/package-probe/drivers/char/hw_random/core.c/rng_chrdev_ops/source-runner.log,1,observation,text,compile_exit=0 source=drivers/char/hw_random/core.c out=/workspaces/repository/results/m3-batch-raise-20261001/compile-trial5/package-probe/drivers/char/hw_random/core.c/rng_chrdev_ops/source
-m3-batch-raise-20261001/compile-trial5/package-probe/drivers/char/hw_random/core.c/rng_chrdev_ops/source-runner.log,1,field,compile_exit,0
-m3-batch-raise-20261001/compile-trial5/package-probe/drivers/char/hw_random/core.c/rng_chrdev_ops/source-runner.log,1,field,source,drivers/char/hw_random/core.c
-m3-batch-raise-20261001/compile-trial5/package-probe/drivers/char/hw_random/core.c/rng_chrdev_ops/source-runner.log,1,field,out,/workspaces/repository/results/m3-batch-raise-20261001/compile-trial5/package-probe/drivers/char/hw_random/core.c/rng_chrdev_ops/source
 m3-batch-raise-20261001/compile-trial5/package-probe/drivers/char/hw_random/core.c/rng_chrdev_ops/batch-command.json,0,json,.length,12
 m3-batch-raise-20261001/compile-trial5/package-probe/drivers/char/hw_random/core.c/rng_chrdev_ops/batch-command.json,0,json,[0],/usr/bin/python3
 m3-batch-raise-20261001/compile-trial5/package-probe/drivers/char/hw_random/core.c/rng_chrdev_ops/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/arch/ebpf/probe-ops-package.py
@@ -565,10 +420,6 @@ m3-batch-raise-20261001/compile-trial5/package-probe/drivers/char/hw_random/core
 m3-batch-raise-20261001/compile-trial5/package-probe/drivers/char/hw_random/core.c/rng_chrdev_ops/report.json,0,json,external_callbacks.length,1
 m3-batch-raise-20261001/compile-trial5/package-probe/drivers/char/hw_random/core.c/rng_chrdev_ops/report.json,0,json,external_callbacks[0],noop_llseek
 m3-batch-raise-20261001/compile-trial5/package-probe/drivers/char/hw_random/core.c/rng_chrdev_ops/report.json,0,json,first_stop,unmapped_method_imports
-m3-batch-raise-20261001/compile-trial5/package-probe/drivers/block/brd/source-runner.log,1,observation,text,compile_exit=0 source=drivers/block/brd.c out=/workspaces/repository/results/m3-batch-raise-20261001/compile-trial5/package-probe/drivers/block/brd/source
-m3-batch-raise-20261001/compile-trial5/package-probe/drivers/block/brd/source-runner.log,1,field,compile_exit,0
-m3-batch-raise-20261001/compile-trial5/package-probe/drivers/block/brd/source-runner.log,1,field,source,drivers/block/brd.c
-m3-batch-raise-20261001/compile-trial5/package-probe/drivers/block/brd/source-runner.log,1,field,out,/workspaces/repository/results/m3-batch-raise-20261001/compile-trial5/package-probe/drivers/block/brd/source
 m3-batch-raise-20261001/compile-trial5/package-probe/drivers/block/brd/batch-command.json,0,json,.length,12
 m3-batch-raise-20261001/compile-trial5/package-probe/drivers/block/brd/batch-command.json,0,json,[0],/usr/bin/python3
 m3-batch-raise-20261001/compile-trial5/package-probe/drivers/block/brd/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/arch/ebpf/probe-ops-package.py
@@ -616,15 +467,11 @@ m3-batch-raise-20261001/compile-trial/shared-build.log,34,field,Werror,int-conve
 m3-batch-raise-20261001/compile-trial/shared-build.log,35,observation,text,"930 |         error = ebpfos_check_program(prog, map, &request.descriptor, NULL);"
 m3-batch-raise-20261001/compile-trial/shared-build.log,42,observation,text,/workspaces/repository/kernel/kernel/ebpfos/admission.c:944:50: error: passing argument 2 of ‘ebpfos_binding_alloc_bpf’ from incompatible pointer type [-Werror=incompatible-pointer-types]
 m3-batch-raise-20261001/compile-trial/shared-build.log,42,field,Werror,incompatible-pointer-types]
-m3-batch-raise-20261001/compile-trial/shared-build.log,43,observation,text,"944 |         binding = ebpfos_binding_alloc_bpf(prog, map, identity, grant_id);"
 m3-batch-raise-20261001/compile-trial/shared-build.log,50,observation,text,/workspaces/repository/kernel/kernel/ebpfos/admission.c:944:55: error: passing argument 3 of ‘ebpfos_binding_alloc_bpf’ makes integer from pointer without a cast [-Werror=int-conversion]
 m3-batch-raise-20261001/compile-trial/shared-build.log,50,field,Werror,int-conversion]
-m3-batch-raise-20261001/compile-trial/shared-build.log,51,observation,text,"944 |         binding = ebpfos_binding_alloc_bpf(prog, map, identity, grant_id);"
 m3-batch-raise-20261001/compile-trial/shared-build.log,58,observation,text,/workspaces/repository/kernel/kernel/ebpfos/admission.c:944:65: error: passing argument 4 of ‘ebpfos_binding_alloc_bpf’ makes pointer from integer without a cast [-Werror=int-conversion]
 m3-batch-raise-20261001/compile-trial/shared-build.log,58,field,Werror,int-conversion]
-m3-batch-raise-20261001/compile-trial/shared-build.log,59,observation,text,"944 |         binding = ebpfos_binding_alloc_bpf(prog, map, identity, grant_id);"
 m3-batch-raise-20261001/compile-trial/shared-build.log,66,observation,text,/workspaces/repository/kernel/kernel/ebpfos/admission.c:944:19: error: too few arguments to function ‘ebpfos_binding_alloc_bpf’
-m3-batch-raise-20261001/compile-trial/shared-build.log,67,observation,text,"944 |         binding = ebpfos_binding_alloc_bpf(prog, map, identity, grant_id);"
 m3-batch-raise-20261001/compile-trial/shared-build.log,72,observation,text,/workspaces/repository/kernel/kernel/ebpfos/admission.c:991:44: error: passing argument 2 of ‘ebpfos_check_program’ from incompatible pointer type [-Werror=incompatible-pointer-types]
 m3-batch-raise-20261001/compile-trial/shared-build.log,72,field,Werror,incompatible-pointer-types]
 m3-batch-raise-20261001/compile-trial/shared-build.log,73,observation,text,"991 |         error = ebpfos_check_program(prog, map, &identity->descriptor, NULL);"
@@ -641,17 +488,6 @@ m3-batch-raise-20261001/compile-trial/shared-build.log,112,observation,text,make
 m3-batch-raise-20261001/compile-trial/shared-build.log,113,observation,text,make[2]: *** [/workspaces/repository/kernel/Makefile:2165: .] Error 2
 m3-batch-raise-20261001/compile-trial/shared-build.log,114,observation,text,make[1]: *** [/workspaces/repository/kernel/Makefile:248: __sub-make] Error 2
 m3-batch-raise-20261001/compile-trial/shared-build.log,116,observation,text,make: *** [Makefile:248: __sub-make] Error 2
-m3-batch-raise-20261001/mem-ir/kbuild-metadata.txt,2,observation,text,"-DKBUILD_MODFILE=""drivers/char/mem"""
-m3-batch-raise-20261001/mem-ir/kbuild-metadata.txt,2,field,DKBUILD_MODFILE,"""drivers/char/mem"""
-m3-batch-raise-20261001/mem-ir/kbuild-metadata.txt,3,observation,text,"-DKBUILD_BASENAME=""mem"""
-m3-batch-raise-20261001/mem-ir/kbuild-metadata.txt,3,field,DKBUILD_BASENAME,"""mem"""
-m3-batch-raise-20261001/mem-ir/kbuild-metadata.txt,4,observation,text,"-DKBUILD_MODNAME=""mem"""
-m3-batch-raise-20261001/mem-ir/kbuild-metadata.txt,4,field,DKBUILD_MODNAME,"""mem"""
-m3-batch-raise-20261001/mem-ir/kbuild-metadata.txt,5,observation,text,-D__KBUILD_MODNAME=mem
-m3-batch-raise-20261001/mem-ir/kbuild-metadata.txt,5,field,D__KBUILD_MODNAME,mem
-m3-batch-raise-20261001/mem-ir/scaffold.log,1,observation,text,compile_exit=0
-m3-batch-raise-20261001/mem-ir/scaffold.log,1,field,compile_exit,0
-m3-batch-raise-20261001/mem-ir/compile.log,103,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 m3-batch-raise-20261001/mem-ir/command.txt,1,observation,text,"clang --target=bpf -mcpu=v3 -O0 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m3-batch-raise-20261001/mem-ir/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h '-DKBUILD_MODFILE=""drivers/char/mem""' '-DKBUILD_BASENAME=""mem""' '-DKBUILD_MODNAME=""mem""' -D__KBUILD_MODNAME=mem -MD -MF /workspaces/repository/results/m3-batch-raise-20261001/mem-ir/source.d -S -emit-llvm /workspaces/repository/kernel/drivers/char/mem.c -o /workspaces/repository/results/m3-batch-raise-20261001/mem-ir/source.ll"
 m3-batch-raise-20261001/mem-ir/command.txt,1,field,target,bpf
 m3-batch-raise-20261001/mem-ir/command.txt,1,field,mcpu,v3
@@ -660,7 +496,6 @@ m3-batch-raise-20261001/mem-ir/command.txt,1,field,DKBUILD_MODFILE,"""drivers/ch
 m3-batch-raise-20261001/mem-ir/command.txt,1,field,DKBUILD_BASENAME,"""mem"""
 m3-batch-raise-20261001/mem-ir/command.txt,1,field,DKBUILD_MODNAME,"""mem"""
 m3-batch-raise-20261001/mem-ir/command.txt,1,field,D__KBUILD_MODNAME,mem
-m3-batch-raise-20261001/mem-ir/compile-attempt-0.log,103,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 m3-batch-raise-20261001/mem-ir/arch/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 m3-batch-raise-20261001/mem-ir/arch/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 m3-batch-raise-20261001/mem-ir/arch/clang-version.txt,3,observation,text,Thread model: posix
@@ -677,39 +512,13 @@ m3-batch-raise-20261001/mem-ir/arch/rq-offsets-command.txt,1,observation,text,cl
 m3-batch-raise-20261001/mem-ir/arch/rq-offsets-command.txt,1,field,target,bpf
 m3-batch-raise-20261001/mem-ir/arch/rq-offsets-command.txt,1,field,mcpu,v3
 m3-batch-raise-20261001/mem-ir/arch/rq-offsets-command.txt,1,field,std,gnu11
-m3-batch-raise-20261001/mem-ir.log,1,observation,text,compile_exit=0 source=drivers/char/mem.c out=/workspaces/repository/results/m3-batch-raise-20261001/mem-ir
-m3-batch-raise-20261001/mem-ir.log,1,field,compile_exit,0
-m3-batch-raise-20261001/mem-ir.log,1,field,source,drivers/char/mem.c
-m3-batch-raise-20261001/mem-ir.log,1,field,out,/workspaces/repository/results/m3-batch-raise-20261001/mem-ir
 m3-batch-raise-20261001/compile-trial5.log,1,observation,text,compile drivers/block/brd.c: pass
 m3-batch-raise-20261001/compile-trial5.log,2,observation,text,compile drivers/net/dummy.c: pass
 m3-batch-raise-20261001/compile-trial5.log,3,observation,text,compile drivers/net/veth.c: pass
 m3-batch-raise-20261001/compile-trial5.log,6,observation,text,compile drivers/char/hw_random/core.c: pass
 m3-batch-raise-20261001/compile-trial5.log,7,observation,text,compile drivers/char/mem.c: pass
-m3-batch-raise-20261001/compile-trial5.log,13,observation,text,candidates=19 complete=0
-m3-batch-raise-20261001/compile-trial5.log,13,field,candidates,19
-m3-batch-raise-20261001/compile-trial5.log,13,field,complete,0
 m3-batch-raise-20261001/final/planner-coverage.tsv,0,limitation,table,truncated preview; not a complete table
-m3-batch-raise-20261001/final/inputs.txt,1,observation,text,planner_sha256=baaef0a6ea5eea6a60479ff9d87395dcd692ffd4e98d399b69d7a917ec66b716
-m3-batch-raise-20261001/final/inputs.txt,1,field,planner_sha256,baaef0a6ea5eea6a60479ff9d87395dcd692ffd4e98d399b69d7a917ec66b716
-m3-batch-raise-20261001/final/inputs.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
-m3-batch-raise-20261001/final/inputs.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
 m3-batch-raise-20261001/final/inputs.txt,3,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
-m3-batch-raise-20261001/final/class/drivers/char/mem.c/mem_fops/kbuild-metadata.txt,2,observation,text,"-DKBUILD_MODFILE=""drivers/char/mem"""
-m3-batch-raise-20261001/final/class/drivers/char/mem.c/mem_fops/kbuild-metadata.txt,2,field,DKBUILD_MODFILE,"""drivers/char/mem"""
-m3-batch-raise-20261001/final/class/drivers/char/mem.c/mem_fops/kbuild-metadata.txt,3,observation,text,"-DKBUILD_BASENAME=""mem"""
-m3-batch-raise-20261001/final/class/drivers/char/mem.c/mem_fops/kbuild-metadata.txt,3,field,DKBUILD_BASENAME,"""mem"""
-m3-batch-raise-20261001/final/class/drivers/char/mem.c/mem_fops/kbuild-metadata.txt,4,observation,text,"-DKBUILD_MODNAME=""mem"""
-m3-batch-raise-20261001/final/class/drivers/char/mem.c/mem_fops/kbuild-metadata.txt,4,field,DKBUILD_MODNAME,"""mem"""
-m3-batch-raise-20261001/final/class/drivers/char/mem.c/mem_fops/kbuild-metadata.txt,5,observation,text,-D__KBUILD_MODNAME=mem
-m3-batch-raise-20261001/final/class/drivers/char/mem.c/mem_fops/kbuild-metadata.txt,5,field,D__KBUILD_MODNAME,mem
-m3-batch-raise-20261001/final/class/drivers/char/mem.c/mem_fops/scaffold.log,1,observation,text,compile_exit=0
-m3-batch-raise-20261001/final/class/drivers/char/mem.c/mem_fops/scaffold.log,1,field,compile_exit,0
-m3-batch-raise-20261001/final/class/drivers/char/mem.c/mem_fops/compile.log,103,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
-m3-batch-raise-20261001/final/class/drivers/char/mem.c/mem_fops/batch-runner.log,1,observation,text,compile_exit=0 source=drivers/char/mem.c out=/workspaces/repository/results/m3-batch-raise-20261001/final/class/drivers/char/mem.c/mem_fops
-m3-batch-raise-20261001/final/class/drivers/char/mem.c/mem_fops/batch-runner.log,1,field,compile_exit,0
-m3-batch-raise-20261001/final/class/drivers/char/mem.c/mem_fops/batch-runner.log,1,field,source,drivers/char/mem.c
-m3-batch-raise-20261001/final/class/drivers/char/mem.c/mem_fops/batch-runner.log,1,field,out,/workspaces/repository/results/m3-batch-raise-20261001/final/class/drivers/char/mem.c/mem_fops
 m3-batch-raise-20261001/final/class/drivers/char/mem.c/mem_fops/batch-command.json,0,json,.length,14
 m3-batch-raise-20261001/final/class/drivers/char/mem.c/mem_fops/batch-command.json,0,json,[0],/usr/bin/python3
 m3-batch-raise-20261001/final/class/drivers/char/mem.c/mem_fops/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/arch/ebpf/compile-source.py
@@ -734,7 +543,6 @@ m3-batch-raise-20261001/final/class/drivers/char/mem.c/mem_fops/command.txt,1,fi
 m3-batch-raise-20261001/final/class/drivers/char/mem.c/mem_fops/command.txt,1,field,DKBUILD_MODNAME,"""mem"""
 m3-batch-raise-20261001/final/class/drivers/char/mem.c/mem_fops/command.txt,1,field,D__KBUILD_MODNAME,mem
 m3-batch-raise-20261001/final/class/drivers/char/mem.c/mem_fops/command.txt,1,field,fpass-plugin,/workspaces/repository/results/m3-batch-raise-20261001/final/arena_abi_pass.so
-m3-batch-raise-20261001/final/class/drivers/char/mem.c/mem_fops/compile-attempt-0.log,103,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 m3-batch-raise-20261001/final/class/drivers/char/mem.c/mem_fops/arch/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 m3-batch-raise-20261001/final/class/drivers/char/mem.c/mem_fops/arch/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 m3-batch-raise-20261001/final/class/drivers/char/mem.c/mem_fops/arch/clang-version.txt,3,observation,text,Thread model: posix
@@ -751,25 +559,10 @@ m3-batch-raise-20261001/final/class/drivers/char/mem.c/mem_fops/arch/rq-offsets-
 m3-batch-raise-20261001/final/class/drivers/char/mem.c/mem_fops/arch/rq-offsets-command.txt,1,field,target,bpf
 m3-batch-raise-20261001/final/class/drivers/char/mem.c/mem_fops/arch/rq-offsets-command.txt,1,field,mcpu,v3
 m3-batch-raise-20261001/final/class/drivers/char/mem.c/mem_fops/arch/rq-offsets-command.txt,1,field,std,gnu11
-m3-batch-raise-20261001/final/class/drivers/char/mem.c/port_fops/kbuild-metadata.txt,2,observation,text,"-DKBUILD_MODFILE=""drivers/char/mem"""
-m3-batch-raise-20261001/final/class/drivers/char/mem.c/port_fops/kbuild-metadata.txt,2,field,DKBUILD_MODFILE,"""drivers/char/mem"""
-m3-batch-raise-20261001/final/class/drivers/char/mem.c/port_fops/kbuild-metadata.txt,3,observation,text,"-DKBUILD_BASENAME=""mem"""
-m3-batch-raise-20261001/final/class/drivers/char/mem.c/port_fops/kbuild-metadata.txt,3,field,DKBUILD_BASENAME,"""mem"""
-m3-batch-raise-20261001/final/class/drivers/char/mem.c/port_fops/kbuild-metadata.txt,4,observation,text,"-DKBUILD_MODNAME=""mem"""
-m3-batch-raise-20261001/final/class/drivers/char/mem.c/port_fops/kbuild-metadata.txt,4,field,DKBUILD_MODNAME,"""mem"""
-m3-batch-raise-20261001/final/class/drivers/char/mem.c/port_fops/kbuild-metadata.txt,5,observation,text,-D__KBUILD_MODNAME=mem
-m3-batch-raise-20261001/final/class/drivers/char/mem.c/port_fops/kbuild-metadata.txt,5,field,D__KBUILD_MODNAME,mem
-m3-batch-raise-20261001/final/class/drivers/char/mem.c/port_fops/scaffold.log,1,observation,text,compile_exit=0
-m3-batch-raise-20261001/final/class/drivers/char/mem.c/port_fops/scaffold.log,1,field,compile_exit,0
-m3-batch-raise-20261001/final/class/drivers/char/mem.c/port_fops/compile.log,103,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 m3-batch-raise-20261001/final/class/drivers/char/mem.c/port_fops/compile.log,110,observation,text,/workspaces/repository/kernel/drivers/char/mem.c:381:7: error: call to undeclared function '__put_user'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
 m3-batch-raise-20261001/final/class/drivers/char/mem.c/port_fops/compile.log,117,observation,text,/workspaces/repository/kernel/drivers/char/mem.c:381:18: error: call to undeclared function 'inb'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
 m3-batch-raise-20261001/final/class/drivers/char/mem.c/port_fops/compile.log,120,observation,text,/workspaces/repository/kernel/drivers/char/mem.c:401:7: error: call to undeclared function '__get_user'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
 m3-batch-raise-20261001/final/class/drivers/char/mem.c/port_fops/compile.log,123,observation,text,/workspaces/repository/kernel/drivers/char/mem.c:406:3: error: call to undeclared function 'outb'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-m3-batch-raise-20261001/final/class/drivers/char/mem.c/port_fops/batch-runner.log,1,observation,text,compile_exit=1 source=drivers/char/mem.c out=/workspaces/repository/results/m3-batch-raise-20261001/final/class/drivers/char/mem.c/port_fops
-m3-batch-raise-20261001/final/class/drivers/char/mem.c/port_fops/batch-runner.log,1,field,compile_exit,1
-m3-batch-raise-20261001/final/class/drivers/char/mem.c/port_fops/batch-runner.log,1,field,source,drivers/char/mem.c
-m3-batch-raise-20261001/final/class/drivers/char/mem.c/port_fops/batch-runner.log,1,field,out,/workspaces/repository/results/m3-batch-raise-20261001/final/class/drivers/char/mem.c/port_fops
 m3-batch-raise-20261001/final/class/drivers/char/mem.c/port_fops/batch-command.json,0,json,.length,14
 m3-batch-raise-20261001/final/class/drivers/char/mem.c/port_fops/batch-command.json,0,json,[0],/usr/bin/python3
 m3-batch-raise-20261001/final/class/drivers/char/mem.c/port_fops/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/arch/ebpf/compile-source.py
@@ -794,7 +587,6 @@ m3-batch-raise-20261001/final/class/drivers/char/mem.c/port_fops/command.txt,1,f
 m3-batch-raise-20261001/final/class/drivers/char/mem.c/port_fops/command.txt,1,field,DKBUILD_MODNAME,"""mem"""
 m3-batch-raise-20261001/final/class/drivers/char/mem.c/port_fops/command.txt,1,field,D__KBUILD_MODNAME,mem
 m3-batch-raise-20261001/final/class/drivers/char/mem.c/port_fops/command.txt,1,field,fpass-plugin,/workspaces/repository/results/m3-batch-raise-20261001/final/arena_abi_pass.so
-m3-batch-raise-20261001/final/class/drivers/char/mem.c/port_fops/compile-attempt-0.log,103,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 m3-batch-raise-20261001/final/class/drivers/char/mem.c/port_fops/compile-attempt-0.log,110,observation,text,/workspaces/repository/kernel/drivers/char/mem.c:381:7: error: call to undeclared function '__put_user'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
 m3-batch-raise-20261001/final/class/drivers/char/mem.c/port_fops/compile-attempt-0.log,117,observation,text,/workspaces/repository/kernel/drivers/char/mem.c:381:18: error: call to undeclared function 'inb'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
 m3-batch-raise-20261001/final/class/drivers/char/mem.c/port_fops/compile-attempt-0.log,120,observation,text,/workspaces/repository/kernel/drivers/char/mem.c:401:7: error: call to undeclared function '__get_user'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
@@ -815,10 +607,6 @@ m3-batch-raise-20261001/final/class/drivers/char/mem.c/port_fops/arch/rq-offsets
 m3-batch-raise-20261001/final/class/drivers/char/mem.c/port_fops/arch/rq-offsets-command.txt,1,field,target,bpf
 m3-batch-raise-20261001/final/class/drivers/char/mem.c/port_fops/arch/rq-offsets-command.txt,1,field,mcpu,v3
 m3-batch-raise-20261001/final/class/drivers/char/mem.c/port_fops/arch/rq-offsets-command.txt,1,field,std,gnu11
-m3-batch-raise-20261001/final/package-probe/drivers/char/mem.c/mem_fops/source-runner.log,1,observation,text,compile_exit=0 source=drivers/char/mem.c out=/workspaces/repository/results/m3-batch-raise-20261001/final/package-probe/drivers/char/mem.c/mem_fops/source
-m3-batch-raise-20261001/final/package-probe/drivers/char/mem.c/mem_fops/source-runner.log,1,field,compile_exit,0
-m3-batch-raise-20261001/final/package-probe/drivers/char/mem.c/mem_fops/source-runner.log,1,field,source,drivers/char/mem.c
-m3-batch-raise-20261001/final/package-probe/drivers/char/mem.c/mem_fops/source-runner.log,1,field,out,/workspaces/repository/results/m3-batch-raise-20261001/final/package-probe/drivers/char/mem.c/mem_fops/source
 m3-batch-raise-20261001/final/package-probe/drivers/char/mem.c/mem_fops/batch-command.json,0,json,.length,14
 m3-batch-raise-20261001/final/package-probe/drivers/char/mem.c/mem_fops/batch-command.json,0,json,[0],/usr/bin/python3
 m3-batch-raise-20261001/final/package-probe/drivers/char/mem.c/mem_fops/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/arch/ebpf/probe-ops-package.py
@@ -895,10 +683,6 @@ m3-batch-raise-20261001/final/package-probe/drivers/char/mem.c/mem_fops/report.j
 m3-batch-raise-20261001/final/package-probe/drivers/char/mem.c/mem_fops/report.json,0,json,unresolved.write_mem[12],xlate_dev_mem_ptr
 m3-batch-raise-20261001/final/package-probe/drivers/char/mem.c/mem_fops/report.json,0,json,external_callbacks.length,0
 m3-batch-raise-20261001/final/package-probe/drivers/char/mem.c/mem_fops/report.json,0,json,first_stop,unmapped_method_imports
-m3-batch-raise-20261001/final/package-probe/drivers/char/hw_random/core.c/rng_chrdev_ops/source-runner.log,1,observation,text,compile_exit=0 source=drivers/char/hw_random/core.c out=/workspaces/repository/results/m3-batch-raise-20261001/final/package-probe/drivers/char/hw_random/core.c/rng_chrdev_ops/source
-m3-batch-raise-20261001/final/package-probe/drivers/char/hw_random/core.c/rng_chrdev_ops/source-runner.log,1,field,compile_exit,0
-m3-batch-raise-20261001/final/package-probe/drivers/char/hw_random/core.c/rng_chrdev_ops/source-runner.log,1,field,source,drivers/char/hw_random/core.c
-m3-batch-raise-20261001/final/package-probe/drivers/char/hw_random/core.c/rng_chrdev_ops/source-runner.log,1,field,out,/workspaces/repository/results/m3-batch-raise-20261001/final/package-probe/drivers/char/hw_random/core.c/rng_chrdev_ops/source
 m3-batch-raise-20261001/final/package-probe/drivers/char/hw_random/core.c/rng_chrdev_ops/batch-command.json,0,json,.length,12
 m3-batch-raise-20261001/final/package-probe/drivers/char/hw_random/core.c/rng_chrdev_ops/batch-command.json,0,json,[0],/usr/bin/python3
 m3-batch-raise-20261001/final/package-probe/drivers/char/hw_random/core.c/rng_chrdev_ops/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/arch/ebpf/probe-ops-package.py
@@ -941,10 +725,6 @@ m3-batch-raise-20261001/final/package-probe/drivers/char/hw_random/core.c/rng_ch
 m3-batch-raise-20261001/final/package-probe/drivers/char/hw_random/core.c/rng_chrdev_ops/report.json,0,json,external_callbacks.length,1
 m3-batch-raise-20261001/final/package-probe/drivers/char/hw_random/core.c/rng_chrdev_ops/report.json,0,json,external_callbacks[0],noop_llseek
 m3-batch-raise-20261001/final/package-probe/drivers/char/hw_random/core.c/rng_chrdev_ops/report.json,0,json,first_stop,unmapped_method_imports
-m3-batch-raise-20261001/final/package-probe/drivers/block/brd/source-runner.log,1,observation,text,compile_exit=0 source=drivers/block/brd.c out=/workspaces/repository/results/m3-batch-raise-20261001/final/package-probe/drivers/block/brd/source
-m3-batch-raise-20261001/final/package-probe/drivers/block/brd/source-runner.log,1,field,compile_exit,0
-m3-batch-raise-20261001/final/package-probe/drivers/block/brd/source-runner.log,1,field,source,drivers/block/brd.c
-m3-batch-raise-20261001/final/package-probe/drivers/block/brd/source-runner.log,1,field,out,/workspaces/repository/results/m3-batch-raise-20261001/final/package-probe/drivers/block/brd/source
 m3-batch-raise-20261001/final/package-probe/drivers/block/brd/batch-command.json,0,json,.length,12
 m3-batch-raise-20261001/final/package-probe/drivers/block/brd/batch-command.json,0,json,[0],/usr/bin/python3
 m3-batch-raise-20261001/final/package-probe/drivers/block/brd/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/arch/ebpf/probe-ops-package.py
@@ -983,478 +763,46 @@ m3-batch-raise-20261001/final/package-probe/drivers/block/brd/report.json,0,json
 m3-batch-raise-20261001/final/package-probe/drivers/block/brd/report.json,0,json,first_stop,unmapped_method_imports
 m3-batch-raise-20261001/final/char-kvm/qemu-exit-code.txt,1,observation,text,1
 m3-batch-raise-20261001/final/char-kvm/guest.log,13,observation,text,"[    0.000000] Linux version 7.1.8-00157-g70335a992114-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #45 SMP PREEMPT_DYNAMIC Thu Oct  1 13:10:14 UTC 2026"
-m3-batch-raise-20261001/final/char-kvm/guest.log,15,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
-m3-batch-raise-20261001/final/char-kvm/guest.log,15,field,console,ttyS0
-m3-batch-raise-20261001/final/char-kvm/guest.log,15,field,init,/init
-m3-batch-raise-20261001/final/char-kvm/guest.log,15,field,panic,-1
-m3-batch-raise-20261001/final/char-kvm/guest.log,63,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
-m3-batch-raise-20261001/final/char-kvm/guest.log,73,observation,text,[    0.002420] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
-m3-batch-raise-20261001/final/char-kvm/guest.log,225,observation,text,"[    1.359650]   ""trace_clock=local"""
-m3-batch-raise-20261001/final/char-kvm/guest.log,225,field,trace_clock,"local"""
-m3-batch-raise-20261001/final/char-kvm/guest.log,273,observation,text,M3_POLICY_ACTIVATE rc=0 errno=0 flags=2
-m3-batch-raise-20261001/final/char-kvm/guest.log,273,field,rc,0
-m3-batch-raise-20261001/final/char-kvm/guest.log,273,field,errno,0
-m3-batch-raise-20261001/final/char-kvm/guest.log,273,field,flags,2
-m3-batch-raise-20261001/final/char-kvm/guest.log,275,observation,text,M3_LIVE_FD name=null fd=5 inode_route=attached
-m3-batch-raise-20261001/final/char-kvm/guest.log,275,field,name,null
-m3-batch-raise-20261001/final/char-kvm/guest.log,275,field,fd,5
-m3-batch-raise-20261001/final/char-kvm/guest.log,275,field,inode_route,attached
-m3-batch-raise-20261001/final/char-kvm/guest.log,277,observation,text,M3_READ name=null count=0 errno=0
-m3-batch-raise-20261001/final/char-kvm/guest.log,277,field,name,null
-m3-batch-raise-20261001/final/char-kvm/guest.log,277,field,count,0
-m3-batch-raise-20261001/final/char-kvm/guest.log,277,field,errno,0
-m3-batch-raise-20261001/final/char-kvm/guest.log,279,observation,text,M3_WRITE name=null count=64 errno=0
-m3-batch-raise-20261001/final/char-kvm/guest.log,279,field,name,null
-m3-batch-raise-20261001/final/char-kvm/guest.log,279,field,count,64
-m3-batch-raise-20261001/final/char-kvm/guest.log,279,field,errno,0
-m3-batch-raise-20261001/final/char-kvm/guest.log,281,observation,text,M3_LLSEEK name=null pos=0 errno=0
-m3-batch-raise-20261001/final/char-kvm/guest.log,281,field,name,null
-m3-batch-raise-20261001/final/char-kvm/guest.log,281,field,pos,0
-m3-batch-raise-20261001/final/char-kvm/guest.log,281,field,errno,0
-m3-batch-raise-20261001/final/char-kvm/guest.log,283,observation,text,M3_NATIVE_ROUTE name=null linux_entries=3
-m3-batch-raise-20261001/final/char-kvm/guest.log,283,field,name,null
-m3-batch-raise-20261001/final/char-kvm/guest.log,283,field,linux_entries,3
-m3-batch-raise-20261001/final/char-kvm/guest.log,285,observation,text,M3_READ name=null count=0 errno=0
-m3-batch-raise-20261001/final/char-kvm/guest.log,285,field,name,null
-m3-batch-raise-20261001/final/char-kvm/guest.log,285,field,count,0
-m3-batch-raise-20261001/final/char-kvm/guest.log,285,field,errno,0
-m3-batch-raise-20261001/final/char-kvm/guest.log,287,observation,text,M3_WRITE name=null count=64 errno=0
-m3-batch-raise-20261001/final/char-kvm/guest.log,287,field,name,null
-m3-batch-raise-20261001/final/char-kvm/guest.log,287,field,count,64
-m3-batch-raise-20261001/final/char-kvm/guest.log,287,field,errno,0
-m3-batch-raise-20261001/final/char-kvm/guest.log,289,observation,text,M3_LLSEEK name=null pos=0 errno=0
-m3-batch-raise-20261001/final/char-kvm/guest.log,289,field,name,null
-m3-batch-raise-20261001/final/char-kvm/guest.log,289,field,pos,0
-m3-batch-raise-20261001/final/char-kvm/guest.log,289,field,errno,0
 m3-batch-raise-20261001/final/char-kvm/guest.log,291,observation,text,M3_FAULT_FALLBACK_PASS name=null linux_entries=6
 m3-batch-raise-20261001/final/char-kvm/guest.log,291,field,name,null
 m3-batch-raise-20261001/final/char-kvm/guest.log,291,field,linux_entries,6
 m3-batch-raise-20261001/final/char-kvm/guest.log,295,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=6
 m3-batch-raise-20261001/final/char-kvm/guest.log,295,field,provider_fd,6
-m3-batch-raise-20261001/final/char-kvm/guest.log,297,observation,text,M3_PUBLISHED handle=3825205249 role=3825205505
-m3-batch-raise-20261001/final/char-kvm/guest.log,297,field,handle,3825205249
-m3-batch-raise-20261001/final/char-kvm/guest.log,297,field,role,3825205505
-m3-batch-raise-20261001/final/char-kvm/guest.log,299,observation,text,M3_READ name=null count=0 errno=0
-m3-batch-raise-20261001/final/char-kvm/guest.log,299,field,name,null
-m3-batch-raise-20261001/final/char-kvm/guest.log,299,field,count,0
-m3-batch-raise-20261001/final/char-kvm/guest.log,299,field,errno,0
-m3-batch-raise-20261001/final/char-kvm/guest.log,301,observation,text,M3_WRITE name=null count=64 errno=0
-m3-batch-raise-20261001/final/char-kvm/guest.log,301,field,name,null
-m3-batch-raise-20261001/final/char-kvm/guest.log,301,field,count,64
-m3-batch-raise-20261001/final/char-kvm/guest.log,301,field,errno,0
-m3-batch-raise-20261001/final/char-kvm/guest.log,303,observation,text,M3_LLSEEK name=null pos=0 errno=0
-m3-batch-raise-20261001/final/char-kvm/guest.log,303,field,name,null
-m3-batch-raise-20261001/final/char-kvm/guest.log,303,field,pos,0
-m3-batch-raise-20261001/final/char-kvm/guest.log,303,field,errno,0
-m3-batch-raise-20261001/final/char-kvm/guest.log,305,observation,text,M3_VECTOR name=null read=0 write=64
-m3-batch-raise-20261001/final/char-kvm/guest.log,305,field,name,null
-m3-batch-raise-20261001/final/char-kvm/guest.log,305,field,read,0
-m3-batch-raise-20261001/final/char-kvm/guest.log,305,field,write,64
 m3-batch-raise-20261001/final/char-kvm/guest.log,307,observation,text,M3_SOURCE_TAKEOVER_PASS name=null
 m3-batch-raise-20261001/final/char-kvm/guest.log,307,field,name,null
-m3-batch-raise-20261001/final/char-kvm/guest.log,309,observation,text,M3_READ name=null count=0 errno=0
-m3-batch-raise-20261001/final/char-kvm/guest.log,309,field,name,null
-m3-batch-raise-20261001/final/char-kvm/guest.log,309,field,count,0
-m3-batch-raise-20261001/final/char-kvm/guest.log,309,field,errno,0
-m3-batch-raise-20261001/final/char-kvm/guest.log,311,observation,text,M3_WRITE name=null count=64 errno=0
-m3-batch-raise-20261001/final/char-kvm/guest.log,311,field,name,null
-m3-batch-raise-20261001/final/char-kvm/guest.log,311,field,count,64
-m3-batch-raise-20261001/final/char-kvm/guest.log,311,field,errno,0
-m3-batch-raise-20261001/final/char-kvm/guest.log,313,observation,text,M3_LLSEEK name=null pos=0 errno=0
-m3-batch-raise-20261001/final/char-kvm/guest.log,313,field,name,null
-m3-batch-raise-20261001/final/char-kvm/guest.log,313,field,pos,0
-m3-batch-raise-20261001/final/char-kvm/guest.log,313,field,errno,0
-m3-batch-raise-20261001/final/char-kvm/guest.log,315,observation,text,M3_LIVE_FD name=zero fd=5 inode_route=attached
-m3-batch-raise-20261001/final/char-kvm/guest.log,315,field,name,zero
-m3-batch-raise-20261001/final/char-kvm/guest.log,315,field,fd,5
-m3-batch-raise-20261001/final/char-kvm/guest.log,315,field,inode_route,attached
-m3-batch-raise-20261001/final/char-kvm/guest.log,317,observation,text,M3_READ name=zero count=64 errno=0
-m3-batch-raise-20261001/final/char-kvm/guest.log,317,field,name,zero
-m3-batch-raise-20261001/final/char-kvm/guest.log,317,field,count,64
-m3-batch-raise-20261001/final/char-kvm/guest.log,317,field,errno,0
-m3-batch-raise-20261001/final/char-kvm/guest.log,319,observation,text,M3_WRITE name=zero count=64 errno=0
-m3-batch-raise-20261001/final/char-kvm/guest.log,319,field,name,zero
-m3-batch-raise-20261001/final/char-kvm/guest.log,319,field,count,64
-m3-batch-raise-20261001/final/char-kvm/guest.log,319,field,errno,0
-m3-batch-raise-20261001/final/char-kvm/guest.log,321,observation,text,M3_LLSEEK name=zero pos=0 errno=0
-m3-batch-raise-20261001/final/char-kvm/guest.log,321,field,name,zero
-m3-batch-raise-20261001/final/char-kvm/guest.log,321,field,pos,0
-m3-batch-raise-20261001/final/char-kvm/guest.log,321,field,errno,0
-m3-batch-raise-20261001/final/char-kvm/guest.log,323,observation,text,M3_NATIVE_ROUTE name=zero linux_entries=3
-m3-batch-raise-20261001/final/char-kvm/guest.log,323,field,name,zero
-m3-batch-raise-20261001/final/char-kvm/guest.log,323,field,linux_entries,3
-m3-batch-raise-20261001/final/char-kvm/guest.log,325,observation,text,M3_READ name=zero count=64 errno=0
-m3-batch-raise-20261001/final/char-kvm/guest.log,325,field,name,zero
-m3-batch-raise-20261001/final/char-kvm/guest.log,325,field,count,64
-m3-batch-raise-20261001/final/char-kvm/guest.log,325,field,errno,0
-m3-batch-raise-20261001/final/char-kvm/guest.log,327,observation,text,M3_WRITE name=zero count=64 errno=0
-m3-batch-raise-20261001/final/char-kvm/guest.log,327,field,name,zero
-m3-batch-raise-20261001/final/char-kvm/guest.log,327,field,count,64
-m3-batch-raise-20261001/final/char-kvm/guest.log,327,field,errno,0
-m3-batch-raise-20261001/final/char-kvm/guest.log,329,observation,text,M3_LLSEEK name=zero pos=0 errno=0
-m3-batch-raise-20261001/final/char-kvm/guest.log,329,field,name,zero
-m3-batch-raise-20261001/final/char-kvm/guest.log,329,field,pos,0
-m3-batch-raise-20261001/final/char-kvm/guest.log,329,field,errno,0
 m3-batch-raise-20261001/final/char-kvm/guest.log,331,observation,text,M3_FAULT_FALLBACK_PASS name=zero linux_entries=6
 m3-batch-raise-20261001/final/char-kvm/guest.log,331,field,name,zero
 m3-batch-raise-20261001/final/char-kvm/guest.log,331,field,linux_entries,6
 m3-batch-raise-20261001/final/char-kvm/guest.log,333,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=8
 m3-batch-raise-20261001/final/char-kvm/guest.log,333,field,provider_fd,8
-m3-batch-raise-20261001/final/char-kvm/guest.log,335,observation,text,M3_PUBLISHED handle=3825205250 role=3825205506
-m3-batch-raise-20261001/final/char-kvm/guest.log,335,field,handle,3825205250
-m3-batch-raise-20261001/final/char-kvm/guest.log,335,field,role,3825205506
-m3-batch-raise-20261001/final/char-kvm/guest.log,337,observation,text,M3_READ name=zero count=64 errno=0
-m3-batch-raise-20261001/final/char-kvm/guest.log,337,field,name,zero
-m3-batch-raise-20261001/final/char-kvm/guest.log,337,field,count,64
-m3-batch-raise-20261001/final/char-kvm/guest.log,337,field,errno,0
-m3-batch-raise-20261001/final/char-kvm/guest.log,339,observation,text,M3_WRITE name=zero count=64 errno=0
-m3-batch-raise-20261001/final/char-kvm/guest.log,339,field,name,zero
-m3-batch-raise-20261001/final/char-kvm/guest.log,339,field,count,64
-m3-batch-raise-20261001/final/char-kvm/guest.log,339,field,errno,0
-m3-batch-raise-20261001/final/char-kvm/guest.log,341,observation,text,M3_LLSEEK name=zero pos=0 errno=0
-m3-batch-raise-20261001/final/char-kvm/guest.log,341,field,name,zero
-m3-batch-raise-20261001/final/char-kvm/guest.log,341,field,pos,0
-m3-batch-raise-20261001/final/char-kvm/guest.log,341,field,errno,0
-m3-batch-raise-20261001/final/char-kvm/guest.log,343,observation,text,M3_VECTOR name=zero read=64 write=64
-m3-batch-raise-20261001/final/char-kvm/guest.log,343,field,name,zero
-m3-batch-raise-20261001/final/char-kvm/guest.log,343,field,read,64
-m3-batch-raise-20261001/final/char-kvm/guest.log,343,field,write,64
-m3-batch-raise-20261001/final/char-kvm/guest.log,345,observation,text,M3_LARGE_ZERO_READ count=16384
-m3-batch-raise-20261001/final/char-kvm/guest.log,345,field,count,16384
 m3-batch-raise-20261001/final/char-kvm/guest.log,347,observation,text,M3_SOURCE_TAKEOVER_PASS name=zero
 m3-batch-raise-20261001/final/char-kvm/guest.log,347,field,name,zero
-m3-batch-raise-20261001/final/char-kvm/guest.log,349,observation,text,M3_READ name=zero count=64 errno=0
-m3-batch-raise-20261001/final/char-kvm/guest.log,349,field,name,zero
-m3-batch-raise-20261001/final/char-kvm/guest.log,349,field,count,64
-m3-batch-raise-20261001/final/char-kvm/guest.log,349,field,errno,0
-m3-batch-raise-20261001/final/char-kvm/guest.log,351,observation,text,M3_WRITE name=zero count=64 errno=0
-m3-batch-raise-20261001/final/char-kvm/guest.log,351,field,name,zero
-m3-batch-raise-20261001/final/char-kvm/guest.log,351,field,count,64
-m3-batch-raise-20261001/final/char-kvm/guest.log,351,field,errno,0
-m3-batch-raise-20261001/final/char-kvm/guest.log,353,observation,text,M3_LLSEEK name=zero pos=0 errno=0
-m3-batch-raise-20261001/final/char-kvm/guest.log,353,field,name,zero
-m3-batch-raise-20261001/final/char-kvm/guest.log,353,field,pos,0
-m3-batch-raise-20261001/final/char-kvm/guest.log,353,field,errno,0
-m3-batch-raise-20261001/final/char-kvm/guest.log,355,observation,text,M3_LIVE_FD name=full fd=5 inode_route=attached
-m3-batch-raise-20261001/final/char-kvm/guest.log,355,field,name,full
-m3-batch-raise-20261001/final/char-kvm/guest.log,355,field,fd,5
-m3-batch-raise-20261001/final/char-kvm/guest.log,355,field,inode_route,attached
-m3-batch-raise-20261001/final/char-kvm/guest.log,357,observation,text,M3_READ name=full count=64 errno=0
-m3-batch-raise-20261001/final/char-kvm/guest.log,357,field,name,full
-m3-batch-raise-20261001/final/char-kvm/guest.log,357,field,count,64
-m3-batch-raise-20261001/final/char-kvm/guest.log,357,field,errno,0
-m3-batch-raise-20261001/final/char-kvm/guest.log,359,observation,text,M3_WRITE name=full count=-1 errno=28
-m3-batch-raise-20261001/final/char-kvm/guest.log,359,field,name,full
-m3-batch-raise-20261001/final/char-kvm/guest.log,359,field,count,-1
-m3-batch-raise-20261001/final/char-kvm/guest.log,359,field,errno,28
-m3-batch-raise-20261001/final/char-kvm/guest.log,361,observation,text,M3_LLSEEK name=full pos=0 errno=0
-m3-batch-raise-20261001/final/char-kvm/guest.log,361,field,name,full
-m3-batch-raise-20261001/final/char-kvm/guest.log,361,field,pos,0
-m3-batch-raise-20261001/final/char-kvm/guest.log,361,field,errno,0
-m3-batch-raise-20261001/final/char-kvm/guest.log,363,observation,text,M3_NATIVE_ROUTE name=full linux_entries=3
-m3-batch-raise-20261001/final/char-kvm/guest.log,363,field,name,full
-m3-batch-raise-20261001/final/char-kvm/guest.log,363,field,linux_entries,3
-m3-batch-raise-20261001/final/char-kvm/guest.log,365,observation,text,M3_READ name=full count=64 errno=0
-m3-batch-raise-20261001/final/char-kvm/guest.log,365,field,name,full
-m3-batch-raise-20261001/final/char-kvm/guest.log,365,field,count,64
-m3-batch-raise-20261001/final/char-kvm/guest.log,365,field,errno,0
-m3-batch-raise-20261001/final/char-kvm/guest.log,367,observation,text,M3_WRITE name=full count=-1 errno=28
-m3-batch-raise-20261001/final/char-kvm/guest.log,367,field,name,full
-m3-batch-raise-20261001/final/char-kvm/guest.log,367,field,count,-1
-m3-batch-raise-20261001/final/char-kvm/guest.log,367,field,errno,28
-m3-batch-raise-20261001/final/char-kvm/guest.log,369,observation,text,M3_LLSEEK name=full pos=0 errno=0
-m3-batch-raise-20261001/final/char-kvm/guest.log,369,field,name,full
-m3-batch-raise-20261001/final/char-kvm/guest.log,369,field,pos,0
-m3-batch-raise-20261001/final/char-kvm/guest.log,369,field,errno,0
 m3-batch-raise-20261001/final/char-kvm/guest.log,371,observation,text,M3_FAULT_FALLBACK_PASS name=full linux_entries=6
 m3-batch-raise-20261001/final/char-kvm/guest.log,371,field,name,full
 m3-batch-raise-20261001/final/char-kvm/guest.log,371,field,linux_entries,6
 m3-batch-raise-20261001/final/char-kvm/guest.log,373,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=10
 m3-batch-raise-20261001/final/char-kvm/guest.log,373,field,provider_fd,10
-m3-batch-raise-20261001/final/char-kvm/guest.log,375,observation,text,M3_PUBLISHED handle=3825205251 role=3825205507
-m3-batch-raise-20261001/final/char-kvm/guest.log,375,field,handle,3825205251
-m3-batch-raise-20261001/final/char-kvm/guest.log,375,field,role,3825205507
-m3-batch-raise-20261001/final/char-kvm/guest.log,377,observation,text,M3_READ name=full count=64 errno=0
-m3-batch-raise-20261001/final/char-kvm/guest.log,377,field,name,full
-m3-batch-raise-20261001/final/char-kvm/guest.log,377,field,count,64
-m3-batch-raise-20261001/final/char-kvm/guest.log,377,field,errno,0
-m3-batch-raise-20261001/final/char-kvm/guest.log,379,observation,text,M3_WRITE name=full count=-1 errno=28
-m3-batch-raise-20261001/final/char-kvm/guest.log,379,field,name,full
-m3-batch-raise-20261001/final/char-kvm/guest.log,379,field,count,-1
-m3-batch-raise-20261001/final/char-kvm/guest.log,379,field,errno,28
-m3-batch-raise-20261001/final/char-kvm/guest.log,381,observation,text,M3_LLSEEK name=full pos=0 errno=0
-m3-batch-raise-20261001/final/char-kvm/guest.log,381,field,name,full
-m3-batch-raise-20261001/final/char-kvm/guest.log,381,field,pos,0
-m3-batch-raise-20261001/final/char-kvm/guest.log,381,field,errno,0
 m3-batch-raise-20261001/final/char-kvm/guest.log,383,observation,text,M3_SOURCE_TAKEOVER_PASS name=full
 m3-batch-raise-20261001/final/char-kvm/guest.log,383,field,name,full
-m3-batch-raise-20261001/final/char-kvm/guest.log,385,observation,text,M3_READ name=full count=64 errno=0
-m3-batch-raise-20261001/final/char-kvm/guest.log,385,field,name,full
-m3-batch-raise-20261001/final/char-kvm/guest.log,385,field,count,64
-m3-batch-raise-20261001/final/char-kvm/guest.log,385,field,errno,0
-m3-batch-raise-20261001/final/char-kvm/guest.log,387,observation,text,M3_WRITE name=full count=-1 errno=28
-m3-batch-raise-20261001/final/char-kvm/guest.log,387,field,name,full
-m3-batch-raise-20261001/final/char-kvm/guest.log,387,field,count,-1
-m3-batch-raise-20261001/final/char-kvm/guest.log,387,field,errno,28
-m3-batch-raise-20261001/final/char-kvm/guest.log,389,observation,text,M3_LLSEEK name=full pos=0 errno=0
-m3-batch-raise-20261001/final/char-kvm/guest.log,389,field,name,full
-m3-batch-raise-20261001/final/char-kvm/guest.log,389,field,pos,0
-m3-batch-raise-20261001/final/char-kvm/guest.log,389,field,errno,0
 m3-batch-raise-20261001/final/char-kvm/guest.log,391,observation,text,M3_CHAR_NATIVE_PASS
-m3-batch-raise-20261001/final/char-kvm/guest.log,395,observation,text,M3_CHAR_ORACLE_RC=0
-m3-batch-raise-20261001/final/char-kvm/guest.log,395,field,M3_CHAR_ORACLE_RC,0
-m3-batch-raise-20261001/final/char-kvm/batch-runner.log,1,observation,text,M3_RUN=/workspaces/repository/results/m3-batch-raise-20261001/final/char-kvm QEMU_RC=1
-m3-batch-raise-20261001/final/char-kvm/batch-runner.log,1,field,M3_RUN,/workspaces/repository/results/m3-batch-raise-20261001/final/char-kvm
-m3-batch-raise-20261001/final/char-kvm/batch-runner.log,1,field,QEMU_RC,1
 m3-batch-raise-20261001/final/char-kvm/batch-command.json,0,json,argv.length,2
 m3-batch-raise-20261001/final/char-kvm/batch-command.json,0,json,argv[0],sh
 m3-batch-raise-20261001/final/char-kvm/batch-command.json,0,json,argv[1],/workspaces/repository/experiments/modules/char/run-native-kvm.sh
 m3-batch-raise-20261001/final/char-kvm/batch-command.json,0,json,env.M3_SOURCE_PROVIDER,1
 m3-batch-raise-20261001/final/char-kvm/batch-command.json,0,json,env.M3_BUILD,{build}
 m3-batch-raise-20261001/final/char-kvm/batch-command.json,0,json,env.M3_RUN,{run}/char-kvm
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,7,observation,text,0:	b7 02 00 00 00 00 00 00	r2 = 0x0
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,8,observation,text,1:	7b 21 60 00 00 00 00 00	*(u64 *)(r1 + 0x60) = r2
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,9,observation,text,2:	b7 00 00 00 00 00 00 00	r0 = 0x0
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,13,observation,text,4:	b7 00 00 00 00 00 00 00	r0 = 0x0
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,17,observation,text,6:	bf 30 00 00 00 00 00 00	r0 = r3
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,21,observation,text,8:	b7 00 00 00 00 00 00 00	r0 = 0x0
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,25,observation,text,10:	bf 26 00 00 00 00 00 00	r6 = r2
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,26,observation,text,11:	79 67 00 00 00 00 00 00	r7 = *(u64 *)(r6 + 0x0)
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,29,observation,text,13:	bf 01 00 00 00 00 00 00	r1 = r0
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,30,observation,text,14:	bf 72 00 00 00 00 00 00	r2 = r7
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,33,observation,text,16:	79 64 00 00 00 00 00 00	r4 = *(u64 *)(r6 + 0x0)
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,34,observation,text,17:	b7 01 00 00 00 00 00 00	r1 = 0x0
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,35,observation,text,18:	b7 03 00 00 01 00 00 00	r3 = 0x1
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,36,observation,text,19:	bf 42 00 00 00 00 00 00	r2 = r4
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,37,observation,text,20:	1f 72 00 00 00 00 00 00	r2 -= r7
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,39,observation,text,22:	b7 03 00 00 00 00 00 00	r3 = 0x0
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,42,observation,text,23:	55 03 01 00 00 00 00 00	if r3 != 0x0 goto +0x1 <LBB4_4>
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,43,observation,text,24:	bf 21 00 00 00 00 00 00	r1 = r2
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,46,observation,text,25:	7b 16 00 00 00 00 00 00	*(u64 *)(r6 + 0x0) = r1
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,47,observation,text,26:	bf 70 00 00 00 00 00 00	r0 = r7
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,51,observation,text,28:	bf 36 00 00 00 00 00 00	r6 = r3
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,52,observation,text,29:	7b 2a e0 ff 00 00 00 00	*(u64 *)(r10 - 0x20) = r2
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,53,observation,text,30:	b7 08 00 00 00 00 00 00	r8 = 0x0
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,54,observation,text,31:	15 06 37 00 00 00 00 00	if r6 == 0x0 goto +0x37 <LBB5_17>
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,55,observation,text,32:	b7 04 00 00 00 00 00 00	r4 = 0x0
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,56,observation,text,33:	b7 07 00 00 04 00 00 00	r7 = 0x4
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,60,observation,text,35:	bf 98 00 00 00 00 00 00	r8 = r9
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,61,observation,text,36:	79 a1 f0 ff 00 00 00 00	r1 = *(u64 *)(r10 - 0x10)
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,62,observation,text,37:	0f 18 00 00 00 00 00 00	r8 += r1
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,65,observation,text,39:	bf 01 00 00 00 00 00 00	r1 = r0
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,68,observation,text,41:	67 00 00 00 20 00 00 00	r0 <<= 0x20
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,69,observation,text,42:	77 00 00 00 20 00 00 00	r0 >>= 0x20
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,70,observation,text,43:	55 00 2b 00 00 00 00 00	if r0 != 0x0 goto +0x2b <LBB5_17>
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,73,observation,text,45:	bf 01 00 00 00 00 00 00	r1 = r0
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,76,observation,text,47:	1f 96 00 00 00 00 00 00	r6 -= r9
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,77,observation,text,48:	79 a7 e8 ff 00 00 00 00	r7 = *(u64 *)(r10 - 0x18)
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,78,observation,text,49:	bf 84 00 00 00 00 00 00	r4 = r8
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,79,observation,text,50:	15 06 24 00 00 00 00 00	if r6 == 0x0 goto +0x24 <LBB5_17>
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,82,observation,text,51:	bf 71 00 00 00 00 00 00	r1 = r7
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,83,observation,text,52:	07 01 00 00 ff ff ff ff	r1 += -0x1
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,84,observation,text,53:	b7 02 00 00 01 00 00 00	r2 = 0x1
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,86,observation,text,55:	b7 02 00 00 00 00 00 00	r2 = 0x0
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,89,observation,text,56:	b7 03 00 00 00 00 00 00	r3 = 0x0
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,90,observation,text,57:	55 02 01 00 00 00 00 00	if r2 != 0x0 goto +0x1 <LBB5_6>
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,91,observation,text,58:	bf 13 00 00 00 00 00 00	r3 = r1
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,94,observation,text,59:	b7 01 00 00 00 10 00 00	r1 = 0x1000
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,95,observation,text,60:	bf 62 00 00 00 00 00 00	r2 = r6
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,97,observation,text,62:	b7 02 00 00 00 10 00 00	r2 = 0x1000
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,100,observation,text,63:	7b 3a e8 ff 00 00 00 00	*(u64 *)(r10 - 0x18) = r3
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,101,observation,text,64:	b7 08 00 00 00 00 00 00	r8 = 0x0
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,102,observation,text,65:	15 07 01 00 00 00 00 00	if r7 == 0x0 goto +0x1 <LBB5_10>
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,103,observation,text,66:	bf 28 00 00 00 00 00 00	r8 = r2
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,106,observation,text,67:	7b 2a f8 ff 00 00 00 00	*(u64 *)(r10 - 0x8) = r2
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,107,observation,text,68:	79 a9 e0 ff 00 00 00 00	r9 = *(u64 *)(r10 - 0x20)
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,108,observation,text,69:	7b 4a f0 ff 00 00 00 00	*(u64 *)(r10 - 0x10) = r4
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,109,observation,text,70:	0f 49 00 00 00 00 00 00	r9 += r4
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,112,observation,text,72:	bf 01 00 00 00 00 00 00	r1 = r0
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,113,observation,text,73:	bf 92 00 00 00 00 00 00	r2 = r9
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,114,observation,text,74:	79 a9 f8 ff 00 00 00 00	r9 = *(u64 *)(r10 - 0x8)
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,115,observation,text,75:	bf 83 00 00 00 00 00 00	r3 = r8
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,118,observation,text,77:	bf 91 00 00 00 00 00 00	r1 = r9
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,119,observation,text,78:	15 07 01 00 00 00 00 00	if r7 == 0x0 goto +0x1 <LBB5_12>
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,120,observation,text,79:	bf 01 00 00 00 00 00 00	r1 = r0
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,123,observation,text,80:	15 01 d2 ff 00 00 00 00	if r1 == 0x0 goto -0x2e <LBB5_14>
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,124,observation,text,81:	1f 19 00 00 00 00 00 00	r9 -= r1
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,125,observation,text,82:	79 a1 f0 ff 00 00 00 00	r1 = *(u64 *)(r10 - 0x10)
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,126,observation,text,83:	0f 19 00 00 00 00 00 00	r9 += r1
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,127,observation,text,84:	b7 08 00 00 f2 ff ff ff	r8 = -0xe
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,128,observation,text,85:	15 09 01 00 00 00 00 00	if r9 == 0x0 goto +0x1 <LBB5_17>
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,129,observation,text,86:	bf 98 00 00 00 00 00 00	r8 = r9
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,132,observation,text,87:	bf 80 00 00 00 00 00 00	r0 = r8
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,136,observation,text,89:	bf 26 00 00 00 00 00 00	r6 = r2
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,137,observation,text,90:	7b 1a f0 ff 00 00 00 00	*(u64 *)(r10 - 0x10) = r1
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,138,observation,text,91:	b7 08 00 00 00 00 00 00	r8 = 0x0
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,139,observation,text,92:	79 69 00 00 00 00 00 00	r9 = *(u64 *)(r6 + 0x0)
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,140,observation,text,93:	15 09 16 00 00 00 00 00	if r9 == 0x0 goto +0x16 <LBB6_9>
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,141,observation,text,94:	b7 07 00 00 00 00 00 00	r7 = 0x0
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,150,observation,text,263:	bf 01 00 00 00 00 00 00	r1 = r0
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,153,observation,text,265:	67 00 00 00 20 00 00 00	r0 <<= 0x20
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,154,observation,text,266:	77 00 00 00 20 00 00 00	r0 >>= 0x20
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,155,observation,text,267:	15 00 b9 ff 00 00 00 00	if r0 == 0x0 goto -0x47 <LBB8_37>
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,156,observation,text,268:	b7 02 00 00 00 fe ff ff	r2 = -0x200
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,157,observation,text,269:	79 a1 f0 ff 00 00 00 00	r1 = *(u64 *)(r10 - 0x10)
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,158,observation,text,270:	b7 00 00 00 00 00 00 00	r0 = 0x0
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,159,observation,text,271:	15 06 55 00 00 00 00 00	if r6 == 0x0 goto +0x55 <LBB8_42>
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,163,observation,text,273:	79 a1 d0 ff 00 00 00 00	r1 = *(u64 *)(r10 - 0x30)
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,164,observation,text,274:	15 01 06 00 00 00 00 00	if r1 == 0x0 goto +0x6 <LBB8_87>
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,165,observation,text,275:	b7 02 00 00 f5 ff ff ff	r2 = -0xb
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,166,observation,text,276:	79 a1 f0 ff 00 00 00 00	r1 = *(u64 *)(r10 - 0x10)
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,167,observation,text,277:	b7 00 00 00 00 00 00 00	r0 = 0x0
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,168,observation,text,278:	15 06 4e 00 00 00 00 00	if r6 == 0x0 goto +0x4e <LBB8_42>
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,171,observation,text,279:	bf 62 00 00 00 00 00 00	r2 = r6
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,177,observation,text,282:	bf 01 00 00 00 00 00 00	r1 = r0
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,183,observation,text,285:	79 a2 a8 ff 00 00 00 00	r2 = *(u64 *)(r10 - 0x58)
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,184,observation,text,286:	67 02 00 00 08 00 00 00	r2 <<= 0x8
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,185,observation,text,287:	79 a1 90 ff 00 00 00 00	r1 = *(u64 *)(r10 - 0x70)
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,186,observation,text,288:	4f 12 00 00 00 00 00 00	r2 |= r1
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,187,observation,text,289:	79 a3 98 ff 00 00 00 00	r3 = *(u64 *)(r10 - 0x68)
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,188,observation,text,290:	67 03 00 00 10 00 00 00	r3 <<= 0x10
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,189,observation,text,291:	79 a1 c0 ff 00 00 00 00	r1 = *(u64 *)(r10 - 0x40)
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,190,observation,text,292:	67 01 00 00 18 00 00 00	r1 <<= 0x18
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,191,observation,text,293:	4f 31 00 00 00 00 00 00	r1 |= r3
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,192,observation,text,294:	4f 21 00 00 00 00 00 00	r1 |= r2
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,193,observation,text,295:	79 a2 b8 ff 00 00 00 00	r2 = *(u64 *)(r10 - 0x48)
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,194,observation,text,296:	67 02 00 00 08 00 00 00	r2 <<= 0x8
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,195,observation,text,297:	79 a3 a0 ff 00 00 00 00	r3 = *(u64 *)(r10 - 0x60)
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,196,observation,text,298:	4f 32 00 00 00 00 00 00	r2 |= r3
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,197,observation,text,299:	79 a4 b0 ff 00 00 00 00	r4 = *(u64 *)(r10 - 0x50)
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,198,observation,text,300:	67 04 00 00 10 00 00 00	r4 <<= 0x10
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,199,observation,text,301:	79 a3 c8 ff 00 00 00 00	r3 = *(u64 *)(r10 - 0x38)
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,200,observation,text,302:	67 03 00 00 18 00 00 00	r3 <<= 0x18
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,201,observation,text,303:	4f 43 00 00 00 00 00 00	r3 |= r4
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,202,observation,text,304:	4f 23 00 00 00 00 00 00	r3 |= r2
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,203,observation,text,305:	67 03 00 00 20 00 00 00	r3 <<= 0x20
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,204,observation,text,306:	4f 13 00 00 00 00 00 00	r3 |= r1
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,205,observation,text,307:	79 a1 f0 ff 00 00 00 00	r1 = *(u64 *)(r10 - 0x10)
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,206,observation,text,308:	7b 61 b0 00 00 00 00 00	*(u64 *)(r1 + 0xb0) = r6
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,207,observation,text,309:	18 02 00 00 00 00 00 00 00 00 00 00 10 00 00 00	r2 = 0x1000000000 ll
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,208,observation,text,311:	7b 21 a8 00 00 00 00 00	*(u64 *)(r1 + 0xa8) = r2
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,209,observation,text,312:	bf 32 00 00 00 00 00 00	r2 = r3
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,210,observation,text,313:	77 02 00 00 38 00 00 00	r2 >>= 0x38
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,211,observation,text,314:	73 21 bf 00 00 00 00 00	*(u8 *)(r1 + 0xbf) = r2
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,212,observation,text,315:	bf 32 00 00 00 00 00 00	r2 = r3
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,213,observation,text,316:	77 02 00 00 30 00 00 00	r2 >>= 0x30
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,214,observation,text,317:	73 21 be 00 00 00 00 00	*(u8 *)(r1 + 0xbe) = r2
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,215,observation,text,318:	bf 32 00 00 00 00 00 00	r2 = r3
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,216,observation,text,319:	77 02 00 00 28 00 00 00	r2 >>= 0x28
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,217,observation,text,320:	73 21 bd 00 00 00 00 00	*(u8 *)(r1 + 0xbd) = r2
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,218,observation,text,321:	bf 32 00 00 00 00 00 00	r2 = r3
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,219,observation,text,322:	77 02 00 00 20 00 00 00	r2 >>= 0x20
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,220,observation,text,323:	73 21 bc 00 00 00 00 00	*(u8 *)(r1 + 0xbc) = r2
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,221,observation,text,324:	bf 32 00 00 00 00 00 00	r2 = r3
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,222,observation,text,325:	77 02 00 00 18 00 00 00	r2 >>= 0x18
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,223,observation,text,326:	73 21 bb 00 00 00 00 00	*(u8 *)(r1 + 0xbb) = r2
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,224,observation,text,327:	bf 32 00 00 00 00 00 00	r2 = r3
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,225,observation,text,328:	77 02 00 00 10 00 00 00	r2 >>= 0x10
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,226,observation,text,329:	73 21 ba 00 00 00 00 00	*(u8 *)(r1 + 0xba) = r2
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,227,observation,text,330:	73 31 b8 00 00 00 00 00	*(u8 *)(r1 + 0xb8) = r3
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,228,observation,text,331:	77 03 00 00 08 00 00 00	r3 >>= 0x8
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,229,observation,text,332:	73 31 b9 00 00 00 00 00	*(u8 *)(r1 + 0xb9) = r3
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,230,observation,text,333:	b7 00 00 00 00 00 00 00	r0 = 0x0
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,234,observation,text,335:	7b 31 b0 00 00 00 00 00	*(u64 *)(r1 + 0xb0) = r3
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,235,observation,text,336:	18 02 00 00 00 00 00 00 00 00 00 00 10 00 00 00	r2 = 0x1000000000 ll
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,236,observation,text,338:	7b 21 a8 00 00 00 00 00	*(u64 *)(r1 + 0xa8) = r2
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,237,observation,text,339:	71 12 3f 00 00 00 00 00	r2 = *(u8 *)(r1 + 0x3f)
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,238,observation,text,340:	73 21 bf 00 00 00 00 00	*(u8 *)(r1 + 0xbf) = r2
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,239,observation,text,341:	71 12 3e 00 00 00 00 00	r2 = *(u8 *)(r1 + 0x3e)
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,240,observation,text,342:	73 21 be 00 00 00 00 00	*(u8 *)(r1 + 0xbe) = r2
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,241,observation,text,343:	71 12 3d 00 00 00 00 00	r2 = *(u8 *)(r1 + 0x3d)
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,242,observation,text,344:	73 21 bd 00 00 00 00 00	*(u8 *)(r1 + 0xbd) = r2
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,243,observation,text,345:	71 12 3c 00 00 00 00 00	r2 = *(u8 *)(r1 + 0x3c)
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,244,observation,text,346:	73 21 bc 00 00 00 00 00	*(u8 *)(r1 + 0xbc) = r2
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,245,observation,text,347:	71 12 3b 00 00 00 00 00	r2 = *(u8 *)(r1 + 0x3b)
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,246,observation,text,348:	73 21 bb 00 00 00 00 00	*(u8 *)(r1 + 0xbb) = r2
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,247,observation,text,349:	71 12 3a 00 00 00 00 00	r2 = *(u8 *)(r1 + 0x3a)
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,248,observation,text,350:	73 21 ba 00 00 00 00 00	*(u8 *)(r1 + 0xba) = r2
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,249,observation,text,351:	71 12 39 00 00 00 00 00	r2 = *(u8 *)(r1 + 0x39)
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,250,observation,text,352:	73 21 b9 00 00 00 00 00	*(u8 *)(r1 + 0xb9) = r2
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,251,observation,text,353:	71 12 38 00 00 00 00 00	r2 = *(u8 *)(r1 + 0x38)
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,252,observation,text,354:	73 21 b8 00 00 00 00 00	*(u8 *)(r1 + 0xb8) = r2
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,253,observation,text,355:	b7 00 00 00 00 00 00 00	r0 = 0x0
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,257,observation,text,357:	bf 26 00 00 00 00 00 00	r6 = r2
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,260,observation,text,358:	b7 02 00 00 08 00 00 00	r2 = 0x8
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,261,observation,text,359:	63 21 ac 00 00 00 00 00	*(u32 *)(r1 + 0xac) = r2
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,262,observation,text,360:	bf 62 00 00 00 00 00 00	r2 = r6
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,264,observation,text,362:	b7 02 00 00 00 00 00 00	r2 = 0x0
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,267,observation,text,363:	7b 21 b0 00 00 00 00 00	*(u64 *)(r1 + 0xb0) = r2
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,269,observation,text,365:	b7 06 00 00 00 00 00 00	r6 = 0x0
-m3-batch-raise-20261001/final/char-kvm/source-provider/disassembly.txt,272,observation,text,366:	63 61 a8 00 00 00 00 00	*(u32 *)(r1 + 0xa8) = r6
-m3-batch-raise-20261001/final/char-kvm/source-provider/front-end.log,1,observation,text,compile_exit=0 source=drivers/char/mem.c out=/workspaces/repository/results/m3-batch-raise-20261001/final/char-kvm/source-provider/source
-m3-batch-raise-20261001/final/char-kvm/source-provider/front-end.log,1,field,compile_exit,0
-m3-batch-raise-20261001/final/char-kvm/source-provider/front-end.log,1,field,source,drivers/char/mem.c
-m3-batch-raise-20261001/final/char-kvm/source-provider/front-end.log,1,field,out,/workspaces/repository/results/m3-batch-raise-20261001/final/char-kvm/source-provider/source
 m3-batch-raise-20261001/final/char-kvm/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
 m3-batch-raise-20261001/final/char-kvm/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
 m3-batch-raise-20261001/final/char-kvm/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
 m3-batch-raise-20261001/final/char-kvm/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
-m3-batch-raise-20261001/final/char-kvm/source-provider.log,1,observation,text,M3_SOURCE_OBJECT=/workspaces/repository/results/m3-batch-raise-20261001/final/char-kvm/source-provider/char-provider.bpf.o
-m3-batch-raise-20261001/final/char-kvm/source-provider.log,1,field,M3_SOURCE_OBJECT,/workspaces/repository/results/m3-batch-raise-20261001/final/char-kvm/source-provider/char-provider.bpf.o
-m3-batch-raise-20261001/final/char-kvm/package.log,1,observation,text,M3_PACKAGE provider_insns=368
-m3-batch-raise-20261001/final/char-kvm/package.log,1,field,provider_insns,368
 m3-batch-raise-20261001/final/veth-kvm/qemu-exit-code.txt,1,observation,text,1
 m3-batch-raise-20261001/final/veth-kvm/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00157-g70335a992114-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #45 SMP PREEMPT_DYNAMIC Thu Oct  1 13:10:14 UTC 2026"
-m3-batch-raise-20261001/final/veth-kvm/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
-m3-batch-raise-20261001/final/veth-kvm/guest.log,16,field,console,ttyS0
-m3-batch-raise-20261001/final/veth-kvm/guest.log,16,field,init,/init
-m3-batch-raise-20261001/final/veth-kvm/guest.log,16,field,panic,-1
-m3-batch-raise-20261001/final/veth-kvm/guest.log,64,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
-m3-batch-raise-20261001/final/veth-kvm/guest.log,74,observation,text,[    0.002359] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
-m3-batch-raise-20261001/final/veth-kvm/guest.log,188,observation,text,"[    1.231193] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
-m3-batch-raise-20261001/final/veth-kvm/guest.log,274,observation,text,"[    1.356835]   ""trace_clock=local"""
-m3-batch-raise-20261001/final/veth-kvm/guest.log,274,field,trace_clock,"local"""
-m3-batch-raise-20261001/final/veth-kvm/guest.log,322,observation,text,VETH_INSMOD_RC=0
-m3-batch-raise-20261001/final/veth-kvm/guest.log,322,field,VETH_INSMOD_RC,0
-m3-batch-raise-20261001/final/veth-kvm/guest.log,332,observation,text,VETH_GRO_OFF_RC=0
-m3-batch-raise-20261001/final/veth-kvm/guest.log,332,field,VETH_GRO_OFF_RC,0
-m3-batch-raise-20261001/final/veth-kvm/guest.log,340,observation,text,M2_TRAFFIC phase=native before=2 after=7 ping_status=0
-m3-batch-raise-20261001/final/veth-kvm/guest.log,340,field,phase,native
-m3-batch-raise-20261001/final/veth-kvm/guest.log,340,field,before,2
-m3-batch-raise-20261001/final/veth-kvm/guest.log,340,field,after,7
-m3-batch-raise-20261001/final/veth-kvm/guest.log,340,field,ping_status,0
-m3-batch-raise-20261001/final/veth-kvm/guest.log,342,observation,text,M2_TRAFFIC phase=fault-rollback before=7 after=13 ping_status=0
-m3-batch-raise-20261001/final/veth-kvm/guest.log,342,field,phase,fault-rollback
-m3-batch-raise-20261001/final/veth-kvm/guest.log,342,field,before,7
-m3-batch-raise-20261001/final/veth-kvm/guest.log,342,field,after,13
-m3-batch-raise-20261001/final/veth-kvm/guest.log,342,field,ping_status,0
-m3-batch-raise-20261001/final/veth-kvm/guest.log,344,observation,text,M2_FAULT linux=11 component=0 faults=1
-m3-batch-raise-20261001/final/veth-kvm/guest.log,344,field,linux,11
-m3-batch-raise-20261001/final/veth-kvm/guest.log,344,field,component,0
-m3-batch-raise-20261001/final/veth-kvm/guest.log,344,field,faults,1
 m3-batch-raise-20261001/final/veth-kvm/guest.log,346,observation,text,M2_STOCK_VERIFIER_PASS provider_fd=5
 m3-batch-raise-20261001/final/veth-kvm/guest.log,346,field,provider_fd,5
-m3-batch-raise-20261001/final/veth-kvm/guest.log,348,observation,text,M2_PUBLISHED handle=3808428033 role=3808428034
-m3-batch-raise-20261001/final/veth-kvm/guest.log,348,field,handle,3808428033
-m3-batch-raise-20261001/final/veth-kvm/guest.log,348,field,role,3808428034
-m3-batch-raise-20261001/final/veth-kvm/guest.log,350,observation,text,M2_TRAFFIC phase=component before=13 after=18 ping_status=0
-m3-batch-raise-20261001/final/veth-kvm/guest.log,350,field,phase,component
-m3-batch-raise-20261001/final/veth-kvm/guest.log,350,field,before,13
-m3-batch-raise-20261001/final/veth-kvm/guest.log,350,field,after,18
-m3-batch-raise-20261001/final/veth-kvm/guest.log,350,field,ping_status,0
-m3-batch-raise-20261001/final/veth-kvm/guest.log,352,observation,text,M2_COMPONENT linux=11 component=5 faults=1
-m3-batch-raise-20261001/final/veth-kvm/guest.log,352,field,linux,11
-m3-batch-raise-20261001/final/veth-kvm/guest.log,352,field,component,5
-m3-batch-raise-20261001/final/veth-kvm/guest.log,352,field,faults,1
-m3-batch-raise-20261001/final/veth-kvm/guest.log,354,observation,text,M2_VETH_SOURCE_IFLINK entries=1 peer_ifindex=2
-m3-batch-raise-20261001/final/veth-kvm/guest.log,354,field,entries,1
-m3-batch-raise-20261001/final/veth-kvm/guest.log,354,field,peer_ifindex,2
-m3-batch-raise-20261001/final/veth-kvm/guest.log,356,observation,text,M2_DELEGATED entries=0
-m3-batch-raise-20261001/final/veth-kvm/guest.log,356,field,entries,0
-m3-batch-raise-20261001/final/veth-kvm/guest.log,358,observation,text,M2_TRAFFIC phase=return-native before=18 after=23 ping_status=0
-m3-batch-raise-20261001/final/veth-kvm/guest.log,358,field,phase,return-native
-m3-batch-raise-20261001/final/veth-kvm/guest.log,358,field,before,18
-m3-batch-raise-20261001/final/veth-kvm/guest.log,358,field,after,23
-m3-batch-raise-20261001/final/veth-kvm/guest.log,358,field,ping_status,0
 m3-batch-raise-20261001/final/veth-kvm/guest.log,360,observation,text,M2_ORACLE_PASS packets=23 fault_rollback=1 component_entries=6
 m3-batch-raise-20261001/final/veth-kvm/guest.log,360,field,packets,23
 m3-batch-raise-20261001/final/veth-kvm/guest.log,360,field,fault_rollback,1
 m3-batch-raise-20261001/final/veth-kvm/guest.log,360,field,component_entries,6
-m3-batch-raise-20261001/final/veth-kvm/guest.log,362,observation,text,M2_ORACLE_RC=0
-m3-batch-raise-20261001/final/veth-kvm/guest.log,362,field,M2_ORACLE_RC,0
-m3-batch-raise-20261001/final/veth-kvm/batch-runner.log,1,observation,text,M2_RUN=/workspaces/repository/results/m3-batch-raise-20261001/final/veth-kvm QEMU_RC=1
-m3-batch-raise-20261001/final/veth-kvm/batch-runner.log,1,field,M2_RUN,/workspaces/repository/results/m3-batch-raise-20261001/final/veth-kvm
-m3-batch-raise-20261001/final/veth-kvm/batch-runner.log,1,field,QEMU_RC,1
 m3-batch-raise-20261001/final/veth-kvm/batch-command.json,0,json,argv.length,2
 m3-batch-raise-20261001/final/veth-kvm/batch-command.json,0,json,argv[0],sh
 m3-batch-raise-20261001/final/veth-kvm/batch-command.json,0,json,argv[1],/workspaces/repository/experiments/modules/net/run-veth-takeover-kvm.sh
@@ -1462,134 +810,17 @@ m3-batch-raise-20261001/final/veth-kvm/batch-command.json,0,json,env.M2_VETH_SOU
 m3-batch-raise-20261001/final/veth-kvm/batch-command.json,0,json,env.M2_BUILD,{build}
 m3-batch-raise-20261001/final/veth-kvm/batch-command.json,0,json,env.M2_VMLINUX,{build}/vmlinux
 m3-batch-raise-20261001/final/veth-kvm/batch-command.json,0,json,env.M2_RUN,{run}/veth-kvm
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,12,observation,text,2:	bf 26 00 00 00 00 00 00	r6 = r2
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,13,observation,text,3:	bf 18 00 00 00 00 00 00	r8 = r1
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,16,observation,text,5:	bf 07 00 00 00 00 00 00	r7 = r0
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,17,observation,text,6:	bf 61 00 00 00 00 00 00	r1 = r6
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,20,observation,text,8:	15 00 14 00 00 00 00 00	if r0 == 0x0 goto +0x14 <LBB1_4>
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,21,observation,text,9:	bf 81 00 00 00 00 00 00	r1 = r8
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,24,observation,text,11:	bf 81 00 00 00 00 00 00	r1 = r8
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,27,observation,text,13:	67 00 00 00 20 00 00 00	r0 <<= 0x20
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,28,observation,text,14:	77 00 00 00 20 00 00 00	r0 >>= 0x20
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,30,observation,text,16:	bf 81 00 00 00 00 00 00	r1 = r8
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,33,observation,text,18:	67 00 00 00 20 00 00 00	r0 <<= 0x20
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,34,observation,text,19:	77 00 00 00 20 00 00 00	r0 >>= 0x20
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,35,observation,text,20:	b7 09 00 00 0e 00 00 00	r9 = 0xe
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,37,observation,text,22:	bf 81 00 00 00 00 00 00	r1 = r8
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,40,observation,text,24:	1f 09 00 00 00 00 00 00	r9 -= r0
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,41,observation,text,25:	bf 81 00 00 00 00 00 00	r1 = r8
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,42,observation,text,26:	bf 92 00 00 00 00 00 00	r2 = r9
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,45,observation,text,28:	55 00 09 00 00 00 00 00	if r0 != 0x0 goto +0x9 <LBB1_6>
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,48,observation,text,29:	bf 81 00 00 00 00 00 00	r1 = r8
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,53,observation,text,31:	b7 07 00 00 01 00 00 00	r7 = 0x1
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,54,observation,text,32:	bf 61 00 00 00 00 00 00	r1 = r6
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,55,observation,text,33:	b7 02 00 00 08 00 00 00	r2 = 0x8
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,56,observation,text,34:	b7 03 00 00 01 00 00 00	r3 = 0x1
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,61,observation,text,36:	bf 70 00 00 00 00 00 00	r0 = r7
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,65,observation,text,38:	bf 81 00 00 00 00 00 00	r1 = r8
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,68,observation,text,40:	bf 81 00 00 00 00 00 00	r1 = r8
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,71,observation,text,42:	bf 61 00 00 00 00 00 00	r1 = r6
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,74,observation,text,44:	67 00 00 00 20 00 00 00	r0 <<= 0x20
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,75,observation,text,45:	77 00 00 00 20 00 00 00	r0 >>= 0x20
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,76,observation,text,46:	55 00 f0 ff 00 00 00 00	if r0 != 0x0 goto -0x10 <LBB1_5>
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,77,observation,text,47:	bf 61 00 00 00 00 00 00	r1 = r6
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,78,observation,text,48:	b7 02 00 00 01 00 00 00	r2 = 0x1
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,79,observation,text,49:	bf 73 00 00 00 00 00 00	r3 = r7
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,82,observation,text,51:	b7 07 00 00 00 00 00 00	r7 = 0x0
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,88,observation,text,0:	b7 00 00 00 16 00 00 00	r0 = 0x16
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,89,observation,text,1:	61 12 00 00 00 00 00 00	r2 = *(u32 *)(r1 + 0x0)
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,90,observation,text,2:	55 02 3e 00 01 00 00 00	if r2 != 0x1 goto +0x3e <LBB2_22>
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,91,observation,text,3:	79 12 10 00 00 00 00 00	r2 = *(u64 *)(r1 + 0x10)
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,92,observation,text,4:	15 02 3c 00 00 00 00 00	if r2 == 0x0 goto +0x3c <LBB2_22>
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,93,observation,text,5:	79 13 08 00 00 00 00 00	r3 = *(u64 *)(r1 + 0x8)
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,94,observation,text,6:	15 03 08 00 01 00 00 00	if r3 == 0x1 goto +0x8 <LBB2_6>
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,95,observation,text,7:	55 03 39 00 07 00 00 00	if r3 != 0x7 goto +0x39 <LBB2_22>
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,96,observation,text,8:	61 13 20 00 00 00 00 00	r3 = *(u32 *)(r1 + 0x20)
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,97,observation,text,9:	55 03 37 00 00 00 00 00	if r3 != 0x0 goto +0x37 <LBB2_22>
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,98,observation,text,10:	bf 16 00 00 00 00 00 00	r6 = r1
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,99,observation,text,11:	bf 21 00 00 00 00 00 00	r1 = r2
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,102,observation,text,13:	bf 61 00 00 00 00 00 00	r1 = r6
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,106,observation,text,15:	61 13 20 00 00 00 00 00	r3 = *(u32 *)(r1 + 0x20)
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,107,observation,text,16:	55 03 30 00 08 00 00 00	if r3 != 0x8 goto +0x30 <LBB2_22>
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,108,observation,text,17:	bf 19 00 00 00 00 00 00	r9 = r1
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,109,observation,text,18:	bf 21 00 00 00 00 00 00	r1 = r2
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,112,observation,text,20:	55 00 23 00 00 00 00 00	if r0 != 0x0 goto +0x23 <LBB2_17>
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,113,observation,text,21:	79 96 10 00 00 00 00 00	r6 = *(u64 *)(r9 + 0x10)
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,114,observation,text,22:	bf 61 00 00 00 00 00 00	r1 = r6
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,117,observation,text,24:	bf 07 00 00 00 00 00 00	r7 = r0
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,118,observation,text,25:	bf 61 00 00 00 00 00 00	r1 = r6
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,121,observation,text,27:	15 00 14 00 00 00 00 00	if r0 == 0x0 goto +0x14 <LBB2_12>
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,122,observation,text,28:	bf 61 00 00 00 00 00 00	r1 = r6
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,125,observation,text,30:	bf 61 00 00 00 00 00 00	r1 = r6
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,128,observation,text,32:	67 00 00 00 20 00 00 00	r0 <<= 0x20
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,129,observation,text,33:	77 00 00 00 20 00 00 00	r0 >>= 0x20
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,131,observation,text,35:	bf 61 00 00 00 00 00 00	r1 = r6
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,134,observation,text,37:	67 00 00 00 20 00 00 00	r0 <<= 0x20
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,135,observation,text,38:	77 00 00 00 20 00 00 00	r0 >>= 0x20
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,136,observation,text,39:	b7 08 00 00 0e 00 00 00	r8 = 0xe
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,138,observation,text,41:	bf 61 00 00 00 00 00 00	r1 = r6
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,141,observation,text,43:	1f 08 00 00 00 00 00 00	r8 -= r0
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,142,observation,text,44:	bf 61 00 00 00 00 00 00	r1 = r6
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,143,observation,text,45:	bf 82 00 00 00 00 00 00	r2 = r8
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,146,observation,text,47:	55 00 12 00 00 00 00 00	if r0 != 0x0 goto +0x12 <LBB2_14>
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,149,observation,text,48:	bf 61 00 00 00 00 00 00	r1 = r6
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,154,observation,text,50:	bf 61 00 00 00 00 00 00	r1 = r6
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,155,observation,text,51:	b7 02 00 00 08 00 00 00	r2 = 0x8
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,156,observation,text,52:	b7 03 00 00 01 00 00 00	r3 = 0x1
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,159,observation,text,54:	b7 00 00 00 00 00 00 00	r0 = 0x0
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,163,observation,text,56:	bf 91 00 00 00 00 00 00	r1 = r9
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,168,observation,text,59:	79 11 10 00 00 00 00 00	r1 = *(u64 *)(r1 + 0x10)
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,173,observation,text,61:	bf 91 00 00 00 00 00 00	r1 = r9
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,176,observation,text,62:	63 01 a8 00 00 00 00 00	*(u32 *)(r1 + 0xa8) = r0
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,177,observation,text,63:	b7 00 00 00 00 00 00 00	r0 = 0x0
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,178,observation,text,64:	63 01 ac 00 00 00 00 00	*(u32 *)(r1 + 0xac) = r0
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,184,observation,text,66:	bf 61 00 00 00 00 00 00	r1 = r6
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,187,observation,text,68:	bf 61 00 00 00 00 00 00	r1 = r6
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,190,observation,text,70:	bf 61 00 00 00 00 00 00	r1 = r6
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,193,observation,text,72:	67 00 00 00 20 00 00 00	r0 <<= 0x20
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,194,observation,text,73:	77 00 00 00 20 00 00 00	r0 >>= 0x20
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,195,observation,text,74:	55 00 e7 ff 00 00 00 00	if r0 != 0x0 goto -0x19 <LBB2_13>
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,196,observation,text,75:	bf 61 00 00 00 00 00 00	r1 = r6
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,197,observation,text,76:	b7 02 00 00 01 00 00 00	r2 = 0x1
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,198,observation,text,77:	bf 73 00 00 00 00 00 00	r3 = r7
-m3-batch-raise-20261001/final/veth-kvm/source-provider/disassembly.txt,201,observation,text,79:	b7 00 00 00 00 00 00 00	r0 = 0x0
-m3-batch-raise-20261001/final/veth-kvm/source-provider/front-end.log,1,observation,text,veth ir compile_exit=0 out=/workspaces/repository/results/m3-batch-raise-20261001/final/veth-kvm/source-provider/source
-m3-batch-raise-20261001/final/veth-kvm/source-provider/front-end.log,1,field,compile_exit,0
-m3-batch-raise-20261001/final/veth-kvm/source-provider/front-end.log,1,field,out,/workspaces/repository/results/m3-batch-raise-20261001/final/veth-kvm/source-provider/source
 m3-batch-raise-20261001/final/veth-kvm/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
 m3-batch-raise-20261001/final/veth-kvm/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
 m3-batch-raise-20261001/final/veth-kvm/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
 m3-batch-raise-20261001/final/veth-kvm/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
 m3-batch-raise-20261001/final/veth-kvm/command.txt,3,observation,text,run=/workspaces/repository/results/m3-batch-raise-20261001/final/veth-kvm
 m3-batch-raise-20261001/final/veth-kvm/command.txt,3,field,run,/workspaces/repository/results/m3-batch-raise-20261001/final/veth-kvm
-m3-batch-raise-20261001/final/veth-kvm/source-provider.log,1,observation,text,M2_VETH_SOURCE_OBJECT=/workspaces/repository/results/m3-batch-raise-20261001/final/veth-kvm/source-provider/veth-provider.bpf.o
-m3-batch-raise-20261001/final/veth-kvm/source-provider.log,1,field,M2_VETH_SOURCE_OBJECT,/workspaces/repository/results/m3-batch-raise-20261001/final/veth-kvm/source-provider/veth-provider.bpf.o
-m3-batch-raise-20261001/final/veth-kvm/package.log,1,observation,text,M2_PACKAGE provider_insns=81
-m3-batch-raise-20261001/final/veth-kvm/package.log,1,field,provider_insns,81
 m3-batch-raise-20261001/final/null_blk-kvm/qemu-exit-code.txt,1,observation,text,1
 m3-batch-raise-20261001/final/null_blk-kvm/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00157-g70335a992114-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #45 SMP PREEMPT_DYNAMIC Thu Oct  1 13:10:14 UTC 2026"
-m3-batch-raise-20261001/final/null_blk-kvm/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
-m3-batch-raise-20261001/final/null_blk-kvm/guest.log,16,field,console,ttyS0
-m3-batch-raise-20261001/final/null_blk-kvm/guest.log,16,field,init,/init
-m3-batch-raise-20261001/final/null_blk-kvm/guest.log,16,field,panic,-1
-m3-batch-raise-20261001/final/null_blk-kvm/guest.log,64,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
-m3-batch-raise-20261001/final/null_blk-kvm/guest.log,74,observation,text,[    0.002367] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
-m3-batch-raise-20261001/final/null_blk-kvm/guest.log,170,observation,text,"[    1.093749] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
-m3-batch-raise-20261001/final/null_blk-kvm/guest.log,254,observation,text,"[    1.222816]   ""trace_clock=local"""
-m3-batch-raise-20261001/final/null_blk-kvm/guest.log,254,field,trace_clock,"local"""
-m3-batch-raise-20261001/final/null_blk-kvm/guest.log,312,observation,text,M3_NULL_LIVE_FD phase=native write=4096 read=4096
-m3-batch-raise-20261001/final/null_blk-kvm/guest.log,312,field,phase,native
-m3-batch-raise-20261001/final/null_blk-kvm/guest.log,312,field,write,4096
-m3-batch-raise-20261001/final/null_blk-kvm/guest.log,312,field,read,4096
 m3-batch-raise-20261001/final/null_blk-kvm/guest.log,322,observation,text,M3_NULL_DD_PASS phase=native bytes=1048576_each_direction
 m3-batch-raise-20261001/final/null_blk-kvm/guest.log,322,field,phase,native
 m3-batch-raise-20261001/final/null_blk-kvm/guest.log,322,field,bytes,1048576_each_direction
-m3-batch-raise-20261001/final/null_blk-kvm/guest.log,324,observation,text,M3_MQ_NATIVE_ROUTE linux_entries=11
-m3-batch-raise-20261001/final/null_blk-kvm/guest.log,324,field,linux_entries,11
-m3-batch-raise-20261001/final/null_blk-kvm/guest.log,326,observation,text,M3_NULL_LIVE_FD phase=fault_fallback write=4096 read=4096
-m3-batch-raise-20261001/final/null_blk-kvm/guest.log,326,field,phase,fault_fallback
-m3-batch-raise-20261001/final/null_blk-kvm/guest.log,326,field,write,4096
-m3-batch-raise-20261001/final/null_blk-kvm/guest.log,326,field,read,4096
 m3-batch-raise-20261001/final/null_blk-kvm/guest.log,336,observation,text,M3_NULL_DD_PASS phase=fault_fallback bytes=1048576_each_direction
 m3-batch-raise-20261001/final/null_blk-kvm/guest.log,336,field,phase,fault_fallback
 m3-batch-raise-20261001/final/null_blk-kvm/guest.log,336,field,bytes,1048576_each_direction
@@ -1598,135 +829,38 @@ m3-batch-raise-20261001/final/null_blk-kvm/guest.log,338,field,faults,1
 m3-batch-raise-20261001/final/null_blk-kvm/guest.log,338,field,linux_entries,22
 m3-batch-raise-20261001/final/null_blk-kvm/guest.log,340,observation,text,M3_NULL_STOCK_VERIFIER_PASS provider_fd=6
 m3-batch-raise-20261001/final/null_blk-kvm/guest.log,340,field,provider_fd,6
-m3-batch-raise-20261001/final/null_blk-kvm/guest.log,342,observation,text,M3_NULL_PUBLISHED handle=3825205761 role=3825205762
-m3-batch-raise-20261001/final/null_blk-kvm/guest.log,342,field,handle,3825205761
-m3-batch-raise-20261001/final/null_blk-kvm/guest.log,342,field,role,3825205762
-m3-batch-raise-20261001/final/null_blk-kvm/guest.log,344,observation,text,M3_NULL_LIVE_FD phase=source_component write=4096 read=4096
-m3-batch-raise-20261001/final/null_blk-kvm/guest.log,344,field,phase,source_component
-m3-batch-raise-20261001/final/null_blk-kvm/guest.log,344,field,write,4096
-m3-batch-raise-20261001/final/null_blk-kvm/guest.log,344,field,read,4096
 m3-batch-raise-20261001/final/null_blk-kvm/guest.log,354,observation,text,M3_NULL_DD_PASS phase=source_component bytes=1048576_each_direction
 m3-batch-raise-20261001/final/null_blk-kvm/guest.log,354,field,phase,source_component
 m3-batch-raise-20261001/final/null_blk-kvm/guest.log,354,field,bytes,1048576_each_direction
 m3-batch-raise-20261001/final/null_blk-kvm/guest.log,356,observation,text,M3_NULL_SOURCE_TAKEOVER_PASS component_entries=11 linux_entries=22
 m3-batch-raise-20261001/final/null_blk-kvm/guest.log,356,field,component_entries,11
 m3-batch-raise-20261001/final/null_blk-kvm/guest.log,356,field,linux_entries,22
-m3-batch-raise-20261001/final/null_blk-kvm/guest.log,358,observation,text,M3_NULL_LIVE_FD phase=return_native write=4096 read=4096
-m3-batch-raise-20261001/final/null_blk-kvm/guest.log,358,field,phase,return_native
-m3-batch-raise-20261001/final/null_blk-kvm/guest.log,358,field,write,4096
-m3-batch-raise-20261001/final/null_blk-kvm/guest.log,358,field,read,4096
 m3-batch-raise-20261001/final/null_blk-kvm/guest.log,368,observation,text,M3_NULL_DD_PASS phase=return_native bytes=1048576_each_direction
 m3-batch-raise-20261001/final/null_blk-kvm/guest.log,368,field,phase,return_native
 m3-batch-raise-20261001/final/null_blk-kvm/guest.log,368,field,bytes,1048576_each_direction
-m3-batch-raise-20261001/final/null_blk-kvm/guest.log,370,observation,text,M3_NULL_LIVE_FD phase=detached write=4096 read=4096
-m3-batch-raise-20261001/final/null_blk-kvm/guest.log,370,field,phase,detached
-m3-batch-raise-20261001/final/null_blk-kvm/guest.log,370,field,write,4096
-m3-batch-raise-20261001/final/null_blk-kvm/guest.log,370,field,read,4096
 m3-batch-raise-20261001/final/null_blk-kvm/guest.log,380,observation,text,M3_NULL_DD_PASS phase=detached bytes=104857[    1.687594] m3-null-oracle (89) used greatest stack depth: 13128 bytes left
 m3-batch-raise-20261001/final/null_blk-kvm/guest.log,380,field,phase,detached
 m3-batch-raise-20261001/final/null_blk-kvm/guest.log,380,field,bytes,104857[
 m3-batch-raise-20261001/final/null_blk-kvm/guest.log,384,observation,text,M3_NULL_ROUTE_NATIVE_PASS
 m3-batch-raise-20261001/final/null_blk-kvm/guest.log,386,observation,text,M3_NULL_NATIVE_PASS
-m3-batch-raise-20261001/final/null_blk-kvm/guest.log,388,observation,text,M3_NULL_ORACLE_RC=0
-m3-batch-raise-20261001/final/null_blk-kvm/guest.log,388,field,M3_NULL_ORACLE_RC,0
-m3-batch-raise-20261001/final/null_blk-kvm/batch-runner.log,1,observation,text,M3_RUN=/workspaces/repository/results/m3-batch-raise-20261001/final/null_blk-kvm QEMU_RC=1
-m3-batch-raise-20261001/final/null_blk-kvm/batch-runner.log,1,field,M3_RUN,/workspaces/repository/results/m3-batch-raise-20261001/final/null_blk-kvm
-m3-batch-raise-20261001/final/null_blk-kvm/batch-runner.log,1,field,QEMU_RC,1
 m3-batch-raise-20261001/final/null_blk-kvm/batch-command.json,0,json,argv.length,2
 m3-batch-raise-20261001/final/null_blk-kvm/batch-command.json,0,json,argv[0],sh
 m3-batch-raise-20261001/final/null_blk-kvm/batch-command.json,0,json,argv[1],/workspaces/repository/experiments/modules/null_blk/run-native-kvm.sh
 m3-batch-raise-20261001/final/null_blk-kvm/batch-command.json,0,json,env.M3_SOURCE_PROVIDER,1
 m3-batch-raise-20261001/final/null_blk-kvm/batch-command.json,0,json,env.M3_BUILD,{build}
 m3-batch-raise-20261001/final/null_blk-kvm/batch-command.json,0,json,env.M3_RUN,{run}/null_blk-kvm
-m3-batch-raise-20261001/final/null_blk-kvm/source-provider/disassembly.txt,7,observation,text,0:	b7 00 00 00 16 00 00 00	r0 = 0x16
-m3-batch-raise-20261001/final/null_blk-kvm/source-provider/disassembly.txt,8,observation,text,1:	61 12 00 00 00 00 00 00	r2 = *(u32 *)(r1 + 0x0)
-m3-batch-raise-20261001/final/null_blk-kvm/source-provider/disassembly.txt,9,observation,text,2:	55 02 0b 00 01 00 00 00	if r2 != 0x1 goto +0xb <LBB0_6>
-m3-batch-raise-20261001/final/null_blk-kvm/source-provider/disassembly.txt,10,observation,text,3:	79 12 10 00 00 00 00 00	r2 = *(u64 *)(r1 + 0x10)
-m3-batch-raise-20261001/final/null_blk-kvm/source-provider/disassembly.txt,11,observation,text,4:	15 02 09 00 00 00 00 00	if r2 == 0x0 goto +0x9 <LBB0_6>
-m3-batch-raise-20261001/final/null_blk-kvm/source-provider/disassembly.txt,12,observation,text,5:	79 12 08 00 00 00 00 00	r2 = *(u64 *)(r1 + 0x8)
-m3-batch-raise-20261001/final/null_blk-kvm/source-provider/disassembly.txt,13,observation,text,6:	55 02 07 00 01 00 00 00	if r2 != 0x1 goto +0x7 <LBB0_6>
-m3-batch-raise-20261001/final/null_blk-kvm/source-provider/disassembly.txt,14,observation,text,7:	61 12 20 00 00 00 00 00	r2 = *(u32 *)(r1 + 0x20)
-m3-batch-raise-20261001/final/null_blk-kvm/source-provider/disassembly.txt,15,observation,text,8:	55 02 05 00 18 00 00 00	if r2 != 0x18 goto +0x5 <LBB0_6>
-m3-batch-raise-20261001/final/null_blk-kvm/source-provider/disassembly.txt,16,observation,text,9:	61 12 30 00 00 00 00 00	r2 = *(u32 *)(r1 + 0x30)
-m3-batch-raise-20261001/final/null_blk-kvm/source-provider/disassembly.txt,17,observation,text,10:	57 02 00 00 ff 01 00 00	r2 &= 0x1ff
-m3-batch-raise-20261001/final/null_blk-kvm/source-provider/disassembly.txt,18,observation,text,11:	55 02 02 00 00 00 00 00	if r2 != 0x0 goto +0x2 <LBB0_6>
-m3-batch-raise-20261001/final/null_blk-kvm/source-provider/disassembly.txt,19,observation,text,12:	b7 00 00 00 00 00 00 00	r0 = 0x0
-m3-batch-raise-20261001/final/null_blk-kvm/source-provider/disassembly.txt,20,observation,text,13:	7b 01 a8 00 00 00 00 00	*(u64 *)(r1 + 0xa8) = r0
-m3-batch-raise-20261001/final/null_blk-kvm/source-provider/front-end.log,1,observation,text,compile_exit=0 source=drivers/block/null_blk/main.c out=/workspaces/repository/results/m3-batch-raise-20261001/final/null_blk-kvm/source-provider/source
-m3-batch-raise-20261001/final/null_blk-kvm/source-provider/front-end.log,1,field,compile_exit,0
-m3-batch-raise-20261001/final/null_blk-kvm/source-provider/front-end.log,1,field,source,drivers/block/null_blk/main.c
-m3-batch-raise-20261001/final/null_blk-kvm/source-provider/front-end.log,1,field,out,/workspaces/repository/results/m3-batch-raise-20261001/final/null_blk-kvm/source-provider/source
 m3-batch-raise-20261001/final/null_blk-kvm/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
 m3-batch-raise-20261001/final/null_blk-kvm/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
 m3-batch-raise-20261001/final/null_blk-kvm/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
 m3-batch-raise-20261001/final/null_blk-kvm/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
-m3-batch-raise-20261001/final/null_blk-kvm/source-provider.log,1,observation,text,M3_NULL_SOURCE_OBJECT=/workspaces/repository/results/m3-batch-raise-20261001/final/null_blk-kvm/source-provider/null-provider.bpf.o
-m3-batch-raise-20261001/final/null_blk-kvm/source-provider.log,1,field,M3_NULL_SOURCE_OBJECT,/workspaces/repository/results/m3-batch-raise-20261001/final/null_blk-kvm/source-provider/null-provider.bpf.o
-m3-batch-raise-20261001/final/null_blk-kvm/package.log,1,observation,text,M3_NULL_PACKAGE provider_insns=15
-m3-batch-raise-20261001/final/null_blk-kvm/package.log,1,field,provider_insns,15
 m3-batch-raise-20261001/final/dummy-kvm/qemu-exit-code.txt,1,observation,text,1
 m3-batch-raise-20261001/final/dummy-kvm/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00157-g70335a992114-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #45 SMP PREEMPT_DYNAMIC Thu Oct  1 13:10:14 UTC 2026"
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,16,field,console,ttyS0
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,16,field,init,/init
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,16,field,panic,-1
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,64,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,74,observation,text,[    0.002338] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,182,observation,text,"[    1.079747] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,268,observation,text,"[    1.212596]   ""trace_clock=local"""
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,268,field,trace_clock,"local"""
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,318,observation,text,DUMMY_INSMOD_RC=0
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,318,field,DUMMY_INSMOD_RC,0
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,332,observation,text,M2_TRAFFIC phase=native before=0 after=5 ping_status=256
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,332,field,phase,native
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,332,field,before,0
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,332,field,after,5
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,332,field,ping_status,256
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,334,observation,text,M2_TRAFFIC phase=fault-rollback before=5 after=10 ping_status=256
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,334,field,phase,fault-rollback
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,334,field,before,5
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,334,field,after,10
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,334,field,ping_status,256
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,336,observation,text,M2_FAULT linux=15 component=0 faults=1
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,336,field,linux,15
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,336,field,component,0
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,336,field,faults,1
 m3-batch-raise-20261001/final/dummy-kvm/guest.log,338,observation,text,M2_STOCK_VERIFIER_PASS provider_fd=5
 m3-batch-raise-20261001/final/dummy-kvm/guest.log,338,field,provider_fd,5
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,340,observation,text,M2_PUBLISHED handle=3808428033 role=3808428034
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,340,field,handle,3808428033
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,340,field,role,3808428034
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,342,observation,text,M2_TRAFFIC phase=component before=10 after=15 ping_status=256
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,342,field,phase,component
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,342,field,before,10
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,342,field,after,15
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,342,field,ping_status,256
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,344,observation,text,M2_COMPONENT linux=16 component=7 faults=1
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,344,field,linux,16
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,344,field,component,7
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,344,field,faults,1
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,350,observation,text,M2_ALL_OPS xmit=5 validate=1 rx_mode=2 mac=1 stats=11 carrier=2 faults=1
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,350,field,xmit,5
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,350,field,validate,1
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,350,field,rx_mode,2
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,350,field,mac,1
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,350,field,stats,11
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,350,field,carrier,2
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,350,field,faults,1
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,352,observation,text,M2_TRAFFIC phase=return-native before=15 after=20 ping_status=256
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,352,field,phase,return-native
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,352,field,before,15
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,352,field,after,20
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,352,field,ping_status,256
 m3-batch-raise-20261001/final/dummy-kvm/guest.log,354,observation,text,M2_ORACLE_PASS packets=20 fault_rollback=1 component_entries=22
 m3-batch-raise-20261001/final/dummy-kvm/guest.log,354,field,packets,20
 m3-batch-raise-20261001/final/dummy-kvm/guest.log,354,field,fault_rollback,1
 m3-batch-raise-20261001/final/dummy-kvm/guest.log,354,field,component_entries,22
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,356,observation,text,M2_ORACLE_RC=0
-m3-batch-raise-20261001/final/dummy-kvm/guest.log,356,field,M2_ORACLE_RC,0
-m3-batch-raise-20261001/final/dummy-kvm/batch-runner.log,1,observation,text,M2_RUN=/workspaces/repository/results/m3-batch-raise-20261001/final/dummy-kvm QEMU_RC=1
-m3-batch-raise-20261001/final/dummy-kvm/batch-runner.log,1,field,M2_RUN,/workspaces/repository/results/m3-batch-raise-20261001/final/dummy-kvm
-m3-batch-raise-20261001/final/dummy-kvm/batch-runner.log,1,field,QEMU_RC,1
 m3-batch-raise-20261001/final/dummy-kvm/batch-command.json,0,json,argv.length,2
 m3-batch-raise-20261001/final/dummy-kvm/batch-command.json,0,json,argv[0],sh
 m3-batch-raise-20261001/final/dummy-kvm/batch-command.json,0,json,argv[1],/workspaces/repository/experiments/modules/net/run-takeover-kvm.sh
@@ -1734,87 +868,12 @@ m3-batch-raise-20261001/final/dummy-kvm/batch-command.json,0,json,env.M2_SOURCE_
 m3-batch-raise-20261001/final/dummy-kvm/batch-command.json,0,json,env.M2_BUILD,{build}
 m3-batch-raise-20261001/final/dummy-kvm/batch-command.json,0,json,env.M2_VMLINUX,{build}/vmlinux
 m3-batch-raise-20261001/final/dummy-kvm/batch-command.json,0,json,env.M2_RUN,{run}/dummy-kvm
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,7,observation,text,0:	bf 16 00 00 00 00 00 00	r6 = r1
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,10,observation,text,2:	bf 61 00 00 00 00 00 00	r1 = r6
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,11,observation,text,3:	bf 02 00 00 00 00 00 00	r2 = r0
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,14,observation,text,5:	bf 61 00 00 00 00 00 00	r1 = r6
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,17,observation,text,7:	bf 61 00 00 00 00 00 00	r1 = r6
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,20,observation,text,9:	b7 00 00 00 00 00 00 00	r0 = 0x0
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,34,observation,text,15:	b7 00 00 00 00 00 00 00	r0 = 0x0
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,40,observation,text,0:	b7 00 00 00 16 00 00 00	r0 = 0x16
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,41,observation,text,1:	61 12 00 00 00 00 00 00	r2 = *(u32 *)(r1 + 0x0)
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,42,observation,text,2:	55 02 4d 00 01 00 00 00	if r2 != 0x1 goto +0x4d <LBB4_27>
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,43,observation,text,3:	79 16 10 00 00 00 00 00	r6 = *(u64 *)(r1 + 0x10)
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,44,observation,text,4:	15 06 4b 00 00 00 00 00	if r6 == 0x0 goto +0x4b <LBB4_27>
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,45,observation,text,5:	b7 00 00 00 5f 00 00 00	r0 = 0x5f
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,46,observation,text,6:	79 12 08 00 00 00 00 00	r2 = *(u64 *)(r1 + 0x8)
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,48,observation,text,8:	15 02 18 00 01 00 00 00	if r2 == 0x1 goto +0x18 <LBB4_9>
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,49,observation,text,9:	15 02 2c 00 02 00 00 00	if r2 == 0x2 goto +0x2c <LBB4_11>
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,50,observation,text,10:	15 02 01 00 03 00 00 00	if r2 == 0x3 goto +0x1 <LBB4_14>
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,54,observation,text,12:	b7 07 00 00 00 00 00 00	r7 = 0x0
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,55,observation,text,13:	61 12 20 00 00 00 00 00	r2 = *(u32 *)(r1 + 0x20)
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,56,observation,text,14:	b7 00 00 00 16 00 00 00	r0 = 0x16
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,57,observation,text,15:	15 02 3d 00 00 00 00 00	if r2 == 0x0 goto +0x3d <LBB4_26>
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,61,observation,text,17:	15 02 1d 00 04 00 00 00	if r2 == 0x4 goto +0x1d <LBB4_15>
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,62,observation,text,18:	15 02 2c 00 05 00 00 00	if r2 == 0x5 goto +0x2c <LBB4_17>
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,63,observation,text,19:	15 02 01 00 06 00 00 00	if r2 == 0x6 goto +0x1 <LBB4_20>
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,67,observation,text,21:	61 12 20 00 00 00 00 00	r2 = *(u32 *)(r1 + 0x20)
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,68,observation,text,22:	b7 00 00 00 16 00 00 00	r0 = 0x16
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,69,observation,text,23:	55 02 38 00 01 00 00 00	if r2 != 0x1 goto +0x38 <LBB4_27>
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,70,observation,text,24:	71 12 28 00 00 00 00 00	r2 = *(u8 *)(r1 + 0x28)
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,72,observation,text,26:	bf 18 00 00 00 00 00 00	r8 = r1
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,73,observation,text,27:	15 02 2c 00 00 00 00 00	if r2 == 0x0 goto +0x2c <LBB4_24>
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,74,observation,text,28:	bf 61 00 00 00 00 00 00	r1 = r6
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,75,observation,text,29:	b7 02 00 00 01 00 00 00	r2 = 0x1
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,78,observation,text,31:	b7 07 00 00 00 00 00 00	r7 = 0x0
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,82,observation,text,33:	61 12 20 00 00 00 00 00	r2 = *(u32 *)(r1 + 0x20)
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,83,observation,text,34:	b7 00 00 00 16 00 00 00	r0 = 0x16
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,84,observation,text,35:	55 02 2c 00 08 00 00 00	if r2 != 0x8 goto +0x2c <LBB4_27>
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,85,observation,text,36:	bf 17 00 00 00 00 00 00	r7 = r1
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,86,observation,text,37:	bf 61 00 00 00 00 00 00	r1 = r6
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,89,observation,text,39:	bf 61 00 00 00 00 00 00	r1 = r6
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,90,observation,text,40:	bf 02 00 00 00 00 00 00	r2 = r0
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,93,observation,text,42:	bf 61 00 00 00 00 00 00	r1 = r6
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,96,observation,text,44:	bf 61 00 00 00 00 00 00	r1 = r6
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,102,observation,text,47:	61 12 20 00 00 00 00 00	r2 = *(u32 *)(r1 + 0x20)
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,103,observation,text,48:	b7 00 00 00 16 00 00 00	r0 = 0x16
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,104,observation,text,49:	55 02 1e 00 10 00 00 00	if r2 != 0x10 goto +0x1e <LBB4_27>
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,105,observation,text,50:	bf 17 00 00 00 00 00 00	r7 = r1
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,106,observation,text,51:	bf 61 00 00 00 00 00 00	r1 = r6
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,112,observation,text,54:	61 12 20 00 00 00 00 00	r2 = *(u32 *)(r1 + 0x20)
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,113,observation,text,55:	b7 00 00 00 16 00 00 00	r0 = 0x16
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,114,observation,text,56:	55 02 17 00 00 00 00 00	if r2 != 0x0 goto +0x17 <LBB4_27>
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,115,observation,text,57:	bf 17 00 00 00 00 00 00	r7 = r1
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,116,observation,text,58:	bf 61 00 00 00 00 00 00	r1 = r6
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,121,observation,text,60:	bf 71 00 00 00 00 00 00	r1 = r7
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,122,observation,text,61:	bf 07 00 00 00 00 00 00	r7 = r0
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,126,observation,text,63:	61 12 20 00 00 00 00 00	r2 = *(u32 *)(r1 + 0x20)
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,127,observation,text,64:	b7 00 00 00 16 00 00 00	r0 = 0x16
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,128,observation,text,65:	55 02 0e 00 00 00 00 00	if r2 != 0x0 goto +0xe <LBB4_27>
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,129,observation,text,66:	bf 17 00 00 00 00 00 00	r7 = r1
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,130,observation,text,67:	bf 61 00 00 00 00 00 00	r1 = r6
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,135,observation,text,69:	bf 71 00 00 00 00 00 00	r1 = r7
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,136,observation,text,70:	b7 07 00 00 00 00 00 00	r7 = 0x0
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,140,observation,text,72:	b7 07 00 00 00 00 00 00	r7 = 0x0
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,141,observation,text,73:	bf 61 00 00 00 00 00 00	r1 = r6
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,142,observation,text,74:	b7 02 00 00 00 00 00 00	r2 = 0x0
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,147,observation,text,76:	bf 81 00 00 00 00 00 00	r1 = r8
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,150,observation,text,77:	63 71 a8 00 00 00 00 00	*(u32 *)(r1 + 0xa8) = r7
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,151,observation,text,78:	b7 00 00 00 00 00 00 00	r0 = 0x0
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/disassembly.txt,152,observation,text,79:	63 01 ac 00 00 00 00 00	*(u32 *)(r1 + 0xac) = r0
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/front-end.log,1,observation,text,dummy ir compile_exit=0 out=/workspaces/repository/results/m3-batch-raise-20261001/final/dummy-kvm/source-provider/source
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/front-end.log,1,field,compile_exit,0
-m3-batch-raise-20261001/final/dummy-kvm/source-provider/front-end.log,1,field,out,/workspaces/repository/results/m3-batch-raise-20261001/final/dummy-kvm/source-provider/source
 m3-batch-raise-20261001/final/dummy-kvm/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
 m3-batch-raise-20261001/final/dummy-kvm/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
 m3-batch-raise-20261001/final/dummy-kvm/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
 m3-batch-raise-20261001/final/dummy-kvm/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
 m3-batch-raise-20261001/final/dummy-kvm/command.txt,3,observation,text,run=/workspaces/repository/results/m3-batch-raise-20261001/final/dummy-kvm
 m3-batch-raise-20261001/final/dummy-kvm/command.txt,3,field,run,/workspaces/repository/results/m3-batch-raise-20261001/final/dummy-kvm
-m3-batch-raise-20261001/final/dummy-kvm/source-provider.log,1,observation,text,M2_SOURCE_OBJECT=/workspaces/repository/results/m3-batch-raise-20261001/final/dummy-kvm/source-provider/dummy-provider.bpf.o
-m3-batch-raise-20261001/final/dummy-kvm/source-provider.log,1,field,M2_SOURCE_OBJECT,/workspaces/repository/results/m3-batch-raise-20261001/final/dummy-kvm/source-provider/dummy-provider.bpf.o
-m3-batch-raise-20261001/final/dummy-kvm/package.log,1,observation,text,M2_PACKAGE provider_insns=81
-m3-batch-raise-20261001/final/dummy-kvm/package.log,1,field,provider_insns,81
 m3-batch-raise-20261001/compile-trial2.tsv,0,table,rows_excluding_header,19
 m3-batch-raise-20261001/compile-trial2.tsv,1,table_row,columns,"{""kind"": ""module"", ""candidate"": ""drivers/block/brd"", ""source"": ""drivers/block/brd.c"", ""shared_build"": ""m"", ""compile"": ""pass"", ""load"": ""not_run"", ""takeover"": ""not_run"", ""first_failure"": """", ""evidence"": ""results/m3-batch-raise-20261001/compile-trial2/source/drivers/block/brd""}"
 m3-batch-raise-20261001/compile-trial2.tsv,2,table_row,columns,"{""kind"": ""module"", ""candidate"": ""drivers/net/dummy"", ""source"": ""drivers/net/dummy.c"", ""shared_build"": ""m"", ""compile"": ""pass"", ""load"": ""not_run"", ""takeover"": ""not_run"", ""first_failure"": """", ""evidence"": ""results/m3-batch-raise-20261001/compile-trial2/source/drivers/net/dummy""}"

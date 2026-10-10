@@ -1,5 +1,7 @@
 # kfifo-source-differential-20261001.tar.gz
 
+Extract review, 2026-10-10: numbered verifier instructions/register states and IR dump lines were removed from the committed key-data extract. Verdicts, named counts/timings, failure reasons and recorded tool/input observations remain. This review used the saved CSV; it does not claim a fresh read of removed raw data.
+
 Recorded 2026-10-10 from `results/kfifo-source-differential-20261001.tar.gz`. Run date 2026-10-01 (name); lane KFIFO; stored allocation 2,154,496 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
@@ -41,7 +43,7 @@ Observed results (source statements, including failed attempts):
 - `kfifo-source-differential-20261001/compiler/identity.txt`: d7f0eed7f8e1f8c2bca90470c507a865aa6b8e71c6ed3552e40010bdc6322b66  /workspaces/repository/tools/componentizer/plan/x86_ir_pass.cpp
 - `kfifo-source-differential-20261001/compiler/identity.txt`: dedc016f3a2fd07aaa2c058b0de1f23a82313b38796179a088ed33e0b38f9d80  /workspaces/repository/results/kfifo-source-differential-20261001/compiler/x86-ir-pass.so
 
-The extract contains 300 observation/field/table rows from 0 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 166 observation/field/table rows from 0 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
@@ -51,4 +53,4 @@ Extraction limitations; raw is retained for further review:
 
 - kfifo-source-differential-20261001/compiler/sources/lib/kfifo/forms.tsv: structured text exceeds the preview; full table extraction pending
 
-CSV extracts: [kfifo-source-differential-20261001.tar.gz.001.csv](kfifo-source-differential-20261001.tar.gz.001.csv).
+CSV extracts: [kfifo-source-differential-20261001.tar.gz.key-001.csv](kfifo-source-differential-20261001.tar.gz.key-001.csv).
