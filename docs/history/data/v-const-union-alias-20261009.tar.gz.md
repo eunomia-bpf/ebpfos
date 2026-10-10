@@ -22,4 +22,4 @@ This maintenance ran no compiler, stock loader, KVM, whole-image round or fixtur
 
 ## Retention
 
-The four schema holds are resolved. No current executable consumer was found. Raw remains until analysis and every linked CSV are pushed/indexed; retirement checks actual age and open readers.
+Raw removed after this analysis and every linked CSV were pushed (commit `91c61a9c`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.

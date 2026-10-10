@@ -5768,3 +5768,5 @@ v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/ko
 v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1889].function,bpf_obj_get_info_by_fd
 v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1889].lowering_status,not_lowered
 v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1890].function,bpf_obj_get_info_by_fd
+v-const-union-alias-20261009.tar.gz,0,retention,freed_allocated_bytes,18128896
+v-const-union-alias-20261009.tar.gz,0,retention,deleted_after_pushed_commit,91c61a9c13ad378d6c2c98325551a017da0b9ba5
