@@ -48,9 +48,6 @@ int main() {
     IntToPtrInst *selection = nullptr;
     for (auto &block : *access) for (auto &instruction : block)
       if (auto *cast = dyn_cast<IntToPtrInst>(&instruction)) selection = cast;
-    StringMap<bool> cache;
-    bool valid = control == 0 || control >= 8;
-    expect(x86_effects::closedInstanceView(*selection, 16, cache) == valid);
     x86_effects::analyzeCpuStorage(*module);
     expect(!module->getGlobalVariable("__ebpfos_percpu_state"));
     expect(selection->getParent());

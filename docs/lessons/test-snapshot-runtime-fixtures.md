@@ -6,6 +6,12 @@ A diagnostic snapshot can contain every compile-time include and still fail befo
 
 On 2026-10-10 [c981adb4](https://github.com/eunomia-bpf/ebpfos/commit/c981adb4) retained an SC control that froze C++ include dependencies but omitted the LLVM-IR fixtures read by its Python runner. The suite stopped at missing `masked_store.ll`. A corrected snapshot included these fixtures and the runner’s other C++ controls. Both `indirect-controls-incomplete-inputs.log` and the completed `indirect-controls.log` are in `results/sc-indexed-code-erasure-20261010.tar.gz`. This lane did not repeat the host control; it gives no KVM or admission credit.
 
+The U array-analysis removal initially invoked `test_percpu_arguments` without
+its required IR argument and got exit 2 before any checks. The corrected run
+passes the selected canonical functions explicitly. Both attempts are kept in
+`results/u-percpu-retirement-20261010.tar.gz`; the initial exit is a setup
+failure, not a lowering failure.
+
 ## Root cause
 
 The snapshot followed compile-time dependencies and missed runtime file reads performed by orchestration.
