@@ -2,7 +2,7 @@
 
 One file per trap or learned fact. Read after [the design](design.md) and [the implementation plan](implementation.md). Each file records evidence, inferred causes, design trade-offs and the location of the current rule. Raw results paths identify historical artifacts; their presence today is not assumed.
 
-Add a new finding with its implementation commit; update the existing lesson when the same trap recurs. Rules remain in AGENTS.md, design.md or implementation.md; detailed idiom arguments remain in docs/idioms/. The [first history review](history/2026-10-10-lessons-review.md) and [its continuation](history/2026-10-10-lessons-review-continuation.md) record scope and coverage.
+Add a new finding with its implementation commit; update the existing lesson when the same trap recurs. Rules remain in AGENTS.md, design.md or implementation.md; detailed idiom arguments remain in docs/idioms/. The [first history review](history/2026-10-10-lessons-review.md) and [its continuation](history/2026-10-10-lessons-review-continuation.md) record scope and coverage. The [current end-state review](history/2026-10-10-lessons-end-state-review.md) extends the full review through source `bce656d7`, with current compiler/runtime findings first and short earlier-workload records afterward.
 
 ## Compilation and lifting
 
