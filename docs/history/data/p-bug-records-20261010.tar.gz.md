@@ -32,6 +32,8 @@ Observed results (source statements, including failed attempts):
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
+This archived host diagnostic tests configured BUG/UD2 record interpretation on the selected WK TRAP failures. The [CSV](p-bug-records-20261010.tar.gz.001.csv) retains setup failures, control outcomes and paired compilation diagnostics. The configured source/ELF records show no applicable residual sites for this candidate, so its product edits were removed. The paired table heading remains an explicit extraction limit below and the young raw is retained. No Linux admission or new KVM execution follows from the candidate controls.
+
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
 Inspection listed 51 regular files and read 32 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.

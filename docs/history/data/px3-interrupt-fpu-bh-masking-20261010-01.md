@@ -11,14 +11,14 @@ Recorded command/input/tool observations:
 
 Observed results (source statements, including failed attempts):
 
-- `px3-interrupt-fpu-bh-masking-20261010-01/probe-disassembly.log.gz`: 57f: R_X86_64_PLT32	__stack_chk_fail-0x4
-- `px3-interrupt-fpu-bh-masking-20261010-01/build.log.gz`: 57f: R_X86_64_PLT32	__stack_chk_fail-0x4
 - `px3-interrupt-fpu-bh-masking-20261010-01/linux-summary.txt.gz`: PX3_EXIT=0
 - `px3-interrupt-fpu-bh-masking-20261010-01/guest-logs.tar.gz:kernel.log`: [    1.495446] PX3_BHFPU_CASE mode=2 trial=63 phase=1 depth=1 task_cpu=1 task_pc=513 task_irq=0 task_usable=1 task_soft=512 irq_cpu=1 irq_pc=66049 irq_soft=512 irq_hard=65536 irq_disabled=1 irq_usable=0 action=2 inside_fpu_usable=0 callback_words=0 irq_context_errors=0 scope_context_errors=0 ambient_context_errors=0 timeout=0 wait_ns=524660
 - `px3-interrupt-fpu-bh-masking-20261010-01/guest-logs.tar.gz:kernel.log`: [    1.495449] PX3_BHFPU_CASE mode=2 trial=63 phase=2 depth=0 task_cpu=1 task_pc=1 task_irq=0 task_usable=1 task_soft=0 irq_cpu=1 irq_pc=65538 irq_soft=0 irq_hard=65536 irq_disabled=1 irq_usable=1 action=1 inside_fpu_usable=0 callback_words=2 irq_context_errors=0 scope_context_errors=0 ambient_context_errors=0 timeout=0 wait_ns=526620
 - `px3-interrupt-fpu-bh-masking-20261010-01/guest-logs.tar.gz:kernel.log`: [    1.495452] PX3_BHFPU_RESULT trials=192 stages=384 interrupts=384 allowed_calls=192 guarded_skips=192 failures=0
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+
+This native KVM control delivers hard timers before and after nested bottom-half masking scopes, without any task-owned kernel FPU scratch. The [CSV](px3-interrupt-fpu-bh-masking-20261010-01.001.csv) retains task/interrupt permission, nesting, handler actions and produced words. Hard-interrupt SIMD permission is denied while a masking scope remains, although task permission stays true; it returns after the outer scope ends. Permitted handlers use the guarded FPU scope and refused handlers leave output untouched. This isolates masking from the active FPU owner in the earlier control. These are non-RT native observations, without a BPF component or general interrupt protocol claim.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 

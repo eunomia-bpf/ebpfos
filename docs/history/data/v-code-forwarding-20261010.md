@@ -44,3 +44,5 @@ Extraction limitations (current raw availability is recorded in the inventory):
 - v-code-forwarding-20261010/compiler-source/migrate/rules.tsv: no unambiguous named header; cells retained by position, column meanings need review
 
 CSV extracts: [v-code-forwarding-20261010.001.csv](v-code-forwarding-20261010.001.csv), [v-code-forwarding-20261010.002.csv](v-code-forwarding-20261010.002.csv).
+
+The V lane subsequently archived the completed experiment. Its [archive record](v-code-forwarding-20261010.tar.gz.md) includes the later native/eBPF fixture and Linux compilation diagnostics; this directory record keeps its earlier inspection snapshot. Current raw availability is recorded in the inventory.
