@@ -62,3 +62,27 @@ registration lifetime and wake delivery. [Complete measurements](../../experimen
 [Entered versus fresh writes](px1-sleeping-pipe-ring-resize.md),
 [registration wake gaps](px1-wait-rebind-wakeup-gap.md),
 [serial extraction](interleaved-serial-records.md).
+
+## A real poll wait persists across a fresh merge
+
+The [sleeping-poll follow-up](../../experiments/proto/pipe-poll-merge-wait/analysis.md)
+isolates one consumer without competing writers in 24 native KVM cases.
+Sixteen fresh 1/7-byte appends succeed while poll retains the original
+nonexclusive entry, callback and private `poll_wqueues` state, interruptible
+and off CPU through 3/20 ms holds. Eight full-page controls return `EAGAIN`.
+All 24 freeing reads then release one poll return with mask 260 and remove
+its registration. Every one of 131,200 bytes matches through 24 EOFs.
+
+Native write suppresses writer wakeups while the ring is full; its
+`poll_usage` reader-wake behavior does not notify this writable consumer.
+The entry key includes requested writable bits plus implicit error/hangup
+bits; its private pointer denotes poll state containing the task rather
+than the ordinary write wait's direct task pointer. Preserve these source
+registration and wake semantics separately from append progress.
+
+Raw `results/px1-pipe-poll-merge-wait-20261010a/`, the adjacent 31-record CSV
+and analysis retain all samples and three exact clock-message insertions.
+Read-to-poll-return spans 36,570–87,760 ns, with no latency bound or callback
+count proof. A separate [user-join observation](px1-user-thread-join-kernel-exit.md)
+distinguishes poll registration removal from task exit quiescence. Resident
+native code supplies no compiled switching, migration or retirement result.

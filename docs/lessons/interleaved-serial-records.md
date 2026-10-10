@@ -250,3 +250,13 @@ those two exact fragments at checked case positions. Its 32-record CSV
 keeps both fragments with CRLF encoded as JSON and both failed host
 attempts, then validates all source fields, masks, waits and byte histories.
 No guest or measured code is rerun; this recurrence adds no broader filter.
+
+The [sleeping pipe-poll control](../../experiments/proto/pipe-poll-merge-wait/analysis.md)
+retains three exact clock messages splitting case 6's `fresh_buffer1_tag`,
+`held_ring_size` and `held_max_usage`. Inspection of the complete console
+identified each fragment before extraction. Removing each once at checked
+case/neighbor positions recovers all 190 original fields without a failed
+guest or invented value. Its 31-record CSV preserves the full CRLF fragments
+as JSON, all 24 native cases and the separate post-join observations. Raw
+`results/px1-pipe-poll-merge-wait-20261010a/` stays unchanged; neither a broad
+filter nor another guest run was used.

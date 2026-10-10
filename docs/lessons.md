@@ -864,6 +864,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Partial migrations require unpublished storage or undo](lessons/px1-migration-rollback-storage.md) — The in-place negative control made partial writes visible before a failed migration could commit.
 - [Object operation rebinding transfers code ownership as well as dispatch](lessons/px1-object-ops-reference.md) — Replacing the operations table transferred the code reference without acquiring its owning module reference.
 - [Publishing a binding is not retiring the old version](lessons/px1-rcu-publication-retirement.md) — publishing a new pointer and waiting until no old reader can execute are different events.
+- [User thread join did not establish kernel exit quiescence](lessons/px1-user-thread-join-kernel-exit.md) — Four post-join task samples retained on_cpu=1 after poll returned; native exit notification precedes final kernel cleanup.
 - [RCU protection does not make repeated binding loads one version](lessons/px1-callback-entry-snapshot.md) — RCU protected both versions while repeated loads still selected a mixed callback.
 - [Callback rebinding changed which execution cancellation could find](lessons/px1-work-callback-identity.md) — Changing the callback while an old body ran permitted overlap and made item cancellation miss that execution.
 - [An unchanged work callback can overlap after its queue changes](lessons/px1-workqueue-identity.md) — Moving work between distinct pools hid old execution even with a stable callback identity.
