@@ -1,0 +1,560 @@
+member,line_in_preview,record,key,value
+m3-atomic-v3-20261002/char.log,1,observation,text,PACKAGE_SEAL table=null_fops+zero_fops+full_fops effects=7 mask=0xce
+m3-atomic-v3-20261002/char.log,1,field,table,null_fops+zero_fops+full_fops
+m3-atomic-v3-20261002/char.log,1,field,effects,7
+m3-atomic-v3-20261002/char.log,1,field,mask,0xce
+m3-atomic-v3-20261002/char.log,2,observation,text,PACKAGE_BUILD tables=null_fops+zero_fops+full_fops methods=13 mask=0xce package=/workspaces/repository/results/m3-atomic-v3-20261002/char/package
+m3-atomic-v3-20261002/char.log,2,field,tables,null_fops+zero_fops+full_fops
+m3-atomic-v3-20261002/char.log,2,field,methods,13
+m3-atomic-v3-20261002/char.log,2,field,mask,0xce
+m3-atomic-v3-20261002/char.log,2,field,package,/workspaces/repository/results/m3-atomic-v3-20261002/char/package
+m3-atomic-v3-20261002/rng/missing-file-methods.tsv,0,json,rows,1
+m3-atomic-v3-20261002/rng/missing-file-methods.tsv,0,json,columns.length,3
+m3-atomic-v3-20261002/rng/missing-file-methods.tsv,0,json,columns[0],table
+m3-atomic-v3-20261002/rng/missing-file-methods.tsv,0,json,columns[1],method
+m3-atomic-v3-20261002/rng/missing-file-methods.tsv,0,json,columns[2],target
+m3-atomic-v3-20261002/rng/missing-file-methods.tsv,0,json,malformed_rows,0
+m3-atomic-v3-20261002/rng/missing-file-methods.tsv,0,json,outcomes.length,0
+m3-atomic-v3-20261002/rng/missing-file-methods.tsv,0,json,small_rows.length,1
+m3-atomic-v3-20261002/rng/missing-file-methods.tsv,0,json,small_rows[0].table,rng_chrdev_ops
+m3-atomic-v3-20261002/rng/missing-file-methods.tsv,0,json,small_rows[0].method,read
+m3-atomic-v3-20261002/rng/missing-file-methods.tsv,0,json,small_rows[0].target,rng_dev_read
+m3-atomic-v3-20261002/rng/unsupported-methods.tsv,0,json,rows,0
+m3-atomic-v3-20261002/rng/unsupported-methods.tsv,0,json,columns.length,4
+m3-atomic-v3-20261002/rng/unsupported-methods.tsv,0,json,columns[0],table
+m3-atomic-v3-20261002/rng/unsupported-methods.tsv,0,json,columns[1],method
+m3-atomic-v3-20261002/rng/unsupported-methods.tsv,0,json,columns[2],target
+m3-atomic-v3-20261002/rng/unsupported-methods.tsv,0,json,columns[3],reason
+m3-atomic-v3-20261002/rng/unsupported-methods.tsv,0,json,malformed_rows,0
+m3-atomic-v3-20261002/rng/unsupported-methods.tsv,0,json,outcomes.length,0
+m3-atomic-v3-20261002/rng/unsupported-methods.tsv,0,json,small_rows.length,0
+m3-atomic-v3-20261002/rng/source-compile.log,1,observation,text,compile_exit=0 source=drivers/char/hw_random/core.c out=/workspaces/repository/results/m3-atomic-v3-20261002/rng/source
+m3-atomic-v3-20261002/rng/source-compile.log,1,field,compile_exit,0
+m3-atomic-v3-20261002/rng/source-compile.log,1,field,source,drivers/char/hw_random/core.c
+m3-atomic-v3-20261002/rng/source-compile.log,1,field,out,/workspaces/repository/results/m3-atomic-v3-20261002/rng/source
+m3-atomic-v3-20261002/rng/imports/fs/read_write/compile.log,1,observation,text,compile_exit=0 source=fs/read_write.c out=/workspaces/repository/results/m3-atomic-v3-20261002/rng/imports/fs/read_write/source
+m3-atomic-v3-20261002/rng/imports/fs/read_write/compile.log,1,field,compile_exit,0
+m3-atomic-v3-20261002/rng/imports/fs/read_write/compile.log,1,field,source,fs/read_write.c
+m3-atomic-v3-20261002/rng/imports/fs/read_write/compile.log,1,field,out,/workspaces/repository/results/m3-atomic-v3-20261002/rng/imports/fs/read_write/source
+m3-atomic-v3-20261002/rng/file-imports.tsv,0,json,rows,1
+m3-atomic-v3-20261002/rng/file-imports.tsv,0,json,columns.length,3
+m3-atomic-v3-20261002/rng/file-imports.tsv,0,json,columns[0],target
+m3-atomic-v3-20261002/rng/file-imports.tsv,0,json,columns[1],status
+m3-atomic-v3-20261002/rng/file-imports.tsv,0,json,columns[2],source
+m3-atomic-v3-20261002/rng/file-imports.tsv,0,json,malformed_rows,0
+m3-atomic-v3-20261002/rng/file-imports.tsv,0,json,counts.status.compiled,1
+m3-atomic-v3-20261002/rng/file-imports.tsv,0,json,outcomes.length,0
+m3-atomic-v3-20261002/rng/file-imports.tsv,0,json,small_rows.length,1
+m3-atomic-v3-20261002/rng/file-imports.tsv,0,json,small_rows[0].target,noop_llseek
+m3-atomic-v3-20261002/rng/file-imports.tsv,0,json,small_rows[0].status,compiled
+m3-atomic-v3-20261002/rng/file-imports.tsv,0,json,small_rows[0].source,fs/read_write.c
+m3-atomic-v3-20261002/char/missing-file-methods.tsv,0,json,rows,0
+m3-atomic-v3-20261002/char/missing-file-methods.tsv,0,json,columns.length,3
+m3-atomic-v3-20261002/char/missing-file-methods.tsv,0,json,columns[0],table
+m3-atomic-v3-20261002/char/missing-file-methods.tsv,0,json,columns[1],method
+m3-atomic-v3-20261002/char/missing-file-methods.tsv,0,json,columns[2],target
+m3-atomic-v3-20261002/char/missing-file-methods.tsv,0,json,malformed_rows,0
+m3-atomic-v3-20261002/char/missing-file-methods.tsv,0,json,outcomes.length,0
+m3-atomic-v3-20261002/char/missing-file-methods.tsv,0,json,small_rows.length,0
+m3-atomic-v3-20261002/char/unsupported-methods.tsv,0,json,rows,0
+m3-atomic-v3-20261002/char/unsupported-methods.tsv,0,json,columns.length,4
+m3-atomic-v3-20261002/char/unsupported-methods.tsv,0,json,columns[0],table
+m3-atomic-v3-20261002/char/unsupported-methods.tsv,0,json,columns[1],method
+m3-atomic-v3-20261002/char/unsupported-methods.tsv,0,json,columns[2],target
+m3-atomic-v3-20261002/char/unsupported-methods.tsv,0,json,columns[3],reason
+m3-atomic-v3-20261002/char/unsupported-methods.tsv,0,json,malformed_rows,0
+m3-atomic-v3-20261002/char/unsupported-methods.tsv,0,json,outcomes.length,0
+m3-atomic-v3-20261002/char/unsupported-methods.tsv,0,json,small_rows.length,0
+m3-atomic-v3-20261002/char/package-plan.json,0,json,source,/workspaces/repository/kernel/drivers/char/mem.c
+m3-atomic-v3-20261002/char/package-plan.json,0,json,table,null_fops+zero_fops+full_fops
+m3-atomic-v3-20261002/char/package-plan.json,0,json,ops_type,file_operations
+m3-atomic-v3-20261002/char/package-plan.json,0,json,origin,source_initializer
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods.length,13
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[0].name,llseek
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[0].slot,2
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[0].result,loff_t
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[0].args.length,3
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[0].args[0],file*
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[0].args[1],loff_t
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[0].args[2],int
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[0].target,null_lseek
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[0].method_id,7
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[1].name,read
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[1].slot,3
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[1].result,ssize_t
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[1].args.length,4
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[1].args[0],file*
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[1].args[1],char*
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[1].args[2],size_t
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[1].args[3],loff_t*
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[1].target,read_null
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[1].method_id,6
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[2].name,write
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[2].slot,4
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[2].result,ssize_t
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[2].args.length,4
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[2].args[0],file*
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[2].args[1],char*
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[2].args[2],size_t
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[2].args[3],loff_t*
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[2].target,write_null
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[2].method_id,3
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[3].name,read_iter
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[3].slot,5
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[3].result,ssize_t
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[3].args.length,2
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[3].args[0],kiocb*
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[3].args[1],iov_iter*
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[3].target,read_iter_null
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[3].method_id,1
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[4].name,write_iter
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[4].slot,6
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[4].result,ssize_t
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[4].args.length,2
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[4].args[0],kiocb*
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[4].args[1],iov_iter*
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[4].target,write_iter_null
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[4].method_id,2
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[5].name,llseek
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[5].slot,2
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[5].result,loff_t
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[5].args.length,3
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[5].args[0],file*
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[5].args[1],loff_t
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[5].args[2],int
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[5].target,null_lseek
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[5].method_id,7
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[6].name,read
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[6].slot,3
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[6].result,ssize_t
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[6].args.length,4
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[6].args[0],file*
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[6].args[1],char*
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[6].args[2],size_t
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[6].args[3],loff_t*
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[6].target,read_zero
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[6].method_id,6
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[7].name,write
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[7].slot,4
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[7].result,ssize_t
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[7].args.length,4
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[7].args[0],file*
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[7].args[1],char*
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[7].args[2],size_t
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[7].args[3],loff_t*
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[7].target,write_null
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[7].method_id,3
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[8].name,read_iter
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[8].slot,5
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[8].result,ssize_t
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[8].args.length,2
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[8].args[0],kiocb*
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[8].args[1],iov_iter*
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[8].target,read_iter_zero
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[8].method_id,1
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[9].name,write_iter
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[9].slot,6
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[9].result,ssize_t
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[9].args.length,2
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[9].args[0],kiocb*
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[9].args[1],iov_iter*
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[9].target,write_iter_null
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[9].method_id,2
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[10].name,llseek
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[10].slot,2
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[10].result,loff_t
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[10].args.length,3
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[10].args[0],file*
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[10].args[1],loff_t
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[10].args[2],int
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[10].target,null_lseek
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[10].method_id,7
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[11].name,write
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[11].slot,4
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[11].result,ssize_t
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[11].args.length,4
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[11].args[0],file*
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[11].args[1],char*
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[11].args[2],size_t
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[11].args[3],loff_t*
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[11].target,write_full
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[11].method_id,3
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[12].name,read_iter
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[12].slot,5
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[12].result,ssize_t
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[12].args.length,2
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[12].args[0],kiocb*
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[12].args[1],iov_iter*
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[12].target,read_iter_zero
+m3-atomic-v3-20261002/char/package-plan.json,0,json,methods[12].method_id,1
+m3-atomic-v3-20261002/char/package-plan.json,0,json,method_mask,206
+m3-atomic-v3-20261002/char/package-plan.json,0,json,tables.length,3
+m3-atomic-v3-20261002/char/package-plan.json,0,json,tables[0],null_fops
+m3-atomic-v3-20261002/char/package-plan.json,0,json,tables[1],zero_fops
+m3-atomic-v3-20261002/char/package-plan.json,0,json,tables[2],full_fops
+m3-atomic-v3-20261002/char/package-plan.json,0,json,handle_base,3825205249
+m3-atomic-v3-20261002/char/source-compile.log,1,observation,text,compile_exit=0 source=drivers/char/mem.c out=/workspaces/repository/results/m3-atomic-v3-20261002/char/source
+m3-atomic-v3-20261002/char/source-compile.log,1,field,compile_exit,0
+m3-atomic-v3-20261002/char/source-compile.log,1,field,source,drivers/char/mem.c
+m3-atomic-v3-20261002/char/source-compile.log,1,field,out,/workspaces/repository/results/m3-atomic-v3-20261002/char/source
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,source,/workspaces/repository/kernel/drivers/char/mem.c
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,table,null_fops+zero_fops+full_fops
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,ops_type,file_operations
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,origin,source_initializer
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods.length,13
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[0].name,llseek
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[0].slot,2
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[0].result,loff_t
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[0].args.length,3
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[0].args[0],file*
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[0].args[1],loff_t
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[0].args[2],int
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[0].target,null_lseek
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[0].method_id,7
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[1].name,read
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[1].slot,3
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[1].result,ssize_t
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[1].args.length,4
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[1].args[0],file*
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[1].args[1],char*
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[1].args[2],size_t
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[1].args[3],loff_t*
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[1].target,read_null
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[1].method_id,6
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[2].name,write
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[2].slot,4
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[2].result,ssize_t
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[2].args.length,4
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[2].args[0],file*
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[2].args[1],char*
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[2].args[2],size_t
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[2].args[3],loff_t*
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[2].target,write_null
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[2].method_id,3
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[3].name,read_iter
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[3].slot,5
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[3].result,ssize_t
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[3].args.length,2
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[3].args[0],kiocb*
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[3].args[1],iov_iter*
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[3].target,read_iter_null
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[3].method_id,1
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[4].name,write_iter
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[4].slot,6
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[4].result,ssize_t
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[4].args.length,2
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[4].args[0],kiocb*
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[4].args[1],iov_iter*
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[4].target,write_iter_null
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[4].method_id,2
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[5].name,llseek
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[5].slot,2
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[5].result,loff_t
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[5].args.length,3
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[5].args[0],file*
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[5].args[1],loff_t
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[5].args[2],int
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[5].target,null_lseek
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[5].method_id,7
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[6].name,read
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[6].slot,3
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[6].result,ssize_t
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[6].args.length,4
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[6].args[0],file*
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[6].args[1],char*
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[6].args[2],size_t
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[6].args[3],loff_t*
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[6].target,read_zero
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[6].method_id,6
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[7].name,write
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[7].slot,4
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[7].result,ssize_t
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[7].args.length,4
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[7].args[0],file*
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[7].args[1],char*
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[7].args[2],size_t
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[7].args[3],loff_t*
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[7].target,write_null
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[7].method_id,3
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[8].name,read_iter
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[8].slot,5
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[8].result,ssize_t
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[8].args.length,2
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[8].args[0],kiocb*
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[8].args[1],iov_iter*
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[8].target,read_iter_zero
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[8].method_id,1
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[9].name,write_iter
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[9].slot,6
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[9].result,ssize_t
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[9].args.length,2
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[9].args[0],kiocb*
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[9].args[1],iov_iter*
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[9].target,write_iter_null
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[9].method_id,2
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[10].name,llseek
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[10].slot,2
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[10].result,loff_t
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[10].args.length,3
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[10].args[0],file*
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[10].args[1],loff_t
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[10].args[2],int
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[10].target,null_lseek
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[10].method_id,7
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[11].name,write
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[11].slot,4
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[11].result,ssize_t
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[11].args.length,4
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[11].args[0],file*
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[11].args[1],char*
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[11].args[2],size_t
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[11].args[3],loff_t*
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[11].target,write_full
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[11].method_id,3
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[12].name,read_iter
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[12].slot,5
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[12].result,ssize_t
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[12].args.length,2
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[12].args[0],kiocb*
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[12].args[1],iov_iter*
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[12].target,read_iter_zero
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,methods[12].method_id,1
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,method_mask,206
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,tables.length,3
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,tables[0],null_fops
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,tables[1],zero_fops
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,tables[2],full_fops
+m3-atomic-v3-20261002/char/package/package-plan.json,0,json,handle_base,3825205249
+m3-atomic-v3-20261002/char-kvm-run.log,1,observation,text,M3_RUN=/workspaces/repository/results/m3-atomic-v3-20261002/char-kvm QEMU_RC=1
+m3-atomic-v3-20261002/char-kvm-run.log,1,field,M3_RUN,/workspaces/repository/results/m3-atomic-v3-20261002/char-kvm
+m3-atomic-v3-20261002/char-kvm-run.log,1,field,QEMU_RC,1
+m3-atomic-v3-20261002/char-kvm/qemu-exit-code.txt,1,observation,text,1
+m3-atomic-v3-20261002/char-kvm/guest.log,13,observation,text,"[    0.000000] Linux version 7.1.8-00213-gf22125085ecf (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #68 SMP PREEMPT_DYNAMIC Fri Oct  2 03:42:44 UTC 2026"
+m3-atomic-v3-20261002/char-kvm/guest.log,15,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
+m3-atomic-v3-20261002/char-kvm/guest.log,15,field,console,ttyS0
+m3-atomic-v3-20261002/char-kvm/guest.log,15,field,init,/init
+m3-atomic-v3-20261002/char-kvm/guest.log,15,field,panic,-1
+m3-atomic-v3-20261002/char-kvm/guest.log,63,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+m3-atomic-v3-20261002/char-kvm/guest.log,73,observation,text,[    0.002526] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+m3-atomic-v3-20261002/char-kvm/guest.log,227,observation,text,"[    1.569525]   ""trace_clock=local"""
+m3-atomic-v3-20261002/char-kvm/guest.log,227,field,trace_clock,"local"""
+m3-atomic-v3-20261002/char-kvm/guest.log,275,observation,text,M3_LIVE_FD name=null fd=5 inode_route=attached
+m3-atomic-v3-20261002/char-kvm/guest.log,275,field,name,null
+m3-atomic-v3-20261002/char-kvm/guest.log,275,field,fd,5
+m3-atomic-v3-20261002/char-kvm/guest.log,275,field,inode_route,attached
+m3-atomic-v3-20261002/char-kvm/guest.log,277,observation,text,M3_READ name=null count=0 errno=0
+m3-atomic-v3-20261002/char-kvm/guest.log,277,field,name,null
+m3-atomic-v3-20261002/char-kvm/guest.log,277,field,count,0
+m3-atomic-v3-20261002/char-kvm/guest.log,277,field,errno,0
+m3-atomic-v3-20261002/char-kvm/guest.log,279,observation,text,M3_WRITE name=null count=64 errno=0
+m3-atomic-v3-20261002/char-kvm/guest.log,279,field,name,null
+m3-atomic-v3-20261002/char-kvm/guest.log,279,field,count,64
+m3-atomic-v3-20261002/char-kvm/guest.log,279,field,errno,0
+m3-atomic-v3-20261002/char-kvm/guest.log,281,observation,text,M3_LLSEEK name=null pos=0 errno=0
+m3-atomic-v3-20261002/char-kvm/guest.log,281,field,name,null
+m3-atomic-v3-20261002/char-kvm/guest.log,281,field,pos,0
+m3-atomic-v3-20261002/char-kvm/guest.log,281,field,errno,0
+m3-atomic-v3-20261002/char-kvm/guest.log,283,observation,text,M3_NATIVE_ROUTE name=null linux_entries=3
+m3-atomic-v3-20261002/char-kvm/guest.log,283,field,name,null
+m3-atomic-v3-20261002/char-kvm/guest.log,283,field,linux_entries,3
+m3-atomic-v3-20261002/char-kvm/guest.log,285,observation,text,M3_READ name=null count=0 errno=0
+m3-atomic-v3-20261002/char-kvm/guest.log,285,field,name,null
+m3-atomic-v3-20261002/char-kvm/guest.log,285,field,count,0
+m3-atomic-v3-20261002/char-kvm/guest.log,285,field,errno,0
+m3-atomic-v3-20261002/char-kvm/guest.log,287,observation,text,M3_WRITE name=null count=64 errno=0
+m3-atomic-v3-20261002/char-kvm/guest.log,287,field,name,null
+m3-atomic-v3-20261002/char-kvm/guest.log,287,field,count,64
+m3-atomic-v3-20261002/char-kvm/guest.log,287,field,errno,0
+m3-atomic-v3-20261002/char-kvm/guest.log,289,observation,text,M3_LLSEEK name=null pos=0 errno=0
+m3-atomic-v3-20261002/char-kvm/guest.log,289,field,name,null
+m3-atomic-v3-20261002/char-kvm/guest.log,289,field,pos,0
+m3-atomic-v3-20261002/char-kvm/guest.log,289,field,errno,0
+m3-atomic-v3-20261002/char-kvm/guest.log,291,observation,text,M3_FAULT_FALLBACK_PASS name=null linux_entries=6
+m3-atomic-v3-20261002/char-kvm/guest.log,291,field,name,null
+m3-atomic-v3-20261002/char-kvm/guest.log,291,field,linux_entries,6
+m3-atomic-v3-20261002/char-kvm/guest.log,293,observation,text,M3_FIRST_PUBLISH_ROLLBACK_PASS native_calls=2005
+m3-atomic-v3-20261002/char-kvm/guest.log,293,field,native_calls,2005
+m3-atomic-v3-20261002/char-kvm/guest.log,295,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=6
+m3-atomic-v3-20261002/char-kvm/guest.log,295,field,provider_fd,6
+m3-atomic-v3-20261002/char-kvm/guest.log,297,observation,text,M3_PUBLISHED handle=3825205249 role=3825205505
+m3-atomic-v3-20261002/char-kvm/guest.log,297,field,handle,3825205249
+m3-atomic-v3-20261002/char-kvm/guest.log,297,field,role,3825205505
+m3-atomic-v3-20261002/char-kvm/guest.log,299,observation,text,M3_TWO_GATE_HANDOFF_PASS name=null
+m3-atomic-v3-20261002/char-kvm/guest.log,299,field,name,null
+m3-atomic-v3-20261002/char-kvm/guest.log,301,observation,text,M3_READ name=null count=0 errno=0
+m3-atomic-v3-20261002/char-kvm/guest.log,301,field,name,null
+m3-atomic-v3-20261002/char-kvm/guest.log,301,field,count,0
+m3-atomic-v3-20261002/char-kvm/guest.log,301,field,errno,0
+m3-atomic-v3-20261002/char-kvm/guest.log,303,observation,text,M3_WRITE name=null count=64 errno=0
+m3-atomic-v3-20261002/char-kvm/guest.log,303,field,name,null
+m3-atomic-v3-20261002/char-kvm/guest.log,303,field,count,64
+m3-atomic-v3-20261002/char-kvm/guest.log,303,field,errno,0
+m3-atomic-v3-20261002/char-kvm/guest.log,305,observation,text,M3_LLSEEK name=null pos=0 errno=0
+m3-atomic-v3-20261002/char-kvm/guest.log,305,field,name,null
+m3-atomic-v3-20261002/char-kvm/guest.log,305,field,pos,0
+m3-atomic-v3-20261002/char-kvm/guest.log,305,field,errno,0
+m3-atomic-v3-20261002/char-kvm/guest.log,307,observation,text,M3_VECTOR name=null read=0 write=64
+m3-atomic-v3-20261002/char-kvm/guest.log,307,field,name,null
+m3-atomic-v3-20261002/char-kvm/guest.log,307,field,read,0
+m3-atomic-v3-20261002/char-kvm/guest.log,307,field,write,64
+m3-atomic-v3-20261002/char-kvm/guest.log,309,observation,text,M3_SOURCE_TAKEOVER_PASS name=null
+m3-atomic-v3-20261002/char-kvm/guest.log,309,field,name,null
+m3-atomic-v3-20261002/char-kvm/guest.log,311,observation,text,M3_READ name=null count=0 errno=0
+m3-atomic-v3-20261002/char-kvm/guest.log,311,field,name,null
+m3-atomic-v3-20261002/char-kvm/guest.log,311,field,count,0
+m3-atomic-v3-20261002/char-kvm/guest.log,311,field,errno,0
+m3-atomic-v3-20261002/char-kvm/guest.log,313,observation,text,M3_WRITE name=null count=64 errno=0
+m3-atomic-v3-20261002/char-kvm/guest.log,313,field,name,null
+m3-atomic-v3-20261002/char-kvm/guest.log,313,field,count,64
+m3-atomic-v3-20261002/char-kvm/guest.log,313,field,errno,0
+m3-atomic-v3-20261002/char-kvm/guest.log,315,observation,text,M3_LLSEEK name=null pos=0 errno=0
+m3-atomic-v3-20261002/char-kvm/guest.log,315,field,name,null
+m3-atomic-v3-20261002/char-kvm/guest.log,315,field,pos,0
+m3-atomic-v3-20261002/char-kvm/guest.log,315,field,errno,0
+m3-atomic-v3-20261002/char-kvm/guest.log,317,observation,text,M3_LIVE_FD name=zero fd=5 inode_route=attached
+m3-atomic-v3-20261002/char-kvm/guest.log,317,field,name,zero
+m3-atomic-v3-20261002/char-kvm/guest.log,317,field,fd,5
+m3-atomic-v3-20261002/char-kvm/guest.log,317,field,inode_route,attached
+m3-atomic-v3-20261002/char-kvm/guest.log,319,observation,text,M3_READ name=zero count=64 errno=0
+m3-atomic-v3-20261002/char-kvm/guest.log,319,field,name,zero
+m3-atomic-v3-20261002/char-kvm/guest.log,319,field,count,64
+m3-atomic-v3-20261002/char-kvm/guest.log,319,field,errno,0
+m3-atomic-v3-20261002/char-kvm/guest.log,321,observation,text,M3_WRITE name=zero count=64 errno=0
+m3-atomic-v3-20261002/char-kvm/guest.log,321,field,name,zero
+m3-atomic-v3-20261002/char-kvm/guest.log,321,field,count,64
+m3-atomic-v3-20261002/char-kvm/guest.log,321,field,errno,0
+m3-atomic-v3-20261002/char-kvm/guest.log,323,observation,text,M3_LLSEEK name=zero pos=0 errno=0
+m3-atomic-v3-20261002/char-kvm/guest.log,323,field,name,zero
+m3-atomic-v3-20261002/char-kvm/guest.log,323,field,pos,0
+m3-atomic-v3-20261002/char-kvm/guest.log,323,field,errno,0
+m3-atomic-v3-20261002/char-kvm/guest.log,325,observation,text,M3_NATIVE_ROUTE name=zero linux_entries=3
+m3-atomic-v3-20261002/char-kvm/guest.log,325,field,name,zero
+m3-atomic-v3-20261002/char-kvm/guest.log,325,field,linux_entries,3
+m3-atomic-v3-20261002/char-kvm/guest.log,327,observation,text,M3_READ name=zero count=64 errno=0
+m3-atomic-v3-20261002/char-kvm/guest.log,327,field,name,zero
+m3-atomic-v3-20261002/char-kvm/guest.log,327,field,count,64
+m3-atomic-v3-20261002/char-kvm/guest.log,327,field,errno,0
+m3-atomic-v3-20261002/char-kvm/guest.log,329,observation,text,M3_WRITE name=zero count=64 errno=0
+m3-atomic-v3-20261002/char-kvm/guest.log,329,field,name,zero
+m3-atomic-v3-20261002/char-kvm/guest.log,329,field,count,64
+m3-atomic-v3-20261002/char-kvm/guest.log,329,field,errno,0
+m3-atomic-v3-20261002/char-kvm/guest.log,331,observation,text,M3_LLSEEK name=zero pos=0 errno=0
+m3-atomic-v3-20261002/char-kvm/guest.log,331,field,name,zero
+m3-atomic-v3-20261002/char-kvm/guest.log,331,field,pos,0
+m3-atomic-v3-20261002/char-kvm/guest.log,331,field,errno,0
+m3-atomic-v3-20261002/char-kvm/guest.log,333,observation,text,M3_FAULT_FALLBACK_PASS name=zero linux_entries=6
+m3-atomic-v3-20261002/char-kvm/guest.log,333,field,name,zero
+m3-atomic-v3-20261002/char-kvm/guest.log,333,field,linux_entries,6
+m3-atomic-v3-20261002/char-kvm/guest.log,335,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=8
+m3-atomic-v3-20261002/char-kvm/guest.log,335,field,provider_fd,8
+m3-atomic-v3-20261002/char-kvm/guest.log,337,observation,text,M3_PUBLISHED handle=3825205250 role=3825205506
+m3-atomic-v3-20261002/char-kvm/guest.log,337,field,handle,3825205250
+m3-atomic-v3-20261002/char-kvm/guest.log,337,field,role,3825205506
+m3-atomic-v3-20261002/char-kvm/guest.log,339,observation,text,M3_TWO_GATE_HANDOFF_PASS name=zero
+m3-atomic-v3-20261002/char-kvm/guest.log,339,field,name,zero
+m3-atomic-v3-20261002/char-kvm/guest.log,341,observation,text,M3_READ name=zero count=64 errno=0
+m3-atomic-v3-20261002/char-kvm/guest.log,341,field,name,zero
+m3-atomic-v3-20261002/char-kvm/guest.log,341,field,count,64
+m3-atomic-v3-20261002/char-kvm/guest.log,341,field,errno,0
+m3-atomic-v3-20261002/char-kvm/guest.log,343,observation,text,M3_WRITE name=zero count=64 errno=0
+m3-atomic-v3-20261002/char-kvm/guest.log,343,field,name,zero
+m3-atomic-v3-20261002/char-kvm/guest.log,343,field,count,64
+m3-atomic-v3-20261002/char-kvm/guest.log,343,field,errno,0
+m3-atomic-v3-20261002/char-kvm/guest.log,345,observation,text,M3_LLSEEK name=zero pos=0 errno=0
+m3-atomic-v3-20261002/char-kvm/guest.log,345,field,name,zero
+m3-atomic-v3-20261002/char-kvm/guest.log,345,field,pos,0
+m3-atomic-v3-20261002/char-kvm/guest.log,345,field,errno,0
+m3-atomic-v3-20261002/char-kvm/guest.log,347,observation,text,M3_VECTOR name=zero read=64 write=64
+m3-atomic-v3-20261002/char-kvm/guest.log,347,field,name,zero
+m3-atomic-v3-20261002/char-kvm/guest.log,347,field,read,64
+m3-atomic-v3-20261002/char-kvm/guest.log,347,field,write,64
+m3-atomic-v3-20261002/char-kvm/guest.log,349,observation,text,M3_LARGE_ZERO_READ count=16384
+m3-atomic-v3-20261002/char-kvm/guest.log,349,field,count,16384
+m3-atomic-v3-20261002/char-kvm/guest.log,351,observation,text,M3_SOURCE_TAKEOVER_PASS name=zero
+m3-atomic-v3-20261002/char-kvm/guest.log,351,field,name,zero
+m3-atomic-v3-20261002/char-kvm/guest.log,353,observation,text,M3_READ name=zero count=64 errno=0
+m3-atomic-v3-20261002/char-kvm/guest.log,353,field,name,zero
+m3-atomic-v3-20261002/char-kvm/guest.log,353,field,count,64
+m3-atomic-v3-20261002/char-kvm/guest.log,353,field,errno,0
+m3-atomic-v3-20261002/char-kvm/guest.log,355,observation,text,M3_WRITE name=zero count=64 errno=0
+m3-atomic-v3-20261002/char-kvm/guest.log,355,field,name,zero
+m3-atomic-v3-20261002/char-kvm/guest.log,355,field,count,64
+m3-atomic-v3-20261002/char-kvm/guest.log,355,field,errno,0
+m3-atomic-v3-20261002/char-kvm/guest.log,357,observation,text,M3_LLSEEK name=zero pos=0 errno=0
+m3-atomic-v3-20261002/char-kvm/guest.log,357,field,name,zero
+m3-atomic-v3-20261002/char-kvm/guest.log,357,field,pos,0
+m3-atomic-v3-20261002/char-kvm/guest.log,357,field,errno,0
+m3-atomic-v3-20261002/char-kvm/guest.log,359,observation,text,M3_LIVE_FD name=full fd=5 inode_route=attached
+m3-atomic-v3-20261002/char-kvm/guest.log,359,field,name,full
+m3-atomic-v3-20261002/char-kvm/guest.log,359,field,fd,5
+m3-atomic-v3-20261002/char-kvm/guest.log,359,field,inode_route,attached
+m3-atomic-v3-20261002/char-kvm/guest.log,361,observation,text,M3_READ name=full count=64 errno=0
+m3-atomic-v3-20261002/char-kvm/guest.log,361,field,name,full
+m3-atomic-v3-20261002/char-kvm/guest.log,361,field,count,64
+m3-atomic-v3-20261002/char-kvm/guest.log,361,field,errno,0
+m3-atomic-v3-20261002/char-kvm/guest.log,363,observation,text,M3_WRITE name=full count=-1 errno=28
+m3-atomic-v3-20261002/char-kvm/guest.log,363,field,name,full
+m3-atomic-v3-20261002/char-kvm/guest.log,363,field,count,-1
+m3-atomic-v3-20261002/char-kvm/guest.log,363,field,errno,28
+m3-atomic-v3-20261002/char-kvm/guest.log,365,observation,text,M3_LLSEEK name=full pos=0 errno=0
+m3-atomic-v3-20261002/char-kvm/guest.log,365,field,name,full
+m3-atomic-v3-20261002/char-kvm/guest.log,365,field,pos,0
+m3-atomic-v3-20261002/char-kvm/guest.log,365,field,errno,0
+m3-atomic-v3-20261002/char-kvm/guest.log,367,observation,text,M3_NATIVE_ROUTE name=full linux_entries=3
+m3-atomic-v3-20261002/char-kvm/guest.log,367,field,name,full
+m3-atomic-v3-20261002/char-kvm/guest.log,367,field,linux_entries,3
+m3-atomic-v3-20261002/char-kvm/guest.log,369,observation,text,M3_READ name=full count=64 errno=0
+m3-atomic-v3-20261002/char-kvm/guest.log,369,field,name,full
+m3-atomic-v3-20261002/char-kvm/guest.log,369,field,count,64
+m3-atomic-v3-20261002/char-kvm/guest.log,369,field,errno,0
+m3-atomic-v3-20261002/char-kvm/guest.log,371,observation,text,M3_WRITE name=full count=-1 errno=28
+m3-atomic-v3-20261002/char-kvm/guest.log,371,field,name,full
+m3-atomic-v3-20261002/char-kvm/guest.log,371,field,count,-1
+m3-atomic-v3-20261002/char-kvm/guest.log,371,field,errno,28
+m3-atomic-v3-20261002/char-kvm/guest.log,373,observation,text,M3_LLSEEK name=full pos=0 errno=0
+m3-atomic-v3-20261002/char-kvm/guest.log,373,field,name,full
+m3-atomic-v3-20261002/char-kvm/guest.log,373,field,pos,0
+m3-atomic-v3-20261002/char-kvm/guest.log,373,field,errno,0
+m3-atomic-v3-20261002/char-kvm/guest.log,375,observation,text,M3_FAULT_FALLBACK_PASS name=full linux_entries=6
+m3-atomic-v3-20261002/char-kvm/guest.log,375,field,name,full
+m3-atomic-v3-20261002/char-kvm/guest.log,375,field,linux_entries,6
+m3-atomic-v3-20261002/char-kvm/guest.log,377,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=10
+m3-atomic-v3-20261002/char-kvm/guest.log,377,field,provider_fd,10
+m3-atomic-v3-20261002/char-kvm/guest.log,379,observation,text,M3_PUBLISHED handle=3825205251 role=3825205507
+m3-atomic-v3-20261002/char-kvm/guest.log,379,field,handle,3825205251
+m3-atomic-v3-20261002/char-kvm/guest.log,379,field,role,3825205507
+m3-atomic-v3-20261002/char-kvm/guest.log,381,observation,text,M3_TWO_GATE_HANDOFF_PASS name=full
+m3-atomic-v3-20261002/char-kvm/guest.log,381,field,name,full
+m3-atomic-v3-20261002/char-kvm/guest.log,383,observation,text,M3_READ name=full count=64 errno=0
+m3-atomic-v3-20261002/char-kvm/guest.log,383,field,name,full
+m3-atomic-v3-20261002/char-kvm/guest.log,383,field,count,64
+m3-atomic-v3-20261002/char-kvm/guest.log,383,field,errno,0
+m3-atomic-v3-20261002/char-kvm/guest.log,385,observation,text,M3_WRITE name=full count=-1 errno=28
+m3-atomic-v3-20261002/char-kvm/guest.log,385,field,name,full
+m3-atomic-v3-20261002/char-kvm/guest.log,385,field,count,-1
+m3-atomic-v3-20261002/char-kvm/guest.log,385,field,errno,28
+m3-atomic-v3-20261002/char-kvm/guest.log,387,observation,text,M3_LLSEEK name=full pos=0 errno=0
+m3-atomic-v3-20261002/char-kvm/guest.log,387,field,name,full
+m3-atomic-v3-20261002/char-kvm/guest.log,387,field,pos,0
+m3-atomic-v3-20261002/char-kvm/guest.log,387,field,errno,0
+m3-atomic-v3-20261002/char-kvm/guest.log,389,observation,text,M3_SOURCE_TAKEOVER_PASS name=full
+m3-atomic-v3-20261002/char-kvm/guest.log,389,field,name,full
+m3-atomic-v3-20261002/char-kvm/guest.log,391,observation,text,M3_READ name=full count=64 errno=0
+m3-atomic-v3-20261002/char-kvm/guest.log,391,field,name,full
+m3-atomic-v3-20261002/char-kvm/guest.log,391,field,count,64
+m3-atomic-v3-20261002/char-kvm/guest.log,391,field,errno,0
+m3-atomic-v3-20261002/char-kvm/guest.log,393,observation,text,M3_WRITE name=full count=-1 errno=28
+m3-atomic-v3-20261002/char-kvm/guest.log,393,field,name,full
+m3-atomic-v3-20261002/char-kvm/guest.log,393,field,count,-1
+m3-atomic-v3-20261002/char-kvm/guest.log,393,field,errno,28
+m3-atomic-v3-20261002/char-kvm/guest.log,395,observation,text,M3_LLSEEK name=full pos=0 errno=0
+m3-atomic-v3-20261002/char-kvm/guest.log,395,field,name,full
+m3-atomic-v3-20261002/char-kvm/guest.log,395,field,pos,0
+m3-atomic-v3-20261002/char-kvm/guest.log,395,field,errno,0
+m3-atomic-v3-20261002/char-kvm/guest.log,397,observation,text,M3_CHAR_NATIVE_PASS
+m3-atomic-v3-20261002/char-kvm/guest.log,399,observation,text,M3_CHAR_ORACLE_RC=0
+m3-atomic-v3-20261002/char-kvm/guest.log,399,field,M3_CHAR_ORACLE_RC,0
+m3-atomic-v3-20261002/char-kvm/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-atomic-v3-20261002/char-kvm/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-atomic-v3-20261002/char-kvm/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m3-atomic-v3-20261002/char-kvm/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64

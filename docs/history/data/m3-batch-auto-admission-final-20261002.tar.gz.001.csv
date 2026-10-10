@@ -1,0 +1,43 @@
+member,line_in_preview,record,key,value
+m3-batch-auto-admission-final-20261002/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00213-gf22125085ecf (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #68 SMP PREEMPT_DYNAMIC Fri Oct  2 03:42:44 UTC 2026"
+m3-batch-auto-admission-final-20261002/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
+m3-batch-auto-admission-final-20261002/guest.log,16,field,console,ttyS0
+m3-batch-auto-admission-final-20261002/guest.log,16,field,init,/init
+m3-batch-auto-admission-final-20261002/guest.log,16,field,panic,-1
+m3-batch-auto-admission-final-20261002/guest.log,64,observation,text,[    0.000000] last_pfn = 0x3ffdf max_arch_pfn = 0x400000000
+m3-batch-auto-admission-final-20261002/guest.log,74,observation,text,[    0.002298] last_pfn = 0x3ffdf max_arch_pfn = 0x400000000
+m3-batch-auto-admission-final-20261002/guest.log,184,observation,text,[    1.106426] workingset: timestamp_bits=56 (anon: 52) max_order=18 bucket_order=0 (anon: 0)
+m3-batch-auto-admission-final-20261002/guest.log,184,field,timestamp_bits,56
+m3-batch-auto-admission-final-20261002/guest.log,184,field,max_order,18
+m3-batch-auto-admission-final-20261002/guest.log,184,field,bucket_order,0
+m3-batch-auto-admission-final-20261002/guest.log,216,observation,text,"[    1.157507] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
+m3-batch-auto-admission-final-20261002/guest.log,300,observation,text,"[    1.306109]   ""trace_clock=local"""
+m3-batch-auto-admission-final-20261002/guest.log,300,field,trace_clock,"local"""
+m3-batch-auto-admission-final-20261002/guest.log,342,observation,text,M3_BATCH_LOAD_PASS name=0-dummy fd=3
+m3-batch-auto-admission-final-20261002/guest.log,342,field,name,0-dummy
+m3-batch-auto-admission-final-20261002/guest.log,342,field,fd,3
+m3-batch-auto-admission-final-20261002/guest.log,344,observation,text,M3_BATCH_LOAD_PASS name=1-veth fd=3
+m3-batch-auto-admission-final-20261002/guest.log,344,field,name,1-veth
+m3-batch-auto-admission-final-20261002/guest.log,344,field,fd,3
+m3-batch-auto-admission-final-20261002/guest.log,346,observation,text,M3_BATCH_LOAD_PASS name=2-drivers_block_loop.c_loop_ctl_fops fd=3
+m3-batch-auto-admission-final-20261002/guest.log,346,field,name,2-drivers_block_loop.c_loop_ctl_fops
+m3-batch-auto-admission-final-20261002/guest.log,346,field,fd,3
+m3-batch-auto-admission-final-20261002/guest.log,348,observation,text,M3_BATCH_LOAD_PASS name=3-char fd=3
+m3-batch-auto-admission-final-20261002/guest.log,348,field,name,3-char
+m3-batch-auto-admission-final-20261002/guest.log,348,field,fd,3
+m3-batch-auto-admission-final-20261002/guest.log,350,observation,text,M3_BATCH_LOAD_PASS name=4-drivers_char_mem.c_memory_fops fd=3
+m3-batch-auto-admission-final-20261002/guest.log,350,field,name,4-drivers_char_mem.c_memory_fops
+m3-batch-auto-admission-final-20261002/guest.log,350,field,fd,3
+m3-batch-auto-admission-final-20261002/guest.log,352,observation,text,M3_BATCH_LOAD_PASS name=5-drivers_char_misc.c_misc_fops fd=3
+m3-batch-auto-admission-final-20261002/guest.log,352,field,name,5-drivers_char_misc.c_misc_fops
+m3-batch-auto-admission-final-20261002/guest.log,352,field,fd,3
+m3-batch-auto-admission-final-20261002/guest.log,354,observation,text,M3_BATCH_LOAD_SUMMARY passed=6 total=6
+m3-batch-auto-admission-final-20261002/guest.log,354,field,passed,6
+m3-batch-auto-admission-final-20261002/guest.log,354,field,total,6
+m3-batch-auto-admission-final-20261002/guest.log,356,observation,text,M3_BATCH_GUEST_RC=0
+m3-batch-auto-admission-final-20261002/guest.log,356,field,M3_BATCH_GUEST_RC,0
+m3-batch-auto-admission-final-20261002/batch-runner.log,1,observation,text,qemu_rc=1 raw=/workspaces/repository/results/m3-batch-auto-admission-final-20261002/guest.log
+m3-batch-auto-admission-final-20261002/batch-runner.log,1,field,qemu_rc,1
+m3-batch-auto-admission-final-20261002/batch-runner.log,1,field,raw,/workspaces/repository/results/m3-batch-auto-admission-final-20261002/guest.log
+m3-batch-auto-admission-final-20261002/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-batch-auto-admission-final-20261002/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage

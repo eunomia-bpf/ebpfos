@@ -1,0 +1,246 @@
+member,line_in_preview,record,key,value
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00230-gf368cbacc312 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #77 SMP PREEMPT_DYNAMIC Fri Oct  2 06:09:19 UTC 2026"
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,16,field,console,ttyS0
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,16,field,init,/init
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,16,field,panic,-1
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,64,observation,text,[    0.000000] last_pfn = 0x3ffdf max_arch_pfn = 0x400000000
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,74,observation,text,[    0.002433] last_pfn = 0x3ffdf max_arch_pfn = 0x400000000
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,168,observation,text,"0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,168,field,smax,"umax=smax32=umax32=255,var_off=(0x0;"
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,170,observation,text,"25: (26) if w2 > 0x1 goto pc+54       ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))"
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,170,field,R2,"scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0;"
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,172,observation,text,26: (bf) r8 = r1                      ; R8=ctx()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,172,field,R8,ctx()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,174,observation,text,27: (16) if w2 == 0x0 goto pc+44      ; R2=1
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,174,field,R2,1
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,176,observation,text,"28: (bf) r1 = r6                      ; R1=scalar(id=4,umin=1) R6=scalar(id=4,umin=1)"
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,176,field,R1,"scalar(id=4,umin=1)"
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,176,field,R6,"scalar(id=4,umin=1)"
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,178,observation,text,29: (b4) w2 = 1                       ; R2=1
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,178,field,R2,1
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,184,observation,text,processed 74 insns (limit 1000000) max_states_per_insn 0 total_states 8 peak_states 8 mark_read 0
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,188,observation,text,M3_BATCH_LOAD_FAIL name=4-dummy errno=22 verifier_errno=22 truncated=0
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,188,field,name,4-dummy
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,188,field,errno,22
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,188,field,verifier_errno,22
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,188,field,truncated,0
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,190,observation,text,0: R1=ctx() R10=fp0
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,190,field,R1,ctx()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,190,field,R10,fp0
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,192,observation,text,0: (b4) w0 = 22                       ; R0=22
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,192,field,R0,22
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,194,observation,text,"1: (61) r2 = *(u32 *)(r1 +0)          ; R1=ctx() R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,194,field,R1,ctx()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,194,field,R2,"scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0;"
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,196,observation,text,2: (56) if w2 != 0x1 goto pc+77       ; R2=1
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,196,field,R2,1
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,198,observation,text,3: (79) r6 = *(u64 *)(r1 +16)         ; R1=ctx() R6=scalar()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,198,field,R1,ctx()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,198,field,R6,scalar()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,200,observation,text,4: (15) if r6 == 0x0 goto pc+75       ; R6=scalar(umin=1)
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,200,field,R6,scalar(umin=1)
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,202,observation,text,5: (b4) w0 = 95                       ; R0=95
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,202,field,R0,95
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,204,observation,text,6: (79) r2 = *(u64 *)(r1 +8)          ; R1=ctx() R2=scalar()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,204,field,R1,ctx()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,204,field,R2,scalar()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,206,observation,text,"7: (65) if r2 s> 0x3 goto pc+9 17: R0=95 R1=ctx() R2=scalar(smin=umin=4,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff)) R6=scalar(umin=1) R10=fp0"
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,206,field,R0,95
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,206,field,R1,ctx()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,206,field,R2,"scalar(smin=umin=4,umax=0x7fffffffffffffff,var_off=(0x0;"
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,206,field,R6,scalar(umin=1)
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,206,field,R10,fp0
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,208,observation,text,"17: (15) if r2 == 0x4 goto pc+29      ; R2=scalar(smin=umin=5,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))"
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,208,field,R2,"scalar(smin=umin=5,umax=0x7fffffffffffffff,var_off=(0x0;"
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,210,observation,text,"18: (15) if r2 == 0x5 goto pc+44      ; R2=scalar(smin=umin=6,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))"
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,210,field,R2,"scalar(smin=umin=6,umax=0x7fffffffffffffff,var_off=(0x0;"
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,212,observation,text,19: (15) if r2 == 0x6 goto pc+1 21: R1=ctx() R6=scalar(umin=1) R10=fp0
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,212,field,R1,ctx()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,212,field,R6,scalar(umin=1)
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,212,field,R10,fp0
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,214,observation,text,"21: (61) r2 = *(u32 *)(r1 +32)        ; R1=ctx() R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,214,field,R1,ctx()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,214,field,R2,"scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0;"
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,216,observation,text,22: (b4) w0 = 22                      ; R0=22
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,216,field,R0,22
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,218,observation,text,23: (56) if w2 != 0x1 goto pc+56      ; R2=1
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,218,field,R2,1
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,220,observation,text,"24: (71) r2 = *(u8 *)(r1 +40)         ; R1=ctx() R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,220,field,R1,ctx()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,220,field,R2,"scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0;"
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,222,observation,text,"25: (26) if w2 > 0x1 goto pc+54       ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))"
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,222,field,R2,"scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0;"
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,224,observation,text,26: (bf) r8 = r1                      ; R8=ctx()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,224,field,R8,ctx()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,226,observation,text,27: (16) if w2 == 0x0 goto pc+44      ; R2=1
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,226,field,R2,1
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,228,observation,text,"28: (bf) r1 = r6                      ; R1=scalar(id=4,umin=1) R6=scalar(id=4,umin=1)"
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,228,field,R1,"scalar(id=4,umin=1)"
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,228,field,R6,"scalar(id=4,umin=1)"
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,230,observation,text,29: (b4) w2 = 1                       ; R2=1
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,230,field,R2,1
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,236,observation,text,processed 74 insns (limit 1000000) max_states_per_insn 0 total_states 8 peak_states 8 mark_read 0
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,238,observation,text,BPF_PROG_LOAD /opt/m3/5-veth.bpf.o/syscall/ebpfos_component_call: Invalid argument (log=1048576 true=1580 verifier_log=COMPLETE)
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,238,field,log,1048576
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,238,field,true,1580
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,238,field,verifier_log,COMPLETE)
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,240,observation,text,0: R1=ctx() R10=fp0
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,240,field,R1,ctx()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,240,field,R10,fp0
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,242,observation,text,0: (b4) w0 = 22                       ; R0=22
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,242,field,R0,22
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,244,observation,text,"1: (61) r2 = *(u32 *)(r1 +0)          ; R1=ctx() R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,244,field,R1,ctx()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,244,field,R2,"scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0;"
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,246,observation,text,2: (56) if w2 != 0x1 goto pc+63       ; R2=1
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,246,field,R2,1
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,248,observation,text,3: (79) r6 = *(u64 *)(r1 +16)         ; R1=ctx() R6=scalar()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,248,field,R1,ctx()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,248,field,R6,scalar()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,250,observation,text,4: (15) if r6 == 0x0 goto pc+61       ; R6=scalar(umin=1)
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,250,field,R6,scalar(umin=1)
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,252,observation,text,5: (79) r2 = *(u64 *)(r1 +8)          ; R1=ctx() R2=scalar()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,252,field,R1,ctx()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,252,field,R2,scalar()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,254,observation,text,6: (15) if r2 == 0x7 goto pc+17       ; R2=scalar()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,254,field,R2,scalar()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,256,observation,text,7: (15) if r2 == 0x4 goto pc+10       ; R2=scalar()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,256,field,R2,scalar()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,258,observation,text,8: (b4) w0 = 95                       ; R0=95
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,258,field,R0,95
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,260,observation,text,9: (55) if r2 != 0x1 goto pc+56       ; R2=1
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,260,field,R2,1
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,262,observation,text,"10: (61) r2 = *(u32 *)(r1 +32)        ; R1=ctx() R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,262,field,R1,ctx()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,262,field,R2,"scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0;"
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,264,observation,text,11: (b4) w0 = 22                      ; R0=22
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,264,field,R0,22
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,266,observation,text,12: (56) if w2 != 0x8 goto pc+53      ; R2=8
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,266,field,R2,8
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,268,observation,text,13: (bf) r8 = r1                      ; R1=ctx() R8=ctx()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,268,field,R1,ctx()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,268,field,R8,ctx()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,270,observation,text,"14: (bf) r1 = r6                      ; R1=scalar(id=1,umin=1) R6=scalar(id=1,umin=1)"
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,270,field,R1,"scalar(id=1,umin=1)"
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,270,field,R6,"scalar(id=1,umin=1)"
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,272,observation,text,15: (85) call bpf_ebpfos_effect_net_lstats_read#61421         ; R0=scalar()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,272,field,R0,scalar()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,274,observation,text,"16: (65) if r0 s> 0xffffffff goto pc+13 30: R0=scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff)) R6=scalar(umin=1) R8=ctx() R10=fp0"
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,274,field,R0,"scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0;"
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,274,field,R6,scalar(umin=1)
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,274,field,R8,ctx()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,274,field,R10,fp0
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,276,observation,text,30: (bf) r1 = r8                      ; R1=ctx() R8=ctx()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,276,field,R1,ctx()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,276,field,R8,ctx()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,278,observation,text,"31: (15) if r0 == 0x0 goto pc+3       ; R0=scalar(smin=umin=1,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))"
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,278,field,R0,"scalar(smin=umin=1,umax=0x7fffffffffffffff,var_off=(0x0;"
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,280,observation,text,32: (79) r1 = *(u64 *)(r1 +16)        ; R1=scalar()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,280,field,R1,scalar()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,286,observation,text,processed 26 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,290,observation,text,M3_BATCH_LOAD_FAIL name=5-veth errno=22 verifier_errno=22 truncated=0
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,290,field,name,5-veth
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,290,field,errno,22
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,290,field,verifier_errno,22
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,290,field,truncated,0
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,292,observation,text,0: R1=ctx() R10=fp0
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,292,field,R1,ctx()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,292,field,R10,fp0
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,294,observation,text,0: (b4) w0 = 22                       ; R0=22
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,294,field,R0,22
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,296,observation,text,"1: (61) r2 = *(u32 *)(r1 +0)          ; R1=ctx() R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,296,field,R1,ctx()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,296,field,R2,"scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0;"
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,298,observation,text,2: (56) if w2 != 0x1 goto pc+63       ; R2=1
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,298,field,R2,1
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,300,observation,text,3: (79) r6 = *(u64 *)(r1 +16)         ; R1=ctx() R6=scalar()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,300,field,R1,ctx()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,300,field,R6,scalar()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,302,observation,text,4: (15) if r6 == 0x0 goto pc+61       ; R6=scalar(umin=1)
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,302,field,R6,scalar(umin=1)
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,304,observation,text,5: (79) r2 = *(u64 *)(r1 +8)          ; R1=ctx() R2=scalar()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,304,field,R1,ctx()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,304,field,R2,scalar()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,306,observation,text,6: (15) if r2 == 0x7 goto pc+17       ; R2=scalar()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,306,field,R2,scalar()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,308,observation,text,7: (15) if r2 == 0x4 goto pc+10       ; R2=scalar()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,308,field,R2,scalar()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,310,observation,text,8: (b4) w0 = 95                       ; R0=95
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,310,field,R0,95
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,312,observation,text,9: (55) if r2 != 0x1 goto pc+56       ; R2=1
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,312,field,R2,1
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,314,observation,text,"10: (61) r2 = *(u32 *)(r1 +32)        ; R1=ctx() R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))"
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,314,field,R1,ctx()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,314,field,R2,"scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0;"
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,316,observation,text,11: (b4) w0 = 22                      ; R0=22
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,316,field,R0,22
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,318,observation,text,12: (56) if w2 != 0x8 goto pc+53      ; R2=8
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,318,field,R2,8
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,320,observation,text,13: (bf) r8 = r1                      ; R1=ctx() R8=ctx()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,320,field,R1,ctx()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,320,field,R8,ctx()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,322,observation,text,"14: (bf) r1 = r6                      ; R1=scalar(id=1,umin=1) R6=scalar(id=1,umin=1)"
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,322,field,R1,"scalar(id=1,umin=1)"
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,322,field,R6,"scalar(id=1,umin=1)"
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,324,observation,text,15: (85) call bpf_ebpfos_effect_net_lstats_read#61421         ; R0=scalar()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,324,field,R0,scalar()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,326,observation,text,"16: (65) if r0 s> 0xffffffff goto pc+13 30: R0=scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff)) R6=scalar(umin=1) R8=ctx() R10=fp0"
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,326,field,R0,"scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0;"
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,326,field,R6,scalar(umin=1)
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,326,field,R8,ctx()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,326,field,R10,fp0
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,328,observation,text,30: (bf) r1 = r8                      ; R1=ctx() R8=ctx()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,328,field,R1,ctx()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,328,field,R8,ctx()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,330,observation,text,"31: (15) if r0 == 0x0 goto pc+3       ; R0=scalar(smin=umin=1,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))"
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,330,field,R0,"scalar(smin=umin=1,umax=0x7fffffffffffffff,var_off=(0x0;"
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,332,observation,text,32: (79) r1 = *(u64 *)(r1 +16)        ; R1=scalar()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,332,field,R1,scalar()
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,338,observation,text,processed 26 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,340,observation,text,M3_BATCH_LOAD_SUMMARY passed=3 total=6
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,340,field,passed,3
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,340,field,total,6
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,342,observation,text,M3_BATCH_GUEST_RC=1
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,342,field,M3_BATCH_GUEST_RC,1
+m3-batch-rebind-20261002/baseline-fixed-link/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-batch-rebind-20261002/baseline-fixed-link/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-batch-rebind-20261002/rebound/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00230-gf368cbacc312 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #77 SMP PREEMPT_DYNAMIC Fri Oct  2 06:09:19 UTC 2026"
+m3-batch-rebind-20261002/rebound/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
+m3-batch-rebind-20261002/rebound/guest.log,16,field,console,ttyS0
+m3-batch-rebind-20261002/rebound/guest.log,16,field,init,/init
+m3-batch-rebind-20261002/rebound/guest.log,16,field,panic,-1
+m3-batch-rebind-20261002/rebound/guest.log,64,observation,text,[    0.000000] last_pfn = 0x3ffdf max_arch_pfn = 0x400000000
+m3-batch-rebind-20261002/rebound/guest.log,74,observation,text,[    0.002409] last_pfn = 0x3ffdf max_arch_pfn = 0x400000000
+m3-batch-rebind-20261002/rebound/guest.log,184,observation,text,[    1.329407] workingset: timestamp_bits=56 (anon: 52) max_order=18 bucket_order=0 (anon: 0)
+m3-batch-rebind-20261002/rebound/guest.log,184,field,timestamp_bits,56
+m3-batch-rebind-20261002/rebound/guest.log,184,field,max_order,18
+m3-batch-rebind-20261002/rebound/guest.log,184,field,bucket_order,0
+m3-batch-rebind-20261002/rebound/guest.log,216,observation,text,"[    1.385787] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
+m3-batch-rebind-20261002/rebound/guest.log,300,observation,text,"[    1.530638]   ""trace_clock=local"""
+m3-batch-rebind-20261002/rebound/guest.log,300,field,trace_clock,"local"""
+m3-batch-rebind-20261002/rebound/guest.log,342,observation,text,M3_BATCH_LOAD_PASS name=0-char fd=3
+m3-batch-rebind-20261002/rebound/guest.log,342,field,name,0-char
+m3-batch-rebind-20261002/rebound/guest.log,342,field,fd,3
+m3-batch-rebind-20261002/rebound/guest.log,344,observation,text,M3_BATCH_LOAD_PASS name=1-drivers_block_loop.c_loop_ctl_fops fd=3
+m3-batch-rebind-20261002/rebound/guest.log,344,field,name,1-drivers_block_loop.c_loop_ctl_fops
+m3-batch-rebind-20261002/rebound/guest.log,344,field,fd,3
+m3-batch-rebind-20261002/rebound/guest.log,346,observation,text,M3_BATCH_LOAD_PASS name=2-drivers_char_mem.c_memory_fops fd=3
+m3-batch-rebind-20261002/rebound/guest.log,346,field,name,2-drivers_char_mem.c_memory_fops
+m3-batch-rebind-20261002/rebound/guest.log,346,field,fd,3
+m3-batch-rebind-20261002/rebound/guest.log,348,observation,text,M3_BATCH_LOAD_PASS name=3-drivers_char_misc.c_misc_fops fd=3
+m3-batch-rebind-20261002/rebound/guest.log,348,field,name,3-drivers_char_misc.c_misc_fops
+m3-batch-rebind-20261002/rebound/guest.log,348,field,fd,3
+m3-batch-rebind-20261002/rebound/guest.log,350,observation,text,M3_BATCH_LOAD_PASS name=4-dummy fd=3
+m3-batch-rebind-20261002/rebound/guest.log,350,field,name,4-dummy
+m3-batch-rebind-20261002/rebound/guest.log,350,field,fd,3
+m3-batch-rebind-20261002/rebound/guest.log,352,observation,text,M3_BATCH_LOAD_PASS name=5-veth fd=3
+m3-batch-rebind-20261002/rebound/guest.log,352,field,name,5-veth
+m3-batch-rebind-20261002/rebound/guest.log,352,field,fd,3
+m3-batch-rebind-20261002/rebound/guest.log,354,observation,text,M3_BATCH_LOAD_SUMMARY passed=6 total=6
+m3-batch-rebind-20261002/rebound/guest.log,354,field,passed,6
+m3-batch-rebind-20261002/rebound/guest.log,354,field,total,6
+m3-batch-rebind-20261002/rebound/guest.log,356,observation,text,M3_BATCH_GUEST_RC=0
+m3-batch-rebind-20261002/rebound/guest.log,356,field,M3_BATCH_GUEST_RC,0
+m3-batch-rebind-20261002/rebound/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-batch-rebind-20261002/rebound/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
