@@ -25,7 +25,7 @@ building a compiler-control fixture or claiming an admission gain. Raw:
 `results/sc-core-code-producers-20261010.tar.gz` (`command.json`,
 `stores.jsonl`, `checks.json`, `probe.cpp`); [analysis and CSV](../../experiments/sc-static-calls/STATUS.md).
 
-A further scoped C++ check supplied the verified nominal record type while
+On 2026-10-10 [a3b2d14c](https://github.com/eunomia-bpf/ebpfos/commit/a3b2d14c), a further scoped C++ check supplied the verified nominal record type while
 walking a pointer merge's write domain, matching the existing data-span
 walk's treatment of pointer-load backedges. None of 81 stores in three core
 functions changed, including fourteen with such a type. The other span and

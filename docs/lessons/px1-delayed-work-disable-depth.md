@@ -5,7 +5,7 @@ The Boolean returned by a Linux delayed-work API does not describe every state e
 ## What happened
 
 On 2026-10-10 [4234a00d](https://github.com/eunomia-bpf/ebpfos/commit/4234a00d) published
-The [native KVM prototype](../../experiments/proto/delayed-work-disable/README.md),
+the [native KVM prototype](../../experiments/proto/delayed-work-disable/README.md),
 [analysis](../../experiments/proto/delayed-work-disable/analysis.md) and adjacent
 [36-row CSV](../../experiments/proto/delayed-work-disable/measurements.csv)
 cite retained compressed raw output at
