@@ -1,0 +1,1894 @@
+member,line_in_preview,record,key,value
+v-linker-data-aliases-20261010/6516-after-types.log,2,observation,text,"{""call_parameters"":2,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":1,""user_address_copies"":0}"
+v-linker-data-aliases-20261010/6516-after-types.log,2,json_log_field,call_parameters,2
+v-linker-data-aliases-20261010/6516-after-types.log,2,json_log_field,container_relations,0
+v-linker-data-aliases-20261010/6516-after-types.log,2,json_log_field,field_accesses,0
+v-linker-data-aliases-20261010/6516-after-types.log,2,json_log_field,fixed_memory_equalities,0
+v-linker-data-aliases-20261010/6516-after-types.log,2,json_log_field,forward_enums,0
+v-linker-data-aliases-20261010/6516-after-types.log,2,json_log_field,global_storage_roots,0
+v-linker-data-aliases-20261010/6516-after-types.log,2,json_log_field,import_prototypes,0
+v-linker-data-aliases-20261010/6516-after-types.log,2,json_log_field,integer_pointer_values,0
+v-linker-data-aliases-20261010/6516-after-types.log,2,json_log_field,koperation_pointer_results,0
+v-linker-data-aliases-20261010/6516-after-types.log,2,json_log_field,loop_pointer_values,0
+v-linker-data-aliases-20261010/6516-after-types.log,2,json_log_field,pointer_exchanges,0
+v-linker-data-aliases-20261010/6516-after-types.log,2,json_log_field,pointer_values,0
+v-linker-data-aliases-20261010/6516-after-types.log,2,json_log_field,prototypes,0
+v-linker-data-aliases-20261010/6516-after-types.log,2,json_log_field,read_chain_loads,0
+v-linker-data-aliases-20261010/6516-after-types.log,2,json_log_field,same_object_pointer_differences,0
+v-linker-data-aliases-20261010/6516-after-types.log,2,json_log_field,unused_pointer_operands,1
+v-linker-data-aliases-20261010/6516-after-types.log,2,json_log_field,user_address_copies,0
+v-linker-data-aliases-20261010/6516-before-types.log,2,observation,text,"{""call_parameters"":2,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":1,""user_address_copies"":0}"
+v-linker-data-aliases-20261010/6516-before-types.log,2,json_log_field,call_parameters,2
+v-linker-data-aliases-20261010/6516-before-types.log,2,json_log_field,container_relations,0
+v-linker-data-aliases-20261010/6516-before-types.log,2,json_log_field,field_accesses,0
+v-linker-data-aliases-20261010/6516-before-types.log,2,json_log_field,fixed_memory_equalities,0
+v-linker-data-aliases-20261010/6516-before-types.log,2,json_log_field,forward_enums,0
+v-linker-data-aliases-20261010/6516-before-types.log,2,json_log_field,global_storage_roots,0
+v-linker-data-aliases-20261010/6516-before-types.log,2,json_log_field,import_prototypes,0
+v-linker-data-aliases-20261010/6516-before-types.log,2,json_log_field,integer_pointer_values,0
+v-linker-data-aliases-20261010/6516-before-types.log,2,json_log_field,koperation_pointer_results,0
+v-linker-data-aliases-20261010/6516-before-types.log,2,json_log_field,loop_pointer_values,0
+v-linker-data-aliases-20261010/6516-before-types.log,2,json_log_field,pointer_exchanges,0
+v-linker-data-aliases-20261010/6516-before-types.log,2,json_log_field,pointer_values,0
+v-linker-data-aliases-20261010/6516-before-types.log,2,json_log_field,prototypes,0
+v-linker-data-aliases-20261010/6516-before-types.log,2,json_log_field,read_chain_loads,0
+v-linker-data-aliases-20261010/6516-before-types.log,2,json_log_field,same_object_pointer_differences,0
+v-linker-data-aliases-20261010/6516-before-types.log,2,json_log_field,unused_pointer_operands,1
+v-linker-data-aliases-20261010/6516-before-types.log,2,json_log_field,user_address_copies,0
+v-linker-data-aliases-20261010/8989-after-types.log,2,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-linker-data-aliases-20261010/8989-after-types.log,2,json_log_field,call_parameters,1
+v-linker-data-aliases-20261010/8989-after-types.log,2,json_log_field,container_relations,0
+v-linker-data-aliases-20261010/8989-after-types.log,2,json_log_field,field_accesses,0
+v-linker-data-aliases-20261010/8989-after-types.log,2,json_log_field,fixed_memory_equalities,0
+v-linker-data-aliases-20261010/8989-after-types.log,2,json_log_field,forward_enums,0
+v-linker-data-aliases-20261010/8989-after-types.log,2,json_log_field,global_storage_roots,0
+v-linker-data-aliases-20261010/8989-after-types.log,2,json_log_field,import_prototypes,0
+v-linker-data-aliases-20261010/8989-after-types.log,2,json_log_field,integer_pointer_values,0
+v-linker-data-aliases-20261010/8989-after-types.log,2,json_log_field,koperation_pointer_results,0
+v-linker-data-aliases-20261010/8989-after-types.log,2,json_log_field,loop_pointer_values,0
+v-linker-data-aliases-20261010/8989-after-types.log,2,json_log_field,pointer_exchanges,0
+v-linker-data-aliases-20261010/8989-after-types.log,2,json_log_field,pointer_values,0
+v-linker-data-aliases-20261010/8989-after-types.log,2,json_log_field,prototypes,0
+v-linker-data-aliases-20261010/8989-after-types.log,2,json_log_field,read_chain_loads,0
+v-linker-data-aliases-20261010/8989-after-types.log,2,json_log_field,same_object_pointer_differences,0
+v-linker-data-aliases-20261010/8989-after-types.log,2,json_log_field,unused_pointer_operands,0
+v-linker-data-aliases-20261010/8989-after-types.log,2,json_log_field,user_address_copies,0
+v-linker-data-aliases-20261010/8989-before-types.log,2,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-linker-data-aliases-20261010/8989-before-types.log,2,json_log_field,call_parameters,1
+v-linker-data-aliases-20261010/8989-before-types.log,2,json_log_field,container_relations,0
+v-linker-data-aliases-20261010/8989-before-types.log,2,json_log_field,field_accesses,0
+v-linker-data-aliases-20261010/8989-before-types.log,2,json_log_field,fixed_memory_equalities,0
+v-linker-data-aliases-20261010/8989-before-types.log,2,json_log_field,forward_enums,0
+v-linker-data-aliases-20261010/8989-before-types.log,2,json_log_field,global_storage_roots,0
+v-linker-data-aliases-20261010/8989-before-types.log,2,json_log_field,import_prototypes,0
+v-linker-data-aliases-20261010/8989-before-types.log,2,json_log_field,integer_pointer_values,0
+v-linker-data-aliases-20261010/8989-before-types.log,2,json_log_field,koperation_pointer_results,0
+v-linker-data-aliases-20261010/8989-before-types.log,2,json_log_field,loop_pointer_values,0
+v-linker-data-aliases-20261010/8989-before-types.log,2,json_log_field,pointer_exchanges,0
+v-linker-data-aliases-20261010/8989-before-types.log,2,json_log_field,pointer_values,0
+v-linker-data-aliases-20261010/8989-before-types.log,2,json_log_field,prototypes,0
+v-linker-data-aliases-20261010/8989-before-types.log,2,json_log_field,read_chain_loads,0
+v-linker-data-aliases-20261010/8989-before-types.log,2,json_log_field,same_object_pointer_differences,0
+v-linker-data-aliases-20261010/8989-before-types.log,2,json_log_field,unused_pointer_operands,0
+v-linker-data-aliases-20261010/8989-before-types.log,2,json_log_field,user_address_copies,0
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,source_key,f546addfb2415b33f0bb52a6242a17b3a493e1516248a7b4722fdc06e5d16ce1
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,input.linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,input.vmlinux.btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,input.image.bzImage,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,input.p-source-table.tsv,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,input.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,compiler.clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,compiler.roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,compiler.tables.so,04dfde2148a23e005f5d14f2bc6a31c6a4631ded417ebea134ea38f34525fc17
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,compiler.types.so,eb91076ed1281152ca4cd5887bcbb5c0455baa97f6992785f23bba8c21809230
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,compiler.memory.so,0199bababd227f70013d6f06f2c2b946bc7e83c14b7148b0cb67cdf194860b93
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,compiler.returns.so,87a5ab519d6e5146352e1ac8b5be6bb820303f0fb306c221ccfaff9bdf12937c
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,compiler.scalar-switches.so,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,compiler.fences.so,b97e8f36e7e295de1fbac8809c424ff81b1f8a9e11d1413e85e7fa5cc1ae6a23
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,compiler.kop-bindings.so,43728616bcf14224736aae3f2416b2c0958fc911eff3115c5914f633a5ec0f7c
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,compiler.loader,228f9723013f3be899e99ff582287cf53aaab4f35830cfd051ac855c1091f805
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,compiler.linker,ffabe1d2a17100565608a817710747afaa97bbef8ca5d234f367526cb0da8c86
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,compiler.asm-files.so,eebb7812996baf5e09d315082574bd5295e37e8cb861dfe3173565e9abeb341b
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,compiler.wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,compiler.loop-counts.so,fcdfd7aa2c4b9b276eff11a330984bfa65d2b701e06ada0ade92c848f1b9fc7a
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,compiler.cttz.so,bb763a84bab88aab597b7950349d1d3bd1aeff2e015ae4942b83cedddcb61650
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,compiler.bindings.so,5caaffbc49d242b7bb37586d8237b69e6deac45ecf6c468415f9fe8072a030ef
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,compiler.arg-packets.so,8e331149e5835d5cde7c1c5a95e2fced2f97cb3991dfc4f15165a8ea83d91d43
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,compiler.subprograms.so,5ae111a9d494996f0ad4335eb71125fafd0796f36df282e12f4687fefb09badf
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,compiler.offsets.so,31006ca3d2f8522555aeb665a9a47c5e59b1091a67851e2b639af9aff1c9617e
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,compiler.abi.so,f7db67d355ca6370aa62e161dcc10c9be4aeda07a6aca15b31321c657d43d081
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,compiler.induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,compiler.result-codec,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,compiler.units,b577df71a173b53a0edf6d3a71ac1eca6521deeeacca4927350479726a117b74
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,compiler.driver,846bde61bf0d71b405c78526610470f21ec8cc621ede04823be8c65eccba653f
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,compiler.rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,compiler.bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,compiler.assembly.so,3c0e8e8e973660bd2549cd3073d1c6c049ec6181201a3b011927da811bf5bf13
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,compiler.identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,compiler.sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,compiler.scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,kernel_build,null
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,llvm,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,git,482b7191594bdb3e92f65ae72b1784434c1a2be8
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,measurement_protocol.verifier_log_level,2
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,measurement_protocol.section_layout,ordinary BPF sections
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,compiler_snapshot,null
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,stock_baseline,null
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,lowering_stages.length,5
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,lowering_stages[0].length,3
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,lowering_stages[0][0],idioms
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,lowering_stages[0][1].length,3
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,lowering_stages[0][1][0],sections
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,lowering_stages[0][1][1],clamp
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,lowering_stages[0][1][2],fences
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,lowering_stages[0][2],"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,lowering_stages[1].length,3
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,lowering_stages[1][0],assembly
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,lowering_stages[1][1].length,2
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,lowering_stages[1][1][0],kop-bindings
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,lowering_stages[1][1][1],assembly
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,lowering_stages[1][2],"ebpfos-koperation-bindings,p-x86-lower,verify"
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,lowering_stages[2].length,3
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,lowering_stages[2][0],optimize
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,lowering_stages[2][1].length,14
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,lowering_stages[2][1][0],assembly
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,lowering_stages[2][1][1],memory
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,lowering_stages[2][1][2],bounds
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,lowering_stages[2][1][3],cttz
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,lowering_stages[2][1][4],returns
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,lowering_stages[2][1][5],induction
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,lowering_stages[2][1][6],loop-counts
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,lowering_stages[2][1][7],offsets
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,lowering_stages[2][1][8],scaled
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,lowering_stages[2][1][9],rounded
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,lowering_stages[2][1][10],identities
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,lowering_stages[2][1][11],roundtrips
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,lowering_stages[2][1][12],tables
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,lowering_stages[2][1][13],scalar-switches
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,lowering_stages[2][2],"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,lowering_stages[3].length,3
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,lowering_stages[3][0],types
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,lowering_stages[3][1].length,6
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,lowering_stages[3][1][0],types
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,lowering_stages[3][1][1],abi
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,lowering_stages[3][1][2],arg-packets
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,lowering_stages[3][1][3],subprograms
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,lowering_stages[3][1][4],fences
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,lowering_stages[3][1][5],wide-integers
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,lowering_stages[3][2],"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,lowering_stages[4].length,3
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,lowering_stages[4][0],assembly-requirements
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,lowering_stages[4][1].length,1
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,lowering_stages[4][1][0],assembly
+v-linker-data-aliases-20261010/WK-compiler-identity.json,0,json,lowering_stages[4][2],"p-x86-require-lowered,verify"
+v-linker-data-aliases-20261010/alias-extract-command.json,0,json,argv.length,9
+v-linker-data-aliases-20261010/alias-extract-command.json,0,json,argv[0],.build/v-linker-data-aliases-20261010/units
+v-linker-data-aliases-20261010/alias-extract-command.json,0,json,argv[1],--input
+v-linker-data-aliases-20261010/alias-extract-command.json,0,json,argv[2],.build/wk-whole-kernel/20261010T162136Z/prepared/linked.bc
+v-linker-data-aliases-20261010/alias-extract-command.json,0,json,argv[3],--out
+v-linker-data-aliases-20261010/alias-extract-command.json,0,json,argv[4],.build/v-linker-data-aliases-20261010/after-source
+v-linker-data-aliases-20261010/alias-extract-command.json,0,json,argv[5],--select
+v-linker-data-aliases-20261010/alias-extract-command.json,0,json,argv[6],"6516,8989"
+v-linker-data-aliases-20261010/alias-extract-command.json,0,json,argv[7],--linker-map
+v-linker-data-aliases-20261010/alias-extract-command.json,0,json,argv[8],/workspaces/canonical/20261006-2d3e88d9f/linker.map
+v-linker-data-aliases-20261010/alias-extract-command.json,0,json,rc,0
+v-linker-data-aliases-20261010/build-commands.json,0,json,.length,9
+v-linker-data-aliases-20261010/build-commands.json,0,json,[0].argv.length,16
+v-linker-data-aliases-20261010/build-commands.json,0,json,[0].argv[0],clang++-18
+v-linker-data-aliases-20261010/build-commands.json,0,json,[0].argv[1],-O2
+v-linker-data-aliases-20261010/build-commands.json,0,json,[0].argv[2],-I/usr/lib/llvm-18/include
+v-linker-data-aliases-20261010/build-commands.json,0,json,[0].argv[3],-std=c++17
+v-linker-data-aliases-20261010/build-commands.json,0,json,[0].argv[4],-fno-exceptions
+v-linker-data-aliases-20261010/build-commands.json,0,json,[0].argv[5],-funwind-tables
+v-linker-data-aliases-20261010/build-commands.json,0,json,[0].argv[6],-D_GNU_SOURCE
+v-linker-data-aliases-20261010/build-commands.json,0,json,[0].argv[7],-D__STDC_CONSTANT_MACROS
+v-linker-data-aliases-20261010/build-commands.json,0,json,[0].argv[8],-D__STDC_FORMAT_MACROS
+v-linker-data-aliases-20261010/build-commands.json,0,json,[0].argv[9],-D__STDC_LIMIT_MACROS
+v-linker-data-aliases-20261010/build-commands.json,0,json,[0].argv[10],-L/usr/lib/llvm-18/lib
+v-linker-data-aliases-20261010/build-commands.json,0,json,[0].argv[11],-lLLVM-18
+v-linker-data-aliases-20261010/build-commands.json,0,json,[0].argv[12],-std=c++17
+v-linker-data-aliases-20261010/build-commands.json,0,json,[0].argv[13],tools/componentizer/whole_kernel/batch_units.cpp
+v-linker-data-aliases-20261010/build-commands.json,0,json,[0].argv[14],-o
+v-linker-data-aliases-20261010/build-commands.json,0,json,[0].argv[15],.build/v-linker-data-aliases-20261010/units
+v-linker-data-aliases-20261010/build-commands.json,0,json,[0].rc,1
+v-linker-data-aliases-20261010/build-commands.json,0,json,[1].argv.length,24
+v-linker-data-aliases-20261010/build-commands.json,0,json,[1].argv[0],clang++-18
+v-linker-data-aliases-20261010/build-commands.json,0,json,[1].argv[1],-O2
+v-linker-data-aliases-20261010/build-commands.json,0,json,[1].argv[2],-I/usr/lib/llvm-18/include
+v-linker-data-aliases-20261010/build-commands.json,0,json,[1].argv[3],-std=c++17
+v-linker-data-aliases-20261010/build-commands.json,0,json,[1].argv[4],-fno-exceptions
+v-linker-data-aliases-20261010/build-commands.json,0,json,[1].argv[5],-funwind-tables
+v-linker-data-aliases-20261010/build-commands.json,0,json,[1].argv[6],-D_GNU_SOURCE
+v-linker-data-aliases-20261010/build-commands.json,0,json,[1].argv[7],-D__STDC_CONSTANT_MACROS
+v-linker-data-aliases-20261010/build-commands.json,0,json,[1].argv[8],-D__STDC_FORMAT_MACROS
+v-linker-data-aliases-20261010/build-commands.json,0,json,[1].argv[9],-D__STDC_LIMIT_MACROS
+v-linker-data-aliases-20261010/build-commands.json,0,json,[1].argv[10],-L/usr/lib/llvm-18/lib
+v-linker-data-aliases-20261010/build-commands.json,0,json,[1].argv[11],-lLLVM-18
+v-linker-data-aliases-20261010/build-commands.json,0,json,[1].argv[12],-std=c++17
+v-linker-data-aliases-20261010/build-commands.json,0,json,[1].argv[13],-I
+v-linker-data-aliases-20261010/build-commands.json,0,json,[1].argv[14],kernel/tools/lib
+v-linker-data-aliases-20261010/build-commands.json,0,json,[1].argv[15],-I
+v-linker-data-aliases-20261010/build-commands.json,0,json,[1].argv[16],kernel/tools/include
+v-linker-data-aliases-20261010/build-commands.json,0,json,[1].argv[17],tools/componentizer/whole_kernel/batch_units.cpp
+v-linker-data-aliases-20261010/build-commands.json,0,json,[1].argv[18],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-linker-data-aliases-20261010/build-commands.json,0,json,[1].argv[19],-lelf
+v-linker-data-aliases-20261010/build-commands.json,0,json,[1].argv[20],-lz
+v-linker-data-aliases-20261010/build-commands.json,0,json,[1].argv[21],-lzstd
+v-linker-data-aliases-20261010/build-commands.json,0,json,[1].argv[22],-o
+v-linker-data-aliases-20261010/build-commands.json,0,json,[1].argv[23],.build/v-linker-data-aliases-20261010/units
+v-linker-data-aliases-20261010/build-commands.json,0,json,[1].rc,0
+v-linker-data-aliases-20261010/build-commands.json,0,json,[2].argv.length,24
+v-linker-data-aliases-20261010/build-commands.json,0,json,[2].argv[0],clang++-18
+v-linker-data-aliases-20261010/build-commands.json,0,json,[2].argv[1],-O2
+v-linker-data-aliases-20261010/build-commands.json,0,json,[2].argv[2],-I/usr/lib/llvm-18/include
+v-linker-data-aliases-20261010/build-commands.json,0,json,[2].argv[3],-std=c++17
+v-linker-data-aliases-20261010/build-commands.json,0,json,[2].argv[4],-fno-exceptions
+v-linker-data-aliases-20261010/build-commands.json,0,json,[2].argv[5],-funwind-tables
+v-linker-data-aliases-20261010/build-commands.json,0,json,[2].argv[6],-D_GNU_SOURCE
+v-linker-data-aliases-20261010/build-commands.json,0,json,[2].argv[7],-D__STDC_CONSTANT_MACROS
+v-linker-data-aliases-20261010/build-commands.json,0,json,[2].argv[8],-D__STDC_FORMAT_MACROS
+v-linker-data-aliases-20261010/build-commands.json,0,json,[2].argv[9],-D__STDC_LIMIT_MACROS
+v-linker-data-aliases-20261010/build-commands.json,0,json,[2].argv[10],-L/usr/lib/llvm-18/lib
+v-linker-data-aliases-20261010/build-commands.json,0,json,[2].argv[11],-lLLVM-18
+v-linker-data-aliases-20261010/build-commands.json,0,json,[2].argv[12],-std=c++17
+v-linker-data-aliases-20261010/build-commands.json,0,json,[2].argv[13],-I
+v-linker-data-aliases-20261010/build-commands.json,0,json,[2].argv[14],kernel/tools/lib
+v-linker-data-aliases-20261010/build-commands.json,0,json,[2].argv[15],-I
+v-linker-data-aliases-20261010/build-commands.json,0,json,[2].argv[16],kernel/tools/include
+v-linker-data-aliases-20261010/build-commands.json,0,json,[2].argv[17],tools/componentizer/whole_kernel/scalar_test_driver.cpp
+v-linker-data-aliases-20261010/build-commands.json,0,json,[2].argv[18],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-linker-data-aliases-20261010/build-commands.json,0,json,[2].argv[19],-lelf
+v-linker-data-aliases-20261010/build-commands.json,0,json,[2].argv[20],-lz
+v-linker-data-aliases-20261010/build-commands.json,0,json,[2].argv[21],-lzstd
+v-linker-data-aliases-20261010/build-commands.json,0,json,[2].argv[22],-o
+v-linker-data-aliases-20261010/build-commands.json,0,json,[2].argv[23],.build/v-linker-data-aliases-20261010/driver
+v-linker-data-aliases-20261010/build-commands.json,0,json,[2].rc,0
+v-linker-data-aliases-20261010/build-commands.json,0,json,[3].argv.length,24
+v-linker-data-aliases-20261010/build-commands.json,0,json,[3].argv[0],clang++-18
+v-linker-data-aliases-20261010/build-commands.json,0,json,[3].argv[1],-O2
+v-linker-data-aliases-20261010/build-commands.json,0,json,[3].argv[2],-I/usr/lib/llvm-18/include
+v-linker-data-aliases-20261010/build-commands.json,0,json,[3].argv[3],-std=c++17
+v-linker-data-aliases-20261010/build-commands.json,0,json,[3].argv[4],-fno-exceptions
+v-linker-data-aliases-20261010/build-commands.json,0,json,[3].argv[5],-funwind-tables
+v-linker-data-aliases-20261010/build-commands.json,0,json,[3].argv[6],-D_GNU_SOURCE
+v-linker-data-aliases-20261010/build-commands.json,0,json,[3].argv[7],-D__STDC_CONSTANT_MACROS
+v-linker-data-aliases-20261010/build-commands.json,0,json,[3].argv[8],-D__STDC_FORMAT_MACROS
+v-linker-data-aliases-20261010/build-commands.json,0,json,[3].argv[9],-D__STDC_LIMIT_MACROS
+v-linker-data-aliases-20261010/build-commands.json,0,json,[3].argv[10],-L/usr/lib/llvm-18/lib
+v-linker-data-aliases-20261010/build-commands.json,0,json,[3].argv[11],-lLLVM-18
+v-linker-data-aliases-20261010/build-commands.json,0,json,[3].argv[12],-std=c++17
+v-linker-data-aliases-20261010/build-commands.json,0,json,[3].argv[13],-I
+v-linker-data-aliases-20261010/build-commands.json,0,json,[3].argv[14],kernel/tools/lib
+v-linker-data-aliases-20261010/build-commands.json,0,json,[3].argv[15],-I
+v-linker-data-aliases-20261010/build-commands.json,0,json,[3].argv[16],kernel/tools/include
+v-linker-data-aliases-20261010/build-commands.json,0,json,[3].argv[17],tools/componentizer/whole_kernel/scalar_test_driver.cpp
+v-linker-data-aliases-20261010/build-commands.json,0,json,[3].argv[18],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-linker-data-aliases-20261010/build-commands.json,0,json,[3].argv[19],-lelf
+v-linker-data-aliases-20261010/build-commands.json,0,json,[3].argv[20],-lz
+v-linker-data-aliases-20261010/build-commands.json,0,json,[3].argv[21],-lzstd
+v-linker-data-aliases-20261010/build-commands.json,0,json,[3].argv[22],-o
+v-linker-data-aliases-20261010/build-commands.json,0,json,[3].argv[23],.build/v-linker-data-aliases-20261010/driver
+v-linker-data-aliases-20261010/build-commands.json,0,json,[3].rc,0
+v-linker-data-aliases-20261010/build-commands.json,0,json,[4].argv.length,24
+v-linker-data-aliases-20261010/build-commands.json,0,json,[4].argv[0],clang++-18
+v-linker-data-aliases-20261010/build-commands.json,0,json,[4].argv[1],-O2
+v-linker-data-aliases-20261010/build-commands.json,0,json,[4].argv[2],-I/usr/lib/llvm-18/include
+v-linker-data-aliases-20261010/build-commands.json,0,json,[4].argv[3],-std=c++17
+v-linker-data-aliases-20261010/build-commands.json,0,json,[4].argv[4],-fno-exceptions
+v-linker-data-aliases-20261010/build-commands.json,0,json,[4].argv[5],-funwind-tables
+v-linker-data-aliases-20261010/build-commands.json,0,json,[4].argv[6],-D_GNU_SOURCE
+v-linker-data-aliases-20261010/build-commands.json,0,json,[4].argv[7],-D__STDC_CONSTANT_MACROS
+v-linker-data-aliases-20261010/build-commands.json,0,json,[4].argv[8],-D__STDC_FORMAT_MACROS
+v-linker-data-aliases-20261010/build-commands.json,0,json,[4].argv[9],-D__STDC_LIMIT_MACROS
+v-linker-data-aliases-20261010/build-commands.json,0,json,[4].argv[10],-L/usr/lib/llvm-18/lib
+v-linker-data-aliases-20261010/build-commands.json,0,json,[4].argv[11],-lLLVM-18
+v-linker-data-aliases-20261010/build-commands.json,0,json,[4].argv[12],-std=c++17
+v-linker-data-aliases-20261010/build-commands.json,0,json,[4].argv[13],-I
+v-linker-data-aliases-20261010/build-commands.json,0,json,[4].argv[14],kernel/tools/lib
+v-linker-data-aliases-20261010/build-commands.json,0,json,[4].argv[15],-I
+v-linker-data-aliases-20261010/build-commands.json,0,json,[4].argv[16],kernel/tools/include
+v-linker-data-aliases-20261010/build-commands.json,0,json,[4].argv[17],tools/componentizer/whole_kernel/scalar_test_driver.cpp
+v-linker-data-aliases-20261010/build-commands.json,0,json,[4].argv[18],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-linker-data-aliases-20261010/build-commands.json,0,json,[4].argv[19],-lelf
+v-linker-data-aliases-20261010/build-commands.json,0,json,[4].argv[20],-lz
+v-linker-data-aliases-20261010/build-commands.json,0,json,[4].argv[21],-lzstd
+v-linker-data-aliases-20261010/build-commands.json,0,json,[4].argv[22],-o
+v-linker-data-aliases-20261010/build-commands.json,0,json,[4].argv[23],.build/v-linker-data-aliases-20261010/driver
+v-linker-data-aliases-20261010/build-commands.json,0,json,[4].rc,0
+v-linker-data-aliases-20261010/build-commands.json,0,json,[5].argv.length,24
+v-linker-data-aliases-20261010/build-commands.json,0,json,[5].argv[0],clang++-18
+v-linker-data-aliases-20261010/build-commands.json,0,json,[5].argv[1],-O2
+v-linker-data-aliases-20261010/build-commands.json,0,json,[5].argv[2],-I/usr/lib/llvm-18/include
+v-linker-data-aliases-20261010/build-commands.json,0,json,[5].argv[3],-std=c++17
+v-linker-data-aliases-20261010/build-commands.json,0,json,[5].argv[4],-fno-exceptions
+v-linker-data-aliases-20261010/build-commands.json,0,json,[5].argv[5],-funwind-tables
+v-linker-data-aliases-20261010/build-commands.json,0,json,[5].argv[6],-D_GNU_SOURCE
+v-linker-data-aliases-20261010/build-commands.json,0,json,[5].argv[7],-D__STDC_CONSTANT_MACROS
+v-linker-data-aliases-20261010/build-commands.json,0,json,[5].argv[8],-D__STDC_FORMAT_MACROS
+v-linker-data-aliases-20261010/build-commands.json,0,json,[5].argv[9],-D__STDC_LIMIT_MACROS
+v-linker-data-aliases-20261010/build-commands.json,0,json,[5].argv[10],-L/usr/lib/llvm-18/lib
+v-linker-data-aliases-20261010/build-commands.json,0,json,[5].argv[11],-lLLVM-18
+v-linker-data-aliases-20261010/build-commands.json,0,json,[5].argv[12],-std=c++17
+v-linker-data-aliases-20261010/build-commands.json,0,json,[5].argv[13],-I
+v-linker-data-aliases-20261010/build-commands.json,0,json,[5].argv[14],kernel/tools/lib
+v-linker-data-aliases-20261010/build-commands.json,0,json,[5].argv[15],-I
+v-linker-data-aliases-20261010/build-commands.json,0,json,[5].argv[16],kernel/tools/include
+v-linker-data-aliases-20261010/build-commands.json,0,json,[5].argv[17],tools/componentizer/whole_kernel/batch_units.cpp
+v-linker-data-aliases-20261010/build-commands.json,0,json,[5].argv[18],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-linker-data-aliases-20261010/build-commands.json,0,json,[5].argv[19],-lelf
+v-linker-data-aliases-20261010/build-commands.json,0,json,[5].argv[20],-lz
+v-linker-data-aliases-20261010/build-commands.json,0,json,[5].argv[21],-lzstd
+v-linker-data-aliases-20261010/build-commands.json,0,json,[5].argv[22],-o
+v-linker-data-aliases-20261010/build-commands.json,0,json,[5].argv[23],.build/v-linker-data-aliases-20261010/units
+v-linker-data-aliases-20261010/build-commands.json,0,json,[5].rc,0
+v-linker-data-aliases-20261010/build-commands.json,0,json,[6].argv.length,25
+v-linker-data-aliases-20261010/build-commands.json,0,json,[6].argv[0],clang++-18
+v-linker-data-aliases-20261010/build-commands.json,0,json,[6].argv[1],-O2
+v-linker-data-aliases-20261010/build-commands.json,0,json,[6].argv[2],-I/usr/lib/llvm-18/include
+v-linker-data-aliases-20261010/build-commands.json,0,json,[6].argv[3],-std=c++17
+v-linker-data-aliases-20261010/build-commands.json,0,json,[6].argv[4],-fno-exceptions
+v-linker-data-aliases-20261010/build-commands.json,0,json,[6].argv[5],-funwind-tables
+v-linker-data-aliases-20261010/build-commands.json,0,json,[6].argv[6],-D_GNU_SOURCE
+v-linker-data-aliases-20261010/build-commands.json,0,json,[6].argv[7],-D__STDC_CONSTANT_MACROS
+v-linker-data-aliases-20261010/build-commands.json,0,json,[6].argv[8],-D__STDC_FORMAT_MACROS
+v-linker-data-aliases-20261010/build-commands.json,0,json,[6].argv[9],-D__STDC_LIMIT_MACROS
+v-linker-data-aliases-20261010/build-commands.json,0,json,[6].argv[10],-L/usr/lib/llvm-18/lib
+v-linker-data-aliases-20261010/build-commands.json,0,json,[6].argv[11],-lLLVM-18
+v-linker-data-aliases-20261010/build-commands.json,0,json,[6].argv[12],-std=c++17
+v-linker-data-aliases-20261010/build-commands.json,0,json,[6].argv[13],-I
+v-linker-data-aliases-20261010/build-commands.json,0,json,[6].argv[14],kernel/tools/lib
+v-linker-data-aliases-20261010/build-commands.json,0,json,[6].argv[15],-I
+v-linker-data-aliases-20261010/build-commands.json,0,json,[6].argv[16],kernel/tools/include
+v-linker-data-aliases-20261010/build-commands.json,0,json,[6].argv[17],tools/componentizer/component_link/link.cpp
+v-linker-data-aliases-20261010/build-commands.json,0,json,[6].argv[18],tools/ownership/btf_model.cpp
+v-linker-data-aliases-20261010/build-commands.json,0,json,[6].argv[19],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-linker-data-aliases-20261010/build-commands.json,0,json,[6].argv[20],-lelf
+v-linker-data-aliases-20261010/build-commands.json,0,json,[6].argv[21],-lz
+v-linker-data-aliases-20261010/build-commands.json,0,json,[6].argv[22],-lzstd
+v-linker-data-aliases-20261010/build-commands.json,0,json,[6].argv[23],-o
+v-linker-data-aliases-20261010/build-commands.json,0,json,[6].argv[24],.build/v-linker-data-aliases-20261010/linker
+v-linker-data-aliases-20261010/build-commands.json,0,json,[6].rc,0
+v-linker-data-aliases-20261010/build-commands.json,0,json,[7].argv.length,24
+v-linker-data-aliases-20261010/build-commands.json,0,json,[7].argv[0],clang++-18
+v-linker-data-aliases-20261010/build-commands.json,0,json,[7].argv[1],-O2
+v-linker-data-aliases-20261010/build-commands.json,0,json,[7].argv[2],-I/usr/lib/llvm-18/include
+v-linker-data-aliases-20261010/build-commands.json,0,json,[7].argv[3],-std=c++17
+v-linker-data-aliases-20261010/build-commands.json,0,json,[7].argv[4],-fno-exceptions
+v-linker-data-aliases-20261010/build-commands.json,0,json,[7].argv[5],-funwind-tables
+v-linker-data-aliases-20261010/build-commands.json,0,json,[7].argv[6],-D_GNU_SOURCE
+v-linker-data-aliases-20261010/build-commands.json,0,json,[7].argv[7],-D__STDC_CONSTANT_MACROS
+v-linker-data-aliases-20261010/build-commands.json,0,json,[7].argv[8],-D__STDC_FORMAT_MACROS
+v-linker-data-aliases-20261010/build-commands.json,0,json,[7].argv[9],-D__STDC_LIMIT_MACROS
+v-linker-data-aliases-20261010/build-commands.json,0,json,[7].argv[10],-L/usr/lib/llvm-18/lib
+v-linker-data-aliases-20261010/build-commands.json,0,json,[7].argv[11],-lLLVM-18
+v-linker-data-aliases-20261010/build-commands.json,0,json,[7].argv[12],-std=c++17
+v-linker-data-aliases-20261010/build-commands.json,0,json,[7].argv[13],-I
+v-linker-data-aliases-20261010/build-commands.json,0,json,[7].argv[14],kernel/tools/lib
+v-linker-data-aliases-20261010/build-commands.json,0,json,[7].argv[15],-I
+v-linker-data-aliases-20261010/build-commands.json,0,json,[7].argv[16],kernel/tools/include
+v-linker-data-aliases-20261010/build-commands.json,0,json,[7].argv[17],tools/componentizer/whole_kernel/batch_units.cpp
+v-linker-data-aliases-20261010/build-commands.json,0,json,[7].argv[18],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-linker-data-aliases-20261010/build-commands.json,0,json,[7].argv[19],-lelf
+v-linker-data-aliases-20261010/build-commands.json,0,json,[7].argv[20],-lz
+v-linker-data-aliases-20261010/build-commands.json,0,json,[7].argv[21],-lzstd
+v-linker-data-aliases-20261010/build-commands.json,0,json,[7].argv[22],-o
+v-linker-data-aliases-20261010/build-commands.json,0,json,[7].argv[23],.build/v-linker-data-aliases-20261010/units
+v-linker-data-aliases-20261010/build-commands.json,0,json,[7].rc,0
+v-linker-data-aliases-20261010/build-commands.json,0,json,[8].argv.length,24
+v-linker-data-aliases-20261010/build-commands.json,0,json,[8].argv[0],clang++-18
+v-linker-data-aliases-20261010/build-commands.json,0,json,[8].argv[1],-O2
+v-linker-data-aliases-20261010/build-commands.json,0,json,[8].argv[2],-I/usr/lib/llvm-18/include
+v-linker-data-aliases-20261010/build-commands.json,0,json,[8].argv[3],-std=c++17
+v-linker-data-aliases-20261010/build-commands.json,0,json,[8].argv[4],-fno-exceptions
+v-linker-data-aliases-20261010/build-commands.json,0,json,[8].argv[5],-funwind-tables
+v-linker-data-aliases-20261010/build-commands.json,0,json,[8].argv[6],-D_GNU_SOURCE
+v-linker-data-aliases-20261010/build-commands.json,0,json,[8].argv[7],-D__STDC_CONSTANT_MACROS
+v-linker-data-aliases-20261010/build-commands.json,0,json,[8].argv[8],-D__STDC_FORMAT_MACROS
+v-linker-data-aliases-20261010/build-commands.json,0,json,[8].argv[9],-D__STDC_LIMIT_MACROS
+v-linker-data-aliases-20261010/build-commands.json,0,json,[8].argv[10],-L/usr/lib/llvm-18/lib
+v-linker-data-aliases-20261010/build-commands.json,0,json,[8].argv[11],-lLLVM-18
+v-linker-data-aliases-20261010/build-commands.json,0,json,[8].argv[12],-std=c++17
+v-linker-data-aliases-20261010/build-commands.json,0,json,[8].argv[13],-I
+v-linker-data-aliases-20261010/build-commands.json,0,json,[8].argv[14],kernel/tools/lib
+v-linker-data-aliases-20261010/build-commands.json,0,json,[8].argv[15],-I
+v-linker-data-aliases-20261010/build-commands.json,0,json,[8].argv[16],kernel/tools/include
+v-linker-data-aliases-20261010/build-commands.json,0,json,[8].argv[17],tools/componentizer/whole_kernel/scalar_test_driver.cpp
+v-linker-data-aliases-20261010/build-commands.json,0,json,[8].argv[18],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-linker-data-aliases-20261010/build-commands.json,0,json,[8].argv[19],-lelf
+v-linker-data-aliases-20261010/build-commands.json,0,json,[8].argv[20],-lz
+v-linker-data-aliases-20261010/build-commands.json,0,json,[8].argv[21],-lzstd
+v-linker-data-aliases-20261010/build-commands.json,0,json,[8].argv[22],-o
+v-linker-data-aliases-20261010/build-commands.json,0,json,[8].argv[23],.build/v-linker-data-aliases-20261010/driver
+v-linker-data-aliases-20261010/build-commands.json,0,json,[8].rc,0
+v-linker-data-aliases-20261010/build-units.log,5,observation,text,tools/componentizer/whole_kernel/../idioms/../btf_image.h:4:10: fatal error: 'bpf/btf.h' file not found
+v-linker-data-aliases-20261010/build-units.log,8,observation,text,1 error generated.
+v-linker-data-aliases-20261010/component-alias-controls.log,3,observation,text,same PASS
+v-linker-data-aliases-20261010/component-alias-controls.log,4,observation,text,different_address PASS
+v-linker-data-aliases-20261010/component-alias-controls.log,5,observation,text,different_width PASS
+v-linker-data-aliases-20261010/component-alias-controls.log,6,observation,text,same_size_shape PASS
+v-linker-data-aliases-20261010/component-alias-controls.log,7,observation,text,readonly PASS
+v-linker-data-aliases-20261010/component-alias-controls.log,8,observation,text,ambiguous PASS
+v-linker-data-aliases-20261010/component-alias-controls.log,9,observation,text,duplicate PASS
+v-linker-data-aliases-20261010/component-alias-controls.log,10,observation,text,COMPONENT_DATA_ALIAS_HOST_PASS controls=7
+v-linker-data-aliases-20261010/component-alias-controls.log,10,field,controls,7
+v-linker-data-aliases-20261010/differential/bpf-kvm.log,13,observation,text,ADMITTED btf=13 functions=2 globals=2 instructions=14
+v-linker-data-aliases-20261010/differential/bpf-kvm.log,13,field,btf,13
+v-linker-data-aliases-20261010/differential/bpf-kvm.log,13,field,functions,2
+v-linker-data-aliases-20261010/differential/bpf-kvm.log,13,field,globals,2
+v-linker-data-aliases-20261010/differential/bpf-kvm.log,13,field,instructions,14
+v-linker-data-aliases-20261010/differential/commands.json,0,json,.length,8
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[0].label,native-source
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[0].argv.length,11
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[0].argv[0],/workspaces/repository/.build/v-linker-data-aliases-20261010/differential/driver
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[0].argv[1],--native
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[0].argv[2],--scalar-global-word=jiffies_64=1
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[0].argv[3],--linker-map
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[0].argv[4],/workspaces/canonical/20261006-2d3e88d9f/linker.map
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[0].argv[5],--input
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[0].argv[6],/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[0].argv[7],--entry
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[0].argv[8],jiffies_read
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[0].argv[9],--out
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[0].argv[10],/workspaces/repository/.build/v-linker-data-aliases-20261010/differential/native.bc
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[0].returncode,0
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[1].label,bpf-source
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[1].argv.length,8
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[1].argv[0],/workspaces/repository/.build/v-linker-data-aliases-20261010/differential/driver
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[1].argv[1],--scalar-global-word=jiffies_64=1
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[1].argv[2],--input
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[1].argv[3],/workspaces/repository/.build/v-linker-data-aliases-20261010/differential/bpf-source.bc
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[1].argv[4],--entry
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[1].argv[5],jiffies_read
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[1].argv[6],--out
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[1].argv[7],/workspaces/repository/.build/v-linker-data-aliases-20261010/differential/bpf.bc
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[1].returncode,0
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[2].label,bpf-export-linkage
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[2].argv.length,8
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[2].argv[0],opt-18
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[2].argv[1],-mtriple=bpf
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[2].argv[2],-load-pass-plugin
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[2].argv[3],/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/subprograms.so
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[2].argv[5],/workspaces/repository/.build/v-linker-data-aliases-20261010/differential/bpf.bc
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[2].argv[6],-o
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[2].argv[7],/workspaces/repository/.build/v-linker-data-aliases-20261010/differential/fixed.bc
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[2].returncode,0
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[3].label,bpf-object
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[3].argv.length,7
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[3].argv[0],llc-18
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[3].argv[1],-mtriple=bpf
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[3].argv[2],-mcpu=v3
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[3].argv[3],-filetype=obj
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[3].argv[4],/workspaces/repository/.build/v-linker-data-aliases-20261010/differential/fixed.bc
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[3].argv[5],-o
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[3].argv[6],/workspaces/repository/.build/v-linker-data-aliases-20261010/differential/program.o
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[3].returncode,0
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[4].label,native-runner
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[4].argv.length,8
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[4].argv[0],clang-18
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[4].argv[1],-O2
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[4].argv[2],-static
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[4].argv[5],/workspaces/repository/.build/v-linker-data-aliases-20261010/differential/native.bc
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[4].argv[6],-o
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[4].argv[7],/workspaces/repository/.build/v-linker-data-aliases-20261010/differential/native
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[4].returncode,0
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[5].label,bpf-runner
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[5].argv.length,14
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[5].argv[0],clang-18
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[5].argv[1],-O2
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[5].argv[2],-static
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[5].argv[4],-I
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[5].argv[6],-I
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[5].argv[9],-lelf
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[5].argv[10],-lz
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[5].argv[11],-lzstd
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[5].argv[12],-o
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[5].argv[13],/workspaces/repository/.build/v-linker-data-aliases-20261010/differential/bpf
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[5].returncode,0
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[6].label,native-kvm
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[6].argv.length,16
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[6].argv[0],qemu-system-x86_64
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[6].argv[1],-enable-kvm
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[6].argv[2],-cpu
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[6].argv[3],host
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[6].argv[4],-smp
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[6].argv[5],4
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[6].argv[6],-m
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[6].argv[7],1024
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[6].argv[8],-kernel
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[6].argv[10],-initrd
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[6].argv[11],/workspaces/repository/.build/v-linker-data-aliases-20261010/differential/native-initramfs.gz
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[6].argv[12],-append
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[6].argv[14],-nographic
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[6].argv[15],-no-reboot
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[6].returncode,0
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[6].stopped_after_marker,true
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[7].label,bpf-kvm
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[7].argv.length,16
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[7].argv[0],qemu-system-x86_64
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[7].argv[1],-enable-kvm
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[7].argv[2],-cpu
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[7].argv[3],host
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[7].argv[4],-smp
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[7].argv[5],4
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[7].argv[6],-m
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[7].argv[7],1024
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[7].argv[8],-kernel
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[7].argv[9],/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[7].argv[10],-initrd
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[7].argv[11],/workspaces/repository/.build/v-linker-data-aliases-20261010/differential/bpf-initramfs.gz
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[7].argv[12],-append
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[7].argv[14],-nographic
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[7].argv[15],-no-reboot
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[7].returncode,0
+v-linker-data-aliases-20261010/differential/commands.json,0,json,[7].stopped_after_marker,true
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,entry,jiffies_read
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,paired_cases,4096
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,differences,0
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,writer_address_input_mask,null
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,scalar_input_limit,null
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,scalar_argument_masks.length,0
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,percpu_scalar_storage,false
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,observation_start,null
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,observation_selector,false
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,writer_view,null
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,pinned_guest_cpu,null
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,verifier_entry,__wk_btf_6a6966666965735f72656164
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results.length,64
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[0],0000000000000000
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[1],0000000000000001
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[2],0000000000000002
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[3],0000000000000003
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[4],0000000000000004
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[5],0000000000000005
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[6],0000000000000006
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[7],0000000000000007
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[8],0000000000000008
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[9],0000000000000009
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[10],000000000000000a
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[11],000000000000000b
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[12],000000000000000c
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[13],000000000000000d
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[14],000000000000000e
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[15],000000000000000f
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[16],0000000000000010
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[17],0000000000000011
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[18],0000000000000012
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[19],0000000000000013
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[20],0000000000000014
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[21],0000000000000015
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[22],0000000000000016
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[23],0000000000000017
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[24],0000000000000018
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[25],0000000000000019
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[26],000000000000001a
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[27],000000000000001b
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[28],000000000000001c
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[29],000000000000001d
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[30],000000000000001e
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[31],000000000000001f
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[32],0000000000000020
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[33],000000000000003f
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[34],0000000000000040
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[35],0000000000000041
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[36],000000000000007e
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[37],000000000000007f
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[38],0000000000000080
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[39],0000000000000081
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[40],00000000000000ff
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[41],0000000000000100
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[42],0000000000000101
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[43],0000000000000200
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[44],00000000000003ff
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[45],0000000000007fff
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[46],0000000000008000
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[47],000000000000ffff
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[48],0000000000010000
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[49],0000000000010001
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[50],000000007fffffff
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[51],0000000080000000
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[52],00000000fffffff8
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[53],00000000fffffff9
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[54],00000000fffffffa
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[55],00000000fffffffb
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[56],00000000fffffffc
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[57],00000000fffffffd
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[58],00000000fffffffe
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[59],00000000ffffffff
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[60],0000000100000000
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[61],7fffffffffffffff
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[62],8000000000000000
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,distinct_results[63],ffffffffffffffff
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,first_argument_range.length,2
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,first_argument_range[0],0
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,first_argument_range[1],63
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,vcpus,4
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,input_seed_stride,65537
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,scalar_global_words.length,1
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,scalar_global_words[0],jiffies_64=1
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,linker_map,/workspaces/canonical/20261006-2d3e88d9f/linker.map
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,linker_map_sha256,d364e295ddef5c0c7fa4256e29ec54f4c841e903039cc4edcc839941f8034fe7
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,native_source,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,native_control_bitcode,null
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,native_scalar_global_inputs.length,0
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,bpf_unit,/workspaces/repository/.build/v-linker-data-aliases-20261010/jiffies-unit.bc.gz
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,bpf_control_bitcode,null
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-linker-data-aliases-20261010/differential/comparison.json,0,json,plugin_sha256,5ae111a9d494996f0ad4335eb71125fafd0796f36df282e12f4687fefb09badf
+v-linker-data-aliases-20261010/differential/stock-verifier.log,69,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/bpf-kvm.log,12,observation,text,libbpf: prog '__v_scalar_driver': BPF program load failed: -EACCES
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/bpf-kvm.log,13,observation,text,libbpf: prog '__v_scalar_driver': failed to load: -EACCES
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/bpf-kvm.log,14,observation,text,libbpf: failed to load object '/program.o'
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,.length,8
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[0].label,native-source
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[0].argv.length,11
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[0].argv[0],/workspaces/repository/.build/v-linker-data-aliases-20261010/differential/driver
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[0].argv[1],--native
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[0].argv[2],--scalar-global-word=jiffies_64=1
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[0].argv[3],--linker-map
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[0].argv[4],/workspaces/canonical/20261006-2d3e88d9f/linker.map
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[0].argv[5],--input
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[0].argv[6],/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[0].argv[7],--entry
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[0].argv[8],jiffies_read
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[0].argv[9],--out
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[0].argv[10],/workspaces/repository/.build/v-linker-data-aliases-20261010/differential/native.bc
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[0].returncode,0
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[1].label,bpf-source
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[1].argv.length,8
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[1].argv[0],/workspaces/repository/.build/v-linker-data-aliases-20261010/differential/driver
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[1].argv[1],--scalar-global-word=jiffies_64=1
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[1].argv[2],--input
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[1].argv[3],/workspaces/repository/.build/v-linker-data-aliases-20261010/differential/bpf-source.bc
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[1].argv[4],--entry
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[1].argv[5],jiffies_read
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[1].argv[6],--out
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[1].argv[7],/workspaces/repository/.build/v-linker-data-aliases-20261010/differential/bpf.bc
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[1].returncode,0
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[2].label,bpf-export-linkage
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[2].argv.length,8
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[2].argv[0],opt-18
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[2].argv[1],-mtriple=bpf
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[2].argv[2],-load-pass-plugin
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[2].argv[3],/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/subprograms.so
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[2].argv[5],/workspaces/repository/.build/v-linker-data-aliases-20261010/differential/bpf.bc
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[2].argv[6],-o
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[2].argv[7],/workspaces/repository/.build/v-linker-data-aliases-20261010/differential/fixed.bc
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[2].returncode,0
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[3].label,bpf-object
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[3].argv.length,7
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[3].argv[0],llc-18
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[3].argv[1],-mtriple=bpf
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[3].argv[2],-mcpu=v3
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[3].argv[3],-filetype=obj
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[3].argv[4],/workspaces/repository/.build/v-linker-data-aliases-20261010/differential/fixed.bc
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[3].argv[5],-o
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[3].argv[6],/workspaces/repository/.build/v-linker-data-aliases-20261010/differential/program.o
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[3].returncode,0
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[4].label,native-runner
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[4].argv.length,8
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[4].argv[0],clang-18
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[4].argv[1],-O2
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[4].argv[2],-static
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[4].argv[5],/workspaces/repository/.build/v-linker-data-aliases-20261010/differential/native.bc
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[4].argv[6],-o
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[4].argv[7],/workspaces/repository/.build/v-linker-data-aliases-20261010/differential/native
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[4].returncode,0
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[5].label,bpf-runner
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[5].argv.length,14
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[5].argv[0],clang-18
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[5].argv[1],-O2
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[5].argv[2],-static
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[5].argv[4],-I
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[5].argv[6],-I
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[5].argv[9],-lelf
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[5].argv[10],-lz
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[5].argv[11],-lzstd
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[5].argv[12],-o
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[5].argv[13],/workspaces/repository/.build/v-linker-data-aliases-20261010/differential/bpf
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[5].returncode,0
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[6].label,native-kvm
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[6].argv.length,16
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[6].argv[0],qemu-system-x86_64
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[6].argv[1],-enable-kvm
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[6].argv[2],-cpu
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[6].argv[3],host
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[6].argv[4],-smp
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[6].argv[5],4
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[6].argv[6],-m
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[6].argv[7],1024
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[6].argv[8],-kernel
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[6].argv[10],-initrd
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[6].argv[11],/workspaces/repository/.build/v-linker-data-aliases-20261010/differential/native-initramfs.gz
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[6].argv[12],-append
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[6].argv[14],-nographic
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[6].argv[15],-no-reboot
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[6].returncode,0
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[6].stopped_after_marker,true
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[7].label,bpf-kvm
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[7].argv.length,16
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[7].argv[0],qemu-system-x86_64
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[7].argv[1],-enable-kvm
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[7].argv[2],-cpu
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[7].argv[3],host
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[7].argv[4],-smp
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[7].argv[5],4
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[7].argv[6],-m
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[7].argv[7],1024
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[7].argv[8],-kernel
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[7].argv[9],/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[7].argv[10],-initrd
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[7].argv[11],/workspaces/repository/.build/v-linker-data-aliases-20261010/differential/bpf-initramfs.gz
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[7].argv[12],-append
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[7].argv[14],-nographic
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[7].argv[15],-no-reboot
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[7].returncode,0
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/commands.json,0,json,[7].stopped_after_marker,true
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/stock-verifier.log,72,observation,text,R1 bitwise operator &= on pointer prohibited
+v-linker-data-aliases-20261010/differential-unlowered-abi-failed/stock-verifier.log,73,observation,text,processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+v-linker-data-aliases-20261010/final-driver-readback.json,0,json,.length,2
+v-linker-data-aliases-20261010/final-driver-readback.json,0,json,[0].mode,native
+v-linker-data-aliases-20261010/final-driver-readback.json,0,json,[0].argv.length,11
+v-linker-data-aliases-20261010/final-driver-readback.json,0,json,[0].argv[0],.build/v-linker-data-aliases-20261010/driver
+v-linker-data-aliases-20261010/final-driver-readback.json,0,json,[0].argv[1],--scalar-global-word=jiffies_64=1
+v-linker-data-aliases-20261010/final-driver-readback.json,0,json,[0].argv[2],--input
+v-linker-data-aliases-20261010/final-driver-readback.json,0,json,[0].argv[3],/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+v-linker-data-aliases-20261010/final-driver-readback.json,0,json,[0].argv[4],--entry
+v-linker-data-aliases-20261010/final-driver-readback.json,0,json,[0].argv[5],jiffies_read
+v-linker-data-aliases-20261010/final-driver-readback.json,0,json,[0].argv[6],--out
+v-linker-data-aliases-20261010/final-driver-readback.json,0,json,[0].argv[7],.build/v-linker-data-aliases-20261010/differential/native.bc
+v-linker-data-aliases-20261010/final-driver-readback.json,0,json,[0].argv[8],--native
+v-linker-data-aliases-20261010/final-driver-readback.json,0,json,[0].argv[9],--linker-map
+v-linker-data-aliases-20261010/final-driver-readback.json,0,json,[0].argv[10],/workspaces/canonical/20261006-2d3e88d9f/linker.map
+v-linker-data-aliases-20261010/final-driver-readback.json,0,json,[0].rc,0
+v-linker-data-aliases-20261010/final-driver-readback.json,0,json,[0].bitcode_identical,true
+v-linker-data-aliases-20261010/final-driver-readback.json,0,json,[0].sha256,8fc1bfe3ffedf56054d09f168e87eb17a012682d6fdc1825086c9858ce4fe7fa
+v-linker-data-aliases-20261010/final-driver-readback.json,0,json,[1].mode,bpf
+v-linker-data-aliases-20261010/final-driver-readback.json,0,json,[1].argv.length,8
+v-linker-data-aliases-20261010/final-driver-readback.json,0,json,[1].argv[0],.build/v-linker-data-aliases-20261010/driver
+v-linker-data-aliases-20261010/final-driver-readback.json,0,json,[1].argv[1],--scalar-global-word=jiffies_64=1
+v-linker-data-aliases-20261010/final-driver-readback.json,0,json,[1].argv[2],--input
+v-linker-data-aliases-20261010/final-driver-readback.json,0,json,[1].argv[3],.build/v-linker-data-aliases-20261010/differential/bpf-source.bc
+v-linker-data-aliases-20261010/final-driver-readback.json,0,json,[1].argv[4],--entry
+v-linker-data-aliases-20261010/final-driver-readback.json,0,json,[1].argv[5],jiffies_read
+v-linker-data-aliases-20261010/final-driver-readback.json,0,json,[1].argv[6],--out
+v-linker-data-aliases-20261010/final-driver-readback.json,0,json,[1].argv[7],.build/v-linker-data-aliases-20261010/differential/bpf.bc
+v-linker-data-aliases-20261010/final-driver-readback.json,0,json,[1].rc,0
+v-linker-data-aliases-20261010/final-driver-readback.json,0,json,[1].bitcode_identical,true
+v-linker-data-aliases-20261010/final-driver-readback.json,0,json,[1].sha256,e98d7981443ce73da4b0532c29923922d36aa16cf5d296aa3d732f644fc9b9fa
+v-linker-data-aliases-20261010/final-unit-readback.json,0,json,identical,true
+v-linker-data-aliases-20261010/final-unit-readback.json,0,json,unit_sha256.6516,a99036fe474bf0479b712f935409f8fbc5a0a27b2836141d08a959a6393f3ed9
+v-linker-data-aliases-20261010/final-unit-readback.json,0,json,unit_sha256.8989,a0b28ce73be7ccf9f4a57dad0d9e3d7a5bed5db9f1b4b35427f1be09d63c3e4b
+v-linker-data-aliases-20261010/final-unit-readback.json,0,json,argv.length,9
+v-linker-data-aliases-20261010/final-unit-readback.json,0,json,argv[0],.build/v-linker-data-aliases-20261010/units
+v-linker-data-aliases-20261010/final-unit-readback.json,0,json,argv[1],--input
+v-linker-data-aliases-20261010/final-unit-readback.json,0,json,argv[2],.build/wk-whole-kernel/20261010T162136Z/prepared/linked.bc
+v-linker-data-aliases-20261010/final-unit-readback.json,0,json,argv[3],--out
+v-linker-data-aliases-20261010/final-unit-readback.json,0,json,argv[4],.build/v-linker-data-aliases-20261010/after-source
+v-linker-data-aliases-20261010/final-unit-readback.json,0,json,argv[5],--select
+v-linker-data-aliases-20261010/final-unit-readback.json,0,json,argv[6],"6516,8989"
+v-linker-data-aliases-20261010/final-unit-readback.json,0,json,argv[7],--linker-map
+v-linker-data-aliases-20261010/final-unit-readback.json,0,json,argv[8],/workspaces/canonical/20261006-2d3e88d9f/linker.map
+v-linker-data-aliases-20261010/final-unit-readback.json,0,json,rc,0
+v-linker-data-aliases-20261010/host/commands.json,0,json,.length,8
+v-linker-data-aliases-20261010/host/commands.json,0,json,[0].label,prepare
+v-linker-data-aliases-20261010/host/commands.json,0,json,[0].argv.length,8
+v-linker-data-aliases-20261010/host/commands.json,0,json,[0].argv[0],/workspaces/repository/.build/v-linker-data-aliases-20261010/units
+v-linker-data-aliases-20261010/host/commands.json,0,json,[0].argv[1],--input
+v-linker-data-aliases-20261010/host/commands.json,0,json,[0].argv[2],results/v-linker-data-aliases-20261010/host/source.ll
+v-linker-data-aliases-20261010/host/commands.json,0,json,[0].argv[3],--out
+v-linker-data-aliases-20261010/host/commands.json,0,json,[0].argv[4],results/v-linker-data-aliases-20261010/host/prepared
+v-linker-data-aliases-20261010/host/commands.json,0,json,[0].argv[5],--prepare
+v-linker-data-aliases-20261010/host/commands.json,0,json,[0].argv[6],--linker-map
+v-linker-data-aliases-20261010/host/commands.json,0,json,[0].argv[7],results/v-linker-data-aliases-20261010/host/linker.map
+v-linker-data-aliases-20261010/host/commands.json,0,json,[0].rc,0
+v-linker-data-aliases-20261010/host/commands.json,0,json,[1].label,prepared-ir
+v-linker-data-aliases-20261010/host/commands.json,0,json,[1].argv.length,4
+v-linker-data-aliases-20261010/host/commands.json,0,json,[1].argv[0],llvm-dis-18
+v-linker-data-aliases-20261010/host/commands.json,0,json,[1].argv[1],results/v-linker-data-aliases-20261010/host/prepared/linked.bc
+v-linker-data-aliases-20261010/host/commands.json,0,json,[1].argv[2],-o
+v-linker-data-aliases-20261010/host/commands.json,0,json,[1].argv[3],-
+v-linker-data-aliases-20261010/host/commands.json,0,json,[1].rc,0
+v-linker-data-aliases-20261010/host/commands.json,0,json,[2].label,repeat
+v-linker-data-aliases-20261010/host/commands.json,0,json,[2].argv.length,8
+v-linker-data-aliases-20261010/host/commands.json,0,json,[2].argv[0],/workspaces/repository/.build/v-linker-data-aliases-20261010/units
+v-linker-data-aliases-20261010/host/commands.json,0,json,[2].argv[1],--input
+v-linker-data-aliases-20261010/host/commands.json,0,json,[2].argv[2],results/v-linker-data-aliases-20261010/host/prepared/linked.bc
+v-linker-data-aliases-20261010/host/commands.json,0,json,[2].argv[3],--out
+v-linker-data-aliases-20261010/host/commands.json,0,json,[2].argv[4],results/v-linker-data-aliases-20261010/host/repeat
+v-linker-data-aliases-20261010/host/commands.json,0,json,[2].argv[5],--prepare
+v-linker-data-aliases-20261010/host/commands.json,0,json,[2].argv[6],--linker-map
+v-linker-data-aliases-20261010/host/commands.json,0,json,[2].argv[7],results/v-linker-data-aliases-20261010/host/linker.map
+v-linker-data-aliases-20261010/host/commands.json,0,json,[2].rc,0
+v-linker-data-aliases-20261010/host/commands.json,0,json,[3].label,native-library
+v-linker-data-aliases-20261010/host/commands.json,0,json,[3].argv.length,9
+v-linker-data-aliases-20261010/host/commands.json,0,json,[3].argv[0],clang-18
+v-linker-data-aliases-20261010/host/commands.json,0,json,[3].argv[1],-O2
+v-linker-data-aliases-20261010/host/commands.json,0,json,[3].argv[2],-shared
+v-linker-data-aliases-20261010/host/commands.json,0,json,[3].argv[3],-fPIC
+v-linker-data-aliases-20261010/host/commands.json,0,json,[3].argv[4],results/v-linker-data-aliases-20261010/host/source.ll
+v-linker-data-aliases-20261010/host/commands.json,0,json,[3].argv[5],"-Wl,--defsym,visible=backing"
+v-linker-data-aliases-20261010/host/commands.json,0,json,[3].argv[6],"-Wl,--defsym,chain=visible"
+v-linker-data-aliases-20261010/host/commands.json,0,json,[3].argv[7],-o
+v-linker-data-aliases-20261010/host/commands.json,0,json,[3].argv[8],results/v-linker-data-aliases-20261010/host/native.so
+v-linker-data-aliases-20261010/host/commands.json,0,json,[3].rc,0
+v-linker-data-aliases-20261010/host/commands.json,0,json,[4].label,fixed-library
+v-linker-data-aliases-20261010/host/commands.json,0,json,[4].argv.length,7
+v-linker-data-aliases-20261010/host/commands.json,0,json,[4].argv[0],clang-18
+v-linker-data-aliases-20261010/host/commands.json,0,json,[4].argv[1],-O2
+v-linker-data-aliases-20261010/host/commands.json,0,json,[4].argv[2],-shared
+v-linker-data-aliases-20261010/host/commands.json,0,json,[4].argv[3],-fPIC
+v-linker-data-aliases-20261010/host/commands.json,0,json,[4].argv[4],results/v-linker-data-aliases-20261010/host/prepared/linked.bc
+v-linker-data-aliases-20261010/host/commands.json,0,json,[4].argv[5],-o
+v-linker-data-aliases-20261010/host/commands.json,0,json,[4].argv[6],results/v-linker-data-aliases-20261010/host/fixed.so
+v-linker-data-aliases-20261010/host/commands.json,0,json,[4].rc,0
+v-linker-data-aliases-20261010/host/commands.json,0,json,[5].label,extract
+v-linker-data-aliases-20261010/host/commands.json,0,json,[5].argv.length,7
+v-linker-data-aliases-20261010/host/commands.json,0,json,[5].argv[0],/workspaces/repository/.build/v-linker-data-aliases-20261010/units
+v-linker-data-aliases-20261010/host/commands.json,0,json,[5].argv[1],--input
+v-linker-data-aliases-20261010/host/commands.json,0,json,[5].argv[2],results/v-linker-data-aliases-20261010/host/prepared/linked.bc
+v-linker-data-aliases-20261010/host/commands.json,0,json,[5].argv[3],--out
+v-linker-data-aliases-20261010/host/commands.json,0,json,[5].argv[4],results/v-linker-data-aliases-20261010/host/units
+v-linker-data-aliases-20261010/host/commands.json,0,json,[5].argv[5],--select
+v-linker-data-aliases-20261010/host/commands.json,0,json,[5].argv[6],0
+v-linker-data-aliases-20261010/host/commands.json,0,json,[5].rc,0
+v-linker-data-aliases-20261010/host/commands.json,0,json,[6].label,unit-ir
+v-linker-data-aliases-20261010/host/commands.json,0,json,[6].argv.length,4
+v-linker-data-aliases-20261010/host/commands.json,0,json,[6].argv[0],llvm-dis-18
+v-linker-data-aliases-20261010/host/commands.json,0,json,[6].argv[1],results/v-linker-data-aliases-20261010/host/units/0.bc
+v-linker-data-aliases-20261010/host/commands.json,0,json,[6].argv[2],-o
+v-linker-data-aliases-20261010/host/commands.json,0,json,[6].argv[3],-
+v-linker-data-aliases-20261010/host/commands.json,0,json,[6].rc,0
+v-linker-data-aliases-20261010/host/commands.json,0,json,[7].label,unit-codegen
+v-linker-data-aliases-20261010/host/commands.json,0,json,[7].argv.length,7
+v-linker-data-aliases-20261010/host/commands.json,0,json,[7].argv[0],llc-18
+v-linker-data-aliases-20261010/host/commands.json,0,json,[7].argv[1],-mtriple=bpf
+v-linker-data-aliases-20261010/host/commands.json,0,json,[7].argv[2],-mcpu=v3
+v-linker-data-aliases-20261010/host/commands.json,0,json,[7].argv[3],-filetype=obj
+v-linker-data-aliases-20261010/host/commands.json,0,json,[7].argv[4],results/v-linker-data-aliases-20261010/host/units/0.bc
+v-linker-data-aliases-20261010/host/commands.json,0,json,[7].argv[5],-o
+v-linker-data-aliases-20261010/host/commands.json,0,json,[7].argv[6],results/v-linker-data-aliases-20261010/host/unit.o
+v-linker-data-aliases-20261010/host/commands.json,0,json,[7].rc,0
+v-linker-data-aliases-20261010/host/extract.log,2,observation,text,warning: ignoring debug info with an invalid version (0) in <string>
+v-linker-data-aliases-20261010/host/prepare.log,6,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-linker-data-aliases-20261010/host/prepare.log,6,field,functions,0
+v-linker-data-aliases-20261010/host/repeat.log,4,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-linker-data-aliases-20261010/host/repeat.log,4,field,functions,0
+v-linker-data-aliases-20261010/host/summary.json,0,json,aliases,2
+v-linker-data-aliases-20261010/host/summary.json,0,json,exclusions.length,15
+v-linker-data-aliases-20261010/host/summary.json,0,json,exclusions[0],wrong_width
+v-linker-data-aliases-20261010/host/summary.json,0,json,exclusions[1],expression
+v-linker-data-aliases-20261010/host/summary.json,0,json,exclusions[2],address_literal
+v-linker-data-aliases-20261010/host/summary.json,0,json,exclusions[3],ambiguous
+v-linker-data-aliases-20261010/host/summary.json,0,json,exclusions[4],missing_target
+v-linker-data-aliases-20261010/host/summary.json,0,json,exclusions[5],cycle_a
+v-linker-data-aliases-20261010/host/summary.json,0,json,exclusions[6],cycle_b
+v-linker-data-aliases-20261010/host/summary.json,0,json,exclusions[7],tls_alias
+v-linker-data-aliases-20261010/host/summary.json,0,json,exclusions[8],cpu_alias
+v-linker-data-aliases-20261010/host/summary.json,0,json,exclusions[9],mutable_alias
+v-linker-data-aliases-20261010/host/summary.json,0,json,exclusions[10],defined_alias
+v-linker-data-aliases-20261010/host/summary.json,0,json,exclusions[11],nonzero_size
+v-linker-data-aliases-20261010/host/summary.json,0,json,exclusions[12],bad_columns
+v-linker-data-aliases-20261010/host/summary.json,0,json,exclusions[13],unknown_expression
+v-linker-data-aliases-20261010/host/summary.json,0,json,exclusions[14],weak_alias
+v-linker-data-aliases-20261010/host/summary.json,0,json,host_pairs,260
+v-linker-data-aliases-20261010/host/summary.json,0,json,differences,0
+v-linker-data-aliases-20261010/host/summary.json,0,json,repeat_stable,true
+v-linker-data-aliases-20261010/host/summary.json,0,json,shared_mutable_storage,true
+v-linker-data-aliases-20261010/host/units/functions-0.tsv,0,json,rows,1
+v-linker-data-aliases-20261010/host/units/functions-0.tsv,0,json,columns.length,5
+v-linker-data-aliases-20261010/host/units/functions-0.tsv,0,json,columns[0],id
+v-linker-data-aliases-20261010/host/units/functions-0.tsv,0,json,columns[1],function
+v-linker-data-aliases-20261010/host/units/functions-0.tsv,0,json,columns[2],callees
+v-linker-data-aliases-20261010/host/units/functions-0.tsv,0,json,columns[3],indirect
+v-linker-data-aliases-20261010/host/units/functions-0.tsv,0,json,columns[4],assembly
+v-linker-data-aliases-20261010/host/units/functions-0.tsv,0,json,malformed_rows,0
+v-linker-data-aliases-20261010/host/units/functions-0.tsv,0,json,header_recognized,true
+v-linker-data-aliases-20261010/host/units/functions-0.tsv,0,json,preface.length,0
+v-linker-data-aliases-20261010/host/units/functions-0.tsv,0,json,schema_known,true
+v-linker-data-aliases-20261010/host/units/functions-0.tsv,0,json,schema_source,named header
+v-linker-data-aliases-20261010/host/units/functions-0.tsv,0,json,outcomes.length,0
+v-linker-data-aliases-20261010/host/units/functions-0.tsv,0,json,small_rows.length,1
+v-linker-data-aliases-20261010/host/units/functions-0.tsv,0,json,small_rows[0].length,5
+v-linker-data-aliases-20261010/host/units/functions-0.tsv,0,json,small_rows[0][0],0
+v-linker-data-aliases-20261010/host/units/functions-0.tsv,0,json,small_rows[0][1],observe
+v-linker-data-aliases-20261010/host/units/functions-0.tsv,0,json,small_rows[0][2],
+v-linker-data-aliases-20261010/host/units/functions-0.tsv,0,json,small_rows[0][3],0
+v-linker-data-aliases-20261010/host/units/functions-0.tsv,0,json,small_rows[0][4],0
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,.length,8
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[0].label,prepare
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[0].argv.length,8
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[0].argv[0],/workspaces/repository/.build/v-linker-data-aliases-20261010/units
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[0].argv[1],--input
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[0].argv[2],results/v-linker-data-aliases-20261010/host/source.ll
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[0].argv[3],--out
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[0].argv[4],results/v-linker-data-aliases-20261010/host/prepared
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[0].argv[5],--prepare
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[0].argv[6],--linker-map
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[0].argv[7],results/v-linker-data-aliases-20261010/host/linker.map
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[0].rc,0
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[1].label,prepared-ir
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[1].argv.length,4
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[1].argv[0],llvm-dis-18
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[1].argv[1],results/v-linker-data-aliases-20261010/host/prepared/linked.bc
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[1].argv[2],-o
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[1].argv[3],-
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[1].rc,0
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[2].label,repeat
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[2].argv.length,8
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[2].argv[0],/workspaces/repository/.build/v-linker-data-aliases-20261010/units
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[2].argv[1],--input
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[2].argv[2],results/v-linker-data-aliases-20261010/host/prepared/linked.bc
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[2].argv[3],--out
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[2].argv[4],results/v-linker-data-aliases-20261010/host/repeat
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[2].argv[5],--prepare
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[2].argv[6],--linker-map
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[2].argv[7],results/v-linker-data-aliases-20261010/host/linker.map
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[2].rc,0
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[3].label,native-library
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[3].argv.length,9
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[3].argv[0],clang-18
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[3].argv[1],-O2
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[3].argv[2],-shared
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[3].argv[3],-fPIC
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[3].argv[4],results/v-linker-data-aliases-20261010/host/source.ll
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[3].argv[5],"-Wl,--defsym,visible=backing"
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[3].argv[6],"-Wl,--defsym,chain=visible"
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[3].argv[7],-o
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[3].argv[8],results/v-linker-data-aliases-20261010/host/native.so
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[3].rc,0
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[4].label,fixed-library
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[4].argv.length,7
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[4].argv[0],clang-18
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[4].argv[1],-O2
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[4].argv[2],-shared
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[4].argv[3],-fPIC
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[4].argv[4],results/v-linker-data-aliases-20261010/host/prepared/linked.bc
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[4].argv[5],-o
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[4].argv[6],results/v-linker-data-aliases-20261010/host/fixed.so
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[4].rc,0
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[5].label,extract
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[5].argv.length,7
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[5].argv[0],/workspaces/repository/.build/v-linker-data-aliases-20261010/units
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[5].argv[1],--input
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[5].argv[2],results/v-linker-data-aliases-20261010/host/prepared/linked.bc
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[5].argv[3],--out
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[5].argv[4],results/v-linker-data-aliases-20261010/host/units
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[5].argv[5],--select
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[5].argv[6],0
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[5].rc,0
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[6].label,unit-ir
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[6].argv.length,4
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[6].argv[0],llvm-dis-18
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[6].argv[1],results/v-linker-data-aliases-20261010/host/units/0.bc
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[6].argv[2],-o
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[6].argv[3],-
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[6].rc,0
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[7].label,unit-codegen
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[7].argv.length,7
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[7].argv[0],llc-18
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[7].argv[1],-mtriple=bpf
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[7].argv[2],-mcpu=v3
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[7].argv[3],-filetype=obj
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[7].argv[4],results/v-linker-data-aliases-20261010/host/units/0.bc
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[7].argv[5],-o
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[7].argv[6],results/v-linker-data-aliases-20261010/host/unit.o
+v-linker-data-aliases-20261010/host-before-shared-predicate/commands.json,0,json,[7].rc,0
+v-linker-data-aliases-20261010/host-before-shared-predicate/extract.log,2,observation,text,warning: ignoring debug info with an invalid version (0) in <string>
+v-linker-data-aliases-20261010/host-before-shared-predicate/prepare.log,6,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-linker-data-aliases-20261010/host-before-shared-predicate/prepare.log,6,field,functions,0
+v-linker-data-aliases-20261010/host-before-shared-predicate/repeat.log,4,observation,text,CURSOR_RESULT_CONTRACTS functions=0
+v-linker-data-aliases-20261010/host-before-shared-predicate/repeat.log,4,field,functions,0
+v-linker-data-aliases-20261010/host-before-shared-predicate/summary.json,0,json,aliases,2
+v-linker-data-aliases-20261010/host-before-shared-predicate/summary.json,0,json,exclusions.length,15
+v-linker-data-aliases-20261010/host-before-shared-predicate/summary.json,0,json,exclusions[0],wrong_width
+v-linker-data-aliases-20261010/host-before-shared-predicate/summary.json,0,json,exclusions[1],expression
+v-linker-data-aliases-20261010/host-before-shared-predicate/summary.json,0,json,exclusions[2],address_literal
+v-linker-data-aliases-20261010/host-before-shared-predicate/summary.json,0,json,exclusions[3],ambiguous
+v-linker-data-aliases-20261010/host-before-shared-predicate/summary.json,0,json,exclusions[4],missing_target
+v-linker-data-aliases-20261010/host-before-shared-predicate/summary.json,0,json,exclusions[5],cycle_a
+v-linker-data-aliases-20261010/host-before-shared-predicate/summary.json,0,json,exclusions[6],cycle_b
+v-linker-data-aliases-20261010/host-before-shared-predicate/summary.json,0,json,exclusions[7],tls_alias
+v-linker-data-aliases-20261010/host-before-shared-predicate/summary.json,0,json,exclusions[8],cpu_alias
+v-linker-data-aliases-20261010/host-before-shared-predicate/summary.json,0,json,exclusions[9],mutable_alias
+v-linker-data-aliases-20261010/host-before-shared-predicate/summary.json,0,json,exclusions[10],defined_alias
+v-linker-data-aliases-20261010/host-before-shared-predicate/summary.json,0,json,exclusions[11],nonzero_size
+v-linker-data-aliases-20261010/host-before-shared-predicate/summary.json,0,json,exclusions[12],bad_columns
+v-linker-data-aliases-20261010/host-before-shared-predicate/summary.json,0,json,exclusions[13],unknown_expression
+v-linker-data-aliases-20261010/host-before-shared-predicate/summary.json,0,json,exclusions[14],weak_alias
+v-linker-data-aliases-20261010/host-before-shared-predicate/summary.json,0,json,host_pairs,260
+v-linker-data-aliases-20261010/host-before-shared-predicate/summary.json,0,json,differences,0
+v-linker-data-aliases-20261010/host-before-shared-predicate/summary.json,0,json,repeat_stable,true
+v-linker-data-aliases-20261010/host-before-shared-predicate/summary.json,0,json,shared_mutable_storage,true
+v-linker-data-aliases-20261010/host-before-shared-predicate/units/functions-0.tsv,0,json,rows,1
+v-linker-data-aliases-20261010/host-before-shared-predicate/units/functions-0.tsv,0,json,columns.length,5
+v-linker-data-aliases-20261010/host-before-shared-predicate/units/functions-0.tsv,0,json,columns[0],id
+v-linker-data-aliases-20261010/host-before-shared-predicate/units/functions-0.tsv,0,json,columns[1],function
+v-linker-data-aliases-20261010/host-before-shared-predicate/units/functions-0.tsv,0,json,columns[2],callees
+v-linker-data-aliases-20261010/host-before-shared-predicate/units/functions-0.tsv,0,json,columns[3],indirect
+v-linker-data-aliases-20261010/host-before-shared-predicate/units/functions-0.tsv,0,json,columns[4],assembly
+v-linker-data-aliases-20261010/host-before-shared-predicate/units/functions-0.tsv,0,json,malformed_rows,0
+v-linker-data-aliases-20261010/host-before-shared-predicate/units/functions-0.tsv,0,json,header_recognized,true
+v-linker-data-aliases-20261010/host-before-shared-predicate/units/functions-0.tsv,0,json,preface.length,0
+v-linker-data-aliases-20261010/host-before-shared-predicate/units/functions-0.tsv,0,json,schema_known,true
+v-linker-data-aliases-20261010/host-before-shared-predicate/units/functions-0.tsv,0,json,schema_source,named header
+v-linker-data-aliases-20261010/host-before-shared-predicate/units/functions-0.tsv,0,json,outcomes.length,0
+v-linker-data-aliases-20261010/host-before-shared-predicate/units/functions-0.tsv,0,json,small_rows.length,1
+v-linker-data-aliases-20261010/host-before-shared-predicate/units/functions-0.tsv,0,json,small_rows[0].length,5
+v-linker-data-aliases-20261010/host-before-shared-predicate/units/functions-0.tsv,0,json,small_rows[0][0],0
+v-linker-data-aliases-20261010/host-before-shared-predicate/units/functions-0.tsv,0,json,small_rows[0][1],observe
+v-linker-data-aliases-20261010/host-before-shared-predicate/units/functions-0.tsv,0,json,small_rows[0][2],
+v-linker-data-aliases-20261010/host-before-shared-predicate/units/functions-0.tsv,0,json,small_rows[0][3],0
+v-linker-data-aliases-20261010/host-before-shared-predicate/units/functions-0.tsv,0,json,small_rows[0][4],0
+v-linker-data-aliases-20261010/key-rows.json,0,json,.length,68
+v-linker-data-aliases-20261010/key-rows.json,0,json,[0].kind,WK previous body
+v-linker-data-aliases-20261010/key-rows.json,0,json,[0].function_or_metric,time_init
+v-linker-data-aliases-20261010/key-rows.json,0,json,[0].value,unrelated placement
+v-linker-data-aliases-20261010/key-rows.json,0,json,[0].detail,libbpf: unrecognized extern section '.init.text'
+v-linker-data-aliases-20261010/key-rows.json,0,json,[1].kind,WK previous body
+v-linker-data-aliases-20261010/key-rows.json,0,json,[1].function_or_metric,delay_with_tsc
+v-linker-data-aliases-20261010/key-rows.json,0,json,[1].value,jiffies alias candidate
+v-linker-data-aliases-20261010/key-rows.json,0,json,[1].detail,libbpf: unrecognized extern section '.data..cacheline_aligned'
+v-linker-data-aliases-20261010/key-rows.json,0,json,[2].kind,WK previous body
+v-linker-data-aliases-20261010/key-rows.json,0,json,[2].function_or_metric,calc_global_load
+v-linker-data-aliases-20261010/key-rows.json,0,json,[2].value,jiffies alias candidate
+v-linker-data-aliases-20261010/key-rows.json,0,json,[2].detail,libbpf: unrecognized extern section '.data..cacheline_aligned'
+v-linker-data-aliases-20261010/key-rows.json,0,json,[3].kind,WK previous body
+v-linker-data-aliases-20261010/key-rows.json,0,json,[3].function_or_metric,calc_global_load_tick
+v-linker-data-aliases-20261010/key-rows.json,0,json,[3].value,jiffies alias candidate
+v-linker-data-aliases-20261010/key-rows.json,0,json,[3].detail,libbpf: unrecognized extern section '.data..cacheline_aligned'
+v-linker-data-aliases-20261010/key-rows.json,0,json,[4].kind,WK previous body
+v-linker-data-aliases-20261010/key-rows.json,0,json,[4].function_or_metric,printk_timed_ratelimit
+v-linker-data-aliases-20261010/key-rows.json,0,json,[4].value,jiffies alias candidate
+v-linker-data-aliases-20261010/key-rows.json,0,json,[4].detail,libbpf: unrecognized extern section '.data..cacheline_aligned'
+v-linker-data-aliases-20261010/key-rows.json,0,json,[5].kind,WK previous body
+v-linker-data-aliases-20261010/key-rows.json,0,json,[5].function_or_metric,raw_spin_lock_irqsave_check_contention
+v-linker-data-aliases-20261010/key-rows.json,0,json,[5].value,jiffies alias candidate
+v-linker-data-aliases-20261010/key-rows.json,0,json,[5].detail,libbpf: unrecognized extern section '.data..cacheline_aligned'
+v-linker-data-aliases-20261010/key-rows.json,0,json,[6].kind,WK previous body
+v-linker-data-aliases-20261010/key-rows.json,0,json,[6].function_or_metric,srcu_get_delay
+v-linker-data-aliases-20261010/key-rows.json,0,json,[6].value,jiffies alias candidate
+v-linker-data-aliases-20261010/key-rows.json,0,json,[6].detail,libbpf: unrecognized extern section '.data..cacheline_aligned'
+v-linker-data-aliases-20261010/key-rows.json,0,json,[7].kind,WK previous body
+v-linker-data-aliases-20261010/key-rows.json,0,json,[7].function_or_metric,rcu_cpu_kthread_setup
+v-linker-data-aliases-20261010/key-rows.json,0,json,[7].value,jiffies alias candidate
+v-linker-data-aliases-20261010/key-rows.json,0,json,[7].detail,libbpf: unrecognized extern section '.data..cacheline_aligned'
+v-linker-data-aliases-20261010/key-rows.json,0,json,[8].kind,WK previous body
+v-linker-data-aliases-20261010/key-rows.json,0,json,[8].function_or_metric,__round_jiffies_up_relative
+v-linker-data-aliases-20261010/key-rows.json,0,json,[8].value,jiffies alias candidate
+v-linker-data-aliases-20261010/key-rows.json,0,json,[8].detail,libbpf: unrecognized extern section '.data..cacheline_aligned'
+v-linker-data-aliases-20261010/key-rows.json,0,json,[9].kind,WK previous body
+v-linker-data-aliases-20261010/key-rows.json,0,json,[9].function_or_metric,__round_jiffies_relative
+v-linker-data-aliases-20261010/key-rows.json,0,json,[9].value,jiffies alias candidate
+v-linker-data-aliases-20261010/key-rows.json,0,json,[9].detail,libbpf: unrecognized extern section '.data..cacheline_aligned'
+v-linker-data-aliases-20261010/key-rows.json,0,json,[10].kind,WK previous body
+v-linker-data-aliases-20261010/key-rows.json,0,json,[10].function_or_metric,timers_prepare_cpu
+v-linker-data-aliases-20261010/key-rows.json,0,json,[10].value,jiffies alias candidate
+v-linker-data-aliases-20261010/key-rows.json,0,json,[10].detail,libbpf: unrecognized extern section '.data..cacheline_aligned'
+v-linker-data-aliases-20261010/key-rows.json,0,json,[11].kind,WK previous body
+v-linker-data-aliases-20261010/key-rows.json,0,json,[11].function_or_metric,init_timer_cpus
+v-linker-data-aliases-20261010/key-rows.json,0,json,[11].value,jiffies alias candidate
+v-linker-data-aliases-20261010/key-rows.json,0,json,[11].detail,libbpf: unrecognized extern section '.data..cacheline_aligned'
+v-linker-data-aliases-20261010/key-rows.json,0,json,[12].kind,WK previous body
+v-linker-data-aliases-20261010/key-rows.json,0,json,[12].function_or_metric,do_timer
+v-linker-data-aliases-20261010/key-rows.json,0,json,[12].value,jiffies alias candidate
+v-linker-data-aliases-20261010/key-rows.json,0,json,[12].detail,libbpf: unrecognized extern section '.data..cacheline_aligned'
+v-linker-data-aliases-20261010/key-rows.json,0,json,[13].kind,WK previous body
+v-linker-data-aliases-20261010/key-rows.json,0,json,[13].function_or_metric,jiffies_read
+v-linker-data-aliases-20261010/key-rows.json,0,json,[13].value,jiffies alias candidate
+v-linker-data-aliases-20261010/key-rows.json,0,json,[13].detail,libbpf: unrecognized extern section '.data..cacheline_aligned'
+v-linker-data-aliases-20261010/key-rows.json,0,json,[14].kind,WK previous body
+v-linker-data-aliases-20261010/key-rows.json,0,json,[14].function_or_metric,bpf_jiffies64
+v-linker-data-aliases-20261010/key-rows.json,0,json,[14].value,jiffies alias candidate
+v-linker-data-aliases-20261010/key-rows.json,0,json,[14].detail,libbpf: unrecognized extern section '.data..cacheline_aligned'
+v-linker-data-aliases-20261010/key-rows.json,0,json,[15].kind,WK previous body
+v-linker-data-aliases-20261010/key-rows.json,0,json,[15].function_or_metric,acpi_os_get_timer
+v-linker-data-aliases-20261010/key-rows.json,0,json,[15].value,jiffies alias candidate
+v-linker-data-aliases-20261010/key-rows.json,0,json,[15].detail,libbpf: unrecognized extern section '.data..cacheline_aligned'
+v-linker-data-aliases-20261010/key-rows.json,0,json,[16].kind,WK previous body
+v-linker-data-aliases-20261010/key-rows.json,0,json,[16].function_or_metric,get_cpu_idle_time
+v-linker-data-aliases-20261010/key-rows.json,0,json,[16].value,jiffies alias candidate
+v-linker-data-aliases-20261010/key-rows.json,0,json,[16].detail,libbpf: unrecognized extern section '.data..cacheline_aligned'
+v-linker-data-aliases-20261010/key-rows.json,0,json,[17].kind,WK previous body
+v-linker-data-aliases-20261010/key-rows.json,0,json,[17].function_or_metric,cpuidle_poll_state_init
+v-linker-data-aliases-20261010/key-rows.json,0,json,[17].value,unrelated placement
+v-linker-data-aliases-20261010/key-rows.json,0,json,[17].detail,libbpf: unrecognized extern section '.cpuidle.text'
+v-linker-data-aliases-20261010/key-rows.json,0,json,[18].kind,WK selection
+v-linker-data-aliases-20261010/key-rows.json,0,json,[18].function_or_metric,section_cluster
+v-linker-data-aliases-20261010/key-rows.json,0,json,[18].value,18
+v-linker-data-aliases-20261010/key-rows.json,0,json,[18].detail,completed132432
+v-linker-data-aliases-20261010/key-rows.json,0,json,[19].kind,WK selection
+v-linker-data-aliases-20261010/key-rows.json,0,json,[19].function_or_metric,jiffies_alias_candidates
+v-linker-data-aliases-20261010/key-rows.json,0,json,[19].value,16
+v-linker-data-aliases-20261010/key-rows.json,0,json,[19].detail,"expected first diagnostic repair, not16admissions"
+v-linker-data-aliases-20261010/key-rows.json,0,json,[20].kind,WK acceptance
+v-linker-data-aliases-20261010/key-rows.json,0,json,[20].function_or_metric,admitted_delta
+v-linker-data-aliases-20261010/key-rows.json,0,json,[20].value,pending
+v-linker-data-aliases-20261010/key-rows.json,0,json,[20].detail,next containing full run only
+v-linker-data-aliases-20261010/key-rows.json,0,json,[21].kind,scoped stock
+v-linker-data-aliases-20261010/key-rows.json,0,json,[21].function_or_metric,jiffies_read:before:rc
+v-linker-data-aliases-20261010/key-rows.json,0,json,[21].value,-2
+v-linker-data-aliases-20261010/key-rows.json,0,json,[21].detail,raw/stock/6516-before.json
+v-linker-data-aliases-20261010/key-rows.json,0,json,[22].kind,scoped stock
+v-linker-data-aliases-20261010/key-rows.json,0,json,[22].function_or_metric,jiffies_read:before:errno
+v-linker-data-aliases-20261010/key-rows.json,0,json,[22].value,2
+v-linker-data-aliases-20261010/key-rows.json,0,json,[22].detail,raw/stock/6516-before.json
+v-linker-data-aliases-20261010/key-rows.json,0,json,[23].kind,scoped stock
+v-linker-data-aliases-20261010/key-rows.json,0,json,[23].function_or_metric,jiffies_read:before:stage
+v-linker-data-aliases-20261010/key-rows.json,0,json,[23].value,open
+v-linker-data-aliases-20261010/key-rows.json,0,json,[23].detail,raw/stock/6516-before.json
+v-linker-data-aliases-20261010/key-rows.json,0,json,[24].kind,scoped stock
+v-linker-data-aliases-20261010/key-rows.json,0,json,[24].function_or_metric,jiffies_read:before:load_instructions
+v-linker-data-aliases-20261010/key-rows.json,0,json,[24].value,0
+v-linker-data-aliases-20261010/key-rows.json,0,json,[24].detail,raw/stock/6516-before.json
+v-linker-data-aliases-20261010/key-rows.json,0,json,[25].kind,scoped stock
+v-linker-data-aliases-20261010/key-rows.json,0,json,[25].function_or_metric,jiffies_read:before:global_functions
+v-linker-data-aliases-20261010/key-rows.json,0,json,[25].value,0
+v-linker-data-aliases-20261010/key-rows.json,0,json,[25].detail,raw/stock/6516-before.json
+v-linker-data-aliases-20261010/key-rows.json,0,json,[26].kind,scoped stock
+v-linker-data-aliases-20261010/key-rows.json,0,json,[26].function_or_metric,jiffies_read:after:rc
+v-linker-data-aliases-20261010/key-rows.json,0,json,[26].value,0
+v-linker-data-aliases-20261010/key-rows.json,0,json,[26].detail,raw/stock/6516-after.json
+v-linker-data-aliases-20261010/key-rows.json,0,json,[27].kind,scoped stock
+v-linker-data-aliases-20261010/key-rows.json,0,json,[27].function_or_metric,jiffies_read:after:errno
+v-linker-data-aliases-20261010/key-rows.json,0,json,[27].value,22
+v-linker-data-aliases-20261010/key-rows.json,0,json,[27].detail,raw/stock/6516-after.json
+v-linker-data-aliases-20261010/key-rows.json,0,json,[28].kind,scoped stock
+v-linker-data-aliases-20261010/key-rows.json,0,json,[28].function_or_metric,jiffies_read:after:stage
+v-linker-data-aliases-20261010/key-rows.json,0,json,[28].value,load
+v-linker-data-aliases-20261010/key-rows.json,0,json,[28].detail,raw/stock/6516-after.json
+v-linker-data-aliases-20261010/key-rows.json,0,json,[29].kind,scoped stock
+v-linker-data-aliases-20261010/key-rows.json,0,json,[29].function_or_metric,jiffies_read:after:load_instructions
+v-linker-data-aliases-20261010/key-rows.json,0,json,[29].value,7
+v-linker-data-aliases-20261010/key-rows.json,0,json,[29].detail,raw/stock/6516-after.json
+v-linker-data-aliases-20261010/key-rows.json,0,json,[30].kind,scoped stock
+v-linker-data-aliases-20261010/key-rows.json,0,json,[30].function_or_metric,jiffies_read:after:global_functions
+v-linker-data-aliases-20261010/key-rows.json,0,json,[30].value,2
+v-linker-data-aliases-20261010/key-rows.json,0,json,[30].detail,raw/stock/6516-after.json
+v-linker-data-aliases-20261010/key-rows.json,0,json,[31].kind,scoped stock
+v-linker-data-aliases-20261010/key-rows.json,0,json,[31].function_or_metric,jiffies_read:after:named_root
+v-linker-data-aliases-20261010/key-rows.json,0,json,[31].value,__wk_btf_6a6966666965735f72656164
+v-linker-data-aliases-20261010/key-rows.json,0,json,[31].detail,
+v-linker-data-aliases-20261010/key-rows.json,0,json,[32].kind,scoped stock
+v-linker-data-aliases-20261010/key-rows.json,0,json,[32].function_or_metric,jiffies_read:after:processed_instructions
+v-linker-data-aliases-20261010/key-rows.json,0,json,[32].value,6
+v-linker-data-aliases-20261010/key-rows.json,0,json,[32].detail,
+v-linker-data-aliases-20261010/key-rows.json,0,json,[33].kind,scoped stock
+v-linker-data-aliases-20261010/key-rows.json,0,json,[33].function_or_metric,bpf_jiffies64:before:rc
+v-linker-data-aliases-20261010/key-rows.json,0,json,[33].value,-2
+v-linker-data-aliases-20261010/key-rows.json,0,json,[33].detail,raw/stock/8989-before.json
+v-linker-data-aliases-20261010/key-rows.json,0,json,[34].kind,scoped stock
+v-linker-data-aliases-20261010/key-rows.json,0,json,[34].function_or_metric,bpf_jiffies64:before:errno
+v-linker-data-aliases-20261010/key-rows.json,0,json,[34].value,2
+v-linker-data-aliases-20261010/key-rows.json,0,json,[34].detail,raw/stock/8989-before.json
+v-linker-data-aliases-20261010/key-rows.json,0,json,[35].kind,scoped stock
+v-linker-data-aliases-20261010/key-rows.json,0,json,[35].function_or_metric,bpf_jiffies64:before:stage
+v-linker-data-aliases-20261010/key-rows.json,0,json,[35].value,open
+v-linker-data-aliases-20261010/key-rows.json,0,json,[35].detail,raw/stock/8989-before.json
+v-linker-data-aliases-20261010/key-rows.json,0,json,[36].kind,scoped stock
+v-linker-data-aliases-20261010/key-rows.json,0,json,[36].function_or_metric,bpf_jiffies64:before:load_instructions
+v-linker-data-aliases-20261010/key-rows.json,0,json,[36].value,0
+v-linker-data-aliases-20261010/key-rows.json,0,json,[36].detail,raw/stock/8989-before.json
+v-linker-data-aliases-20261010/key-rows.json,0,json,[37].kind,scoped stock
+v-linker-data-aliases-20261010/key-rows.json,0,json,[37].function_or_metric,bpf_jiffies64:before:global_functions
+v-linker-data-aliases-20261010/key-rows.json,0,json,[37].value,0
+v-linker-data-aliases-20261010/key-rows.json,0,json,[37].detail,raw/stock/8989-before.json
+v-linker-data-aliases-20261010/key-rows.json,0,json,[38].kind,scoped stock
+v-linker-data-aliases-20261010/key-rows.json,0,json,[38].function_or_metric,bpf_jiffies64:after:rc
+v-linker-data-aliases-20261010/key-rows.json,0,json,[38].value,0
+v-linker-data-aliases-20261010/key-rows.json,0,json,[38].detail,raw/stock/8989-after.json
+v-linker-data-aliases-20261010/key-rows.json,0,json,[39].kind,scoped stock
+v-linker-data-aliases-20261010/key-rows.json,0,json,[39].function_or_metric,bpf_jiffies64:after:errno
+v-linker-data-aliases-20261010/key-rows.json,0,json,[39].value,22
+v-linker-data-aliases-20261010/key-rows.json,0,json,[39].detail,raw/stock/8989-after.json
+v-linker-data-aliases-20261010/key-rows.json,0,json,[40].kind,scoped stock
+v-linker-data-aliases-20261010/key-rows.json,0,json,[40].function_or_metric,bpf_jiffies64:after:stage
+v-linker-data-aliases-20261010/key-rows.json,0,json,[40].value,load
+v-linker-data-aliases-20261010/key-rows.json,0,json,[40].detail,raw/stock/8989-after.json
+v-linker-data-aliases-20261010/key-rows.json,0,json,[41].kind,scoped stock
+v-linker-data-aliases-20261010/key-rows.json,0,json,[41].function_or_metric,bpf_jiffies64:after:load_instructions
+v-linker-data-aliases-20261010/key-rows.json,0,json,[41].value,26
+v-linker-data-aliases-20261010/key-rows.json,0,json,[41].detail,raw/stock/8989-after.json
+v-linker-data-aliases-20261010/key-rows.json,0,json,[42].kind,scoped stock
+v-linker-data-aliases-20261010/key-rows.json,0,json,[42].function_or_metric,bpf_jiffies64:after:global_functions
+v-linker-data-aliases-20261010/key-rows.json,0,json,[42].value,2
+v-linker-data-aliases-20261010/key-rows.json,0,json,[42].detail,raw/stock/8989-after.json
+v-linker-data-aliases-20261010/key-rows.json,0,json,[43].kind,scoped stock
+v-linker-data-aliases-20261010/key-rows.json,0,json,[43].function_or_metric,bpf_jiffies64:after:named_root
+v-linker-data-aliases-20261010/key-rows.json,0,json,[43].value,__wk_btf_6270665f6a6966666965733634
+v-linker-data-aliases-20261010/key-rows.json,0,json,[43].detail,
+v-linker-data-aliases-20261010/key-rows.json,0,json,[44].kind,scoped stock
+v-linker-data-aliases-20261010/key-rows.json,0,json,[44].function_or_metric,bpf_jiffies64:after:processed_instructions
+v-linker-data-aliases-20261010/key-rows.json,0,json,[44].value,20
+v-linker-data-aliases-20261010/key-rows.json,0,json,[44].detail,
+v-linker-data-aliases-20261010/key-rows.json,0,json,[45].kind,differential
+v-linker-data-aliases-20261010/key-rows.json,0,json,[45].function_or_metric,paired_cases
+v-linker-data-aliases-20261010/key-rows.json,0,json,[45].value,4096
+v-linker-data-aliases-20261010/key-rows.json,0,json,[45].detail,
+v-linker-data-aliases-20261010/key-rows.json,0,json,[46].kind,differential
+v-linker-data-aliases-20261010/key-rows.json,0,json,[46].function_or_metric,differences
+v-linker-data-aliases-20261010/key-rows.json,0,json,[46].value,0
+v-linker-data-aliases-20261010/key-rows.json,0,json,[46].detail,
+v-linker-data-aliases-20261010/key-rows.json,0,json,[47].kind,differential
+v-linker-data-aliases-20261010/key-rows.json,0,json,[47].function_or_metric,image
+v-linker-data-aliases-20261010/key-rows.json,0,json,[47].value,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-linker-data-aliases-20261010/key-rows.json,0,json,[47].detail,
+v-linker-data-aliases-20261010/key-rows.json,0,json,[48].kind,differential
+v-linker-data-aliases-20261010/key-rows.json,0,json,[48].function_or_metric,image_sha256
+v-linker-data-aliases-20261010/key-rows.json,0,json,[48].value,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b
+v-linker-data-aliases-20261010/key-rows.json,0,json,[48].detail,
+v-linker-data-aliases-20261010/key-rows.json,0,json,[49].kind,differential
+v-linker-data-aliases-20261010/key-rows.json,0,json,[49].function_or_metric,native_image
+v-linker-data-aliases-20261010/key-rows.json,0,json,[49].value,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-linker-data-aliases-20261010/key-rows.json,0,json,[49].detail,
+v-linker-data-aliases-20261010/key-rows.json,0,json,[50].kind,differential
+v-linker-data-aliases-20261010/key-rows.json,0,json,[50].function_or_metric,native_image_sha256
+v-linker-data-aliases-20261010/key-rows.json,0,json,[50].value,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-linker-data-aliases-20261010/key-rows.json,0,json,[50].detail,
+v-linker-data-aliases-20261010/key-rows.json,0,json,[51].kind,differential
+v-linker-data-aliases-20261010/key-rows.json,0,json,[51].function_or_metric,plugin_sha256
+v-linker-data-aliases-20261010/key-rows.json,0,json,[51].value,5ae111a9d494996f0ad4335eb71125fafd0796f36df282e12f4687fefb09badf
+v-linker-data-aliases-20261010/key-rows.json,0,json,[51].detail,
+v-linker-data-aliases-20261010/key-rows.json,0,json,[52].kind,differential
+v-linker-data-aliases-20261010/key-rows.json,0,json,[52].function_or_metric,scalar_global_words
+v-linker-data-aliases-20261010/key-rows.json,0,json,[52].value.length,1
+v-linker-data-aliases-20261010/key-rows.json,0,json,[52].value[0],jiffies_64=1
+v-linker-data-aliases-20261010/key-rows.json,0,json,[52].detail,"[""jiffies_64=1""]"
+v-linker-data-aliases-20261010/key-rows.json,0,json,[53].kind,differential
+v-linker-data-aliases-20261010/key-rows.json,0,json,[53].function_or_metric,linker_map
+v-linker-data-aliases-20261010/key-rows.json,0,json,[53].value,/workspaces/canonical/20261006-2d3e88d9f/linker.map
+v-linker-data-aliases-20261010/key-rows.json,0,json,[53].detail,
+v-linker-data-aliases-20261010/key-rows.json,0,json,[54].kind,differential
+v-linker-data-aliases-20261010/key-rows.json,0,json,[54].function_or_metric,linker_map_sha256
+v-linker-data-aliases-20261010/key-rows.json,0,json,[54].value,d364e295ddef5c0c7fa4256e29ec54f4c841e903039cc4edcc839941f8034fe7
+v-linker-data-aliases-20261010/key-rows.json,0,json,[54].detail,
+v-linker-data-aliases-20261010/key-rows.json,0,json,[55].kind,differential
+v-linker-data-aliases-20261010/key-rows.json,0,json,[55].function_or_metric,input_seed_stride
+v-linker-data-aliases-20261010/key-rows.json,0,json,[55].value,65537
+v-linker-data-aliases-20261010/key-rows.json,0,json,[55].detail,
+v-linker-data-aliases-20261010/key-rows.json,0,json,[56].kind,differential
+v-linker-data-aliases-20261010/key-rows.json,0,json,[56].function_or_metric,first_argument_range
+v-linker-data-aliases-20261010/key-rows.json,0,json,[56].value.length,2
+v-linker-data-aliases-20261010/key-rows.json,0,json,[56].value[0],0
+v-linker-data-aliases-20261010/key-rows.json,0,json,[56].value[1],63
+v-linker-data-aliases-20261010/key-rows.json,0,json,[56].detail,"[0, 63]"
+v-linker-data-aliases-20261010/key-rows.json,0,json,[57].kind,independent audit
+v-linker-data-aliases-20261010/key-rows.json,0,json,[57].function_or_metric,result_equals_state
+v-linker-data-aliases-20261010/key-rows.json,0,json,[57].value,4096
+v-linker-data-aliases-20261010/key-rows.json,0,json,[57].detail,every output word equals input word1
+v-linker-data-aliases-20261010/key-rows.json,0,json,[58].kind,independent audit
+v-linker-data-aliases-20261010/key-rows.json,0,json,[58].function_or_metric,distinct_jiffies_states
+v-linker-data-aliases-20261010/key-rows.json,0,json,[58].value,64
+v-linker-data-aliases-20261010/key-rows.json,0,json,[58].detail,"includes0,UINT64_MAX,2^63andwidthedges"
+v-linker-data-aliases-20261010/key-rows.json,0,json,[59].kind,independent audit
+v-linker-data-aliases-20261010/key-rows.json,0,json,[59].function_or_metric,native_body_sha256
+v-linker-data-aliases-20261010/key-rows.json,0,json,[59].value,49814bae91435506066bd8813c38b1691241ae7fa6765c5558884d1a9c152fb6
+v-linker-data-aliases-20261010/key-rows.json,0,json,[59].detail,debugger attachments removed; exact symbolic alias canonicalized
+v-linker-data-aliases-20261010/key-rows.json,0,json,[60].kind,failed differential
+v-linker-data-aliases-20261010/key-rows.json,0,json,[60].function_or_metric,native_completed
+v-linker-data-aliases-20261010/key-rows.json,0,json,[60].value,4096
+v-linker-data-aliases-20261010/key-rows.json,0,json,[60].detail,unlowered ABI attempt
+v-linker-data-aliases-20261010/key-rows.json,0,json,[61].kind,failed differential
+v-linker-data-aliases-20261010/key-rows.json,0,json,[61].function_or_metric,BPF_executed
+v-linker-data-aliases-20261010/key-rows.json,0,json,[61].value,0
+v-linker-data-aliases-20261010/key-rows.json,0,json,[61].detail,R1 bitwise operator &= on pointer prohibited; corrected compiled ABI input
+v-linker-data-aliases-20261010/key-rows.json,0,json,[62].kind,host diagnostic
+v-linker-data-aliases-20261010/key-rows.json,0,json,[62].function_or_metric,aliases
+v-linker-data-aliases-20261010/key-rows.json,0,json,[62].value,2
+v-linker-data-aliases-20261010/key-rows.json,0,json,[62].detail,
+v-linker-data-aliases-20261010/key-rows.json,0,json,[63].kind,host diagnostic
+v-linker-data-aliases-20261010/key-rows.json,0,json,[63].function_or_metric,exclusions
+v-linker-data-aliases-20261010/key-rows.json,0,json,[63].value.length,15
+v-linker-data-aliases-20261010/key-rows.json,0,json,[63].value[0],wrong_width
+v-linker-data-aliases-20261010/key-rows.json,0,json,[63].value[1],expression
+v-linker-data-aliases-20261010/key-rows.json,0,json,[63].value[2],address_literal
+v-linker-data-aliases-20261010/key-rows.json,0,json,[63].value[3],ambiguous
+v-linker-data-aliases-20261010/key-rows.json,0,json,[63].value[4],missing_target
+v-linker-data-aliases-20261010/key-rows.json,0,json,[63].value[5],cycle_a
+v-linker-data-aliases-20261010/key-rows.json,0,json,[63].value[6],cycle_b
+v-linker-data-aliases-20261010/key-rows.json,0,json,[63].value[7],tls_alias
+v-linker-data-aliases-20261010/key-rows.json,0,json,[63].value[8],cpu_alias
+v-linker-data-aliases-20261010/key-rows.json,0,json,[63].value[9],mutable_alias
+v-linker-data-aliases-20261010/key-rows.json,0,json,[63].value[10],defined_alias
+v-linker-data-aliases-20261010/key-rows.json,0,json,[63].value[11],nonzero_size
+v-linker-data-aliases-20261010/key-rows.json,0,json,[63].value[12],bad_columns
+v-linker-data-aliases-20261010/key-rows.json,0,json,[63].value[13],unknown_expression
+v-linker-data-aliases-20261010/key-rows.json,0,json,[63].value[14],weak_alias
+v-linker-data-aliases-20261010/key-rows.json,0,json,[63].detail,"[""wrong_width"", ""expression"", ""address_literal"", ""ambiguous"", ""missing_target"", ""cycle_a"", ""cycle_b"", ""tls_alias"", ""cpu_alias"", ""mutable_alias"", ""defined_alias"", ""nonzero_size"", ""bad_columns"", ""unknown_expression"", ""weak_alias""]"
+v-linker-data-aliases-20261010/key-rows.json,0,json,[64].kind,host diagnostic
+v-linker-data-aliases-20261010/key-rows.json,0,json,[64].function_or_metric,host_pairs
+v-linker-data-aliases-20261010/key-rows.json,0,json,[64].value,260
+v-linker-data-aliases-20261010/key-rows.json,0,json,[64].detail,
+v-linker-data-aliases-20261010/key-rows.json,0,json,[65].kind,host diagnostic
+v-linker-data-aliases-20261010/key-rows.json,0,json,[65].function_or_metric,differences
+v-linker-data-aliases-20261010/key-rows.json,0,json,[65].value,0
+v-linker-data-aliases-20261010/key-rows.json,0,json,[65].detail,
+v-linker-data-aliases-20261010/key-rows.json,0,json,[66].kind,host diagnostic
+v-linker-data-aliases-20261010/key-rows.json,0,json,[66].function_or_metric,repeat_stable
+v-linker-data-aliases-20261010/key-rows.json,0,json,[66].value,true
+v-linker-data-aliases-20261010/key-rows.json,0,json,[66].detail,
+v-linker-data-aliases-20261010/key-rows.json,0,json,[67].kind,host diagnostic
+v-linker-data-aliases-20261010/key-rows.json,0,json,[67].function_or_metric,shared_mutable_storage
+v-linker-data-aliases-20261010/key-rows.json,0,json,[67].value,true
+v-linker-data-aliases-20261010/key-rows.json,0,json,[67].detail,
+v-linker-data-aliases-20261010/manifest.json,0,json,.length,166
+v-linker-data-aliases-20261010/old-reader-option.json,0,json,argv.length,8
+v-linker-data-aliases-20261010/old-reader-option.json,0,json,argv[0],.build/wk-whole-kernel/20261010T162136Z/units
+v-linker-data-aliases-20261010/old-reader-option.json,0,json,argv[1],--input
+v-linker-data-aliases-20261010/old-reader-option.json,0,json,argv[2],results/v-linker-data-aliases-20261010/host/source.ll
+v-linker-data-aliases-20261010/old-reader-option.json,0,json,argv[3],--out
+v-linker-data-aliases-20261010/old-reader-option.json,0,json,argv[4],.build/v-linker-data-aliases-20261010/old-prepare
+v-linker-data-aliases-20261010/old-reader-option.json,0,json,argv[5],--prepare
+v-linker-data-aliases-20261010/old-reader-option.json,0,json,argv[6],--linker-map
+v-linker-data-aliases-20261010/old-reader-option.json,0,json,argv[7],results/v-linker-data-aliases-20261010/host/linker.map
+v-linker-data-aliases-20261010/old-reader-option.json,0,json,rc,1
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,.length,28
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[0].label,6516-before-driver
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[0].argv.length,9
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[0].argv[0],.build/wk-whole-kernel/20261010T162136Z/driver
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[0].argv[1],--input
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[0].argv[2],.build/v-linker-data-aliases-20261010/source/6516.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[0].argv[3],--out
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[0].argv[4],.build/v-linker-data-aliases-20261010/6516-before/driver.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[0].argv[5],--entry
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[0].argv[6],jiffies_read
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[0].argv[7],--btf
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[0].argv[8],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[0].rc,0
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[1].label,6516-before-idioms
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[1].argv.length,8
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[1].argv[0],opt-18
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[1].argv[1],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/sections.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[1].argv[2],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/clamp.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[1].argv[3],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/fences.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[1].argv[4],"-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[1].argv[5],.build/v-linker-data-aliases-20261010/6516-before/driver.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[1].argv[6],-o
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[1].argv[7],.build/v-linker-data-aliases-20261010/6516-before/idioms.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[1].rc,0
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[2].label,6516-before-assembly
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[2].argv.length,7
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[2].argv[0],opt-18
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[2].argv[1],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/kop-bindings.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[2].argv[2],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/assembly.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[2].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[2].argv[4],.build/v-linker-data-aliases-20261010/6516-before/idioms.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[2].argv[5],-o
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[2].argv[6],.build/v-linker-data-aliases-20261010/6516-before/assembly.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[2].rc,0
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[3].label,6516-before-optimize
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[3].argv.length,19
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[3].argv[0],opt-18
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[3].argv[1],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/assembly.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[3].argv[2],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/memory.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[3].argv[3],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/bounds.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[3].argv[4],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/cttz.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[3].argv[5],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/returns.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[3].argv[6],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/induction.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[3].argv[7],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/loop-counts.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[3].argv[8],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/offsets.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[3].argv[9],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/scaled.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[3].argv[10],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/rounded.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[3].argv[11],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/identities.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[3].argv[12],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/roundtrips.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[3].argv[13],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/tables.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[3].argv[14],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/scalar-switches.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[3].argv[15],"-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[3].argv[16],.build/v-linker-data-aliases-20261010/6516-before/assembly.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[3].argv[17],-o
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[3].argv[18],.build/v-linker-data-aliases-20261010/6516-before/optimize.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[3].rc,0
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[4].label,6516-before-types
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[4].argv.length,11
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[4].argv[0],opt-18
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[4].argv[1],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/types.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[4].argv[2],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/abi.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[4].argv[3],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/arg-packets.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[4].argv[4],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/subprograms.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[4].argv[5],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/fences.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[4].argv[6],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/wide-integers.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[4].argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[4].argv[8],.build/v-linker-data-aliases-20261010/6516-before/optimize.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[4].argv[9],-o
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[4].argv[10],.build/v-linker-data-aliases-20261010/6516-before/types.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[4].rc,0
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[5].label,6516-before-assembly-requirements
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[5].argv.length,6
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[5].argv[0],opt-18
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[5].argv[1],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/assembly.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[5].argv[2],"-passes=p-x86-require-lowered,verify"
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[5].argv[3],.build/v-linker-data-aliases-20261010/6516-before/types.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[5].argv[4],-o
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[5].argv[5],.build/v-linker-data-aliases-20261010/6516-before/assembly-requirements.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[5].rc,0
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[6].label,6516-before-codegen
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[6].argv.length,7
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[6].argv[0],llc-18
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[6].argv[1],-mtriple=bpf
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[6].argv[2],-mcpu=v3
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[6].argv[3],-filetype=obj
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[6].argv[4],.build/v-linker-data-aliases-20261010/6516-before/assembly-requirements.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[6].argv[5],-o
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[6].argv[6],.build/v-linker-data-aliases-20261010/6516-before/program.o
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[6].rc,0
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[7].label,6516-after-driver
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[7].argv.length,9
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[7].argv[0],.build/wk-whole-kernel/20261010T162136Z/driver
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[7].argv[1],--input
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[7].argv[2],.build/v-linker-data-aliases-20261010/after-source/6516.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[7].argv[3],--out
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[7].argv[4],.build/v-linker-data-aliases-20261010/6516-after/driver.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[7].argv[5],--entry
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[7].argv[6],jiffies_read
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[7].argv[7],--btf
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[7].argv[8],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[7].rc,0
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[8].label,6516-after-idioms
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[8].argv.length,8
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[8].argv[0],opt-18
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[8].argv[1],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/sections.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[8].argv[2],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/clamp.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[8].argv[3],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/fences.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[8].argv[4],"-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[8].argv[5],.build/v-linker-data-aliases-20261010/6516-after/driver.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[8].argv[6],-o
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[8].argv[7],.build/v-linker-data-aliases-20261010/6516-after/idioms.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[8].rc,0
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[9].label,6516-after-assembly
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[9].argv.length,7
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[9].argv[0],opt-18
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[9].argv[1],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/kop-bindings.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[9].argv[2],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/assembly.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[9].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[9].argv[4],.build/v-linker-data-aliases-20261010/6516-after/idioms.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[9].argv[5],-o
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[9].argv[6],.build/v-linker-data-aliases-20261010/6516-after/assembly.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[9].rc,0
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[10].label,6516-after-optimize
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[10].argv.length,19
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[10].argv[0],opt-18
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[10].argv[1],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/assembly.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[10].argv[2],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/memory.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[10].argv[3],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/bounds.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[10].argv[4],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/cttz.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[10].argv[5],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/returns.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[10].argv[6],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/induction.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[10].argv[7],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/loop-counts.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[10].argv[8],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/offsets.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[10].argv[9],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/scaled.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[10].argv[10],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/rounded.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[10].argv[11],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/identities.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[10].argv[12],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/roundtrips.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[10].argv[13],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/tables.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[10].argv[14],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/scalar-switches.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[10].argv[15],"-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[10].argv[16],.build/v-linker-data-aliases-20261010/6516-after/assembly.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[10].argv[17],-o
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[10].argv[18],.build/v-linker-data-aliases-20261010/6516-after/optimize.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[10].rc,0
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[11].label,6516-after-types
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[11].argv.length,11
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[11].argv[0],opt-18
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[11].argv[1],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/types.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[11].argv[2],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/abi.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[11].argv[3],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/arg-packets.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[11].argv[4],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/subprograms.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[11].argv[5],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/fences.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[11].argv[6],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/wide-integers.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[11].argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[11].argv[8],.build/v-linker-data-aliases-20261010/6516-after/optimize.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[11].argv[9],-o
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[11].argv[10],.build/v-linker-data-aliases-20261010/6516-after/types.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[11].rc,0
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[12].label,6516-after-assembly-requirements
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[12].argv.length,6
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[12].argv[0],opt-18
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[12].argv[1],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/assembly.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[12].argv[2],"-passes=p-x86-require-lowered,verify"
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[12].argv[3],.build/v-linker-data-aliases-20261010/6516-after/types.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[12].argv[4],-o
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[12].argv[5],.build/v-linker-data-aliases-20261010/6516-after/assembly-requirements.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[12].rc,0
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[13].label,6516-after-codegen
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[13].argv.length,7
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[13].argv[0],llc-18
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[13].argv[1],-mtriple=bpf
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[13].argv[2],-mcpu=v3
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[13].argv[3],-filetype=obj
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[13].argv[4],.build/v-linker-data-aliases-20261010/6516-after/assembly-requirements.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[13].argv[5],-o
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[13].argv[6],.build/v-linker-data-aliases-20261010/6516-after/program.o
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[13].rc,0
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[14].label,8989-before-driver
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[14].argv.length,9
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[14].argv[0],.build/wk-whole-kernel/20261010T162136Z/driver
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[14].argv[1],--input
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[14].argv[2],.build/v-linker-data-aliases-20261010/source/8989.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[14].argv[3],--out
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[14].argv[4],.build/v-linker-data-aliases-20261010/8989-before/driver.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[14].argv[5],--entry
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[14].argv[6],bpf_jiffies64
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[14].argv[7],--btf
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[14].argv[8],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[14].rc,0
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[15].label,8989-before-idioms
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[15].argv.length,8
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[15].argv[0],opt-18
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[15].argv[1],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/sections.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[15].argv[2],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/clamp.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[15].argv[3],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/fences.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[15].argv[4],"-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[15].argv[5],.build/v-linker-data-aliases-20261010/8989-before/driver.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[15].argv[6],-o
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[15].argv[7],.build/v-linker-data-aliases-20261010/8989-before/idioms.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[15].rc,0
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[16].label,8989-before-assembly
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[16].argv.length,7
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[16].argv[0],opt-18
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[16].argv[1],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/kop-bindings.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[16].argv[2],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/assembly.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[16].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[16].argv[4],.build/v-linker-data-aliases-20261010/8989-before/idioms.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[16].argv[5],-o
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[16].argv[6],.build/v-linker-data-aliases-20261010/8989-before/assembly.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[16].rc,0
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[17].label,8989-before-optimize
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[17].argv.length,19
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[17].argv[0],opt-18
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[17].argv[1],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/assembly.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[17].argv[2],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/memory.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[17].argv[3],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/bounds.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[17].argv[4],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/cttz.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[17].argv[5],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/returns.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[17].argv[6],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/induction.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[17].argv[7],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/loop-counts.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[17].argv[8],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/offsets.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[17].argv[9],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/scaled.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[17].argv[10],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/rounded.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[17].argv[11],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/identities.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[17].argv[12],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/roundtrips.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[17].argv[13],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/tables.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[17].argv[14],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/scalar-switches.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[17].argv[15],"-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[17].argv[16],.build/v-linker-data-aliases-20261010/8989-before/assembly.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[17].argv[17],-o
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[17].argv[18],.build/v-linker-data-aliases-20261010/8989-before/optimize.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[17].rc,0
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[18].label,8989-before-types
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[18].argv.length,11
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[18].argv[0],opt-18
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[18].argv[1],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/types.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[18].argv[2],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/abi.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[18].argv[3],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/arg-packets.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[18].argv[4],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/subprograms.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[18].argv[5],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/fences.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[18].argv[6],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/wide-integers.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[18].argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[18].argv[8],.build/v-linker-data-aliases-20261010/8989-before/optimize.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[18].argv[9],-o
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[18].argv[10],.build/v-linker-data-aliases-20261010/8989-before/types.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[18].rc,0
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[19].label,8989-before-assembly-requirements
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[19].argv.length,6
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[19].argv[0],opt-18
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[19].argv[1],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/assembly.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[19].argv[2],"-passes=p-x86-require-lowered,verify"
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[19].argv[3],.build/v-linker-data-aliases-20261010/8989-before/types.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[19].argv[4],-o
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[19].argv[5],.build/v-linker-data-aliases-20261010/8989-before/assembly-requirements.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[19].rc,0
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[20].label,8989-before-codegen
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[20].argv.length,7
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[20].argv[0],llc-18
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[20].argv[1],-mtriple=bpf
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[20].argv[2],-mcpu=v3
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[20].argv[3],-filetype=obj
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[20].argv[4],.build/v-linker-data-aliases-20261010/8989-before/assembly-requirements.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[20].argv[5],-o
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[20].argv[6],.build/v-linker-data-aliases-20261010/8989-before/program.o
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[20].rc,0
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[21].label,8989-after-driver
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[21].argv.length,9
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[21].argv[0],.build/wk-whole-kernel/20261010T162136Z/driver
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[21].argv[1],--input
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[21].argv[2],.build/v-linker-data-aliases-20261010/after-source/8989.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[21].argv[3],--out
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[21].argv[4],.build/v-linker-data-aliases-20261010/8989-after/driver.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[21].argv[5],--entry
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[21].argv[6],bpf_jiffies64
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[21].argv[7],--btf
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[21].argv[8],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[21].rc,0
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[22].label,8989-after-idioms
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[22].argv.length,8
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[22].argv[0],opt-18
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[22].argv[1],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/sections.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[22].argv[2],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/clamp.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[22].argv[3],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/fences.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[22].argv[4],"-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[22].argv[5],.build/v-linker-data-aliases-20261010/8989-after/driver.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[22].argv[6],-o
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[22].argv[7],.build/v-linker-data-aliases-20261010/8989-after/idioms.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[22].rc,0
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[23].label,8989-after-assembly
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[23].argv.length,7
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[23].argv[0],opt-18
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[23].argv[1],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/kop-bindings.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[23].argv[2],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/assembly.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[23].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[23].argv[4],.build/v-linker-data-aliases-20261010/8989-after/idioms.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[23].argv[5],-o
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[23].argv[6],.build/v-linker-data-aliases-20261010/8989-after/assembly.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[23].rc,0
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[24].label,8989-after-optimize
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[24].argv.length,19
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[24].argv[0],opt-18
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[24].argv[1],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/assembly.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[24].argv[2],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/memory.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[24].argv[3],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/bounds.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[24].argv[4],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/cttz.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[24].argv[5],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/returns.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[24].argv[6],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/induction.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[24].argv[7],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/loop-counts.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[24].argv[8],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/offsets.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[24].argv[9],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/scaled.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[24].argv[10],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/rounded.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[24].argv[11],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/identities.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[24].argv[12],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/roundtrips.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[24].argv[13],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/tables.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[24].argv[14],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/scalar-switches.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[24].argv[15],"-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[24].argv[16],.build/v-linker-data-aliases-20261010/8989-after/assembly.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[24].argv[17],-o
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[24].argv[18],.build/v-linker-data-aliases-20261010/8989-after/optimize.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[24].rc,0
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[25].label,8989-after-types
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[25].argv.length,11
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[25].argv[0],opt-18
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[25].argv[1],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/types.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[25].argv[2],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/abi.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[25].argv[3],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/arg-packets.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[25].argv[4],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/subprograms.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[25].argv[5],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/fences.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[25].argv[6],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/wide-integers.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[25].argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[25].argv[8],.build/v-linker-data-aliases-20261010/8989-after/optimize.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[25].argv[9],-o
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[25].argv[10],.build/v-linker-data-aliases-20261010/8989-after/types.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[25].rc,0
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[26].label,8989-after-assembly-requirements
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[26].argv.length,6
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[26].argv[0],opt-18
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[26].argv[1],-load-pass-plugin=.build/wk-whole-kernel/20261010T162136Z/assembly.so
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[26].argv[2],"-passes=p-x86-require-lowered,verify"
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[26].argv[3],.build/v-linker-data-aliases-20261010/8989-after/types.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[26].argv[4],-o
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[26].argv[5],.build/v-linker-data-aliases-20261010/8989-after/assembly-requirements.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[26].rc,0
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[27].label,8989-after-codegen
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[27].argv.length,7
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[27].argv[0],llc-18
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[27].argv[1],-mtriple=bpf
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[27].argv[2],-mcpu=v3
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[27].argv[3],-filetype=obj
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[27].argv[4],.build/v-linker-data-aliases-20261010/8989-after/assembly-requirements.bc
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[27].argv[5],-o
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[27].argv[6],.build/v-linker-data-aliases-20261010/8989-after/program.o
+v-linker-data-aliases-20261010/scoped-commands.json,0,json,[27].rc,0
+v-linker-data-aliases-20261010/scoped-environment.json,0,json,EBPFOS_TYPE_BTF,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+v-linker-data-aliases-20261010/scoped-environment.json,0,json,EBPFOS_STATIC_CALL_BTF,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+v-linker-data-aliases-20261010/scoped-environment.json,0,json,EBPFOS_ASM_FILES_FEATURES,/workspaces/canonical/20261006-2d3e88d9f/feature-bits.tsv
+v-linker-data-aliases-20261010/scoped-environment.json,0,json,P_X86_TABLE,/workspaces/canonical/20261006-2d3e88d9f/p-source-table.tsv
+v-linker-data-aliases-20261010/selection-controls.log,3,observation,text,Ran 1 test in 0.084s
+v-linker-data-aliases-20261010/selection-controls.log,5,observation,text,OK
+v-linker-data-aliases-20261010/snapshot-interface.json,0,json,old_cli_rejected,true
+v-linker-data-aliases-20261010/snapshot-interface.json,0,json,old_snapshot_map,null
+v-linker-data-aliases-20261010/snapshot-interface.json,0,json,fresh_map,/workspaces/canonical/20261006-2d3e88d9f/linker.map
+v-linker-data-aliases-20261010/snapshot-interface.json,0,json,new_snapshot_map,/workspaces/canonical/20261006-2d3e88d9f/linker.map
+v-linker-data-aliases-20261010/source-body-integrity.json,0,json,native_source_body_equal,true
+v-linker-data-aliases-20261010/source-body-integrity.json,0,json,storage_alias,jiffies=jiffies_64
+v-linker-data-aliases-20261010/source-body-integrity.json,0,json,body,"%2 = load volatile i64, ptr @jiffies_64, align 64
+  ret i64 %2"
+v-linker-data-aliases-20261010/source-body-integrity.json,0,json,sha256,49814bae91435506066bd8813c38b1691241ae7fa6765c5558884d1a9c152fb6
+v-linker-data-aliases-20261010/stock/6516-after.json,0,json,rc,0
+v-linker-data-aliases-20261010/stock/6516-after.json,0,json,errno,22
+v-linker-data-aliases-20261010/stock/6516-after.json,0,json,stage,load
+v-linker-data-aliases-20261010/stock/6516-after.json,0,json,load_instructions,7
+v-linker-data-aliases-20261010/stock/6516-after.json,0,json,global_functions,2
+v-linker-data-aliases-20261010/stock/6516-before.json,0,json,rc,-2
+v-linker-data-aliases-20261010/stock/6516-before.json,0,json,errno,2
+v-linker-data-aliases-20261010/stock/6516-before.json,0,json,stage,open
+v-linker-data-aliases-20261010/stock/6516-before.json,0,json,load_instructions,0
+v-linker-data-aliases-20261010/stock/6516-before.json,0,json,global_functions,0
+v-linker-data-aliases-20261010/stock/8989-after.json,0,json,rc,0
+v-linker-data-aliases-20261010/stock/8989-after.json,0,json,errno,22
+v-linker-data-aliases-20261010/stock/8989-after.json,0,json,stage,load
+v-linker-data-aliases-20261010/stock/8989-after.json,0,json,load_instructions,26
+v-linker-data-aliases-20261010/stock/8989-after.json,0,json,global_functions,2
+v-linker-data-aliases-20261010/stock/8989-before.json,0,json,rc,-2
+v-linker-data-aliases-20261010/stock/8989-before.json,0,json,errno,2
+v-linker-data-aliases-20261010/stock/8989-before.json,0,json,stage,open
+v-linker-data-aliases-20261010/stock/8989-before.json,0,json,load_instructions,0
+v-linker-data-aliases-20261010/stock/8989-before.json,0,json,global_functions,0
+v-linker-data-aliases-20261010/stock/command.json,0,json,argv.length,18
+v-linker-data-aliases-20261010/stock/command.json,0,json,argv[0],qemu-system-x86_64
+v-linker-data-aliases-20261010/stock/command.json,0,json,argv[1],-enable-kvm
+v-linker-data-aliases-20261010/stock/command.json,0,json,argv[2],-cpu
+v-linker-data-aliases-20261010/stock/command.json,0,json,argv[3],host
+v-linker-data-aliases-20261010/stock/command.json,0,json,argv[4],-m
+v-linker-data-aliases-20261010/stock/command.json,0,json,argv[5],2048
+v-linker-data-aliases-20261010/stock/command.json,0,json,argv[6],-smp
+v-linker-data-aliases-20261010/stock/command.json,0,json,argv[7],4
+v-linker-data-aliases-20261010/stock/command.json,0,json,argv[8],-kernel
+v-linker-data-aliases-20261010/stock/command.json,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-linker-data-aliases-20261010/stock/command.json,0,json,argv[10],-initrd
+v-linker-data-aliases-20261010/stock/command.json,0,json,argv[11],/workspaces/repository/.build/v-linker-data-aliases-20261010/relational-complete-stock-initramfs.gz
+v-linker-data-aliases-20261010/stock/command.json,0,json,argv[12],-append
+v-linker-data-aliases-20261010/stock/command.json,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-linker-data-aliases-20261010/stock/command.json,0,json,argv[14],-nographic
+v-linker-data-aliases-20261010/stock/command.json,0,json,argv[15],-no-reboot
+v-linker-data-aliases-20261010/stock/command.json,0,json,argv[16],-monitor
+v-linker-data-aliases-20261010/stock/command.json,0,json,argv[17],none
+v-linker-data-aliases-20261010/stock/guest-logs.tar.gz:./8989-after.json,0,json,rc,0
+v-linker-data-aliases-20261010/stock/guest-logs.tar.gz:./8989-after.json,0,json,errno,22
+v-linker-data-aliases-20261010/stock/guest-logs.tar.gz:./8989-after.json,0,json,stage,load
+v-linker-data-aliases-20261010/stock/guest-logs.tar.gz:./8989-after.json,0,json,load_instructions,26
+v-linker-data-aliases-20261010/stock/guest-logs.tar.gz:./8989-after.json,0,json,global_functions,2
+v-linker-data-aliases-20261010/stock/guest-logs.tar.gz:./8989-before.json,0,json,rc,-2
+v-linker-data-aliases-20261010/stock/guest-logs.tar.gz:./8989-before.json,0,json,errno,2
+v-linker-data-aliases-20261010/stock/guest-logs.tar.gz:./8989-before.json,0,json,stage,open
+v-linker-data-aliases-20261010/stock/guest-logs.tar.gz:./8989-before.json,0,json,load_instructions,0
+v-linker-data-aliases-20261010/stock/guest-logs.tar.gz:./8989-before.json,0,json,global_functions,0
+v-linker-data-aliases-20261010/stock/guest-logs.tar.gz:./6516-after.json,0,json,rc,0
+v-linker-data-aliases-20261010/stock/guest-logs.tar.gz:./6516-after.json,0,json,errno,22
+v-linker-data-aliases-20261010/stock/guest-logs.tar.gz:./6516-after.json,0,json,stage,load
+v-linker-data-aliases-20261010/stock/guest-logs.tar.gz:./6516-after.json,0,json,load_instructions,7
+v-linker-data-aliases-20261010/stock/guest-logs.tar.gz:./6516-after.json,0,json,global_functions,2
+v-linker-data-aliases-20261010/stock/guest-logs.tar.gz:./6516-before.json,0,json,rc,-2
+v-linker-data-aliases-20261010/stock/guest-logs.tar.gz:./6516-before.json,0,json,errno,2
+v-linker-data-aliases-20261010/stock/guest-logs.tar.gz:./6516-before.json,0,json,stage,open
+v-linker-data-aliases-20261010/stock/guest-logs.tar.gz:./6516-before.json,0,json,load_instructions,0
+v-linker-data-aliases-20261010/stock/guest-logs.tar.gz:./6516-before.json,0,json,global_functions,0
+v-linker-data-aliases-20261010.tar.gz:artifact-counts,0,json,regular_files,179
+v-linker-data-aliases-20261010.tar.gz:artifact-counts,0,json,member_bytes,14440442
+v-linker-data-aliases-20261010.tar.gz:artifact-counts,0,json,extensions..log,80
+v-linker-data-aliases-20261010.tar.gz:artifact-counts,0,json,extensions..gz,9
+v-linker-data-aliases-20261010.tar.gz:artifact-counts,0,json,extensions..o,7
+v-linker-data-aliases-20261010.tar.gz:artifact-counts,0,json,extensions..json,28
+v-linker-data-aliases-20261010.tar.gz:artifact-counts,0,json,extensions..py,8
+v-linker-data-aliases-20261010.tar.gz:artifact-counts,0,json,extensions.[no suffix],7
+v-linker-data-aliases-20261010.tar.gz:artifact-counts,0,json,extensions..bc,9
+v-linker-data-aliases-20261010.tar.gz:artifact-counts,0,json,extensions..so,4
+v-linker-data-aliases-20261010.tar.gz:artifact-counts,0,json,extensions..map,2
+v-linker-data-aliases-20261010.tar.gz:artifact-counts,0,json,extensions..ll,2
+v-linker-data-aliases-20261010.tar.gz:artifact-counts,0,json,extensions..tsv,2
+v-linker-data-aliases-20261010.tar.gz:artifact-counts,0,json,extensions..c,1
+v-linker-data-aliases-20261010.tar.gz:artifact-counts,0,json,extensions..cpp,3
+v-linker-data-aliases-20261010.tar.gz:artifact-counts,0,json,extensions..h,1
+v-linker-data-aliases-20261010.tar.gz:artifact-counts,0,json,extensions..libbpf,8
+v-linker-data-aliases-20261010.tar.gz:artifact-counts,0,json,extensions..verifier,8
+v-linker-data-aliases-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,7
+v-linker-data-aliases-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,4
