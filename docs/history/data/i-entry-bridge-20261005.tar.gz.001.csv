@@ -4640,6 +4640,7 @@ i-entry-bridge-20261005/scalar-slot-metadata-attempt/outcomes.tsv,0,json,columns
 i-entry-bridge-20261005/scalar-slot-metadata-attempt/outcomes.tsv,0,json,columns[3],detail
 i-entry-bridge-20261005/scalar-slot-metadata-attempt/outcomes.tsv,0,json,malformed_rows,0
 i-entry-bridge-20261005/scalar-slot-metadata-attempt/outcomes.tsv,0,json,header_recognized,true
+i-entry-bridge-20261005/scalar-slot-metadata-attempt/outcomes.tsv,0,json,preface.length,0
 i-entry-bridge-20261005/scalar-slot-metadata-attempt/outcomes.tsv,0,json,schema_known,true
 i-entry-bridge-20261005/scalar-slot-metadata-attempt/outcomes.tsv,0,json,schema_source,named header
 i-entry-bridge-20261005/scalar-slot-metadata-attempt/outcomes.tsv,0,json,counts.first_failure_stage.slot,896
@@ -7749,4 +7750,3 @@ i-entry-bridge-20261005/scalar-slot-metadata-attempt/outcomes.tsv,0,json,outcome
 i-entry-bridge-20261005/scalar-slot-metadata-attempt/outcomes.tsv,0,json,outcomes[965].first_failure,
 i-entry-bridge-20261005/scalar-slot-metadata-attempt/outcomes.tsv,0,json,outcomes[966].function,uprobe_end_dup_mmap
 i-entry-bridge-20261005/scalar-slot-metadata-attempt/outcomes.tsv,0,json,outcomes[966].first_failure_stage,
-i-entry-bridge-20261005/scalar-slot-metadata-attempt/outcomes.tsv,0,json,outcomes[966].first_failure,

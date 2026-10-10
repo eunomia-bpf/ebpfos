@@ -300,6 +300,7 @@ lk-indirect-import-20261005/provider-controls/calls.tsv,0,json,columns[1],callee
 lk-indirect-import-20261005/provider-controls/calls.tsv,0,json,columns[2],kind
 lk-indirect-import-20261005/provider-controls/calls.tsv,0,json,malformed_rows,0
 lk-indirect-import-20261005/provider-controls/calls.tsv,0,json,header_recognized,true
+lk-indirect-import-20261005/provider-controls/calls.tsv,0,json,preface.length,0
 lk-indirect-import-20261005/provider-controls/calls.tsv,0,json,schema_known,true
 lk-indirect-import-20261005/provider-controls/calls.tsv,0,json,schema_source,named header
 lk-indirect-import-20261005/provider-controls/calls.tsv,0,json,counts.kind.component_entry_pending,1
@@ -323,6 +324,7 @@ lk-indirect-import-20261005/layout.tsv,0,json,columns[3],policy
 lk-indirect-import-20261005/layout.tsv,0,json,columns[4],reachability
 lk-indirect-import-20261005/layout.tsv,0,json,malformed_rows,0
 lk-indirect-import-20261005/layout.tsv,0,json,header_recognized,true
+lk-indirect-import-20261005/layout.tsv,0,json,preface.length,0
 lk-indirect-import-20261005/layout.tsv,0,json,schema_known,true
 lk-indirect-import-20261005/layout.tsv,0,json,schema_source,named header
 lk-indirect-import-20261005/layout.tsv,0,json,outcomes.length,0
@@ -346,6 +348,7 @@ lk-indirect-import-20261005/direct-controls/image-native-calls.tsv,0,json,column
 lk-indirect-import-20261005/direct-controls/image-native-calls.tsv,0,json,columns[2],kind
 lk-indirect-import-20261005/direct-controls/image-native-calls.tsv,0,json,malformed_rows,0
 lk-indirect-import-20261005/direct-controls/image-native-calls.tsv,0,json,header_recognized,true
+lk-indirect-import-20261005/direct-controls/image-native-calls.tsv,0,json,preface.length,0
 lk-indirect-import-20261005/direct-controls/image-native-calls.tsv,0,json,schema_known,true
 lk-indirect-import-20261005/direct-controls/image-native-calls.tsv,0,json,schema_source,named header
 lk-indirect-import-20261005/direct-controls/image-native-calls.tsv,0,json,counts.kind.component_entry_pending,1
@@ -913,6 +916,7 @@ lk-indirect-import-20261005/execution-kvm/test-returns.tsv,0,json,columns[0],col
 lk-indirect-import-20261005/execution-kvm/test-returns.tsv,0,json,columns[1],column_2
 lk-indirect-import-20261005/execution-kvm/test-returns.tsv,0,json,malformed_rows,0
 lk-indirect-import-20261005/execution-kvm/test-returns.tsv,0,json,header_recognized,false
+lk-indirect-import-20261005/execution-kvm/test-returns.tsv,0,json,preface.length,0
 lk-indirect-import-20261005/execution-kvm/test-returns.tsv,0,json,schema_known,false
 lk-indirect-import-20261005/execution-kvm/test-returns.tsv,0,json,schema_source,unknown
 lk-indirect-import-20261005/execution-kvm/test-returns.tsv,0,json,outcomes.length,0
@@ -943,6 +947,7 @@ lk-indirect-import-20261005/kvm/test-returns.tsv,0,json,columns[0],column_1
 lk-indirect-import-20261005/kvm/test-returns.tsv,0,json,columns[1],column_2
 lk-indirect-import-20261005/kvm/test-returns.tsv,0,json,malformed_rows,0
 lk-indirect-import-20261005/kvm/test-returns.tsv,0,json,header_recognized,false
+lk-indirect-import-20261005/kvm/test-returns.tsv,0,json,preface.length,0
 lk-indirect-import-20261005/kvm/test-returns.tsv,0,json,schema_known,false
 lk-indirect-import-20261005/kvm/test-returns.tsv,0,json,schema_source,unknown
 lk-indirect-import-20261005/kvm/test-returns.tsv,0,json,outcomes.length,0
@@ -980,6 +985,7 @@ lk-indirect-import-20261005/inventory.tsv,0,json,columns.length,1
 lk-indirect-import-20261005/inventory.tsv,0,json,columns[0],function
 lk-indirect-import-20261005/inventory.tsv,0,json,malformed_rows,0
 lk-indirect-import-20261005/inventory.tsv,0,json,header_recognized,true
+lk-indirect-import-20261005/inventory.tsv,0,json,preface.length,0
 lk-indirect-import-20261005/inventory.tsv,0,json,schema_known,true
 lk-indirect-import-20261005/inventory.tsv,0,json,schema_source,named header
 lk-indirect-import-20261005/inventory.tsv,0,json,outcomes.length,0
@@ -1001,6 +1007,7 @@ lk-indirect-import-20261005/member-controls/explicit-static-layout.tsv,0,json,co
 lk-indirect-import-20261005/member-controls/explicit-static-layout.tsv,0,json,columns[4],reachability
 lk-indirect-import-20261005/member-controls/explicit-static-layout.tsv,0,json,malformed_rows,0
 lk-indirect-import-20261005/member-controls/explicit-static-layout.tsv,0,json,header_recognized,true
+lk-indirect-import-20261005/member-controls/explicit-static-layout.tsv,0,json,preface.length,0
 lk-indirect-import-20261005/member-controls/explicit-static-layout.tsv,0,json,schema_known,true
 lk-indirect-import-20261005/member-controls/explicit-static-layout.tsv,0,json,schema_source,named header
 lk-indirect-import-20261005/member-controls/explicit-static-layout.tsv,0,json,outcomes.length,0
@@ -1031,6 +1038,7 @@ lk-indirect-import-20261005/member-controls/static-calls.tsv,0,json,columns[1],c
 lk-indirect-import-20261005/member-controls/static-calls.tsv,0,json,columns[2],kind
 lk-indirect-import-20261005/member-controls/static-calls.tsv,0,json,malformed_rows,0
 lk-indirect-import-20261005/member-controls/static-calls.tsv,0,json,header_recognized,true
+lk-indirect-import-20261005/member-controls/static-calls.tsv,0,json,preface.length,0
 lk-indirect-import-20261005/member-controls/static-calls.tsv,0,json,schema_known,true
 lk-indirect-import-20261005/member-controls/static-calls.tsv,0,json,schema_source,named header
 lk-indirect-import-20261005/member-controls/static-calls.tsv,0,json,counts.kind.indirect_or_machine,1
@@ -1056,6 +1064,7 @@ lk-indirect-import-20261005/member-controls/global-calls.tsv,0,json,columns[1],c
 lk-indirect-import-20261005/member-controls/global-calls.tsv,0,json,columns[2],kind
 lk-indirect-import-20261005/member-controls/global-calls.tsv,0,json,malformed_rows,0
 lk-indirect-import-20261005/member-controls/global-calls.tsv,0,json,header_recognized,true
+lk-indirect-import-20261005/member-controls/global-calls.tsv,0,json,preface.length,0
 lk-indirect-import-20261005/member-controls/global-calls.tsv,0,json,schema_known,true
 lk-indirect-import-20261005/member-controls/global-calls.tsv,0,json,schema_source,named header
 lk-indirect-import-20261005/member-controls/global-calls.tsv,0,json,counts.kind.indirect_or_machine,1
@@ -1088,6 +1097,7 @@ lk-indirect-import-20261005/member-controls/explicit-static-inventory.tsv,0,json
 lk-indirect-import-20261005/member-controls/explicit-static-inventory.tsv,0,json,columns[9],component_entry
 lk-indirect-import-20261005/member-controls/explicit-static-inventory.tsv,0,json,malformed_rows,0
 lk-indirect-import-20261005/member-controls/explicit-static-inventory.tsv,0,json,header_recognized,true
+lk-indirect-import-20261005/member-controls/explicit-static-inventory.tsv,0,json,preface.length,0
 lk-indirect-import-20261005/member-controls/explicit-static-inventory.tsv,0,json,schema_known,true
 lk-indirect-import-20261005/member-controls/explicit-static-inventory.tsv,0,json,schema_source,named header
 lk-indirect-import-20261005/member-controls/explicit-static-inventory.tsv,0,json,outcomes.length,0
@@ -1132,6 +1142,7 @@ lk-indirect-import-20261005/member-controls/mixed-calls.tsv,0,json,columns[1],ca
 lk-indirect-import-20261005/member-controls/mixed-calls.tsv,0,json,columns[2],kind
 lk-indirect-import-20261005/member-controls/mixed-calls.tsv,0,json,malformed_rows,0
 lk-indirect-import-20261005/member-controls/mixed-calls.tsv,0,json,header_recognized,true
+lk-indirect-import-20261005/member-controls/mixed-calls.tsv,0,json,preface.length,0
 lk-indirect-import-20261005/member-controls/mixed-calls.tsv,0,json,schema_known,true
 lk-indirect-import-20261005/member-controls/mixed-calls.tsv,0,json,schema_source,named header
 lk-indirect-import-20261005/member-controls/mixed-calls.tsv,0,json,counts.kind.indirect_or_machine,1
@@ -1153,6 +1164,7 @@ lk-indirect-import-20261005/member-controls/explicit-static-calls.tsv,0,json,col
 lk-indirect-import-20261005/member-controls/explicit-static-calls.tsv,0,json,columns[2],kind
 lk-indirect-import-20261005/member-controls/explicit-static-calls.tsv,0,json,malformed_rows,0
 lk-indirect-import-20261005/member-controls/explicit-static-calls.tsv,0,json,header_recognized,true
+lk-indirect-import-20261005/member-controls/explicit-static-calls.tsv,0,json,preface.length,0
 lk-indirect-import-20261005/member-controls/explicit-static-calls.tsv,0,json,schema_known,true
 lk-indirect-import-20261005/member-controls/explicit-static-calls.tsv,0,json,schema_source,named header
 lk-indirect-import-20261005/member-controls/explicit-static-calls.tsv,0,json,counts.kind.indirect_or_machine,1
@@ -1185,6 +1197,7 @@ lk-indirect-import-20261005/member-controls/static-inventory.tsv,0,json,columns[
 lk-indirect-import-20261005/member-controls/static-inventory.tsv,0,json,columns[9],component_entry
 lk-indirect-import-20261005/member-controls/static-inventory.tsv,0,json,malformed_rows,0
 lk-indirect-import-20261005/member-controls/static-inventory.tsv,0,json,header_recognized,true
+lk-indirect-import-20261005/member-controls/static-inventory.tsv,0,json,preface.length,0
 lk-indirect-import-20261005/member-controls/static-inventory.tsv,0,json,schema_known,true
 lk-indirect-import-20261005/member-controls/static-inventory.tsv,0,json,schema_source,named header
 lk-indirect-import-20261005/member-controls/static-inventory.tsv,0,json,outcomes.length,0
@@ -1236,6 +1249,7 @@ lk-indirect-import-20261005/member-controls/global-inventory.tsv,0,json,columns[
 lk-indirect-import-20261005/member-controls/global-inventory.tsv,0,json,columns[9],component_entry
 lk-indirect-import-20261005/member-controls/global-inventory.tsv,0,json,malformed_rows,0
 lk-indirect-import-20261005/member-controls/global-inventory.tsv,0,json,header_recognized,true
+lk-indirect-import-20261005/member-controls/global-inventory.tsv,0,json,preface.length,0
 lk-indirect-import-20261005/member-controls/global-inventory.tsv,0,json,schema_known,true
 lk-indirect-import-20261005/member-controls/global-inventory.tsv,0,json,schema_source,named header
 lk-indirect-import-20261005/member-controls/global-inventory.tsv,0,json,outcomes.length,0
@@ -1282,6 +1296,7 @@ lk-indirect-import-20261005/member-controls/static-layout.tsv,0,json,columns[3],
 lk-indirect-import-20261005/member-controls/static-layout.tsv,0,json,columns[4],reachability
 lk-indirect-import-20261005/member-controls/static-layout.tsv,0,json,malformed_rows,0
 lk-indirect-import-20261005/member-controls/static-layout.tsv,0,json,header_recognized,true
+lk-indirect-import-20261005/member-controls/static-layout.tsv,0,json,preface.length,0
 lk-indirect-import-20261005/member-controls/static-layout.tsv,0,json,schema_known,true
 lk-indirect-import-20261005/member-controls/static-layout.tsv,0,json,schema_source,named header
 lk-indirect-import-20261005/member-controls/static-layout.tsv,0,json,outcomes.length,0
@@ -1313,6 +1328,7 @@ lk-indirect-import-20261005/member-controls/mixed-layout.tsv,0,json,columns[3],p
 lk-indirect-import-20261005/member-controls/mixed-layout.tsv,0,json,columns[4],reachability
 lk-indirect-import-20261005/member-controls/mixed-layout.tsv,0,json,malformed_rows,0
 lk-indirect-import-20261005/member-controls/mixed-layout.tsv,0,json,header_recognized,true
+lk-indirect-import-20261005/member-controls/mixed-layout.tsv,0,json,preface.length,0
 lk-indirect-import-20261005/member-controls/mixed-layout.tsv,0,json,schema_known,true
 lk-indirect-import-20261005/member-controls/mixed-layout.tsv,0,json,schema_source,named header
 lk-indirect-import-20261005/member-controls/mixed-layout.tsv,0,json,outcomes.length,0
@@ -1338,6 +1354,7 @@ lk-indirect-import-20261005/member-controls/global-layout.tsv,0,json,columns[3],
 lk-indirect-import-20261005/member-controls/global-layout.tsv,0,json,columns[4],reachability
 lk-indirect-import-20261005/member-controls/global-layout.tsv,0,json,malformed_rows,0
 lk-indirect-import-20261005/member-controls/global-layout.tsv,0,json,header_recognized,true
+lk-indirect-import-20261005/member-controls/global-layout.tsv,0,json,preface.length,0
 lk-indirect-import-20261005/member-controls/global-layout.tsv,0,json,schema_known,true
 lk-indirect-import-20261005/member-controls/global-layout.tsv,0,json,schema_source,named header
 lk-indirect-import-20261005/member-controls/global-layout.tsv,0,json,outcomes.length,0
@@ -1388,6 +1405,7 @@ lk-indirect-import-20261005/first-kvm/test-returns.tsv,0,json,columns[0],column_
 lk-indirect-import-20261005/first-kvm/test-returns.tsv,0,json,columns[1],column_2
 lk-indirect-import-20261005/first-kvm/test-returns.tsv,0,json,malformed_rows,0
 lk-indirect-import-20261005/first-kvm/test-returns.tsv,0,json,header_recognized,false
+lk-indirect-import-20261005/first-kvm/test-returns.tsv,0,json,preface.length,0
 lk-indirect-import-20261005/first-kvm/test-returns.tsv,0,json,schema_known,false
 lk-indirect-import-20261005/first-kvm/test-returns.tsv,0,json,schema_source,unknown
 lk-indirect-import-20261005/first-kvm/test-returns.tsv,0,json,outcomes.length,0
@@ -1411,6 +1429,7 @@ lk-indirect-import-20261005/test-returns.tsv,0,json,columns[0],column_1
 lk-indirect-import-20261005/test-returns.tsv,0,json,columns[1],column_2
 lk-indirect-import-20261005/test-returns.tsv,0,json,malformed_rows,0
 lk-indirect-import-20261005/test-returns.tsv,0,json,header_recognized,false
+lk-indirect-import-20261005/test-returns.tsv,0,json,preface.length,0
 lk-indirect-import-20261005/test-returns.tsv,0,json,schema_known,false
 lk-indirect-import-20261005/test-returns.tsv,0,json,schema_source,unknown
 lk-indirect-import-20261005/test-returns.tsv,0,json,outcomes.length,0
@@ -1502,6 +1521,7 @@ lk-indirect-import-20261005/calls.tsv,0,json,columns[1],callee
 lk-indirect-import-20261005/calls.tsv,0,json,columns[2],kind
 lk-indirect-import-20261005/calls.tsv,0,json,malformed_rows,0
 lk-indirect-import-20261005/calls.tsv,0,json,header_recognized,true
+lk-indirect-import-20261005/calls.tsv,0,json,preface.length,0
 lk-indirect-import-20261005/calls.tsv,0,json,schema_known,true
 lk-indirect-import-20261005/calls.tsv,0,json,schema_source,named header
 lk-indirect-import-20261005/calls.tsv,0,json,counts.kind.indirect_or_machine,1

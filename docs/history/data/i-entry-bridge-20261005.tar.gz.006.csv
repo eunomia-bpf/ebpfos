@@ -1,4 +1,1015 @@
 member,line_in_preview,record,key,value
+i-entry-bridge-20261005/combined/4792-entry.json,0,json,prepare_to_swait_event.btf_func,41944
+i-entry-bridge-20261005/combined/4792-entry.json,0,json,prepare_to_swait_event.btf_proto,20827
+i-entry-bridge-20261005/combined/4792-entry.json,0,json,prepare_to_swait_event.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/4792-entry.json,0,json,prepare_to_swait_event.entry_calling_convention,0
+i-entry-bridge-20261005/combined/4792-entry.json,0,json,prepare_to_swait_event.result,i64
+i-entry-bridge-20261005/combined/4792-entry.json,0,json,prepare_to_swait_event.source_calling_convention,0
+i-entry-bridge-20261005/combined/13407-entry.json,0,json,i_callback.arguments.length,1
+i-entry-bridge-20261005/combined/13407-entry.json,0,json,i_callback.arguments[0],ptr
+i-entry-bridge-20261005/combined/13407-entry.json,0,json,i_callback.btf_func,36708
+i-entry-bridge-20261005/combined/13407-entry.json,0,json,i_callback.btf_proto,13577
+i-entry-bridge-20261005/combined/13407-entry.json,0,json,i_callback.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/13407-entry.json,0,json,i_callback.entry_calling_convention,0
+i-entry-bridge-20261005/combined/13407-entry.json,0,json,i_callback.result,void
+i-entry-bridge-20261005/combined/13407-entry.json,0,json,i_callback.source_calling_convention,0
+i-entry-bridge-20261005/combined/11925-entry.json,0,json,handle_mm_fault.arguments.length,4
+i-entry-bridge-20261005/combined/11925-entry.json,0,json,handle_mm_fault.arguments[0],ptr
+i-entry-bridge-20261005/combined/11925-entry.json,0,json,handle_mm_fault.arguments[1],i64
+i-entry-bridge-20261005/combined/11925-entry.json,0,json,handle_mm_fault.arguments[2],i32
+i-entry-bridge-20261005/combined/11925-entry.json,0,json,handle_mm_fault.arguments[3],ptr
+i-entry-bridge-20261005/combined/11925-entry.json,0,json,handle_mm_fault.btf_func,36299
+i-entry-bridge-20261005/combined/11925-entry.json,0,json,handle_mm_fault.btf_proto,18929
+i-entry-bridge-20261005/combined/11925-entry.json,0,json,handle_mm_fault.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/11925-entry.json,0,json,handle_mm_fault.entry_calling_convention,0
+i-entry-bridge-20261005/combined/11925-entry.json,0,json,handle_mm_fault.result,i32
+i-entry-bridge-20261005/combined/11925-entry.json,0,json,handle_mm_fault.source_calling_convention,0
+i-entry-bridge-20261005/combined/11129-entry.json,0,json,folio_add_lru_vma.arguments.length,2
+i-entry-bridge-20261005/combined/11129-entry.json,0,json,folio_add_lru_vma.arguments[0],ptr
+i-entry-bridge-20261005/combined/11129-entry.json,0,json,folio_add_lru_vma.arguments[1],ptr
+i-entry-bridge-20261005/combined/11129-entry.json,0,json,folio_add_lru_vma.btf_func,35218
+i-entry-bridge-20261005/combined/11129-entry.json,0,json,folio_add_lru_vma.btf_proto,18428
+i-entry-bridge-20261005/combined/11129-entry.json,0,json,folio_add_lru_vma.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/11129-entry.json,0,json,folio_add_lru_vma.entry_calling_convention,0
+i-entry-bridge-20261005/combined/11129-entry.json,0,json,folio_add_lru_vma.result,void
+i-entry-bridge-20261005/combined/11129-entry.json,0,json,folio_add_lru_vma.source_calling_convention,0
+i-entry-bridge-20261005/combined/13652-entry.json,0,json,graft_tree.arguments.length,2
+i-entry-bridge-20261005/combined/13652-entry.json,0,json,graft_tree.arguments[0],ptr
+i-entry-bridge-20261005/combined/13652-entry.json,0,json,graft_tree.arguments[1],ptr
+i-entry-bridge-20261005/combined/13652-entry.json,0,json,graft_tree.btf_func,36243
+i-entry-bridge-20261005/combined/13652-entry.json,0,json,graft_tree.btf_proto,18907
+i-entry-bridge-20261005/combined/13652-entry.json,0,json,graft_tree.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/13652-entry.json,0,json,graft_tree.entry_calling_convention,0
+i-entry-bridge-20261005/combined/13652-entry.json,0,json,graft_tree.result,i32
+i-entry-bridge-20261005/combined/13652-entry.json,0,json,graft_tree.source_calling_convention,8
+i-entry-bridge-20261005/combined/6452-entry.json,0,json,ktime_get_coarse_real_ts64_mg.arguments.length,1
+i-entry-bridge-20261005/combined/6452-entry.json,0,json,ktime_get_coarse_real_ts64_mg.arguments[0],ptr
+i-entry-bridge-20261005/combined/6452-entry.json,0,json,ktime_get_coarse_real_ts64_mg.btf_func,38558
+i-entry-bridge-20261005/combined/6452-entry.json,0,json,ktime_get_coarse_real_ts64_mg.btf_proto,18884
+i-entry-bridge-20261005/combined/6452-entry.json,0,json,ktime_get_coarse_real_ts64_mg.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/6452-entry.json,0,json,ktime_get_coarse_real_ts64_mg.entry_calling_convention,0
+i-entry-bridge-20261005/combined/6452-entry.json,0,json,ktime_get_coarse_real_ts64_mg.result,void
+i-entry-bridge-20261005/combined/6452-entry.json,0,json,ktime_get_coarse_real_ts64_mg.source_calling_convention,0
+i-entry-bridge-20261005/combined/6734-entry.json,0,json,__flush_smp_call_function_queue.arguments.length,1
+i-entry-bridge-20261005/combined/6734-entry.json,0,json,__flush_smp_call_function_queue.arguments[0],i1
+i-entry-bridge-20261005/combined/6734-entry.json,0,json,__flush_smp_call_function_queue.btf_func,24344
+i-entry-bridge-20261005/combined/6734-entry.json,0,json,__flush_smp_call_function_queue.btf_proto,13883
+i-entry-bridge-20261005/combined/6734-entry.json,0,json,__flush_smp_call_function_queue.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/6734-entry.json,0,json,__flush_smp_call_function_queue.entry_calling_convention,0
+i-entry-bridge-20261005/combined/6734-entry.json,0,json,__flush_smp_call_function_queue.result,void
+i-entry-bridge-20261005/combined/6734-entry.json,0,json,__flush_smp_call_function_queue.source_calling_convention,8
+i-entry-bridge-20261005/combined/2731-entry.json,0,json,mm_alloc.arguments.length,0
+i-entry-bridge-20261005/combined/2731-entry.json,0,json,mm_alloc.btf_func,39425
+i-entry-bridge-20261005/combined/2731-entry.json,0,json,mm_alloc.btf_proto,20116
+i-entry-bridge-20261005/combined/2731-entry.json,0,json,mm_alloc.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/2731-entry.json,0,json,mm_alloc.entry_calling_convention,0
+i-entry-bridge-20261005/combined/2731-entry.json,0,json,mm_alloc.result,ptr
+i-entry-bridge-20261005/combined/2731-entry.json,0,json,mm_alloc.source_calling_convention,0
+i-entry-bridge-20261005/combined/12125-entry.json,0,json,pte_offset_map_lock.arguments.length,4
+i-entry-bridge-20261005/combined/12125-entry.json,0,json,pte_offset_map_lock.arguments[0],ptr
+i-entry-bridge-20261005/combined/12125-entry.json,0,json,pte_offset_map_lock.arguments[1],ptr
+i-entry-bridge-20261005/combined/12125-entry.json,0,json,pte_offset_map_lock.arguments[2],i64
+i-entry-bridge-20261005/combined/12125-entry.json,0,json,pte_offset_map_lock.arguments[3],ptr
+i-entry-bridge-20261005/combined/12125-entry.json,0,json,pte_offset_map_lock.btf_func,42522
+i-entry-bridge-20261005/combined/12125-entry.json,0,json,pte_offset_map_lock.btf_proto,21024
+i-entry-bridge-20261005/combined/12125-entry.json,0,json,pte_offset_map_lock.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/12125-entry.json,0,json,pte_offset_map_lock.entry_calling_convention,0
+i-entry-bridge-20261005/combined/12125-entry.json,0,json,pte_offset_map_lock.result,ptr
+i-entry-bridge-20261005/combined/12125-entry.json,0,json,pte_offset_map_lock.source_calling_convention,0
+i-entry-bridge-20261005/combined/18220-entry.json,0,json,serial8250_tx_chars.arguments.length,1
+i-entry-bridge-20261005/combined/18220-entry.json,0,json,serial8250_tx_chars.arguments[0],ptr
+i-entry-bridge-20261005/combined/18220-entry.json,0,json,serial8250_tx_chars.btf_func,44218
+i-entry-bridge-20261005/combined/18220-entry.json,0,json,serial8250_tx_chars.btf_proto,21598
+i-entry-bridge-20261005/combined/18220-entry.json,0,json,serial8250_tx_chars.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/18220-entry.json,0,json,serial8250_tx_chars.entry_calling_convention,0
+i-entry-bridge-20261005/combined/18220-entry.json,0,json,serial8250_tx_chars.result,void
+i-entry-bridge-20261005/combined/18220-entry.json,0,json,serial8250_tx_chars.source_calling_convention,0
+i-entry-bridge-20261005/combined/5035-entry.json,0,json,_raw_write_lock_irq.arguments.length,1
+i-entry-bridge-20261005/combined/5035-entry.json,0,json,_raw_write_lock_irq.arguments[0],ptr
+i-entry-bridge-20261005/combined/5035-entry.json,0,json,_raw_write_lock_irq.btf_func,26589
+i-entry-bridge-20261005/combined/5035-entry.json,0,json,_raw_write_lock_irq.btf_proto,14740
+i-entry-bridge-20261005/combined/5035-entry.json,0,json,_raw_write_lock_irq.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/5035-entry.json,0,json,_raw_write_lock_irq.entry_calling_convention,0
+i-entry-bridge-20261005/combined/5035-entry.json,0,json,_raw_write_lock_irq.result,void
+i-entry-bridge-20261005/combined/5035-entry.json,0,json,_raw_write_lock_irq.source_calling_convention,0
+i-entry-bridge-20261005/combined/13297-entry.json,0,json,__d_rehash.arguments.length,1
+i-entry-bridge-20261005/combined/13297-entry.json,0,json,__d_rehash.arguments[0],ptr
+i-entry-bridge-20261005/combined/13297-entry.json,0,json,__d_rehash.btf_func,23980
+i-entry-bridge-20261005/combined/13297-entry.json,0,json,__d_rehash.btf_proto,13620
+i-entry-bridge-20261005/combined/13297-entry.json,0,json,__d_rehash.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/13297-entry.json,0,json,__d_rehash.entry_calling_convention,0
+i-entry-bridge-20261005/combined/13297-entry.json,0,json,__d_rehash.result,void
+i-entry-bridge-20261005/combined/13297-entry.json,0,json,__d_rehash.source_calling_convention,8
+i-entry-bridge-20261005/combined/11143-entry.json,0,json,truncate_inode_pages_range.arguments.length,3
+i-entry-bridge-20261005/combined/11143-entry.json,0,json,truncate_inode_pages_range.arguments[0],ptr
+i-entry-bridge-20261005/combined/11143-entry.json,0,json,truncate_inode_pages_range.arguments[1],i64
+i-entry-bridge-20261005/combined/11143-entry.json,0,json,truncate_inode_pages_range.arguments[2],i64
+i-entry-bridge-20261005/combined/11143-entry.json,0,json,truncate_inode_pages_range.btf_func,47674
+i-entry-bridge-20261005/combined/11143-entry.json,0,json,truncate_inode_pages_range.btf_proto,22517
+i-entry-bridge-20261005/combined/11143-entry.json,0,json,truncate_inode_pages_range.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/11143-entry.json,0,json,truncate_inode_pages_range.entry_calling_convention,0
+i-entry-bridge-20261005/combined/11143-entry.json,0,json,truncate_inode_pages_range.result,void
+i-entry-bridge-20261005/combined/11143-entry.json,0,json,truncate_inode_pages_range.source_calling_convention,0
+i-entry-bridge-20261005/combined/10724-entry.json,0,json,uprobe_copy_process.arguments.length,2
+i-entry-bridge-20261005/combined/10724-entry.json,0,json,uprobe_copy_process.arguments[0],ptr
+i-entry-bridge-20261005/combined/10724-entry.json,0,json,uprobe_copy_process.arguments[1],i64
+i-entry-bridge-20261005/combined/10724-entry.json,0,json,uprobe_copy_process.btf_func,48300
+i-entry-bridge-20261005/combined/10724-entry.json,0,json,uprobe_copy_process.btf_proto,22743
+i-entry-bridge-20261005/combined/10724-entry.json,0,json,uprobe_copy_process.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/10724-entry.json,0,json,uprobe_copy_process.entry_calling_convention,0
+i-entry-bridge-20261005/combined/10724-entry.json,0,json,uprobe_copy_process.result,void
+i-entry-bridge-20261005/combined/10724-entry.json,0,json,uprobe_copy_process.source_calling_convention,0
+i-entry-bridge-20261005/combined/2936-entry.json,0,json,pid_child_should_wake.arguments.length,2
+i-entry-bridge-20261005/combined/2936-entry.json,0,json,pid_child_should_wake.arguments[0],ptr
+i-entry-bridge-20261005/combined/2936-entry.json,0,json,pid_child_should_wake.arguments[1],ptr
+i-entry-bridge-20261005/combined/2936-entry.json,0,json,pid_child_should_wake.btf_func,41445
+i-entry-bridge-20261005/combined/2936-entry.json,0,json,pid_child_should_wake.btf_proto,20646
+i-entry-bridge-20261005/combined/2936-entry.json,0,json,pid_child_should_wake.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/2936-entry.json,0,json,pid_child_should_wake.entry_calling_convention,0
+i-entry-bridge-20261005/combined/2936-entry.json,0,json,pid_child_should_wake.result,i1
+i-entry-bridge-20261005/combined/2936-entry.json,0,json,pid_child_should_wake.source_calling_convention,0
+i-entry-bridge-20261005/combined/5735-entry.json,0,json,exit_tasks_rcu_finish.arguments.length,0
+i-entry-bridge-20261005/combined/5735-entry.json,0,json,exit_tasks_rcu_finish.btf_func,34727
+i-entry-bridge-20261005/combined/5735-entry.json,0,json,exit_tasks_rcu_finish.btf_proto,822
+i-entry-bridge-20261005/combined/5735-entry.json,0,json,exit_tasks_rcu_finish.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/5735-entry.json,0,json,exit_tasks_rcu_finish.entry_calling_convention,0
+i-entry-bridge-20261005/combined/5735-entry.json,0,json,exit_tasks_rcu_finish.result,void
+i-entry-bridge-20261005/combined/5735-entry.json,0,json,exit_tasks_rcu_finish.source_calling_convention,0
+i-entry-bridge-20261005/combined/5881-entry.json,0,json,rcu_core.arguments.length,0
+i-entry-bridge-20261005/combined/5881-entry.json,0,json,rcu_core.btf_func,43022
+i-entry-bridge-20261005/combined/5881-entry.json,0,json,rcu_core.btf_proto,822
+i-entry-bridge-20261005/combined/5881-entry.json,0,json,rcu_core.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/5881-entry.json,0,json,rcu_core.entry_calling_convention,0
+i-entry-bridge-20261005/combined/5881-entry.json,0,json,rcu_core.result,void
+i-entry-bridge-20261005/combined/5881-entry.json,0,json,rcu_core.source_calling_convention,8
+i-entry-bridge-20261005/combined/12255-entry.json,0,json,find_vmap_area.arguments.length,1
+i-entry-bridge-20261005/combined/12255-entry.json,0,json,find_vmap_area.arguments[0],i64
+i-entry-bridge-20261005/combined/12255-entry.json,0,json,find_vmap_area.btf_func,35089
+i-entry-bridge-20261005/combined/12255-entry.json,0,json,find_vmap_area.btf_proto,18384
+i-entry-bridge-20261005/combined/12255-entry.json,0,json,find_vmap_area.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/12255-entry.json,0,json,find_vmap_area.entry_calling_convention,0
+i-entry-bridge-20261005/combined/12255-entry.json,0,json,find_vmap_area.result,ptr
+i-entry-bridge-20261005/combined/12255-entry.json,0,json,find_vmap_area.source_calling_convention,0
+i-entry-bridge-20261005/combined/5734-entry.json,0,json,exit_tasks_rcu_start.arguments.length,0
+i-entry-bridge-20261005/combined/5734-entry.json,0,json,exit_tasks_rcu_start.btf_func,34728
+i-entry-bridge-20261005/combined/5734-entry.json,0,json,exit_tasks_rcu_start.btf_proto,822
+i-entry-bridge-20261005/combined/5734-entry.json,0,json,exit_tasks_rcu_start.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/5734-entry.json,0,json,exit_tasks_rcu_start.entry_calling_convention,0
+i-entry-bridge-20261005/combined/5734-entry.json,0,json,exit_tasks_rcu_start.result,void
+i-entry-bridge-20261005/combined/5734-entry.json,0,json,exit_tasks_rcu_start.source_calling_convention,0
+i-entry-bridge-20261005/combined/1443-entry.json,0,json,user_disable_single_step.arguments.length,1
+i-entry-bridge-20261005/combined/1443-entry.json,0,json,user_disable_single_step.arguments[0],ptr
+i-entry-bridge-20261005/combined/1443-entry.json,0,json,user_disable_single_step.btf_func,48511
+i-entry-bridge-20261005/combined/1443-entry.json,0,json,user_disable_single_step.btf_proto,14208
+i-entry-bridge-20261005/combined/1443-entry.json,0,json,user_disable_single_step.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/1443-entry.json,0,json,user_disable_single_step.entry_calling_convention,0
+i-entry-bridge-20261005/combined/1443-entry.json,0,json,user_disable_single_step.result,void
+i-entry-bridge-20261005/combined/1443-entry.json,0,json,user_disable_single_step.source_calling_convention,0
+i-entry-bridge-20261005/combined/2924-entry.json,0,json,delayed_put_task_struct.arguments.length,1
+i-entry-bridge-20261005/combined/2924-entry.json,0,json,delayed_put_task_struct.arguments[0],ptr
+i-entry-bridge-20261005/combined/2924-entry.json,0,json,delayed_put_task_struct.btf_func,33083
+i-entry-bridge-20261005/combined/2924-entry.json,0,json,delayed_put_task_struct.btf_proto,14217
+i-entry-bridge-20261005/combined/2924-entry.json,0,json,delayed_put_task_struct.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/2924-entry.json,0,json,delayed_put_task_struct.entry_calling_convention,0
+i-entry-bridge-20261005/combined/2924-entry.json,0,json,delayed_put_task_struct.result,void
+i-entry-bridge-20261005/combined/2924-entry.json,0,json,delayed_put_task_struct.source_calling_convention,0
+i-entry-bridge-20261005/combined/2081-entry.json,0,json,native_send_call_func_single_ipi.arguments.length,1
+i-entry-bridge-20261005/combined/2081-entry.json,0,json,native_send_call_func_single_ipi.arguments[0],i32
+i-entry-bridge-20261005/combined/2081-entry.json,0,json,native_send_call_func_single_ipi.btf_func,39784
+i-entry-bridge-20261005/combined/2081-entry.json,0,json,native_send_call_func_single_ipi.btf_proto,13804
+i-entry-bridge-20261005/combined/2081-entry.json,0,json,native_send_call_func_single_ipi.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/2081-entry.json,0,json,native_send_call_func_single_ipi.entry_calling_convention,0
+i-entry-bridge-20261005/combined/2081-entry.json,0,json,native_send_call_func_single_ipi.result,void
+i-entry-bridge-20261005/combined/2081-entry.json,0,json,native_send_call_func_single_ipi.source_calling_convention,0
+i-entry-bridge-20261005/combined/12079-entry.json,0,json,do_mprotect_pkey.arguments.length,4
+i-entry-bridge-20261005/combined/12079-entry.json,0,json,do_mprotect_pkey.arguments[0],i64
+i-entry-bridge-20261005/combined/12079-entry.json,0,json,do_mprotect_pkey.arguments[1],i64
+i-entry-bridge-20261005/combined/12079-entry.json,0,json,do_mprotect_pkey.arguments[2],i64
+i-entry-bridge-20261005/combined/12079-entry.json,0,json,do_mprotect_pkey.arguments[3],i32
+i-entry-bridge-20261005/combined/12079-entry.json,0,json,do_mprotect_pkey.btf_func,33777
+i-entry-bridge-20261005/combined/12079-entry.json,0,json,do_mprotect_pkey.btf_proto,17829
+i-entry-bridge-20261005/combined/12079-entry.json,0,json,do_mprotect_pkey.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/12079-entry.json,0,json,do_mprotect_pkey.entry_calling_convention,0
+i-entry-bridge-20261005/combined/12079-entry.json,0,json,do_mprotect_pkey.result,i32
+i-entry-bridge-20261005/combined/12079-entry.json,0,json,do_mprotect_pkey.source_calling_convention,8
+i-entry-bridge-20261005/combined/4501-entry.json,0,json,cpu_util.error,native_btf_function_count_0
+i-entry-bridge-20261005/combined/12070-entry.json,0,json,tlb_finish_mmu.arguments.length,1
+i-entry-bridge-20261005/combined/12070-entry.json,0,json,tlb_finish_mmu.arguments[0],ptr
+i-entry-bridge-20261005/combined/12070-entry.json,0,json,tlb_finish_mmu.btf_func,46193
+i-entry-bridge-20261005/combined/12070-entry.json,0,json,tlb_finish_mmu.btf_proto,22276
+i-entry-bridge-20261005/combined/12070-entry.json,0,json,tlb_finish_mmu.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/12070-entry.json,0,json,tlb_finish_mmu.entry_calling_convention,0
+i-entry-bridge-20261005/combined/12070-entry.json,0,json,tlb_finish_mmu.result,void
+i-entry-bridge-20261005/combined/12070-entry.json,0,json,tlb_finish_mmu.source_calling_convention,0
+i-entry-bridge-20261005/combined/13093-entry.json,0,json,putname.arguments.length,1
+i-entry-bridge-20261005/combined/13093-entry.json,0,json,putname.arguments[0],ptr
+i-entry-bridge-20261005/combined/13093-entry.json,0,json,putname.btf_func,42654
+i-entry-bridge-20261005/combined/13093-entry.json,0,json,putname.btf_proto,21089
+i-entry-bridge-20261005/combined/13093-entry.json,0,json,putname.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/13093-entry.json,0,json,putname.entry_calling_convention,0
+i-entry-bridge-20261005/combined/13093-entry.json,0,json,putname.result,void
+i-entry-bridge-20261005/combined/13093-entry.json,0,json,putname.source_calling_convention,0
+i-entry-bridge-20261005/combined/13542-entry.json,0,json,__x64_sys_dup2.arguments.length,1
+i-entry-bridge-20261005/combined/13542-entry.json,0,json,__x64_sys_dup2.arguments[0],ptr
+i-entry-bridge-20261005/combined/13542-entry.json,0,json,__x64_sys_dup2.btf_func,26082
+i-entry-bridge-20261005/combined/13542-entry.json,0,json,__x64_sys_dup2.btf_proto,14689
+i-entry-bridge-20261005/combined/13542-entry.json,0,json,__x64_sys_dup2.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/13542-entry.json,0,json,__x64_sys_dup2.entry_calling_convention,0
+i-entry-bridge-20261005/combined/13542-entry.json,0,json,__x64_sys_dup2.result,i64
+i-entry-bridge-20261005/combined/13542-entry.json,0,json,__x64_sys_dup2.source_calling_convention,0
+i-entry-bridge-20261005/combined/6749-entry.json,0,json,flush_smp_call_function_queue.arguments.length,0
+i-entry-bridge-20261005/combined/6749-entry.json,0,json,flush_smp_call_function_queue.btf_func,35151
+i-entry-bridge-20261005/combined/6749-entry.json,0,json,flush_smp_call_function_queue.btf_proto,822
+i-entry-bridge-20261005/combined/6749-entry.json,0,json,flush_smp_call_function_queue.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/6749-entry.json,0,json,flush_smp_call_function_queue.entry_calling_convention,0
+i-entry-bridge-20261005/combined/6749-entry.json,0,json,flush_smp_call_function_queue.result,void
+i-entry-bridge-20261005/combined/6749-entry.json,0,json,flush_smp_call_function_queue.source_calling_convention,0
+i-entry-bridge-20261005/combined/12019-entry.json,0,json,__get_unmapped_area.arguments.length,6
+i-entry-bridge-20261005/combined/12019-entry.json,0,json,__get_unmapped_area.arguments[0],ptr
+i-entry-bridge-20261005/combined/12019-entry.json,0,json,__get_unmapped_area.arguments[1],i64
+i-entry-bridge-20261005/combined/12019-entry.json,0,json,__get_unmapped_area.arguments[2],i64
+i-entry-bridge-20261005/combined/12019-entry.json,0,json,__get_unmapped_area.arguments[3],i64
+i-entry-bridge-20261005/combined/12019-entry.json,0,json,__get_unmapped_area.arguments[4],i64
+i-entry-bridge-20261005/combined/12019-entry.json,0,json,__get_unmapped_area.arguments[5],i64
+i-entry-bridge-20261005/combined/12019-entry.json,0,json,__get_unmapped_area.btf_func,24426
+i-entry-bridge-20261005/combined/12019-entry.json,0,json,__get_unmapped_area.btf_proto,13944
+i-entry-bridge-20261005/combined/12019-entry.json,0,json,__get_unmapped_area.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/12019-entry.json,0,json,__get_unmapped_area.entry_calling_convention,0
+i-entry-bridge-20261005/combined/12019-entry.json,0,json,__get_unmapped_area.result,i64
+i-entry-bridge-20261005/combined/12019-entry.json,0,json,__get_unmapped_area.source_calling_convention,0
+i-entry-bridge-20261005/combined/13272-entry.json,0,json,select_collect.arguments.length,2
+i-entry-bridge-20261005/combined/13272-entry.json,0,json,select_collect.arguments[0],ptr
+i-entry-bridge-20261005/combined/13272-entry.json,0,json,select_collect.arguments[1],ptr
+i-entry-bridge-20261005/combined/13272-entry.json,0,json,select_collect.btf_func,44034
+i-entry-bridge-20261005/combined/13272-entry.json,0,json,select_collect.btf_proto,18379
+i-entry-bridge-20261005/combined/13272-entry.json,0,json,select_collect.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/13272-entry.json,0,json,select_collect.entry_calling_convention,0
+i-entry-bridge-20261005/combined/13272-entry.json,0,json,select_collect.result,i32
+i-entry-bridge-20261005/combined/13272-entry.json,0,json,select_collect.source_calling_convention,0
+i-entry-bridge-20261005/combined/13177-entry.json,0,json,do_file_open.arguments.length,3
+i-entry-bridge-20261005/combined/13177-entry.json,0,json,do_file_open.arguments[0],i32
+i-entry-bridge-20261005/combined/13177-entry.json,0,json,do_file_open.arguments[1],ptr
+i-entry-bridge-20261005/combined/13177-entry.json,0,json,do_file_open.arguments[2],ptr
+i-entry-bridge-20261005/combined/13177-entry.json,0,json,do_file_open.btf_func,33740
+i-entry-bridge-20261005/combined/13177-entry.json,0,json,do_file_open.btf_proto,17806
+i-entry-bridge-20261005/combined/13177-entry.json,0,json,do_file_open.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/13177-entry.json,0,json,do_file_open.entry_calling_convention,0
+i-entry-bridge-20261005/combined/13177-entry.json,0,json,do_file_open.result,ptr
+i-entry-bridge-20261005/combined/13177-entry.json,0,json,do_file_open.source_calling_convention,0
+i-entry-bridge-20261005/combined/1653-entry.json,0,json,arch_scale_freq_tick.arguments.length,0
+i-entry-bridge-20261005/combined/1653-entry.json,0,json,arch_scale_freq_tick.btf_func,29001
+i-entry-bridge-20261005/combined/1653-entry.json,0,json,arch_scale_freq_tick.btf_proto,822
+i-entry-bridge-20261005/combined/1653-entry.json,0,json,arch_scale_freq_tick.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/1653-entry.json,0,json,arch_scale_freq_tick.entry_calling_convention,0
+i-entry-bridge-20261005/combined/1653-entry.json,0,json,arch_scale_freq_tick.result,void
+i-entry-bridge-20261005/combined/1653-entry.json,0,json,arch_scale_freq_tick.source_calling_convention,0
+i-entry-bridge-20261005/combined/2738-entry.json,0,json,mm_release.arguments.length,2
+i-entry-bridge-20261005/combined/2738-entry.json,0,json,mm_release.arguments[0],ptr
+i-entry-bridge-20261005/combined/2738-entry.json,0,json,mm_release.arguments[1],ptr
+i-entry-bridge-20261005/combined/2738-entry.json,0,json,mm_release.btf_func,39442
+i-entry-bridge-20261005/combined/2738-entry.json,0,json,mm_release.btf_proto,18198
+i-entry-bridge-20261005/combined/2738-entry.json,0,json,mm_release.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/2738-entry.json,0,json,mm_release.entry_calling_convention,0
+i-entry-bridge-20261005/combined/2738-entry.json,0,json,mm_release.result,void
+i-entry-bridge-20261005/combined/2738-entry.json,0,json,mm_release.source_calling_convention,8
+i-entry-bridge-20261005/combined/12234-entry.json,0,json,free_vmap_area_rb_augment_cb_rotate.arguments.length,2
+i-entry-bridge-20261005/combined/12234-entry.json,0,json,free_vmap_area_rb_augment_cb_rotate.arguments[0],ptr
+i-entry-bridge-20261005/combined/12234-entry.json,0,json,free_vmap_area_rb_augment_cb_rotate.arguments[1],ptr
+i-entry-bridge-20261005/combined/12234-entry.json,0,json,free_vmap_area_rb_augment_cb_rotate.btf_func,35505
+i-entry-bridge-20261005/combined/12234-entry.json,0,json,free_vmap_area_rb_augment_cb_rotate.btf_proto,13273
+i-entry-bridge-20261005/combined/12234-entry.json,0,json,free_vmap_area_rb_augment_cb_rotate.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/12234-entry.json,0,json,free_vmap_area_rb_augment_cb_rotate.entry_calling_convention,0
+i-entry-bridge-20261005/combined/12234-entry.json,0,json,free_vmap_area_rb_augment_cb_rotate.result,void
+i-entry-bridge-20261005/combined/12234-entry.json,0,json,free_vmap_area_rb_augment_cb_rotate.source_calling_convention,0
+i-entry-bridge-20261005/combined/5885-entry.json,0,json,rcu_gp_slow.arguments.length,1
+i-entry-bridge-20261005/combined/5885-entry.json,0,json,rcu_gp_slow.arguments[0],i32
+i-entry-bridge-20261005/combined/5885-entry.json,0,json,rcu_gp_slow.btf_func,43065
+i-entry-bridge-20261005/combined/5885-entry.json,0,json,rcu_gp_slow.btf_proto,21188
+i-entry-bridge-20261005/combined/5885-entry.json,0,json,rcu_gp_slow.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/5885-entry.json,0,json,rcu_gp_slow.entry_calling_convention,0
+i-entry-bridge-20261005/combined/5885-entry.json,0,json,rcu_gp_slow.result,void
+i-entry-bridge-20261005/combined/5885-entry.json,0,json,rcu_gp_slow.source_calling_convention,8
+i-entry-bridge-20261005/combined/11954-entry.json,0,json,copy_page_range.arguments.length,2
+i-entry-bridge-20261005/combined/11954-entry.json,0,json,copy_page_range.arguments[0],ptr
+i-entry-bridge-20261005/combined/11954-entry.json,0,json,copy_page_range.arguments[1],ptr
+i-entry-bridge-20261005/combined/11954-entry.json,0,json,copy_page_range.btf_func,32297
+i-entry-bridge-20261005/combined/11954-entry.json,0,json,copy_page_range.btf_proto,17242
+i-entry-bridge-20261005/combined/11954-entry.json,0,json,copy_page_range.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/11954-entry.json,0,json,copy_page_range.entry_calling_convention,0
+i-entry-bridge-20261005/combined/11954-entry.json,0,json,copy_page_range.result,i32
+i-entry-bridge-20261005/combined/11954-entry.json,0,json,copy_page_range.source_calling_convention,0
+i-entry-bridge-20261005/combined/13003-entry.json,0,json,copy_strings.arguments.length,3
+i-entry-bridge-20261005/combined/13003-entry.json,0,json,copy_strings.arguments[0],i32
+i-entry-bridge-20261005/combined/13003-entry.json,0,json,copy_strings.arguments[1],ptr
+i-entry-bridge-20261005/combined/13003-entry.json,0,json,copy_strings.arguments[2],ptr
+i-entry-bridge-20261005/combined/13003-entry.json,0,json,copy_strings.btf_func,32310
+i-entry-bridge-20261005/combined/13003-entry.json,0,json,copy_strings.btf_proto,17251
+i-entry-bridge-20261005/combined/13003-entry.json,0,json,copy_strings.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/13003-entry.json,0,json,copy_strings.entry_calling_convention,0
+i-entry-bridge-20261005/combined/13003-entry.json,0,json,copy_strings.result,i32
+i-entry-bridge-20261005/combined/13003-entry.json,0,json,copy_strings.source_calling_convention,8
+i-entry-bridge-20261005/combined/6388-entry.json,0,json,process_timeout.arguments.length,1
+i-entry-bridge-20261005/combined/6388-entry.json,0,json,process_timeout.arguments[0],ptr
+i-entry-bridge-20261005/combined/6388-entry.json,0,json,process_timeout.btf_func,42332
+i-entry-bridge-20261005/combined/6388-entry.json,0,json,process_timeout.btf_proto,15772
+i-entry-bridge-20261005/combined/6388-entry.json,0,json,process_timeout.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/6388-entry.json,0,json,process_timeout.entry_calling_convention,0
+i-entry-bridge-20261005/combined/6388-entry.json,0,json,process_timeout.result,void
+i-entry-bridge-20261005/combined/6388-entry.json,0,json,process_timeout.source_calling_convention,0
+i-entry-bridge-20261005/combined/10526-entry.json,0,json,perf_event_exec.arguments.length,0
+i-entry-bridge-20261005/combined/10526-entry.json,0,json,perf_event_exec.btf_func,40905
+i-entry-bridge-20261005/combined/10526-entry.json,0,json,perf_event_exec.btf_proto,822
+i-entry-bridge-20261005/combined/10526-entry.json,0,json,perf_event_exec.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/10526-entry.json,0,json,perf_event_exec.entry_calling_convention,0
+i-entry-bridge-20261005/combined/10526-entry.json,0,json,perf_event_exec.result,void
+i-entry-bridge-20261005/combined/10526-entry.json,0,json,perf_event_exec.source_calling_convention,0
+i-entry-bridge-20261005/combined/2722-entry.json,0,json,try_release_thread_stack_to_cache.arguments.length,1
+i-entry-bridge-20261005/combined/2722-entry.json,0,json,try_release_thread_stack_to_cache.arguments[0],ptr
+i-entry-bridge-20261005/combined/2722-entry.json,0,json,try_release_thread_stack_to_cache.btf_func,47687
+i-entry-bridge-20261005/combined/2722-entry.json,0,json,try_release_thread_stack_to_cache.btf_proto,22528
+i-entry-bridge-20261005/combined/2722-entry.json,0,json,try_release_thread_stack_to_cache.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/2722-entry.json,0,json,try_release_thread_stack_to_cache.entry_calling_convention,0
+i-entry-bridge-20261005/combined/2722-entry.json,0,json,try_release_thread_stack_to_cache.result,i1
+i-entry-bridge-20261005/combined/2722-entry.json,0,json,try_release_thread_stack_to_cache.source_calling_convention,8
+i-entry-bridge-20261005/combined/12024-entry.json,0,json,vm_unmapped_area.arguments.length,1
+i-entry-bridge-20261005/combined/12024-entry.json,0,json,vm_unmapped_area.arguments[0],ptr
+i-entry-bridge-20261005/combined/12024-entry.json,0,json,vm_unmapped_area.btf_func,48816
+i-entry-bridge-20261005/combined/12024-entry.json,0,json,vm_unmapped_area.btf_proto,22677
+i-entry-bridge-20261005/combined/12024-entry.json,0,json,vm_unmapped_area.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/12024-entry.json,0,json,vm_unmapped_area.entry_calling_convention,0
+i-entry-bridge-20261005/combined/12024-entry.json,0,json,vm_unmapped_area.result,i64
+i-entry-bridge-20261005/combined/12024-entry.json,0,json,vm_unmapped_area.source_calling_convention,0
+i-entry-bridge-20261005/combined/17615-entry.json,0,json,do_output_char.arguments.length,3
+i-entry-bridge-20261005/combined/17615-entry.json,0,json,do_output_char.arguments[0],i8
+i-entry-bridge-20261005/combined/17615-entry.json,0,json,do_output_char.arguments[1],ptr
+i-entry-bridge-20261005/combined/17615-entry.json,0,json,do_output_char.arguments[2],i32
+i-entry-bridge-20261005/combined/17615-entry.json,0,json,do_output_char.btf_func,33793
+i-entry-bridge-20261005/combined/17615-entry.json,0,json,do_output_char.btf_proto,17840
+i-entry-bridge-20261005/combined/17615-entry.json,0,json,do_output_char.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/17615-entry.json,0,json,do_output_char.entry_calling_convention,0
+i-entry-bridge-20261005/combined/17615-entry.json,0,json,do_output_char.result,i32
+i-entry-bridge-20261005/combined/17615-entry.json,0,json,do_output_char.source_calling_convention,8
+i-entry-bridge-20261005/combined/754-entry.json,0,json,arch_do_signal_or_restart.arguments.length,1
+i-entry-bridge-20261005/combined/754-entry.json,0,json,arch_do_signal_or_restart.arguments[0],ptr
+i-entry-bridge-20261005/combined/754-entry.json,0,json,arch_do_signal_or_restart.btf_func,28935
+i-entry-bridge-20261005/combined/754-entry.json,0,json,arch_do_signal_or_restart.btf_proto,14357
+i-entry-bridge-20261005/combined/754-entry.json,0,json,arch_do_signal_or_restart.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/754-entry.json,0,json,arch_do_signal_or_restart.entry_calling_convention,0
+i-entry-bridge-20261005/combined/754-entry.json,0,json,arch_do_signal_or_restart.result,void
+i-entry-bridge-20261005/combined/754-entry.json,0,json,arch_do_signal_or_restart.source_calling_convention,0
+i-entry-bridge-20261005/combined/13261-entry.json,0,json,__dentry_kill.arguments.length,1
+i-entry-bridge-20261005/combined/13261-entry.json,0,json,__dentry_kill.arguments[0],ptr
+i-entry-bridge-20261005/combined/13261-entry.json,0,json,__dentry_kill.btf_func,23989
+i-entry-bridge-20261005/combined/13261-entry.json,0,json,__dentry_kill.btf_proto,13629
+i-entry-bridge-20261005/combined/13261-entry.json,0,json,__dentry_kill.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/13261-entry.json,0,json,__dentry_kill.entry_calling_convention,0
+i-entry-bridge-20261005/combined/13261-entry.json,0,json,__dentry_kill.result,ptr
+i-entry-bridge-20261005/combined/13261-entry.json,0,json,__dentry_kill.source_calling_convention,8
+i-entry-bridge-20261005/combined/14536-entry.json,0,json,proc_pid_make_base_inode.error,native_argument_count
+i-entry-bridge-20261005/combined/12797-entry.json,0,json,vfs_write.arguments.length,4
+i-entry-bridge-20261005/combined/12797-entry.json,0,json,vfs_write.arguments[0],ptr
+i-entry-bridge-20261005/combined/12797-entry.json,0,json,vfs_write.arguments[1],ptr
+i-entry-bridge-20261005/combined/12797-entry.json,0,json,vfs_write.arguments[2],i64
+i-entry-bridge-20261005/combined/12797-entry.json,0,json,vfs_write.arguments[3],ptr
+i-entry-bridge-20261005/combined/12797-entry.json,0,json,vfs_write.btf_func,48728
+i-entry-bridge-20261005/combined/12797-entry.json,0,json,vfs_write.btf_proto,22863
+i-entry-bridge-20261005/combined/12797-entry.json,0,json,vfs_write.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/12797-entry.json,0,json,vfs_write.entry_calling_convention,0
+i-entry-bridge-20261005/combined/12797-entry.json,0,json,vfs_write.result,i64
+i-entry-bridge-20261005/combined/12797-entry.json,0,json,vfs_write.source_calling_convention,0
+i-entry-bridge-20261005/combined/5812-entry.json,0,json,rcu_is_cpu_rrupt_from_idle.arguments.length,0
+i-entry-bridge-20261005/combined/5812-entry.json,0,json,rcu_is_cpu_rrupt_from_idle.btf_func,43073
+i-entry-bridge-20261005/combined/5812-entry.json,0,json,rcu_is_cpu_rrupt_from_idle.btf_proto,1658
+i-entry-bridge-20261005/combined/5812-entry.json,0,json,rcu_is_cpu_rrupt_from_idle.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/5812-entry.json,0,json,rcu_is_cpu_rrupt_from_idle.entry_calling_convention,0
+i-entry-bridge-20261005/combined/5812-entry.json,0,json,rcu_is_cpu_rrupt_from_idle.result,i32
+i-entry-bridge-20261005/combined/5812-entry.json,0,json,rcu_is_cpu_rrupt_from_idle.source_calling_convention,8
+i-entry-bridge-20261005/combined/6656-entry.json,0,json,exit_robust_list.arguments.length,1
+i-entry-bridge-20261005/combined/6656-entry.json,0,json,exit_robust_list.arguments[0],ptr
+i-entry-bridge-20261005/combined/6656-entry.json,0,json,exit_robust_list.btf_func,34723
+i-entry-bridge-20261005/combined/6656-entry.json,0,json,exit_robust_list.btf_proto,18206
+i-entry-bridge-20261005/combined/6656-entry.json,0,json,exit_robust_list.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/6656-entry.json,0,json,exit_robust_list.entry_calling_convention,0
+i-entry-bridge-20261005/combined/6656-entry.json,0,json,exit_robust_list.result,void
+i-entry-bridge-20261005/combined/6656-entry.json,0,json,exit_robust_list.source_calling_convention,8
+i-entry-bridge-20261005/combined/2147-entry.json,0,json,apic_ack_irq.arguments.length,1
+i-entry-bridge-20261005/combined/2147-entry.json,0,json,apic_ack_irq.arguments[0],ptr
+i-entry-bridge-20261005/combined/2147-entry.json,0,json,apic_ack_irq.btf_func,28851
+i-entry-bridge-20261005/combined/2147-entry.json,0,json,apic_ack_irq.btf_proto,15851
+i-entry-bridge-20261005/combined/2147-entry.json,0,json,apic_ack_irq.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/2147-entry.json,0,json,apic_ack_irq.entry_calling_convention,0
+i-entry-bridge-20261005/combined/2147-entry.json,0,json,apic_ack_irq.result,void
+i-entry-bridge-20261005/combined/2147-entry.json,0,json,apic_ack_irq.source_calling_convention,0
+i-entry-bridge-20261005/combined/14450-entry.json,0,json,proc_alloc_inode.arguments.length,1
+i-entry-bridge-20261005/combined/14450-entry.json,0,json,proc_alloc_inode.arguments[0],ptr
+i-entry-bridge-20261005/combined/14450-entry.json,0,json,proc_alloc_inode.btf_func,42091
+i-entry-bridge-20261005/combined/14450-entry.json,0,json,proc_alloc_inode.btf_proto,15728
+i-entry-bridge-20261005/combined/14450-entry.json,0,json,proc_alloc_inode.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/14450-entry.json,0,json,proc_alloc_inode.entry_calling_convention,0
+i-entry-bridge-20261005/combined/14450-entry.json,0,json,proc_alloc_inode.result,ptr
+i-entry-bridge-20261005/combined/14450-entry.json,0,json,proc_alloc_inode.source_calling_convention,0
+i-entry-bridge-20261005/combined/6430-entry.json,0,json,timekeeping_update_from_shadow.error,native_btf_function_count_0
+i-entry-bridge-20261005/combined/2483-entry.json,0,json,pgd_free.arguments.length,2
+i-entry-bridge-20261005/combined/2483-entry.json,0,json,pgd_free.arguments[0],ptr
+i-entry-bridge-20261005/combined/2483-entry.json,0,json,pgd_free.arguments[1],ptr
+i-entry-bridge-20261005/combined/2483-entry.json,0,json,pgd_free.btf_func,41392
+i-entry-bridge-20261005/combined/2483-entry.json,0,json,pgd_free.btf_proto,20627
+i-entry-bridge-20261005/combined/2483-entry.json,0,json,pgd_free.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/2483-entry.json,0,json,pgd_free.entry_calling_convention,0
+i-entry-bridge-20261005/combined/2483-entry.json,0,json,pgd_free.result,void
+i-entry-bridge-20261005/combined/2483-entry.json,0,json,pgd_free.source_calling_convention,0
+i-entry-bridge-20261005/combined/4482-entry.json,0,json,update_se.arguments.length,2
+i-entry-bridge-20261005/combined/4482-entry.json,0,json,update_se.arguments[0],ptr
+i-entry-bridge-20261005/combined/4482-entry.json,0,json,update_se.arguments[1],ptr
+i-entry-bridge-20261005/combined/4482-entry.json,0,json,update_se.btf_func,48276
+i-entry-bridge-20261005/combined/4482-entry.json,0,json,update_se.btf_proto,22736
+i-entry-bridge-20261005/combined/4482-entry.json,0,json,update_se.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/4482-entry.json,0,json,update_se.entry_calling_convention,0
+i-entry-bridge-20261005/combined/4482-entry.json,0,json,update_se.result,i64
+i-entry-bridge-20261005/combined/4482-entry.json,0,json,update_se.source_calling_convention,8
+i-entry-bridge-20261005/combined/11897-entry.json,0,json,__pte_alloc.arguments.length,2
+i-entry-bridge-20261005/combined/11897-entry.json,0,json,__pte_alloc.arguments[0],ptr
+i-entry-bridge-20261005/combined/11897-entry.json,0,json,__pte_alloc.arguments[1],ptr
+i-entry-bridge-20261005/combined/11897-entry.json,0,json,__pte_alloc.btf_func,25367
+i-entry-bridge-20261005/combined/11897-entry.json,0,json,__pte_alloc.btf_proto,14202
+i-entry-bridge-20261005/combined/11897-entry.json,0,json,__pte_alloc.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/11897-entry.json,0,json,__pte_alloc.entry_calling_convention,0
+i-entry-bridge-20261005/combined/11897-entry.json,0,json,__pte_alloc.result,i32
+i-entry-bridge-20261005/combined/11897-entry.json,0,json,__pte_alloc.source_calling_convention,0
+i-entry-bridge-20261005/combined/11413-entry.json,0,json,kstrdup.arguments.length,2
+i-entry-bridge-20261005/combined/11413-entry.json,0,json,kstrdup.arguments[0],ptr
+i-entry-bridge-20261005/combined/11413-entry.json,0,json,kstrdup.arguments[1],i32
+i-entry-bridge-20261005/combined/11413-entry.json,0,json,kstrdup.btf_func,38442
+i-entry-bridge-20261005/combined/11413-entry.json,0,json,kstrdup.btf_proto,19735
+i-entry-bridge-20261005/combined/11413-entry.json,0,json,kstrdup.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/11413-entry.json,0,json,kstrdup.entry_calling_convention,0
+i-entry-bridge-20261005/combined/11413-entry.json,0,json,kstrdup.result,ptr
+i-entry-bridge-20261005/combined/11413-entry.json,0,json,kstrdup.source_calling_convention,0
+i-entry-bridge-20261005/combined/14299-entry.json,0,json,pidfs_remove_pid.arguments.length,1
+i-entry-bridge-20261005/combined/14299-entry.json,0,json,pidfs_remove_pid.arguments[0],ptr
+i-entry-bridge-20261005/combined/14299-entry.json,0,json,pidfs_remove_pid.btf_func,41498
+i-entry-bridge-20261005/combined/14299-entry.json,0,json,pidfs_remove_pid.btf_proto,13798
+i-entry-bridge-20261005/combined/14299-entry.json,0,json,pidfs_remove_pid.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/14299-entry.json,0,json,pidfs_remove_pid.entry_calling_convention,0
+i-entry-bridge-20261005/combined/14299-entry.json,0,json,pidfs_remove_pid.result,void
+i-entry-bridge-20261005/combined/14299-entry.json,0,json,pidfs_remove_pid.source_calling_convention,0
+i-entry-bridge-20261005/combined/13468-entry.json,0,json,setattr_prepare.arguments.length,3
+i-entry-bridge-20261005/combined/13468-entry.json,0,json,setattr_prepare.arguments[0],ptr
+i-entry-bridge-20261005/combined/13468-entry.json,0,json,setattr_prepare.arguments[1],ptr
+i-entry-bridge-20261005/combined/13468-entry.json,0,json,setattr_prepare.arguments[2],ptr
+i-entry-bridge-20261005/combined/13468-entry.json,0,json,setattr_prepare.btf_func,44484
+i-entry-bridge-20261005/combined/13468-entry.json,0,json,setattr_prepare.btf_proto,21702
+i-entry-bridge-20261005/combined/13468-entry.json,0,json,setattr_prepare.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/13468-entry.json,0,json,setattr_prepare.entry_calling_convention,0
+i-entry-bridge-20261005/combined/13468-entry.json,0,json,setattr_prepare.result,i32
+i-entry-bridge-20261005/combined/13468-entry.json,0,json,setattr_prepare.source_calling_convention,0
+i-entry-bridge-20261005/combined/18247-entry.json,0,json,serial8250_modem_status.arguments.length,1
+i-entry-bridge-20261005/combined/18247-entry.json,0,json,serial8250_modem_status.arguments[0],ptr
+i-entry-bridge-20261005/combined/18247-entry.json,0,json,serial8250_modem_status.btf_func,44183
+i-entry-bridge-20261005/combined/18247-entry.json,0,json,serial8250_modem_status.btf_proto,21599
+i-entry-bridge-20261005/combined/18247-entry.json,0,json,serial8250_modem_status.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/18247-entry.json,0,json,serial8250_modem_status.entry_calling_convention,0
+i-entry-bridge-20261005/combined/18247-entry.json,0,json,serial8250_modem_status.result,i32
+i-entry-bridge-20261005/combined/18247-entry.json,0,json,serial8250_modem_status.source_calling_convention,0
+i-entry-bridge-20261005/combined/12086-entry.json,0,json,alloc_new_pud.arguments.length,2
+i-entry-bridge-20261005/combined/12086-entry.json,0,json,alloc_new_pud.arguments[0],ptr
+i-entry-bridge-20261005/combined/12086-entry.json,0,json,alloc_new_pud.arguments[1],i64
+i-entry-bridge-20261005/combined/12086-entry.json,0,json,alloc_new_pud.btf_func,28554
+i-entry-bridge-20261005/combined/12086-entry.json,0,json,alloc_new_pud.btf_proto,15733
+i-entry-bridge-20261005/combined/12086-entry.json,0,json,alloc_new_pud.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/12086-entry.json,0,json,alloc_new_pud.entry_calling_convention,0
+i-entry-bridge-20261005/combined/12086-entry.json,0,json,alloc_new_pud.result,ptr
+i-entry-bridge-20261005/combined/12086-entry.json,0,json,alloc_new_pud.source_calling_convention,8
+i-entry-bridge-20261005/combined/18091-entry.json,0,json,uart_start.arguments.length,1
+i-entry-bridge-20261005/combined/18091-entry.json,0,json,uart_start.arguments[0],ptr
+i-entry-bridge-20261005/combined/18091-entry.json,0,json,uart_start.btf_func,48001
+i-entry-bridge-20261005/combined/18091-entry.json,0,json,uart_start.btf_proto,13666
+i-entry-bridge-20261005/combined/18091-entry.json,0,json,uart_start.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/18091-entry.json,0,json,uart_start.entry_calling_convention,0
+i-entry-bridge-20261005/combined/18091-entry.json,0,json,uart_start.result,void
+i-entry-bridge-20261005/combined/18091-entry.json,0,json,uart_start.source_calling_convention,0
+i-entry-bridge-20261005/combined/12891-entry.json,0,json,deactivate_super.arguments.length,1
+i-entry-bridge-20261005/combined/12891-entry.json,0,json,deactivate_super.arguments[0],ptr
+i-entry-bridge-20261005/combined/12891-entry.json,0,json,deactivate_super.btf_func,32998
+i-entry-bridge-20261005/combined/12891-entry.json,0,json,deactivate_super.btf_proto,14213
+i-entry-bridge-20261005/combined/12891-entry.json,0,json,deactivate_super.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/12891-entry.json,0,json,deactivate_super.entry_calling_convention,0
+i-entry-bridge-20261005/combined/12891-entry.json,0,json,deactivate_super.result,void
+i-entry-bridge-20261005/combined/12891-entry.json,0,json,deactivate_super.source_calling_convention,0
+i-entry-bridge-20261005/combined/13569-entry.json,0,json,mntput_no_expire.arguments.length,1
+i-entry-bridge-20261005/combined/13569-entry.json,0,json,mntput_no_expire.arguments[0],ptr
+i-entry-bridge-20261005/combined/13569-entry.json,0,json,mntput_no_expire.btf_func,39526
+i-entry-bridge-20261005/combined/13569-entry.json,0,json,mntput_no_expire.btf_proto,17083
+i-entry-bridge-20261005/combined/13569-entry.json,0,json,mntput_no_expire.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/13569-entry.json,0,json,mntput_no_expire.entry_calling_convention,0
+i-entry-bridge-20261005/combined/13569-entry.json,0,json,mntput_no_expire.result,void
+i-entry-bridge-20261005/combined/13569-entry.json,0,json,mntput_no_expire.source_calling_convention,8
+i-entry-bridge-20261005/combined/15001-entry.json,0,json,cap_capable.arguments.length,4
+i-entry-bridge-20261005/combined/15001-entry.json,0,json,cap_capable.arguments[0],ptr
+i-entry-bridge-20261005/combined/15001-entry.json,0,json,cap_capable.arguments[1],ptr
+i-entry-bridge-20261005/combined/15001-entry.json,0,json,cap_capable.arguments[2],i32
+i-entry-bridge-20261005/combined/15001-entry.json,0,json,cap_capable.arguments[3],i32
+i-entry-bridge-20261005/combined/15001-entry.json,0,json,cap_capable.btf_func,31646
+i-entry-bridge-20261005/combined/15001-entry.json,0,json,cap_capable.btf_proto,16935
+i-entry-bridge-20261005/combined/15001-entry.json,0,json,cap_capable.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/15001-entry.json,0,json,cap_capable.entry_calling_convention,0
+i-entry-bridge-20261005/combined/15001-entry.json,0,json,cap_capable.result,i32
+i-entry-bridge-20261005/combined/15001-entry.json,0,json,cap_capable.source_calling_convention,0
+i-entry-bridge-20261005/combined/2744-entry.json,0,json,dup_task_struct.arguments.length,2
+i-entry-bridge-20261005/combined/2744-entry.json,0,json,dup_task_struct.arguments[0],ptr
+i-entry-bridge-20261005/combined/2744-entry.json,0,json,dup_task_struct.arguments[1],i32
+i-entry-bridge-20261005/combined/2744-entry.json,0,json,dup_task_struct.btf_func,34006
+i-entry-bridge-20261005/combined/2744-entry.json,0,json,dup_task_struct.btf_proto,17953
+i-entry-bridge-20261005/combined/2744-entry.json,0,json,dup_task_struct.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/2744-entry.json,0,json,dup_task_struct.entry_calling_convention,0
+i-entry-bridge-20261005/combined/2744-entry.json,0,json,dup_task_struct.result,ptr
+i-entry-bridge-20261005/combined/2744-entry.json,0,json,dup_task_struct.source_calling_convention,8
+i-entry-bridge-20261005/combined/14098-entry.json,0,json,direct_file_splice_eof.arguments.length,1
+i-entry-bridge-20261005/combined/14098-entry.json,0,json,direct_file_splice_eof.arguments[0],ptr
+i-entry-bridge-20261005/combined/14098-entry.json,0,json,direct_file_splice_eof.btf_func,33516
+i-entry-bridge-20261005/combined/14098-entry.json,0,json,direct_file_splice_eof.btf_proto,17713
+i-entry-bridge-20261005/combined/14098-entry.json,0,json,direct_file_splice_eof.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/14098-entry.json,0,json,direct_file_splice_eof.entry_calling_convention,0
+i-entry-bridge-20261005/combined/14098-entry.json,0,json,direct_file_splice_eof.result,void
+i-entry-bridge-20261005/combined/14098-entry.json,0,json,direct_file_splice_eof.source_calling_convention,0
+i-entry-bridge-20261005/combined/13178-entry.json,0,json,path_openat.arguments.length,3
+i-entry-bridge-20261005/combined/13178-entry.json,0,json,path_openat.arguments[0],ptr
+i-entry-bridge-20261005/combined/13178-entry.json,0,json,path_openat.arguments[1],ptr
+i-entry-bridge-20261005/combined/13178-entry.json,0,json,path_openat.arguments[2],i32
+i-entry-bridge-20261005/combined/13178-entry.json,0,json,path_openat.btf_func,40456
+i-entry-bridge-20261005/combined/13178-entry.json,0,json,path_openat.btf_proto,20426
+i-entry-bridge-20261005/combined/13178-entry.json,0,json,path_openat.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/13178-entry.json,0,json,path_openat.entry_calling_convention,0
+i-entry-bridge-20261005/combined/13178-entry.json,0,json,path_openat.result,ptr
+i-entry-bridge-20261005/combined/13178-entry.json,0,json,path_openat.source_calling_convention,8
+i-entry-bridge-20261005/combined/3265-entry.json,0,json,__x64_sys_rt_sigaction.arguments.length,1
+i-entry-bridge-20261005/combined/3265-entry.json,0,json,__x64_sys_rt_sigaction.arguments[0],ptr
+i-entry-bridge-20261005/combined/3265-entry.json,0,json,__x64_sys_rt_sigaction.btf_func,26332
+i-entry-bridge-20261005/combined/3265-entry.json,0,json,__x64_sys_rt_sigaction.btf_proto,14689
+i-entry-bridge-20261005/combined/3265-entry.json,0,json,__x64_sys_rt_sigaction.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/3265-entry.json,0,json,__x64_sys_rt_sigaction.entry_calling_convention,0
+i-entry-bridge-20261005/combined/3265-entry.json,0,json,__x64_sys_rt_sigaction.result,i64
+i-entry-bridge-20261005/combined/3265-entry.json,0,json,__x64_sys_rt_sigaction.source_calling_convention,0
+i-entry-bridge-20261005/combined/12761-entry.json,0,json,__x64_sys_openat.arguments.length,1
+i-entry-bridge-20261005/combined/12761-entry.json,0,json,__x64_sys_openat.arguments[0],ptr
+i-entry-bridge-20261005/combined/12761-entry.json,0,json,__x64_sys_openat.btf_func,26275
+i-entry-bridge-20261005/combined/12761-entry.json,0,json,__x64_sys_openat.btf_proto,14689
+i-entry-bridge-20261005/combined/12761-entry.json,0,json,__x64_sys_openat.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/12761-entry.json,0,json,__x64_sys_openat.entry_calling_convention,0
+i-entry-bridge-20261005/combined/12761-entry.json,0,json,__x64_sys_openat.result,i64
+i-entry-bridge-20261005/combined/12761-entry.json,0,json,__x64_sys_openat.source_calling_convention,0
+i-entry-bridge-20261005/combined/14110-entry.json,0,json,splice_file_to_pipe.arguments.length,5
+i-entry-bridge-20261005/combined/14110-entry.json,0,json,splice_file_to_pipe.arguments[0],ptr
+i-entry-bridge-20261005/combined/14110-entry.json,0,json,splice_file_to_pipe.arguments[1],ptr
+i-entry-bridge-20261005/combined/14110-entry.json,0,json,splice_file_to_pipe.arguments[2],ptr
+i-entry-bridge-20261005/combined/14110-entry.json,0,json,splice_file_to_pipe.arguments[3],i64
+i-entry-bridge-20261005/combined/14110-entry.json,0,json,splice_file_to_pipe.arguments[4],i32
+i-entry-bridge-20261005/combined/14110-entry.json,0,json,splice_file_to_pipe.btf_func,45182
+i-entry-bridge-20261005/combined/14110-entry.json,0,json,splice_file_to_pipe.btf_proto,21948
+i-entry-bridge-20261005/combined/14110-entry.json,0,json,splice_file_to_pipe.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/14110-entry.json,0,json,splice_file_to_pipe.entry_calling_convention,0
+i-entry-bridge-20261005/combined/14110-entry.json,0,json,splice_file_to_pipe.result,i64
+i-entry-bridge-20261005/combined/14110-entry.json,0,json,splice_file_to_pipe.source_calling_convention,0
+i-entry-bridge-20261005/combined/12341-entry.json,0,json,vma_link_file.arguments.length,2
+i-entry-bridge-20261005/combined/12341-entry.json,0,json,vma_link_file.arguments[0],ptr
+i-entry-bridge-20261005/combined/12341-entry.json,0,json,vma_link_file.arguments[1],i1
+i-entry-bridge-20261005/combined/12341-entry.json,0,json,vma_link_file.btf_func,48841
+i-entry-bridge-20261005/combined/12341-entry.json,0,json,vma_link_file.btf_proto,22919
+i-entry-bridge-20261005/combined/12341-entry.json,0,json,vma_link_file.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/12341-entry.json,0,json,vma_link_file.entry_calling_convention,0
+i-entry-bridge-20261005/combined/12341-entry.json,0,json,vma_link_file.result,void
+i-entry-bridge-20261005/combined/12341-entry.json,0,json,vma_link_file.source_calling_convention,8
+i-entry-bridge-20261005/combined/13538-entry.json,0,json,do_dup2.arguments.length,4
+i-entry-bridge-20261005/combined/13538-entry.json,0,json,do_dup2.arguments[0],ptr
+i-entry-bridge-20261005/combined/13538-entry.json,0,json,do_dup2.arguments[1],ptr
+i-entry-bridge-20261005/combined/13538-entry.json,0,json,do_dup2.arguments[2],i32
+i-entry-bridge-20261005/combined/13538-entry.json,0,json,do_dup2.arguments[3],i32
+i-entry-bridge-20261005/combined/13538-entry.json,0,json,do_dup2.btf_func,33729
+i-entry-bridge-20261005/combined/13538-entry.json,0,json,do_dup2.btf_proto,17796
+i-entry-bridge-20261005/combined/13538-entry.json,0,json,do_dup2.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/13538-entry.json,0,json,do_dup2.entry_calling_convention,0
+i-entry-bridge-20261005/combined/13538-entry.json,0,json,do_dup2.result,i32
+i-entry-bridge-20261005/combined/13538-entry.json,0,json,do_dup2.source_calling_convention,8
+i-entry-bridge-20261005/combined/13290-entry.json,0,json,d_flags_for_inode.arguments.length,1
+i-entry-bridge-20261005/combined/13290-entry.json,0,json,d_flags_for_inode.arguments[0],ptr
+i-entry-bridge-20261005/combined/13290-entry.json,0,json,d_flags_for_inode.btf_func,32949
+i-entry-bridge-20261005/combined/13290-entry.json,0,json,d_flags_for_inode.btf_proto,17468
+i-entry-bridge-20261005/combined/13290-entry.json,0,json,d_flags_for_inode.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/13290-entry.json,0,json,d_flags_for_inode.entry_calling_convention,0
+i-entry-bridge-20261005/combined/13290-entry.json,0,json,d_flags_for_inode.result,i32
+i-entry-bridge-20261005/combined/13290-entry.json,0,json,d_flags_for_inode.source_calling_convention,8
+i-entry-bridge-20261005/combined/6591-entry.json,0,json,tick_periodic.arguments.length,1
+i-entry-bridge-20261005/combined/6591-entry.json,0,json,tick_periodic.arguments[0],i32
+i-entry-bridge-20261005/combined/6591-entry.json,0,json,tick_periodic.btf_func,46092
+i-entry-bridge-20261005/combined/6591-entry.json,0,json,tick_periodic.btf_proto,13804
+i-entry-bridge-20261005/combined/6591-entry.json,0,json,tick_periodic.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/6591-entry.json,0,json,tick_periodic.entry_calling_convention,0
+i-entry-bridge-20261005/combined/6591-entry.json,0,json,tick_periodic.result,void
+i-entry-bridge-20261005/combined/6591-entry.json,0,json,tick_periodic.source_calling_convention,8
+i-entry-bridge-20261005/combined/1294-entry.json,0,json,flush_thread.arguments.length,0
+i-entry-bridge-20261005/combined/1294-entry.json,0,json,flush_thread.btf_func,35152
+i-entry-bridge-20261005/combined/1294-entry.json,0,json,flush_thread.btf_proto,822
+i-entry-bridge-20261005/combined/1294-entry.json,0,json,flush_thread.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/1294-entry.json,0,json,flush_thread.entry_calling_convention,0
+i-entry-bridge-20261005/combined/1294-entry.json,0,json,flush_thread.result,void
+i-entry-bridge-20261005/combined/1294-entry.json,0,json,flush_thread.source_calling_convention,0
+i-entry-bridge-20261005/combined/3551-entry.json,0,json,__task_pid_nr_ns.arguments.length,3
+i-entry-bridge-20261005/combined/3551-entry.json,0,json,__task_pid_nr_ns.arguments[0],ptr
+i-entry-bridge-20261005/combined/3551-entry.json,0,json,__task_pid_nr_ns.arguments[1],i32
+i-entry-bridge-20261005/combined/3551-entry.json,0,json,__task_pid_nr_ns.arguments[2],ptr
+i-entry-bridge-20261005/combined/3551-entry.json,0,json,__task_pid_nr_ns.btf_func,25570
+i-entry-bridge-20261005/combined/3551-entry.json,0,json,__task_pid_nr_ns.btf_proto,14359
+i-entry-bridge-20261005/combined/3551-entry.json,0,json,__task_pid_nr_ns.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/3551-entry.json,0,json,__task_pid_nr_ns.entry_calling_convention,0
+i-entry-bridge-20261005/combined/3551-entry.json,0,json,__task_pid_nr_ns.result,i32
+i-entry-bridge-20261005/combined/3551-entry.json,0,json,__task_pid_nr_ns.source_calling_convention,0
+i-entry-bridge-20261005/combined/13069-entry.json,0,json,try_to_unlazy.arguments.length,1
+i-entry-bridge-20261005/combined/13069-entry.json,0,json,try_to_unlazy.arguments[0],ptr
+i-entry-bridge-20261005/combined/13069-entry.json,0,json,try_to_unlazy.btf_func,47698
+i-entry-bridge-20261005/combined/13069-entry.json,0,json,try_to_unlazy.btf_proto,19829
+i-entry-bridge-20261005/combined/13069-entry.json,0,json,try_to_unlazy.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/13069-entry.json,0,json,try_to_unlazy.entry_calling_convention,0
+i-entry-bridge-20261005/combined/13069-entry.json,0,json,try_to_unlazy.result,i1
+i-entry-bridge-20261005/combined/13069-entry.json,0,json,try_to_unlazy.source_calling_convention,8
+i-entry-bridge-20261005/combined/14219-entry.json,0,json,vfs_parse_fs_param_source.arguments.length,2
+i-entry-bridge-20261005/combined/14219-entry.json,0,json,vfs_parse_fs_param_source.arguments[0],ptr
+i-entry-bridge-20261005/combined/14219-entry.json,0,json,vfs_parse_fs_param_source.arguments[1],ptr
+i-entry-bridge-20261005/combined/14219-entry.json,0,json,vfs_parse_fs_param_source.btf_func,48705
+i-entry-bridge-20261005/combined/14219-entry.json,0,json,vfs_parse_fs_param_source.btf_proto,16534
+i-entry-bridge-20261005/combined/14219-entry.json,0,json,vfs_parse_fs_param_source.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/14219-entry.json,0,json,vfs_parse_fs_param_source.entry_calling_convention,0
+i-entry-bridge-20261005/combined/14219-entry.json,0,json,vfs_parse_fs_param_source.result,i32
+i-entry-bridge-20261005/combined/14219-entry.json,0,json,vfs_parse_fs_param_source.source_calling_convention,0
+i-entry-bridge-20261005/combined/12241-entry.json,0,json,find_unlink_vmap_area.arguments.length,1
+i-entry-bridge-20261005/combined/12241-entry.json,0,json,find_unlink_vmap_area.arguments[0],i64
+i-entry-bridge-20261005/combined/12241-entry.json,0,json,find_unlink_vmap_area.btf_func,35082
+i-entry-bridge-20261005/combined/12241-entry.json,0,json,find_unlink_vmap_area.btf_proto,18384
+i-entry-bridge-20261005/combined/12241-entry.json,0,json,find_unlink_vmap_area.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/12241-entry.json,0,json,find_unlink_vmap_area.entry_calling_convention,0
+i-entry-bridge-20261005/combined/12241-entry.json,0,json,find_unlink_vmap_area.result,ptr
+i-entry-bridge-20261005/combined/12241-entry.json,0,json,find_unlink_vmap_area.source_calling_convention,8
+i-entry-bridge-20261005/combined/13316-entry.json,0,json,d_invalidate.arguments.length,1
+i-entry-bridge-20261005/combined/13316-entry.json,0,json,d_invalidate.arguments[0],ptr
+i-entry-bridge-20261005/combined/13316-entry.json,0,json,d_invalidate.btf_func,32953
+i-entry-bridge-20261005/combined/13316-entry.json,0,json,d_invalidate.btf_proto,13230
+i-entry-bridge-20261005/combined/13316-entry.json,0,json,d_invalidate.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/13316-entry.json,0,json,d_invalidate.entry_calling_convention,0
+i-entry-bridge-20261005/combined/13316-entry.json,0,json,d_invalidate.result,void
+i-entry-bridge-20261005/combined/13316-entry.json,0,json,d_invalidate.source_calling_convention,0
+i-entry-bridge-20261005/combined/13063-entry.json,0,json,restore_nameidata.arguments.length,0
+i-entry-bridge-20261005/combined/13063-entry.json,0,json,restore_nameidata.btf_func,43518
+i-entry-bridge-20261005/combined/13063-entry.json,0,json,restore_nameidata.btf_proto,822
+i-entry-bridge-20261005/combined/13063-entry.json,0,json,restore_nameidata.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/13063-entry.json,0,json,restore_nameidata.entry_calling_convention,0
+i-entry-bridge-20261005/combined/13063-entry.json,0,json,restore_nameidata.result,void
+i-entry-bridge-20261005/combined/13063-entry.json,0,json,restore_nameidata.source_calling_convention,8
+i-entry-bridge-20261005/combined/18362-entry.json,0,json,get_random_bytes_user.arguments.length,1
+i-entry-bridge-20261005/combined/18362-entry.json,0,json,get_random_bytes_user.arguments[0],ptr
+i-entry-bridge-20261005/combined/18362-entry.json,0,json,get_random_bytes_user.btf_func,36132
+i-entry-bridge-20261005/combined/18362-entry.json,0,json,get_random_bytes_user.btf_proto,18837
+i-entry-bridge-20261005/combined/18362-entry.json,0,json,get_random_bytes_user.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/18362-entry.json,0,json,get_random_bytes_user.entry_calling_convention,0
+i-entry-bridge-20261005/combined/18362-entry.json,0,json,get_random_bytes_user.result,i64
+i-entry-bridge-20261005/combined/18362-entry.json,0,json,get_random_bytes_user.source_calling_convention,8
+i-entry-bridge-20261005/combined/11936-entry.json,0,json,set_pte_range.arguments.length,5
+i-entry-bridge-20261005/combined/11936-entry.json,0,json,set_pte_range.arguments[0],ptr
+i-entry-bridge-20261005/combined/11936-entry.json,0,json,set_pte_range.arguments[1],ptr
+i-entry-bridge-20261005/combined/11936-entry.json,0,json,set_pte_range.arguments[2],ptr
+i-entry-bridge-20261005/combined/11936-entry.json,0,json,set_pte_range.arguments[3],i32
+i-entry-bridge-20261005/combined/11936-entry.json,0,json,set_pte_range.arguments[4],i64
+i-entry-bridge-20261005/combined/11936-entry.json,0,json,set_pte_range.btf_func,44436
+i-entry-bridge-20261005/combined/11936-entry.json,0,json,set_pte_range.btf_proto,21679
+i-entry-bridge-20261005/combined/11936-entry.json,0,json,set_pte_range.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/11936-entry.json,0,json,set_pte_range.entry_calling_convention,0
+i-entry-bridge-20261005/combined/11936-entry.json,0,json,set_pte_range.result,void
+i-entry-bridge-20261005/combined/11936-entry.json,0,json,set_pte_range.source_calling_convention,0
+i-entry-bridge-20261005/combined/19073-entry.json,0,json,devtmpfs_init_fs_context.arguments.length,1
+i-entry-bridge-20261005/combined/19073-entry.json,0,json,devtmpfs_init_fs_context.arguments[0],ptr
+i-entry-bridge-20261005/combined/19073-entry.json,0,json,devtmpfs_init_fs_context.btf_func,33494
+i-entry-bridge-20261005/combined/19073-entry.json,0,json,devtmpfs_init_fs_context.btf_proto,15839
+i-entry-bridge-20261005/combined/19073-entry.json,0,json,devtmpfs_init_fs_context.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/19073-entry.json,0,json,devtmpfs_init_fs_context.entry_calling_convention,0
+i-entry-bridge-20261005/combined/19073-entry.json,0,json,devtmpfs_init_fs_context.result,i32
+i-entry-bridge-20261005/combined/19073-entry.json,0,json,devtmpfs_init_fs_context.source_calling_convention,0
+i-entry-bridge-20261005/combined/14542-entry.json,0,json,proc_pid_permission.arguments.length,3
+i-entry-bridge-20261005/combined/14542-entry.json,0,json,proc_pid_permission.arguments[0],ptr
+i-entry-bridge-20261005/combined/14542-entry.json,0,json,proc_pid_permission.arguments[1],ptr
+i-entry-bridge-20261005/combined/14542-entry.json,0,json,proc_pid_permission.arguments[2],i32
+i-entry-bridge-20261005/combined/14542-entry.json,0,json,proc_pid_permission.btf_func,42220
+i-entry-bridge-20261005/combined/14542-entry.json,0,json,proc_pid_permission.btf_proto,16066
+i-entry-bridge-20261005/combined/14542-entry.json,0,json,proc_pid_permission.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/14542-entry.json,0,json,proc_pid_permission.entry_calling_convention,0
+i-entry-bridge-20261005/combined/14542-entry.json,0,json,proc_pid_permission.result,i32
+i-entry-bridge-20261005/combined/14542-entry.json,0,json,proc_pid_permission.source_calling_convention,0
+i-entry-bridge-20261005/combined/12016-entry.json,0,json,__x64_sys_brk.arguments.length,1
+i-entry-bridge-20261005/combined/12016-entry.json,0,json,__x64_sys_brk.arguments[0],ptr
+i-entry-bridge-20261005/combined/12016-entry.json,0,json,__x64_sys_brk.btf_func,26054
+i-entry-bridge-20261005/combined/12016-entry.json,0,json,__x64_sys_brk.btf_proto,14689
+i-entry-bridge-20261005/combined/12016-entry.json,0,json,__x64_sys_brk.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/12016-entry.json,0,json,__x64_sys_brk.entry_calling_convention,0
+i-entry-bridge-20261005/combined/12016-entry.json,0,json,__x64_sys_brk.result,i64
+i-entry-bridge-20261005/combined/12016-entry.json,0,json,__x64_sys_brk.source_calling_convention,0
+i-entry-bridge-20261005/combined/2733-entry.json,0,json,set_mm_exe_file.arguments.length,2
+i-entry-bridge-20261005/combined/2733-entry.json,0,json,set_mm_exe_file.arguments[0],ptr
+i-entry-bridge-20261005/combined/2733-entry.json,0,json,set_mm_exe_file.arguments[1],ptr
+i-entry-bridge-20261005/combined/2733-entry.json,0,json,set_mm_exe_file.btf_func,44401
+i-entry-bridge-20261005/combined/2733-entry.json,0,json,set_mm_exe_file.btf_proto,21337
+i-entry-bridge-20261005/combined/2733-entry.json,0,json,set_mm_exe_file.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/2733-entry.json,0,json,set_mm_exe_file.entry_calling_convention,0
+i-entry-bridge-20261005/combined/2733-entry.json,0,json,set_mm_exe_file.result,i32
+i-entry-bridge-20261005/combined/2733-entry.json,0,json,set_mm_exe_file.source_calling_convention,0
+i-entry-bridge-20261005/combined/14452-entry.json,0,json,proc_evict_inode.arguments.length,1
+i-entry-bridge-20261005/combined/14452-entry.json,0,json,proc_evict_inode.arguments[0],ptr
+i-entry-bridge-20261005/combined/14452-entry.json,0,json,proc_evict_inode.btf_func,42136
+i-entry-bridge-20261005/combined/14452-entry.json,0,json,proc_evict_inode.btf_proto,13633
+i-entry-bridge-20261005/combined/14452-entry.json,0,json,proc_evict_inode.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/14452-entry.json,0,json,proc_evict_inode.entry_calling_convention,0
+i-entry-bridge-20261005/combined/14452-entry.json,0,json,proc_evict_inode.result,void
+i-entry-bridge-20261005/combined/14452-entry.json,0,json,proc_evict_inode.source_calling_convention,0
+i-entry-bridge-20261005/combined/6340-entry.json,0,json,hrtimer_try_to_cancel.arguments.length,1
+i-entry-bridge-20261005/combined/6340-entry.json,0,json,hrtimer_try_to_cancel.arguments[0],ptr
+i-entry-bridge-20261005/combined/6340-entry.json,0,json,hrtimer_try_to_cancel.btf_func,36544
+i-entry-bridge-20261005/combined/6340-entry.json,0,json,hrtimer_try_to_cancel.btf_proto,19031
+i-entry-bridge-20261005/combined/6340-entry.json,0,json,hrtimer_try_to_cancel.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/6340-entry.json,0,json,hrtimer_try_to_cancel.entry_calling_convention,0
+i-entry-bridge-20261005/combined/6340-entry.json,0,json,hrtimer_try_to_cancel.result,i32
+i-entry-bridge-20261005/combined/6340-entry.json,0,json,hrtimer_try_to_cancel.source_calling_convention,0
+i-entry-bridge-20261005/combined/4693-entry.json,0,json,dl_server_start.arguments.length,1
+i-entry-bridge-20261005/combined/4693-entry.json,0,json,dl_server_start.arguments[0],ptr
+i-entry-bridge-20261005/combined/4693-entry.json,0,json,dl_server_start.btf_func,33586
+i-entry-bridge-20261005/combined/4693-entry.json,0,json,dl_server_start.btf_proto,17736
+i-entry-bridge-20261005/combined/4693-entry.json,0,json,dl_server_start.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/4693-entry.json,0,json,dl_server_start.entry_calling_convention,0
+i-entry-bridge-20261005/combined/4693-entry.json,0,json,dl_server_start.result,void
+i-entry-bridge-20261005/combined/4693-entry.json,0,json,dl_server_start.source_calling_convention,0
+i-entry-bridge-20261005/combined/11770-entry.json,0,json,vma_interval_tree_remove.arguments.length,2
+i-entry-bridge-20261005/combined/11770-entry.json,0,json,vma_interval_tree_remove.arguments[0],ptr
+i-entry-bridge-20261005/combined/11770-entry.json,0,json,vma_interval_tree_remove.arguments[1],ptr
+i-entry-bridge-20261005/combined/11770-entry.json,0,json,vma_interval_tree_remove.btf_func,48832
+i-entry-bridge-20261005/combined/11770-entry.json,0,json,vma_interval_tree_remove.btf_proto,22911
+i-entry-bridge-20261005/combined/11770-entry.json,0,json,vma_interval_tree_remove.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/11770-entry.json,0,json,vma_interval_tree_remove.entry_calling_convention,0
+i-entry-bridge-20261005/combined/11770-entry.json,0,json,vma_interval_tree_remove.result,void
+i-entry-bridge-20261005/combined/11770-entry.json,0,json,vma_interval_tree_remove.source_calling_convention,0
+i-entry-bridge-20261005/combined/13064-entry.json,0,json,path_init.arguments.length,2
+i-entry-bridge-20261005/combined/13064-entry.json,0,json,path_init.arguments[0],ptr
+i-entry-bridge-20261005/combined/13064-entry.json,0,json,path_init.arguments[1],i32
+i-entry-bridge-20261005/combined/13064-entry.json,0,json,path_init.btf_func,40449
+i-entry-bridge-20261005/combined/13064-entry.json,0,json,path_init.btf_proto,20420
+i-entry-bridge-20261005/combined/13064-entry.json,0,json,path_init.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/13064-entry.json,0,json,path_init.entry_calling_convention,0
+i-entry-bridge-20261005/combined/13064-entry.json,0,json,path_init.result,ptr
+i-entry-bridge-20261005/combined/13064-entry.json,0,json,path_init.source_calling_convention,8
+i-entry-bridge-20261005/combined/12181-entry.json,0,json,folio_remove_rmap_ptes.arguments.length,4
+i-entry-bridge-20261005/combined/12181-entry.json,0,json,folio_remove_rmap_ptes.arguments[0],ptr
+i-entry-bridge-20261005/combined/12181-entry.json,0,json,folio_remove_rmap_ptes.arguments[1],ptr
+i-entry-bridge-20261005/combined/12181-entry.json,0,json,folio_remove_rmap_ptes.arguments[2],i32
+i-entry-bridge-20261005/combined/12181-entry.json,0,json,folio_remove_rmap_ptes.arguments[3],ptr
+i-entry-bridge-20261005/combined/12181-entry.json,0,json,folio_remove_rmap_ptes.btf_func,35257
+i-entry-bridge-20261005/combined/12181-entry.json,0,json,folio_remove_rmap_ptes.btf_proto,18427
+i-entry-bridge-20261005/combined/12181-entry.json,0,json,folio_remove_rmap_ptes.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/12181-entry.json,0,json,folio_remove_rmap_ptes.entry_calling_convention,0
+i-entry-bridge-20261005/combined/12181-entry.json,0,json,folio_remove_rmap_ptes.result,void
+i-entry-bridge-20261005/combined/12181-entry.json,0,json,folio_remove_rmap_ptes.source_calling_convention,0
+i-entry-bridge-20261005/combined/18081-entry.json,0,json,uart_write.arguments.length,3
+i-entry-bridge-20261005/combined/18081-entry.json,0,json,uart_write.arguments[0],ptr
+i-entry-bridge-20261005/combined/18081-entry.json,0,json,uart_write.arguments[1],ptr
+i-entry-bridge-20261005/combined/18081-entry.json,0,json,uart_write.arguments[2],i64
+i-entry-bridge-20261005/combined/18081-entry.json,0,json,uart_write.btf_func,48015
+i-entry-bridge-20261005/combined/18081-entry.json,0,json,uart_write.btf_proto,17190
+i-entry-bridge-20261005/combined/18081-entry.json,0,json,uart_write.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/18081-entry.json,0,json,uart_write.entry_calling_convention,0
+i-entry-bridge-20261005/combined/18081-entry.json,0,json,uart_write.result,i64
+i-entry-bridge-20261005/combined/18081-entry.json,0,json,uart_write.source_calling_convention,0
+i-entry-bridge-20261005/combined/4481-entry.json,0,json,update_curr.arguments.length,1
+i-entry-bridge-20261005/combined/4481-entry.json,0,json,update_curr.arguments[0],ptr
+i-entry-bridge-20261005/combined/4481-entry.json,0,json,update_curr.btf_func,48235
+i-entry-bridge-20261005/combined/4481-entry.json,0,json,update_curr.btf_proto,13767
+i-entry-bridge-20261005/combined/4481-entry.json,0,json,update_curr.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/4481-entry.json,0,json,update_curr.entry_calling_convention,0
+i-entry-bridge-20261005/combined/4481-entry.json,0,json,update_curr.result,void
+i-entry-bridge-20261005/combined/4481-entry.json,0,json,update_curr.source_calling_convention,8
+i-entry-bridge-20261005/combined/2506-entry.json,0,json,switch_mm_irqs_off.arguments.length,3
+i-entry-bridge-20261005/combined/2506-entry.json,0,json,switch_mm_irqs_off.arguments[0],ptr
+i-entry-bridge-20261005/combined/2506-entry.json,0,json,switch_mm_irqs_off.arguments[1],ptr
+i-entry-bridge-20261005/combined/2506-entry.json,0,json,switch_mm_irqs_off.arguments[2],ptr
+i-entry-bridge-20261005/combined/2506-entry.json,0,json,switch_mm_irqs_off.btf_func,45555
+i-entry-bridge-20261005/combined/2506-entry.json,0,json,switch_mm_irqs_off.btf_proto,22079
+i-entry-bridge-20261005/combined/2506-entry.json,0,json,switch_mm_irqs_off.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/2506-entry.json,0,json,switch_mm_irqs_off.entry_calling_convention,0
+i-entry-bridge-20261005/combined/2506-entry.json,0,json,switch_mm_irqs_off.result,void
+i-entry-bridge-20261005/combined/2506-entry.json,0,json,switch_mm_irqs_off.source_calling_convention,0
+i-entry-bridge-20261005/combined/12251-entry.json,0,json,insert_vmap_area_augment.error,native_argument_count
+i-entry-bridge-20261005/combined/13002-entry.json,0,json,count.error,native_argument_count
+i-entry-bridge-20261005/combined/2723-entry.json,0,json,thread_stack_free_rcu.arguments.length,1
+i-entry-bridge-20261005/combined/2723-entry.json,0,json,thread_stack_free_rcu.arguments[0],ptr
+i-entry-bridge-20261005/combined/2723-entry.json,0,json,thread_stack_free_rcu.btf_func,46053
+i-entry-bridge-20261005/combined/2723-entry.json,0,json,thread_stack_free_rcu.btf_proto,22240
+i-entry-bridge-20261005/combined/2723-entry.json,0,json,thread_stack_free_rcu.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/2723-entry.json,0,json,thread_stack_free_rcu.entry_calling_convention,0
+i-entry-bridge-20261005/combined/2723-entry.json,0,json,thread_stack_free_rcu.result,void
+i-entry-bridge-20261005/combined/2723-entry.json,0,json,thread_stack_free_rcu.source_calling_convention,0
+i-entry-bridge-20261005/combined/12769-entry.json,0,json,rw_verify_area.arguments.length,4
+i-entry-bridge-20261005/combined/12769-entry.json,0,json,rw_verify_area.arguments[0],i32
+i-entry-bridge-20261005/combined/12769-entry.json,0,json,rw_verify_area.arguments[1],ptr
+i-entry-bridge-20261005/combined/12769-entry.json,0,json,rw_verify_area.arguments[2],ptr
+i-entry-bridge-20261005/combined/12769-entry.json,0,json,rw_verify_area.arguments[3],i64
+i-entry-bridge-20261005/combined/12769-entry.json,0,json,rw_verify_area.btf_func,43804
+i-entry-bridge-20261005/combined/12769-entry.json,0,json,rw_verify_area.btf_proto,21460
+i-entry-bridge-20261005/combined/12769-entry.json,0,json,rw_verify_area.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/12769-entry.json,0,json,rw_verify_area.entry_calling_convention,0
+i-entry-bridge-20261005/combined/12769-entry.json,0,json,rw_verify_area.result,i32
+i-entry-bridge-20261005/combined/12769-entry.json,0,json,rw_verify_area.source_calling_convention,0
+i-entry-bridge-20261005/combined/13288-entry.json,0,json,d_instantiate.arguments.length,2
+i-entry-bridge-20261005/combined/13288-entry.json,0,json,d_instantiate.arguments[0],ptr
+i-entry-bridge-20261005/combined/13288-entry.json,0,json,d_instantiate.arguments[1],ptr
+i-entry-bridge-20261005/combined/13288-entry.json,0,json,d_instantiate.btf_func,32951
+i-entry-bridge-20261005/combined/13288-entry.json,0,json,d_instantiate.btf_proto,17457
+i-entry-bridge-20261005/combined/13288-entry.json,0,json,d_instantiate.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/13288-entry.json,0,json,d_instantiate.entry_calling_convention,0
+i-entry-bridge-20261005/combined/13288-entry.json,0,json,d_instantiate.result,void
+i-entry-bridge-20261005/combined/13288-entry.json,0,json,d_instantiate.source_calling_convention,0
+i-entry-bridge-20261005/combined/2746-entry.json,0,json,copy_fs.arguments.length,2
+i-entry-bridge-20261005/combined/2746-entry.json,0,json,copy_fs.arguments[0],i64
+i-entry-bridge-20261005/combined/2746-entry.json,0,json,copy_fs.arguments[1],ptr
+i-entry-bridge-20261005/combined/2746-entry.json,0,json,copy_fs.btf_func,32282
+i-entry-bridge-20261005/combined/2746-entry.json,0,json,copy_fs.btf_proto,17228
+i-entry-bridge-20261005/combined/2746-entry.json,0,json,copy_fs.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/2746-entry.json,0,json,copy_fs.entry_calling_convention,0
+i-entry-bridge-20261005/combined/2746-entry.json,0,json,copy_fs.result,i32
+i-entry-bridge-20261005/combined/2746-entry.json,0,json,copy_fs.source_calling_convention,8
+i-entry-bridge-20261005/combined/3003-entry.json,0,json,irq_enter_rcu.arguments.length,0
+i-entry-bridge-20261005/combined/3003-entry.json,0,json,irq_enter_rcu.btf_func,37746
+i-entry-bridge-20261005/combined/3003-entry.json,0,json,irq_enter_rcu.btf_proto,822
+i-entry-bridge-20261005/combined/3003-entry.json,0,json,irq_enter_rcu.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/3003-entry.json,0,json,irq_enter_rcu.entry_calling_convention,0
+i-entry-bridge-20261005/combined/3003-entry.json,0,json,irq_enter_rcu.result,void
+i-entry-bridge-20261005/combined/3003-entry.json,0,json,irq_enter_rcu.source_calling_convention,0
+i-entry-bridge-20261005/combined/4759-entry.json,0,json,woken_wake_function.arguments.length,4
+i-entry-bridge-20261005/combined/4759-entry.json,0,json,woken_wake_function.arguments[0],ptr
+i-entry-bridge-20261005/combined/4759-entry.json,0,json,woken_wake_function.arguments[1],i32
+i-entry-bridge-20261005/combined/4759-entry.json,0,json,woken_wake_function.arguments[2],i32
+i-entry-bridge-20261005/combined/4759-entry.json,0,json,woken_wake_function.arguments[3],ptr
+i-entry-bridge-20261005/combined/4759-entry.json,0,json,woken_wake_function.btf_func,49168
+i-entry-bridge-20261005/combined/4759-entry.json,0,json,woken_wake_function.btf_proto,16035
+i-entry-bridge-20261005/combined/4759-entry.json,0,json,woken_wake_function.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/4759-entry.json,0,json,woken_wake_function.entry_calling_convention,0
+i-entry-bridge-20261005/combined/4759-entry.json,0,json,woken_wake_function.result,i32
+i-entry-bridge-20261005/combined/4759-entry.json,0,json,woken_wake_function.source_calling_convention,0
+i-entry-bridge-20261005/combined/6345-entry.json,0,json,hrtimer_update_next_event.arguments.length,1
+i-entry-bridge-20261005/combined/6345-entry.json,0,json,hrtimer_update_next_event.arguments[0],ptr
+i-entry-bridge-20261005/combined/6345-entry.json,0,json,hrtimer_update_next_event.btf_func,36545
+i-entry-bridge-20261005/combined/6345-entry.json,0,json,hrtimer_update_next_event.btf_proto,19041
+i-entry-bridge-20261005/combined/6345-entry.json,0,json,hrtimer_update_next_event.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/6345-entry.json,0,json,hrtimer_update_next_event.entry_calling_convention,0
+i-entry-bridge-20261005/combined/6345-entry.json,0,json,hrtimer_update_next_event.result,i64
+i-entry-bridge-20261005/combined/6345-entry.json,0,json,hrtimer_update_next_event.source_calling_convention,8
+i-entry-bridge-20261005/combined/5882-entry.json,0,json,rcu_gp_init.arguments.length,0
+i-entry-bridge-20261005/combined/5882-entry.json,0,json,rcu_gp_init.btf_func,43058
+i-entry-bridge-20261005/combined/5882-entry.json,0,json,rcu_gp_init.btf_proto,997
+i-entry-bridge-20261005/combined/5882-entry.json,0,json,rcu_gp_init.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/5882-entry.json,0,json,rcu_gp_init.entry_calling_convention,0
+i-entry-bridge-20261005/combined/5882-entry.json,0,json,rcu_gp_init.result,i1
+i-entry-bridge-20261005/combined/5882-entry.json,0,json,rcu_gp_init.source_calling_convention,8
+i-entry-bridge-20261005/combined/12218-entry.json,0,json,memalloc_apply_gfp_scope.arguments.length,1
+i-entry-bridge-20261005/combined/12218-entry.json,0,json,memalloc_apply_gfp_scope.arguments[0],i32
+i-entry-bridge-20261005/combined/12218-entry.json,0,json,memalloc_apply_gfp_scope.btf_func,39212
+i-entry-bridge-20261005/combined/12218-entry.json,0,json,memalloc_apply_gfp_scope.btf_proto,20028
+i-entry-bridge-20261005/combined/12218-entry.json,0,json,memalloc_apply_gfp_scope.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/12218-entry.json,0,json,memalloc_apply_gfp_scope.entry_calling_convention,0
+i-entry-bridge-20261005/combined/12218-entry.json,0,json,memalloc_apply_gfp_scope.result,i32
+i-entry-bridge-20261005/combined/12218-entry.json,0,json,memalloc_apply_gfp_scope.source_calling_convention,0
+i-entry-bridge-20261005/combined/4826-entry.json,0,json,add_wait_queue.arguments.length,2
+i-entry-bridge-20261005/combined/4826-entry.json,0,json,add_wait_queue.arguments[0],ptr
+i-entry-bridge-20261005/combined/4826-entry.json,0,json,add_wait_queue.arguments[1],ptr
+i-entry-bridge-20261005/combined/4826-entry.json,0,json,add_wait_queue.btf_func,28467
+i-entry-bridge-20261005/combined/4826-entry.json,0,json,add_wait_queue.btf_proto,15677
+i-entry-bridge-20261005/combined/4826-entry.json,0,json,add_wait_queue.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/4826-entry.json,0,json,add_wait_queue.entry_calling_convention,0
+i-entry-bridge-20261005/combined/4826-entry.json,0,json,add_wait_queue.result,void
+i-entry-bridge-20261005/combined/4826-entry.json,0,json,add_wait_queue.source_calling_convention,0
+i-entry-bridge-20261005/combined/18245-entry.json,0,json,serial8250_handle_irq_locked.arguments.length,2
+i-entry-bridge-20261005/combined/18245-entry.json,0,json,serial8250_handle_irq_locked.arguments[0],ptr
+i-entry-bridge-20261005/combined/18245-entry.json,0,json,serial8250_handle_irq_locked.arguments[1],i32
+i-entry-bridge-20261005/combined/18245-entry.json,0,json,serial8250_handle_irq_locked.btf_func,44177
+i-entry-bridge-20261005/combined/18245-entry.json,0,json,serial8250_handle_irq_locked.btf_proto,21597
+i-entry-bridge-20261005/combined/18245-entry.json,0,json,serial8250_handle_irq_locked.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/18245-entry.json,0,json,serial8250_handle_irq_locked.entry_calling_convention,0
+i-entry-bridge-20261005/combined/18245-entry.json,0,json,serial8250_handle_irq_locked.result,void
+i-entry-bridge-20261005/combined/18245-entry.json,0,json,serial8250_handle_irq_locked.source_calling_convention,0
+i-entry-bridge-20261005/combined/3227-entry.json,0,json,get_signal.arguments.length,1
+i-entry-bridge-20261005/combined/3227-entry.json,0,json,get_signal.arguments[0],ptr
+i-entry-bridge-20261005/combined/3227-entry.json,0,json,get_signal.btf_func,36151
+i-entry-bridge-20261005/combined/3227-entry.json,0,json,get_signal.btf_proto,18850
+i-entry-bridge-20261005/combined/3227-entry.json,0,json,get_signal.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/3227-entry.json,0,json,get_signal.entry_calling_convention,0
+i-entry-bridge-20261005/combined/3227-entry.json,0,json,get_signal.result,i1
+i-entry-bridge-20261005/combined/3227-entry.json,0,json,get_signal.source_calling_convention,0
+i-entry-bridge-20261005/combined/13030-entry.json,0,json,pipe_release.arguments.length,2
+i-entry-bridge-20261005/combined/13030-entry.json,0,json,pipe_release.arguments[0],ptr
+i-entry-bridge-20261005/combined/13030-entry.json,0,json,pipe_release.arguments[1],ptr
+i-entry-bridge-20261005/combined/13030-entry.json,0,json,pipe_release.btf_func,41527
+i-entry-bridge-20261005/combined/13030-entry.json,0,json,pipe_release.btf_proto,16044
+i-entry-bridge-20261005/combined/13030-entry.json,0,json,pipe_release.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/13030-entry.json,0,json,pipe_release.entry_calling_convention,0
+i-entry-bridge-20261005/combined/13030-entry.json,0,json,pipe_release.result,i32
+i-entry-bridge-20261005/combined/13030-entry.json,0,json,pipe_release.source_calling_convention,0
+i-entry-bridge-20261005/combined/2948-entry.json,0,json,__x64_sys_wait4.arguments.length,1
+i-entry-bridge-20261005/combined/2948-entry.json,0,json,__x64_sys_wait4.arguments[0],ptr
+i-entry-bridge-20261005/combined/2948-entry.json,0,json,__x64_sys_wait4.btf_func,26476
+i-entry-bridge-20261005/combined/2948-entry.json,0,json,__x64_sys_wait4.btf_proto,14689
+i-entry-bridge-20261005/combined/2948-entry.json,0,json,__x64_sys_wait4.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/2948-entry.json,0,json,__x64_sys_wait4.entry_calling_convention,0
+i-entry-bridge-20261005/combined/2948-entry.json,0,json,__x64_sys_wait4.result,i64
+i-entry-bridge-20261005/combined/2948-entry.json,0,json,__x64_sys_wait4.source_calling_convention,0
+i-entry-bridge-20261005/combined/12326-entry.json,0,json,__split_vma.arguments.length,4
+i-entry-bridge-20261005/combined/12326-entry.json,0,json,__split_vma.arguments[0],ptr
+i-entry-bridge-20261005/combined/12326-entry.json,0,json,__split_vma.arguments[1],ptr
+i-entry-bridge-20261005/combined/12326-entry.json,0,json,__split_vma.arguments[2],i64
+i-entry-bridge-20261005/combined/12326-entry.json,0,json,__split_vma.arguments[3],i32
+i-entry-bridge-20261005/combined/12326-entry.json,0,json,__split_vma.btf_func,25520
+i-entry-bridge-20261005/combined/12326-entry.json,0,json,__split_vma.btf_proto,14326
+i-entry-bridge-20261005/combined/12326-entry.json,0,json,__split_vma.entry,ebpfos_function_entry
+i-entry-bridge-20261005/combined/12326-entry.json,0,json,__split_vma.entry_calling_convention,0
+i-entry-bridge-20261005/combined/12326-entry.json,0,json,__split_vma.result,i32
+i-entry-bridge-20261005/combined/12326-entry.json,0,json,__split_vma.source_calling_convention,8
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,rows,1031
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,columns.length,4
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,columns[0],function
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,columns[1],first_failure_stage
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,columns[2],first_failure
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,columns[3],detail
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,malformed_rows,0
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,header_recognized,true
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,preface.length,0
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,schema_known,true
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,schema_source,named header
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,counts.first_failure_stage.,778
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,counts.first_failure_stage.codegen,209
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,counts.first_failure_stage.entry,42
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,counts.first_failure_stage.lower,2
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,counts.first_failure.,778
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,"counts.first_failure.error: invalid operand in inline asm: 'shrl $$12,${0:k}",4
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,counts.first_failure.native_argument_count,16
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,counts.first_failure.LLVM ERROR: Branch target out of insn range,4
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,"counts.first_failure.error: kernel-src/fs/dcache.c:1839:2: in function __d_alloc void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,counts.first_failure.<inline asm>:1:2: error: invalid register/token name,38
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,counts.first_failure.native_parameter_type,4
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_function_entry i32 (i32, ptr, i32, ptr, ptr, ptr, ptr): stack arguments are not supported",1
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,counts.first_failure.opt: /workspaces/repository/.build/r-f696-route/unified/units/units/11112.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,counts.first_failure.[other values],36
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,counts.first_failure.native_btf_function_count_0,18
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, i64, i64, i64, i64, i64): stack arguments are not supported",4
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, i64, i64, i32, ptr, ptr): stack arguments are not supported",2
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_function_entry ptr (i64, i64, i64, i64, i64, i64, i32, i32, ptr): stack arguments are not supported",1
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,"counts.first_failure.error: kernel-src/mm/slub.c:4548:4: in function slab_alloc_node void (ptr, i32, i32, ptr): A call to built-in function 'memset' is not supported.",8
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,counts.first_failure.LLVM ERROR: unimplemented opcode: 22,12
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,counts.first_failure.error: couldn't allocate output register for constraint '{rsp}' at line 2158856457,1
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,counts.first_failure.error: couldn't allocate output register for constraint '{rsp}' at line 2150934824,1
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,"counts.first_failure.error: kernel-src/fs/exec.c:1080:2: in function __set_task_comm void (ptr, ptr, i1, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,"counts.first_failure.error: kernel-src/fs/xattr.c:446:9: in function __vfs_getxattr void (ptr): 0x6006e8797070: i64 = GlobalAddress<ptr @pidfs_xattr_get> 0, kernel-src/fs/xattr.c:446:9 too many arguments",1
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,"counts.first_failure.error: kernel-src/mm/vma.c:3285:8: in function __vm_munmap void (i64, i64, i1, ptr): 0x5ee20e1afdf0: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/vma.c:3285:8 too many arguments",1
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_function_entry ptr (i64, i64, i64, i64, i32, i64, i64, i32, ptr): stack arguments are not supported",1
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,counts.first_failure.error: couldn't allocate output register for constraint '{cx}' at line 5089044,12
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,"counts.first_failure.error: kernel-src/kernel/sys.c:2612:3: in function __x64_sys_prctl void (ptr, ptr): A call to built-in function 'memset' is not supported.",1
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_function_entry i1 (ptr, i32, i64, i32, i32, i64): stack arguments are not supported",1
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,"counts.first_failure.error: kernel-src/drivers/char/random.c:403:4: in function _get_random_bytes void (ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_function_entry ptr (i64, i64, i64, i64, i32, i32, i64, ptr): stack arguments are not supported",1
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,counts.first_failure.error: couldn't allocate output register for constraint '{ax}' at line 3221117,1
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,"counts.first_failure.error: kernel-src/fs/inode.c:2236:8: in function atime_needs_update void (ptr, ptr, ptr): only small returns supported",1
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,"counts.first_failure.error: kernel-src/lib/crypto/blake2s.c:118:3: in function blake2s_update void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,counts.first_failure.error: couldn't allocate input reg for constraint '{cx}' at line 1746640,1
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,counts.first_failure.LLVM ERROR: Not supported instr: <MCInst 1536 <MCOperand Reg:2> <MCOperand Reg:10> <MCOperand Imm:0>>,1
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,"counts.first_failure.error: kernel-src/arch/x86/lib/copy_mc.c:79:2: in function copy_page_range void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,"counts.first_failure.error: kernel-src/kernel/fork.c:2113:3: in function copy_process void (ptr, i32, i32, ptr, ptr): A call to built-in function 'memset' is not supported.",1
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,"counts.first_failure.error: kernel-src/kernel/fork.c:1667:2: in function copy_sighand void (i64, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,"counts.first_failure.error: kernel-src/include/linux/highmem.h:553:2: in function copy_string_kernel void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,"counts.first_failure.error: invalid operand in inline asm: 'movl %es,${0:k}' at line 2149297561",1
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,"counts.first_failure.error: kernel-src/arch/x86/include/asm/div64.h:116:2: in function cputime_adjust void (ptr, ptr, ptr, ptr, ptr): unsupported dynamic stack allocation",1
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,"counts.first_failure.error: kernel-src/fs/libfs.c:2125:25: in function create_pipe_files void (ptr, i32, ptr): only small returns supported",1
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,"counts.first_failure.error: kernel-src/drivers/char/random.c:319:2: in function crng_make_state void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_function_entry { i64, i64 } (ptr): aggregate returns are not supported",2
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,counts.first_failure.error: couldn't allocate output register for constraint '{rsp}' at line 2151089608,3
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,counts.first_failure.error: couldn't allocate output register for constraint '{cx}' at line 2158715819,1
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, i64, i64, i64, i64, i64, i64, ptr, ptr): stack arguments are not supported",1
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_function_entry i32 (ptr, ptr, i32, i32, ptr, ptr): stack arguments are not supported",1
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,counts.first_failure.error: couldn't allocate output register for constraint '{rsp}' at line 2158881549,1
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, ptr, ptr, ptr, i64, i32, ptr): stack arguments are not supported",1
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_function_entry i32 (ptr, ptr, ptr, i64, i64, ptr, i1): stack arguments are not supported",1
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_function_entry i32 (ptr, ptr, i64, i64, ptr, i1): stack arguments are not supported",1
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,"counts.first_failure.error: kernel-src/include/linux/bitmap.h:286:2: in function dup_fd void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,"counts.first_failure.error: kernel-src/lib/string_helpers.c:1011:3: in function dup_task_struct void (ptr, i32, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, i64, ptr, i32, i32, i64): stack arguments are not supported",1
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,"counts.first_failure.error: kernel-src/fs/file.c:149:2: in function expand_files void (ptr, i32, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,counts.first_failure.native_return_type,2
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,counts.first_failure.error: couldn't allocate input reg for constraint '{ax}' at line 2031412,1
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,counts.first_failure.error: couldn't allocate input reg for constraint '{ax}' at line 8662767,1
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,counts.first_failure.error: couldn't allocate input reg for constraint '{ax}' at line 2158937185,1
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,counts.first_failure.error: couldn't allocate output register for constraint '{cx}' at line 5861966,1
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,"counts.first_failure.LLVM ERROR: Broken module found, compilation aborted!",2
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_function_entry i1 (ptr, ptr, ptr, i32, i32, i32): stack arguments are not supported",1
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,"counts.first_failure.error: kernel-src/fs/exec.c:163:8: in function get_arg_page void (ptr, i64, i32, ptr): 0x5a9420812060: i64 = GlobalAddress<ptr @get_user_pages_remote> 0, kernel-src/fs/exec.c:163:8 too many arguments",1
+i-entry-bridge-20261005/combined/outcomes.tsv,0,json,counts.first_failure.error: couldn't allocate input reg for constraint '{ax}' at line 1516460,1
 i-entry-bridge-20261005/combined/outcomes.tsv,0,json,"counts.first_failure.error: kernel-src/mm/gup.c:1292:2: in function gup_vma_lookup void (ptr, i64, ptr): 0x576b365fc8c0: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/gup.c:1292:2 too many arguments",1
 i-entry-bridge-20261005/combined/outcomes.tsv,0,json,"counts.first_failure.error: kernel-src/arch/x86/lib/copy_mc.c:79:2: in function handle_mm_fault void (ptr, i64, i32, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
 i-entry-bridge-20261005/combined/outcomes.tsv,0,json,"counts.first_failure.error: kernel-src/kernel/softirq.c:625:4: in function handle_softirqs void (i1, ptr): 0x62d3fa63eef0: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/kernel/softirq.c:625:4 too many arguments",1
@@ -7192,6 +8203,7 @@ i-entry-bridge-20261005/combined/build.tsv,0,json,columns[4],entry
 i-entry-bridge-20261005/combined/build.tsv,0,json,columns[5],object
 i-entry-bridge-20261005/combined/build.tsv,0,json,malformed_rows,0
 i-entry-bridge-20261005/combined/build.tsv,0,json,header_recognized,true
+i-entry-bridge-20261005/combined/build.tsv,0,json,preface.length,0
 i-entry-bridge-20261005/combined/build.tsv,0,json,schema_known,true
 i-entry-bridge-20261005/combined/build.tsv,0,json,schema_source,named header
 i-entry-bridge-20261005/combined/build.tsv,0,json,counts.stage.built,778
@@ -7301,6 +8313,108 @@ i-entry-bridge-20261005/combined/build.tsv,0,json,"counts.reason.error: kernel-s
 i-entry-bridge-20261005/combined/build.tsv,0,json,"counts.reason.error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x58b2c4d7a640: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments",1
 i-entry-bridge-20261005/combined/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry ptr (ptr, ptr, ptr, i64, i64, ptr): stack arguments are not supported",1
 i-entry-bridge-20261005/combined/build.tsv,0,json,outcomes.length,1031
+i-entry-bridge-20261005/combined/build.tsv,0,json,outcomes.counts.reason.,778
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: invalid operand in inline asm: 'shrl $$12,${0:k}",4
+i-entry-bridge-20261005/combined/build.tsv,0,json,outcomes.counts.reason.native_argument_count,16
+i-entry-bridge-20261005/combined/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: Branch target out of insn range,4
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/dcache.c:1839:2: in function __d_alloc void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,outcomes.counts.reason.<inline asm>:1:2: error: invalid register/token name,38
+i-entry-bridge-20261005/combined/build.tsv,0,json,outcomes.counts.reason.native_parameter_type,4
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i32 (i32, ptr, i32, ptr, ptr, ptr, ptr): stack arguments are not supported",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,outcomes.counts.reason.opt: /workspaces/repository/.build/r-f696-route/unified/units/units/11112.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+i-entry-bridge-20261005/combined/build.tsv,0,json,outcomes.counts.reason.[long values],36
+i-entry-bridge-20261005/combined/build.tsv,0,json,outcomes.counts.reason.native_btf_function_count_0,18
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, i64, i64, i64, i64, i64): stack arguments are not supported",4
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, i64, i64, i32, ptr, ptr): stack arguments are not supported",2
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry ptr (i64, i64, i64, i64, i64, i64, i32, i32, ptr): stack arguments are not supported",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/slub.c:4548:4: in function slab_alloc_node void (ptr, i32, i32, ptr): A call to built-in function 'memset' is not supported.",8
+i-entry-bridge-20261005/combined/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: unimplemented opcode: 22,12
+i-entry-bridge-20261005/combined/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2158856457,1
+i-entry-bridge-20261005/combined/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2150934824,1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/exec.c:1080:2: in function __set_task_comm void (ptr, ptr, i1, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/xattr.c:446:9: in function __vfs_getxattr void (ptr): 0x6006e8797070: i64 = GlobalAddress<ptr @pidfs_xattr_get> 0, kernel-src/fs/xattr.c:446:9 too many arguments",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/vma.c:3285:8: in function __vm_munmap void (i64, i64, i1, ptr): 0x5ee20e1afdf0: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/vma.c:3285:8 too many arguments",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry ptr (i64, i64, i64, i64, i32, i64, i64, i32, ptr): stack arguments are not supported",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 5089044,12
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/kernel/sys.c:2612:3: in function __x64_sys_prctl void (ptr, ptr): A call to built-in function 'memset' is not supported.",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i1 (ptr, i32, i64, i32, i32, i64): stack arguments are not supported",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/drivers/char/random.c:403:4: in function _get_random_bytes void (ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry ptr (i64, i64, i64, i64, i32, i32, i64, ptr): stack arguments are not supported",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{ax}' at line 3221117,1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/inode.c:2236:8: in function atime_needs_update void (ptr, ptr, ptr): only small returns supported",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/lib/crypto/blake2s.c:118:3: in function blake2s_update void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 1746640,1
+i-entry-bridge-20261005/combined/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: Not supported instr: <MCInst 1536 <MCOperand Reg:2> <MCOperand Reg:10> <MCOperand Imm:0>>,1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/arch/x86/lib/copy_mc.c:79:2: in function copy_page_range void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/kernel/fork.c:2113:3: in function copy_process void (ptr, i32, i32, ptr, ptr): A call to built-in function 'memset' is not supported.",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/kernel/fork.c:1667:2: in function copy_sighand void (i64, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/include/linux/highmem.h:553:2: in function copy_string_kernel void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: invalid operand in inline asm: 'movl %es,${0:k}' at line 2149297561",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/arch/x86/include/asm/div64.h:116:2: in function cputime_adjust void (ptr, ptr, ptr, ptr, ptr): unsupported dynamic stack allocation",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function create_pipe_files void (ptr, i32, ptr): only small returns supported",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/drivers/char/random.c:319:2: in function crng_make_state void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry { i64, i64 } (ptr): aggregate returns are not supported",2
+i-entry-bridge-20261005/combined/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2151089608,3
+i-entry-bridge-20261005/combined/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 2158715819,1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, i64, i64, i64, i64, i64, i64, ptr, ptr): stack arguments are not supported",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i32 (ptr, ptr, i32, i32, ptr, ptr): stack arguments are not supported",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2158881549,1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, ptr, ptr, ptr, i64, i32, ptr): stack arguments are not supported",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i32 (ptr, ptr, ptr, i64, i64, ptr, i1): stack arguments are not supported",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i32 (ptr, ptr, i64, i64, ptr, i1): stack arguments are not supported",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/include/linux/bitmap.h:286:2: in function dup_fd void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/lib/string_helpers.c:1011:3: in function dup_task_struct void (ptr, i32, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, i64, ptr, i32, i32, i64): stack arguments are not supported",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/file.c:149:2: in function expand_files void (ptr, i32, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,outcomes.counts.reason.native_return_type,2
+i-entry-bridge-20261005/combined/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2031412,1
+i-entry-bridge-20261005/combined/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 8662767,1
+i-entry-bridge-20261005/combined/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2158937185,1
+i-entry-bridge-20261005/combined/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 5861966,1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.LLVM ERROR: Broken module found, compilation aborted!",2
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i1 (ptr, ptr, ptr, i32, i32, i32): stack arguments are not supported",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/exec.c:163:8: in function get_arg_page void (ptr, i64, i32, ptr): 0x5a9420812060: i64 = GlobalAddress<ptr @get_user_pages_remote> 0, kernel-src/fs/exec.c:163:8 too many arguments",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 1516460,1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/gup.c:1292:2: in function gup_vma_lookup void (ptr, i64, ptr): 0x576b365fc8c0: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/gup.c:1292:2 too many arguments",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/arch/x86/lib/copy_mc.c:79:2: in function handle_mm_fault void (ptr, i64, i32, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/kernel/softirq.c:625:4: in function handle_softirqs void (i1, ptr): 0x62d3fa63eef0: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/kernel/softirq.c:625:4 too many arguments",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry { i64, i64 } (ptr, i64, i64): aggregate returns are not supported",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/inode.c:2106:26: in function inode_update_time void (ptr, i32, i32, ptr): only small returns supported",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/kernfs/inode.c:164:2: in function kernfs_refresh_inode void (ptr, ptr, ptr): only small returns supported",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/slub.c:4548:4: in function kmem_cache_alloc_from_sheaf_noprof void (ptr, i32, ptr, ptr): A call to built-in function 'memset' is not supported.",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/slub.c:2650:4: in function kmem_cache_free_bulk void (ptr, i64, ptr, ptr): A call to built-in function 'memset' is not supported.",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i64 (i64, i64, i64, i64, i64, i64): stack arguments are not supported",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 3823723,1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/binfmt_elf.c:1162:18: in function load_elf_binary void (ptr, ptr): 0x5c47ae961a30: i64 = GlobalAddress<ptr @elf_load> 0, kernel-src/fs/binfmt_elf.c:1162:18 too many arguments",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,outcomes.counts.reason.opt: /workspaces/repository/.build/r-f696-route/unified/units/units/11120.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:1346:3: in function may_expand_vm void (ptr, ptr, i64, ptr): 0x572192aead80: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/mmap.c:1346:3 too many arguments",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,outcomes.counts.reason.error: kernel-src/kernel/fork.c:1170:2: in function mm_alloc void (ptr): A call to built-in function 'memset' is not supported.,1
+i-entry-bridge-20261005/combined/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{di}' at line 12093904,1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, i64, i64, i64, i64, ptr): stack arguments are not supported",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i32 (ptr, ptr, ptr, ptr, i64, i64, i64): stack arguments are not supported",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/attr.c:465:8: in function notify_change void (ptr, ptr, ptr, ptr, ptr): only small returns supported",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/percpu.c:1893:3: in function pcpu_alloc_noprof void (i64, i64, i1, i32, ptr): A call to built-in function 'memset' is not supported.",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/kernel/events/internal.h:182:2: in function perf_event_exit_event void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",2
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/arch/x86/include/asm/pgtable.h:1460:2: in function pgd_alloc void (ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/d_path.c:51:3: in function prepend void (ptr, ptr, i32, ptr): A call to built-in function 'memset' is not supported.",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function proc_pid_make_inode void (ptr, ptr, i16, ptr): only small returns supported",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 3376876,1
+i-entry-bridge-20261005/combined/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2149275340,1
+i-entry-bridge-20261005/combined/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2158922357,1
+i-entry-bridge-20261005/combined/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2151017378,1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/attr.c:300:9: in function setattr_copy void (ptr, ptr, ptr, ptr): only small returns supported",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/exec.c:670:8: in function setup_arg_pages void (ptr, i64, i32, ptr): 0x569536df8440: i64 = GlobalAddress<ptr @mprotect_fixup> 0, kernel-src/fs/exec.c:670:8 too many arguments",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry ptr (ptr, ptr, ptr, i16, i32, i64): stack arguments are not supported",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:297:8: in function simple_offset_add void (ptr, ptr, ptr): 0x5d0a21bf4080: i64 = GlobalAddress<ptr @mtree_alloc_cyclic> 0, kernel-src/fs/libfs.c:297:8 too many arguments",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{di}' at line 11016148,1
+i-entry-bridge-20261005/combined/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2149121614,1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/inode.c:2792:0: in function ebpfos_function_entry { i64, i64 } (i64, i64, ptr): aggregate returns are not supported",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2149604699,1
+i-entry-bridge-20261005/combined/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{ax}' at line 2386120,1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/lib/kfifo.c:105:2: in function uart_write void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/exec.c:1060:3: in function unshare_sighand void (ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x58b2c4d7a640: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments",1
+i-entry-bridge-20261005/combined/build.tsv,0,json,"outcomes.counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry ptr (ptr, ptr, ptr, i64, i64, ptr): stack arguments are not supported",1
 i-entry-bridge-20261005/combined/build.tsv,0,json,small_rows.length,0
 i-entry-bridge-20261005/combined/13523-entry.json,0,json,sane_fdtable_size.error,native_btf_function_count_0
 i-entry-bridge-20261005/combined/13284-entry.json,0,json,d_lru_add.arguments.length,1

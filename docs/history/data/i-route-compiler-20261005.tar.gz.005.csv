@@ -1,4 +1,96 @@
 member,line_in_preview,record,key,value
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/lib/crypto/x86/blake2s.h:0:0: in function blake2s_compress void (ptr, ptr, i64, i32, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/lib/crypto/blake2s.c:118:3: in function blake2s_update void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/include/linux/mm.h:4153:9: in function check_brk_limits void (i64, i64, ptr): 0x64e73f43eb10: i64 = GlobalAddress<ptr @__get_unmapped_area> 0, kernel-src/include/linux/mm.h:4153:9 @[ kernel-src/mm/mmap.c:107:16 ] too many arguments",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,codegen_first_diagnostics.error: couldn't allocate input reg for constraint '{cx}' at line 1746640,1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/arch/x86/kernel/fpu/signal.c:0:0: in function __SCT__tp_func_bpf_trace_printk void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/arch/x86/lib/copy_mc.c:79:2: in function copy_page_range void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/kernel/fork.c:2113:3: in function copy_process void (ptr, i32, i32, ptr, ptr): A call to built-in function 'memset' is not supported.",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/kernel/fork.c:1667:2: in function copy_sighand void (i64, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/include/linux/highmem.h:553:2: in function copy_string_kernel void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/arch/x86/include/asm/div64.h:116:2: in function cputime_adjust void (ptr, ptr, ptr, ptr, ptr): unsupported dynamic stack allocation",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/fs/libfs.c:2125:25: in function create_pipe_files void (ptr, i32, ptr): only small returns supported",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/drivers/char/random.c:319:2: in function crng_make_state void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/fs/inode.c:2392:9: in function current_time void (ptr, ptr): only small returns supported",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_timer_init void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,codegen_first_diagnostics.error: couldn't allocate output register for constraint '{cx}' at line 2158715819,1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_x86_fpu_before_save void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/mm/mmap.c:408:9: in function do_mmap void (ptr): 0x5cc7088ed7f0: i64 = GlobalAddress<ptr @__get_unmapped_area> 0, kernel-src/mm/mmap.c:408:9 too many arguments",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/mm/mprotect.c:967:11: in function do_mprotect_pkey void (i64, i64, i64, i32, ptr): 0x59eb153f7490: i64 = GlobalAddress<ptr @mprotect_fixup> 0, kernel-src/mm/mprotect.c:967:11 too many arguments",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_sched_process_wait void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/fs/splice.c:1228:9: in function do_sendfile void (ptr): 0x5857f7b7adf0: i64 = GlobalAddress<ptr @do_splice_direct_actor> 0, kernel-src/fs/splice.c:1228:9 @[ kernel-src/fs/read_write.c:1372:12 ] too many arguments",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,codegen_first_diagnostics.error: couldn't allocate output register for constraint '{rsp}' at line 2158881549,1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/mm/vma.c:1652:9: in function do_vmi_munmap void (ptr): 0x5bc6be754d90: i64 = GlobalAddress<ptr @do_vmi_align_munmap> 0, kernel-src/mm/vma.c:1652:9 too many arguments",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/include/linux/bitmap.h:286:2: in function dup_fd void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/lib/string_helpers.c:1011:3: in function dup_task_struct void (ptr, i32, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/mm/util.c:617:9: in function elf_load void (ptr): 0x6549cf545ac0: i64 = GlobalAddress<ptr @vm_mmap_pgoff> 0, kernel-src/mm/util.c:617:9 @[ kernel-src/fs/binfmt_elf.c:396:14 @[ kernel-src/fs/binfmt_elf.c:423:14 ] ] too many arguments",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/fs/file.c:149:2: in function expand_files void (ptr, i32, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/fs/namei.c:2898:9: in function filename_create void (i32, ptr, ptr, i32, ptr): 0x6020046b90a0: i64 = GlobalAddress<ptr @__filename_parentat> 0, kernel-src/fs/namei.c:2898:9 @[ kernel-src/fs/namei.c:4935:10 ] too many arguments",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,codegen_first_diagnostics.error: couldn't allocate output register for constraint '{@ccs}' at line 2148585488,1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,codegen_first_diagnostics.error: couldn't allocate output register for constraint '{@cce}' at line 2148516893,1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,codegen_first_diagnostics.error: couldn't allocate input reg for constraint '{ax}' at line 2158937185,1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/arch/x86/kernel/fpu/core.c:0:0: in function __SCT__tp_func_workqueue_activate_work void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,codegen_first_diagnostics.error: couldn't allocate output register for constraint '{cx}' at line 5861966,1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/fs/exec.c:163:8: in function get_arg_page void (ptr, i64, i32, ptr): 0x5f84d90b32d0: i64 = GlobalAddress<ptr @get_user_pages_remote> 0, kernel-src/fs/exec.c:163:8 too many arguments",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/mm/page_alloc.c:3691:6: in function get_page_from_freelist void (i32, i32, i32, ptr, ptr): 0x5812a2e92820: i64 = GlobalAddress<ptr @__zone_watermark_ok> 0, kernel-src/mm/page_alloc.c:3691:6 @[ kernel-src/mm/page_alloc.c:3885:7 ] too many arguments",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/mm/gup.c:1692:9: in function get_user_pages_remote void (ptr): 0x5e2617f710c0: i64 = GlobalAddress<ptr @__get_user_pages> 0, kernel-src/mm/gup.c:1692:9 @[ kernel-src/mm/gup.c:2614:9 ] too many arguments",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/mm/gup.c:1292:2: in function gup_vma_lookup void (ptr, i64, ptr): 0x5a83b33c94c0: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/gup.c:1292:2 too many arguments",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/arch/x86/lib/copy_mc.c:79:2: in function handle_mm_fault void (ptr, i64, i32, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/kernel/softirq.c:625:4: in function handle_softirqs void (i1, ptr): 0x581f381c0880: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/kernel/softirq.c:625:4 too many arguments",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,codegen_first_diagnostics.error: couldn't allocate output register for constraint '{@ccs}' at line 2148294847,1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/fs/inode.c:2837:8: in function inode_set_ctime_current void (ptr, ptr): only small returns supported",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/fs/inode.c:2106:26: in function inode_update_time void (ptr, i32, i32, ptr): only small returns supported",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_x86_fpu_dropped void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/fs/kernfs/inode.c:164:2: in function kernfs_refresh_inode void (ptr, ptr, ptr): only small returns supported",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/mm/slub.c:4548:4: in function kmem_cache_alloc_from_sheaf_noprof void (ptr, i32, ptr, ptr): A call to built-in function 'memset' is not supported.",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/mm/slub.c:2650:4: in function kmem_cache_free_bulk void (ptr, i64, ptr, ptr): A call to built-in function 'memset' is not supported.",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/mm/mmap.c:606:11: in function ksys_mmap_pgoff void (ptr): 0x56348b6eddc0: i64 = GlobalAddress<ptr @vm_mmap_pgoff> 0, kernel-src/mm/mmap.c:606:11 too many arguments",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,codegen_first_diagnostics.error: couldn't allocate input reg for constraint '{cx}' at line 3823723,1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_writeback_sb_inodes_requeue void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/fs/binfmt_elf.c:1162:18: in function load_elf_binary void (ptr, ptr): 0x62094268bcb0: i64 = GlobalAddress<ptr @elf_load> 0, kernel-src/fs/binfmt_elf.c:1162:18 too many arguments",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/include/linux/mm.h:4153:9: in function map_vdso void (ptr, i64, ptr): 0x5f0ace148180: i64 = GlobalAddress<ptr @__get_unmapped_area> 0, kernel-src/include/linux/mm.h:4153:9 @[ kernel-src/arch/x86/entry/vdso/vma.c:139:9 ] too many arguments",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/mm/mmap.c:1346:3: in function may_expand_vm void (ptr, ptr, i64, ptr): 0x611da945c930: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/mmap.c:1346:3 too many arguments",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,codegen_first_diagnostics.error: kernel-src/kernel/fork.c:1170:2: in function mm_alloc void (ptr): A call to built-in function 'memset' is not supported.,1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/mm/mmap.c:807:10: in function mm_get_unmapped_area_vmflags void (ptr): 0x5bb6cb6ffe30: i64 = GlobalAddress<ptr @arch_get_unmapped_area_topdown> 0, kernel-src/mm/mmap.c:807:10 too many arguments",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/mm/mmap.c:1067:9: in function mmap_action_complete void (ptr, ptr, i1, ptr): 0x6102c459b1e0: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1067:9 @[ kernel-src/mm/util.c:1417:2 @[ kernel-src/mm/util.c:1488:9 ] ] too many arguments",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/mm/vma.c:2836:32: in function mmap_region void (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/fs/namespace.c:3317:3: in function mnt_warn_timestamp_expiry void (ptr, ptr, ptr): 0x58c4ee26f4c0: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/fs/namespace.c:3317:3 too many arguments",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/mm/mprotect.c:789:8: in function mprotect_fixup void (ptr): 0x56eb15b4c650: i64 = GlobalAddress<ptr @vma_modify_flags> 0, kernel-src/mm/mprotect.c:789:8 too many arguments",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/fs/attr.c:465:8: in function notify_change void (ptr, ptr, ptr, ptr, ptr): only small returns supported",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/mm/percpu.c:1893:3: in function pcpu_alloc_noprof void (i64, i64, i1, i32, ptr): A call to built-in function 'memset' is not supported.",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/arch/x86/include/asm/pgtable.h:1460:2: in function pgd_alloc void (ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,codegen_first_diagnostics.<inline asm>:1:2: error: invalid register/token name,1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,codegen_first_diagnostics.error: couldn't allocate output register for constraint '{@ccs}' at line 2148212432,1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/fs/d_path.c:51:3: in function prepend void (ptr, ptr, i32, ptr): A call to built-in function 'memset' is not supported.",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/fs/libfs.c:2125:25: in function proc_pid_make_inode void (ptr, ptr, i16, ptr): only small returns supported",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,codegen_first_diagnostics.error: couldn't allocate input reg for constraint '{cx}' at line 3376876,1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/time/timer.c:0:0: in function __SCT__tp_func_sched_wakeup_new void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,codegen_first_diagnostics.error: couldn't allocate input reg for constraint '{ax}' at line 2158922357,1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,codegen_first_diagnostics.error: couldn't allocate output register for constraint '{@cce}' at line 2150215137,1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/fs/attr.c:300:9: in function setattr_copy void (ptr, ptr, ptr, ptr): only small returns supported",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/fs/exec.c:670:8: in function setup_arg_pages void (ptr, i64, i32, ptr): 0x5c62bab39940: i64 = GlobalAddress<ptr @mprotect_fixup> 0, kernel-src/fs/exec.c:670:8 too many arguments",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,codegen_first_diagnostics.error: kernel-src/fs/libfs.c:2125:25: in function shmem_get_inode void (ptr): only small returns supported,1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/mm/mmap.c:871:9: in function shmem_get_unmapped_area void (ptr): 0x59930de009d0: i64 = GlobalAddress<ptr @mm_get_unmapped_area_vmflags> 0, kernel-src/mm/mmap.c:871:9 @[ kernel-src/mm/shmem.c:2788:9 ] too many arguments",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/mm/shmem.c:4092:10: in function shmem_symlink void (ptr, ptr, ptr, ptr, ptr): 0x60529f9497b0: i64 = GlobalAddress<ptr @shmem_get_inode> 0, kernel-src/mm/shmem.c:4092:10 too many arguments",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/fs/libfs.c:297:8: in function simple_offset_add void (ptr, ptr, ptr): 0x61dd50c02680: i64 = GlobalAddress<ptr @mtree_alloc_cyclic> 0, kernel-src/fs/libfs.c:297:8 too many arguments",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,codegen_first_diagnostics.error: couldn't allocate output register for constraint '{rsp}' at line 2149121614,1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/mm/truncate.c:400:21: in function truncate_inode_pages_range void (ptr, i64, i64, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,codegen_first_diagnostics.error: couldn't allocate output register for constraint '{@cce}' at line 2149599163,1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,codegen_first_diagnostics.error: couldn't allocate output register for constraint '{ax}' at line 2386120,1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/lib/kfifo.c:105:2: in function uart_write void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/fs/exec.c:1060:3: in function unshare_sighand void (ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/kernel/events/uprobes.c:347:2: in function uprobe_mmap void (ptr, ptr): 0x62349f159500: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/kernel/events/uprobes.c:347:2 @[ kernel-src/kernel/events/uprobes.c:1581:4 @[ kernel-src/kernel/events/uprobes.c:1609:3 ] ] too many arguments",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_mm_page_free_batched void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x5e736f003f90: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/mm/util.c:581:9: in function vm_mmap_pgoff void (ptr): 0x630ec85b34b0: i64 = GlobalAddress<ptr @do_mmap> 0, kernel-src/mm/util.c:581:9 too many arguments",1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,built.length,1
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,built[0].length,2
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,built[0][0],ktime_get_coarse_real_ts64_mg
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,built[0][1],built
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,compiled_delta,0
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,admitted_delta,null
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,running_delta,null
+i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,execution_note,No configured direct typed-entry guest command; no new admission or running claim.
 i-route-compiler-20261005/unified-typed-fault/outcomes.tsv,0,json,rows,1031
 i-route-compiler-20261005/unified-typed-fault/outcomes.tsv,0,json,columns.length,4
 i-route-compiler-20261005/unified-typed-fault/outcomes.tsv,0,json,columns[0],function
@@ -7,6 +99,7 @@ i-route-compiler-20261005/unified-typed-fault/outcomes.tsv,0,json,columns[2],fir
 i-route-compiler-20261005/unified-typed-fault/outcomes.tsv,0,json,columns[3],detail
 i-route-compiler-20261005/unified-typed-fault/outcomes.tsv,0,json,malformed_rows,0
 i-route-compiler-20261005/unified-typed-fault/outcomes.tsv,0,json,header_recognized,true
+i-route-compiler-20261005/unified-typed-fault/outcomes.tsv,0,json,preface.length,0
 i-route-compiler-20261005/unified-typed-fault/outcomes.tsv,0,json,schema_known,true
 i-route-compiler-20261005/unified-typed-fault/outcomes.tsv,0,json,schema_source,named header
 i-route-compiler-20261005/unified-typed-fault/outcomes.tsv,0,json,counts.first_failure_stage.codegen,986
@@ -3212,878 +3305,6 @@ i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,medi
 i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,max,1370
 i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,total_candidates,64658
 i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows.length,218
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[0].function,__common_interrupt
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[0].site,210
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[0].candidates,1370
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[0].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[1].function,__common_interrupt
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[1].site,211
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[1].candidates,1370
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[1].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[2].function,__common_interrupt
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[2].site,212
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[2].candidates,271
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[2].narrowing,static:__SCK__apic_call_eoi:type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[3].function,ret_from_fork
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[3].site,259
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[3].candidates,874
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[3].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[4].function,__sysvec_call_function_single
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[4].site,324
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[4].candidates,271
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[4].narrowing,static:__SCK__apic_call_eoi:type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[5].function,__sysvec_apic_timer_interrupt
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[5].site,373
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[5].candidates,271
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[5].narrowing,static:__SCK__apic_call_eoi:type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[6].function,__sysvec_apic_timer_interrupt
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[6].site,374
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[6].candidates,1370
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[6].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[7].function,native_smp_send_reschedule
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[7].site,454
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[7].candidates,16
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[7].narrowing,static:__SCK__apic_call_send_IPI:type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[8].function,native_send_call_func_single_ipi
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[8].site,455
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[8].candidates,16
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[8].narrowing,static:__SCK__apic_call_send_IPI:type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[9].function,apic_ack_irq
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[9].site,508
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[9].candidates,271
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[9].narrowing,static:__SCK__apic_call_eoi:type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[10].function,handle_softirqs
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[10].site,627
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[10].candidates,185
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[10].narrowing,static:__SCK__tp_func_softirq_entry:type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[11].function,handle_softirqs
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[11].site,628
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[11].candidates,271
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[11].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[12].function,handle_softirqs
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[12].site,629
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[12].candidates,185
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[12].narrowing,static:__SCK__tp_func_softirq_exit:type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[13].function,process_scheduled_works
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[13].site,672
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[13].candidates,1370
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[13].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[14].function,task_work_run
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[14].site,680
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[14].candidates,1370
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[14].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[15].function,__ns_ref_active_put
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[15].site,709
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[15].candidates,1
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[15].narrowing,struct.proc_ns_operations:5
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[16].function,__ns_ref_active_get
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[16].site,710
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[16].candidates,1
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[16].narrowing,struct.proc_ns_operations:5
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[17].function,notifier_call_chain
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[17].site,716
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[17].candidates,52
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[17].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[18].function,try_to_wake_up
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[18].site,781
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[18].candidates,96
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[18].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[19].function,wakeup_preempt
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[19].site,784
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[19].candidates,5
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[19].narrowing,struct.sched_class:4
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[20].function,wakeup_preempt
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[20].site,785
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[20].candidates,5
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[20].narrowing,struct.sched_class:4
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[21].function,set_task_cpu
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[21].site,787
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[21].candidates,2
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[21].narrowing,struct.sched_class:11
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[22].function,ttwu_do_activate
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[22].site,788
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[22].candidates,533
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[22].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[23].function,activate_task
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[23].site,789
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[23].candidates,96
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[23].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[24].function,__resched_curr
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[24].site,803
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[24].candidates,1
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[24].narrowing,struct.smp_ops:5
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[25].function,finish_task_switch
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[25].site,823
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[25].candidates,1370
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[25].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[26].function,finish_task_switch
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[26].site,824
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[26].candidates,1
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[26].narrowing,struct.sched_class:19
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[27].function,kick_process
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[27].site,826
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[27].candidates,1
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[27].narrowing,struct.smp_ops:5
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[28].function,sched_cgroup_fork
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[28].site,836
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[28].candidates,2
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[28].narrowing,struct.sched_class:18
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[29].function,wake_up_new_task
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[29].site,837
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[29].candidates,2
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[29].narrowing,struct.sched_class:12
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[30].function,sched_exec
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[30].site,842
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[30].candidates,5
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[30].narrowing,struct.sched_class:10
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[31].function,sched_tick
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[31].site,844
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[31].candidates,5
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[31].narrowing,struct.sched_class:17
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[32].function,do_task_dead
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[32].site,845
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[32].candidates,121
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[32].narrowing,static:__SCK__tp_func_sched_set_state_tp:type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[33].function,enqueue_task_fair
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[33].site,851
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[33].candidates,13
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[33].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[34].function,enqueue_task_fair
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[34].site,852
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[34].candidates,13
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[34].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[35].function,enqueue_task_fair
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[35].site,853
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[35].candidates,13
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[35].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[36].function,enqueue_task_fair
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[36].site,854
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[36].candidates,13
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[36].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[37].function,pick_next_task_fair
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[37].site,855
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[37].candidates,5
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[37].narrowing,struct.sched_class:8
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[38].function,pick_next_task_fair
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[38].site,856
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[38].candidates,5
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[38].narrowing,struct.sched_class:9
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[39].function,put_prev_task_fair
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[39].site,857
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[39].candidates,13
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[39].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[40].function,set_next_task_fair
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[40].site,858
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[40].candidates,13
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[40].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[41].function,task_tick_fair
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[41].site,859
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[41].candidates,13
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[41].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[42].function,attach_entity_load_avg
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[42].site,864
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[42].candidates,13
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[42].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[43].function,dequeue_entities
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[43].site,868
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[43].candidates,13
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[43].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[44].function,dequeue_entities
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[44].site,869
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[44].candidates,13
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[44].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[45].function,__sched_balance_update_blocked_averages
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[45].site,870
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[45].candidates,13
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[45].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[46].function,do_idle
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[46].site,878
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[46].candidates,2
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[46].narrowing,struct.smp_ops:11
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[47].function,do_idle
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[47].site,879
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[47].candidates,1
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[47].narrowing,struct.cpuidle_governor:5
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[48].function,do_idle
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[48].site,880
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[48].candidates,1
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[48].narrowing,struct.cpuidle_governor:6
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[49].function,dl_server_start
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[49].site,902
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[49].candidates,5
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[49].narrowing,struct.sched_class:28
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[50].function,__wake_up_common
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[50].site,910
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[50].candidates,20
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[50].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[51].function,__handle_irq_event_percpu
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[51].site,973
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[51].candidates,66
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[51].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[52].function,__handle_irq_event_percpu
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[52].site,974
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[52].candidates,66
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[52].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[53].function,irq_chip_ack_parent
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[53].site,1059
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[53].candidates,5
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[53].narrowing,struct.irq_chip:5
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[54].function,handle_edge_irq
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[54].site,1060
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[54].candidates,1370
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[54].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[55].function,handle_edge_irq
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[55].site,1061
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[55].candidates,4
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[55].narrowing,struct.irq_chip:6
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[56].function,handle_edge_irq
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[56].site,1062
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[56].candidates,5
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[56].narrowing,struct.irq_chip:5
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[57].function,handle_edge_irq
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[57].site,1063
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[57].candidates,5
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[57].narrowing,struct.irq_chip:5
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[58].function,handle_edge_irq
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[58].site,1064
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[58].candidates,4
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[58].narrowing,struct.irq_chip:6
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[59].function,handle_edge_irq
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[59].site,1065
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[59].candidates,4
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[59].narrowing,struct.irq_chip:8
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[60].function,rcu_core
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[60].site,1167
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[60].candidates,1370
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[60].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[61].function,rcu_gp_fqs_loop
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[61].site,1168
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[61].candidates,874
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[61].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[62].function,run_timer_softirq
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[62].site,1230
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[62].candidates,965
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[62].narrowing,static:__SCK__tp_func_timer_cancel:type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[63].function,call_timer_fn
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[63].site,1231
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[63].candidates,1370
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[63].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[64].function,__hrtimer_run_queues
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[64].site,1237
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[64].candidates,46
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[64].narrowing,static:__SCK__tp_func_hrtimer_expire_entry:type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[65].function,__hrtimer_run_queues
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[65].site,1238
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[65].candidates,874
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[65].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[66].function,__hrtimer_run_queues
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[66].site,1239
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[66].candidates,965
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[66].narrowing,static:__SCK__tp_func_hrtimer_expire_exit:type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[67].function,ktime_get_with_offset
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[67].site,1241
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[67].candidates,5
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[67].narrowing,struct.clocksource:0
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[68].function,ktime_get
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[68].site,1250
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[68].candidates,5
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[68].narrowing,struct.clocksource:0
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[69].function,__timekeeping_advance
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[69].site,1267
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[69].candidates,5
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[69].narrowing,struct.clocksource:0
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[70].function,ktime_get_update_offsets_now
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[70].site,1269
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[70].candidates,5
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[70].narrowing,struct.clocksource:0
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[71].function,clockevents_program_event
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[71].site,1303
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[71].candidates,34
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[71].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[72].function,clockevents_program_event
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[72].site,1304
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[72].candidates,4
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[72].narrowing,struct.clock_event_device:1
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[73].function,clockevents_program_event
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[73].site,1305
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[73].candidates,4
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[73].narrowing,struct.clock_event_device:1
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[74].function,__smp_call_single_queue
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[74].site,1329
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[74].candidates,3
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[74].narrowing,static:__SCK__tp_func_csd_queue_cpu:type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[75].function,__smp_call_single_queue
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[75].site,1330
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[75].candidates,1
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[75].narrowing,struct.smp_ops:14
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[76].function,__flush_smp_call_function_queue
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[76].site,1332
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[76].candidates,1370
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[76].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[77].function,__flush_smp_call_function_queue
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[77].site,1333
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[77].candidates,1370
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[77].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[78].function,perf_adjust_freq_unthr_context
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[78].site,1896
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[78].candidates,2
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[78].narrowing,struct.pmu:18
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[79].function,perf_adjust_freq_unthr_context
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[79].site,1897
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[79].candidates,2
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[79].narrowing,struct.pmu:17
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[80].function,perf_event_mmap
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[80].site,1904
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[80].candidates,2
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[80].narrowing,struct.vm_operations_struct:13
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[81].function,folio_batch_move_lru
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[81].site,1990
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[81].candidates,533
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[81].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[82].function,mmap_action_complete
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[82].site,2034
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[82].candidates,0
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[82].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[83].function,mmap_action_complete
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[83].site,2035
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[83].candidates,1
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[83].narrowing,struct.mmap_action:2
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[84].function,mmap_action_complete
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[84].site,2036
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[84].candidates,149
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[84].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[85].function,__zap_vma_range
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[85].site,2075
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[85].candidates,121
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[85].narrowing,static:__SCK__tp_func_rss_stat:type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[86].function,handle_mm_fault
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[86].site,2077
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[86].candidates,1
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[86].narrowing,struct.vm_operations_struct:8
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[87].function,handle_mm_fault
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[87].site,2078
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[87].candidates,1
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[87].narrowing,struct.vm_operations_struct:11
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[88].function,__do_fault
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[88].site,2079
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[88].candidates,5
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[88].narrowing,struct.vm_operations_struct:6
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[89].function,copy_page_range
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[89].site,2083
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[89].candidates,121
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[89].narrowing,static:__SCK__tp_func_rss_stat:type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[90].function,__get_unmapped_area
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[90].site,2086
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[90].candidates,7
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[90].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[91].function,special_mapping_close
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[91].site,2089
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[91].candidates,0
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[91].narrowing,struct.vm_special_mapping:4
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[92].function,special_mapping_fault
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[92].site,2091
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[92].candidates,4
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[92].narrowing,struct.vm_special_mapping:2
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[93].function,dup_mmap
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[93].site,2092
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[93].candidates,1370
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[93].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[94].function,do_mprotect_pkey
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[94].site,2093
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[94].candidates,7
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[94].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[95].function,remove_vma
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[95].site,2132
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[95].candidates,5
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[95].narrowing,struct.vm_operations_struct:1
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[96].function,__split_vma
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[96].site,2133
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[96].candidates,4
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[96].narrowing,struct.vm_operations_struct:3
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[97].function,__split_vma
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[97].site,2134
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[97].candidates,1370
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[97].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[98].function,mmap_region
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[98].site,2137
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[98].candidates,5
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[98].narrowing,struct.vm_operations_struct:1
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[99].function,mmap_region
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[99].site,2138
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[99].candidates,4
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[99].narrowing,struct.file_operations:33
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[100].function,mmap_region
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[100].site,2139
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[100].candidates,5
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[100].narrowing,struct.file_operations:12
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[101].function,new_slab
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[101].site,2153
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[101].candidates,1370
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[101].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[102].function,new_slab
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[102].site,2154
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[102].candidates,1370
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[102].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[103].function,do_dentry_open
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[103].site,2160
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[103].candidates,965
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[103].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[104].function,filp_flush
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[104].site,2161
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[104].candidates,1
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[104].narrowing,struct.file_operations:14
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[105].function,__kernel_read
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[105].site,2170
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[105].candidates,15
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[105].narrowing,struct.file_operations:5
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[106].function,vfs_read
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[106].site,2172
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[106].candidates,47
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[106].narrowing,struct.file_operations:3
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[107].function,vfs_read
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[107].site,2173
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[107].candidates,15
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[107].narrowing,struct.file_operations:5
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[108].function,vfs_write
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[108].site,2174
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[108].candidates,50
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[108].narrowing,struct.file_operations:4
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[109].function,vfs_write
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[109].site,2175
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[109].candidates,13
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[109].narrowing,struct.file_operations:6
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[110].function,__fput
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[110].site,2178
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[110].candidates,6
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[110].narrowing,struct.file_operations:17
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[111].function,__fput
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[111].site,2179
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[111].candidates,49
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[111].narrowing,struct.file_operations:15
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[112].function,vfs_get_tree
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[112].site,2180
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[112].candidates,874
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[112].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[113].function,chrdev_open
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[113].site,2200
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[113].candidates,78
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[113].narrowing,struct.file_operations:13
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[114].function,vfs_getattr_nosec
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[114].site,2201
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[114].candidates,13
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[114].narrowing,struct.inode_operations:14
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[115].function,bprm_execve
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[115].site,2205
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[115].candidates,874
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[115].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[116].function,free_pipe_info
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[116].site,2207
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[116].candidates,533
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[116].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[117].function,anon_pipe_read
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[117].site,2208
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[117].candidates,965
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[117].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[118].function,anon_pipe_read
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[118].site,2209
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[118].candidates,533
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[118].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[119].function,anon_pipe_write
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[119].site,2210
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[119].candidates,965
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[119].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[120].function,inode_permission
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[120].site,2214
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[120].candidates,8
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[120].narrowing,struct.inode_operations:2
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[121].function,vfs_readlink
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[121].site,2218
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[121].candidates,3
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[121].narrowing,struct.inode_operations:4
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[122].function,vfs_readlink
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[122].site,2219
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[122].candidates,11
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[122].narrowing,struct.inode_operations:1
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[123].function,vfs_readlink
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[123].site,2220
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[123].candidates,1370
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[123].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[124].function,link_path_walk
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[124].site,2221
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[124].candidates,965
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[124].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[125].function,complete_walk
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[125].site,2222
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[125].candidates,185
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[125].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[126].function,lookup_fast
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[126].site,2225
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[126].candidates,33
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[126].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[127].function,lookup_fast
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[127].site,2226
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[127].candidates,33
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[127].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[128].function,lookup_fast
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[128].site,2227
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[128].candidates,33
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[128].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[129].function,__follow_mount_rcu
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[129].site,2228
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[129].candidates,18
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[129].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[130].function,__traverse_mounts
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[130].site,2229
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[130].candidates,18
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[130].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[131].function,__traverse_mounts
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[131].site,2230
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[131].candidates,189
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[131].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[132].function,pick_link
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[132].site,2231
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[132].candidates,11
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[132].narrowing,struct.inode_operations:1
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[133].function,pick_link
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[133].site,2232
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[133].candidates,11
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[133].narrowing,struct.inode_operations:1
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[134].function,pick_link
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[134].site,2233
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[134].candidates,1370
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[134].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[135].function,__lookup_slow
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[135].site,2234
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[135].candidates,33
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[135].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[136].function,__lookup_slow
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[136].site,2235
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[136].candidates,44
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[136].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[137].function,lookup_one_qstr_excl
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[137].site,2243
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[137].candidates,44
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[137].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[138].function,lookup_dcache
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[138].site,2244
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[138].candidates,33
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[138].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[139].function,path_openat
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[139].site,2251
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[139].candidates,1370
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[139].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[140].function,path_openat
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[140].site,2252
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[140].candidates,1370
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[140].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[141].function,lookup_open
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[141].site,2253
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[141].candidates,33
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[141].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[142].function,lookup_open
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[142].site,2254
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[142].candidates,44
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[142].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[143].function,lookup_open
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[143].site,2255
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[143].candidates,3
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[143].narrowing,struct.inode_operations:5
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[144].function,filename_symlinkat
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[144].site,2256
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[144].candidates,4
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[144].narrowing,struct.inode_operations:8
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[145].function,__x64_sys_fcntl
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[145].site,2257
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[145].candidates,149
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[145].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[146].function,__x64_sys_fcntl
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[146].site,2258
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[146].candidates,6
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[146].narrowing,struct.file_operations:17
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[147].function,__dentry_kill
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[147].site,2269
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[147].candidates,1
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[147].narrowing,struct.dentry_operations:7
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[148].function,__dentry_kill
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[148].site,2270
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[148].candidates,1
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[148].narrowing,struct.dentry_operations:6
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[149].function,dentry_unlink_inode
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[149].site,2271
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[149].candidates,533
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[149].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[150].function,d_walk
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[150].site,2272
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[150].candidates,965
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[150].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[151].function,d_walk
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[151].site,2273
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[151].candidates,965
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[151].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[152].function,finish_dput
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[152].site,2275
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[152].candidates,5
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[152].narrowing,struct.dentry_operations:4
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[153].function,d_same_name
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[153].site,2278
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[153].candidates,1
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[153].narrowing,struct.dentry_operations:3
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[154].function,__d_alloc
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[154].site,2279
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[154].candidates,874
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[154].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[155].function,touch_atime
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[155].site,2286
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[155].candidates,1
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[155].narrowing,struct.inode_operations:17
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[156].function,alloc_inode
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[156].site,2290
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[156].candidates,3
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[156].narrowing,struct.super_operations:0
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[157].function,iput
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[157].site,2292
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[157].candidates,2
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[157].narrowing,struct.super_operations:5
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[158].function,evict
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[158].site,2293
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[158].candidates,6
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[158].narrowing,struct.super_operations:6
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[159].function,destroy_inode
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[159].site,2294
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[159].candidates,4
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[159].narrowing,struct.super_operations:1
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[160].function,i_callback
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[160].site,2295
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[160].candidates,1370
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[160].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[161].function,notify_change
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[161].site,2300
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[161].candidates,12
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[161].narrowing,struct.inode_operations:13
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[162].function,path_mount
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[162].site,2305
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[162].candidates,965
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[162].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[163].function,do_new_mount
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[163].site,2306
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[163].candidates,965
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[163].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[164].function,__vfs_getxattr
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[164].site,2330
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[164].candidates,2
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[164].narrowing,struct.xattr_handler:4
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[165].function,sync_lazytime
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[165].site,2387
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[165].candidates,1370
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[165].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[166].function,__mark_inode_dirty
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[166].site,2392
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[166].candidates,0
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[166].narrowing,struct.super_operations:3
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[167].function,__mark_inode_dirty
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[167].site,2393
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[167].candidates,1370
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[167].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[168].function,do_splice_read
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[168].site,2408
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[168].candidates,5
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[168].narrowing,struct.file_operations:23
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[169].function,direct_file_splice_eof
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[169].site,2412
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[169].candidates,1370
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[169].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[170].function,splice_direct_to_actor
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[170].site,2413
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[170].candidates,965
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[170].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[171].function,splice_direct_to_actor
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[171].site,2414
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[171].candidates,1
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[171].narrowing,struct.splice_desc:4
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[172].function,splice_direct_to_actor
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[172].site,2415
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[172].candidates,533
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[172].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[173].function,iter_file_splice_write
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[173].site,2416
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[173].candidates,965
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[173].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[174].function,iter_file_splice_write
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[174].site,2417
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[174].candidates,13
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[174].narrowing,struct.file_operations:6
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[175].function,iter_file_splice_write
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[175].site,2418
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[175].candidates,533
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[175].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[176].function,splice_from_pipe_next
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[176].site,2419
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[176].candidates,533
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[176].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[177].function,direct_splice_actor
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[177].site,2420
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[177].candidates,2
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[177].narrowing,struct.file_operations:22
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[178].function,d_path
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[178].site,2432
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[178].candidates,5
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[178].narrowing,struct.dentry_operations:9
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[179].function,vfs_parse_monolithic_sep
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[179].site,2444
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[179].candidates,189
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[179].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[180].function,vfs_parse_fs_param
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[180].site,2445
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[180].candidates,965
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[180].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[181].function,put_fs_context
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[181].site,2447
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[181].candidates,1370
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[181].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[182].function,alloc_fs_context
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[182].site,2448
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[182].candidates,15
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[182].narrowing,struct.file_system_type:2
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[183].function,__fs_parse
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[183].site,2452
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[183].candidates,7
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[183].narrowing,struct.fs_parameter_spec:1
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[184].function,call_proc_get_link
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[184].site,2501
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[184].candidates,254
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[184].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[185].function,tty_wakeup
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[185].site,2801
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[185].candidates,2
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[185].narrowing,struct.tty_ldisc_ops:13
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[186].function,file_tty_write
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[186].site,2808
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[186].candidates,2
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[186].narrowing,struct.tty_ldisc_ops:6
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[187].function,n_tty_write
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[187].site,2842
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[187].candidates,3
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[187].narrowing,struct.tty_operations:10
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[188].function,n_tty_write
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[188].site,2843
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[188].candidates,3
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[188].narrowing,struct.tty_operations:7
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[189].function,n_tty_write
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[189].site,2844
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[189].candidates,3
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[189].narrowing,struct.tty_operations:10
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[190].function,n_tty_write
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[190].site,2845
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[190].candidates,2
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[190].narrowing,struct.tty_operations:9
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[191].function,n_tty_write
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[191].site,2846
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[191].candidates,3
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[191].narrowing,struct.tty_operations:7
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[192].function,process_echoes
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[192].site,2852
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[192].candidates,2
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[192].narrowing,struct.tty_operations:9
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[193].function,do_output_char
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[193].site,2864
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[193].candidates,3
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[193].narrowing,struct.tty_operations:7
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[194].function,do_output_char
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[194].site,2865
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[194].candidates,3
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[194].narrowing,struct.tty_operations:7
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[195].function,do_output_char
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[195].site,2866
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[195].candidates,2
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[195].narrowing,struct.tty_operations:8
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[196].function,do_output_char
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[196].site,2867
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[196].candidates,3
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[196].narrowing,struct.tty_operations:7
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[197].function,__uart_start
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[197].site,3014
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[197].candidates,1
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[197].narrowing,struct.super_operations:4
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[198].function,serial8250_interrupt
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[198].site,3073
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[198].candidates,874
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[198].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[199].function,serial8250_tx_chars
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[199].site,3096
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[199].candidates,59
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[199].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[200].function,serial8250_tx_chars
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[200].site,3097
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[200].candidates,59
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[200].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[201].function,serial8250_tx_chars
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[201].site,3098
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[201].candidates,185
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[201].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[202].function,serial8250_tx_chars
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[202].site,3099
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[202].candidates,185
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[202].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[203].function,serial8250_tx_chars
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[203].site,3100
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[203].candidates,185
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[203].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[204].function,serial8250_tx_chars
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[204].site,3101
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[204].candidates,1370
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[204].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[205].function,serial8250_default_handle_irq
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[205].site,3111
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[205].candidates,185
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[205].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[206].function,serial8250_handle_irq_locked
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[206].site,3112
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[206].candidates,185
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[206].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[207].function,serial8250_handle_irq_locked
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[207].site,3113
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[207].candidates,1
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[207].narrowing,struct.uart_8250_dma:1
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[208].function,serial8250_modem_status
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[208].site,3115
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[208].candidates,185
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[208].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[209].function,serial8250_start_tx
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[209].site,3120
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[209].candidates,18
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[209].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[210].function,serial8250_start_tx
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[210].site,3121
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[210].candidates,874
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[210].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[211].function,serial8250_start_tx
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[211].site,3122
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[211].candidates,59
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[211].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[212].function,serial8250_start_tx
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[212].site,3123
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[212].candidates,185
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[212].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[213].function,serial8250_start_tx
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[213].site,3124
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[213].candidates,59
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[213].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[214].function,serial8250_start_tx
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[214].site,3125
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[214].candidates,59
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[214].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[215].function,memory_open
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[215].site,3359
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[215].candidates,78
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[215].narrowing,struct.file_operations:13
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[216].function,kobj_lookup
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[216].site,3445
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[216].candidates,66
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[216].narrowing,type
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[217].function,kobj_lookup
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[217].site,3446
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[217].candidates,8
-i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,rows[217].narrowing,type
 i-route-compiler-20261005/unified-typed-fault/candidate-summary.json,0,json,change,none; dispatch fault-boundary change does not alter candidates
 i-route-compiler-20261005/unified-typed-fault/summary.json,0,json,cohort,1031
 i-route-compiler-20261005/unified-typed-fault/summary.json,0,json,built,1
@@ -4105,6 +3326,7 @@ i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,columns[4],entry
 i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,columns[5],object
 i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,malformed_rows,0
 i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,header_recognized,true
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,preface.length,0
 i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,schema_known,true
 i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,schema_source,named header
 i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,counts.stage.codegen,986
@@ -4198,6 +3420,93 @@ i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"counts.reason.er
 i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"counts.reason.error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x5e736f003f90: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments",1
 i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"counts.reason.error: kernel-src/mm/util.c:581:9: in function vm_mmap_pgoff void (ptr): 0x630ec85b34b0: i64 = GlobalAddress<ptr @do_mmap> 0, kernel-src/mm/util.c:581:9 too many arguments",1
 i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,outcomes.length,1031
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: Not supported instr: <MCInst 26>,840
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,outcomes.counts.reason.native_argument_count,16
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,outcomes.counts.reason.native_parameter_type,4
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,outcomes.counts.reason.opt: /workspaces/repository/.build/r-f696-route/unified/units/units/11112.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{@cce}' at line 2148077600,1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,outcomes.counts.reason.native_btf_function_count_0,18
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{@ccs}' at line 2148559951,1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:852:10: in function __get_unmapped_area void (ptr): 0x6432c3626100: i64 = GlobalAddress<ptr @mm_get_unmapped_area_vmflags> 0, kernel-src/mm/mmap.c:852:10 too many arguments",1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/vmalloc.c:3226:7: in function __get_vm_area_node void (ptr): 0x608aad838f60: i64 = GlobalAddress<ptr @alloc_vmap_area> 0, kernel-src/mm/vmalloc.c:3226:7 too many arguments",1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/slub.c:4548:4: in function slab_alloc_node void (ptr, i32, i32, ptr): A call to built-in function 'memset' is not supported.",8
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: unimplemented opcode: 22,11
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2158856457,1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,outcomes.counts.reason.[long values],36
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{@cce}' at line 2149583304,1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/exec.c:1080:2: in function __set_task_comm void (ptr, ptr, i1, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/xattr.c:446:9: in function __vfs_getxattr void (ptr): 0x5ae9eda2abe0: i64 = GlobalAddress<ptr @pidfs_xattr_get> 0, kernel-src/fs/xattr.c:446:9 too many arguments",1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/vma.c:3285:8: in function __vm_munmap void (i64, i64, i1, ptr): 0x5c0cdf8fa710: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/vma.c:3285:8 too many arguments",1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.LLVM ERROR: Broken module found, compilation aborted!",2
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 5089044,11
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/kernel/sys.c:2612:3: in function __x64_sys_prctl void (ptr, ptr): A call to built-in function 'memset' is not supported.",1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/drivers/char/random.c:403:4: in function _get_random_bytes void (ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/inode.c:2236:8: in function atime_needs_update void (ptr, ptr, ptr): only small returns supported",1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/lib/crypto/blake2s.c:118:3: in function blake2s_update void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 1746640,1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{@cce}' at line 2148234315,2
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/arch/x86/lib/copy_mc.c:79:2: in function copy_page_range void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/kernel/fork.c:2113:3: in function copy_process void (ptr, i32, i32, ptr, ptr): A call to built-in function 'memset' is not supported.",1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/kernel/fork.c:1667:2: in function copy_sighand void (i64, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/include/linux/highmem.h:553:2: in function copy_string_kernel void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/arch/x86/include/asm/div64.h:116:2: in function cputime_adjust void (ptr, ptr, ptr, ptr, ptr): unsupported dynamic stack allocation",1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function create_pipe_files void (ptr, i32, ptr): only small returns supported",1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/drivers/char/random.c:319:2: in function crng_make_state void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/inode.c:2392:9: in function current_time void (ptr, ptr): only small returns supported",1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2151089608,3
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 2158715819,1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:408:9: in function do_mmap void (ptr): 0x5cc7088ed7f0: i64 = GlobalAddress<ptr @__get_unmapped_area> 0, kernel-src/mm/mmap.c:408:9 too many arguments",1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2158881549,1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/vma.c:1652:9: in function do_vmi_munmap void (ptr): 0x5bc6be754d90: i64 = GlobalAddress<ptr @do_vmi_align_munmap> 0, kernel-src/mm/vma.c:1652:9 too many arguments",1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/include/linux/bitmap.h:286:2: in function dup_fd void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/lib/string_helpers.c:1011:3: in function dup_task_struct void (ptr, i32, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/file.c:149:2: in function expand_files void (ptr, i32, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,outcomes.counts.reason.native_return_type,2
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{@ccs}' at line 2148585488,1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{@cce}' at line 2148516893,1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2158937185,1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 5861966,1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/exec.c:163:8: in function get_arg_page void (ptr, i64, i32, ptr): 0x5f84d90b32d0: i64 = GlobalAddress<ptr @get_user_pages_remote> 0, kernel-src/fs/exec.c:163:8 too many arguments",1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/gup.c:1292:2: in function gup_vma_lookup void (ptr, i64, ptr): 0x5a83b33c94c0: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/gup.c:1292:2 too many arguments",1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/arch/x86/lib/copy_mc.c:79:2: in function handle_mm_fault void (ptr, i64, i32, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/kernel/softirq.c:625:4: in function handle_softirqs void (i1, ptr): 0x581f381c0880: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/kernel/softirq.c:625:4 too many arguments",1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{@ccs}' at line 2148294847,1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/inode.c:2837:8: in function inode_set_ctime_current void (ptr, ptr): only small returns supported",1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/inode.c:2106:26: in function inode_update_time void (ptr, i32, i32, ptr): only small returns supported",1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/kernfs/inode.c:164:2: in function kernfs_refresh_inode void (ptr, ptr, ptr): only small returns supported",1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/slub.c:4548:4: in function kmem_cache_alloc_from_sheaf_noprof void (ptr, i32, ptr, ptr): A call to built-in function 'memset' is not supported.",1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/slub.c:2650:4: in function kmem_cache_free_bulk void (ptr, i64, ptr, ptr): A call to built-in function 'memset' is not supported.",1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:606:11: in function ksys_mmap_pgoff void (ptr): 0x56348b6eddc0: i64 = GlobalAddress<ptr @vm_mmap_pgoff> 0, kernel-src/mm/mmap.c:606:11 too many arguments",1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{ax}' at line 2151299292,3
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,outcomes.counts.reason.,1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 3823723,1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/binfmt_elf.c:1162:18: in function load_elf_binary void (ptr, ptr): 0x62094268bcb0: i64 = GlobalAddress<ptr @elf_load> 0, kernel-src/fs/binfmt_elf.c:1162:18 too many arguments",1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,outcomes.counts.reason.opt: /workspaces/repository/.build/r-f696-route/unified/units/units/11120.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:1346:3: in function may_expand_vm void (ptr, ptr, i64, ptr): 0x611da945c930: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/mmap.c:1346:3 too many arguments",1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,outcomes.counts.reason.error: kernel-src/kernel/fork.c:1170:2: in function mm_alloc void (ptr): A call to built-in function 'memset' is not supported.,1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mprotect.c:789:8: in function mprotect_fixup void (ptr): 0x56eb15b4c650: i64 = GlobalAddress<ptr @vma_modify_flags> 0, kernel-src/mm/mprotect.c:789:8 too many arguments",1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/attr.c:465:8: in function notify_change void (ptr, ptr, ptr, ptr, ptr): only small returns supported",1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/percpu.c:1893:3: in function pcpu_alloc_noprof void (i64, i64, i1, i32, ptr): A call to built-in function 'memset' is not supported.",1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/kernel/events/internal.h:182:2: in function perf_event_exit_event void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",2
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/arch/x86/include/asm/pgtable.h:1460:2: in function pgd_alloc void (ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,outcomes.counts.reason.<inline asm>:1:2: error: invalid register/token name,1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{@ccs}' at line 2148212432,1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/d_path.c:51:3: in function prepend void (ptr, ptr, i32, ptr): A call to built-in function 'memset' is not supported.",1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function proc_pid_make_inode void (ptr, ptr, i16, ptr): only small returns supported",1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 3376876,1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2158922357,1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{@cce}' at line 2150215137,1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/attr.c:300:9: in function setattr_copy void (ptr, ptr, ptr, ptr): only small returns supported",1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/exec.c:670:8: in function setup_arg_pages void (ptr, i64, i32, ptr): 0x5c62bab39940: i64 = GlobalAddress<ptr @mprotect_fixup> 0, kernel-src/fs/exec.c:670:8 too many arguments",1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,outcomes.counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function shmem_get_inode void (ptr): only small returns supported,1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/libfs.c:297:8: in function simple_offset_add void (ptr, ptr, ptr): 0x61dd50c02680: i64 = GlobalAddress<ptr @mtree_alloc_cyclic> 0, kernel-src/fs/libfs.c:297:8 too many arguments",1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2149121614,1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{@cce}' at line 2149599163,1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{ax}' at line 2386120,1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/lib/kfifo.c:105:2: in function uart_write void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/fs/exec.c:1060:3: in function unshare_sighand void (ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x5e736f003f90: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments",1
+i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/mm/util.c:581:9: in function vm_mmap_pgoff void (ptr): 0x630ec85b34b0: i64 = GlobalAddress<ptr @do_mmap> 0, kernel-src/mm/util.c:581:9 too many arguments",1
 i-route-compiler-20261005/unified-typed-fault/build.tsv,0,json,small_rows.length,0
 i-route-compiler-20261005/unified-typed-fault/inputs.json,0,json,cohort,1031
 i-route-compiler-20261005/unified-typed-fault/inputs.json,0,json,source_units,20895

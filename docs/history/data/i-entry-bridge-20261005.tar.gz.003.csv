@@ -1,4 +1,373 @@
 member,line_in_preview,record,key,value
+i-entry-bridge-20261005/final-native-entries.json,0,json,fdget.arguments[0],i32
+i-entry-bridge-20261005/final-native-entries.json,0,json,fdget.btf_func,34816
+i-entry-bridge-20261005/final-native-entries.json,0,json,fdget.btf_proto,18242
+i-entry-bridge-20261005/final-native-entries.json,0,json,fdget.entry,ebpfos_entry_57446361b4b0
+i-entry-bridge-20261005/final-native-entries.json,0,json,fdget.entry_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,fdget.result,i64
+i-entry-bridge-20261005/final-native-entries.json,0,json,fdget.source_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,fdget_pos.arguments.length,1
+i-entry-bridge-20261005/final-native-entries.json,0,json,fdget_pos.arguments[0],i32
+i-entry-bridge-20261005/final-native-entries.json,0,json,fdget_pos.btf_func,34817
+i-entry-bridge-20261005/final-native-entries.json,0,json,fdget_pos.btf_proto,18242
+i-entry-bridge-20261005/final-native-entries.json,0,json,fdget_pos.entry,ebpfos_entry_045f8c053acd
+i-entry-bridge-20261005/final-native-entries.json,0,json,fdget_pos.entry_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,fdget_pos.result,i64
+i-entry-bridge-20261005/final-native-entries.json,0,json,fdget_pos.source_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,fdget_raw.arguments.length,1
+i-entry-bridge-20261005/final-native-entries.json,0,json,fdget_raw.arguments[0],i32
+i-entry-bridge-20261005/final-native-entries.json,0,json,fdget_raw.btf_func,34818
+i-entry-bridge-20261005/final-native-entries.json,0,json,fdget_raw.btf_proto,18242
+i-entry-bridge-20261005/final-native-entries.json,0,json,fdget_raw.entry,ebpfos_entry_60fa82077227
+i-entry-bridge-20261005/final-native-entries.json,0,json,fdget_raw.entry_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,fdget_raw.result,i64
+i-entry-bridge-20261005/final-native-entries.json,0,json,fdget_raw.source_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,file_close_fd.arguments.length,1
+i-entry-bridge-20261005/final-native-entries.json,0,json,file_close_fd.arguments[0],i32
+i-entry-bridge-20261005/final-native-entries.json,0,json,file_close_fd.btf_func,34884
+i-entry-bridge-20261005/final-native-entries.json,0,json,file_close_fd.btf_proto,18245
+i-entry-bridge-20261005/final-native-entries.json,0,json,file_close_fd.entry,ebpfos_entry_2e404694704c
+i-entry-bridge-20261005/final-native-entries.json,0,json,file_close_fd.entry_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,file_close_fd.result,ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,file_close_fd.source_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,file_close_fd_locked.arguments.length,2
+i-entry-bridge-20261005/final-native-entries.json,0,json,file_close_fd_locked.arguments[0],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,file_close_fd_locked.arguments[1],i32
+i-entry-bridge-20261005/final-native-entries.json,0,json,file_close_fd_locked.btf_func,34885
+i-entry-bridge-20261005/final-native-entries.json,0,json,file_close_fd_locked.btf_proto,18256
+i-entry-bridge-20261005/final-native-entries.json,0,json,file_close_fd_locked.entry,ebpfos_entry_407e51d5963d
+i-entry-bridge-20261005/final-native-entries.json,0,json,file_close_fd_locked.entry_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,file_close_fd_locked.result,ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,file_close_fd_locked.source_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,file_f_owner_release.arguments.length,1
+i-entry-bridge-20261005/final-native-entries.json,0,json,file_f_owner_release.arguments[0],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,file_f_owner_release.btf_func,34891
+i-entry-bridge-20261005/final-native-entries.json,0,json,file_f_owner_release.btf_proto,13897
+i-entry-bridge-20261005/final-native-entries.json,0,json,file_f_owner_release.entry,ebpfos_entry_fff722008f3b
+i-entry-bridge-20261005/final-native-entries.json,0,json,file_f_owner_release.entry_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,file_f_owner_release.result,void
+i-entry-bridge-20261005/final-native-entries.json,0,json,file_f_owner_release.source_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,file_init_path.arguments.length,3
+i-entry-bridge-20261005/final-native-entries.json,0,json,file_init_path.arguments[0],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,file_init_path.arguments[1],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,file_init_path.arguments[2],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,file_init_path.btf_func,34895
+i-entry-bridge-20261005/final-native-entries.json,0,json,file_init_path.btf_proto,18262
+i-entry-bridge-20261005/final-native-entries.json,0,json,file_init_path.entry,ebpfos_entry_83848a51f735
+i-entry-bridge-20261005/final-native-entries.json,0,json,file_init_path.entry_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,file_init_path.result,void
+i-entry-bridge-20261005/final-native-entries.json,0,json,file_init_path.source_calling_convention,8
+i-entry-bridge-20261005/final-native-entries.json,0,json,file_tty_write.error,native_btf_function_count_0
+i-entry-bridge-20261005/final-native-entries.json,0,json,filemap_get_entry.arguments.length,2
+i-entry-bridge-20261005/final-native-entries.json,0,json,filemap_get_entry.arguments[0],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,filemap_get_entry.arguments[1],i64
+i-entry-bridge-20261005/final-native-entries.json,0,json,filemap_get_entry.btf_func,34941
+i-entry-bridge-20261005/final-native-entries.json,0,json,filemap_get_entry.btf_proto,18283
+i-entry-bridge-20261005/final-native-entries.json,0,json,filemap_get_entry.entry,ebpfos_entry_146b9defd246
+i-entry-bridge-20261005/final-native-entries.json,0,json,filemap_get_entry.entry_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,filemap_get_entry.result,ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,filemap_get_entry.source_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,filemap_map_pages.arguments.length,3
+i-entry-bridge-20261005/final-native-entries.json,0,json,filemap_map_pages.arguments[0],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,filemap_map_pages.arguments[1],i64
+i-entry-bridge-20261005/final-native-entries.json,0,json,filemap_map_pages.arguments[2],i64
+i-entry-bridge-20261005/final-native-entries.json,0,json,filemap_map_pages.btf_func,34952
+i-entry-bridge-20261005/final-native-entries.json,0,json,filemap_map_pages.btf_proto,18291
+i-entry-bridge-20261005/final-native-entries.json,0,json,filemap_map_pages.entry,ebpfos_entry_41c5da610ba3
+i-entry-bridge-20261005/final-native-entries.json,0,json,filemap_map_pages.entry_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,filemap_map_pages.result,i32
+i-entry-bridge-20261005/final-native-entries.json,0,json,filemap_map_pages.source_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,filename_create.arguments.length,4
+i-entry-bridge-20261005/final-native-entries.json,0,json,filename_create.arguments[0],i32
+i-entry-bridge-20261005/final-native-entries.json,0,json,filename_create.arguments[1],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,filename_create.arguments[2],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,filename_create.arguments[3],i32
+i-entry-bridge-20261005/final-native-entries.json,0,json,filename_create.btf_func,34965
+i-entry-bridge-20261005/final-native-entries.json,0,json,filename_create.btf_proto,18299
+i-entry-bridge-20261005/final-native-entries.json,0,json,filename_create.entry,ebpfos_entry_50c89004073f
+i-entry-bridge-20261005/final-native-entries.json,0,json,filename_create.entry_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,filename_create.result,ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,filename_create.source_calling_convention,8
+i-entry-bridge-20261005/final-native-entries.json,0,json,filename_lookup.arguments.length,5
+i-entry-bridge-20261005/final-native-entries.json,0,json,filename_lookup.arguments[0],i32
+i-entry-bridge-20261005/final-native-entries.json,0,json,filename_lookup.arguments[1],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,filename_lookup.arguments[2],i32
+i-entry-bridge-20261005/final-native-entries.json,0,json,filename_lookup.arguments[3],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,filename_lookup.arguments[4],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,filename_lookup.btf_func,34969
+i-entry-bridge-20261005/final-native-entries.json,0,json,filename_lookup.btf_proto,18302
+i-entry-bridge-20261005/final-native-entries.json,0,json,filename_lookup.entry,ebpfos_entry_9c3deba5d8ef
+i-entry-bridge-20261005/final-native-entries.json,0,json,filename_lookup.entry_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,filename_lookup.result,i32
+i-entry-bridge-20261005/final-native-entries.json,0,json,filename_lookup.source_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,filename_symlinkat.arguments.length,3
+i-entry-bridge-20261005/final-native-entries.json,0,json,filename_symlinkat.arguments[0],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,filename_symlinkat.arguments[1],i32
+i-entry-bridge-20261005/final-native-entries.json,0,json,filename_symlinkat.arguments[2],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,filename_symlinkat.btf_func,34975
+i-entry-bridge-20261005/final-native-entries.json,0,json,filename_symlinkat.btf_proto,18308
+i-entry-bridge-20261005/final-native-entries.json,0,json,filename_symlinkat.entry,ebpfos_entry_5adcb5824e40
+i-entry-bridge-20261005/final-native-entries.json,0,json,filename_symlinkat.entry_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,filename_symlinkat.result,i32
+i-entry-bridge-20261005/final-native-entries.json,0,json,filename_symlinkat.source_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,filp_flush.arguments.length,2
+i-entry-bridge-20261005/final-native-entries.json,0,json,filp_flush.arguments[0],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,filp_flush.arguments[1],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,filp_flush.btf_func,34998
+i-entry-bridge-20261005/final-native-entries.json,0,json,filp_flush.btf_proto,18317
+i-entry-bridge-20261005/final-native-entries.json,0,json,filp_flush.entry,ebpfos_entry_5e3957c59206
+i-entry-bridge-20261005/final-native-entries.json,0,json,filp_flush.entry_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,filp_flush.result,i32
+i-entry-bridge-20261005/final-native-entries.json,0,json,filp_flush.source_calling_convention,8
+i-entry-bridge-20261005/final-native-entries.json,0,json,finalize_exec.arguments.length,1
+i-entry-bridge-20261005/final-native-entries.json,0,json,finalize_exec.arguments[0],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,finalize_exec.btf_func,35014
+i-entry-bridge-20261005/final-native-entries.json,0,json,finalize_exec.btf_proto,18326
+i-entry-bridge-20261005/final-native-entries.json,0,json,finalize_exec.entry,ebpfos_entry_04957c35bc4b
+i-entry-bridge-20261005/final-native-entries.json,0,json,finalize_exec.entry_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,finalize_exec.result,void
+i-entry-bridge-20261005/final-native-entries.json,0,json,finalize_exec.source_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_extend_vma_locked.arguments.length,2
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_extend_vma_locked.arguments[0],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_extend_vma_locked.arguments[1],i64
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_extend_vma_locked.btf_func,35031
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_extend_vma_locked.btf_proto,18211
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_extend_vma_locked.entry,ebpfos_entry_674ba880bcbc
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_extend_vma_locked.entry_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_extend_vma_locked.result,ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_extend_vma_locked.source_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_filesystem.arguments.length,2
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_filesystem.arguments[0],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_filesystem.arguments[1],i32
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_filesystem.btf_func,35032
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_filesystem.btf_proto,18340
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_filesystem.entry,ebpfos_entry_f52d3da8eba0
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_filesystem.entry_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_filesystem.result,ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_filesystem.source_calling_convention,8
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_mergeable_anon_vma.arguments.length,1
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_mergeable_anon_vma.arguments[0],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_mergeable_anon_vma.btf_func,35062
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_mergeable_anon_vma.btf_proto,18366
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_mergeable_anon_vma.entry,ebpfos_entry_c03f780ef05b
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_mergeable_anon_vma.entry_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_mergeable_anon_vma.result,ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_mergeable_anon_vma.source_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_submount.arguments.length,2
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_submount.arguments[0],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_submount.arguments[1],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_submount.btf_func,35077
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_submount.btf_proto,18379
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_submount.entry,ebpfos_entry_a24f089e86fc
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_submount.entry_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_submount.result,i32
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_submount.source_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_task_by_pid_ns.arguments.length,2
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_task_by_pid_ns.arguments[0],i32
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_task_by_pid_ns.arguments[1],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_task_by_pid_ns.btf_func,35079
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_task_by_pid_ns.btf_proto,18381
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_task_by_pid_ns.entry,ebpfos_entry_a08ce906e4df
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_task_by_pid_ns.entry_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_task_by_pid_ns.result,ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_task_by_pid_ns.source_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_unlink_vmap_area.arguments.length,1
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_unlink_vmap_area.arguments[0],i64
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_unlink_vmap_area.btf_func,35082
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_unlink_vmap_area.btf_proto,18384
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_unlink_vmap_area.entry,ebpfos_entry_b4d682fa3edc
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_unlink_vmap_area.entry_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_unlink_vmap_area.result,ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_unlink_vmap_area.source_calling_convention,8
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_vmap_area.arguments.length,1
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_vmap_area.arguments[0],i64
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_vmap_area.btf_func,35089
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_vmap_area.btf_proto,18384
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_vmap_area.entry,ebpfos_entry_5d1e4e5d23d6
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_vmap_area.entry_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_vmap_area.result,ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,find_vmap_area.source_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,finish_dput.arguments.length,1
+i-entry-bridge-20261005/final-native-entries.json,0,json,finish_dput.arguments[0],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,finish_dput.btf_func,35099
+i-entry-bridge-20261005/final-native-entries.json,0,json,finish_dput.btf_proto,13230
+i-entry-bridge-20261005/final-native-entries.json,0,json,finish_dput.entry,ebpfos_entry_1d142886ec00
+i-entry-bridge-20261005/final-native-entries.json,0,json,finish_dput.entry_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,finish_dput.result,void
+i-entry-bridge-20261005/final-native-entries.json,0,json,finish_dput.source_calling_convention,8
+i-entry-bridge-20261005/final-native-entries.json,0,json,finish_fault.arguments.length,1
+i-entry-bridge-20261005/final-native-entries.json,0,json,finish_fault.arguments[0],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,finish_fault.btf_func,35100
+i-entry-bridge-20261005/final-native-entries.json,0,json,finish_fault.btf_proto,13667
+i-entry-bridge-20261005/final-native-entries.json,0,json,finish_fault.entry,ebpfos_entry_f2799a328ecd
+i-entry-bridge-20261005/final-native-entries.json,0,json,finish_fault.entry_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,finish_fault.result,i32
+i-entry-bridge-20261005/final-native-entries.json,0,json,finish_fault.source_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,finish_rcuwait.arguments.length,1
+i-entry-bridge-20261005/final-native-entries.json,0,json,finish_rcuwait.arguments[0],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,finish_rcuwait.btf_func,35104
+i-entry-bridge-20261005/final-native-entries.json,0,json,finish_rcuwait.btf_proto,18394
+i-entry-bridge-20261005/final-native-entries.json,0,json,finish_rcuwait.entry,ebpfos_entry_51bbe68c45be
+i-entry-bridge-20261005/final-native-entries.json,0,json,finish_rcuwait.entry_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,finish_rcuwait.result,void
+i-entry-bridge-20261005/final-native-entries.json,0,json,finish_rcuwait.source_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,finish_swait.arguments.length,2
+i-entry-bridge-20261005/final-native-entries.json,0,json,finish_swait.arguments[0],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,finish_swait.arguments[1],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,finish_swait.btf_func,35105
+i-entry-bridge-20261005/final-native-entries.json,0,json,finish_swait.btf_proto,13882
+i-entry-bridge-20261005/final-native-entries.json,0,json,finish_swait.entry,ebpfos_entry_9ce628292439
+i-entry-bridge-20261005/final-native-entries.json,0,json,finish_swait.entry_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,finish_swait.result,void
+i-entry-bridge-20261005/final-native-entries.json,0,json,finish_swait.source_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,finish_task_switch.error,native_return_type
+i-entry-bridge-20261005/final-native-entries.json,0,json,finish_wait.arguments.length,2
+i-entry-bridge-20261005/final-native-entries.json,0,json,finish_wait.arguments[0],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,finish_wait.arguments[1],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,finish_wait.btf_func,35107
+i-entry-bridge-20261005/final-native-entries.json,0,json,finish_wait.btf_proto,15677
+i-entry-bridge-20261005/final-native-entries.json,0,json,finish_wait.entry,ebpfos_entry_df6240bea5b8
+i-entry-bridge-20261005/final-native-entries.json,0,json,finish_wait.entry_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,finish_wait.result,void
+i-entry-bridge-20261005/final-native-entries.json,0,json,finish_wait.source_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_sigqueue.arguments.length,1
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_sigqueue.arguments[0],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_sigqueue.btf_func,35150
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_sigqueue.btf_proto,18413
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_sigqueue.entry,ebpfos_entry_a8a9dcc7ce82
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_sigqueue.entry_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_sigqueue.result,void
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_sigqueue.source_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_sigqueue_mask.error,native_btf_function_count_0
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_smp_call_function_queue.arguments.length,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_smp_call_function_queue.btf_func,35151
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_smp_call_function_queue.btf_proto,822
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_smp_call_function_queue.entry,ebpfos_entry_578cc9f0b375
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_smp_call_function_queue.entry_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_smp_call_function_queue.result,void
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_smp_call_function_queue.source_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_thread.arguments.length,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_thread.btf_func,35152
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_thread.btf_proto,822
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_thread.entry,ebpfos_entry_332dc375b022
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_thread.entry_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_thread.result,void
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_thread.source_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_tlb_batched_pending.arguments.length,1
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_tlb_batched_pending.arguments[0],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_tlb_batched_pending.btf_func,35154
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_tlb_batched_pending.btf_proto,18414
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_tlb_batched_pending.entry,ebpfos_entry_1d85b14214ba
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_tlb_batched_pending.entry_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_tlb_batched_pending.result,void
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_tlb_batched_pending.source_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_tlb_func.arguments.length,1
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_tlb_func.arguments[0],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_tlb_func.btf_func,35155
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_tlb_func.btf_proto,14085
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_tlb_func.entry,ebpfos_entry_995115a8e917
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_tlb_func.entry_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_tlb_func.result,void
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_tlb_func.source_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_tlb_mm_range.arguments.length,5
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_tlb_mm_range.arguments[0],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_tlb_mm_range.arguments[1],i64
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_tlb_mm_range.arguments[2],i64
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_tlb_mm_range.arguments[3],i32
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_tlb_mm_range.arguments[4],i1
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_tlb_mm_range.btf_func,35160
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_tlb_mm_range.btf_proto,18415
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_tlb_mm_range.entry,ebpfos_entry_67c869c8a1f8
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_tlb_mm_range.entry_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_tlb_mm_range.result,void
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_tlb_mm_range.source_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_tlb_one_user.arguments.length,1
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_tlb_one_user.arguments[0],i64
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_tlb_one_user.btf_func,35163
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_tlb_one_user.btf_proto,18417
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_tlb_one_user.entry,ebpfos_entry_6ccc8d99f3cf
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_tlb_one_user.entry_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_tlb_one_user.result,void
+i-entry-bridge-20261005/final-native-entries.json,0,json,flush_tlb_one_user.source_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_activate.arguments.length,1
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_activate.arguments[0],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_activate.btf_func,35211
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_activate.btf_proto,13741
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_activate.entry,ebpfos_entry_d052ddd5b0b9
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_activate.entry_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_activate.result,void
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_activate.source_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_add_file_rmap_ptes.arguments.length,4
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_add_file_rmap_ptes.arguments[0],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_add_file_rmap_ptes.arguments[1],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_add_file_rmap_ptes.arguments[2],i32
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_add_file_rmap_ptes.arguments[3],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_add_file_rmap_ptes.btf_func,35215
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_add_file_rmap_ptes.btf_proto,18427
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_add_file_rmap_ptes.entry,ebpfos_entry_f1a36fb40ba3
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_add_file_rmap_ptes.entry_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_add_file_rmap_ptes.result,void
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_add_file_rmap_ptes.source_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_add_lru_vma.arguments.length,2
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_add_lru_vma.arguments[0],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_add_lru_vma.arguments[1],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_add_lru_vma.btf_func,35218
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_add_lru_vma.btf_proto,18428
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_add_lru_vma.entry,ebpfos_entry_e3c3d48511f2
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_add_lru_vma.entry_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_add_lru_vma.result,void
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_add_lru_vma.source_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_add_new_anon_rmap.arguments.length,4
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_add_new_anon_rmap.arguments[0],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_add_new_anon_rmap.arguments[1],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_add_new_anon_rmap.arguments[2],i64
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_add_new_anon_rmap.arguments[3],i32
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_add_new_anon_rmap.btf_func,35219
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_add_new_anon_rmap.btf_proto,18429
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_add_new_anon_rmap.entry,ebpfos_entry_c0f4c57e80e8
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_add_new_anon_rmap.entry_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_add_new_anon_rmap.result,void
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_add_new_anon_rmap.source_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_batch_move_lru.arguments.length,2
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_batch_move_lru.arguments[0],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_batch_move_lru.arguments[1],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_batch_move_lru.btf_func,35225
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_batch_move_lru.btf_proto,18432
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_batch_move_lru.entry,ebpfos_entry_de228e4cb5e1
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_batch_move_lru.entry_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_batch_move_lru.result,void
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_batch_move_lru.source_calling_convention,8
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_mark_accessed.arguments.length,1
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_mark_accessed.arguments[0],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_mark_accessed.btf_func,35240
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_mark_accessed.btf_proto,13741
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_mark_accessed.entry,ebpfos_entry_88cc6200caa2
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_mark_accessed.entry_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_mark_accessed.result,void
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_mark_accessed.source_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_remove_rmap_ptes.arguments.length,4
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_remove_rmap_ptes.arguments[0],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_remove_rmap_ptes.arguments[1],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_remove_rmap_ptes.arguments[2],i32
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_remove_rmap_ptes.arguments[3],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_remove_rmap_ptes.btf_func,35257
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_remove_rmap_ptes.btf_proto,18427
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_remove_rmap_ptes.entry,ebpfos_entry_5a7ef85f7294
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_remove_rmap_ptes.entry_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_remove_rmap_ptes.result,void
+i-entry-bridge-20261005/final-native-entries.json,0,json,folio_remove_rmap_ptes.source_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,folios_put_refs.arguments.length,2
+i-entry-bridge-20261005/final-native-entries.json,0,json,folios_put_refs.arguments[0],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,folios_put_refs.arguments[1],ptr
+i-entry-bridge-20261005/final-native-entries.json,0,json,folios_put_refs.btf_func,35275
+i-entry-bridge-20261005/final-native-entries.json,0,json,folios_put_refs.btf_proto,18450
+i-entry-bridge-20261005/final-native-entries.json,0,json,folios_put_refs.entry,ebpfos_entry_58662ce144c9
+i-entry-bridge-20261005/final-native-entries.json,0,json,folios_put_refs.entry_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,folios_put_refs.result,void
+i-entry-bridge-20261005/final-native-entries.json,0,json,folios_put_refs.source_calling_convention,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,fpregs_mark_activate.arguments.length,0
+i-entry-bridge-20261005/final-native-entries.json,0,json,fpregs_mark_activate.btf_func,35330
+i-entry-bridge-20261005/final-native-entries.json,0,json,fpregs_mark_activate.btf_proto,822
 i-entry-bridge-20261005/final-native-entries.json,0,json,fpregs_mark_activate.entry,ebpfos_entry_1a58537bb1ab
 i-entry-bridge-20261005/final-native-entries.json,0,json,fpregs_mark_activate.entry_calling_convention,0
 i-entry-bridge-20261005/final-native-entries.json,0,json,fpregs_mark_activate.result,void
@@ -6717,6 +7086,7 @@ i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,columns[2],fi
 i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,columns[3],detail
 i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,malformed_rows,0
 i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,header_recognized,true
+i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,preface.length,0
 i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,schema_known,true
 i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,schema_source,named header
 i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,counts.first_failure_stage.slot,896
@@ -8857,276 +9227,3 @@ i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[642]
 i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[642].first_failure,LLVM ERROR: scalar slot lowering: nd_jump_root: slot_argument_not_scalar
 i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[643].function,new_inode
 i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[643].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[643].first_failure,LLVM ERROR: scalar slot lowering: new_inode: slot_result_not_u32_or_void
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[644].function,new_slab
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[644].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[644].first_failure,LLVM ERROR: scalar slot lowering: new_slab: slot_result_not_u32_or_void
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[645].function,next_uptodate_folio
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[645].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[645].first_failure,LLVM ERROR: scalar slot lowering: next_uptodate_folio: slot_result_not_u32_or_void
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[646].function,note_gp_changes
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[646].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[646].first_failure,LLVM ERROR: scalar slot lowering: note_gp_changes: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[647].function,note_interrupt
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[647].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[647].first_failure,LLVM ERROR: scalar slot lowering: note_interrupt: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[648].function,notifier_call_chain
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[648].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[648].first_failure,LLVM ERROR: scalar slot lowering: notifier_call_chain: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[649].function,notify_change
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[649].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[649].first_failure,LLVM ERROR: scalar slot lowering: notify_change: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[650].function,override_release
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[650].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[650].first_failure,LLVM ERROR: scalar slot lowering: override_release: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[651].function,page_cache_pipe_buf_confirm
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[651].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[651].first_failure,LLVM ERROR: scalar slot lowering: page_cache_pipe_buf_confirm: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[652].function,page_cache_pipe_buf_release
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[652].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[652].first_failure,LLVM ERROR: scalar slot lowering: page_cache_pipe_buf_release: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[653].function,path_get
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[653].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[653].first_failure,LLVM ERROR: scalar slot lowering: path_get: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[654].function,path_init
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[654].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[654].first_failure,LLVM ERROR: scalar slot lowering: path_init: slot_result_not_u32_or_void
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[655].function,path_lookupat
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[655].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[655].first_failure,LLVM ERROR: scalar slot lowering: path_lookupat: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[656].function,path_mount
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[656].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[656].first_failure,LLVM ERROR: scalar slot lowering: path_mount: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[657].function,path_openat
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[657].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[657].first_failure,LLVM ERROR: scalar slot lowering: path_openat: slot_result_not_u32_or_void
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[658].function,path_parentat
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[658].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[658].first_failure,LLVM ERROR: scalar slot lowering: path_parentat: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[659].function,path_put
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[659].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[659].first_failure,LLVM ERROR: scalar slot lowering: path_put: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[660].function,pcpu_alloc_area
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[660].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[660].first_failure,LLVM ERROR: scalar slot lowering: pcpu_alloc_area: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[661].function,pcpu_alloc_noprof
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[661].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[661].first_failure,LLVM ERROR: scalar slot lowering: pcpu_alloc_noprof: slot_result_not_u32_or_void
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[662].function,pcpu_block_refresh_hint
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[662].first_failure_stage,entry
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[662].first_failure,native_btf_function_count_0
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[663].function,pcpu_block_update
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[663].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[663].first_failure,LLVM ERROR: scalar slot lowering: pcpu_block_update: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[664].function,pcpu_block_update_hint_alloc
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[664].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[664].first_failure,LLVM ERROR: scalar slot lowering: pcpu_block_update_hint_alloc: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[665].function,pcpu_chunk_refresh_hint
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[665].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[665].first_failure,LLVM ERROR: scalar slot lowering: pcpu_chunk_refresh_hint: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[666].function,pcpu_chunk_relocate
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[666].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[666].first_failure,LLVM ERROR: scalar slot lowering: pcpu_chunk_relocate: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[667].function,pcpu_find_block_fit
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[667].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[667].first_failure,LLVM ERROR: scalar slot lowering: pcpu_find_block_fit: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[668].function,pcpu_free_area
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[668].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[668].first_failure,LLVM ERROR: scalar slot lowering: pcpu_free_area: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[669].function,pcpu_next_fit_region
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[669].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[669].first_failure,LLVM ERROR: scalar slot lowering: pcpu_next_fit_region: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[670].function,pcpu_next_md_free_region
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[670].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[670].first_failure,LLVM ERROR: scalar slot lowering: pcpu_next_md_free_region: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[671].function,perf_adjust_freq_unthr_context
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[671].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[671].first_failure,LLVM ERROR: scalar slot lowering: perf_adjust_freq_unthr_context: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[672].function,perf_event_comm
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[672].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[672].first_failure,LLVM ERROR: scalar slot lowering: perf_event_comm: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[673].function,perf_event_exec
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[673].first_failure_stage,codegen
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[673].first_failure,"error: kernel-src/kernel/events/internal.h:182:2: in function perf_event_exit_event void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported."
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[674].function,perf_event_exit_task
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[674].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[674].first_failure,LLVM ERROR: scalar slot lowering: perf_event_exit_task: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[675].function,perf_event_exit_task_context
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[675].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[675].first_failure,LLVM ERROR: scalar slot lowering: perf_event_exit_task_context: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[676].function,perf_event_fork
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[676].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[676].first_failure,LLVM ERROR: scalar slot lowering: perf_event_fork: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[677].function,perf_event_init_task
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[677].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[677].first_failure,LLVM ERROR: scalar slot lowering: perf_event_init_task: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[678].function,perf_event_mmap
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[678].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[678].first_failure,LLVM ERROR: scalar slot lowering: perf_event_mmap: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[679].function,perf_event_namespaces
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[679].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[679].first_failure,LLVM ERROR: scalar slot lowering: perf_event_namespaces: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[680].function,perf_event_task
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[680].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[680].first_failure,LLVM ERROR: scalar slot lowering: perf_event_task: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[681].function,perf_event_task_tick
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[681].first_failure_stage,
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[681].first_failure,
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[682].function,perf_lock_task_context
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[682].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[682].first_failure,LLVM ERROR: scalar slot lowering: perf_lock_task_context: slot_result_not_u32_or_void
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[683].function,perf_pin_task_context
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[683].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[683].first_failure,LLVM ERROR: scalar slot lowering: perf_pin_task_context: slot_result_not_u32_or_void
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[684].function,pgd_alloc
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[684].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[684].first_failure,LLVM ERROR: scalar slot lowering: pgd_alloc: slot_result_not_u32_or_void
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[685].function,pgd_free
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[685].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[685].first_failure,LLVM ERROR: scalar slot lowering: pgd_free: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[686].function,pick_link
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[686].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[686].first_failure,LLVM ERROR: scalar slot lowering: pick_link: slot_result_not_u32_or_void
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[687].function,pick_next_entity
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[687].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[687].first_failure,LLVM ERROR: scalar slot lowering: pick_next_entity: slot_result_not_u32_or_void
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[688].function,pick_next_task_fair
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[688].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[688].first_failure,LLVM ERROR: scalar slot lowering: pick_next_task_fair: slot_result_not_u32_or_void
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[689].function,pick_task_fair
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[689].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[689].first_failure,LLVM ERROR: scalar slot lowering: pick_task_fair: slot_result_not_u32_or_void
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[690].function,pid_child_should_wake
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[690].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[690].first_failure,LLVM ERROR: scalar slot lowering: pid_child_should_wake: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[691].function,pid_delete_dentry
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[691].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[691].first_failure,LLVM ERROR: scalar slot lowering: pid_delete_dentry: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[692].function,pid_revalidate
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[692].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[692].first_failure,LLVM ERROR: scalar slot lowering: pid_revalidate: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[693].function,pid_vnr
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[693].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[693].first_failure,LLVM ERROR: scalar slot lowering: pid_vnr: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[694].function,pidfs_add_pid
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[694].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[694].first_failure,LLVM ERROR: scalar slot lowering: pidfs_add_pid: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[695].function,pidfs_exit
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[695].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[695].first_failure,LLVM ERROR: scalar slot lowering: pidfs_exit: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[696].function,pidfs_free_pid
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[696].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[696].first_failure,LLVM ERROR: scalar slot lowering: pidfs_free_pid: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[697].function,pidfs_remove_pid
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[697].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[697].first_failure,LLVM ERROR: scalar slot lowering: pidfs_remove_pid: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[698].function,pipe_lock
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[698].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[698].first_failure,LLVM ERROR: scalar slot lowering: pipe_lock: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[699].function,pipe_release
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[699].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[699].first_failure,LLVM ERROR: scalar slot lowering: pipe_release: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[700].function,pipe_unlock
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[700].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[700].first_failure,LLVM ERROR: scalar slot lowering: pipe_unlock: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[701].function,place_entity
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[701].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[701].first_failure,LLVM ERROR: scalar slot lowering: place_entity: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[702].function,pmd_install
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[702].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[702].first_failure,LLVM ERROR: scalar slot lowering: pmd_install: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[703].function,post_init_entity_util_avg
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[703].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[703].first_failure,LLVM ERROR: scalar slot lowering: post_init_entity_util_avg: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[704].function,prep_compound_page
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[704].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[704].first_failure,LLVM ERROR: scalar slot lowering: prep_compound_page: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[705].function,prep_new_page
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[705].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[705].first_failure,LLVM ERROR: scalar slot lowering: prep_new_page: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[706].function,prepare_creds
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[706].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[706].first_failure,LLVM ERROR: scalar slot lowering: prepare_creds: slot_result_not_u32_or_void
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[707].function,prepare_to_swait_event
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[707].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[707].first_failure,LLVM ERROR: scalar slot lowering: prepare_to_swait_event: slot_result_not_u32_or_void
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[708].function,prepare_to_wait_event
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[708].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[708].first_failure,LLVM ERROR: scalar slot lowering: prepare_to_wait_event: slot_result_not_u32_or_void
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[709].function,prepend
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[709].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[709].first_failure,LLVM ERROR: scalar slot lowering: prepend: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[710].function,prepend_name
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[710].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[710].first_failure,LLVM ERROR: scalar slot lowering: prepend_name: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[711].function,prepend_path
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[711].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[711].first_failure,LLVM ERROR: scalar slot lowering: prepend_path: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[712].function,proc_alloc_inode
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[712].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[712].first_failure,LLVM ERROR: scalar slot lowering: proc_alloc_inode: slot_result_not_u32_or_void
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[713].function,proc_evict_inode
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[713].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[713].first_failure,LLVM ERROR: scalar slot lowering: proc_evict_inode: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[714].function,proc_exe_link
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[714].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[714].first_failure,LLVM ERROR: scalar slot lowering: proc_exe_link: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[715].function,proc_free_inode
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[715].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[715].first_failure,LLVM ERROR: scalar slot lowering: proc_free_inode: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[716].function,proc_invalidate_siblings_dcache
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[716].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[716].first_failure,LLVM ERROR: scalar slot lowering: proc_invalidate_siblings_dcache: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[717].function,proc_pid_evict_inode
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[717].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[717].first_failure,LLVM ERROR: scalar slot lowering: proc_pid_evict_inode: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[718].function,proc_pid_get_link
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[718].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[718].first_failure,LLVM ERROR: scalar slot lowering: proc_pid_get_link: slot_result_not_u32_or_void
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[719].function,proc_pid_instantiate
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[719].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[719].first_failure,LLVM ERROR: scalar slot lowering: proc_pid_instantiate: slot_result_not_u32_or_void
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[720].function,proc_pid_lookup
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[720].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[720].first_failure,LLVM ERROR: scalar slot lowering: proc_pid_lookup: slot_result_not_u32_or_void
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[721].function,proc_pid_make_base_inode
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[721].first_failure_stage,entry
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[721].first_failure,native_argument_count
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[722].function,proc_pid_make_inode
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[722].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[722].first_failure,LLVM ERROR: scalar slot lowering: proc_pid_make_inode: slot_result_not_u32_or_void
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[723].function,proc_pid_permission
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[723].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[723].first_failure,LLVM ERROR: scalar slot lowering: proc_pid_permission: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[724].function,proc_pid_readlink
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[724].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[724].first_failure,LLVM ERROR: scalar slot lowering: proc_pid_readlink: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[725].function,proc_pident_instantiate
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[725].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[725].first_failure,LLVM ERROR: scalar slot lowering: proc_pident_instantiate: slot_result_not_u32_or_void
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[726].function,proc_pident_lookup
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[726].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[726].first_failure,LLVM ERROR: scalar slot lowering: proc_pident_lookup: slot_result_not_u32_or_void
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[727].function,proc_root_lookup
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[727].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[727].first_failure,LLVM ERROR: scalar slot lowering: proc_root_lookup: slot_result_not_u32_or_void
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[728].function,proc_self_get_link
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[728].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[728].first_failure,LLVM ERROR: scalar slot lowering: proc_self_get_link: slot_result_not_u32_or_void
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[729].function,proc_tgid_base_lookup
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[729].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[729].first_failure,LLVM ERROR: scalar slot lowering: proc_tgid_base_lookup: slot_result_not_u32_or_void
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[730].function,process_echoes
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[730].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[730].first_failure,LLVM ERROR: scalar slot lowering: process_echoes: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[731].function,process_scheduled_works
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[731].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[731].first_failure,LLVM ERROR: scalar slot lowering: process_scheduled_works: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[732].function,process_timeout
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[732].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[732].first_failure,LLVM ERROR: scalar slot lowering: process_timeout: slot_argument_not_scalar
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[733].function,pte_alloc_one
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[733].first_failure_stage,slot
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[733].first_failure,LLVM ERROR: scalar slot lowering: pte_alloc_one: slot_result_not_u32_or_void
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[734].function,pte_offset_map_lock
-i-entry-bridge-20261005/scalar-slot-before-btf/outcomes.tsv,0,json,outcomes[734].first_failure_stage,slot

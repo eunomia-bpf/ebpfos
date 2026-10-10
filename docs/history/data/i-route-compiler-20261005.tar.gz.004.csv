@@ -1,4 +1,251 @@
 member,line_in_preview,record,key,value
+i-route-compiler-20261005/contracts.json,0,json,thread_stack_free_rcu.signature.length,2
+i-route-compiler-20261005/contracts.json,0,json,thread_stack_free_rcu.signature[0],void
+i-route-compiler-20261005/contracts.json,0,json,thread_stack_free_rcu.signature[1].length,1
+i-route-compiler-20261005/contracts.json,0,json,thread_stack_free_rcu.signature[1][0],struct callback_head *
+i-route-compiler-20261005/contracts.json,0,json,thread_stack_free_rcu.tagged.length,0
+i-route-compiler-20261005/contracts.json,0,json,tick_handle_periodic.field,null
+i-route-compiler-20261005/contracts.json,0,json,tick_handle_periodic.identity,null
+i-route-compiler-20261005/contracts.json,0,json,tick_handle_periodic.output,null
+i-route-compiler-20261005/contracts.json,0,json,tick_handle_periodic.signature.length,2
+i-route-compiler-20261005/contracts.json,0,json,tick_handle_periodic.signature[0],void
+i-route-compiler-20261005/contracts.json,0,json,tick_handle_periodic.signature[1].length,1
+i-route-compiler-20261005/contracts.json,0,json,tick_handle_periodic.signature[1][0],struct clock_event_device *
+i-route-compiler-20261005/contracts.json,0,json,tick_handle_periodic.tagged.length,0
+i-route-compiler-20261005/contracts.json,0,json,tick_periodic.field,null
+i-route-compiler-20261005/contracts.json,0,json,tick_periodic.identity,null
+i-route-compiler-20261005/contracts.json,0,json,tick_periodic.output,null
+i-route-compiler-20261005/contracts.json,0,json,tick_periodic.signature.length,2
+i-route-compiler-20261005/contracts.json,0,json,tick_periodic.signature[0],void
+i-route-compiler-20261005/contracts.json,0,json,tick_periodic.signature[1].length,1
+i-route-compiler-20261005/contracts.json,0,json,tick_periodic.signature[1][0],s32
+i-route-compiler-20261005/contracts.json,0,json,tick_periodic.tagged.length,0
+i-route-compiler-20261005/contracts.json,0,json,timekeeping_update_from_shadow.error,"expected one BTF FUNC, found 0"
+i-route-compiler-20261005/contracts.json,0,json,timestamp_truncate.field,null
+i-route-compiler-20261005/contracts.json,0,json,timestamp_truncate.identity,null
+i-route-compiler-20261005/contracts.json,0,json,timestamp_truncate.output,null
+i-route-compiler-20261005/contracts.json,0,json,timestamp_truncate.signature.length,2
+i-route-compiler-20261005/contracts.json,0,json,timestamp_truncate.signature[0],struct ebpfos_route_pair64
+i-route-compiler-20261005/contracts.json,0,json,timestamp_truncate.signature[1].length,3
+i-route-compiler-20261005/contracts.json,0,json,timestamp_truncate.signature[1][0],u64
+i-route-compiler-20261005/contracts.json,0,json,timestamp_truncate.signature[1][1],u64
+i-route-compiler-20261005/contracts.json,0,json,timestamp_truncate.signature[1][2],struct inode *
+i-route-compiler-20261005/contracts.json,0,json,timestamp_truncate.tagged.length,0
+i-route-compiler-20261005/contracts.json,0,json,tlb_finish_mmu.field,null
+i-route-compiler-20261005/contracts.json,0,json,tlb_finish_mmu.identity,null
+i-route-compiler-20261005/contracts.json,0,json,tlb_finish_mmu.output,null
+i-route-compiler-20261005/contracts.json,0,json,tlb_finish_mmu.signature.length,2
+i-route-compiler-20261005/contracts.json,0,json,tlb_finish_mmu.signature[0],void
+i-route-compiler-20261005/contracts.json,0,json,tlb_finish_mmu.signature[1].length,1
+i-route-compiler-20261005/contracts.json,0,json,tlb_finish_mmu.signature[1][0],struct mmu_gather *
+i-route-compiler-20261005/contracts.json,0,json,tlb_finish_mmu.tagged.length,0
+i-route-compiler-20261005/contracts.json,0,json,tlb_flush_mmu.field,null
+i-route-compiler-20261005/contracts.json,0,json,tlb_flush_mmu.identity,null
+i-route-compiler-20261005/contracts.json,0,json,tlb_flush_mmu.output,null
+i-route-compiler-20261005/contracts.json,0,json,tlb_flush_mmu.signature.length,2
+i-route-compiler-20261005/contracts.json,0,json,tlb_flush_mmu.signature[0],void
+i-route-compiler-20261005/contracts.json,0,json,tlb_flush_mmu.signature[1].length,1
+i-route-compiler-20261005/contracts.json,0,json,tlb_flush_mmu.signature[1][0],struct mmu_gather *
+i-route-compiler-20261005/contracts.json,0,json,tlb_flush_mmu.tagged.length,0
+i-route-compiler-20261005/contracts.json,0,json,tlb_remove_table.field,null
+i-route-compiler-20261005/contracts.json,0,json,tlb_remove_table.identity,null
+i-route-compiler-20261005/contracts.json,0,json,tlb_remove_table.output,null
+i-route-compiler-20261005/contracts.json,0,json,tlb_remove_table.signature.length,2
+i-route-compiler-20261005/contracts.json,0,json,tlb_remove_table.signature[0],void
+i-route-compiler-20261005/contracts.json,0,json,tlb_remove_table.signature[1].length,2
+i-route-compiler-20261005/contracts.json,0,json,tlb_remove_table.signature[1][0],struct mmu_gather *
+i-route-compiler-20261005/contracts.json,0,json,tlb_remove_table.signature[1][1],void *
+i-route-compiler-20261005/contracts.json,0,json,tlb_remove_table.tagged.length,0
+i-route-compiler-20261005/contracts.json,0,json,tlb_remove_table_rcu.field,null
+i-route-compiler-20261005/contracts.json,0,json,tlb_remove_table_rcu.identity,null
+i-route-compiler-20261005/contracts.json,0,json,tlb_remove_table_rcu.output,null
+i-route-compiler-20261005/contracts.json,0,json,tlb_remove_table_rcu.signature.length,2
+i-route-compiler-20261005/contracts.json,0,json,tlb_remove_table_rcu.signature[0],void
+i-route-compiler-20261005/contracts.json,0,json,tlb_remove_table_rcu.signature[1].length,1
+i-route-compiler-20261005/contracts.json,0,json,tlb_remove_table_rcu.signature[1][0],struct callback_head *
+i-route-compiler-20261005/contracts.json,0,json,tlb_remove_table_rcu.tagged.length,0
+i-route-compiler-20261005/contracts.json,0,json,tlb_table_flush.field,null
+i-route-compiler-20261005/contracts.json,0,json,tlb_table_flush.identity,null
+i-route-compiler-20261005/contracts.json,0,json,tlb_table_flush.output,null
+i-route-compiler-20261005/contracts.json,0,json,tlb_table_flush.signature.length,2
+i-route-compiler-20261005/contracts.json,0,json,tlb_table_flush.signature[0],void
+i-route-compiler-20261005/contracts.json,0,json,tlb_table_flush.signature[1].length,1
+i-route-compiler-20261005/contracts.json,0,json,tlb_table_flush.signature[1][0],struct mmu_gather *
+i-route-compiler-20261005/contracts.json,0,json,tlb_table_flush.tagged.length,0
+i-route-compiler-20261005/contracts.json,0,json,to_shrink_list.field,null
+i-route-compiler-20261005/contracts.json,0,json,to_shrink_list.identity,null
+i-route-compiler-20261005/contracts.json,0,json,to_shrink_list.output,null
+i-route-compiler-20261005/contracts.json,0,json,to_shrink_list.signature.length,2
+i-route-compiler-20261005/contracts.json,0,json,to_shrink_list.signature[0],void
+i-route-compiler-20261005/contracts.json,0,json,to_shrink_list.signature[1].length,2
+i-route-compiler-20261005/contracts.json,0,json,to_shrink_list.signature[1][0],struct dentry *
+i-route-compiler-20261005/contracts.json,0,json,to_shrink_list.signature[1][1],struct list_head *
+i-route-compiler-20261005/contracts.json,0,json,to_shrink_list.tagged.length,0
+i-route-compiler-20261005/contracts.json,0,json,touch_atime.field,null
+i-route-compiler-20261005/contracts.json,0,json,touch_atime.identity,null
+i-route-compiler-20261005/contracts.json,0,json,touch_atime.output,null
+i-route-compiler-20261005/contracts.json,0,json,touch_atime.signature.length,2
+i-route-compiler-20261005/contracts.json,0,json,touch_atime.signature[0],void
+i-route-compiler-20261005/contracts.json,0,json,touch_atime.signature[1].length,1
+i-route-compiler-20261005/contracts.json,0,json,touch_atime.signature[1][0],struct path *
+i-route-compiler-20261005/contracts.json,0,json,touch_atime.tagged.length,0
+i-route-compiler-20261005/contracts.json,0,json,tracefs_d_revalidate.field,null
+i-route-compiler-20261005/contracts.json,0,json,tracefs_d_revalidate.identity,null
+i-route-compiler-20261005/contracts.json,0,json,tracefs_d_revalidate.output,null
+i-route-compiler-20261005/contracts.json,0,json,tracefs_d_revalidate.signature.length,2
+i-route-compiler-20261005/contracts.json,0,json,tracefs_d_revalidate.signature[0],s32
+i-route-compiler-20261005/contracts.json,0,json,tracefs_d_revalidate.signature[1].length,4
+i-route-compiler-20261005/contracts.json,0,json,tracefs_d_revalidate.signature[1][0],struct inode *
+i-route-compiler-20261005/contracts.json,0,json,tracefs_d_revalidate.signature[1][1],struct qstr *
+i-route-compiler-20261005/contracts.json,0,json,tracefs_d_revalidate.signature[1][2],struct dentry *
+i-route-compiler-20261005/contracts.json,0,json,tracefs_d_revalidate.signature[1][3],u32
+i-route-compiler-20261005/contracts.json,0,json,tracefs_d_revalidate.tagged.length,0
+i-route-compiler-20261005/contracts.json,0,json,tracefs_permission.field,null
+i-route-compiler-20261005/contracts.json,0,json,tracefs_permission.identity,null
+i-route-compiler-20261005/contracts.json,0,json,tracefs_permission.output,null
+i-route-compiler-20261005/contracts.json,0,json,tracefs_permission.signature.length,2
+i-route-compiler-20261005/contracts.json,0,json,tracefs_permission.signature[0],s32
+i-route-compiler-20261005/contracts.json,0,json,tracefs_permission.signature[1].length,3
+i-route-compiler-20261005/contracts.json,0,json,tracefs_permission.signature[1][0],struct mnt_idmap *
+i-route-compiler-20261005/contracts.json,0,json,tracefs_permission.signature[1][1],struct inode *
+i-route-compiler-20261005/contracts.json,0,json,tracefs_permission.signature[1][2],s32
+i-route-compiler-20261005/contracts.json,0,json,tracefs_permission.tagged.length,0
+i-route-compiler-20261005/contracts.json,0,json,tracefs_setattr.field,null
+i-route-compiler-20261005/contracts.json,0,json,tracefs_setattr.identity,null
+i-route-compiler-20261005/contracts.json,0,json,tracefs_setattr.output,null
+i-route-compiler-20261005/contracts.json,0,json,tracefs_setattr.signature.length,2
+i-route-compiler-20261005/contracts.json,0,json,tracefs_setattr.signature[0],s32
+i-route-compiler-20261005/contracts.json,0,json,tracefs_setattr.signature[1].length,3
+i-route-compiler-20261005/contracts.json,0,json,tracefs_setattr.signature[1][0],struct mnt_idmap *
+i-route-compiler-20261005/contracts.json,0,json,tracefs_setattr.signature[1][1],struct dentry *
+i-route-compiler-20261005/contracts.json,0,json,tracefs_setattr.signature[1][2],struct iattr *
+i-route-compiler-20261005/contracts.json,0,json,tracefs_setattr.tagged.length,0
+i-route-compiler-20261005/contracts.json,0,json,truncate_inode_pages_final.field,null
+i-route-compiler-20261005/contracts.json,0,json,truncate_inode_pages_final.identity,null
+i-route-compiler-20261005/contracts.json,0,json,truncate_inode_pages_final.output,null
+i-route-compiler-20261005/contracts.json,0,json,truncate_inode_pages_final.signature.length,2
+i-route-compiler-20261005/contracts.json,0,json,truncate_inode_pages_final.signature[0],void
+i-route-compiler-20261005/contracts.json,0,json,truncate_inode_pages_final.signature[1].length,1
+i-route-compiler-20261005/contracts.json,0,json,truncate_inode_pages_final.signature[1][0],struct address_space *
+i-route-compiler-20261005/contracts.json,0,json,truncate_inode_pages_final.tagged.length,0
+i-route-compiler-20261005/contracts.json,0,json,truncate_inode_pages_range.field,null
+i-route-compiler-20261005/contracts.json,0,json,truncate_inode_pages_range.identity,null
+i-route-compiler-20261005/contracts.json,0,json,truncate_inode_pages_range.output,null
+i-route-compiler-20261005/contracts.json,0,json,truncate_inode_pages_range.signature.length,2
+i-route-compiler-20261005/contracts.json,0,json,truncate_inode_pages_range.signature[0],void
+i-route-compiler-20261005/contracts.json,0,json,truncate_inode_pages_range.signature[1].length,3
+i-route-compiler-20261005/contracts.json,0,json,truncate_inode_pages_range.signature[1][0],struct address_space *
+i-route-compiler-20261005/contracts.json,0,json,truncate_inode_pages_range.signature[1][1],s64
+i-route-compiler-20261005/contracts.json,0,json,truncate_inode_pages_range.signature[1][2],u64
+i-route-compiler-20261005/contracts.json,0,json,truncate_inode_pages_range.tagged.length,0
+i-route-compiler-20261005/contracts.json,0,json,truncate_pagecache.field,null
+i-route-compiler-20261005/contracts.json,0,json,truncate_pagecache.identity,null
+i-route-compiler-20261005/contracts.json,0,json,truncate_pagecache.output,null
+i-route-compiler-20261005/contracts.json,0,json,truncate_pagecache.signature.length,2
+i-route-compiler-20261005/contracts.json,0,json,truncate_pagecache.signature[0],void
+i-route-compiler-20261005/contracts.json,0,json,truncate_pagecache.signature[1].length,2
+i-route-compiler-20261005/contracts.json,0,json,truncate_pagecache.signature[1][0],struct inode *
+i-route-compiler-20261005/contracts.json,0,json,truncate_pagecache.signature[1][1],s64
+i-route-compiler-20261005/contracts.json,0,json,truncate_pagecache.tagged.length,0
+i-route-compiler-20261005/contracts.json,0,json,truncate_setsize.field,null
+i-route-compiler-20261005/contracts.json,0,json,truncate_setsize.identity,null
+i-route-compiler-20261005/contracts.json,0,json,truncate_setsize.output,null
+i-route-compiler-20261005/contracts.json,0,json,truncate_setsize.signature.length,2
+i-route-compiler-20261005/contracts.json,0,json,truncate_setsize.signature[0],void
+i-route-compiler-20261005/contracts.json,0,json,truncate_setsize.signature[1].length,2
+i-route-compiler-20261005/contracts.json,0,json,truncate_setsize.signature[1][0],struct inode *
+i-route-compiler-20261005/contracts.json,0,json,truncate_setsize.signature[1][1],s64
+i-route-compiler-20261005/contracts.json,0,json,truncate_setsize.tagged.length,0
+i-route-compiler-20261005/contracts.json,0,json,try_grab_folio.field,null
+i-route-compiler-20261005/contracts.json,0,json,try_grab_folio.identity,null
+i-route-compiler-20261005/contracts.json,0,json,try_grab_folio.output,null
+i-route-compiler-20261005/contracts.json,0,json,try_grab_folio.signature.length,2
+i-route-compiler-20261005/contracts.json,0,json,try_grab_folio.signature[0],s32
+i-route-compiler-20261005/contracts.json,0,json,try_grab_folio.signature[1].length,3
+i-route-compiler-20261005/contracts.json,0,json,try_grab_folio.signature[1][0],struct folio *
+i-route-compiler-20261005/contracts.json,0,json,try_grab_folio.signature[1][1],s32
+i-route-compiler-20261005/contracts.json,0,json,try_grab_folio.signature[1][2],u32
+i-route-compiler-20261005/contracts.json,0,json,try_grab_folio.tagged.length,0
+i-route-compiler-20261005/contracts.json,0,json,try_release_thread_stack_to_cache.field,null
+i-route-compiler-20261005/contracts.json,0,json,try_release_thread_stack_to_cache.identity,null
+i-route-compiler-20261005/contracts.json,0,json,try_release_thread_stack_to_cache.output,null
+i-route-compiler-20261005/contracts.json,0,json,try_release_thread_stack_to_cache.signature.length,2
+i-route-compiler-20261005/contracts.json,0,json,try_release_thread_stack_to_cache.signature[0],u8
+i-route-compiler-20261005/contracts.json,0,json,try_release_thread_stack_to_cache.signature[1].length,1
+i-route-compiler-20261005/contracts.json,0,json,try_release_thread_stack_to_cache.signature[1][0],struct vm_struct *
+i-route-compiler-20261005/contracts.json,0,json,try_release_thread_stack_to_cache.tagged.length,0
+i-route-compiler-20261005/contracts.json,0,json,try_to_unlazy.field,null
+i-route-compiler-20261005/contracts.json,0,json,try_to_unlazy.identity,null
+i-route-compiler-20261005/contracts.json,0,json,try_to_unlazy.output,null
+i-route-compiler-20261005/contracts.json,0,json,try_to_unlazy.signature.length,2
+i-route-compiler-20261005/contracts.json,0,json,try_to_unlazy.signature[0],u8
+i-route-compiler-20261005/contracts.json,0,json,try_to_unlazy.signature[1].length,1
+i-route-compiler-20261005/contracts.json,0,json,try_to_unlazy.signature[1][0],struct nameidata *
+i-route-compiler-20261005/contracts.json,0,json,try_to_unlazy.tagged.length,0
+i-route-compiler-20261005/contracts.json,0,json,try_to_wake_up.field,null
+i-route-compiler-20261005/contracts.json,0,json,try_to_wake_up.identity,null
+i-route-compiler-20261005/contracts.json,0,json,try_to_wake_up.output,null
+i-route-compiler-20261005/contracts.json,0,json,try_to_wake_up.signature.length,2
+i-route-compiler-20261005/contracts.json,0,json,try_to_wake_up.signature[0],s32
+i-route-compiler-20261005/contracts.json,0,json,try_to_wake_up.signature[1].length,3
+i-route-compiler-20261005/contracts.json,0,json,try_to_wake_up.signature[1][0],struct task_struct *
+i-route-compiler-20261005/contracts.json,0,json,try_to_wake_up.signature[1][1],u32
+i-route-compiler-20261005/contracts.json,0,json,try_to_wake_up.signature[1][2],s32
+i-route-compiler-20261005/contracts.json,0,json,try_to_wake_up.tagged.length,0
+i-route-compiler-20261005/contracts.json,0,json,tsc_verify_tsc_adjust.field,null
+i-route-compiler-20261005/contracts.json,0,json,tsc_verify_tsc_adjust.identity,null
+i-route-compiler-20261005/contracts.json,0,json,tsc_verify_tsc_adjust.output,null
+i-route-compiler-20261005/contracts.json,0,json,tsc_verify_tsc_adjust.signature.length,2
+i-route-compiler-20261005/contracts.json,0,json,tsc_verify_tsc_adjust.signature[0],void
+i-route-compiler-20261005/contracts.json,0,json,tsc_verify_tsc_adjust.signature[1].length,1
+i-route-compiler-20261005/contracts.json,0,json,tsc_verify_tsc_adjust.signature[1][0],u8
+i-route-compiler-20261005/contracts.json,0,json,tsc_verify_tsc_adjust.tagged.length,0
+i-route-compiler-20261005/contracts.json,0,json,ttwu_do_activate.field,null
+i-route-compiler-20261005/contracts.json,0,json,ttwu_do_activate.identity,null
+i-route-compiler-20261005/contracts.json,0,json,ttwu_do_activate.output,null
+i-route-compiler-20261005/contracts.json,0,json,ttwu_do_activate.signature.length,2
+i-route-compiler-20261005/contracts.json,0,json,ttwu_do_activate.signature[0],void
+i-route-compiler-20261005/contracts.json,0,json,ttwu_do_activate.signature[1].length,4
+i-route-compiler-20261005/contracts.json,0,json,ttwu_do_activate.signature[1][0],struct rq *
+i-route-compiler-20261005/contracts.json,0,json,ttwu_do_activate.signature[1][1],struct task_struct *
+i-route-compiler-20261005/contracts.json,0,json,ttwu_do_activate.signature[1][2],s32
+i-route-compiler-20261005/contracts.json,0,json,ttwu_do_activate.signature[1][3],struct rq_flags *
+i-route-compiler-20261005/contracts.json,0,json,ttwu_do_activate.tagged.length,0
+i-route-compiler-20261005/contracts.json,0,json,ttwu_queue_wakelist.field,null
+i-route-compiler-20261005/contracts.json,0,json,ttwu_queue_wakelist.identity,null
+i-route-compiler-20261005/contracts.json,0,json,ttwu_queue_wakelist.output,null
+i-route-compiler-20261005/contracts.json,0,json,ttwu_queue_wakelist.signature.length,2
+i-route-compiler-20261005/contracts.json,0,json,ttwu_queue_wakelist.signature[0],u8
+i-route-compiler-20261005/contracts.json,0,json,ttwu_queue_wakelist.signature[1].length,3
+i-route-compiler-20261005/contracts.json,0,json,ttwu_queue_wakelist.signature[1][0],struct task_struct *
+i-route-compiler-20261005/contracts.json,0,json,ttwu_queue_wakelist.signature[1][1],s32
+i-route-compiler-20261005/contracts.json,0,json,ttwu_queue_wakelist.signature[1][2],s32
+i-route-compiler-20261005/contracts.json,0,json,ttwu_queue_wakelist.tagged.length,0
+i-route-compiler-20261005/contracts.json,0,json,tty_kref_put.field,null
+i-route-compiler-20261005/contracts.json,0,json,tty_kref_put.identity,null
+i-route-compiler-20261005/contracts.json,0,json,tty_kref_put.output,null
+i-route-compiler-20261005/contracts.json,0,json,tty_kref_put.signature.length,2
+i-route-compiler-20261005/contracts.json,0,json,tty_kref_put.signature[0],void
+i-route-compiler-20261005/contracts.json,0,json,tty_kref_put.signature[1].length,1
+i-route-compiler-20261005/contracts.json,0,json,tty_kref_put.signature[1][0],struct tty_struct *
+i-route-compiler-20261005/contracts.json,0,json,tty_kref_put.tagged.length,0
+i-route-compiler-20261005/contracts.json,0,json,tty_ldisc_ref_wait.field,null
+i-route-compiler-20261005/contracts.json,0,json,tty_ldisc_ref_wait.identity,null
+i-route-compiler-20261005/contracts.json,0,json,tty_ldisc_ref_wait.output,null
+i-route-compiler-20261005/contracts.json,0,json,tty_ldisc_ref_wait.signature.length,2
+i-route-compiler-20261005/contracts.json,0,json,tty_ldisc_ref_wait.signature[0],struct tty_ldisc *
+i-route-compiler-20261005/contracts.json,0,json,tty_ldisc_ref_wait.signature[1].length,1
+i-route-compiler-20261005/contracts.json,0,json,tty_ldisc_ref_wait.signature[1][0],struct tty_struct *
+i-route-compiler-20261005/contracts.json,0,json,tty_ldisc_ref_wait.tagged.length,0
+i-route-compiler-20261005/contracts.json,0,json,tty_port_default_wakeup.field,null
+i-route-compiler-20261005/contracts.json,0,json,tty_port_default_wakeup.identity,null
+i-route-compiler-20261005/contracts.json,0,json,tty_port_default_wakeup.output,null
+i-route-compiler-20261005/contracts.json,0,json,tty_port_default_wakeup.signature.length,2
+i-route-compiler-20261005/contracts.json,0,json,tty_port_default_wakeup.signature[0],void
+i-route-compiler-20261005/contracts.json,0,json,tty_port_default_wakeup.signature[1].length,1
+i-route-compiler-20261005/contracts.json,0,json,tty_port_default_wakeup.signature[1][0],struct tty_port *
+i-route-compiler-20261005/contracts.json,0,json,tty_port_default_wakeup.tagged.length,0
+i-route-compiler-20261005/contracts.json,0,json,tty_port_tty_get.field,null
 i-route-compiler-20261005/contracts.json,0,json,tty_port_tty_get.identity,null
 i-route-compiler-20261005/contracts.json,0,json,tty_port_tty_get.output,null
 i-route-compiler-20261005/contracts.json,0,json,tty_port_tty_get.signature.length,2
@@ -937,6 +1184,7 @@ i-route-compiler-20261005/empty-input-table-attempt/outcomes.tsv,0,json,columns[
 i-route-compiler-20261005/empty-input-table-attempt/outcomes.tsv,0,json,columns[3],detail
 i-route-compiler-20261005/empty-input-table-attempt/outcomes.tsv,0,json,malformed_rows,0
 i-route-compiler-20261005/empty-input-table-attempt/outcomes.tsv,0,json,header_recognized,true
+i-route-compiler-20261005/empty-input-table-attempt/outcomes.tsv,0,json,preface.length,0
 i-route-compiler-20261005/empty-input-table-attempt/outcomes.tsv,0,json,schema_known,true
 i-route-compiler-20261005/empty-input-table-attempt/outcomes.tsv,0,json,schema_source,named header
 i-route-compiler-20261005/empty-input-table-attempt/outcomes.tsv,0,json,counts.first_failure_stage.extract,1031
@@ -4054,11 +4302,13 @@ i-route-compiler-20261005/empty-input-table-attempt/build.tsv,0,json,columns[4],
 i-route-compiler-20261005/empty-input-table-attempt/build.tsv,0,json,columns[5],object
 i-route-compiler-20261005/empty-input-table-attempt/build.tsv,0,json,malformed_rows,0
 i-route-compiler-20261005/empty-input-table-attempt/build.tsv,0,json,header_recognized,true
+i-route-compiler-20261005/empty-input-table-attempt/build.tsv,0,json,preface.length,0
 i-route-compiler-20261005/empty-input-table-attempt/build.tsv,0,json,schema_known,true
 i-route-compiler-20261005/empty-input-table-attempt/build.tsv,0,json,schema_source,named header
 i-route-compiler-20261005/empty-input-table-attempt/build.tsv,0,json,counts.stage.extract,1031
 i-route-compiler-20261005/empty-input-table-attempt/build.tsv,0,json,counts.reason.source unit missing from C++ cut,1031
 i-route-compiler-20261005/empty-input-table-attempt/build.tsv,0,json,outcomes.length,1031
+i-route-compiler-20261005/empty-input-table-attempt/build.tsv,0,json,outcomes.counts.reason.source unit missing from C++ cut,1031
 i-route-compiler-20261005/empty-input-table-attempt/build.tsv,0,json,small_rows.length,0
 i-route-compiler-20261005/comparison.json,0,json,cohort,1031
 i-route-compiler-20261005/comparison.json,0,json,counts.equal_signature,985
@@ -5498,6 +5748,7 @@ i-route-compiler-20261005/codegen/outcomes.tsv,0,json,columns[2],first_failure
 i-route-compiler-20261005/codegen/outcomes.tsv,0,json,columns[3],detail
 i-route-compiler-20261005/codegen/outcomes.tsv,0,json,malformed_rows,0
 i-route-compiler-20261005/codegen/outcomes.tsv,0,json,header_recognized,true
+i-route-compiler-20261005/codegen/outcomes.tsv,0,json,preface.length,0
 i-route-compiler-20261005/codegen/outcomes.tsv,0,json,schema_known,true
 i-route-compiler-20261005/codegen/outcomes.tsv,0,json,schema_source,named header
 i-route-compiler-20261005/codegen/outcomes.tsv,0,json,counts.first_failure_stage.extract,816
@@ -8639,6 +8890,7 @@ i-route-compiler-20261005/codegen/build.tsv,0,json,columns[4],entry
 i-route-compiler-20261005/codegen/build.tsv,0,json,columns[5],object
 i-route-compiler-20261005/codegen/build.tsv,0,json,malformed_rows,0
 i-route-compiler-20261005/codegen/build.tsv,0,json,header_recognized,true
+i-route-compiler-20261005/codegen/build.tsv,0,json,preface.length,0
 i-route-compiler-20261005/codegen/build.tsv,0,json,schema_known,true
 i-route-compiler-20261005/codegen/build.tsv,0,json,schema_source,named header
 i-route-compiler-20261005/codegen/build.tsv,0,json,counts.stage.extract,816
@@ -8665,6 +8917,25 @@ i-route-compiler-20261005/codegen/build.tsv,0,json,counts.reason.error: couldn't
 i-route-compiler-20261005/codegen/build.tsv,0,json,counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2158922357,1
 i-route-compiler-20261005/codegen/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{@cce}' at line 2149599163,1
 i-route-compiler-20261005/codegen/build.tsv,0,json,outcomes.length,1031
+i-route-compiler-20261005/codegen/build.tsv,0,json,outcomes.counts.reason.source unit missing from C++ cut,816
+i-route-compiler-20261005/codegen/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: indirect fault entry must return integer status,112
+i-route-compiler-20261005/codegen/build.tsv,0,json,outcomes.counts.reason.native_parameter_type,1
+i-route-compiler-20261005/codegen/build.tsv,0,json,outcomes.counts.reason.LLVM ERROR: Not supported instr: <MCInst 26>,75
+i-route-compiler-20261005/codegen/build.tsv,0,json,outcomes.counts.reason.native_btf_function_count_0,4
+i-route-compiler-20261005/codegen/build.tsv,0,json,outcomes.counts.reason.[long values],4
+i-route-compiler-20261005/codegen/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 5089044,5
+i-route-compiler-20261005/codegen/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/kernel/sys.c:2612:3: in function __x64_sys_prctl void (ptr, ptr): A call to built-in function 'memset' is not supported.",1
+i-route-compiler-20261005/codegen/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{@cce}' at line 2148234315,2
+i-route-compiler-20261005/codegen/build.tsv,0,json,"outcomes.counts.reason.error: kernel-src/kernel/fork.c:1667:2: in function copy_sighand void (i64, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-route-compiler-20261005/codegen/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 2158715819,1
+i-route-compiler-20261005/codegen/build.tsv,0,json,outcomes.counts.reason.native_argument_count,2
+i-route-compiler-20261005/codegen/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2158881549,1
+i-route-compiler-20261005/codegen/build.tsv,0,json,outcomes.counts.reason.native_return_type,1
+i-route-compiler-20261005/codegen/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 5861966,1
+i-route-compiler-20261005/codegen/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{@ccs}' at line 2148294847,1
+i-route-compiler-20261005/codegen/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 3823723,1
+i-route-compiler-20261005/codegen/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2158922357,1
+i-route-compiler-20261005/codegen/build.tsv,0,json,outcomes.counts.reason.error: couldn't allocate output register for constraint '{@cce}' at line 2149599163,1
 i-route-compiler-20261005/codegen/build.tsv,0,json,small_rows.length,0
 i-route-compiler-20261005/ARCHIVE.txt,2,observation,text,Summary/decision tables and successful objects remain in this directory.
 i-route-compiler-20261005/legacy-dispatch-tests.log,35,repeated_observation,occurrences,2
@@ -8772,95 +9043,3 @@ i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codege
 i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_cpu_frequency_limits void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",1
 i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/arch/x86/kernel/sys_x86_64.c:239:9: in function arch_get_unmapped_area_topdown void (ptr): 0x610b7d5b3680: i64 = GlobalAddress<ptr @arch_get_unmapped_area> 0, kernel-src/arch/x86/kernel/sys_x86_64.c:239:9 too many arguments",1
 i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/fs/inode.c:2236:8: in function atime_needs_update void (ptr, ptr, ptr): only small returns supported",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/lib/crypto/x86/blake2s.h:0:0: in function blake2s_compress void (ptr, ptr, i64, i32, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/lib/crypto/blake2s.c:118:3: in function blake2s_update void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/include/linux/mm.h:4153:9: in function check_brk_limits void (i64, i64, ptr): 0x64e73f43eb10: i64 = GlobalAddress<ptr @__get_unmapped_area> 0, kernel-src/include/linux/mm.h:4153:9 @[ kernel-src/mm/mmap.c:107:16 ] too many arguments",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,codegen_first_diagnostics.error: couldn't allocate input reg for constraint '{cx}' at line 1746640,1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/arch/x86/kernel/fpu/signal.c:0:0: in function __SCT__tp_func_bpf_trace_printk void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/arch/x86/lib/copy_mc.c:79:2: in function copy_page_range void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/kernel/fork.c:2113:3: in function copy_process void (ptr, i32, i32, ptr, ptr): A call to built-in function 'memset' is not supported.",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/kernel/fork.c:1667:2: in function copy_sighand void (i64, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/include/linux/highmem.h:553:2: in function copy_string_kernel void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/arch/x86/include/asm/div64.h:116:2: in function cputime_adjust void (ptr, ptr, ptr, ptr, ptr): unsupported dynamic stack allocation",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/fs/libfs.c:2125:25: in function create_pipe_files void (ptr, i32, ptr): only small returns supported",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/drivers/char/random.c:319:2: in function crng_make_state void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/fs/inode.c:2392:9: in function current_time void (ptr, ptr): only small returns supported",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_timer_init void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,codegen_first_diagnostics.error: couldn't allocate output register for constraint '{cx}' at line 2158715819,1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_x86_fpu_before_save void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/mm/mmap.c:408:9: in function do_mmap void (ptr): 0x5cc7088ed7f0: i64 = GlobalAddress<ptr @__get_unmapped_area> 0, kernel-src/mm/mmap.c:408:9 too many arguments",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/mm/mprotect.c:967:11: in function do_mprotect_pkey void (i64, i64, i64, i32, ptr): 0x59eb153f7490: i64 = GlobalAddress<ptr @mprotect_fixup> 0, kernel-src/mm/mprotect.c:967:11 too many arguments",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_sched_process_wait void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/fs/splice.c:1228:9: in function do_sendfile void (ptr): 0x5857f7b7adf0: i64 = GlobalAddress<ptr @do_splice_direct_actor> 0, kernel-src/fs/splice.c:1228:9 @[ kernel-src/fs/read_write.c:1372:12 ] too many arguments",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,codegen_first_diagnostics.error: couldn't allocate output register for constraint '{rsp}' at line 2158881549,1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/mm/vma.c:1652:9: in function do_vmi_munmap void (ptr): 0x5bc6be754d90: i64 = GlobalAddress<ptr @do_vmi_align_munmap> 0, kernel-src/mm/vma.c:1652:9 too many arguments",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/include/linux/bitmap.h:286:2: in function dup_fd void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/lib/string_helpers.c:1011:3: in function dup_task_struct void (ptr, i32, ptr): A call to built-in function 'memcpy' is not supported.",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/mm/util.c:617:9: in function elf_load void (ptr): 0x6549cf545ac0: i64 = GlobalAddress<ptr @vm_mmap_pgoff> 0, kernel-src/mm/util.c:617:9 @[ kernel-src/fs/binfmt_elf.c:396:14 @[ kernel-src/fs/binfmt_elf.c:423:14 ] ] too many arguments",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/fs/file.c:149:2: in function expand_files void (ptr, i32, ptr): A call to built-in function 'memcpy' is not supported.",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/fs/namei.c:2898:9: in function filename_create void (i32, ptr, ptr, i32, ptr): 0x6020046b90a0: i64 = GlobalAddress<ptr @__filename_parentat> 0, kernel-src/fs/namei.c:2898:9 @[ kernel-src/fs/namei.c:4935:10 ] too many arguments",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,codegen_first_diagnostics.error: couldn't allocate output register for constraint '{@ccs}' at line 2148585488,1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,codegen_first_diagnostics.error: couldn't allocate output register for constraint '{@cce}' at line 2148516893,1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,codegen_first_diagnostics.error: couldn't allocate input reg for constraint '{ax}' at line 2158937185,1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/arch/x86/kernel/fpu/core.c:0:0: in function __SCT__tp_func_workqueue_activate_work void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,codegen_first_diagnostics.error: couldn't allocate output register for constraint '{cx}' at line 5861966,1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/fs/exec.c:163:8: in function get_arg_page void (ptr, i64, i32, ptr): 0x5f84d90b32d0: i64 = GlobalAddress<ptr @get_user_pages_remote> 0, kernel-src/fs/exec.c:163:8 too many arguments",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/mm/page_alloc.c:3691:6: in function get_page_from_freelist void (i32, i32, i32, ptr, ptr): 0x5812a2e92820: i64 = GlobalAddress<ptr @__zone_watermark_ok> 0, kernel-src/mm/page_alloc.c:3691:6 @[ kernel-src/mm/page_alloc.c:3885:7 ] too many arguments",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/mm/gup.c:1692:9: in function get_user_pages_remote void (ptr): 0x5e2617f710c0: i64 = GlobalAddress<ptr @__get_user_pages> 0, kernel-src/mm/gup.c:1692:9 @[ kernel-src/mm/gup.c:2614:9 ] too many arguments",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/mm/gup.c:1292:2: in function gup_vma_lookup void (ptr, i64, ptr): 0x5a83b33c94c0: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/gup.c:1292:2 too many arguments",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/arch/x86/lib/copy_mc.c:79:2: in function handle_mm_fault void (ptr, i64, i32, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/kernel/softirq.c:625:4: in function handle_softirqs void (i1, ptr): 0x581f381c0880: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/kernel/softirq.c:625:4 too many arguments",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,codegen_first_diagnostics.error: couldn't allocate output register for constraint '{@ccs}' at line 2148294847,1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/fs/inode.c:2837:8: in function inode_set_ctime_current void (ptr, ptr): only small returns supported",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/fs/inode.c:2106:26: in function inode_update_time void (ptr, i32, i32, ptr): only small returns supported",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_x86_fpu_dropped void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/fs/kernfs/inode.c:164:2: in function kernfs_refresh_inode void (ptr, ptr, ptr): only small returns supported",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/mm/slub.c:4548:4: in function kmem_cache_alloc_from_sheaf_noprof void (ptr, i32, ptr, ptr): A call to built-in function 'memset' is not supported.",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/mm/slub.c:2650:4: in function kmem_cache_free_bulk void (ptr, i64, ptr, ptr): A call to built-in function 'memset' is not supported.",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/mm/mmap.c:606:11: in function ksys_mmap_pgoff void (ptr): 0x56348b6eddc0: i64 = GlobalAddress<ptr @vm_mmap_pgoff> 0, kernel-src/mm/mmap.c:606:11 too many arguments",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,codegen_first_diagnostics.error: couldn't allocate input reg for constraint '{cx}' at line 3823723,1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_writeback_sb_inodes_requeue void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/fs/binfmt_elf.c:1162:18: in function load_elf_binary void (ptr, ptr): 0x62094268bcb0: i64 = GlobalAddress<ptr @elf_load> 0, kernel-src/fs/binfmt_elf.c:1162:18 too many arguments",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/include/linux/mm.h:4153:9: in function map_vdso void (ptr, i64, ptr): 0x5f0ace148180: i64 = GlobalAddress<ptr @__get_unmapped_area> 0, kernel-src/include/linux/mm.h:4153:9 @[ kernel-src/arch/x86/entry/vdso/vma.c:139:9 ] too many arguments",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/mm/mmap.c:1346:3: in function may_expand_vm void (ptr, ptr, i64, ptr): 0x611da945c930: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/mmap.c:1346:3 too many arguments",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,codegen_first_diagnostics.error: kernel-src/kernel/fork.c:1170:2: in function mm_alloc void (ptr): A call to built-in function 'memset' is not supported.,1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/mm/mmap.c:807:10: in function mm_get_unmapped_area_vmflags void (ptr): 0x5bb6cb6ffe30: i64 = GlobalAddress<ptr @arch_get_unmapped_area_topdown> 0, kernel-src/mm/mmap.c:807:10 too many arguments",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/mm/mmap.c:1067:9: in function mmap_action_complete void (ptr, ptr, i1, ptr): 0x6102c459b1e0: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1067:9 @[ kernel-src/mm/util.c:1417:2 @[ kernel-src/mm/util.c:1488:9 ] ] too many arguments",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/mm/vma.c:2836:32: in function mmap_region void (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/fs/namespace.c:3317:3: in function mnt_warn_timestamp_expiry void (ptr, ptr, ptr): 0x58c4ee26f4c0: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/fs/namespace.c:3317:3 too many arguments",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/mm/mprotect.c:789:8: in function mprotect_fixup void (ptr): 0x56eb15b4c650: i64 = GlobalAddress<ptr @vma_modify_flags> 0, kernel-src/mm/mprotect.c:789:8 too many arguments",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/fs/attr.c:465:8: in function notify_change void (ptr, ptr, ptr, ptr, ptr): only small returns supported",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/mm/percpu.c:1893:3: in function pcpu_alloc_noprof void (i64, i64, i1, i32, ptr): A call to built-in function 'memset' is not supported.",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/arch/x86/include/asm/pgtable.h:1460:2: in function pgd_alloc void (ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,codegen_first_diagnostics.<inline asm>:1:2: error: invalid register/token name,1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,codegen_first_diagnostics.error: couldn't allocate output register for constraint '{@ccs}' at line 2148212432,1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/fs/d_path.c:51:3: in function prepend void (ptr, ptr, i32, ptr): A call to built-in function 'memset' is not supported.",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/fs/libfs.c:2125:25: in function proc_pid_make_inode void (ptr, ptr, i16, ptr): only small returns supported",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,codegen_first_diagnostics.error: couldn't allocate input reg for constraint '{cx}' at line 3376876,1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/time/timer.c:0:0: in function __SCT__tp_func_sched_wakeup_new void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,codegen_first_diagnostics.error: couldn't allocate input reg for constraint '{ax}' at line 2158922357,1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,codegen_first_diagnostics.error: couldn't allocate output register for constraint '{@cce}' at line 2150215137,1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/fs/attr.c:300:9: in function setattr_copy void (ptr, ptr, ptr, ptr): only small returns supported",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/fs/exec.c:670:8: in function setup_arg_pages void (ptr, i64, i32, ptr): 0x5c62bab39940: i64 = GlobalAddress<ptr @mprotect_fixup> 0, kernel-src/fs/exec.c:670:8 too many arguments",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,codegen_first_diagnostics.error: kernel-src/fs/libfs.c:2125:25: in function shmem_get_inode void (ptr): only small returns supported,1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/mm/mmap.c:871:9: in function shmem_get_unmapped_area void (ptr): 0x59930de009d0: i64 = GlobalAddress<ptr @mm_get_unmapped_area_vmflags> 0, kernel-src/mm/mmap.c:871:9 @[ kernel-src/mm/shmem.c:2788:9 ] too many arguments",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/mm/shmem.c:4092:10: in function shmem_symlink void (ptr, ptr, ptr, ptr, ptr): 0x60529f9497b0: i64 = GlobalAddress<ptr @shmem_get_inode> 0, kernel-src/mm/shmem.c:4092:10 too many arguments",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/fs/libfs.c:297:8: in function simple_offset_add void (ptr, ptr, ptr): 0x61dd50c02680: i64 = GlobalAddress<ptr @mtree_alloc_cyclic> 0, kernel-src/fs/libfs.c:297:8 too many arguments",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,codegen_first_diagnostics.error: couldn't allocate output register for constraint '{rsp}' at line 2149121614,1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/mm/truncate.c:400:21: in function truncate_inode_pages_range void (ptr, i64, i64, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,codegen_first_diagnostics.error: couldn't allocate output register for constraint '{@cce}' at line 2149599163,1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,codegen_first_diagnostics.error: couldn't allocate output register for constraint '{ax}' at line 2386120,1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/lib/kfifo.c:105:2: in function uart_write void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/fs/exec.c:1060:3: in function unshare_sighand void (ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/kernel/events/uprobes.c:347:2: in function uprobe_mmap void (ptr, ptr): 0x62349f159500: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/kernel/events/uprobes.c:347:2 @[ kernel-src/kernel/events/uprobes.c:1581:4 @[ kernel-src/kernel/events/uprobes.c:1609:3 ] ] too many arguments",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_mm_page_free_batched void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x5e736f003f90: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,"codegen_first_diagnostics.error: kernel-src/mm/util.c:581:9: in function vm_mmap_pgoff void (ptr): 0x630ec85b34b0: i64 = GlobalAddress<ptr @do_mmap> 0, kernel-src/mm/util.c:581:9 too many arguments",1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,built.length,1
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,built[0].length,2
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,built[0][0],ktime_get_coarse_real_ts64_mg
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,built[0][1],built
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,compiled_delta,0
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,admitted_delta,null
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,running_delta,null
-i-route-compiler-20261005/unified-typed-fault/paired-summary.json,0,json,execution_note,No configured direct typed-entry guest command; no new admission or running claim.

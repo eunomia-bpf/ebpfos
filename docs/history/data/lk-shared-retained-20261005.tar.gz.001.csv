@@ -6,6 +6,7 @@ lk-shared-retained-20261005/authoritative-calls.tsv,0,json,columns[1],callee
 lk-shared-retained-20261005/authoritative-calls.tsv,0,json,columns[2],kind
 lk-shared-retained-20261005/authoritative-calls.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/authoritative-calls.tsv,0,json,header_recognized,true
+lk-shared-retained-20261005/authoritative-calls.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/authoritative-calls.tsv,0,json,schema_known,true
 lk-shared-retained-20261005/authoritative-calls.tsv,0,json,schema_source,named header
 lk-shared-retained-20261005/authoritative-calls.tsv,0,json,counts.kind.compiled_direct,2
@@ -28,6 +29,7 @@ lk-shared-retained-20261005/authoritative-layout.tsv,0,json,columns[3],policy
 lk-shared-retained-20261005/authoritative-layout.tsv,0,json,columns[4],reachability
 lk-shared-retained-20261005/authoritative-layout.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/authoritative-layout.tsv,0,json,header_recognized,true
+lk-shared-retained-20261005/authoritative-layout.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/authoritative-layout.tsv,0,json,schema_known,true
 lk-shared-retained-20261005/authoritative-layout.tsv,0,json,schema_source,named header
 lk-shared-retained-20261005/authoritative-layout.tsv,0,json,outcomes.length,0
@@ -57,6 +59,7 @@ lk-shared-retained-20261005/baseline-calls.tsv,0,json,columns[1],callee
 lk-shared-retained-20261005/baseline-calls.tsv,0,json,columns[2],kind
 lk-shared-retained-20261005/baseline-calls.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/baseline-calls.tsv,0,json,header_recognized,true
+lk-shared-retained-20261005/baseline-calls.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/baseline-calls.tsv,0,json,schema_known,true
 lk-shared-retained-20261005/baseline-calls.tsv,0,json,schema_source,named header
 lk-shared-retained-20261005/baseline-calls.tsv,0,json,counts.kind.compiled_direct,1
@@ -796,6 +799,7 @@ lk-shared-retained-20261005/execution-full-kvm/test-returns.tsv,0,json,columns[0
 lk-shared-retained-20261005/execution-full-kvm/test-returns.tsv,0,json,columns[1],column_2
 lk-shared-retained-20261005/execution-full-kvm/test-returns.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/execution-full-kvm/test-returns.tsv,0,json,header_recognized,false
+lk-shared-retained-20261005/execution-full-kvm/test-returns.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/execution-full-kvm/test-returns.tsv,0,json,schema_known,false
 lk-shared-retained-20261005/execution-full-kvm/test-returns.tsv,0,json,schema_source,unknown
 lk-shared-retained-20261005/execution-full-kvm/test-returns.tsv,0,json,outcomes.length,0
@@ -823,6 +827,7 @@ lk-shared-retained-20261005/execution-kvm/test-returns.tsv,0,json,columns[0],col
 lk-shared-retained-20261005/execution-kvm/test-returns.tsv,0,json,columns[1],column_2
 lk-shared-retained-20261005/execution-kvm/test-returns.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/execution-kvm/test-returns.tsv,0,json,header_recognized,false
+lk-shared-retained-20261005/execution-kvm/test-returns.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/execution-kvm/test-returns.tsv,0,json,schema_known,false
 lk-shared-retained-20261005/execution-kvm/test-returns.tsv,0,json,schema_source,unknown
 lk-shared-retained-20261005/execution-kvm/test-returns.tsv,0,json,outcomes.length,0
@@ -840,6 +845,7 @@ lk-shared-retained-20261005/imports/image-native-calls.tsv,0,json,columns[1],cal
 lk-shared-retained-20261005/imports/image-native-calls.tsv,0,json,columns[2],kind
 lk-shared-retained-20261005/imports/image-native-calls.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/imports/image-native-calls.tsv,0,json,header_recognized,true
+lk-shared-retained-20261005/imports/image-native-calls.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/imports/image-native-calls.tsv,0,json,schema_known,true
 lk-shared-retained-20261005/imports/image-native-calls.tsv,0,json,schema_source,named header
 lk-shared-retained-20261005/imports/image-native-calls.tsv,0,json,counts.kind.component_entry_pending,1
@@ -862,6 +868,7 @@ lk-shared-retained-20261005/indirect/explicit-static-calls.tsv,0,json,columns[1]
 lk-shared-retained-20261005/indirect/explicit-static-calls.tsv,0,json,columns[2],kind
 lk-shared-retained-20261005/indirect/explicit-static-calls.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/indirect/explicit-static-calls.tsv,0,json,header_recognized,true
+lk-shared-retained-20261005/indirect/explicit-static-calls.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/indirect/explicit-static-calls.tsv,0,json,schema_known,true
 lk-shared-retained-20261005/indirect/explicit-static-calls.tsv,0,json,schema_source,named header
 lk-shared-retained-20261005/indirect/explicit-static-calls.tsv,0,json,counts.kind.indirect_or_machine,1
@@ -894,6 +901,7 @@ lk-shared-retained-20261005/indirect/explicit-static-inventory.tsv,0,json,column
 lk-shared-retained-20261005/indirect/explicit-static-inventory.tsv,0,json,columns[9],component_entry
 lk-shared-retained-20261005/indirect/explicit-static-inventory.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/indirect/explicit-static-inventory.tsv,0,json,header_recognized,true
+lk-shared-retained-20261005/indirect/explicit-static-inventory.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/indirect/explicit-static-inventory.tsv,0,json,schema_known,true
 lk-shared-retained-20261005/indirect/explicit-static-inventory.tsv,0,json,schema_source,named header
 lk-shared-retained-20261005/indirect/explicit-static-inventory.tsv,0,json,outcomes.length,0
@@ -940,6 +948,7 @@ lk-shared-retained-20261005/indirect/explicit-static-layout.tsv,0,json,columns[3
 lk-shared-retained-20261005/indirect/explicit-static-layout.tsv,0,json,columns[4],reachability
 lk-shared-retained-20261005/indirect/explicit-static-layout.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/indirect/explicit-static-layout.tsv,0,json,header_recognized,true
+lk-shared-retained-20261005/indirect/explicit-static-layout.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/indirect/explicit-static-layout.tsv,0,json,schema_known,true
 lk-shared-retained-20261005/indirect/explicit-static-layout.tsv,0,json,schema_source,named header
 lk-shared-retained-20261005/indirect/explicit-static-layout.tsv,0,json,outcomes.length,0
@@ -969,6 +978,7 @@ lk-shared-retained-20261005/indirect/global-calls.tsv,0,json,columns[1],callee
 lk-shared-retained-20261005/indirect/global-calls.tsv,0,json,columns[2],kind
 lk-shared-retained-20261005/indirect/global-calls.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/indirect/global-calls.tsv,0,json,header_recognized,true
+lk-shared-retained-20261005/indirect/global-calls.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/indirect/global-calls.tsv,0,json,schema_known,true
 lk-shared-retained-20261005/indirect/global-calls.tsv,0,json,schema_source,named header
 lk-shared-retained-20261005/indirect/global-calls.tsv,0,json,counts.kind.indirect_or_machine,1
@@ -1001,6 +1011,7 @@ lk-shared-retained-20261005/indirect/global-inventory.tsv,0,json,columns[8],unit
 lk-shared-retained-20261005/indirect/global-inventory.tsv,0,json,columns[9],component_entry
 lk-shared-retained-20261005/indirect/global-inventory.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/indirect/global-inventory.tsv,0,json,header_recognized,true
+lk-shared-retained-20261005/indirect/global-inventory.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/indirect/global-inventory.tsv,0,json,schema_known,true
 lk-shared-retained-20261005/indirect/global-inventory.tsv,0,json,schema_source,named header
 lk-shared-retained-20261005/indirect/global-inventory.tsv,0,json,outcomes.length,0
@@ -1047,6 +1058,7 @@ lk-shared-retained-20261005/indirect/global-layout.tsv,0,json,columns[3],policy
 lk-shared-retained-20261005/indirect/global-layout.tsv,0,json,columns[4],reachability
 lk-shared-retained-20261005/indirect/global-layout.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/indirect/global-layout.tsv,0,json,header_recognized,true
+lk-shared-retained-20261005/indirect/global-layout.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/indirect/global-layout.tsv,0,json,schema_known,true
 lk-shared-retained-20261005/indirect/global-layout.tsv,0,json,schema_source,named header
 lk-shared-retained-20261005/indirect/global-layout.tsv,0,json,outcomes.length,0
@@ -1087,6 +1099,7 @@ lk-shared-retained-20261005/indirect/mixed-calls.tsv,0,json,columns[1],callee
 lk-shared-retained-20261005/indirect/mixed-calls.tsv,0,json,columns[2],kind
 lk-shared-retained-20261005/indirect/mixed-calls.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/indirect/mixed-calls.tsv,0,json,header_recognized,true
+lk-shared-retained-20261005/indirect/mixed-calls.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/indirect/mixed-calls.tsv,0,json,schema_known,true
 lk-shared-retained-20261005/indirect/mixed-calls.tsv,0,json,schema_source,named header
 lk-shared-retained-20261005/indirect/mixed-calls.tsv,0,json,counts.kind.indirect_or_machine,1
@@ -1110,6 +1123,7 @@ lk-shared-retained-20261005/indirect/mixed-layout.tsv,0,json,columns[3],policy
 lk-shared-retained-20261005/indirect/mixed-layout.tsv,0,json,columns[4],reachability
 lk-shared-retained-20261005/indirect/mixed-layout.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/indirect/mixed-layout.tsv,0,json,header_recognized,true
+lk-shared-retained-20261005/indirect/mixed-layout.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/indirect/mixed-layout.tsv,0,json,schema_known,true
 lk-shared-retained-20261005/indirect/mixed-layout.tsv,0,json,schema_source,named header
 lk-shared-retained-20261005/indirect/mixed-layout.tsv,0,json,outcomes.length,0
@@ -1134,6 +1148,7 @@ lk-shared-retained-20261005/indirect/static-calls.tsv,0,json,columns[1],callee
 lk-shared-retained-20261005/indirect/static-calls.tsv,0,json,columns[2],kind
 lk-shared-retained-20261005/indirect/static-calls.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/indirect/static-calls.tsv,0,json,header_recognized,true
+lk-shared-retained-20261005/indirect/static-calls.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/indirect/static-calls.tsv,0,json,schema_known,true
 lk-shared-retained-20261005/indirect/static-calls.tsv,0,json,schema_source,named header
 lk-shared-retained-20261005/indirect/static-calls.tsv,0,json,counts.kind.indirect_or_machine,1
@@ -1166,6 +1181,7 @@ lk-shared-retained-20261005/indirect/static-inventory.tsv,0,json,columns[8],unit
 lk-shared-retained-20261005/indirect/static-inventory.tsv,0,json,columns[9],component_entry
 lk-shared-retained-20261005/indirect/static-inventory.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/indirect/static-inventory.tsv,0,json,header_recognized,true
+lk-shared-retained-20261005/indirect/static-inventory.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/indirect/static-inventory.tsv,0,json,schema_known,true
 lk-shared-retained-20261005/indirect/static-inventory.tsv,0,json,schema_source,named header
 lk-shared-retained-20261005/indirect/static-inventory.tsv,0,json,outcomes.length,0
@@ -1212,6 +1228,7 @@ lk-shared-retained-20261005/indirect/static-layout.tsv,0,json,columns[3],policy
 lk-shared-retained-20261005/indirect/static-layout.tsv,0,json,columns[4],reachability
 lk-shared-retained-20261005/indirect/static-layout.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/indirect/static-layout.tsv,0,json,header_recognized,true
+lk-shared-retained-20261005/indirect/static-layout.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/indirect/static-layout.tsv,0,json,schema_known,true
 lk-shared-retained-20261005/indirect/static-layout.tsv,0,json,schema_source,named header
 lk-shared-retained-20261005/indirect/static-layout.tsv,0,json,outcomes.length,0
@@ -1248,6 +1265,7 @@ lk-shared-retained-20261005/inventory.tsv,0,json,columns[8],unit_root
 lk-shared-retained-20261005/inventory.tsv,0,json,columns[9],component_entry
 lk-shared-retained-20261005/inventory.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/inventory.tsv,0,json,header_recognized,true
+lk-shared-retained-20261005/inventory.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/inventory.tsv,0,json,schema_known,true
 lk-shared-retained-20261005/inventory.tsv,0,json,schema_source,named header
 lk-shared-retained-20261005/inventory.tsv,0,json,outcomes.length,0
@@ -1304,6 +1322,7 @@ lk-shared-retained-20261005/module-calls.tsv,0,json,columns[1],callee
 lk-shared-retained-20261005/module-calls.tsv,0,json,columns[2],kind
 lk-shared-retained-20261005/module-calls.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/module-calls.tsv,0,json,header_recognized,true
+lk-shared-retained-20261005/module-calls.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/module-calls.tsv,0,json,schema_known,true
 lk-shared-retained-20261005/module-calls.tsv,0,json,schema_source,named header
 lk-shared-retained-20261005/module-calls.tsv,0,json,counts.kind.compiled_direct,1
@@ -1322,6 +1341,7 @@ lk-shared-retained-20261005/module-layout.tsv,0,json,columns[3],policy
 lk-shared-retained-20261005/module-layout.tsv,0,json,columns[4],reachability
 lk-shared-retained-20261005/module-layout.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/module-layout.tsv,0,json,header_recognized,true
+lk-shared-retained-20261005/module-layout.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/module-layout.tsv,0,json,schema_known,true
 lk-shared-retained-20261005/module-layout.tsv,0,json,schema_source,named header
 lk-shared-retained-20261005/module-layout.tsv,0,json,outcomes.length,0
@@ -1362,6 +1382,7 @@ lk-shared-retained-20261005/pipeline-explicit/calls.tsv,0,json,columns[1],callee
 lk-shared-retained-20261005/pipeline-explicit/calls.tsv,0,json,columns[2],kind
 lk-shared-retained-20261005/pipeline-explicit/calls.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/pipeline-explicit/calls.tsv,0,json,header_recognized,true
+lk-shared-retained-20261005/pipeline-explicit/calls.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/pipeline-explicit/calls.tsv,0,json,schema_known,true
 lk-shared-retained-20261005/pipeline-explicit/calls.tsv,0,json,schema_source,named header
 lk-shared-retained-20261005/pipeline-explicit/calls.tsv,0,json,counts.kind.compiled_direct,3
@@ -1397,6 +1418,7 @@ lk-shared-retained-20261005/pipeline-explicit/entries.tsv,0,json,columns[1],entr
 lk-shared-retained-20261005/pipeline-explicit/entries.tsv,0,json,columns[2],policy
 lk-shared-retained-20261005/pipeline-explicit/entries.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/pipeline-explicit/entries.tsv,0,json,header_recognized,true
+lk-shared-retained-20261005/pipeline-explicit/entries.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/pipeline-explicit/entries.tsv,0,json,schema_known,true
 lk-shared-retained-20261005/pipeline-explicit/entries.tsv,0,json,schema_source,named header
 lk-shared-retained-20261005/pipeline-explicit/entries.tsv,0,json,outcomes.length,0
@@ -1419,6 +1441,7 @@ lk-shared-retained-20261005/pipeline-explicit/inventory.tsv,0,json,columns[8],un
 lk-shared-retained-20261005/pipeline-explicit/inventory.tsv,0,json,columns[9],component_entry
 lk-shared-retained-20261005/pipeline-explicit/inventory.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/pipeline-explicit/inventory.tsv,0,json,header_recognized,true
+lk-shared-retained-20261005/pipeline-explicit/inventory.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/pipeline-explicit/inventory.tsv,0,json,schema_known,true
 lk-shared-retained-20261005/pipeline-explicit/inventory.tsv,0,json,schema_source,named header
 lk-shared-retained-20261005/pipeline-explicit/inventory.tsv,0,json,outcomes.length,0
@@ -1454,6 +1477,7 @@ lk-shared-retained-20261005/pipeline-explicit/layout.tsv,0,json,columns[3],polic
 lk-shared-retained-20261005/pipeline-explicit/layout.tsv,0,json,columns[4],reachability
 lk-shared-retained-20261005/pipeline-explicit/layout.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/pipeline-explicit/layout.tsv,0,json,header_recognized,true
+lk-shared-retained-20261005/pipeline-explicit/layout.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/pipeline-explicit/layout.tsv,0,json,schema_known,true
 lk-shared-retained-20261005/pipeline-explicit/layout.tsv,0,json,schema_source,named header
 lk-shared-retained-20261005/pipeline-explicit/layout.tsv,0,json,outcomes.length,0
@@ -1519,6 +1543,7 @@ lk-shared-retained-20261005/pipeline-explicit/pairs.tsv,0,json,columns[2],typed_
 lk-shared-retained-20261005/pipeline-explicit/pairs.tsv,0,json,columns[3],entry_mode
 lk-shared-retained-20261005/pipeline-explicit/pairs.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/pipeline-explicit/pairs.tsv,0,json,header_recognized,true
+lk-shared-retained-20261005/pipeline-explicit/pairs.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/pipeline-explicit/pairs.tsv,0,json,schema_known,true
 lk-shared-retained-20261005/pipeline-explicit/pairs.tsv,0,json,schema_source,named header
 lk-shared-retained-20261005/pipeline-explicit/pairs.tsv,0,json,outcomes.length,0
@@ -1534,6 +1559,7 @@ lk-shared-retained-20261005/pipeline-explicit/public-api.tsv,0,json,columns[0],s
 lk-shared-retained-20261005/pipeline-explicit/public-api.tsv,0,json,columns[1],kind
 lk-shared-retained-20261005/pipeline-explicit/public-api.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/pipeline-explicit/public-api.tsv,0,json,header_recognized,true
+lk-shared-retained-20261005/pipeline-explicit/public-api.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/pipeline-explicit/public-api.tsv,0,json,schema_known,true
 lk-shared-retained-20261005/pipeline-explicit/public-api.tsv,0,json,schema_source,named header
 lk-shared-retained-20261005/pipeline-explicit/public-api.tsv,0,json,counts.kind.function,4
@@ -1565,6 +1591,7 @@ lk-shared-retained-20261005/pipeline-explicit/scope-joins.tsv,0,json,columns[4],
 lk-shared-retained-20261005/pipeline-explicit/scope-joins.tsv,0,json,columns[5],close_site
 lk-shared-retained-20261005/pipeline-explicit/scope-joins.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/pipeline-explicit/scope-joins.tsv,0,json,header_recognized,true
+lk-shared-retained-20261005/pipeline-explicit/scope-joins.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/pipeline-explicit/scope-joins.tsv,0,json,schema_known,true
 lk-shared-retained-20261005/pipeline-explicit/scope-joins.tsv,0,json,schema_source,named header
 lk-shared-retained-20261005/pipeline-explicit/scope-joins.tsv,0,json,outcomes.length,0
@@ -1616,6 +1643,7 @@ lk-shared-retained-20261005/pipeline-retained/calls.tsv,0,json,columns[1],callee
 lk-shared-retained-20261005/pipeline-retained/calls.tsv,0,json,columns[2],kind
 lk-shared-retained-20261005/pipeline-retained/calls.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/pipeline-retained/calls.tsv,0,json,header_recognized,true
+lk-shared-retained-20261005/pipeline-retained/calls.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/pipeline-retained/calls.tsv,0,json,schema_known,true
 lk-shared-retained-20261005/pipeline-retained/calls.tsv,0,json,schema_source,named header
 lk-shared-retained-20261005/pipeline-retained/calls.tsv,0,json,counts.kind.compiled_direct,3
@@ -1651,6 +1679,7 @@ lk-shared-retained-20261005/pipeline-retained/entries.tsv,0,json,columns[1],entr
 lk-shared-retained-20261005/pipeline-retained/entries.tsv,0,json,columns[2],policy
 lk-shared-retained-20261005/pipeline-retained/entries.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/pipeline-retained/entries.tsv,0,json,header_recognized,true
+lk-shared-retained-20261005/pipeline-retained/entries.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/pipeline-retained/entries.tsv,0,json,schema_known,true
 lk-shared-retained-20261005/pipeline-retained/entries.tsv,0,json,schema_source,named header
 lk-shared-retained-20261005/pipeline-retained/entries.tsv,0,json,outcomes.length,0
@@ -1673,6 +1702,7 @@ lk-shared-retained-20261005/pipeline-retained/inventory.tsv,0,json,columns[8],un
 lk-shared-retained-20261005/pipeline-retained/inventory.tsv,0,json,columns[9],component_entry
 lk-shared-retained-20261005/pipeline-retained/inventory.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/pipeline-retained/inventory.tsv,0,json,header_recognized,true
+lk-shared-retained-20261005/pipeline-retained/inventory.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/pipeline-retained/inventory.tsv,0,json,schema_known,true
 lk-shared-retained-20261005/pipeline-retained/inventory.tsv,0,json,schema_source,named header
 lk-shared-retained-20261005/pipeline-retained/inventory.tsv,0,json,outcomes.length,0
@@ -1708,6 +1738,7 @@ lk-shared-retained-20261005/pipeline-retained/layout.tsv,0,json,columns[3],polic
 lk-shared-retained-20261005/pipeline-retained/layout.tsv,0,json,columns[4],reachability
 lk-shared-retained-20261005/pipeline-retained/layout.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/pipeline-retained/layout.tsv,0,json,header_recognized,true
+lk-shared-retained-20261005/pipeline-retained/layout.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/pipeline-retained/layout.tsv,0,json,schema_known,true
 lk-shared-retained-20261005/pipeline-retained/layout.tsv,0,json,schema_source,named header
 lk-shared-retained-20261005/pipeline-retained/layout.tsv,0,json,outcomes.length,0
@@ -1773,6 +1804,7 @@ lk-shared-retained-20261005/pipeline-retained/pairs.tsv,0,json,columns[2],typed_
 lk-shared-retained-20261005/pipeline-retained/pairs.tsv,0,json,columns[3],entry_mode
 lk-shared-retained-20261005/pipeline-retained/pairs.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/pipeline-retained/pairs.tsv,0,json,header_recognized,true
+lk-shared-retained-20261005/pipeline-retained/pairs.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/pipeline-retained/pairs.tsv,0,json,schema_known,true
 lk-shared-retained-20261005/pipeline-retained/pairs.tsv,0,json,schema_source,named header
 lk-shared-retained-20261005/pipeline-retained/pairs.tsv,0,json,outcomes.length,0
@@ -1788,6 +1820,7 @@ lk-shared-retained-20261005/pipeline-retained/public-api.tsv,0,json,columns[0],s
 lk-shared-retained-20261005/pipeline-retained/public-api.tsv,0,json,columns[1],kind
 lk-shared-retained-20261005/pipeline-retained/public-api.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/pipeline-retained/public-api.tsv,0,json,header_recognized,true
+lk-shared-retained-20261005/pipeline-retained/public-api.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/pipeline-retained/public-api.tsv,0,json,schema_known,true
 lk-shared-retained-20261005/pipeline-retained/public-api.tsv,0,json,schema_source,named header
 lk-shared-retained-20261005/pipeline-retained/public-api.tsv,0,json,counts.kind.function,4
@@ -1819,6 +1852,7 @@ lk-shared-retained-20261005/pipeline-retained/scope-joins.tsv,0,json,columns[4],
 lk-shared-retained-20261005/pipeline-retained/scope-joins.tsv,0,json,columns[5],close_site
 lk-shared-retained-20261005/pipeline-retained/scope-joins.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/pipeline-retained/scope-joins.tsv,0,json,header_recognized,true
+lk-shared-retained-20261005/pipeline-retained/scope-joins.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/pipeline-retained/scope-joins.tsv,0,json,schema_known,true
 lk-shared-retained-20261005/pipeline-retained/scope-joins.tsv,0,json,schema_source,named header
 lk-shared-retained-20261005/pipeline-retained/scope-joins.tsv,0,json,outcomes.length,0
@@ -1887,6 +1921,7 @@ lk-shared-retained-20261005/pipeline-shared/calls.tsv,0,json,columns[1],callee
 lk-shared-retained-20261005/pipeline-shared/calls.tsv,0,json,columns[2],kind
 lk-shared-retained-20261005/pipeline-shared/calls.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/pipeline-shared/calls.tsv,0,json,header_recognized,true
+lk-shared-retained-20261005/pipeline-shared/calls.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/pipeline-shared/calls.tsv,0,json,schema_known,true
 lk-shared-retained-20261005/pipeline-shared/calls.tsv,0,json,schema_source,named header
 lk-shared-retained-20261005/pipeline-shared/calls.tsv,0,json,counts.kind.compiled_direct,6
@@ -1934,6 +1969,7 @@ lk-shared-retained-20261005/pipeline-shared/entries.tsv,0,json,columns[1],entry
 lk-shared-retained-20261005/pipeline-shared/entries.tsv,0,json,columns[2],policy
 lk-shared-retained-20261005/pipeline-shared/entries.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/pipeline-shared/entries.tsv,0,json,header_recognized,true
+lk-shared-retained-20261005/pipeline-shared/entries.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/pipeline-shared/entries.tsv,0,json,schema_known,true
 lk-shared-retained-20261005/pipeline-shared/entries.tsv,0,json,schema_source,named header
 lk-shared-retained-20261005/pipeline-shared/entries.tsv,0,json,outcomes.length,0
@@ -1960,6 +1996,7 @@ lk-shared-retained-20261005/pipeline-shared/inventory.tsv,0,json,columns[8],unit
 lk-shared-retained-20261005/pipeline-shared/inventory.tsv,0,json,columns[9],component_entry
 lk-shared-retained-20261005/pipeline-shared/inventory.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/pipeline-shared/inventory.tsv,0,json,header_recognized,true
+lk-shared-retained-20261005/pipeline-shared/inventory.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/pipeline-shared/inventory.tsv,0,json,schema_known,true
 lk-shared-retained-20261005/pipeline-shared/inventory.tsv,0,json,schema_source,named header
 lk-shared-retained-20261005/pipeline-shared/inventory.tsv,0,json,outcomes.length,0
@@ -2006,6 +2043,7 @@ lk-shared-retained-20261005/pipeline-shared/layout.tsv,0,json,columns[3],policy
 lk-shared-retained-20261005/pipeline-shared/layout.tsv,0,json,columns[4],reachability
 lk-shared-retained-20261005/pipeline-shared/layout.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/pipeline-shared/layout.tsv,0,json,header_recognized,true
+lk-shared-retained-20261005/pipeline-shared/layout.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/pipeline-shared/layout.tsv,0,json,schema_known,true
 lk-shared-retained-20261005/pipeline-shared/layout.tsv,0,json,schema_source,named header
 lk-shared-retained-20261005/pipeline-shared/layout.tsv,0,json,outcomes.length,0
@@ -2089,6 +2127,7 @@ lk-shared-retained-20261005/pipeline-shared/pairs.tsv,0,json,columns[2],typed_en
 lk-shared-retained-20261005/pipeline-shared/pairs.tsv,0,json,columns[3],entry_mode
 lk-shared-retained-20261005/pipeline-shared/pairs.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/pipeline-shared/pairs.tsv,0,json,header_recognized,true
+lk-shared-retained-20261005/pipeline-shared/pairs.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/pipeline-shared/pairs.tsv,0,json,schema_known,true
 lk-shared-retained-20261005/pipeline-shared/pairs.tsv,0,json,schema_source,named header
 lk-shared-retained-20261005/pipeline-shared/pairs.tsv,0,json,outcomes.length,0
@@ -2109,6 +2148,7 @@ lk-shared-retained-20261005/pipeline-shared/public-api.tsv,0,json,columns[0],sym
 lk-shared-retained-20261005/pipeline-shared/public-api.tsv,0,json,columns[1],kind
 lk-shared-retained-20261005/pipeline-shared/public-api.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/pipeline-shared/public-api.tsv,0,json,header_recognized,true
+lk-shared-retained-20261005/pipeline-shared/public-api.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/pipeline-shared/public-api.tsv,0,json,schema_known,true
 lk-shared-retained-20261005/pipeline-shared/public-api.tsv,0,json,schema_source,named header
 lk-shared-retained-20261005/pipeline-shared/public-api.tsv,0,json,counts.kind.function,7
@@ -2149,6 +2189,7 @@ lk-shared-retained-20261005/pipeline-shared/scope-joins.tsv,0,json,columns[4],cl
 lk-shared-retained-20261005/pipeline-shared/scope-joins.tsv,0,json,columns[5],close_site
 lk-shared-retained-20261005/pipeline-shared/scope-joins.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/pipeline-shared/scope-joins.tsv,0,json,header_recognized,true
+lk-shared-retained-20261005/pipeline-shared/scope-joins.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/pipeline-shared/scope-joins.tsv,0,json,schema_known,true
 lk-shared-retained-20261005/pipeline-shared/scope-joins.tsv,0,json,schema_source,named header
 lk-shared-retained-20261005/pipeline-shared/scope-joins.tsv,0,json,outcomes.length,0
@@ -2391,6 +2432,7 @@ lk-shared-retained-20261005/same-indirect.tsv,0,json,columns[1],callee
 lk-shared-retained-20261005/same-indirect.tsv,0,json,columns[2],kind
 lk-shared-retained-20261005/same-indirect.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/same-indirect.tsv,0,json,header_recognized,true
+lk-shared-retained-20261005/same-indirect.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/same-indirect.tsv,0,json,schema_known,true
 lk-shared-retained-20261005/same-indirect.tsv,0,json,schema_source,named header
 lk-shared-retained-20261005/same-indirect.tsv,0,json,counts.kind.indirect_or_machine,1
@@ -2416,6 +2458,7 @@ lk-shared-retained-20261005/shared-calls.tsv,0,json,columns[1],callee
 lk-shared-retained-20261005/shared-calls.tsv,0,json,columns[2],kind
 lk-shared-retained-20261005/shared-calls.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/shared-calls.tsv,0,json,header_recognized,true
+lk-shared-retained-20261005/shared-calls.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/shared-calls.tsv,0,json,schema_known,true
 lk-shared-retained-20261005/shared-calls.tsv,0,json,schema_source,named header
 lk-shared-retained-20261005/shared-calls.tsv,0,json,counts.kind.compiled_direct,2
@@ -2443,6 +2486,7 @@ lk-shared-retained-20261005/shared-inventory.tsv,0,json,columns[8],unit_root
 lk-shared-retained-20261005/shared-inventory.tsv,0,json,columns[9],component_entry
 lk-shared-retained-20261005/shared-inventory.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/shared-inventory.tsv,0,json,header_recognized,true
+lk-shared-retained-20261005/shared-inventory.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/shared-inventory.tsv,0,json,schema_known,true
 lk-shared-retained-20261005/shared-inventory.tsv,0,json,schema_source,named header
 lk-shared-retained-20261005/shared-inventory.tsv,0,json,outcomes.length,0
@@ -2489,6 +2533,7 @@ lk-shared-retained-20261005/shared-layout.tsv,0,json,columns[3],policy
 lk-shared-retained-20261005/shared-layout.tsv,0,json,columns[4],reachability
 lk-shared-retained-20261005/shared-layout.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/shared-layout.tsv,0,json,header_recognized,true
+lk-shared-retained-20261005/shared-layout.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/shared-layout.tsv,0,json,schema_known,true
 lk-shared-retained-20261005/shared-layout.tsv,0,json,schema_source,named header
 lk-shared-retained-20261005/shared-layout.tsv,0,json,outcomes.length,0
@@ -2519,6 +2564,7 @@ lk-shared-retained-20261005/storage-calls.tsv,0,json,columns[1],callee
 lk-shared-retained-20261005/storage-calls.tsv,0,json,columns[2],kind
 lk-shared-retained-20261005/storage-calls.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/storage-calls.tsv,0,json,header_recognized,true
+lk-shared-retained-20261005/storage-calls.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/storage-calls.tsv,0,json,schema_known,true
 lk-shared-retained-20261005/storage-calls.tsv,0,json,schema_source,named header
 lk-shared-retained-20261005/storage-calls.tsv,0,json,counts.kind.compiled_direct,2
@@ -2562,6 +2608,7 @@ lk-shared-retained-20261005/types/calls.tsv,0,json,columns[1],callee
 lk-shared-retained-20261005/types/calls.tsv,0,json,columns[2],kind
 lk-shared-retained-20261005/types/calls.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/types/calls.tsv,0,json,header_recognized,true
+lk-shared-retained-20261005/types/calls.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/types/calls.tsv,0,json,schema_known,true
 lk-shared-retained-20261005/types/calls.tsv,0,json,schema_source,named header
 lk-shared-retained-20261005/types/calls.tsv,0,json,counts.kind.compiled_direct,2
@@ -2624,6 +2671,7 @@ lk-shared-retained-20261005/types/cut-calls.tsv,0,json,columns[1],callee
 lk-shared-retained-20261005/types/cut-calls.tsv,0,json,columns[2],kind
 lk-shared-retained-20261005/types/cut-calls.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/types/cut-calls.tsv,0,json,header_recognized,true
+lk-shared-retained-20261005/types/cut-calls.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/types/cut-calls.tsv,0,json,schema_known,true
 lk-shared-retained-20261005/types/cut-calls.tsv,0,json,schema_source,named header
 lk-shared-retained-20261005/types/cut-calls.tsv,0,json,counts.kind.compiled_direct,2
@@ -2647,6 +2695,7 @@ lk-shared-retained-20261005/units-calls.tsv,0,json,columns[1],callee
 lk-shared-retained-20261005/units-calls.tsv,0,json,columns[2],kind
 lk-shared-retained-20261005/units-calls.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/units-calls.tsv,0,json,header_recognized,true
+lk-shared-retained-20261005/units-calls.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/units-calls.tsv,0,json,schema_known,true
 lk-shared-retained-20261005/units-calls.tsv,0,json,schema_source,named header
 lk-shared-retained-20261005/units-calls.tsv,0,json,counts.kind.compiled_direct,1
@@ -2665,6 +2714,7 @@ lk-shared-retained-20261005/units-layout.tsv,0,json,columns[3],policy
 lk-shared-retained-20261005/units-layout.tsv,0,json,columns[4],reachability
 lk-shared-retained-20261005/units-layout.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/units-layout.tsv,0,json,header_recognized,true
+lk-shared-retained-20261005/units-layout.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/units-layout.tsv,0,json,schema_known,true
 lk-shared-retained-20261005/units-layout.tsv,0,json,schema_source,named header
 lk-shared-retained-20261005/units-layout.tsv,0,json,outcomes.length,0
@@ -2688,6 +2738,7 @@ lk-shared-retained-20261005/unmarked-calls.tsv,0,json,columns[1],callee
 lk-shared-retained-20261005/unmarked-calls.tsv,0,json,columns[2],kind
 lk-shared-retained-20261005/unmarked-calls.tsv,0,json,malformed_rows,0
 lk-shared-retained-20261005/unmarked-calls.tsv,0,json,header_recognized,true
+lk-shared-retained-20261005/unmarked-calls.tsv,0,json,preface.length,0
 lk-shared-retained-20261005/unmarked-calls.tsv,0,json,schema_known,true
 lk-shared-retained-20261005/unmarked-calls.tsv,0,json,schema_source,named header
 lk-shared-retained-20261005/unmarked-calls.tsv,0,json,counts.kind.import_boundary,1

@@ -31,6 +31,7 @@ lk-bound-import-20261005/oracle-kvm/test-returns.tsv,0,json,columns[0],column_1
 lk-bound-import-20261005/oracle-kvm/test-returns.tsv,0,json,columns[1],column_2
 lk-bound-import-20261005/oracle-kvm/test-returns.tsv,0,json,malformed_rows,0
 lk-bound-import-20261005/oracle-kvm/test-returns.tsv,0,json,header_recognized,false
+lk-bound-import-20261005/oracle-kvm/test-returns.tsv,0,json,preface.length,0
 lk-bound-import-20261005/oracle-kvm/test-returns.tsv,0,json,schema_known,false
 lk-bound-import-20261005/oracle-kvm/test-returns.tsv,0,json,schema_source,unknown
 lk-bound-import-20261005/oracle-kvm/test-returns.tsv,0,json,outcomes.length,0
@@ -72,6 +73,7 @@ lk-bound-import-20261005/layout.tsv,0,json,columns[3],policy
 lk-bound-import-20261005/layout.tsv,0,json,columns[4],reachability
 lk-bound-import-20261005/layout.tsv,0,json,malformed_rows,0
 lk-bound-import-20261005/layout.tsv,0,json,header_recognized,true
+lk-bound-import-20261005/layout.tsv,0,json,preface.length,0
 lk-bound-import-20261005/layout.tsv,0,json,schema_known,true
 lk-bound-import-20261005/layout.tsv,0,json,schema_source,named header
 lk-bound-import-20261005/layout.tsv,0,json,outcomes.length,0
@@ -100,6 +102,7 @@ lk-bound-import-20261005/direct-controls/image-native-calls.tsv,0,json,columns[1
 lk-bound-import-20261005/direct-controls/image-native-calls.tsv,0,json,columns[2],kind
 lk-bound-import-20261005/direct-controls/image-native-calls.tsv,0,json,malformed_rows,0
 lk-bound-import-20261005/direct-controls/image-native-calls.tsv,0,json,header_recognized,true
+lk-bound-import-20261005/direct-controls/image-native-calls.tsv,0,json,preface.length,0
 lk-bound-import-20261005/direct-controls/image-native-calls.tsv,0,json,schema_known,true
 lk-bound-import-20261005/direct-controls/image-native-calls.tsv,0,json,schema_source,named header
 lk-bound-import-20261005/direct-controls/image-native-calls.tsv,0,json,counts.kind.component_entry_pending,1
@@ -212,6 +215,7 @@ lk-bound-import-20261005/inventory.tsv,0,json,columns.length,1
 lk-bound-import-20261005/inventory.tsv,0,json,columns[0],function
 lk-bound-import-20261005/inventory.tsv,0,json,malformed_rows,0
 lk-bound-import-20261005/inventory.tsv,0,json,header_recognized,true
+lk-bound-import-20261005/inventory.tsv,0,json,preface.length,0
 lk-bound-import-20261005/inventory.tsv,0,json,schema_known,true
 lk-bound-import-20261005/inventory.tsv,0,json,schema_source,named header
 lk-bound-import-20261005/inventory.tsv,0,json,outcomes.length,0
@@ -264,6 +268,7 @@ lk-bound-import-20261005/current-only/layout.tsv,0,json,columns[3],policy
 lk-bound-import-20261005/current-only/layout.tsv,0,json,columns[4],reachability
 lk-bound-import-20261005/current-only/layout.tsv,0,json,malformed_rows,0
 lk-bound-import-20261005/current-only/layout.tsv,0,json,header_recognized,true
+lk-bound-import-20261005/current-only/layout.tsv,0,json,preface.length,0
 lk-bound-import-20261005/current-only/layout.tsv,0,json,schema_known,true
 lk-bound-import-20261005/current-only/layout.tsv,0,json,schema_source,named header
 lk-bound-import-20261005/current-only/layout.tsv,0,json,outcomes.length,0
@@ -337,6 +342,7 @@ lk-bound-import-20261005/current-only/inventory.tsv,0,json,columns.length,1
 lk-bound-import-20261005/current-only/inventory.tsv,0,json,columns[0],function
 lk-bound-import-20261005/current-only/inventory.tsv,0,json,malformed_rows,0
 lk-bound-import-20261005/current-only/inventory.tsv,0,json,header_recognized,true
+lk-bound-import-20261005/current-only/inventory.tsv,0,json,preface.length,0
 lk-bound-import-20261005/current-only/inventory.tsv,0,json,schema_known,true
 lk-bound-import-20261005/current-only/inventory.tsv,0,json,schema_source,named header
 lk-bound-import-20261005/current-only/inventory.tsv,0,json,outcomes.length,0
@@ -396,6 +402,7 @@ lk-bound-import-20261005/current-only/test-returns.tsv,0,json,columns[0],column_
 lk-bound-import-20261005/current-only/test-returns.tsv,0,json,columns[1],column_2
 lk-bound-import-20261005/current-only/test-returns.tsv,0,json,malformed_rows,0
 lk-bound-import-20261005/current-only/test-returns.tsv,0,json,header_recognized,false
+lk-bound-import-20261005/current-only/test-returns.tsv,0,json,preface.length,0
 lk-bound-import-20261005/current-only/test-returns.tsv,0,json,schema_known,false
 lk-bound-import-20261005/current-only/test-returns.tsv,0,json,schema_source,unknown
 lk-bound-import-20261005/current-only/test-returns.tsv,0,json,outcomes.length,0
@@ -426,6 +433,7 @@ lk-bound-import-20261005/current-only/calls.tsv,0,json,columns[1],callee
 lk-bound-import-20261005/current-only/calls.tsv,0,json,columns[2],kind
 lk-bound-import-20261005/current-only/calls.tsv,0,json,malformed_rows,0
 lk-bound-import-20261005/current-only/calls.tsv,0,json,header_recognized,true
+lk-bound-import-20261005/current-only/calls.tsv,0,json,preface.length,0
 lk-bound-import-20261005/current-only/calls.tsv,0,json,schema_known,true
 lk-bound-import-20261005/current-only/calls.tsv,0,json,schema_source,named header
 lk-bound-import-20261005/current-only/calls.tsv,0,json,counts.kind.indirect_or_machine,1
@@ -488,6 +496,7 @@ lk-bound-import-20261005/test-returns.tsv,0,json,columns[0],column_1
 lk-bound-import-20261005/test-returns.tsv,0,json,columns[1],column_2
 lk-bound-import-20261005/test-returns.tsv,0,json,malformed_rows,0
 lk-bound-import-20261005/test-returns.tsv,0,json,header_recognized,false
+lk-bound-import-20261005/test-returns.tsv,0,json,preface.length,0
 lk-bound-import-20261005/test-returns.tsv,0,json,schema_known,false
 lk-bound-import-20261005/test-returns.tsv,0,json,schema_source,unknown
 lk-bound-import-20261005/test-returns.tsv,0,json,outcomes.length,0
@@ -547,6 +556,7 @@ lk-bound-import-20261005/calls.tsv,0,json,columns[1],callee
 lk-bound-import-20261005/calls.tsv,0,json,columns[2],kind
 lk-bound-import-20261005/calls.tsv,0,json,malformed_rows,0
 lk-bound-import-20261005/calls.tsv,0,json,header_recognized,true
+lk-bound-import-20261005/calls.tsv,0,json,preface.length,0
 lk-bound-import-20261005/calls.tsv,0,json,schema_known,true
 lk-bound-import-20261005/calls.tsv,0,json,schema_source,named header
 lk-bound-import-20261005/calls.tsv,0,json,counts.kind.indirect_or_machine,1

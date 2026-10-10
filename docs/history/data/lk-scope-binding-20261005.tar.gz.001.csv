@@ -683,6 +683,7 @@ lk-scope-binding-20261005/current-only/cut-effects.tsv,0,json,columns[4],rcu_ope
 lk-scope-binding-20261005/current-only/cut-effects.tsv,0,json,columns[5],rcu_closes
 lk-scope-binding-20261005/current-only/cut-effects.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/current-only/cut-effects.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/current-only/cut-effects.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/current-only/cut-effects.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/current-only/cut-effects.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/current-only/cut-effects.tsv,0,json,counts.status.caller-held-explicit-effects,2
@@ -735,6 +736,7 @@ lk-scope-binding-20261005/current-only/cut-pairs.tsv,0,json,columns[4],close_fun
 lk-scope-binding-20261005/current-only/cut-pairs.tsv,0,json,columns[5],close_site
 lk-scope-binding-20261005/current-only/cut-pairs.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/current-only/cut-pairs.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/current-only/cut-pairs.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/current-only/cut-pairs.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/current-only/cut-pairs.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/current-only/cut-pairs.tsv,0,json,outcomes.length,0
@@ -760,6 +762,7 @@ lk-scope-binding-20261005/current-only/default-calls.tsv,0,json,columns[1],calle
 lk-scope-binding-20261005/current-only/default-calls.tsv,0,json,columns[2],kind
 lk-scope-binding-20261005/current-only/default-calls.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/current-only/default-calls.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/current-only/default-calls.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/current-only/default-calls.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/current-only/default-calls.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/current-only/default-calls.tsv,0,json,counts.kind.import_boundary,4
@@ -807,6 +810,7 @@ lk-scope-binding-20261005/current-only/default-layout.tsv,0,json,columns[3],poli
 lk-scope-binding-20261005/current-only/default-layout.tsv,0,json,columns[4],reachability
 lk-scope-binding-20261005/current-only/default-layout.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/current-only/default-layout.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/current-only/default-layout.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/current-only/default-layout.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/current-only/default-layout.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/current-only/default-layout.tsv,0,json,outcomes.length,0
@@ -857,6 +861,7 @@ lk-scope-binding-20261005/current-only/joins.tsv,0,json,columns[4],close_functio
 lk-scope-binding-20261005/current-only/joins.tsv,0,json,columns[5],close_site
 lk-scope-binding-20261005/current-only/joins.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/current-only/joins.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/current-only/joins.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/current-only/joins.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/current-only/joins.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/current-only/joins.tsv,0,json,outcomes.length,0
@@ -882,6 +887,7 @@ lk-scope-binding-20261005/current-only/mismatch-calls.tsv,0,json,columns[1],call
 lk-scope-binding-20261005/current-only/mismatch-calls.tsv,0,json,columns[2],kind
 lk-scope-binding-20261005/current-only/mismatch-calls.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/current-only/mismatch-calls.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/current-only/mismatch-calls.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/current-only/mismatch-calls.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/current-only/mismatch-calls.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/current-only/mismatch-calls.tsv,0,json,counts.kind.indirect_or_machine,4
@@ -930,6 +936,7 @@ lk-scope-binding-20261005/current-only/mismatch-joins.tsv,0,json,columns[4],clos
 lk-scope-binding-20261005/current-only/mismatch-joins.tsv,0,json,columns[5],close_site
 lk-scope-binding-20261005/current-only/mismatch-joins.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/current-only/mismatch-joins.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/current-only/mismatch-joins.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/current-only/mismatch-joins.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/current-only/mismatch-joins.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/current-only/mismatch-joins.tsv,0,json,outcomes.length,0
@@ -943,6 +950,7 @@ lk-scope-binding-20261005/current-only/mismatch-layout.tsv,0,json,columns[3],pol
 lk-scope-binding-20261005/current-only/mismatch-layout.tsv,0,json,columns[4],reachability
 lk-scope-binding-20261005/current-only/mismatch-layout.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/current-only/mismatch-layout.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/current-only/mismatch-layout.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/current-only/mismatch-layout.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/current-only/mismatch-layout.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/current-only/mismatch-layout.tsv,0,json,outcomes.length,0
@@ -990,6 +998,7 @@ lk-scope-binding-20261005/current-only/missing-calls.tsv,0,json,columns[1],calle
 lk-scope-binding-20261005/current-only/missing-calls.tsv,0,json,columns[2],kind
 lk-scope-binding-20261005/current-only/missing-calls.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/current-only/missing-calls.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/current-only/missing-calls.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/current-only/missing-calls.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/current-only/missing-calls.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/current-only/missing-calls.tsv,0,json,counts.kind.indirect_or_machine,4
@@ -1038,6 +1047,7 @@ lk-scope-binding-20261005/current-only/missing-joins.tsv,0,json,columns[4],close
 lk-scope-binding-20261005/current-only/missing-joins.tsv,0,json,columns[5],close_site
 lk-scope-binding-20261005/current-only/missing-joins.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/current-only/missing-joins.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/current-only/missing-joins.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/current-only/missing-joins.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/current-only/missing-joins.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/current-only/missing-joins.tsv,0,json,outcomes.length,0
@@ -1051,6 +1061,7 @@ lk-scope-binding-20261005/current-only/missing-layout.tsv,0,json,columns[3],poli
 lk-scope-binding-20261005/current-only/missing-layout.tsv,0,json,columns[4],reachability
 lk-scope-binding-20261005/current-only/missing-layout.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/current-only/missing-layout.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/current-only/missing-layout.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/current-only/missing-layout.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/current-only/missing-layout.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/current-only/missing-layout.tsv,0,json,outcomes.length,0
@@ -1098,6 +1109,7 @@ lk-scope-binding-20261005/current-only/native-calls.tsv,0,json,columns[1],callee
 lk-scope-binding-20261005/current-only/native-calls.tsv,0,json,columns[2],kind
 lk-scope-binding-20261005/current-only/native-calls.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/current-only/native-calls.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/current-only/native-calls.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/current-only/native-calls.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/current-only/native-calls.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/current-only/native-calls.tsv,0,json,counts.kind.indirect_or_machine,4
@@ -1146,6 +1158,7 @@ lk-scope-binding-20261005/current-only/native-joins.tsv,0,json,columns[4],close_
 lk-scope-binding-20261005/current-only/native-joins.tsv,0,json,columns[5],close_site
 lk-scope-binding-20261005/current-only/native-joins.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/current-only/native-joins.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/current-only/native-joins.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/current-only/native-joins.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/current-only/native-joins.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/current-only/native-joins.tsv,0,json,outcomes.length,0
@@ -1173,6 +1186,7 @@ lk-scope-binding-20261005/current-only/native-layout.tsv,0,json,columns[3],polic
 lk-scope-binding-20261005/current-only/native-layout.tsv,0,json,columns[4],reachability
 lk-scope-binding-20261005/current-only/native-layout.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/current-only/native-layout.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/current-only/native-layout.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/current-only/native-layout.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/current-only/native-layout.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/current-only/native-layout.tsv,0,json,outcomes.length,0
@@ -1220,6 +1234,7 @@ lk-scope-binding-20261005/current-only/native-replay-calls.tsv,0,json,columns[1]
 lk-scope-binding-20261005/current-only/native-replay-calls.tsv,0,json,columns[2],kind
 lk-scope-binding-20261005/current-only/native-replay-calls.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/current-only/native-replay-calls.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/current-only/native-replay-calls.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/current-only/native-replay-calls.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/current-only/native-replay-calls.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/current-only/native-replay-calls.tsv,0,json,counts.kind.indirect_or_machine,4
@@ -1267,6 +1282,7 @@ lk-scope-binding-20261005/current-only/native-replay-layout.tsv,0,json,columns[3
 lk-scope-binding-20261005/current-only/native-replay-layout.tsv,0,json,columns[4],reachability
 lk-scope-binding-20261005/current-only/native-replay-layout.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/current-only/native-replay-layout.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/current-only/native-replay-layout.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/current-only/native-replay-layout.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/current-only/native-replay-layout.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/current-only/native-replay-layout.tsv,0,json,outcomes.length,0
@@ -1314,6 +1330,7 @@ lk-scope-binding-20261005/current-only/native-replay-report-calls.tsv,0,json,col
 lk-scope-binding-20261005/current-only/native-replay-report-calls.tsv,0,json,columns[2],kind
 lk-scope-binding-20261005/current-only/native-replay-report-calls.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/current-only/native-replay-report-calls.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/current-only/native-replay-report-calls.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/current-only/native-replay-report-calls.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/current-only/native-replay-report-calls.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/current-only/native-replay-report-calls.tsv,0,json,counts.kind.indirect_or_machine,4
@@ -1362,6 +1379,7 @@ lk-scope-binding-20261005/current-only/native-replay-report-joins.tsv,0,json,col
 lk-scope-binding-20261005/current-only/native-replay-report-joins.tsv,0,json,columns[5],close_site
 lk-scope-binding-20261005/current-only/native-replay-report-joins.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/current-only/native-replay-report-joins.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/current-only/native-replay-report-joins.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/current-only/native-replay-report-joins.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/current-only/native-replay-report-joins.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/current-only/native-replay-report-joins.tsv,0,json,outcomes.length,0
@@ -1389,6 +1407,7 @@ lk-scope-binding-20261005/current-only/native-replay-report-layout.tsv,0,json,co
 lk-scope-binding-20261005/current-only/native-replay-report-layout.tsv,0,json,columns[4],reachability
 lk-scope-binding-20261005/current-only/native-replay-report-layout.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/current-only/native-replay-report-layout.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/current-only/native-replay-report-layout.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/current-only/native-replay-report-layout.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/current-only/native-replay-report-layout.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/current-only/native-replay-report-layout.tsv,0,json,outcomes.length,0
@@ -1436,6 +1455,7 @@ lk-scope-binding-20261005/current-only/reported-calls.tsv,0,json,columns[1],call
 lk-scope-binding-20261005/current-only/reported-calls.tsv,0,json,columns[2],kind
 lk-scope-binding-20261005/current-only/reported-calls.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/current-only/reported-calls.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/current-only/reported-calls.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/current-only/reported-calls.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/current-only/reported-calls.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/current-only/reported-calls.tsv,0,json,counts.kind.import_boundary,4
@@ -1483,6 +1503,7 @@ lk-scope-binding-20261005/current-only/reported-layout.tsv,0,json,columns[3],pol
 lk-scope-binding-20261005/current-only/reported-layout.tsv,0,json,columns[4],reachability
 lk-scope-binding-20261005/current-only/reported-layout.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/current-only/reported-layout.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/current-only/reported-layout.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/current-only/reported-layout.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/current-only/reported-layout.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/current-only/reported-layout.tsv,0,json,outcomes.length,0
@@ -1530,6 +1551,7 @@ lk-scope-binding-20261005/current-only/typed-calls.tsv,0,json,columns[1],callee
 lk-scope-binding-20261005/current-only/typed-calls.tsv,0,json,columns[2],kind
 lk-scope-binding-20261005/current-only/typed-calls.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/current-only/typed-calls.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/current-only/typed-calls.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/current-only/typed-calls.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/current-only/typed-calls.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/current-only/typed-calls.tsv,0,json,counts.kind.import_boundary,2
@@ -1565,6 +1587,7 @@ lk-scope-binding-20261005/current-only/typed-layout.tsv,0,json,columns[3],policy
 lk-scope-binding-20261005/current-only/typed-layout.tsv,0,json,columns[4],reachability
 lk-scope-binding-20261005/current-only/typed-layout.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/current-only/typed-layout.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/current-only/typed-layout.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/current-only/typed-layout.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/current-only/typed-layout.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/current-only/typed-layout.tsv,0,json,outcomes.length,0
@@ -1595,6 +1618,7 @@ lk-scope-binding-20261005/current-only/typed-pairs.tsv,0,json,columns[2],typed_e
 lk-scope-binding-20261005/current-only/typed-pairs.tsv,0,json,columns[3],entry_mode
 lk-scope-binding-20261005/current-only/typed-pairs.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/current-only/typed-pairs.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/current-only/typed-pairs.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/current-only/typed-pairs.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/current-only/typed-pairs.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/current-only/typed-pairs.tsv,0,json,outcomes.length,0
@@ -1611,6 +1635,7 @@ lk-scope-binding-20261005/current-only/unbalanced-calls.tsv,0,json,columns[1],ca
 lk-scope-binding-20261005/current-only/unbalanced-calls.tsv,0,json,columns[2],kind
 lk-scope-binding-20261005/current-only/unbalanced-calls.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/current-only/unbalanced-calls.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/current-only/unbalanced-calls.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/current-only/unbalanced-calls.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/current-only/unbalanced-calls.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/current-only/unbalanced-calls.tsv,0,json,counts.kind.import_boundary,4
@@ -1654,6 +1679,7 @@ lk-scope-binding-20261005/current-only/unbalanced-layout.tsv,0,json,columns[3],p
 lk-scope-binding-20261005/current-only/unbalanced-layout.tsv,0,json,columns[4],reachability
 lk-scope-binding-20261005/current-only/unbalanced-layout.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/current-only/unbalanced-layout.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/current-only/unbalanced-layout.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/current-only/unbalanced-layout.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/current-only/unbalanced-layout.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/current-only/unbalanced-layout.tsv,0,json,outcomes.length,0
@@ -1677,6 +1703,7 @@ lk-scope-binding-20261005/direct-imports/image-native-calls.tsv,0,json,columns[1
 lk-scope-binding-20261005/direct-imports/image-native-calls.tsv,0,json,columns[2],kind
 lk-scope-binding-20261005/direct-imports/image-native-calls.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/direct-imports/image-native-calls.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/direct-imports/image-native-calls.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/direct-imports/image-native-calls.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/direct-imports/image-native-calls.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/direct-imports/image-native-calls.tsv,0,json,counts.kind.component_entry_pending,1
@@ -1808,6 +1835,7 @@ lk-scope-binding-20261005/dispatch/inventory.tsv,0,json,columns.length,1
 lk-scope-binding-20261005/dispatch/inventory.tsv,0,json,columns[0],function
 lk-scope-binding-20261005/dispatch/inventory.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/dispatch/inventory.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/dispatch/inventory.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/dispatch/inventory.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/dispatch/inventory.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/dispatch/inventory.tsv,0,json,outcomes.length,0
@@ -1830,6 +1858,7 @@ lk-scope-binding-20261005/dispatch/native-addresses.tsv,0,json,columns[0],symbol
 lk-scope-binding-20261005/dispatch/native-addresses.tsv,0,json,columns[1],native_address_hex
 lk-scope-binding-20261005/dispatch/native-addresses.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/dispatch/native-addresses.tsv,0,json,header_recognized,false
+lk-scope-binding-20261005/dispatch/native-addresses.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/dispatch/native-addresses.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/dispatch/native-addresses.tsv,0,json,schema_source,072b381e:tools/componentizer/indirect/native_identity.cpp input address reader (retired native route)
 lk-scope-binding-20261005/dispatch/native-addresses.tsv,0,json,outcomes.length,0
@@ -1851,6 +1880,7 @@ lk-scope-binding-20261005/dispatch/test-returns.tsv,0,json,columns.length,1
 lk-scope-binding-20261005/dispatch/test-returns.tsv,0,json,columns[0],column_1
 lk-scope-binding-20261005/dispatch/test-returns.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/dispatch/test-returns.tsv,0,json,header_recognized,false
+lk-scope-binding-20261005/dispatch/test-returns.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/dispatch/test-returns.tsv,0,json,schema_known,false
 lk-scope-binding-20261005/dispatch/test-returns.tsv,0,json,schema_source,unknown
 lk-scope-binding-20261005/dispatch/test-returns.tsv,0,json,outcomes.length,0
@@ -1878,6 +1908,7 @@ lk-scope-binding-20261005/effects/effects.tsv,0,json,columns[4],rcu_opens
 lk-scope-binding-20261005/effects/effects.tsv,0,json,columns[5],rcu_closes
 lk-scope-binding-20261005/effects/effects.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/effects/effects.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/effects/effects.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/effects/effects.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/effects/effects.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/effects/effects.tsv,0,json,counts.status.caller-held-explicit-effects,2
@@ -1967,6 +1998,7 @@ lk-scope-binding-20261005/effects/pairs.tsv,0,json,columns[4],close_function
 lk-scope-binding-20261005/effects/pairs.tsv,0,json,columns[5],close_site
 lk-scope-binding-20261005/effects/pairs.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/effects/pairs.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/effects/pairs.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/effects/pairs.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/effects/pairs.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/effects/pairs.tsv,0,json,outcomes.length,0
@@ -2049,6 +2081,7 @@ lk-scope-binding-20261005/execution/test-returns.tsv,0,json,columns.length,1
 lk-scope-binding-20261005/execution/test-returns.tsv,0,json,columns[0],column_1
 lk-scope-binding-20261005/execution/test-returns.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/execution/test-returns.tsv,0,json,header_recognized,false
+lk-scope-binding-20261005/execution/test-returns.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/execution/test-returns.tsv,0,json,schema_known,false
 lk-scope-binding-20261005/execution/test-returns.tsv,0,json,schema_source,unknown
 lk-scope-binding-20261005/execution/test-returns.tsv,0,json,outcomes.length,0
@@ -2079,6 +2112,7 @@ lk-scope-binding-20261005/execution-counted/test-returns.tsv,0,json,columns.leng
 lk-scope-binding-20261005/execution-counted/test-returns.tsv,0,json,columns[0],column_1
 lk-scope-binding-20261005/execution-counted/test-returns.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/execution-counted/test-returns.tsv,0,json,header_recognized,false
+lk-scope-binding-20261005/execution-counted/test-returns.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/execution-counted/test-returns.tsv,0,json,schema_known,false
 lk-scope-binding-20261005/execution-counted/test-returns.tsv,0,json,schema_source,unknown
 lk-scope-binding-20261005/execution-counted/test-returns.tsv,0,json,outcomes.length,0
@@ -2136,6 +2170,7 @@ lk-scope-binding-20261005/execution-final/test-returns.tsv,0,json,columns.length
 lk-scope-binding-20261005/execution-final/test-returns.tsv,0,json,columns[0],column_1
 lk-scope-binding-20261005/execution-final/test-returns.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/execution-final/test-returns.tsv,0,json,header_recognized,false
+lk-scope-binding-20261005/execution-final/test-returns.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/execution-final/test-returns.tsv,0,json,schema_known,false
 lk-scope-binding-20261005/execution-final/test-returns.tsv,0,json,schema_source,unknown
 lk-scope-binding-20261005/execution-final/test-returns.tsv,0,json,outcomes.length,0
@@ -2151,6 +2186,7 @@ lk-scope-binding-20261005/host/before-native-calls.tsv,0,json,columns[1],callee
 lk-scope-binding-20261005/host/before-native-calls.tsv,0,json,columns[2],kind
 lk-scope-binding-20261005/host/before-native-calls.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/host/before-native-calls.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/host/before-native-calls.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/host/before-native-calls.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/host/before-native-calls.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/host/before-native-calls.tsv,0,json,counts.kind.indirect_or_machine,4
@@ -2199,6 +2235,7 @@ lk-scope-binding-20261005/host/before-native-joins.tsv,0,json,columns[4],close_f
 lk-scope-binding-20261005/host/before-native-joins.tsv,0,json,columns[5],close_site
 lk-scope-binding-20261005/host/before-native-joins.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/host/before-native-joins.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/host/before-native-joins.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/host/before-native-joins.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/host/before-native-joins.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/host/before-native-joins.tsv,0,json,outcomes.length,0
@@ -2212,6 +2249,7 @@ lk-scope-binding-20261005/host/before-native-layout.tsv,0,json,columns[3],policy
 lk-scope-binding-20261005/host/before-native-layout.tsv,0,json,columns[4],reachability
 lk-scope-binding-20261005/host/before-native-layout.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/host/before-native-layout.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/host/before-native-layout.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/host/before-native-layout.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/host/before-native-layout.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/host/before-native-layout.tsv,0,json,outcomes.length,0
@@ -2259,6 +2297,7 @@ lk-scope-binding-20261005/host/before-native-replay-calls.tsv,0,json,columns[1],
 lk-scope-binding-20261005/host/before-native-replay-calls.tsv,0,json,columns[2],kind
 lk-scope-binding-20261005/host/before-native-replay-calls.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/host/before-native-replay-calls.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/host/before-native-replay-calls.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/host/before-native-replay-calls.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/host/before-native-replay-calls.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/host/before-native-replay-calls.tsv,0,json,counts.kind.indirect_or_machine,4
@@ -2306,6 +2345,7 @@ lk-scope-binding-20261005/host/before-native-replay-layout.tsv,0,json,columns[3]
 lk-scope-binding-20261005/host/before-native-replay-layout.tsv,0,json,columns[4],reachability
 lk-scope-binding-20261005/host/before-native-replay-layout.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/host/before-native-replay-layout.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/host/before-native-replay-layout.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/host/before-native-replay-layout.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/host/before-native-replay-layout.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/host/before-native-replay-layout.tsv,0,json,outcomes.length,0
@@ -2353,6 +2393,7 @@ lk-scope-binding-20261005/host/before-native-replay-report-calls.tsv,0,json,colu
 lk-scope-binding-20261005/host/before-native-replay-report-calls.tsv,0,json,columns[2],kind
 lk-scope-binding-20261005/host/before-native-replay-report-calls.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/host/before-native-replay-report-calls.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/host/before-native-replay-report-calls.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/host/before-native-replay-report-calls.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/host/before-native-replay-report-calls.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/host/before-native-replay-report-calls.tsv,0,json,counts.kind.indirect_or_machine,4
@@ -2401,6 +2442,7 @@ lk-scope-binding-20261005/host/before-native-replay-report-joins.tsv,0,json,colu
 lk-scope-binding-20261005/host/before-native-replay-report-joins.tsv,0,json,columns[5],close_site
 lk-scope-binding-20261005/host/before-native-replay-report-joins.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/host/before-native-replay-report-joins.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/host/before-native-replay-report-joins.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/host/before-native-replay-report-joins.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/host/before-native-replay-report-joins.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/host/before-native-replay-report-joins.tsv,0,json,outcomes.length,0
@@ -2428,6 +2470,7 @@ lk-scope-binding-20261005/host/before-native-replay-report-layout.tsv,0,json,col
 lk-scope-binding-20261005/host/before-native-replay-report-layout.tsv,0,json,columns[4],reachability
 lk-scope-binding-20261005/host/before-native-replay-report-layout.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/host/before-native-replay-report-layout.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/host/before-native-replay-report-layout.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/host/before-native-replay-report-layout.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/host/before-native-replay-report-layout.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/host/before-native-replay-report-layout.tsv,0,json,outcomes.length,0
@@ -2547,6 +2590,7 @@ lk-scope-binding-20261005/host/cut-effects.tsv,0,json,columns[4],rcu_opens
 lk-scope-binding-20261005/host/cut-effects.tsv,0,json,columns[5],rcu_closes
 lk-scope-binding-20261005/host/cut-effects.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/host/cut-effects.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/host/cut-effects.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/host/cut-effects.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/host/cut-effects.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/host/cut-effects.tsv,0,json,counts.status.caller-held-explicit-effects,2
@@ -2599,6 +2643,7 @@ lk-scope-binding-20261005/host/cut-pairs.tsv,0,json,columns[4],close_function
 lk-scope-binding-20261005/host/cut-pairs.tsv,0,json,columns[5],close_site
 lk-scope-binding-20261005/host/cut-pairs.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/host/cut-pairs.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/host/cut-pairs.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/host/cut-pairs.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/host/cut-pairs.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/host/cut-pairs.tsv,0,json,outcomes.length,0
@@ -2624,6 +2669,7 @@ lk-scope-binding-20261005/host/default-calls.tsv,0,json,columns[1],callee
 lk-scope-binding-20261005/host/default-calls.tsv,0,json,columns[2],kind
 lk-scope-binding-20261005/host/default-calls.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/host/default-calls.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/host/default-calls.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/host/default-calls.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/host/default-calls.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/host/default-calls.tsv,0,json,counts.kind.import_boundary,4
@@ -2671,6 +2717,7 @@ lk-scope-binding-20261005/host/default-layout.tsv,0,json,columns[3],policy
 lk-scope-binding-20261005/host/default-layout.tsv,0,json,columns[4],reachability
 lk-scope-binding-20261005/host/default-layout.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/host/default-layout.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/host/default-layout.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/host/default-layout.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/host/default-layout.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/host/default-layout.tsv,0,json,outcomes.length,0
@@ -2721,6 +2768,7 @@ lk-scope-binding-20261005/host/joins.tsv,0,json,columns[4],close_function
 lk-scope-binding-20261005/host/joins.tsv,0,json,columns[5],close_site
 lk-scope-binding-20261005/host/joins.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/host/joins.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/host/joins.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/host/joins.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/host/joins.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/host/joins.tsv,0,json,outcomes.length,0
@@ -2746,6 +2794,7 @@ lk-scope-binding-20261005/host/mismatch-calls.tsv,0,json,columns[1],callee
 lk-scope-binding-20261005/host/mismatch-calls.tsv,0,json,columns[2],kind
 lk-scope-binding-20261005/host/mismatch-calls.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/host/mismatch-calls.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/host/mismatch-calls.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/host/mismatch-calls.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/host/mismatch-calls.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/host/mismatch-calls.tsv,0,json,counts.kind.indirect_or_machine,4
@@ -2794,6 +2843,7 @@ lk-scope-binding-20261005/host/mismatch-joins.tsv,0,json,columns[4],close_functi
 lk-scope-binding-20261005/host/mismatch-joins.tsv,0,json,columns[5],close_site
 lk-scope-binding-20261005/host/mismatch-joins.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/host/mismatch-joins.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/host/mismatch-joins.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/host/mismatch-joins.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/host/mismatch-joins.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/host/mismatch-joins.tsv,0,json,outcomes.length,0
@@ -2807,6 +2857,7 @@ lk-scope-binding-20261005/host/mismatch-layout.tsv,0,json,columns[3],policy
 lk-scope-binding-20261005/host/mismatch-layout.tsv,0,json,columns[4],reachability
 lk-scope-binding-20261005/host/mismatch-layout.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/host/mismatch-layout.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/host/mismatch-layout.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/host/mismatch-layout.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/host/mismatch-layout.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/host/mismatch-layout.tsv,0,json,outcomes.length,0
@@ -2854,6 +2905,7 @@ lk-scope-binding-20261005/host/missing-calls.tsv,0,json,columns[1],callee
 lk-scope-binding-20261005/host/missing-calls.tsv,0,json,columns[2],kind
 lk-scope-binding-20261005/host/missing-calls.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/host/missing-calls.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/host/missing-calls.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/host/missing-calls.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/host/missing-calls.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/host/missing-calls.tsv,0,json,counts.kind.indirect_or_machine,4
@@ -2902,6 +2954,7 @@ lk-scope-binding-20261005/host/missing-joins.tsv,0,json,columns[4],close_functio
 lk-scope-binding-20261005/host/missing-joins.tsv,0,json,columns[5],close_site
 lk-scope-binding-20261005/host/missing-joins.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/host/missing-joins.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/host/missing-joins.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/host/missing-joins.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/host/missing-joins.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/host/missing-joins.tsv,0,json,outcomes.length,0
@@ -2915,6 +2968,7 @@ lk-scope-binding-20261005/host/missing-layout.tsv,0,json,columns[3],policy
 lk-scope-binding-20261005/host/missing-layout.tsv,0,json,columns[4],reachability
 lk-scope-binding-20261005/host/missing-layout.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/host/missing-layout.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/host/missing-layout.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/host/missing-layout.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/host/missing-layout.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/host/missing-layout.tsv,0,json,outcomes.length,0
@@ -2962,6 +3016,7 @@ lk-scope-binding-20261005/host/native-calls.tsv,0,json,columns[1],callee
 lk-scope-binding-20261005/host/native-calls.tsv,0,json,columns[2],kind
 lk-scope-binding-20261005/host/native-calls.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/host/native-calls.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/host/native-calls.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/host/native-calls.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/host/native-calls.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/host/native-calls.tsv,0,json,counts.kind.indirect_or_machine,4
@@ -3010,6 +3065,7 @@ lk-scope-binding-20261005/host/native-joins.tsv,0,json,columns[4],close_function
 lk-scope-binding-20261005/host/native-joins.tsv,0,json,columns[5],close_site
 lk-scope-binding-20261005/host/native-joins.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/host/native-joins.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/host/native-joins.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/host/native-joins.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/host/native-joins.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/host/native-joins.tsv,0,json,outcomes.length,0
@@ -3037,6 +3093,7 @@ lk-scope-binding-20261005/host/native-layout.tsv,0,json,columns[3],policy
 lk-scope-binding-20261005/host/native-layout.tsv,0,json,columns[4],reachability
 lk-scope-binding-20261005/host/native-layout.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/host/native-layout.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/host/native-layout.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/host/native-layout.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/host/native-layout.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/host/native-layout.tsv,0,json,outcomes.length,0
@@ -3084,6 +3141,7 @@ lk-scope-binding-20261005/host/native-replay-calls.tsv,0,json,columns[1],callee
 lk-scope-binding-20261005/host/native-replay-calls.tsv,0,json,columns[2],kind
 lk-scope-binding-20261005/host/native-replay-calls.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/host/native-replay-calls.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/host/native-replay-calls.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/host/native-replay-calls.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/host/native-replay-calls.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/host/native-replay-calls.tsv,0,json,counts.kind.indirect_or_machine,4
@@ -3131,6 +3189,7 @@ lk-scope-binding-20261005/host/native-replay-layout.tsv,0,json,columns[3],policy
 lk-scope-binding-20261005/host/native-replay-layout.tsv,0,json,columns[4],reachability
 lk-scope-binding-20261005/host/native-replay-layout.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/host/native-replay-layout.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/host/native-replay-layout.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/host/native-replay-layout.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/host/native-replay-layout.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/host/native-replay-layout.tsv,0,json,outcomes.length,0
@@ -3178,6 +3237,7 @@ lk-scope-binding-20261005/host/native-replay-report-calls.tsv,0,json,columns[1],
 lk-scope-binding-20261005/host/native-replay-report-calls.tsv,0,json,columns[2],kind
 lk-scope-binding-20261005/host/native-replay-report-calls.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/host/native-replay-report-calls.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/host/native-replay-report-calls.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/host/native-replay-report-calls.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/host/native-replay-report-calls.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/host/native-replay-report-calls.tsv,0,json,counts.kind.indirect_or_machine,4
@@ -3226,6 +3286,7 @@ lk-scope-binding-20261005/host/native-replay-report-joins.tsv,0,json,columns[4],
 lk-scope-binding-20261005/host/native-replay-report-joins.tsv,0,json,columns[5],close_site
 lk-scope-binding-20261005/host/native-replay-report-joins.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/host/native-replay-report-joins.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/host/native-replay-report-joins.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/host/native-replay-report-joins.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/host/native-replay-report-joins.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/host/native-replay-report-joins.tsv,0,json,outcomes.length,0
@@ -3253,6 +3314,7 @@ lk-scope-binding-20261005/host/native-replay-report-layout.tsv,0,json,columns[3]
 lk-scope-binding-20261005/host/native-replay-report-layout.tsv,0,json,columns[4],reachability
 lk-scope-binding-20261005/host/native-replay-report-layout.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/host/native-replay-report-layout.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/host/native-replay-report-layout.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/host/native-replay-report-layout.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/host/native-replay-report-layout.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/host/native-replay-report-layout.tsv,0,json,outcomes.length,0
@@ -3300,6 +3362,7 @@ lk-scope-binding-20261005/host/reported-calls.tsv,0,json,columns[1],callee
 lk-scope-binding-20261005/host/reported-calls.tsv,0,json,columns[2],kind
 lk-scope-binding-20261005/host/reported-calls.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/host/reported-calls.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/host/reported-calls.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/host/reported-calls.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/host/reported-calls.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/host/reported-calls.tsv,0,json,counts.kind.import_boundary,4
@@ -3347,6 +3410,7 @@ lk-scope-binding-20261005/host/reported-layout.tsv,0,json,columns[3],policy
 lk-scope-binding-20261005/host/reported-layout.tsv,0,json,columns[4],reachability
 lk-scope-binding-20261005/host/reported-layout.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/host/reported-layout.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/host/reported-layout.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/host/reported-layout.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/host/reported-layout.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/host/reported-layout.tsv,0,json,outcomes.length,0
@@ -3394,6 +3458,7 @@ lk-scope-binding-20261005/host/typed-calls.tsv,0,json,columns[1],callee
 lk-scope-binding-20261005/host/typed-calls.tsv,0,json,columns[2],kind
 lk-scope-binding-20261005/host/typed-calls.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/host/typed-calls.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/host/typed-calls.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/host/typed-calls.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/host/typed-calls.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/host/typed-calls.tsv,0,json,counts.kind.import_boundary,2
@@ -3429,6 +3494,7 @@ lk-scope-binding-20261005/host/typed-layout.tsv,0,json,columns[3],policy
 lk-scope-binding-20261005/host/typed-layout.tsv,0,json,columns[4],reachability
 lk-scope-binding-20261005/host/typed-layout.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/host/typed-layout.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/host/typed-layout.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/host/typed-layout.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/host/typed-layout.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/host/typed-layout.tsv,0,json,outcomes.length,0
@@ -3459,6 +3525,7 @@ lk-scope-binding-20261005/host/typed-pairs.tsv,0,json,columns[2],typed_entry
 lk-scope-binding-20261005/host/typed-pairs.tsv,0,json,columns[3],entry_mode
 lk-scope-binding-20261005/host/typed-pairs.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/host/typed-pairs.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/host/typed-pairs.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/host/typed-pairs.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/host/typed-pairs.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/host/typed-pairs.tsv,0,json,outcomes.length,0
@@ -3475,6 +3542,7 @@ lk-scope-binding-20261005/host/unbalanced-calls.tsv,0,json,columns[1],callee
 lk-scope-binding-20261005/host/unbalanced-calls.tsv,0,json,columns[2],kind
 lk-scope-binding-20261005/host/unbalanced-calls.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/host/unbalanced-calls.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/host/unbalanced-calls.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/host/unbalanced-calls.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/host/unbalanced-calls.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/host/unbalanced-calls.tsv,0,json,counts.kind.import_boundary,4
@@ -3518,6 +3586,7 @@ lk-scope-binding-20261005/host/unbalanced-layout.tsv,0,json,columns[3],policy
 lk-scope-binding-20261005/host/unbalanced-layout.tsv,0,json,columns[4],reachability
 lk-scope-binding-20261005/host/unbalanced-layout.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/host/unbalanced-layout.tsv,0,json,header_recognized,true
+lk-scope-binding-20261005/host/unbalanced-layout.tsv,0,json,preface.length,0
 lk-scope-binding-20261005/host/unbalanced-layout.tsv,0,json,schema_known,true
 lk-scope-binding-20261005/host/unbalanced-layout.tsv,0,json,schema_source,named header
 lk-scope-binding-20261005/host/unbalanced-layout.tsv,0,json,outcomes.length,0

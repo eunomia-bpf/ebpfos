@@ -74,6 +74,7 @@ i-flexible-var-btf-20261005/fixture-layout.tsv,0,json,columns[3],allocation_size
 i-flexible-var-btf-20261005/fixture-layout.tsv,0,json,columns[4],section
 i-flexible-var-btf-20261005/fixture-layout.tsv,0,json,malformed_rows,0
 i-flexible-var-btf-20261005/fixture-layout.tsv,0,json,header_recognized,true
+i-flexible-var-btf-20261005/fixture-layout.tsv,0,json,preface.length,0
 i-flexible-var-btf-20261005/fixture-layout.tsv,0,json,schema_known,true
 i-flexible-var-btf-20261005/fixture-layout.tsv,0,json,schema_source,named header
 i-flexible-var-btf-20261005/fixture-layout.tsv,0,json,outcomes.length,0
@@ -134,6 +135,7 @@ i-flexible-var-btf-20261005/kernel-layout.tsv,0,json,columns[3],allocation_size
 i-flexible-var-btf-20261005/kernel-layout.tsv,0,json,columns[4],section
 i-flexible-var-btf-20261005/kernel-layout.tsv,0,json,malformed_rows,0
 i-flexible-var-btf-20261005/kernel-layout.tsv,0,json,header_recognized,true
+i-flexible-var-btf-20261005/kernel-layout.tsv,0,json,preface.length,0
 i-flexible-var-btf-20261005/kernel-layout.tsv,0,json,schema_known,true
 i-flexible-var-btf-20261005/kernel-layout.tsv,0,json,schema_source,named header
 i-flexible-var-btf-20261005/kernel-layout.tsv,0,json,outcomes.length,0
@@ -170,6 +172,7 @@ i-flexible-var-btf-20261005/r-native-inventory.tsv,0,json,columns.length,1
 i-flexible-var-btf-20261005/r-native-inventory.tsv,0,json,columns[0],column_1
 i-flexible-var-btf-20261005/r-native-inventory.tsv,0,json,malformed_rows,0
 i-flexible-var-btf-20261005/r-native-inventory.tsv,0,json,header_recognized,false
+i-flexible-var-btf-20261005/r-native-inventory.tsv,0,json,preface.length,0
 i-flexible-var-btf-20261005/r-native-inventory.tsv,0,json,schema_known,false
 i-flexible-var-btf-20261005/r-native-inventory.tsv,0,json,schema_source,unknown
 i-flexible-var-btf-20261005/r-native-inventory.tsv,0,json,outcomes.length,0
@@ -185,6 +188,7 @@ i-flexible-var-btf-20261005/r-native-layout.tsv,0,json,columns[3],allocation_siz
 i-flexible-var-btf-20261005/r-native-layout.tsv,0,json,columns[4],section
 i-flexible-var-btf-20261005/r-native-layout.tsv,0,json,malformed_rows,0
 i-flexible-var-btf-20261005/r-native-layout.tsv,0,json,header_recognized,true
+i-flexible-var-btf-20261005/r-native-layout.tsv,0,json,preface.length,0
 i-flexible-var-btf-20261005/r-native-layout.tsv,0,json,schema_known,true
 i-flexible-var-btf-20261005/r-native-layout.tsv,0,json,schema_source,named header
 i-flexible-var-btf-20261005/r-native-layout.tsv,0,json,outcomes.length,0

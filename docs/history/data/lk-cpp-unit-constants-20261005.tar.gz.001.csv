@@ -5,6 +5,7 @@ lk-cpp-unit-constants-20261005/legacy/units.tsv,0,json,columns[0],function
 lk-cpp-unit-constants-20261005/legacy/units.tsv,0,json,columns[1],unit
 lk-cpp-unit-constants-20261005/legacy/units.tsv,0,json,malformed_rows,0
 lk-cpp-unit-constants-20261005/legacy/units.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/legacy/units.tsv,0,json,preface.length,0
 lk-cpp-unit-constants-20261005/legacy/units.tsv,0,json,schema_known,true
 lk-cpp-unit-constants-20261005/legacy/units.tsv,0,json,schema_source,named header
 lk-cpp-unit-constants-20261005/legacy/units.tsv,0,json,outcomes.length,0
@@ -35,6 +36,7 @@ lk-cpp-unit-constants-20261005/legacy/typed-layout.tsv,0,json,columns[2],entry_u
 lk-cpp-unit-constants-20261005/legacy/typed-layout.tsv,0,json,columns[3],policy
 lk-cpp-unit-constants-20261005/legacy/typed-layout.tsv,0,json,malformed_rows,0
 lk-cpp-unit-constants-20261005/legacy/typed-layout.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/legacy/typed-layout.tsv,0,json,preface.length,0
 lk-cpp-unit-constants-20261005/legacy/typed-layout.tsv,0,json,schema_known,true
 lk-cpp-unit-constants-20261005/legacy/typed-layout.tsv,0,json,schema_source,named header
 lk-cpp-unit-constants-20261005/legacy/typed-layout.tsv,0,json,outcomes.length,0
@@ -72,6 +74,7 @@ lk-cpp-unit-constants-20261005/legacy/layout.tsv,0,json,columns[2],entry_users
 lk-cpp-unit-constants-20261005/legacy/layout.tsv,0,json,columns[3],policy
 lk-cpp-unit-constants-20261005/legacy/layout.tsv,0,json,malformed_rows,0
 lk-cpp-unit-constants-20261005/legacy/layout.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/legacy/layout.tsv,0,json,preface.length,0
 lk-cpp-unit-constants-20261005/legacy/layout.tsv,0,json,schema_known,true
 lk-cpp-unit-constants-20261005/legacy/layout.tsv,0,json,schema_source,named header
 lk-cpp-unit-constants-20261005/legacy/layout.tsv,0,json,outcomes.length,0
@@ -97,6 +100,7 @@ lk-cpp-unit-constants-20261005/legacy/addresses.tsv,0,json,columns[0],column_1
 lk-cpp-unit-constants-20261005/legacy/addresses.tsv,0,json,columns[1],column_2
 lk-cpp-unit-constants-20261005/legacy/addresses.tsv,0,json,malformed_rows,0
 lk-cpp-unit-constants-20261005/legacy/addresses.tsv,0,json,header_recognized,false
+lk-cpp-unit-constants-20261005/legacy/addresses.tsv,0,json,preface.length,0
 lk-cpp-unit-constants-20261005/legacy/addresses.tsv,0,json,schema_known,false
 lk-cpp-unit-constants-20261005/legacy/addresses.tsv,0,json,schema_source,unknown
 lk-cpp-unit-constants-20261005/legacy/addresses.tsv,0,json,outcomes.length,0
@@ -120,6 +124,7 @@ lk-cpp-unit-constants-20261005/legacy/typed-calls.tsv,0,json,columns[1],callee
 lk-cpp-unit-constants-20261005/legacy/typed-calls.tsv,0,json,columns[2],kind
 lk-cpp-unit-constants-20261005/legacy/typed-calls.tsv,0,json,malformed_rows,0
 lk-cpp-unit-constants-20261005/legacy/typed-calls.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/legacy/typed-calls.tsv,0,json,preface.length,0
 lk-cpp-unit-constants-20261005/legacy/typed-calls.tsv,0,json,schema_known,true
 lk-cpp-unit-constants-20261005/legacy/typed-calls.tsv,0,json,schema_source,named header
 lk-cpp-unit-constants-20261005/legacy/typed-calls.tsv,0,json,counts.kind.compiled_direct,5
@@ -152,6 +157,7 @@ lk-cpp-unit-constants-20261005/legacy/entries.tsv,0,json,columns[1],entry
 lk-cpp-unit-constants-20261005/legacy/entries.tsv,0,json,columns[2],policy
 lk-cpp-unit-constants-20261005/legacy/entries.tsv,0,json,malformed_rows,0
 lk-cpp-unit-constants-20261005/legacy/entries.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/legacy/entries.tsv,0,json,preface.length,0
 lk-cpp-unit-constants-20261005/legacy/entries.tsv,0,json,schema_known,true
 lk-cpp-unit-constants-20261005/legacy/entries.tsv,0,json,schema_source,named header
 lk-cpp-unit-constants-20261005/legacy/entries.tsv,0,json,outcomes.length,0
@@ -191,6 +197,7 @@ lk-cpp-unit-constants-20261005/legacy/typed-entries.tsv,0,json,columns[1],entry
 lk-cpp-unit-constants-20261005/legacy/typed-entries.tsv,0,json,columns[2],policy
 lk-cpp-unit-constants-20261005/legacy/typed-entries.tsv,0,json,malformed_rows,0
 lk-cpp-unit-constants-20261005/legacy/typed-entries.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/legacy/typed-entries.tsv,0,json,preface.length,0
 lk-cpp-unit-constants-20261005/legacy/typed-entries.tsv,0,json,schema_known,true
 lk-cpp-unit-constants-20261005/legacy/typed-entries.tsv,0,json,schema_source,named header
 lk-cpp-unit-constants-20261005/legacy/typed-entries.tsv,0,json,outcomes.length,0
@@ -210,6 +217,7 @@ lk-cpp-unit-constants-20261005/legacy/calls.tsv,0,json,columns[1],callee
 lk-cpp-unit-constants-20261005/legacy/calls.tsv,0,json,columns[2],kind
 lk-cpp-unit-constants-20261005/legacy/calls.tsv,0,json,malformed_rows,0
 lk-cpp-unit-constants-20261005/legacy/calls.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/legacy/calls.tsv,0,json,preface.length,0
 lk-cpp-unit-constants-20261005/legacy/calls.tsv,0,json,schema_known,true
 lk-cpp-unit-constants-20261005/legacy/calls.tsv,0,json,schema_source,named header
 lk-cpp-unit-constants-20261005/legacy/calls.tsv,0,json,counts.kind.compiled_direct,4
@@ -253,6 +261,7 @@ lk-cpp-unit-constants-20261005/after/calls.tsv,0,json,columns[1],callee
 lk-cpp-unit-constants-20261005/after/calls.tsv,0,json,columns[2],kind
 lk-cpp-unit-constants-20261005/after/calls.tsv,0,json,malformed_rows,0
 lk-cpp-unit-constants-20261005/after/calls.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/after/calls.tsv,0,json,preface.length,0
 lk-cpp-unit-constants-20261005/after/calls.tsv,0,json,schema_known,true
 lk-cpp-unit-constants-20261005/after/calls.tsv,0,json,schema_source,named header
 lk-cpp-unit-constants-20261005/after/calls.tsv,0,json,outcomes.length,0
@@ -309,6 +318,7 @@ lk-cpp-unit-constants-20261005/after-final/calls.tsv,0,json,columns[1],callee
 lk-cpp-unit-constants-20261005/after-final/calls.tsv,0,json,columns[2],kind
 lk-cpp-unit-constants-20261005/after-final/calls.tsv,0,json,malformed_rows,0
 lk-cpp-unit-constants-20261005/after-final/calls.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/after-final/calls.tsv,0,json,preface.length,0
 lk-cpp-unit-constants-20261005/after-final/calls.tsv,0,json,schema_known,true
 lk-cpp-unit-constants-20261005/after-final/calls.tsv,0,json,schema_source,named header
 lk-cpp-unit-constants-20261005/after-final/calls.tsv,0,json,outcomes.length,0
@@ -327,6 +337,7 @@ lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,columns[2],en
 lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,columns[3],policy
 lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,malformed_rows,0
 lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,preface.length,0
 lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,schema_known,true
 lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,schema_source,named header
 lk-cpp-unit-constants-20261005/admission-current/layout.tsv,0,json,outcomes.length,0
@@ -373,6 +384,7 @@ lk-cpp-unit-constants-20261005/admission-current/static-entries.tsv,0,json,colum
 lk-cpp-unit-constants-20261005/admission-current/static-entries.tsv,0,json,columns[2],policy
 lk-cpp-unit-constants-20261005/admission-current/static-entries.tsv,0,json,malformed_rows,0
 lk-cpp-unit-constants-20261005/admission-current/static-entries.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/admission-current/static-entries.tsv,0,json,preface.length,0
 lk-cpp-unit-constants-20261005/admission-current/static-entries.tsv,0,json,schema_known,true
 lk-cpp-unit-constants-20261005/admission-current/static-entries.tsv,0,json,schema_source,named header
 lk-cpp-unit-constants-20261005/admission-current/static-entries.tsv,0,json,outcomes.length,0
@@ -524,6 +536,7 @@ lk-cpp-unit-constants-20261005/admission-current/whole-calls.tsv,0,json,columns[
 lk-cpp-unit-constants-20261005/admission-current/whole-calls.tsv,0,json,columns[2],kind
 lk-cpp-unit-constants-20261005/admission-current/whole-calls.tsv,0,json,malformed_rows,0
 lk-cpp-unit-constants-20261005/admission-current/whole-calls.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/admission-current/whole-calls.tsv,0,json,preface.length,0
 lk-cpp-unit-constants-20261005/admission-current/whole-calls.tsv,0,json,schema_known,true
 lk-cpp-unit-constants-20261005/admission-current/whole-calls.tsv,0,json,schema_source,named header
 lk-cpp-unit-constants-20261005/admission-current/whole-calls.tsv,0,json,counts.kind.compiled_direct,7
@@ -564,6 +577,7 @@ lk-cpp-unit-constants-20261005/admission-current/entry-pairs.tsv,0,json,columns[
 lk-cpp-unit-constants-20261005/admission-current/entry-pairs.tsv,0,json,columns[2],typed_entry
 lk-cpp-unit-constants-20261005/admission-current/entry-pairs.tsv,0,json,malformed_rows,0
 lk-cpp-unit-constants-20261005/admission-current/entry-pairs.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/admission-current/entry-pairs.tsv,0,json,preface.length,0
 lk-cpp-unit-constants-20261005/admission-current/entry-pairs.tsv,0,json,schema_known,true
 lk-cpp-unit-constants-20261005/admission-current/entry-pairs.tsv,0,json,schema_source,named header
 lk-cpp-unit-constants-20261005/admission-current/entry-pairs.tsv,0,json,outcomes.length,0
@@ -583,6 +597,7 @@ lk-cpp-unit-constants-20261005/admission-current/entries.tsv,0,json,columns[1],e
 lk-cpp-unit-constants-20261005/admission-current/entries.tsv,0,json,columns[2],policy
 lk-cpp-unit-constants-20261005/admission-current/entries.tsv,0,json,malformed_rows,0
 lk-cpp-unit-constants-20261005/admission-current/entries.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/admission-current/entries.tsv,0,json,preface.length,0
 lk-cpp-unit-constants-20261005/admission-current/entries.tsv,0,json,schema_known,true
 lk-cpp-unit-constants-20261005/admission-current/entries.tsv,0,json,schema_source,named header
 lk-cpp-unit-constants-20261005/admission-current/entries.tsv,0,json,outcomes.length,0
@@ -603,6 +618,7 @@ lk-cpp-unit-constants-20261005/admission-current/whole-pairs.tsv,0,json,columns[
 lk-cpp-unit-constants-20261005/admission-current/whole-pairs.tsv,0,json,columns[2],typed_entry
 lk-cpp-unit-constants-20261005/admission-current/whole-pairs.tsv,0,json,malformed_rows,0
 lk-cpp-unit-constants-20261005/admission-current/whole-pairs.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/admission-current/whole-pairs.tsv,0,json,preface.length,0
 lk-cpp-unit-constants-20261005/admission-current/whole-pairs.tsv,0,json,schema_known,true
 lk-cpp-unit-constants-20261005/admission-current/whole-pairs.tsv,0,json,schema_source,named header
 lk-cpp-unit-constants-20261005/admission-current/whole-pairs.tsv,0,json,outcomes.length,0
@@ -622,6 +638,7 @@ lk-cpp-unit-constants-20261005/admission-current/calls.tsv,0,json,columns[1],cal
 lk-cpp-unit-constants-20261005/admission-current/calls.tsv,0,json,columns[2],kind
 lk-cpp-unit-constants-20261005/admission-current/calls.tsv,0,json,malformed_rows,0
 lk-cpp-unit-constants-20261005/admission-current/calls.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/admission-current/calls.tsv,0,json,preface.length,0
 lk-cpp-unit-constants-20261005/admission-current/calls.tsv,0,json,schema_known,true
 lk-cpp-unit-constants-20261005/admission-current/calls.tsv,0,json,schema_source,named header
 lk-cpp-unit-constants-20261005/admission-current/calls.tsv,0,json,counts.kind.compiled_direct,7
@@ -664,6 +681,7 @@ lk-cpp-unit-constants-20261005/types/cut-calls.tsv,0,json,columns[1],callee
 lk-cpp-unit-constants-20261005/types/cut-calls.tsv,0,json,columns[2],kind
 lk-cpp-unit-constants-20261005/types/cut-calls.tsv,0,json,malformed_rows,0
 lk-cpp-unit-constants-20261005/types/cut-calls.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/types/cut-calls.tsv,0,json,preface.length,0
 lk-cpp-unit-constants-20261005/types/cut-calls.tsv,0,json,schema_known,true
 lk-cpp-unit-constants-20261005/types/cut-calls.tsv,0,json,schema_source,named header
 lk-cpp-unit-constants-20261005/types/cut-calls.tsv,0,json,counts.kind.compiled_direct,2
@@ -722,6 +740,7 @@ lk-cpp-unit-constants-20261005/types/calls.tsv,0,json,columns[1],callee
 lk-cpp-unit-constants-20261005/types/calls.tsv,0,json,columns[2],kind
 lk-cpp-unit-constants-20261005/types/calls.tsv,0,json,malformed_rows,0
 lk-cpp-unit-constants-20261005/types/calls.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/types/calls.tsv,0,json,preface.length,0
 lk-cpp-unit-constants-20261005/types/calls.tsv,0,json,schema_known,true
 lk-cpp-unit-constants-20261005/types/calls.tsv,0,json,schema_source,named header
 lk-cpp-unit-constants-20261005/types/calls.tsv,0,json,counts.kind.compiled_direct,2
@@ -745,6 +764,7 @@ lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,columns[2],entry_user
 lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,columns[3],policy
 lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,malformed_rows,0
 lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,preface.length,0
 lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,schema_known,true
 lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,schema_source,named header
 lk-cpp-unit-constants-20261005/admission/layout.tsv,0,json,outcomes.length,0
@@ -791,6 +811,7 @@ lk-cpp-unit-constants-20261005/admission/static-entries.tsv,0,json,columns[1],en
 lk-cpp-unit-constants-20261005/admission/static-entries.tsv,0,json,columns[2],policy
 lk-cpp-unit-constants-20261005/admission/static-entries.tsv,0,json,malformed_rows,0
 lk-cpp-unit-constants-20261005/admission/static-entries.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/admission/static-entries.tsv,0,json,preface.length,0
 lk-cpp-unit-constants-20261005/admission/static-entries.tsv,0,json,schema_known,true
 lk-cpp-unit-constants-20261005/admission/static-entries.tsv,0,json,schema_source,named header
 lk-cpp-unit-constants-20261005/admission/static-entries.tsv,0,json,outcomes.length,0
@@ -942,6 +963,7 @@ lk-cpp-unit-constants-20261005/admission/whole-calls.tsv,0,json,columns[1],calle
 lk-cpp-unit-constants-20261005/admission/whole-calls.tsv,0,json,columns[2],kind
 lk-cpp-unit-constants-20261005/admission/whole-calls.tsv,0,json,malformed_rows,0
 lk-cpp-unit-constants-20261005/admission/whole-calls.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/admission/whole-calls.tsv,0,json,preface.length,0
 lk-cpp-unit-constants-20261005/admission/whole-calls.tsv,0,json,schema_known,true
 lk-cpp-unit-constants-20261005/admission/whole-calls.tsv,0,json,schema_source,named header
 lk-cpp-unit-constants-20261005/admission/whole-calls.tsv,0,json,counts.kind.compiled_direct,7
@@ -982,6 +1004,7 @@ lk-cpp-unit-constants-20261005/admission/entry-pairs.tsv,0,json,columns[1],entry
 lk-cpp-unit-constants-20261005/admission/entry-pairs.tsv,0,json,columns[2],typed_entry
 lk-cpp-unit-constants-20261005/admission/entry-pairs.tsv,0,json,malformed_rows,0
 lk-cpp-unit-constants-20261005/admission/entry-pairs.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/admission/entry-pairs.tsv,0,json,preface.length,0
 lk-cpp-unit-constants-20261005/admission/entry-pairs.tsv,0,json,schema_known,true
 lk-cpp-unit-constants-20261005/admission/entry-pairs.tsv,0,json,schema_source,named header
 lk-cpp-unit-constants-20261005/admission/entry-pairs.tsv,0,json,outcomes.length,0
@@ -1001,6 +1024,7 @@ lk-cpp-unit-constants-20261005/admission/entries.tsv,0,json,columns[1],entry
 lk-cpp-unit-constants-20261005/admission/entries.tsv,0,json,columns[2],policy
 lk-cpp-unit-constants-20261005/admission/entries.tsv,0,json,malformed_rows,0
 lk-cpp-unit-constants-20261005/admission/entries.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/admission/entries.tsv,0,json,preface.length,0
 lk-cpp-unit-constants-20261005/admission/entries.tsv,0,json,schema_known,true
 lk-cpp-unit-constants-20261005/admission/entries.tsv,0,json,schema_source,named header
 lk-cpp-unit-constants-20261005/admission/entries.tsv,0,json,outcomes.length,0
@@ -1021,6 +1045,7 @@ lk-cpp-unit-constants-20261005/admission/whole-pairs.tsv,0,json,columns[1],entry
 lk-cpp-unit-constants-20261005/admission/whole-pairs.tsv,0,json,columns[2],typed_entry
 lk-cpp-unit-constants-20261005/admission/whole-pairs.tsv,0,json,malformed_rows,0
 lk-cpp-unit-constants-20261005/admission/whole-pairs.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/admission/whole-pairs.tsv,0,json,preface.length,0
 lk-cpp-unit-constants-20261005/admission/whole-pairs.tsv,0,json,schema_known,true
 lk-cpp-unit-constants-20261005/admission/whole-pairs.tsv,0,json,schema_source,named header
 lk-cpp-unit-constants-20261005/admission/whole-pairs.tsv,0,json,outcomes.length,0
@@ -1040,6 +1065,7 @@ lk-cpp-unit-constants-20261005/admission/calls.tsv,0,json,columns[1],callee
 lk-cpp-unit-constants-20261005/admission/calls.tsv,0,json,columns[2],kind
 lk-cpp-unit-constants-20261005/admission/calls.tsv,0,json,malformed_rows,0
 lk-cpp-unit-constants-20261005/admission/calls.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/admission/calls.tsv,0,json,preface.length,0
 lk-cpp-unit-constants-20261005/admission/calls.tsv,0,json,schema_known,true
 lk-cpp-unit-constants-20261005/admission/calls.tsv,0,json,schema_source,named header
 lk-cpp-unit-constants-20261005/admission/calls.tsv,0,json,counts.kind.compiled_direct,7
@@ -1119,6 +1145,7 @@ lk-cpp-unit-constants-20261005/final/calls.tsv,0,json,columns[1],callee
 lk-cpp-unit-constants-20261005/final/calls.tsv,0,json,columns[2],kind
 lk-cpp-unit-constants-20261005/final/calls.tsv,0,json,malformed_rows,0
 lk-cpp-unit-constants-20261005/final/calls.tsv,0,json,header_recognized,true
+lk-cpp-unit-constants-20261005/final/calls.tsv,0,json,preface.length,0
 lk-cpp-unit-constants-20261005/final/calls.tsv,0,json,schema_known,true
 lk-cpp-unit-constants-20261005/final/calls.tsv,0,json,schema_source,named header
 lk-cpp-unit-constants-20261005/final/calls.tsv,0,json,outcomes.length,0

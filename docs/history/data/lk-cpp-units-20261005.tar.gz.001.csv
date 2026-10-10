@@ -5,6 +5,7 @@ lk-cpp-units-20261005/units.tsv,0,json,columns[0],function
 lk-cpp-units-20261005/units.tsv,0,json,columns[1],unit
 lk-cpp-units-20261005/units.tsv,0,json,malformed_rows,0
 lk-cpp-units-20261005/units.tsv,0,json,header_recognized,true
+lk-cpp-units-20261005/units.tsv,0,json,preface.length,0
 lk-cpp-units-20261005/units.tsv,0,json,schema_known,true
 lk-cpp-units-20261005/units.tsv,0,json,schema_source,named header
 lk-cpp-units-20261005/units.tsv,0,json,outcomes.length,0
@@ -39,6 +40,7 @@ lk-cpp-units-20261005/typed-layout.tsv,0,json,columns[2],entry_users
 lk-cpp-units-20261005/typed-layout.tsv,0,json,columns[3],policy
 lk-cpp-units-20261005/typed-layout.tsv,0,json,malformed_rows,0
 lk-cpp-units-20261005/typed-layout.tsv,0,json,header_recognized,true
+lk-cpp-units-20261005/typed-layout.tsv,0,json,preface.length,0
 lk-cpp-units-20261005/typed-layout.tsv,0,json,schema_known,true
 lk-cpp-units-20261005/typed-layout.tsv,0,json,schema_source,named header
 lk-cpp-units-20261005/typed-layout.tsv,0,json,outcomes.length,0
@@ -76,6 +78,7 @@ lk-cpp-units-20261005/layout.tsv,0,json,columns[2],entry_users
 lk-cpp-units-20261005/layout.tsv,0,json,columns[3],policy
 lk-cpp-units-20261005/layout.tsv,0,json,malformed_rows,0
 lk-cpp-units-20261005/layout.tsv,0,json,header_recognized,true
+lk-cpp-units-20261005/layout.tsv,0,json,preface.length,0
 lk-cpp-units-20261005/layout.tsv,0,json,schema_known,true
 lk-cpp-units-20261005/layout.tsv,0,json,schema_source,named header
 lk-cpp-units-20261005/layout.tsv,0,json,outcomes.length,0
@@ -101,6 +104,7 @@ lk-cpp-units-20261005/addresses.tsv,0,json,columns[0],column_1
 lk-cpp-units-20261005/addresses.tsv,0,json,columns[1],column_2
 lk-cpp-units-20261005/addresses.tsv,0,json,malformed_rows,0
 lk-cpp-units-20261005/addresses.tsv,0,json,header_recognized,false
+lk-cpp-units-20261005/addresses.tsv,0,json,preface.length,0
 lk-cpp-units-20261005/addresses.tsv,0,json,schema_known,false
 lk-cpp-units-20261005/addresses.tsv,0,json,schema_source,unknown
 lk-cpp-units-20261005/addresses.tsv,0,json,outcomes.length,0
@@ -124,6 +128,7 @@ lk-cpp-units-20261005/typed-calls.tsv,0,json,columns[1],callee
 lk-cpp-units-20261005/typed-calls.tsv,0,json,columns[2],kind
 lk-cpp-units-20261005/typed-calls.tsv,0,json,malformed_rows,0
 lk-cpp-units-20261005/typed-calls.tsv,0,json,header_recognized,true
+lk-cpp-units-20261005/typed-calls.tsv,0,json,preface.length,0
 lk-cpp-units-20261005/typed-calls.tsv,0,json,schema_known,true
 lk-cpp-units-20261005/typed-calls.tsv,0,json,schema_source,named header
 lk-cpp-units-20261005/typed-calls.tsv,0,json,counts.kind.compiled_direct,5
@@ -156,6 +161,7 @@ lk-cpp-units-20261005/entries.tsv,0,json,columns[1],entry
 lk-cpp-units-20261005/entries.tsv,0,json,columns[2],policy
 lk-cpp-units-20261005/entries.tsv,0,json,malformed_rows,0
 lk-cpp-units-20261005/entries.tsv,0,json,header_recognized,true
+lk-cpp-units-20261005/entries.tsv,0,json,preface.length,0
 lk-cpp-units-20261005/entries.tsv,0,json,schema_known,true
 lk-cpp-units-20261005/entries.tsv,0,json,schema_source,named header
 lk-cpp-units-20261005/entries.tsv,0,json,outcomes.length,0
@@ -203,6 +209,7 @@ lk-cpp-units-20261005/linux-vma/layout.tsv,0,json,columns[2],entry_users
 lk-cpp-units-20261005/linux-vma/layout.tsv,0,json,columns[3],policy
 lk-cpp-units-20261005/linux-vma/layout.tsv,0,json,malformed_rows,0
 lk-cpp-units-20261005/linux-vma/layout.tsv,0,json,header_recognized,true
+lk-cpp-units-20261005/linux-vma/layout.tsv,0,json,preface.length,0
 lk-cpp-units-20261005/linux-vma/layout.tsv,0,json,schema_known,true
 lk-cpp-units-20261005/linux-vma/layout.tsv,0,json,schema_source,named header
 lk-cpp-units-20261005/linux-vma/layout.tsv,0,json,outcomes.length,0
@@ -240,6 +247,7 @@ lk-cpp-units-20261005/linux-vma/entries.tsv,0,json,columns[1],entry
 lk-cpp-units-20261005/linux-vma/entries.tsv,0,json,columns[2],policy
 lk-cpp-units-20261005/linux-vma/entries.tsv,0,json,malformed_rows,0
 lk-cpp-units-20261005/linux-vma/entries.tsv,0,json,header_recognized,true
+lk-cpp-units-20261005/linux-vma/entries.tsv,0,json,preface.length,0
 lk-cpp-units-20261005/linux-vma/entries.tsv,0,json,schema_known,true
 lk-cpp-units-20261005/linux-vma/entries.tsv,0,json,schema_source,named header
 lk-cpp-units-20261005/linux-vma/entries.tsv,0,json,outcomes.length,0
@@ -665,6 +673,7 @@ lk-cpp-units-20261005/linux-vma/calls.tsv,0,json,columns[1],callee
 lk-cpp-units-20261005/linux-vma/calls.tsv,0,json,columns[2],kind
 lk-cpp-units-20261005/linux-vma/calls.tsv,0,json,malformed_rows,0
 lk-cpp-units-20261005/linux-vma/calls.tsv,0,json,header_recognized,true
+lk-cpp-units-20261005/linux-vma/calls.tsv,0,json,preface.length,0
 lk-cpp-units-20261005/linux-vma/calls.tsv,0,json,schema_known,true
 lk-cpp-units-20261005/linux-vma/calls.tsv,0,json,schema_source,named header
 lk-cpp-units-20261005/linux-vma/calls.tsv,0,json,counts.kind.compiled_direct,4
@@ -693,6 +702,7 @@ lk-cpp-units-20261005/typed-entries.tsv,0,json,columns[1],entry
 lk-cpp-units-20261005/typed-entries.tsv,0,json,columns[2],policy
 lk-cpp-units-20261005/typed-entries.tsv,0,json,malformed_rows,0
 lk-cpp-units-20261005/typed-entries.tsv,0,json,header_recognized,true
+lk-cpp-units-20261005/typed-entries.tsv,0,json,preface.length,0
 lk-cpp-units-20261005/typed-entries.tsv,0,json,schema_known,true
 lk-cpp-units-20261005/typed-entries.tsv,0,json,schema_source,named header
 lk-cpp-units-20261005/typed-entries.tsv,0,json,outcomes.length,0
@@ -712,6 +722,7 @@ lk-cpp-units-20261005/calls.tsv,0,json,columns[1],callee
 lk-cpp-units-20261005/calls.tsv,0,json,columns[2],kind
 lk-cpp-units-20261005/calls.tsv,0,json,malformed_rows,0
 lk-cpp-units-20261005/calls.tsv,0,json,header_recognized,true
+lk-cpp-units-20261005/calls.tsv,0,json,preface.length,0
 lk-cpp-units-20261005/calls.tsv,0,json,schema_known,true
 lk-cpp-units-20261005/calls.tsv,0,json,schema_source,named header
 lk-cpp-units-20261005/calls.tsv,0,json,counts.kind.compiled_direct,4

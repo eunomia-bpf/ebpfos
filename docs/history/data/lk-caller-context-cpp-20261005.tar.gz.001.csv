@@ -560,6 +560,7 @@ lk-caller-context-cpp-20261005/host/calls.tsv,0,json,columns[1],callee
 lk-caller-context-cpp-20261005/host/calls.tsv,0,json,columns[2],kind
 lk-caller-context-cpp-20261005/host/calls.tsv,0,json,malformed_rows,0
 lk-caller-context-cpp-20261005/host/calls.tsv,0,json,header_recognized,true
+lk-caller-context-cpp-20261005/host/calls.tsv,0,json,preface.length,0
 lk-caller-context-cpp-20261005/host/calls.tsv,0,json,schema_known,true
 lk-caller-context-cpp-20261005/host/calls.tsv,0,json,schema_source,named header
 lk-caller-context-cpp-20261005/host/calls.tsv,0,json,counts.kind.compiled_direct,2
@@ -594,6 +595,7 @@ lk-caller-context-cpp-20261005/host/global-layout.tsv,0,json,columns[3],policy
 lk-caller-context-cpp-20261005/host/global-layout.tsv,0,json,columns[4],reachability
 lk-caller-context-cpp-20261005/host/global-layout.tsv,0,json,malformed_rows,0
 lk-caller-context-cpp-20261005/host/global-layout.tsv,0,json,header_recognized,true
+lk-caller-context-cpp-20261005/host/global-layout.tsv,0,json,preface.length,0
 lk-caller-context-cpp-20261005/host/global-layout.tsv,0,json,schema_known,true
 lk-caller-context-cpp-20261005/host/global-layout.tsv,0,json,schema_source,named header
 lk-caller-context-cpp-20261005/host/global-layout.tsv,0,json,outcomes.length,0
@@ -621,6 +623,7 @@ lk-caller-context-cpp-20261005/host/inventory.tsv,0,json,columns.length,1
 lk-caller-context-cpp-20261005/host/inventory.tsv,0,json,columns[0],function
 lk-caller-context-cpp-20261005/host/inventory.tsv,0,json,malformed_rows,0
 lk-caller-context-cpp-20261005/host/inventory.tsv,0,json,header_recognized,true
+lk-caller-context-cpp-20261005/host/inventory.tsv,0,json,preface.length,0
 lk-caller-context-cpp-20261005/host/inventory.tsv,0,json,schema_known,true
 lk-caller-context-cpp-20261005/host/inventory.tsv,0,json,schema_source,named header
 lk-caller-context-cpp-20261005/host/inventory.tsv,0,json,outcomes.length,0
@@ -662,6 +665,7 @@ lk-caller-context-cpp-20261005/host/test-returns.tsv,0,json,columns.length,1
 lk-caller-context-cpp-20261005/host/test-returns.tsv,0,json,columns[0],column_1
 lk-caller-context-cpp-20261005/host/test-returns.tsv,0,json,malformed_rows,0
 lk-caller-context-cpp-20261005/host/test-returns.tsv,0,json,header_recognized,false
+lk-caller-context-cpp-20261005/host/test-returns.tsv,0,json,preface.length,0
 lk-caller-context-cpp-20261005/host/test-returns.tsv,0,json,schema_known,false
 lk-caller-context-cpp-20261005/host/test-returns.tsv,0,json,schema_source,unknown
 lk-caller-context-cpp-20261005/host/test-returns.tsv,0,json,outcomes.length,0
@@ -844,6 +848,7 @@ lk-caller-context-cpp-20261005/retry/layout.tsv,0,json,columns[3],policy
 lk-caller-context-cpp-20261005/retry/layout.tsv,0,json,columns[4],reachability
 lk-caller-context-cpp-20261005/retry/layout.tsv,0,json,malformed_rows,0
 lk-caller-context-cpp-20261005/retry/layout.tsv,0,json,header_recognized,true
+lk-caller-context-cpp-20261005/retry/layout.tsv,0,json,preface.length,0
 lk-caller-context-cpp-20261005/retry/layout.tsv,0,json,schema_known,true
 lk-caller-context-cpp-20261005/retry/layout.tsv,0,json,schema_source,named header
 lk-caller-context-cpp-20261005/retry/layout.tsv,0,json,outcomes.length,0
@@ -888,6 +893,7 @@ lk-caller-context-cpp-20261005/stale-controls/layout.tsv,0,json,columns[3],polic
 lk-caller-context-cpp-20261005/stale-controls/layout.tsv,0,json,columns[4],reachability
 lk-caller-context-cpp-20261005/stale-controls/layout.tsv,0,json,malformed_rows,0
 lk-caller-context-cpp-20261005/stale-controls/layout.tsv,0,json,header_recognized,true
+lk-caller-context-cpp-20261005/stale-controls/layout.tsv,0,json,preface.length,0
 lk-caller-context-cpp-20261005/stale-controls/layout.tsv,0,json,schema_known,true
 lk-caller-context-cpp-20261005/stale-controls/layout.tsv,0,json,schema_source,named header
 lk-caller-context-cpp-20261005/stale-controls/layout.tsv,0,json,outcomes.length,0
@@ -946,6 +952,7 @@ lk-caller-context-cpp-20261005/static-kvm/test-returns.tsv,0,json,columns.length
 lk-caller-context-cpp-20261005/static-kvm/test-returns.tsv,0,json,columns[0],column_1
 lk-caller-context-cpp-20261005/static-kvm/test-returns.tsv,0,json,malformed_rows,0
 lk-caller-context-cpp-20261005/static-kvm/test-returns.tsv,0,json,header_recognized,false
+lk-caller-context-cpp-20261005/static-kvm/test-returns.tsv,0,json,preface.length,0
 lk-caller-context-cpp-20261005/static-kvm/test-returns.tsv,0,json,schema_known,false
 lk-caller-context-cpp-20261005/static-kvm/test-returns.tsv,0,json,schema_source,unknown
 lk-caller-context-cpp-20261005/static-kvm/test-returns.tsv,0,json,outcomes.length,0

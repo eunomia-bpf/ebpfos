@@ -30,6 +30,7 @@ lk-cpp-resumable-20261005/after/layout.tsv,0,json,columns[2],entry_users
 lk-cpp-resumable-20261005/after/layout.tsv,0,json,columns[3],policy
 lk-cpp-resumable-20261005/after/layout.tsv,0,json,malformed_rows,0
 lk-cpp-resumable-20261005/after/layout.tsv,0,json,header_recognized,true
+lk-cpp-resumable-20261005/after/layout.tsv,0,json,preface.length,0
 lk-cpp-resumable-20261005/after/layout.tsv,0,json,schema_known,true
 lk-cpp-resumable-20261005/after/layout.tsv,0,json,schema_source,named header
 lk-cpp-resumable-20261005/after/layout.tsv,0,json,outcomes.length,0
@@ -56,6 +57,7 @@ lk-cpp-resumable-20261005/after/whole-calls.tsv,0,json,columns[1],callee
 lk-cpp-resumable-20261005/after/whole-calls.tsv,0,json,columns[2],kind
 lk-cpp-resumable-20261005/after/whole-calls.tsv,0,json,malformed_rows,0
 lk-cpp-resumable-20261005/after/whole-calls.tsv,0,json,header_recognized,true
+lk-cpp-resumable-20261005/after/whole-calls.tsv,0,json,preface.length,0
 lk-cpp-resumable-20261005/after/whole-calls.tsv,0,json,schema_known,true
 lk-cpp-resumable-20261005/after/whole-calls.tsv,0,json,schema_source,named header
 lk-cpp-resumable-20261005/after/whole-calls.tsv,0,json,counts.kind.import_boundary,2
@@ -79,6 +81,7 @@ lk-cpp-resumable-20261005/after/entries.tsv,0,json,columns[1],entry
 lk-cpp-resumable-20261005/after/entries.tsv,0,json,columns[2],policy
 lk-cpp-resumable-20261005/after/entries.tsv,0,json,malformed_rows,0
 lk-cpp-resumable-20261005/after/entries.tsv,0,json,header_recognized,true
+lk-cpp-resumable-20261005/after/entries.tsv,0,json,preface.length,0
 lk-cpp-resumable-20261005/after/entries.tsv,0,json,schema_known,true
 lk-cpp-resumable-20261005/after/entries.tsv,0,json,schema_source,named header
 lk-cpp-resumable-20261005/after/entries.tsv,0,json,outcomes.length,0
@@ -125,6 +128,7 @@ lk-cpp-resumable-20261005/after/calls.tsv,0,json,columns[1],callee
 lk-cpp-resumable-20261005/after/calls.tsv,0,json,columns[2],kind
 lk-cpp-resumable-20261005/after/calls.tsv,0,json,malformed_rows,0
 lk-cpp-resumable-20261005/after/calls.tsv,0,json,header_recognized,true
+lk-cpp-resumable-20261005/after/calls.tsv,0,json,preface.length,0
 lk-cpp-resumable-20261005/after/calls.tsv,0,json,schema_known,true
 lk-cpp-resumable-20261005/after/calls.tsv,0,json,schema_source,named header
 lk-cpp-resumable-20261005/after/calls.tsv,0,json,counts.kind.compiled_direct,1
@@ -160,6 +164,7 @@ lk-cpp-resumable-20261005/units/units.tsv,0,json,columns[0],function
 lk-cpp-resumable-20261005/units/units.tsv,0,json,columns[1],unit
 lk-cpp-resumable-20261005/units/units.tsv,0,json,malformed_rows,0
 lk-cpp-resumable-20261005/units/units.tsv,0,json,header_recognized,true
+lk-cpp-resumable-20261005/units/units.tsv,0,json,preface.length,0
 lk-cpp-resumable-20261005/units/units.tsv,0,json,schema_known,true
 lk-cpp-resumable-20261005/units/units.tsv,0,json,schema_source,named header
 lk-cpp-resumable-20261005/units/units.tsv,0,json,outcomes.length,0
@@ -190,6 +195,7 @@ lk-cpp-resumable-20261005/units/typed-layout.tsv,0,json,columns[2],entry_users
 lk-cpp-resumable-20261005/units/typed-layout.tsv,0,json,columns[3],policy
 lk-cpp-resumable-20261005/units/typed-layout.tsv,0,json,malformed_rows,0
 lk-cpp-resumable-20261005/units/typed-layout.tsv,0,json,header_recognized,true
+lk-cpp-resumable-20261005/units/typed-layout.tsv,0,json,preface.length,0
 lk-cpp-resumable-20261005/units/typed-layout.tsv,0,json,schema_known,true
 lk-cpp-resumable-20261005/units/typed-layout.tsv,0,json,schema_source,named header
 lk-cpp-resumable-20261005/units/typed-layout.tsv,0,json,outcomes.length,0
@@ -227,6 +233,7 @@ lk-cpp-resumable-20261005/units/layout.tsv,0,json,columns[2],entry_users
 lk-cpp-resumable-20261005/units/layout.tsv,0,json,columns[3],policy
 lk-cpp-resumable-20261005/units/layout.tsv,0,json,malformed_rows,0
 lk-cpp-resumable-20261005/units/layout.tsv,0,json,header_recognized,true
+lk-cpp-resumable-20261005/units/layout.tsv,0,json,preface.length,0
 lk-cpp-resumable-20261005/units/layout.tsv,0,json,schema_known,true
 lk-cpp-resumable-20261005/units/layout.tsv,0,json,schema_source,named header
 lk-cpp-resumable-20261005/units/layout.tsv,0,json,outcomes.length,0
@@ -252,6 +259,7 @@ lk-cpp-resumable-20261005/units/addresses.tsv,0,json,columns[0],column_1
 lk-cpp-resumable-20261005/units/addresses.tsv,0,json,columns[1],column_2
 lk-cpp-resumable-20261005/units/addresses.tsv,0,json,malformed_rows,0
 lk-cpp-resumable-20261005/units/addresses.tsv,0,json,header_recognized,false
+lk-cpp-resumable-20261005/units/addresses.tsv,0,json,preface.length,0
 lk-cpp-resumable-20261005/units/addresses.tsv,0,json,schema_known,false
 lk-cpp-resumable-20261005/units/addresses.tsv,0,json,schema_source,unknown
 lk-cpp-resumable-20261005/units/addresses.tsv,0,json,outcomes.length,0
@@ -275,6 +283,7 @@ lk-cpp-resumable-20261005/units/typed-calls.tsv,0,json,columns[1],callee
 lk-cpp-resumable-20261005/units/typed-calls.tsv,0,json,columns[2],kind
 lk-cpp-resumable-20261005/units/typed-calls.tsv,0,json,malformed_rows,0
 lk-cpp-resumable-20261005/units/typed-calls.tsv,0,json,header_recognized,true
+lk-cpp-resumable-20261005/units/typed-calls.tsv,0,json,preface.length,0
 lk-cpp-resumable-20261005/units/typed-calls.tsv,0,json,schema_known,true
 lk-cpp-resumable-20261005/units/typed-calls.tsv,0,json,schema_source,named header
 lk-cpp-resumable-20261005/units/typed-calls.tsv,0,json,counts.kind.compiled_direct,5
@@ -307,6 +316,7 @@ lk-cpp-resumable-20261005/units/entries.tsv,0,json,columns[1],entry
 lk-cpp-resumable-20261005/units/entries.tsv,0,json,columns[2],policy
 lk-cpp-resumable-20261005/units/entries.tsv,0,json,malformed_rows,0
 lk-cpp-resumable-20261005/units/entries.tsv,0,json,header_recognized,true
+lk-cpp-resumable-20261005/units/entries.tsv,0,json,preface.length,0
 lk-cpp-resumable-20261005/units/entries.tsv,0,json,schema_known,true
 lk-cpp-resumable-20261005/units/entries.tsv,0,json,schema_source,named header
 lk-cpp-resumable-20261005/units/entries.tsv,0,json,outcomes.length,0
@@ -346,6 +356,7 @@ lk-cpp-resumable-20261005/units/typed-entries.tsv,0,json,columns[1],entry
 lk-cpp-resumable-20261005/units/typed-entries.tsv,0,json,columns[2],policy
 lk-cpp-resumable-20261005/units/typed-entries.tsv,0,json,malformed_rows,0
 lk-cpp-resumable-20261005/units/typed-entries.tsv,0,json,header_recognized,true
+lk-cpp-resumable-20261005/units/typed-entries.tsv,0,json,preface.length,0
 lk-cpp-resumable-20261005/units/typed-entries.tsv,0,json,schema_known,true
 lk-cpp-resumable-20261005/units/typed-entries.tsv,0,json,schema_source,named header
 lk-cpp-resumable-20261005/units/typed-entries.tsv,0,json,outcomes.length,0
@@ -365,6 +376,7 @@ lk-cpp-resumable-20261005/units/calls.tsv,0,json,columns[1],callee
 lk-cpp-resumable-20261005/units/calls.tsv,0,json,columns[2],kind
 lk-cpp-resumable-20261005/units/calls.tsv,0,json,malformed_rows,0
 lk-cpp-resumable-20261005/units/calls.tsv,0,json,header_recognized,true
+lk-cpp-resumable-20261005/units/calls.tsv,0,json,preface.length,0
 lk-cpp-resumable-20261005/units/calls.tsv,0,json,schema_known,true
 lk-cpp-resumable-20261005/units/calls.tsv,0,json,schema_source,named header
 lk-cpp-resumable-20261005/units/calls.tsv,0,json,counts.kind.compiled_direct,4
@@ -425,6 +437,7 @@ lk-cpp-resumable-20261005/slots-kvm/host/layout.tsv,0,json,columns[2],entry_user
 lk-cpp-resumable-20261005/slots-kvm/host/layout.tsv,0,json,columns[3],policy
 lk-cpp-resumable-20261005/slots-kvm/host/layout.tsv,0,json,malformed_rows,0
 lk-cpp-resumable-20261005/slots-kvm/host/layout.tsv,0,json,header_recognized,true
+lk-cpp-resumable-20261005/slots-kvm/host/layout.tsv,0,json,preface.length,0
 lk-cpp-resumable-20261005/slots-kvm/host/layout.tsv,0,json,schema_known,true
 lk-cpp-resumable-20261005/slots-kvm/host/layout.tsv,0,json,schema_source,named header
 lk-cpp-resumable-20261005/slots-kvm/host/layout.tsv,0,json,outcomes.length,0
@@ -476,6 +489,7 @@ lk-cpp-resumable-20261005/slots-kvm/host/entries.tsv,0,json,columns[1],entry
 lk-cpp-resumable-20261005/slots-kvm/host/entries.tsv,0,json,columns[2],policy
 lk-cpp-resumable-20261005/slots-kvm/host/entries.tsv,0,json,malformed_rows,0
 lk-cpp-resumable-20261005/slots-kvm/host/entries.tsv,0,json,header_recognized,true
+lk-cpp-resumable-20261005/slots-kvm/host/entries.tsv,0,json,preface.length,0
 lk-cpp-resumable-20261005/slots-kvm/host/entries.tsv,0,json,schema_known,true
 lk-cpp-resumable-20261005/slots-kvm/host/entries.tsv,0,json,schema_source,named header
 lk-cpp-resumable-20261005/slots-kvm/host/entries.tsv,0,json,outcomes.length,0
@@ -506,6 +520,7 @@ lk-cpp-resumable-20261005/slots-kvm/host/calls.tsv,0,json,columns[1],callee
 lk-cpp-resumable-20261005/slots-kvm/host/calls.tsv,0,json,columns[2],kind
 lk-cpp-resumable-20261005/slots-kvm/host/calls.tsv,0,json,malformed_rows,0
 lk-cpp-resumable-20261005/slots-kvm/host/calls.tsv,0,json,header_recognized,true
+lk-cpp-resumable-20261005/slots-kvm/host/calls.tsv,0,json,preface.length,0
 lk-cpp-resumable-20261005/slots-kvm/host/calls.tsv,0,json,schema_known,true
 lk-cpp-resumable-20261005/slots-kvm/host/calls.tsv,0,json,schema_source,named header
 lk-cpp-resumable-20261005/slots-kvm/host/calls.tsv,0,json,counts.kind.compiled_direct,4

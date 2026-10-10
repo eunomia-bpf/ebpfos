@@ -363,6 +363,7 @@ lk-export-layout-20261005/before/calls.tsv,0,json,columns[1],callee
 lk-export-layout-20261005/before/calls.tsv,0,json,columns[2],kind
 lk-export-layout-20261005/before/calls.tsv,0,json,malformed_rows,0
 lk-export-layout-20261005/before/calls.tsv,0,json,header_recognized,true
+lk-export-layout-20261005/before/calls.tsv,0,json,preface.length,0
 lk-export-layout-20261005/before/calls.tsv,0,json,schema_known,true
 lk-export-layout-20261005/before/calls.tsv,0,json,schema_source,named header
 lk-export-layout-20261005/before/calls.tsv,0,json,counts.kind.indirect_or_machine,14
@@ -548,6 +549,7 @@ lk-export-layout-20261005/before/entries.tsv,0,json,columns[1],entry
 lk-export-layout-20261005/before/entries.tsv,0,json,columns[2],policy
 lk-export-layout-20261005/before/entries.tsv,0,json,malformed_rows,0
 lk-export-layout-20261005/before/entries.tsv,0,json,header_recognized,true
+lk-export-layout-20261005/before/entries.tsv,0,json,preface.length,0
 lk-export-layout-20261005/before/entries.tsv,0,json,schema_known,true
 lk-export-layout-20261005/before/entries.tsv,0,json,schema_source,named header
 lk-export-layout-20261005/before/entries.tsv,0,json,outcomes.length,0
@@ -579,6 +581,7 @@ lk-export-layout-20261005/before/inventory.tsv,0,json,columns[8],unit_root
 lk-export-layout-20261005/before/inventory.tsv,0,json,columns[9],component_entry
 lk-export-layout-20261005/before/inventory.tsv,0,json,malformed_rows,0
 lk-export-layout-20261005/before/inventory.tsv,0,json,header_recognized,true
+lk-export-layout-20261005/before/inventory.tsv,0,json,preface.length,0
 lk-export-layout-20261005/before/inventory.tsv,0,json,schema_known,true
 lk-export-layout-20261005/before/inventory.tsv,0,json,schema_source,named header
 lk-export-layout-20261005/before/inventory.tsv,0,json,outcomes.length,0
@@ -625,6 +628,7 @@ lk-export-layout-20261005/before/layout.tsv,0,json,columns[3],policy
 lk-export-layout-20261005/before/layout.tsv,0,json,columns[4],reachability
 lk-export-layout-20261005/before/layout.tsv,0,json,malformed_rows,0
 lk-export-layout-20261005/before/layout.tsv,0,json,header_recognized,true
+lk-export-layout-20261005/before/layout.tsv,0,json,preface.length,0
 lk-export-layout-20261005/before/layout.tsv,0,json,schema_known,true
 lk-export-layout-20261005/before/layout.tsv,0,json,schema_source,named header
 lk-export-layout-20261005/before/layout.tsv,0,json,outcomes.length,0
@@ -692,6 +696,7 @@ lk-export-layout-20261005/before/pairs.tsv,0,json,columns[2],typed_entry
 lk-export-layout-20261005/before/pairs.tsv,0,json,columns[3],entry_mode
 lk-export-layout-20261005/before/pairs.tsv,0,json,malformed_rows,0
 lk-export-layout-20261005/before/pairs.tsv,0,json,header_recognized,true
+lk-export-layout-20261005/before/pairs.tsv,0,json,preface.length,0
 lk-export-layout-20261005/before/pairs.tsv,0,json,schema_known,true
 lk-export-layout-20261005/before/pairs.tsv,0,json,schema_source,named header
 lk-export-layout-20261005/before/pairs.tsv,0,json,outcomes.length,0
@@ -717,6 +722,7 @@ lk-export-layout-20261005/before/public-api.tsv,0,json,columns[0],symbol
 lk-export-layout-20261005/before/public-api.tsv,0,json,columns[1],kind
 lk-export-layout-20261005/before/public-api.tsv,0,json,malformed_rows,0
 lk-export-layout-20261005/before/public-api.tsv,0,json,header_recognized,true
+lk-export-layout-20261005/before/public-api.tsv,0,json,preface.length,0
 lk-export-layout-20261005/before/public-api.tsv,0,json,schema_known,true
 lk-export-layout-20261005/before/public-api.tsv,0,json,schema_source,named header
 lk-export-layout-20261005/before/public-api.tsv,0,json,counts.kind.function,7
@@ -761,6 +767,7 @@ lk-export-layout-20261005/before/scope-joins.tsv,0,json,columns[4],close_functio
 lk-export-layout-20261005/before/scope-joins.tsv,0,json,columns[5],close_site
 lk-export-layout-20261005/before/scope-joins.tsv,0,json,malformed_rows,0
 lk-export-layout-20261005/before/scope-joins.tsv,0,json,header_recognized,true
+lk-export-layout-20261005/before/scope-joins.tsv,0,json,preface.length,0
 lk-export-layout-20261005/before/scope-joins.tsv,0,json,schema_known,true
 lk-export-layout-20261005/before/scope-joins.tsv,0,json,schema_source,named header
 lk-export-layout-20261005/before/scope-joins.tsv,0,json,outcomes.length,0
@@ -1563,6 +1570,7 @@ lk-export-layout-20261005/control/inventory.tsv,0,json,columns.length,1
 lk-export-layout-20261005/control/inventory.tsv,0,json,columns[0],function
 lk-export-layout-20261005/control/inventory.tsv,0,json,malformed_rows,0
 lk-export-layout-20261005/control/inventory.tsv,0,json,header_recognized,true
+lk-export-layout-20261005/control/inventory.tsv,0,json,preface.length,0
 lk-export-layout-20261005/control/inventory.tsv,0,json,schema_known,true
 lk-export-layout-20261005/control/inventory.tsv,0,json,schema_source,named header
 lk-export-layout-20261005/control/inventory.tsv,0,json,outcomes.length,0
@@ -1664,6 +1672,7 @@ lk-export-layout-20261005/control/test-returns.tsv,0,json,columns.length,1
 lk-export-layout-20261005/control/test-returns.tsv,0,json,columns[0],column_1
 lk-export-layout-20261005/control/test-returns.tsv,0,json,malformed_rows,0
 lk-export-layout-20261005/control/test-returns.tsv,0,json,header_recognized,false
+lk-export-layout-20261005/control/test-returns.tsv,0,json,preface.length,0
 lk-export-layout-20261005/control/test-returns.tsv,0,json,schema_known,false
 lk-export-layout-20261005/control/test-returns.tsv,0,json,schema_source,unknown
 lk-export-layout-20261005/control/test-returns.tsv,0,json,outcomes.length,0
@@ -1783,6 +1792,7 @@ lk-export-layout-20261005/kvm/test-returns.tsv,0,json,columns.length,1
 lk-export-layout-20261005/kvm/test-returns.tsv,0,json,columns[0],column_1
 lk-export-layout-20261005/kvm/test-returns.tsv,0,json,malformed_rows,0
 lk-export-layout-20261005/kvm/test-returns.tsv,0,json,header_recognized,false
+lk-export-layout-20261005/kvm/test-returns.tsv,0,json,preface.length,0
 lk-export-layout-20261005/kvm/test-returns.tsv,0,json,schema_known,false
 lk-export-layout-20261005/kvm/test-returns.tsv,0,json,schema_source,unknown
 lk-export-layout-20261005/kvm/test-returns.tsv,0,json,outcomes.length,0

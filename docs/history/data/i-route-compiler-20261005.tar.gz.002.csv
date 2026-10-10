@@ -8268,6 +8268,7 @@ i-route-compiler-20261005/unified-entry-preserved/outcomes.tsv,0,json,columns[2]
 i-route-compiler-20261005/unified-entry-preserved/outcomes.tsv,0,json,columns[3],detail
 i-route-compiler-20261005/unified-entry-preserved/outcomes.tsv,0,json,malformed_rows,0
 i-route-compiler-20261005/unified-entry-preserved/outcomes.tsv,0,json,header_recognized,true
+i-route-compiler-20261005/unified-entry-preserved/outcomes.tsv,0,json,preface.length,0
 i-route-compiler-20261005/unified-entry-preserved/outcomes.tsv,0,json,schema_known,true
 i-route-compiler-20261005/unified-entry-preserved/outcomes.tsv,0,json,schema_source,named header
 i-route-compiler-20261005/unified-entry-preserved/outcomes.tsv,0,json,counts.first_failure_stage.codegen,988

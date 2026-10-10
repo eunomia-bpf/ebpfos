@@ -15,6 +15,7 @@ lk-unit-pointees-20261005/context/calls.tsv,0,json,columns[1],callee
 lk-unit-pointees-20261005/context/calls.tsv,0,json,columns[2],kind
 lk-unit-pointees-20261005/context/calls.tsv,0,json,malformed_rows,0
 lk-unit-pointees-20261005/context/calls.tsv,0,json,header_recognized,true
+lk-unit-pointees-20261005/context/calls.tsv,0,json,preface.length,0
 lk-unit-pointees-20261005/context/calls.tsv,0,json,schema_known,true
 lk-unit-pointees-20261005/context/calls.tsv,0,json,schema_source,named header
 lk-unit-pointees-20261005/context/calls.tsv,0,json,counts.kind.import_boundary,2
@@ -115,6 +116,7 @@ lk-unit-pointees-20261005/context/layout.tsv,0,json,columns[2],entry_users
 lk-unit-pointees-20261005/context/layout.tsv,0,json,columns[3],policy
 lk-unit-pointees-20261005/context/layout.tsv,0,json,malformed_rows,0
 lk-unit-pointees-20261005/context/layout.tsv,0,json,header_recognized,true
+lk-unit-pointees-20261005/context/layout.tsv,0,json,preface.length,0
 lk-unit-pointees-20261005/context/layout.tsv,0,json,schema_known,true
 lk-unit-pointees-20261005/context/layout.tsv,0,json,schema_source,named header
 lk-unit-pointees-20261005/context/layout.tsv,0,json,outcomes.length,0
@@ -191,6 +193,7 @@ lk-unit-pointees-20261005/context/pairs.tsv,0,json,columns[2],typed_entry
 lk-unit-pointees-20261005/context/pairs.tsv,0,json,columns[3],entry_mode
 lk-unit-pointees-20261005/context/pairs.tsv,0,json,malformed_rows,0
 lk-unit-pointees-20261005/context/pairs.tsv,0,json,header_recognized,true
+lk-unit-pointees-20261005/context/pairs.tsv,0,json,preface.length,0
 lk-unit-pointees-20261005/context/pairs.tsv,0,json,schema_known,true
 lk-unit-pointees-20261005/context/pairs.tsv,0,json,schema_source,named header
 lk-unit-pointees-20261005/context/pairs.tsv,0,json,outcomes.length,0
@@ -216,6 +219,7 @@ lk-unit-pointees-20261005/context/public-api.tsv,0,json,columns[0],symbol
 lk-unit-pointees-20261005/context/public-api.tsv,0,json,columns[1],kind
 lk-unit-pointees-20261005/context/public-api.tsv,0,json,malformed_rows,0
 lk-unit-pointees-20261005/context/public-api.tsv,0,json,header_recognized,true
+lk-unit-pointees-20261005/context/public-api.tsv,0,json,preface.length,0
 lk-unit-pointees-20261005/context/public-api.tsv,0,json,schema_known,true
 lk-unit-pointees-20261005/context/public-api.tsv,0,json,schema_source,named header
 lk-unit-pointees-20261005/context/public-api.tsv,0,json,counts.kind.function,5
@@ -330,6 +334,7 @@ lk-unit-pointees-20261005/pointer/calls.tsv,0,json,columns[1],callee
 lk-unit-pointees-20261005/pointer/calls.tsv,0,json,columns[2],kind
 lk-unit-pointees-20261005/pointer/calls.tsv,0,json,malformed_rows,0
 lk-unit-pointees-20261005/pointer/calls.tsv,0,json,header_recognized,true
+lk-unit-pointees-20261005/pointer/calls.tsv,0,json,preface.length,0
 lk-unit-pointees-20261005/pointer/calls.tsv,0,json,schema_known,true
 lk-unit-pointees-20261005/pointer/calls.tsv,0,json,schema_source,named header
 lk-unit-pointees-20261005/pointer/calls.tsv,0,json,counts.kind.compiled_direct,4
@@ -430,6 +435,7 @@ lk-unit-pointees-20261005/pointer/layout.tsv,0,json,columns[2],entry_users
 lk-unit-pointees-20261005/pointer/layout.tsv,0,json,columns[3],policy
 lk-unit-pointees-20261005/pointer/layout.tsv,0,json,malformed_rows,0
 lk-unit-pointees-20261005/pointer/layout.tsv,0,json,header_recognized,true
+lk-unit-pointees-20261005/pointer/layout.tsv,0,json,preface.length,0
 lk-unit-pointees-20261005/pointer/layout.tsv,0,json,schema_known,true
 lk-unit-pointees-20261005/pointer/layout.tsv,0,json,schema_source,named header
 lk-unit-pointees-20261005/pointer/layout.tsv,0,json,outcomes.length,0
@@ -501,6 +507,7 @@ lk-unit-pointees-20261005/pointer/pairs.tsv,0,json,columns[2],typed_entry
 lk-unit-pointees-20261005/pointer/pairs.tsv,0,json,columns[3],entry_mode
 lk-unit-pointees-20261005/pointer/pairs.tsv,0,json,malformed_rows,0
 lk-unit-pointees-20261005/pointer/pairs.tsv,0,json,header_recognized,true
+lk-unit-pointees-20261005/pointer/pairs.tsv,0,json,preface.length,0
 lk-unit-pointees-20261005/pointer/pairs.tsv,0,json,schema_known,true
 lk-unit-pointees-20261005/pointer/pairs.tsv,0,json,schema_source,named header
 lk-unit-pointees-20261005/pointer/pairs.tsv,0,json,outcomes.length,0
@@ -521,6 +528,7 @@ lk-unit-pointees-20261005/pointer/public.tsv,0,json,columns[0],symbol
 lk-unit-pointees-20261005/pointer/public.tsv,0,json,columns[1],kind
 lk-unit-pointees-20261005/pointer/public.tsv,0,json,malformed_rows,0
 lk-unit-pointees-20261005/pointer/public.tsv,0,json,header_recognized,true
+lk-unit-pointees-20261005/pointer/public.tsv,0,json,preface.length,0
 lk-unit-pointees-20261005/pointer/public.tsv,0,json,schema_known,true
 lk-unit-pointees-20261005/pointer/public.tsv,0,json,schema_source,named header
 lk-unit-pointees-20261005/pointer/public.tsv,0,json,counts.kind.license,1
@@ -596,6 +604,7 @@ lk-unit-pointees-20261005/types/calls.tsv,0,json,columns[1],callee
 lk-unit-pointees-20261005/types/calls.tsv,0,json,columns[2],kind
 lk-unit-pointees-20261005/types/calls.tsv,0,json,malformed_rows,0
 lk-unit-pointees-20261005/types/calls.tsv,0,json,header_recognized,true
+lk-unit-pointees-20261005/types/calls.tsv,0,json,preface.length,0
 lk-unit-pointees-20261005/types/calls.tsv,0,json,schema_known,true
 lk-unit-pointees-20261005/types/calls.tsv,0,json,schema_source,named header
 lk-unit-pointees-20261005/types/calls.tsv,0,json,counts.kind.compiled_direct,2
@@ -658,6 +667,7 @@ lk-unit-pointees-20261005/types/cut-calls.tsv,0,json,columns[1],callee
 lk-unit-pointees-20261005/types/cut-calls.tsv,0,json,columns[2],kind
 lk-unit-pointees-20261005/types/cut-calls.tsv,0,json,malformed_rows,0
 lk-unit-pointees-20261005/types/cut-calls.tsv,0,json,header_recognized,true
+lk-unit-pointees-20261005/types/cut-calls.tsv,0,json,preface.length,0
 lk-unit-pointees-20261005/types/cut-calls.tsv,0,json,schema_known,true
 lk-unit-pointees-20261005/types/cut-calls.tsv,0,json,schema_source,named header
 lk-unit-pointees-20261005/types/cut-calls.tsv,0,json,counts.kind.compiled_direct,2
@@ -681,6 +691,7 @@ lk-unit-pointees-20261005/units/addresses.tsv,0,json,columns[0],column_1
 lk-unit-pointees-20261005/units/addresses.tsv,0,json,columns[1],column_2
 lk-unit-pointees-20261005/units/addresses.tsv,0,json,malformed_rows,0
 lk-unit-pointees-20261005/units/addresses.tsv,0,json,header_recognized,false
+lk-unit-pointees-20261005/units/addresses.tsv,0,json,preface.length,0
 lk-unit-pointees-20261005/units/addresses.tsv,0,json,schema_known,false
 lk-unit-pointees-20261005/units/addresses.tsv,0,json,schema_source,unknown
 lk-unit-pointees-20261005/units/addresses.tsv,0,json,outcomes.length,0
@@ -704,6 +715,7 @@ lk-unit-pointees-20261005/units/calls.tsv,0,json,columns[1],callee
 lk-unit-pointees-20261005/units/calls.tsv,0,json,columns[2],kind
 lk-unit-pointees-20261005/units/calls.tsv,0,json,malformed_rows,0
 lk-unit-pointees-20261005/units/calls.tsv,0,json,header_recognized,true
+lk-unit-pointees-20261005/units/calls.tsv,0,json,preface.length,0
 lk-unit-pointees-20261005/units/calls.tsv,0,json,schema_known,true
 lk-unit-pointees-20261005/units/calls.tsv,0,json,schema_source,named header
 lk-unit-pointees-20261005/units/calls.tsv,0,json,counts.kind.compiled_direct,4
@@ -756,6 +768,7 @@ lk-unit-pointees-20261005/units/entries.tsv,0,json,columns[1],entry
 lk-unit-pointees-20261005/units/entries.tsv,0,json,columns[2],policy
 lk-unit-pointees-20261005/units/entries.tsv,0,json,malformed_rows,0
 lk-unit-pointees-20261005/units/entries.tsv,0,json,header_recognized,true
+lk-unit-pointees-20261005/units/entries.tsv,0,json,preface.length,0
 lk-unit-pointees-20261005/units/entries.tsv,0,json,schema_known,true
 lk-unit-pointees-20261005/units/entries.tsv,0,json,schema_source,named header
 lk-unit-pointees-20261005/units/entries.tsv,0,json,outcomes.length,0
@@ -772,6 +785,7 @@ lk-unit-pointees-20261005/units/layout.tsv,0,json,columns[2],entry_users
 lk-unit-pointees-20261005/units/layout.tsv,0,json,columns[3],policy
 lk-unit-pointees-20261005/units/layout.tsv,0,json,malformed_rows,0
 lk-unit-pointees-20261005/units/layout.tsv,0,json,header_recognized,true
+lk-unit-pointees-20261005/units/layout.tsv,0,json,preface.length,0
 lk-unit-pointees-20261005/units/layout.tsv,0,json,schema_known,true
 lk-unit-pointees-20261005/units/layout.tsv,0,json,schema_source,named header
 lk-unit-pointees-20261005/units/layout.tsv,0,json,outcomes.length,0
@@ -807,6 +821,7 @@ lk-unit-pointees-20261005/units/typed-calls.tsv,0,json,columns[1],callee
 lk-unit-pointees-20261005/units/typed-calls.tsv,0,json,columns[2],kind
 lk-unit-pointees-20261005/units/typed-calls.tsv,0,json,malformed_rows,0
 lk-unit-pointees-20261005/units/typed-calls.tsv,0,json,header_recognized,true
+lk-unit-pointees-20261005/units/typed-calls.tsv,0,json,preface.length,0
 lk-unit-pointees-20261005/units/typed-calls.tsv,0,json,schema_known,true
 lk-unit-pointees-20261005/units/typed-calls.tsv,0,json,schema_source,named header
 lk-unit-pointees-20261005/units/typed-calls.tsv,0,json,counts.kind.compiled_direct,5
@@ -839,6 +854,7 @@ lk-unit-pointees-20261005/units/typed-entries.tsv,0,json,columns[1],entry
 lk-unit-pointees-20261005/units/typed-entries.tsv,0,json,columns[2],policy
 lk-unit-pointees-20261005/units/typed-entries.tsv,0,json,malformed_rows,0
 lk-unit-pointees-20261005/units/typed-entries.tsv,0,json,header_recognized,true
+lk-unit-pointees-20261005/units/typed-entries.tsv,0,json,preface.length,0
 lk-unit-pointees-20261005/units/typed-entries.tsv,0,json,schema_known,true
 lk-unit-pointees-20261005/units/typed-entries.tsv,0,json,schema_source,named header
 lk-unit-pointees-20261005/units/typed-entries.tsv,0,json,outcomes.length,0
@@ -859,6 +875,7 @@ lk-unit-pointees-20261005/units/typed-layout.tsv,0,json,columns[2],entry_users
 lk-unit-pointees-20261005/units/typed-layout.tsv,0,json,columns[3],policy
 lk-unit-pointees-20261005/units/typed-layout.tsv,0,json,malformed_rows,0
 lk-unit-pointees-20261005/units/typed-layout.tsv,0,json,header_recognized,true
+lk-unit-pointees-20261005/units/typed-layout.tsv,0,json,preface.length,0
 lk-unit-pointees-20261005/units/typed-layout.tsv,0,json,schema_known,true
 lk-unit-pointees-20261005/units/typed-layout.tsv,0,json,schema_source,named header
 lk-unit-pointees-20261005/units/typed-layout.tsv,0,json,outcomes.length,0
@@ -894,6 +911,7 @@ lk-unit-pointees-20261005/units/units.tsv,0,json,columns[0],function
 lk-unit-pointees-20261005/units/units.tsv,0,json,columns[1],unit
 lk-unit-pointees-20261005/units/units.tsv,0,json,malformed_rows,0
 lk-unit-pointees-20261005/units/units.tsv,0,json,header_recognized,true
+lk-unit-pointees-20261005/units/units.tsv,0,json,preface.length,0
 lk-unit-pointees-20261005/units/units.tsv,0,json,schema_known,true
 lk-unit-pointees-20261005/units/units.tsv,0,json,schema_source,named header
 lk-unit-pointees-20261005/units/units.tsv,0,json,outcomes.length,0

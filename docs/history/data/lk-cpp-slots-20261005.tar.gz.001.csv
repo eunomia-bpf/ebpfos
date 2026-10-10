@@ -24,6 +24,7 @@ lk-cpp-slots-20261005/kvm-final/host/layout.tsv,0,json,columns[2],entry_users
 lk-cpp-slots-20261005/kvm-final/host/layout.tsv,0,json,columns[3],policy
 lk-cpp-slots-20261005/kvm-final/host/layout.tsv,0,json,malformed_rows,0
 lk-cpp-slots-20261005/kvm-final/host/layout.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/kvm-final/host/layout.tsv,0,json,preface.length,0
 lk-cpp-slots-20261005/kvm-final/host/layout.tsv,0,json,schema_known,true
 lk-cpp-slots-20261005/kvm-final/host/layout.tsv,0,json,schema_source,named header
 lk-cpp-slots-20261005/kvm-final/host/layout.tsv,0,json,outcomes.length,0
@@ -75,6 +76,7 @@ lk-cpp-slots-20261005/kvm-final/host/entries.tsv,0,json,columns[1],entry
 lk-cpp-slots-20261005/kvm-final/host/entries.tsv,0,json,columns[2],policy
 lk-cpp-slots-20261005/kvm-final/host/entries.tsv,0,json,malformed_rows,0
 lk-cpp-slots-20261005/kvm-final/host/entries.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/kvm-final/host/entries.tsv,0,json,preface.length,0
 lk-cpp-slots-20261005/kvm-final/host/entries.tsv,0,json,schema_known,true
 lk-cpp-slots-20261005/kvm-final/host/entries.tsv,0,json,schema_source,named header
 lk-cpp-slots-20261005/kvm-final/host/entries.tsv,0,json,outcomes.length,0
@@ -105,6 +107,7 @@ lk-cpp-slots-20261005/kvm-final/host/calls.tsv,0,json,columns[1],callee
 lk-cpp-slots-20261005/kvm-final/host/calls.tsv,0,json,columns[2],kind
 lk-cpp-slots-20261005/kvm-final/host/calls.tsv,0,json,malformed_rows,0
 lk-cpp-slots-20261005/kvm-final/host/calls.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/kvm-final/host/calls.tsv,0,json,preface.length,0
 lk-cpp-slots-20261005/kvm-final/host/calls.tsv,0,json,schema_known,true
 lk-cpp-slots-20261005/kvm-final/host/calls.tsv,0,json,schema_source,named header
 lk-cpp-slots-20261005/kvm-final/host/calls.tsv,0,json,counts.kind.compiled_direct,4
@@ -172,6 +175,7 @@ lk-cpp-slots-20261005/kvm-reload/host/layout.tsv,0,json,columns[2],entry_users
 lk-cpp-slots-20261005/kvm-reload/host/layout.tsv,0,json,columns[3],policy
 lk-cpp-slots-20261005/kvm-reload/host/layout.tsv,0,json,malformed_rows,0
 lk-cpp-slots-20261005/kvm-reload/host/layout.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/kvm-reload/host/layout.tsv,0,json,preface.length,0
 lk-cpp-slots-20261005/kvm-reload/host/layout.tsv,0,json,schema_known,true
 lk-cpp-slots-20261005/kvm-reload/host/layout.tsv,0,json,schema_source,named header
 lk-cpp-slots-20261005/kvm-reload/host/layout.tsv,0,json,outcomes.length,0
@@ -223,6 +227,7 @@ lk-cpp-slots-20261005/kvm-reload/host/entries.tsv,0,json,columns[1],entry
 lk-cpp-slots-20261005/kvm-reload/host/entries.tsv,0,json,columns[2],policy
 lk-cpp-slots-20261005/kvm-reload/host/entries.tsv,0,json,malformed_rows,0
 lk-cpp-slots-20261005/kvm-reload/host/entries.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/kvm-reload/host/entries.tsv,0,json,preface.length,0
 lk-cpp-slots-20261005/kvm-reload/host/entries.tsv,0,json,schema_known,true
 lk-cpp-slots-20261005/kvm-reload/host/entries.tsv,0,json,schema_source,named header
 lk-cpp-slots-20261005/kvm-reload/host/entries.tsv,0,json,outcomes.length,0
@@ -253,6 +258,7 @@ lk-cpp-slots-20261005/kvm-reload/host/calls.tsv,0,json,columns[1],callee
 lk-cpp-slots-20261005/kvm-reload/host/calls.tsv,0,json,columns[2],kind
 lk-cpp-slots-20261005/kvm-reload/host/calls.tsv,0,json,malformed_rows,0
 lk-cpp-slots-20261005/kvm-reload/host/calls.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/kvm-reload/host/calls.tsv,0,json,preface.length,0
 lk-cpp-slots-20261005/kvm-reload/host/calls.tsv,0,json,schema_known,true
 lk-cpp-slots-20261005/kvm-reload/host/calls.tsv,0,json,schema_source,named header
 lk-cpp-slots-20261005/kvm-reload/host/calls.tsv,0,json,counts.kind.compiled_direct,4
@@ -322,6 +328,7 @@ lk-cpp-slots-20261005/host/layout.tsv,0,json,columns[2],entry_users
 lk-cpp-slots-20261005/host/layout.tsv,0,json,columns[3],policy
 lk-cpp-slots-20261005/host/layout.tsv,0,json,malformed_rows,0
 lk-cpp-slots-20261005/host/layout.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/host/layout.tsv,0,json,preface.length,0
 lk-cpp-slots-20261005/host/layout.tsv,0,json,schema_known,true
 lk-cpp-slots-20261005/host/layout.tsv,0,json,schema_source,named header
 lk-cpp-slots-20261005/host/layout.tsv,0,json,outcomes.length,0
@@ -373,6 +380,7 @@ lk-cpp-slots-20261005/host/entries.tsv,0,json,columns[1],entry
 lk-cpp-slots-20261005/host/entries.tsv,0,json,columns[2],policy
 lk-cpp-slots-20261005/host/entries.tsv,0,json,malformed_rows,0
 lk-cpp-slots-20261005/host/entries.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/host/entries.tsv,0,json,preface.length,0
 lk-cpp-slots-20261005/host/entries.tsv,0,json,schema_known,true
 lk-cpp-slots-20261005/host/entries.tsv,0,json,schema_source,named header
 lk-cpp-slots-20261005/host/entries.tsv,0,json,outcomes.length,0
@@ -403,6 +411,7 @@ lk-cpp-slots-20261005/host/calls.tsv,0,json,columns[1],callee
 lk-cpp-slots-20261005/host/calls.tsv,0,json,columns[2],kind
 lk-cpp-slots-20261005/host/calls.tsv,0,json,malformed_rows,0
 lk-cpp-slots-20261005/host/calls.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/host/calls.tsv,0,json,preface.length,0
 lk-cpp-slots-20261005/host/calls.tsv,0,json,schema_known,true
 lk-cpp-slots-20261005/host/calls.tsv,0,json,schema_source,named header
 lk-cpp-slots-20261005/host/calls.tsv,0,json,counts.kind.compiled_direct,4
@@ -457,6 +466,7 @@ lk-cpp-slots-20261005/kvm-epochs/host/layout.tsv,0,json,columns[2],entry_users
 lk-cpp-slots-20261005/kvm-epochs/host/layout.tsv,0,json,columns[3],policy
 lk-cpp-slots-20261005/kvm-epochs/host/layout.tsv,0,json,malformed_rows,0
 lk-cpp-slots-20261005/kvm-epochs/host/layout.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/kvm-epochs/host/layout.tsv,0,json,preface.length,0
 lk-cpp-slots-20261005/kvm-epochs/host/layout.tsv,0,json,schema_known,true
 lk-cpp-slots-20261005/kvm-epochs/host/layout.tsv,0,json,schema_source,named header
 lk-cpp-slots-20261005/kvm-epochs/host/layout.tsv,0,json,outcomes.length,0
@@ -508,6 +518,7 @@ lk-cpp-slots-20261005/kvm-epochs/host/entries.tsv,0,json,columns[1],entry
 lk-cpp-slots-20261005/kvm-epochs/host/entries.tsv,0,json,columns[2],policy
 lk-cpp-slots-20261005/kvm-epochs/host/entries.tsv,0,json,malformed_rows,0
 lk-cpp-slots-20261005/kvm-epochs/host/entries.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/kvm-epochs/host/entries.tsv,0,json,preface.length,0
 lk-cpp-slots-20261005/kvm-epochs/host/entries.tsv,0,json,schema_known,true
 lk-cpp-slots-20261005/kvm-epochs/host/entries.tsv,0,json,schema_source,named header
 lk-cpp-slots-20261005/kvm-epochs/host/entries.tsv,0,json,outcomes.length,0
@@ -538,6 +549,7 @@ lk-cpp-slots-20261005/kvm-epochs/host/calls.tsv,0,json,columns[1],callee
 lk-cpp-slots-20261005/kvm-epochs/host/calls.tsv,0,json,columns[2],kind
 lk-cpp-slots-20261005/kvm-epochs/host/calls.tsv,0,json,malformed_rows,0
 lk-cpp-slots-20261005/kvm-epochs/host/calls.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/kvm-epochs/host/calls.tsv,0,json,preface.length,0
 lk-cpp-slots-20261005/kvm-epochs/host/calls.tsv,0,json,schema_known,true
 lk-cpp-slots-20261005/kvm-epochs/host/calls.tsv,0,json,schema_source,named header
 lk-cpp-slots-20261005/kvm-epochs/host/calls.tsv,0,json,counts.kind.compiled_direct,4
@@ -595,6 +607,7 @@ lk-cpp-slots-20261005/kvm/host/layout.tsv,0,json,columns[2],entry_users
 lk-cpp-slots-20261005/kvm/host/layout.tsv,0,json,columns[3],policy
 lk-cpp-slots-20261005/kvm/host/layout.tsv,0,json,malformed_rows,0
 lk-cpp-slots-20261005/kvm/host/layout.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/kvm/host/layout.tsv,0,json,preface.length,0
 lk-cpp-slots-20261005/kvm/host/layout.tsv,0,json,schema_known,true
 lk-cpp-slots-20261005/kvm/host/layout.tsv,0,json,schema_source,named header
 lk-cpp-slots-20261005/kvm/host/layout.tsv,0,json,outcomes.length,0
@@ -646,6 +659,7 @@ lk-cpp-slots-20261005/kvm/host/entries.tsv,0,json,columns[1],entry
 lk-cpp-slots-20261005/kvm/host/entries.tsv,0,json,columns[2],policy
 lk-cpp-slots-20261005/kvm/host/entries.tsv,0,json,malformed_rows,0
 lk-cpp-slots-20261005/kvm/host/entries.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/kvm/host/entries.tsv,0,json,preface.length,0
 lk-cpp-slots-20261005/kvm/host/entries.tsv,0,json,schema_known,true
 lk-cpp-slots-20261005/kvm/host/entries.tsv,0,json,schema_source,named header
 lk-cpp-slots-20261005/kvm/host/entries.tsv,0,json,outcomes.length,0
@@ -676,6 +690,7 @@ lk-cpp-slots-20261005/kvm/host/calls.tsv,0,json,columns[1],callee
 lk-cpp-slots-20261005/kvm/host/calls.tsv,0,json,columns[2],kind
 lk-cpp-slots-20261005/kvm/host/calls.tsv,0,json,malformed_rows,0
 lk-cpp-slots-20261005/kvm/host/calls.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/kvm/host/calls.tsv,0,json,preface.length,0
 lk-cpp-slots-20261005/kvm/host/calls.tsv,0,json,schema_known,true
 lk-cpp-slots-20261005/kvm/host/calls.tsv,0,json,schema_source,named header
 lk-cpp-slots-20261005/kvm/host/calls.tsv,0,json,counts.kind.compiled_direct,4
@@ -712,6 +727,7 @@ lk-cpp-slots-20261005/host-before/layout.tsv,0,json,columns[2],entry_users
 lk-cpp-slots-20261005/host-before/layout.tsv,0,json,columns[3],policy
 lk-cpp-slots-20261005/host-before/layout.tsv,0,json,malformed_rows,0
 lk-cpp-slots-20261005/host-before/layout.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/host-before/layout.tsv,0,json,preface.length,0
 lk-cpp-slots-20261005/host-before/layout.tsv,0,json,schema_known,true
 lk-cpp-slots-20261005/host-before/layout.tsv,0,json,schema_source,named header
 lk-cpp-slots-20261005/host-before/layout.tsv,0,json,outcomes.length,0
@@ -763,6 +779,7 @@ lk-cpp-slots-20261005/host-before/entries.tsv,0,json,columns[1],entry
 lk-cpp-slots-20261005/host-before/entries.tsv,0,json,columns[2],policy
 lk-cpp-slots-20261005/host-before/entries.tsv,0,json,malformed_rows,0
 lk-cpp-slots-20261005/host-before/entries.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/host-before/entries.tsv,0,json,preface.length,0
 lk-cpp-slots-20261005/host-before/entries.tsv,0,json,schema_known,true
 lk-cpp-slots-20261005/host-before/entries.tsv,0,json,schema_source,named header
 lk-cpp-slots-20261005/host-before/entries.tsv,0,json,outcomes.length,0
@@ -793,6 +810,7 @@ lk-cpp-slots-20261005/host-before/calls.tsv,0,json,columns[1],callee
 lk-cpp-slots-20261005/host-before/calls.tsv,0,json,columns[2],kind
 lk-cpp-slots-20261005/host-before/calls.tsv,0,json,malformed_rows,0
 lk-cpp-slots-20261005/host-before/calls.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/host-before/calls.tsv,0,json,preface.length,0
 lk-cpp-slots-20261005/host-before/calls.tsv,0,json,schema_known,true
 lk-cpp-slots-20261005/host-before/calls.tsv,0,json,schema_source,named header
 lk-cpp-slots-20261005/host-before/calls.tsv,0,json,counts.kind.compiled_direct,4
@@ -825,6 +843,7 @@ lk-cpp-slots-20261005/unit-regression/units.tsv,0,json,columns[0],function
 lk-cpp-slots-20261005/unit-regression/units.tsv,0,json,columns[1],unit
 lk-cpp-slots-20261005/unit-regression/units.tsv,0,json,malformed_rows,0
 lk-cpp-slots-20261005/unit-regression/units.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/unit-regression/units.tsv,0,json,preface.length,0
 lk-cpp-slots-20261005/unit-regression/units.tsv,0,json,schema_known,true
 lk-cpp-slots-20261005/unit-regression/units.tsv,0,json,schema_source,named header
 lk-cpp-slots-20261005/unit-regression/units.tsv,0,json,outcomes.length,0
@@ -855,6 +874,7 @@ lk-cpp-slots-20261005/unit-regression/typed-layout.tsv,0,json,columns[2],entry_u
 lk-cpp-slots-20261005/unit-regression/typed-layout.tsv,0,json,columns[3],policy
 lk-cpp-slots-20261005/unit-regression/typed-layout.tsv,0,json,malformed_rows,0
 lk-cpp-slots-20261005/unit-regression/typed-layout.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/unit-regression/typed-layout.tsv,0,json,preface.length,0
 lk-cpp-slots-20261005/unit-regression/typed-layout.tsv,0,json,schema_known,true
 lk-cpp-slots-20261005/unit-regression/typed-layout.tsv,0,json,schema_source,named header
 lk-cpp-slots-20261005/unit-regression/typed-layout.tsv,0,json,outcomes.length,0
@@ -892,6 +912,7 @@ lk-cpp-slots-20261005/unit-regression/layout.tsv,0,json,columns[2],entry_users
 lk-cpp-slots-20261005/unit-regression/layout.tsv,0,json,columns[3],policy
 lk-cpp-slots-20261005/unit-regression/layout.tsv,0,json,malformed_rows,0
 lk-cpp-slots-20261005/unit-regression/layout.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/unit-regression/layout.tsv,0,json,preface.length,0
 lk-cpp-slots-20261005/unit-regression/layout.tsv,0,json,schema_known,true
 lk-cpp-slots-20261005/unit-regression/layout.tsv,0,json,schema_source,named header
 lk-cpp-slots-20261005/unit-regression/layout.tsv,0,json,outcomes.length,0
@@ -917,6 +938,7 @@ lk-cpp-slots-20261005/unit-regression/addresses.tsv,0,json,columns[0],column_1
 lk-cpp-slots-20261005/unit-regression/addresses.tsv,0,json,columns[1],column_2
 lk-cpp-slots-20261005/unit-regression/addresses.tsv,0,json,malformed_rows,0
 lk-cpp-slots-20261005/unit-regression/addresses.tsv,0,json,header_recognized,false
+lk-cpp-slots-20261005/unit-regression/addresses.tsv,0,json,preface.length,0
 lk-cpp-slots-20261005/unit-regression/addresses.tsv,0,json,schema_known,false
 lk-cpp-slots-20261005/unit-regression/addresses.tsv,0,json,schema_source,unknown
 lk-cpp-slots-20261005/unit-regression/addresses.tsv,0,json,outcomes.length,0
@@ -940,6 +962,7 @@ lk-cpp-slots-20261005/unit-regression/typed-calls.tsv,0,json,columns[1],callee
 lk-cpp-slots-20261005/unit-regression/typed-calls.tsv,0,json,columns[2],kind
 lk-cpp-slots-20261005/unit-regression/typed-calls.tsv,0,json,malformed_rows,0
 lk-cpp-slots-20261005/unit-regression/typed-calls.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/unit-regression/typed-calls.tsv,0,json,preface.length,0
 lk-cpp-slots-20261005/unit-regression/typed-calls.tsv,0,json,schema_known,true
 lk-cpp-slots-20261005/unit-regression/typed-calls.tsv,0,json,schema_source,named header
 lk-cpp-slots-20261005/unit-regression/typed-calls.tsv,0,json,counts.kind.compiled_direct,5
@@ -972,6 +995,7 @@ lk-cpp-slots-20261005/unit-regression/entries.tsv,0,json,columns[1],entry
 lk-cpp-slots-20261005/unit-regression/entries.tsv,0,json,columns[2],policy
 lk-cpp-slots-20261005/unit-regression/entries.tsv,0,json,malformed_rows,0
 lk-cpp-slots-20261005/unit-regression/entries.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/unit-regression/entries.tsv,0,json,preface.length,0
 lk-cpp-slots-20261005/unit-regression/entries.tsv,0,json,schema_known,true
 lk-cpp-slots-20261005/unit-regression/entries.tsv,0,json,schema_source,named header
 lk-cpp-slots-20261005/unit-regression/entries.tsv,0,json,outcomes.length,0
@@ -1011,6 +1035,7 @@ lk-cpp-slots-20261005/unit-regression/typed-entries.tsv,0,json,columns[1],entry
 lk-cpp-slots-20261005/unit-regression/typed-entries.tsv,0,json,columns[2],policy
 lk-cpp-slots-20261005/unit-regression/typed-entries.tsv,0,json,malformed_rows,0
 lk-cpp-slots-20261005/unit-regression/typed-entries.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/unit-regression/typed-entries.tsv,0,json,preface.length,0
 lk-cpp-slots-20261005/unit-regression/typed-entries.tsv,0,json,schema_known,true
 lk-cpp-slots-20261005/unit-regression/typed-entries.tsv,0,json,schema_source,named header
 lk-cpp-slots-20261005/unit-regression/typed-entries.tsv,0,json,outcomes.length,0
@@ -1030,6 +1055,7 @@ lk-cpp-slots-20261005/unit-regression/calls.tsv,0,json,columns[1],callee
 lk-cpp-slots-20261005/unit-regression/calls.tsv,0,json,columns[2],kind
 lk-cpp-slots-20261005/unit-regression/calls.tsv,0,json,malformed_rows,0
 lk-cpp-slots-20261005/unit-regression/calls.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/unit-regression/calls.tsv,0,json,preface.length,0
 lk-cpp-slots-20261005/unit-regression/calls.tsv,0,json,schema_known,true
 lk-cpp-slots-20261005/unit-regression/calls.tsv,0,json,schema_source,named header
 lk-cpp-slots-20261005/unit-regression/calls.tsv,0,json,counts.kind.compiled_direct,4
@@ -1080,6 +1106,7 @@ lk-cpp-slots-20261005/kvm-fixed/host/layout.tsv,0,json,columns[2],entry_users
 lk-cpp-slots-20261005/kvm-fixed/host/layout.tsv,0,json,columns[3],policy
 lk-cpp-slots-20261005/kvm-fixed/host/layout.tsv,0,json,malformed_rows,0
 lk-cpp-slots-20261005/kvm-fixed/host/layout.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/kvm-fixed/host/layout.tsv,0,json,preface.length,0
 lk-cpp-slots-20261005/kvm-fixed/host/layout.tsv,0,json,schema_known,true
 lk-cpp-slots-20261005/kvm-fixed/host/layout.tsv,0,json,schema_source,named header
 lk-cpp-slots-20261005/kvm-fixed/host/layout.tsv,0,json,outcomes.length,0
@@ -1131,6 +1158,7 @@ lk-cpp-slots-20261005/kvm-fixed/host/entries.tsv,0,json,columns[1],entry
 lk-cpp-slots-20261005/kvm-fixed/host/entries.tsv,0,json,columns[2],policy
 lk-cpp-slots-20261005/kvm-fixed/host/entries.tsv,0,json,malformed_rows,0
 lk-cpp-slots-20261005/kvm-fixed/host/entries.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/kvm-fixed/host/entries.tsv,0,json,preface.length,0
 lk-cpp-slots-20261005/kvm-fixed/host/entries.tsv,0,json,schema_known,true
 lk-cpp-slots-20261005/kvm-fixed/host/entries.tsv,0,json,schema_source,named header
 lk-cpp-slots-20261005/kvm-fixed/host/entries.tsv,0,json,outcomes.length,0
@@ -1161,6 +1189,7 @@ lk-cpp-slots-20261005/kvm-fixed/host/calls.tsv,0,json,columns[1],callee
 lk-cpp-slots-20261005/kvm-fixed/host/calls.tsv,0,json,columns[2],kind
 lk-cpp-slots-20261005/kvm-fixed/host/calls.tsv,0,json,malformed_rows,0
 lk-cpp-slots-20261005/kvm-fixed/host/calls.tsv,0,json,header_recognized,true
+lk-cpp-slots-20261005/kvm-fixed/host/calls.tsv,0,json,preface.length,0
 lk-cpp-slots-20261005/kvm-fixed/host/calls.tsv,0,json,schema_known,true
 lk-cpp-slots-20261005/kvm-fixed/host/calls.tsv,0,json,schema_source,named header
 lk-cpp-slots-20261005/kvm-fixed/host/calls.tsv,0,json,counts.kind.compiled_direct,4
