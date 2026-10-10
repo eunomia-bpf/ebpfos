@@ -25,6 +25,20 @@ control” and “Decision”; approval does not make that implementation comple
 - **Rely explicitly on preserved Linux source validity for ordinary destinations:** could keep faithful source code without proving every destination from arbitrary bytecode. It narrows the memory-safety claim and requires an operator decision; the existing ordinary-lifetime assumption does not authorize this additional assumption. [Decision boundary](../../experiments/u-imports/typed-store-source-views-20261010.md).
 - **Forbid every nullable store or waive destination checks:** the former loses valid nullable Linux fields; the latter cannot support the observed safety property. Blanket representation changes add compiler/runtime effort and alter layouts. Neither fits the current [design verification model](../design.md#verification) or [AGENTS.md](../../AGENTS.md) authorization.
 
+The [SSA-origin correction committed on 2026-10-10](https://github.com/eunomia-bpf/ebpfos/commit/3bca42d8ca8b0dddc4356b26731320fde238c4e8)
+refines candidates without granting a new read fact. Inference from its
+[controls and canonical subset](../../experiments/u-imports/pointer-origins-20261010.md):
+checking only the outer instruction is cheaper, but loses an integer origin
+hidden by a select, PHI, GEP or freeze. Following all incoming SSA origins
+costs analysis effort and conservatively excludes cyclic flows and unproved
+load/call producers. That can withhold useful candidates until those
+producers have checked contracts; non-null metadata alone cannot provide one.
+Scalar output is byte-identical and destination authority spans are equal
+before and after. No source guard, layout, instruction, stock budget or
+runtime performance changes are established by this host-only correction.
+Construction/publication and live versus poisoned object states remain
+separate obligations in the [memory model](../idioms/memory-model.md).
+
 ## Corrective control, 2026-10-10
 
 The [strict retry](../../experiments/u-imports/typed-store-nullable-destination-20261010.md)
@@ -100,6 +114,13 @@ exclusive mutation that temporarily stores NULL. Inspect the candidate and
 effective facts separately; an unresolved writer must remain visible.
 [All-writer controls](../../tools/componentizer/idioms/test_pointer_field_facts.py)
 and the original `list_sort` NULL store make these observed requirements.
+
+Exercise the actual unoptimized SSA forms as well as compiled C: optimization
+can turn a PHI into a select or erase the freeze/GEP that the analysis needs
+to follow. The [twenty-control matrix](../../experiments/u-imports/pointer-origins-controls-20261010.csv)
+checks those forms without executing their functions. Compare candidate,
+effective-nullability and integer-address counts separately; the original
+wrong candidate did not become an admitted pointer permission.
 
 ## Related lessons
 
