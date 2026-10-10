@@ -6,6 +6,8 @@ A design pivot is incomplete if runners, defaults, generated bindings or librari
 
 [4fc6ead1](https://github.com/eunomia-bpf/ebpfos/commit/4fc6ead1) made the design end-state-only on 2026-10-06. The [removal record](../history/2026-10-06-transitional-removal.md) lists native services, entries, slot interfaces, fallback, generators and arena adapters, then records residual removals through 2026-10-07. Inventory `0cba2c9d` preceded authorized stopped-lane cleanup; kernel `f8a56e728` removed a libbpf component-arena unmapping adapter and was pushed before the parent gitlink. The record distinguishes zero cleanup admission gain from separately executed source pilots.
 
+On 2026-10-10 the remaining [atomic raw-hook report](../history/2026-10-10-u-imports-rounds.md#atomic-raw-hook-report-before-historical-relocation) still presented a next native-route admission step and linked a missing `raw_component_load.c`. The [removal record](../history/2026-10-06-transitional-removal.md) already named that loader as removed. Cleanup retained the complete report and original-commit source link, leaving a short historical notice at the reader path. This is documentation repair, with zero admission gain or new execution.
+
 ## Root cause
 
 Inference: stale runnable recipes and adapters preserved architectural intent after the core implementation was deleted. Concurrent foreign edits also required explicit inventories rather than blanket deletion.
