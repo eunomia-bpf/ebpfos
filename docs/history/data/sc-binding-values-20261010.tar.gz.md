@@ -8,6 +8,8 @@ The [canonical reference checks](sc-binding-values-20261010.tar.gz.reference-che
 
 Current assessment: the [producer report](../../../experiments/sc-static-calls/BINDING-VALUES-20261010.md) supports compiler value/contract preservation through selections. It supplies no stock load, KVM differential, runtime binding/replacement, closure admission or WK gain. Earlier completed WK totals and concurrent WK work remain separate evidence. The [preparation snapshot](sc-binding-values-20261010.md) does not become another completed run.
 
+The [selected binding inputs](sc-binding-values-20261010.tar.gz.selected-bindings.csv) preserve the headerless key/decimal BTF-prototype-ID table. Archived `reference_probe.cpp` reads exactly that schema; values match the final reference checks. They are neither code addresses nor proof of closed target sets. This resolves the archive's positional-table hold.
+
 Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
 Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.

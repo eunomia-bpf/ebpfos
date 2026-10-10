@@ -1,0 +1,4 @@
+source,source_line,binding,btf_prototype_id,schema_source
+sc-binding-values-20261010/selected-bindings.tsv,1,__SCK__tp_func_mm_page_alloc,14516,sc-binding-values-20261010/reference_probe.cpp
+sc-binding-values-20261010/selected-bindings.tsv,2,__SCK__tp_func_sched_switch,14590,sc-binding-values-20261010/reference_probe.cpp
+sc-binding-values-20261010/selected-bindings.tsv,3,__SCK__apic_call_read,4182,sc-binding-values-20261010/reference_probe.cpp
