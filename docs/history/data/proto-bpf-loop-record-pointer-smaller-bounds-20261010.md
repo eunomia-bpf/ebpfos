@@ -1,36 +1,15 @@
-# proto-bpf-loop-record-pointer-smaller-bounds-20261010
+# Record-pointer caller at smaller visit bounds
 
-Recorded 2026-10-10 from `results/proto-bpf-loop-record-pointer-smaller-bounds-20261010`. Run date 2026-10-10 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/proto-bpf-loop-record-pointer-smaller-bounds-20261010/`. Clang/LLVM 18.1.3 compiles a C fixture at BPF v3 with optimization, debug information and `-fno-strict-overflow`; a C++ libbpf harness runs it in a one-vCPU KVM guest. The saved guest is canonical Linux 7.1.8 #10 SMP PREEMPT, built October 6. Stock verifier, JIT and budgets are unchanged.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is proto bpf loop record pointer smaller bounds 20261010. The commands, tables and diagnostics below define the recoverable scope.
+The caller uses four-visit countdown groups with remainder last, a guarded masked record index, 64-bit counts and command pointers. It compares a global scalar-index dispatcher (`o32`/`o36`) with a global record-pointer dispatcher carrying stock `arg:nonnull` (`n32`/`n36`). The `o` prefix means index here, not an unannotated pointer control. Both dispatchers read the same record values and call the same recurrences; moving address formation also changes caller instructions.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+The [admission extract](proto-bpf-loop-record-pointer-smaller-bounds-20261010.admission.csv) shows that both interfaces admit at bound 32, while only the scalar interface admits at 36. The pointer-36 caller exhausts the unchanged processed-instruction limit during address formation. The [work differences](proto-bpf-loop-record-pointer-smaller-bounds-20261010.proof-delta.csv) compare completed checks at 32; differences at 36 include a capped failed prefix and cannot estimate a completed proof. Lower peak state occupancy does not make that rejection cheaper or identify its cause.
 
-Observed results (source statements, including failed attempts):
+The [execution extract](proto-bpf-loop-record-pointer-smaller-bounds-20261010.execution.csv) records admitted BPF checks and native checks against the single-step oracle over forward, backward, alternating and random command patterns, with hot recurrence distributions and zero/nonzero counts. Outputs and unchanged inputs agree. The rejected pointer-36 program never executes, and the experiment contains no timing comparison. The [original extract](proto-bpf-loop-record-pointer-smaller-bounds-20261010.001.csv) retains source diagnostics and saved code statistics.
 
-- `proto-bpf-loop-record-pointer-smaller-bounds-20261010/checks.txt.gz`: libbpf: prog 'n36_guard_inline_entry': BPF program load failed: -E2BIG
-- `proto-bpf-loop-record-pointer-smaller-bounds-20261010/checks.txt.gz`: libbpf: prog 'n36_guard_inline_entry': failed to load: -E2BIG
-- `proto-bpf-loop-record-pointer-smaller-bounds-20261010/parameters.json.gz`: count_widths[0]=64
-- `proto-bpf-loop-record-pointer-smaller-bounds-20261010/parameters.json.gz`: count_widths[1]=64
-- `proto-bpf-loop-record-pointer-smaller-bounds-20261010/parameters.json.gz`: count_widths[2]=64
-- `proto-bpf-loop-record-pointer-smaller-bounds-20261010/results.json.gz`: verification.n32_guard_inline.statistics[0].total_states=21024
-- `proto-bpf-loop-record-pointer-smaller-bounds-20261010/results.json.gz`: verification.o36_guard_inline.statistics[0].total_states=164
-- `proto-bpf-loop-record-pointer-smaller-bounds-20261010/results.json.gz`: verification.n36_guard_inline.statistics[0].total_states=35014
+Current assessment: this is bounded fixture evidence for interface placement and caller work, with unmeasured intermediate bounds. It establishes neither an exact admission threshold nor automatic Linux lowering, intermediate-write equivalence or WK gain. A smaller dispatcher/frame does not by itself predict less verifier work. The producer's adjacent report is still being prepared; this record uses the compressed run data directly.
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 160 regular files and read 5 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-CSV extracts: [proto-bpf-loop-record-pointer-smaller-bounds-20261010.001.csv](proto-bpf-loop-record-pointer-smaller-bounds-20261010.001.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
