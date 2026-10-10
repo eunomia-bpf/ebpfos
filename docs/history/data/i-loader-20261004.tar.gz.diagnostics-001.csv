@@ -1,0 +1,367 @@
+source,line,metric,value
+arbitrary-maps-fixed-guest/guest.log,10,guest_observation,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+arbitrary-maps-fixed-guest/guest.log,200,guest_observation,F_CASE_BEGIN 91001__unit__closure
+arbitrary-maps-fixed-guest/guest.log,216,guest_observation,libbpf: map 'arbitrary_a': unsupported map linkage static.
+arbitrary-maps-fixed-guest/guest.log,217,guest_observation,OPEN_FAIL -95
+arbitrary-maps-fixed-guest/guest.log,218,guest_observation,LOAD_RESULT 1
+arbitrary-maps-fixed-guest/guest.log,219,guest_observation,F_CASE_RC 91001__unit__closure 1
+arbitrary-maps-fixed-guest/guest.log,220,guest_observation,F_CASE_END 91001__unit__closure
+arbitrary-maps-fixed-guest/guest.log,221,guest_observation,F_CASE_BEGIN 91002__unit__closure
+arbitrary-maps-fixed-guest/guest.log,248,guest_observation,"libbpf: prog 'entry': found map 0 (arbitrary_a, sec 5, off 0) for insn #4"
+arbitrary-maps-fixed-guest/guest.log,250,guest_observation,"libbpf: prog 'entry': found map 1 (arbitrary_b, sec 5, off 32) for insn #9"
+arbitrary-maps-fixed-guest/guest.log,379,guest_observation,PROGRAM entry PASS fd=6
+arbitrary-maps-fixed-guest/guest.log,380,guest_observation,LOAD_RESULT 0
+arbitrary-maps-fixed-guest/guest.log,381,guest_observation,F_CASE_RC 91002_clocksource: Switched to clocksource tsc
+arbitrary-maps-fixed-guest/guest.log,383,guest_observation,F_CASE_END 91002__unit__closure
+arbitrary-maps-guest/guest.log,10,guest_observation,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+arbitrary-maps-guest/guest.log,200,guest_observation,F_CASE_BEGIN 91001__unit__closure
+arbitrary-maps-guest/guest.log,215,guest_observation,libbpf: map 'arbitrary_a': unsupported map linkage static.
+arbitrary-maps-guest/guest.log,216,guest_observation,OPEN_FAIL -95
+arbitrary-maps-guest/guest.log,217,guest_observation,LOAD_RESULT 1
+arbitrary-maps-guest/guest.log,218,guest_observation,F_CASE_RC 91001__unit__closure 1
+arbitrary-maps-guest/guest.log,219,guest_observation,F_CASE_END 91001__unit__closure
+arbitrary-maps-guest/guest.log,220,guest_observation,F_CASE_BEGIN 91002__unit__closure
+arbitrary-maps-guest/guest.log,247,guest_observation,"libbpf: prog 'entry': found map 0 (arbitrary_a, sec 5, off 0) for insn #4"
+arbitrary-maps-guest/guest.log,249,guest_observation,"libbpf: prog 'entry': found map 0 (arbitrary_a, sec 5, off 0) for insn #9"
+arbitrary-maps-guest/guest.log,375,guest_observation,PROGRAM entry PASS fd=6
+arbitrary-maps-guest/guest.log,376,guest_observation,LOAD_RESULT 0
+arbitrary-maps-guest/guest.log,377,guest_observation,F_CASE_RC 91002__unit__closure 0
+arbitrary-maps-guest/guest.log,378,guest_observation,F_CASE_END 91002__unit__closure
+dispatch-argv.json,,argv,"[""python3"", ""tools/componentizer/indirect/run.py"", ""--plugin"", "".build/i-indirect/indirect-next.so"", ""--native-addresses"", ""results/i-loader-20261004/runtime-addresses/native-addresses.tsv"", ""--driver-revision"", ""a73d255a"", ""--"", ""--ir"", ""/workspaces/canonical/20261004-f696333e3/linked-ir.bc"", ""--image"", "".build/u-cut-kfunc-f696-image.bzImage"", ""--out"", ""results/i-loader-20261004/dispatch-retry"", ""--link-unit"", ""vmlinux"", ""--bound-pairs"", ""results/m2-canonical-f696-20261004/standard-b691/bound-pairs.tsv"", ""--p-table"", ""results/m2-canonical-f696-20261004/standard-b691/ready-koperations/lowering-table.tsv"", ""--section-conventions"", ""--section-features"", ""results/u-cut-barriers-20261004/feature-bits.tsv"", ""--kop-ids"", ""results/u-cut-barriers-20261004/koperation-ids.tsv"", ""--normalize-btf-lines"", ""--prune-dead-data"", ""--pack-defined-abi"", ""--pack-defined-return"", ""--machine-imports"", ""--constant-callbacks"", ""--checked-output-root"", ""4096"", ""--checked-root-mode"", ""all-bounded"", ""--checked-root-entries"", ""16"", ""--entry-pointer-fields"", ""--entry-pointer-graph"", ""--entry-graph-arguments"", ""--entry-inline-target"", ""--entry-context"", ""--no-lower-cttz"", ""--no-lower-dynamic-memset"", ""--workers"", ""2"", ""--guest-batch"", ""100"", ""--chunk"", ""100"", ""--function-file"", ""results/i-loader-20261004/dispatch-functions.txt"", ""--pass-revision"", ""b691a797"", ""--native-addresses"", ""results/i-loader-20261004/runtime-addresses/native-addresses.tsv"", ""--cut-native-callees"", ""--splitter"", "".build/i-indirect/split-cut"", ""--indirect-plugin"", "".build/i-indirect/indirect-next.so"", ""--abi-revision"", ""846a3c8d"", ""--provider-coverage"", ""results/i-loader-20261004/provider-coverage.tsv"", ""--compile-only""]"
+dispatch-fixture/guest.log,10,guest_observation,"c[?7l[2J[    0.000000] Linux version 7.1.8-00253-ge2aef8187f19-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #85 SMP PREEMPT_DYNAMIC Sat Oct  3 20:06:34 UTC 2026"
+dispatch-fixture/guest.log,355,guest_observation,INDIRECT_STATIC_KEY_ADDRESS ffffffff82a58e10
+dispatch-fixture/guest.log,427,guest_observation,[32] FUNC fixture_invoke type_id=29 Invalid arg#3
+dispatch-fixture/guest.log,430,guest_observation,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+dispatch-fixture/guest.log,431,guest_observation,INDIRECT_LOAD case=0 status=0
+dispatch-fixture/guest.log,436,guest_observation,INDIRECT_TEST_RUN case=0 error=0
+dispatch-fixture/guest.log,437,guest_observation,INDIRECT_RUN case=0 retval=0 result=24 native_calls=0
+dispatch-fixture/guest.log,508,guest_observation,[32] FUNC fixture_invoke type_id=29 Invalid arg#3
+dispatch-fixture/guest.log,511,guest_observation,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+dispatch-fixture/guest.log,512,guest_observation,INDIRECT_LOAD case=1 status=0
+dispatch-fixture/guest.log,517,guest_observation,INDIRECT_TEST_RUN case=1 error=0
+dispatch-fixture/guest.log,518,guest_observation,INDIRECT_RUN case=1 retval=0 result=21 native_calls=0
+dispatch-fixture/guest.log,589,guest_observation,[32] FUNC fixture_invoke type_id=29 Invalid arg#3
+dispatch-fixture/guest.log,592,guest_observation,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+dispatch-fixture/guest.log,593,guest_observation,INDIRECT_LOAD case=2 status=0
+dispatch-fixture/guest.log,598,guest_observation,INDIRECT_TEST_RUN case=2 error=0
+dispatch-fixture/guest.log,599,guest_observation,INDIRECT_RUN case=2 retval=0 result=5036655358 native_calls=1
+dispatch-fixture/guest.log,670,guest_observation,[32] FUNC fixture_invoke type_id=29 Invalid arg#3
+dispatch-fixture/guest.log,673,guest_observation,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+dispatch-fixture/guest.log,674,guest_observation,INDIRECT_LOAD case=3 status=0
+dispatch-fixture/guest.log,679,guest_observation,INDIRECT_TEST_RUN case=3 error=0
+dispatch-fixture/guest.log,680,guest_observation,INDIRECT_RUN case=3 retval=-14 result=0 native_calls=0
+dispatch-fixture/guest.log,751,guest_observation,[32] FUNC fixture_invoke type_id=29 Invalid arg#3
+dispatch-fixture/guest.log,754,guest_observation,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+dispatch-fixture/guest.log,755,guest_observation,INDIRECT_LOAD case=4 status=0
+dispatch-fixture/guest.log,760,guest_observation,INDIRECT_TEST_RUN case=4 error=0
+dispatch-fixture/guest.log,761,guest_observation,INDIRECT_RUN case=4 retval=-14 result=0 native_calls=0
+dispatch-fixture/guest.log,832,guest_observation,[32] FUNC fixture_invoke type_id=29 Invalid arg#3
+dispatch-fixture/guest.log,835,guest_observation,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+dispatch-fixture/guest.log,836,guest_observation,INDIRECT_LOAD case=5 status=0
+dispatch-fixture/guest.log,841,guest_observation,INDIRECT_TEST_RUN case=5 error=0
+dispatch-fixture/guest.log,842,guest_observation,INDIRECT_RUN case=5 retval=-14 result=0 native_calls=0
+dispatch-fixture/guest.log,843,guest_observation,INDIRECT_FIXTURE_PASS compiled_targets=2 native_calls=1 faults=2
+dispatch-fixture/guest.log,844,guest_observation,INDIRECT_STATIC_KEY_PASS real_kernel_key=pv_steal_clock unmatched_current_target_fault=1
+dispatch-fixture/guest.log,846,guest_observation,INDIRECT_GUEST_EXIT 0
+dispatch-frozen-argv.json,,argv,"[""--ir"", ""/workspaces/repository/results/i-loader-20261004/dispatch-retry/indirect-lto.bc"", ""--image"", "".build/u-cut-kfunc-f696-image.bzImage"", ""--out"", ""results/i-loader-20261004/dispatch-retry"", ""--link-unit"", ""vmlinux"", ""--bound-pairs"", ""/workspaces/repository/results/i-loader-20261004/frozen-inputs/bound-pairs.tsv"", ""--p-table"", ""/workspaces/repository/results/i-loader-20261004/frozen-inputs/lowering-table.tsv"", ""--section-conventions"", ""--section-features"", ""/workspaces/repository/results/i-loader-20261004/frozen-inputs/feature-bits.tsv"", ""--kop-ids"", ""/workspaces/repository/results/i-loader-20261004/frozen-inputs/koperation-ids.tsv"", ""--normalize-btf-lines"", ""--prune-dead-data"", ""--pack-defined-abi"", ""--pack-defined-return"", ""--machine-imports"", ""--constant-callbacks"", ""--checked-output-root"", ""4096"", ""--checked-root-mode"", ""all-bounded"", ""--checked-root-entries"", ""16"", ""--entry-pointer-fields"", ""--entry-pointer-graph"", ""--entry-graph-arguments"", ""--entry-inline-target"", ""--entry-context"", ""--no-lower-cttz"", ""--no-lower-dynamic-memset"", ""--workers"", ""2"", ""--guest-batch"", ""100"", ""--chunk"", ""100"", ""--function-file"", ""results/i-loader-20261004/dispatch-functions.txt"", ""--pass-revision"", ""b691a797"", ""--native-addresses"", ""results/i-loader-20261004/runtime-addresses/native-addresses.tsv"", ""--cut-native-callees"", ""--splitter"", "".build/i-indirect/split-cut"", ""--indirect-plugin"", "".build/i-indirect/indirect-next.so"", ""--abi-revision"", ""846a3c8d"", ""--provider-coverage"", ""results/i-loader-20261004/provider-coverage.tsv"", ""--compile-only""]"
+dispatch-inventory-retry/backend-dispatch-audit.json,,compiled,1
+dispatch-inventory-retry/backend-dispatch-audit.json,,callx_or_static_trampoline_objects,false
+dispatch-inventory-retry/indirect-origin.json,,ir,/workspaces/canonical/20261004-f696333e3/linked-ir.bc
+dispatch-inventory-retry/indirect-origin.json,,plugin,/workspaces/repository/.build/i-indirect/indirect-next.so
+dispatch-inventory-retry/indirect-origin.json,,addresses,/workspaces/repository/results/i-loader-20261004/runtime-addresses-quiet/native-addresses.tsv
+dispatch-inventory-retry/indirect-origin.json,,driver_revision,a73d255a
+dispatch-inventory-retry/indirect-origin.json,,dispatch_stage,pre-abi
+dispatch-inventory-retry/inputs.json,,revision,b691a79765ff880eb04cf3a764e13f1f9c7650df
+dispatch-inventory-retry/inputs.json,,f_revision,b691a79765ff880eb04cf3a764e13f1f9c7650df
+dispatch-inventory-retry/inputs.json,,prune_revision,b691a79765ff880eb04cf3a764e13f1f9c7650df
+dispatch-inventory-retry/inputs.json,,abi_revision,846a3c8d13effad452d77a79e85e4e9388cf7269
+dispatch-inventory-retry/inputs.json,,ir,/workspaces/repository/results/i-loader-20261004/dispatch-inventory-retry/indirect-lto.bc
+dispatch-inventory-retry/inputs.json,,image,/workspaces/repository/.build/u-cut-kfunc-f696-image.bzImage
+dispatch-inventory-retry/inputs.json,,link_unit,vmlinux
+dispatch-inventory-retry/inputs.json,,native_addresses,/workspaces/repository/results/i-loader-20261004/runtime-addresses-quiet/native-addresses.tsv
+dispatch-inventory-retry/inputs.json,,cut_native_callees,true
+dispatch-inventory-retry/inputs.json,,wide_abi_fallback,false
+dispatch-inventory-retry/inputs.json,,component_exports,null
+dispatch-inventory-retry/inputs.json,,provider_coverage_sha256,eea34b169d5760fb6477f51d4c05d9f1f06a5fdd55c03f8727b8c247cf32ef84
+dispatch-inventory-retry/inputs.json,,denied_native_imports_sha256,null
+dispatch-inventory-retry/inputs.json,,section_conventions,true
+dispatch-inventory-retry/inputs.json,,section_features_sha256,b99dedd757dc873762988fbbddf2e45742079d1cc99db0d158214de718e8265d
+dispatch-inventory-retry/inputs.json,,case_timeout,60
+dispatch-inventory-retry/inputs.json,,clang,Ubuntu clang version 18.1.3 (1ubuntu1)
+dispatch-inventory-retry/inputs.json,,llc,Ubuntu LLVM version 18.1.3
+dispatch-inventory-retry/inputs.json,,kop_ids_sha256,b3a855d1fff44cac37a22ffc4d0387838538c8fa075d72b5b4ac5c2829e5da3f
+dispatch-inventory-retry/inputs.json,,normalize_btf_lines,true
+dispatch-inventory-retry/inputs.json,,prune_dead_data,true
+dispatch-inventory-retry/inputs.json,,pack_defined_abi,true
+dispatch-inventory-retry/inputs.json,,pack_defined_return,true
+dispatch-inventory-retry/inputs.json,,lower_wide_mul_compare,false
+dispatch-inventory-retry/inputs.json,,machine_imports,true
+dispatch-inventory-retry/inputs.json,,irq_pairs,false
+dispatch-inventory-retry/inputs.json,,entry_context,true
+dispatch-inventory-retry/inputs.json,,entry_context_revision,b691a79765ff880eb04cf3a764e13f1f9c7650df
+dispatch-inventory-retry/inputs.json,,constant_callbacks,true
+dispatch-inventory-retry/inputs.json,,checked_output_root,4096
+dispatch-inventory-retry/inputs.json,,root_after_lowering,false
+dispatch-inventory-retry/inputs.json,,checked_root_mode,all-bounded
+dispatch-inventory-retry/inputs.json,,checked_root_entries,16
+dispatch-inventory-retry/inputs.json,,entry_pointer_fields,true
+dispatch-inventory-retry/inputs.json,,entry_pointer_graph,true
+dispatch-inventory-retry/inputs.json,,entry_graph_arguments,true
+dispatch-inventory-retry/inputs.json,,entry_inline_target,true
+dispatch-inventory-retry/inputs.json,,optimize_entry,true
+dispatch-inventory-retry/inputs.json,,dead_stackframes,false
+dispatch-inventory-retry/inputs.json,,prune_dead_entry,false
+dispatch-inventory-retry/inputs.json,,lower_cttz,false
+dispatch-inventory-retry/inputs.json,,cttz_revision,null
+dispatch-inventory-retry/inputs.json,,lower_dynamic_memset,false
+dispatch-inventory-retry/inputs.json,,memset_revision,null
+dispatch-inventory-retry/inputs.json,,checked_output_root_revision,b691a79765ff880eb04cf3a764e13f1f9c7650df
+dispatch-inventory-retry/inputs.json,,global_data_probe,syscall
+dispatch-inventory-retry-argv.json,,argv,"[""python3"", ""tools/componentizer/indirect/run.py"", ""--plugin"", "".build/i-indirect/indirect-next.so"", ""--native-addresses"", ""/workspaces/repository/results/i-loader-20261004/runtime-addresses-quiet/native-addresses.tsv"", ""--driver-revision"", ""a73d255a"", ""--"", ""--ir"", ""/workspaces/canonical/20261004-f696333e3/linked-ir.bc"", ""--image"", "".build/u-cut-kfunc-f696-image.bzImage"", ""--out"", ""results/i-loader-20261004/dispatch-inventory-retry"", ""--link-unit"", ""vmlinux"", ""--bound-pairs"", ""/workspaces/repository/results/i-loader-20261004/frozen-inputs/bound-pairs.tsv"", ""--p-table"", ""/workspaces/repository/results/i-loader-20261004/frozen-inputs/lowering-table.tsv"", ""--section-conventions"", ""--section-features"", ""/workspaces/repository/results/i-loader-20261004/frozen-inputs/feature-bits.tsv"", ""--kop-ids"", ""/workspaces/repository/results/i-loader-20261004/frozen-inputs/koperation-ids.tsv"", ""--normalize-btf-lines"", ""--prune-dead-data"", ""--pack-defined-abi"", ""--pack-defined-return"", ""--machine-imports"", ""--constant-callbacks"", ""--checked-output-root"", ""4096"", ""--checked-root-mode"", ""all-bounded"", ""--checked-root-entries"", ""16"", ""--entry-pointer-fields"", ""--entry-pointer-graph"", ""--entry-graph-arguments"", ""--entry-inline-target"", ""--entry-context"", ""--no-lower-cttz"", ""--no-lower-dynamic-memset"", ""--workers"", ""2"", ""--guest-batch"", ""100"", ""--chunk"", ""100"", ""--function-file"", ""results/i-loader-20261004/dispatch-inventory-retry-functions.txt"", ""--pass-revision"", ""b691a797"", ""--native-addresses"", ""/workspaces/repository/results/i-loader-20261004/runtime-addresses-quiet/native-addresses.tsv"", ""--cut-native-callees"", ""--splitter"", "".build/i-indirect/split-cut"", ""--indirect-plugin"", "".build/i-indirect/indirect-next.so"", ""--abi-revision"", ""846a3c8d"", ""--provider-coverage"", ""results/i-loader-20261004/provider-coverage.tsv"", ""--compile-only""]"
+dispatch-inventory-retry-guest/guest-0/guest.log,10,guest_observation,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+dispatch-multi-map-fixture/guest.log,10,guest_observation,"c[?7l[2J[    0.000000] Linux version 7.1.8-00253-ge2aef8187f19-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #85 SMP PREEMPT_DYNAMIC Sat Oct  3 20:06:34 UTC 2026"
+dispatch-multi-map-fixture/guest.log,354,guest_observation,INDIRECT_STATIC_KEY_ADDRESS ffffffff82a58e10
+dispatch-multi-map-fixture/guest.log,438,guest_observation,[39] FUNC fixture_invoke type_id=36 Invalid arg#3
+dispatch-multi-map-fixture/guest.log,441,guest_observation,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+dispatch-multi-map-fixture/guest.log,442,guest_observation,INDIRECT_LOAD case=0 status=0
+dispatch-multi-map-fixture/guest.log,447,guest_observation,INDIRECT_TEST_RUN case=0 error=0
+dispatch-multi-map-fixture/guest.log,448,guest_observation,INDIRECT_RUN case=0 retval=0 result=24 native_calls=0
+dispatch-multi-map-fixture/guest.log,531,guest_observation,[39] FUNC fixture_invoke type_id=36 Invalid arg#3
+dispatch-multi-map-fixture/guest.log,534,guest_observation,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+dispatch-multi-map-fixture/guest.log,535,guest_observation,INDIRECT_LOAD case=1 status=0
+dispatch-multi-map-fixture/guest.log,540,guest_observation,INDIRECT_TEST_RUN case=1 error=0
+dispatch-multi-map-fixture/guest.log,541,guest_observation,INDIRECT_RUN case=1 retval=0 result=21 native_calls=0
+dispatch-multi-map-fixture/guest.log,624,guest_observation,[39] FUNC fixture_invoke type_id=36 Invalid arg#3
+dispatch-multi-map-fixture/guest.log,627,guest_observation,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+dispatch-multi-map-fixture/guest.log,628,guest_observation,INDIRECT_LOAD case=2 status=0
+dispatch-multi-map-fixture/guest.log,633,guest_observation,INDIRECT_TEST_RUN case=2 error=0
+dispatch-multi-map-fixture/guest.log,634,guest_observation,INDIRECT_RUN case=2 retval=0 result=5188380204 native_calls=1
+dispatch-multi-map-fixture/guest.log,717,guest_observation,[39] FUNC fixture_invoke type_id=36 Invalid arg#3
+dispatch-multi-map-fixture/guest.log,720,guest_observation,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+dispatch-multi-map-fixture/guest.log,721,guest_observation,INDIRECT_LOAD case=3 status=0
+dispatch-multi-map-fixture/guest.log,726,guest_observation,INDIRECT_TEST_RUN case=3 error=0
+dispatch-multi-map-fixture/guest.log,727,guest_observation,INDIRECT_RUN case=3 retval=-14 result=0 native_calls=0
+dispatch-multi-map-fixture/guest.log,810,guest_observation,[39] FUNC fixture_invoke type_id=36 Invalid arg#3
+dispatch-multi-map-fixture/guest.log,813,guest_observation,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+dispatch-multi-map-fixture/guest.log,814,guest_observation,INDIRECT_LOAD case=4 status=0
+dispatch-multi-map-fixture/guest.log,819,guest_observation,INDIRECT_TEST_RUN case=4 error=0
+dispatch-multi-map-fixture/guest.log,820,guest_observation,INDIRECT_RUN case=4 retval=-14 result=0 native_calls=0
+dispatch-multi-map-fixture/guest.log,903,guest_observation,[39] FUNC fixture_invoke type_id=36 Invalid arg#3
+dispatch-multi-map-fixture/guest.log,906,guest_observation,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+dispatch-multi-map-fixture/guest.log,907,guest_observation,INDIRECT_LOAD case=5 status=0
+dispatch-multi-map-fixture/guest.log,912,guest_observation,INDIRECT_TEST_RUN case=5 error=0
+dispatch-multi-map-fixture/guest.log,913,guest_observation,INDIRECT_RUN case=5 retval=-14 result=0 native_calls=0
+dispatch-multi-map-fixture/guest.log,914,guest_observation,INDIRECT_FIXTURE_PASS compiled_targets=2 native_calls=1 faults=2
+dispatch-multi-map-fixture/guest.log,915,guest_observation,INDIRECT_STATIC_KEY_PASS real_kernel_key=pv_steal_clock unmatched_current_target_fault=1
+dispatch-multi-map-fixture/guest.log,917,guest_observation,INDIRECT_GUEST_EXIT 0
+dispatch-retry/backend-dispatch-audit.json,,compiled,63
+dispatch-retry/backend-dispatch-audit.json,,callx_or_static_trampoline_objects,[]
+dispatch-retry/indirect-origin.json,,ir,/workspaces/canonical/20261004-f696333e3/linked-ir.bc
+dispatch-retry/indirect-origin.json,,plugin,/workspaces/repository/.build/i-indirect/indirect-next.so
+dispatch-retry/indirect-origin.json,,addresses,/workspaces/repository/results/i-loader-20261004/runtime-addresses/native-addresses.tsv
+dispatch-retry/indirect-origin.json,,driver_revision,a73d255a
+dispatch-retry/indirect-origin.json,,dispatch_stage,pre-abi
+dispatch-retry/inputs.json,,revision,b691a79765ff880eb04cf3a764e13f1f9c7650df
+dispatch-retry/inputs.json,,f_revision,b691a79765ff880eb04cf3a764e13f1f9c7650df
+dispatch-retry/inputs.json,,prune_revision,b691a79765ff880eb04cf3a764e13f1f9c7650df
+dispatch-retry/inputs.json,,abi_revision,846a3c8d13effad452d77a79e85e4e9388cf7269
+dispatch-retry/inputs.json,,ir,/workspaces/repository/results/i-loader-20261004/dispatch-retry/indirect-lto.bc
+dispatch-retry/inputs.json,,image,/workspaces/repository/.build/u-cut-kfunc-f696-image.bzImage
+dispatch-retry/inputs.json,,link_unit,vmlinux
+dispatch-retry/inputs.json,,native_addresses,/workspaces/repository/results/i-loader-20261004/runtime-addresses/native-addresses.tsv
+dispatch-retry/inputs.json,,cut_native_callees,true
+dispatch-retry/inputs.json,,wide_abi_fallback,false
+dispatch-retry/inputs.json,,component_exports,null
+dispatch-retry/inputs.json,,provider_coverage_sha256,eea34b169d5760fb6477f51d4c05d9f1f06a5fdd55c03f8727b8c247cf32ef84
+dispatch-retry/inputs.json,,denied_native_imports_sha256,null
+dispatch-retry/inputs.json,,section_conventions,true
+dispatch-retry/inputs.json,,section_features_sha256,b99dedd757dc873762988fbbddf2e45742079d1cc99db0d158214de718e8265d
+dispatch-retry/inputs.json,,case_timeout,60
+dispatch-retry/inputs.json,,clang,Ubuntu clang version 18.1.3 (1ubuntu1)
+dispatch-retry/inputs.json,,llc,Ubuntu LLVM version 18.1.3
+dispatch-retry/inputs.json,,kop_ids_sha256,b3a855d1fff44cac37a22ffc4d0387838538c8fa075d72b5b4ac5c2829e5da3f
+dispatch-retry/inputs.json,,normalize_btf_lines,true
+dispatch-retry/inputs.json,,prune_dead_data,true
+dispatch-retry/inputs.json,,pack_defined_abi,true
+dispatch-retry/inputs.json,,pack_defined_return,true
+dispatch-retry/inputs.json,,lower_wide_mul_compare,false
+dispatch-retry/inputs.json,,machine_imports,true
+dispatch-retry/inputs.json,,irq_pairs,false
+dispatch-retry/inputs.json,,entry_context,true
+dispatch-retry/inputs.json,,entry_context_revision,b691a79765ff880eb04cf3a764e13f1f9c7650df
+dispatch-retry/inputs.json,,constant_callbacks,true
+dispatch-retry/inputs.json,,checked_output_root,4096
+dispatch-retry/inputs.json,,root_after_lowering,false
+dispatch-retry/inputs.json,,checked_root_mode,all-bounded
+dispatch-retry/inputs.json,,checked_root_entries,16
+dispatch-retry/inputs.json,,entry_pointer_fields,true
+dispatch-retry/inputs.json,,entry_pointer_graph,true
+dispatch-retry/inputs.json,,entry_graph_arguments,true
+dispatch-retry/inputs.json,,entry_inline_target,true
+dispatch-retry/inputs.json,,optimize_entry,true
+dispatch-retry/inputs.json,,dead_stackframes,false
+dispatch-retry/inputs.json,,prune_dead_entry,false
+dispatch-retry/inputs.json,,lower_cttz,false
+dispatch-retry/inputs.json,,cttz_revision,null
+dispatch-retry/inputs.json,,lower_dynamic_memset,false
+dispatch-retry/inputs.json,,memset_revision,null
+dispatch-retry/inputs.json,,checked_output_root_revision,b691a79765ff880eb04cf3a764e13f1f9c7650df
+dispatch-retry/inputs.json,,global_data_probe,syscall
+dispatch-selected-guest/guest-0/guest.log,10,guest_observation,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+dispatch-selected-guest/guest-1/guest.log,10,guest_observation,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+dispatch-selected-guest/guest-2/guest.log,10,guest_observation,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+dispatch-selected-guest/guest-3/guest.log,10,guest_observation,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+dispatch-selected-guest/guest-4/guest.log,10,guest_observation,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+dispatch-selected-guest/guest-5/guest.log,10,guest_observation,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+dispatch-selected-guest/guest-6/guest.log,10,guest_observation,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+dispatch-selected-guest/guest-7/guest.log,10,guest_observation,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+dispatch-selected-guest/guest-8/guest.log,10,guest_observation,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+integrated-control-guest/guest-0/guest.log,10,guest_observation,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+integrated-control-guest/guest-1/guest.log,10,guest_observation,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+integrated-control-guest/guest-2/guest.log,10,guest_observation,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+integrated-control-guest/guest-3/guest.log,10,guest_observation,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+integrated-control-guest/guest-4/guest.log,10,guest_observation,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+integrated-control-guest/guest-5/guest.log,10,guest_observation,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+integrated-control-guest/guest-6/guest.log,10,guest_observation,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+integrated-control-guest/guest-7/guest.log,10,guest_observation,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+integrated-control-guest/guest-8/guest.log,10,guest_observation,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+integrated-dispatch-guest/guest-0/guest.log,10,guest_observation,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+integrated-dispatch-guest/guest-1/guest.log,10,guest_observation,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+integrated-dispatch-guest/guest-2/guest.log,10,guest_observation,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+integrated-dispatch-guest/guest-3/guest.log,10,guest_observation,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+integrated-dispatch-guest/guest-4/guest.log,10,guest_observation,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+integrated-dispatch-guest/guest-5/guest.log,10,guest_observation,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+integrated-dispatch-guest/guest-6/guest.log,10,guest_observation,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+integrated-dispatch-guest/guest-7/guest.log,10,guest_observation,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+integrated-dispatch-guest/guest-8/guest.log,10,guest_observation,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+integrated-dispatch-summary.json,,compiled,867
+integrated-dispatch-summary.json,,control_admitted,186
+integrated-dispatch-summary.json,,dispatch_admitted,187
+integrated-dispatch-summary.json,,gained,"[""special_mapping_close""]"
+integrated-dispatch-summary.json,,lost,[]
+integrated-dispatch-summary.json,,clusters.missing_extern_btf,29
+integrated-dispatch-summary.json,,clusters.unknown_effect_pointer,1
+integrated-dispatch-summary.json,,clusters.native_kfunc_permission,297
+integrated-dispatch-summary.json,,clusters.admitted,187
+integrated-dispatch-summary.json,,clusters.bad_native_data_relocation,68
+integrated-dispatch-summary.json,,clusters.scalar_dereference,79
+integrated-dispatch-summary.json,,clusters.bounds_or_loop,21
+integrated-dispatch-summary.json,,clusters.native_readonly_access,21
+integrated-dispatch-summary.json,,clusters.unsupported_call_abi,20
+integrated-dispatch-summary.json,,clusters.libbpf_open_other,6
+integrated-dispatch-summary.json,,clusters.invalid_bpf_form,85
+integrated-dispatch-summary.json,,clusters.map_pointer_arithmetic,6
+integrated-dispatch-summary.json,,clusters.pointer_integer_operation,6
+integrated-dispatch-summary.json,,clusters.other_verifier_or_interleaved,1
+integrated-dispatch-summary.json,,clusters.preemption_scope,2
+integrated-dispatch-summary.json,,clusters.libbpf_load_or_diagnostic,26
+integrated-dispatch-summary.json,,clusters.percpu_pointer_provenance,8
+integrated-dispatch-summary.json,,clusters.koperation_permission,3
+integrated-dispatch-summary.json,,clusters.typed_container_offset,1
+integrated-dispatch-summary.json,,supplemented_cases,"[""4490""]"
+integrated-dispatch-summary.json,,composed_delta,0
+integrated-dispatch-summary.json,,composed_run,false
+integrated-dispatch-summary.json,,libbpf_sha256,cc0b1e6193ebd417cffc19c90b13c06d55b861afb22e3b16da89e791e9f2288b
+map-exports-guest/guest-0/guest.log,10,guest_observation,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+map-exports-guest/guest-1/guest.log,10,guest_observation,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+map-exports-guest/guest-2/guest.log,10,guest_observation,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+map-exports-guest/guest-3/guest.log,10,guest_observation,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+map-exports-guest/guest-4/guest.log,10,guest_observation,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+map-exports-guest/guest-5/guest.log,10,guest_observation,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+map-exports-guest/guest-6/guest.log,10,guest_observation,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+map-exports-guest/guest-7/guest.log,10,guest_observation,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+map-exports-guest/guest-8/guest.log,10,guest_observation,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+map-exports-summary.json,,compiled,867
+map-exports-summary.json,,admitted,174
+map-exports-summary.json,,changed_admissions,[]
+map-exports-summary.json,,clusters.missing_extern_btf,29
+map-exports-summary.json,,clusters.unknown_effect_pointer,1
+map-exports-summary.json,,clusters.native_kfunc_permission,297
+map-exports-summary.json,,clusters.admitted,174
+map-exports-summary.json,,clusters.bad_native_data_relocation,68
+map-exports-summary.json,,clusters.scalar_dereference,71
+map-exports-summary.json,,clusters.bounds_or_loop,21
+map-exports-summary.json,,clusters.native_readonly_access,21
+map-exports-summary.json,,clusters.unsupported_call_abi,20
+map-exports-summary.json,,clusters.libbpf_open_other,6
+map-exports-summary.json,,clusters.invalid_bpf_form,81
+map-exports-summary.json,,clusters.map_pointer_arithmetic,6
+map-exports-summary.json,,clusters.pointer_integer_operation,6
+map-exports-summary.json,,clusters.other_verifier_or_interleaved,1
+map-exports-summary.json,,clusters.preemption_scope,2
+map-exports-summary.json,,clusters.map_ownership,25
+map-exports-summary.json,,clusters.libbpf_load_or_diagnostic,26
+map-exports-summary.json,,clusters.percpu_pointer_provenance,8
+map-exports-summary.json,,clusters.koperation_permission,3
+map-exports-summary.json,,clusters.typed_container_offset,1
+map-exports-summary.json,,exported_object_clusters.missing_extern_btf,2
+map-exports-summary.json,,exported_object_clusters.native_kfunc_permission,20
+map-exports-summary.json,,exported_object_clusters.bad_native_data_relocation,15
+map-exports-summary.json,,exported_object_clusters.scalar_dereference,8
+map-exports-summary.json,,exported_object_clusters.bounds_or_loop,6
+map-exports-summary.json,,exported_object_clusters.invalid_bpf_form,52
+map-exports-summary.json,,exported_object_clusters.other_verifier_or_interleaved,1
+map-exports-summary.json,,exported_object_clusters.unsupported_call_abi,4
+map-exports-summary.json,,exported_object_clusters.map_ownership,5
+map-exports-summary.json,,exported_object_clusters.libbpf_load_or_diagnostic,7
+map-exports-summary.json,,exported_object_clusters.native_readonly_access,1
+map-relocations-guest/guest-0/guest.log,10,guest_observation,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+map-relocations-guest/guest-1/guest.log,10,guest_observation,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+map-relocations-guest/guest-2/guest.log,10,guest_observation,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+map-relocations-guest/guest-3/guest.log,10,guest_observation,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+map-relocations-guest/guest-4/guest.log,10,guest_observation,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+map-relocations-guest/guest-5/guest.log,10,guest_observation,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+map-relocations-guest/guest-6/guest.log,10,guest_observation,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+map-relocations-guest/guest-7/guest.log,10,guest_observation,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+map-relocations-guest/guest-8/guest.log,10,guest_observation,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+map-relocations-partial-guest/guest-0/guest.log,10,guest_observation,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+map-relocations-partial-guest/guest-1/guest.log,10,guest_observation,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+map-relocations-partial-guest/guest-2/guest.log,10,guest_observation,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+map-relocations-partial-guest/guest-3/guest.log,10,guest_observation,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+map-relocations-summary.json,,compiled,867
+map-relocations-summary.json,,admitted,174
+map-relocations-summary.json,,changed_admissions,[]
+map-relocations-summary.json,,clusters.missing_extern_btf,29
+map-relocations-summary.json,,clusters.unknown_effect_pointer,1
+map-relocations-summary.json,,clusters.native_kfunc_permission,297
+map-relocations-summary.json,,clusters.admitted,174
+map-relocations-summary.json,,clusters.bad_native_data_relocation,68
+map-relocations-summary.json,,clusters.scalar_dereference,75
+map-relocations-summary.json,,clusters.bounds_or_loop,21
+map-relocations-summary.json,,clusters.native_readonly_access,21
+map-relocations-summary.json,,clusters.unsupported_call_abi,20
+map-relocations-summary.json,,clusters.libbpf_open_other,6
+map-relocations-summary.json,,clusters.invalid_bpf_form,83
+map-relocations-summary.json,,clusters.map_pointer_arithmetic,6
+map-relocations-summary.json,,clusters.pointer_integer_operation,6
+map-relocations-summary.json,,clusters.other_verifier_or_interleaved,1
+map-relocations-summary.json,,clusters.preemption_scope,2
+map-relocations-summary.json,,clusters.map_ownership,19
+map-relocations-summary.json,,clusters.libbpf_load_or_diagnostic,26
+map-relocations-summary.json,,clusters.percpu_pointer_provenance,8
+map-relocations-summary.json,,clusters.koperation_permission,3
+map-relocations-summary.json,,clusters.typed_container_offset,1
+map-relocations-summary.json,,old_static_rows.native_kfunc_permission,20
+map-relocations-summary.json,,old_static_rows.bad_native_data_relocation,15
+map-relocations-summary.json,,old_static_rows.scalar_dereference,8
+map-relocations-summary.json,,old_static_rows.bounds_or_loop,6
+map-relocations-summary.json,,old_static_rows.invalid_bpf_form,54
+map-relocations-summary.json,,old_static_rows.other_verifier_or_interleaved,1
+map-relocations-summary.json,,old_static_rows.unsupported_call_abi,4
+map-relocations-summary.json,,old_static_rows.map_ownership,3
+map-relocations-summary.json,,old_static_rows.libbpf_load_or_diagnostic,7
+map-relocations-summary.json,,old_static_rows.native_readonly_access,1
+native-relo-diagnostic-guest/guest-0/guest.log,10,guest_observation,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+runtime-addresses/guest.log,10,guest_observation,"c[?7l[2JLinux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+runtime-addresses/guest.log,224,guest_observation,ffffffff810012f0 T asm_clocksource: Watchdog remote CPU 1 read timed out
+runtime-addresses/guest.log,668,guest_observation,"ffffffff8121clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x1fb60499c44, max_idle_ns: 440795257124 ns"
+runtime-addresses/guest.log,669,guest_observation,5a90 t hybrid_format_is_visible
+runtime-addresses/guest.log,921,guest_observation,ffffffff81223cclocksource: Switched to clocksource tsc
+runtime-addresses/guest.log,922,guest_observation,70 t umask_show.767
+runtime-addresses/native-addresses.tsv,,declared_format,symbol / hexadecimal address; C++ 810dae371 pass.cpp:586-592
+runtime-addresses-quiet/guest.log,10,guest_observation,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 08:52:07 UTC 2026"
+runtime-addresses-quiet/guest.log,225,guest_observation,ffffffff810012f0 T asm_sysvec_error_interrupt
+runtime-addresses-quiet/guest.log,666,guest_observation,ffffffff81215a60 t branches_show.417
+runtime-addresses-quiet/guest.log,667,guest_observation,ffffffff81215a90 t hybrid_format_is_visible
+runtime-addresses-quiet/guest.log,919,guest_observation,ffffffff81223c70 t umask_show.767
+runtime-addresses-quiet/native-addresses.tsv,,declared_format,symbol / hexadecimal address; C++ 810dae371 pass.cpp:586-592
