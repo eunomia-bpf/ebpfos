@@ -28,6 +28,8 @@ No cache is simple but repeats parsing, codegen and guests at high resource cost
 
 [Design Measurement](../design.md) reuses unchanged content; [AGENTS.md](../../AGENTS.md) excludes a project-specific runtime code cache and redundant provenance gates.
 
+The 2026-10-10 [6e34a786](https://github.com/eunomia-bpf/ebpfos/commit/6e34a786) terminal-outcome implementation lives in [compile_results.py](../../experiments/wk-whole-kernel/compile_results.py). It records only a completed function outcome and the pass prefix actually reached. The cited control's 119.678-second seeding and 38.623-second independent payload audit are outside the 168.256-second restore timer; the earlier 579.305-second measurement is a different host-time cohort. Neither timer measures changed-rule compilation or stock loading. [5e68f0d9](https://github.com/eunomia-bpf/ebpfos/commit/5e68f0d9) records cleanup after analysis/CSV publication, with the frozen baseline, raw control/audit/rows and real cache retained; deleting restored temporary objects grants no new evidence or cache permission.
+
 ## Notice it early
 
 Change a pass, callee, image or log protocol independently and confirm only valid unchanged evidence is reused. Missing/killed outputs stay missing until measured.

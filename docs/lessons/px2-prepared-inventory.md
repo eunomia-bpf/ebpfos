@@ -23,12 +23,14 @@ WK caught the same trap in an unpublished ready-object checkpoint: an `id < 2096
 
 The numeric inventory described an older prepared module, so extraction selected another body.
 
-V reproduced the mismatch when selecting two tracepoint stubs from canonical
+On 2026-10-10 [6f97305a](https://github.com/eunomia-bpf/ebpfos/commit/6f97305a), V reproduced the mismatch when selecting two tracepoint stubs from canonical
 IR with prepared WK IDs: the second output was `pcpu_find_block_fit`.
 Neither mistaken selection was compiled or loaded. Extraction by the two
 actual function names supplied the final checks. The
 [analysis/CSV](../../experiments/v-verifier/UNUSED-PROTOTYPES-20261010.md)
 retains the excluded selection in `results/v-unused-prototype-20261010.tar.gz`.
+
+The final [unused-pointer prototype control](unused-pointer-prototype-checks.md) uses actual source names. Neither mistakenly selected unit supplies compiler, admission or execution credit.
 
 ## Options and trade-offs
 
