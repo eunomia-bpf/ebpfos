@@ -179,6 +179,7 @@ The [producer and store review](history/2026-10-10-lessons-producer-and-store-fo
 - [Seeing a callee did not remove its call-boundary spills](lessons/px2-visible-callee-call-boundary.md) — Stronger inferred effects left caller allocation unchanged when the call was retained.
 - [The final GEP did not describe the complete constant-storage address](lessons/constant-storage-address-chains.md) — Separated row/cell addresses and dense record fields escaped the table matcher.
 - [Mixed records did not require flattening every field](lessons/immutable-record-field-selection.md) — Exact immutable scalar-field selection preserved supported reads without flattening pointer neighbors or padding.
+- [Constant scalar muxes exhausted an otherwise compiling frame](lessons/constant-scalar-mux-live-values.md) — Ordinary CFG choices restored emission for select and bit-mask trees, with more code and WK admission pending.
 
 
 ## Verification model
@@ -188,6 +189,8 @@ The [producer and store review](history/2026-10-10-lessons-producer-and-store-fo
 - [A shared-kernel pathname view was considered a tenant boundary](lessons/shared-kernel-view-versus-tenant-isolation.md) — Giving a task a different pathname view does not isolate its kernel or mediate every way it can obtain an existing object.
 - [Shared thread defaults were mistaken for an impossible mount view](lessons/thread-mount-view-impossibility.md) — A default shared mount namespace does not establish that two threads can never obtain different mount views.
 - [A failed bulk store retains its completed writes](lessons/nofault-store-prefix-effects.md) — EFAULT left completed source writes intact while final snapshots established only the measured fixed-image effects.
+- [A readable mapped page can still fault on a kernel store](lessons/read-only-alias-nofault-stores.md) — A read-only virtual alias rejected stores despite successful reads and an allocated shared physical page.
+- [A read-only mapping did not make its shared bytes immutable](lessons/read-only-alias-not-immutable.md) — Writes through another mapping changed bytes observed through the read-only alias.
 - [An admitted user-write helper could not perform a kernel store](lessons/user-write-helper-kernel-destination.md) — Task and interrupt calls refused kernel destinations despite helper program admission.
 
 - [More grouping had diminishing proof-work returns and more total states](lessons/px2-loop-octets.md) — Eight-step grouping saved processed work while enlarging remainder code and increasing some state counts.
@@ -643,6 +646,7 @@ The [producer and store review](history/2026-10-10-lessons-producer-and-store-fo
 
 ## Infrastructure
 
+- [Git-quoted filenames omitted whole historical documents](lessons/git-quoted-paths-omitted-unicode-documents.md) — Quoted octal escapes hid eight Chinese-named reviews until exact path coverage was checked.
 - [A reader restart left record references ahead of their files](lessons/reader-restart-unpublished-records.md) — Recovery published complete local analyses and extracts before cleanup could rely on their inventory references.
 
 - [A private native call referenced an unavailable module thunk](lessons/private-kernel-call-module-thunk.md) — The generated private call failed module linking despite a usable address and matching compiler version.
