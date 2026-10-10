@@ -1,0 +1,7 @@
+entry,malformed_guard,corrected_guard,text_bytes
+d31_guard_inline,7: r8 &= 0xff; 8: r2 = r8; 9: r2 += -0x20; 10: if r2; 52: if r8 == 0x1 goto +0x11,7: r8 &= 0xff; 8: r2 = r8; 9: r2 += -0x20; 10: if r2 < -0x1f goto +0x3b; 52: if r8 == 0x1 goto +0x11,1240
+d32_guard_inline,7: r8 &= 0xff; 8: r2 = r8; 9: r2 += -0x21; 10: if r2; 52: if r8 == 0x1 goto +0x11,7: r8 &= 0xff; 8: r2 = r8; 9: r2 += -0x21; 10: if r2 < -0x20 goto +0x3b; 52: if r8 == 0x1 goto +0x11,1240
+d33_guard_inline,7: r8 &= 0xff; 8: r2 = r8; 9: r2 += -0x22; 10: if r2; 52: if r8 == 0x1 goto +0x11,7: r8 &= 0xff; 8: r2 = r8; 9: r2 += -0x22; 10: if r2 < -0x21 goto +0x3b; 52: if r8 == 0x1 goto +0x11,1240
+k31_guard_inline,7: r8 &= 0xff; 8: r2 = r8; 9: r2 += -0x20; 10: if r2; 52: if r8 == 0x1 goto +0xd,7: r8 &= 0xff; 8: r2 = r8; 9: r2 += -0x20; 10: if r2 < -0x1f goto +0x37; 52: if r8 == 0x1 goto +0xd,1312
+k32_guard_inline,7: r8 &= 0xff; 8: r2 = r8; 9: r2 += -0x21; 10: if r2; 52: if r8 == 0x1 goto +0xd,7: r8 &= 0xff; 8: r2 = r8; 9: r2 += -0x21; 10: if r2 < -0x20 goto +0x37; 52: if r8 == 0x1 goto +0xd,1312
+k33_guard_inline,7: r8 &= 0xff; 8: r2 = r8; 9: r2 += -0x22; 10: if r2; 52: if r8 == 0x1 goto +0xd,7: r8 &= 0xff; 8: r2 = r8; 9: r2 += -0x22; 10: if r2 < -0x21 goto +0x37; 52: if r8 == 0x1 goto +0xd,1312
