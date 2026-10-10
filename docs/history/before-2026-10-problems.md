@@ -134,6 +134,9 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-28:** [Unacknowledged signals did not establish the measurement phase](../lessons/unacknowledged-measurement-phase.md) — Acknowledged phase ordering repaired in the historical FUSE collector.
 - **07-28:** [A Boolean worker count aliased worker one in Python](../lessons/boolean-aliased-integer-matrix-key.md) — Strict numeric typing repaired the analyzer review defect.
 - **07-28:** [A path was written into JSON without escaping](../lessons/unescaped-path-in-json-observation.md) — Path serialization repaired; no malformed-path guest run established.
+- **07-28:** [The service runner depended on a disabled proc interface](../lessons/proc-children-runtime-dependency.md) — Open historical diagnosis: disabled proc interface explains source control flow; no successful service preflight or logged first errno.
+- **07-28:** [Publishing configuration did not validate the consumer configuration](../lessons/publication-versus-service-validation.md) — Corrected in the plan; service publication and nginx validation remain distinct obligations.
+- **07-28:** [A fixed denylist did not establish a declared-input sandbox](../lessons/denylist-versus-declared-input-sandbox.md) — Historical policy repaired; complete sandbox and compiled Linux coverage remain open.
 - **07-29:** [Root reads did not test ConfigMap’s permission behavior](../lessons/configmap-consumer-credentials.md) — Fixed in the recorded scope.
 - **07-29:** [The oracle parser required a JUnit attribute pytest did not emit](../lessons/optional-junit-file-attribute.md) — Fixed in the recorded scope.
 - **07-29:** [Readdir policy invocations exceeded the names returned](../lessons/readdir-candidate-retries.md) — Fixed in the recorded scope.

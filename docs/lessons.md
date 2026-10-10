@@ -119,6 +119,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Verification model
 
+- [A fixed denylist did not establish a declared-input sandbox](lessons/denylist-versus-declared-input-sandbox.md) — Hiding one known private file does not establish that a build action can access only its declared inputs.
 - [A registry counter error could bypass required dispatch](lessons/negative-filter-counter-fail-open.md) — A zero counter can enable a fast-path rejection only when it faithfully means no applicable registry entries.
 - [Sequence publication needed a non-sleeping writer on PREEMPT_RT](lessons/rcu-sequence-writer-preemption.md) — An RCU reader that retries a sequence can fail to make progress if the publication writer can be preempted in the wrong context.
 - [Redirect treated a positive VFS hash return as failure](lessons/vfs-hash-negative-error-convention.md) — A filesystem callback’s nonzero return is not necessarily an error.
@@ -183,6 +184,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Components and switching
 
+- [Publishing configuration did not validate the consumer configuration](lessons/publication-versus-service-validation.md) — Atomic file publication and application configuration validation are different operations.
 - [Moving a futex wait did not move its owner-death registration](lessons/px1-robust-futex-exit-registration.md) — Copied words and requeued waiters left the robust owner's exit cleanup tied to the original address.
 - [A pending robust operation was another root into old storage](lessons/px1-robust-futex-pending-state.md) — Linked-node rebinding left a separate pending-operation pointer naming old storage and cleanup state.
 - [Reversing a futex requeue count did not restore waiter identities](lessons/px1-futex-requeue-not-inverse.md) — A reverse queue operation could move an unrelated resident while restoring the original queue counts.
@@ -416,6 +418,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Infrastructure
 
+- [The service runner depended on a disabled proc interface](lessons/proc-children-runtime-dependency.md) — A workload runner can time out before its advertised readiness probe when an earlier process-observation step requires a kernel configuration option that the guest lacks.
 - [The first IR definition was not consistently the measured function](lessons/ir-function-order-reporting.md) — Linkage changed definition order, so the report needed the named recurrence rather than the first body.
 - [A path was written into JSON without escaping](lessons/unescaped-path-in-json-observation.md) — A valid filesystem pathname can contain characters that require JSON escaping.
 - [A Boolean worker count aliased worker one in Python](lessons/boolean-aliased-integer-matrix-key.md) — Python Boolean values compare equal to integers zero and one.
