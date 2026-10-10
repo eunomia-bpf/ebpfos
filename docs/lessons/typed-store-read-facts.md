@@ -19,19 +19,21 @@ On 2026-10-10 [27bc0e18](https://github.com/eunomia-bpf/ebpfos/commit/27bc0e186d
 
 Its 64/64 valid `device_is_bound` read outputs match separate native/candidate guests. No writer executes, current-task slot dereference remains scalar, and admitted helper typing is not GS lowering. The test patch is removed, preserving P's edits; no product rule or WK gain lands. [Actual renewed scope](../../experiments/u-imports/typed-store-read-facts-20261010.md).
 
+The later 2026-10-10 [ad4b9007 control](https://github.com/eunomia-bpf/ebpfos/commit/ad4b9007) corrects the blanket same-allocation restriction: the approved design requires resource proof only where the verifier models lifetime, while ordinary Linux objects follow preserved source discipline. Its 41 KVM verdicts (14 admit, 27 reject) and one untested prerequisite retain required wrong-value/authority/expiry negatives and permit ordinary insertion. Separate guests match 64/64 insertion topology/effect snapshots and 64/64 original read outputs. Candidate Linux #2 is based on `39766d799`, LLVM 18.1.3/pahole 1.31 with unchanged limits. The actual LRU writer instead rejects a union-derived untrusted value at thirteen processed instructions, a distinct [typing gap](union-pointers-and-expired-rcu-share-trust.md). No BPF LRU executes, and the temporary patch is removed. [Later matrix and CSVs](../../experiments/u-imports/typed-store-modeled-lifetime-20261010.md); raw `results/u-modeled-store-20261010/` retains initial/final summaries and the separately corrected native-oracle run.
+
 ## Root cause
 
 Effective pointee/nullability/address-space and lifetime facts must agree across
 reads and writes; field permission plus a syntactic pointer type is insufficient.
-The diagnostic derives nullability from ordinary pointer syntax/tags while stock `BTF_TYPE_SAFE_RCU(struct task_struct)` supplies the stronger read-side fact. This is the actual incompatible contract, not a demonstrated kernel crash. Also, a pointer live at the store instruction does not establish that it remains live in another object's field. [Decision and rejected publication cases](../idioms/memory-model.md).
+The initial diagnostic derived nullability from ordinary pointer syntax/tags while stock `BTF_TYPE_SAFE_RCU(struct task_struct)` supplied the stronger read-side fact. This is the actual incompatible contract, not a demonstrated kernel crash. The later control preserves those read facts while correcting the overstrong ordinary-publication restriction; modeled references and RCU scopes still require their resource checks. General Linux object lifetime is not proven by the finite controls. [Approved boundary and current gap](../idioms/memory-model.md).
 
 ## Options and trade-offs
 
-Using only ordinary BTF is inexpensive and demonstrably insufficient here. Sharing effective pointee, nullability, address-space and modeled lifetime facts between reads and stores could preserve plain Linux addresses/layouts, but needs a generic consistent contract and persistent ownership-transfer relation; neither is established by the failed patch. Forbidding every NULL would reject legitimate nullable fields. Making all reads nullable would weaken the stock analysis and introduce checks/source behavior obligations; the experiment authorizes no such change. Rejecting all cross-object publication is conservative but blocks the valid insertion and real LRU writer. Arena or kptr representations carry different storage/ownership semantics and remain unselected alternatives. These options cost compiler/verifier work; no writer performance or WK gain was measured. [Memory-model decision and prior options](../idioms/memory-model.md), [Design P3/P4/Verification](../design.md).
+Using only ordinary BTF is inexpensive and demonstrably insufficient here. Sharing effective pointee, nullability, address-space and modeled lifetime facts preserves the approved plain Linux representation, but needs consistent read/store checks and modeled transfer where applicable. Forbidding every NULL rejects legitimate nullable fields; making all reads nullable weakens stock analysis. Blanket same-allocation publication is conservative but exceeds the approved boundary and blocks ordinary insertion. The later control follows that boundary at added verifier-checking effort, while the actual union-derived LRU store still rejects. Arena or kptr storage changes remain unselected. No writer performance or WK gain was measured. [Memory-model boundary and alternatives](../idioms/memory-model.md), [Design P3/P4/Verification](../design.md).
 
 ## Decision and rule location
 
-The initial candidate is removed and retained only as a failed test patch; its question returned to the operator. The renewed diagnostic rejects the bounded NULL contradictions but is also removed with persistent publication unresolved. Approval of the generic rule remains distinct from a valid implementation. [Memory-model decision](../idioms/memory-model.md) owns the hold, [implementation U](../implementation.md) holds rollout, and [AGENTS.md](../../AGENTS.md) limits verifier authorization. No unsafe program was executed, submodule change landed or compiler rule rolled out. [Initial decision](../../experiments/u-imports/typed-pointer-stores-20261010.md), [renewed outcome](../../experiments/u-imports/typed-store-read-facts-20261010.md).
+The initial failed candidate and overconservative renewed diagnostic are removed. The later corrected diagnostic retains required read-side negatives and executes ordinary insertion, but is also removed with actual union-subobject typing unresolved. Approval remains distinct from a valid implementation. [Memory-model decision](../idioms/memory-model.md) owns the current gap, [implementation U](../implementation.md) holds rollout, and [AGENTS.md](../../AGENTS.md) limits authorization. No unsafe program executes, kernel gitlink changes or product rollout follows. [Initial failure](../../experiments/u-imports/typed-pointer-stores-20261010.md), [renewed restriction](../../experiments/u-imports/typed-store-read-facts-20261010.md), [corrected boundary](../../experiments/u-imports/typed-store-modeled-lifetime-20261010.md).
 
 ## Notice it early
 
@@ -49,15 +51,3 @@ Archive retirement also caught a member-root mismatch: the validation used
 `results/<run>/...` although tar members began at `<run>/...`. The failed lookup
 kept raw intact; relative lookup then verified every byte before deletion.
 [Retirement extract](../../experiments/u-imports/typed-pointer-stores-retirement-20261010.csv).
-
-## Approved lifetime boundary and later control
-
-The earlier retry's same-allocation restriction on every publication exceeded
-[the approved design](../design.md#verification). Only lifetimes actually modeled
-by the verifier require its resource proof; ordinary Linux objects follow the
-preserved source discipline. The later control corrects that restriction and
-matches 64/64 ordinary insertion topology snapshots, while still rejecting
-expired references/RCU and acquired-reference escape. It does not prove general
-object lifetime. The actual LRU writer rejects a union-derived untrusted value,
-a distinct [stock typing gap](union-pointers-and-expired-rcu-share-trust.md).
-[Later matrix and scope](../../experiments/u-imports/typed-store-modeled-lifetime-20261010.md).

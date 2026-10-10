@@ -260,7 +260,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Verification model
 
-- [A typed store must preserve the verifier's read-side nonnull facts](lessons/typed-store-read-facts.md) — Sharing stock reader facts rejects the earlier wrong NULL but leaves persistent publication unmodeled and rollout held.
+- [A typed store must preserve the verifier's read-side nonnull facts](lessons/typed-store-read-facts.md) — Corrected modeled-lifetime controls retain the required NULL negatives and permit ordinary insertion while union-derived typing still holds rollout.
 - [Union pointers and expired RCU pointers share a trust modifier](lessons/union-pointers-and-expired-rcu-share-trust.md) — Ordinary insertion admits, but the actual LRU writer and expired RCU store both carry PTR_UNTRUSTED; accepting the modifier indiscriminately breaks the lifetime negative.
 - [An absent configured field was not a verifier rejection](lessons/missing-fixture-prerequisite-not-verdict.md) — A missing source or BTF prerequisite supplied no verifier verdict and required an explicit untested row.
 
