@@ -27,5 +27,4 @@ Inspection streamed 9 regular members; 6 selected text observations. Images, IR/
 
 ## Retention
 
-Analysis and CSV must be pushed before raw removal. The index records whether the raw remains retained or was removed after publication.
-
+Raw removed after this analysis and its CSV were pushed (commit `722c3463`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
