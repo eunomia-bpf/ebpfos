@@ -1,0 +1,9 @@
+case,shape,style,global_linkage,rc,errno,comparisons,emitted_slots,translated_slots,callee_slots,jit_bytes,observed_calls,optimized_ir_calls,named_global_safe,verdict,processed_insns,processed_limit,max_states_per_insn,total_states,peak_states,mark_read,matched_comparisons,odd_count_cases,even_nonzero_count_cases,zero_count_cases,loaded_callee_matches_emitted,recurrence_multipliers,recurrence_addends
+static_single_ascending,ascending,single,0,0,22,4096,71,71,9,372,1,1,False,loaded,509,1000000,5,24,20,0,4096,2048,1496,552,True,1664525,1013904223
+global_single_ascending,ascending,single,1,0,22,4096,71,71,9,372,1,1,True,loaded,442,1000000,4,14,14,0,4096,2048,1496,552,True,1664525,1013904223
+static_paired_ascending,ascending,paired,0,0,22,4096,81,81,19,414,1,1,False,loaded,330,1000000,5,22,22,0,4096,2048,1496,552,True,1664525;2770643475625,1013904223;1687669940693298
+global_paired_ascending,ascending,paired,1,0,22,4096,81,81,19,414,1,1,True,loaded,259,1000000,3,11,11,0,4096,2048,1496,552,True,1664525;2770643475625,1013904223;1687669940693298
+static_single_descending,descending,single,0,0,22,4096,71,71,9,372,1,1,False,loaded,480,1000000,4,20,17,0,4096,2048,1496,552,True,1664525,1013904223
+global_single_descending,descending,single,1,0,22,4096,71,71,9,372,1,1,True,loaded,442,1000000,4,14,14,0,4096,2048,1496,552,True,1664525,1013904223
+static_paired_descending,descending,paired,0,0,22,4096,81,81,19,414,1,1,False,loaded,322,1000000,4,19,19,0,4096,2048,1496,552,True,1664525;2770643475625,1013904223;1687669940693298
+global_paired_descending,descending,paired,1,0,22,4096,81,81,19,414,1,1,True,loaded,259,1000000,3,11,11,0,4096,2048,1496,552,True,1664525;2770643475625,1013904223;1687669940693298
