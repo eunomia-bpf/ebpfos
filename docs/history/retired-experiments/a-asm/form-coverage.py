@@ -20,6 +20,7 @@ Writes:
 Run:  python3 experiments/a-asm/form-coverage.py
 """
 
+from pathlib import Path
 import base64
 import csv
 import os
@@ -27,7 +28,7 @@ import re
 from collections import Counter, defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(os.path.dirname(HERE))
+ROOT = str(next(p for p in Path(__file__).resolve().parents if (p / "AGENTS.md").is_file()))
 OUT_DIR = HERE
 TABLE = os.path.join(ROOT, "experiments", "p-planner", "x86-asm-table.tsv")
 

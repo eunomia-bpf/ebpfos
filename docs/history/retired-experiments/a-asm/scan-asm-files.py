@@ -24,6 +24,7 @@ Run:  python3 experiments/a-asm/scan-asm-files.py            # arch scope
       python3 experiments/a-asm/scan-asm-files.py --whole-tree
 """
 
+from pathlib import Path
 import argparse
 import os
 import re
@@ -31,7 +32,7 @@ import sys
 from collections import Counter, defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(os.path.dirname(HERE))
+ROOT = str(next(p for p in Path(__file__).resolve().parents if (p / "AGENTS.md").is_file()))
 ARCH_DIR = os.path.join(ROOT, "kernel", "arch", "x86")
 KERNEL_DIR = os.path.join(ROOT, "kernel")
 OUT_DIR = HERE

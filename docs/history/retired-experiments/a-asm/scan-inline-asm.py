@@ -25,6 +25,7 @@ instructions the script prints.
 """
 
 from __future__ import annotations
+from pathlib import Path
 
 import argparse
 import base64
@@ -33,7 +34,7 @@ import re
 import sys
 from collections import Counter, defaultdict
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+ROOT = str(next(p for p in Path(__file__).resolve().parents if (p / "AGENTS.md").is_file()))
 SCAN_ROOT = os.path.join(ROOT, "kernel", "arch", "x86")
 OUT_DIR = os.path.join(ROOT, "experiments", "a-asm")
 KERNEL_DIR = os.path.join(ROOT, "kernel")
