@@ -1,5 +1,7 @@
 # October 6–10 problems and lessons
 
+The [arithmetic-options, divide-error and result-transport follow-up](2026-10-10-lessons-overflow-and-transport-followup.md) continues through source `57660c42`: one new audit trap, three completed records and four related updates. Four existing-file index omissions are restored by hand. Its adjacent CSV and compressed checks retain inventory, publication and execution boundaries.
+
 The [call-register, instruction-predicate and probe-preparation follow-up](2026-10-10-lessons-register-and-predicate-followup.md) continues through source `08329749`: five new traps, two completed records and four related updates. Three existing-file index omissions are restored by hand. Its adjacent CSV and compressed checks retain inventory, publication and execution boundaries.
 
 The [metadata, source-address and instruction-boundary follow-up](2026-10-10-lessons-metadata-and-source-address-followup.md) continues through source `b4e4b9f5`: five new traps, eight completed records (three explicit later-publication completions and a later measured metadata repair) and three related updates. Five existing-file index omissions were restored by hand; the adjacent CSV and compressed checks preserve source, publication and execution boundaries.
