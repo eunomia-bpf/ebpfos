@@ -1,0 +1,27 @@
+# Component grouping could not define safety authority
+
+Grouping Linux functions by subsystem or ops table is useful for loading and performance, but cannot grant memory write authority or decide all users of a shared layout.
+
+## What happened
+
+[b741552c](https://github.com/eunomia-bpf/ebpfos/commit/b741552c) on 2026-10-06 described functional components with owned data; [7a03732b](https://github.com/eunomia-bpf/ebpfos/commit/7a03732b) the same day made functions and types the safety units. The [M3 discovery history](../history/toolchain-before-end-state/retired-takeover/experiments/m3-components/README.md) records ambiguous writers and field-name corrections. Current [design Components, data and versions](../design.md) explicitly says grouping grants no safety authority. Its Safety item 3 still uses component-owned-field wording; that residual wording is a documentation inconsistency, not evidence of a different implemented permission model.
+
+## Root cause
+
+Inference: a coarse partition could assign authority not justified by a function’s own source, while shared types cross otherwise reasonable groups.
+
+## Options and trade-offs
+
+Components as safety boundaries offer simple packaging but make poor grouping a correctness risk. Function-specific source write sets and type-specific layout users require finer IR analysis; they preserve Linux sharing and make grouping affect convenience/performance only. Keeping hot edges together recovers inlining without expanding authority. Stock proof of actual field access remains required under P3/P4/P5.
+
+## Decision and rule location
+
+[Design Components, data and versions](../design.md) owns the function/type rule; [kernel-write idiom](../idioms/kernel-writes.md) details source writes. The residual Safety wording should be read against the explicit function/type rule and remains visible for design review.
+
+## Notice it early
+
+For any permission, identify the function’s actual source writes; for layout change, enumerate every reader/writer and inlined user. Do not infer either from a component name.
+
+## Related lessons
+
+[typed memory model](typed-memory-model.md), [live object ownership](live-object-ownership.md), [stale pointee layouts](stale-pointee-layouts.md).
