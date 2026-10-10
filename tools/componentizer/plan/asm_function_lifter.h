@@ -511,6 +511,7 @@ class FunctionEmitter {
     Value *overflow=builder.CreateAnd(same,builder.CreateXor(left,result));
     flag(3,builder.CreateICmpSLT(overflow,ConstantInt::get(left->getType(),0)));
     if (subtract && !withCarry) {
+      builder.CreateStore(builder.CreateICmpEQ(left,right),flags[1]);
       // SUB/CMP's signed conditions are the comparison of the operands,
       // including overflow. Preserve that predicate through SSA so range
       // analysis can read the source guards without reconstructing flag bits.
@@ -793,6 +794,22 @@ public:
         }
         builder.CreateStore(piece,slot);
       }
+    }
+    for (const auto &[number,range]:abi.inputRanges) {
+      if (number>=function.arg_size()) return fail("invalid source argument range");
+      auto *argument=function.getArg(number);
+      if (!argument->getType()->isIntegerTy(range.getBitWidth()) || range.isEmptySet())
+        return fail("invalid source argument range");
+      if (range.isFullSet()) continue;
+      auto *assume=Intrinsic::getDeclaration(function.getParent(),Intrinsic::assume);
+      if (!range.isWrappedSet()) {
+        builder.CreateCall(assume,{builder.CreateICmpUGE(argument,
+            ConstantInt::get(argument->getType(),range.getLower()))});
+        builder.CreateCall(assume,{builder.CreateICmpULT(argument,
+            ConstantInt::get(argument->getType(),range.getUpper()))});
+      } else builder.CreateCall(assume,{builder.CreateICmpULT(
+          builder.CreateSub(argument,ConstantInt::get(argument->getType(),range.getLower())),
+          ConstantInt::get(argument->getType(),range.getUpper()-range.getLower()))});
     }
     for (auto offset:boundaries) blocks[offset]=BasicBlock::Create(
         function.getContext(),"pc."+std::to_string(offset),&function);
@@ -1718,6 +1735,18 @@ public:
       for (auto *instruction:dead) instruction->eraseFromParent();
     };
     pruneDeadComputation();
+    for (auto &block:function) for (auto &instruction:make_early_inc_range(block)) {
+      auto *operation=dyn_cast<BinaryOperator>(&instruction);
+      if (!operation || operation->getOpcode()!=Instruction::Xor ||
+          !operation->getType()->isIntegerTy(1)) continue;
+      auto *constant=dyn_cast<ConstantInt>(operation->getOperand(1));
+      auto *comparison=dyn_cast<ICmpInst>(operation->getOperand(0));
+      if (!constant || !constant->isOne() || !comparison) continue;
+      IRBuilder<> builder(operation);
+      auto *inverse=builder.CreateICmp(comparison->getInversePredicate(),
+          comparison->getOperand(0),comparison->getOperand(1));
+      operation->replaceAllUsesWith(inverse);operation->eraseFromParent();
+    }
     FunctionAnalysisManager analyses;PassBuilder passes;
     passes.registerFunctionAnalyses(analyses);
     for (const auto &footprint:repeatedFootprints) {

@@ -1,0 +1,24 @@
+scope,name,metric,value,evidence
+all-120,real assembly,selected,120,all-120.json
+all-120,real assembly,ordinary_definitions,29,all-120.json
+all-120,real assembly,aliases,47,all-120.json
+all-120,real assembly,unavailable,44,all-120.json
+all-120,real assembly,caller_variants,1,all-120.json
+all-120,real assembly,native_inline_register_sites,79,all-120.json
+all-120,real assembly,lost_definitions,0,all-120-delta.json
+scoped WK,sha256_finup_2x,compiled,0,scoped-compilation.json
+scoped WK,sha256_finup_2x,next_barrier,"error: <unknown>:0:0: in function sha256_finup_2x void (ptr, ptr, ptr, i64, ptr, ptr): stack arguments are not supported",scoped-compilation.json
+scoped WK,__ebpfos_asm_call_sha256_ni_finup2x_zh_3_ar_3_32_40_10001,compiled,0,scoped-compilation.json
+scoped WK,__ebpfos_asm_call_sha256_ni_finup2x_zh_3_ar_3_32_40_10001,next_barrier,"error: /workspaces/repository/kernel/lib/crypto/x86/sha256-ni-asm.S:280:0: in function __ebpfos_asm_call_sha256_ni_finup2x_zh_3_ar_3_32_40_10001 void (ptr, ptr, ptr, i32, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.",scoped-compilation.json
+differential,eight literal length contexts,paired_cases,1024,differential/summary.json
+differential,eight literal length contexts,differences,0,differential/summary.json
+differential,eight literal length contexts,canonical_stock_load,True,differential/admission-verifier.log
+differential,ranged length context,stock_failure,subtraction from stack pointer prohibited,differential-rejected-subtraction/bpf-verifier.log
+host controls,private frames,passed_methods,30,private-frames-tests.log
+host controls,assembly batch,passed_methods,17,batch-tests.log
+diagnostic,jump threading without proxies,exit,139,thread-trace.log
+diagnostic,jump threading with proxies,lifted,False,proxy-probe.json
+WK completed replay,155611,compiled,13932,../wk-20261010T155611Z/STATUS.md.gz
+WK completed replay,155611,admitted,2909,../wk-20261010T155611Z/STATUS.md.gz
+WK completed replay,155611,closure_complete,2695,../wk-20261010T155611Z/STATUS.md.gz
+current rule,original image,new_admissions,0,scoped-compilation.json

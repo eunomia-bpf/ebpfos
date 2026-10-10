@@ -18,6 +18,20 @@ On 2026-10-10 the string-port family then failed its own expected-pointer check 
 
 ## Root cause
 
+The later [correlated-frame analysis/CSV](../../experiments/p-asm-files/BATCH.md)
+cites `results/p-sparse-frame-20261010.tar.gz`. Direct SUB/CMP equality
+predicates, inverse comparison predicates and sibling-PHI incoming equalities
+prove the SHA-NI frame bound under its actual caller's `[64,65537)` interval.
+Crossing a PHI discards later instruction facts before constraining the
+selected incoming values: applying one iteration's facts to another would
+be unsound. The unconstrained entry, overrun, changed-phase and stale-iteration
+controls still refuse lifting. This admits one caller-qualified IR definition,
+not the independent assembly entry. WK's scoped stages then reach the real
+512-byte stack rejection; its C caller reaches unsupported stack arguments.
+Eight literal-length contexts match 1,024 native/BPF KVM pairs and admit on
+canonical stock Linux. The variable-length representative still rejects stack
+pointer subtraction. A frame-bound proof is not a stock admission proof.
+
 Inference: exact arithmetic equivalence did not preserve verifier-visible correlations between cursor, count and index. The actual verifier facts, not just loop trip count, determined admission.
 
 ## Options and trade-offs

@@ -320,7 +320,8 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
     DISubroutineType *prototype=nullptr;
     std::vector<CallInst *> calls;std::string failure;
     std::set<CallInst *> clearCallers;
-    std::map<std::set<unsigned>,std::vector<CallInst *>> cContexts;
+    std::map<CallInst *,std::set<unsigned>> cZeroHigh;
+    std::map<std::string,std::pair<FunctionRegisterABI,std::vector<CallInst *>>> cContexts;
     unsigned unresolved=0;bool created=false;
   };
   std::map<std::string,Binding> bindings;
@@ -393,8 +394,7 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
                 reg->index,calls.size(),true)) zeroHigh.insert(argument.getArgNo());
           }
           if (!zeroHigh.empty()) {
-            auto &contexts=binding.cContexts[zeroHigh];
-            contexts.insert(contexts.end(),calls.begin(),calls.end());
+            for (auto *call:calls) binding.cZeroHigh[call]=zeroHigh;
           }
         }
 
@@ -418,6 +418,44 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
         for (auto &[owner,count]:owners) zero&=facts.zeroHigh(owner,target->second.address,reg->index,count,!binding.created);
         if (zero) binding.abi.zeroHighInputs.insert(argument.getArgNo());
       }
+    }
+  }
+  // Keep source argument ranges local to direct calls. Exported and indirect
+  // entries still use the unconstrained body; grouping never joins facts from
+  // a caller that does not establish them. Native upper-register facts are a
+  // separate requirement, not a consequence of a narrow C argument type.
+  FunctionAnalysisManager callerAnalyses;PassBuilder callerPasses;
+  callerPasses.registerFunctionAnalyses(callerAnalyses);
+  for (auto &[name,binding]:bindings) {
+    if (!binding.function || !binding.function->isDeclaration() ||
+        binding.created || !binding.failure.empty()) continue;
+    for (auto *user:binding.function->users()) {
+      auto *call=dyn_cast<CallInst>(user);
+      if (!call || call->getCalledOperand()!=binding.function ||
+          call->getFunctionType()!=binding.function->getFunctionType() ||
+          call->getCallingConv()!=CallingConv::C) continue;
+      FunctionRegisterABI context=binding.abi;
+      if (auto found=binding.cZeroHigh.find(call);found!=binding.cZeroHigh.end())
+        context.zeroHighInputs.insert(found->second.begin(),found->second.end());
+      auto &ranges=callerAnalyses.getResult<LazyValueAnalysis>(*call->getFunction());
+      for (unsigned i=0;i<call->arg_size();++i) {
+        auto *value=call->getArgOperand(i);
+        if (!value->getType()->isIntegerTy()) continue;
+        auto range=ranges.getConstantRange(value,call,false);
+        if (!range.isEmptySet() && !range.isFullSet()) context.inputRanges.emplace(i,range);
+      }
+      if (context.zeroHighInputs.empty() && context.inputRanges.empty()) continue;
+      std::string key="zh";
+      for (unsigned input:context.zeroHighInputs) key+="_"+std::to_string(input);
+      for (const auto &[input,range]:context.inputRanges) {
+        key+="_ar_"+std::to_string(input)+"_"+std::to_string(range.getBitWidth());
+        for (const auto &bound:{range.getLower(),range.getUpper()}) {
+          SmallString<32> text;bound.toString(text,16,false);
+          key+="_"+text.str().str();
+        }
+      }
+      auto [found,inserted]=binding.cContexts.try_emplace(key,context,std::vector<CallInst *>{});
+      found->second.second.push_back(call);
     }
   }
   ObjectDecoder decoder;
@@ -740,13 +778,10 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
         binding.function && !binding.created && !binding.cContexts.empty()) {
       json::Array variants;
       unsigned rebound=0;
-      for (auto &[inputs,calls]:binding.cContexts) {
-        FunctionRegisterABI context=binding.abi;
-        context.zeroHighInputs.insert(inputs.begin(),inputs.end());
-        std::string suffix;
-        for (unsigned input:context.zeroHighInputs) suffix+="_"+std::to_string(input);
+      for (auto &[key,entry]:binding.cContexts) {
+        auto &[context,calls]=entry;
         auto *variant=Function::Create(binding.function->getFunctionType(),
-            GlobalValue::ExternalLinkage,"__ebpfos_asm_call_"+name+"_zh"+suffix,module);
+            GlobalValue::ExternalLinkage,"__ebpfos_asm_call_"+name+"_"+key,module);
         variant->copyAttributesFrom(binding.function);
         std::string variantFailure;
         FunctionEmitter emitter(*variant,decoder,*object);
@@ -757,8 +792,14 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
         result.definitions.push_back(variant);
         json::Array facts;
         for (unsigned input:context.zeroHighInputs) facts.push_back(input);
+        json::Array argumentRanges;
+        for (const auto &[input,range]:context.inputRanges) {
+          std::string text;raw_string_ostream output(text);range.print(output);
+          argumentRanges.push_back(json::Object{{"argument",input},{"range",text}});
+        }
         variants.push_back(json::Object{{"function",variant->getName()},
-            {"zero_high_inputs",std::move(facts)},{"rebound_c_calls",int64_t(calls.size())}});
+            {"zero_high_inputs",std::move(facts)},{"argument_ranges",std::move(argumentRanges)},
+            {"rebound_c_calls",int64_t(calls.size())}});
         for (auto *call:calls) {
           reboundOwners.insert(call->getFunction()->getName().str());
           call->setCalledFunction(variant);++rebound;

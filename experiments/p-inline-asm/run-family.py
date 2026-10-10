@@ -32,6 +32,7 @@ parser.add_argument('--native-integer-definitions',action='store_true',help='cal
 parser.add_argument('--retired-source-objects',action='store_true',help='configured-cfg: recover missing census objects from exact linked image extents')
 parser.add_argument('--linked-entry-tails',action='store_true',help='configured-cfg: stripped linked entries and separate tail-callee prototypes')
 parser.add_argument('--constant-tables',action='store_true',help='configured-cfg: file-backed RIP-relative literals and indexed table addresses from assembled objects')
+parser.add_argument('--phase-frames',action='store_true',help='indexed-frames: correlated counter/phase PHIs and direct C argument ranges')
 parser.add_argument('--immediate-ports',action='store_true',help='port-io: include immediate encodings with a live unchanged RDX')
 parser.add_argument('--string-ports',action='store_true',help='port-io: test INS/OUTS widths, REP, indices, count and flags')
 parser.add_argument('--local-bit-toggle',action='store_true',help='local-bits carry family: also test unlocked BTC and its separate image binding')
@@ -42,6 +43,8 @@ parser.add_argument('--atomic-witness',action='store_true',help='narrow-bits: or
 parser.add_argument('--following-alignment',action='store_true',help='exchange or narrow-bits family: use following source accesses for alignment/span facts')
 parser.add_argument('--family',choices=('combined-cr3','rep-words','ntstores','c-caller-registers','port-io','random','memory-logical','fault-prefetch','fault-movzx','constant-calls','caller-registers','configured-cfg','shared-fixups','local-bits','locked-addsub','locked-incdec','locked-compare','xadd','following-paths','pointer-compare','conditional-moves','merged-exchanges','memory-exchange','late-arithmetic','private-bit-updates','indexed-gs','module-writes','locked-logical','narrow-bits','narrow-arrays','memory-choices','sha256','avx2','indexed-frames','local-exchanges','local-arithmetic','arithmetic','atomics','bit-tests','locked-bits','carry','machine-queries','fences','cache','population','calls','branches','memory-writes','memory-compare','strings'),default='arithmetic')
 args=parser.parse_args()
+if args.phase_frames and args.family!='indexed-frames':
+    parser.error('--phase-frames requires indexed-frames')
 if args.linked_entry_tails and args.family!='configured-cfg':
     parser.error('--linked-entry-tails requires configured-cfg')
 if args.constant_tables and (args.family!='configured-cfg' or args.linked_entry_tails or args.retired_source_objects):
@@ -144,6 +147,7 @@ def inline_control(name,define,rejection_fragment):
 try:
     source=HERE/('combined_cr3_driver.c' if args.family=='combined-cr3' else 'rep_word_driver.c' if args.family=='rep-words' else 'ntstore_driver.c' if args.family=='ntstores' else 'c_caller_register_driver.c' if args.family=='c-caller-registers' else 'port_io_driver.c' if args.family=='port-io' else 'random_driver.c' if args.family=='random' else 'memory_logical_driver.c' if args.family=='memory-logical' else 'fault_prefetch_driver.c' if args.family=='fault-prefetch' else 'fault_movzx_driver.c' if args.family=='fault-movzx' else 'constant_call_driver.c' if args.family=='constant-calls' else 'caller_register_driver.c' if args.family=='caller-registers' else 'cfg_driver.c' if args.family=='configured-cfg' else 'shared_fixup_driver.c' if args.family=='shared-fixups' else 'local_bit_driver.c' if args.family=='local-bits' else 'addsub_driver.c' if args.family=='locked-addsub' else 'incdec_driver.c' if args.family=='locked-incdec' else 'locked_compare_driver.c' if args.family=='locked-compare' else 'xadd_driver.c' if args.family=='xadd' else 'following_paths_driver.c' if args.family=='following-paths' else 'pointer_cmp_driver.c' if args.family=='pointer-compare' else 'cmov_driver.c' if args.family=='conditional-moves' else 'merged_exchange_driver.c' if args.family=='merged-exchanges' else 'exchange_driver.c' if args.family=='memory-exchange' else 'late_arithmetic_driver.c' if args.family=='late-arithmetic' else 'private_bits_driver.c' if args.family=='private-bit-updates' else 'indexed_gs_driver.c' if args.family=='indexed-gs' else 'module_writes_driver.c' if args.family=='module-writes' else 'logical_driver.c' if args.family=='locked-logical' else 'narrow_array_driver.c' if args.family=='narrow-arrays' else 'narrow_bits_driver.c' if args.family=='narrow-bits' else 'move_choices_driver.c' if args.family=='memory-choices' else 'sha256_driver.c' if args.family=='sha256' else 'memory_compare_driver.c' if args.family=='memory-compare' else 'vector_driver.c' if args.family=='avx2' else 'frame_driver.c' if args.family=='indexed-frames' else 'cache_driver.c' if args.family=='cache' else 'fence_driver.c' if args.family=='fences' else 'string_driver.c' if args.family=='strings' else 'memory_driver.c' if args.family=='memory-writes' else 'branch_driver.c' if args.family=='branches' else 'query_driver.c' if args.family=='machine-queries' else 'call_driver.c' if args.family=='calls' else 'carry_driver.c' if args.family=='carry' else 'locked_bits_driver.c' if args.family=='locked-bits' else 'atomic_driver.c' if args.family in ('atomics','local-arithmetic','local-exchanges') else 'bits_driver.c' if args.family in ('bit-tests','population') else 'family_driver.c')
     defines=['-DPOPULATION_DRIVER'] if args.family=='population' else ['-DLOCAL_ARITHMETIC_DRIVER'] if args.family=='local-arithmetic' else ['-DLOCAL_EXCHANGE_DRIVER'] if args.family=='local-exchanges' else []
+    if args.phase_frames:source=HERE/'phase_frame_driver.c'
     if args.string_ports:
         if args.family!='port-io':raise ValueError('--string-ports requires port-io')
         source=HERE/'string_port_driver.c'
@@ -196,6 +200,7 @@ try:
         names=('c_count_leaf1','c_count_leaf2') if args.family=='c-caller-registers' else ('protected_hint','plain_hint') if args.family=='fault-prefetch' else ('zx16_8','zx32_8','zx32_16','zx64_8','zx64_16') if args.family=='fault-movzx' else ('selected_leaf_1','selected_leaf_2') if args.family=='constant-calls' else ('caller_leaf1','caller_leaf2') if args.family=='caller-registers' else ('cfg32','cfg64') if args.family=='configured-cfg' else tuple('shared_load'+str(bits) for bits in (8,16,32,64)) if args.family=='shared-fixups' else ('sha256_state',) if args.family=='sha256' else ('avx2_state','avx2_shuffle') if args.family=='avx2' else ('indexed_frame_state',) if args.family=='indexed-frames' else ('cache_state',) if args.family=='cache' else ('saved_call','saved_stack_call','scalar_call64','scalar_call32','scalar_call32_extend','scalar_call_pointer','scalar_tail64','scalar_tail32') if args.family=='calls' else ('fence_state',) if args.family=='fences' else ('query_cpuid_pair',)
         if args.linked_entry_tails:
             fixture='asm_linked_entries.S';names=('cfg32','cfg64','cfg32_impl','cfg64_impl')
+        if args.phase_frames:fixture='asm_phase_frames.S';names=('phase_frame_state',)
         if args.constant_tables:fixture='asm_constant_tables.S'
         command('assemble',['llvm-mc-18','-triple=x86_64-pc-linux-gnu','-filetype=obj',
             ROOT/'tools/componentizer/plan/fixtures'/fixture,'-o',build/'calls.o'])
@@ -269,7 +274,7 @@ try:
     binding_pass=('ebpfos-percpu-storage,' if args.family in ('memory-choices','indexed-gs') else '')+('ebpfos-koperation-bindings,' if args.kop_bindings_plugin else '')
     # These families are closed test programs. Their computational helpers
     # are checked in the driver's context, retaining all real call bodies.
-    fixture_pass='internalize,' if args.family in ('fault-prefetch','fault-movzx','constant-calls','caller-registers','c-caller-registers','configured-cfg','shared-fixups','sha256','avx2','cache') else ''
+    fixture_pass='internalize,' if args.phase_frames or args.family in ('fault-prefetch','fault-movzx','constant-calls','caller-registers','c-caller-registers','configured-cfg','shared-fixups','sha256','avx2','cache') else ''
     fixture_options=['-internalize-public-api-list=write_closure_driver,closure_answer,closure_license'] if fixture_pass else []
     if args.family=='sha256' and not args.subprogram_plugin:
         raise ValueError('--subprogram-plugin is required for outlined SHA arithmetic')
@@ -585,6 +590,9 @@ try:
     if args.family=='indexed-frames':
         summary=json.loads((out/'summary.json').read_text())
         summary['observables']='bounded indexed private-frame bytes, overlapping writes, scalar byte swaps, qword-to-XMM transfer, SIMD byte shift, preserved carry/zero flags and signed 32/64-bit comparison conditions including overflow'
+        if args.phase_frames:
+            summary['instructions']=['CMP32ri8','CMP64ri8','JCC_1','JMP_1','SUB64ri8','SUB64rr','MOV64mr','XOR64rm']
+            summary['observables']='eight literal caller lengths (65,118,119,120,127,128,129,191), counter recurrence, correlated phase PHIs, guarded indexed qword stores and whole-frame byte checksum; separate native and BPF executions; variable-length stack subtraction remains rejected'
         (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     if args.family=='local-arithmetic':
         summary=json.loads((out/'summary.json').read_text())

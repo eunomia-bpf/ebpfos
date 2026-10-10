@@ -7,6 +7,7 @@ U owns routing.
 
 | Rule | Functions newly admitted | Differential test |
 |---|---|---|
+| Direct C argument ranges, exact SUB/CMP predicates and correlated phase PHIs in private-frame bounds | **0 new image admissions.** All 120: 29 definitions/47 aliases/44 unavailable, plus one new SHA-NI caller-qualified definition; no lost definitions. SHA-NI reaches the 512-byte stack limit; its C caller reaches unsupported stack arguments | 47 host methods pass, including overrun, unknown entry, changed-phase and stale-iteration refusals. Eight literal-length contexts: **1,024/1,024** separate native/BPF KVM matches; canonical stock admission. Variable-length representative retains stack-subtraction rejection |
 | Require assembled-source input for normal preparation; linked-only recovery is explicit | **0 new admissions.** Prevents the observed loss of ten definitions: all-120 restored input retains 29 definitions/47 aliases/44 unavailable and 66 source matches | Three host controls pass; normal old/new catalogs identical. Existing restored-object family: 1,024 native/BPF KVM matches; no new execution |
 | Completed WK named checks of MC file bodies | **19/19 lifted bodies compiled; 8 admitted, five more than WK `110731`:** `__fentry__`, `__sw_hweight32/64`, `ftrace_stub`, `ftrace_stub_graph`. Eleven bodies are unmeasured at prototypes/imports | Existing representative tests retained below; no new execution or per-rule attribution |
 | Withheld VPSHUFB trials: shared IR helper; constant-mask byte selection/BSWAP | **0 gains.** SHA RORX still exceeds 512 bytes; spills 66 → 106/97/95. All-120 MC counts unchanged: 29 definitions/47 aliases/44 unavailable | No execution or retained rule; scoped scheduling checks also fail (65–67 spills) |
@@ -18,6 +19,22 @@ completed `results/wk-20261010T132432Z/{assembly-report.json,auxiliary-functions
 and compares named verdicts with `results/wk-20261010T110731Z/`.
 These assembly admissions are auxiliary globals, outside the 20,965 original
 IR-body denominator; the whole-image delta is not attributed to this lane.
+
+[Correlated-frame raw](../../results/p-sparse-frame-20261010.tar.gz)/[CSV](correlated-frames-20261010.csv):
+`results/p-sparse-frame-20261010/` retains all-120 lifting, scoped WK `132432`
+stages for only the new definition and its actual C caller, host controls,
+failed diagnostic overlays and separate native/BPF KVM runs. LLVM 18.1.3;
+canonical IR/ELF/BTF read in place. Argument 3 `[64,65537)` comes from the
+actual guarded `sha256_finup_2x` call; its native caller separately establishes
+the upper register bits. Unknown calls retain the independent declaration.
+No whole-image backend/load run here; WK's next fresh preparation consumes
+the rule and supplies the headline. Latest completed replay `155611` has
+13,932 compiled/2,909 admitted/2,695 closed, no P-owned admission loss.
+Canonical `2d3e88d9f` admits the representative but lacks syscall test-run
+support; execution uses existing L1 `070ca0e24`, unchanged stock limits.
+The rejected variable-length and merged-call tests and the standalone
+jump-threading proxy crash are retained separately. The reported differential
+covers eight literal lengths, not general variable-stack admission.
 Canonical stock KVM/LLVM 18.1.3, unchanged limits; no original body executed.
 The later `results/wk-20261010T152947Z/assembly-report.json.gz` picked up
 restored source objects: **29 definitions/47 aliases/44 unavailable**.

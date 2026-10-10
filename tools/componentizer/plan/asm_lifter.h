@@ -61,6 +61,8 @@ struct FunctionRegisterABI {
   // One inline helper has one source site. Specialize only integer inputs
   // whose values are constants at that site; file-function ABIs stay generic.
   std::map<unsigned, ConstantInt *> constantInputs;
+  // Entry facts for variants rebound only to their proved direct C calls.
+  std::map<unsigned, ConstantRange> inputRanges;
   std::map<unsigned,unsigned> conditionOutputs; // LLVM flag-output constraint -> x86 condition code
   bool directionFlagClear=false; // System V C ABI; raw register callers must bind it.
 };

@@ -261,17 +261,54 @@ public:
       // fact about its narrow operand. Transfer that fact through the exact
       // integer operations, including their original modular arithmetic.
       // No no-wrap fact or native register extension is assumed.
-      std::function<ConstantRange(Value *,unsigned)> contextualRange =
-          [&](Value *value,unsigned depth)->ConstantRange {
-        auto known=ranges.getConstantRange(value,&instruction,false);
+      using Constraints=std::map<Value *,ConstantRange>;
+      std::function<ConstantRange(Value *,unsigned,BasicBlock *,BasicBlock *,const Constraints &)> contextualRange =
+          [&](Value *value,unsigned depth,BasicBlock *from,BasicBlock *to,const Constraints &constraints)->ConstantRange {
+        auto query=[&](Value *input) {
+          auto known=from?ranges.getConstantRangeOnEdge(input,from,to):
+              ranges.getConstantRange(input,&instruction,false);
+          if (auto found=constraints.find(input);found!=constraints.end())
+            known=known.intersectWith(found->second);
+          return known;
+        };
+        auto known=query(value);
         if (!depth) return known;
         auto *operation=dyn_cast<Instruction>(value);
         if (!operation || !value->getType()->isIntegerTy()) return known;
         auto operand=[&](unsigned index) {
-          return contextualRange(operation->getOperand(index),depth-1);
+          return contextualRange(operation->getOperand(index),depth-1,from,to,constraints);
         };
         std::optional<ConstantRange> transferred;
-        switch (operation->getOpcode()) {
+        if (auto *phi=dyn_cast<PHINode>(operation)) {
+          ConstantRange joined(known.getBitWidth(),false);
+          for (unsigned i=0;i<phi->getNumIncomingValues();++i) {
+            auto *predecessor=phi->getIncomingBlock(i);bool possible=true;
+            // Crossing a PHI changes dynamic SSA versions on backedges.
+            // Carry only immutable argument facts, then derive the selected
+            // incoming versions' constraints from the sibling outputs.
+            Constraints incoming;
+            for (const auto &[value,range]:constraints)
+              if (isa<Argument>(value)) incoming.emplace(value,range);
+            if (dominators.dominates(phi->getParent(),from?from:instruction.getParent()))
+              for (auto &peer:phi->getParent()->phis()) {
+                if (&peer==phi || !peer.getType()->isIntegerTy()) continue;
+                auto *input=peer.getIncomingValueForBlock(predecessor);
+                auto expected=query(&peer);
+                if (!expected.isFullSet()) {
+                  auto range=expected;
+                  if (auto found=incoming.find(input);found!=incoming.end()) range=range.intersectWith(found->second);
+                  incoming.insert_or_assign(input,range);
+                }
+                if (!expected.isFullSet() && expected.intersectWith(
+                    ranges.getConstantRangeOnEdge(input,predecessor,phi->getParent())).isEmptySet()) {
+                  possible=false;break;
+                }
+              }
+            if (possible) joined=joined.unionWith(contextualRange(phi->getIncomingValue(i),
+                depth-1,predecessor,phi->getParent(),incoming));
+          }
+          transferred=joined;
+        } else switch (operation->getOpcode()) {
         case Instruction::ZExt: transferred=operand(0).zeroExtend(known.getBitWidth());break;
         case Instruction::SExt: transferred=operand(0).signExtend(known.getBitWidth());break;
         case Instruction::Trunc: transferred=operand(0).truncate(known.getBitWidth());break;
@@ -285,7 +322,7 @@ public:
         }
         return transferred?known.intersectWith(*transferred):known;
       };
-      auto context=contextualRange(reference->offset,16);
+      auto context=contextualRange(reference->offset,16,nullptr,nullptr,{});
       context=context.add(ConstantRange(APInt(64,reference->bias)));
       range=range.intersectWith(context);
       if (range.isEmptySet() || range.getUnsignedMax().getActiveBits()>63 ||

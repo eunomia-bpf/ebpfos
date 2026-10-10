@@ -12,6 +12,67 @@ BUILD = Path(os.environ.get('ASM_FILE_BATCH_BUILD', '.build/p-asm-batch')).resol
 
 
 class AssemblyBatch(unittest.TestCase):
+    def test_source_call_ranges_qualify_phase_frame_variants_only(self):
+        with tempfile.TemporaryDirectory() as directory:
+            work=Path(directory)
+            fixture=HERE/'fixtures/asm_phase_frames.S'
+            subprocess.run(['llvm-mc-18','-triple=x86_64-pc-linux-gnu','-filetype=obj',
+                fixture,'-o',work/'fixture.o'],check=True,capture_output=True)
+            (work/'features.tsv').write_text('7 0\n')
+            (work/'catalog.json').write_text(json.dumps(dict(functions=[dict(
+                function='phase_frame_state',size=1,source_candidates=[dict(
+                object=str(work/'fixture.o'),nonrelocated_bytes_match=True)])])))
+            source="""target triple = "x86_64-pc-linux-gnu"
+declare i64 @phase_frame_state(i64,i64)
+define i64 @bounded(i64 %a,i64 %b) {
+ %masked=and i64 %a,127
+ %count=add i64 %masked,64
+ %r=call i64 @phase_frame_state(i64 %count,i64 %b)
+ ret i64 %r
+}
+define i64 @same(i64 %a,i64 %b) {
+ %masked=and i64 %a,127
+ %count=add i64 %masked,64
+ %r=call i64 @phase_frame_state(i64 %count,i64 %b)
+ ret i64 %r
+}
+define i64 @unbounded(i64 %a,i64 %b) {
+ %r=call i64 @phase_frame_state(i64 %a,i64 %b)
+ ret i64 %r
+}
+@escaped=global ptr @phase_frame_state
+"""
+            # Invalid entry ranges and a changed padding-mode path must never
+            # borrow the valid caller's bounds or another phase's counter.
+            for mode in ('valid','overrun','changed-phase','stale-iteration'):
+                text=fixture.read_text()
+                if mode=='overrun':text=text.replace('56(%rsp,%rax)','80(%rsp,%rax)')
+                if mode=='changed-phase':text=text.replace('.Lpad:\n addq $64,%rdi\n movl $2,%edx',
+                    '.Lpad:\n addq $256,%rdi\n movl $0,%edx')
+                if mode=='stale-iteration':text=text.replace('movq $0,%rdi\n movl $1,%edx',
+                    'movq $-1,%rdi\n movl $0,%edx')
+                (work/'fixture.S').write_text(text)
+                subprocess.run(['llvm-mc-18','-triple=x86_64-pc-linux-gnu','-filetype=obj',
+                    work/'fixture.S','-o',work/'fixture.o'],check=True,capture_output=True)
+                (work/'input.ll').write_text(source)
+                subprocess.run(['opt-18','-load-pass-plugin',BUILD/'batch.so',
+                    '-passes=ebpfos-asm-file-batch,verify',work/'input.ll','-S','-o',work/'prepared.ll'],
+                    check=True,capture_output=True,env=dict(os.environ,
+                    EBPFOS_ASM_FILES_CATALOG=str(work/'catalog.json'),
+                    EBPFOS_ASM_FILES_FEATURES=str(work/'features.tsv'),EBPFOS_ASM_FILES_IMAGE='none',
+                    EBPFOS_ASM_FILES_REPORT=str(work/'report.json')))
+                report=json.loads((work/'report.json').read_text());row=report['functions'][0]
+                self.assertFalse(row['lifted'],(mode,row))
+                self.assertEqual(report['caller_variants'],int(mode=='valid'),(mode,row))
+                ir=(work/'prepared.ll').read_text()
+                self.assertIn('call i64 @phase_frame_state(i64 %a',ir)
+                self.assertIn('@escaped = global ptr @phase_frame_state',ir)
+                if mode=='valid':
+                    self.assertEqual(row['rebound_c_call_sites'],2)
+                    self.assertEqual(row['caller_variants'][0]['argument_ranges'],
+                        [dict(argument=0,range='[64,192)')])
+                    self.assertEqual(ir.count('call i64 @__ebpfos_asm_call_phase_frame_state'),2)
+
     def test_relocatable_constant_contents_and_complete_accesses(self):
         with tempfile.TemporaryDirectory() as directory:
             work=Path(directory)
