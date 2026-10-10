@@ -1,36 +1,14 @@
 # proto-bpf-loop-four-tenth-group-20261010
 
-Recorded 2026-10-10 from `results/proto-bpf-loop-four-tenth-group-20261010`. Run date 2026-10-10 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Raw: `results/proto-bpf-loop-four-tenth-group-20261010`. Date, storage and raw availability: [inventory](INDEX.md).
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is proto bpf loop four tenth group 20261010. The commands, tables and diagnostics below define the recoverable scope.
+This continuation compares remainder-last four-visit loops at bounds 39, 40, 41 and 42, retaining captured bounded count, volatile command bytes and ordered recurrence visits. Clang/LLVM 18.1.3 uses BPF v3 and the saved overflow flag. The real KVM guest reports canonical Linux 7.1.8 `#10`, built October 6; stock verifier work limits are unchanged.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+The [admission CSV](proto-bpf-loop-four-tenth-group-20261010.admission.csv) preserves every load, work/state counter and failure tail. Bound 39 still admits; bounds 40, 41 and 42 exhaust processed work. Saved results report successful BPF checks for the admitted entry and separate native/oracle checks. Rejected entries have no BPF execution or JIT measurements. The tenth group is source arithmetic context for the observed boundary, not a proven cause of verifier state growth.
 
-Observed results (source statements, including failed attempts):
+The generic CSV retains the execution summary, code comparisons and scoped verifier logs. This locates a failure boundary for this fixture under its actual compiler output; it supplies no generic Linux bound, WK gain, concurrency/fault proof or performance result. This saved-data review ran no compiler or guest.
 
-- `proto-bpf-loop-four-tenth-group-20261010/checks.txt.gz`: libbpf: prog 'l40_guard_inline_entry': BPF program load failed: -E2BIG
-- `proto-bpf-loop-four-tenth-group-20261010/checks.txt.gz`: libbpf: prog 'l40_guard_inline_entry': failed to load: -E2BIG
-- `proto-bpf-loop-four-tenth-group-20261010/loop-code.json.gz`: [0].first_verifier_count_mask=
-- `proto-bpf-loop-four-tenth-group-20261010/loop-code.json.gz`: [0].first_negative_group_count=
-- `proto-bpf-loop-four-tenth-group-20261010/loop-code.json.gz`: [0].last_negative_group_count=
-- `proto-bpf-loop-four-tenth-group-20261010/results.json.gz`: verification.l40_guard_inline.statistics[0].total_states=36846
-- `proto-bpf-loop-four-tenth-group-20261010/results.json.gz`: verification.l41_guard_inline.statistics[0].total_states=36846
-- `proto-bpf-loop-four-tenth-group-20261010/results.json.gz`: verification.l42_guard_inline.statistics[0].total_states=36846
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 102 regular files and read 7 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
+CSV extracts: [proto-bpf-loop-four-tenth-group-20261010.001.csv](proto-bpf-loop-four-tenth-group-20261010.001.csv), [proto-bpf-loop-four-tenth-group-20261010.admission.csv](proto-bpf-loop-four-tenth-group-20261010.admission.csv).
 
 Reader inspection version: 9.
-
 Table format revision: 2.
-
-CSV extracts: [proto-bpf-loop-four-tenth-group-20261010.001.csv](proto-bpf-loop-four-tenth-group-20261010.001.csv).
