@@ -24,4 +24,6 @@ Test direct and lexical-block retained scopes, labels and type nodes through act
 
 ## Outlined predicate scope ownership
 
+The current source transformation is [3061e803](https://github.com/eunomia-bpf/ebpfos/commit/3061e803)'s [immutable record predicate lowering](immutable-record-sentinel-predicates.md); its debug repair is an instance of this metadata-ownership trap, not a separate admission route.
+
 On 2026-10-10, replacing only the subprogram and instruction locations of an LLVM CodeExtractor predicate left inlined variables and loop locations owned by its earlier scope. LLVM verification rejected the ACPI extraction. The existing `rebaseDebugSubprogram` remaps the full ownership graph and preserves the source debug inventory with the physical helper prototype. Bare-IR host controls also exposed a missing Debug Info Version flag; generating that flag keeps the new prototype from being discarded on re-read. Final host checks retain metadata and are idempotent; the real KVM control independently admits its outlined predicate. Evidence: `results/v-acpi-regression-20261010.tar.gz`, `outline-retry-0.log`, `record-test-outlining/fixed-object.log`, `record-test-final/` and `differential-complete/stock-verifier.log`; [analysis and CSV](../../experiments/v-verifier/ACPI-REGRESSION-20261010.md).
