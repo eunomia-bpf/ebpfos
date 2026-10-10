@@ -68,7 +68,7 @@ raw outputs compressed.
 | LS | assistant (assistant model) | Historical review extended through source `e9bd3a3d`: 233 complete reviewed lessons with trade-offs and evidence in [the grouped index](lessons.md); current compiler/runtime findings first, earlier unrelated workloads in short files; index edited by individual lines | [Current review/checks](history/2026-10-10-lessons-current-continuation.md), [ordered prior review](history/2026-10-10-lessons-end-state-review.md), [first review](history/2026-10-10-lessons-review.md) and [earlier continuation](history/2026-10-10-lessons-review-continuation.md); all 34 starting entries preserved; later concurrent source findings belong to subsequent reviews |
 | PX1 | assistant (assistant model) | Prototypes: components, switching and the runtime (live replacement, layout migration, effect ledger, waits, rollback, per-process views) | `experiments/proto/<name>/README.md` per prototype; lessons when they teach one |
 | PX2 | assistant (assistant model) | Prototypes: verification and code generation (largest core functions, code quality, dispatch cost, typed-pointer model gap, loops, stack) | Same |
-| PX3 | assistant (assistant model) | Prototypes: machine operations, entry and bootstrap; fifteen measured controls published, follow-up questions below | [PX3 measurements](#px3-prototypes) |
+| PX3 | assistant (assistant model) | Prototypes: machine operations, entry and bootstrap; sixteen measured controls published, follow-up questions below | [PX3 measurements](#px3-prototypes) |
 | H1 | assistant (assistant model) | Complete: 130 chronological pre-October problems; 70 new lesson files and 20 existing lessons extended with evidence and design trade-offs; grouped index updated by individual lines | [Problem collection](history/before-2026-10-problems.md); open obligations and unresolved historical diagnoses marked; 130 unique ordered entries, local links, commit citations and 87 historical document paths checked |
 | H2 | assistant (assistant model) | Completed October 1–6 problem collection: 23 new lessons and 19 existing lessons extended with era evidence, trade-offs and current rule locations | [80 dated problems, with open obligations marked](history/2026-10-01-to-06-problems.md); local links, commit references and chronology checked |
 | RW1–RW3, OM1, OM2 | — | Stopped; their documents stay as written | — |
@@ -77,7 +77,7 @@ raw outputs compressed.
 
 ## PX3 prototypes
 
-Fifteen controls measured and published individually on 2026-10-10. Native code
+Sixteen controls measured and published individually on 2026-10-10. Native code
 and entry carriers are confined to the experiments; these are prototype
 observations, not WK admission gains or whole-kernel execution claims.
 Every README gives its exact scope, image/compiler identity and compressed
@@ -100,12 +100,13 @@ raw path. Raw logs are compressed; inputs and images were read in place.
 | [Inherited IRQ/RCU state](../experiments/proto/inherited-irq-rcu/README.md) | 36,864 task/hard-timer calls preserve entry IRQ, explicit RCU nesting and preemption state. Hard IRQ protection exists with nesting zero; balanced local scopes admit, four unowned or unfinished scopes reject. |
 | [Message publication](../experiments/proto/message-publication/README.md) | Direct acquire-load/release-store fail Clang 18 BPF v3 selection. A stronger 58-instruction/299-byte component and native acquire/release show zero stale reads; deliberately reversed publication exposes 7,164/807 native/compiled stale reads. Compiler-order-only x86 controls are also clean, so they do not distinguish barrier fidelity. |
 | [Barrier scratch contention](../experiments/proto/barrier-scratch-contention/README.md) | 21 million native/compiled locked operations preserve values. Four-worker shared versus isolated median costs are 50.612/6.170 ns native and 53.441/13.863 ns compiled; adjacent distinct words also contend. A 19-instruction/98-byte component retains its locked instruction. |
+| [Stack barriers and nested entry](../experiments/proto/stack-barrier-entry/README.md) | Six instructions/51 JIT bytes retain a stack barrier; 2,074 actual hard-timer interruptions with the compiled word live preserve values. Shared-word control exposes 2,104 outer errors. OR-by-zero loses the verifier index range; compiled/native `smp_mb` median calls are 32.367/20.110 ns including carrier work. |
 
 Next prototype questions: loading earlier than the measured pre-workqueue
 point, and the extra BTF/kfunc prerequisites of typed components; actual
 task-register typing and user writes at syscall entry; hard interrupts over
 nonzero explicit RCU nesting and protected-pointer access; actual NMI arrival
-during a GS entry sequence; stack-local locked barriers versus native
-`smp_mb` and their nested-entry contracts; acquire/release controls on a weaker
+during a GS entry sequence; stack barriers in adaptive private-stack program
+types and NMI nesting; acquire/release controls on a weaker
 memory model. These are still open and should remain small controls, with the raw
 limitations stated.

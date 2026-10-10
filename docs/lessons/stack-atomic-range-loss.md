@@ -1,0 +1,28 @@
+# A value-preserving stack atomic lost its verifier range
+
+The [stack-barrier prototype](../../experiments/proto/stack-barrier-entry/README.md)
+measured stock admission in KVM on 2026-10-10. Clang 18.1.3 BPF v3 retained
+`__sync_fetch_and_add(&local, 0)` for both ordinary and volatile initialized
+64-bit locals and selected atomic OR-by-zero. Both six-instruction programs
+admitted and returned their input values during execution.
+
+The actual verifier log nevertheless changed `fp-8=scalar(...)` to
+`fp-8=mmmmmmmm` at the atomic. Reload returned `scalar()` without the earlier
+bounds. A matched control used `len & 7` as an eight-byte global's index:
+without the atomic it admitted; with the atomic it rejected at pointer addition
+with `unbounded min value`. The intended rejection is retained in
+`results/px3-stack-barrier-20261010-05/bpf/range-negative.log.gz`; the full
+verifier logs are in that run's compressed guest archive. It was not executed.
+
+Inference: stock admission of a barrier operation does not promise retention
+of the abstract value stored at its destination. Reusing a live index saves
+scratch storage but can lose the proof needed by later accesses. Separate
+initialized scratch costs a stack slot and preserves that source value's
+independent proof; faithfully preserving ordering remains a distinct compiler
+obligation. Adding a runtime bound solely to obtain admission would not answer
+that obligation. No verifier or product compiler was changed here.
+
+Current requirements are [Design P3/P4 and Performance](../design.md), with
+idiom ownership in [Implementation](../implementation.md). These bounded
+controls establish a toolchain fact, not a general barrier lowering or ordering
+proof. [LLVM fence selection](llvm-fence.md) records the separate backend gap.
