@@ -2,7 +2,7 @@
 
 Recorded 2026-10-10 from `results/v-varargs-fixed-20261010`. Run date 2026-10-10 (name); lane V. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is v varargs fixed 20261010. The commands, tables and diagnostics below define the recoverable scope.
+This argument-ABI run records selected Linux code-generation diagnostics and a separate executed variadic fixture. The after variants of unix98_pty_init, vcs_init and chr_dev_init compile past the previous too-many-arguments failures; device_create still fails at device_create_groups_vargs. No Linux-body admission or execution is recorded for these scoped compiler results. The separate fixed-parameter fixture exercises pointer/scalar fixed arguments, integer variadic values, va_start, va_arg, va_copy and repeated initialization through independently verified configure/capture exports. Saved native/eBPF KVM comparisons report matching outputs. The CSV preserves actual source, image/tool facts, host exclusions and residual failures. These fixture observations do not establish arbitrary variadic ABI support or a containing WK delta. This lane reads saved output only.
 
 Recorded command/input/tool observations:
 

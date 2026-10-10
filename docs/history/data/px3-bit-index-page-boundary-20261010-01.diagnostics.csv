@@ -1,0 +1,10 @@
+member,source_line,record,key,value
+px3-bit-index-page-boundary-20261010-01/guest-logs-recovered.tar.gz:kernel.log,1,guest_record,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+px3-bit-index-page-boundary-20261010-01/guest-logs-recovered.tar.gz:kernel.log,360,guest_record,text,[    0.528177] PX3_BIT_SETUP online_cpus=4 mapped=1 guard_present=0 operand_offset=4088 page_size=4096 setup_errors=0
+px3-bit-index-page-boundary-20261010-01/guest-logs-recovered.tar.gz:kernel.log,937,guest_record,text,[    0.684416] PX3_BIT_RESULT cases=576 interrupts=288 faults=128 successes=448 changes=64 failures=0
+px3-bit-index-page-boundary-20261010-01/guest-logs.tar.gz,0,original_read_error,error,ReadError('unexpected end of data')
+px3-bit-index-page-boundary-20261010-01/archive-recovery.json.gz,0,owner_recovery,removed_notices,1
+px3-bit-index-page-boundary-20261010-01/archive-recovery.json.gz,0,owner_recovery,gzip_crc,passed
+px3-bit-index-page-boundary-20261010-01/archive-recovery.json.gz,0,owner_recovery,original_error,EOFError:Compressed file ended before the end-of-stream marker was reached
+px3-bit-index-page-boundary-20261010-01/guest-logs-recovered.tar.gz,0,recovered_archive_check,full_gzip_checksum_and_tar_read,passed
+px3-bit-index-page-boundary-20261010-01/linux-summary.txt.gz,0,guest_exit,text,PX3_EXIT=0

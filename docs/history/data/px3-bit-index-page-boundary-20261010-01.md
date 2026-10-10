@@ -1,25 +1,11 @@
-# px3-bit-index-page-boundary-20261010-01
+# Native bit-string indexing at a mapped page boundary
 
-Recorded 2026-10-10 from `results/px3-bit-index-page-boundary-20261010-01`. Run date 2026-10-10 (name); lane PX3. Storage and raw availability are recorded in the [inventory](INDEX.md).
+This record analyzes `results/px3-bit-index-page-boundary-20261010-01/`. The [case CSV](px3-bit-index-page-boundary-20261010-01.cases.csv) preserves recovered per-case inputs, values, carry/fault observations, guards, execution context and timings. The [diagnostic CSV](px3-bit-index-page-boundary-20261010-01.diagnostics.csv) records setup, the aggregate result, guest exit, original archive error and recovery metadata. Storage and raw status are in the [inventory](INDEX.md).
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is px3 bit index page boundary 20261010 01. The commands, tables and diagnostics below define the recoverable scope.
+A native KVM module compares register BT, memory BT and memory BTS using signed indices around word boundaries. The memory operand lies in the final word of a mapped page, with a readable predecessor word and an absent next-page guard. Task and actual hard-timer contexts exercise the same forms. The captured guest is Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63, built with GCC 13.3.0 and GNU ld 2.42.
 
-Recorded command/input/tool observations:
+Register indexing wraps within its operand. Negative memory indices select the preceding word; in-word indices select the operand word; indices beyond that word fault into the guard page. Successful BTS cases preserve the recorded selected bit update. Faulting memory cases retain the observed words, and the fault-path carry sentinel is supplied by exception recovery rather than an architectural carry result. The case tables agree with the recovered aggregate's case/fault totals, and every recorded guard/context/timeout check passes. The guest reports zero failures and exit zero. These timings are guest observations, not isolated instruction costs.
 
-- Inspection scope: `inspection stopped: ReadError('unexpected end of data')`.
+The original `guest-logs.tar.gz` stops with an unexpected-end read error; its declared kernel member cannot be read completely. The [initial extract](px3-bit-index-page-boundary-20261010-01.001.csv) preserves that failure. The owner subsequently retained the original and published `guest-logs-recovered.tar.gz` with recovery metadata reporting removal of a serial notice. This review reads the recovered gzip through its checksum and complete tar enumeration, then checks case-key uniqueness and consistency with its aggregate. No complete byte equality with the damaged original is asserted, and no guest was rerun. The publication supplies the key data while preserving the original transport failure.
 
-No admission or execution outcome was recoverable from the selected retained text. The extract records the available input/storage facts; it cannot support a successful experiment claim.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 0 regular files and read 1 selected text members. Images, IR, BTF and objects were not copied. Log extracts use bounded head/tail previews; the CSV coordinates refer to those previews. They preserve key observations rather than large raw logs.
-
-Key-data format revision: 2.
-
-Reader inspection version: 1.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- No regular raw files were inspected; excluded targets and absent raw supply no execution evidence.
-
-CSV extracts: [px3-bit-index-page-boundary-20261010-01.001.csv](px3-bit-index-page-boundary-20261010-01.001.csv).
+The conclusion remains confined to the captured native input grid: memory bit-string indices affect the address as well as the within-word bit, unlike register forms. Correct compiler lifting must preserve that distinction and the observed recovery behavior. This fixture exercises no BPF compiler lowering, admission, compiled component or concurrent atomicity proof. Raw remains retained because it is younger than a day.
