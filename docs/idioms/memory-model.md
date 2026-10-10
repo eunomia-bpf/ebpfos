@@ -1,5 +1,12 @@
 # Memory model — operator decision, 2026-10-10
 
+**Decision (operator, 2026-10-10): option (b)**, a generic, upstreamable
+verifier rule that checks the stored value and its lifetime as well as the
+destination field and the writer's authority. Next: the decisive control
+at the end of this page. If it admits any wrong-value, incompatible-pointee,
+unauthorized or expired-reference store, (b) fails and the question returns
+to the operator.
+
 **Recommendation: consider (b), including lifetime and writer-authority checks,
 as an explicit design change. No implementation is authorized yet.** It changes
 P3's unchanged-verifier requirement; (c) and (d) also conflict with the current

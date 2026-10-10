@@ -33,7 +33,10 @@ starting, and add an entry in the same commit when you hit a new one.
 ## Safety invariant
 
 - Never weaken verifier semantics and never build a project-specific verifier,
-  interpreter, JIT or code cache. Kernel changes are limited to the
+  interpreter, JIT or code cache. The one approved verifier extension is the
+  generic, upstreamable typed-pointer-store rule in `docs/idioms/memory-model.md`
+  (operator, 2026-10-10); it only adds checks and changes no budget. Other
+  kernel changes are limited to the
   policy-free L1 substrate in `docs/design.md` and should be upstreamable.
   Raising verifier budgets, forking verifier analyses, or rewriting bytecode
   to hide structure from the verifier is not a fix for a rejection.

@@ -23,7 +23,7 @@ the property, the hard part, and the decision that answers it.
 |---|---|---|---|
 | P1 | **All code is eBPF** (except KOperations) | Assembly, privileged instructions, hardware entry, context switch; the verifier and JIT themselves | Inline and file assembly is lifted per instruction (LLVM MC); instructions with no eBPF meaning are KOperations, one per opcode; entry, switch and the verifier/JIT are compiled like everything else |
 | P2 | **Automatic** | Kernel C was not written for a verifier | Only generic compiler rules keyed by IR, BTF and kernel idioms; no per-function cases, no hand or AI rewriting, no generator scripts on the product path |
-| P3 | **Statically verified** | Kernel idioms the verifier cannot follow (locks, allocation and ownership, lists and container-of, per-CPU, RCU, user copies, tagged pointers, unbounded loops, field writes) | Each idiom is lowered to a form the stock verifier already understands, with a written soundness argument and pilots (`docs/idioms/`); no runtime checks as a path to admission; verifier rules and limits unchanged |
+| P3 | **Statically verified** | Kernel idioms the verifier cannot follow (locks, allocation and ownership, lists and container-of, per-CPU, RCU, user copies, tagged pointers, unbounded loops, field writes) | Each idiom is lowered to a form the verifier checks (the stock verifier plus one generic, upstreamable rule for typed pointer stores; see Verification), with a written soundness argument and pilots (`docs/idioms/`); no runtime checks as a path to admission; verifier limits unchanged |
 | P4 | **Semantically equal to the Linux it came from** | Lifted instruction semantics, idiom lowerings, the memory model (atomics, barriers, RCU ordering) | Every lowering preserves the source's observable behavior and ordering; differential tests compare against the same Linux built natively, run separately as an oracle |
 | P5 | **Components: discovered, composed, safely replaceable at run time** | Shared types across components, live state, many versions, calls and waits in flight, references to old code, switching the components the switch itself uses | Components by field ownership and ops tables; linking by BTF type and type version; the switching rules in "Safety" (verified before switch, abstract state preserved, whole-call epochs, rebound entries, restartable waits, rollback) |
 | P6 | **Performance close to native** (see Performance) | Cross-component calls, lost cross-component inlining, verification and load time at kernel scale, memory | Calls inside a component are direct BPF calls; calls across components are bound at publication to direct calls; inlining and linking happen inside components; verification is per component and cached by content |
@@ -113,12 +113,26 @@ All of this is compiler code (LLVM passes in C++, libbpf's C API for BTF).
 
 ### Verification
 
-The stock verifier checks every program. Admission comes only from static
+The stock verifier, extended by one generic rule for typed pointer stores,
+checks every program. Admission comes only from static
 proof: type information the compiler loses is carried or recovered from BTF,
 and each kernel idiom has a lowering whose soundness is argued in
 `docs/idioms/<idiom>.md` and shown on real functions. Pointers that enter a
 component's entry are typed by the entry's context and BTF signature, and the
 callers that supply them are verified components or hardware entries.
+
+**Memory model** ([decision](idioms/memory-model.md), operator 2026-10-10).
+Kernel code loads pointers from objects and writes through them. Pointers
+loaded from BTF-typed objects therefore stay typed, and the one verifier
+extension checks every pointer store: the stored value must be a pointer of
+the field's BTF pointee type (or NULL where the field allows it), in the
+field's address space, backed by a live reference, RCU scope or ownership
+transfer wherever the verifier models one; and a function writes only the
+fields in its write-authority set, which L1 checks. The rule only adds
+checks, is generic and upstreamable, and changes no verifier budget. Object
+lifetime beyond what the verifier models follows the Linux source's own
+locking, RCU and reference-count discipline, which compilation preserves
+(see "What is proven, and how").
 
 ### Execution
 
@@ -142,7 +156,7 @@ any component's code, nor because a component is switched while the system
 runs. Four properties, all established before a component runs:
 
 1. **Memory safety.** Every access stays within a known type and bounds; the
-   stock verifier proves it per component.
+   verifier (stock plus the typed-store rule) proves it per function.
 2. **Termination.** Every loop is proven to finish; loops without a provable
    bound run as bounded steps the runtime re-enters.
 3. **Component boundaries.** A component writes only the fields its
@@ -191,7 +205,8 @@ lowering (P4) and on differential tests against native Linux run separately.
 
 | Property | Established by |
 |---|---|
-| Memory safety and termination of every function | The stock verifier, assuming the contracts of the trusted primitives |
+| Memory safety and termination of every function | The verifier (stock plus the typed-store rule), assuming the contracts of the trusted primitives |
+| Object lifetime | Checked where the verifier models it (references, RCU scopes, ownership transfer); otherwise it follows the Linux source's own discipline, which compilation preserves; not proven in general |
 | Switching protocol: whole-call versions, no use of retired code or data, effect ledger rebinding and reversal, rollback, one type version per epoch | A formal model and proof built on the calculus of dynamic composition of Cordis (revertible effects, reactive coeffects), extended with concurrent in-flight calls and quiescence, versioned shared state with migration, and verifier-proven components |
 | Migrations | One theorem over the migration generator: for every supported layout change (add, remove, reorder, rename, widen), the generated migration preserves every retained field's value and sets declared defaults |
 | KOperations | Per-operation proof that the emitted instruction implements the semantics its proof sequence states |
