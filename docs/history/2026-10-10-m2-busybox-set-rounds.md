@@ -11948,3 +11948,16 @@ CSV. Its saved readable-source pair does not exercise fault recovery. Raw
 waits for 16:44:21 UTC. The cursor record is already pushed and reaches
 16:25:14 UTC; there is no uncovered aged run or eligible unheld raw at check.
 M2 launched no execution. CORE/STATUS remain joined to completed WK `132432`.
+
+## Cursor regression raw retired — 2026-10-10 16:26 UTC
+
+The [short analysis/CSVs](data/v-cursor-member-regression-20261009.tar.gz.md)
+and recovered source/schema extract were pushed before the actual cutoff.
+Raw is removed; retirement and hand-edited INDEX/inventory lines are pushed
+in `413498631`. Earlier failures and the completed saved pair remain separate.
+No uncovered aged run or eligible unheld raw remains; next cutoff is the
+prepared P fault-load archive at 16:44:21 UTC. M2 ran no compiler or guest.
+WK's completed `155611` prior-plugin comparison preserves canonical `132432`.
+M2 independently matches the saved named delta and identical graph; core
+remains 73 admitted/59 closed. Short CORE/STATUS comparison is prepared in
+`/tmp/m2-155611-comparison-prepare.py`, pending WK's analysis/CSV publication.
