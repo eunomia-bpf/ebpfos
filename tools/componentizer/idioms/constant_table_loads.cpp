@@ -68,11 +68,12 @@ std::optional<Table> fieldTable(LoadInst &load) {
 }
 // A row or record address can be formed separately from the final cell
 // address. Recover the complete byte offset, rather than interpreting the
-// last GEP's spelling as a new allocation. Only dense homogeneous integer
-// storage is folded here; padding and mixed fields keep their source loads.
+// last GEP's spelling as a new allocation. Dense homogeneous scalar storage
+// is folded here; padding and mixed fields keep their source loads.
 std::optional<Table> storageTable(LoadInst &load, const DataLayout &layout) {
   Type *scalar = load.getType();
-  if (!scalar->isIntegerTy() || scalar->getIntegerBitWidth() > 64 ||
+  bool pointer = scalar->isPointerTy() && scalar->getPointerAddressSpace() == 0;
+  if ((!pointer && (!scalar->isIntegerTy() || scalar->getIntegerBitWidth() > 64)) ||
       load.isVolatile() || load.isAtomic() || load.getPointerAddressSpace())
     return std::nullopt;
   auto bytes = layout.getTypeAllocSize(scalar);
@@ -103,15 +104,16 @@ std::optional<Table> storageTable(LoadInst &load, const DataLayout &layout) {
   // that view's exact modular byte arithmetic; flatten below checks the real
   // initialized storage, including every field offset and any padding.
   Table result{nullptr, stride, {}, {}, {}, false};
-  unsigned cells = isPowerOf2_64(scalar->getIntegerBitWidth()) ?
+  unsigned cells = !pointer && isPowerOf2_64(scalar->getIntegerBitWidth()) ?
       64 / scalar->getIntegerBitWidth() : 1;
   // A structural check ties every flattened cell to its actual LLVM storage
-  // offset. No padding, partial loads, pointer fields or byte reinterpretation.
+  // offset. No padding, partial loads, mixed fields or byte reinterpretation.
   auto flatten = [&](auto &&self, Constant *value, unsigned nesting) -> bool {
     if (!value || nesting > 32 || result.values.size() >= 32 * cells) return false;
     Type *type = value->getType();
     if (type == scalar) {
-      if (!isa<ConstantInt>(value)) return false;
+      SmallPtrSet<Constant *, 8> seen;
+      if (pointer ? !dataPointer(value, seen) : !isa<ConstantInt>(value)) return false;
       result.values.push_back(value); result.reachable.push_back(true); return true;
     }
     auto *array = dyn_cast<ArrayType>(type);

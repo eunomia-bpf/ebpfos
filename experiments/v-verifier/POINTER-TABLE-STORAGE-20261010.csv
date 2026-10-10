@@ -1,0 +1,153 @@
+kind,metric,value,detail
+scoped stock,before:rc,-13,
+scoped stock,before:errno,13,
+scoped stock,before:stage,load,
+scoped stock,before:load_instructions,33,
+scoped stock,before:global_functions,0,
+scoped stock,before:processed_instructions,17,
+scoped stock,before:named_global_success,False,
+scoped stock,after:rc,0,
+scoped stock,after:errno,22,
+scoped stock,after:stage,load,
+scoped stock,after:load_instructions,56,
+scoped stock,after:global_functions,2,
+scoped stock,after:processed_instructions,91,
+scoped stock,after:named_global_success,True,
+compiler rule,pointer_table_loads,1,dense homogeneous pointer leaves; 32-cell storage limit unchanged
+compiler rule,actual_pointer_storage,"<{ptr,ptr,ptr,[21 x ptr]}>",192 bytes; GEP source view [24 x ptr]
+compiler rule,integer_table_loads,0,target i32 tables remain actual reads
+differential,paired_cases,32768,
+differential,differences,0,
+differential,distinct_effective_inputs,12288,
+differential,distinct_effective_selectors,48,
+differential,valid_map_opcode_pairs,6144,
+differential,nonnull_table_opcode_pairs,768,
+differential,distinct_results,"[0,1081344,1084928,1085056,1085184,1085312,1085440,1093632]",
+differential,first_argument_range,"[0,255]",
+differential,input_seed_stride,1,
+differential,vcpus,4,
+differential,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage,
+differential,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b,
+differential,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,
+differential,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,
+differential,plugin_sha256,5ae111a9d494996f0ad4335eb71125fafd0796f36df282e12f4687fefb09badf,
+differential,reporting_failure,WK retired the temporary compiler before the runner final plugin hash read,
+differential,recovery,Complete native/BPF serial lines compared offline; plugin identity recovered from retained WK compiler/subprograms.so.gz; neither KVM arm rerun,
+differential,full_input_and_result_lines_identical,32768,raw logs retain all five input words; committed cases CSV retains effective first two i8 values
+differential,native_build,Linux 7.1.8 #10,native Linux run separately; canonical linked IR function
+differential,bpf_execution_build,Linux 7.1.8-00303-g48cdc9785170 #108,scoped admission is also independently checked on canonical #10
+native source,identical,True,
+native source,source_sha256,c117075fc04966dad9d5614d546b415025f18d33bc67cc479aa50198f09fcbb1,
+native source,native_sha256,c117075fc04966dad9d5614d546b415025f18d33bc67cc479aa50198f09fcbb1,
+native source,normalization,"function instructions with debug attachments, debug intrinsics and printed comments removed",
+host diagnostic,host-pointer:pointer_loads,7,
+host diagnostic,host-pointer:host_pairs,102,
+host diagnostic,host-pointer:exclusions,"[""mixed"",""padding"",""capacity"",""mutable"",""weak"",""tls"",""external_init"",""undef"",""poison"",""function"",""inttoptr"",""volatile"",""atomic"",""partial"",""unaligned"",""unaligned_constant"",""address_space"",""pointer_space""]",
+host diagnostic,host-pointer:differences,0,
+host diagnostic,host-pointer:repeat_stable,True,
+host diagnostic,host-pointer:native_unchanged,True,
+host diagnostic,host-integer:host_pairs,1802,
+host diagnostic,host-integer:folded_loads,11,
+host diagnostic,host-integer:exclusions,5,
+host diagnostic,host-integer:modular_addresses,True,
+host diagnostic,host-integer:scalar_limit_words,32,
+host diagnostic,host-integer:predicate_projection,True,
+host diagnostic,host-integer:scalar_word_masks,True,
+host diagnostic,host-integer:native_unchanged,True,
+host diagnostic,host-integer:idempotent,True,
+host diagnostic,host-integer:stock_admission_claim,False,
+host diagnostic,host-nested:host_pairs,181,
+host diagnostic,host-nested:nested_pointer_loads,4,
+host diagnostic,host-nested:nested_integer_loads,1,
+host diagnostic,host-nested:chained_lookup_indices_retained,True,
+host diagnostic,host-nested:modular_and_cross_row_addresses,True,
+host diagnostic,host-nested:implicit_trailing_zero,True,
+host diagnostic,host-nested:narrow_signed_indices,True,
+host diagnostic,host-nested:exclusions,9,
+host diagnostic,host-nested:native_unchanged,True,
+host diagnostic,host-nested:idempotent,True,
+host diagnostic,host-nested:stock_admission_claim,False,
+host diagnostic,host-original:pointer_origins_preserved,True,
+host diagnostic,host-original:scalar_values_preserved,True,
+host diagnostic,host-original:modular_gep_indices_preserved,True,
+host diagnostic,host-original:host_comparisons,39,
+host diagnostic,host-original:source_index_based_null_test_preserved,True,
+host diagnostic,host-original:mutable_weak_volatile_atomic_and_undefined_objects_excluded,True,
+host diagnostic,host-original:actual_allocation_preserved_through_array_views,True,
+host diagnostic,host-original:function_tables_excluded,True,
+host diagnostic,host-original:native_unchanged,True,
+host diagnostic,host-original:idempotent,True,
+host diagnostic,host-original:packed_integer_host_cases,867,
+host diagnostic,host-original:packed_selection_limit,32,
+host diagnostic,host-original:packed_capacity_partial_volatile_atomic_excluded,True,
+host diagnostic,host-original:stock_admission_claim,False,
+host diagnostic,host-selected:host_pairs,146,
+host diagnostic,host-selected:excluded,8,
+host diagnostic,host-selected:idempotent,True,
+host diagnostic,host-selected:native_unchanged,True,
+WK162136 candidate,id,20936,
+WK162136 candidate,compiled,True,
+WK162136 candidate,admitted,False,
+WK162136 candidate,closure_complete,False,
+WK162136 candidate,verifier_class,memory_bounds,
+WK162136 candidate,verifier_message,"invalid access to map value, value_size=192 off=2040 size=8",
+WK162136 delta,compiled:net,32,
+WK162136 delta,compiled:gained,"[""__arg_track_join"",""__simple_unlink"",""arg_merge_offsets"",""bpf_get_inode"",""bpf_mkdir"",""bpf_mkobj_ops"",""bpf_symlink"",""build_open_how"",""fill_from_stack"",""fsstack_copy_attr_all"",""inode_set_ctime_current"",""inode_set_ctime_to_ts"",""inode_update_time"",""kernfs_refresh_inode"",""make_bad_inode"",""nullfs_fs_fill_super"",""proc_pid_make_inode"",""proc_setup_self"",""proc_setup_thread_self"",""pseudo_fs_fill_super"",""ramfs_mknod"",""ramfs_symlink"",""rtc_ktime_to_tm"",""setattr_copy"",""shmem_mknod"",""shmem_setattr"",""shmem_truncate_range"",""simple_fill_super"",""simple_inode_init_ts"",""simple_link"",""simple_rename_timestamp"",""tracefs_get_inode""]",
+WK162136 delta,compiled:lost,[],
+WK162136 delta,admitted:net,6,
+WK162136 delta,admitted:gained,"[""acpi_is_pnp_device"",""build_open_how"",""copy_cpu_funcs"",""in_gate_area"",""set_sched_topology"",""topology_reset_possible_cpus_up""]",
+WK162136 delta,admitted:lost,[],
+WK162136 delta,closure_complete:net,3,
+WK162136 delta,closure_complete:gained,"[""build_open_how"",""copy_cpu_funcs"",""topology_reset_possible_cpus_up""]",
+WK162136 delta,closure_complete:lost,[],
+WK acceptance,containing_full_run_delta,pending,next whole-image run containing this rule; no V full round launched
+canonical reference,linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea,/workspaces/canonical/20261006-2d3e88d9f/
+canonical reference,vmlinux.btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798,/workspaces/canonical/20261006-2d3e88d9f/
+canonical reference,image.bzImage,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,/workspaces/canonical/20261006-2d3e88d9f/
+canonical reference,p-source-table.tsv,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f,/workspaces/canonical/20261006-2d3e88d9f/
+canonical reference,source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798,/workspaces/canonical/20261006-2d3e88d9f/
+tool identity,source_key,f546addfb2415b33f0bb52a6242a17b3a493e1516248a7b4722fdc06e5d16ce1,frozen WK162136 stages; only tables.so replaced
+tool identity,git,482b7191594bdb3e92f65ae72b1784434c1a2be8,
+frozen tool,clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49,raw/frozen-compiler/clamp.so.gz
+frozen tool,roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c,raw/frozen-compiler/roundtrips.so.gz
+frozen tool,tables.so,04dfde2148a23e005f5d14f2bc6a31c6a4631ded417ebea134ea38f34525fc17,raw/frozen-compiler/tables.so.gz
+frozen tool,types.so,eb91076ed1281152ca4cd5887bcbb5c0455baa97f6992785f23bba8c21809230,raw/frozen-compiler/types.so.gz
+frozen tool,memory.so,0199bababd227f70013d6f06f2c2b946bc7e83c14b7148b0cb67cdf194860b93,raw/frozen-compiler/memory.so.gz
+frozen tool,returns.so,87a5ab519d6e5146352e1ac8b5be6bb820303f0fb306c221ccfaff9bdf12937c,raw/frozen-compiler/returns.so.gz
+frozen tool,scalar-switches.so,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a,raw/frozen-compiler/scalar-switches.so.gz
+frozen tool,fences.so,b97e8f36e7e295de1fbac8809c424ff81b1f8a9e11d1413e85e7fa5cc1ae6a23,raw/frozen-compiler/fences.so.gz
+frozen tool,kop-bindings.so,43728616bcf14224736aae3f2416b2c0958fc911eff3115c5914f633a5ec0f7c,raw/frozen-compiler/kop-bindings.so.gz
+frozen tool,loader,228f9723013f3be899e99ff582287cf53aaab4f35830cfd051ac855c1091f805,raw/frozen-compiler/loader.gz
+frozen tool,linker,ffabe1d2a17100565608a817710747afaa97bbef8ca5d234f367526cb0da8c86,raw/frozen-compiler/linker.gz
+frozen tool,asm-files.so,eebb7812996baf5e09d315082574bd5295e37e8cb861dfe3173565e9abeb341b,raw/frozen-compiler/asm-files.so.gz
+frozen tool,wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784,raw/frozen-compiler/wide-integers.so.gz
+frozen tool,loop-counts.so,fcdfd7aa2c4b9b276eff11a330984bfa65d2b701e06ada0ade92c848f1b9fc7a,raw/frozen-compiler/loop-counts.so.gz
+frozen tool,cttz.so,bb763a84bab88aab597b7950349d1d3bd1aeff2e015ae4942b83cedddcb61650,raw/frozen-compiler/cttz.so.gz
+frozen tool,bindings.so,5caaffbc49d242b7bb37586d8237b69e6deac45ecf6c468415f9fe8072a030ef,raw/frozen-compiler/bindings.so.gz
+frozen tool,arg-packets.so,8e331149e5835d5cde7c1c5a95e2fced2f97cb3991dfc4f15165a8ea83d91d43,raw/frozen-compiler/arg-packets.so.gz
+frozen tool,subprograms.so,5ae111a9d494996f0ad4335eb71125fafd0796f36df282e12f4687fefb09badf,raw/frozen-compiler/subprograms.so.gz
+frozen tool,offsets.so,31006ca3d2f8522555aeb665a9a47c5e59b1091a67851e2b639af9aff1c9617e,raw/frozen-compiler/offsets.so.gz
+frozen tool,abi.so,f7db67d355ca6370aa62e161dcc10c9be4aeda07a6aca15b31321c657d43d081,raw/frozen-compiler/abi.so.gz
+frozen tool,induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f,raw/frozen-compiler/induction.so.gz
+frozen tool,result-codec,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55,raw/frozen-compiler/result-codec.gz
+frozen tool,units,b577df71a173b53a0edf6d3a71ac1eca6521deeeacca4927350479726a117b74,raw/frozen-compiler/units.gz
+frozen tool,driver,846bde61bf0d71b405c78526610470f21ec8cc621ede04823be8c65eccba653f,raw/frozen-compiler/driver.gz
+frozen tool,rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47,raw/frozen-compiler/rounded.so.gz
+frozen tool,bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6,raw/frozen-compiler/bounds.so.gz
+frozen tool,assembly.so,3c0e8e8e973660bd2549cd3073d1c6c049ec6181201a3b011927da811bf5bf13,raw/frozen-compiler/assembly.so.gz
+frozen tool,identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3,raw/frozen-compiler/identities.so.gz
+frozen tool,sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f,raw/frozen-compiler/sections.so.gz
+frozen tool,scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39,raw/frozen-compiler/scaled.so.gz
+new tool,tables.so,dd59bafb4e7a646abd3d790f44dd94ff2d12b067c1baff0e3b18ff1440d28568,
+source ID correction,old_WK_id,20930,
+source ID correction,new_prepared_function_at_old_id,read_current_timer,
+source ID correction,correct_new_WK_id,20936,
+source ID correction,function,inat_get_xop_attribute,
+source ID correction,wrong_unit_compiled,False,
+source ID correction,wrong_unit_loaded,False,
+source ID correction,wrong_unit_executed,False,
+failed host fixture,initial,IR global/function name collision,host-pointer-initial/assemble.log; corrected before comparison
+failed host fixture,native check,expected JSON from target-gated no-op,host-pointer-native-attempt; corrected assertion; no product change
+raw archive,path,results/v-pointer-table-storage-20261010.tar.gz,
+raw archive,bytes,10746922,
+raw archive,sha256,550f9c4ee57074f3bc2d0dfb048fd9619288a8eb34cb3259c12feea93be56589,

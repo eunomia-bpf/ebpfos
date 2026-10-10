@@ -37,6 +37,14 @@ All constant and variable byte offsets must be multiples of the cell stride.
 The same 32-word selection budget applies. This flattening excludes mixed
 records, partial scalar loads and misaligned offsets.
 
+The dense-storage check also applies to pointer loads, with a 32-cell limit.
+LLVM may represent an immutable pointer array as a packed record containing
+pointer fields and pointer arrays. Every leaf must have the exact loaded
+pointer type and be NULL or an existing constant data address; all field offsets
+and the complete allocation must remain dense. The complete modular GEP address
+selects those original constants through the existing pointer CFG/PHI lowering.
+Function addresses, integer-to-pointer constants and undefined cells are excluded.
+
 A separate projection selects a complete integer field of an immutable array
 with at most 32 rows. Other fields may have different types or padding; each
 selected initializer must be a defined integer of the exact loaded type.

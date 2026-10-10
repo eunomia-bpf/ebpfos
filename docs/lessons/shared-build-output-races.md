@@ -20,6 +20,16 @@ The final [8d3e51e6 review](https://github.com/eunomia-bpf/ebpfos/commit/8d3e51e
 
 ## Root cause
 
+On 2026-10-10 WK retired its temporary `162136` compiler while a V scoped
+differential was running. Both guests completed 32,768 cases, but the runner's
+final plugin-hash read then failed with `FileNotFoundError`. Complete serial
+logs and WK's retained compressed plugin recovered the exact comparison;
+execution was not rerun. The runner now reads that hash before consuming the
+plugin. [Analysis/CSVs](../../experiments/v-verifier/POINTER-TABLE-STORAGE-20261010.md)
+retain the exception and recovery in `results/v-pointer-table-storage-20261010.tar.gz`.
+Keep small required compiler artifacts in the scoped run, rather than relying
+on another lane's temporary directory surviving guest execution.
+
 The July report identifies overlapping mutation of the build trees and a corrupted final exception table. Separate cache-selected lock paths and cleanup outside the protected interval left the shared artifacts exposed. Inference for the later incidents: Git/source identity did not lock the generated outputs actually being consumed. A resumed runner also treated its earlier failure log as a replaceable output, losing that diagnostic.
 
 

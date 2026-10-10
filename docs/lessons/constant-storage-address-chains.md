@@ -10,6 +10,16 @@ On 2026-10-10 [04ddaef7](https://github.com/eunomia-bpf/ebpfos/commit/04ddaef7) 
 
 ## Root cause
 
+On 2026-10-10 `inat_get_xop_attribute` read a `[24 x ptr]` view of actual
+`<{ptr,ptr,ptr,[21 x ptr]}>` immutable storage. An array-only pointer matcher
+missed this dense layout. Extending the existing storage-offset check to
+defined constant data pointers removed the pointer-table read: canonical stock
+rejection (`value_size=192 off=2040 size=8`) became independent global admission.
+All 32,768 separate native/eBPF KVM pairs matched. The 32-cell limit remains;
+WK containing-run gain is pending. [Analysis/CSVs](../../experiments/v-verifier/POINTER-TABLE-STORAGE-20261010.md)
+cite `results/v-pointer-table-storage-20261010.tar.gz` and the 102-pair,
+18-exclusion host control.
+
 The matcher interpreted one GEP spelling as the allocation description. The load instead needs all constant/scaled offsets rooted in the real immutable global, with DataLayout-checked dense storage.
 
 ## Options and trade-offs

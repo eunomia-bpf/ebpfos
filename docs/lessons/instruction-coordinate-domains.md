@@ -36,6 +36,13 @@ extractions and the name mapping remain in `results/v-record-array-20261010.tar.
 the mistaken extraction supplies no compiler or execution verdict for the
 IO-APIC readers. Function names, source IDs and prepared IDs belong together.
 
+The [2026-10-10 pointer-table check](../../experiments/v-verifier/POINTER-TABLE-STORAGE-20261010.md)
+repeated this with two WK snapshots: old ID 20930 selected `read_current_timer`
+in the newer prepared module; `inat_get_xop_attribute` was now 20936. The name
+join corrected extraction before compilation or loading. Both derived units
+remain in `results/v-pointer-table-storage-20261010.tar.gz`; the wrong unit
+was never executed or counted as an XOP result.
+
 Insertion and rewriting changed coordinate systems, while the metadata omitted which module the index described. A proposed defensive calculation was separately withdrawn as an unobserved bug in efa15cbb.
 
 Inference from these [BTF repairs](https://github.com/eunomia-bpf/ebpfos/commit/99a99cf214012717be21b8e00a6dde1024b25cc9): one displacement array is insufficient when annotations name both the original operation and the prerequisite sequence a callee must enter. Phase-local owner lengths also cease to describe a body after exit packing or cast insertion. Correct positions can repair metadata/recognition without proving source semantics; in particular the scan matcher still removes a backedge, as the [subject-divergence lesson](verified-executed-program-divergence.md) records.

@@ -255,6 +255,9 @@ def main():
         command('bpf-scalar-packets', ['opt-18', '-load-pass-plugin', a.packet_plugin,
             '-passes=ebpfos-scalar-arg-packets,verify', current, '-o', a.build / 'packets.bc'])
         current = a.build / 'packets.bc'
+    # WK can retire its temporary compiler after this command completes.
+    # Record the actually selected plugin while it is still being consumed.
+    plugin_sha256 = hashlib.sha256(a.plugin.read_bytes()).hexdigest()
     command('bpf-export-linkage', ['opt-18', '-mtriple=bpf', '-load-pass-plugin', a.plugin,
         '-passes=ebpfos-component-subprograms,verify', current,
         '-o', a.build / 'fixed.bc'])
@@ -366,7 +369,7 @@ while true; do /bin/busybox sleep 60; done
         'native_image': str(a.native_image or a.image),
         'native_image_sha256': hashlib.sha256((a.native_image or a.image).read_bytes()).hexdigest(),
         'compiler': subprocess.check_output(['llc-18', '--version'], text=True),
-        'plugin_sha256': hashlib.sha256(a.plugin.read_bytes()).hexdigest()}
+        'plugin_sha256': plugin_sha256}
     (a.out / 'comparison.json').write_text(json.dumps(result, indent=2) + '\n')
     print(json.dumps({'entry': a.entry, 'paired_cases': a.cases, 'differences': differences,
                       'distinct_results': len(result['distinct_results'])}))
