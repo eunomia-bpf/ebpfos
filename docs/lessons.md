@@ -12,6 +12,9 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 
 ## Compilation and lifting
 
+- [A struct-only storage analysis missed pointer-array slots](lessons/nested-pointer-array-analysis-gap.md) — A storage analysis that descends only through structs cannot locate pointer slots inside arrays.
+- [Generated load wrappers hid the actual pointer storage slot](lessons/compiler-wrapper-induced-pointer-analysis-opacity.md) — A compiler-generated shared wrapper can make an ordinary source load look like a general opaque call.
+- [A predecessor-chain search missed alignment facts across joins](lessons/unique-predecessor-walk-missed-dominating-facts.md) — Following only a chain of unique predecessors cannot find every source access that dominates an atomic operation.
 - [Atomic flags and old values needed the source result layout](lessons/atomic-result-aggregate-layout.md) — An atomic lowering must preserve the actual aggregate carrying its flags and old value, including packed or nonstandard alignment.
 - [The frozen allocator initialized only CPU zero](lessons/percpu-bootstrap-missing-secondary-cpu-state.md) — Valid CPU-zero metadata does not establish that a per-CPU source operation can run on the other CPUs.
 - [The generic BPF target could not emit atomic fetched results](lessons/atomic-return-required-bpf-isa-target.md) — Source atomics that return the old value require an instruction form the selected target can emit.
