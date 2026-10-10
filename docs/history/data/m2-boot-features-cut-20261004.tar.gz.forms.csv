@@ -1,0 +1,2587 @@
+member,line,form_id,assembly,constraints,signature,side_effect,call_kind,mc_lifted,decoded_opcodes
+cut/probe-input.tsv,1,1,,"~{dirflag},~{fpsr},~{flags}",void (),1,call,no,
+cut/probe-input.tsv,2,2,,"~{memory},~{dirflag},~{fpsr},~{flags}",void (),1,call,no,
+cut/probe-input.tsv,3,3,"
+1:	movl $0,$1
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (${2:l}) - .
+ .long 3 
+ .popsection
+","ir,*m,!i,~{dirflag},~{fpsr},~{flags}","void (i32, ptr)",1,callbr,no,
+cut/probe-input.tsv,4,4,"
+1:	movq $0,$1
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (${2:l}) - .
+ .long 3 
+ .popsection
+","er,*m,!i,~{dirflag},~{fpsr},~{flags}","void (i64, ptr)",1,callbr,no,
+cut/probe-input.tsv,5,5," addq $1,$0","=*m,ir,*m,~{dirflag},~{fpsr},~{flags}","void (ptr, i64, ptr)",1,call,yes,ADD64mr
+cut/probe-input.tsv,6,6," btsq  $1,$0","*m,Ir,~{memory},~{dirflag},~{fpsr},~{flags}","void (ptr, i64)",1,call,no,
+cut/probe-input.tsv,7,7," btq  $2,$1","={@ccc},*m,Ir,~{memory},~{dirflag},~{fpsr},~{flags}","i8 (ptr, i64)",1,call,no,
+cut/probe-input.tsv,8,8, decq $0,"=*m,*m,~{dirflag},~{fpsr},~{flags}","void (ptr, ptr)",1,call,yes,DEC64m
+cut/probe-input.tsv,9,9, incq $0,"=*m,*m,~{dirflag},~{fpsr},~{flags}","void (ptr, ptr)",1,call,yes,INC64m
+cut/probe-input.tsv,10,10," xaddq $0, $1","=r,=*m,0,*m,~{memory},~{dirflag},~{fpsr},~{flags}","i64 (ptr, i64, ptr)",1,call,yes,XADD64rm
+cut/probe-input.tsv,11,11,"# ALT: oldinstr
+771:
+	
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte ( 9*32+20)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	clac
+775:
+.popsection
+","~{memory},~{dirflag},~{fpsr},~{flags}",void (),1,call,no,
+cut/probe-input.tsv,12,12,"# ALT: oldinstr
+771:
+	
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte ( 9*32+20)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	stac
+775:
+.popsection
+","~{memory},~{dirflag},~{fpsr},~{flags}",void (),1,call,no,
+cut/probe-input.tsv,13,13,"# ALT: oldinstr
+771:
+	# ALT: oldinstr
+771:
+	jmp 6f
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte ( 3*32+21)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	jmp ${4:l}
+775:
+.popsection
+
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte ${0:c}
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	
+775:
+.popsection
+.pushsection .altinstr_aux,""ax""
+6:
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+ testb $1, ${2:a}
+ jnz ${3:l}
+ jmp ${4:l}
+.popsection
+","i,i,i,!i,!i,~{dirflag},~{fpsr},~{flags}","void (i16, i32, ptr)",1,callbr,no,
+cut/probe-input.tsv,14,14,"# __raw_save_flags
+	pushf ; pop $0","=r,~{memory},~{dirflag},~{fpsr},~{flags}",i64 (),1,call,no,
+cut/probe-input.tsv,15,15,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock  btrq  $1,$0","*m,Ir,~{memory},~{dirflag},~{fpsr},~{flags}","void (ptr, i64)",1,call,no,
+cut/probe-input.tsv,16,16,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock  btrq  $2, $0","=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}","i8 (ptr, i64, ptr)",1,call,no,
+cut/probe-input.tsv,17,17,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock  btsq  $1,$0","*m,Ir,~{memory},~{dirflag},~{fpsr},~{flags}","void (ptr, i64)",1,call,no,
+cut/probe-input.tsv,18,18,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock  btsq  $2, $0","=*m,={@ccc},Ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}","i8 (ptr, i64, ptr)",1,call,no,
+cut/probe-input.tsv,19,19,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock orb ${1:b},$0","=*m,iq,*m,~{memory},~{dirflag},~{fpsr},~{flags}","void (ptr, i32, ptr)",1,call,no,
+cut/probe-input.tsv,20,20,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock addl $1, $0","=*m,ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}","void (ptr, i32, ptr)",1,call,no,
+cut/probe-input.tsv,21,21,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock addq $1, $0","=*m,er,*m,~{memory},~{dirflag},~{fpsr},~{flags}","void (ptr, i64, ptr)",1,call,no,
+cut/probe-input.tsv,22,22,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock addq $2, $0","=*m,={@ccs},er,*m,~{memory},~{dirflag},~{fpsr},~{flags}","i8 (ptr, i64, ptr)",1,call,no,
+cut/probe-input.tsv,23,23,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock andb ${1:b},$0","=*m,iq,*m,~{dirflag},~{fpsr},~{flags}","void (ptr, i32, ptr)",1,call,no,
+cut/probe-input.tsv,24,24,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock cmpxchgl $2, $1","={ax},=*m,r,0,*m,~{memory},~{dirflag},~{fpsr},~{flags}","i32 (ptr, i32, i32, ptr)",1,call,yes,CMPXCHG32rm
+cut/probe-input.tsv,25,25,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock cmpxchgl $3, $1","={@ccz},=*m,={ax},r,*m,2,~{memory},~{dirflag},~{fpsr},~{flags}","{ i8, i32 } (ptr, i32, ptr, i32)",1,call,yes,CMPXCHG32rm
+cut/probe-input.tsv,26,26,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock cmpxchgq $2, $1","={ax},=*m,r,0,*m,~{memory},~{dirflag},~{fpsr},~{flags}","ptr (ptr, ptr, ptr, ptr)",1,call,no,
+cut/probe-input.tsv,27,27,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock cmpxchgq $3, $1","={@ccz},=*m,={ax},r,*m,2,~{memory},~{dirflag},~{fpsr},~{flags}","{ i8, i64 } (ptr, i64, ptr, i64)",1,call,yes,CMPXCHG64rm
+cut/probe-input.tsv,28,28,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock cmpxchgq $3, $1","={@ccz},=*m,={ax},r,*m,2,~{memory},~{dirflag},~{fpsr},~{flags}","{ i8, ptr } (ptr, ptr, ptr, ptr)",1,call,no,
+cut/probe-input.tsv,29,29,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock decl $0","=*m,*m,~{memory},~{dirflag},~{fpsr},~{flags}","void (ptr, ptr)",1,call,no,
+cut/probe-input.tsv,30,30,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock decl $0","=*m,={@cce},*m,~{memory},~{dirflag},~{fpsr},~{flags}","i8 (ptr, ptr)",1,call,no,
+cut/probe-input.tsv,31,31,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock decq $0","=*m,*m,~{memory},~{dirflag},~{fpsr},~{flags}","void (ptr, ptr)",1,call,no,
+cut/probe-input.tsv,32,32,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock incl $0","=*m,*m,~{memory},~{dirflag},~{fpsr},~{flags}","void (ptr, ptr)",1,call,no,
+cut/probe-input.tsv,33,33,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock incq $0","=*m,*m,~{memory},~{dirflag},~{fpsr},~{flags}","void (ptr, ptr)",1,call,no,
+cut/probe-input.tsv,34,34,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock subl $1, $0","=*m,ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}","void (ptr, i32, ptr)",1,call,no,
+cut/probe-input.tsv,35,35,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock subl $2, $0","=*m,={@cce},er,*m,~{memory},~{dirflag},~{fpsr},~{flags}","i8 (ptr, i32, ptr)",1,call,no,
+cut/probe-input.tsv,36,36,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock subq $2, $0","=*m,={@cce},er,*m,~{memory},~{dirflag},~{fpsr},~{flags}","i8 (ptr, i64, ptr)",1,call,no,
+cut/probe-input.tsv,37,37,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock xaddl $0, $1","=r,=*m,0,*m,~{memory},~{cc},~{dirflag},~{fpsr},~{flags}","i32 (ptr, i32, ptr)",1,call,yes,XADD32rm
+cut/probe-input.tsv,38,38,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock xaddq ${0:q}, $1","=r,=*m,0,*m,~{memory},~{cc},~{dirflag},~{fpsr},~{flags}","i64 (ptr, i64, ptr)",1,call,no,
+cut/probe-input.tsv,39,39,"104: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 104b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,40,40,"105: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 105b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,41,41,"1000: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 1000b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,42,42,"1001: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 1001b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,43,43,"1003: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 1003b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,44,44,"1004: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 1004b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,45,45,"1007: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 1007b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,46,46,"1008: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 1008b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,47,47,"1020: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 1020b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,48,48,"1021: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 1021b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,49,49,"1028: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 1028b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,50,50,"1029: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 1029b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,51,51,"1123: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 1123b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,52,52,"1124: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 1124b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,53,53,"1130: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 1130b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,54,54,"1131: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 1131b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,55,55,"154: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 154b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,56,56,"155: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 155b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,57,57,"156: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 156b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,58,58,"153: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 153b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,59,59,"1674: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 1674b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,60,60,"1675: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 1675b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,61,61,"1680: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 1680b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,62,62,"1690: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 1690b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,63,63,"1691: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 1691b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,64,64,"1692: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 1692b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,65,65,"1693: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 1693b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,66,66,"1697: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 1697b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,67,67,"1698: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 1698b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,68,68,"1699: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 1699b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,69,69,"1700: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 1700b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,70,70,"172: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 172b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,71,71,"173: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 173b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,72,72,"184: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 184b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,73,73,"181: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 181b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,74,74,"182: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 182b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,75,75,"183: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 183b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,76,76,"1:	 ud2 
+.pushsection __bug_table,""aw""
+	912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+	2:
+		.long 1b - .	# bug_entry::bug_addr
+	.long ${0:c} - .	# bug_entry::format
+	.long ${1:c} - .	# bug_entry::file
+	.word ${2:c}	# bug_entry::line
+	.word ${3:c}	# bug_entry::flags
+	.org 2b + ${4:c}
+.popsection
+","i,i,i,i,i,~{dirflag},~{fpsr},~{flags}","void (ptr, ptr, i32, i32, i64)",1,call,no,
+cut/probe-input.tsv,77,77,"1:	 ud2 
+.pushsection __bug_table,""aw""
+	912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+	2:
+		.long 1b - .	# bug_entry::bug_addr
+	.long ${0:c} - .	# bug_entry::format
+	.long ${1:c} - .	# bug_entry::file
+	.word ${2:c}	# bug_entry::line
+	.word ${3:c}	# bug_entry::flags
+	.org 2b + ${4:c}
+.popsection
+.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 1b - ., 8; .popsection","i,i,i,i,i,~{dirflag},~{fpsr},~{flags}","void (ptr, ptr, i32, i32, i64)",1,call,no,
+cut/probe-input.tsv,78,78,"1:
+	# ALT: oldinstr
+771:
+	rep stosb
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte (((1 << 0) << 16) $| ((12*32+11)))
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	call rep_stos_alternative
+775:
+.popsection
+2:
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (2b) - .
+ .long 3 
+ .popsection
+","={cx},={di},={rsp},{ax},0,1,{rsp},~{dirflag},~{fpsr},~{flags}","{ i64, ptr, i64 } (i32, i64, ptr, i64)",1,call,no,
+cut/probe-input.tsv,79,79,"1: jmp ${2:l} # objtool NOPs this 
+	.pushsection __jump_table,  ""aw"" 
+	 .balign 8 
+	912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+.long 1b - . 
+	.long ${2:l} - . 
+	 .quad  ${0:c} + ${1:c} + 2 - . 
+	.popsection 
+	","i,i,!i,~{dirflag},~{fpsr},~{flags}","void (ptr, i1)",1,callbr,no,
+cut/probe-input.tsv,80,80,"1: rdmsr
+2:
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (2b) - .
+ .long 9 
+ .popsection
+","={ax},={dx},{cx},~{dirflag},~{fpsr},~{flags}","{ i64, i64 } (i32)",1,call,no,
+cut/probe-input.tsv,81,81,"1: wrmsr
+2:
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (2b) - .
+ .long 8 
+ .popsection
+","{cx},{ax},{dx},~{memory},~{dirflag},~{fpsr},~{flags}","void (i32, i32, i32)",1,call,no,
+cut/probe-input.tsv,82,82,"206: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 206b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,83,83,"207: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 207b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,84,84,"279: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 279b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,85,85,"280: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 280b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,86,86,"281: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 281b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,87,87,"282: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 282b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,88,88,"316: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 316b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,89,89,"317: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 317b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,90,90,"334: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 334b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,91,91,"333: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 333b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,92,92,"348: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 348b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,93,93,"349: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 349b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,94,94,"394: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 394b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,95,95,"395: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 395b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,96,96,"396: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 396b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,97,97,"397: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 397b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,98,98,"405: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 405b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,99,99,"406: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 406b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,100,100,"407: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 407b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,101,101,"408: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 408b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,102,102,"408: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 408b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,103,103,"409: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 409b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,104,104,"410: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 410b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,105,105,"411: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 411b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,106,106,"439: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 439b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,107,107,"445: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 445b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,108,108,"446: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 446b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,109,109,"469: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 469b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,110,110,"477: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 477b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,111,111,"484: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 484b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,112,112,"498: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 498b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,113,113,"499: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 499b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,114,114,"527: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 527b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,115,115,"528: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 528b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,116,116,"529: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 529b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,117,117,"521: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 521b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,118,118,"522: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 522b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,119,119,"530: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 530b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,120,120,"531: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 531b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,121,121,"596: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 596b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,122,122,"597: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 597b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,123,123,"604: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 604b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,124,124,"605: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 605b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,125,125,"605: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 605b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,126,126,"606: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 606b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,127,127,"607: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 607b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,128,128,"624: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 624b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,129,129,"625: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 625b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,130,130,"626: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 626b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,131,131,"627: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 627b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,132,132,"629: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 629b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,133,133,"620: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 620b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,134,134,"621: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 621b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,135,135,"634: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 634b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,136,136,"635: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 635b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,137,137,"635: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 635b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,138,138,"636: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 636b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,139,139,"637: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 637b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,140,140,"638: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 638b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,141,141,"638: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 638b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,142,142,"639: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 639b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,143,143,"639: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 639b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,144,144,"630: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 630b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,145,145,"630: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 630b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,146,146,"631: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 631b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,147,147,"631: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 631b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,148,148,"632: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 632b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,149,149,"632: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 632b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,150,150,"633: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 633b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,151,151,"644: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 644b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,152,152,"645: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 645b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,153,153,"646: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 646b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,154,154,"648: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 648b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,155,155,"649: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 649b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,156,156,"649: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 649b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,157,157,"640: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 640b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,158,158,"640: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 640b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,159,159,"641: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 641b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,160,160,"642: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 642b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,161,161,"643: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 643b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,162,162,"654: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 654b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,163,163,"655: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 655b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,164,164,"655: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 655b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,165,165,"657: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 657b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,166,166,"664: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 664b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,167,167,"665: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 665b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,168,168,"665: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 665b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,169,169,"666: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 666b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,170,170,"667: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 667b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,171,171,"668: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 668b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,172,172,"669: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 669b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,173,173,"674: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 674b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,174,174,"675: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 675b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,175,175,"675: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 675b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,176,176,"676: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 676b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,177,177,"677: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 677b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,178,178,"678: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 678b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,179,179,"670: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 670b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,180,180,"671: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 671b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,181,181,"672: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 672b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,182,182,"673: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 673b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,183,183,"684: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 684b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,184,184,"685: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 685b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,185,185,"686: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 686b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,186,186,"687: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 687b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,187,187,"697: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 697b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,188,188,"704: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 704b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,189,189,"705: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 705b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,190,190,"706: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 706b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,191,191,"707: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 707b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,192,192,"708: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 708b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,193,193,"709: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 709b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,194,194,"700: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 700b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,195,195,"701: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 701b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,196,196,"702: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 702b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,197,197,"703: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 703b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,198,198,"703: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 703b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,199,199,"710: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 710b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,200,200,"711: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 711b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,201,201,"724: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 724b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,202,202,"722: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 722b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,203,203,"723: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 723b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,204,204,"734: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 734b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,205,205,"736: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 736b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,206,206,"739: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 739b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,207,207,"731: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 731b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,208,208,"732: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 732b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,209,209,"733: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 733b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,210,210,"733: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 733b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,211,211,"745: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 745b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,212,212,"746: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 746b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,213,213,"740: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 740b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,214,214,"755: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 755b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,215,215,"756: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 756b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,216,216,"759: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 759b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,217,217,"769: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 769b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,218,218,"760: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 760b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,219,219,"770: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 770b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,220,220,"772: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 772b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,221,221,"773: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 773b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,222,222,"894: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 894b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,223,223,"904: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 904b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,224,224,"906: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 906b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,225,225,"907: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 907b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,226,226,"908: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 908b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,227,227,"901: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 901b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,228,228,"902: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 902b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,229,229,"903: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 903b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,230,230,"917: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 917b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,231,231,"918: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 918b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,232,232,"912: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 912b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,233,233,"913: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 913b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,234,234,"924: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 924b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,235,235,"925: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 925b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,236,236,"926: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 926b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,237,237,"927: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 927b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,238,238,"928: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 928b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,239,239,"929: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 929b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,240,240,"921: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 921b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,241,241,"922: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 922b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,242,242,"934: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 934b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,243,243,"935: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 935b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,244,244,"936: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 936b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,245,245,"938: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 938b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,246,246,"939: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 939b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,247,247,"933: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 933b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,248,248,"940: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 940b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,249,249,"955: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 955b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,250,250,"956: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 956b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,251,251,"958: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 958b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,252,252,"959: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 959b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,253,253,"964: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 964b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,254,254,"966: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 966b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,255,255,"967: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 967b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,256,256,"968: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 968b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,257,257,"969: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 969b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,258,258,"961: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 961b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,259,259,"962: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 962b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,260,260,"963: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 963b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,261,261,"998: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 998b - ., 3; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,262,262,"999: nop
+	.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 999b - ., 4; .popsection","i,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,263,263,"cmp $1,$0
+	cmova $1,$0","=r,r,0,~{dirflag},~{fpsr},~{flags}","ptr (i64, ptr)",0,call,no,
+cut/probe-input.tsv,264,264,"cmp $1,$2; sbb $0,$0","=r,ir,r,~{cc},~{dirflag},~{fpsr},~{flags}","i64 (i32, i32)",1,call,no,
+cut/probe-input.tsv,265,265,"cmp $1,$2; sbb $0,$0","=r,ir,r,~{cc},~{dirflag},~{fpsr},~{flags}","i64 (i64, i64)",1,call,no,
+cut/probe-input.tsv,266,266,call __SCT__preempt_schedule,"={rsp},{rsp},~{dirflag},~{fpsr},~{flags}",i64 (i64),1,call,no,
+cut/probe-input.tsv,267,267,call __SCT__preempt_schedule_notrace,"={rsp},{rsp},~{dirflag},~{fpsr},~{flags}",i64 (i64),1,call,no,
+cut/probe-input.tsv,268,268,call __get_user_${4:c},"={ax},={rdx},={rsp},0,i,{rsp},~{dirflag},~{fpsr},~{flags}","{ ptr, i64, i64 } (ptr, i64, i64)",1,call,no,
+cut/probe-input.tsv,269,269,call __get_user_${4:c},"={ax},={rdx},={rsp},0,i,{rsp},~{dirflag},~{fpsr},~{flags}","{ ptr, i32, i64 } (ptr, i64, i64)",1,call,no,
+cut/probe-input.tsv,270,270,call __put_user_${4:c},"={cx},={rsp},0,{rax},i,{rsp},~{ebx},~{dirflag},~{fpsr},~{flags}","{ ptr, i64 } (ptr, i64, i64, i64)",1,call,no,
+cut/probe-input.tsv,271,271,call __put_user_${4:c},"={cx},={rsp},0,{rax},i,{rsp},~{ebx},~{dirflag},~{fpsr},~{flags}","{ ptr, i64 } (ptr, i8, i64, i64)",1,call,no,
+cut/probe-input.tsv,272,272,call __put_user_${4:c},"={cx},={rsp},0,{rax},i,{rsp},~{ebx},~{dirflag},~{fpsr},~{flags}","{ ptr, i64 } (ptr, i16, i64, i64)",1,call,no,
+cut/probe-input.tsv,273,273,call __put_user_${4:c},"={cx},={rsp},0,{rax},i,{rsp},~{ebx},~{dirflag},~{fpsr},~{flags}","{ ptr, i64 } (ptr, i32, i64, i64)",1,call,no,
+cut/probe-input.tsv,274,274,cli,"~{memory},~{dirflag},~{fpsr},~{flags}",void (),1,call,no,
+cut/probe-input.tsv,275,275,cpuid,"={ax},={bx},={cx},={dx},0,2,~{memory},~{dirflag},~{fpsr},~{flags}","{ i32, i32, i32, i32 } (i32, i32)",1,call,no,
+cut/probe-input.tsv,276,276,"addq $1, %gs:$0","=*m,re,*m,~{dirflag},~{fpsr},~{flags}","void (ptr, i64, ptr)",0,call,yes,ADD64mr
+cut/probe-input.tsv,277,277,"addq $1, %gs:$0","=*m,re,*m,~{dirflag},~{fpsr},~{flags}","void (ptr, i64, ptr)",1,call,yes,ADD64mr
+cut/probe-input.tsv,278,278,"bsrl $1,$0","=r,r,0,~{dirflag},~{fpsr},~{flags}","i32 (i32, i32)",0,call,yes,BSR32rr
+cut/probe-input.tsv,279,279,"bsrq $1,${0:q}","=r,r,0,~{dirflag},~{fpsr},~{flags}","i32 (i64, i32)",0,call,yes,BSR64rr
+cut/probe-input.tsv,280,280,decl %gs:$0,"=*m,*m,~{dirflag},~{fpsr},~{flags}","void (ptr, ptr)",1,call,yes,DEC32m
+cut/probe-input.tsv,281,281,decl %gs:$0,"=*m,={@cce},*m,~{memory},~{dirflag},~{fpsr},~{flags}","i8 (ptr, ptr)",1,call,yes,DEC32m
+cut/probe-input.tsv,282,282,decq %gs:$0,"=*m,*m,~{dirflag},~{fpsr},~{flags}","void (ptr, ptr)",1,call,yes,DEC64m
+cut/probe-input.tsv,283,283,incl %gs:$0,"=*m,*m,~{dirflag},~{fpsr},~{flags}","void (ptr, ptr)",0,call,yes,INC32m
+cut/probe-input.tsv,284,284,incl %gs:$0,"=*m,*m,~{dirflag},~{fpsr},~{flags}","void (ptr, ptr)",1,call,yes,INC32m
+cut/probe-input.tsv,285,285,incq %gs:$0,"=*m,*m,~{dirflag},~{fpsr},~{flags}","void (ptr, ptr)",1,call,yes,INC64m
+cut/probe-input.tsv,286,286,"lock addl $$0,-4(%rsp)","~{memory},~{cc},~{dirflag},~{fpsr},~{flags}",void (),1,call,no,
+cut/probe-input.tsv,287,287,"lea (2f)(%rip), $0
+1:
+.pushsection __bug_table,""aw""
+	912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+	2:
+		.long 1b - .	# bug_entry::bug_addr
+	.long ${1:c} - .	# bug_entry::format
+	.long ${2:c} - .	# bug_entry::file
+	.word ${3:c}	# bug_entry::line
+	.word ${4:c}	# bug_entry::flags
+	.org 2b + ${5:c}
+.popsection
+","=r,i,i,i,i,i,~{dirflag},~{fpsr},~{flags}","ptr (ptr, ptr, i32, i32, i64)",1,call,no,
+cut/probe-input.tsv,288,288,"lea 0(%rip), $0","=r,~{dirflag},~{fpsr},~{flags}",i64 (),0,call,yes,LEA64r
+cut/probe-input.tsv,289,289,"mov $1,$0
+1:
+.pushsection runtime_ptr_USER_PTR_MAX,""a""
+	.long 1b - ${2:c} - .
+.popsection","=r,i,i,~{dirflag},~{fpsr},~{flags}","i64 (i64, i64)",0,call,no,
+cut/probe-input.tsv,290,290,"movl $1,$0","=r,*m,~{memory},~{dirflag},~{fpsr},~{flags}",i32 (ptr),1,call,no,
+cut/probe-input.tsv,291,291,"movl %gs:$1, $0","=r,*m,~{dirflag},~{fpsr},~{flags}",i32 (ptr),0,call,yes,MOV32rm
+cut/probe-input.tsv,292,292,"movl %gs:$1, $0","=r,*m,~{dirflag},~{fpsr},~{flags}",i32 (ptr),1,call,yes,MOV32rm
+cut/probe-input.tsv,293,293,"movq %gs:$1, $0","=r,*m,~{dirflag},~{fpsr},~{flags}",i64 (ptr),0,call,yes,MOV64rm
+cut/probe-input.tsv,294,294,"movq %gs:${1:a}, $0","=r,i,~{dirflag},~{fpsr},~{flags}",i64 (ptr),0,call,no,
+cut/probe-input.tsv,295,295,sti,"~{memory},~{dirflag},~{fpsr},~{flags}",void (),1,call,no,
+cut/probe-input.tsv,296,296,pause,"~{memory},~{dirflag},~{fpsr},~{flags}",void (),1,call,no,
+cut/probe-input.tsv,297,297,"testb $2,$1","={@ccnz},*m,i,~{memory},~{dirflag},~{fpsr},~{flags}","i8 (ptr, i32)",1,call,no,
+cut/probe-input.tsv,298,298,"tzcnt $1,$0","=r,r,~{dirflag},~{fpsr},~{flags}",i64 (i64),0,call,yes,TZCNT64rr
+cut/probe-input.tsv,299,299,"xchgb ${0:b}, $1","=q,=*m,0,*m,~{memory},~{cc},~{dirflag},~{fpsr},~{flags}","i8 (ptr, i1, ptr)",1,call,no,
+cut/probe-input.tsv,300,300,"xchgl $0, $1","=r,=*m,0,*m,~{memory},~{cc},~{dirflag},~{fpsr},~{flags}","i32 (ptr, i32, ptr)",1,call,no,
+cut/probe-input.tsv,301,301,"xchgq ${0:q}, $1","=r,=*m,0,*m,~{memory},~{cc},~{dirflag},~{fpsr},~{flags}","i64 (ptr, i64, ptr)",1,call,no,
+cut/probe-input.tsv,302,302,"xchgq ${0:q}, $1","=r,=*m,0,*m,~{memory},~{cc},~{dirflag},~{fpsr},~{flags}","ptr (ptr, ptr, ptr)",1,call,no,
+cut/probe-input.tsv,303,689,call preempt_schedule_notrace_thunk,"={rsp},{rsp},~{dirflag},~{fpsr},~{flags}",i64 (i64),1,call,no,
+cut/probe-input.tsv,304,690,"bsr $1,$0","=r,r,~{dirflag},~{fpsr},~{flags}",i64 (i64),0,call,yes,BSR64rr
+cut/probe-input.tsv,305,691,call preempt_schedule_thunk,"={rsp},{rsp},~{dirflag},~{fpsr},~{flags}",i64 (i64),1,call,no,
+cut/probe-input.tsv,306,692,"cmpxchgl $3, %gs:$2","={@ccz},={ax},=*m,r,1,*m,~{memory},~{dirflag},~{fpsr},~{flags}","{ i8, i32 } (ptr, i32, i32, ptr)",0,call,no,
+cut/probe-input.tsv,307,693, ud2 ,"~{dirflag},~{fpsr},~{flags}",void (),1,call,no,
+cut/probe-input.tsv,308,694,rdtsc,"={ax},={dx},~{dirflag},~{fpsr},~{flags}","{ i64, i64 } ()",1,call,no,
+cut/probe-input.tsv,309,695,"# ALT: oldinstr
+771:
+	
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte (22*32 + (1*32+ 1))
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	div $2
+	
+775:
+.popsection
+","{ax},{dx},r,~{dirflag},~{fpsr},~{flags}","void (i32, i32, i32)",1,call,no,
+cut/probe-input.tsv,310,696,"# ALT: oldinstr
+771:
+	movq $2,$0
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte (16*32+16)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	movq $3,$0
+775:
+.popsection
+","=r,i,i,i,~{dirflag},~{fpsr},~{flags}","i64 (i32, i64, i64)",1,call,no,
+cut/probe-input.tsv,311,697,"movb %gs:$1, $0","=q,*m,~{dirflag},~{fpsr},~{flags}",i8 (ptr),1,call,yes,MOV8rm
+cut/probe-input.tsv,312,698,"# ALT: oldinstr
+771:
+	
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte ( 7*32+26)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	call write_ibpb
+775:
+.popsection
+","={rsp},{rsp},~{rax},~{rcx},~{rdx},~{memory},~{dirflag},~{fpsr},~{flags}",i64 (i64),1,call,no,
+cut/probe-input.tsv,313,699,"movb $1, %gs:$0","=*m,qi,~{dirflag},~{fpsr},~{flags}","void (ptr, i8)",1,call,no,
+cut/probe-input.tsv,314,700,"# ALT: oldinstr
+771:
+	call __sw_hweight64
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte ( 4*32+23)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	popcntq $2, $0
+775:
+.popsection
+","={ax},={rsp},{di},{rsp},~{dirflag},~{fpsr},~{flags}","{ i64, i64 } (i64, i64)",0,call,no,
+cut/probe-input.tsv,315,701,"1: rdmsr ; xor $0,$0
+2:
+	 .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (2b) - .
+.macro extable_type_reg type:req reg:req
+.set .Lfound, 0
+.set .Lregnr, 0
+.irp rs,rax,rcx,rdx,rbx,rsp,rbp,rsi,rdi,r8,r9,r10,r11,r12,r13,r14,r15
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.set .Lregnr, 0
+.irp rs,eax,ecx,edx,ebx,esp,ebp,esi,edi,r8d,r9d,r10d,r11d,r12d,r13d,r14d,r15d
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.if (.Lfound != 1)
+.error ""extable_type_reg: bad register argument""
+.endif
+.endm
+extable_type_reg reg=$0, type=11 
+.purgem extable_type_reg
+ .popsection
+","=r,={ax},={dx},{cx},~{dirflag},~{fpsr},~{flags}","{ i32, i64, i64 } (i32)",1,call,no,
+cut/probe-input.tsv,316,702,"1: wrmsr ; xor $0,$0
+2:
+	 .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (2b) - .
+.macro extable_type_reg type:req reg:req
+.set .Lfound, 0
+.set .Lregnr, 0
+.irp rs,rax,rcx,rdx,rbx,rsp,rbp,rsi,rdi,r8,r9,r10,r11,r12,r13,r14,r15
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.set .Lregnr, 0
+.irp rs,eax,ecx,edx,ebx,esp,ebp,esi,edi,r8d,r9d,r10d,r11d,r12d,r13d,r14d,r15d
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.if (.Lfound != 1)
+.error ""extable_type_reg: bad register argument""
+.endif
+.endm
+extable_type_reg reg=$0, type=10 
+.purgem extable_type_reg
+ .popsection
+","={ax},{cx},0,{dx},~{memory},~{dirflag},~{fpsr},~{flags}","i32 (i32, i32, i32)",1,call,no,
+cut/probe-input.tsv,317,703,"movq $1, %gs:$0","=*m,re,~{dirflag},~{fpsr},~{flags}","void (ptr, i64)",1,call,no,
+cut/probe-input.tsv,318,704,rdpmc,"={ax},={dx},{cx},~{dirflag},~{fpsr},~{flags}","{ i64, i64 } (i32)",1,call,no,
+cut/probe-input.tsv,319,705,"cmpxchgq $3, $1","={@ccz},=*m,={ax},r,*m,2,~{memory},~{dirflag},~{fpsr},~{flags}","{ i8, i64 } (ptr, i64, ptr, i64)",1,call,yes,CMPXCHG64rm
+cut/probe-input.tsv,320,706," subq $1,$0","=*m,ir,*m,~{dirflag},~{fpsr},~{flags}","void (ptr, i64, ptr)",1,call,yes,SUB64mr
+cut/probe-input.tsv,321,707," btrq  $1,$0","*m,Ir,~{memory},~{dirflag},~{fpsr},~{flags}","void (ptr, i64)",1,call,no,
+cut/probe-input.tsv,322,708,"movl $1, %gs:$0","=*m,ri,~{dirflag},~{fpsr},~{flags}","void (ptr, i32)",0,call,yes,MOV32mr
+cut/probe-input.tsv,323,709,"addl $1, %gs:$0","=*m,ri,*m,~{dirflag},~{fpsr},~{flags}","void (ptr, i32, ptr)",0,call,yes,ADD32mr
+cut/probe-input.tsv,324,710,"movq %gs:$1, $0","=r,*m,~{dirflag},~{fpsr},~{flags}",i64 (ptr),1,call,yes,MOV64rm
+cut/probe-input.tsv,325,711,call __get_user_nocheck_${4:c},"={ax},={rdx},={rsp},0,i,{rsp},~{dirflag},~{fpsr},~{flags}","{ ptr, i64, i64 } (ptr, i64, i64)",1,call,yes,CALL64pcrel32
+cut/probe-input.tsv,326,712,"# ALT: oldinstr
+771:
+	# ALT: oldinstr
+771:
+	rdtsc
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte (20*32+ 2)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	lfence; rdtsc
+775:
+.popsection
+
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte ( 1*32+27)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	rdtscp
+775:
+.popsection
+","={ax},={dx},~{ecx},~{dirflag},~{fpsr},~{flags}","{ i64, i64 } ()",1,call,no,
+cut/probe-input.tsv,327,713,mulq $2,"={ax},={dx},rm,0,~{dirflag},~{fpsr},~{flags}","{ i64, i64 } (i64, i64)",0,call,yes,MUL64r
+cut/probe-input.tsv,328,714,divq $2,"={ax},={dx},rm,0,1,~{dirflag},~{fpsr},~{flags}","{ i64, i64 } (i64, i64, i64)",0,call,no,
+cut/probe-input.tsv,329,715," btrq  $2,$1","={@ccc},*m,Ir,~{memory},~{dirflag},~{fpsr},~{flags}","i8 (ptr, i64)",1,call,no,
+cut/probe-input.tsv,330,716,sfence,"~{memory},~{dirflag},~{fpsr},~{flags}",void (),1,call,no,
+cut/probe-input.tsv,331,717,"# ALT: oldinstr
+771:
+	call __sw_hweight32
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte ( 4*32+23)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	popcntl $2, $0
+775:
+.popsection
+","={ax},={rsp},{di},{rsp},~{dirflag},~{fpsr},~{flags}","{ i32, i64 } (i32, i64)",0,call,no,
+cut/probe-input.tsv,332,718,"1:xsaves64 $1
+	xor $0, $0
+2:
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (2b) - .
+ .long 15 
+ .popsection
+","={ax},*m,{ax},{dx},~{memory},~{dirflag},~{fpsr},~{flags}","i32 (ptr, i32, i32)",1,call,no,
+cut/probe-input.tsv,333,719,"1:xrstors64 $1
+	xor $0, $0
+2:
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (2b) - .
+ .long 15 
+ .popsection
+","={ax},*m,{ax},{dx},~{memory},~{dirflag},~{fpsr},~{flags}","i32 (ptr, i32, i32)",1,call,no,
+cut/probe-input.tsv,334,720,"mov $0,%cr3","r,~{memory},~{dirflag},~{fpsr},~{flags}",void (i64),1,call,no,
+cut/probe-input.tsv,335,721,"mov %cr3,$0","=r,~{dirflag},~{fpsr},~{flags}",i64 (),1,call,no,
+cut/probe-input.tsv,336,722,"mov %cr2,$0","=r,~{dirflag},~{fpsr},~{flags}",i64 (),1,call,no,
+cut/probe-input.tsv,337,723,"mov %cr4,$0","=r,~{dirflag},~{fpsr},~{flags}",i64 (),1,call,no,
+cut/probe-input.tsv,338,724,"# ALT: oldinstr
+771:
+	# ALT: oldinstr
+771:
+	call __clear_pages_unrolled
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte ( 3*32+16)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	shrq $$3, %rcx; rep stosq
+775:
+.popsection
+
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte ( 9*32+ 9)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	rep stosb
+775:
+.popsection
+","={cx},={di},={rsp},{ax},0,1,{rsp},~{cc},~{memory},~{dirflag},~{fpsr},~{flags}","{ i64, ptr, i64 } (i32, i64, ptr, i64)",1,call,no,
+cut/probe-input.tsv,339,725,"1:	movw $0, %fs
+2:
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (2b) - .
+ .long 5 
+ .popsection
+","r,~{memory},~{dirflag},~{fpsr},~{flags}",void (i16),1,call,no,
+cut/probe-input.tsv,340,726,"1:  .byte 0xf2,0x0f,0x00,0xf7 ;  .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (1b) - .
+.macro extable_type_reg type:req reg:req
+.set .Lfound, 0
+.set .Lregnr, 0
+.irp rs,rax,rcx,rdx,rbx,rsp,rbp,rsi,rdi,r8,r9,r10,r11,r12,r13,r14,r15
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.set .Lregnr, 0
+.irp rs,eax,ecx,edx,ebx,esp,ebp,esi,edi,r8d,r9d,r10d,r11d,r12d,r13d,r14d,r15d
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.if (.Lfound != 1)
+.error ""extable_type_reg: bad register argument""
+.endif
+.endm
+extable_type_reg reg=${0:k}, type=(17 $| ((0) << 16)) 
+.purgem extable_type_reg
+ .popsection
+","={di},0,~{dirflag},~{fpsr},~{flags}",i16 (i16),1,call,no,
+cut/probe-input.tsv,341,727,"1:	movl ${0:k},%es
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (1b) - .
+.macro extable_type_reg type:req reg:req
+.set .Lfound, 0
+.set .Lregnr, 0
+.irp rs,rax,rcx,rdx,rbx,rsp,rbp,rsi,rdi,r8,r9,r10,r11,r12,r13,r14,r15
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.set .Lregnr, 0
+.irp rs,eax,ecx,edx,ebx,esp,ebp,esi,edi,r8d,r9d,r10d,r11d,r12d,r13d,r14d,r15d
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.if (.Lfound != 1)
+.error ""extable_type_reg: bad register argument""
+.endif
+.endm
+extable_type_reg reg=${0:k}, type=(17 $| ((0) << 16)) 
+.purgem extable_type_reg
+ .popsection
+","=r,0,~{memory},~{dirflag},~{fpsr},~{flags}",i16 (i16),1,call,no,
+cut/probe-input.tsv,342,728,"1:	movl ${0:k},%ds
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (1b) - .
+.macro extable_type_reg type:req reg:req
+.set .Lfound, 0
+.set .Lregnr, 0
+.irp rs,rax,rcx,rdx,rbx,rsp,rbp,rsi,rdi,r8,r9,r10,r11,r12,r13,r14,r15
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.set .Lregnr, 0
+.irp rs,eax,ecx,edx,ebx,esp,ebp,esi,edi,r8d,r9d,r10d,r11d,r12d,r13d,r14d,r15d
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.if (.Lfound != 1)
+.error ""extable_type_reg: bad register argument""
+.endif
+.endm
+extable_type_reg reg=${0:k}, type=(17 $| ((0) << 16)) 
+.purgem extable_type_reg
+ .popsection
+","=r,0,~{memory},~{dirflag},~{fpsr},~{flags}",i16 (i16),1,call,no,
+cut/probe-input.tsv,343,729,"movl %ds,${0:k}","=r,~{dirflag},~{fpsr},~{flags}",i64 (),1,call,no,
+cut/probe-input.tsv,344,730,"movl %es,${0:k}","=r,~{dirflag},~{fpsr},~{flags}",i64 (),1,call,no,
+cut/probe-input.tsv,345,731,"movl %fs,${0:k}","=r,~{dirflag},~{fpsr},~{flags}",i64 (),1,call,no,
+cut/probe-input.tsv,346,732,"movl %gs,${0:k}","=r,~{dirflag},~{fpsr},~{flags}",i64 (),1,call,no,
+cut/probe-input.tsv,347,733,"mov %cr0,$0","=r,~{dirflag},~{fpsr},~{flags}",i64 (),1,call,no,
+cut/probe-input.tsv,348,734,"mov %db0, $0","=r,~{dirflag},~{fpsr},~{flags}",i64 (),0,call,no,MOV64rd
+cut/probe-input.tsv,349,735,"mov %db1, $0","=r,~{dirflag},~{fpsr},~{flags}",i64 (),0,call,no,MOV64rd
+cut/probe-input.tsv,350,736,"mov %db2, $0","=r,~{dirflag},~{fpsr},~{flags}",i64 (),0,call,no,MOV64rd
+cut/probe-input.tsv,351,737,"mov %db3, $0","=r,~{dirflag},~{fpsr},~{flags}",i64 (),0,call,no,MOV64rd
+cut/probe-input.tsv,352,738,"mov %db6, $0","=r,~{dirflag},~{fpsr},~{flags}",i64 (),0,call,no,MOV64rd
+cut/probe-input.tsv,353,739,"mov %db7, $0","=r,~{dirflag},~{fpsr},~{flags}",i64 (),1,call,no,
+cut/probe-input.tsv,354,740,rdpkru,"={ax},={dx},{cx},~{dirflag},~{fpsr},~{flags}","{ i32, i32 } (i32)",1,call,no,
+cut/probe-input.tsv,355,741,rdfsbase $0,"=r,~{dirflag},~{fpsr},~{flags}",i64 (),1,call,no,
+cut/probe-input.tsv,356,742,swapgs,"~{memory},~{dirflag},~{fpsr},~{flags}",void (),1,call,no,
+cut/probe-input.tsv,357,743,rdgsbase $0,"=r,~{dirflag},~{fpsr},~{flags}",i64 (),1,call,no,
+cut/probe-input.tsv,358,744,wrgsbase $0,"r,~{memory},~{dirflag},~{fpsr},~{flags}",void (i64),1,call,no,
+cut/probe-input.tsv,359,745,wrfsbase $0,"r,~{memory},~{dirflag},~{fpsr},~{flags}",void (i64),1,call,no,
+cut/probe-input.tsv,360,746,wrpkru,"{ax},{cx},{dx},~{dirflag},~{fpsr},~{flags}","void (i32, i32, i32)",1,call,no,
+cut/probe-input.tsv,361,747,"movq $1, %gs:$0","=*m,re,~{dirflag},~{fpsr},~{flags}","void (ptr, i64)",0,call,no,
+cut/probe-input.tsv,362,748,"movl %ss,${0:k}","=r,~{dirflag},~{fpsr},~{flags}",i64 (),1,call,no,
+cut/probe-input.tsv,363,749,"1:	movl ${0:k},%ss
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (1b) - .
+.macro extable_type_reg type:req reg:req
+.set .Lfound, 0
+.set .Lregnr, 0
+.irp rs,rax,rcx,rdx,rbx,rsp,rbp,rsi,rdi,r8,r9,r10,r11,r12,r13,r14,r15
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.set .Lregnr, 0
+.irp rs,eax,ecx,edx,ebx,esp,ebp,esi,edi,r8d,r9d,r10d,r11d,r12d,r13d,r14d,r15d
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.if (.Lfound != 1)
+.error ""extable_type_reg: bad register argument""
+.endif
+.endm
+extable_type_reg reg=${0:k}, type=(17 $| ((0) << 16)) 
+.purgem extable_type_reg
+ .popsection
+","=r,0,~{memory},~{dirflag},~{fpsr},~{flags}",i16 (i16),1,call,no,
+cut/probe-input.tsv,364,750,"# ALT: oldinstr
+771:
+	
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte (20*32+ 2)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	lfence
+775:
+.popsection
+","~{memory},~{dirflag},~{fpsr},~{flags}",void (),1,call,no,
+cut/probe-input.tsv,365,751,"
+1:	movq $0,$1
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (${2:l}) - .
+ .long 3 
+ .popsection
+","er,*m,!i,~{dirflag},~{fpsr},~{flags}","void (ptr, ptr)",1,callbr,no,
+cut/probe-input.tsv,366,752,"
+1:	movw $0,$1
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (${2:l}) - .
+ .long 3 
+ .popsection
+","ir,*m,!i,~{dirflag},~{fpsr},~{flags}","void (i16, ptr)",1,callbr,no,
+cut/probe-input.tsv,367,753,"lar $1, $0
+	jz 1f
+	xorl $0, $0
+	1:","=r,rm,~{dirflag},~{fpsr},~{flags}",i32 (i16),1,call,no,
+cut/probe-input.tsv,368,754,"mov $0, %db6","r,~{dirflag},~{fpsr},~{flags}",void (i64),1,call,no,
+cut/probe-input.tsv,369,755,"mov $0, %db7","r,~{dirflag},~{fpsr},~{flags}",void (i64),1,call,no,
+cut/probe-input.tsv,370,756,"mov $0,%cr0","=r,0,~{memory},~{dirflag},~{fpsr},~{flags}",i64 (i64),1,call,no,
+cut/probe-input.tsv,371,757,lidt $0,"*m,~{dirflag},~{fpsr},~{flags}",void (ptr),1,call,no,
+cut/probe-input.tsv,372,758,"movb %gs:$1, $0","=q,*m,~{dirflag},~{fpsr},~{flags}",i8 (ptr),0,call,yes,MOV8rm
+cut/probe-input.tsv,373,759,"movb $1, %gs:$0","=*m,qi,~{dirflag},~{fpsr},~{flags}","void (ptr, i8)",0,call,no,
+cut/probe-input.tsv,374,760,"movq	%rsp, ($3)				
+movq	$3, %rsp				
+call irq_enter_rcu				
+movq	$5, %rsi				
+movq	$4, %rdi				
+1: call ${2:c}				
+.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 1b - ., 8; .popsection			
+call irq_exit_rcu				
+popq	%rsp					
+","={r11},={rsp},i,{r11},r,r,{r11},{rsp},~{cc},~{rax},~{rcx},~{rdx},~{rsi},~{rdi},~{r8},~{r9},~{r10},~{memory},~{dirflag},~{fpsr},~{flags}","{ ptr, i64 } (ptr, ptr, ptr, i64, ptr, i64)",1,call,no,
+cut/probe-input.tsv,375,761,"movq	%rsp, ($3)				
+movq	$3, %rsp				
+call irq_enter_rcu				
+movq	$4, %rdi				
+1: call ${2:c}				
+.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 1b - ., 8; .popsection			
+call irq_exit_rcu				
+popq	%rsp					
+","={r11},={rsp},i,{r11},r,{r11},{rsp},~{cc},~{rax},~{rcx},~{rdx},~{rsi},~{rdi},~{r8},~{r9},~{r10},~{memory},~{dirflag},~{fpsr},~{flags}","{ ptr, i64 } (ptr, ptr, ptr, ptr, i64)",1,call,no,
+cut/probe-input.tsv,376,762,"movl $1, %gs:$0","=*m,ri,~{dirflag},~{fpsr},~{flags}","void (ptr, i32)",1,call,yes,MOV32mr
+cut/probe-input.tsv,377,763,"mov $0,%cr2","r,~{memory},~{dirflag},~{fpsr},~{flags}",void (i64),1,call,no,
+cut/probe-input.tsv,378,764,"xaddl $0, %gs:$1","=r,=*m,0,*m,~{memory},~{dirflag},~{fpsr},~{flags}","i32 (ptr, i32, ptr)",1,call,yes,XADD32rm
+cut/probe-input.tsv,379,765,"outb ${0:b}, ${1:w}","{ax},N{dx},~{dirflag},~{fpsr},~{flags}","void (i8, i16)",1,call,no,
+cut/probe-input.tsv,380,766,,"r,~{memory},~{dirflag},~{fpsr},~{flags}",void (ptr),1,call,no,
+cut/probe-input.tsv,381,767,"inb ${1:w}, ${0:b}","={ax},N{dx},~{dirflag},~{fpsr},~{flags}",i8 (i16),1,call,no,
+cut/probe-input.tsv,382,768,,"=r,0,~{dirflag},~{fpsr},~{flags}",ptr (ptr),0,call,no,
+cut/probe-input.tsv,383,769,".byte 0xf, 0x1, 0xe8","~{memory},~{dirflag},~{fpsr},~{flags}",void (),1,call,no,
+cut/probe-input.tsv,384,770,"mov %ss, $0
+	pushq ${0:q}
+	pushq %rsp
+	addq $$8, (%rsp)
+	pushfq
+	mov %cs, $0
+	pushq ${0:q}
+	pushq $$1f
+	iretq
+	1:","=&r,={rsp},{rsp},~{cc},~{memory},~{dirflag},~{fpsr},~{flags}","{ i32, i64 } (i64)",1,call,no,
+cut/probe-input.tsv,385,771,"
+1:	movl $1,$0
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (${2:l}) - .
+ .long 3 
+ .popsection
+","=r,*m,!i,~{dirflag},~{fpsr},~{flags}",i32 (ptr),1,callbr,no,
+cut/probe-input.tsv,386,772,"mov $$~0xfa1e0ff3, $0
+	not $0
+	","=&r,~{dirflag},~{fpsr},~{flags}",i32 (),0,call,yes,"MOV32ri,NOT32r"
+cut/probe-input.tsv,387,773,"# ALT: oldinstr
+771:
+	
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte (12*32+ 6)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	stac
+775:
+.popsection
+","~{memory},~{dirflag},~{fpsr},~{flags}",void (),1,call,no,
+cut/probe-input.tsv,388,774,rep movsb,"={di},={si},={cx},0,1,2,~{memory},~{dirflag},~{fpsr},~{flags}","{ ptr, ptr, i64 } (ptr, ptr, i64)",1,call,no,
+cut/probe-input.tsv,389,775,"# ALT: oldinstr
+771:
+	
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte (12*32+ 6)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	clac
+775:
+.popsection
+","~{memory},~{dirflag},~{fpsr},~{flags}",void (),1,call,no,
+cut/probe-input.tsv,390,776,rep stosb,"={di},={cx},{ax},0,1,~{memory},~{dirflag},~{fpsr},~{flags}","{ ptr, i64 } (i8, ptr, i64)",1,call,no,
+cut/probe-input.tsv,391,777,"# ALT: oldinstr
+771:
+	
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte ( 3*32+21)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	lea $1, %rdi; call __alt_reloc_selftest;
+775:
+.popsection
+","={rsp},*m,{rsp},~{rdi},~{dirflag},~{fpsr},~{flags}","i64 (ptr, i64)",1,call,no,
+cut/probe-input.tsv,392,778,,"=r,0,~{dirflag},~{fpsr},~{flags}",i64 (i64),0,call,no,
+cut/probe-input.tsv,393,779,"mov $0, %db0","r,~{dirflag},~{fpsr},~{flags}",void (i64),1,call,no,
+cut/probe-input.tsv,394,780,"mov $0, %db1","r,~{dirflag},~{fpsr},~{flags}",void (i64),1,call,no,
+cut/probe-input.tsv,395,781,"mov $0, %db2","r,~{dirflag},~{fpsr},~{flags}",void (i64),1,call,no,
+cut/probe-input.tsv,396,782,"mov $0, %db3","r,~{dirflag},~{fpsr},~{flags}",void (i64),1,call,no,
+cut/probe-input.tsv,397,783,"outb %al, $$0x80","~{dirflag},~{fpsr},~{flags}",void (),1,call,no,
+cut/probe-input.tsv,398,784,"outb %al, $$0xed","~{dirflag},~{fpsr},~{flags}",void (),1,call,no,
+cut/probe-input.tsv,399,785," btsq  $2,$1","={@ccc},*m,Ir,~{memory},~{dirflag},~{fpsr},~{flags}","i8 (ptr, i64)",0,call,no,
+cut/probe-input.tsv,400,786,verw $0,"*m,~{cc},~{dirflag},~{fpsr},~{flags}",void (ptr),1,call,no,
+cut/probe-input.tsv,401,787,sti; hlt,"~{memory},~{dirflag},~{fpsr},~{flags}",void (),1,call,no,
+cut/probe-input.tsv,402,788,wbinvd,"~{memory},~{dirflag},~{fpsr},~{flags}",void (),1,call,no,
+cut/probe-input.tsv,403,789,hlt,"~{memory},~{dirflag},~{fpsr},~{flags}",void (),1,call,no,
+cut/probe-input.tsv,404,790,"# ALT: oldinstr
+771:
+	
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte (22*32 + (7))
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	clflush ($1)
+775:
+.popsection
+","i,{ax},~{dirflag},~{fpsr},~{flags}","void (i32, ptr)",1,call,no,
+cut/probe-input.tsv,405,791,monitor,"{ax},{cx},{dx},~{dirflag},~{fpsr},~{flags}","void (ptr, i32, i32)",1,call,no,
+cut/probe-input.tsv,406,792,sti; mwait,"{ax},{cx},~{dirflag},~{fpsr},~{flags}","void (i32, i32)",1,call,no,
+cut/probe-input.tsv,407,793,fninit,"~{dirflag},~{fpsr},~{flags}",void (),1,call,no,
+cut/probe-input.tsv,408,794,hlt,"~{dirflag},~{fpsr},~{flags}",void (),1,call,no,
+cut/probe-input.tsv,409,795,fxsave $0,"=*m,*m,~{dirflag},~{fpsr},~{flags}","void (ptr, ptr)",1,call,no,
+cut/probe-input.tsv,410,796,"fninit
+	fldl $1
+	fdivl $2
+	fmull $2
+	fldl $1
+	fsubp %st,%st(1)
+	fistpl $0
+	fwait
+	fninit","=*m,*m,*m,~{dirflag},~{fpsr},~{flags}","void (ptr, ptr, ptr)",0,call,no,
+cut/probe-input.tsv,411,797,ldmxcsr $0,"*m,~{dirflag},~{fpsr},~{flags}",void (ptr),1,call,no,
+cut/probe-input.tsv,412,798,"1: # ALT: oldinstr
+771:
+	# ALT: oldinstr
+771:
+	# ALT: oldinstr
+771:
+	xsave64 $1
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte (10*32+ 0)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	xsaveopt64 $1
+775:
+.popsection
+
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte (10*32+ 1)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	xsavec64 $1
+775:
+.popsection
+
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte (10*32+ 3)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	xsaves64 $1
+775:
+.popsection
+
+	xor $0, $0
+3:
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (3b) - .
+.macro extable_type_reg type:req reg:req
+.set .Lfound, 0
+.set .Lregnr, 0
+.irp rs,rax,rcx,rdx,rbx,rsp,rbp,rsi,rdi,r8,r9,r10,r11,r12,r13,r14,r15
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.set .Lregnr, 0
+.irp rs,eax,ecx,edx,ebx,esp,ebp,esi,edi,r8d,r9d,r10d,r11d,r12d,r13d,r14d,r15d
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.if (.Lfound != 1)
+.error ""extable_type_reg: bad register argument""
+.endif
+.endm
+extable_type_reg reg=$0, type=(17 $| ((-14) << 16)) 
+.purgem extable_type_reg
+ .popsection
+","=r,*m,{ax},{dx},~{memory},~{dirflag},~{fpsr},~{flags}","i32 (ptr, i32, i32)",1,call,no,
+cut/probe-input.tsv,413,799,fxsaveq $0,"=*m,~{dirflag},~{fpsr},~{flags}",void (ptr),1,call,no,
+cut/probe-input.tsv,414,800,"fnclex
+	emms
+	fildl $0","*m,~{dirflag},~{fpsr},~{flags}",void (ptr),1,call,no,
+cut/probe-input.tsv,415,801,"1: # ALT: oldinstr
+771:
+	xrstor64 $0
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte (10*32+ 3)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	xrstors64 $0
+775:
+.popsection
+
+3:
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (3b) - .
+ .long 6 
+ .popsection
+","*m,{ax},{dx},~{memory},~{dirflag},~{fpsr},~{flags}","void (ptr, i32, i32)",1,call,no,
+cut/probe-input.tsv,416,802,"1:fxrstorq $1
+	2:
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (2b) - .
+ .long 6 
+ .popsection
+","=*m,*m,~{dirflag},~{fpsr},~{flags}","void (ptr, ptr)",1,call,no,
+cut/probe-input.tsv,417,803,"1: fwait
+2:
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (2b) - .
+ .long 1 
+ .popsection
+","~{dirflag},~{fpsr},~{flags}",void (),1,call,no,
+cut/probe-input.tsv,418,804,xgetbv,"={ax},={dx},{cx},~{dirflag},~{fpsr},~{flags}","{ i32, i32 } (i32)",1,call,no,
+cut/probe-input.tsv,419,805,".byte 0xc4, 0xe2, 0x78, 0x49, 0xc0","~{dirflag},~{fpsr},~{flags}",void (),1,call,no,
+cut/probe-input.tsv,420,806,"1:
+	# ALT: oldinstr
+771:
+	rep movsb
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte (((1 << 0) << 16) $| ((18*32+ 4)))
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	call rep_movs_alternative
+775:
+.popsection
+2:
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (2b) - .
+ .long 3 
+ .popsection
+","={cx},={di},={si},={rsp},0,1,2,{rsp},~{memory},~{rax},~{dirflag},~{fpsr},~{flags}","{ i64, ptr, ptr, i64 } (i64, ptr, ptr, i64)",1,call,no,
+cut/probe-input.tsv,421,807,"1:xsave64 $1
+	xor $0, $0
+2:
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (2b) - .
+ .long 15 
+ .popsection
+","={ax},*m,{ax},{dx},~{memory},~{dirflag},~{fpsr},~{flags}","i32 (ptr, i32, i32)",1,call,no,
+cut/probe-input.tsv,422,808,call __put_user_nocheck_${4:c},"={cx},={rsp},0,{rax},i,{rsp},~{ebx},~{dirflag},~{fpsr},~{flags}","{ ptr, i64 } (ptr, i64, i64, i64)",1,call,no,
+cut/probe-input.tsv,423,809,call __put_user_nocheck_${4:c},"={cx},={rsp},0,{rax},i,{rsp},~{ebx},~{dirflag},~{fpsr},~{flags}","{ ptr, i64 } (ptr, i32, i64, i64)",1,call,no,
+cut/probe-input.tsv,424,810,"# ALT: oldinstr
+771:
+	
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte ( 9*32+20)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	stac
+775:
+.popsection
+
+1: fxsaveq $1
+2: # ALT: oldinstr
+771:
+	
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte ( 9*32+20)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	clac
+775:
+.popsection
+
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (2b) - .
+ .long 15 
+ .popsection
+","={ax},=*m,0,*m,~{dirflag},~{fpsr},~{flags}","i32 (ptr, i32, ptr)",1,call,no,
+cut/probe-input.tsv,425,811,call __get_user_nocheck_${4:c},"={ax},={rdx},={rsp},0,i,{rsp},~{dirflag},~{fpsr},~{flags}","{ ptr, i32, i64 } (ptr, i64, i64)",1,call,yes,CALL64pcrel32
+cut/probe-input.tsv,426,812,"1:xrstor64 $1
+	xor $0, $0
+2:
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (2b) - .
+ .long 15 
+ .popsection
+","={ax},*m,{ax},{dx},~{memory},~{dirflag},~{fpsr},~{flags}","i32 (ptr, i32, i32)",1,call,no,
+cut/probe-input.tsv,427,813,"# ALT: oldinstr
+771:
+	
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte ( 9*32+20)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	stac
+775:
+.popsection
+
+1: fxrstorq $3
+2: # ALT: oldinstr
+771:
+	
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte ( 9*32+20)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	clac
+775:
+.popsection
+
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (2b) - .
+ .long 15 
+ .popsection
+","={ax},=*m,0,*m,~{dirflag},~{fpsr},~{flags}","i32 (ptr, i32, ptr)",1,call,no,
+cut/probe-input.tsv,428,814,xsetbv,"{ax},{dx},{cx},~{dirflag},~{fpsr},~{flags}","void (i32, i32, i32)",1,call,no,
+cut/probe-input.tsv,429,815,"movl %fs,$0","=r,~{dirflag},~{fpsr},~{flags}",i32 (),0,call,no,MOV32rs
+cut/probe-input.tsv,430,816,"movl %gs,$0","=r,~{dirflag},~{fpsr},~{flags}",i32 (),0,call,no,MOV32rs
+cut/probe-input.tsv,431,817,"movl %ds,$0","=r,~{dirflag},~{fpsr},~{flags}",i32 (),0,call,no,MOV32rs
+cut/probe-input.tsv,432,818,"movl %es,$0","=r,~{dirflag},~{fpsr},~{flags}",i32 (),0,call,no,MOV32rs
+cut/probe-input.tsv,433,819,"movw %gs:$1, $0","=r,*m,~{dirflag},~{fpsr},~{flags}",i16 (ptr),1,call,yes,MOV16rm
+cut/probe-input.tsv,434,820,lgdt $0,"*m,~{dirflag},~{fpsr},~{flags}",void (ptr),1,call,no,
+cut/probe-input.tsv,435,821,"mov $0,%cr4","=r,0,~{memory},~{dirflag},~{fpsr},~{flags}",i64 (i64),1,call,no,
+cut/probe-input.tsv,436,822,sgdt $0,"=*m,~{dirflag},~{fpsr},~{flags}",void (ptr),1,call,no,
+cut/probe-input.tsv,437,823,ltr ${0:w},"q,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,438,824,lldt ${0:w},"q,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,439,825,rdrand $1,"={@ccc},=r,~{dirflag},~{fpsr},~{flags}","{ i8, i64 } ()",1,call,no,
+cut/probe-input.tsv,440,826,"orq $1, %gs:$0","=*m,re,*m,~{dirflag},~{fpsr},~{flags}","void (ptr, i64, ptr)",1,call,yes,OR64mr
+cut/probe-input.tsv,441,827,"inl ${1:w}, $0","={ax},N{dx},~{dirflag},~{fpsr},~{flags}",i32 (i16),1,call,no,
+cut/probe-input.tsv,442,828,"movl $0,$1","r,*m,~{memory},~{dirflag},~{fpsr},~{flags}","void (i32, ptr)",1,call,yes,MOV32mr
+cut/probe-input.tsv,443,829,"outl $0, ${1:w}","{ax},N{dx},~{dirflag},~{fpsr},~{flags}","void (i32, i16)",1,call,no,
+cut/probe-input.tsv,444,830,invlpg ($0),"r,~{memory},~{dirflag},~{fpsr},~{flags}",void (i64),1,call,no,
+cut/probe-input.tsv,445,831,mwait,"{ax},{cx},~{dirflag},~{fpsr},~{flags}","void (i32, i32)",1,call,no,
+cut/probe-input.tsv,446,832,"andl $1, %gs:$0","=*m,ri,*m,~{dirflag},~{fpsr},~{flags}","void (ptr, i32, ptr)",0,call,no,
+cut/probe-input.tsv,447,833,ljmpl *$0,"*m,{di},~{dirflag},~{fpsr},~{flags}","void (ptr, i32)",1,call,no,
+cut/probe-input.tsv,448,834,int3,"~{dirflag},~{fpsr},~{flags}",void (),1,call,no,
+cut/probe-input.tsv,449,835,mfence,"~{memory},~{dirflag},~{fpsr},~{flags}",void (),1,call,no,
+cut/probe-input.tsv,450,836,clflush $0,"=*m,*m,~{dirflag},~{fpsr},~{flags}","void (ptr, ptr)",1,call,no,
+cut/probe-input.tsv,451,837,"# ALT: oldinstr
+771:
+	movl $0, $1
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte (22*32 + (5))
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	xchgl $0, $1
+775:
+.popsection
+","=r,=*m,i,0,*m,~{dirflag},~{fpsr},~{flags}","i32 (ptr, i32, i32, ptr)",1,call,no,
+cut/probe-input.tsv,452,838,"movq	%rsp, ($3)				
+movq	$3, %rsp				
+movq	$6, %rdx				
+movq	$5, %rsi				
+movq	$4, %rdi				
+1: call ${2:c}				
+.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 1b - ., 8; .popsection			
+popq	%rsp					
+","={r11},={rsp},i,{r11},r,r,r,{r11},{rsp},~{cc},~{rax},~{rcx},~{rdx},~{rsi},~{rdi},~{r8},~{r9},~{r10},~{memory},~{dirflag},~{fpsr},~{flags}","{ ptr, i64 } (ptr, ptr, ptr, i64, ptr, ptr, i64)",1,call,no,
+cut/probe-input.tsv,453,839,sidt $0,"=*m,~{dirflag},~{fpsr},~{flags}",void (ptr),1,call,no,
+cut/probe-input.tsv,454,840,sldt $0,"=*m,~{dirflag},~{fpsr},~{flags}",void (ptr),0,call,no,
+cut/probe-input.tsv,455,841,str $0,"=r,~{dirflag},~{fpsr},~{flags}",i64 (),1,call,no,
+cut/probe-input.tsv,456,842,call __get_user_${4:c},"={ax},={rdx},={rsp},0,i,{rsp},~{dirflag},~{fpsr},~{flags}","{ ptr, i8, i64 } (ptr, i64, i64)",1,call,no,
+cut/probe-input.tsv,457,843,"mov $0, %fs","rm,~{dirflag},~{fpsr},~{flags}",void (i32),1,call,no,
+cut/probe-input.tsv,458,844,"movw $1, %gs:$0","=*m,ri,~{dirflag},~{fpsr},~{flags}","void (ptr, i16)",1,call,no,
+cut/probe-input.tsv,459,845,"xaddw $0, %gs:$1","=r,=*m,0,*m,~{memory},~{dirflag},~{fpsr},~{flags}","i16 (ptr, i16, ptr)",1,call,,
+cut/probe-input.tsv,460,846,"invpcid $0, $1","*m,r,~{memory},~{dirflag},~{fpsr},~{flags}","void (ptr, i64)",1,call,,
+cut/probe-input.tsv,461,847,".byte 0x0f, 0x01, 0xfe","{ax},{cx},{dx},~{dirflag},~{fpsr},~{flags}","void (i64, i32, i32)",1,call,,
+cut/probe-input.tsv,462,848,".byte 0x0f, 0x01, 0xff","~{memory},~{dirflag},~{fpsr},~{flags}",void (),1,call,,
+cut/probe-input.tsv,463,849,"# ALT: oldinstr
+771:
+	ds clflush $0
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte ( 9*32+23)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	clflushopt $0
+775:
+.popsection
+","=*m,i,*m,~{dirflag},~{fpsr},~{flags}","void (ptr, i32, ptr)",1,call,,
+cut/probe-input.tsv,464,850,,"=r,0,~{dirflag},~{fpsr},~{flags}",i32 (i32),0,call,,
+cut/probe-input.tsv,465,851,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock subq $1, $0","=*m,er,*m,~{memory},~{dirflag},~{fpsr},~{flags}","void (ptr, i64, ptr)",1,call,,
+cut/probe-input.tsv,466,852,"cmpxchgq $3, %gs:$2","={@ccz},={ax},=*m,r,1,*m,~{memory},~{dirflag},~{fpsr},~{flags}","{ i8, i64 } (ptr, i64, i64, ptr)",1,call,,
+cut/probe-input.tsv,467,853,incq %gs:$0,"=*m,*m,~{dirflag},~{fpsr},~{flags}","void (ptr, ptr)",0,call,,
+cut/probe-input.tsv,468,854,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock andq $1, $0","=*m,er,*m,~{memory},~{dirflag},~{fpsr},~{flags}","void (ptr, i64, ptr)",1,call,,
+cut/probe-input.tsv,469,855,decq %gs:$0,"=*m,*m,~{dirflag},~{fpsr},~{flags}","void (ptr, ptr)",0,call,,
+cut/probe-input.tsv,470,856,"orw $1, %gs:$0","=*m,ri,*m,~{dirflag},~{fpsr},~{flags}","void (ptr, i16, ptr)",0,call,,
+cut/probe-input.tsv,471,857,"movw %gs:$1, $0","=r,*m,~{dirflag},~{fpsr},~{flags}",i16 (ptr),0,call,,
+cut/probe-input.tsv,472,858,decl %gs:$0,"=*m,*m,~{dirflag},~{fpsr},~{flags}","void (ptr, ptr)",0,call,,
+cut/probe-input.tsv,473,859,"movq	%rsp, ($3)				
+movq	$3, %rsp				
+1: call ${2:c}				
+.pushsection .discard.annotate_insn, ""M"", @progbits, 8; .long 1b - ., 8; .popsection			
+popq	%rsp					
+","={r11},={rsp},i,{r11},{r11},{rsp},~{cc},~{rax},~{rcx},~{rdx},~{rsi},~{rdi},~{r8},~{r9},~{r10},~{memory},~{dirflag},~{fpsr},~{flags}","{ ptr, i64 } (ptr, ptr, ptr, i64)",1,call,,
+cut/probe-input.tsv,474,860,"movw $1, %gs:$0","=*m,ri,~{dirflag},~{fpsr},~{flags}","void (ptr, i16)",0,call,,
+cut/probe-input.tsv,475,861,"bsfl $1,$0","=r,r,0,~{dirflag},~{fpsr},~{flags}","i32 (i32, i32)",0,call,,
+cut/probe-input.tsv,476,862,"orq $1, %gs:$0","=*m,re,*m,~{dirflag},~{fpsr},~{flags}","void (ptr, i64, ptr)",0,call,,
+cut/probe-input.tsv,477,863,call __put_user_nocheck_${4:c},"={cx},={rsp},0,{rax},i,{rsp},~{ebx},~{dirflag},~{fpsr},~{flags}","{ ptr, i64 } (ptr, ptr, i64, i64)",1,call,,
+cut/probe-input.tsv,478,864,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock addl $2, $0","=*m,={@ccs},er,*m,~{memory},~{dirflag},~{fpsr},~{flags}","i8 (ptr, i32, ptr)",1,call,,
+cut/probe-input.tsv,479,865,"orl $1, %gs:$0","=*m,ri,*m,~{dirflag},~{fpsr},~{flags}","void (ptr, i32, ptr)",0,call,,
+cut/probe-input.tsv,480,866,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock orq $1, $0","=*m,er,*m,~{memory},~{dirflag},~{fpsr},~{flags}","void (ptr, i64, ptr)",1,call,,
+cut/probe-input.tsv,481,867,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock btsl $2, $0","=*m,={@ccc},I,*m,~{memory},~{dirflag},~{fpsr},~{flags}","i8 (ptr, i32, ptr)",1,call,,
+cut/probe-input.tsv,482,868,"xchgw ${0:w}, $1","=r,=*m,0,*m,~{memory},~{cc},~{dirflag},~{fpsr},~{flags}","i16 (ptr, i16, ptr)",1,call,,
+cut/probe-input.tsv,483,869,"# ALT: oldinstr
+771:
+	prefetcht0 $1
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte ( 6*32+ 8)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	prefetchw $1
+775:
+.popsection
+","i,*m,~{dirflag},~{fpsr},~{flags}","void (i32, ptr)",1,call,,
+cut/probe-input.tsv,484,870,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock orl $1, $0","=*m,ir,*m,~{memory},~{dirflag},~{fpsr},~{flags}","void (ptr, i32, ptr)",1,call,,
+cut/probe-input.tsv,485,871,"orl $1, %gs:$0","=*m,ri,*m,~{dirflag},~{fpsr},~{flags}","void (ptr, i32, ptr)",1,call,,
+cut/probe-input.tsv,486,872,"cmpxchgl $3, %gs:$2","={@ccz},={ax},=*m,r,1,*m,~{memory},~{dirflag},~{fpsr},~{flags}","{ i8, i32 } (ptr, i32, i32, ptr)",1,call,,
+cut/probe-input.tsv,487,873,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock cmpxchgq $2, $1","={ax},=*m,r,0,*m,~{memory},~{dirflag},~{fpsr},~{flags}","i64 (ptr, i64, i64, ptr)",1,call,,
+cut/probe-input.tsv,488,874,call __get_user_nocheck_${4:c},"={ax},={rdx},={rsp},0,i,{rsp},~{dirflag},~{fpsr},~{flags}","{ ptr, i8, i64 } (ptr, i64, i64)",1,call,,
+cut/probe-input.tsv,489,875,,"=*rm,0,~{dirflag},~{fpsr},~{flags}","void (ptr, i64)",0,call,,
+cut/probe-input.tsv,490,876,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock decq $0","=*m,={@cce},*m,~{memory},~{dirflag},~{fpsr},~{flags}","i8 (ptr, ptr)",1,call,,
+cut/probe-input.tsv,491,877,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock xorb $2,$1","={@ccs},=*m,iq,*m,~{memory},~{dirflag},~{fpsr},~{flags}","i8 (ptr, i8, ptr)",1,call,,
+cut/probe-input.tsv,492,878,"
+1:	.pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock cmpxchgl $3, $2
+2:
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (2b) - .
+.macro extable_type_reg type:req reg:req
+.set .Lfound, 0
+.set .Lregnr, 0
+.irp rs,rax,rcx,rdx,rbx,rsp,rbp,rsi,rdi,r8,r9,r10,r11,r12,r13,r14,r15
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.set .Lregnr, 0
+.irp rs,eax,ecx,edx,ebx,esp,ebp,esi,edi,r8d,r9d,r10d,r11d,r12d,r13d,r14d,r15d
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.if (.Lfound != 1)
+.error ""extable_type_reg: bad register argument""
+.endif
+.endm
+extable_type_reg reg=$0, type=(17 $| ((-14) << 16)) 
+.purgem extable_type_reg
+ .popsection
+","=r,={ax},=*m,r,1,0,*m,~{memory},~{dirflag},~{fpsr},~{flags}","{ i32, i32 } (ptr, i32, i32, i32, ptr)",1,call,,
+cut/probe-input.tsv,493,879,call __put_user_${4:c},"={cx},={rsp},0,{rax},i,{rsp},~{ebx},~{dirflag},~{fpsr},~{flags}","{ ptr, i64 } (ptr, ptr, i64, i64)",1,call,,
+cut/probe-input.tsv,494,880,"1:	xchgl $0, $2
+2:
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (2b) - .
+.macro extable_type_reg type:req reg:req
+.set .Lfound, 0
+.set .Lregnr, 0
+.irp rs,rax,rcx,rdx,rbx,rsp,rbp,rsi,rdi,r8,r9,r10,r11,r12,r13,r14,r15
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.set .Lregnr, 0
+.irp rs,eax,ecx,edx,ebx,esp,ebp,esi,edi,r8d,r9d,r10d,r11d,r12d,r13d,r14d,r15d
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.if (.Lfound != 1)
+.error ""extable_type_reg: bad register argument""
+.endif
+.endm
+extable_type_reg reg=$1, type=(17 $| ((-14) << 16)) 
+.purgem extable_type_reg
+ .popsection
+","=r,=r,=*m,0,1,*m,~{dirflag},~{fpsr},~{flags}","{ i32, i32 } (ptr, i32, i32, ptr)",1,call,,
+cut/probe-input.tsv,495,881,"1:	.pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock xaddl $0, $2
+2:
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (2b) - .
+.macro extable_type_reg type:req reg:req
+.set .Lfound, 0
+.set .Lregnr, 0
+.irp rs,rax,rcx,rdx,rbx,rsp,rbp,rsi,rdi,r8,r9,r10,r11,r12,r13,r14,r15
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.set .Lregnr, 0
+.irp rs,eax,ecx,edx,ebx,esp,ebp,esi,edi,r8d,r9d,r10d,r11d,r12d,r13d,r14d,r15d
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.if (.Lfound != 1)
+.error ""extable_type_reg: bad register argument""
+.endif
+.endm
+extable_type_reg reg=$1, type=(17 $| ((-14) << 16)) 
+.purgem extable_type_reg
+ .popsection
+","=r,=r,=*m,0,1,*m,~{dirflag},~{fpsr},~{flags}","{ i32, i32 } (ptr, i32, i32, ptr)",1,call,,
+cut/probe-input.tsv,496,882,"1:	movl	$2, $0
+2:	movl	$0, $3
+	orl $4, $3
+3:	.pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock cmpxchgl $3, $2
+	jnz	2b
+4:
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (4b) - .
+.macro extable_type_reg type:req reg:req
+.set .Lfound, 0
+.set .Lregnr, 0
+.irp rs,rax,rcx,rdx,rbx,rsp,rbp,rsi,rdi,r8,r9,r10,r11,r12,r13,r14,r15
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.set .Lregnr, 0
+.irp rs,eax,ecx,edx,ebx,esp,ebp,esi,edi,r8d,r9d,r10d,r11d,r12d,r13d,r14d,r15d
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.if (.Lfound != 1)
+.error ""extable_type_reg: bad register argument""
+.endif
+.endm
+extable_type_reg reg=$1, type=(17 $| ((-14) << 16)) 
+.purgem extable_type_reg
+ .popsection
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (3b) - .
+ .long (4b) - .
+.macro extable_type_reg type:req reg:req
+.set .Lfound, 0
+.set .Lregnr, 0
+.irp rs,rax,rcx,rdx,rbx,rsp,rbp,rsi,rdi,r8,r9,r10,r11,r12,r13,r14,r15
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.set .Lregnr, 0
+.irp rs,eax,ecx,edx,ebx,esp,ebp,esi,edi,r8d,r9d,r10d,r11d,r12d,r13d,r14d,r15d
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.if (.Lfound != 1)
+.error ""extable_type_reg: bad register argument""
+.endif
+.endm
+extable_type_reg reg=$1, type=(17 $| ((-14) << 16)) 
+.purgem extable_type_reg
+ .popsection
+","=&{ax},=&r,=*m,=&r,r,1,*m,~{dirflag},~{fpsr},~{flags}","{ i32, i32, i32 } (ptr, i32, i32, ptr)",1,call,,
+cut/probe-input.tsv,497,883,"1:	movl	$2, $0
+2:	movl	$0, $3
+	andl $4, $3
+3:	.pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock cmpxchgl $3, $2
+	jnz	2b
+4:
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (4b) - .
+.macro extable_type_reg type:req reg:req
+.set .Lfound, 0
+.set .Lregnr, 0
+.irp rs,rax,rcx,rdx,rbx,rsp,rbp,rsi,rdi,r8,r9,r10,r11,r12,r13,r14,r15
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.set .Lregnr, 0
+.irp rs,eax,ecx,edx,ebx,esp,ebp,esi,edi,r8d,r9d,r10d,r11d,r12d,r13d,r14d,r15d
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.if (.Lfound != 1)
+.error ""extable_type_reg: bad register argument""
+.endif
+.endm
+extable_type_reg reg=$1, type=(17 $| ((-14) << 16)) 
+.purgem extable_type_reg
+ .popsection
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (3b) - .
+ .long (4b) - .
+.macro extable_type_reg type:req reg:req
+.set .Lfound, 0
+.set .Lregnr, 0
+.irp rs,rax,rcx,rdx,rbx,rsp,rbp,rsi,rdi,r8,r9,r10,r11,r12,r13,r14,r15
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.set .Lregnr, 0
+.irp rs,eax,ecx,edx,ebx,esp,ebp,esi,edi,r8d,r9d,r10d,r11d,r12d,r13d,r14d,r15d
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.if (.Lfound != 1)
+.error ""extable_type_reg: bad register argument""
+.endif
+.endm
+extable_type_reg reg=$1, type=(17 $| ((-14) << 16)) 
+.purgem extable_type_reg
+ .popsection
+","=&{ax},=&r,=*m,=&r,r,1,*m,~{dirflag},~{fpsr},~{flags}","{ i32, i32, i32 } (ptr, i32, i32, ptr)",1,call,,
+cut/probe-input.tsv,498,884,"1:	movl	$2, $0
+2:	movl	$0, $3
+	xorl $4, $3
+3:	.pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock cmpxchgl $3, $2
+	jnz	2b
+4:
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (4b) - .
+.macro extable_type_reg type:req reg:req
+.set .Lfound, 0
+.set .Lregnr, 0
+.irp rs,rax,rcx,rdx,rbx,rsp,rbp,rsi,rdi,r8,r9,r10,r11,r12,r13,r14,r15
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.set .Lregnr, 0
+.irp rs,eax,ecx,edx,ebx,esp,ebp,esi,edi,r8d,r9d,r10d,r11d,r12d,r13d,r14d,r15d
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.if (.Lfound != 1)
+.error ""extable_type_reg: bad register argument""
+.endif
+.endm
+extable_type_reg reg=$1, type=(17 $| ((-14) << 16)) 
+.purgem extable_type_reg
+ .popsection
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (3b) - .
+ .long (4b) - .
+.macro extable_type_reg type:req reg:req
+.set .Lfound, 0
+.set .Lregnr, 0
+.irp rs,rax,rcx,rdx,rbx,rsp,rbp,rsi,rdi,r8,r9,r10,r11,r12,r13,r14,r15
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.set .Lregnr, 0
+.irp rs,eax,ecx,edx,ebx,esp,ebp,esi,edi,r8d,r9d,r10d,r11d,r12d,r13d,r14d,r15d
+.ifc \reg, %\rs
+.set .Lfound, .Lfound+1
+.long \type + (.Lregnr << 8)
+.endif
+.set .Lregnr, .Lregnr+1
+.endr
+.if (.Lfound != 1)
+.error ""extable_type_reg: bad register argument""
+.endif
+.endm
+extable_type_reg reg=$1, type=(17 $| ((-14) << 16)) 
+.purgem extable_type_reg
+ .popsection
+","=&{ax},=&r,=*m,=&r,r,1,*m,~{dirflag},~{fpsr},~{flags}","{ i32, i32, i32 } (ptr, i32, i32, ptr)",1,call,,
+cut/probe-input.tsv,499,885,"cmpxchgq $2, $1","={ax},=*m,r,0,*m,~{memory},~{dirflag},~{fpsr},~{flags}","i64 (ptr, i64, i64, ptr)",1,call,,
+cut/probe-input.tsv,500,886,"xaddl $0, %gs:$1","=r,=*m,0,*m,~{memory},~{dirflag},~{fpsr},~{flags}","i32 (ptr, i32, ptr)",0,call,,
+cut/probe-input.tsv,501,887,"
+1:	movb $1,$0
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (${2:l}) - .
+ .long 3 
+ .popsection
+","=q,*m,!i,~{dirflag},~{fpsr},~{flags}",i8 (ptr),1,callbr,,
+cut/probe-input.tsv,502,888,clflush ($0),"r,~{memory},~{dirflag},~{fpsr},~{flags}",void (ptr),1,call,,
+cut/probe-input.tsv,503,889,clflushopt ($0),"r,~{memory},~{dirflag},~{fpsr},~{flags}",void (ptr),1,call,,
+cut/probe-input.tsv,504,890,clwb ($0),"r,~{memory},~{dirflag},~{fpsr},~{flags}",void (ptr),1,call,,
+cut/probe-input.tsv,505,891,cpuid,"={ax},={bx},={cx},={dx},0,2,~{dirflag},~{fpsr},~{flags}","{ i32, i32, i32, i32 } (i32, i32)",1,call,,
+cut/probe-input.tsv,506,892,invlpg ($0),"r,~{memory},~{dirflag},~{fpsr},~{flags}",void (ptr),1,call,,
+cut/probe-input.tsv,507,893,prefetcht0 ($0),"r,~{memory},~{dirflag},~{fpsr},~{flags}",void (ptr),1,call,,
+cut/probe-input.tsv,508,894,prefetchw ($0),"r,~{memory},~{dirflag},~{fpsr},~{flags}",void (ptr),1,call,,
+cut/probe-input.tsv,509,895,rdtscp,"={ax},={dx},={cx},~{memory},~{dirflag},~{fpsr},~{flags}","{ i32, i32, i32 } ()",1,call,,
+cut/probe-input.tsv,510,896," addq  $2, $0","=*m,={@ccs},er,*m,~{memory},~{dirflag},~{fpsr},~{flags}","i8 (ptr, i64, ptr)",1,call,,
+cut/probe-input.tsv,511,897,"
+1:	movq $1,$0
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (${2:l}) - .
+ .long 3 
+ .popsection
+","=r,*m,!i,~{dirflag},~{fpsr},~{flags}",i64 (ptr),1,callbr,,
+cut/probe-input.tsv,512,898,"
+1:	movw $1,$0
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (${2:l}) - .
+ .long 3 
+ .popsection
+","=r,*m,!i,~{dirflag},~{fpsr},~{flags}",i16 (ptr),1,callbr,,
+cut/probe-input.tsv,513,899,"
+1:	movb $0,$1
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (${2:l}) - .
+ .long 3 
+ .popsection
+","iq,*m,!i,~{dirflag},~{fpsr},~{flags}","void (i8, ptr)",1,callbr,,
+cut/probe-input.tsv,514,900,"cmpxchgb $3, %gs:$2","={@ccz},={ax},=*m,q,1,*m,~{memory},~{dirflag},~{fpsr},~{flags}","{ i8, i8 } (ptr, i8, i8, ptr)",1,call,,
+cut/probe-input.tsv,515,901,"xaddb $0, %gs:$1","=q,=*m,0,*m,~{memory},~{dirflag},~{fpsr},~{flags}","i8 (ptr, i8, ptr)",0,call,,
+cut/probe-input.tsv,516,902,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock incl $0","=*m,={@cce},*m,~{memory},~{dirflag},~{fpsr},~{flags}","i8 (ptr, ptr)",1,call,,
+cut/probe-input.tsv,517,903,"cmpxchgq $3, %gs:$2","={@ccz},={ax},=*m,r,1,*m,~{memory},~{dirflag},~{fpsr},~{flags}","{ i8, i64 } (ptr, i64, i64, ptr)",0,call,,
+cut/probe-input.tsv,518,904,".pushsection .smp_locks,""a""
+.balign 4
+.long 671f - .
+.popsection
+671:
+	lock cmpxchg16b $1","={@ccz},=*m,={ax},={dx},{bx},{cx},*m,2,3,~{memory},~{dirflag},~{fpsr},~{flags}","{ i8, i64, i64 } (ptr, i64, i64, ptr, i64, i64)",1,call,,
+cut/probe-input.tsv,519,905,"mov $1,$0
+1:
+.pushsection runtime_ptr___filp_cache,""a""
+	.long 1b - ${2:c} - .
+.popsection","=r,i,i,~{dirflag},~{fpsr},~{flags}","ptr (i64, i64)",0,call,,
+cut/probe-input.tsv,520,906,"mov $1,$0
+1:
+.pushsection runtime_ptr___bfilp_cache,""a""
+	.long 1b - ${2:c} - .
+.popsection","=r,i,i,~{dirflag},~{fpsr},~{flags}","ptr (i64, i64)",0,call,,
+cut/probe-input.tsv,521,907,"1:	mov $1, $0
+2:
+ .pushsection __ex_table, ""aM"", @progbits, 12
+ .balign 4
+ .long (1b) - .
+ .long (2b) - .
+ .long 20 
+ .popsection
+","=r,*m,~{dirflag},~{fpsr},~{flags}",i64 (ptr),1,call,,
+cut/probe-input.tsv,522,908,"mov $1,$0
+1:
+.pushsection runtime_ptr___names_cache,""a""
+	.long 1b - ${2:c} - .
+.popsection","=r,i,i,~{dirflag},~{fpsr},~{flags}","ptr (i64, i64)",0,call,,
+cut/probe-input.tsv,523,909,call __get_user_${4:c},"={ax},={rdx},={rsp},0,i,{rsp},~{dirflag},~{fpsr},~{flags}","{ ptr, i16, i64 } (ptr, i64, i64)",1,call,,
+cut/probe-input.tsv,524,910,"mov $1,$0
+1:
+.pushsection runtime_ptr___dentry_cache,""a""
+	.long 1b - ${2:c} - .
+.popsection","=r,i,i,~{dirflag},~{fpsr},~{flags}","ptr (i64, i64)",0,call,,
+cut/probe-input.tsv,525,911,"mov $1,$0
+1:
+.pushsection runtime_ptr_dentry_hashtable,""a""
+	.long 1b - ${2:c} - .
+.popsection","=r,i,i,~{dirflag},~{fpsr},~{flags}","ptr (i64, i64)",0,call,,
+cut/probe-input.tsv,526,912,"shrl $$12,${0:k}
+1:
+.pushsection runtime_shift_d_hash_shift,""a""
+	.long 1b - 1 - .
+.popsection","=r,0,~{dirflag},~{fpsr},~{flags}",i64 (i64),0,call,,
+cut/probe-input.tsv,527,913,".byte 0xf3,0x0f,0xa6,0xd0","={ax},={cx},={si},{di},0,1,2,~{memory},~{dirflag},~{fpsr},~{flags}","{ i64, i64, ptr } (ptr, i64, i64, ptr)",1,call,,
+cut/probe-input.tsv,528,914,"movb $0,$1","q,*m,~{dirflag},~{fpsr},~{flags}","void (i8, ptr)",1,call,,
+cut/probe-input.tsv,529,915,rep outsb,"={si},={cx},{dx},0,1,~{memory},~{dirflag},~{fpsr},~{flags}","{ ptr, i64 } (i16, ptr, i64)",1,call,,
+cut/probe-input.tsv,530,916,"movb $0,$1","q,*m,~{memory},~{dirflag},~{fpsr},~{flags}","void (i8, ptr)",1,call,,
+cut/probe-input.tsv,531,917,"movl $0,$1","r,*m,~{dirflag},~{fpsr},~{flags}","void (i32, ptr)",1,call,,
+cut/probe-input.tsv,532,918,rep outsl,"={si},={cx},{dx},0,1,~{memory},~{dirflag},~{fpsr},~{flags}","{ ptr, i64 } (i16, ptr, i64)",1,call,,
+cut/probe-input.tsv,533,919,"movw $0,$1","r,*m,~{memory},~{dirflag},~{fpsr},~{flags}","void (i16, ptr)",1,call,,
+cut/probe-input.tsv,534,920,"outw ${0:w}, ${1:w}","{ax},N{dx},~{dirflag},~{fpsr},~{flags}","void (i16, i16)",1,call,,
+cut/probe-input.tsv,535,921,"movw $0,$1","r,*m,~{dirflag},~{fpsr},~{flags}","void (i16, ptr)",1,call,,
+cut/probe-input.tsv,536,922,rep outsw,"={si},={cx},{dx},0,1,~{memory},~{dirflag},~{fpsr},~{flags}","{ ptr, i64 } (i16, ptr, i64)",1,call,,
+cut/probe-input.tsv,537,923,"movb $1,$0","=q,*m,~{dirflag},~{fpsr},~{flags}",i8 (ptr),1,call,,
+cut/probe-input.tsv,538,924,rep insb,"={di},={cx},{dx},0,1,~{memory},~{dirflag},~{fpsr},~{flags}","{ ptr, i64 } (i16, ptr, i64)",1,call,,
+cut/probe-input.tsv,539,925,"movb $1,$0","=q,*m,~{memory},~{dirflag},~{fpsr},~{flags}",i8 (ptr),1,call,,
+cut/probe-input.tsv,540,926,"movl $1,$0","=r,*m,~{dirflag},~{fpsr},~{flags}",i32 (ptr),1,call,,
+cut/probe-input.tsv,541,927,rep insl,"={di},={cx},{dx},0,1,~{memory},~{dirflag},~{fpsr},~{flags}","{ ptr, i64 } (i16, ptr, i64)",1,call,,
+cut/probe-input.tsv,542,928,"movw $1,$0","=r,*m,~{memory},~{dirflag},~{fpsr},~{flags}",i16 (ptr),1,call,,
+cut/probe-input.tsv,543,929,"inw ${1:w}, ${0:w}","={ax},N{dx},~{dirflag},~{fpsr},~{flags}",i16 (i16),1,call,,
+cut/probe-input.tsv,544,930,"movw $1,$0","=r,*m,~{dirflag},~{fpsr},~{flags}",i16 (ptr),1,call,,
+cut/probe-input.tsv,545,931,rep insw,"={di},={cx},{dx},0,1,~{memory},~{dirflag},~{fpsr},~{flags}","{ ptr, i64 } (i16, ptr, i64)",1,call,,
+cut/probe-input.tsv,546,932,"movq $0,$1","r,*m,~{memory},~{dirflag},~{fpsr},~{flags}","void (i64, ptr)",1,call,,
+cut/probe-input.tsv,547,933,"movq $1,$0","=r,*m,~{memory},~{dirflag},~{fpsr},~{flags}",i64 (ptr),1,call,,
+cut/probe-input.tsv,548,934,"movq $0,$1","r,*m,~{dirflag},~{fpsr},~{flags}","void (i64, ptr)",1,call,,
+cut/probe-input.tsv,549,935,cpuid,"={ax},{ax},~{ebx},~{ecx},~{edx},~{dirflag},~{fpsr},~{flags}",i32 (i32),0,call,,
+cut/probe-input.tsv,550,936,cpuid,"={ax},={cx},={dx},{ax},~{ebx},~{dirflag},~{fpsr},~{flags}","{ i32, i32, i32 } (i32)",0,call,,
+cut/probe-input.tsv,551,937,cpuid,"={ax},={bx},={cx},{ax},{cx},~{edx},~{dirflag},~{fpsr},~{flags}","{ i32, i32, i32 } (i32, i32)",0,call,,
+cut/probe-input.tsv,552,938,.p2align 6,"~{dirflag},~{fpsr},~{flags}",void (),1,call,,
+cut/probe-input.tsv,553,939,nop,"~{dirflag},~{fpsr},~{flags}",void (),1,call,,
+cut/probe-input.tsv,554,940,.p2align 4,"~{dirflag},~{fpsr},~{flags}",void (),1,call,,
+cut/probe-input.tsv,555,941,.p2align 3,"~{dirflag},~{fpsr},~{flags}",void (),1,call,,
+cut/probe-input.tsv,556,942,"addl $1, %gs:$0","=*m,ri,*m,~{dirflag},~{fpsr},~{flags}","void (ptr, i32, ptr)",1,call,,
+cut/probe-input.tsv,557,943,"# ALT: oldinstr
+771:
+	wbinvd
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte (13*32+ 9)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	 .byte 0xf3,0x0f,0x09 ; 
+775:
+.popsection
+","~{memory},~{dirflag},~{fpsr},~{flags}",void (),1,call,,
+cut/probe-input.tsv,558,944,movsb,"=&{di},=&{si},0,1,~{memory},~{dirflag},~{fpsr},~{flags}","{ ptr, ptr } (ptr, ptr)",1,call,,
+cut/probe-input.tsv,559,945,movsw,"=&{di},=&{si},0,1,~{memory},~{dirflag},~{fpsr},~{flags}","{ ptr, ptr } (ptr, ptr)",1,call,,
+cut/probe-input.tsv,560,946,"rep movsl
+	testb $$2,${4:b}
+	je 1f
+	movsw
+1:	testb $$1,${4:b}
+	je 2f
+	movsb
+2:","=&{cx},=&{di},=&{si},0,q,1,2,~{memory},~{dirflag},~{fpsr},~{flags}","{ i64, i64, i64 } (i64, i64, i64, i64)",1,call,,
+cut/probe-input.tsv,561,947,rep stosw,"={di},={cx},{ax},0,1,~{memory},~{dirflag},~{fpsr},~{flags}","{ ptr, i64 } (i16, ptr, i64)",1,call,,
+cut/probe-input.tsv,562,948,"movq $1,$0","=r,*m,~{dirflag},~{fpsr},~{flags}",i64 (ptr),1,call,,
+cut/probe-input.tsv,563,949,rep stosl,"={di},={cx},{ax},0,1,~{memory},~{dirflag},~{fpsr},~{flags}","{ ptr, i64 } (i32, ptr, i64)",1,call,,
+cut/probe-input.tsv,564,950,rdseed $1,"={@ccc},=r,~{dirflag},~{fpsr},~{flags}","{ i8, i64 } ()",1,call,,
+cut/probe-input.tsv,565,951," btcq  $1,$0","*m,Ir,~{memory},~{dirflag},~{fpsr},~{flags}","void (ptr, i64)",1,call,,
+cut/probe-input.tsv,566,952,"  addl $1,$0
+  adcl $$0xffff,$0","=r,r,0,~{dirflag},~{fpsr},~{flags}","i32 (i32, i32)",0,call,,
+cut/probe-input.tsv,567,953,"addq $1,$0
+	adcq $2,$0
+	adcq $3,$0
+	adcq $4,$0
+	adcq $5,$0
+	adcq $$0,$0","=r,*m,*m,*m,*m,*m,0,~{dirflag},~{fpsr},~{flags}","i64 (ptr, ptr, ptr, ptr, ptr, i64)",0,call,,
+cut/probe-input.tsv,568,954,"addq $1,$0
+	adcq $$0,$0","=r,r,0,~{dirflag},~{fpsr},~{flags}","i64 (i64, i64)",0,call,,
+cut/probe-input.tsv,569,955,"addq 0*8($1),$0
+	adcq 1*8($1),$0
+	adcq 2*8($1),$0
+	adcq 3*8($1),$0
+	adcq $$0,$0","=r,r,*m,0,~{dirflag},~{fpsr},~{flags}","i64 (ptr, ptr, i64)",0,call,,
+cut/probe-input.tsv,570,956,"addq 0*8($1),$0
+	adcq 1*8($1),$0
+	adcq $$0,$0","=r,r,*m,0,~{dirflag},~{fpsr},~{flags}","i64 (ptr, ptr, i64)",0,call,,
+cut/probe-input.tsv,571,957,"addq 0*8($1),$0
+	adcq $$0,$0","=r,r,*m,0,~{dirflag},~{fpsr},~{flags}","i64 (ptr, ptr, i64)",0,call,,
+cut/probe-input.tsv,572,958,mull %edx,"={dx},=&{ax},1,0,~{dirflag},~{fpsr},~{flags}","{ i64, i64 } (i64, i64)",0,call,,
+cut/probe-input.tsv,573,959,"	test $0,$0	
+	jz 3f		
+	jmp 1f		
+.align 16		
+1:	jmp 2f		
+.align 16		
+2:	dec $0		
+	jnz 2b		
+3:	dec $0		
+","={ax},0,~{dirflag},~{fpsr},~{flags}",i64 (i64),1,call,,
+cut/probe-input.tsv,574,960,monitorx,"{ax},{cx},{dx},~{dirflag},~{fpsr},~{flags}","void (ptr, i32, i32)",1,call,,
+cut/probe-input.tsv,575,961,mwaitx,"{ax},{bx},{cx},~{dirflag},~{fpsr},~{flags}","void (i32, i32, i32)",1,call,,
+cut/probe-input.tsv,576,962,".byte 0x66, 0x0f, 0xae, 0xf1","{cx},{dx},{ax},~{dirflag},~{fpsr},~{flags}","void (i32, i32, i32)",1,call,,
+cut/probe-input.tsv,577,963,"# ALT: oldinstr
+771:
+	# ALT: oldinstr
+771:
+	ds clflush $0
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte ( 9*32+23)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	clflushopt $0
+775:
+.popsection
+
+772:
+# ALT: padding
+.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90
+773:
+.pushsection .altinstructions, ""aM"", @progbits, 14
+ .long 771b - .
+ .long 774f - .
+ .4byte ( 9*32+24)
+ .byte 773b-771b
+ .byte 775f-774f
+.popsection
+.pushsection .altinstr_replacement, ""ax""
+912: .pushsection .discard.annotate_data, ""M"", @progbits, 8; .long 912b - ., 1; .popsection
+# ALT: replacement
+774:
+	clwb $0
+775:
+.popsection
+","=*m,*m,~{dirflag},~{fpsr},~{flags}","void (ptr, ptr)",1,call,,
+cut/probe-input.tsv,578,964,"movq    ($0), %r8
+movq   8($0), %r9
+movq  16($0), %r10
+movq  24($0), %r11
+movnti  %r8,   ($1)
+movnti  %r9,  8($1)
+movnti %r10, 16($1)
+movnti %r11, 24($1)
+","r,r,~{memory},~{r8},~{r9},~{r10},~{r11},~{dirflag},~{fpsr},~{flags}","void (i64, i64)",1,call,,
+cut/probe-input.tsv,579,965,"movq    ($0), %r8
+movnti  %r8,   ($1)
+","r,r,~{memory},~{r8},~{dirflag},~{fpsr},~{flags}","void (i64, i64)",1,call,,
+cut/probe-input.tsv,580,966,"movl    ($0), %r8d
+movnti  %r8d,   ($1)
+","r,r,~{memory},~{r8},~{dirflag},~{fpsr},~{flags}","void (i64, i64)",1,call,,
+cut/minimal-probe-input.tsv,1,845,"xaddw $0, %gs:$1","=r,=*m,0,*m,~{memory},~{dirflag},~{fpsr},~{flags}","i16 (ptr, i16, ptr)",1,call,,

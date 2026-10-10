@@ -1,0 +1,9 @@
+# A standalone MC form probe omitted the word-atomic debug contract
+
+The recovered [October 4 feature-cut record](../history/data/m2-boot-features-cut-20261004.tar.gz.md) separates a completed old-compiler section comparison from newer census attempts that aborted before compilation and admission totals existed. Raw: `results/m2-boot-features-cut-20261004.tar.gz`, `cut/`, `latest-81e/` and `latest-40e/`.
+
+The archived C++ probe constructs a bare LLVM function from the assembly inventory's scalar signature and calls the same MC binder/lifter used by P. Its construction supplies no source debug contract. The saved minimal form is `xaddw $0, %gs:$1`, `i16 (ptr, i16, ptr)`; lowering aborts with `LLVM ERROR: word atomic effect requires BTF debug metadata`. The full form stream likewise stops before completing its decisions. The adjacent [decoded form CSV](../history/data/m2-boot-features-cut-20261004.tar.gz.forms.csv) preserves both input text and partial output, with absent decisions left absent.
+
+Inference from the saved construction and diagnostic: the reproducer preserved operand syntax and physical LLVM types but omitted metadata required to describe the word atomic's source storage/effect. This is a compiler-probe input limitation, not a stock rejection or an instruction emulation result. No repair or successful replay is present in these newer attempts.
+
+A useful reproducer must preserve the metadata the real lowering consumes, or report explicitly that it cannot classify that form. Omitting the effect requirement would lose the source contract. Supplying it adds compiler fixture work, with no measured run-time cost here. Compare setup failures with setup failures; an older complete comparison cannot fill a newer census's missing results. [Design](../design.md) owns faithful source compilation and [AGENTS.md](../../AGENTS.md) owns honest execution evidence.

@@ -1,0 +1,7 @@
+function,control_bpf_codegen,control_guest_load,control_verified,control_first_failure,section_bpf_codegen,section_guest_load,section_verified,section_first_failure,control_source_class,section_source_class
+kernel_fpu_end,pass,fail,fail,verifier_pointer_type,pass,fail,fail,verifier_reject,,
+fault_in_kernel_space,pass,pass,pass,,pass,pass,pass,,source_body,probe_only
+mm_free_global_asid,pass,fail,fail,verifier_pointer_type,pass,pass,pass,,,probe_only
+copy_from_kernel_nofault_allowed,pass,pass,pass,,pass,pass,pass,,source_body,probe_only
+tlb_flush_mmu,pass,fail,fail,verifier_pointer_type,fail,not_run,not_run,llvm_error,,
+create_init_stack_vma,pass,fail,fail,libbpf_open_failed,fail,not_run,not_run,llvm_error,,
