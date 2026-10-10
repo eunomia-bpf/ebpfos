@@ -10,6 +10,8 @@ import sys
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
+from concurrent.futures import ThreadPoolExecutor
+from threading import Event
 
 from cache import Cache, content, key, verdict_key
 import run
@@ -42,6 +44,29 @@ class Caching(unittest.TestCase):
                     self.assertEqual(run.source_key(), original)
             (ownership/'notes.md').write_bytes(b'unrelated prose')
             self.assertEqual(run.source_key(), original)
+
+    def test_independent_unit_hashes_do_not_wait_for_another_file_read(self):
+        first = self.root/'first-unit'; first.write_bytes(b'first actual input')
+        second = self.root/'second-unit'; second.write_bytes(b'second actual input')
+        started, independent = Event(), Event()
+        read_bytes = Path.read_bytes
+        def delayed(path):
+            if path == first:
+                started.set()
+                if not independent.wait(1):
+                    raise AssertionError('independent hash serialized behind the first file read')
+            elif path == second:
+                independent.set()
+            return read_bytes(path)
+        with patch.object(Path, 'read_bytes', delayed), ThreadPoolExecutor(max_workers=2) as pool:
+            a = pool.submit(self.cache.file, first)
+            self.assertTrue(started.wait(1))
+            b = pool.submit(self.cache.file, second)
+            self.assertEqual(a.result(timeout=2), content(b'first actual input'))
+            self.assertEqual(b.result(timeout=2), content(b'second actual input'))
+        with patch.object(Path, 'read_bytes', side_effect=AssertionError('cached hash read again')):
+            self.assertEqual(self.cache.file(first), content(b'first actual input'))
+            self.assertEqual(self.cache.file(second), content(b'second actual input'))
 
     def test_changed_pass_reuses_upstream_and_unchanged_downstream(self):
         source = self.root/'input'; source.write_bytes(b'body')

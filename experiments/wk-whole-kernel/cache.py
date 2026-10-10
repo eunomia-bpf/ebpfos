@@ -52,8 +52,15 @@ class Cache:
         stat = path.stat()
         stamp = (str(path), stat.st_mtime_ns, stat.st_size)
         with self.lock:
-            if stamp not in self.files: self.files[stamp] = content(path.read_bytes())
-            return self.files[stamp]
+            identity = self.files.get(stamp)
+        if identity is None:
+            # Independent unit reads must not serialize every worker behind
+            # the cache's metadata lock. A concurrent first read of the same
+            # immutable input may hash it twice; publication still shares it.
+            identity = content(path.read_bytes())
+            with self.lock:
+                identity = self.files.setdefault(stamp, identity)
+        return identity
 
     def path(self, category, identity, suffix):
         return self.root/category/identity[:2]/(identity+suffix)
