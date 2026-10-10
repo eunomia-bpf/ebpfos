@@ -10529,3 +10529,5 @@ p-cmov-20261009/baseline-mc.json,0,json,opcodes[61].function_names[618],perf_tp_
 p-cmov-20261009/baseline-mc.json,0,json,opcodes[61].function_names[619],perf_trace_xdp_cpumap_enqueue
 p-cmov-20261009/baseline-mc.json,0,json,opcodes[61].function_names[620],perf_trace_xdp_cpumap_kthread
 p-cmov-20261009/baseline-mc.json,0,json,opcodes[61].function_names[621],poison_endbr
+p-cmov-20261009.tar.gz,0,retention,freed_allocated_bytes,2560000
+p-cmov-20261009.tar.gz,0,retention,deleted_after_pushed_commit,2504d4979e7147e64752b6b9f22f405cbd05c779

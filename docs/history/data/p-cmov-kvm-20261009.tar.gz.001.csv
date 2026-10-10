@@ -152,3 +152,5 @@ p-cmov-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..json,3
 p-cmov-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..bc,2
 p-cmov-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..py,1
 p-cmov-kvm-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,1
+p-cmov-kvm-20261009.tar.gz,0,retention,freed_allocated_bytes,188416
+p-cmov-kvm-20261009.tar.gz,0,retention,deleted_after_pushed_commit,2504d4979e7147e64752b6b9f22f405cbd05c779
