@@ -28,7 +28,7 @@ Inspect whether the diagnostic parser consumes full members or a display preview
 
 ## Related lessons
 
-[Sequential archive adapters](streaming-tar-text-wrapper.md), [guest output attribution](guest-output-attribution.md), [partial verifier scopes](partial-stock-cohort-scope.md), [first emitted failure](first-emitted-failure-attribution.md).
+[Sequential archive adapters](streaming-tar-text-wrapper.md), [guest output attribution](interleaved-serial-records.md), [partial verifier scopes](partial-stock-cohort-scope.md), [first emitted failure](first-emitted-failure-attribution.md).
 
 ## Follow-up: large logs and empty tables
 

@@ -64,5 +64,5 @@ claiming which entry corrupted values or reporting a passing subset.
 
 [Private-stack entry contract](private-stack-entry-guard.md),
 [skipped nested work](recursion-guard-skipped-work.md),
-[guest-output attribution](guest-output-attribution.md),
+[guest-output attribution](interleaved-serial-records.md),
 [requested versus reported denominator](historical-test-patches-and-trajectories.md).

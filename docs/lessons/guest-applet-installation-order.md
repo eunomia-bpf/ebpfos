@@ -36,4 +36,4 @@ Run startup commands before and after applet installation in a small guest fixtu
 
 ## Related lessons
 
-[Unused pointer control](unused-pointer-prototype-checks.md), [compressed derived inputs](derived-unit-compression-format.md), [guest output attribution](guest-output-attribution.md), [empty workload oracle](empty-workload-oracle.md).
+[Unused pointer control](unused-pointer-prototype-checks.md), [compressed derived inputs](derived-unit-compression-format.md), [guest output attribution](interleaved-serial-records.md), [empty workload oracle](empty-workload-oracle.md).
