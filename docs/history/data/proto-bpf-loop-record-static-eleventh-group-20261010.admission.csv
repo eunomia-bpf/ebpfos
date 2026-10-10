@@ -1,0 +1,14 @@
+source,entry,shape,max_visits,count_bits,visit_group_width,remainder_placement,record_dispatch,arg_nonnull,record_argument,command_addressing,command_ordinal_bits,command_ordinal_signedness,entry_overflow_flags,dispatch,style,rc,errno,verifier_tail,translated_slots,jit_bytes,entry_jit_bytes,processed,limit,max_states_per_insn,total_states,peak_states,mark_read
+audit.json.gz,s41_guard_inline,s41,41,64,4,last,static-noinline,0,record-pointer,pointer,,,-fno-strict-overflow,guard,inline,0,22,,770,4388,708,889951,1000000,60,42774,1741,0
+audit.json.gz,s42_guard_inline,s42,42,64,4,last,static-noinline,0,record-pointer,pointer,,,-fno-strict-overflow,guard,inline,0,22,,770,4388,708,889951,1000000,60,42774,1741,0
+audit.json.gz,s43_guard_inline,s43,43,64,4,last,static-noinline,0,record-pointer,pointer,,,-fno-strict-overflow,guard,inline,0,22,,770,4388,708,889951,1000000,60,42774,1741,0
+audit.json.gz,s44_guard_inline,s44,44,64,4,last,static-noinline,0,record-pointer,pointer,,,-fno-strict-overflow,guard,inline,-7,7,"; if (selected == 0) return NAME(rec0)(n, x); @ static-dispatch.h:4
+155: (65) if r3 s> 0x3 goto pc+4      ; frame1: R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))
+156: (65) if r3 s> 0x1 goto pc+7 164: frame1: R1=scalar() R2=scalar() R3=scalar(smin=umin=smin32=umin32=2,smax=umax=smax32=umax32=3,var_off=(0x2; 0x1)) R4=20 R10=fp0
+; if (selected == 0) return NAME(rec0)(n, x); @ static-dispatch.h:4
+164: (15) if r3 == 0x2 goto pc+9 174: frame1: R1=scalar() R2=scalar() R3=2 R4=20 R10=fp0
+; switch (selected) { CALLER_CASES(ONE) default: return 0; } @ static-dispatch.h:6
+174: (85) call pc+447
+Func#8 ('inline_rec2') is global and assumed valid.
+BPF program is too large. Processed 1000001 insn
+processed 1000001 insns (limit 1000000) max_states_per_insn 67 total_states 47539 peak_states 1701 mark_read 0",,,,1000001,1000000,67,47539,1701,0
