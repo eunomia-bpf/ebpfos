@@ -4,6 +4,8 @@ A function's successful BPF emission does not guarantee that a load contains eve
 
 ## What happened
 
+The nine-gain recurrence below is recorded by [ef12fc4d](https://github.com/eunomia-bpf/ebpfos/commit/ef12fc4d), 2026-10-10; the retained original object verdicts and load-scope audit are distinct from a completed whole-image delta.
+
 On 2026-10-10 [71eb9723](https://github.com/eunomia-bpf/ebpfos/commit/71eb9723) reported three further compilation gains with no measured own-body admission. `arg_track_join` and `__free_by_rcu` emitted 475 and 28 slots, but their loads lacked `arg_join_imprecise` and `do_call_rcu_ttrace` respectively. Those immediate callees were compiled in the inventory but absent from the open groups; the roots also reached 1,266 and 1,304 uncompiled/unavailable transitive dependencies. Libbpf reported missing BTF externs before checking their own bodies.
 
 `clear_stack_for_all_offs` emitted 320 slots but was not checked after a different global's return-ABI error in a saturated log. Two complete raw verdicts were reusable; the transient log-capacity result remained uncached. Evidence: `results/wk-newly-compiled-stock-20261010/summary.json.gz`, including its explicit `load_scope_note`, and [WK report](../../experiments/wk-whole-kernel/STATUS.md). No placeholder bodies or execution were used.

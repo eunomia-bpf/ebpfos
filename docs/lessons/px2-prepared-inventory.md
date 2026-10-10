@@ -1,6 +1,6 @@
 # Function numbers belong to one prepared module
 
-The recorded failure or scope limit shows why function numbers belong to one prepared module.
+A numeric function ID identifies an entry in one prepared LLVM module, not a stable source function across preparations. Reusing IDs or an original-count threshold can select the wrong body, mix assembly auxiliaries into the original cohort, and corrupt comparisons even when each loaded object's verdict is valid.
 
 ## What happened
 
@@ -15,6 +15,8 @@ Trade-off: numbers make bounded extraction cheap, but only names checked against
 the actual extracted IR prevent plausible counts and failures being attributed
 to the wrong source function. This check catches an observed measurement bug.
 
+The later WK recurrence is recorded in [f495c54b](https://github.com/eunomia-bpf/ebpfos/commit/f495c54b), 2026-10-10, with the same source-name scope on both sides of the comparison. Its [frozen report](https://github.com/eunomia-bpf/ebpfos/blob/f495c54b/experiments/wk-whole-kernel/STATUS.md) records 7,305 reused verdicts and 2,669 queued new loads, not completed successes.
+
 ## Root cause
 
 WK caught the same trap in an unpublished ready-object checkpoint: an `id < 20965` filter selected 9,963 originals and 11 assembly auxiliaries, and 9,418 selected IDs named a different function in the previous prepared inventory. Existing early WK checkpoints and full-report comparisons already joined by source name; those results were unaffected. The ready checkpoint retains its initial request and [scope audit](../../results/wk-ready-stock-20261010/cohort-scope-control.json.gz), separates auxiliaries by canonical original names, and compares the same original-name cohort. `gradient_delta` now accepts a source-name scope; a regression swaps root/auxiliary IDs and excludes an unrelated prior admission. All 73 WK tests pass. The stock loads remain tied to their actual objects and reusable keys; their verdicts and whole-image timing are pending at this repair.
@@ -24,6 +26,8 @@ The numeric inventory described an older prepared module, so extraction selected
 ## Options and trade-offs
 
 Numeric ranges reduce parsing/memory effort but are meaningful only with the matching module. Checking the extracted source name catches the observed bug cheaply without a runtime provenance system. Wrong-root results must be excluded; actual stock verdicts and timings remain tied to the real body. This supports P4/P9.
+
+Joining the same source-name scope on both sides costs small report work and preserves valid individual verdicts. Recomputing a full run solely to repair the comparison would waste host resources; inventing successes for unmeasured selected roots would distort the gradient. No option changes Linux semantics, stock safety or compiled runtime performance.
 
 ## Decision and rule location
 
@@ -37,4 +41,4 @@ Check the extracted root name before codegen and after changing preparation inpu
 
 ## Related lessons
 
-[measurement identity drift](measurement-identity-drift.md), [per function compilation](per-function-compilation.md).
+[Measurement identity drift](measurement-identity-drift.md), [per-function compilation](per-function-compilation.md), [partial cohort scope](partial-stock-cohort-scope.md), [module packet counts](module-packet-count-versus-frame.md).
