@@ -47,6 +47,7 @@ Current results stay under `experiments/`. Complete technical content and round 
 | Futex signal restart prototype | [Record](2026-10-10-proto-futex-signal-restart-rounds.md) |
 | Native call history prototype | [Record](2026-10-10-proto-native-call-history-rounds.md) |
 | Native history recovery prototype | [Record](2026-10-10-proto-native-history-recovery-rounds.md) |
+| Futex address reuse prototype | [Record](2026-10-10-proto-futex-address-reuse-rounds.md) |
 | Core-size prototype | [Rounds](2026-10-10-proto-core-verifier-size-rounds.md) |
 
 ## Stopped experiments

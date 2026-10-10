@@ -218,6 +218,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 - [More recovery calls did not remove native timing history monotonically](lessons/px2-history-recovery-nonmonotonic.md).
 
+- [Reusing an address let an old waker reach a new object's waiter](lessons/px1-futex-address-reuse.md).
+
 ## Measurement
 
 - [Value-preserving barrier scratch can still cause cache-line contention](lessons/locked-barrier-scratch-false-sharing.md) — Shared and adjacent locked scratch words had much larger concurrent costs than separated words despite unchanged values.
