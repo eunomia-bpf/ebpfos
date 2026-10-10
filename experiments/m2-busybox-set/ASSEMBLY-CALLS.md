@@ -4,7 +4,7 @@ This is a retained report snapshot. Current whole-image admission is tracked by 
 
 ## Recorded result
 
-Original LLVM18.1.3 linked IR: `20261006-2d3e88d9f`; raw [results/m2-assembly-dependencies-20261007.tar.gz](../../results/m2-assembly-dependencies-20261007.tar.gz).
+Original LLVM18.1.3 linked IR: `20261006-2d3e88d9f`; raw [results/m2-assembly-dependencies-20261007.tar.gz (record)](../../docs/history/data/m2-assembly-dependencies-20261007.tar.gz.md).
 
 **2150 inline sites in 1515 functions expose 11 named control-transfer dependencies.** These are additional static obligations, not admitted calls or exact dynamic closures.
 
@@ -26,6 +26,6 @@ LLVM operand templates are deliberately unexpanded: no fake register, CPU state,
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-Recorded raw evidence: [results/m2-assembly-dependencies-20261007.tar.gz](../../results/m2-assembly-dependencies-20261007.tar.gz).
+Recorded raw evidence: [results/m2-assembly-dependencies-20261007.tar.gz (record)](../../docs/history/data/m2-assembly-dependencies-20261007.tar.gz.md).
 
 [Full technical record and rounds](../../docs/history/2026-10-10-m2-busybox-set-rounds.md#assembly-calls).

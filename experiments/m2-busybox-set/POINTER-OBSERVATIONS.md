@@ -31,6 +31,6 @@ Joined by containing-function name to the recorded construction/lifecycle plus a
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-Recorded raw evidence: [results/m2-pointer-observations-20261007.tar.gz](../../results/m2-pointer-observations-20261007.tar.gz).
+Recorded raw evidence: [results/m2-pointer-observations-20261007.tar.gz (record)](../../docs/history/data/m2-pointer-observations-20261007.tar.gz.md).
 
 [Full technical record and rounds](../../docs/history/2026-10-10-m2-busybox-set-rounds.md#pointer-observations).
