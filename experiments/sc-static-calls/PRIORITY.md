@@ -1,10 +1,9 @@
 # SC call barriers, ranked against CORE.md
 
-WK 212020 graph with frozen CORE membership: **2,081 core image members / 21,462 image roots**.
-Each count is a distinct root reaching an unresolved owner; sets overlap.
-M2’s existing reachability code re-ran on WK’s recorded graph. Earlier C++
-source-site projections remain; mixed open/closed indirect owners can overcount
-sites. Counts are overlapping dependencies, not predicted admission gains.
+WK 212020 graph: **2,081 core image members / 21,462 image roots**.
+M2's existing reachability tool counted distinct roots reaching recorded open
+owners. Sets overlap; earlier C++ site projections can overcount owners with
+mixed open/closed calls. These are priorities, not predicted admissions.
 
 | Binding / value source | Core roots | Image roots |
 | --- | ---: | ---: |
@@ -21,38 +20,39 @@ sites. Counts are overlapping dependencies, not predicted admission gains.
 | `struct wait_queue_entry.func` | 1,486 | 14,349 |
 | `__SCK__apic_call_read` | 1,485 | 14,368 |
 
-**First priority:** APIC read blocks **8,923 compiled closures** in WK 212020;
-`ktime_get_with_offset` blocks **8,918** through open `clocksource.read`.
-Clocksource has five observed targets; uncertain writes keep both bindings
-open. WK reports no SC admission regressions.
+**First priority:** APIC read blocks **8,923 compiled closures**;
+`ktime_get_with_offset` blocks **8,918** through open clock read.
+No SC-owned admission regressions in WK 212020.
 
-The earlier saved graph reaches `__wait_rcu_gp` from **1,485 core / 14,345 image roots**. Its
-immutable-array specialization dispatches to both initializer targets using
-native prototype **5517**, with source and publication dependencies retained;
-the public body stays open. No BTF VAR is guessed. Admission remains pending.
-Raw: `results/sc-private-callback-dependencies-20261009.tar.gz`.
+| Observed target | WK 212020 next barrier |
+| --- | --- |
+| `native_apic_mem_read`, `noop_apic_read` | Closure-complete |
+| `read_tsc` | Closure-complete |
+| `acpi_pm_read` | Port I/O `IN32rr` lowering (P) |
+| `read_hpet` | Linked compilation needs segmented `MOV32rm` storage (P) |
+| `dummy_clock_read` | Unresolved `local_clock` dependency |
+| `jiffies_read` | External `.data..cacheline_aligned` section |
 
-Indexed native array effects removed four allocator unknown writes (**11 → 7**)
-and added complete domains to four already classified data writes. Callback
-effects and **263 native pointer identities** are preserved. Complete native
-alternatives and empty-member intervals supply effects only; unknown inputs,
-layout drift, changed strides and overruns still supply no schema, bounds or
-pointer authority. Both leading bindings remain open. Details and controls:
-[STATUS.md](STATUS.md), `results/sc-array-member-effects-20261010.tar.gz`.
+Unknown update destinations, unknown writes and NULL initialization keep APIC
+open despite its two observed targets being admitted. Closing clock's target
+set still leaves four target dependencies unfinished. APIC NULL definitions
+require initialization before use; they supply no return-zero target.
 
-Raw: `results/sc-ambiguous-write-domains-20261009.tar.gz:priority/` contains the
-frozen root ranking; `results/sc-source-pointer-storage-20261009.tar.gz` the
-49 source-flow inspections; `results/sc-paired-source-updates-20261009.tar.gz`
-the installed pairing rule; `results/sc-returned-write-domains-20261009.tar.gz`
-contains `summary.json`, `comparison.json` and `lost-scopes.json`.
-Earlier interval checks: `results/sc-hub-key-uses-20261009.tar.gz`.
+Focused source-effect checks preserve **217 store / 587 pointer-value rows**,
+including **126 nonzero native identities**. Unresolved stores: scheduler 19,
+reclaim 16, page free 12, and three allocator writers 7 each (**68 total**).
+Complete native alternatives and empty intervals constrain effects; unknown
+inputs, changed layouts/strides, overruns and unguarded NULL arms supply no
+pointer authority. Both leading target sets remain open.
 
-Focused core writes still unresolved: `__dequeue_entity` **19**,
-`reclaim_list_global` **16**, `__free_one_page` **12**,
-`get_page_from_freelist`, `__rmqueue_pcplist`, `try_to_claim_block` **7 each**.
-The private page argument retains its native prototype; source inputs, rather
-than a missing parameter contract, prevent closing its effects. NULL arms
-without an explicit guard remain; APIC NULL definitions require initialization
-before use and do not supply return-zero targets. No new rule installed.
-Raw: `results/sc-core-container-effects-20261010.tar.gz` (`priority/`,
-`baseline-stores.jsonl`, `contracts.log`, `summary.json`, `checks.json`).
+No new compiler rule or execution claim in this verdict replay. Active WK's
+recorded git includes array effects `cc5b472f` and precedes erasure repair
+`c981adb4`; binary contents were not re-audited. Acceptance is pending WK.
+
+Raw ranking: `results/sc-core-container-effects-20261010.tar.gz` (`priority/`).
+Target replay: `results/sc-hub-verdicts-20261010.tar.gz`
+(`bindings.json`, `verdicts.json`, `hubs.json`, `checks.json`, `check.py`).
+Source checks: `results/sc-indexed-code-erasure-20261010.tar.gz`;
+`results/sc-array-member-effects-20261010.tar.gz`.
+Earlier immutable-array specialization and compiler controls: [STATUS.md](STATUS.md),
+`results/sc-private-callback-dependencies-20261009.tar.gz`.

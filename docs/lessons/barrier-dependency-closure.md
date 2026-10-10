@@ -6,6 +6,15 @@ A graph change can reclassify an unavailable name as an unresolved binding witho
 
 On 2026-10-07 [e9099476](https://github.com/eunomia-bpf/ebpfos/commit/e9099476) restored typed field targets. [M2 closure history](../history/m2-closure-measurement-rounds.md) records 4,945 of 4,998 unavailable-to-unresolved shifts returning to unavailable, leaving 53 shifts. Raw `results/m2-static-field-correction-20261007.tar.gz`; source denominator and admissions were unchanged. This corrected a graph claim, not a measured admission gain.
 
+On 2026-10-10, replay of WK 212020's seven observed APIC/clock target verdicts
+found both APIC targets closure-complete, but only one of five clock targets.
+The other clock targets retain assembly, callee or external-data barriers;
+`read_hpet` has a compiled unit but its linked compilation still fails.
+The 8,923/8,918 overlapping hub counts therefore supply priorities, not
+predicted admissions. Both target sets remain open to unknown source effects.
+Evidence: `results/sc-hub-verdicts-20261010.tar.gz`, `verdicts.json`, `hubs.json`
+and `checks.json`; [SC priority](../../experiments/sc-static-calls/PRIORITY.md).
+
 ## Root cause
 
 Inference: traversing the replacement binding stopped before its callbacks and unavailable bodies, so the apparent barrier removal omitted the next dependency layer.

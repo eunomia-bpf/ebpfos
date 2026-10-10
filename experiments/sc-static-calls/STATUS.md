@@ -23,9 +23,17 @@ remain first in [the ranking](PRIORITY.md). Latest completed WK 212020:
 **2,168 indirect / 139 binding** barriers. Acceptance awaits WK's next full run.
 No SC full run or execution claim.
 
+Focused replay of WK's seven observed target verdicts: both APIC targets are
+closure-complete; only `read_tsc` is among the five clock targets. The others
+retain port I/O, segmented storage, callee or external-data barriers, listed in
+[PRIORITY.md](PRIORITY.md). Unknown source effects still prevent closing either
+target set. No new compiler rule or admission credit from this replay.
+
 Raw: `results/sc-indexed-code-erasure-20261010.tar.gz`
 (`baseline-control.json`, `final-control.json`, `checks.json`, frozen sources,
 focused C++ comparisons, compiler-control logs). Earlier source effects:
 `results/sc-array-member-effects-20261010.tar.gz` and
 `results/sc-record-instance-effects-20261010.tar.gz`.
 Ranking: `results/sc-core-container-effects-20261010.tar.gz` (`priority/`).
+Target verdict replay: `results/sc-hub-verdicts-20261010.tar.gz`
+(`verdicts.json`, `hubs.json`, `checks.json`, `summary.json`).
