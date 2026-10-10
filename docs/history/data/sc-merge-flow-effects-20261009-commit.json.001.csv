@@ -11,3 +11,5 @@ sc-merge-flow-effects-20261009-commit.json,0,json,archive_sha256,588ef3ce6c66852
 sc-merge-flow-effects-20261009-commit.json:artifact-counts,0,json,regular_files,1
 sc-merge-flow-effects-20261009-commit.json:artifact-counts,0,json,member_bytes,852
 sc-merge-flow-effects-20261009-commit.json:artifact-counts,0,json,extensions..json,1
+sc-merge-flow-effects-20261009-commit.json,0,retention,freed_allocated_bytes,4096
+sc-merge-flow-effects-20261009-commit.json,0,retention,deleted_after_pushed_commit,cc5093d938f5b0f2d45b78f94bf1ab558dc0f7c4
