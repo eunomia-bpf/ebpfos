@@ -27,5 +27,4 @@ Inspection streamed 1 regular members; 1 selected text observations. Images, IR/
 
 ## Retention
 
-Raw retained for the linked historical report. The previously unrecovered host summary is now extracted with original line numbers; it does not establish a guest result.
-
+Raw removed after this analysis and its CSV were pushed (commit `98bb4e37`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
