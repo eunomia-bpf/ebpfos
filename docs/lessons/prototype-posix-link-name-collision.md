@@ -1,0 +1,49 @@
+# A prototype's C++ global collided with POSIX link
+
+A global variable name can collide with a function declared by an ordinary
+system header. This is a host build error, not a libbpf or verifier result.
+
+## What happened
+
+On 2026-10-10 the
+[user-store context prototype](../../experiments/proto/user-store-interrupt-context/README.md)
+declared `static bpf_link *link` after including `unistd.h`. Clang's strict
+C++ build rejected it as a redefinition of a different kind of symbol:
+the header had already declared POSIX `link(const char *, const char *)`.
+Later assignments and libbpf calls also failed because that identifier
+denoted the function. The module and small BPF source had compiled, but no
+controller or KVM guest ran in this attempt.
+
+Evidence: `results/px3-user-store-interrupt-context-20261010-02/build.log.gz`
+and its command list. The analyzed
+[README and combined CSV](../../experiments/proto/user-store-interrupt-context/README.md)
+include this failed run's error row beside the later execution results.
+The controller was invoked through `clang++-18` with O2, warnings as errors
+and static linkage. The final passing run records Clang 18.1.3; the failed
+attempt did not reach the version-report command. No verifier verdict is
+attributed to this host diagnostic.
+
+## Root cause
+
+The global declaration shared the C++ identifier namespace with the included
+function declaration. Giving a variable internal linkage does not avoid a
+same-scope declaration conflict. The final fixture names the handle
+`entry_link`; that preserves its libbpf role without changing program semantics.
+
+## Options and trade-offs
+
+A descriptive local name resolves the actual collision at negligible effort.
+Removing a needed system header or casting the function symbol would obscure
+the error and change the setup. Inspecting host diagnostics before treating
+an incomplete run as a verifier rejection keeps admission/execution evidence
+accurate. This fix has no measured OS performance effect.
+
+## Decision and rule location
+
+Only the prototype controller changes. [AGENTS.md](../../AGENTS.md) owns
+honest failure and execution attribution; no new product or admission rule.
+
+## Notice it early
+
+Read the first declaration diagnostic and its cited header location. Keep
+host build errors separate from actual stock load verdicts and KVM cases.

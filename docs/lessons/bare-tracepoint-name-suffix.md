@@ -17,6 +17,15 @@ in that attempt.
 records GCC 13.3.0 Kbuild for Linux
 `7.1.8-00269-gb809cfaaf37b-dirty` #63 and the later four-vCPU KVM run.
 
+The same trap recurred in the 2026-10-10
+[user-store context prototype](../../experiments/proto/user-store-interrupt-context/README.md).
+`trace_px3_user_store_context` failed native compilation; the configured
+declaration generated `trace_px3_user_store_context_tp`. Run
+`results/px3-user-store-interrupt-context-20261010-01/` retains the compressed
+diagnostic and its error row in the prototype's neighboring CSV. That run
+executed no guest. The corrected call and suffixed stock attach name reached
+576 native/BPF observations in run `-03`; no kernel naming rule changed.
+
 ## Root cause
 
 The configured kernel headers append `_tp` in `DECLARE_TRACE`,
