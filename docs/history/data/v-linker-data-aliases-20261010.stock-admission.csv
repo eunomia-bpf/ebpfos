@@ -1,0 +1,5 @@
+function,unit,variant,rc,errno,stage,load_instructions,global_functions
+jiffies_read,6516,before,-2,2,open,0,0
+jiffies_read,6516,after,0,22,load,7,2
+bpf_jiffies64,8989,before,-2,2,open,0,0
+bpf_jiffies64,8989,after,0,22,load,26,2

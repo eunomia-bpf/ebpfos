@@ -1,0 +1,5 @@
+source,aliases,exclusions,host_pairs,differences,repeat_stable,shared_mutable_storage,old_cli_rejected,old_snapshot_map,fresh_map,new_snapshot_map,native_source_body_equal,storage_alias,body,sha256
+host/summary.json,2,"[""wrong_width"", ""expression"", ""address_literal"", ""ambiguous"", ""missing_target"", ""cycle_a"", ""cycle_b"", ""tls_alias"", ""cpu_alias"", ""mutable_alias"", ""defined_alias"", ""nonzero_size"", ""bad_columns"", ""unknown_expression"", ""weak_alias""]",260,0,True,True,,,,,,,,
+snapshot-interface.json,,,,,,,True,,/workspaces/canonical/20261006-2d3e88d9f/linker.map,/workspaces/canonical/20261006-2d3e88d9f/linker.map,,,,
+source-body-integrity.json,,,,,,,,,,,True,jiffies=jiffies_64,"%2 = load volatile i64, ptr @jiffies_64, align 64
+  ret i64 %2",49814bae91435506066bd8813c38b1691241ae7fa6765c5558884d1a9c152fb6

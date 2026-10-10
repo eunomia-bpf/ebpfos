@@ -1,0 +1,52 @@
+entry,paired_cases,differences,writer_address_input_mask,scalar_input_limit,scalar_argument_masks,percpu_scalar_storage,observation_start,observation_selector,writer_view,pinned_guest_cpu,verifier_entry,distinct_results,first_argument_range,vcpus,input_seed_stride,scalar_global_words,linker_map,linker_map_sha256,native_source,native_control_bitcode,native_scalar_global_inputs,bpf_unit,bpf_control_bitcode,image,image_sha256,native_image,native_image_sha256,compiler,plugin_sha256
+jiffies_read,4096,0,,,[],False,,False,,,__wk_btf_6a6966666965735f72656164,"[""0000000000000000"", ""0000000000000001"", ""0000000000000002"", ""0000000000000003"", ""0000000000000004"", ""0000000000000005"", ""0000000000000006"", ""0000000000000007"", ""0000000000000008"", ""0000000000000009"", ""000000000000000a"", ""000000000000000b"", ""000000000000000c"", ""000000000000000d"", ""000000000000000e"", ""000000000000000f"", ""0000000000000010"", ""0000000000000011"", ""0000000000000012"", ""0000000000000013"", ""0000000000000014"", ""0000000000000015"", ""0000000000000016"", ""0000000000000017"", ""0000000000000018"", ""0000000000000019"", ""000000000000001a"", ""000000000000001b"", ""000000000000001c"", ""000000000000001d"", ""000000000000001e"", ""000000000000001f"", ""0000000000000020"", ""000000000000003f"", ""0000000000000040"", ""0000000000000041"", ""000000000000007e"", ""000000000000007f"", ""0000000000000080"", ""0000000000000081"", ""00000000000000ff"", ""0000000000000100"", ""0000000000000101"", ""0000000000000200"", ""00000000000003ff"", ""0000000000007fff"", ""0000000000008000"", ""000000000000ffff"", ""0000000000010000"", ""0000000000010001"", ""000000007fffffff"", ""0000000080000000"", ""00000000fffffff8"", ""00000000fffffff9"", ""00000000fffffffa"", ""00000000fffffffb"", ""00000000fffffffc"", ""00000000fffffffd"", ""00000000fffffffe"", ""00000000ffffffff"", ""0000000100000000"", ""7fffffffffffffff"", ""8000000000000000"", ""ffffffffffffffff""]","[0, 63]",4,65537,"[""jiffies_64=1""]",/workspaces/canonical/20261006-2d3e88d9f/linker.map,d364e295ddef5c0c7fa4256e29ec54f4c841e903039cc4edcc839941f8034fe7,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc,,[],/workspaces/repository/.build/v-linker-data-aliases-20261010/jiffies-unit.bc.gz,,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+",5ae111a9d494996f0ad4335eb71125fafd0796f36df282e12f4687fefb09badf

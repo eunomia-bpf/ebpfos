@@ -1,35 +1,15 @@
-# v-linker-data-aliases-20261010
+# Exact linker storage alias repairs scoped jiffies imports
 
-Recorded 2026-10-10 from `results/v-linker-data-aliases-20261010`. Run date 2026-10-10 (name); lane V. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/v-linker-data-aliases-20261010/`. LLVM 18.1.3/BPF v3 C++ preparation recovers canonical linker's exact symbolic `jiffies = jiffies_64` assignment before splitting units. Both native symbols have the same address, and the target is an existing mutable eight-byte LLVM object with initializer and volatile source loads. Alias replacement shares that definition rather than supplying a native address or duplicating state. Canonical IR/BTF/image/map are referenced in place. [Commands](v-linker-data-aliases-20261010.commands.csv) retain actual build and scoped pipeline stages.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is v linker data aliases 20261010. The commands, tables and diagnostics below define the recoverable scope.
+[Stock observations](v-linker-data-aliases-20261010.stock-admission.csv) retain both original libbpf open failures on unresolved extern `jiffies`, before verifier analysis. Repaired `jiffies_read` and `bpf_jiffies64` load in canonical stock Linux 7.1.8 #10, with named global-function success markers in their actual verifier logs. Successful rc remains separate from residual errno. [Failures and controls](v-linker-data-aliases-20261010.failures-and-controls.csv) retain the missing libbpf include dependency, an old frozen reader's new-option refusal and a first differential driver's prohibited pointer bitwise operation. That failed differential completed native cases but executed no BPF cases; the corrected comparison uses the actual compiled unit ABI.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+The corrected [paired cases](v-linker-data-aliases-20261010.paired-cases.csv) compare original native `jiffies_read` in separate canonical #10 KVM with compiled eBPF execution in existing Linux 7.1.8-48cdc9785170 #108, using four virtual CPUs. The [comparison](v-linker-data-aliases-20261010.comparison.csv) preserves full returned words, state inputs, distinct boundary/high-half values, actual images and compiler identity. Each output equals supplied `request_word1` (`jiffies_64` state), independently of native/BPF equality. `first_argument_range` is the driver's seed index, not a restriction of jiffies values to low bits. Nominal Linux behavior is retained; this control does not exercise concurrently advancing kernel ticks.
 
-Observed results (source statements, including failed attempts):
+[Host and interface controls](v-linker-data-aliases-20261010.host-and-interface.csv) retain matching mutable-storage comparisons, repeat stability, excluded incompatible/missing/expression/ambiguous aliases, native source body equality after symbolic storage replacement and snapshot map references. Numeric boundary symbols, offset expressions, unavailable targets, type/address-space mismatches, per-CPU and thread-local storage remain excluded. Source preparation's storage compatibility check is shared with the component linker.
 
-- `v-linker-data-aliases-20261010/build-units.log`: tools/componentizer/whole_kernel/../idioms/../btf_image.h:4:10: fatal error: 'bpf/btf.h' file not found
-- `v-linker-data-aliases-20261010/differential-unlowered-abi-failed/bpf-kvm.log`: libbpf: prog '__v_scalar_driver': BPF program load failed: -EACCES
-- `v-linker-data-aliases-20261010/8989-after-types.log`: {"call_parameters":1,"container_relations":0,"field_accesses":0,"fixed_memory_equalities":0,"forward_enums":0,"global_storage_roots":0,"import_prototypes":0,"integer_pointer_values":0,"koperation_pointer_results":0,"loop_pointer_values":0,"pointer_exchanges":0,"pointer_values":0,"prototypes":0,"read_chain_loads":0,"same_object_pointer_differences":0,"unused_pointer_operands":0,"user_address_copies":0}
-- `v-linker-data-aliases-20261010/build-units.log`: 1 error generated.
-- `v-linker-data-aliases-20261010/differential-unlowered-abi-failed/bpf-kvm.log`: libbpf: prog '__v_scalar_driver': failed to load: -EACCES
-- `v-linker-data-aliases-20261010/differential-unlowered-abi-failed/bpf-kvm.log`: libbpf: failed to load object '/program.o'
-- `v-linker-data-aliases-20261010/differential-unlowered-abi-failed/stock-verifier.log`: processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+Current assessment: the [completed producer report](../../../experiments/v-verifier/LINKER-DATA-ALIASES-20261010.md) and [storage-versus-address lesson](../../lessons/linker-address-versus-storage.md) retain scoped stock admission and actual bounded differential execution. Its prior WK candidate list is selection evidence only; the containing full-run delta remains pending. This run supplies no full-image admission count, compiled kernel boot, expanded pointer authority or verifier budget change. Producer archiving of its directory is recorded separately from DA raw deletion.
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+Storage, date and raw status are in the [index](INDEX.md). Raw retirement follows publication of the analysis and all extracts, subject to age and active-use limits. No compiler or guest ran for this data review.
 
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 121 regular files and read 83 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 11.
-
-Table format revision: 2.
-
-CSV extracts: [v-linker-data-aliases-20261010.001.csv](v-linker-data-aliases-20261010.001.csv).
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.

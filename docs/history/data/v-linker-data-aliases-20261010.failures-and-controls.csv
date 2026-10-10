@@ -1,0 +1,3 @@
+source,line,observation
+build-units.log,5,tools/componentizer/whole_kernel/../idioms/../btf_image.h:4:10: fatal error: 'bpf/btf.h' file not found
+differential-unlowered-abi-failed/stock-verifier.log,72,R1 bitwise operator &= on pointer prohibited
