@@ -1,5 +1,11 @@
 # Odd first visits saved stack while increasing verification work
 
+Moving the odd visit before a paired loop made its compiled entry smaller and halved its stack frame, while increasing stock-verifier work. Code size, stack use, processed instructions and retained states measure different costs; improving one does not establish better admission or runtime speed.
+
+## What happened
+
+On 2026-10-10, [60b3619e](https://github.com/eunomia-bpf/ebpfos/commit/60b3619e108f4a086554dce9c80a4c6cca6e9d3e) published the following bounded KVM comparison and its adjacent CSVs.
+
 The [odd-placement prototype](../../experiments/proto/bpf-loop-paired-odd-placement/README.md)
 compares an odd first visit with an odd final visit around a two-visit
 countdown loop at guarded bounds 31, 32 and 33. Both source forms preserve
@@ -23,6 +29,10 @@ static stack loads/stores rather than four each. Both still have 29 BPF/JIT
 conditional branches and 24 direct call sites, with eight shared recurrence
 bodies. Native entries shrink from 697 to 641 bytes. Executed recurrence
 calls per input remain unchanged; no cycles were measured.
+
+## Root cause
+
+Equal source visits do not imply equal proof shape. Several compiled inputs changed together in the observed comparison; attributing extra work to a particular pruning mechanism would be inference.
 
 The [loop extract](../../experiments/proto/bpf-loop-paired-odd-placement/loop-code.csv)
 shows a 64-bit group countdown and a 32-bit command ordinal in both forms.
@@ -48,3 +58,19 @@ logs, public code dumps and generated-work archive. The cited README
 analyzes this run and adjacent CSVs retain its small key data. Compressed
 raw remains; archived uncompressed work retires only after publication.
 No whole-image batch, canonical input copy or product/kernel change.
+
+## Options and trade-offs
+
+Odd-first saves code and stack here but spends more stock-verifier work; odd-final costs more text/stack while consuming less verification work at every selected bound. Either preserves the tested recurrence when ordinals, volatile reads and empty/one-visit guards remain intact. Selecting by iterations or peak states alone discards actual processed work. A generic compiler choice would require wider source/context evidence and effort to preserve Linux side effects; none was adopted. Both stock-accepted forms fit [Design P2/P4/P6](../design.md). Runtime speed remains unmeasured, and the result justifies no verifier budget change.
+
+## Decision and rule location
+
+This remains a bounded prototype under its [README](../../experiments/proto/bpf-loop-paired-odd-placement/README.md), rather than a product preference for either placement. [Design](../design.md) owns faithful compilation and stock admission; [AGENTS.md](../../AGENTS.md) owns honest measurement. Whole-image WK attribution remains separate.
+
+## Notice it early
+
+Compare loaded/JIT text, stack, processed instructions, total/peak states and execution results separately. Inspect masks, guards and cursor liveness before attributing work to the visible odd visit. Retain empty/one-visit cases and count recurrence executions; final-state matches alone do not prove intermediate write behavior.
+
+## Related lessons
+
+[Paired visits](px2-paired-branch-visits-trade-proof-work-for-text.md), [proof work versus states](px2-loop-exit-proof-work-versus-states.md), [group width and reuse](px2-group-width-reuse.md), [performance attribution](performance-attribution.md).
