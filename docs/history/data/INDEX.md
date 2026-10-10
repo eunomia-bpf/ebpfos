@@ -1,8 +1,8 @@
 # Retained result records
 
-Inventory updated 2026-10-10T06:47:26.013962+00:00. 2484 entries.
+Inventory updated 2026-10-10T06:47:26.013962+00:00.
 
-Recorded raw storage: 40,688,365,568 allocated bytes (37.894 GiB). Freed by this lane: 34,745,012,224 allocated bytes (32.359 GiB).
+Storage, recorded observations and retirement are retained in the linked inventory CSV pages.
 
 One row per top-level results/ entry, oldest named run first. Dates come from names; mtime is used only when a name has no date. Archive mtime can be the compression date. Sizes use allocated bytes without following links; live sizes can change. The CSV also retains file bytes, mtime and committed reference candidates. A reference candidate is not yet a reviewed analysis. Blank analysis/extract cells mean pending review. WK data and link targets are excluded from cleanup. Raw younger than 24 hours is retained. Deleted rows remain in the inventory. CSV pages: [inventory.csv](inventory.csv), [inventory-002.csv](inventory-002.csv).
 
