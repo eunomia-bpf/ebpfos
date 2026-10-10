@@ -752,7 +752,7 @@ The [effects and context review](history/2026-10-10-lessons-effects-and-context-
 - [Guest BTF discovery depended on mounting sysfs](lessons/px2-guest-btf-sysfs.md) — The image contained BTF, but the minimal guest did not expose its sysfs path.
 - [An incremental image retained an earlier test-context layout](lessons/px2-context-image-rebuild.md) — The source described 56 bytes while the built guest context still contained 32 bytes.
 - [A remembered MSR helper name did not match the configured header](lessons/msr-safe-helper-name.md) — The first native control failed to build because the actual header exposed rdmsrq_safe.
-- [Test snapshots omitted fixtures opened at runtime](lessons/test-snapshot-runtime-fixtures.md) — Freezing C++ include dependencies missed LLVM IR read by the test runner.
+- [Isolated test snapshots omitted runtime dependencies](lessons/test-snapshot-runtime-fixtures.md) — Isolated functions and C++ include snapshots missed runtime globals or fixture files.
 - [A declaration placed at its own checked use hid the real bug](lessons/dominance-self-use-control.md) — An unrelated LLVM value-availability refusal prevented a compiler control from exercising the intended omission.
 - [Importing the CLI module duplicated its live orchestration state](lessons/python-main-module-state.md) — A second run-module instance had no active cache, so queued replay was silently skipped.
 - [A probe’s unsequenced counter update changed its branch target](lessons/probe-backedge-sequencing.md) — The generated backedge reset the visit counter instead of entering the loop body.
