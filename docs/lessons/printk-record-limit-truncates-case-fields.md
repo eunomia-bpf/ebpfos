@@ -1,5 +1,12 @@
 # A larger printk ring does not prevent a long case record from being truncated
 
+An aggregate passing result and every expected case number can survive while
+the fields at the end of every measurement record are lost. The 2026-10-10
+BEXTR control hit a per-record limit, so preserving complete differential
+evidence required shorter joined records. [Prototype analysis](../../experiments/proto/bextr-start-length-domain/README.md).
+
+## What happened
+
 The [BEXTR prototype](../../experiments/proto/bextr-start-length-domain/README.md)
 first runs 896 native pairs in real KVM with `log_buf_len=2M`. Raw at
 `results/px3-bextr-start-length-domain-20261010-01/` retains every CASE and
@@ -35,9 +42,48 @@ records match the joined CSV. The prototype README analyzes both runs; the
 retains the initial blanks/truncated numeric tokens and its explicit
 `log_truncation` record. Both original archives pass gzip checksums.
 
+## Root cause
+
+The original control confused total ring capacity with a reservation limit
+on one record. The frozen source constants and the identical 1,021-character
+observations above explain that boundary. A parser can still accept a truncated
+numeric prefix, so syntactic numeric validity cannot restore its missing suffix.
+[BEXTR analysis and audit](../../experiments/proto/bextr-start-length-domain/README.md).
+
+## Options and trade-offs
+
+- Enlarge the ring: low effort and useful against record eviction, but the
+  observed reservation cap remains. It cannot recover complete case fields.
+- Split text into shorter CASE/TAIL records: the chosen modest repair preserves
+  case coordinates and rejects ambiguous joins, at the cost of more messages
+  and extractor work.
+- Use a binary output channel: avoids this text limit but requires a new writer,
+  transport and extractor. That extra effort may be justified for larger data.
+  These are measurement choices, with possible instrumentation costs, rather
+  than changes to Linux instruction semantics or stock BPF acceptance. The
+  [design](../design.md) requires retained differential evidence; no option
+  makes native timing an eBPF performance result.
+
+## Decision and rule location
+
 Choose shorter records or a binary output channel when a measurement exceeds
 the actual record limit. Enlarging the ring solves whole-record eviction,
 as in the earlier [printk-buffer loss](printk-buffer-drops-completed-cases.md),
 but cannot solve per-record truncation. Missing fields must remain missing;
 aggregate counters, parsed numeric prefixes and a zero guest exit cannot
 substitute for the measurements that were not retained.
+The concrete writer and extractor live beside the
+[prototype README](../../experiments/proto/bextr-start-length-domain/README.md);
+[AGENTS.md](../../AGENTS.md) owns raw and CSV publication requirements.
+
+## Notice it early
+
+Check message lengths, required suffix fields and complete raw-to-CSV joins
+before trusting the aggregate result. A fixed truncation length with retained
+case numbers points to a record limit; absent whole records may instead reflect
+ring eviction. This distinction is supported by the two retained BEXTR runs.
+
+## Related lessons
+
+- [Printk ring eviction loses completed cases](printk-buffer-drops-completed-cases.md).
+- [BEXTR clipping and cleared flags](bextr-start-clipping-and-cleared-carry.md).
