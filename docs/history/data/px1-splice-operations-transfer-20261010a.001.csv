@@ -1,0 +1,6 @@
+member,line_in_preview,record,key,value
+px1-splice-operations-transfer-20261010a/build.log.gz,2,observation,text,/workspaces/repository/experiments/proto/splice-operations-transfer/client.cpp:49:3: error: this ‘if’ clause does not guard... [-Werror=misleading-indentation]
+px1-splice-operations-transfer-20261010a/build.log.gz,2,field,Werror,misleading-indentation]
+px1-splice-operations-transfer-20261010a:artifact-counts,0,json,regular_files,3
+px1-splice-operations-transfer-20261010a:artifact-counts,0,json,member_bytes,3708
+px1-splice-operations-transfer-20261010a:artifact-counts,0,json,extensions..gz,3
