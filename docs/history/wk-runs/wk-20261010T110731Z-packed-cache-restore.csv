@@ -749,3 +749,7 @@ independent parent readback,elapsed_seconds,,,8.869369450956583,no compiler or K
 original log bundle,original_compressed_members,,,13472,restored-logs.zip; original gzip bytes retained and CRC checked
 original log bundle,byte_identical,,,True,restored-logs.zip; original gzip bytes retained and CRC checked
 original log bundle,zip_crc_valid,,,True,restored-logs.zip; original gzip bytes retained and CRC checked
+after-push diagnostic retirement,published_commit,,,e7494f6c1,only diagnostic restored units/objects/log duplicates and its cache manifest; original compressed logs in ZIP retained; active whole-image/cache blobs/canonical assets and two completed full runs untouched
+after-push diagnostic retirement,removed_files,,,17057,only diagnostic restored units/objects/log duplicates and its cache manifest; original compressed logs in ZIP retained; active whole-image/cache blobs/canonical assets and two completed full runs untouched
+after-push diagnostic retirement,removed_bytes,,,291965383,only diagnostic restored units/objects/log duplicates and its cache manifest; original compressed logs in ZIP retained; active whole-image/cache blobs/canonical assets and two completed full runs untouched
+after-push diagnostic retirement,retained_original_gzip_logs,,,13472,only diagnostic restored units/objects/log duplicates and its cache manifest; original compressed logs in ZIP retained; active whole-image/cache blobs/canonical assets and two completed full runs untouched
