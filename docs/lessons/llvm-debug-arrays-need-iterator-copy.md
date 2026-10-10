@@ -1,6 +1,12 @@
 # LLVM debug arrays need an iterator copy into SmallVector
 
-The first October 10 integer-result pass build failed before execution:
+Copying LLVM's typed debug tuple into a metadata vector requires its iterator
+interface. Guessing a container conversion can stop a compiler build before
+the generated result ABI can be checked.
+
+## What happened
+
+The first 2026-10-10 integer-result pass build failed before execution:
 LLVM 18.1.3 has no `SmallVector<Metadata *, 8>(DINodeArray)` constructor.
 `DISubprogram::getRetainedNodes()` returns a typed tuple wrapper, not an
 ArrayRef accepted by that constructor. Copying `nodes.begin(), nodes.end()`
@@ -12,4 +18,46 @@ retain the failed `build-abi.log` and successful final build under
 `results/v-integer-results-20261010.tar.gz`. The corrected pass's host and KVM
 checks are separate evidence; a successful constructor repair alone supplies
 no admission or execution claim. The implementation is
-`tools/componentizer/idioms/integer_result_abi.h`.
+`tools/componentizer/idioms/integer_result_abi.h`, published in
+[ee9658b](https://github.com/eunomia-bpf/ebpfos/commit/ee9658b).
+
+## Root cause
+
+The constructor assumed a conversion from a typed metadata tuple wrapper to
+the vector's accepted input range. The retained build diagnostic establishes
+the API mismatch; it does not indicate invalid source record layout or a
+stock-verifier rejection.
+
+## Options and trade-offs
+
+Using the tuple's iterators is a small C++ repair that retains Linux parameter
+facts and lets the pass append its generated output parameter. Rebuilding the
+entire debug description increases effort and risks losing qualifiers or
+layout information; removing retained nodes makes construction easier but
+discards the argument facts needed by the typed interface. Neither workaround
+is required by the stock verifier. Iterator copying adds only compiler-side
+work and no BPF instructions, fitting [Design's compiler and type safety
+units](../design.md). The latter alternatives are inferred trade-offs, not
+executed variants in the report.
+
+## Decision and rule location
+
+The integer-result pass copies `nodes.begin(), nodes.end()` into its metadata
+vector and appends the result parameter while retaining the old nodes. The
+C++ implementation and report above own the repair. Generated ABI layout,
+linking and admission still need their independent checks; constructor success
+does not establish them.
+
+## Notice it early
+
+Build against the project's actual LLVM headers when introducing a metadata
+container conversion. Read the returned wrapper's API and retain a fixture
+whose original parameter metadata must survive the appended result argument.
+The recorded failed build and later host/KVM controls show those distinct
+stages without turning this host repair into an execution claim.
+
+## Related lessons
+
+[Metadata operands require replacement APIs](llvm-metadata-operands-are-not-mutable-range.md),
+[BPF call ABI](bpf-call-abi.md),
+[result parameter facts belong to the generated signature](return-abi-parameter-facts.md).

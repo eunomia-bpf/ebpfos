@@ -5,7 +5,7 @@ concrete record before resolving its pointee type.
 
 ## What happened
 
-After the [record-pointer KVM prototype](../../experiments/proto/bpf-loop-record-pointer-argument/README.md),
+On 2026-10-10, after the [record-pointer KVM prototype](../../experiments/proto/bpf-loop-record-pointer-argument/README.md),
 the initial C++ libbpf reader compiled but returned 6 while processing an entry's
 `void *` parameter. The pointer's pointee ID was zero. Calling concrete-type
 resolution for it failed the reader's positive-ID expectation. Checking this
@@ -14,7 +14,7 @@ pointer prototypes with retained const/volatile modifiers. [Reader diagnostics](
 record return codes 6 and 0; initial/corrected source and output remain in
 `results/proto-bpf-loop-record-pointer-argument-20261010/`, compressed.
 
-## Cause and repair
+## Root cause
 
 BTF type zero represents void; it is not a missing concrete type requiring
 recovery. The reader now labels that pointee void, with kind/size zero, and
@@ -22,9 +22,34 @@ resolves only nonzero pointee IDs. Integer arguments have no pointee, a separate
 case visible in the argument-kind column. This host extraction repair occurred
 after execution and changed no fixture, pointer contract or stock verdict.
 
-## Notice it early and rule location
+## Options and trade-offs
+
+Resolving every pointer uniformly simplifies the reader but rejects Linux's
+ordinary `void *` interface. Inventing a concrete record for type zero would
+misrepresent the type and could support an unjustified memory-access claim.
+Testing the sentinel before concrete resolution keeps the source distinction
+with one host-side branch and no change to verifier work, generated instructions
+or runtime performance. Dropping the parameter would lose the prototype the
+reader is meant to report. The corrected extraction therefore fits
+[Design's typed interfaces](../design.md), without making a void pointer a
+verified object authority. These are design consequences of the retained
+reader failure and repair, not additional executed alternatives.
+
+## Decision and rule location
+
+The prototype reader handles type zero as void, reports kind/size zero and
+resolves only a nonzero pointee ID. Its report, host-reader CSV and retained
+initial/corrected sources above own this local toolchain fact. The prototype's
+actual KVM admission/execution evidence remains separate; this repair changed
+no product compiler rule or verifier contract.
+
+## Notice it early
 
 Handle BTF's void sentinel before using APIs that require a concrete type.
 Keep reader failures separate from kernel load failures and retain both outputs.
-Evidence rules remain in [AGENTS.md](../../AGENTS.md); related API trap:
-[BTF function linkage uses vlen](px2-btf-function-linkage-is-vlen.md).
+Evidence rules remain in [AGENTS.md](../../AGENTS.md).
+
+## Related lessons
+
+[BTF function linkage uses vlen](px2-btf-function-linkage-is-vlen.md),
+[global record-pointer caller work](px2-global-record-pointer-caller-exhausts-work.md).
