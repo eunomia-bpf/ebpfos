@@ -6,6 +6,9 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Compilation and lifting
 
+- [Freelist storage overwrote a constructed slab payload](lessons/slab-constructor-freelist-storage.md) — Allocator bookkeeping and the object constructor can write the same storage.
+- [Rebasing a frozen initializer could overwrite live state](lessons/frozen-initializer-runtime-state.md) — A rebuilt code or data layout invalidates embedded initializer addresses.
+- [A timed loop guard could skip Linux work](lessons/timed-loop-truncation.md) — Termination within a time slice does not establish completion of a Linux traversal.
 - [An unresolved call placeholder executed as a self-call](lessons/unresolved-call-placeholder.md) — Deferred iterator records had no executing target; constant-return repair was withdrawn.
 - [A sentinel-loop countdown overwrote the lookup result](lessons/sentinel-loop-result-clobber.md) — Stale byte layout and a shared result register broke a counted lookup.
 - [Changing the loop API did not establish the length bound](lessons/loop-api-without-length-bound.md) — Callback syntax left canonical memset with an unconstrained length.
