@@ -1,0 +1,28 @@
+member,line_in_preview,record,key,value
+m3-live-rebind-20261002/veth/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00230-gf368cbacc312 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #77 SMP PREEMPT_DYNAMIC Fri Oct  2 06:09:19 UTC 2026"
+m3-live-rebind-20261002/veth/guest.log,804,observation,text,M2_STOCK_VERIFIER_PASS provider_fd=5
+m3-live-rebind-20261002/veth/guest.log,804,field,provider_fd,5
+m3-live-rebind-20261002/veth/guest.log,818,observation,text,M2_ORACLE_PASS packets=23 fault_rollback=1 component_entries=6
+m3-live-rebind-20261002/veth/guest.log,818,field,packets,23
+m3-live-rebind-20261002/veth/guest.log,818,field,fault_rollback,1
+m3-live-rebind-20261002/veth/guest.log,818,field,component_entries,6
+m3-live-rebind-20261002/veth/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-live-rebind-20261002/veth/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-live-rebind-20261002/veth/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m3-live-rebind-20261002/veth/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m3-live-rebind-20261002/veth/command.txt,3,observation,text,run=/workspaces/repository/results/m3-live-rebind-20261002/veth
+m3-live-rebind-20261002/veth/command.txt,3,field,run,/workspaces/repository/results/m3-live-rebind-20261002/veth
+m3-live-rebind-20261002/dummy/qemu-exit-code.txt,1,observation,text,1
+m3-live-rebind-20261002/dummy/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00230-gf368cbacc312 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #77 SMP PREEMPT_DYNAMIC Fri Oct  2 06:09:19 UTC 2026"
+m3-live-rebind-20261002/dummy/guest.log,794,observation,text,M2_STOCK_VERIFIER_PASS provider_fd=5
+m3-live-rebind-20261002/dummy/guest.log,794,field,provider_fd,5
+m3-live-rebind-20261002/dummy/guest.log,818,observation,text,M2_ORACLE_PASS packets=20 fault_rollback=1 component_entries=22
+m3-live-rebind-20261002/dummy/guest.log,818,field,packets,20
+m3-live-rebind-20261002/dummy/guest.log,818,field,fault_rollback,1
+m3-live-rebind-20261002/dummy/guest.log,818,field,component_entries,22
+m3-live-rebind-20261002/dummy/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-live-rebind-20261002/dummy/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-live-rebind-20261002/dummy/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m3-live-rebind-20261002/dummy/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m3-live-rebind-20261002/dummy/command.txt,3,observation,text,run=/workspaces/repository/results/m3-live-rebind-20261002/dummy
+m3-live-rebind-20261002/dummy/command.txt,3,field,run,/workspaces/repository/results/m3-live-rebind-20261002/dummy

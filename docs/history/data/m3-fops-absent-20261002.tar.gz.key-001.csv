@@ -1,0 +1,80 @@
+member,line_in_preview,record,key,value
+m3-fops-absent-20261002/fixed-clean/qemu-exit-code.txt,1,observation,text,1
+m3-fops-absent-20261002/fixed-clean/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00230-gf368cbacc312 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #77 SMP PREEMPT_DYNAMIC Fri Oct  2 06:09:19 UTC 2026"
+m3-fops-absent-20261002/baseline-3/qemu-exit-code.txt,1,observation,text,1
+m3-fops-absent-20261002/baseline-3/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00229-g0c56cb5d24f2 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #75 SMP PREEMPT_DYNAMIC Fri Oct  2 05:58:29 UTC 2026"
+m3-fops-absent-20261002/char-source-clean/qemu-exit-code.txt,1,observation,text,1
+m3-fops-absent-20261002/char-source-clean/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00230-gf368cbacc312 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #77 SMP PREEMPT_DYNAMIC Fri Oct  2 06:09:19 UTC 2026"
+m3-fops-absent-20261002/char-source-clean/guest.log,800,observation,text,M3_FAULT_FALLBACK_PASS name=null linux_entries=8
+m3-fops-absent-20261002/char-source-clean/guest.log,800,field,name,null
+m3-fops-absent-20261002/char-source-clean/guest.log,800,field,linux_entries,8
+m3-fops-absent-20261002/char-source-clean/guest.log,802,observation,text,M3_FIRST_PUBLISH_ROLLBACK_PASS native_calls=2004
+m3-fops-absent-20261002/char-source-clean/guest.log,802,field,native_calls,2004
+m3-fops-absent-20261002/char-source-clean/guest.log,804,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=6
+m3-fops-absent-20261002/char-source-clean/guest.log,804,field,provider_fd,6
+m3-fops-absent-20261002/char-source-clean/guest.log,808,observation,text,M3_TWO_GATE_HANDOFF_PASS name=null
+m3-fops-absent-20261002/char-source-clean/guest.log,808,field,name,null
+m3-fops-absent-20261002/char-source-clean/guest.log,822,observation,text,M3_SOURCE_TAKEOVER_PASS name=null
+m3-fops-absent-20261002/char-source-clean/guest.log,822,field,name,null
+m3-fops-absent-20261002/char-source-clean/guest.log,860,observation,text,M3_FAULT_FALLBACK_PASS name=zero linux_entries=17
+m3-fops-absent-20261002/char-source-clean/guest.log,860,field,name,zero
+m3-fops-absent-20261002/char-source-clean/guest.log,860,field,linux_entries,17
+m3-fops-absent-20261002/char-source-clean/guest.log,862,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=8
+m3-fops-absent-20261002/char-source-clean/guest.log,862,field,provider_fd,8
+m3-fops-absent-20261002/char-source-clean/guest.log,866,observation,text,M3_TWO_GATE_HANDOFF_PASS name=zero
+m3-fops-absent-20261002/char-source-clean/guest.log,866,field,name,zero
+m3-fops-absent-20261002/char-source-clean/guest.log,890,observation,text,M3_SOURCE_TAKEOVER_PASS name=zero
+m3-fops-absent-20261002/char-source-clean/guest.log,890,field,name,zero
+m3-fops-absent-20261002/char-source-clean/guest.log,914,observation,text,M3_FAULT_FALLBACK_PASS name=full linux_entries=6
+m3-fops-absent-20261002/char-source-clean/guest.log,914,field,name,full
+m3-fops-absent-20261002/char-source-clean/guest.log,914,field,linux_entries,6
+m3-fops-absent-20261002/char-source-clean/guest.log,916,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=10
+m3-fops-absent-20261002/char-source-clean/guest.log,916,field,provider_fd,10
+m3-fops-absent-20261002/char-source-clean/guest.log,920,observation,text,M3_TWO_GATE_HANDOFF_PASS name=full
+m3-fops-absent-20261002/char-source-clean/guest.log,920,field,name,full
+m3-fops-absent-20261002/char-source-clean/guest.log,928,observation,text,M3_SOURCE_TAKEOVER_PASS name=full
+m3-fops-absent-20261002/char-source-clean/guest.log,928,field,name,full
+m3-fops-absent-20261002/char-source-clean/guest.log,936,observation,text,M3_CHAR_NATIVE_PASS
+m3-fops-absent-20261002/char-source-clean/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-fops-absent-20261002/char-source-clean/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-fops-absent-20261002/char-source-clean/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m3-fops-absent-20261002/char-source-clean/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m3-fops-absent-20261002/kernel-build-clean.log,74,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#77)
+m3-fops-absent-20261002/kernel-build.log,76,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#76)
+m3-fops-absent-20261002/eventfd-native-clean/qemu-exit-code.txt,1,observation,text,1
+m3-fops-absent-20261002/eventfd-native-clean/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00230-gf368cbacc312 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #77 SMP PREEMPT_DYNAMIC Fri Oct  2 06:09:19 UTC 2026"
+m3-fops-absent-20261002/eventfd-native-clean/guest.log,782,observation,text,Z_EVENTFD_ROUTE_LINUX_PASS
+m3-fops-absent-20261002/baseline/qemu-exit-code.txt,1,observation,text,1
+m3-fops-absent-20261002/baseline/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00229-g0c56cb5d24f2 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #75 SMP PREEMPT_DYNAMIC Fri Oct  2 05:58:29 UTC 2026"
+m3-fops-absent-20261002/char-native-clean/qemu-exit-code.txt,1,observation,text,1
+m3-fops-absent-20261002/char-native-clean/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00230-gf368cbacc312 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #77 SMP PREEMPT_DYNAMIC Fri Oct  2 06:09:19 UTC 2026"
+m3-fops-absent-20261002/char-native-clean/guest.log,846,observation,text,M3_CHAR_NATIVE_PASS
+m3-fops-absent-20261002/char-native-clean/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-fops-absent-20261002/char-native-clean/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-fops-absent-20261002/char-native-clean/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m3-fops-absent-20261002/char-native-clean/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m3-fops-absent-20261002/char-generated-clean/qemu-exit-code.txt,1,observation,text,0
+m3-fops-absent-20261002/char-generated-clean/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00230-gf368cbacc312 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #77 SMP PREEMPT_DYNAMIC Fri Oct  2 06:09:19 UTC 2026"
+m3-fops-absent-20261002/char-generated-clean/guest.log,800,observation,text,M3_FAULT_FALLBACK_PASS name=null linux_entries=8
+m3-fops-absent-20261002/char-generated-clean/guest.log,800,field,name,null
+m3-fops-absent-20261002/char-generated-clean/guest.log,800,field,linux_entries,8
+m3-fops-absent-20261002/char-generated-clean/guest.log,802,observation,text,M3_FIRST_PUBLISH_ROLLBACK_PASS native_calls=2008
+m3-fops-absent-20261002/char-generated-clean/guest.log,802,field,native_calls,2008
+m3-fops-absent-20261002/char-generated-clean/guest.log,804,observation,text,BPF_PROG_LOAD /opt/m3/char-provider.bpf.o/syscall/ebpfos_component_call: Invalid argument (log=1048576 true=1976 verifier_log=COMPLETE)
+m3-fops-absent-20261002/char-generated-clean/guest.log,804,field,log,1048576
+m3-fops-absent-20261002/char-generated-clean/guest.log,804,field,true,1976
+m3-fops-absent-20261002/char-generated-clean/guest.log,804,field,verifier_log,COMPLETE)
+m3-fops-absent-20261002/char-generated-clean/guest.log,860,observation,text,processed 27 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+m3-fops-absent-20261002/char-generated-clean/guest.log,864,observation,text,M3_STOCK_VERIFIER_FAIL size=1975 errno=22
+m3-fops-absent-20261002/char-generated-clean/guest.log,864,field,size,1975
+m3-fops-absent-20261002/char-generated-clean/guest.log,864,field,errno,22
+m3-fops-absent-20261002/char-generated-clean/guest.log,920,observation,text,processed 27 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+m3-fops-absent-20261002/char-generated-clean/guest.log,926,observation,text,qemu-system-x86_64: terminating on signal 15 from pid 3368868 (timeout)
+m3-fops-absent-20261002/char-generated-clean/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-fops-absent-20261002/char-generated-clean/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-fops-absent-20261002/char-generated-clean/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m3-fops-absent-20261002/char-generated-clean/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m3-fops-absent-20261002/fixed-dirty/qemu-exit-code.txt,1,observation,text,1
+m3-fops-absent-20261002/fixed-dirty/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00229-g0c56cb5d24f2-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #76 SMP PREEMPT_DYNAMIC Fri Oct  2 06:07:02 UTC 2026"
+m3-fops-absent-20261002/baseline-2/qemu-exit-code.txt,1,observation,text,1
+m3-fops-absent-20261002/baseline-2/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00229-g0c56cb5d24f2 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #75 SMP PREEMPT_DYNAMIC Fri Oct  2 05:58:29 UTC 2026"

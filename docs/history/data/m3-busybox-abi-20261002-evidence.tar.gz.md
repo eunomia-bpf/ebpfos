@@ -1,5 +1,7 @@
 # m3-busybox-abi-20261002-evidence.tar.gz
 
+Extract review, 2026-10-10: numbered verifier instructions/register states and IR dump lines were removed from the committed key-data extract. Verdicts, named counts/timings, failure reasons and recorded tool/input observations remain. This review used the saved CSV; it does not claim a fresh read of removed raw data.
+
 Header audit, 2026-10-10: 1 table(s) have a data record where the original reader assumed a header. Their counts in the primary CSV are corrected to include that record; `first_data_record` preserves its cells. `later_rows_with_inferred_keys` retains the earlier positional interpretation and must not be read as named source columns. Duplicate inferred keys can have lost later cells; this is an extraction limit, not a source verdict. The raw archive was already removed before this defect was found; no fresh reread is claimed. See [m3-busybox-abi-20261002-evidence.tar.gz.header-audit.csv](m3-busybox-abi-20261002-evidence.tar.gz.header-audit.csv) and [the lesson](../../lessons/headerless-result-tables.md).
 
 Recorded 2026-10-10 from `results/m3-busybox-abi-20261002-evidence.tar.gz`. Run date 2026-10-02 (name); lane M3; stored allocation 1,163,264 bytes.
@@ -61,10 +63,10 @@ Observed results (source statements, including failed attempts):
 - `m3-busybox-abi-20261002-evidence/return-sample/direct.log`: 2.	Running pass 'BPF Assembly Printer' on function '@timestamp_truncate'
 - `m3-busybox-abi-20261002-evidence/join.md`: | Subsystem | Executed | Exact join | BPF compiled | Guest verified | Unmatched | Ambiguous |
 
-The extract contains 48,806 observation/field/table rows from 8 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 1,188 observation/field/table rows from 8 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
 Inspection listed 44 regular files and read 34 selected text members. Images, IR, BTF and objects were not copied. Selected logs up to 2 MB were read in full; the CSV line column identifies their source lines. They preserve key observations rather than large raw logs.
 
-CSV extracts: [m3-busybox-abi-20261002-evidence.tar.gz.001.csv](m3-busybox-abi-20261002-evidence.tar.gz.001.csv), [m3-busybox-abi-20261002-evidence.tar.gz.002.csv](m3-busybox-abi-20261002-evidence.tar.gz.002.csv), [m3-busybox-abi-20261002-evidence.tar.gz.003.csv](m3-busybox-abi-20261002-evidence.tar.gz.003.csv), [m3-busybox-abi-20261002-evidence.tar.gz.004.csv](m3-busybox-abi-20261002-evidence.tar.gz.004.csv), [m3-busybox-abi-20261002-evidence.tar.gz.005.csv](m3-busybox-abi-20261002-evidence.tar.gz.005.csv), [m3-busybox-abi-20261002-evidence.tar.gz.006.csv](m3-busybox-abi-20261002-evidence.tar.gz.006.csv).
+CSV extracts: [m3-busybox-abi-20261002-evidence.tar.gz.key-001.csv](m3-busybox-abi-20261002-evidence.tar.gz.key-001.csv).

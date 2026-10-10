@@ -1,0 +1,257 @@
+member,line_in_preview,record,key,value
+m3-block-postentry-20261002/fault-kvm-clean/qemu-exit-code.txt,1,observation,text,1
+m3-block-postentry-20261002/fault-kvm-clean/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00229-g0c56cb5d24f2 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #75 SMP PREEMPT_DYNAMIC Fri Oct  2 05:58:29 UTC 2026"
+m3-block-postentry-20261002/fault-kvm-clean/guest.log,796,observation,text,M3_NULL_CONCURRENT phase=native threads=2 operations=64 pass=1
+m3-block-postentry-20261002/fault-kvm-clean/guest.log,796,field,phase,native
+m3-block-postentry-20261002/fault-kvm-clean/guest.log,796,field,threads,2
+m3-block-postentry-20261002/fault-kvm-clean/guest.log,796,field,operations,64
+m3-block-postentry-20261002/fault-kvm-clean/guest.log,796,field,pass,1
+m3-block-postentry-20261002/fault-kvm-clean/guest.log,806,observation,text,M3_NULL_DD_PASS phase=native bytes=1048576_each_direction
+m3-block-postentry-20261002/fault-kvm-clean/guest.log,806,field,phase,native
+m3-block-postentry-20261002/fault-kvm-clean/guest.log,806,field,bytes,1048576_each_direction
+m3-block-postentry-20261002/fault-kvm-clean/guest.log,812,observation,text,M3_NULL_CONCURRENT phase=fault_fallback threads=2 operations=64 pass=1
+m3-block-postentry-20261002/fault-kvm-clean/guest.log,812,field,phase,fault_fallback
+m3-block-postentry-20261002/fault-kvm-clean/guest.log,812,field,threads,2
+m3-block-postentry-20261002/fault-kvm-clean/guest.log,812,field,operations,64
+m3-block-postentry-20261002/fault-kvm-clean/guest.log,812,field,pass,1
+m3-block-postentry-20261002/fault-kvm-clean/guest.log,822,observation,text,M3_NULL_DD_PASS phase=fault_fallback bytes=1048576_each_direction
+m3-block-postentry-20261002/fault-kvm-clean/guest.log,822,field,phase,fault_fallback
+m3-block-postentry-20261002/fault-kvm-clean/guest.log,822,field,bytes,1048576_each_direction
+m3-block-postentry-20261002/fault-kvm-clean/guest.log,824,observation,text,M3_MQ_FAULT_FALLBACK_PASS faults=1 linux_entries=150
+m3-block-postentry-20261002/fault-kvm-clean/guest.log,824,field,faults,1
+m3-block-postentry-20261002/fault-kvm-clean/guest.log,824,field,linux_entries,150
+m3-block-postentry-20261002/fault-kvm-clean/guest.log,826,observation,text,M3_NULL_STOCK_VERIFIER_PASS provider_fd=6
+m3-block-postentry-20261002/fault-kvm-clean/guest.log,826,field,provider_fd,6
+m3-block-postentry-20261002/fault-kvm-clean/guest.log,830,observation,text,"[    2.961636] I/O error, dev nullb0, sector 0 op 0x1:(WRITE) flags 0x8800 phys_seg 1 prio class 2"
+m3-block-postentry-20261002/fault-kvm-clean/guest.log,832,observation,text,M3_MQ_POSTENTRY_FAULT result=-1 errno=5 faults_added=1 native_added=0 component_entries=0
+m3-block-postentry-20261002/fault-kvm-clean/guest.log,832,field,result,-1
+m3-block-postentry-20261002/fault-kvm-clean/guest.log,832,field,errno,5
+m3-block-postentry-20261002/fault-kvm-clean/guest.log,832,field,faults_added,1
+m3-block-postentry-20261002/fault-kvm-clean/guest.log,832,field,native_added,0
+m3-block-postentry-20261002/fault-kvm-clean/guest.log,832,field,component_entries,0
+m3-block-postentry-20261002/fault-kvm-clean/guest.log,838,observation,text,M3_NULL_CONCURRENT phase=return_native threads=2 operations=64 pass=1
+m3-block-postentry-20261002/fault-kvm-clean/guest.log,838,field,phase,return_native
+m3-block-postentry-20261002/fault-kvm-clean/guest.log,838,field,threads,2
+m3-block-postentry-20261002/fault-kvm-clean/guest.log,838,field,operations,64
+m3-block-postentry-20261002/fault-kvm-clean/guest.log,838,field,pass,1
+m3-block-postentry-20261002/fault-kvm-clean/guest.log,848,observation,text,M3_NULL_DD_PASS phase=return_native bytes=1048576_each_direction
+m3-block-postentry-20261002/fault-kvm-clean/guest.log,848,field,phase,return_native
+m3-block-postentry-20261002/fault-kvm-clean/guest.log,848,field,bytes,1048576_each_direction
+m3-block-postentry-20261002/fault-kvm-clean/guest.log,852,observation,text,M3_NULL_CONCURRENT phase=detached threads=2 operations=64 pass=1
+m3-block-postentry-20261002/fault-kvm-clean/guest.log,852,field,phase,detached
+m3-block-postentry-20261002/fault-kvm-clean/guest.log,852,field,threads,2
+m3-block-postentry-20261002/fault-kvm-clean/guest.log,852,field,operations,64
+m3-block-postentry-20261002/fault-kvm-clean/guest.log,852,field,pass,1
+m3-block-postentry-20261002/fault-kvm-clean/guest.log,864,observation,text,M3_NULL_DD_PASS phase=detached bytes=1048576_each_direction
+m3-block-postentry-20261002/fault-kvm-clean/guest.log,864,field,phase,detached
+m3-block-postentry-20261002/fault-kvm-clean/guest.log,864,field,bytes,1048576_each_direction
+m3-block-postentry-20261002/fault-kvm-clean/guest.log,866,observation,text,M3_NULL_ROUTE_NATIVE_PASS
+m3-block-postentry-20261002/fault-kvm-clean/guest.log,868,observation,text,M3_NULL_NATIVE_PASS
+m3-block-postentry-20261002/fault-kvm-clean/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-block-postentry-20261002/fault-kvm-clean/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-block-postentry-20261002/fault-kvm-clean/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m3-block-postentry-20261002/fault-kvm-clean/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m3-block-postentry-20261002/bops-native-kvm/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00227-g1c53627b8d2e-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #74 SMP PREEMPT_DYNAMIC Fri Oct  2 05:53:34 UTC 2026"
+m3-block-postentry-20261002/kernel-build-clean.log,76,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#75)
+m3-block-postentry-20261002/bops-native-kvm-clean/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00229-g0c56cb5d24f2 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #75 SMP PREEMPT_DYNAMIC Fri Oct  2 05:58:29 UTC 2026"
+m3-block-postentry-20261002/bops-fault-kvm-clean/qemu-exit-code.txt,1,observation,text,1
+m3-block-postentry-20261002/bops-fault-kvm-clean/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00229-g0c56cb5d24f2 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #75 SMP PREEMPT_DYNAMIC Fri Oct  2 05:58:29 UTC 2026"
+m3-block-postentry-20261002/bops-fault-kvm-clean/guest.log,788,observation,text,M3_BOPS_VERIFIER_PASS
+m3-block-postentry-20261002/bops-fault-kvm-clean/guest.log,790,observation,text,M3_BOPS_POSTENTRY_FAULT result=-1 errno=5 faults_added=1 native_added=0 component_entries=0
+m3-block-postentry-20261002/bops-fault-kvm-clean/guest.log,790,field,result,-1
+m3-block-postentry-20261002/bops-fault-kvm-clean/guest.log,790,field,errno,5
+m3-block-postentry-20261002/bops-fault-kvm-clean/guest.log,790,field,faults_added,1
+m3-block-postentry-20261002/bops-fault-kvm-clean/guest.log,790,field,native_added,0
+m3-block-postentry-20261002/bops-fault-kvm-clean/guest.log,790,field,component_entries,0
+m3-block-postentry-20261002/bops-fault-kvm-clean/guest.log,792,observation,text,M3_BOPS_POSTENTRY_PASS
+m3-block-postentry-20261002/kernel-build.log,90,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#74)
+m3-block-postentry-20261002/bops-fault-kvm/qemu-exit-code.txt,1,observation,text,0
+m3-block-postentry-20261002/bops-fault-kvm/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00227-g1c53627b8d2e-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #74 SMP PREEMPT_DYNAMIC Fri Oct  2 05:53:34 UTC 2026"
+m3-block-postentry-20261002/bops-fault-kvm/guest.log,778,observation,text,[    2.674867] Failed to execute /init (error -2)
+m3-block-postentry-20261002/bops-fault-kvm/guest.log,782,observation,text,[    2.678046] Kernel panic - not syncing: Requested init /init failed (error -2).
+m3-block-postentry-20261002/bops-fault-kvm/guest.log,796,observation,text,[    2.678810]  panic+0x5e/0x60
+m3-block-postentry-20261002/bops-fault-kvm-2/qemu-exit-code.txt,1,observation,text,1
+m3-block-postentry-20261002/bops-fault-kvm-2/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00227-g1c53627b8d2e-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #74 SMP PREEMPT_DYNAMIC Fri Oct  2 05:53:34 UTC 2026"
+m3-block-postentry-20261002/bops-fault-kvm-2/guest.log,788,observation,text,M3_BOPS_VERIFIER_PASS
+m3-block-postentry-20261002/bops-fault-kvm-2/guest.log,790,observation,text,M3_BOPS_POSTENTRY_FAULT result=-1 errno=5 faults_added=1 native_added=0 component_entries=0
+m3-block-postentry-20261002/bops-fault-kvm-2/guest.log,790,field,result,-1
+m3-block-postentry-20261002/bops-fault-kvm-2/guest.log,790,field,errno,5
+m3-block-postentry-20261002/bops-fault-kvm-2/guest.log,790,field,faults_added,1
+m3-block-postentry-20261002/bops-fault-kvm-2/guest.log,790,field,native_added,0
+m3-block-postentry-20261002/bops-fault-kvm-2/guest.log,790,field,component_entries,0
+m3-block-postentry-20261002/bops-fault-kvm-2/guest.log,792,observation,text,M3_BOPS_POSTENTRY_PASS
+m3-block-postentry-20261002/fault-kvm/qemu-exit-code.txt,1,observation,text,1
+m3-block-postentry-20261002/fault-kvm/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00227-g1c53627b8d2e-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #74 SMP PREEMPT_DYNAMIC Fri Oct  2 05:53:34 UTC 2026"
+m3-block-postentry-20261002/fault-kvm/guest.log,796,observation,text,M3_NULL_CONCURRENT phase=native threads=2 operations=64 pass=1
+m3-block-postentry-20261002/fault-kvm/guest.log,796,field,phase,native
+m3-block-postentry-20261002/fault-kvm/guest.log,796,field,threads,2
+m3-block-postentry-20261002/fault-kvm/guest.log,796,field,operations,64
+m3-block-postentry-20261002/fault-kvm/guest.log,796,field,pass,1
+m3-block-postentry-20261002/fault-kvm/guest.log,806,observation,text,M3_NULL_DD_PASS phase=native bytes=1048576_each_direction
+m3-block-postentry-20261002/fault-kvm/guest.log,806,field,phase,native
+m3-block-postentry-20261002/fault-kvm/guest.log,806,field,bytes,1048576_each_direction
+m3-block-postentry-20261002/fault-kvm/guest.log,812,observation,text,M3_NULL_CONCURRENT phase=fault_fallback threads=2 operations=64 pass=1
+m3-block-postentry-20261002/fault-kvm/guest.log,812,field,phase,fault_fallback
+m3-block-postentry-20261002/fault-kvm/guest.log,812,field,threads,2
+m3-block-postentry-20261002/fault-kvm/guest.log,812,field,operations,64
+m3-block-postentry-20261002/fault-kvm/guest.log,812,field,pass,1
+m3-block-postentry-20261002/fault-kvm/guest.log,822,observation,text,M3_NULL_DD_PASS phase=fault_fallback bytes=1048576_each_direction
+m3-block-postentry-20261002/fault-kvm/guest.log,822,field,phase,fault_fallback
+m3-block-postentry-20261002/fault-kvm/guest.log,822,field,bytes,1048576_each_direction
+m3-block-postentry-20261002/fault-kvm/guest.log,824,observation,text,M3_MQ_FAULT_FALLBACK_PASS faults=1 linux_entries=150
+m3-block-postentry-20261002/fault-kvm/guest.log,824,field,faults,1
+m3-block-postentry-20261002/fault-kvm/guest.log,824,field,linux_entries,150
+m3-block-postentry-20261002/fault-kvm/guest.log,826,observation,text,M3_NULL_STOCK_VERIFIER_PASS provider_fd=6
+m3-block-postentry-20261002/fault-kvm/guest.log,826,field,provider_fd,6
+m3-block-postentry-20261002/fault-kvm/guest.log,828,observation,text,"M3_NULL_PUBLISHED handle=3825205[    3.322282] I/O error, dev nullb0, sector 0 op 0x1:(WRITE) flags 0x8800 phys_seg 1 prio class 2"
+m3-block-postentry-20261002/fault-kvm/guest.log,828,field,handle,3825205[
+m3-block-postentry-20261002/fault-kvm/guest.log,832,observation,text,M3_MQ_POSTENTRY_FAULT result=-1 errno=5 faults_added=1 native_added=0 component_entries=0
+m3-block-postentry-20261002/fault-kvm/guest.log,832,field,result,-1
+m3-block-postentry-20261002/fault-kvm/guest.log,832,field,errno,5
+m3-block-postentry-20261002/fault-kvm/guest.log,832,field,faults_added,1
+m3-block-postentry-20261002/fault-kvm/guest.log,832,field,native_added,0
+m3-block-postentry-20261002/fault-kvm/guest.log,832,field,component_entries,0
+m3-block-postentry-20261002/fault-kvm/guest.log,838,observation,text,M3_NULL_CONCURRENT phase=return_native threads=2 operations=64 pass=1
+m3-block-postentry-20261002/fault-kvm/guest.log,838,field,phase,return_native
+m3-block-postentry-20261002/fault-kvm/guest.log,838,field,threads,2
+m3-block-postentry-20261002/fault-kvm/guest.log,838,field,operations,64
+m3-block-postentry-20261002/fault-kvm/guest.log,838,field,pass,1
+m3-block-postentry-20261002/fault-kvm/guest.log,848,observation,text,M3_NULL_DD_PASS phase=return_native bytes=1048576_each_direction
+m3-block-postentry-20261002/fault-kvm/guest.log,848,field,phase,return_native
+m3-block-postentry-20261002/fault-kvm/guest.log,848,field,bytes,1048576_each_direction
+m3-block-postentry-20261002/fault-kvm/guest.log,852,observation,text,M3_NULL_CONCURRENT phase=detached threads=2 operations=64 pass=1
+m3-block-postentry-20261002/fault-kvm/guest.log,852,field,phase,detached
+m3-block-postentry-20261002/fault-kvm/guest.log,852,field,threads,2
+m3-block-postentry-20261002/fault-kvm/guest.log,852,field,operations,64
+m3-block-postentry-20261002/fault-kvm/guest.log,852,field,pass,1
+m3-block-postentry-20261002/fault-kvm/guest.log,862,observation,text,M3_NULL_DD_PASS phase=detached bytes=1048576_each_direction
+m3-block-postentry-20261002/fault-kvm/guest.log,862,field,phase,detached
+m3-block-postentry-20261002/fault-kvm/guest.log,862,field,bytes,1048576_each_direction
+m3-block-postentry-20261002/fault-kvm/guest.log,864,observation,text,M3_NULL_ROUTE_NATIVE_PASS
+m3-block-postentry-20261002/fault-kvm/guest.log,866,observation,text,M3_NULL_NATIVE_PASS
+m3-block-postentry-20261002/fault-kvm/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-block-postentry-20261002/fault-kvm/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-block-postentry-20261002/fault-kvm/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m3-block-postentry-20261002/fault-kvm/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m3-block-postentry-20261002/source-kvm/qemu-exit-code.txt,1,observation,text,1
+m3-block-postentry-20261002/source-kvm/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00227-g1c53627b8d2e-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #74 SMP PREEMPT_DYNAMIC Fri Oct  2 05:53:34 UTC 2026"
+m3-block-postentry-20261002/source-kvm/guest.log,796,observation,text,M3_NULL_CONCURRENT phase=native threads=2 operations=64 pass=1
+m3-block-postentry-20261002/source-kvm/guest.log,796,field,phase,native
+m3-block-postentry-20261002/source-kvm/guest.log,796,field,threads,2
+m3-block-postentry-20261002/source-kvm/guest.log,796,field,operations,64
+m3-block-postentry-20261002/source-kvm/guest.log,796,field,pass,1
+m3-block-postentry-20261002/source-kvm/guest.log,806,observation,text,M3_NULL_DD_PASS phase=native bytes=1048576_each_direction
+m3-block-postentry-20261002/source-kvm/guest.log,806,field,phase,native
+m3-block-postentry-20261002/source-kvm/guest.log,806,field,bytes,1048576_each_direction
+m3-block-postentry-20261002/source-kvm/guest.log,812,observation,text,M3_NULL_CONCURRENT phase=fault_fallback threads=2 operations=64 pass=1
+m3-block-postentry-20261002/source-kvm/guest.log,812,field,phase,fault_fallback
+m3-block-postentry-20261002/source-kvm/guest.log,812,field,threads,2
+m3-block-postentry-20261002/source-kvm/guest.log,812,field,operations,64
+m3-block-postentry-20261002/source-kvm/guest.log,812,field,pass,1
+m3-block-postentry-20261002/source-kvm/guest.log,822,observation,text,M3_NULL_DD_PASS phase=fault_fallback bytes=1048576_each_direction
+m3-block-postentry-20261002/source-kvm/guest.log,822,field,phase,fault_fallback
+m3-block-postentry-20261002/source-kvm/guest.log,822,field,bytes,1048576_each_direction
+m3-block-postentry-20261002/source-kvm/guest.log,824,observation,text,M3_MQ_FAULT_FALLBACK_PASS faults=1 linux_entries=150
+m3-block-postentry-20261002/source-kvm/guest.log,824,field,faults,1
+m3-block-postentry-20261002/source-kvm/guest.log,824,field,linux_entries,150
+m3-block-postentry-20261002/source-kvm/guest.log,826,observation,text,M3_NULL_STOCK_VERIFIER_PASS provider_fd=6
+m3-block-postentry-20261002/source-kvm/guest.log,826,field,provider_fd,6
+m3-block-postentry-20261002/source-kvm/guest.log,832,observation,text,M3_NULL_CONCURRENT phase=source_component threads=2 operations=64 pass=1
+m3-block-postentry-20261002/source-kvm/guest.log,832,field,phase,source_component
+m3-block-postentry-20261002/source-kvm/guest.log,832,field,threads,2
+m3-block-postentry-20261002/source-kvm/guest.log,832,field,operations,64
+m3-block-postentry-20261002/source-kvm/guest.log,832,field,pass,1
+m3-block-postentry-20261002/source-kvm/guest.log,842,observation,text,M3_NULL_DD_PASS phase=source_component bytes=1048576_each_direction
+m3-block-postentry-20261002/source-kvm/guest.log,842,field,phase,source_component
+m3-block-postentry-20261002/source-kvm/guest.log,842,field,bytes,1048576_each_direction
+m3-block-postentry-20261002/source-kvm/guest.log,844,observation,text,M3_NULL_SOURCE_TAKEOVER_PASS component_entries=75 linux_entries=150
+m3-block-postentry-20261002/source-kvm/guest.log,844,field,component_entries,75
+m3-block-postentry-20261002/source-kvm/guest.log,844,field,linux_entries,150
+m3-block-postentry-20261002/source-kvm/guest.log,848,observation,text,M3_NULL_CONCURRENT phase=return_native threads=2 operations=64 pass=1
+m3-block-postentry-20261002/source-kvm/guest.log,848,field,phase,return_native
+m3-block-postentry-20261002/source-kvm/guest.log,848,field,threads,2
+m3-block-postentry-20261002/source-kvm/guest.log,848,field,operations,64
+m3-block-postentry-20261002/source-kvm/guest.log,848,field,pass,1
+m3-block-postentry-20261002/source-kvm/guest.log,858,observation,text,M3_NULL_DD_PASS phase=return_native bytes=1048576_each_direction
+m3-block-postentry-20261002/source-kvm/guest.log,858,field,phase,return_native
+m3-block-postentry-20261002/source-kvm/guest.log,858,field,bytes,1048576_each_direction
+m3-block-postentry-20261002/source-kvm/guest.log,860,observation,text,M3_NULL_LIVE_SWITCH pairs=96 component_added=64 native_added=64 pass=1
+m3-block-postentry-20261002/source-kvm/guest.log,860,field,pairs,96
+m3-block-postentry-20261002/source-kvm/guest.log,860,field,component_added,64
+m3-block-postentry-20261002/source-kvm/guest.log,860,field,native_added,64
+m3-block-postentry-20261002/source-kvm/guest.log,860,field,pass,1
+m3-block-postentry-20261002/source-kvm/guest.log,864,observation,text,M3_NULL_CONCURRENT phase=detached threads=2 operations=64 pass=1
+m3-block-postentry-20261002/source-kvm/guest.log,864,field,phase,detached
+m3-block-postentry-20261002/source-kvm/guest.log,864,field,threads,2
+m3-block-postentry-20261002/source-kvm/guest.log,864,field,operations,64
+m3-block-postentry-20261002/source-kvm/guest.log,864,field,pass,1
+m3-block-postentry-20261002/source-kvm/guest.log,874,observation,text,M3_NULL_DD_PASS phase=detached bytes=1048576_each_direction
+m3-block-postentry-20261002/source-kvm/guest.log,874,field,phase,detached
+m3-block-postentry-20261002/source-kvm/guest.log,874,field,bytes,1048576_each_direction
+m3-block-postentry-20261002/source-kvm/guest.log,876,observation,text,M3_NULL_ROUTE_NATIVE_PASS
+m3-block-postentry-20261002/source-kvm/guest.log,880,observation,text,M3_NULL_NATIVE_PASS
+m3-block-postentry-20261002/source-kvm/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-block-postentry-20261002/source-kvm/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-block-postentry-20261002/source-kvm/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m3-block-postentry-20261002/source-kvm/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m3-block-postentry-20261002/source-kvm-clean/qemu-exit-code.txt,1,observation,text,1
+m3-block-postentry-20261002/source-kvm-clean/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00229-g0c56cb5d24f2 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #75 SMP PREEMPT_DYNAMIC Fri Oct  2 05:58:29 UTC 2026"
+m3-block-postentry-20261002/source-kvm-clean/guest.log,800,observation,text,M3_NULL_CONCURRENT phase=native threads=2 operations=64 pass=1
+m3-block-postentry-20261002/source-kvm-clean/guest.log,800,field,phase,native
+m3-block-postentry-20261002/source-kvm-clean/guest.log,800,field,threads,2
+m3-block-postentry-20261002/source-kvm-clean/guest.log,800,field,operations,64
+m3-block-postentry-20261002/source-kvm-clean/guest.log,800,field,pass,1
+m3-block-postentry-20261002/source-kvm-clean/guest.log,810,observation,text,M3_NULL_DD_PASS phase=native bytes=1048576_each_direction
+m3-block-postentry-20261002/source-kvm-clean/guest.log,810,field,phase,native
+m3-block-postentry-20261002/source-kvm-clean/guest.log,810,field,bytes,1048576_each_direction
+m3-block-postentry-20261002/source-kvm-clean/guest.log,816,observation,text,M3_NULL_CONCURRENT phase=fault_fallback threads=2 operations=64 pass=1
+m3-block-postentry-20261002/source-kvm-clean/guest.log,816,field,phase,fault_fallback
+m3-block-postentry-20261002/source-kvm-clean/guest.log,816,field,threads,2
+m3-block-postentry-20261002/source-kvm-clean/guest.log,816,field,operations,64
+m3-block-postentry-20261002/source-kvm-clean/guest.log,816,field,pass,1
+m3-block-postentry-20261002/source-kvm-clean/guest.log,826,observation,text,M3_NULL_DD_PASS phase=fault_fallback bytes=1048576_each_direction
+m3-block-postentry-20261002/source-kvm-clean/guest.log,826,field,phase,fault_fallback
+m3-block-postentry-20261002/source-kvm-clean/guest.log,826,field,bytes,1048576_each_direction
+m3-block-postentry-20261002/source-kvm-clean/guest.log,828,observation,text,M3_MQ_FAULT_FALLBACK_PASS faults=1 linux_entries=150
+m3-block-postentry-20261002/source-kvm-clean/guest.log,828,field,faults,1
+m3-block-postentry-20261002/source-kvm-clean/guest.log,828,field,linux_entries,150
+m3-block-postentry-20261002/source-kvm-clean/guest.log,830,observation,text,M3_NULL_STOCK_VERIFIER_PASS provider_fd=6
+m3-block-postentry-20261002/source-kvm-clean/guest.log,830,field,provider_fd,6
+m3-block-postentry-20261002/source-kvm-clean/guest.log,836,observation,text,M3_NULL_CONCURRENT phase=source_component threads=2 operations=64 pass=1
+m3-block-postentry-20261002/source-kvm-clean/guest.log,836,field,phase,source_component
+m3-block-postentry-20261002/source-kvm-clean/guest.log,836,field,threads,2
+m3-block-postentry-20261002/source-kvm-clean/guest.log,836,field,operations,64
+m3-block-postentry-20261002/source-kvm-clean/guest.log,836,field,pass,1
+m3-block-postentry-20261002/source-kvm-clean/guest.log,846,observation,text,M3_NULL_DD_PASS phase=source_component bytes=1048576_each_direction
+m3-block-postentry-20261002/source-kvm-clean/guest.log,846,field,phase,source_component
+m3-block-postentry-20261002/source-kvm-clean/guest.log,846,field,bytes,1048576_each_direction
+m3-block-postentry-20261002/source-kvm-clean/guest.log,848,observation,text,M3_NULL_SOURCE_TAKEOVER_PASS component_entries=75 linux_entries=150
+m3-block-postentry-20261002/source-kvm-clean/guest.log,848,field,component_entries,75
+m3-block-postentry-20261002/source-kvm-clean/guest.log,848,field,linux_entries,150
+m3-block-postentry-20261002/source-kvm-clean/guest.log,852,observation,text,M3_NULL_CONCURRENT phase=return_native threads=2 operations=64 pass=1
+m3-block-postentry-20261002/source-kvm-clean/guest.log,852,field,phase,return_native
+m3-block-postentry-20261002/source-kvm-clean/guest.log,852,field,threads,2
+m3-block-postentry-20261002/source-kvm-clean/guest.log,852,field,operations,64
+m3-block-postentry-20261002/source-kvm-clean/guest.log,852,field,pass,1
+m3-block-postentry-20261002/source-kvm-clean/guest.log,862,observation,text,M3_NULL_DD_PASS phase=return_native bytes=1048576_each_direction
+m3-block-postentry-20261002/source-kvm-clean/guest.log,862,field,phase,return_native
+m3-block-postentry-20261002/source-kvm-clean/guest.log,862,field,bytes,1048576_each_direction
+m3-block-postentry-20261002/source-kvm-clean/guest.log,864,observation,text,M3_NULL_LIVE_SWITCH pairs=96 component_added=64 native_added=64 pass=1
+m3-block-postentry-20261002/source-kvm-clean/guest.log,864,field,pairs,96
+m3-block-postentry-20261002/source-kvm-clean/guest.log,864,field,component_added,64
+m3-block-postentry-20261002/source-kvm-clean/guest.log,864,field,native_added,64
+m3-block-postentry-20261002/source-kvm-clean/guest.log,864,field,pass,1
+m3-block-postentry-20261002/source-kvm-clean/guest.log,868,observation,text,M3_NULL_CONCURRENT phase=detached threads=2 operations=64 pass=1
+m3-block-postentry-20261002/source-kvm-clean/guest.log,868,field,phase,detached
+m3-block-postentry-20261002/source-kvm-clean/guest.log,868,field,threads,2
+m3-block-postentry-20261002/source-kvm-clean/guest.log,868,field,operations,64
+m3-block-postentry-20261002/source-kvm-clean/guest.log,868,field,pass,1
+m3-block-postentry-20261002/source-kvm-clean/guest.log,878,observation,text,M3_NULL_DD_PASS phase=detached bytes=1048576_each_direction
+m3-block-postentry-20261002/source-kvm-clean/guest.log,878,field,phase,detached
+m3-block-postentry-20261002/source-kvm-clean/guest.log,878,field,bytes,1048576_each_direction
+m3-block-postentry-20261002/source-kvm-clean/guest.log,880,observation,text,M3_NULL_ROUTE_NATIVE_PASS
+m3-block-postentry-20261002/source-kvm-clean/guest.log,884,observation,text,M3_NULL_NATIVE_PASS
+m3-block-postentry-20261002/source-kvm-clean/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-block-postentry-20261002/source-kvm-clean/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-block-postentry-20261002/source-kvm-clean/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m3-block-postentry-20261002/source-kvm-clean/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64

@@ -1,15 +1,4 @@
 member,line_in_preview,record,key,value
-m3-macro-table-20261002/build2.log,9,observation,text,"subprocess.run([str(part) for part in argv], cwd=ROOT, env=env,"
-m3-macro-table-20261002/build2.log,9,field,cwd,"ROOT,"
-m3-macro-table-20261002/build2.log,9,field,env,"env,"
-m3-macro-table-20261002/build.log,7,observation,text,"input_ir = compile_file_callbacks(plans, input_ir, args.build.resolve(), out)"
-m3-macro-table-20261002/build.log,12,observation,text,"subprocess.run([str(part) for part in argv], cwd=ROOT, env=env,"
-m3-macro-table-20261002/build.log,12,field,cwd,"ROOT,"
-m3-macro-table-20261002/build.log,12,field,env,"env,"
-m3-macro-table-20261002/plan.log,1,observation,text,PACKAGE_PLAN table=port_debugfs_fops methods=3 mask=0xe0
-m3-macro-table-20261002/plan.log,1,field,table,port_debugfs_fops
-m3-macro-table-20261002/plan.log,1,field,methods,3
-m3-macro-table-20261002/plan.log,1,field,mask,0xe0
 m3-macro-table-20261002/build3/missing-file-methods.tsv,0,json,rows,3
 m3-macro-table-20261002/build3/missing-file-methods.tsv,0,json,columns.length,3
 m3-macro-table-20261002/build3/missing-file-methods.tsv,0,json,columns[0],table
@@ -41,14 +30,6 @@ m3-macro-table-20261002/build3/unsupported-methods.tsv,0,json,small_rows[0].tabl
 m3-macro-table-20261002/build3/unsupported-methods.tsv,0,json,small_rows[0].method,release
 m3-macro-table-20261002/build3/unsupported-methods.tsv,0,json,small_rows[0].target,single_release
 m3-macro-table-20261002/build3/unsupported-methods.tsv,0,json,small_rows[0].reason,no_frame_adapter
-m3-macro-table-20261002/build3/source-compile.log,1,observation,text,compile_exit=0 source=drivers/char/virtio_console.c out=/workspaces/repository/results/m3-macro-table-20261002/build3/source
-m3-macro-table-20261002/build3/source-compile.log,1,field,compile_exit,0
-m3-macro-table-20261002/build3/source-compile.log,1,field,source,drivers/char/virtio_console.c
-m3-macro-table-20261002/build3/source-compile.log,1,field,out,/workspaces/repository/results/m3-macro-table-20261002/build3/source
-m3-macro-table-20261002/build3/imports/fs/seq_file/compile.log,1,observation,text,compile_exit=0 source=fs/seq_file.c out=/workspaces/repository/results/m3-macro-table-20261002/build3/imports/fs/seq_file/source
-m3-macro-table-20261002/build3/imports/fs/seq_file/compile.log,1,field,compile_exit,0
-m3-macro-table-20261002/build3/imports/fs/seq_file/compile.log,1,field,source,fs/seq_file.c
-m3-macro-table-20261002/build3/imports/fs/seq_file/compile.log,1,field,out,/workspaces/repository/results/m3-macro-table-20261002/build3/imports/fs/seq_file/source
 m3-macro-table-20261002/build3/file-imports.tsv,0,json,rows,3
 m3-macro-table-20261002/build3/file-imports.tsv,0,json,columns.length,3
 m3-macro-table-20261002/build3/file-imports.tsv,0,json,columns[0],target
@@ -212,10 +193,6 @@ m3-macro-table-20261002/char-regression/package-plan.json,0,json,tables[0],null_
 m3-macro-table-20261002/char-regression/package-plan.json,0,json,tables[1],zero_fops
 m3-macro-table-20261002/char-regression/package-plan.json,0,json,tables[2],full_fops
 m3-macro-table-20261002/char-regression/package-plan.json,0,json,handle_base,3825205249
-m3-macro-table-20261002/char-regression/source-compile.log,1,observation,text,compile_exit=0 source=drivers/char/mem.c out=/workspaces/repository/results/m3-macro-table-20261002/char-regression/source
-m3-macro-table-20261002/char-regression/source-compile.log,1,field,compile_exit,0
-m3-macro-table-20261002/char-regression/source-compile.log,1,field,source,drivers/char/mem.c
-m3-macro-table-20261002/char-regression/source-compile.log,1,field,out,/workspaces/repository/results/m3-macro-table-20261002/char-regression/source
 m3-macro-table-20261002/char-regression/package/package-plan.json,0,json,source,/workspaces/repository/kernel/drivers/char/mem.c
 m3-macro-table-20261002/char-regression/package/package-plan.json,0,json,table,null_fops+zero_fops+full_fops
 m3-macro-table-20261002/char-regression/package/package-plan.json,0,json,ops_type,file_operations
@@ -379,12 +356,3 @@ m3-macro-table-20261002/plan/package-plan.json,0,json,methods[2].target,single_r
 m3-macro-table-20261002/plan/package-plan.json,0,json,methods[2].method_id,5
 m3-macro-table-20261002/plan/package-plan.json,0,json,method_mask,224
 m3-macro-table-20261002/plan/package-plan.json,0,json,handle_base,3825205249
-m3-macro-table-20261002/char-regression.log,1,observation,text,PACKAGE_SEAL table=null_fops+zero_fops+full_fops effects=7 mask=0xce
-m3-macro-table-20261002/char-regression.log,1,field,table,null_fops+zero_fops+full_fops
-m3-macro-table-20261002/char-regression.log,1,field,effects,7
-m3-macro-table-20261002/char-regression.log,1,field,mask,0xce
-m3-macro-table-20261002/char-regression.log,2,observation,text,PACKAGE_BUILD tables=null_fops+zero_fops+full_fops methods=13 mask=0xce package=/workspaces/repository/results/m3-macro-table-20261002/char-regression/package
-m3-macro-table-20261002/char-regression.log,2,field,tables,null_fops+zero_fops+full_fops
-m3-macro-table-20261002/char-regression.log,2,field,methods,13
-m3-macro-table-20261002/char-regression.log,2,field,mask,0xce
-m3-macro-table-20261002/char-regression.log,2,field,package,/workspaces/repository/results/m3-macro-table-20261002/char-regression/package

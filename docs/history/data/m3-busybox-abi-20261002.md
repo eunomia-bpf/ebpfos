@@ -1,5 +1,7 @@
 # m3-busybox-abi-20261002
 
+Extract review, 2026-10-10: numbered verifier instructions/register states and IR dump lines were removed from the committed key-data extract. Verdicts, named counts/timings, failure reasons and recorded tool/input observations remain. This review used the saved CSV; it does not claim a fresh read of removed raw data.
+
 Recorded 2026-10-10 from `results/m3-busybox-abi-20261002`. Run date 2026-10-02 (name); lane M3; stored allocation 0 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
@@ -47,4 +49,4 @@ Extraction limitations; raw is retained for further review:
 
 - No regular raw files available in this entry; link targets were not followed.
 
-CSV extracts: [m3-busybox-abi-20261002.001.csv](m3-busybox-abi-20261002.001.csv).
+CSV extracts: [m3-busybox-abi-20261002.key-001.csv](m3-busybox-abi-20261002.key-001.csv).

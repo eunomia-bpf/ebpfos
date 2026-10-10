@@ -1,0 +1,1189 @@
+member,line_in_preview,record,key,value
+m3-busybox-abi-20261002-evidence/koperation-ids.tsv,0,json,rows,9
+m3-busybox-abi-20261002-evidence/koperation-ids.tsv,0,json,first_data_record.length,2
+m3-busybox-abi-20261002-evidence/koperation-ids.tsv,0,json,first_data_record[0],xadd64
+m3-busybox-abi-20261002-evidence/koperation-ids.tsv,0,json,first_data_record[1],28065
+m3-busybox-abi-20261002-evidence/koperation-ids.tsv,0,json,malformed_rows,0
+m3-busybox-abi-20261002-evidence/koperation-ids.tsv,0,json,outcomes.length,0
+m3-busybox-abi-20261002-evidence/koperation-ids.tsv,0,json,later_rows_with_inferred_keys.length,8
+m3-busybox-abi-20261002-evidence/koperation-ids.tsv,0,json,later_rows_with_inferred_keys[0].xadd64,atomic64
+m3-busybox-abi-20261002-evidence/koperation-ids.tsv,0,json,later_rows_with_inferred_keys[0].28065,28058
+m3-busybox-abi-20261002-evidence/koperation-ids.tsv,0,json,later_rows_with_inferred_keys[1].xadd64,atomic32
+m3-busybox-abi-20261002-evidence/koperation-ids.tsv,0,json,later_rows_with_inferred_keys[1].28065,28057
+m3-busybox-abi-20261002-evidence/koperation-ids.tsv,0,json,later_rows_with_inferred_keys[2].xadd64,bit64
+m3-busybox-abi-20261002-evidence/koperation-ids.tsv,0,json,later_rows_with_inferred_keys[2].28065,28059
+m3-busybox-abi-20261002-evidence/koperation-ids.tsv,0,json,later_rows_with_inferred_keys[3].xadd64,compiler_barrier
+m3-busybox-abi-20261002-evidence/koperation-ids.tsv,0,json,later_rows_with_inferred_keys[3].28065,28061
+m3-busybox-abi-20261002-evidence/koperation-ids.tsv,0,json,later_rows_with_inferred_keys[4].xadd64,tzcnt64
+m3-busybox-abi-20261002-evidence/koperation-ids.tsv,0,json,later_rows_with_inferred_keys[4].28065,28064
+m3-busybox-abi-20261002-evidence/koperation-ids.tsv,0,json,later_rows_with_inferred_keys[5].xadd64,load32
+m3-busybox-abi-20261002-evidence/koperation-ids.tsv,0,json,later_rows_with_inferred_keys[5].28065,28063
+m3-busybox-abi-20261002-evidence/koperation-ids.tsv,0,json,later_rows_with_inferred_keys[6].xadd64,current_task
+m3-busybox-abi-20261002-evidence/koperation-ids.tsv,0,json,later_rows_with_inferred_keys[6].28065,28062
+m3-busybox-abi-20261002-evidence/koperation-ids.tsv,0,json,later_rows_with_inferred_keys[7].xadd64,cmp_mask
+m3-busybox-abi-20261002-evidence/koperation-ids.tsv,0,json,later_rows_with_inferred_keys[7].28065,28060
+m3-busybox-abi-20261002-evidence/trace/console.log,13,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+m3-busybox-abi-20261002-evidence/trace/console.log,17,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+m3-busybox-abi-20261002-evidence/trace/executed-functions.tsv,0,json,rows,1021
+m3-busybox-abi-20261002-evidence/trace/executed-functions.tsv,0,json,columns.length,9
+m3-busybox-abi-20261002-evidence/trace/executed-functions.tsv,0,json,columns[0],function
+m3-busybox-abi-20261002-evidence/trace/executed-functions.tsv,0,json,columns[1],address
+m3-busybox-abi-20261002-evidence/trace/executed-functions.tsv,0,json,columns[2],events
+m3-busybox-abi-20261002-evidence/trace/executed-functions.tsv,0,json,columns[3],source
+m3-busybox-abi-20261002-evidence/trace/executed-functions.tsv,0,json,columns[4],subsystem
+m3-busybox-abi-20261002-evidence/trace/executed-functions.tsv,0,json,columns[5],join
+m3-busybox-abi-20261002-evidence/trace/executed-functions.tsv,0,json,columns[6],bpf_codegen
+m3-busybox-abi-20261002-evidence/trace/executed-functions.tsv,0,json,columns[7],verified
+m3-busybox-abi-20261002-evidence/trace/executed-functions.tsv,0,json,columns[8],first_failure
+m3-busybox-abi-20261002-evidence/trace/executed-functions.tsv,0,json,malformed_rows,0
+m3-busybox-abi-20261002-evidence/trace/executed-functions.tsv,0,json,counts.first_failure.,1021
+m3-busybox-abi-20261002-evidence/trace/executed-functions.tsv,0,json,outcomes.length,0
+m3-busybox-abi-20261002-evidence/trace/executed-functions.tsv,0,json,small_rows.length,0
+m3-busybox-abi-20261002-evidence/packed-return/4450-codegen.log,1,observation,text,"error: kernel-src/kernel/sched/fair.c:921:30: in function vruntime_eligible i32 (ptr, i64): A call to built-in function '__multi3' is not supported."
+m3-busybox-abi-20261002-evidence/packed-return/4450-codegen.log,3,observation,text,"error: kernel-src/kernel/sched/fair.c:921:30: in function vruntime_eligible i32 (ptr, i64): only small returns supported"
+m3-busybox-abi-20261002-evidence/packed-return/4450-codegen.log,5,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+m3-busybox-abi-20261002-evidence/packed-return/4450-codegen.log,8,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /tmp/m3-busybox-abi-20261002/packed-return/work/4450/abi.bc -o /tmp/m3-busybox-abi-20261002/packed-return/objects/4450.o
+m3-busybox-abi-20261002-evidence/packed-return/4450-codegen.log,8,field,mtriple,bpf
+m3-busybox-abi-20261002-evidence/packed-return/4450-codegen.log,8,field,mcpu,v3
+m3-busybox-abi-20261002-evidence/packed-return/4450-codegen.log,8,field,filetype,obj
+m3-busybox-abi-20261002-evidence/packed-return/4450-codegen.log,9,observation,text,1.	Running pass 'Function Pass Manager' on module '/tmp/m3-busybox-abi-20261002/packed-return/work/4450/abi.bc'.
+m3-busybox-abi-20261002-evidence/packed-return/4450-codegen.log,10,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@vruntime_eligible'
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,14,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Fri Oct  2 19:40:21 UTC 2026"
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,336,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,340,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,438,observation,text,OPEN_FAIL -2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,918,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,924,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,924,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,926,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,976,observation,text,OPEN_FAIL -2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,1176,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,1182,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,1182,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,1184,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,1474,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,1480,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,1480,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,1482,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,1654,observation,text,processed 6 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,1660,observation,text,PROGRAM f_probe_entry PASS fd=5
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,1660,field,fd,5
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,1662,observation,text,LOAD_RESULT 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,1716,observation,text,OPEN_FAIL -2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,2026,observation,text,processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,2032,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,2032,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,2034,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,2094,observation,text,OPEN_FAIL -2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,2260,observation,text,processed 6 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,2266,observation,text,PROGRAM f_probe_entry PASS fd=5
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,2266,field,fd,5
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,2268,observation,text,LOAD_RESULT 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,2330,observation,text,OPEN_FAIL -2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,2846,observation,text,processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,2852,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,2852,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,2854,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,2918,observation,text,OPEN_FAIL -2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,3624,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,3630,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,3630,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,3632,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,4044,observation,text,processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,4050,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,4050,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,4052,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,4456,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,4462,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,4462,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,4464,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,5752,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,5758,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,5758,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,5760,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,5910,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,5916,observation,text,PROGRAM f_probe_entry PASS fd=5
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,5916,field,fd,5
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,5918,observation,text,LOAD_RESULT 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,5972,observation,text,OPEN_FAIL -2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,6024,observation,text,OPEN_FAIL -2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,6084,observation,text,OPEN_FAIL -2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,6386,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,6392,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,6392,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,6394,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,6530,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,6536,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,6536,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,6538,observation,text,LOAD_RESULT -22
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,6864,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,6870,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,6870,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,6872,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,7408,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,7414,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,7414,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,7416,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,7926,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,7932,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,7932,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,7934,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,8212,observation,text,processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,8218,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,8218,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,8220,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,8938,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,8944,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,8944,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,8946,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,9026,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,9032,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,9032,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,9034,observation,text,LOAD_RESULT -22
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,9132,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,9138,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,9138,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,9140,observation,text,LOAD_RESULT -22
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,9252,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,9258,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,9258,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,9260,observation,text,LOAD_RESULT -22
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,9370,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,9376,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,9376,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,9378,observation,text,LOAD_RESULT -22
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,9434,observation,text,OPEN_FAIL -2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,9664,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,9670,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,9670,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,9672,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,10402,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,10408,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,10408,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,10410,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,10532,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,10538,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,10538,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,10540,observation,text,LOAD_RESULT -22
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,10658,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,10664,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,10664,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,10666,observation,text,LOAD_RESULT -22
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,11132,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,11138,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,11138,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,11140,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,11862,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,11868,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,11868,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,11870,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,12160,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,12166,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,12166,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,12168,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,12464,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,12470,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,12470,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,12472,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,12830,observation,text,processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,12836,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,12836,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,12838,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,13008,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,13014,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,13014,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,13016,observation,text,LOAD_RESULT -22
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,13314,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,13320,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,13320,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,13322,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,13382,observation,text,OPEN_FAIL -2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,13648,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,13654,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,13654,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,13656,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,14688,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,14694,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,14694,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,14696,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,15360,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,15366,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,15366,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,15368,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,16156,observation,text,processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,16162,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,16162,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,16164,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,16646,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,16652,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,16652,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,16654,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,16892,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,16898,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,16898,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,16900,observation,text,LOAD_RESULT -22
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,20122,observation,text,processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,20128,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,20128,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,20130,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,20266,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,20272,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,20272,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,20274,observation,text,LOAD_RESULT -22
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,20364,observation,text,OPEN_FAIL -2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,21288,observation,text,processed 23 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,21294,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,21294,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,21296,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,21352,observation,text,OPEN_FAIL -2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,21720,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,21726,observation,text,PROGRAM f_probe_entry PASS fd=5
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,21726,field,fd,5
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,21728,observation,text,LOAD_RESULT 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,22292,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,22298,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,22298,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,22300,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,22726,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,22732,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,22732,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,22734,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,22920,observation,text,processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,22926,observation,text,PROGRAM f_probe_entry PASS fd=5
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,22926,field,fd,5
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,22928,observation,text,LOAD_RESULT 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,23212,observation,text,processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,23218,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,23218,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,23220,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,23542,observation,text,processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,23548,observation,text,PROGRAM f_probe_entry PASS fd=5
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,23548,field,fd,5
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,23550,observation,text,LOAD_RESULT 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,23934,observation,text,processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,23940,observation,text,PROGRAM f_probe_entry PASS fd=5
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,23940,field,fd,5
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,23942,observation,text,LOAD_RESULT 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,24160,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,24166,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,24166,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,24168,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,24228,observation,text,libbpf: BTF loading error: -22
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,24770,observation,text,[116] FUNC timestamp_truncate type_id=114 Invalid arg#3
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,24770,field,type_id,114
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,24776,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,25100,observation,text,processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,25106,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,25106,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,25108,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,25274,observation,text,processed 6 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,25280,observation,text,PROGRAM f_probe_entry PASS fd=5
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,25280,field,fd,5
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,25282,observation,text,LOAD_RESULT 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,25346,observation,text,OPEN_FAIL -2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,25440,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,25446,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,25446,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,25448,observation,text,LOAD_RESULT -22
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,25842,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,25848,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,25848,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,25850,observation,text,LOAD_RESULT -22
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,26898,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,26904,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,26904,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,26906,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,27016,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,27022,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,27022,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,27024,observation,text,LOAD_RESULT -22
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,27390,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,27396,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,27396,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,27398,observation,text,LOAD_RESULT -22
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,27454,observation,text,OPEN_FAIL -2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,27812,observation,text,processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,27818,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,27818,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,27820,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,28550,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,28556,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,28556,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,28558,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,28744,observation,text,processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,28750,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,28750,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,28752,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,29016,observation,text,processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,29022,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,29022,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,29024,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,29312,observation,text,processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,29318,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,29318,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,29320,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,29534,observation,text,processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,29540,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,29540,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,29542,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,31846,observation,text,processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,31852,observation,text,PROGRAM f_probe_entry PASS fd=5
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,31852,field,fd,5
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,31854,observation,text,LOAD_RESULT 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,34734,observation,text,processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,34740,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,34740,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,34742,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,35442,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,35448,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,35448,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,35450,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,35460,observation,text,Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000100
+m3-busybox-abi-20261002-evidence/packed-return/guest.log,35460,field,exitcode,0x00000100
+m3-busybox-abi-20261002-evidence/packed-return/13642-codegen.log,1,observation,text,"error: kernel-src/fs/xattr.c:446:9: in function __vfs_getxattr i64 (ptr, ptr, ptr, ptr, i64): 0x5f3773f8d730: i64,ch = CopyFromReg 0x5f37738da880, Register:i64 %2, kernel-src/fs/xattr.c:446:9 too many arguments"
+m3-busybox-abi-20261002-evidence/packed-return/13642-codegen.log,3,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+m3-busybox-abi-20261002-evidence/packed-return/13642-codegen.log,6,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /tmp/m3-busybox-abi-20261002/packed-return/work/13642/abi.bc -o /tmp/m3-busybox-abi-20261002/packed-return/objects/13642.o
+m3-busybox-abi-20261002-evidence/packed-return/13642-codegen.log,6,field,mtriple,bpf
+m3-busybox-abi-20261002-evidence/packed-return/13642-codegen.log,6,field,mcpu,v3
+m3-busybox-abi-20261002-evidence/packed-return/13642-codegen.log,6,field,filetype,obj
+m3-busybox-abi-20261002-evidence/packed-return/13642-codegen.log,7,observation,text,1.	Running pass 'Function Pass Manager' on module '/tmp/m3-busybox-abi-20261002/packed-return/work/13642/abi.bc'.
+m3-busybox-abi-20261002-evidence/packed-return/13642-codegen.log,8,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@__vfs_getxattr'
+m3-busybox-abi-20261002-evidence/packed-return/13261-codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+m3-busybox-abi-20261002-evidence/packed-return/13261-codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /tmp/m3-busybox-abi-20261002/packed-return/work/13261/abi.bc -o /tmp/m3-busybox-abi-20261002/packed-return/objects/13261.o
+m3-busybox-abi-20261002-evidence/packed-return/13261-codegen.log,4,field,mtriple,bpf
+m3-busybox-abi-20261002-evidence/packed-return/13261-codegen.log,4,field,mcpu,v3
+m3-busybox-abi-20261002-evidence/packed-return/13261-codegen.log,4,field,filetype,obj
+m3-busybox-abi-20261002-evidence/packed-return/13261-codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/tmp/m3-busybox-abi-20261002/packed-return/work/13261/abi.bc'.
+m3-busybox-abi-20261002-evidence/packed-return/13261-codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@timestamp_truncate'
+m3-busybox-abi-20261002-evidence/packed-return/coverage.tsv,0,json,rows,1021
+m3-busybox-abi-20261002-evidence/packed-return/coverage.tsv,0,json,columns.length,16
+m3-busybox-abi-20261002-evidence/packed-return/coverage.tsv,0,json,columns[0],link_unit
+m3-busybox-abi-20261002-evidence/packed-return/coverage.tsv,0,json,columns[1],id
+m3-busybox-abi-20261002-evidence/packed-return/coverage.tsv,0,json,columns[2],function
+m3-busybox-abi-20261002-evidence/packed-return/coverage.tsv,0,json,columns[3],source
+m3-busybox-abi-20261002-evidence/packed-return/coverage.tsv,0,json,columns[4],internal_calls
+m3-busybox-abi-20261002-evidence/packed-return/coverage.tsv,0,json,columns[5],internal_callees
+m3-busybox-abi-20261002-evidence/packed-return/coverage.tsv,0,json,columns[6],donor_calls
+m3-busybox-abi-20261002-evidence/packed-return/coverage.tsv,0,json,columns[7],indirect_calls
+m3-busybox-abi-20261002-evidence/packed-return/coverage.tsv,0,json,columns[8],asm_sites
+m3-busybox-abi-20261002-evidence/packed-return/coverage.tsv,0,json,columns[9],closure_defs
+m3-busybox-abi-20261002-evidence/packed-return/coverage.tsv,0,json,columns[10],bpf_codegen
+m3-busybox-abi-20261002-evidence/packed-return/coverage.tsv,0,json,columns[11],guest_load
+m3-busybox-abi-20261002-evidence/packed-return/coverage.tsv,0,json,columns[12],verified
+m3-busybox-abi-20261002-evidence/packed-return/coverage.tsv,0,json,columns[13],first_failure
+m3-busybox-abi-20261002-evidence/packed-return/coverage.tsv,0,json,columns[14],koperation_classes
+m3-busybox-abi-20261002-evidence/packed-return/coverage.tsv,0,json,columns[15],evidence
+m3-busybox-abi-20261002-evidence/packed-return/coverage.tsv,0,json,malformed_rows,0
+m3-busybox-abi-20261002-evidence/packed-return/coverage.tsv,0,json,counts.first_failure.unmapped_x86_operation,898
+m3-busybox-abi-20261002-evidence/packed-return/coverage.tsv,0,json,counts.first_failure.unresolved_external_btf,15
+m3-busybox-abi-20261002-evidence/packed-return/coverage.tsv,0,json,counts.first_failure.verifier_invalid_access,44
+m3-busybox-abi-20261002-evidence/packed-return/coverage.tsv,0,json,counts.first_failure.unmapped_inline_asm,38
+m3-busybox-abi-20261002-evidence/packed-return/coverage.tsv,0,json,counts.first_failure.,9
+m3-busybox-abi-20261002-evidence/packed-return/coverage.tsv,0,json,counts.first_failure.bpf_return_abi,1
+m3-busybox-abi-20261002-evidence/packed-return/coverage.tsv,0,json,counts.first_failure.verifier_func_info,7
+m3-busybox-abi-20261002-evidence/packed-return/coverage.tsv,0,json,counts.first_failure.verifier_line_info,5
+m3-busybox-abi-20261002-evidence/packed-return/coverage.tsv,0,json,counts.first_failure.verifier_pointer_type,2
+m3-busybox-abi-20261002-evidence/packed-return/coverage.tsv,0,json,counts.first_failure.bpf_call_abi,2
+m3-busybox-abi-20261002-evidence/packed-return/coverage.tsv,0,json,outcomes.length,0
+m3-busybox-abi-20261002-evidence/packed-return/coverage.tsv,0,json,numeric.internal_calls.count,1021
+m3-busybox-abi-20261002-evidence/packed-return/coverage.tsv,0,json,numeric.internal_calls.min,0.0
+m3-busybox-abi-20261002-evidence/packed-return/coverage.tsv,0,json,numeric.internal_calls.max,88.0
+m3-busybox-abi-20261002-evidence/packed-return/coverage.tsv,0,json,numeric.internal_calls.sum,4423.0
+m3-busybox-abi-20261002-evidence/packed-return/coverage.tsv,0,json,numeric.donor_calls.count,1021
+m3-busybox-abi-20261002-evidence/packed-return/coverage.tsv,0,json,numeric.donor_calls.min,0.0
+m3-busybox-abi-20261002-evidence/packed-return/coverage.tsv,0,json,numeric.donor_calls.max,2.0
+m3-busybox-abi-20261002-evidence/packed-return/coverage.tsv,0,json,numeric.donor_calls.sum,24.0
+m3-busybox-abi-20261002-evidence/packed-return/coverage.tsv,0,json,numeric.indirect_calls.count,1021
+m3-busybox-abi-20261002-evidence/packed-return/coverage.tsv,0,json,numeric.indirect_calls.min,0.0
+m3-busybox-abi-20261002-evidence/packed-return/coverage.tsv,0,json,numeric.indirect_calls.max,6.0
+m3-busybox-abi-20261002-evidence/packed-return/coverage.tsv,0,json,numeric.indirect_calls.sum,202.0
+m3-busybox-abi-20261002-evidence/packed-return/coverage.tsv,0,json,small_rows.length,0
+m3-busybox-abi-20261002-evidence/packed-return/14891-codegen.log,1,observation,text,"error: kernel-src/fs/xattr.c:446:9: in function __vfs_getxattr i64 (ptr, ptr, ptr, ptr, i64): 0x5870c8336410: i64,ch = CopyFromReg 0x5870c7d188f0, Register:i64 %2, kernel-src/fs/xattr.c:446:9 too many arguments"
+m3-busybox-abi-20261002-evidence/packed-return/14891-codegen.log,3,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+m3-busybox-abi-20261002-evidence/packed-return/14891-codegen.log,6,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /tmp/m3-busybox-abi-20261002/packed-return/work/14891/abi.bc -o /tmp/m3-busybox-abi-20261002/packed-return/objects/14891.o
+m3-busybox-abi-20261002-evidence/packed-return/14891-codegen.log,6,field,mtriple,bpf
+m3-busybox-abi-20261002-evidence/packed-return/14891-codegen.log,6,field,mcpu,v3
+m3-busybox-abi-20261002-evidence/packed-return/14891-codegen.log,6,field,filetype,obj
+m3-busybox-abi-20261002-evidence/packed-return/14891-codegen.log,7,observation,text,1.	Running pass 'Function Pass Manager' on module '/tmp/m3-busybox-abi-20261002/packed-return/work/14891/abi.bc'.
+m3-busybox-abi-20261002-evidence/packed-return/14891-codegen.log,8,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@__vfs_getxattr'
+m3-busybox-abi-20261002-evidence/packed-return/12255-codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+m3-busybox-abi-20261002-evidence/packed-return/12255-codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /tmp/m3-busybox-abi-20261002/packed-return/work/12255/abi.bc -o /tmp/m3-busybox-abi-20261002/packed-return/objects/12255.o
+m3-busybox-abi-20261002-evidence/packed-return/12255-codegen.log,4,field,mtriple,bpf
+m3-busybox-abi-20261002-evidence/packed-return/12255-codegen.log,4,field,mcpu,v3
+m3-busybox-abi-20261002-evidence/packed-return/12255-codegen.log,4,field,filetype,obj
+m3-busybox-abi-20261002-evidence/packed-return/12255-codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/tmp/m3-busybox-abi-20261002/packed-return/work/12255/abi.bc'.
+m3-busybox-abi-20261002-evidence/packed-return/12255-codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@__zone_watermark_ok'
+m3-busybox-abi-20261002-evidence/packed-return/inputs.json,0,json,revision,6c0b073dd906cebe9a9d621c906be8100bd9c46a
+m3-busybox-abi-20261002-evidence/packed-return/inputs.json,0,json,ir,/tmp/m3-busybox-lto-20261002/lto-vmlinux.o.0.4.opt.bc
+m3-busybox-abi-20261002-evidence/packed-return/inputs.json,0,json,image,/tmp/m3-busybox-lto-20261002/build/arch/x86/boot/bzImage
+m3-busybox-abi-20261002-evidence/packed-return/inputs.json,0,json,link_unit,vmlinux
+m3-busybox-abi-20261002-evidence/packed-return/inputs.json,0,json,case_timeout,60
+m3-busybox-abi-20261002-evidence/packed-return/inputs.json,0,json,clang,Ubuntu clang version 18.1.3 (1ubuntu1)
+m3-busybox-abi-20261002-evidence/packed-return/inputs.json,0,json,llc,Ubuntu LLVM version 18.1.3
+m3-busybox-abi-20261002-evidence/packed-return/inputs.json,0,json,kop_ids_sha256,e8ef82b157e5a2b3988f08ad0d431e78a3d2f999472cfe6598475ea85fbe3bfc
+m3-busybox-abi-20261002-evidence/packed-return/inputs.json,0,json,normalize_btf_lines,true
+m3-busybox-abi-20261002-evidence/packed-return/inputs.json,0,json,prune_dead_data,false
+m3-busybox-abi-20261002-evidence/packed-return/inputs.json,0,json,pack_defined_abi,true
+m3-busybox-abi-20261002-evidence/packed-return/inputs.json,0,json,pack_defined_return,true
+m3-busybox-abi-20261002-evidence/analyzed.md,3,observation,text,Same saved LTO IR and guest image as the global baseline. Compiler-pass revision: `6c0b073dd906cebe9a9d621c906be8100bd9c46a`; Clang/LLVM: `Ubuntu clang version 18.1.3 (1ubuntu1)` / `Ubuntu LLVM version 18.1.3`. Generated KOperation table SHA-256: `802f9b319336bc02a755df889ab589ace9395958d225df646ff30838defeacee`. Image SHA-256: `9870e391b582e2a6ba4a70cee0811765c89538a20da444fb248817737dae056d`. **1 real four-vCPU KVM guest batches** completed.
+m3-busybox-abi-20261002-evidence/analyzed.md,5,observation,text,| Subsystem | Exact joins | Baseline BPF | Rerun BPF | Baseline verified | Rerun verified |
+m3-busybox-abi-20261002-evidence/packed/4450-codegen.log,1,observation,text,"error: kernel-src/kernel/sched/fair.c:921:30: in function vruntime_eligible i32 (ptr, i64): A call to built-in function '__multi3' is not supported."
+m3-busybox-abi-20261002-evidence/packed/4450-codegen.log,3,observation,text,"error: kernel-src/kernel/sched/fair.c:921:30: in function vruntime_eligible i32 (ptr, i64): only small returns supported"
+m3-busybox-abi-20261002-evidence/packed/4450-codegen.log,5,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+m3-busybox-abi-20261002-evidence/packed/4450-codegen.log,8,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /tmp/m3-busybox-abi-20261002/packed/work/4450/abi.bc -o /tmp/m3-busybox-abi-20261002/packed/objects/4450.o
+m3-busybox-abi-20261002-evidence/packed/4450-codegen.log,8,field,mtriple,bpf
+m3-busybox-abi-20261002-evidence/packed/4450-codegen.log,8,field,mcpu,v3
+m3-busybox-abi-20261002-evidence/packed/4450-codegen.log,8,field,filetype,obj
+m3-busybox-abi-20261002-evidence/packed/4450-codegen.log,9,observation,text,1.	Running pass 'Function Pass Manager' on module '/tmp/m3-busybox-abi-20261002/packed/work/4450/abi.bc'.
+m3-busybox-abi-20261002-evidence/packed/4450-codegen.log,10,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@vruntime_eligible'
+m3-busybox-abi-20261002-evidence/packed/guest.log,14,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Fri Oct  2 19:40:21 UTC 2026"
+m3-busybox-abi-20261002-evidence/packed/guest.log,336,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+m3-busybox-abi-20261002-evidence/packed/guest.log,340,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+m3-busybox-abi-20261002-evidence/packed/guest.log,438,observation,text,OPEN_FAIL -2
+m3-busybox-abi-20261002-evidence/packed/guest.log,922,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,928,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,928,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,930,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed/guest.log,980,observation,text,OPEN_FAIL -2
+m3-busybox-abi-20261002-evidence/packed/guest.log,1176,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,1182,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,1182,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,1184,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed/guest.log,1480,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,1486,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,1486,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,1488,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed/guest.log,1654,observation,text,processed 6 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,1660,observation,text,PROGRAM f_probe_entry PASS fd=5
+m3-busybox-abi-20261002-evidence/packed/guest.log,1660,field,fd,5
+m3-busybox-abi-20261002-evidence/packed/guest.log,1662,observation,text,LOAD_RESULT 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,1716,observation,text,OPEN_FAIL -2
+m3-busybox-abi-20261002-evidence/packed/guest.log,2026,observation,text,processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,2032,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,2032,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,2034,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed/guest.log,2094,observation,text,OPEN_FAIL -2
+m3-busybox-abi-20261002-evidence/packed/guest.log,2260,observation,text,processed 6 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,2266,observation,text,PROGRAM f_probe_entry PASS fd=5
+m3-busybox-abi-20261002-evidence/packed/guest.log,2266,field,fd,5
+m3-busybox-abi-20261002-evidence/packed/guest.log,2268,observation,text,LOAD_RESULT 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,2330,observation,text,OPEN_FAIL -2
+m3-busybox-abi-20261002-evidence/packed/guest.log,2848,observation,text,processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,2854,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,2854,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,2856,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed/guest.log,2920,observation,text,OPEN_FAIL -2
+m3-busybox-abi-20261002-evidence/packed/guest.log,3624,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,3630,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,3630,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,3632,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed/guest.log,4044,observation,text,processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,4050,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,4050,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,4052,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed/guest.log,4456,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,4462,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,4462,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,4464,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed/guest.log,5740,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,5746,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,5746,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,5748,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed/guest.log,5898,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,5904,observation,text,PROGRAM f_probe_entry PASS fd=5
+m3-busybox-abi-20261002-evidence/packed/guest.log,5904,field,fd,5
+m3-busybox-abi-20261002-evidence/packed/guest.log,5906,observation,text,LOAD_RESULT 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,5960,observation,text,OPEN_FAIL -2
+m3-busybox-abi-20261002-evidence/packed/guest.log,6012,observation,text,OPEN_FAIL -2
+m3-busybox-abi-20261002-evidence/packed/guest.log,6072,observation,text,OPEN_FAIL -2
+m3-busybox-abi-20261002-evidence/packed/guest.log,6374,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,6380,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,6380,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,6382,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed/guest.log,6518,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,6524,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,6524,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,6526,observation,text,LOAD_RESULT -22
+m3-busybox-abi-20261002-evidence/packed/guest.log,6852,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,6858,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,6858,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,6860,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed/guest.log,7396,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,7402,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,7402,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,7404,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed/guest.log,7914,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,7920,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,7920,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,7922,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed/guest.log,8200,observation,text,processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,8206,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,8206,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,8208,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed/guest.log,8926,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,8932,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,8932,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,8934,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed/guest.log,9014,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,9020,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,9020,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,9022,observation,text,LOAD_RESULT -22
+m3-busybox-abi-20261002-evidence/packed/guest.log,9120,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,9126,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,9126,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,9128,observation,text,LOAD_RESULT -22
+m3-busybox-abi-20261002-evidence/packed/guest.log,9240,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,9246,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,9246,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,9248,observation,text,LOAD_RESULT -22
+m3-busybox-abi-20261002-evidence/packed/guest.log,9358,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,9364,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,9364,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,9366,observation,text,LOAD_RESULT -22
+m3-busybox-abi-20261002-evidence/packed/guest.log,9422,observation,text,OPEN_FAIL -2
+m3-busybox-abi-20261002-evidence/packed/guest.log,9652,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,9658,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,9658,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,9660,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed/guest.log,10390,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,10396,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,10396,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,10398,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed/guest.log,10520,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,10526,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,10526,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,10528,observation,text,LOAD_RESULT -22
+m3-busybox-abi-20261002-evidence/packed/guest.log,10646,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,10652,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,10652,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,10654,observation,text,LOAD_RESULT -22
+m3-busybox-abi-20261002-evidence/packed/guest.log,11120,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,11126,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,11126,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,11128,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed/guest.log,11850,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,11856,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,11856,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,11858,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed/guest.log,12148,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,12154,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,12154,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,12156,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed/guest.log,12452,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,12458,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,12458,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,12460,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed/guest.log,12818,observation,text,processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,12824,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,12824,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,12826,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed/guest.log,12996,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,13002,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,13002,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,13004,observation,text,LOAD_RESULT -22
+m3-busybox-abi-20261002-evidence/packed/guest.log,13302,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,13308,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,13308,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,13310,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed/guest.log,13370,observation,text,OPEN_FAIL -2
+m3-busybox-abi-20261002-evidence/packed/guest.log,13636,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,13642,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,13642,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,13644,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed/guest.log,14676,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,14682,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,14682,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,14684,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed/guest.log,15348,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,15354,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,15354,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,15356,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed/guest.log,16146,observation,text,processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,16152,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,16152,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,16154,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed/guest.log,16636,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,16642,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,16642,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,16644,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed/guest.log,16882,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,16888,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,16888,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,16890,observation,text,LOAD_RESULT -22
+m3-busybox-abi-20261002-evidence/packed/guest.log,20114,observation,text,processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,20120,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,20120,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,20122,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed/guest.log,20258,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,20264,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,20264,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,20266,observation,text,LOAD_RESULT -22
+m3-busybox-abi-20261002-evidence/packed/guest.log,20356,observation,text,OPEN_FAIL -2
+m3-busybox-abi-20261002-evidence/packed/guest.log,21280,observation,text,processed 23 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,21286,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,21286,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,21288,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed/guest.log,21344,observation,text,OPEN_FAIL -2
+m3-busybox-abi-20261002-evidence/packed/guest.log,21712,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,21718,observation,text,PROGRAM f_probe_entry PASS fd=5
+m3-busybox-abi-20261002-evidence/packed/guest.log,21718,field,fd,5
+m3-busybox-abi-20261002-evidence/packed/guest.log,21720,observation,text,LOAD_RESULT 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,22284,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,22290,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,22290,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,22292,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed/guest.log,22718,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,22724,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,22724,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,22726,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed/guest.log,22912,observation,text,processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,22918,observation,text,PROGRAM f_probe_entry PASS fd=5
+m3-busybox-abi-20261002-evidence/packed/guest.log,22918,field,fd,5
+m3-busybox-abi-20261002-evidence/packed/guest.log,22920,observation,text,LOAD_RESULT 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,23204,observation,text,processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,23210,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,23210,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,23212,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed/guest.log,23534,observation,text,processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,23540,observation,text,PROGRAM f_probe_entry PASS fd=5
+m3-busybox-abi-20261002-evidence/packed/guest.log,23540,field,fd,5
+m3-busybox-abi-20261002-evidence/packed/guest.log,23542,observation,text,LOAD_RESULT 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,23926,observation,text,processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,23932,observation,text,PROGRAM f_probe_entry PASS fd=5
+m3-busybox-abi-20261002-evidence/packed/guest.log,23932,field,fd,5
+m3-busybox-abi-20261002-evidence/packed/guest.log,23934,observation,text,LOAD_RESULT 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,24152,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,24158,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,24158,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,24160,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed/guest.log,24326,observation,text,processed 6 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,24332,observation,text,PROGRAM f_probe_entry PASS fd=5
+m3-busybox-abi-20261002-evidence/packed/guest.log,24332,field,fd,5
+m3-busybox-abi-20261002-evidence/packed/guest.log,24334,observation,text,LOAD_RESULT 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,24398,observation,text,OPEN_FAIL -2
+m3-busybox-abi-20261002-evidence/packed/guest.log,24492,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,24498,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,24498,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,24500,observation,text,LOAD_RESULT -22
+m3-busybox-abi-20261002-evidence/packed/guest.log,24894,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,24900,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,24900,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,24902,observation,text,LOAD_RESULT -22
+m3-busybox-abi-20261002-evidence/packed/guest.log,25950,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,25956,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,25956,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,25958,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed/guest.log,26068,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,26074,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,26074,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,26076,observation,text,LOAD_RESULT -22
+m3-busybox-abi-20261002-evidence/packed/guest.log,26442,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,26448,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,26448,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,26450,observation,text,LOAD_RESULT -22
+m3-busybox-abi-20261002-evidence/packed/guest.log,26506,observation,text,OPEN_FAIL -2
+m3-busybox-abi-20261002-evidence/packed/guest.log,26864,observation,text,processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,26870,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,26870,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,26872,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed/guest.log,27602,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,27608,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,27608,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,27610,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed/guest.log,27796,observation,text,processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,27802,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,27802,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,27804,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed/guest.log,28068,observation,text,processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,28074,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,28074,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,28076,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed/guest.log,28364,observation,text,processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,28370,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,28370,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,28372,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed/guest.log,28586,observation,text,processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,28592,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,28592,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,28594,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed/guest.log,30898,observation,text,processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,30904,observation,text,PROGRAM f_probe_entry PASS fd=5
+m3-busybox-abi-20261002-evidence/packed/guest.log,30904,field,fd,5
+m3-busybox-abi-20261002-evidence/packed/guest.log,30906,observation,text,LOAD_RESULT 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,33788,observation,text,processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,33794,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,33794,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,33796,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed/guest.log,34496,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/packed/guest.log,34502,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,34502,field,fd,-2
+m3-busybox-abi-20261002-evidence/packed/guest.log,34504,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/packed/guest.log,34526,observation,text,Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000100
+m3-busybox-abi-20261002-evidence/packed/guest.log,34526,field,exitcode,0x00000100
+m3-busybox-abi-20261002-evidence/packed/13642-codegen.log,1,observation,text,"error: kernel-src/fs/xattr.c:446:9: in function __vfs_getxattr i64 (ptr, ptr, ptr, ptr, i64): 0x565b946ea040: i64,ch = CopyFromReg 0x565b94035840, Register:i64 %2, kernel-src/fs/xattr.c:446:9 too many arguments"
+m3-busybox-abi-20261002-evidence/packed/13642-codegen.log,3,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+m3-busybox-abi-20261002-evidence/packed/13642-codegen.log,6,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /tmp/m3-busybox-abi-20261002/packed/work/13642/abi.bc -o /tmp/m3-busybox-abi-20261002/packed/objects/13642.o
+m3-busybox-abi-20261002-evidence/packed/13642-codegen.log,6,field,mtriple,bpf
+m3-busybox-abi-20261002-evidence/packed/13642-codegen.log,6,field,mcpu,v3
+m3-busybox-abi-20261002-evidence/packed/13642-codegen.log,6,field,filetype,obj
+m3-busybox-abi-20261002-evidence/packed/13642-codegen.log,7,observation,text,1.	Running pass 'Function Pass Manager' on module '/tmp/m3-busybox-abi-20261002/packed/work/13642/abi.bc'.
+m3-busybox-abi-20261002-evidence/packed/13642-codegen.log,8,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@__vfs_getxattr'
+m3-busybox-abi-20261002-evidence/packed/13261-codegen.log,1,observation,text,"error: kernel-src/fs/inode.c:2811:1: in function timestamp_truncate { i64, i64 } (i64, i64, ptr): aggregate returns are not supported"
+m3-busybox-abi-20261002-evidence/packed/13261-codegen.log,3,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+m3-busybox-abi-20261002-evidence/packed/13261-codegen.log,6,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /tmp/m3-busybox-abi-20261002/packed/work/13261/abi.bc -o /tmp/m3-busybox-abi-20261002/packed/objects/13261.o
+m3-busybox-abi-20261002-evidence/packed/13261-codegen.log,6,field,mtriple,bpf
+m3-busybox-abi-20261002-evidence/packed/13261-codegen.log,6,field,mcpu,v3
+m3-busybox-abi-20261002-evidence/packed/13261-codegen.log,6,field,filetype,obj
+m3-busybox-abi-20261002-evidence/packed/13261-codegen.log,7,observation,text,1.	Running pass 'Function Pass Manager' on module '/tmp/m3-busybox-abi-20261002/packed/work/13261/abi.bc'.
+m3-busybox-abi-20261002-evidence/packed/13261-codegen.log,8,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@timestamp_truncate'
+m3-busybox-abi-20261002-evidence/packed/coverage.tsv,0,json,rows,1021
+m3-busybox-abi-20261002-evidence/packed/coverage.tsv,0,json,columns.length,16
+m3-busybox-abi-20261002-evidence/packed/coverage.tsv,0,json,columns[0],link_unit
+m3-busybox-abi-20261002-evidence/packed/coverage.tsv,0,json,columns[1],id
+m3-busybox-abi-20261002-evidence/packed/coverage.tsv,0,json,columns[2],function
+m3-busybox-abi-20261002-evidence/packed/coverage.tsv,0,json,columns[3],source
+m3-busybox-abi-20261002-evidence/packed/coverage.tsv,0,json,columns[4],internal_calls
+m3-busybox-abi-20261002-evidence/packed/coverage.tsv,0,json,columns[5],internal_callees
+m3-busybox-abi-20261002-evidence/packed/coverage.tsv,0,json,columns[6],donor_calls
+m3-busybox-abi-20261002-evidence/packed/coverage.tsv,0,json,columns[7],indirect_calls
+m3-busybox-abi-20261002-evidence/packed/coverage.tsv,0,json,columns[8],asm_sites
+m3-busybox-abi-20261002-evidence/packed/coverage.tsv,0,json,columns[9],closure_defs
+m3-busybox-abi-20261002-evidence/packed/coverage.tsv,0,json,columns[10],bpf_codegen
+m3-busybox-abi-20261002-evidence/packed/coverage.tsv,0,json,columns[11],guest_load
+m3-busybox-abi-20261002-evidence/packed/coverage.tsv,0,json,columns[12],verified
+m3-busybox-abi-20261002-evidence/packed/coverage.tsv,0,json,columns[13],first_failure
+m3-busybox-abi-20261002-evidence/packed/coverage.tsv,0,json,columns[14],koperation_classes
+m3-busybox-abi-20261002-evidence/packed/coverage.tsv,0,json,columns[15],evidence
+m3-busybox-abi-20261002-evidence/packed/coverage.tsv,0,json,malformed_rows,0
+m3-busybox-abi-20261002-evidence/packed/coverage.tsv,0,json,counts.first_failure.unmapped_x86_operation,898
+m3-busybox-abi-20261002-evidence/packed/coverage.tsv,0,json,counts.first_failure.unresolved_external_btf,15
+m3-busybox-abi-20261002-evidence/packed/coverage.tsv,0,json,counts.first_failure.verifier_invalid_access,43
+m3-busybox-abi-20261002-evidence/packed/coverage.tsv,0,json,counts.first_failure.unmapped_inline_asm,38
+m3-busybox-abi-20261002-evidence/packed/coverage.tsv,0,json,counts.first_failure.,9
+m3-busybox-abi-20261002-evidence/packed/coverage.tsv,0,json,counts.first_failure.bpf_return_abi,2
+m3-busybox-abi-20261002-evidence/packed/coverage.tsv,0,json,counts.first_failure.verifier_func_info,7
+m3-busybox-abi-20261002-evidence/packed/coverage.tsv,0,json,counts.first_failure.verifier_line_info,5
+m3-busybox-abi-20261002-evidence/packed/coverage.tsv,0,json,counts.first_failure.verifier_pointer_type,2
+m3-busybox-abi-20261002-evidence/packed/coverage.tsv,0,json,counts.first_failure.bpf_call_abi,2
+m3-busybox-abi-20261002-evidence/packed/coverage.tsv,0,json,outcomes.length,0
+m3-busybox-abi-20261002-evidence/packed/coverage.tsv,0,json,numeric.internal_calls.count,1021
+m3-busybox-abi-20261002-evidence/packed/coverage.tsv,0,json,numeric.internal_calls.min,0.0
+m3-busybox-abi-20261002-evidence/packed/coverage.tsv,0,json,numeric.internal_calls.max,88.0
+m3-busybox-abi-20261002-evidence/packed/coverage.tsv,0,json,numeric.internal_calls.sum,4423.0
+m3-busybox-abi-20261002-evidence/packed/coverage.tsv,0,json,numeric.donor_calls.count,1021
+m3-busybox-abi-20261002-evidence/packed/coverage.tsv,0,json,numeric.donor_calls.min,0.0
+m3-busybox-abi-20261002-evidence/packed/coverage.tsv,0,json,numeric.donor_calls.max,2.0
+m3-busybox-abi-20261002-evidence/packed/coverage.tsv,0,json,numeric.donor_calls.sum,24.0
+m3-busybox-abi-20261002-evidence/packed/coverage.tsv,0,json,numeric.indirect_calls.count,1021
+m3-busybox-abi-20261002-evidence/packed/coverage.tsv,0,json,numeric.indirect_calls.min,0.0
+m3-busybox-abi-20261002-evidence/packed/coverage.tsv,0,json,numeric.indirect_calls.max,6.0
+m3-busybox-abi-20261002-evidence/packed/coverage.tsv,0,json,numeric.indirect_calls.sum,202.0
+m3-busybox-abi-20261002-evidence/packed/coverage.tsv,0,json,small_rows.length,0
+m3-busybox-abi-20261002-evidence/packed/14891-codegen.log,1,observation,text,"error: kernel-src/fs/xattr.c:446:9: in function __vfs_getxattr i64 (ptr, ptr, ptr, ptr, i64): 0x6300d486f310: i64,ch = CopyFromReg 0x6300d4251a80, Register:i64 %2, kernel-src/fs/xattr.c:446:9 too many arguments"
+m3-busybox-abi-20261002-evidence/packed/14891-codegen.log,3,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+m3-busybox-abi-20261002-evidence/packed/14891-codegen.log,6,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /tmp/m3-busybox-abi-20261002/packed/work/14891/abi.bc -o /tmp/m3-busybox-abi-20261002/packed/objects/14891.o
+m3-busybox-abi-20261002-evidence/packed/14891-codegen.log,6,field,mtriple,bpf
+m3-busybox-abi-20261002-evidence/packed/14891-codegen.log,6,field,mcpu,v3
+m3-busybox-abi-20261002-evidence/packed/14891-codegen.log,6,field,filetype,obj
+m3-busybox-abi-20261002-evidence/packed/14891-codegen.log,7,observation,text,1.	Running pass 'Function Pass Manager' on module '/tmp/m3-busybox-abi-20261002/packed/work/14891/abi.bc'.
+m3-busybox-abi-20261002-evidence/packed/14891-codegen.log,8,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@__vfs_getxattr'
+m3-busybox-abi-20261002-evidence/packed/12255-codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+m3-busybox-abi-20261002-evidence/packed/12255-codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /tmp/m3-busybox-abi-20261002/packed/work/12255/abi.bc -o /tmp/m3-busybox-abi-20261002/packed/objects/12255.o
+m3-busybox-abi-20261002-evidence/packed/12255-codegen.log,4,field,mtriple,bpf
+m3-busybox-abi-20261002-evidence/packed/12255-codegen.log,4,field,mcpu,v3
+m3-busybox-abi-20261002-evidence/packed/12255-codegen.log,4,field,filetype,obj
+m3-busybox-abi-20261002-evidence/packed/12255-codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/tmp/m3-busybox-abi-20261002/packed/work/12255/abi.bc'.
+m3-busybox-abi-20261002-evidence/packed/12255-codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@__zone_watermark_ok'
+m3-busybox-abi-20261002-evidence/packed/inputs.json,0,json,revision,94e5b7a96a814f93543a7b3b2c52e25ec211e19e
+m3-busybox-abi-20261002-evidence/packed/inputs.json,0,json,ir,/tmp/m3-busybox-lto-20261002/lto-vmlinux.o.0.4.opt.bc
+m3-busybox-abi-20261002-evidence/packed/inputs.json,0,json,image,/tmp/m3-busybox-lto-20261002/build/arch/x86/boot/bzImage
+m3-busybox-abi-20261002-evidence/packed/inputs.json,0,json,link_unit,vmlinux
+m3-busybox-abi-20261002-evidence/packed/inputs.json,0,json,case_timeout,60
+m3-busybox-abi-20261002-evidence/packed/inputs.json,0,json,clang,Ubuntu clang version 18.1.3 (1ubuntu1)
+m3-busybox-abi-20261002-evidence/packed/inputs.json,0,json,llc,Ubuntu LLVM version 18.1.3
+m3-busybox-abi-20261002-evidence/packed/inputs.json,0,json,kop_ids_sha256,e8ef82b157e5a2b3988f08ad0d431e78a3d2f999472cfe6598475ea85fbe3bfc
+m3-busybox-abi-20261002-evidence/packed/inputs.json,0,json,normalize_btf_lines,true
+m3-busybox-abi-20261002-evidence/packed/inputs.json,0,json,prune_dead_data,false
+m3-busybox-abi-20261002-evidence/packed/inputs.json,0,json,pack_defined_abi,true
+m3-busybox-abi-20261002-evidence/control/4450-codegen.log,1,observation,text,"error: kernel-src/kernel/sched/fair.c:921:30: in function vruntime_eligible i32 (ptr, i64): A call to built-in function '__multi3' is not supported."
+m3-busybox-abi-20261002-evidence/control/4450-codegen.log,3,observation,text,"error: kernel-src/kernel/sched/fair.c:921:30: in function vruntime_eligible i32 (ptr, i64): only small returns supported"
+m3-busybox-abi-20261002-evidence/control/4450-codegen.log,5,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+m3-busybox-abi-20261002-evidence/control/4450-codegen.log,8,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /tmp/m3-busybox-abi-20261002/control/work/4450/abi.bc -o /tmp/m3-busybox-abi-20261002/control/objects/4450.o
+m3-busybox-abi-20261002-evidence/control/4450-codegen.log,8,field,mtriple,bpf
+m3-busybox-abi-20261002-evidence/control/4450-codegen.log,8,field,mcpu,v3
+m3-busybox-abi-20261002-evidence/control/4450-codegen.log,8,field,filetype,obj
+m3-busybox-abi-20261002-evidence/control/4450-codegen.log,9,observation,text,1.	Running pass 'Function Pass Manager' on module '/tmp/m3-busybox-abi-20261002/control/work/4450/abi.bc'.
+m3-busybox-abi-20261002-evidence/control/4450-codegen.log,10,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@vruntime_eligible'
+m3-busybox-abi-20261002-evidence/control/guest.log,14,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Fri Oct  2 19:40:21 UTC 2026"
+m3-busybox-abi-20261002-evidence/control/guest.log,336,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+m3-busybox-abi-20261002-evidence/control/guest.log,340,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+m3-busybox-abi-20261002-evidence/control/guest.log,438,observation,text,OPEN_FAIL -2
+m3-busybox-abi-20261002-evidence/control/guest.log,922,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,928,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,928,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,930,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/control/guest.log,980,observation,text,OPEN_FAIL -2
+m3-busybox-abi-20261002-evidence/control/guest.log,1176,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,1182,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,1182,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,1184,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/control/guest.log,1474,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,1480,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,1480,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,1482,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/control/guest.log,1648,observation,text,processed 6 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,1654,observation,text,PROGRAM f_probe_entry PASS fd=5
+m3-busybox-abi-20261002-evidence/control/guest.log,1654,field,fd,5
+m3-busybox-abi-20261002-evidence/control/guest.log,1656,observation,text,LOAD_RESULT 0
+m3-busybox-abi-20261002-evidence/control/guest.log,1710,observation,text,OPEN_FAIL -2
+m3-busybox-abi-20261002-evidence/control/guest.log,2020,observation,text,processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,2026,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,2026,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,2028,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/control/guest.log,2088,observation,text,OPEN_FAIL -2
+m3-busybox-abi-20261002-evidence/control/guest.log,2254,observation,text,processed 6 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,2260,observation,text,PROGRAM f_probe_entry PASS fd=5
+m3-busybox-abi-20261002-evidence/control/guest.log,2260,field,fd,5
+m3-busybox-abi-20261002-evidence/control/guest.log,2262,observation,text,LOAD_RESULT 0
+m3-busybox-abi-20261002-evidence/control/guest.log,2324,observation,text,OPEN_FAIL -2
+m3-busybox-abi-20261002-evidence/control/guest.log,2842,observation,text,processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,2848,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,2848,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,2850,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/control/guest.log,2914,observation,text,OPEN_FAIL -2
+m3-busybox-abi-20261002-evidence/control/guest.log,3618,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,3624,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,3624,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,3626,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/control/guest.log,4038,observation,text,processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,4044,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,4044,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,4046,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/control/guest.log,4450,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,4456,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,4456,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,4458,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/control/guest.log,5740,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,5746,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,5746,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,5748,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/control/guest.log,5898,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,5904,observation,text,PROGRAM f_probe_entry PASS fd=5
+m3-busybox-abi-20261002-evidence/control/guest.log,5904,field,fd,5
+m3-busybox-abi-20261002-evidence/control/guest.log,5906,observation,text,LOAD_RESULT 0
+m3-busybox-abi-20261002-evidence/control/guest.log,5960,observation,text,OPEN_FAIL -2
+m3-busybox-abi-20261002-evidence/control/guest.log,6012,observation,text,OPEN_FAIL -2
+m3-busybox-abi-20261002-evidence/control/guest.log,6072,observation,text,OPEN_FAIL -2
+m3-busybox-abi-20261002-evidence/control/guest.log,6374,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,6380,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,6380,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,6382,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/control/guest.log,6518,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,6524,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,6524,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,6526,observation,text,LOAD_RESULT -22
+m3-busybox-abi-20261002-evidence/control/guest.log,6852,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,6858,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,6858,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,6860,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/control/guest.log,7396,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,7402,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,7402,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,7404,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/control/guest.log,7914,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,7920,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,7920,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,7922,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/control/guest.log,8200,observation,text,processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,8206,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,8206,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,8208,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/control/guest.log,8926,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,8932,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,8932,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,8934,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/control/guest.log,9014,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,9020,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,9020,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,9022,observation,text,LOAD_RESULT -22
+m3-busybox-abi-20261002-evidence/control/guest.log,9120,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,9126,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,9126,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,9128,observation,text,LOAD_RESULT -22
+m3-busybox-abi-20261002-evidence/control/guest.log,9240,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,9246,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,9246,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,9248,observation,text,LOAD_RESULT -22
+m3-busybox-abi-20261002-evidence/control/guest.log,9358,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,9364,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,9364,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,9366,observation,text,LOAD_RESULT -22
+m3-busybox-abi-20261002-evidence/control/guest.log,9422,observation,text,OPEN_FAIL -2
+m3-busybox-abi-20261002-evidence/control/guest.log,9652,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,9658,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,9658,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,9660,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/control/guest.log,10390,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,10396,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,10396,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,10398,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/control/guest.log,10520,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,10526,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,10526,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,10528,observation,text,LOAD_RESULT -22
+m3-busybox-abi-20261002-evidence/control/guest.log,10646,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,10652,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,10652,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,10654,observation,text,LOAD_RESULT -22
+m3-busybox-abi-20261002-evidence/control/guest.log,11120,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,11126,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,11126,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,11128,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/control/guest.log,11850,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,11856,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,11856,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,11858,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/control/guest.log,12148,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,12154,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,12154,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,12156,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/control/guest.log,12452,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,12458,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,12458,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,12460,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/control/guest.log,12818,observation,text,processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,12824,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,12824,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,12826,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/control/guest.log,12996,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,13002,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,13002,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,13004,observation,text,LOAD_RESULT -22
+m3-busybox-abi-20261002-evidence/control/guest.log,13302,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,13308,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,13308,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,13310,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/control/guest.log,13370,observation,text,OPEN_FAIL -2
+m3-busybox-abi-20261002-evidence/control/guest.log,13636,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,13642,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,13642,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,13644,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/control/guest.log,14676,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,14682,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,14682,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,14684,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/control/guest.log,15348,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,15354,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,15354,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,15356,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/control/guest.log,16144,observation,text,processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,16150,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,16150,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,16152,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/control/guest.log,16634,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,16640,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,16640,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,16642,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/control/guest.log,16880,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,16886,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,16886,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,16888,observation,text,LOAD_RESULT -22
+m3-busybox-abi-20261002-evidence/control/guest.log,20122,observation,text,processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,20128,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,20128,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,20130,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/control/guest.log,20266,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,20272,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,20272,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,20274,observation,text,LOAD_RESULT -22
+m3-busybox-abi-20261002-evidence/control/guest.log,20364,observation,text,OPEN_FAIL -2
+m3-busybox-abi-20261002-evidence/control/guest.log,20420,observation,text,OPEN_FAIL -2
+m3-busybox-abi-20261002-evidence/control/guest.log,20788,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,20794,observation,text,PROGRAM f_probe_entry PASS fd=5
+m3-busybox-abi-20261002-evidence/control/guest.log,20794,field,fd,5
+m3-busybox-abi-20261002-evidence/control/guest.log,20796,observation,text,LOAD_RESULT 0
+m3-busybox-abi-20261002-evidence/control/guest.log,21360,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,21366,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,21366,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,21368,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/control/guest.log,21794,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,21800,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,21800,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,21802,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/control/guest.log,21988,observation,text,processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,21994,observation,text,PROGRAM f_probe_entry PASS fd=5
+m3-busybox-abi-20261002-evidence/control/guest.log,21994,field,fd,5
+m3-busybox-abi-20261002-evidence/control/guest.log,21996,observation,text,LOAD_RESULT 0
+m3-busybox-abi-20261002-evidence/control/guest.log,22280,observation,text,processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,22286,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,22286,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,22288,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/control/guest.log,22610,observation,text,processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,22616,observation,text,PROGRAM f_probe_entry PASS fd=5
+m3-busybox-abi-20261002-evidence/control/guest.log,22616,field,fd,5
+m3-busybox-abi-20261002-evidence/control/guest.log,22618,observation,text,LOAD_RESULT 0
+m3-busybox-abi-20261002-evidence/control/guest.log,23002,observation,text,processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,23008,observation,text,PROGRAM f_probe_entry PASS fd=5
+m3-busybox-abi-20261002-evidence/control/guest.log,23008,field,fd,5
+m3-busybox-abi-20261002-evidence/control/guest.log,23010,observation,text,LOAD_RESULT 0
+m3-busybox-abi-20261002-evidence/control/guest.log,23228,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,23234,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,23234,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,23236,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/control/guest.log,23402,observation,text,processed 6 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,23408,observation,text,PROGRAM f_probe_entry PASS fd=5
+m3-busybox-abi-20261002-evidence/control/guest.log,23408,field,fd,5
+m3-busybox-abi-20261002-evidence/control/guest.log,23410,observation,text,LOAD_RESULT 0
+m3-busybox-abi-20261002-evidence/control/guest.log,23474,observation,text,OPEN_FAIL -2
+m3-busybox-abi-20261002-evidence/control/guest.log,23568,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,23574,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,23574,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,23576,observation,text,LOAD_RESULT -22
+m3-busybox-abi-20261002-evidence/control/guest.log,23970,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,23976,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,23976,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,23978,observation,text,LOAD_RESULT -22
+m3-busybox-abi-20261002-evidence/control/guest.log,25026,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,25032,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,25032,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,25034,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/control/guest.log,25144,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,25150,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,25150,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,25152,observation,text,LOAD_RESULT -22
+m3-busybox-abi-20261002-evidence/control/guest.log,25518,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,25524,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,25524,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,25526,observation,text,LOAD_RESULT -22
+m3-busybox-abi-20261002-evidence/control/guest.log,25582,observation,text,OPEN_FAIL -2
+m3-busybox-abi-20261002-evidence/control/guest.log,25940,observation,text,processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,25946,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,25946,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,25948,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/control/guest.log,26678,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,26684,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,26684,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,26686,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/control/guest.log,26872,observation,text,processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,26878,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,26878,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,26880,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/control/guest.log,27144,observation,text,processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,27150,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,27150,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,27152,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/control/guest.log,27440,observation,text,processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,27446,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,27446,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,27448,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/control/guest.log,27662,observation,text,processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,27668,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,27668,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,27670,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/control/guest.log,29974,observation,text,processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,29980,observation,text,PROGRAM f_probe_entry PASS fd=5
+m3-busybox-abi-20261002-evidence/control/guest.log,29980,field,fd,5
+m3-busybox-abi-20261002-evidence/control/guest.log,29982,observation,text,LOAD_RESULT 0
+m3-busybox-abi-20261002-evidence/control/guest.log,32862,observation,text,processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,32868,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,32868,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,32870,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/control/guest.log,33570,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m3-busybox-abi-20261002-evidence/control/guest.log,33576,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m3-busybox-abi-20261002-evidence/control/guest.log,33576,field,fd,-2
+m3-busybox-abi-20261002-evidence/control/guest.log,33578,observation,text,LOAD_RESULT -13
+m3-busybox-abi-20261002-evidence/control/guest.log,33588,observation,text,Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000100
+m3-busybox-abi-20261002-evidence/control/guest.log,33588,field,exitcode,0x00000100
+m3-busybox-abi-20261002-evidence/control/13642-codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+m3-busybox-abi-20261002-evidence/control/13642-codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /tmp/m3-busybox-abi-20261002/control/work/13642/abi.bc -o /tmp/m3-busybox-abi-20261002/control/objects/13642.o
+m3-busybox-abi-20261002-evidence/control/13642-codegen.log,4,field,mtriple,bpf
+m3-busybox-abi-20261002-evidence/control/13642-codegen.log,4,field,mcpu,v3
+m3-busybox-abi-20261002-evidence/control/13642-codegen.log,4,field,filetype,obj
+m3-busybox-abi-20261002-evidence/control/13642-codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/tmp/m3-busybox-abi-20261002/control/work/13642/abi.bc'.
+m3-busybox-abi-20261002-evidence/control/13642-codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@xattr_resolve_name'
+m3-busybox-abi-20261002-evidence/control/13261-codegen.log,1,observation,text,"error: kernel-src/fs/inode.c:2811:1: in function timestamp_truncate { i64, i64 } (i64, i64, ptr): aggregate returns are not supported"
+m3-busybox-abi-20261002-evidence/control/13261-codegen.log,3,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+m3-busybox-abi-20261002-evidence/control/13261-codegen.log,6,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /tmp/m3-busybox-abi-20261002/control/work/13261/abi.bc -o /tmp/m3-busybox-abi-20261002/control/objects/13261.o
+m3-busybox-abi-20261002-evidence/control/13261-codegen.log,6,field,mtriple,bpf
+m3-busybox-abi-20261002-evidence/control/13261-codegen.log,6,field,mcpu,v3
+m3-busybox-abi-20261002-evidence/control/13261-codegen.log,6,field,filetype,obj
+m3-busybox-abi-20261002-evidence/control/13261-codegen.log,7,observation,text,1.	Running pass 'Function Pass Manager' on module '/tmp/m3-busybox-abi-20261002/control/work/13261/abi.bc'.
+m3-busybox-abi-20261002-evidence/control/13261-codegen.log,8,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@timestamp_truncate'
+m3-busybox-abi-20261002-evidence/control/coverage.tsv,0,json,rows,1021
+m3-busybox-abi-20261002-evidence/control/coverage.tsv,0,json,columns.length,16
+m3-busybox-abi-20261002-evidence/control/coverage.tsv,0,json,columns[0],link_unit
+m3-busybox-abi-20261002-evidence/control/coverage.tsv,0,json,columns[1],id
+m3-busybox-abi-20261002-evidence/control/coverage.tsv,0,json,columns[2],function
+m3-busybox-abi-20261002-evidence/control/coverage.tsv,0,json,columns[3],source
+m3-busybox-abi-20261002-evidence/control/coverage.tsv,0,json,columns[4],internal_calls
+m3-busybox-abi-20261002-evidence/control/coverage.tsv,0,json,columns[5],internal_callees
+m3-busybox-abi-20261002-evidence/control/coverage.tsv,0,json,columns[6],donor_calls
+m3-busybox-abi-20261002-evidence/control/coverage.tsv,0,json,columns[7],indirect_calls
+m3-busybox-abi-20261002-evidence/control/coverage.tsv,0,json,columns[8],asm_sites
+m3-busybox-abi-20261002-evidence/control/coverage.tsv,0,json,columns[9],closure_defs
+m3-busybox-abi-20261002-evidence/control/coverage.tsv,0,json,columns[10],bpf_codegen
+m3-busybox-abi-20261002-evidence/control/coverage.tsv,0,json,columns[11],guest_load
+m3-busybox-abi-20261002-evidence/control/coverage.tsv,0,json,columns[12],verified
+m3-busybox-abi-20261002-evidence/control/coverage.tsv,0,json,columns[13],first_failure
+m3-busybox-abi-20261002-evidence/control/coverage.tsv,0,json,columns[14],koperation_classes
+m3-busybox-abi-20261002-evidence/control/coverage.tsv,0,json,columns[15],evidence
+m3-busybox-abi-20261002-evidence/control/coverage.tsv,0,json,malformed_rows,0
+m3-busybox-abi-20261002-evidence/control/coverage.tsv,0,json,counts.first_failure.unmapped_x86_operation,898
+m3-busybox-abi-20261002-evidence/control/coverage.tsv,0,json,counts.first_failure.unresolved_external_btf,15
+m3-busybox-abi-20261002-evidence/control/coverage.tsv,0,json,counts.first_failure.verifier_invalid_access,42
+m3-busybox-abi-20261002-evidence/control/coverage.tsv,0,json,counts.first_failure.unmapped_inline_asm,38
+m3-busybox-abi-20261002-evidence/control/coverage.tsv,0,json,counts.first_failure.,9
+m3-busybox-abi-20261002-evidence/control/coverage.tsv,0,json,counts.first_failure.bpf_return_abi,2
+m3-busybox-abi-20261002-evidence/control/coverage.tsv,0,json,counts.first_failure.verifier_func_info,7
+m3-busybox-abi-20261002-evidence/control/coverage.tsv,0,json,counts.first_failure.verifier_line_info,5
+m3-busybox-abi-20261002-evidence/control/coverage.tsv,0,json,counts.first_failure.bpf_call_abi,3
+m3-busybox-abi-20261002-evidence/control/coverage.tsv,0,json,counts.first_failure.verifier_pointer_type,2
+m3-busybox-abi-20261002-evidence/control/coverage.tsv,0,json,outcomes.length,0
+m3-busybox-abi-20261002-evidence/control/coverage.tsv,0,json,numeric.internal_calls.count,1021
+m3-busybox-abi-20261002-evidence/control/coverage.tsv,0,json,numeric.internal_calls.min,0.0
+m3-busybox-abi-20261002-evidence/control/coverage.tsv,0,json,numeric.internal_calls.max,88.0
+m3-busybox-abi-20261002-evidence/control/coverage.tsv,0,json,numeric.internal_calls.sum,4423.0
+m3-busybox-abi-20261002-evidence/control/coverage.tsv,0,json,numeric.donor_calls.count,1021
+m3-busybox-abi-20261002-evidence/control/coverage.tsv,0,json,numeric.donor_calls.min,0.0
+m3-busybox-abi-20261002-evidence/control/coverage.tsv,0,json,numeric.donor_calls.max,2.0
+m3-busybox-abi-20261002-evidence/control/coverage.tsv,0,json,numeric.donor_calls.sum,24.0
+m3-busybox-abi-20261002-evidence/control/coverage.tsv,0,json,numeric.indirect_calls.count,1021
+m3-busybox-abi-20261002-evidence/control/coverage.tsv,0,json,numeric.indirect_calls.min,0.0
+m3-busybox-abi-20261002-evidence/control/coverage.tsv,0,json,numeric.indirect_calls.max,6.0
+m3-busybox-abi-20261002-evidence/control/coverage.tsv,0,json,numeric.indirect_calls.sum,202.0
+m3-busybox-abi-20261002-evidence/control/coverage.tsv,0,json,small_rows.length,0
+m3-busybox-abi-20261002-evidence/control/14891-codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+m3-busybox-abi-20261002-evidence/control/14891-codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /tmp/m3-busybox-abi-20261002/control/work/14891/abi.bc -o /tmp/m3-busybox-abi-20261002/control/objects/14891.o
+m3-busybox-abi-20261002-evidence/control/14891-codegen.log,4,field,mtriple,bpf
+m3-busybox-abi-20261002-evidence/control/14891-codegen.log,4,field,mcpu,v3
+m3-busybox-abi-20261002-evidence/control/14891-codegen.log,4,field,filetype,obj
+m3-busybox-abi-20261002-evidence/control/14891-codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/tmp/m3-busybox-abi-20261002/control/work/14891/abi.bc'.
+m3-busybox-abi-20261002-evidence/control/14891-codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@xattr_resolve_name'
+m3-busybox-abi-20261002-evidence/control/12255-codegen.log,1,observation,text,"error: <unknown>:0:0: in function __zone_watermark_ok i1 (ptr, i32, i64, i32, i32, i64): stack arguments are not supported"
+m3-busybox-abi-20261002-evidence/control/12255-codegen.log,3,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+m3-busybox-abi-20261002-evidence/control/12255-codegen.log,6,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /tmp/m3-busybox-abi-20261002/control/work/12255/abi.bc -o /tmp/m3-busybox-abi-20261002/control/objects/12255.o
+m3-busybox-abi-20261002-evidence/control/12255-codegen.log,6,field,mtriple,bpf
+m3-busybox-abi-20261002-evidence/control/12255-codegen.log,6,field,mcpu,v3
+m3-busybox-abi-20261002-evidence/control/12255-codegen.log,6,field,filetype,obj
+m3-busybox-abi-20261002-evidence/control/12255-codegen.log,7,observation,text,1.	Running pass 'Function Pass Manager' on module '/tmp/m3-busybox-abi-20261002/control/work/12255/abi.bc'.
+m3-busybox-abi-20261002-evidence/control/12255-codegen.log,8,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@__zone_watermark_ok'
+m3-busybox-abi-20261002-evidence/control/inputs.json,0,json,revision,94e5b7a96a814f93543a7b3b2c52e25ec211e19e
+m3-busybox-abi-20261002-evidence/control/inputs.json,0,json,ir,/tmp/m3-busybox-lto-20261002/lto-vmlinux.o.0.4.opt.bc
+m3-busybox-abi-20261002-evidence/control/inputs.json,0,json,image,/tmp/m3-busybox-lto-20261002/build/arch/x86/boot/bzImage
+m3-busybox-abi-20261002-evidence/control/inputs.json,0,json,link_unit,vmlinux
+m3-busybox-abi-20261002-evidence/control/inputs.json,0,json,case_timeout,60
+m3-busybox-abi-20261002-evidence/control/inputs.json,0,json,clang,Ubuntu clang version 18.1.3 (1ubuntu1)
+m3-busybox-abi-20261002-evidence/control/inputs.json,0,json,llc,Ubuntu LLVM version 18.1.3
+m3-busybox-abi-20261002-evidence/control/inputs.json,0,json,kop_ids_sha256,e8ef82b157e5a2b3988f08ad0d431e78a3d2f999472cfe6598475ea85fbe3bfc
+m3-busybox-abi-20261002-evidence/control/inputs.json,0,json,normalize_btf_lines,true
+m3-busybox-abi-20261002-evidence/control/inputs.json,0,json,prune_dead_data,false
+m3-busybox-abi-20261002-evidence/control/inputs.json,0,json,pack_defined_abi,false
+m3-busybox-abi-20261002-evidence/return-sample/direct.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+m3-busybox-abi-20261002-evidence/return-sample/direct.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj results/m3-busybox-abi-20261002/return-sample/abi.bc -o results/m3-busybox-abi-20261002/return-sample/direct.bpf.o
+m3-busybox-abi-20261002-evidence/return-sample/direct.log,4,field,mtriple,bpf
+m3-busybox-abi-20261002-evidence/return-sample/direct.log,4,field,mcpu,v3
+m3-busybox-abi-20261002-evidence/return-sample/direct.log,4,field,filetype,obj
+m3-busybox-abi-20261002-evidence/return-sample/direct.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module 'results/m3-busybox-abi-20261002/return-sample/abi.bc'.
+m3-busybox-abi-20261002-evidence/return-sample/direct.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@timestamp_truncate'
+m3-busybox-abi-20261002-evidence/join.md,7,observation,text,| Subsystem | Executed | Exact join | BPF compiled | Guest verified | Unmatched | Ambiguous |
+m3-busybox-abi-20261002-evidence/lto-inputs.txt,7,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)

@@ -1,0 +1,44 @@
+member,line_in_preview,record,key,value
+m3-char-latefault-20261002/native-only/qemu-exit-code.txt,1,observation,text,1
+m3-char-latefault-20261002/native-only/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00216-g4f7c21d9b5fb (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #69 SMP PREEMPT_DYNAMIC Fri Oct  2 04:20:15 UTC 2026"
+m3-char-latefault-20261002/native-only/guest.log,840,observation,text,M3_CHAR_NATIVE_PASS
+m3-char-latefault-20261002/native-only/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-char-latefault-20261002/native-only/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-char-latefault-20261002/native-only/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m3-char-latefault-20261002/native-only/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m3-char-latefault-20261002/generated/qemu-exit-code.txt,1,observation,text,1
+m3-char-latefault-20261002/generated/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00216-g4f7c21d9b5fb (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #69 SMP PREEMPT_DYNAMIC Fri Oct  2 04:20:15 UTC 2026"
+m3-char-latefault-20261002/generated/guest.log,808,observation,text,M3_FAULT_FALLBACK_PASS name=null linux_entries=6
+m3-char-latefault-20261002/generated/guest.log,808,field,name,null
+m3-char-latefault-20261002/generated/guest.log,808,field,linux_entries,6
+m3-char-latefault-20261002/generated/guest.log,810,observation,text,M3_FIRST_PUBLISH_ROLLBACK_PASS native_calls=2005
+m3-char-latefault-20261002/generated/guest.log,810,field,native_calls,2005
+m3-char-latefault-20261002/generated/guest.log,812,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=6
+m3-char-latefault-20261002/generated/guest.log,812,field,provider_fd,6
+m3-char-latefault-20261002/generated/guest.log,816,observation,text,M3_TWO_GATE_HANDOFF_PASS name=null
+m3-char-latefault-20261002/generated/guest.log,816,field,name,null
+m3-char-latefault-20261002/generated/guest.log,826,observation,text,M3_SOURCE_TAKEOVER_PASS name=null
+m3-char-latefault-20261002/generated/guest.log,826,field,name,null
+m3-char-latefault-20261002/generated/guest.log,860,observation,text,M3_FAULT_FALLBACK_PASS name=zero linux_entries=15
+m3-char-latefault-20261002/generated/guest.log,860,field,name,zero
+m3-char-latefault-20261002/generated/guest.log,860,field,linux_entries,15
+m3-char-latefault-20261002/generated/guest.log,862,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=8
+m3-char-latefault-20261002/generated/guest.log,862,field,provider_fd,8
+m3-char-latefault-20261002/generated/guest.log,866,observation,text,M3_TWO_GATE_HANDOFF_PASS name=zero
+m3-char-latefault-20261002/generated/guest.log,866,field,name,zero
+m3-char-latefault-20261002/generated/guest.log,886,observation,text,M3_SOURCE_TAKEOVER_PASS name=zero
+m3-char-latefault-20261002/generated/guest.log,886,field,name,zero
+m3-char-latefault-20261002/generated/guest.log,910,observation,text,M3_FAULT_FALLBACK_PASS name=full linux_entries=6
+m3-char-latefault-20261002/generated/guest.log,910,field,name,full
+m3-char-latefault-20261002/generated/guest.log,910,field,linux_entries,6
+m3-char-latefault-20261002/generated/guest.log,912,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=10
+m3-char-latefault-20261002/generated/guest.log,912,field,provider_fd,10
+m3-char-latefault-20261002/generated/guest.log,916,observation,text,M3_TWO_GATE_HANDOFF_PASS name=full
+m3-char-latefault-20261002/generated/guest.log,916,field,name,full
+m3-char-latefault-20261002/generated/guest.log,924,observation,text,M3_SOURCE_TAKEOVER_PASS name=full
+m3-char-latefault-20261002/generated/guest.log,924,field,name,full
+m3-char-latefault-20261002/generated/guest.log,932,observation,text,M3_CHAR_NATIVE_PASS
+m3-char-latefault-20261002/generated/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-char-latefault-20261002/generated/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-char-latefault-20261002/generated/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m3-char-latefault-20261002/generated/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64

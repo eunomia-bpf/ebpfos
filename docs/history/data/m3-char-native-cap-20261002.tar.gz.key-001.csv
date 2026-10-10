@@ -1,0 +1,410 @@
+member,line_in_preview,record,key,value
+m3-char-native-cap-20261002/generated-clean-64k/qemu-exit-code.txt,1,observation,text,1
+m3-char-native-cap-20261002/generated-clean-64k/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00224-g2ae23dc8ff87 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #71 SMP PREEMPT_DYNAMIC Fri Oct  2 05:24:11 UTC 2026"
+m3-char-native-cap-20261002/generated-clean-64k/guest.log,800,observation,text,M3_FAULT_FALLBACK_PASS name=null linux_entries=7
+m3-char-native-cap-20261002/generated-clean-64k/guest.log,800,field,name,null
+m3-char-native-cap-20261002/generated-clean-64k/guest.log,800,field,linux_entries,7
+m3-char-native-cap-20261002/generated-clean-64k/guest.log,802,observation,text,M3_FIRST_PUBLISH_ROLLBACK_PASS native_calls=2006
+m3-char-native-cap-20261002/generated-clean-64k/guest.log,802,field,native_calls,2006
+m3-char-native-cap-20261002/generated-clean-64k/guest.log,804,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=6
+m3-char-native-cap-20261002/generated-clean-64k/guest.log,804,field,provider_fd,6
+m3-char-native-cap-20261002/generated-clean-64k/guest.log,808,observation,text,M3_TWO_GATE_HANDOFF_PASS name=null
+m3-char-native-cap-20261002/generated-clean-64k/guest.log,808,field,name,null
+m3-char-native-cap-20261002/generated-clean-64k/guest.log,820,observation,text,M3_SOURCE_TAKEOVER_PASS name=null
+m3-char-native-cap-20261002/generated-clean-64k/guest.log,820,field,name,null
+m3-char-native-cap-20261002/generated-clean-64k/guest.log,856,observation,text,M3_FAULT_FALLBACK_PASS name=zero linux_entries=16
+m3-char-native-cap-20261002/generated-clean-64k/guest.log,856,field,name,zero
+m3-char-native-cap-20261002/generated-clean-64k/guest.log,856,field,linux_entries,16
+m3-char-native-cap-20261002/generated-clean-64k/guest.log,858,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=8
+m3-char-native-cap-20261002/generated-clean-64k/guest.log,858,field,provider_fd,8
+m3-char-native-cap-20261002/generated-clean-64k/guest.log,862,observation,text,M3_TWO_GATE_HANDOFF_PASS name=zero
+m3-char-native-cap-20261002/generated-clean-64k/guest.log,862,field,name,zero
+m3-char-native-cap-20261002/generated-clean-64k/guest.log,884,observation,text,M3_SOURCE_TAKEOVER_PASS name=zero
+m3-char-native-cap-20261002/generated-clean-64k/guest.log,884,field,name,zero
+m3-char-native-cap-20261002/generated-clean-64k/guest.log,908,observation,text,M3_FAULT_FALLBACK_PASS name=full linux_entries=6
+m3-char-native-cap-20261002/generated-clean-64k/guest.log,908,field,name,full
+m3-char-native-cap-20261002/generated-clean-64k/guest.log,908,field,linux_entries,6
+m3-char-native-cap-20261002/generated-clean-64k/guest.log,910,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=10
+m3-char-native-cap-20261002/generated-clean-64k/guest.log,910,field,provider_fd,10
+m3-char-native-cap-20261002/generated-clean-64k/guest.log,914,observation,text,M3_TWO_GATE_HANDOFF_PASS name=full
+m3-char-native-cap-20261002/generated-clean-64k/guest.log,914,field,name,full
+m3-char-native-cap-20261002/generated-clean-64k/guest.log,922,observation,text,M3_SOURCE_TAKEOVER_PASS name=full
+m3-char-native-cap-20261002/generated-clean-64k/guest.log,922,field,name,full
+m3-char-native-cap-20261002/generated-clean-64k/guest.log,930,observation,text,M3_CHAR_NATIVE_PASS
+m3-char-native-cap-20261002/generated-clean-64k/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-char-native-cap-20261002/generated-clean-64k/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-char-native-cap-20261002/generated-clean-64k/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m3-char-native-cap-20261002/generated-clean-64k/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m3-char-native-cap-20261002/package/package-plan.json,0,json,source,/workspaces/repository/kernel/drivers/char/mem.c
+m3-char-native-cap-20261002/package/package-plan.json,0,json,table,null_fops+zero_fops+full_fops
+m3-char-native-cap-20261002/package/package-plan.json,0,json,ops_type,file_operations
+m3-char-native-cap-20261002/package/package-plan.json,0,json,origin,source_initializer
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods.length,13
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[0].name,llseek
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[0].slot,2
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[0].result,loff_t
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[0].args.length,3
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[0].args[0],file*
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[0].args[1],loff_t
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[0].args[2],int
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[0].target,null_lseek
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[0].method_id,7
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[1].name,read
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[1].slot,3
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[1].result,ssize_t
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[1].args.length,4
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[1].args[0],file*
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[1].args[1],char*
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[1].args[2],size_t
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[1].args[3],loff_t*
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[1].target,read_null
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[1].method_id,6
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[2].name,write
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[2].slot,4
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[2].result,ssize_t
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[2].args.length,4
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[2].args[0],file*
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[2].args[1],char*
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[2].args[2],size_t
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[2].args[3],loff_t*
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[2].target,write_null
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[2].method_id,3
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[3].name,read_iter
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[3].slot,5
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[3].result,ssize_t
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[3].args.length,2
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[3].args[0],kiocb*
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[3].args[1],iov_iter*
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[3].target,read_iter_null
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[3].method_id,1
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[4].name,write_iter
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[4].slot,6
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[4].result,ssize_t
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[4].args.length,2
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[4].args[0],kiocb*
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[4].args[1],iov_iter*
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[4].target,write_iter_null
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[4].method_id,2
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[5].name,llseek
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[5].slot,2
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[5].result,loff_t
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[5].args.length,3
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[5].args[0],file*
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[5].args[1],loff_t
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[5].args[2],int
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[5].target,null_lseek
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[5].method_id,7
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[6].name,read
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[6].slot,3
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[6].result,ssize_t
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[6].args.length,4
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[6].args[0],file*
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[6].args[1],char*
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[6].args[2],size_t
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[6].args[3],loff_t*
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[6].target,read_zero
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[6].method_id,6
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[7].name,write
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[7].slot,4
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[7].result,ssize_t
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[7].args.length,4
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[7].args[0],file*
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[7].args[1],char*
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[7].args[2],size_t
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[7].args[3],loff_t*
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[7].target,write_null
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[7].method_id,3
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[8].name,read_iter
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[8].slot,5
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[8].result,ssize_t
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[8].args.length,2
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[8].args[0],kiocb*
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[8].args[1],iov_iter*
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[8].target,read_iter_zero
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[8].method_id,1
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[9].name,write_iter
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[9].slot,6
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[9].result,ssize_t
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[9].args.length,2
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[9].args[0],kiocb*
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[9].args[1],iov_iter*
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[9].target,write_iter_null
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[9].method_id,2
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[10].name,llseek
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[10].slot,2
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[10].result,loff_t
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[10].args.length,3
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[10].args[0],file*
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[10].args[1],loff_t
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[10].args[2],int
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[10].target,null_lseek
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[10].method_id,7
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[11].name,write
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[11].slot,4
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[11].result,ssize_t
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[11].args.length,4
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[11].args[0],file*
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[11].args[1],char*
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[11].args[2],size_t
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[11].args[3],loff_t*
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[11].target,write_full
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[11].method_id,3
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[12].name,read_iter
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[12].slot,5
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[12].result,ssize_t
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[12].args.length,2
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[12].args[0],kiocb*
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[12].args[1],iov_iter*
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[12].target,read_iter_zero
+m3-char-native-cap-20261002/package/package-plan.json,0,json,methods[12].method_id,1
+m3-char-native-cap-20261002/package/package-plan.json,0,json,method_mask,206
+m3-char-native-cap-20261002/package/package-plan.json,0,json,tables.length,3
+m3-char-native-cap-20261002/package/package-plan.json,0,json,tables[0],null_fops
+m3-char-native-cap-20261002/package/package-plan.json,0,json,tables[1],zero_fops
+m3-char-native-cap-20261002/package/package-plan.json,0,json,tables[2],full_fops
+m3-char-native-cap-20261002/package/package-plan.json,0,json,handle_base,3825205249
+m3-char-native-cap-20261002/kernel-build-clean.log,59,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#71)
+m3-char-native-cap-20261002/kernel-build.log,74,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#70)
+m3-char-native-cap-20261002/generated-64k/qemu-exit-code.txt,1,observation,text,1
+m3-char-native-cap-20261002/generated-64k/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00222-gc9a980a89f1c-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #70 SMP PREEMPT_DYNAMIC Fri Oct  2 05:21:47 UTC 2026"
+m3-char-native-cap-20261002/generated-64k/guest.log,804,observation,text,M3_FAULT_FALLBACK_PASS name=null linux_entries=7
+m3-char-native-cap-20261002/generated-64k/guest.log,804,field,name,null
+m3-char-native-cap-20261002/generated-64k/guest.log,804,field,linux_entries,7
+m3-char-native-cap-20261002/generated-64k/guest.log,806,observation,text,M3_FIRST_PUBLISH_ROLLBACK_PASS native_calls=2004
+m3-char-native-cap-20261002/generated-64k/guest.log,806,field,native_calls,2004
+m3-char-native-cap-20261002/generated-64k/guest.log,808,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=6
+m3-char-native-cap-20261002/generated-64k/guest.log,808,field,provider_fd,6
+m3-char-native-cap-20261002/generated-64k/guest.log,812,observation,text,M3_TWO_GATE_HANDOFF_PASS name=null
+m3-char-native-cap-20261002/generated-64k/guest.log,812,field,name,null
+m3-char-native-cap-20261002/generated-64k/guest.log,824,observation,text,M3_SOURCE_TAKEOVER_PASS name=null
+m3-char-native-cap-20261002/generated-64k/guest.log,824,field,name,null
+m3-char-native-cap-20261002/generated-64k/guest.log,860,observation,text,M3_FAULT_FALLBACK_PASS name=zero linux_entries=16
+m3-char-native-cap-20261002/generated-64k/guest.log,860,field,name,zero
+m3-char-native-cap-20261002/generated-64k/guest.log,860,field,linux_entries,16
+m3-char-native-cap-20261002/generated-64k/guest.log,862,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=8
+m3-char-native-cap-20261002/generated-64k/guest.log,862,field,provider_fd,8
+m3-char-native-cap-20261002/generated-64k/guest.log,866,observation,text,M3_TWO_GATE_HANDOFF_PASS name=zero
+m3-char-native-cap-20261002/generated-64k/guest.log,866,field,name,zero
+m3-char-native-cap-20261002/generated-64k/guest.log,888,observation,text,M3_SOURCE_TAKEOVER_PASS name=zero
+m3-char-native-cap-20261002/generated-64k/guest.log,888,field,name,zero
+m3-char-native-cap-20261002/generated-64k/guest.log,912,observation,text,M3_FAULT_FALLBACK_PASS name=full linux_entries=6
+m3-char-native-cap-20261002/generated-64k/guest.log,912,field,name,full
+m3-char-native-cap-20261002/generated-64k/guest.log,912,field,linux_entries,6
+m3-char-native-cap-20261002/generated-64k/guest.log,914,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=10
+m3-char-native-cap-20261002/generated-64k/guest.log,914,field,provider_fd,10
+m3-char-native-cap-20261002/generated-64k/guest.log,918,observation,text,M3_TWO_GATE_HANDOFF_PASS name=full
+m3-char-native-cap-20261002/generated-64k/guest.log,918,field,name,full
+m3-char-native-cap-20261002/generated-64k/guest.log,926,observation,text,M3_SOURCE_TAKEOVER_PASS name=full
+m3-char-native-cap-20261002/generated-64k/guest.log,926,field,name,full
+m3-char-native-cap-20261002/generated-64k/guest.log,934,observation,text,M3_CHAR_NATIVE_PASS
+m3-char-native-cap-20261002/generated-64k/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-char-native-cap-20261002/generated-64k/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-char-native-cap-20261002/generated-64k/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m3-char-native-cap-20261002/generated-64k/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,source,/workspaces/repository/kernel/drivers/char/mem.c
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,table,null_fops+zero_fops+full_fops
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,ops_type,file_operations
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,origin,source_initializer
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods.length,13
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[0].name,llseek
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[0].slot,2
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[0].result,loff_t
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[0].args.length,3
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[0].args[0],file*
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[0].args[1],loff_t
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[0].args[2],int
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[0].target,null_lseek
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[0].method_id,7
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[1].name,read
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[1].slot,3
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[1].result,ssize_t
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[1].args.length,4
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[1].args[0],file*
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[1].args[1],char*
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[1].args[2],size_t
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[1].args[3],loff_t*
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[1].target,read_null
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[1].method_id,6
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[2].name,write
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[2].slot,4
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[2].result,ssize_t
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[2].args.length,4
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[2].args[0],file*
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[2].args[1],char*
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[2].args[2],size_t
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[2].args[3],loff_t*
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[2].target,write_null
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[2].method_id,3
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[3].name,read_iter
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[3].slot,5
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[3].result,ssize_t
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[3].args.length,2
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[3].args[0],kiocb*
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[3].args[1],iov_iter*
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[3].target,read_iter_null
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[3].method_id,1
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[4].name,write_iter
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[4].slot,6
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[4].result,ssize_t
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[4].args.length,2
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[4].args[0],kiocb*
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[4].args[1],iov_iter*
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[4].target,write_iter_null
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[4].method_id,2
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[5].name,llseek
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[5].slot,2
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[5].result,loff_t
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[5].args.length,3
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[5].args[0],file*
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[5].args[1],loff_t
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[5].args[2],int
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[5].target,null_lseek
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[5].method_id,7
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[6].name,read
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[6].slot,3
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[6].result,ssize_t
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[6].args.length,4
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[6].args[0],file*
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[6].args[1],char*
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[6].args[2],size_t
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[6].args[3],loff_t*
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[6].target,read_zero
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[6].method_id,6
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[7].name,write
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[7].slot,4
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[7].result,ssize_t
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[7].args.length,4
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[7].args[0],file*
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[7].args[1],char*
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[7].args[2],size_t
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[7].args[3],loff_t*
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[7].target,write_null
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[7].method_id,3
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[8].name,read_iter
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[8].slot,5
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[8].result,ssize_t
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[8].args.length,2
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[8].args[0],kiocb*
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[8].args[1],iov_iter*
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[8].target,read_iter_zero
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[8].method_id,1
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[9].name,write_iter
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[9].slot,6
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[9].result,ssize_t
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[9].args.length,2
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[9].args[0],kiocb*
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[9].args[1],iov_iter*
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[9].target,write_iter_null
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[9].method_id,2
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[10].name,llseek
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[10].slot,2
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[10].result,loff_t
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[10].args.length,3
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[10].args[0],file*
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[10].args[1],loff_t
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[10].args[2],int
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[10].target,null_lseek
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[10].method_id,7
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[11].name,write
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[11].slot,4
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[11].result,ssize_t
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[11].args.length,4
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[11].args[0],file*
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[11].args[1],char*
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[11].args[2],size_t
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[11].args[3],loff_t*
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[11].target,write_full
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[11].method_id,3
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[12].name,read_iter
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[12].slot,5
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[12].result,ssize_t
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[12].args.length,2
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[12].args[0],kiocb*
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[12].args[1],iov_iter*
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[12].target,read_iter_zero
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,methods[12].method_id,1
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,method_mask,206
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,tables.length,3
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,tables[0],null_fops
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,tables[1],zero_fops
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,tables[2],full_fops
+m3-char-native-cap-20261002/package-clean/package-plan.json,0,json,handle_base,3825205249
+m3-char-native-cap-20261002/generated-clean-128k/qemu-exit-code.txt,1,observation,text,1
+m3-char-native-cap-20261002/generated-clean-128k/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00224-g2ae23dc8ff87 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #71 SMP PREEMPT_DYNAMIC Fri Oct  2 05:24:11 UTC 2026"
+m3-char-native-cap-20261002/generated-clean-128k/guest.log,802,observation,text,M3_FAULT_FALLBACK_PASS name=null linux_entries=7
+m3-char-native-cap-20261002/generated-clean-128k/guest.log,802,field,name,null
+m3-char-native-cap-20261002/generated-clean-128k/guest.log,802,field,linux_entries,7
+m3-char-native-cap-20261002/generated-clean-128k/guest.log,804,observation,text,M3_FIRST_PUBLISH_ROLLBACK_PASS native_calls=2008
+m3-char-native-cap-20261002/generated-clean-128k/guest.log,804,field,native_calls,2008
+m3-char-native-cap-20261002/generated-clean-128k/guest.log,806,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=6
+m3-char-native-cap-20261002/generated-clean-128k/guest.log,806,field,provider_fd,6
+m3-char-native-cap-20261002/generated-clean-128k/guest.log,810,observation,text,M3_TWO_GATE_HANDOFF_PASS name=null
+m3-char-native-cap-20261002/generated-clean-128k/guest.log,810,field,name,null
+m3-char-native-cap-20261002/generated-clean-128k/guest.log,824,observation,text,M3_SOURCE_TAKEOVER_PASS name=null
+m3-char-native-cap-20261002/generated-clean-128k/guest.log,824,field,name,null
+m3-char-native-cap-20261002/generated-clean-128k/guest.log,860,observation,text,M3_FAULT_FALLBACK_PASS name=zero linux_entries=16
+m3-char-native-cap-20261002/generated-clean-128k/guest.log,860,field,name,zero
+m3-char-native-cap-20261002/generated-clean-128k/guest.log,860,field,linux_entries,16
+m3-char-native-cap-20261002/generated-clean-128k/guest.log,862,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=8
+m3-char-native-cap-20261002/generated-clean-128k/guest.log,862,field,provider_fd,8
+m3-char-native-cap-20261002/generated-clean-128k/guest.log,866,observation,text,M3_TWO_GATE_HANDOFF_PASS name=zero
+m3-char-native-cap-20261002/generated-clean-128k/guest.log,866,field,name,zero
+m3-char-native-cap-20261002/generated-clean-128k/guest.log,890,observation,text,M3_SOURCE_TAKEOVER_PASS name=zero
+m3-char-native-cap-20261002/generated-clean-128k/guest.log,890,field,name,zero
+m3-char-native-cap-20261002/generated-clean-128k/guest.log,914,observation,text,M3_FAULT_FALLBACK_PASS name=full linux_entries=6
+m3-char-native-cap-20261002/generated-clean-128k/guest.log,914,field,name,full
+m3-char-native-cap-20261002/generated-clean-128k/guest.log,914,field,linux_entries,6
+m3-char-native-cap-20261002/generated-clean-128k/guest.log,916,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=10
+m3-char-native-cap-20261002/generated-clean-128k/guest.log,916,field,provider_fd,10
+m3-char-native-cap-20261002/generated-clean-128k/guest.log,920,observation,text,M3_TWO_GATE_HANDOFF_PASS name=full
+m3-char-native-cap-20261002/generated-clean-128k/guest.log,920,field,name,full
+m3-char-native-cap-20261002/generated-clean-128k/guest.log,928,observation,text,M3_SOURCE_TAKEOVER_PASS name=full
+m3-char-native-cap-20261002/generated-clean-128k/guest.log,928,field,name,full
+m3-char-native-cap-20261002/generated-clean-128k/guest.log,936,observation,text,M3_CHAR_NATIVE_PASS
+m3-char-native-cap-20261002/generated-clean-128k/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-char-native-cap-20261002/generated-clean-128k/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-char-native-cap-20261002/generated-clean-128k/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m3-char-native-cap-20261002/generated-clean-128k/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m3-char-native-cap-20261002/native-only/qemu-exit-code.txt,1,observation,text,1
+m3-char-native-cap-20261002/native-only/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00222-gc9a980a89f1c-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #70 SMP PREEMPT_DYNAMIC Fri Oct  2 05:21:47 UTC 2026"
+m3-char-native-cap-20261002/native-only/guest.log,848,observation,text,M3_CHAR_NATIVE_PASS
+m3-char-native-cap-20261002/native-only/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-char-native-cap-20261002/native-only/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-char-native-cap-20261002/native-only/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m3-char-native-cap-20261002/native-only/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
+m3-char-native-cap-20261002/generated/qemu-exit-code.txt,1,observation,text,1
+m3-char-native-cap-20261002/generated/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00222-gc9a980a89f1c-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #70 SMP PREEMPT_DYNAMIC Fri Oct  2 05:21:47 UTC 2026"
+m3-char-native-cap-20261002/generated/guest.log,804,observation,text,M3_FAULT_FALLBACK_PASS name=null linux_entries=7
+m3-char-native-cap-20261002/generated/guest.log,804,field,name,null
+m3-char-native-cap-20261002/generated/guest.log,804,field,linux_entries,7
+m3-char-native-cap-20261002/generated/guest.log,806,observation,text,M3_FIRST_PUBLISH_ROLLBACK_PASS native_calls=2005
+m3-char-native-cap-20261002/generated/guest.log,806,field,native_calls,2005
+m3-char-native-cap-20261002/generated/guest.log,808,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=6
+m3-char-native-cap-20261002/generated/guest.log,808,field,provider_fd,6
+m3-char-native-cap-20261002/generated/guest.log,812,observation,text,M3_TWO_GATE_HANDOFF_PASS name=null
+m3-char-native-cap-20261002/generated/guest.log,812,field,name,null
+m3-char-native-cap-20261002/generated/guest.log,826,observation,text,M3_SOURCE_TAKEOVER_PASS name=null
+m3-char-native-cap-20261002/generated/guest.log,826,field,name,null
+m3-char-native-cap-20261002/generated/guest.log,862,observation,text,M3_FAULT_FALLBACK_PASS name=zero linux_entries=16
+m3-char-native-cap-20261002/generated/guest.log,862,field,name,zero
+m3-char-native-cap-20261002/generated/guest.log,862,field,linux_entries,16
+m3-char-native-cap-20261002/generated/guest.log,864,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=8
+m3-char-native-cap-20261002/generated/guest.log,864,field,provider_fd,8
+m3-char-native-cap-20261002/generated/guest.log,868,observation,text,M3_TWO_GATE_HANDOFF_PASS name=zero
+m3-char-native-cap-20261002/generated/guest.log,868,field,name,zero
+m3-char-native-cap-20261002/generated/guest.log,892,observation,text,M3_SOURCE_TAKEOVER_PASS name=zero
+m3-char-native-cap-20261002/generated/guest.log,892,field,name,zero
+m3-char-native-cap-20261002/generated/guest.log,916,observation,text,M3_FAULT_FALLBACK_PASS name=full linux_entries=6
+m3-char-native-cap-20261002/generated/guest.log,916,field,name,full
+m3-char-native-cap-20261002/generated/guest.log,916,field,linux_entries,6
+m3-char-native-cap-20261002/generated/guest.log,918,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=10
+m3-char-native-cap-20261002/generated/guest.log,918,field,provider_fd,10
+m3-char-native-cap-20261002/generated/guest.log,922,observation,text,M3_TWO_GATE_HANDOFF_PASS name=full
+m3-char-native-cap-20261002/generated/guest.log,922,field,name,full
+m3-char-native-cap-20261002/generated/guest.log,930,observation,text,M3_SOURCE_TAKEOVER_PASS name=full
+m3-char-native-cap-20261002/generated/guest.log,930,field,name,full
+m3-char-native-cap-20261002/generated/guest.log,938,observation,text,M3_CHAR_NATIVE_PASS
+m3-char-native-cap-20261002/generated/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-char-native-cap-20261002/generated/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-char-native-cap-20261002/generated/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m3-char-native-cap-20261002/generated/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64

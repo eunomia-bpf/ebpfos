@@ -1,5 +1,7 @@
 # m3-block-closure-final-20261002.tar.gz
 
+Extract review, 2026-10-10: numbered verifier instructions/register states and IR dump lines were removed from the committed key-data extract. Verdicts, named counts/timings, failure reasons and recorded tool/input observations remain. This review used the saved CSV; it does not claim a fresh read of removed raw data.
+
 Recorded 2026-10-10 from `results/m3-block-closure-final-20261002.tar.gz`. Run date 2026-10-02 (name); lane M3; stored allocation 1,642,496 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
@@ -42,10 +44,10 @@ Observed results (source statements, including failed attempts):
 - `m3-block-closure-final-20261002/null_blk/probes/queue_rq/callback-llc.log`: error: <unknown>:0:0: in function _printk i32 (ptr, ...): variadic functions are not supported
 - `m3-block-closure-final-20261002/drivers_block_brd/probes/submit_bio/callback-llc.log`: error: <unknown>:0:0: in function _printk i32 (ptr, ...): variadic functions are not supported
 
-The extract contains 48 observation/field/table rows from 2 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 40 observation/field/table rows from 2 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
 Inspection listed 76 regular files and read 20 selected text members. Images, IR, BTF and objects were not copied. Selected logs up to 2 MB were read in full; the CSV line column identifies their source lines. They preserve key observations rather than large raw logs.
 
-CSV extracts: [m3-block-closure-final-20261002.tar.gz.001.csv](m3-block-closure-final-20261002.tar.gz.001.csv).
+CSV extracts: [m3-block-closure-final-20261002.tar.gz.key-001.csv](m3-block-closure-final-20261002.tar.gz.key-001.csv).

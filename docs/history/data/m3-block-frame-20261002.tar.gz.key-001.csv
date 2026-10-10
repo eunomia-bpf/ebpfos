@@ -1,8 +1,4 @@
 member,line_in_preview,record,key,value
-m3-block-frame-20261002/brd.log,1,observation,text,PACKAGE_PLAN table=brd_fops methods=1 mask=0x2
-m3-block-frame-20261002/brd.log,1,field,table,brd_fops
-m3-block-frame-20261002/brd.log,1,field,methods,1
-m3-block-frame-20261002/brd.log,1,field,mask,0x2
 m3-block-frame-20261002/brd/package-plan.json,0,json,source,drivers/block/brd.c
 m3-block-frame-20261002/brd/package-plan.json,0,json,table,brd_fops
 m3-block-frame-20261002/brd/package-plan.json,0,json,ops_type,block_device_operations
@@ -16,18 +12,6 @@ m3-block-frame-20261002/brd/package-plan.json,0,json,methods[0].args[0],bio*
 m3-block-frame-20261002/brd/package-plan.json,0,json,methods[0].target,brd_submit_bio
 m3-block-frame-20261002/brd/package-plan.json,0,json,methods[0].method_id,1
 m3-block-frame-20261002/brd/package-plan.json,0,json,method_mask,2
-m3-block-frame-20261002/null-blk-build/source-compile.log,1,observation,text,compile_exit=0 source=drivers/block/null_blk/main.c out=/workspaces/repository/results/m3-block-frame-20261002/null-blk-build/source
-m3-block-frame-20261002/null-blk-build/source-compile.log,1,field,compile_exit,0
-m3-block-frame-20261002/null-blk-build/source-compile.log,1,field,source,drivers/block/null_blk/main.c
-m3-block-frame-20261002/null-blk-build/source-compile.log,1,field,out,/workspaces/repository/results/m3-block-frame-20261002/null-blk-build/source
-m3-block-frame-20261002/char.log,1,observation,text,PACKAGE_PLAN table=null_fops methods=5 mask=0xce
-m3-block-frame-20261002/char.log,1,field,table,null_fops
-m3-block-frame-20261002/char.log,1,field,methods,5
-m3-block-frame-20261002/char.log,1,field,mask,0xce
-m3-block-frame-20261002/dummy.log,1,observation,text,PACKAGE_PLAN table=dummy_netdev_ops methods=6 mask=0x7e
-m3-block-frame-20261002/dummy.log,1,field,table,dummy_netdev_ops
-m3-block-frame-20261002/dummy.log,1,field,methods,6
-m3-block-frame-20261002/dummy.log,1,field,mask,0x7e
 m3-block-frame-20261002/char/package-plan.json,0,json,source,kernel/drivers/char/mem.c
 m3-block-frame-20261002/char/package-plan.json,0,json,table,null_fops
 m3-block-frame-20261002/char/package-plan.json,0,json,ops_type,file_operations
@@ -80,10 +64,6 @@ m3-block-frame-20261002/char/package-plan.json,0,json,methods[4].target,write_it
 m3-block-frame-20261002/char/package-plan.json,0,json,methods[4].method_id,2
 m3-block-frame-20261002/char/package-plan.json,0,json,method_mask,206
 m3-block-frame-20261002/char/package-plan.json,0,json,handle_base,3825205249
-m3-block-frame-20261002/null_blk.log,1,observation,text,PACKAGE_PLAN table=null_mq_ops methods=1 mask=0x2
-m3-block-frame-20261002/null_blk.log,1,field,table,null_mq_ops
-m3-block-frame-20261002/null_blk.log,1,field,methods,1
-m3-block-frame-20261002/null_blk.log,1,field,mask,0x2
 m3-block-frame-20261002/null_blk/package-plan.json,0,json,source,kernel/drivers/block/null_blk/main.c
 m3-block-frame-20261002/null_blk/package-plan.json,0,json,table,null_mq_ops
 m3-block-frame-20261002/null_blk/package-plan.json,0,json,ops_type,blk_mq_ops
