@@ -33,5 +33,4 @@ Inspection streamed 21 regular members; 19 selected text observations. Images, I
 
 ## Retention
 
-Raw retained for the linked removal audit. Rereading the named `consumer` / `removed_producer` header recovers 13 pairs: this is an ordinary tab-separated file whose declared header the initial reader did not recognize. The CSV adds named cells with original line numbers; earlier positional records remain. These references describe retired routes and authorize no restoration.
-
+Raw removed after this analysis and its CSV were pushed (commit `375525a9`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
