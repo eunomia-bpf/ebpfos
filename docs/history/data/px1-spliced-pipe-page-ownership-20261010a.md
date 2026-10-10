@@ -1,36 +1,13 @@
-# px1-spliced-pipe-page-ownership-20261010a
+# A spliced pipe retains the shared page and stored operations
 
-Recorded 2026-10-10 from `results/px1-spliced-pipe-page-ownership-20261010a`. Run date 2026-10-10 (name); lane PX1. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/px1-spliced-pipe-page-ownership-20261010a/`. GCC/G++ 13.3.0 builds a native module/C++ client; four-vCPU/512-MiB KVM with QEMU 8.2.2 runs existing Linux 7.1.8-00269-gb809cfaaf37b-dirty #63 SMP PREEMPT_DYNAMIC, GNU ld 2.42. No BPF compiler, verifier or JIT runs. The [producer analysis](../../../experiments/proto/spliced-pipe-page-ownership/analysis.md) describes actual native splice and copy controls.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is px1 spliced pipe page ownership 20261010a. The commands, tables and diagnostics below define the recoverable scope.
+A fresh memfd supplies a short or page-sized slice to an ordinary blocking pipe, by copy/write or `splice`. Another small write follows. Under the pipe mutex the native module snapshots buffer/page/operations state, comparing the seed page with the actual source folio; diagnostic references are dropped between snapshots. Mutation controls change the source's first selected byte; close controls close its last descriptor before reading. Source contents and complete pipe byte histories are checked, followed by EOF and an empty final queue.
 
-Recorded command/input/tool observations:
+The [case extract](px1-spliced-pipe-page-ownership-20261010a.cases.csv) shows copied short seeds merging with the target write, while spliced seeds keep a shared, nonmergeable page and require a separate anonymous tail. Source mutation appears in reads of spliced seeds, including after source close; copied seeds retain their original byte. On closing a spliced source, cache mapping disappears while queued offset, length, confirm and release operations survive until consumption. All queued bytes remain readable. Queue removal agrees with the first returned byte here, without packet truncation.
 
-- `px1-spliced-pipe-page-ownership-20261010a/console.log.gz`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+The extract preserves the two exact input-device/watchdog fragments used to reassemble split field names; raw is unchanged. The [serial lesson](../../lessons/interleaved-serial-records.md) applies. Current assessment: bytes and current file flags alone cannot describe shared page storage and stored operation lifetime. This sequential native fixture performs no migration, code unloading, general reclamation/refcount proof or compiled replacement. Timings include native work/scheduling, and copy timing excludes its preceding source read; no fair complete throughput, replacement latency or WK gain follows.
 
-Observed results (source statements, including failed attempts):
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
-- `px1-spliced-pipe-page-ownership-20261010a/summary.txt`: PX1_ROW index=0 method=0 seed_bytes=1 source_offset=17 tail_bytes=1 mutate=0 close_source=0 repeat=0 writer_packet=0 transferred=1 before_slots=1 before_bytes=1 before_offset0=0 before_len0=1 before_flags0=16 before_source_match0=0 before_mapping0=0 before_confirm0=0 before_release0=1 before_offset1=0 before_len1=0 before_flags1=0 before_source_match1=-1 before_mapping1=0 before_confirm1=0 before_release1=0 before_same_ops=-1 after_slots=1 after_bytes=2 after_offset0=0 after_len0=2 after_flags0=16 after_source_match0=0 after_mapping0=0 after_confirm0=0 after_release0=1 after_offset1=0 after_len1=0 after_flags1=0 after_source_match1=
-- `px1-spliced-pipe-page-ownership-20261010a/summary.txt`: PX1_ROW index=1 method=0 seed_bytes=1 source_offset=17 tail_bytes=1 mutate=0 close_source=0 repeat=1 writer_packet=0 transferred=1 before_slots=1 before_bytes=1 before_offset0=0 before_len0=1 before_flags0=16 before_source_match0=0 before_mapping0=0 before_confirm0=0 before_release0=1 before_offset1=0 before_len1=0 before_flags1=0 before_source_match1=-1 before_mapping1=0 before_confirm1=0 before_release1=0 before_same_ops=-1 after_slots=1 after_bytes=2 after_offset0=0 after_len0=2 after_flags0=16 after_source_match0=0 after_mapping0=0 after_confirm0=0 after_release0=1 after_offset1=0 after_len1=0 after_flags1=0 after_source_match1=
-- `px1-spliced-pipe-page-ownership-20261010a/summary.txt`: PX1_ROW index=2 method=0 seed_bytes=1 source_offset=17 tail_bytes=1 mutate=0 close_source=1 repeat=0 writer_packet=0 transferred=1 before_slots=1 before_bytes=1 before_offset0=0 before_len0=1 before_flags0=16 before_source_match0=0 before_mapping0=0 before_confirm0=0 before_release0=1 before_offset1=0 before_len1=0 before_flags1=0 before_source_match1=-1 before_mapping1=0 before_confirm1=0 before_release1=0 before_same_ops=-1 after_slots=1 after_bytes=2 after_offset0=0 after_len0=2 after_flags0=16 after_source_match0=0 after_mapping0=0 after_confirm0=0 after_release0=1 after_offset1=0 after_len1=0 after_flags1=0 after_source_match1=
-- `px1-spliced-pipe-page-ownership-20261010a/summary.txt.gz`: PX1_CLIENT cases=96 merged=32 source_aliases=48 changed_reads=24 closed_sources=48 received_bytes=131712 status=pass
-- `px1-spliced-pipe-page-ownership-20261010a/summary.txt.gz`: [    5.927008] PX1_RESULT cases=96 snapshots=480 status=pass
-- `px1-spliced-pipe-page-ownership-20261010a/summary.txt.gz`: PX1_EXIT=0
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 7 regular files and read 8 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-CSV extracts: [px1-spliced-pipe-page-ownership-20261010a.001.csv](px1-spliced-pipe-page-ownership-20261010a.001.csv), [px1-spliced-pipe-page-ownership-20261010a.002.csv](px1-spliced-pipe-page-ownership-20261010a.002.csv), [px1-spliced-pipe-page-ownership-20261010a.003.csv](px1-spliced-pipe-page-ownership-20261010a.003.csv), [px1-spliced-pipe-page-ownership-20261010a.004.csv](px1-spliced-pipe-page-ownership-20261010a.004.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
