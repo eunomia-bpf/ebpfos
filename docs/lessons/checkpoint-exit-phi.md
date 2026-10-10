@@ -21,3 +21,7 @@ The loop transformation repaired the actual edges and reran the cohort. [Impleme
 ## Notice it early
 
 Force LCSSA in controls and observe live values after the loop. Run LLVM verification immediately after each CFG mutation; include bypass, exhaustion and early-exit paths.
+
+## Related lessons
+
+[Checkpoint scalar snapshots](checkpoint-scalar-snapshots.md), [unselected-loop canonicalization](unselected-loop-canonicalization.md), [loop scalar range](loop-scalar-range.md).

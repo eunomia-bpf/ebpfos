@@ -21,3 +21,7 @@ The scalar subset was extended; its native entry machinery was later [retired](.
 ## Notice it early
 
 Change pre-loop source memory during the loop and inspect both iteration and completion values. Count logical calls separately from physical entries and test that prelude effects execute once.
+
+## Related lessons
+
+[Bounded I/O continuation](loop-caps-short-io.md), [checkpoint exit PHIs](checkpoint-exit-phi.md), [entry restart partial effects](px1-entry-restart-partial-effects.md).

@@ -21,3 +21,7 @@ The lifter used static entry storage. [Design P4 and AGENTS.md safety invariant]
 ## Notice it early
 
 Compile conditional and loop callsites, inspect alloca placement after inlining, and measure the resulting frame. Separate an unsupported dynamic allocation from an oversized static frame.
+
+## Related lessons
+
+[Assembly stack and vectors](assembly-stack-and-vectors.md), [BPF call ABI](bpf-call-abi.md), [stack diagnostic boundary](px2-stack-diagnostic-boundary.md).
