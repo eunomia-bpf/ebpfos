@@ -1,0 +1,243 @@
+member,line_in_preview,record,key,value
+lessons-store-and-source-values-review-20261010/check-document-scope.json.gz,0,json,publication_source,c81504abaf517b1cfbc754447813869ce9c10c00
+lessons-store-and-source-values-review-20261010/check-document-scope.json.gz,0,json,foreign_dirty_documents_checked_at_publication.docs/lessons/configured-btf-layout-cohort.md,c81504abaf517b1cfbc754447813869ce9c10c00
+lessons-store-and-source-values-review-20261010/historical-availability.json.gz,0,json,removed_source_files.length,0
+lessons-store-and-source-values-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_paths_unavailable_live.length,4
+lessons-store-and-source-values-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_paths_unavailable_live[0],docs/lessons/dmtcp-shared-result-mapping.md
+lessons-store-and-source-values-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_paths_unavailable_live[1],docs/lessons/spindle-write-only-fixtures.md
+lessons-store-and-source-values-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_paths_unavailable_live[2],docs/lessons/dmtcp-internal-plugin-activation.md
+lessons-store-and-source-values-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_paths_unavailable_live[3],docs/lessons/optional-junit-file-attribute.md
+lessons-store-and-source-values-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_historical_refs.docs/lessons/dmtcp-shared-result-mapping.md,ba1a3c4831c3c91550009b09cc0c30dd3d7f18f7^:docs/lessons/dmtcp-shared-result-mapping.md
+lessons-store-and-source-values-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_historical_refs.docs/lessons/spindle-write-only-fixtures.md,8b241233b66cb4aba184a1704431b61472028e71^:docs/lessons/spindle-write-only-fixtures.md
+lessons-store-and-source-values-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_historical_refs.docs/lessons/dmtcp-internal-plugin-activation.md,ba1a3c4831c3c91550009b09cc0c30dd3d7f18f7^:docs/lessons/dmtcp-internal-plugin-activation.md
+lessons-store-and-source-values-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_historical_refs.docs/lessons/optional-junit-file-attribute.md,4d1587c8c8714512475436f8c9fa02c3df0bee12^:docs/lessons/optional-junit-file-attribute.md
+lessons-store-and-source-values-review-20261010/historical-availability.json.gz,0,json,document_targets_unavailable_live.length,0
+lessons-store-and-source-values-review-20261010/checks.log.gz,8,repeated_observation,occurrences,2
+lessons-store-and-source-values-review-20261010/checks.log.gz,8,repeated_observation,last_source_line,11
+lessons-store-and-source-values-review-20261010/checks.log.gz,5,observation,text,"AssertionError: ('no date', PosixPath('docs/lessons/stale-output-files.md'))"
+lessons-store-and-source-values-review-20261010/checks.log.gz,8,observation,text,"PASS: reviewed structures/date/evidence, current index summaries/uniqueness/surviving-source membership, current document links/anchors and historical Git targets for later removed documents. Removed paths are not claimed available in the live tree. Documentation checks only; no product or guest execution."
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,summary.source,a9022fc13beecc7071b6627298a9d93bf117f485
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,summary.base,c8dff9d06b2e43b379c5ba37e223925eab1ee96c
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,summary.delta_commits,58
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,summary.parent_commits,6259
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,summary.era_commits,3201
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,summary.history_files,10742
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,summary.history_markdown,2985
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,summary.idiom_files,32
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,summary.design_changes,45
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,summary.delta_design_changes,0
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,summary.expanded_bytes_including_designs,5085918390
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,summary.changed_history_idiom_paths,4690
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,records.length,10774
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs.length,45
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[0].commit,84d7786fcd7a4180c8c558034b4069d5f6130988
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[0].bytes,25043
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[0].exists,true
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[1].commit,6243b3af87a57b879b204394e93372459510eac5
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[1].bytes,23803
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[1].exists,true
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[2].commit,ce08e6a5cf1f0e183a512443a69e4ec90491c817
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[2].bytes,23652
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[2].exists,true
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[3].commit,3ef891ece9ef43d299a66229164aac654de5a4b5
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[3].bytes,22789
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[3].exists,true
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[4].commit,3ccb12e387022a4c52af38ec862849a12130eca8
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[4].bytes,22050
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[4].exists,true
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[5].commit,2b4ae4d7f7db1c9793aacd2015754cc0d883b9b2
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[5].bytes,21301
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[5].exists,true
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[6].commit,7a03732b5b286b4bc5c790713b3025f103f7a60a
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[6].bytes,17026
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[6].exists,true
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[7].commit,b741552c9b8cc7f1b5f9e035f8452dbef2c22e4b
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[7].bytes,15317
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[7].exists,true
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[8].commit,342f87467b5ad5f648a01952d6a6f5f705150290
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[8].bytes,12274
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[8].exists,true
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[9].commit,d26c66864c557549bb1934c0218b1bf000f0edf9
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[9].bytes,12090
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[9].exists,true
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[10].commit,4fc6ead13addfc3ff6a61d34c64148c3a3bde032
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[10].bytes,9466
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[10].exists,true
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[11].commit,c2f61029bb69ef5d146c1322e1b0605a69b0d923
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[11].bytes,23162
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[11].exists,true
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[12].commit,f21b7b53657e668993f73ec3f34d9ffc0e37f163
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[12].bytes,21305
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[12].exists,true
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[13].commit,11276922002b5b2c9c12688296fba8fa012a8aa8
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[13].bytes,20406
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[13].exists,true
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[14].commit,5ad06bb3e2511ffec8b9a4c37fe7550a0b287c04
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[14].bytes,20138
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[14].exists,true
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[15].commit,914c7349cf4017d12c6e1e3af0a9e406d661f422
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[15].bytes,19864
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[15].exists,true
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[16].commit,0a25d0552667ebc9aa46281a386863cad5534040
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[16].bytes,19861
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[16].exists,true
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[17].commit,8e61b2bbde083586395485d1ab195dc55679d1fa
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[17].bytes,19064
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[17].exists,true
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[18].commit,90b5ecb76a33e11cee1c0f3fa9c1685e9f868906
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[18].bytes,17998
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[18].exists,true
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[19].commit,369b8a7b03f81e6e21533a29d2b33fdb6fa64ca2
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[19].bytes,17866
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[19].exists,true
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[20].commit,90b0e7c9c0d423dc0edab11eb1a2e274c8e430fd
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[20].bytes,17865
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[20].exists,true
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[21].commit,bc7f51ea44667faf4b6132fd4a54b49a7c5d524d
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[21].bytes,17756
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[21].exists,true
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[22].commit,e764194333cc0a015b7eb3e5d2de92ea5e9d3238
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[22].bytes,17126
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[22].exists,true
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[23].commit,1997f434b10095e893aa660cc731d45262c11af4
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[23].bytes,15895
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[23].exists,true
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[24].commit,5835e09043a5a7799ae93cc6ee6d2d117151a649
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[24].bytes,14945
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[24].exists,true
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[25].commit,3ad21d2b52eb5641d9d2480e86bdec484906e916
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[25].bytes,14233
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[25].exists,true
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[26].commit,fe0445b2d7aa07d55c4e03200041ad34cd03bca6
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[26].bytes,12795
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[26].exists,true
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[27].commit,10322c0ba88804b0d1a52c74a54bc75cb3584da7
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[27].bytes,12879
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[27].exists,true
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[28].commit,a1afd7ce876532bd680c457f32a37cad46530c26
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[28].bytes,14369
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[28].exists,true
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[29].commit,52643a7eaff39b150dbd6ec11c09480b627df24e
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[29].bytes,12575
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[29].exists,true
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[30].commit,ab01173550624ac086f014f2f00dd7463e9caf9f
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[30].bytes,11736
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[30].exists,true
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[31].commit,446112ed6c675ee6c99b55659c210e9c97199009
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[31].bytes,11737
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[31].exists,true
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[32].commit,a3355f02df4135fdddfa1a49cca33b9eedb94e12
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[32].bytes,10587
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[32].exists,true
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[33].commit,bd4f4bf4f5b48acf18c792a9e144b899e0cbdaa1
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[33].bytes,10065
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[33].exists,true
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[34].commit,2c22453f63897fbbb1d607c30f1ec3fa21e32bfe
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[34].bytes,9552
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[34].exists,true
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[35].commit,ceac5b206f258ca4aa051cda637c82a0aa9fad58
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[35].bytes,4866
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[35].exists,true
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[36].commit,e83b68e5ff7a277b3e5b2e5473e6a9b65375c9d6
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[36].bytes,4547
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[36].exists,true
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[37].commit,cc08ab005963cfcec43128773bf779e22f97c959
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[37].bytes,4296
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[37].exists,true
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[38].commit,1e9d979e8551a4d57a5ac97a614d21a1f4d794b7
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[38].bytes,0
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[38].exists,false
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[39].commit,d8a39e530d59a78f70c4697f10854d95335fd766
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[39].bytes,8720
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[39].exists,true
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[40].commit,45d2f0f0c145d39121006669fb2ea4196eeb7940
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[40].bytes,8522
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[40].exists,true
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[41].commit,8c26e08fa1a58ef815db37163c005e87a944b3be
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[41].bytes,6180
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[41].exists,true
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[42].commit,623fcce6346cf37d8d6477c8abad3dd59dfed98d
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[42].bytes,6157
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[42].exists,true
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[43].commit,79d7dd9ce82c7f3dc570126d268800f1baa37262
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[43].bytes,5823
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[43].exists,true
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[44].commit,179e642a7bdce118edd28ad2df8c7d8180caf7bf
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[44].bytes,5807
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,designs[44].exists,true
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,chronology.length,6259
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology.length,58
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[0],13d37ee3d3939e5104a2e8bd9b4375ff77774a86 2026-10-10 docs(data): retire published local and per-CPU archives
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[1],c05c7734191c3685f0c14de5360f8bff48c9fbce 2026-10-10 docs(data): index local and per-CPU extracts and retirement
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[2],219c940312ae27c82740c52b62cd12ba0e7bfbec 2026-10-10 docs: record M2 data retirement progress through 0817
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[3],61dbc3b630bdec3b66927a58406a1ea461bc0395 2026-10-10 asm: retain failed caller-range frame proof without a product rule
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[4],29f0e0d04e3a506bb8a74c851f52c9d18ad3f1c2 2026-10-10 docs(data): reread 40 retained runs after reader correction
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[5],e8ebaae157bbdf7353bd66afa26ee6309cf31a53 2026-10-10 docs(data): record cleanup of 5 published raw entries
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[6],f5b05343feedecd7eb8a7ea6d523a9492dd0f818 2026-10-10 docs: separate verifier trace visits from processed work
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[7],24f82a8226421496f61ac7544c9a4f324ceed291 2026-10-10 docs(data): condense published XCHG controls before retirement
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[8],e26b2d1d87535866f62152d22fa9c6eaa1ce0db7 2026-10-10 docs(data): retire newly aged published XCHG L1 raw
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[9],712e7d6d6a97f341cbdc4394c6ac66a2a292a7b4 2026-10-10 docs: publish September 18 history reading checkpoint
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[10],87b87ad500327c31e64b242659757d14edfa34e7 2026-10-10 docs(data): index newly aged XCHG L1 retirement
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[11],b5120398d153d6a117ea70b43ea231b25debeb44 2026-10-10 docs(data): retire newly aged published final XCHG control
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[12],424fc4a140ddb8a258c9e3bc4896755d5046bdbf 2026-10-10 docs: complete bootstrap clock and BPF dispatch lessons
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[13],fc91a7413b7d780f413e8edc7c3c7c2063b973f9 2026-10-10 docs(data): index final XCHG raw retirement
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[14],7698f70dcebef68cd74a8644fed1b0f9806e3a36 2026-10-10 docs: record field authority arriving after verification
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[15],fa8ede5d17bb29e27617bad357b26259eca69565 2026-10-10 docs(data): retire newly aged published XCHG proof archives
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[16],48315f5f17e2121819b74f6c017698c8b8083267 2026-10-10 docs(data): index aged XCHG proof archive retirements
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[17],2a73aa2660a399148dfa8531a46c98a4b1019106 2026-10-10 docs: complete mapping exec and split ownership lessons
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[18],1fe9a65f29d551fa184a07be45f141d23d85a875 2026-10-10 docs: record M2 aged raw retirement through 0822
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[19],937b937bfd955a26c47e477fe38da7cdc49b3871 2026-10-10 proto: measure mapping relocation and stale-source cleanup
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[20],6ac2839afe7fe09071e8d9196f6a743ecd1b4179 2026-10-10 proto: measure BPF dispatch hint cost with mismatched hot targets
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[21],deec938182b4a61b844ea4396b059fe064cf4195 2026-10-10 docs: complete October 1-6 historical reading audit
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[22],934e3b08a7cd7d62c6a15e5fdb356eca76edc854 2026-10-10 docs: complete native hint and update cache and source-input lessons
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[23],825cc43006c68255f6874c6acd311c15ac017c4e 2026-10-10 docs(data): recover historical record and refcount join JSON
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[24],a66216dd89def51380cd00d3503699917c31193d 2026-10-10 docs(data): retire published record and refcount join archives
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[25],d8a8fb2cd453925406bcfb99035108dee752d7e8 2026-10-10 docs(data): reread 40 retained runs after reader correction
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[26],8020918deee2696aef27ccbf05a5c541f4b3efdf 2026-10-10 docs(data): index record/refcount extracts and raw retirement
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[27],2e6cbfa9f9a695991ac280f967b8e48cb38cb4fd 2026-10-10 WK: prepare matched stock/L1 whole-image verdict comparison
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[28],eb76dd37e2270544e60b119db02fd54d0322ee59 2026-10-10 docs(data): identify retired field declaration fixture inputs
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[29],d74fccb51178537dcc08407f6fff6f6fc2d9c0f4 2026-10-10 docs(data): record cleanup of 1 published raw entries
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[30],250f9f9565806426122c06181e2f9b168659c27a 2026-10-10 docs: bound September memory proofs and rebuilt BTF bindings
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[31],d668bb529d4f8f3f1a1a7215690e8975df032d1f 2026-10-10 docs(data): reread 40 retained runs after reader correction
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[32],c5904522195652b1d75073c3ca5e416ccdd86a4b 2026-10-10 docs(data): reread 40 retained runs after reader correction
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[33],bba7e66a44df124d9411bf14a44f740ca6a50a5a 2026-10-10 docs(data): recover removal and reorder snapshot JSON fields
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[34],8116d85ae21732194ee7b0f4d61591fe10292c75 2026-10-10 docs(data): reread 40 retained runs after reader correction
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[35],6e85f6f406912d7c987a0ff1c012fc0af6cb828c 2026-10-10 docs(data): retire published removal and reorder archives
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[36],629a25e82a0de6cb9e9935602dde0856c1912a96 2026-10-10 proto: measure saved parent versus reload during RCU replacement
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[37],a8fb9c0a1a94974458ebf4914962ef57ca793177 2026-10-10 docs(data): reread 40 retained runs after reader correction
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[38],5025c31e20895693502122cd9646fedbe0a05222 2026-10-10 docs(data): reread 40 retained runs after reader correction
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[39],ba8db058a3d9e9b3becde82886826abb7c448f91 2026-10-10 docs: distinguish copy coordinates from length and work metrics
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[40],06575168502db1ba9d3d0326ae3db2148b8fd768 2026-10-10 docs(data): reread 40 retained runs after reader correction
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[41],f299940e32acf0b22f2e6d99db78793a080250c0 2026-10-10 WK: retain stock guest after failed typed-store candidate
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[42],3022c45dfe07dbb006ffc298a06afef58636b021 2026-10-10 docs(lessons): record concurrently published data-index edits
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[43],485da8901af8f3abf2f59f1ea77dff45ae79c3a7 2026-10-10 docs(data): reread 40 retained runs after reader correction
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[44],ab5f03a211d4eda79aafee452e81ccf7b6faa658 2026-10-10 V: preserve scalarized record and allocator argument ABIs
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[45],10562c9c224bb3d3b60c2676eb363eb47097ab2e 2026-10-10 docs(data): reread 22 retained runs after reader correction
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[46],c5a6bb994bce495810418ef43d14f6eb198072a5 2026-10-10 docs: publish bootstrap dispatch and mapping-owner review with data
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[47],2ec2cc27f8e4e6d987aeb6d7c821fa1628b1d92d 2026-10-10 docs(data): recover tagged/widen JSON and correct inventory scope
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[48],222b63c643605e1c116f19bc87f6643a64735a2e 2026-10-10 docs(data): retire published tagged-source and widening archives
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[49],2fd4a2c8761e07c8cdaea8b0ff3c817d375bde28 2026-10-10 U: stop typed-store control on read-side nonnull counterexample
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[50],a95d9bfd955a95d5761ed343bd1be766e2fcd3c4 2026-10-10 docs: retain consuming-call and spin-context limits from era designs
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[51],b0e35f6976cf0889ec0572a8967c65fa46c228f9 2026-10-10 docs(data): index tagged/widen extracts and raw retirement
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[52],ac7a8c2ad5c88c00cdd84c38d5512338f60bfe9f 2026-10-10 proto: measure file mapping owners with MREMAP_DONTUNMAP
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[53],a34ad9ed54f7a1f7420c97972a3b46d0c0004a8c 2026-10-10 docs: link bootstrap and dispatch review preserving current lane rows
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[54],3f56639b38a1d87f5e09b60168234760f140f326 2026-10-10 docs: record M2 data retirement progress through 0831
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[55],813c9c6b06d9dc728d96eafecec62f55ca13050e 2026-10-10 docs(data): complete the retained field handoff table review
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[56],c44c31c214d5b50ede4d62eb483887009c6ff697 2026-10-10 docs: record V allocator ABI result and held pointer work
+lessons-store-and-source-values-review-20261010/source-inventory.json.gz,0,json,delta_chronology[57],a9022fc13beecc7071b6627298a9d93bf117f485 2026-10-10 docs(data): record cleanup of 1 published raw entries
+lessons-store-and-source-values-review-20261010/publication-membership.json.gz,0,json,publication_source,c81504abaf517b1cfbc754447813869ce9c10c00
+lessons-store-and-source-values-review-20261010/publication-membership.json.gz,0,json,initial_missing.length,4
+lessons-store-and-source-values-review-20261010/publication-membership.json.gz,0,json,initial_missing[0],docs/lessons/async-csd-reuse-overlaps-callbacks.md
+lessons-store-and-source-values-review-20261010/publication-membership.json.gz,0,json,initial_missing[1],docs/lessons/px1-mapping-dontunmap-partial.md
+lessons-store-and-source-values-review-20261010/publication-membership.json.gz,0,json,initial_missing[2],docs/lessons/px1-mapping-move-rollback.md
+lessons-store-and-source-values-review-20261010/publication-membership.json.gz,0,json,initial_missing[3],docs/lessons/px2-dispatch-warmup-absolute-versus-relative.md
+lessons-store-and-source-values-review-20261010/publication-membership.json.gz,0,json,remaining_missing.length,0
+lessons-store-and-source-values-review-20261010/publication-membership.json.gz,0,json,duplicates,0
+lessons-store-and-source-values-review-20261010/delta-commits.txt.gz,31,observation,text,asm: retain failed caller-range frame proof without a product rule
+lessons-store-and-source-values-review-20261010/delta-commits.txt.gz,55,observation,text,docs: separate verifier trace visits from processed work
+lessons-store-and-source-values-review-20261010/delta-commits.txt.gz,223,observation,text,WK: prepare matched stock/L1 whole-image verdict comparison
+lessons-store-and-source-values-review-20261010/delta-commits.txt.gz,335,observation,text,WK: retain stock guest after failed typed-store candidate
+lessons-store-and-source-values-review-20261010/delta-commits.txt.gz,455,observation,text,docs: record V allocator ABI result and held pointer work
+lessons-store-and-source-values-review-20261010:artifact-counts,0,json,regular_files,6
+lessons-store-and-source-values-review-20261010:artifact-counts,0,json,member_bytes,670046
+lessons-store-and-source-values-review-20261010:artifact-counts,0,json,extensions..gz,6

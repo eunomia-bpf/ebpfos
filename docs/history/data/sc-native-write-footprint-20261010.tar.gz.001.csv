@@ -1,0 +1,23 @@
+member,line_in_preview,record,key,value
+sc-native-write-footprint-20261010/command.json,0,json,scope,"One unavailable native callee and its actual scheduler caller; no discovery(), code generation, whole-image batch, verifier load or KVM execution"
+sc-native-write-footprint-20261010/command.json,0,json,argv.length,6
+sc-native-write-footprint-20261010/command.json,0,json,argv[0],.build/sc-native-effects/scoped
+sc-native-write-footprint-20261010/command.json,0,json,argv[1],/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+sc-native-write-footprint-20261010/command.json,0,json,argv[2],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+sc-native-write-footprint-20261010/command.json,0,json,argv[3],/workspaces/canonical/20261006-2d3e88d9f/vmlinux
+sc-native-write-footprint-20261010/command.json,0,json,argv[4],__switch_to_asm
+sc-native-write-footprint-20261010/command.json,0,json,argv[5],/workspaces/canonical/20261006-2d3e88d9f/feature-bits.tsv
+sc-native-write-footprint-20261010/command.json,0,json,exit_code,0
+sc-native-write-footprint-20261010/command.json,0,json,driver_source_note,Logging statements were added after the recorded run; analysis and guards are unchanged.
+sc-native-write-footprint-20261010/command.json,0,json,controls_note,Host MC controls and plugin builds tested the earlier draft before the final relocation/local-tail refusals. The scoped canonical run used the final refusals.
+sc-native-write-footprint-20261010/command.json,0,json,outcome,"Native footprint retained, actual caller source-domain check refused; product withdrawn."
+sc-native-write-footprint-20261010/sc-build.log,1,observation,text,In file included from tools/componentizer/static_calls/pass.cpp:6:
+sc-native-write-footprint-20261010/native-controls.log,1,observation,text,native write-footprint controls passed
+sc-native-write-footprint-20261010.tar.gz:artifact-counts,0,json,regular_files,16
+sc-native-write-footprint-20261010.tar.gz:artifact-counts,0,json,member_bytes,201230
+sc-native-write-footprint-20261010.tar.gz:artifact-counts,0,json,extensions..log,6
+sc-native-write-footprint-20261010.tar.gz:artifact-counts,0,json,extensions..patch,1
+sc-native-write-footprint-20261010.tar.gz:artifact-counts,0,json,extensions..cpp,3
+sc-native-write-footprint-20261010.tar.gz:artifact-counts,0,json,extensions..json,1
+sc-native-write-footprint-20261010.tar.gz:artifact-counts,0,json,extensions..h,4
+sc-native-write-footprint-20261010.tar.gz:artifact-counts,0,json,extensions..jsonl,1

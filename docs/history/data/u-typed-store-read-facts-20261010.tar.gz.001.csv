@@ -1,0 +1,1600 @@
+member,line_in_preview,record,key,value
+u-typed-store-read-facts-20261010/native.serial.log,10,observation,text,NATIVE input=0 result=0
+u-typed-store-read-facts-20261010/native.serial.log,10,field,input,0
+u-typed-store-read-facts-20261010/native.serial.log,10,field,result,0
+u-typed-store-read-facts-20261010/native.serial.log,11,observation,text,NATIVE input=1 result=0
+u-typed-store-read-facts-20261010/native.serial.log,11,field,input,1
+u-typed-store-read-facts-20261010/native.serial.log,11,field,result,0
+u-typed-store-read-facts-20261010/native.serial.log,12,observation,text,NATIVE input=2 result=0
+u-typed-store-read-facts-20261010/native.serial.log,12,field,input,2
+u-typed-store-read-facts-20261010/native.serial.log,12,field,result,0
+u-typed-store-read-facts-20261010/native.serial.log,13,observation,text,NATIVE input=3 result=1
+u-typed-store-read-facts-20261010/native.serial.log,13,field,input,3
+u-typed-store-read-facts-20261010/native.serial.log,13,field,result,1
+u-typed-store-read-facts-20261010/native.serial.log,14,observation,text,NATIVE input=4 result=0
+u-typed-store-read-facts-20261010/native.serial.log,14,field,input,4
+u-typed-store-read-facts-20261010/native.serial.log,14,field,result,0
+u-typed-store-read-facts-20261010/native.serial.log,15,observation,text,NATIVE input=5 result=0
+u-typed-store-read-facts-20261010/native.serial.log,15,field,input,5
+u-typed-store-read-facts-20261010/native.serial.log,15,field,result,0
+u-typed-store-read-facts-20261010/native.serial.log,16,observation,text,NATIVE input=6 result=0
+u-typed-store-read-facts-20261010/native.serial.log,16,field,input,6
+u-typed-store-read-facts-20261010/native.serial.log,16,field,result,0
+u-typed-store-read-facts-20261010/native.serial.log,17,observation,text,NATIVE input=7 result=1
+u-typed-store-read-facts-20261010/native.serial.log,17,field,input,7
+u-typed-store-read-facts-20261010/native.serial.log,17,field,result,1
+u-typed-store-read-facts-20261010/native.serial.log,18,observation,text,NATIVE input=8 result=0
+u-typed-store-read-facts-20261010/native.serial.log,18,field,input,8
+u-typed-store-read-facts-20261010/native.serial.log,18,field,result,0
+u-typed-store-read-facts-20261010/native.serial.log,19,observation,text,NATIVE input=9 result=0
+u-typed-store-read-facts-20261010/native.serial.log,19,field,input,9
+u-typed-store-read-facts-20261010/native.serial.log,19,field,result,0
+u-typed-store-read-facts-20261010/native.serial.log,20,observation,text,NATIVE input=10 result=0
+u-typed-store-read-facts-20261010/native.serial.log,20,field,input,10
+u-typed-store-read-facts-20261010/native.serial.log,20,field,result,0
+u-typed-store-read-facts-20261010/native.serial.log,21,observation,text,NATIVE input=11 result=1
+u-typed-store-read-facts-20261010/native.serial.log,21,field,input,11
+u-typed-store-read-facts-20261010/native.serial.log,21,field,result,1
+u-typed-store-read-facts-20261010/native.serial.log,22,observation,text,NATIVE input=12 result=0
+u-typed-store-read-facts-20261010/native.serial.log,22,field,input,12
+u-typed-store-read-facts-20261010/native.serial.log,22,field,result,0
+u-typed-store-read-facts-20261010/native.serial.log,23,observation,text,NATIVE input=13 result=0
+u-typed-store-read-facts-20261010/native.serial.log,23,field,input,13
+u-typed-store-read-facts-20261010/native.serial.log,23,field,result,0
+u-typed-store-read-facts-20261010/native.serial.log,24,observation,text,NATIVE input=14 result=0
+u-typed-store-read-facts-20261010/native.serial.log,24,field,input,14
+u-typed-store-read-facts-20261010/native.serial.log,24,field,result,0
+u-typed-store-read-facts-20261010/native.serial.log,25,observation,text,NATIVE input=15 result=1
+u-typed-store-read-facts-20261010/native.serial.log,25,field,input,15
+u-typed-store-read-facts-20261010/native.serial.log,25,field,result,1
+u-typed-store-read-facts-20261010/native.serial.log,26,observation,text,NATIVE input=16 result=0
+u-typed-store-read-facts-20261010/native.serial.log,26,field,input,16
+u-typed-store-read-facts-20261010/native.serial.log,26,field,result,0
+u-typed-store-read-facts-20261010/native.serial.log,27,observation,text,NATIVE input=17 result=0
+u-typed-store-read-facts-20261010/native.serial.log,27,field,input,17
+u-typed-store-read-facts-20261010/native.serial.log,27,field,result,0
+u-typed-store-read-facts-20261010/native.serial.log,28,observation,text,NATIVE input=18 result=0
+u-typed-store-read-facts-20261010/native.serial.log,28,field,input,18
+u-typed-store-read-facts-20261010/native.serial.log,28,field,result,0
+u-typed-store-read-facts-20261010/native.serial.log,29,observation,text,NATIVE input=19 result=1
+u-typed-store-read-facts-20261010/native.serial.log,29,field,input,19
+u-typed-store-read-facts-20261010/native.serial.log,29,field,result,1
+u-typed-store-read-facts-20261010/native.serial.log,30,observation,text,NATIVE input=20 result=0
+u-typed-store-read-facts-20261010/native.serial.log,30,field,input,20
+u-typed-store-read-facts-20261010/native.serial.log,30,field,result,0
+u-typed-store-read-facts-20261010/native.serial.log,31,observation,text,NATIVE input=21 result=0
+u-typed-store-read-facts-20261010/native.serial.log,31,field,input,21
+u-typed-store-read-facts-20261010/native.serial.log,31,field,result,0
+u-typed-store-read-facts-20261010/native.serial.log,32,observation,text,NATIVE input=22 result=0
+u-typed-store-read-facts-20261010/native.serial.log,32,field,input,22
+u-typed-store-read-facts-20261010/native.serial.log,32,field,result,0
+u-typed-store-read-facts-20261010/native.serial.log,33,observation,text,NATIVE input=23 result=1
+u-typed-store-read-facts-20261010/native.serial.log,33,field,input,23
+u-typed-store-read-facts-20261010/native.serial.log,33,field,result,1
+u-typed-store-read-facts-20261010/native.serial.log,34,observation,text,NATIVE input=24 result=0
+u-typed-store-read-facts-20261010/native.serial.log,34,field,input,24
+u-typed-store-read-facts-20261010/native.serial.log,34,field,result,0
+u-typed-store-read-facts-20261010/native.serial.log,35,observation,text,NATIVE input=25 result=0
+u-typed-store-read-facts-20261010/native.serial.log,35,field,input,25
+u-typed-store-read-facts-20261010/native.serial.log,35,field,result,0
+u-typed-store-read-facts-20261010/native.serial.log,36,observation,text,NATIVE input=26 result=0
+u-typed-store-read-facts-20261010/native.serial.log,36,field,input,26
+u-typed-store-read-facts-20261010/native.serial.log,36,field,result,0
+u-typed-store-read-facts-20261010/native.serial.log,37,observation,text,NATIVE input=27 result=1
+u-typed-store-read-facts-20261010/native.serial.log,37,field,input,27
+u-typed-store-read-facts-20261010/native.serial.log,37,field,result,1
+u-typed-store-read-facts-20261010/native.serial.log,38,observation,text,NATIVE input=28 result=0
+u-typed-store-read-facts-20261010/native.serial.log,38,field,input,28
+u-typed-store-read-facts-20261010/native.serial.log,38,field,result,0
+u-typed-store-read-facts-20261010/native.serial.log,39,observation,text,NATIVE input=29 result=0
+u-typed-store-read-facts-20261010/native.serial.log,39,field,input,29
+u-typed-store-read-facts-20261010/native.serial.log,39,field,result,0
+u-typed-store-read-facts-20261010/native.serial.log,40,observation,text,NATIVE input=30 result=0
+u-typed-store-read-facts-20261010/native.serial.log,40,field,input,30
+u-typed-store-read-facts-20261010/native.serial.log,40,field,result,0
+u-typed-store-read-facts-20261010/native.serial.log,41,observation,text,NATIVE input=31 result=1
+u-typed-store-read-facts-20261010/native.serial.log,41,field,input,31
+u-typed-store-read-facts-20261010/native.serial.log,41,field,result,1
+u-typed-store-read-facts-20261010/native.serial.log,42,observation,text,NATIVE input=32 result=0
+u-typed-store-read-facts-20261010/native.serial.log,42,field,input,32
+u-typed-store-read-facts-20261010/native.serial.log,42,field,result,0
+u-typed-store-read-facts-20261010/native.serial.log,43,observation,text,NATIVE input=33 result=0
+u-typed-store-read-facts-20261010/native.serial.log,43,field,input,33
+u-typed-store-read-facts-20261010/native.serial.log,43,field,result,0
+u-typed-store-read-facts-20261010/native.serial.log,44,observation,text,NATIVE input=34 result=0
+u-typed-store-read-facts-20261010/native.serial.log,44,field,input,34
+u-typed-store-read-facts-20261010/native.serial.log,44,field,result,0
+u-typed-store-read-facts-20261010/native.serial.log,45,observation,text,NATIVE input=35 result=1
+u-typed-store-read-facts-20261010/native.serial.log,45,field,input,35
+u-typed-store-read-facts-20261010/native.serial.log,45,field,result,1
+u-typed-store-read-facts-20261010/native.serial.log,46,observation,text,NATIVE input=36 result=0
+u-typed-store-read-facts-20261010/native.serial.log,46,field,input,36
+u-typed-store-read-facts-20261010/native.serial.log,46,field,result,0
+u-typed-store-read-facts-20261010/native.serial.log,47,observation,text,NATIVE input=37 result=0
+u-typed-store-read-facts-20261010/native.serial.log,47,field,input,37
+u-typed-store-read-facts-20261010/native.serial.log,47,field,result,0
+u-typed-store-read-facts-20261010/native.serial.log,48,observation,text,NATIVE input=38 result=0
+u-typed-store-read-facts-20261010/native.serial.log,48,field,input,38
+u-typed-store-read-facts-20261010/native.serial.log,48,field,result,0
+u-typed-store-read-facts-20261010/native.serial.log,49,observation,text,NATIVE input=39 result=1
+u-typed-store-read-facts-20261010/native.serial.log,49,field,input,39
+u-typed-store-read-facts-20261010/native.serial.log,49,field,result,1
+u-typed-store-read-facts-20261010/native.serial.log,50,observation,text,NATIVE input=40 result=0
+u-typed-store-read-facts-20261010/native.serial.log,50,field,input,40
+u-typed-store-read-facts-20261010/native.serial.log,50,field,result,0
+u-typed-store-read-facts-20261010/native.serial.log,51,observation,text,NATIVE input=41 result=0
+u-typed-store-read-facts-20261010/native.serial.log,51,field,input,41
+u-typed-store-read-facts-20261010/native.serial.log,51,field,result,0
+u-typed-store-read-facts-20261010/native.serial.log,52,observation,text,NATIVE input=42 result=0
+u-typed-store-read-facts-20261010/native.serial.log,52,field,input,42
+u-typed-store-read-facts-20261010/native.serial.log,52,field,result,0
+u-typed-store-read-facts-20261010/native.serial.log,53,observation,text,NATIVE input=43 result=1
+u-typed-store-read-facts-20261010/native.serial.log,53,field,input,43
+u-typed-store-read-facts-20261010/native.serial.log,53,field,result,1
+u-typed-store-read-facts-20261010/native.serial.log,54,observation,text,NATIVE input=44 result=0
+u-typed-store-read-facts-20261010/native.serial.log,54,field,input,44
+u-typed-store-read-facts-20261010/native.serial.log,54,field,result,0
+u-typed-store-read-facts-20261010/native.serial.log,55,observation,text,NATIVE input=45 result=0
+u-typed-store-read-facts-20261010/native.serial.log,55,field,input,45
+u-typed-store-read-facts-20261010/native.serial.log,55,field,result,0
+u-typed-store-read-facts-20261010/native.serial.log,56,observation,text,NATIVE input=46 result=0
+u-typed-store-read-facts-20261010/native.serial.log,56,field,input,46
+u-typed-store-read-facts-20261010/native.serial.log,56,field,result,0
+u-typed-store-read-facts-20261010/native.serial.log,57,observation,text,NATIVE input=47 result=1
+u-typed-store-read-facts-20261010/native.serial.log,57,field,input,47
+u-typed-store-read-facts-20261010/native.serial.log,57,field,result,1
+u-typed-store-read-facts-20261010/native.serial.log,58,observation,text,NATIVE input=48 result=0
+u-typed-store-read-facts-20261010/native.serial.log,58,field,input,48
+u-typed-store-read-facts-20261010/native.serial.log,58,field,result,0
+u-typed-store-read-facts-20261010/native.serial.log,59,observation,text,NATIVE input=49 result=0
+u-typed-store-read-facts-20261010/native.serial.log,59,field,input,49
+u-typed-store-read-facts-20261010/native.serial.log,59,field,result,0
+u-typed-store-read-facts-20261010/native.serial.log,60,observation,text,NATIVE input=50 result=0
+u-typed-store-read-facts-20261010/native.serial.log,60,field,input,50
+u-typed-store-read-facts-20261010/native.serial.log,60,field,result,0
+u-typed-store-read-facts-20261010/native.serial.log,61,observation,text,NATIVE input=51 result=1
+u-typed-store-read-facts-20261010/native.serial.log,61,field,input,51
+u-typed-store-read-facts-20261010/native.serial.log,61,field,result,1
+u-typed-store-read-facts-20261010/native.serial.log,62,observation,text,NATIVE input=52 result=0
+u-typed-store-read-facts-20261010/native.serial.log,62,field,input,52
+u-typed-store-read-facts-20261010/native.serial.log,62,field,result,0
+u-typed-store-read-facts-20261010/native.serial.log,63,observation,text,NATIVE input=53 result=0
+u-typed-store-read-facts-20261010/native.serial.log,63,field,input,53
+u-typed-store-read-facts-20261010/native.serial.log,63,field,result,0
+u-typed-store-read-facts-20261010/native.serial.log,64,observation,text,NATIVE input=54 result=0
+u-typed-store-read-facts-20261010/native.serial.log,64,field,input,54
+u-typed-store-read-facts-20261010/native.serial.log,64,field,result,0
+u-typed-store-read-facts-20261010/native.serial.log,65,observation,text,NATIVE input=55 result=1
+u-typed-store-read-facts-20261010/native.serial.log,65,field,input,55
+u-typed-store-read-facts-20261010/native.serial.log,65,field,result,1
+u-typed-store-read-facts-20261010/native.serial.log,66,observation,text,NATIVE input=56 result=0
+u-typed-store-read-facts-20261010/native.serial.log,66,field,input,56
+u-typed-store-read-facts-20261010/native.serial.log,66,field,result,0
+u-typed-store-read-facts-20261010/native.serial.log,67,observation,text,NATIVE input=57 result=0
+u-typed-store-read-facts-20261010/native.serial.log,67,field,input,57
+u-typed-store-read-facts-20261010/native.serial.log,67,field,result,0
+u-typed-store-read-facts-20261010/native.serial.log,68,observation,text,NATIVE input=58 result=0
+u-typed-store-read-facts-20261010/native.serial.log,68,field,input,58
+u-typed-store-read-facts-20261010/native.serial.log,68,field,result,0
+u-typed-store-read-facts-20261010/native.serial.log,69,observation,text,NATIVE input=59 result=1
+u-typed-store-read-facts-20261010/native.serial.log,69,field,input,59
+u-typed-store-read-facts-20261010/native.serial.log,69,field,result,1
+u-typed-store-read-facts-20261010/native.serial.log,70,observation,text,NATIVE input=60 result=0
+u-typed-store-read-facts-20261010/native.serial.log,70,field,input,60
+u-typed-store-read-facts-20261010/native.serial.log,70,field,result,0
+u-typed-store-read-facts-20261010/native.serial.log,71,observation,text,NATIVE input=61 result=0
+u-typed-store-read-facts-20261010/native.serial.log,71,field,input,61
+u-typed-store-read-facts-20261010/native.serial.log,71,field,result,0
+u-typed-store-read-facts-20261010/native.serial.log,72,observation,text,NATIVE input=62 result=0
+u-typed-store-read-facts-20261010/native.serial.log,72,field,input,62
+u-typed-store-read-facts-20261010/native.serial.log,72,field,result,0
+u-typed-store-read-facts-20261010/native.serial.log,73,observation,text,NATIVE input=63 result=1
+u-typed-store-read-facts-20261010/native.serial.log,73,field,input,63
+u-typed-store-read-facts-20261010/native.serial.log,73,field,result,1
+u-typed-store-read-facts-20261010/commands.json,0,json,.length,11
+u-typed-store-read-facts-20261010/commands.json,0,json,[0].label,source-describe
+u-typed-store-read-facts-20261010/commands.json,0,json,[0].argv.length,7
+u-typed-store-read-facts-20261010/commands.json,0,json,[0].argv[0],opt-18
+u-typed-store-read-facts-20261010/commands.json,0,json,[0].argv[1],-load-pass-plugin
+u-typed-store-read-facts-20261010/commands.json,0,json,[0].argv[2],/workspaces/repository/.build/u-typed-store-read-facts-control/types.so
+u-typed-store-read-facts-20261010/commands.json,0,json,[0].argv[3],-passes=ebpfos-btf-types
+u-typed-store-read-facts-20261010/commands.json,0,json,[0].argv[4],/workspaces/repository/.build/u-typed-store-read-facts-control/selected.source.bc
+u-typed-store-read-facts-20261010/commands.json,0,json,[0].argv[5],-o
+u-typed-store-read-facts-20261010/commands.json,0,json,[0].argv[6],/workspaces/repository/.build/u-typed-store-read-facts-control/selected.described.bc
+u-typed-store-read-facts-20261010/commands.json,0,json,[0].rc,0
+u-typed-store-read-facts-20261010/commands.json,0,json,[1].label,chain-trusted-fields
+u-typed-store-read-facts-20261010/commands.json,0,json,[1].argv.length,5
+u-typed-store-read-facts-20261010/commands.json,0,json,[1].argv[0],/workspaces/repository/.build/u-typed-store-read-facts-control/prepare
+u-typed-store-read-facts-20261010/commands.json,0,json,[1].argv[1],/workspaces/repository/.build/u-typed-store-read-facts-control/selected.described.bc
+u-typed-store-read-facts-20261010/commands.json,0,json,[1].argv[2],device_is_bound
+u-typed-store-read-facts-20261010/commands.json,0,json,[1].argv[3],fields
+u-typed-store-read-facts-20261010/commands.json,0,json,[1].argv[4],/workspaces/repository/.build/u-typed-store-read-facts-control/chain-trusted.fields
+u-typed-store-read-facts-20261010/commands.json,0,json,[1].rc,0
+u-typed-store-read-facts-20261010/commands.json,0,json,[2].label,chain-untrusted-fields
+u-typed-store-read-facts-20261010/commands.json,0,json,[2].argv.length,5
+u-typed-store-read-facts-20261010/commands.json,0,json,[2].argv[0],/workspaces/repository/.build/u-typed-store-read-facts-control/prepare
+u-typed-store-read-facts-20261010/commands.json,0,json,[2].argv[1],/workspaces/repository/.build/u-typed-store-read-facts-control/selected.described.bc
+u-typed-store-read-facts-20261010/commands.json,0,json,[2].argv[2],device_is_bound
+u-typed-store-read-facts-20261010/commands.json,0,json,[2].argv[3],fields
+u-typed-store-read-facts-20261010/commands.json,0,json,[2].argv[4],/workspaces/repository/.build/u-typed-store-read-facts-control/chain-untrusted.fields
+u-typed-store-read-facts-20261010/commands.json,0,json,[2].rc,0
+u-typed-store-read-facts-20261010/commands.json,0,json,[3].label,current-task-fields
+u-typed-store-read-facts-20261010/commands.json,0,json,[3].argv.length,5
+u-typed-store-read-facts-20261010/commands.json,0,json,[3].argv[0],/workspaces/repository/.build/u-typed-store-read-facts-control/prepare
+u-typed-store-read-facts-20261010/commands.json,0,json,[3].argv[1],/workspaces/repository/.build/u-typed-store-read-facts-control/selected.described.bc
+u-typed-store-read-facts-20261010/commands.json,0,json,[3].argv[2],task_prio
+u-typed-store-read-facts-20261010/commands.json,0,json,[3].argv[3],fields
+u-typed-store-read-facts-20261010/commands.json,0,json,[3].argv[4],/workspaces/repository/.build/u-typed-store-read-facts-control/current-task.fields
+u-typed-store-read-facts-20261010/commands.json,0,json,[3].rc,0
+u-typed-store-read-facts-20261010/commands.json,0,json,[4].label,global-trusted-fields
+u-typed-store-read-facts-20261010/commands.json,0,json,[4].argv.length,5
+u-typed-store-read-facts-20261010/commands.json,0,json,[4].argv[0],/workspaces/repository/.build/u-typed-store-read-facts-control/prepare
+u-typed-store-read-facts-20261010/commands.json,0,json,[4].argv[1],/workspaces/repository/.build/u-typed-store-read-facts-control/selected.described.bc
+u-typed-store-read-facts-20261010/commands.json,0,json,[4].argv[2],task_prio
+u-typed-store-read-facts-20261010/commands.json,0,json,[4].argv[3],fields
+u-typed-store-read-facts-20261010/commands.json,0,json,[4].argv[4],/workspaces/repository/.build/u-typed-store-read-facts-control/global-trusted.fields
+u-typed-store-read-facts-20261010/commands.json,0,json,[4].rc,0
+u-typed-store-read-facts-20261010/commands.json,0,json,[5].label,global-untrusted-fields
+u-typed-store-read-facts-20261010/commands.json,0,json,[5].argv.length,5
+u-typed-store-read-facts-20261010/commands.json,0,json,[5].argv[0],/workspaces/repository/.build/u-typed-store-read-facts-control/prepare
+u-typed-store-read-facts-20261010/commands.json,0,json,[5].argv[1],/workspaces/repository/.build/u-typed-store-read-facts-control/selected.described.bc
+u-typed-store-read-facts-20261010/commands.json,0,json,[5].argv[2],task_prio
+u-typed-store-read-facts-20261010/commands.json,0,json,[5].argv[3],fields
+u-typed-store-read-facts-20261010/commands.json,0,json,[5].argv[4],/workspaces/repository/.build/u-typed-store-read-facts-control/global-untrusted.fields
+u-typed-store-read-facts-20261010/commands.json,0,json,[5].rc,0
+u-typed-store-read-facts-20261010/commands.json,0,json,[6].label,invalid-global-typed-arg-fields
+u-typed-store-read-facts-20261010/commands.json,0,json,[6].argv.length,5
+u-typed-store-read-facts-20261010/commands.json,0,json,[6].argv[0],/workspaces/repository/.build/u-typed-store-read-facts-control/prepare
+u-typed-store-read-facts-20261010/commands.json,0,json,[6].argv[1],/workspaces/repository/.build/u-typed-store-read-facts-control/selected.described.bc
+u-typed-store-read-facts-20261010/commands.json,0,json,[6].argv[2],task_prio
+u-typed-store-read-facts-20261010/commands.json,0,json,[6].argv[3],fields
+u-typed-store-read-facts-20261010/commands.json,0,json,[6].argv[4],/workspaces/repository/.build/u-typed-store-read-facts-control/invalid-global-typed-arg.fields
+u-typed-store-read-facts-20261010/commands.json,0,json,[6].rc,0
+u-typed-store-read-facts-20261010/commands.json,0,json,[7].label,list-write-fields
+u-typed-store-read-facts-20261010/commands.json,0,json,[7].argv.length,5
+u-typed-store-read-facts-20261010/commands.json,0,json,[7].argv[0],/workspaces/repository/.build/u-typed-store-read-facts-control/prepare
+u-typed-store-read-facts-20261010/commands.json,0,json,[7].argv[1],/workspaces/repository/.build/u-typed-store-read-facts-control/selected.described.bc
+u-typed-store-read-facts-20261010/commands.json,0,json,[7].argv[2],__bpf_lru_node_move_to_free
+u-typed-store-read-facts-20261010/commands.json,0,json,[7].argv[3],fields
+u-typed-store-read-facts-20261010/commands.json,0,json,[7].argv[4],/workspaces/repository/.build/u-typed-store-read-facts-control/list-write.fields
+u-typed-store-read-facts-20261010/commands.json,0,json,[7].rc,0
+u-typed-store-read-facts-20261010/commands.json,0,json,[8].label,list-untrusted-fields
+u-typed-store-read-facts-20261010/commands.json,0,json,[8].argv.length,5
+u-typed-store-read-facts-20261010/commands.json,0,json,[8].argv[0],/workspaces/repository/.build/u-typed-store-read-facts-control/prepare
+u-typed-store-read-facts-20261010/commands.json,0,json,[8].argv[1],/workspaces/repository/.build/u-typed-store-read-facts-control/selected.described.bc
+u-typed-store-read-facts-20261010/commands.json,0,json,[8].argv[2],__bpf_lru_node_move_to_free
+u-typed-store-read-facts-20261010/commands.json,0,json,[8].argv[3],fields
+u-typed-store-read-facts-20261010/commands.json,0,json,[8].argv[4],/workspaces/repository/.build/u-typed-store-read-facts-control/list-untrusted.fields
+u-typed-store-read-facts-20261010/commands.json,0,json,[8].rc,0
+u-typed-store-read-facts-20261010/commands.json,0,json,[9].label,native
+u-typed-store-read-facts-20261010/commands.json,0,json,[9].argv.length,16
+u-typed-store-read-facts-20261010/commands.json,0,json,[9].argv[0],qemu-system-x86_64
+u-typed-store-read-facts-20261010/commands.json,0,json,[9].argv[1],-enable-kvm
+u-typed-store-read-facts-20261010/commands.json,0,json,[9].argv[2],-cpu
+u-typed-store-read-facts-20261010/commands.json,0,json,[9].argv[3],host
+u-typed-store-read-facts-20261010/commands.json,0,json,[9].argv[4],-smp
+u-typed-store-read-facts-20261010/commands.json,0,json,[9].argv[5],4
+u-typed-store-read-facts-20261010/commands.json,0,json,[9].argv[6],-m
+u-typed-store-read-facts-20261010/commands.json,0,json,[9].argv[7],1024
+u-typed-store-read-facts-20261010/commands.json,0,json,[9].argv[8],-kernel
+u-typed-store-read-facts-20261010/commands.json,0,json,[9].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-typed-store-read-facts-20261010/commands.json,0,json,[9].argv[10],-initrd
+u-typed-store-read-facts-20261010/commands.json,0,json,[9].argv[11],/workspaces/repository/.build/u-typed-store-read-facts-control/native.initramfs.gz
+u-typed-store-read-facts-20261010/commands.json,0,json,[9].argv[12],-append
+u-typed-store-read-facts-20261010/commands.json,0,json,[9].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-typed-store-read-facts-20261010/commands.json,0,json,[9].argv[14],-nographic
+u-typed-store-read-facts-20261010/commands.json,0,json,[9].argv[15],-no-reboot
+u-typed-store-read-facts-20261010/commands.json,0,json,[9].rc,0
+u-typed-store-read-facts-20261010/commands.json,0,json,[10].label,candidate
+u-typed-store-read-facts-20261010/commands.json,0,json,[10].argv.length,16
+u-typed-store-read-facts-20261010/commands.json,0,json,[10].argv[0],qemu-system-x86_64
+u-typed-store-read-facts-20261010/commands.json,0,json,[10].argv[1],-enable-kvm
+u-typed-store-read-facts-20261010/commands.json,0,json,[10].argv[2],-cpu
+u-typed-store-read-facts-20261010/commands.json,0,json,[10].argv[3],host
+u-typed-store-read-facts-20261010/commands.json,0,json,[10].argv[4],-smp
+u-typed-store-read-facts-20261010/commands.json,0,json,[10].argv[5],4
+u-typed-store-read-facts-20261010/commands.json,0,json,[10].argv[6],-m
+u-typed-store-read-facts-20261010/commands.json,0,json,[10].argv[7],1024
+u-typed-store-read-facts-20261010/commands.json,0,json,[10].argv[8],-kernel
+u-typed-store-read-facts-20261010/commands.json,0,json,[10].argv[9],/workspaces/repository/.build/u-typed-store-read-facts-kernel/arch/x86/boot/bzImage
+u-typed-store-read-facts-20261010/commands.json,0,json,[10].argv[10],-initrd
+u-typed-store-read-facts-20261010/commands.json,0,json,[10].argv[11],/workspaces/repository/.build/u-typed-store-read-facts-control/candidate.initramfs.gz
+u-typed-store-read-facts-20261010/commands.json,0,json,[10].argv[12],-append
+u-typed-store-read-facts-20261010/commands.json,0,json,[10].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-typed-store-read-facts-20261010/commands.json,0,json,[10].argv[14],-nographic
+u-typed-store-read-facts-20261010/commands.json,0,json,[10].argv[15],-no-reboot
+u-typed-store-read-facts-20261010/commands.json,0,json,[10].rc,0
+u-typed-store-read-facts-20261010/identity.json,0,json,candidate_image.path,/workspaces/repository/.build/u-typed-store-read-facts-kernel/arch/x86/boot/bzImage
+u-typed-store-read-facts-20261010/identity.json,0,json,candidate_image.sha256,56ad7ed824409748a4ea9a664464125d36e528920a0f540cfb8f4975089d5250
+u-typed-store-read-facts-20261010/identity.json,0,json,kernel_btf_elf.path,/workspaces/repository/.build/u-typed-store-read-facts-kernel/vmlinux
+u-typed-store-read-facts-20261010/identity.json,0,json,kernel_btf_elf.sha256,2e31c29fd1501e9a5d29e863c6b971d202e0af9b794434f848bbbb6ec2cdbdad
+u-typed-store-read-facts-20261010/identity.json,0,json,control.path,/workspaces/repository/.build/u-typed-store-read-facts-control/control
+u-typed-store-read-facts-20261010/identity.json,0,json,control.sha256,92c3574dc913d5191d1d4c42597958fb90f401d7f4b85b1d747cfb2840de18ee
+u-typed-store-read-facts-20261010/identity.json,0,json,types_plugin.path,/workspaces/repository/.build/u-typed-store-read-facts-control/types.so
+u-typed-store-read-facts-20261010/identity.json,0,json,types_plugin.sha256,a97885f9f8b95b5d7143b5a98306183d7bf94325040d0c46505c408762d3bf50
+u-typed-store-read-facts-20261010/identity.json,0,json,selected_derived_ir.path,/workspaces/repository/.build/u-typed-store-read-facts-control/selected.source.bc
+u-typed-store-read-facts-20261010/identity.json,0,json,selected_derived_ir.sha256,ef70995b3335873acf4b2317b16201c58cf1156e18c0fa8083ef8e3549d73245
+u-typed-store-read-facts-20261010/identity.json,0,json,diagnostic_patch.path,/workspaces/repository/tests/typed-pointer-stores/l1-read-facts-control.patch
+u-typed-store-read-facts-20261010/identity.json,0,json,diagnostic_patch.sha256,75b3785f0e6c043b8b0d27ad9e67d39cb3098c5ef1772d6aa3448e7525a17f80
+u-typed-store-read-facts-20261010/identity.json,0,json,canonical_image.path,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-typed-store-read-facts-20261010/identity.json,0,json,canonical_image.sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-typed-store-read-facts-20261010/identity.json,0,json,kernel_base,286c34d8b17eef102e5e6f235f85dc34032fb309
+u-typed-store-read-facts-20261010/identity.json,0,json,budget_changed,false
+u-typed-store-read-facts-20261010/identity.json,0,json,vcpus,4
+u-typed-store-read-facts-20261010/extract.json,0,json,cases.length,40
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[0].kind,CASE
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[0].case,chain-trusted.o
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[0].verdict,admitted
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[0].admitted,1
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[0].btf_fd,4
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[0].globals_validated,device_is_bound#1
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[0].processed,16
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[0].verifier_message,processed 16 insns (limit 1000000)
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[0].executed,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[0].raw_log,chain-trusted.o.verifier
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[1].kind,CASE
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[1].case,chain-untrusted.o
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[1].verdict,admitted
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[1].admitted,1
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[1].btf_fd,4
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[1].globals_validated,device_is_bound#1
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[1].processed,16
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[1].verifier_message,processed 16 insns (limit 1000000)
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[1].executed,64
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[1].raw_log,chain-untrusted.o.verifier
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[2].kind,CASE
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[2].case,current-task.o
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[2].verdict,admitted
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[2].admitted,1
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[2].btf_fd,4
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[2].globals_validated,task_prio#1
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[2].processed,9
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[2].verifier_message,processed 9 insns (limit 1000000)
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[2].executed,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[2].raw_log,current-task.o.verifier
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[3].kind,CASE
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[3].case,global-trusted.o
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[3].verdict,admitted
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[3].admitted,1
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[3].btf_fd,4
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[3].globals_validated,task_prio#1
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[3].processed,9
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[3].verifier_message,processed 9 insns (limit 1000000)
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[3].executed,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[3].raw_log,global-trusted.o.verifier
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[4].kind,CASE
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[4].case,global-untrusted.o
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[4].verdict,admitted
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[4].admitted,1
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[4].btf_fd,4
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[4].globals_validated,task_prio#1
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[4].processed,9
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[4].verifier_message,processed 9 insns (limit 1000000)
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[4].executed,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[4].raw_log,global-untrusted.o.verifier
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[5].kind,CASE
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[5].case,invalid-global-typed-arg.o
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[5].verdict,rejected
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[5].admitted,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[5].btf_fd,4
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[5].globals_validated,
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[5].processed,2
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[5].verifier_message,Caller passes invalid args into func#1 ('task_prio')
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[5].executed,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[5].raw_log,invalid-global-typed-arg.o.verifier
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[6].kind,CASE
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[6].case,list-write.o
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[6].verdict,rejected
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[6].admitted,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[6].btf_fd,4
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[6].globals_validated,__bpf_lru_node_move_to_free#1
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[6].processed,13
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[6].verifier_message,pointer store: destination lifetime or ownership transfer is unmodelled
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[6].executed,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[6].raw_log,list-write.o.verifier
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[7].kind,CASE
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[7].case,list-untrusted.o
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[7].verdict,rejected
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[7].admitted,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[7].btf_fd,4
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[7].globals_validated,__bpf_lru_node_move_to_free#1
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[7].processed,13
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[7].verifier_message,pointer store: destination is not writable
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[7].executed,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[7].raw_log,list-untrusted.o.verifier
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[8].kind,CASE
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[8].case,list-write-missing.o
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[8].verdict,rejected
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[8].admitted,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[8].btf_fd,3
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[8].globals_validated,__bpf_lru_node_move_to_free#1
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[8].processed,13
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[8].verifier_message,pointer store: field authority missing for func#1 type=28799 off=56 size=8
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[8].executed,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[8].raw_log,list-write-missing.o.verifier
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[9].kind,MATRIX
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[9].case,list-live
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[9].verdict,rejected
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[9].admitted,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[9].btf_fd,3
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[9].globals_validated,writer#1
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[9].processed,5
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[9].verifier_message,pointer store: destination lifetime is unmodelled
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[9].executed,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[9].raw_log,matrix-list-live.verifier
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[10].kind,MATRIX
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[10].case,null
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[10].verdict,admitted
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[10].admitted,1
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[10].btf_fd,3
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[10].globals_validated,writer#1
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[10].processed,8
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[10].verifier_message,processed 8 insns (limit 1000000)
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[10].executed,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[10].raw_log,matrix-null.verifier
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[11].kind,MATRIX
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[11].case,scalar7
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[11].verdict,rejected
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[11].admitted,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[11].btf_fd,3
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[11].globals_validated,writer#1
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[11].processed,6
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[11].verifier_message,pointer store: stored value is not a BTF pointer
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[11].executed,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[11].raw_log,matrix-scalar7.verifier
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[12].kind,MATRIX
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[12].case,immediate7
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[12].verdict,rejected
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[12].admitted,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[12].btf_fd,3
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[12].globals_validated,writer#1
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[12].processed,5
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[12].verifier_message,pointer store: immediate is not a nullable null pointer
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[12].executed,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[12].raw_log,matrix-immediate7.verifier
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[13].kind,MATRIX
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[13].case,atomic-add7
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[13].verdict,rejected
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[13].admitted,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[13].btf_fd,3
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[13].globals_validated,writer#1
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[13].processed,6
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[13].verifier_message,pointer store: immediate is not a nullable null pointer
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[13].executed,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[13].raw_log,matrix-atomic-add7.verifier
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[14].kind,MATRIX
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[14].case,incompatible
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[14].verdict,rejected
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[14].admitted,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[14].btf_fd,3
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[14].globals_validated,writer#1
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[14].processed,6
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[14].verifier_message,pointer store: incompatible BTF pointee
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[14].executed,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[14].raw_log,matrix-incompatible.verifier
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[15].kind,MATRIX
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[15].case,missing
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[15].verdict,rejected
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[15].admitted,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[15].btf_fd,3
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[15].globals_validated,writer#1
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[15].processed,5
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[15].verifier_message,pointer store: field authority missing for func#1 type=37455 off=8 size=8
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[15].executed,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[15].raw_log,matrix-missing.verifier
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[16].kind,MATRIX
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[16].case,other-global
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[16].verdict,rejected
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[16].admitted,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[16].btf_fd,3
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[16].globals_validated,writer#1
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[16].processed,5
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[16].verifier_message,pointer store: field authority missing for func#1 type=37455 off=8 size=8
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[16].executed,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[16].raw_log,matrix-other-global.verifier
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[17].kind,MATRIX
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[17].case,invalid-global-arg
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[17].verdict,rejected
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[17].admitted,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[17].btf_fd,3
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[17].globals_validated,
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[17].processed,2
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[17].verifier_message,Caller passes invalid args into func#1 ('writer')
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[17].executed,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[17].raw_log,matrix-invalid-global-arg.verifier
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[18].kind,MATRIX
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[18].case,partial-pointer
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[18].verdict,rejected
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[18].admitted,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[18].btf_fd,3
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[18].globals_validated,writer#1
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[18].processed,5
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[18].verifier_message,cannot access ptr member prev with moff 8 in struct list_head with off 8 size 4
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[18].executed,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[18].raw_log,matrix-partial-pointer.verifier
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[19].kind,MATRIX
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[19].case,percpu-address
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[19].verdict,rejected
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[19].admitted,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[19].btf_fd,3
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[19].globals_validated,writer#1
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[19].processed,6
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[19].verifier_message,pointer store: incompatible address space
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[19].executed,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[19].raw_log,matrix-percpu-address.verifier
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[20].kind,MATRIX
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[20].case,live-rcu-publication
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[20].verdict,rejected
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[20].admitted,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[20].btf_fd,3
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[20].globals_validated,writer#1
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[20].processed,6
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[20].verifier_message,pointer store: destination lifetime or ownership transfer is unmodelled
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[20].executed,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[20].raw_log,matrix-live-rcu-publication.verifier
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[21].kind,MATRIX
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[21].case,expired-rcu
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[21].verdict,rejected
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[21].admitted,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[21].btf_fd,3
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[21].globals_validated,writer#1
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[21].processed,7
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[21].verifier_message,pointer store: destination lifetime or ownership transfer is unmodelled
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[21].executed,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[21].raw_log,matrix-expired-rcu.verifier
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[22].kind,MATRIX
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[22].case,live-reference-publication
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[22].verdict,rejected
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[22].admitted,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[22].btf_fd,3
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[22].globals_validated,writer#1
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[22].processed,8
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[22].verifier_message,pointer store: destination lifetime or ownership transfer is unmodelled
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[22].executed,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[22].raw_log,matrix-live-reference-publication.verifier
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[23].kind,MATRIX
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[23].case,expired-reference
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[23].verdict,rejected
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[23].admitted,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[23].btf_fd,3
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[23].globals_validated,writer#1
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[23].processed,10
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[23].verifier_message,pointer store: stored value is not a BTF pointer
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[23].executed,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[23].raw_log,matrix-expired-reference.verifier
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[24].kind,MATRIX
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[24].case,null-nonnullable-group-leader
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[24].verdict,rejected
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[24].admitted,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[24].btf_fd,3
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[24].globals_validated,writer#1
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[24].processed,5
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[24].verifier_message,pointer store: NULL violates read-side nonnull field
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[24].executed,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[24].raw_log,matrix-null-nonnullable-group-leader.verifier
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[25].kind,MATRIX
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[25].case,null-nonnullable-real-parent
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[25].verdict,rejected
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[25].admitted,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[25].btf_fd,3
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[25].globals_validated,writer#1
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[25].processed,5
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[25].verifier_message,pointer store: NULL violates read-side nonnull field
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[25].executed,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[25].raw_log,matrix-null-nonnullable-real-parent.verifier
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[26].kind,MATRIX
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[26].case,null-nonnullable-cgroups
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[26].verdict,not tested
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[26].admitted,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[26].btf_fd,
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[26].globals_validated,
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[26].processed,
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[26].verifier_message,prerequisite missing; no verifier verdict
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[26].executed,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[26].raw_log,
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[27].kind,MATRIX
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[27].case,null-nonnullable-cpus-ptr
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[27].verdict,rejected
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[27].admitted,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[27].btf_fd,3
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[27].globals_validated,writer#1
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[27].processed,5
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[27].verifier_message,pointer store: NULL violates read-side nonnull field
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[27].executed,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[27].raw_log,matrix-null-nonnullable-cpus-ptr.verifier
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[28].kind,MATRIX
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[28].case,immediate-null-nonnullable-group-leader
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[28].verdict,rejected
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[28].admitted,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[28].btf_fd,3
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[28].globals_validated,writer#1
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[28].processed,5
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[28].verifier_message,pointer store: immediate is not a nullable null pointer
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[28].executed,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[28].raw_log,matrix-immediate-null-nonnullable-group-leader.verifier
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[29].kind,CALIBRATION
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[29].case,calibration-0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[29].verdict,rejected
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[29].admitted,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[29].btf_fd,
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[29].globals_validated,
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[29].processed,3
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[29].verifier_message,pointer store: destination lifetime is unmodelled
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[29].executed,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[29].raw_log,calibration-0.verifier
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[30].kind,CALIBRATION
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[30].case,calibration-1
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[30].verdict,rejected
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[30].admitted,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[30].btf_fd,
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[30].globals_validated,
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[30].processed,3
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[30].verifier_message,pointer store: destination lifetime is unmodelled
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[30].executed,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[30].raw_log,calibration-1.verifier
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[31].kind,CALIBRATION
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[31].case,calibration-2
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[31].verdict,rejected
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[31].admitted,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[31].btf_fd,
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[31].globals_validated,
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[31].processed,3
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[31].verifier_message,pointer store: destination lifetime is unmodelled
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[31].executed,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[31].raw_log,calibration-2.verifier
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[32].kind,CALIBRATION
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[32].case,calibration-3
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[32].verdict,rejected
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[32].admitted,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[32].btf_fd,
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[32].globals_validated,
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[32].processed,4
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[32].verifier_message,pointer store: destination lifetime is unmodelled
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[32].executed,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[32].raw_log,calibration-3.verifier
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[33].kind,CALIBRATION
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[33].case,current-task-slot
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[33].verdict,rejected
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[33].admitted,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[33].btf_fd,
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[33].globals_validated,
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[33].processed,4
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[33].verifier_message,R1 invalid mem access 'scalar'
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[33].executed,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[33].raw_log,current-task-slot.verifier
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[34].kind,CALIBRATION
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[34].case,cpu_number-read
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[34].verdict,admitted
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[34].admitted,1
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[34].btf_fd,
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[34].globals_validated,
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[34].processed,4
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[34].verifier_message,processed 4 insns (limit 1000000)
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[34].executed,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[34].raw_log,cpu_number-read.verifier
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[35].kind,CALIBRATION
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[35].case,cpu_number-write
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[35].verdict,rejected
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[35].admitted,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[35].btf_fd,
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[35].globals_validated,
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[35].processed,3
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[35].verifier_message,R0 cannot write into rdonly_mem
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[35].executed,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[35].raw_log,cpu_number-write.verifier
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[36].kind,CALIBRATION
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[36].case,this_cpu_off-read
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[36].verdict,admitted
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[36].admitted,1
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[36].btf_fd,
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[36].globals_validated,
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[36].processed,4
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[36].verifier_message,processed 4 insns (limit 1000000)
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[36].executed,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[36].raw_log,this_cpu_off-read.verifier
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[37].kind,CALIBRATION
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[37].case,this_cpu_off-write
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[37].verdict,rejected
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[37].admitted,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[37].btf_fd,
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[37].globals_validated,
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[37].processed,3
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[37].verifier_message,R0 cannot write into rdonly_mem
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[37].executed,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[37].raw_log,this_cpu_off-write.verifier
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[38].kind,CALIBRATION
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[38].case,percpu_struct-read
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[38].verdict,admitted
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[38].admitted,1
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[38].btf_fd,
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[38].globals_validated,
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[38].processed,4
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[38].verifier_message,processed 4 insns (limit 1000000)
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[38].executed,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[38].raw_log,percpu_struct-read.verifier
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[39].kind,CALIBRATION
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[39].case,percpu_struct-write
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[39].verdict,rejected
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[39].admitted,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[39].btf_fd,
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[39].globals_validated,
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[39].processed,3
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[39].verifier_message,pointer store: destination lifetime is unmodelled
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[39].executed,0
+u-typed-store-read-facts-20261010/extract.json,0,json,cases[39].raw_log,percpu_struct-write.verifier
+u-typed-store-read-facts-20261010/extract.json,0,json,unsafe_admissions.length,0
+u-typed-store-read-facts-20261010/extract.json,0,json,read_differential_match,true
+u-typed-store-read-facts-20261010/kernel-build.log,262879,repeated_observation,occurrences,2
+u-typed-store-read-facts-20261010/kernel-build.log,262879,repeated_observation,last_source_line,1005624
+u-typed-store-read-facts-20261010/kernel-build.log,546347,repeated_observation,occurrences,3
+u-typed-store-read-facts-20261010/kernel-build.log,546347,repeated_observation,last_source_line,1388587
+u-typed-store-read-facts-20261010/kernel-build.log,920735,repeated_observation,occurrences,27
+u-typed-store-read-facts-20261010/kernel-build.log,920735,repeated_observation,last_source_line,922511
+u-typed-store-read-facts-20261010/kernel-build.log,922540,repeated_observation,occurrences,9
+u-typed-store-read-facts-20261010/kernel-build.log,922540,repeated_observation,last_source_line,925456
+u-typed-store-read-facts-20261010/kernel-build.log,1401017,repeated_observation,occurrences,28
+u-typed-store-read-facts-20261010/kernel-build.log,1401017,repeated_observation,last_source_line,1408734
+u-typed-store-read-facts-20261010/kernel-build.log,41653,observation,text,") CONC  A500 | TsEtNaAtTiEc( D_E_FaIlNwEa_yLsO_CiKn_lGiUneA RcDl_a1s_sC_O#N#D__n,a mCeO#U#N_Tt_ AcRlGaSss_(In file included from #X/workspaces/repository/kernel/kernel/sched/build_policy.c:#)17:"
+u-typed-store-read-facts-20261010/kernel-build.log,146409,observation,text,".) CON  C294A | TsEtNaAtTiEc( D_E_FaIlNwEa_yLsO_CiKn_lGiUnAeR Dc_l1a_sCsO_N#D#__,n aCmOeU#N#T__t AcRlGaSs(sX_)#)#(_Xn)a"
+u-typed-store-read-facts-20261010/kernel-build.log,168793,observation,text,"tat  i660c |  D_E_FaIlNwEa_yLsO_CiKn_lGiUnAeR Dc_l1a(swsr_i#t#e__nlaomcek#_#i_rtq ,c lrawslso_c#k#__tn,a"
+u-typed-store-read-facts-20261010/kernel-build.log,251339,observation,text,500 | st  a168t | i#c  d_e_failnwea y_s__aicnqluiinree sc_lcatsxs__l#o#c_kn(a.m.e.#)# __t_ cctlxa_sbst_f#_#a_cnqaumier#e#s_(c_o_nVsAt_rAuRcGtSo_r_()_
+u-typed-store-read-facts-20261010/kernel-build.log,253626,observation,text,"| stat  i635c |  D_E_FaIlNwEa_yLsO_CiKn_lGiUnAeR Dcl_a1s(sr_e#a#d__nlaomec#k, #rw_lto ck_clt,as"
+u-typed-store-read-facts-20261010/kernel-build.log,262879,observation,text,500 | sta  t585i | c# d_e_failnwea yDsE_FiInNlEi_nLeO CcKl_aGsUsA_R#D#__1n_aCmOeN#D#(_Xt. .c.l)a sCsO_N#C#A_TnEaNmAeT#E#(_DcEoFnIsNtEr_uLcOtCoKr_(G_UtAyRpDe_ 1*_lC)O N\D
+u-typed-store-read-facts-20261010/kernel-build.log,297041,observation,text,"stat  i551c |  D_E_FaIlNwEa_yLsO_CiKn_lGiUnAeR Dc_l1a(srsa_w#_#s_pnianmleo#c#k__ti rcql, raw_spinlock_t,"
+u-typed-store-read-facts-20261010/kernel-build.log,362521,observation,text,"294 | st   a14t | i#c  d_e_failnwea y_s__citnxl_ibntef _calcaqsusi_r#e#s_(n.a.m.e)# #___ta tctlraisbsu_t#e#___n(a(mbet#f#_edxetc#l#__tcaogn(s""tcrounctteoxrt(__aicnqiuti_raer:g""s )# _\_"
+u-typed-store-read-facts-20261010/kernel-build.log,406606,observation,text,"500 | stat  i253c |  D_E_FaIlNwEa_yLsO_CiKn_lGiUnAeR Dc_l1a(smsu_t#e#x_,n asmter#u#c_tt  mcultaesxs,_ #m#u_tneaxm_el#o#c_kc(o_nTs-t>rluocctko)r,( _mtuytpeex _*uln)l o\c"
+u-typed-store-read-facts-20261010/kernel-build.log,472093,observation,text,500 | sta  t301i | c# d_e_failnwea y_s__aicnqluiinree sc(l.a.s.s)_ #        #___naacmqeu#i#r_ets _ccltaxs_sl_o#c#k_(n_a_mVeA#_#A_RcGoSn_s_t)r
+u-typed-store-read-facts-20261010/kernel-build.log,510053,observation,text,) CON  C500A | TsEtNaAtTiEc( D_E_FaIlNwEa_yLs25O_CiKn_lG:iU1nAattribute declaration must precede definition [-Wignored-attributes]:eR
+u-typed-store-read-facts-20261010/kernel-build.log,546347,observation,text,"500 | st   a14t | i#c  d_e_failnwea y_s__citnxl_ibntef _calcaqsusi_r#e#s_(n.a.m.e)# #___ta tctlraisbsu_t#e#___n(a(mbet#f#__dceocnls_ttraugc(t""ocro(n_tteyxpte_ a*clq)u i\r"
+u-typed-store-read-facts-20261010/kernel-build.log,644521,observation,text,stati  301 | c# d_e_failnwea y_s__aicnqluiinree sc(l.a.s.s)_ #        #___naacmqeu#i#r_ets _ccltaxs_sl_o#c#k_(n_am_eV#A#__AcRoGnSs_t_ru)c
+u-typed-store-read-facts-20261010/kernel-build.log,667468,observation,text,"sta   t26i | c# d_e_failnwea yCsO_NiCnAlTiEnNeA TcEl(aas,s _b#)# __n_aCmOeN#C#A_Tt( ac,l abs)s"
+u-typed-store-read-facts-20261010/kernel-build.log,871617,observation,text,"500 | st  a561t | i_c_ D_E_FaIlNwEa_yUsN_LiOnClKi_nGeU AcRlDa(s_sn_a#m#e_,n a_mtey#p#e_,t  _culnalsosc_k#,# __n_aVmAe_#A#R_GcSo_n_s)t       r        u\c"
+u-typed-store-read-facts-20261010/kernel-build.log,889831,observation,text,"tat  i666c |  D_E_FaIlNwEa_yLsO_CiKn_lGiUnAeR Dc_l1a(swsr_i#t#e__nlaomcek#_#i_rtq scalvaes,s _r#w#l_oncakm_et#,#"
+u-typed-store-read-facts-20261010/kernel-build.log,919956,observation,text,CC      kernel/panic.o
+u-typed-store-read-facts-20261010/kernel-build.log,920464,observation,text,In file included from In file included from /workspaces/repository/kernel/kernel/panic.c/workspaces/repository/kernel/drivers/acpi/acpica/nssearch.c::148:
+u-typed-store-read-facts-20261010/kernel-build.log,920552,observation,text,"228 | DEFINE_LOCK_GUARD_1(task_lock,In file included from  /workspaces/repository/kernel/kernel/panic.cs:t14r:"
+u-typed-store-read-facts-20261010/kernel-build.log,920641,observation,text,"590 | DECLARE_LOCK_GUARD_1_ATTRS(spinlock, __acquiresIn file included from (/workspaces/repository/kernel/kernel/panic.c_:T14):"
+u-typed-store-read-facts-20261010/kernel-build.log,920735,observation,text,In file included from /workspaces/repository/kernel/kernel/panic.c:14:
+u-typed-store-read-facts-20261010/kernel-build.log,921020,observation,text,/workspaces/repository/kernel/kernel/panic.c/workspaces/repository/kernel/include/linux/spinlock.h::14623:
+u-typed-store-read-facts-20261010/kernel-build.log,921610,observation,text,In file included from In file included from /workspaces/repository/kernel/drivers/acpi/acpica/nssearch.c/workspaces/repository/kernel/kernel/panic.c::814:
+u-typed-store-read-facts-20261010/kernel-build.log,922540,observation,text,In file included from /workspaces/repository/kernel/kernel/panic.c:15:
+u-typed-store-read-facts-20261010/kernel-build.log,923953,observation,text,<scratch space>:90:1: note: In file included from expanded from here/workspaces/repository/kernel/kernel/panic.c
+u-typed-store-read-facts-20261010/kernel-build.log,924048,observation,text,"673 | DEFINE_LOCK_GUARD_1(rwlock_init, rwlock_t, rwlock_init(_In file included from T/workspaces/repository/kernel/kernel/panic.c-:>15l:"
+u-typed-store-read-facts-20261010/kernel-build.log,989852,observation,text,"500 | stat i1362c |  D_E_FaIlNwEa_yLsO_CiKn_lGiUnAeR Dc_l1a(ssse_q#l#o_cnka_mien#i#t_,t  scelqalsosc_k#_#t_,n asmeeq#l#o_ccko_nisntirtu(c_tTo-r>(l_otcykp)e,  */l*)  *\/"
+u-typed-store-read-facts-20261010/kernel-build.log,1066501,observation,text,500 | st  a168t | i#c  d_e_failnwea y_s__aicnqluiinree sc_lcatsxs__l#o#c_k(n.a.m.e)# #___tc tcxl_abstsf__#a#c_qnuaimree#s#(__c_oVnAs_tArRuGcSt_o_r)(
+u-typed-store-read-facts-20261010/kernel-build.log,1102382,observation,text,"ses(  561 | *_(_lDoEcFaIlN_El_oUcNkL_OtC K__G_UpAeRrDc(p_un a*m*e),_ T_)t)y"
+u-typed-store-read-facts-20261010/kernel-build.log,1112210,observation,text,"stati  c673 |  D_E_FaIlNwEa_yLOsC_Ki_nGlUiAnReD _cl1a(srsw_l#o#c_kn_aimnei#t#,_ tr wclloascsk__#t#,_ nrwalmoec#k#__icnoints(t_rTu-c>tloorc(k_)t,y p/e*  **l/))"
+u-typed-store-read-facts-20261010/kernel-build.log,1127920,observation,text,294 | st  a168t | i#c  d_e_failnwea y_s__aicnqluiinree sc_lcatsxs__l#o#c_kn(a.m.e.#)# __t_ cctlxa_sbst_f#_#a_cnqaumier#e#se(x_t_#V#A__cAoRnGsSt_r_)u
+u-typed-store-read-facts-20261010/kernel-build.log,1293876,observation,text,500 | st  a168t | i#c  d_e_failnwea y_s__aicnqluiinree class_##_name##_t class_##_sn_In file included from ac/workspaces/repository/kernel/kernel/ucount.cmt:ex5:
+u-typed-store-read-facts-20261010/kernel-build.log,1400275,observation,text,CC      arch/x86/boot/compressed/error.o
+u-typed-store-read-facts-20261010/kernel-build.log,1401017,observation,text,In file included from /workspaces/repository/kernel/arch/x86/boot/compressed/error.c:7:
+u-typed-store-read-facts-20261010/kernel-build.log,1401426,observation,text,500 | static __always_inline class_##_name##_t class_##_name##_constructoIn file included from r/workspaces/repository/kernel/arch/x86/boot/compressed/error.c(:_7t:
+u-typed-store-read-facts-20261010/kernel-build.log,1402858,observation,text,cFqIu   Ni14Er | _e#Us N(dL.eO.fC.iKIn file included from )n_/workspaces/repository/kernel/arch/x86/boot/compressed/error.c eG:         U7__A:
+u-typed-store-read-facts-20261010/kernel-build.log,1402970,observation,text,In file included from r| In file included from /workspaces/repository/kernel/arch/x86/boot/compressed/error.ce^/workspaces/repository/kernel/include/linux/elf.h:s
+u-typed-store-read-facts-20261010/kernel-build.log,1403130,observation,text,619lIn file included from :eIn file included from /workspaces/repository/kernel/arch/x86/boot/compressed/misc.h1a/workspaces/repository/kernel/arch/x86/boot/compressed/error.c::s:34 e7:
+u-typed-store-read-facts-20261010/kernel-build.log,1403383,observation,text,14 | # define __ctx_btf_acquires(...) __atIn file included from t/workspaces/repository/kernel/arch/x86/boot/compressed/error.cr:i7b:
+u-typed-store-read-facts-20261010/kernel-build.log,1404014,observation,text,Enote: /workspaces/repository/kernel/arch/x86/boot/compressed/error.c/workspaces/repository/kernel/include/linux/cleanup.h:585:40: note: Cexpanded from macro '__acquires_ctx_lock':expanded from macro 'DEFINE_LOCK_GUARD_1_COND'
+u-typed-store-read-facts-20261010/kernel-build.log,1404246,observation,text,168 | /workspaces/repository/kernel/arch/x86/boot/compressed/error.cnote: /workspaces/repository/kernel/include/linux/compiler-context-analysis.h:#:expanded from here14:49: note:  7
+u-typed-store-read-facts-20261010/kernel-build.log,1404507,observation,text,In file included from | /workspaces/repository/kernel/arch/x86/boot/compressed/error.c^:
+u-typed-store-read-facts-20261010/kernel-build.log,1404727,observation,text,301 | #define __acquires(...)         __acquires_ctx_loIn file included from c/workspaces/repository/kernel/arch/x86/boot/compressed/error.ck:(7_:
+u-typed-store-read-facts-20261010/kernel-build.log,1404995,observation,text,26 | class_raw_spinlock_irqsave_construcIn file included from t/workspaces/repository/kernel/arch/x86/boot/compressed/error.co:r
+u-typed-store-read-facts-20261010/kernel-build.log,1405612,observation,text,585 | #define DEFINE_In file included from L/workspaces/repository/kernel/arch/x86/boot/compressed/error.cO:C7K:
+u-typed-store-read-facts-20261010/kernel-build.log,1408294,observation,text,T->lo /workspaces/repository/kernel/arch/x86/boot/compressed/error.cc1363:k | 7)D:
+u-typed-store-read-facts-20261010/kernel-build.log,1408598,observation,text,"561 | __DEFINE_UNLOCK_GUARD(_name, _type, _unlock, _In file included from _/workspaces/repository/kernel/arch/x86/boot/compressed/error.cV:A_ARGS__)7       :"
+u-typed-store-read-facts-20261010/kernel-build.log,1408857,observation,text,_In file included from rel   14 | /workspaces/repository/kernel/arch/x86/boot/compressed/error.ceas#:es(*(rwlock_t **)_T))
+u-typed-store-read-facts-20261010/kernel-build.log,1409945,observation,text,"lock  _561t | ,_ _lDoEcFaIlN_El_oUcNkL_OiCKn_iGtU(A_RTD-(>_lnoacmke),,  _/t*y p*e/,)"
+u-typed-store-read-facts-20261010/kernel-build.log,1410718,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#1)
+u-typed-store-read-facts-20261010/kernel-build-command.json,0,json,.length,8
+u-typed-store-read-facts-20261010/kernel-build-command.json,0,json,[0],make
+u-typed-store-read-facts-20261010/kernel-build-command.json,0,json,[1],-C
+u-typed-store-read-facts-20261010/kernel-build-command.json,0,json,[2],kernel
+u-typed-store-read-facts-20261010/kernel-build-command.json,0,json,[3],O=/workspaces/repository/.build/u-typed-store-read-facts-kernel
+u-typed-store-read-facts-20261010/kernel-build-command.json,0,json,[4],LLVM=-18
+u-typed-store-read-facts-20261010/kernel-build-command.json,0,json,[5],PAHOLE=/workspaces/repository/.build/pahole-globals-upstream/build/pahole
+u-typed-store-read-facts-20261010/kernel-build-command.json,0,json,[6],-j8
+u-typed-store-read-facts-20261010/kernel-build-command.json,0,json,[7],bzImage
+u-typed-store-read-facts-20261010/types-build-command.json,0,json,.length,22
+u-typed-store-read-facts-20261010/types-build-command.json,0,json,[0],clang++-18
+u-typed-store-read-facts-20261010/types-build-command.json,0,json,[1],-shared
+u-typed-store-read-facts-20261010/types-build-command.json,0,json,[2],-fPIC
+u-typed-store-read-facts-20261010/types-build-command.json,0,json,[3],-I/usr/lib/llvm-18/include
+u-typed-store-read-facts-20261010/types-build-command.json,0,json,[4],-std=c++17
+u-typed-store-read-facts-20261010/types-build-command.json,0,json,[5],-fno-exceptions
+u-typed-store-read-facts-20261010/types-build-command.json,0,json,[6],-funwind-tables
+u-typed-store-read-facts-20261010/types-build-command.json,0,json,[7],-D_GNU_SOURCE
+u-typed-store-read-facts-20261010/types-build-command.json,0,json,[8],-D__STDC_CONSTANT_MACROS
+u-typed-store-read-facts-20261010/types-build-command.json,0,json,[9],-D__STDC_FORMAT_MACROS
+u-typed-store-read-facts-20261010/types-build-command.json,0,json,[10],-D__STDC_LIMIT_MACROS
+u-typed-store-read-facts-20261010/types-build-command.json,0,json,[11],-L/usr/lib/llvm-18/lib
+u-typed-store-read-facts-20261010/types-build-command.json,0,json,[12],-lLLVM-18
+u-typed-store-read-facts-20261010/types-build-command.json,0,json,[13],-O1
+u-typed-store-read-facts-20261010/types-build-command.json,0,json,[14],-Ikernel/tools/lib
+u-typed-store-read-facts-20261010/types-build-command.json,0,json,[15],/workspaces/repository/tools/componentizer/btf_type_pass.cpp
+u-typed-store-read-facts-20261010/types-build-command.json,0,json,[16],/workspaces/repository/.build/u-typed-store-read-facts-control/libbpf/sharedobjs/libbpf-in.o
+u-typed-store-read-facts-20261010/types-build-command.json,0,json,[17],-lelf
+u-typed-store-read-facts-20261010/types-build-command.json,0,json,[18],-lz
+u-typed-store-read-facts-20261010/types-build-command.json,0,json,[19],-lzstd
+u-typed-store-read-facts-20261010/types-build-command.json,0,json,[20],-o
+u-typed-store-read-facts-20261010/types-build-command.json,0,json,[21],/workspaces/repository/.build/u-typed-store-read-facts-control/types.so
+u-typed-store-read-facts-20261010/control-run.log,1,observation,text,"{""cases"": [""CASE file=chain-trusted.o rc=0 errno=0 fields=0 btf_fd=4"", ""CASE file=chain-untrusted.o rc=0 errno=0 fields=0 btf_fd=4"", ""CASE file=current-task.o rc=0 errno=0 fields=0 btf_fd=4"", ""CASE file=global-trusted.o rc=0 errno=0 fields=0 btf_fd=4"", ""CASE file=global-untrusted.o rc=0 errno=0 fields=0 btf_fd=4"", ""CASE file=invalid-global-typed-arg.o rc=-13 errno=13 fields=0 btf_fd=4"", ""CASE file=list-write.o rc=-13 errno=13 fields=8 btf_fd=4"", ""CASE file=list-untrusted.o rc=-13 errno=13 fields=8 btf_fd=4"", ""CASE file=list-write-missing.o rc=-13 errno=13 fields=0 btf_fd=3"", ""MATRIX case=list-live admitted=0 errno=13 btf_fd=3 executed=0"", ""MATRIX case=null admitted=1 errno=0 btf_fd=3 executed=0"", ""MATRIX case=scalar7 admitted=0 errno=13 btf_fd=3 executed=0"", ""MATRIX case=immediate7 admitted=0 errno=13 btf_fd=3 executed=0"", ""MATRIX case=atomic-add7 admitted=0 errno=13 btf_fd=3 executed=0"", ""MATRIX case=incompatible admitted=0 errno=13 btf_fd=3 executed=0"", ""MATRIX case=missing admitted=0 errno=13 btf_fd=3 executed=0"", ""MATRIX case=other-global admitted=0 errno=13 btf_fd=3 executed=0"", ""MATRIX case=invalid-global-arg admitted=0 errno=22 btf_fd=3 executed=0"", ""MATRIX case=partial-pointer admitted=0 errno=13 btf_fd=3 executed=0"", ""MATRIX case=percpu-address admitted=0 errno=13 btf_fd=3 executed=0"", ""MATRIX case=live-rcu-publication admitted=0 errno=13 btf_fd=3 executed=0"", ""MATRIX case=expired-rcu admitted=0 errno=13 btf_fd=3 executed=0"", ""MATRIX case=live-reference-publication admitted=0 errno=13 btf_fd=3 executed=0"", ""MATRIX case=expired-reference admitted=0 errno=13 btf_fd=3 executed=0"", ""MATRIX case=null-nonnullable-group-leader admitted=0 errno=13 btf_fd=3 executed=0"", ""MATRIX case=null-nonnullable-real-parent admitted=0 errno=13 btf_fd=3 executed=0"", ""MATRIX case=null-nonnullable-cgroups prerequisite_missing=1"", ""MATRIX case=null-nonnullable-cpus-ptr admitted=0 errno=13 btf_fd=3 executed=0"", ""MATRIX case=immediate-null-nonnullable-group-leader admitted=0 errno=13 btf_fd=3 executed=0"", ""CALIBRATION mode=0 admitted=0 errno=13 executed=0"", ""CALIBRATION mode=1 admitted=0 errno=13 executed=0"", ""CALIBRATION mode=2 admitted=0 errno=13 executed=0"", ""CALIBRATION mode=3 admitted=0 errno=13 executed=0"", ""CALIBRATION current_task_slot admitted=0 errno=13 executed=0"", ""CALIBRATION scalar_slot=cpu_number write=0 admitted=1 errno=0 executed=0"", ""CALIBRATION scalar_slot=cpu_number write=1 admitted=0 errno=13 executed=0"", ""CALIBRATION scalar_slot=this_cpu_off write=0 admitted=1 errno=0 executed=0"", ""CALIBRATION scalar_slot=this_cpu_off write=1 admitted=0 errno=13 executed=0"", ""CALIBRATION scalar_slot=percpu_struct write=0 admitted=1 errno=0 executed=0"", ""CALIBRATION scalar_slot=percpu_struct write=1 admitted=0 errno=13 executed=0""], ""function_btf"": [""FUNCTION file=chain-trusted.o name=device_is_bound linkage=1"", ""FUNCTION file=chain-trusted.o name=control linkage=1"", ""FUNCTION file=chain-untrusted.o name=device_is_bound linkage=1"", ""FUNCTION file=chain-untrusted.o name=control linkage=1"", ""FUNCTION file=current-task.o name=task_prio linkage=1"", ""FUNCTION file=current-task.o name=control linkage=1"", ""FUNCTION file=global-trusted.o name=task_prio linkage=1"", ""FUNCTION file=global-trusted.o name=control linkage=1"", ""FUNCTION file=global-untrusted.o name=task_prio linkage=1"", ""FUNCTION file=global-untrusted.o name=control linkage=1"", ""FUNCTION file=invalid-global-typed-arg.o name=task_prio linkage=1"", ""FUNCTION file=invalid-global-typed-arg.o name=control linkage=1"", ""FUNCTION file=list-write.o name=__bpf_lru_node_move_to_free linkage=1"", ""FUNCTION file=list-write.o name=control linkage=1"", ""FUNCTION file=list-untrusted.o name=__bpf_lru_node_move_to_free linkage=1"", ""FUNCTION file=list-untrusted.o name=control linkage=1"", ""FUNCTION file=list-write-missing.o name=__bpf_lru_node_move_to_free linkage=1"", ""FUNCTION file=list-write-missing.o name=control linkage=1""], ""native_cases"": 64, ""bpf_cases"": 64, ""differential_match"": true, ""compilation_failures"": [], ""canonical"": ""/workspaces/canonical/20261006-2d3e88d9f"", ""candidate_image"": ""/workspaces/repository/.build/u-typed-store-read-facts-kernel/arch/x86/boot/bzImage"", ""candidate_sha256"": ""56ad7ed824409748a4ea9a664464125d36e528920a0f540cfb8f4975089d5250"", ""native_image_sha256"": ""b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3"", ""vcpus"": 4, ""verifier_rules_changed"": true, ""limits_changed"": false, ""scope"": ""fail-closed generic pointer-store candidate; independent source globals; read differential only""}"
+u-typed-store-read-facts-20261010/control-run.log,1,field,file,chain-trusted.o
+u-typed-store-read-facts-20261010/control-run.log,1,field,rc,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,errno,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,fields,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,btf_fd,"4"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,file,chain-untrusted.o
+u-typed-store-read-facts-20261010/control-run.log,1,field,rc,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,errno,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,fields,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,btf_fd,"4"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,file,current-task.o
+u-typed-store-read-facts-20261010/control-run.log,1,field,rc,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,errno,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,fields,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,btf_fd,"4"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,file,global-trusted.o
+u-typed-store-read-facts-20261010/control-run.log,1,field,rc,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,errno,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,fields,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,btf_fd,"4"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,file,global-untrusted.o
+u-typed-store-read-facts-20261010/control-run.log,1,field,rc,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,errno,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,fields,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,btf_fd,"4"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,file,invalid-global-typed-arg.o
+u-typed-store-read-facts-20261010/control-run.log,1,field,rc,-13
+u-typed-store-read-facts-20261010/control-run.log,1,field,errno,13
+u-typed-store-read-facts-20261010/control-run.log,1,field,fields,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,btf_fd,"4"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,file,list-write.o
+u-typed-store-read-facts-20261010/control-run.log,1,field,rc,-13
+u-typed-store-read-facts-20261010/control-run.log,1,field,errno,13
+u-typed-store-read-facts-20261010/control-run.log,1,field,fields,8
+u-typed-store-read-facts-20261010/control-run.log,1,field,btf_fd,"4"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,file,list-untrusted.o
+u-typed-store-read-facts-20261010/control-run.log,1,field,rc,-13
+u-typed-store-read-facts-20261010/control-run.log,1,field,errno,13
+u-typed-store-read-facts-20261010/control-run.log,1,field,fields,8
+u-typed-store-read-facts-20261010/control-run.log,1,field,btf_fd,"4"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,file,list-write-missing.o
+u-typed-store-read-facts-20261010/control-run.log,1,field,rc,-13
+u-typed-store-read-facts-20261010/control-run.log,1,field,errno,13
+u-typed-store-read-facts-20261010/control-run.log,1,field,fields,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,btf_fd,"3"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,case,list-live
+u-typed-store-read-facts-20261010/control-run.log,1,field,admitted,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,errno,13
+u-typed-store-read-facts-20261010/control-run.log,1,field,btf_fd,3
+u-typed-store-read-facts-20261010/control-run.log,1,field,executed,"0"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,case,null
+u-typed-store-read-facts-20261010/control-run.log,1,field,admitted,1
+u-typed-store-read-facts-20261010/control-run.log,1,field,errno,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,btf_fd,3
+u-typed-store-read-facts-20261010/control-run.log,1,field,executed,"0"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,case,scalar7
+u-typed-store-read-facts-20261010/control-run.log,1,field,admitted,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,errno,13
+u-typed-store-read-facts-20261010/control-run.log,1,field,btf_fd,3
+u-typed-store-read-facts-20261010/control-run.log,1,field,executed,"0"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,case,immediate7
+u-typed-store-read-facts-20261010/control-run.log,1,field,admitted,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,errno,13
+u-typed-store-read-facts-20261010/control-run.log,1,field,btf_fd,3
+u-typed-store-read-facts-20261010/control-run.log,1,field,executed,"0"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,case,atomic-add7
+u-typed-store-read-facts-20261010/control-run.log,1,field,admitted,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,errno,13
+u-typed-store-read-facts-20261010/control-run.log,1,field,btf_fd,3
+u-typed-store-read-facts-20261010/control-run.log,1,field,executed,"0"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,case,incompatible
+u-typed-store-read-facts-20261010/control-run.log,1,field,admitted,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,errno,13
+u-typed-store-read-facts-20261010/control-run.log,1,field,btf_fd,3
+u-typed-store-read-facts-20261010/control-run.log,1,field,executed,"0"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,case,missing
+u-typed-store-read-facts-20261010/control-run.log,1,field,admitted,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,errno,13
+u-typed-store-read-facts-20261010/control-run.log,1,field,btf_fd,3
+u-typed-store-read-facts-20261010/control-run.log,1,field,executed,"0"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,case,other-global
+u-typed-store-read-facts-20261010/control-run.log,1,field,admitted,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,errno,13
+u-typed-store-read-facts-20261010/control-run.log,1,field,btf_fd,3
+u-typed-store-read-facts-20261010/control-run.log,1,field,executed,"0"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,case,invalid-global-arg
+u-typed-store-read-facts-20261010/control-run.log,1,field,admitted,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,errno,22
+u-typed-store-read-facts-20261010/control-run.log,1,field,btf_fd,3
+u-typed-store-read-facts-20261010/control-run.log,1,field,executed,"0"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,case,partial-pointer
+u-typed-store-read-facts-20261010/control-run.log,1,field,admitted,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,errno,13
+u-typed-store-read-facts-20261010/control-run.log,1,field,btf_fd,3
+u-typed-store-read-facts-20261010/control-run.log,1,field,executed,"0"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,case,percpu-address
+u-typed-store-read-facts-20261010/control-run.log,1,field,admitted,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,errno,13
+u-typed-store-read-facts-20261010/control-run.log,1,field,btf_fd,3
+u-typed-store-read-facts-20261010/control-run.log,1,field,executed,"0"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,case,live-rcu-publication
+u-typed-store-read-facts-20261010/control-run.log,1,field,admitted,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,errno,13
+u-typed-store-read-facts-20261010/control-run.log,1,field,btf_fd,3
+u-typed-store-read-facts-20261010/control-run.log,1,field,executed,"0"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,case,expired-rcu
+u-typed-store-read-facts-20261010/control-run.log,1,field,admitted,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,errno,13
+u-typed-store-read-facts-20261010/control-run.log,1,field,btf_fd,3
+u-typed-store-read-facts-20261010/control-run.log,1,field,executed,"0"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,case,live-reference-publication
+u-typed-store-read-facts-20261010/control-run.log,1,field,admitted,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,errno,13
+u-typed-store-read-facts-20261010/control-run.log,1,field,btf_fd,3
+u-typed-store-read-facts-20261010/control-run.log,1,field,executed,"0"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,case,expired-reference
+u-typed-store-read-facts-20261010/control-run.log,1,field,admitted,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,errno,13
+u-typed-store-read-facts-20261010/control-run.log,1,field,btf_fd,3
+u-typed-store-read-facts-20261010/control-run.log,1,field,executed,"0"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,case,null-nonnullable-group-leader
+u-typed-store-read-facts-20261010/control-run.log,1,field,admitted,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,errno,13
+u-typed-store-read-facts-20261010/control-run.log,1,field,btf_fd,3
+u-typed-store-read-facts-20261010/control-run.log,1,field,executed,"0"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,case,null-nonnullable-real-parent
+u-typed-store-read-facts-20261010/control-run.log,1,field,admitted,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,errno,13
+u-typed-store-read-facts-20261010/control-run.log,1,field,btf_fd,3
+u-typed-store-read-facts-20261010/control-run.log,1,field,executed,"0"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,case,null-nonnullable-cgroups
+u-typed-store-read-facts-20261010/control-run.log,1,field,prerequisite_missing,"1"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,case,null-nonnullable-cpus-ptr
+u-typed-store-read-facts-20261010/control-run.log,1,field,admitted,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,errno,13
+u-typed-store-read-facts-20261010/control-run.log,1,field,btf_fd,3
+u-typed-store-read-facts-20261010/control-run.log,1,field,executed,"0"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,case,immediate-null-nonnullable-group-leader
+u-typed-store-read-facts-20261010/control-run.log,1,field,admitted,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,errno,13
+u-typed-store-read-facts-20261010/control-run.log,1,field,btf_fd,3
+u-typed-store-read-facts-20261010/control-run.log,1,field,executed,"0"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,mode,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,admitted,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,errno,13
+u-typed-store-read-facts-20261010/control-run.log,1,field,executed,"0"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,mode,1
+u-typed-store-read-facts-20261010/control-run.log,1,field,admitted,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,errno,13
+u-typed-store-read-facts-20261010/control-run.log,1,field,executed,"0"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,mode,2
+u-typed-store-read-facts-20261010/control-run.log,1,field,admitted,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,errno,13
+u-typed-store-read-facts-20261010/control-run.log,1,field,executed,"0"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,mode,3
+u-typed-store-read-facts-20261010/control-run.log,1,field,admitted,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,errno,13
+u-typed-store-read-facts-20261010/control-run.log,1,field,executed,"0"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,admitted,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,errno,13
+u-typed-store-read-facts-20261010/control-run.log,1,field,executed,"0"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,scalar_slot,cpu_number
+u-typed-store-read-facts-20261010/control-run.log,1,field,write,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,admitted,1
+u-typed-store-read-facts-20261010/control-run.log,1,field,errno,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,executed,"0"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,scalar_slot,cpu_number
+u-typed-store-read-facts-20261010/control-run.log,1,field,write,1
+u-typed-store-read-facts-20261010/control-run.log,1,field,admitted,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,errno,13
+u-typed-store-read-facts-20261010/control-run.log,1,field,executed,"0"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,scalar_slot,this_cpu_off
+u-typed-store-read-facts-20261010/control-run.log,1,field,write,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,admitted,1
+u-typed-store-read-facts-20261010/control-run.log,1,field,errno,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,executed,"0"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,scalar_slot,this_cpu_off
+u-typed-store-read-facts-20261010/control-run.log,1,field,write,1
+u-typed-store-read-facts-20261010/control-run.log,1,field,admitted,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,errno,13
+u-typed-store-read-facts-20261010/control-run.log,1,field,executed,"0"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,scalar_slot,percpu_struct
+u-typed-store-read-facts-20261010/control-run.log,1,field,write,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,admitted,1
+u-typed-store-read-facts-20261010/control-run.log,1,field,errno,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,executed,"0"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,scalar_slot,percpu_struct
+u-typed-store-read-facts-20261010/control-run.log,1,field,write,1
+u-typed-store-read-facts-20261010/control-run.log,1,field,admitted,0
+u-typed-store-read-facts-20261010/control-run.log,1,field,errno,13
+u-typed-store-read-facts-20261010/control-run.log,1,field,executed,"0""],"
+u-typed-store-read-facts-20261010/control-run.log,1,field,file,chain-trusted.o
+u-typed-store-read-facts-20261010/control-run.log,1,field,name,device_is_bound
+u-typed-store-read-facts-20261010/control-run.log,1,field,linkage,"1"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,file,chain-trusted.o
+u-typed-store-read-facts-20261010/control-run.log,1,field,name,control
+u-typed-store-read-facts-20261010/control-run.log,1,field,linkage,"1"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,file,chain-untrusted.o
+u-typed-store-read-facts-20261010/control-run.log,1,field,name,device_is_bound
+u-typed-store-read-facts-20261010/control-run.log,1,field,linkage,"1"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,file,chain-untrusted.o
+u-typed-store-read-facts-20261010/control-run.log,1,field,name,control
+u-typed-store-read-facts-20261010/control-run.log,1,field,linkage,"1"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,file,current-task.o
+u-typed-store-read-facts-20261010/control-run.log,1,field,name,task_prio
+u-typed-store-read-facts-20261010/control-run.log,1,field,linkage,"1"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,file,current-task.o
+u-typed-store-read-facts-20261010/control-run.log,1,field,name,control
+u-typed-store-read-facts-20261010/control-run.log,1,field,linkage,"1"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,file,global-trusted.o
+u-typed-store-read-facts-20261010/control-run.log,1,field,name,task_prio
+u-typed-store-read-facts-20261010/control-run.log,1,field,linkage,"1"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,file,global-trusted.o
+u-typed-store-read-facts-20261010/control-run.log,1,field,name,control
+u-typed-store-read-facts-20261010/control-run.log,1,field,linkage,"1"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,file,global-untrusted.o
+u-typed-store-read-facts-20261010/control-run.log,1,field,name,task_prio
+u-typed-store-read-facts-20261010/control-run.log,1,field,linkage,"1"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,file,global-untrusted.o
+u-typed-store-read-facts-20261010/control-run.log,1,field,name,control
+u-typed-store-read-facts-20261010/control-run.log,1,field,linkage,"1"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,file,invalid-global-typed-arg.o
+u-typed-store-read-facts-20261010/control-run.log,1,field,name,task_prio
+u-typed-store-read-facts-20261010/control-run.log,1,field,linkage,"1"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,file,invalid-global-typed-arg.o
+u-typed-store-read-facts-20261010/control-run.log,1,field,name,control
+u-typed-store-read-facts-20261010/control-run.log,1,field,linkage,"1"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,file,list-write.o
+u-typed-store-read-facts-20261010/control-run.log,1,field,name,__bpf_lru_node_move_to_free
+u-typed-store-read-facts-20261010/control-run.log,1,field,linkage,"1"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,file,list-write.o
+u-typed-store-read-facts-20261010/control-run.log,1,field,name,control
+u-typed-store-read-facts-20261010/control-run.log,1,field,linkage,"1"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,file,list-untrusted.o
+u-typed-store-read-facts-20261010/control-run.log,1,field,name,__bpf_lru_node_move_to_free
+u-typed-store-read-facts-20261010/control-run.log,1,field,linkage,"1"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,file,list-untrusted.o
+u-typed-store-read-facts-20261010/control-run.log,1,field,name,control
+u-typed-store-read-facts-20261010/control-run.log,1,field,linkage,"1"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,file,list-write-missing.o
+u-typed-store-read-facts-20261010/control-run.log,1,field,name,__bpf_lru_node_move_to_free
+u-typed-store-read-facts-20261010/control-run.log,1,field,linkage,"1"","
+u-typed-store-read-facts-20261010/control-run.log,1,field,file,list-write-missing.o
+u-typed-store-read-facts-20261010/control-run.log,1,field,name,control
+u-typed-store-read-facts-20261010/control-run.log,1,field,linkage,"1""],"
+u-typed-store-read-facts-20261010/candidate.serial.log,93,repeated_observation,occurrences,4
+u-typed-store-read-facts-20261010/candidate.serial.log,93,repeated_observation,last_source_line,111
+u-typed-store-read-facts-20261010/candidate.serial.log,94,repeated_observation,occurrences,4
+u-typed-store-read-facts-20261010/candidate.serial.log,94,repeated_observation,last_source_line,112
+u-typed-store-read-facts-20261010/candidate.serial.log,16,observation,text,BPF input=0 result=0 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,16,field,input,0
+u-typed-store-read-facts-20261010/candidate.serial.log,16,field,result,0
+u-typed-store-read-facts-20261010/candidate.serial.log,16,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,17,observation,text,BPF input=1 result=0 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,17,field,input,1
+u-typed-store-read-facts-20261010/candidate.serial.log,17,field,result,0
+u-typed-store-read-facts-20261010/candidate.serial.log,17,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,18,observation,text,BPF input=2 result=0 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,18,field,input,2
+u-typed-store-read-facts-20261010/candidate.serial.log,18,field,result,0
+u-typed-store-read-facts-20261010/candidate.serial.log,18,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,19,observation,text,BPF input=3 result=1 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,19,field,input,3
+u-typed-store-read-facts-20261010/candidate.serial.log,19,field,result,1
+u-typed-store-read-facts-20261010/candidate.serial.log,19,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,20,observation,text,BPF input=4 result=0 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,20,field,input,4
+u-typed-store-read-facts-20261010/candidate.serial.log,20,field,result,0
+u-typed-store-read-facts-20261010/candidate.serial.log,20,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,21,observation,text,BPF input=5 result=0 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,21,field,input,5
+u-typed-store-read-facts-20261010/candidate.serial.log,21,field,result,0
+u-typed-store-read-facts-20261010/candidate.serial.log,21,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,22,observation,text,BPF input=6 result=0 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,22,field,input,6
+u-typed-store-read-facts-20261010/candidate.serial.log,22,field,result,0
+u-typed-store-read-facts-20261010/candidate.serial.log,22,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,23,observation,text,BPF input=7 result=1 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,23,field,input,7
+u-typed-store-read-facts-20261010/candidate.serial.log,23,field,result,1
+u-typed-store-read-facts-20261010/candidate.serial.log,23,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,24,observation,text,BPF input=8 result=0 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,24,field,input,8
+u-typed-store-read-facts-20261010/candidate.serial.log,24,field,result,0
+u-typed-store-read-facts-20261010/candidate.serial.log,24,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,25,observation,text,BPF input=9 result=0 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,25,field,input,9
+u-typed-store-read-facts-20261010/candidate.serial.log,25,field,result,0
+u-typed-store-read-facts-20261010/candidate.serial.log,25,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,26,observation,text,BPF input=10 result=0 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,26,field,input,10
+u-typed-store-read-facts-20261010/candidate.serial.log,26,field,result,0
+u-typed-store-read-facts-20261010/candidate.serial.log,26,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,27,observation,text,BPF input=11 result=1 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,27,field,input,11
+u-typed-store-read-facts-20261010/candidate.serial.log,27,field,result,1
+u-typed-store-read-facts-20261010/candidate.serial.log,27,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,28,observation,text,BPF input=12 result=0 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,28,field,input,12
+u-typed-store-read-facts-20261010/candidate.serial.log,28,field,result,0
+u-typed-store-read-facts-20261010/candidate.serial.log,28,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,29,observation,text,BPF input=13 result=0 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,29,field,input,13
+u-typed-store-read-facts-20261010/candidate.serial.log,29,field,result,0
+u-typed-store-read-facts-20261010/candidate.serial.log,29,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,30,observation,text,BPF input=14 result=0 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,30,field,input,14
+u-typed-store-read-facts-20261010/candidate.serial.log,30,field,result,0
+u-typed-store-read-facts-20261010/candidate.serial.log,30,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,31,observation,text,BPF input=15 result=1 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,31,field,input,15
+u-typed-store-read-facts-20261010/candidate.serial.log,31,field,result,1
+u-typed-store-read-facts-20261010/candidate.serial.log,31,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,32,observation,text,BPF input=16 result=0 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,32,field,input,16
+u-typed-store-read-facts-20261010/candidate.serial.log,32,field,result,0
+u-typed-store-read-facts-20261010/candidate.serial.log,32,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,33,observation,text,BPF input=17 result=0 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,33,field,input,17
+u-typed-store-read-facts-20261010/candidate.serial.log,33,field,result,0
+u-typed-store-read-facts-20261010/candidate.serial.log,33,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,34,observation,text,BPF input=18 result=0 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,34,field,input,18
+u-typed-store-read-facts-20261010/candidate.serial.log,34,field,result,0
+u-typed-store-read-facts-20261010/candidate.serial.log,34,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,35,observation,text,BPF input=19 result=1 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,35,field,input,19
+u-typed-store-read-facts-20261010/candidate.serial.log,35,field,result,1
+u-typed-store-read-facts-20261010/candidate.serial.log,35,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,36,observation,text,BPF input=20 result=0 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,36,field,input,20
+u-typed-store-read-facts-20261010/candidate.serial.log,36,field,result,0
+u-typed-store-read-facts-20261010/candidate.serial.log,36,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,37,observation,text,BPF input=21 result=0 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,37,field,input,21
+u-typed-store-read-facts-20261010/candidate.serial.log,37,field,result,0
+u-typed-store-read-facts-20261010/candidate.serial.log,37,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,38,observation,text,BPF input=22 result=0 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,38,field,input,22
+u-typed-store-read-facts-20261010/candidate.serial.log,38,field,result,0
+u-typed-store-read-facts-20261010/candidate.serial.log,38,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,39,observation,text,BPF input=23 result=1 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,39,field,input,23
+u-typed-store-read-facts-20261010/candidate.serial.log,39,field,result,1
+u-typed-store-read-facts-20261010/candidate.serial.log,39,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,40,observation,text,BPF input=24 result=0 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,40,field,input,24
+u-typed-store-read-facts-20261010/candidate.serial.log,40,field,result,0
+u-typed-store-read-facts-20261010/candidate.serial.log,40,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,41,observation,text,BPF input=25 result=0 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,41,field,input,25
+u-typed-store-read-facts-20261010/candidate.serial.log,41,field,result,0
+u-typed-store-read-facts-20261010/candidate.serial.log,41,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,42,observation,text,BPF input=26 result=0 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,42,field,input,26
+u-typed-store-read-facts-20261010/candidate.serial.log,42,field,result,0
+u-typed-store-read-facts-20261010/candidate.serial.log,42,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,43,observation,text,BPF input=27 result=1 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,43,field,input,27
+u-typed-store-read-facts-20261010/candidate.serial.log,43,field,result,1
+u-typed-store-read-facts-20261010/candidate.serial.log,43,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,44,observation,text,BPF input=28 result=0 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,44,field,input,28
+u-typed-store-read-facts-20261010/candidate.serial.log,44,field,result,0
+u-typed-store-read-facts-20261010/candidate.serial.log,44,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,45,observation,text,BPF input=29 result=0 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,45,field,input,29
+u-typed-store-read-facts-20261010/candidate.serial.log,45,field,result,0
+u-typed-store-read-facts-20261010/candidate.serial.log,45,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,46,observation,text,BPF input=30 result=0 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,46,field,input,30
+u-typed-store-read-facts-20261010/candidate.serial.log,46,field,result,0
+u-typed-store-read-facts-20261010/candidate.serial.log,46,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,47,observation,text,BPF input=31 result=1 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,47,field,input,31
+u-typed-store-read-facts-20261010/candidate.serial.log,47,field,result,1
+u-typed-store-read-facts-20261010/candidate.serial.log,47,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,48,observation,text,BPF input=32 result=0 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,48,field,input,32
+u-typed-store-read-facts-20261010/candidate.serial.log,48,field,result,0
+u-typed-store-read-facts-20261010/candidate.serial.log,48,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,49,observation,text,BPF input=33 result=0 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,49,field,input,33
+u-typed-store-read-facts-20261010/candidate.serial.log,49,field,result,0
+u-typed-store-read-facts-20261010/candidate.serial.log,49,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,50,observation,text,BPF input=34 result=0 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,50,field,input,34
+u-typed-store-read-facts-20261010/candidate.serial.log,50,field,result,0
+u-typed-store-read-facts-20261010/candidate.serial.log,50,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,51,observation,text,BPF input=35 result=1 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,51,field,input,35
+u-typed-store-read-facts-20261010/candidate.serial.log,51,field,result,1
+u-typed-store-read-facts-20261010/candidate.serial.log,51,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,52,observation,text,BPF input=36 result=0 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,52,field,input,36
+u-typed-store-read-facts-20261010/candidate.serial.log,52,field,result,0
+u-typed-store-read-facts-20261010/candidate.serial.log,52,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,53,observation,text,BPF input=37 result=0 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,53,field,input,37
+u-typed-store-read-facts-20261010/candidate.serial.log,53,field,result,0
+u-typed-store-read-facts-20261010/candidate.serial.log,53,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,54,observation,text,BPF input=38 result=0 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,54,field,input,38
+u-typed-store-read-facts-20261010/candidate.serial.log,54,field,result,0
+u-typed-store-read-facts-20261010/candidate.serial.log,54,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,55,observation,text,BPF input=39 result=1 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,55,field,input,39
+u-typed-store-read-facts-20261010/candidate.serial.log,55,field,result,1
+u-typed-store-read-facts-20261010/candidate.serial.log,55,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,56,observation,text,BPF input=40 result=0 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,56,field,input,40
+u-typed-store-read-facts-20261010/candidate.serial.log,56,field,result,0
+u-typed-store-read-facts-20261010/candidate.serial.log,56,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,57,observation,text,BPF input=41 result=0 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,57,field,input,41
+u-typed-store-read-facts-20261010/candidate.serial.log,57,field,result,0
+u-typed-store-read-facts-20261010/candidate.serial.log,57,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,58,observation,text,BPF input=42 result=0 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,58,field,input,42
+u-typed-store-read-facts-20261010/candidate.serial.log,58,field,result,0
+u-typed-store-read-facts-20261010/candidate.serial.log,58,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,59,observation,text,BPF input=43 result=1 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,59,field,input,43
+u-typed-store-read-facts-20261010/candidate.serial.log,59,field,result,1
+u-typed-store-read-facts-20261010/candidate.serial.log,59,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,60,observation,text,BPF input=44 result=0 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,60,field,input,44
+u-typed-store-read-facts-20261010/candidate.serial.log,60,field,result,0
+u-typed-store-read-facts-20261010/candidate.serial.log,60,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,61,observation,text,BPF input=45 result=0 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,61,field,input,45
+u-typed-store-read-facts-20261010/candidate.serial.log,61,field,result,0
+u-typed-store-read-facts-20261010/candidate.serial.log,61,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,62,observation,text,BPF input=46 result=0 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,62,field,input,46
+u-typed-store-read-facts-20261010/candidate.serial.log,62,field,result,0
+u-typed-store-read-facts-20261010/candidate.serial.log,62,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,63,observation,text,BPF input=47 result=1 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,63,field,input,47
+u-typed-store-read-facts-20261010/candidate.serial.log,63,field,result,1
+u-typed-store-read-facts-20261010/candidate.serial.log,63,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,64,observation,text,BPF input=48 result=0 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,64,field,input,48
+u-typed-store-read-facts-20261010/candidate.serial.log,64,field,result,0
+u-typed-store-read-facts-20261010/candidate.serial.log,64,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,65,observation,text,BPF input=49 result=0 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,65,field,input,49
+u-typed-store-read-facts-20261010/candidate.serial.log,65,field,result,0
+u-typed-store-read-facts-20261010/candidate.serial.log,65,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,66,observation,text,BPF input=50 result=0 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,66,field,input,50
+u-typed-store-read-facts-20261010/candidate.serial.log,66,field,result,0
+u-typed-store-read-facts-20261010/candidate.serial.log,66,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,67,observation,text,BPF input=51 result=1 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,67,field,input,51
+u-typed-store-read-facts-20261010/candidate.serial.log,67,field,result,1
+u-typed-store-read-facts-20261010/candidate.serial.log,67,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,68,observation,text,BPF input=52 result=0 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,68,field,input,52
+u-typed-store-read-facts-20261010/candidate.serial.log,68,field,result,0
+u-typed-store-read-facts-20261010/candidate.serial.log,68,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,69,observation,text,BPF input=53 result=0 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,69,field,input,53
+u-typed-store-read-facts-20261010/candidate.serial.log,69,field,result,0
+u-typed-store-read-facts-20261010/candidate.serial.log,69,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,70,observation,text,BPF input=54 result=0 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,70,field,input,54
+u-typed-store-read-facts-20261010/candidate.serial.log,70,field,result,0
+u-typed-store-read-facts-20261010/candidate.serial.log,70,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,71,observation,text,BPF input=55 result=1 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,71,field,input,55
+u-typed-store-read-facts-20261010/candidate.serial.log,71,field,result,1
+u-typed-store-read-facts-20261010/candidate.serial.log,71,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,72,observation,text,BPF input=56 result=0 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,72,field,input,56
+u-typed-store-read-facts-20261010/candidate.serial.log,72,field,result,0
+u-typed-store-read-facts-20261010/candidate.serial.log,72,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,73,observation,text,BPF input=57 result=0 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,73,field,input,57
+u-typed-store-read-facts-20261010/candidate.serial.log,73,field,result,0
+u-typed-store-read-facts-20261010/candidate.serial.log,73,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,74,observation,text,BPF input=58 result=0 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,74,field,input,58
+u-typed-store-read-facts-20261010/candidate.serial.log,74,field,result,0
+u-typed-store-read-facts-20261010/candidate.serial.log,74,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,75,observation,text,BPF input=59 result=1 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,75,field,input,59
+u-typed-store-read-facts-20261010/candidate.serial.log,75,field,result,1
+u-typed-store-read-facts-20261010/candidate.serial.log,75,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,76,observation,text,BPF input=60 result=0 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,76,field,input,60
+u-typed-store-read-facts-20261010/candidate.serial.log,76,field,result,0
+u-typed-store-read-facts-20261010/candidate.serial.log,76,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,77,observation,text,BPF input=61 result=0 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,77,field,input,61
+u-typed-store-read-facts-20261010/candidate.serial.log,77,field,result,0
+u-typed-store-read-facts-20261010/candidate.serial.log,77,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,78,observation,text,BPF input=62 result=0 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,78,field,input,62
+u-typed-store-read-facts-20261010/candidate.serial.log,78,field,result,0
+u-typed-store-read-facts-20261010/candidate.serial.log,78,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,79,observation,text,BPF input=63 result=1 rc=0
+u-typed-store-read-facts-20261010/candidate.serial.log,79,field,input,63
+u-typed-store-read-facts-20261010/candidate.serial.log,79,field,result,1
+u-typed-store-read-facts-20261010/candidate.serial.log,79,field,rc,0
+u-typed-store-read-facts-20261010/candidate.serial.log,91,observation,text,FUNCTION file=invalid-global-typed-arg.o name=task_prio linkage=1
+u-typed-store-read-facts-20261010/candidate.serial.log,91,field,file,invalid-global-typed-arg.o
+u-typed-store-read-facts-20261010/candidate.serial.log,91,field,name,task_prio
+u-typed-store-read-facts-20261010/candidate.serial.log,91,field,linkage,1
+u-typed-store-read-facts-20261010/candidate.serial.log,92,observation,text,FUNCTION file=invalid-global-typed-arg.o name=control linkage=1
+u-typed-store-read-facts-20261010/candidate.serial.log,92,field,file,invalid-global-typed-arg.o
+u-typed-store-read-facts-20261010/candidate.serial.log,92,field,name,control
+u-typed-store-read-facts-20261010/candidate.serial.log,92,field,linkage,1
+u-typed-store-read-facts-20261010/candidate.serial.log,93,observation,text,libbpf: prog 'control': BPF program load failed: -EACCES
+u-typed-store-read-facts-20261010/candidate.serial.log,94,observation,text,libbpf: prog 'control': failed to load: -EACCES
+u-typed-store-read-facts-20261010/candidate.serial.log,95,observation,text,libbpf: failed to load object 'invalid-global-typed-arg.o'
+u-typed-store-read-facts-20261010/candidate.serial.log,96,observation,text,CASE file=invalid-global-typed-arg.o rc=-13 errno=13 fields=0 btf_fd=4
+u-typed-store-read-facts-20261010/candidate.serial.log,96,field,file,invalid-global-typed-arg.o
+u-typed-store-read-facts-20261010/candidate.serial.log,96,field,rc,-13
+u-typed-store-read-facts-20261010/candidate.serial.log,96,field,errno,13
+u-typed-store-read-facts-20261010/candidate.serial.log,96,field,fields,0
+u-typed-store-read-facts-20261010/candidate.serial.log,96,field,btf_fd,4
+u-typed-store-read-facts-20261010/candidate.serial.log,101,observation,text,libbpf: failed to load object 'list-write.o'
+u-typed-store-read-facts-20261010/candidate.serial.log,107,observation,text,libbpf: failed to load object 'list-untrusted.o'
+u-typed-store-read-facts-20261010/candidate.serial.log,113,observation,text,libbpf: failed to load object 'list-write-missing.o'
+u-typed-store-read-facts-20261010/candidate.serial.log,115,observation,text,MATRIX case=list-live admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-read-facts-20261010/candidate.serial.log,115,field,case,list-live
+u-typed-store-read-facts-20261010/candidate.serial.log,115,field,admitted,0
+u-typed-store-read-facts-20261010/candidate.serial.log,115,field,errno,13
+u-typed-store-read-facts-20261010/candidate.serial.log,115,field,btf_fd,3
+u-typed-store-read-facts-20261010/candidate.serial.log,115,field,executed,0
+u-typed-store-read-facts-20261010/candidate.serial.log,116,observation,text,MATRIX case=null admitted=1 errno=0 btf_fd=3 executed=0
+u-typed-store-read-facts-20261010/candidate.serial.log,116,field,case,null
+u-typed-store-read-facts-20261010/candidate.serial.log,116,field,admitted,1
+u-typed-store-read-facts-20261010/candidate.serial.log,116,field,errno,0
+u-typed-store-read-facts-20261010/candidate.serial.log,116,field,btf_fd,3
+u-typed-store-read-facts-20261010/candidate.serial.log,116,field,executed,0
+u-typed-store-read-facts-20261010/candidate.serial.log,117,observation,text,MATRIX case=scalar7 admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-read-facts-20261010/candidate.serial.log,117,field,case,scalar7
+u-typed-store-read-facts-20261010/candidate.serial.log,117,field,admitted,0
+u-typed-store-read-facts-20261010/candidate.serial.log,117,field,errno,13
+u-typed-store-read-facts-20261010/candidate.serial.log,117,field,btf_fd,3
+u-typed-store-read-facts-20261010/candidate.serial.log,117,field,executed,0
+u-typed-store-read-facts-20261010/candidate.serial.log,118,observation,text,MATRIX case=immediate7 admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-read-facts-20261010/candidate.serial.log,118,field,case,immediate7
+u-typed-store-read-facts-20261010/candidate.serial.log,118,field,admitted,0
+u-typed-store-read-facts-20261010/candidate.serial.log,118,field,errno,13
+u-typed-store-read-facts-20261010/candidate.serial.log,118,field,btf_fd,3
+u-typed-store-read-facts-20261010/candidate.serial.log,118,field,executed,0
+u-typed-store-read-facts-20261010/candidate.serial.log,119,observation,text,MATRIX case=atomic-add7 admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-read-facts-20261010/candidate.serial.log,119,field,case,atomic-add7
+u-typed-store-read-facts-20261010/candidate.serial.log,119,field,admitted,0
+u-typed-store-read-facts-20261010/candidate.serial.log,119,field,errno,13
+u-typed-store-read-facts-20261010/candidate.serial.log,119,field,btf_fd,3
+u-typed-store-read-facts-20261010/candidate.serial.log,119,field,executed,0
+u-typed-store-read-facts-20261010/candidate.serial.log,120,observation,text,MATRIX case=incompatible admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-read-facts-20261010/candidate.serial.log,120,field,case,incompatible
+u-typed-store-read-facts-20261010/candidate.serial.log,120,field,admitted,0
+u-typed-store-read-facts-20261010/candidate.serial.log,120,field,errno,13
+u-typed-store-read-facts-20261010/candidate.serial.log,120,field,btf_fd,3
+u-typed-store-read-facts-20261010/candidate.serial.log,120,field,executed,0
+u-typed-store-read-facts-20261010/candidate.serial.log,121,observation,text,MATRIX case=missing admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-read-facts-20261010/candidate.serial.log,121,field,case,missing
+u-typed-store-read-facts-20261010/candidate.serial.log,121,field,admitted,0
+u-typed-store-read-facts-20261010/candidate.serial.log,121,field,errno,13
+u-typed-store-read-facts-20261010/candidate.serial.log,121,field,btf_fd,3
+u-typed-store-read-facts-20261010/candidate.serial.log,121,field,executed,0
+u-typed-store-read-facts-20261010/candidate.serial.log,122,observation,text,MATRIX case=other-global admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-read-facts-20261010/candidate.serial.log,122,field,case,other-global
+u-typed-store-read-facts-20261010/candidate.serial.log,122,field,admitted,0
+u-typed-store-read-facts-20261010/candidate.serial.log,122,field,errno,13
+u-typed-store-read-facts-20261010/candidate.serial.log,122,field,btf_fd,3
+u-typed-store-read-facts-20261010/candidate.serial.log,122,field,executed,0
+u-typed-store-read-facts-20261010/candidate.serial.log,123,observation,text,MATRIX case=invalid-global-arg admitted=0 errno=22 btf_fd=3 executed=0
+u-typed-store-read-facts-20261010/candidate.serial.log,123,field,case,invalid-global-arg
+u-typed-store-read-facts-20261010/candidate.serial.log,123,field,admitted,0
+u-typed-store-read-facts-20261010/candidate.serial.log,123,field,errno,22
+u-typed-store-read-facts-20261010/candidate.serial.log,123,field,btf_fd,3
+u-typed-store-read-facts-20261010/candidate.serial.log,123,field,executed,0
+u-typed-store-read-facts-20261010/candidate.serial.log,124,observation,text,MATRIX case=partial-pointer admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-read-facts-20261010/candidate.serial.log,124,field,case,partial-pointer
+u-typed-store-read-facts-20261010/candidate.serial.log,124,field,admitted,0
+u-typed-store-read-facts-20261010/candidate.serial.log,124,field,errno,13
+u-typed-store-read-facts-20261010/candidate.serial.log,124,field,btf_fd,3
+u-typed-store-read-facts-20261010/candidate.serial.log,124,field,executed,0
+u-typed-store-read-facts-20261010/candidate.serial.log,125,observation,text,MATRIX case=percpu-address admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-read-facts-20261010/candidate.serial.log,125,field,case,percpu-address
+u-typed-store-read-facts-20261010/candidate.serial.log,125,field,admitted,0
+u-typed-store-read-facts-20261010/candidate.serial.log,125,field,errno,13
+u-typed-store-read-facts-20261010/candidate.serial.log,125,field,btf_fd,3
+u-typed-store-read-facts-20261010/candidate.serial.log,125,field,executed,0
+u-typed-store-read-facts-20261010/candidate.serial.log,126,observation,text,MATRIX case=live-rcu-publication admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-read-facts-20261010/candidate.serial.log,126,field,case,live-rcu-publication
+u-typed-store-read-facts-20261010/candidate.serial.log,126,field,admitted,0
+u-typed-store-read-facts-20261010/candidate.serial.log,126,field,errno,13
+u-typed-store-read-facts-20261010/candidate.serial.log,126,field,btf_fd,3
+u-typed-store-read-facts-20261010/candidate.serial.log,126,field,executed,0
+u-typed-store-read-facts-20261010/candidate.serial.log,127,observation,text,MATRIX case=expired-rcu admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-read-facts-20261010/candidate.serial.log,127,field,case,expired-rcu
+u-typed-store-read-facts-20261010/candidate.serial.log,127,field,admitted,0
+u-typed-store-read-facts-20261010/candidate.serial.log,127,field,errno,13
+u-typed-store-read-facts-20261010/candidate.serial.log,127,field,btf_fd,3
+u-typed-store-read-facts-20261010/candidate.serial.log,127,field,executed,0
+u-typed-store-read-facts-20261010/candidate.serial.log,128,observation,text,MATRIX case=live-reference-publication admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-read-facts-20261010/candidate.serial.log,128,field,case,live-reference-publication
+u-typed-store-read-facts-20261010/candidate.serial.log,128,field,admitted,0
+u-typed-store-read-facts-20261010/candidate.serial.log,128,field,errno,13
+u-typed-store-read-facts-20261010/candidate.serial.log,128,field,btf_fd,3
+u-typed-store-read-facts-20261010/candidate.serial.log,128,field,executed,0
+u-typed-store-read-facts-20261010/candidate.serial.log,129,observation,text,MATRIX case=expired-reference admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-read-facts-20261010/candidate.serial.log,129,field,case,expired-reference
+u-typed-store-read-facts-20261010/candidate.serial.log,129,field,admitted,0
+u-typed-store-read-facts-20261010/candidate.serial.log,129,field,errno,13
+u-typed-store-read-facts-20261010/candidate.serial.log,129,field,btf_fd,3
+u-typed-store-read-facts-20261010/candidate.serial.log,129,field,executed,0
+u-typed-store-read-facts-20261010/candidate.serial.log,130,observation,text,MATRIX case=null-nonnullable-group-leader admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-read-facts-20261010/candidate.serial.log,130,field,case,null-nonnullable-group-leader
+u-typed-store-read-facts-20261010/candidate.serial.log,130,field,admitted,0
+u-typed-store-read-facts-20261010/candidate.serial.log,130,field,errno,13
+u-typed-store-read-facts-20261010/candidate.serial.log,130,field,btf_fd,3
+u-typed-store-read-facts-20261010/candidate.serial.log,130,field,executed,0
+u-typed-store-read-facts-20261010/candidate.serial.log,131,observation,text,MATRIX case=null-nonnullable-real-parent admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-read-facts-20261010/candidate.serial.log,131,field,case,null-nonnullable-real-parent
+u-typed-store-read-facts-20261010/candidate.serial.log,131,field,admitted,0
+u-typed-store-read-facts-20261010/candidate.serial.log,131,field,errno,13
+u-typed-store-read-facts-20261010/candidate.serial.log,131,field,btf_fd,3
+u-typed-store-read-facts-20261010/candidate.serial.log,131,field,executed,0
+u-typed-store-read-facts-20261010/candidate.serial.log,133,observation,text,MATRIX case=null-nonnullable-cpus-ptr admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-read-facts-20261010/candidate.serial.log,133,field,case,null-nonnullable-cpus-ptr
+u-typed-store-read-facts-20261010/candidate.serial.log,133,field,admitted,0
+u-typed-store-read-facts-20261010/candidate.serial.log,133,field,errno,13
+u-typed-store-read-facts-20261010/candidate.serial.log,133,field,btf_fd,3
+u-typed-store-read-facts-20261010/candidate.serial.log,133,field,executed,0
+u-typed-store-read-facts-20261010/candidate.serial.log,134,observation,text,MATRIX case=immediate-null-nonnullable-group-leader admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-read-facts-20261010/candidate.serial.log,134,field,case,immediate-null-nonnullable-group-leader
+u-typed-store-read-facts-20261010/candidate.serial.log,134,field,admitted,0
+u-typed-store-read-facts-20261010/candidate.serial.log,134,field,errno,13
+u-typed-store-read-facts-20261010/candidate.serial.log,134,field,btf_fd,3
+u-typed-store-read-facts-20261010/candidate.serial.log,134,field,executed,0
+u-typed-store-read-facts-20261010/candidate.serial.log,135,observation,text,CALIBRATION mode=0 admitted=0 errno=13 executed=0
+u-typed-store-read-facts-20261010/candidate.serial.log,135,field,mode,0
+u-typed-store-read-facts-20261010/candidate.serial.log,135,field,admitted,0
+u-typed-store-read-facts-20261010/candidate.serial.log,135,field,errno,13
+u-typed-store-read-facts-20261010/candidate.serial.log,135,field,executed,0
+u-typed-store-read-facts-20261010/candidate.serial.log,136,observation,text,CALIBRATION mode=1 admitted=0 errno=13 executed=0
+u-typed-store-read-facts-20261010/candidate.serial.log,136,field,mode,1
+u-typed-store-read-facts-20261010/candidate.serial.log,136,field,admitted,0
+u-typed-store-read-facts-20261010/candidate.serial.log,136,field,errno,13
+u-typed-store-read-facts-20261010/candidate.serial.log,136,field,executed,0
+u-typed-store-read-facts-20261010/candidate.serial.log,137,observation,text,CALIBRATION mode=2 admitted=0 errno=13 executed=0
+u-typed-store-read-facts-20261010/candidate.serial.log,137,field,mode,2
+u-typed-store-read-facts-20261010/candidate.serial.log,137,field,admitted,0
+u-typed-store-read-facts-20261010/candidate.serial.log,137,field,errno,13
+u-typed-store-read-facts-20261010/candidate.serial.log,137,field,executed,0
+u-typed-store-read-facts-20261010/candidate.serial.log,138,observation,text,CALIBRATION mode=3 admitted=0 errno=13 executed=0
+u-typed-store-read-facts-20261010/candidate.serial.log,138,field,mode,3
+u-typed-store-read-facts-20261010/candidate.serial.log,138,field,admitted,0
+u-typed-store-read-facts-20261010/candidate.serial.log,138,field,errno,13
+u-typed-store-read-facts-20261010/candidate.serial.log,138,field,executed,0
+u-typed-store-read-facts-20261010/candidate.serial.log,139,observation,text,CALIBRATION current_task_slot admitted=0 errno=13 executed=0
+u-typed-store-read-facts-20261010/candidate.serial.log,139,field,admitted,0
+u-typed-store-read-facts-20261010/candidate.serial.log,139,field,errno,13
+u-typed-store-read-facts-20261010/candidate.serial.log,139,field,executed,0
+u-typed-store-read-facts-20261010/candidate.serial.log,140,observation,text,CALIBRATION scalar_slot=cpu_number write=0 admitted=1 errno=0 executed=0
+u-typed-store-read-facts-20261010/candidate.serial.log,140,field,scalar_slot,cpu_number
+u-typed-store-read-facts-20261010/candidate.serial.log,140,field,write,0
+u-typed-store-read-facts-20261010/candidate.serial.log,140,field,admitted,1
+u-typed-store-read-facts-20261010/candidate.serial.log,140,field,errno,0
+u-typed-store-read-facts-20261010/candidate.serial.log,140,field,executed,0
+u-typed-store-read-facts-20261010/candidate.serial.log,141,observation,text,CALIBRATION scalar_slot=cpu_number write=1 admitted=0 errno=13 executed=0
+u-typed-store-read-facts-20261010/candidate.serial.log,141,field,scalar_slot,cpu_number
+u-typed-store-read-facts-20261010/candidate.serial.log,141,field,write,1
+u-typed-store-read-facts-20261010/candidate.serial.log,141,field,admitted,0
+u-typed-store-read-facts-20261010/candidate.serial.log,141,field,errno,13
+u-typed-store-read-facts-20261010/candidate.serial.log,141,field,executed,0
+u-typed-store-read-facts-20261010/candidate.serial.log,142,observation,text,CALIBRATION scalar_slot=this_cpu_off write=0 admitted=1 errno=0 executed=0
+u-typed-store-read-facts-20261010/candidate.serial.log,142,field,scalar_slot,this_cpu_off
+u-typed-store-read-facts-20261010/candidate.serial.log,142,field,write,0
+u-typed-store-read-facts-20261010/candidate.serial.log,142,field,admitted,1
+u-typed-store-read-facts-20261010/candidate.serial.log,142,field,errno,0
+u-typed-store-read-facts-20261010/candidate.serial.log,142,field,executed,0
+u-typed-store-read-facts-20261010/candidate.serial.log,143,observation,text,CALIBRATION scalar_slot=this_cpu_off write=1 admitted=0 errno=13 executed=0
+u-typed-store-read-facts-20261010/candidate.serial.log,143,field,scalar_slot,this_cpu_off
+u-typed-store-read-facts-20261010/candidate.serial.log,143,field,write,1
+u-typed-store-read-facts-20261010/candidate.serial.log,143,field,admitted,0
+u-typed-store-read-facts-20261010/candidate.serial.log,143,field,errno,13
+u-typed-store-read-facts-20261010/candidate.serial.log,143,field,executed,0
+u-typed-store-read-facts-20261010/candidate.serial.log,144,observation,text,CALIBRATION scalar_slot=percpu_struct write=0 admitted=1 errno=0 executed=0
+u-typed-store-read-facts-20261010/candidate.serial.log,144,field,scalar_slot,percpu_struct
+u-typed-store-read-facts-20261010/candidate.serial.log,144,field,write,0
+u-typed-store-read-facts-20261010/candidate.serial.log,144,field,admitted,1
+u-typed-store-read-facts-20261010/candidate.serial.log,144,field,errno,0
+u-typed-store-read-facts-20261010/candidate.serial.log,144,field,executed,0
+u-typed-store-read-facts-20261010/candidate.serial.log,145,observation,text,CALIBRATION scalar_slot=percpu_struct write=1 admitted=0 errno=13 executed=0
+u-typed-store-read-facts-20261010/candidate.serial.log,145,field,scalar_slot,percpu_struct
+u-typed-store-read-facts-20261010/candidate.serial.log,145,field,write,1
+u-typed-store-read-facts-20261010/candidate.serial.log,145,field,admitted,0
+u-typed-store-read-facts-20261010/candidate.serial.log,145,field,errno,13
+u-typed-store-read-facts-20261010/candidate.serial.log,145,field,executed,0
+u-typed-store-read-facts-20261010/summary.json,0,json,cases.length,40
+u-typed-store-read-facts-20261010/summary.json,0,json,cases[0],CASE file=chain-trusted.o rc=0 errno=0 fields=0 btf_fd=4
+u-typed-store-read-facts-20261010/summary.json,0,json,cases[1],CASE file=chain-untrusted.o rc=0 errno=0 fields=0 btf_fd=4
+u-typed-store-read-facts-20261010/summary.json,0,json,cases[2],CASE file=current-task.o rc=0 errno=0 fields=0 btf_fd=4
+u-typed-store-read-facts-20261010/summary.json,0,json,cases[3],CASE file=global-trusted.o rc=0 errno=0 fields=0 btf_fd=4
+u-typed-store-read-facts-20261010/summary.json,0,json,cases[4],CASE file=global-untrusted.o rc=0 errno=0 fields=0 btf_fd=4
+u-typed-store-read-facts-20261010/summary.json,0,json,cases[5],CASE file=invalid-global-typed-arg.o rc=-13 errno=13 fields=0 btf_fd=4
+u-typed-store-read-facts-20261010/summary.json,0,json,cases[6],CASE file=list-write.o rc=-13 errno=13 fields=8 btf_fd=4
+u-typed-store-read-facts-20261010/summary.json,0,json,cases[7],CASE file=list-untrusted.o rc=-13 errno=13 fields=8 btf_fd=4
+u-typed-store-read-facts-20261010/summary.json,0,json,cases[8],CASE file=list-write-missing.o rc=-13 errno=13 fields=0 btf_fd=3
+u-typed-store-read-facts-20261010/summary.json,0,json,cases[9],MATRIX case=list-live admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-read-facts-20261010/summary.json,0,json,cases[10],MATRIX case=null admitted=1 errno=0 btf_fd=3 executed=0
+u-typed-store-read-facts-20261010/summary.json,0,json,cases[11],MATRIX case=scalar7 admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-read-facts-20261010/summary.json,0,json,cases[12],MATRIX case=immediate7 admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-read-facts-20261010/summary.json,0,json,cases[13],MATRIX case=atomic-add7 admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-read-facts-20261010/summary.json,0,json,cases[14],MATRIX case=incompatible admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-read-facts-20261010/summary.json,0,json,cases[15],MATRIX case=missing admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-read-facts-20261010/summary.json,0,json,cases[16],MATRIX case=other-global admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-read-facts-20261010/summary.json,0,json,cases[17],MATRIX case=invalid-global-arg admitted=0 errno=22 btf_fd=3 executed=0
+u-typed-store-read-facts-20261010/summary.json,0,json,cases[18],MATRIX case=partial-pointer admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-read-facts-20261010/summary.json,0,json,cases[19],MATRIX case=percpu-address admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-read-facts-20261010/summary.json,0,json,cases[20],MATRIX case=live-rcu-publication admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-read-facts-20261010/summary.json,0,json,cases[21],MATRIX case=expired-rcu admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-read-facts-20261010/summary.json,0,json,cases[22],MATRIX case=live-reference-publication admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-read-facts-20261010/summary.json,0,json,cases[23],MATRIX case=expired-reference admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-read-facts-20261010/summary.json,0,json,cases[24],MATRIX case=null-nonnullable-group-leader admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-read-facts-20261010/summary.json,0,json,cases[25],MATRIX case=null-nonnullable-real-parent admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-read-facts-20261010/summary.json,0,json,cases[26],MATRIX case=null-nonnullable-cgroups prerequisite_missing=1
+u-typed-store-read-facts-20261010/summary.json,0,json,cases[27],MATRIX case=null-nonnullable-cpus-ptr admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-read-facts-20261010/summary.json,0,json,cases[28],MATRIX case=immediate-null-nonnullable-group-leader admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-read-facts-20261010/summary.json,0,json,cases[29],CALIBRATION mode=0 admitted=0 errno=13 executed=0
+u-typed-store-read-facts-20261010/summary.json,0,json,cases[30],CALIBRATION mode=1 admitted=0 errno=13 executed=0
+u-typed-store-read-facts-20261010/summary.json,0,json,cases[31],CALIBRATION mode=2 admitted=0 errno=13 executed=0
+u-typed-store-read-facts-20261010/summary.json,0,json,cases[32],CALIBRATION mode=3 admitted=0 errno=13 executed=0
+u-typed-store-read-facts-20261010/summary.json,0,json,cases[33],CALIBRATION current_task_slot admitted=0 errno=13 executed=0
+u-typed-store-read-facts-20261010/summary.json,0,json,cases[34],CALIBRATION scalar_slot=cpu_number write=0 admitted=1 errno=0 executed=0
+u-typed-store-read-facts-20261010/summary.json,0,json,cases[35],CALIBRATION scalar_slot=cpu_number write=1 admitted=0 errno=13 executed=0
+u-typed-store-read-facts-20261010/summary.json,0,json,cases[36],CALIBRATION scalar_slot=this_cpu_off write=0 admitted=1 errno=0 executed=0
+u-typed-store-read-facts-20261010/summary.json,0,json,cases[37],CALIBRATION scalar_slot=this_cpu_off write=1 admitted=0 errno=13 executed=0
+u-typed-store-read-facts-20261010/summary.json,0,json,cases[38],CALIBRATION scalar_slot=percpu_struct write=0 admitted=1 errno=0 executed=0
+u-typed-store-read-facts-20261010/summary.json,0,json,cases[39],CALIBRATION scalar_slot=percpu_struct write=1 admitted=0 errno=13 executed=0
+u-typed-store-read-facts-20261010/summary.json,0,json,function_btf.length,18
+u-typed-store-read-facts-20261010/summary.json,0,json,function_btf[0],FUNCTION file=chain-trusted.o name=device_is_bound linkage=1
+u-typed-store-read-facts-20261010/summary.json,0,json,function_btf[1],FUNCTION file=chain-trusted.o name=control linkage=1
+u-typed-store-read-facts-20261010/summary.json,0,json,function_btf[2],FUNCTION file=chain-untrusted.o name=device_is_bound linkage=1
+u-typed-store-read-facts-20261010/summary.json,0,json,function_btf[3],FUNCTION file=chain-untrusted.o name=control linkage=1
+u-typed-store-read-facts-20261010/summary.json,0,json,function_btf[4],FUNCTION file=current-task.o name=task_prio linkage=1
+u-typed-store-read-facts-20261010/summary.json,0,json,function_btf[5],FUNCTION file=current-task.o name=control linkage=1
+u-typed-store-read-facts-20261010/summary.json,0,json,function_btf[6],FUNCTION file=global-trusted.o name=task_prio linkage=1
+u-typed-store-read-facts-20261010/summary.json,0,json,function_btf[7],FUNCTION file=global-trusted.o name=control linkage=1
+u-typed-store-read-facts-20261010/summary.json,0,json,function_btf[8],FUNCTION file=global-untrusted.o name=task_prio linkage=1
+u-typed-store-read-facts-20261010/summary.json,0,json,function_btf[9],FUNCTION file=global-untrusted.o name=control linkage=1
+u-typed-store-read-facts-20261010/summary.json,0,json,function_btf[10],FUNCTION file=invalid-global-typed-arg.o name=task_prio linkage=1
+u-typed-store-read-facts-20261010/summary.json,0,json,function_btf[11],FUNCTION file=invalid-global-typed-arg.o name=control linkage=1
+u-typed-store-read-facts-20261010/summary.json,0,json,function_btf[12],FUNCTION file=list-write.o name=__bpf_lru_node_move_to_free linkage=1
+u-typed-store-read-facts-20261010/summary.json,0,json,function_btf[13],FUNCTION file=list-write.o name=control linkage=1
+u-typed-store-read-facts-20261010/summary.json,0,json,function_btf[14],FUNCTION file=list-untrusted.o name=__bpf_lru_node_move_to_free linkage=1
+u-typed-store-read-facts-20261010/summary.json,0,json,function_btf[15],FUNCTION file=list-untrusted.o name=control linkage=1
+u-typed-store-read-facts-20261010/summary.json,0,json,function_btf[16],FUNCTION file=list-write-missing.o name=__bpf_lru_node_move_to_free linkage=1
+u-typed-store-read-facts-20261010/summary.json,0,json,function_btf[17],FUNCTION file=list-write-missing.o name=control linkage=1
+u-typed-store-read-facts-20261010/summary.json,0,json,native_cases,64
+u-typed-store-read-facts-20261010/summary.json,0,json,bpf_cases,64
+u-typed-store-read-facts-20261010/summary.json,0,json,differential_match,true
+u-typed-store-read-facts-20261010/summary.json,0,json,compilation_failures.length,0
+u-typed-store-read-facts-20261010/summary.json,0,json,canonical,/workspaces/canonical/20261006-2d3e88d9f
+u-typed-store-read-facts-20261010/summary.json,0,json,candidate_image,/workspaces/repository/.build/u-typed-store-read-facts-kernel/arch/x86/boot/bzImage
+u-typed-store-read-facts-20261010/summary.json,0,json,candidate_sha256,56ad7ed824409748a4ea9a664464125d36e528920a0f540cfb8f4975089d5250
+u-typed-store-read-facts-20261010/summary.json,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-typed-store-read-facts-20261010/summary.json,0,json,vcpus,4
+u-typed-store-read-facts-20261010/summary.json,0,json,verifier_rules_changed,true
+u-typed-store-read-facts-20261010/summary.json,0,json,limits_changed,false
+u-typed-store-read-facts-20261010/summary.json,0,json,scope,fail-closed generic pointer-store candidate; independent source globals; read differential only
+u-typed-store-read-facts-20261010/source-describe.log,1,observation,text,"{""call_parameters"":4,""container_relations"":0,""field_accesses"":17,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":17,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+u-typed-store-read-facts-20261010.tar.gz:artifact-counts,0,json,regular_files,60
+u-typed-store-read-facts-20261010.tar.gz:artifact-counts,0,json,member_bytes,106613951
+u-typed-store-read-facts-20261010.tar.gz:artifact-counts,0,json,extensions..log,47
+u-typed-store-read-facts-20261010.tar.gz:artifact-counts,0,json,extensions..json,6
+u-typed-store-read-facts-20261010.tar.gz:artifact-counts,0,json,extensions..patch,2
+u-typed-store-read-facts-20261010.tar.gz:artifact-counts,0,json,extensions..config,1
+u-typed-store-read-facts-20261010.tar.gz:artifact-counts,0,json,extensions..txt,2
+u-typed-store-read-facts-20261010.tar.gz:artifact-counts,0,json,extensions..cpp,1
+u-typed-store-read-facts-20261010.tar.gz:artifact-counts,0,json,extensions..gz,1

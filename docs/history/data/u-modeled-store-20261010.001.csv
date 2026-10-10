@@ -1,0 +1,414 @@
+member,line_in_preview,record,key,value
+u-modeled-store-20261010/native.serial.log,11,observation,text,NATIVE input=0 result=0
+u-modeled-store-20261010/native.serial.log,11,field,input,0
+u-modeled-store-20261010/native.serial.log,11,field,result,0
+u-modeled-store-20261010/native.serial.log,12,observation,text,NATIVE input=1 result=0
+u-modeled-store-20261010/native.serial.log,12,field,input,1
+u-modeled-store-20261010/native.serial.log,12,field,result,0
+u-modeled-store-20261010/native.serial.log,13,observation,text,NATIVE input=2 result=0
+u-modeled-store-20261010/native.serial.log,13,field,input,2
+u-modeled-store-20261010/native.serial.log,13,field,result,0
+u-modeled-store-20261010/native.serial.log,14,observation,text,NATIVE input=3 result=1
+u-modeled-store-20261010/native.serial.log,14,field,input,3
+u-modeled-store-20261010/native.serial.log,14,field,result,1
+u-modeled-store-20261010/native.serial.log,15,observation,text,NATIVE input=4 result=0
+u-modeled-store-20261010/native.serial.log,15,field,input,4
+u-modeled-store-20261010/native.serial.log,15,field,result,0
+u-modeled-store-20261010/native.serial.log,16,observation,text,NATIVE input=5 result=0
+u-modeled-store-20261010/native.serial.log,16,field,input,5
+u-modeled-store-20261010/native.serial.log,16,field,result,0
+u-modeled-store-20261010/native.serial.log,17,observation,text,NATIVE input=6 result=0
+u-modeled-store-20261010/native.serial.log,17,field,input,6
+u-modeled-store-20261010/native.serial.log,17,field,result,0
+u-modeled-store-20261010/native.serial.log,18,observation,text,NATIVE input=7 result=1
+u-modeled-store-20261010/native.serial.log,18,field,input,7
+u-modeled-store-20261010/native.serial.log,18,field,result,1
+u-modeled-store-20261010/native.serial.log,19,observation,text,NATIVE input=8 result=0
+u-modeled-store-20261010/native.serial.log,19,field,input,8
+u-modeled-store-20261010/native.serial.log,19,field,result,0
+u-modeled-store-20261010/native.serial.log,20,observation,text,NATIVE input=9 result=0
+u-modeled-store-20261010/native.serial.log,20,field,input,9
+u-modeled-store-20261010/native.serial.log,20,field,result,0
+u-modeled-store-20261010/native.serial.log,21,observation,text,NATIVE input=10 result=0
+u-modeled-store-20261010/native.serial.log,21,field,input,10
+u-modeled-store-20261010/native.serial.log,21,field,result,0
+u-modeled-store-20261010/native.serial.log,22,observation,text,NATIVE input=11 result=1
+u-modeled-store-20261010/native.serial.log,22,field,input,11
+u-modeled-store-20261010/native.serial.log,22,field,result,1
+u-modeled-store-20261010/native.serial.log,23,observation,text,NATIVE input=12 result=0
+u-modeled-store-20261010/native.serial.log,23,field,input,12
+u-modeled-store-20261010/native.serial.log,23,field,result,0
+u-modeled-store-20261010/native.serial.log,24,observation,text,NATIVE input=13 result=0
+u-modeled-store-20261010/native.serial.log,24,field,input,13
+u-modeled-store-20261010/native.serial.log,24,field,result,0
+u-modeled-store-20261010/native.serial.log,25,observation,text,NATIVE input=14 result=0
+u-modeled-store-20261010/native.serial.log,25,field,input,14
+u-modeled-store-20261010/native.serial.log,25,field,result,0
+u-modeled-store-20261010/native.serial.log,26,observation,text,NATIVE input=15 result=1
+u-modeled-store-20261010/native.serial.log,26,field,input,15
+u-modeled-store-20261010/native.serial.log,26,field,result,1
+u-modeled-store-20261010/native.serial.log,27,observation,text,NATIVE input=16 result=0
+u-modeled-store-20261010/native.serial.log,27,field,input,16
+u-modeled-store-20261010/native.serial.log,27,field,result,0
+u-modeled-store-20261010/native.serial.log,28,observation,text,NATIVE input=17 result=0
+u-modeled-store-20261010/native.serial.log,28,field,input,17
+u-modeled-store-20261010/native.serial.log,28,field,result,0
+u-modeled-store-20261010/native.serial.log,29,observation,text,NATIVE input=18 result=0
+u-modeled-store-20261010/native.serial.log,29,field,input,18
+u-modeled-store-20261010/native.serial.log,29,field,result,0
+u-modeled-store-20261010/native.serial.log,30,observation,text,NATIVE input=19 result=1
+u-modeled-store-20261010/native.serial.log,30,field,input,19
+u-modeled-store-20261010/native.serial.log,30,field,result,1
+u-modeled-store-20261010/native.serial.log,31,observation,text,NATIVE input=20 result=0
+u-modeled-store-20261010/native.serial.log,31,field,input,20
+u-modeled-store-20261010/native.serial.log,31,field,result,0
+u-modeled-store-20261010/native.serial.log,32,observation,text,NATIVE input=21 result=0
+u-modeled-store-20261010/native.serial.log,32,field,input,21
+u-modeled-store-20261010/native.serial.log,32,field,result,0
+u-modeled-store-20261010/native.serial.log,33,observation,text,NATIVE input=22 result=0
+u-modeled-store-20261010/native.serial.log,33,field,input,22
+u-modeled-store-20261010/native.serial.log,33,field,result,0
+u-modeled-store-20261010/native.serial.log,34,observation,text,NATIVE input=23 result=1
+u-modeled-store-20261010/native.serial.log,34,field,input,23
+u-modeled-store-20261010/native.serial.log,34,field,result,1
+u-modeled-store-20261010/native.serial.log,35,observation,text,NATIVE input=24 result=0
+u-modeled-store-20261010/native.serial.log,35,field,input,24
+u-modeled-store-20261010/native.serial.log,35,field,result,0
+u-modeled-store-20261010/native.serial.log,36,observation,text,NATIVE input=25 result=0
+u-modeled-store-20261010/native.serial.log,36,field,input,25
+u-modeled-store-20261010/native.serial.log,36,field,result,0
+u-modeled-store-20261010/native.serial.log,37,observation,text,NATIVE input=26 result=0
+u-modeled-store-20261010/native.serial.log,37,field,input,26
+u-modeled-store-20261010/native.serial.log,37,field,result,0
+u-modeled-store-20261010/native.serial.log,38,observation,text,NATIVE input=27 result=1
+u-modeled-store-20261010/native.serial.log,38,field,input,27
+u-modeled-store-20261010/native.serial.log,38,field,result,1
+u-modeled-store-20261010/native.serial.log,39,observation,text,NATIVE input=28 result=0
+u-modeled-store-20261010/native.serial.log,39,field,input,28
+u-modeled-store-20261010/native.serial.log,39,field,result,0
+u-modeled-store-20261010/native.serial.log,40,observation,text,NATIVE input=29 result=0
+u-modeled-store-20261010/native.serial.log,40,field,input,29
+u-modeled-store-20261010/native.serial.log,40,field,result,0
+u-modeled-store-20261010/native.serial.log,41,observation,text,NATIVE input=30 result=0
+u-modeled-store-20261010/native.serial.log,41,field,input,30
+u-modeled-store-20261010/native.serial.log,41,field,result,0
+u-modeled-store-20261010/native.serial.log,42,observation,text,NATIVE input=31 result=1
+u-modeled-store-20261010/native.serial.log,42,field,input,31
+u-modeled-store-20261010/native.serial.log,42,field,result,1
+u-modeled-store-20261010/native.serial.log,43,observation,text,NATIVE input=32 result=0
+u-modeled-store-20261010/native.serial.log,43,field,input,32
+u-modeled-store-20261010/native.serial.log,43,field,result,0
+u-modeled-store-20261010/native.serial.log,44,observation,text,NATIVE input=33 result=0
+u-modeled-store-20261010/native.serial.log,44,field,input,33
+u-modeled-store-20261010/native.serial.log,44,field,result,0
+u-modeled-store-20261010/native.serial.log,45,observation,text,NATIVE input=34 result=0
+u-modeled-store-20261010/native.serial.log,45,field,input,34
+u-modeled-store-20261010/native.serial.log,45,field,result,0
+u-modeled-store-20261010/native.serial.log,46,observation,text,NATIVE input=35 result=1
+u-modeled-store-20261010/native.serial.log,46,field,input,35
+u-modeled-store-20261010/native.serial.log,46,field,result,1
+u-modeled-store-20261010/native.serial.log,47,observation,text,NATIVE input=36 result=0
+u-modeled-store-20261010/native.serial.log,47,field,input,36
+u-modeled-store-20261010/native.serial.log,47,field,result,0
+u-modeled-store-20261010/native.serial.log,48,observation,text,NATIVE input=37 result=0
+u-modeled-store-20261010/native.serial.log,48,field,input,37
+u-modeled-store-20261010/native.serial.log,48,field,result,0
+u-modeled-store-20261010/native.serial.log,49,observation,text,NATIVE input=38 result=0
+u-modeled-store-20261010/native.serial.log,49,field,input,38
+u-modeled-store-20261010/native.serial.log,49,field,result,0
+u-modeled-store-20261010/native.serial.log,50,observation,text,NATIVE input=39 result=1
+u-modeled-store-20261010/native.serial.log,50,field,input,39
+u-modeled-store-20261010/native.serial.log,50,field,result,1
+u-modeled-store-20261010/native.serial.log,51,observation,text,NATIVE input=40 result=0
+u-modeled-store-20261010/native.serial.log,51,field,input,40
+u-modeled-store-20261010/native.serial.log,51,field,result,0
+u-modeled-store-20261010/native.serial.log,52,observation,text,NATIVE input=41 result=0
+u-modeled-store-20261010/native.serial.log,52,field,input,41
+u-modeled-store-20261010/native.serial.log,52,field,result,0
+u-modeled-store-20261010/native.serial.log,53,observation,text,NATIVE input=42 result=0
+u-modeled-store-20261010/native.serial.log,53,field,input,42
+u-modeled-store-20261010/native.serial.log,53,field,result,0
+u-modeled-store-20261010/native.serial.log,54,observation,text,NATIVE input=43 result=1
+u-modeled-store-20261010/native.serial.log,54,field,input,43
+u-modeled-store-20261010/native.serial.log,54,field,result,1
+u-modeled-store-20261010/native.serial.log,55,observation,text,NATIVE input=44 result=0
+u-modeled-store-20261010/native.serial.log,55,field,input,44
+u-modeled-store-20261010/native.serial.log,55,field,result,0
+u-modeled-store-20261010/native.serial.log,56,observation,text,NATIVE input=45 result=0
+u-modeled-store-20261010/native.serial.log,56,field,input,45
+u-modeled-store-20261010/native.serial.log,56,field,result,0
+u-modeled-store-20261010/native.serial.log,57,observation,text,NATIVE input=46 result=0
+u-modeled-store-20261010/native.serial.log,57,field,input,46
+u-modeled-store-20261010/native.serial.log,57,field,result,0
+u-modeled-store-20261010/native.serial.log,58,observation,text,NATIVE input=47 result=1
+u-modeled-store-20261010/native.serial.log,58,field,input,47
+u-modeled-store-20261010/native.serial.log,58,field,result,1
+u-modeled-store-20261010/native.serial.log,59,observation,text,NATIVE input=48 result=0
+u-modeled-store-20261010/native.serial.log,59,field,input,48
+u-modeled-store-20261010/native.serial.log,59,field,result,0
+u-modeled-store-20261010/native.serial.log,60,observation,text,NATIVE input=49 result=0
+u-modeled-store-20261010/native.serial.log,60,field,input,49
+u-modeled-store-20261010/native.serial.log,60,field,result,0
+u-modeled-store-20261010/native.serial.log,61,observation,text,NATIVE input=50 result=0
+u-modeled-store-20261010/native.serial.log,61,field,input,50
+u-modeled-store-20261010/native.serial.log,61,field,result,0
+u-modeled-store-20261010/native.serial.log,62,observation,text,NATIVE input=51 result=1
+u-modeled-store-20261010/native.serial.log,62,field,input,51
+u-modeled-store-20261010/native.serial.log,62,field,result,1
+u-modeled-store-20261010/native.serial.log,63,observation,text,NATIVE input=52 result=0
+u-modeled-store-20261010/native.serial.log,63,field,input,52
+u-modeled-store-20261010/native.serial.log,63,field,result,0
+u-modeled-store-20261010/native.serial.log,64,observation,text,NATIVE input=53 result=0
+u-modeled-store-20261010/native.serial.log,64,field,input,53
+u-modeled-store-20261010/native.serial.log,64,field,result,0
+u-modeled-store-20261010/native.serial.log,65,observation,text,NATIVE input=54 result=0
+u-modeled-store-20261010/native.serial.log,65,field,input,54
+u-modeled-store-20261010/native.serial.log,65,field,result,0
+u-modeled-store-20261010/native.serial.log,66,observation,text,NATIVE input=55 result=1
+u-modeled-store-20261010/native.serial.log,66,field,input,55
+u-modeled-store-20261010/native.serial.log,66,field,result,1
+u-modeled-store-20261010/native.serial.log,67,observation,text,NATIVE input=56 result=0
+u-modeled-store-20261010/native.serial.log,67,field,input,56
+u-modeled-store-20261010/native.serial.log,67,field,result,0
+u-modeled-store-20261010/native.serial.log,68,observation,text,NATIVE input=57 result=0
+u-modeled-store-20261010/native.serial.log,68,field,input,57
+u-modeled-store-20261010/native.serial.log,68,field,result,0
+u-modeled-store-20261010/native.serial.log,69,observation,text,NATIVE input=58 result=0
+u-modeled-store-20261010/native.serial.log,69,field,input,58
+u-modeled-store-20261010/native.serial.log,69,field,result,0
+u-modeled-store-20261010/native.serial.log,70,observation,text,NATIVE input=59 result=1
+u-modeled-store-20261010/native.serial.log,70,field,input,59
+u-modeled-store-20261010/native.serial.log,70,field,result,1
+u-modeled-store-20261010/native.serial.log,71,observation,text,NATIVE input=60 result=0
+u-modeled-store-20261010/native.serial.log,71,field,input,60
+u-modeled-store-20261010/native.serial.log,71,field,result,0
+u-modeled-store-20261010/native.serial.log,72,observation,text,NATIVE input=61 result=0
+u-modeled-store-20261010/native.serial.log,72,field,input,61
+u-modeled-store-20261010/native.serial.log,72,field,result,0
+u-modeled-store-20261010/native.serial.log,73,observation,text,NATIVE input=62 result=0
+u-modeled-store-20261010/native.serial.log,73,field,input,62
+u-modeled-store-20261010/native.serial.log,73,field,result,0
+u-modeled-store-20261010/native.serial.log,74,observation,text,NATIVE input=63 result=1
+u-modeled-store-20261010/native.serial.log,74,field,input,63
+u-modeled-store-20261010/native.serial.log,74,field,result,1
+u-modeled-store-20261010/commands.json,0,json,.length,9
+u-modeled-store-20261010/commands.json,0,json,[0].label,source-describe
+u-modeled-store-20261010/commands.json,0,json,[0].argv.length,7
+u-modeled-store-20261010/commands.json,0,json,[0].argv[0],opt-18
+u-modeled-store-20261010/commands.json,0,json,[0].argv[1],-load-pass-plugin
+u-modeled-store-20261010/commands.json,0,json,[0].argv[2],/workspaces/repository/.build/u-modeled-store-control/types.so
+u-modeled-store-20261010/commands.json,0,json,[0].argv[3],-passes=ebpfos-btf-types
+u-modeled-store-20261010/commands.json,0,json,[0].argv[4],/workspaces/repository/.build/u-modeled-store-control/selected.source.bc
+u-modeled-store-20261010/commands.json,0,json,[0].argv[5],-o
+u-modeled-store-20261010/commands.json,0,json,[0].argv[6],/workspaces/repository/.build/u-modeled-store-control/selected.described.bc
+u-modeled-store-20261010/commands.json,0,json,[0].rc,0
+u-modeled-store-20261010/commands.json,0,json,[1].label,chain-trusted-fields
+u-modeled-store-20261010/commands.json,0,json,[1].argv.length,5
+u-modeled-store-20261010/commands.json,0,json,[1].argv[0],/workspaces/repository/.build/u-modeled-store-control/prepare
+u-modeled-store-20261010/commands.json,0,json,[1].argv[1],/workspaces/repository/.build/u-modeled-store-control/selected.described.bc
+u-modeled-store-20261010/commands.json,0,json,[1].argv[2],device_is_bound
+u-modeled-store-20261010/commands.json,0,json,[1].argv[3],fields
+u-modeled-store-20261010/commands.json,0,json,[1].argv[4],/workspaces/repository/.build/u-modeled-store-control/chain-trusted.fields
+u-modeled-store-20261010/commands.json,0,json,[1].rc,0
+u-modeled-store-20261010/commands.json,0,json,[2].label,chain-untrusted-fields
+u-modeled-store-20261010/commands.json,0,json,[2].argv.length,5
+u-modeled-store-20261010/commands.json,0,json,[2].argv[0],/workspaces/repository/.build/u-modeled-store-control/prepare
+u-modeled-store-20261010/commands.json,0,json,[2].argv[1],/workspaces/repository/.build/u-modeled-store-control/selected.described.bc
+u-modeled-store-20261010/commands.json,0,json,[2].argv[2],device_is_bound
+u-modeled-store-20261010/commands.json,0,json,[2].argv[3],fields
+u-modeled-store-20261010/commands.json,0,json,[2].argv[4],/workspaces/repository/.build/u-modeled-store-control/chain-untrusted.fields
+u-modeled-store-20261010/commands.json,0,json,[2].rc,0
+u-modeled-store-20261010/commands.json,0,json,[3].label,current-task-fields
+u-modeled-store-20261010/commands.json,0,json,[3].argv.length,5
+u-modeled-store-20261010/commands.json,0,json,[3].argv[0],/workspaces/repository/.build/u-modeled-store-control/prepare
+u-modeled-store-20261010/commands.json,0,json,[3].argv[1],/workspaces/repository/.build/u-modeled-store-control/selected.described.bc
+u-modeled-store-20261010/commands.json,0,json,[3].argv[2],task_prio
+u-modeled-store-20261010/commands.json,0,json,[3].argv[3],fields
+u-modeled-store-20261010/commands.json,0,json,[3].argv[4],/workspaces/repository/.build/u-modeled-store-control/current-task.fields
+u-modeled-store-20261010/commands.json,0,json,[3].rc,0
+u-modeled-store-20261010/commands.json,0,json,[4].label,global-trusted-fields
+u-modeled-store-20261010/commands.json,0,json,[4].argv.length,5
+u-modeled-store-20261010/commands.json,0,json,[4].argv[0],/workspaces/repository/.build/u-modeled-store-control/prepare
+u-modeled-store-20261010/commands.json,0,json,[4].argv[1],/workspaces/repository/.build/u-modeled-store-control/selected.described.bc
+u-modeled-store-20261010/commands.json,0,json,[4].argv[2],task_prio
+u-modeled-store-20261010/commands.json,0,json,[4].argv[3],fields
+u-modeled-store-20261010/commands.json,0,json,[4].argv[4],/workspaces/repository/.build/u-modeled-store-control/global-trusted.fields
+u-modeled-store-20261010/commands.json,0,json,[4].rc,0
+u-modeled-store-20261010/commands.json,0,json,[5].label,global-untrusted-fields
+u-modeled-store-20261010/commands.json,0,json,[5].argv.length,5
+u-modeled-store-20261010/commands.json,0,json,[5].argv[0],/workspaces/repository/.build/u-modeled-store-control/prepare
+u-modeled-store-20261010/commands.json,0,json,[5].argv[1],/workspaces/repository/.build/u-modeled-store-control/selected.described.bc
+u-modeled-store-20261010/commands.json,0,json,[5].argv[2],task_prio
+u-modeled-store-20261010/commands.json,0,json,[5].argv[3],fields
+u-modeled-store-20261010/commands.json,0,json,[5].argv[4],/workspaces/repository/.build/u-modeled-store-control/global-untrusted.fields
+u-modeled-store-20261010/commands.json,0,json,[5].rc,0
+u-modeled-store-20261010/commands.json,0,json,[6].label,invalid-global-typed-arg-fields
+u-modeled-store-20261010/commands.json,0,json,[6].argv.length,5
+u-modeled-store-20261010/commands.json,0,json,[6].argv[0],/workspaces/repository/.build/u-modeled-store-control/prepare
+u-modeled-store-20261010/commands.json,0,json,[6].argv[1],/workspaces/repository/.build/u-modeled-store-control/selected.described.bc
+u-modeled-store-20261010/commands.json,0,json,[6].argv[2],task_prio
+u-modeled-store-20261010/commands.json,0,json,[6].argv[3],fields
+u-modeled-store-20261010/commands.json,0,json,[6].argv[4],/workspaces/repository/.build/u-modeled-store-control/invalid-global-typed-arg.fields
+u-modeled-store-20261010/commands.json,0,json,[6].rc,0
+u-modeled-store-20261010/commands.json,0,json,[7].label,list-write-fields
+u-modeled-store-20261010/commands.json,0,json,[7].argv.length,5
+u-modeled-store-20261010/commands.json,0,json,[7].argv[0],/workspaces/repository/.build/u-modeled-store-control/prepare
+u-modeled-store-20261010/commands.json,0,json,[7].argv[1],/workspaces/repository/.build/u-modeled-store-control/selected.described.bc
+u-modeled-store-20261010/commands.json,0,json,[7].argv[2],__bpf_lru_node_move_to_free
+u-modeled-store-20261010/commands.json,0,json,[7].argv[3],fields
+u-modeled-store-20261010/commands.json,0,json,[7].argv[4],/workspaces/repository/.build/u-modeled-store-control/list-write.fields
+u-modeled-store-20261010/commands.json,0,json,[7].rc,0
+u-modeled-store-20261010/commands.json,0,json,[8].label,list-untrusted-fields
+u-modeled-store-20261010/commands.json,0,json,[8].argv.length,5
+u-modeled-store-20261010/commands.json,0,json,[8].argv[0],/workspaces/repository/.build/u-modeled-store-control/prepare
+u-modeled-store-20261010/commands.json,0,json,[8].argv[1],/workspaces/repository/.build/u-modeled-store-control/selected.described.bc
+u-modeled-store-20261010/commands.json,0,json,[8].argv[2],__bpf_lru_node_move_to_free
+u-modeled-store-20261010/commands.json,0,json,[8].argv[3],fields
+u-modeled-store-20261010/commands.json,0,json,[8].argv[4],/workspaces/repository/.build/u-modeled-store-control/list-untrusted.fields
+u-modeled-store-20261010/commands.json,0,json,[8].rc,0
+u-modeled-store-20261010/identity.json,0,json,kernel_base,39766d799e0f735d92949662e70c42aa5b514e45
+u-modeled-store-20261010/identity.json,0,json,canonical,/workspaces/canonical/20261006-2d3e88d9f
+u-modeled-store-20261010/identity.json,0,json,candidate_image,.build/u-modeled-store-kernel/arch/x86/boot/bzImage
+u-modeled-store-20261010/identity.json,0,json,vcpu,4
+u-modeled-store-20261010/identity.json,0,json,limits_changed,false
+u-modeled-store-20261010/identity.json,0,json,kernel_argv.length,8
+u-modeled-store-20261010/identity.json,0,json,kernel_argv[0],make
+u-modeled-store-20261010/identity.json,0,json,kernel_argv[1],-C
+u-modeled-store-20261010/identity.json,0,json,kernel_argv[2],kernel
+u-modeled-store-20261010/identity.json,0,json,kernel_argv[3],O=/workspaces/repository/.build/u-modeled-store-kernel
+u-modeled-store-20261010/identity.json,0,json,kernel_argv[4],LLVM=-18
+u-modeled-store-20261010/identity.json,0,json,kernel_argv[5],PAHOLE=/workspaces/repository/.build/pahole-globals-upstream/build/pahole
+u-modeled-store-20261010/identity.json,0,json,kernel_argv[6],-j8
+u-modeled-store-20261010/identity.json,0,json,kernel_argv[7],bzImage
+u-modeled-store-20261010/identity.json,0,json,sha256..build/u-modeled-store-kernel/arch/x86/boot/bzImage,1fd938cf3f334496eba585e9918a6383bebf237c1473e46f178f8301d1d0872f
+u-modeled-store-20261010/identity.json,0,json,sha256..build/u-modeled-store-control/selected.source.bc,ef70995b3335873acf4b2317b16201c58cf1156e18c0fa8083ef8e3549d73245
+u-modeled-store-20261010/identity.json,0,json,sha256.tests/typed-pointer-stores/control.cpp,60be5f5ad9a0549660940a96b3eea8d5c47f4e083faee77984cb5384f231fa19
+u-modeled-store-20261010/identity.json,0,json,sha256.tests/typed-pointer-stores/native_lists.c,b34e171b47d9a6b33a1e18c7d167a08c43fd42e82061ff16a0233bd270ded0e6
+u-modeled-store-20261010/identity.json,0,json,sha256.results/u-modeled-store-20261010/kernel-source.patch,e2d965df887f7d4e27c8eb6687fbfbe10c7984c7c7693375e208540a4f65f944
+u-modeled-store-20261010/kernel-rebuild.log,4722,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#2)
+u-modeled-store-20261010/kernel-build.log,313340,repeated_observation,occurrences,2
+u-modeled-store-20261010/kernel-build.log,313340,repeated_observation,last_source_line,313767
+u-modeled-store-20261010/kernel-build.log,704489,repeated_observation,occurrences,2
+u-modeled-store-20261010/kernel-build.log,704489,repeated_observation,last_source_line,1281899
+u-modeled-store-20261010/kernel-build.log,975579,repeated_observation,occurrences,3
+u-modeled-store-20261010/kernel-build.log,975579,repeated_observation,last_source_line,1216148
+u-modeled-store-20261010/kernel-build.log,1017234,repeated_observation,occurrences,30
+u-modeled-store-20261010/kernel-build.log,1017234,repeated_observation,last_source_line,1019380
+u-modeled-store-20261010/kernel-build.log,1019563,repeated_observation,occurrences,11
+u-modeled-store-20261010/kernel-build.log,1019563,repeated_observation,last_source_line,1022572
+u-modeled-store-20261010/kernel-build.log,1400285,repeated_observation,occurrences,21
+u-modeled-store-20261010/kernel-build.log,1400285,repeated_observation,last_source_line,1408978
+u-modeled-store-20261010/kernel-build.log,1400955,repeated_observation,occurrences,2
+u-modeled-store-20261010/kernel-build.log,1400955,repeated_observation,last_source_line,1401819
+u-modeled-store-20261010/kernel-build.log,31845,observation,text,"ati  c619 |  D_E_FaIlNwEa_yLsO_CiKn_lGiUnAeR Dc_l1a(sssp_i#n#l_oncakm_ei#r#q_sta vcel,a sssp_i#n#l_oncakm_et#,#"
+u-modeled-store-20261010/kernel-build.log,32100,observation,text,"stat  i571c |  D_E_FaIlNEw_aLyOsC_Ki_nGlUiAnReD _c1l(arsasw__#s#p_innalmoec#k#__itr qcslaavses,_ #r#_name#a#w__csopnisntlroucckt_otr,("
+u-modeled-store-20261010/kernel-build.log,95109,observation,text,"500 | sta  t561 | i_c_ D_E_FaIlNwEa_yUsN_LiOnClKi_nGeU AcRlDa(s_sn_a#m#e_,n a_mtey#p#e_,t  _culnalsso_c#k#,_ n_a_mVeA#_#A_RcGoSn_s_t)r       u        c\t"
+u-modeled-store-20261010/kernel-build.log,116367,observation,text,"500 | st   a14t | i#c  d_e_failnwea y_s__citnxl_ibntef _calcaqsusi_r#e#s_(n.a.m.e)# #___ta tctlraisbsu_t#e#___n(a(mbet#f#__dceocnls_ttraugc(t""ocro(n_tteyxpte_ a*clq)u i\r"
+u-modeled-store-20261010/kernel-build.log,116672,observation,text,"tat  i666c |  D_E_FaIlNwEa_yLsO_CiKn_lGiUnAeR Dc_l1a(swsr_i#t#e__nlaomcek#_#i_rtq scalvaes,s _r#w#l_oncakm_et#,#"
+u-modeled-store-20261010/kernel-build.log,131267,observation,text,"stati  c257 |  D_E_FaIlNwEa_yLsO_CiKn_lGiUnAeR Dc_l1a(smsu_t#e#x__nianmiet#,# _stt rculcats sm_u#t#e_xn,a mmeu#t#e_xc_oinnsittr(u_cTt-o>rl(o_ckt)y,p e/*  **l/))"
+u-modeled-store-20261010/kernel-build.log,159862,observation,text,"| stat  i673c |  D_E_FaIlNwEa_yLsO_CKi_nGlUiAnReD _c1l(arswsl_o#c#k__nianmite,# #r_wtl occlka_sts,_ #r#w_lnoacmke_#i#ni_tc(o_nTs-t>rluocctko)r,( _/t*y p*e/ )*"
+u-modeled-store-20261010/kernel-build.log,285518,observation,text,500 | 301s | t#adteic __failnwea y_s__aicnqluiinree sc(l.ass_##_n.am.e#)#_t class_ ##_na        me##__c_onstructoar(_type c*l) \
+u-modeled-store-20261010/kernel-build.log,313340,observation,text,500 | st  a168t | i#c  d_e_failnwea y_s__aicnqluiinree sc_lcatsxs__l#o#c_kn(a.m.e.#)# __t_ cctlxa_sbst_f#_#a_cnqaumier#e#s_(c_o_nVsAt_rAuRcGtSo_r_()_
+u-modeled-store-20261010/kernel-build.log,357900,observation,text,"| sta   t26i | c# d_e_failnwea yCsO_NiCnAlTiEnNeA TcEl(aas,s _b#)# __n_aCmOeN#C#A_Tt( ac,l abs)s"
+u-modeled-store-20261010/kernel-build.log,381794,observation,text,".) CON  C500A | TsEtNaAtTiEc( D_E_FaIlNwEa_yLsO_CiKn_lGiUAnReD _c1l_aCsOsN_D#_#,_ nCaOUmNeT#_#A_RtG Sc(lXa)s)s(_X#)#"
+u-modeled-store-20261010/kernel-build.log,390985,observation,text,294 | sta  t561 | i_c_ D_E_FaIlNwEa_yUsN_LiOnline clCaKss__##_name#G#_t classU_##_namAe##ext#R#_coDnstruct(or_(_init_args) \
+u-modeled-store-20261010/kernel-build.log,443485,observation,text,"585   | 294# | dsetfaitniec  D_E_FaIlNwEa_yLsO_CiKn_lGiUnAeR Dc_l1a_sCsO_N#D#(_Xn.a.m.e)# #C_OtN CcAlTaEsNsA_T#E#(_DnEaFmIeN#E#_eLxOtC#K#__GcUoAnRsDt_r1u_cCtOoNrD(__i,n iCtO_UaNrTg_sA)R G\S"
+u-modeled-store-20261010/kernel-build.log,550406,observation,text,"500 | st  a561t | i_c_ D_E_FaIlNwEa_yUsN_LiOnClKi_nGeU AcRlD(a_snsa_m#e#,_ n_atmyep#e#,_ t_ ucnllaoscsk_,# #___nVaAm_eA#R#G_Sc_o_n)s       t        r\u"
+u-modeled-store-20261010/kernel-build.log,566147,observation,text,500301 |  | s#tdatic _e_failnwaeys_ inline_In file included from  _/workspaces/repository/kernel/kernel/time/clockevents.cca:lac10ssq:
+u-modeled-store-20261010/kernel-build.log,580214,observation,text,500 | st  a168t | i#c  d_e_failnwea y_s__aicnqluiinree sc_lcatsxs__l#o#c_kn(a.m.e.#)# __t_ cctlxa_sbst_f#_#a_cnqaumier#e#s_(c_o_nVsAtr_ucAtoRrG(S_t_y_p)e
+u-modeled-store-20261010/kernel-build.log,590548,observation,text,| stat  i301 | c# d_e_failnwea y_s__aicnqluiinree s(c.l.a.s)s _        #__#a_cnqaumiree#s#__ctt xc_llaoscsk_(#_#__VnAa_mAeR#G#S___c)
+u-modeled-store-20261010/kernel-build.log,704489,observation,text,294 | st  a168t | i#c  d_e_failnwea y_s__aicnqluiinree sc_lcatsxs__l#o#c_kn(a.m.e.#)# __t_ cctlxa_sbst_f#_#a_cnqaumier#e#se(x_t_#V#A__cAoRnGsSt_r_u)c
+u-modeled-store-20261010/kernel-build.log,705739,observation,text,"m( ie  r_n,535e_i  | aat_Ddc,tE_q yFluires_ct_pIox_eN_ac,Elck _oq__LcuiuOkirnC(rqlK.eso_.sacG.(vkU)_e,A T, R_) _D_,___c _V1t_aA(x_c_r_rqAabeuRwtliG_ferSs_ae_pass_ice()nqs_       lu(T        oi*)\cr(,"
+u-modeled-store-20261010/kernel-build.log,727953,observation,text,"ck_in  i561t | ,_ _lDoEcFaIlN_Et_rUyNlLoOcCkK__tG,U AlRoDc(a_ln_atmrey,l o_ctky_pien,i t_(u_nTl-o>clko,c k_)_,V A/_*A R*G/S)_"
+u-modeled-store-20261010/kernel-build.log,766836,observation,text,"| stat  i593c |  D_E_FaIlNwEa_yLsO_CiKn_lGiUnAeR Dc_l1a_sCsO_N#D#(_snpaimnel#o#c_kt,  c_ltarsys,_ #s#p_inna_mter#y#l_occokn(s_tTr-u>cltoocrk()_)t"
+u-modeled-store-20261010/kernel-build.log,866659,observation,text,500 | st  a168t | i#c  d_e_failnwea _y_sa_ciqnuliirnees_ cctlxa_slso_c#k#(_.n.a.me)# #__t_ ccltasxs__#b#t_fn_ame#a#c_conqsturiucrteosr((__ty_peV A*_l)A R\G
+u-modeled-store-20261010/kernel-build.log,900548,observation,text,"stat   i89c |  D_E_FaIlNwEa_yLsO_CiK_nGlUiAnReD _c1l(alsosc_a#l#__lnoacmke_#i#r_qt,  clloacsasl__lo#c#k__tn a_m_ep#e#_rccopnus,"
+u-modeled-store-20261010/kernel-build.log,912115,observation,text,294 | sta  t301i | c# d_e_failnwea y_s__aicnqluiinree sc(l.a.s.s)_ #        #___naacmqeu#i#r_ets _clcatsxs__l#o#c_kn(a_m_eV#A#_eAxRtG#S#___c)o
+u-modeled-store-20261010/kernel-build.log,975579,observation,text,"500 | st  a561t | i_c_ D_E_FaIlNwEa_yUsN_LiOnClKi_nGeU AcRlDa(s_sn_a#m#e_,n a_mtey#p#e_,t  _culnalsosc_k#,# __n_aVmAe_#A#R_GcSo_n_s)t       r        u\c"
+u-modeled-store-20261010/kernel-build.log,1015587,observation,text,CC      kernel/panic.o
+u-modeled-store-20261010/kernel-build.log,1017234,observation,text,In file included from /workspaces/repository/kernel/kernel/panic.c:14:
+u-modeled-store-20261010/kernel-build.log,1017355,observation,text,"228 | DEFINE_LOCK_GUARD_1(taskIn file included from _/workspaces/repository/kernel/kernel/panic.cl:ock, struct14 :"
+u-modeled-store-20261010/kernel-build.log,1017643,observation,text,/workspaces/repository/kernel/kernel/panic.c:14:
+u-modeled-store-20261010/kernel-build.log,1019563,observation,text,In file included from /workspaces/repository/kernel/kernel/panic.c:15:
+u-modeled-store-20261010/kernel-build.log,1028568,observation,text,(r   a49w | _cslpass_write_lock_irq_constructor
+u-modeled-store-20261010/kernel-build.log,1123805,observation,text,500 | st  a168t | i#c  d_e_failnwea y_s_a_ciqnuliirnees _ccltaxs_sl_o#c#k_(n.a.m.e)# #___tc tcxl_abstsf__#a#c_qnuaimree#s#(__c_oVnAs_tArRuGcSt_o_r)(
+u-modeled-store-20261010/kernel-build.log,1132207,observation,text,500 | sta  t168 | i#c  d_e_failnwea y_s__aicnqluiinree sc_lcatsxs__l#o#c_kn(a.m.e.#)# __t_ cctlxa_sbst_f#_#a_cnqaumier#e#s_(c_o_nVsAt_rAuRcGtSo_r_()_
+u-modeled-store-20261010/kernel-build.log,1158870,observation,text,500 | sta  t585i | c# d_e_failnwea yDsE_FiInNlEi_nLeO CcKl_aGsUsA_R#D#__1n_aCmOeN#D#(_Xt. .c.l)a sCsO_N#C#A_TnEaNmAeT#E#(_DcEoFnIsNtEr_uLcOtCoKr_(G_UtAyRpDe_ 1*_lC)O N\D
+u-modeled-store-20261010/kernel-build.log,1166548,observation,text,"ati  c635 |  D_E_FaIlNwEa_yLOsC_Ki_nGlUiAnReD _c1l(arsesa_d#_#l_oncakm,e #r#w_lto cckl_ats,s"
+u-modeled-store-20261010/kernel-build.log,1194914,observation,text,294 | sta  t168 | i#c  d_e_failnwea y_s__aicnqluiinree sc_lcatsxs__l#o#c_kn(a.m.e.#)# __t_ cctlxa_sbst_f#_#a_cnqaumier#e#se(x_t_#V#A__cAoRnGsSt_r_u)c
+u-modeled-store-20261010/kernel-build.log,1254221,observation,text,294 | sta  t301i | c# d_e_failnwea y_s__aicnqluiinree sc(l.a.s.s)_ #        #___naacmqeu#i#r_ets _ccltaxs_sl_o#c#k_(n_a_mVeA#_#AeRxGtS#_#__)c
+u-modeled-store-20261010/kernel-build.log,1293128,observation,text,"500 | sta  t561 | i_c_ D_E_FaIlNwEa_yUsN_LiOnClKi_nGeU AcRlDa(s_sn_a#m#e_,n a_mtey#p#e_, t_ ucnllaoscks,_ #_#__VnAa_mAe##R_GcSo_n_s)t       r        u\c"
+u-modeled-store-20261010/kernel-build.log,1293779,observation,text,500 | sta  t301i | c# d_e_failnwea y_s__aicnqluiinree sc(l.a.s.s)_ #        #___naacmqeu#i#r_ets _ccltaxs_sl_o#c#k_(n_am_eV#A#__AcRoGnSs_t_r)
+u-modeled-store-20261010/kernel-build.log,1329198,observation,text,"500 | st  a561t | i_c_ D_E_FaIlNwEa_yUsN_LiOnClKi_nGeU AcRlDa(s_sn_a#m#_en,a m_et#y#p_et ,c l_ausnsl_ock, __#V#A__nAaRmGeS#_#__)c       o        n\s"
+u-modeled-store-20261010/kernel-build.log,1400275,observation,text,CC      arch/x86/boot/compressed/error.o
+u-modeled-store-20261010/kernel-build.log,1400285,observation,text,In file included from /workspaces/repository/kernel/arch/x86/boot/compressed/error.c:7:
+u-modeled-store-20261010/kernel-build.log,1400637,observation,text,"26 | #define CONCATENATE(a, b) __In file included from C/workspaces/repository/kernel/arch/x86/boot/compressed/error.cO:N7C:"
+u-modeled-store-20261010/kernel-build.log,1400904,observation,text,In file included from /workspaces/repository/kernel/include/linux/cleanup.h/workspaces/repository/kernel/arch/x86/boot/compressed/error.c::294:42:7 :
+u-modeled-store-20261010/kernel-build.log,1400955,observation,text,301 | #define __acquires(...)         In file included from _/workspaces/repository/kernel/arch/x86/boot/compressed/error.c_:a7c:
+u-modeled-store-20261010/kernel-build.log,1401039,observation,text,567 | DEFINE_LOCK_GUAIn file included from R/workspaces/repository/kernel/arch/x86/boot/compressed/error.cD:_71:
+u-modeled-store-20261010/kernel-build.log,1401096,observation,text,/workspaces/repository/kernel/arch/x86/boot/compressed/error.cIn file included from :/workspaces/repository/kernel/arch/x86/include/asm/elf.h:714:
+u-modeled-store-20261010/kernel-build.log,1401195,observation,text,"26 | #define CONCATENATE(a, bIn file included from )/workspaces/repository/kernel/arch/x86/boot/compressed/error.c :_7_:"
+u-modeled-store-20261010/kernel-build.log,1401261,observation,text,14 | # define __ctx_btf_acquIn file included from i/workspaces/repository/kernel/arch/x86/boot/compressed/error.cr:e7s:
+u-modeled-store-20261010/kernel-build.log,1401346,observation,text,500 | static __always_inline class_##_name##_t class_##_name##_constructor(_typeIn file included from  /workspaces/repository/kernel/arch/x86/boot/compressed/error.c*:l7):
+u-modeled-store-20261010/kernel-build.log,1401421,observation,text,294 | static __always_inlinIn file included from e/workspaces/repository/kernel/arch/x86/boot/compressed/error.c :c7l:
+u-modeled-store-20261010/kernel-build.log,1401487,observation,text,500 | static __always_inline class_##_name##_t class_#In file included from #/workspaces/repository/kernel/arch/x86/boot/compressed/error.c_:n7a:
+u-modeled-store-20261010/kernel-build.log,1401562,observation,text,294 | static __always_inlineIn file included from  /workspaces/repository/kernel/arch/x86/boot/compressed/error.cc:l7a:
+u-modeled-store-20261010/kernel-build.log,1401628,observation,text,500 | static __always_inline class_##_name##_t In file included from c/workspaces/repository/kernel/arch/x86/boot/compressed/error.cl:a7s:
+u-modeled-store-20261010/kernel-build.log,1401690,observation,text,585 | #define DEFINE_LOCK_GUARD_1_COND(X...) CONCATENATE(DEFIIn file included from N/workspaces/repository/kernel/arch/x86/boot/compressed/error.cE:_7L:
+u-modeled-store-20261010/kernel-build.log,1401750,observation,text,"623 | DECLARE_LOCK_GUARD_1_ATTRS(spinlock_irqsave, __acquires(In file included from _/workspaces/repository/kernel/arch/x86/boot/compressed/error.cT:)7,:"
+u-modeled-store-20261010/kernel-build.log,1403303,observation,text,^/workspaces/repository/kernel/arch/x86/boot/compressed/error.c/workspaces/repository/kernel/include/linux/compiler-context-analysis.h:168:35: note:
+u-modeled-store-20261010/kernel-build.log,1403707,observation,text,"eIn file included from :/workspaces/repository/kernel/include/linux/spinlock.h:584:47: warning:   113 | fine __ctx_btf_acquires(...) __attribute__((btf_decl_tag(""context_acquire/workspaces/repository/kernel/arch/x86/boot/compressed/error.c35:attribute declaration must precede definition [-Wignored-attributes]"
+u-modeled-store-20261010/kernel-build.log,1404651,observation,text,"s_/workspaces/repository/kernel/arch/x86/boot/compressed/error.cIn file included from tt  631 | :/workspaces/repository/kernel/arch/x86/boot/compressed/pgtable_64.c:aaDEFINE_LOCK_GUARD_1(spinlock_init, spinlock_t, spin_lock_init(_T->l72:"
+u-modeled-store-20261010/kernel-build.log,1405300,observation,text,"/workspaces/repository/kernel/arch/x86/boot/compressed/error.cc|   561 | __DEFINE_UNLOCK_GUARD(_name, _type,:o                                       ^ _unlock, __VA_ARGS__)7n"
+u-modeled-store-20261010/kernel-build.log,1406385,observation,text,"1363_        :/workspaces/repository/kernel/include/linux/compiler-context-analysis.hsEXTEND_CLASS_COND(_name, _ext, __GUARD_IS_ERR(_T->lIn file included from 42:po/workspaces/repository/kernel/arch/x86/boot/compressed/error.c:301ick),: :n        \"
+u-modeled-store-20261010/kernel-build.log,1410718,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#1)
+u-modeled-store-20261010/lru-target-correction-argv.json,0,json,.length,4
+u-modeled-store-20261010/lru-target-correction-argv.json,0,json,[0].length,20
+u-modeled-store-20261010/lru-target-correction-argv.json,0,json,[0][0],clang++-18
+u-modeled-store-20261010/lru-target-correction-argv.json,0,json,[0][1],-I/usr/lib/llvm-18/include
+u-modeled-store-20261010/lru-target-correction-argv.json,0,json,[0][2],-std=c++17
+u-modeled-store-20261010/lru-target-correction-argv.json,0,json,[0][3],-fno-exceptions
+u-modeled-store-20261010/lru-target-correction-argv.json,0,json,[0][4],-funwind-tables
+u-modeled-store-20261010/lru-target-correction-argv.json,0,json,[0][5],-D_GNU_SOURCE
+u-modeled-store-20261010/lru-target-correction-argv.json,0,json,[0][6],-D__STDC_CONSTANT_MACROS
+u-modeled-store-20261010/lru-target-correction-argv.json,0,json,[0][7],-D__STDC_FORMAT_MACROS
+u-modeled-store-20261010/lru-target-correction-argv.json,0,json,[0][8],-D__STDC_LIMIT_MACROS
+u-modeled-store-20261010/lru-target-correction-argv.json,0,json,[0][9],-L/usr/lib/llvm-18/lib
+u-modeled-store-20261010/lru-target-correction-argv.json,0,json,[0][10],-lLLVM-18
+u-modeled-store-20261010/lru-target-correction-argv.json,0,json,[0][11],-O1
+u-modeled-store-20261010/lru-target-correction-argv.json,0,json,[0][12],-Ikernel/tools/lib
+u-modeled-store-20261010/lru-target-correction-argv.json,0,json,[0][13],tests/typed-kernel-memory/prepare.cpp
+u-modeled-store-20261010/lru-target-correction-argv.json,0,json,[0][14],/workspaces/repository/.build/u-modeled-store-control/libbpf/libbpf.a
+u-modeled-store-20261010/lru-target-correction-argv.json,0,json,[0][15],-lelf
+u-modeled-store-20261010/lru-target-correction-argv.json,0,json,[0][16],-lz
+u-modeled-store-20261010/lru-target-correction-argv.json,0,json,[0][17],-lzstd
+u-modeled-store-20261010/lru-target-correction-argv.json,0,json,[0][18],-o
+u-modeled-store-20261010/lru-target-correction-argv.json,0,json,[0][19],/workspaces/repository/.build/u-modeled-store-control/prepare
+u-modeled-store-20261010/lru-target-correction-argv.json,0,json,[1].length,5
+u-modeled-store-20261010/lru-target-correction-argv.json,0,json,[1][0],/workspaces/repository/.build/u-modeled-store-control/prepare
+u-modeled-store-20261010/lru-target-correction-argv.json,0,json,[1][1],/workspaces/repository/.build/u-modeled-store-control/selected.source.bc
+u-modeled-store-20261010/lru-target-correction-argv.json,0,json,[1][2],__bpf_lru_node_move_to_free
+u-modeled-store-20261010/lru-target-correction-argv.json,0,json,[1][3],trusted
+u-modeled-store-20261010/lru-target-correction-argv.json,0,json,[1][4],/workspaces/repository/.build/u-modeled-store-control/list-write.bc
+u-modeled-store-20261010/lru-target-correction-argv.json,0,json,[2].length,5
+u-modeled-store-20261010/lru-target-correction-argv.json,0,json,[2][0],opt-18
+u-modeled-store-20261010/lru-target-correction-argv.json,0,json,[2][1],"-passes=default<O2>,globaldce,verify"
+u-modeled-store-20261010/lru-target-correction-argv.json,0,json,[2][2],/workspaces/repository/.build/u-modeled-store-control/list-write.bc
+u-modeled-store-20261010/lru-target-correction-argv.json,0,json,[2][3],-o
+u-modeled-store-20261010/lru-target-correction-argv.json,0,json,[2][4],/workspaces/repository/.build/u-modeled-store-control/list-write.opt.bc
+u-modeled-store-20261010/lru-target-correction-argv.json,0,json,[3].length,6
+u-modeled-store-20261010/lru-target-correction-argv.json,0,json,[3][0],llc-18
+u-modeled-store-20261010/lru-target-correction-argv.json,0,json,[3][1],-march=bpf
+u-modeled-store-20261010/lru-target-correction-argv.json,0,json,[3][2],-filetype=obj
+u-modeled-store-20261010/lru-target-correction-argv.json,0,json,[3][3],/workspaces/repository/.build/u-modeled-store-control/list-write.opt.bc
+u-modeled-store-20261010/lru-target-correction-argv.json,0,json,[3][4],-o
+u-modeled-store-20261010/lru-target-correction-argv.json,0,json,[3][5],/workspaces/repository/.build/u-modeled-store-control/list-write.o
+u-modeled-store-20261010/source-describe.log,1,observation,text,"{""call_parameters"":4,""container_relations"":0,""field_accesses"":17,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":17,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+u-modeled-store-20261010:artifact-counts,0,json,regular_files,57
+u-modeled-store-20261010:artifact-counts,0,json,member_bytes,106916526
+u-modeled-store-20261010:artifact-counts,0,json,extensions..log,50
+u-modeled-store-20261010:artifact-counts,0,json,extensions..json,3
+u-modeled-store-20261010:artifact-counts,0,json,extensions..config,1
+u-modeled-store-20261010:artifact-counts,0,json,extensions..patch,1
+u-modeled-store-20261010:artifact-counts,0,json,extensions..c,1
+u-modeled-store-20261010:artifact-counts,0,json,extensions..cpp,1
