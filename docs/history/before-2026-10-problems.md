@@ -194,6 +194,7 @@ Reading completed: [coverage analysis and 940-path register](before-2026-10-read
 - **08-21:** [Simultaneous source and target maps exhausted the guest](../lessons/migration-peak-residency.md) — Fixed in the recorded scope.
 - **08-21:** [Moving the verifier frontier did not compile Linux](../lessons/successor-verifier-frontier.md) — Private engine retired; complete faithful stock admission remains **open**.
 - **08-21:** [Donor publication did not establish a zero-C kernel](../lessons/zero-c-donor-handoff.md) — Donor route retired; compiled kernel bootstrap and execution remain **open**.
+- **08-29:** [Memory bytes did not retain pointer provenance](../lessons/loaded-pointer-is-scalar.md) — Stored-pointer diagnostics retained; general pointer-chain authority and lifetime remain **open**.
 - **08-31:** [Bounded lowering truncated valid Linux I/O](../lessons/loop-caps-short-io.md) — Larger quantum repaired one range; full source progress remains **open**.
 - **09-08:** [Project prompts stopped already-authorized implementation](../lessons/artificial-authorization-stops.md) — Process repaired; continue already-authorized repository work under AGENTS.md.
 - **09-08:** [Rebasing a frozen initializer could overwrite live state](../lessons/frozen-initializer-runtime-state.md) — Historical rebasing repaired; faithful compiled initialization remains **open**.
@@ -214,7 +215,6 @@ Reading completed: [coverage analysis and 940-path register](before-2026-10-read
 - **09-08:** [A runtime generator maintained its own kmalloc size formula](../lessons/copied-allocator-size-formula.md) — Independent formula removed; compiled allocator bootstrap and lifetime remain **open**.
 - **09-08:** [The verifier checked a different program from the one executed](../lessons/verified-executed-program-divergence.md) — Alternate execution route retired; verifier and executor must share the actual program.
 - **09-08:** [Instruction numbers belonged to different transformed artifacts](../lessons/instruction-coordinate-domains.md) — Fixed in the recorded scope.
-- **09-08:** [Memory bytes did not retain pointer provenance](../lessons/loaded-pointer-is-scalar.md) — Stored-pointer diagnostics retained; general pointer-chain authority and lifetime remain **open**.
 - **09-08:** [Instruction values alone did not preserve machine effects](../lessons/machine-flags-and-atomicity.md) — Scoped source-operation controls passed; complete flags, memory and SMP semantics remain **open**.
 - **09-08:** [A feature probe depended on an unavailable program type](../lessons/feature-probe-configuration-mismatch.md) — Configured diagnostic dependency recorded; separate-image execution supplies no canonical closure credit.
 - **09-08:** [Testing rules with no expected admission gain](../lessons/zero-gain-probes.md) — Zero actual image applicability recorded; representative source admission remains **open**.
