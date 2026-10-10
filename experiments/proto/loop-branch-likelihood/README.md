@@ -1,8 +1,5 @@
 # Branch likelihood on a bounded countdown
 
-**Question:** Do ordinary branch-likelihood hints change the countdown's
-emitted branches, stock verifier work or JIT size?
-
 **Setup:** Twelve programs: no hint / `__builtin_expect(remaining != 0, 1)` /
 `__builtin_expect(remaining != 0, 0)` × ascending masks
 `[1,3,7,15,23,31,47,63]` or reversed masks × static/global linkage.
@@ -57,9 +54,5 @@ build commands, full KVM serial/archive and verifier logs, translated BPF,
 native comparisons, byte comparisons and audit. Canonical image/library
 read in place; no whole-image compilation or load.
 
-```sh
-python3 experiments/proto/loop-branch-likelihood/run.py --out results/proto-loop-branch-likelihood-rerun
-```
 
-**Next question:** For the same recurrence, does pairing two iterations per
-loop reduce verifier work or JIT size after handling the odd remainder?
+[Full report/reproduction](../../../docs/history/2026-10-10-proto-loop-branch-likelihood-rounds.md). [Cleanup audit](../../../results/docs-cleanup-loop-branch-likelihood-20261010.tar.gz); [CSV](cleanup-loop-branch-likelihood.csv).

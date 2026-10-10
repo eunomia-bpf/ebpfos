@@ -301,6 +301,8 @@ The [ownership and reporting review](history/2026-10-10-lessons-ownership-and-re
 
 - [A futex registration carries its own wake mask](lessons/px1-futex-wake-bitset-state.md) — Recreating waits with a default mask changed selective wakes even while words and absolute deadlines were retained.
 
+- [Retained likelihood weights did not change this BPF loop](lessons/px2-loop-branch-likelihood.md).
+
 ## Measurement
 
 - [Exported bytecode normalizes fault-protected load modes](lessons/translated-bytecode-load-modes.md) — The public instruction dump rewrote internal probe modes, so ordinary exported loads did not settle native fault behavior.
