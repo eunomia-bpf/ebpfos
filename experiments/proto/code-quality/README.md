@@ -10,6 +10,10 @@ that table. The other nineteen have pointer, loop, prototype or entry-limit
 failures; their cycles remain unmeasured. The requested twenty-hot-function
 comparison is therefore still open.
 
+The later [twenty-function trace selection](../hot-twenty-admission/README.md)
+measures the actual admission prerequisites for the twenty most frequent
+functions in the retained native trace: seven compile and none completely load.
+
 For the timing control, extract the actual canonical `hex_to_bin` IR and compile
 it both natively and through the saved LLVM 18.1.3 BPF passes. Run both in the
 canonical stock `2d3e88d9f` KVM guest, one CPU. The native function runs in the
