@@ -12,6 +12,8 @@ The August 2 [mdtest attempt-1 record](https://github.com/eunomia-bpf/ebpfos/blo
 
 The July 31 [mdtest attempt 3](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-31-rq2-mdtest-cold-metadata-preflight-attempt-3.md) establishes a distinct lost-status limit: controller and verifier both confirmed the eight singleton vCPU masks, but the launcher exited before the guest barrier with empty logs and no preserved numeric exit status. The root cannot distinguish QEMU startup from immediate guest-command failure. Raw: results/experiments/mdtest-cold-metadata-rq2-preflight/20260731T002221Z-mdtest-preflight03/. Its cause remains unresolved; later source pinning fixes do not retroactively diagnose this raw failure.
 
+The same [July 30 portal review](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-30-application-file-sharing-source-oracle-rq1-implementation-review.md) found readiness polling clearing D-Bus GError objects without recording them. The repair logged each actual error before clearing it. The source review identifies discarded diagnostic information, not a proved readiness failure or its cause. Retaining the producer’s original error costs little outside timed work and prevents a generic timeout from hiding a transport, permission or service error.
+
 ## Root cause
 
 The parent’s error interface discarded the child exit and specific failed predicate. Both attempt reviews identify this evidence limitation.
