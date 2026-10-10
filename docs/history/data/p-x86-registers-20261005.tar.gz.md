@@ -35,26 +35,28 @@ Observed results (source statements, including failed attempts):
 - `p-x86-registers-20261005/13030.tsv`: rows=6
 - `p-x86-registers-20261005/13030.tsv`: counts.kind.asm=6
 - `p-x86-registers-20261005/13030.tsv`: counts.call_kind.call=6
-- `p-x86-registers-20261005/748.tsv`: counts.kind.intrinsic=5
-- `p-x86-registers-20261005/748.tsv`: counts.call_kind.call=28
 - `p-x86-registers-20261005/748.tsv`: counts.call_kind.callbr=1
+- `p-x86-registers-20261005.tar.gz:artifact-counts`: regular_files=31362
+- `p-x86-registers-20261005.tar.gz:artifact-counts`: member_bytes=116016668
 
-The extract contains 89,173 observation/field/table rows from 1887 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 92,242 observation/field/table rows from 1888 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
-Inspection listed 31,362 regular files and read 16,656 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 31,362 regular files and read 16,657 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Reader inspection version: 9.
 
 Extraction limitations; raw is retained for further review:
 
 - p-x86-registers-20261005/mc-names.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - p-x86-registers-20261005/source-returnaddr.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - p-x86-registers-20261005/mc-number.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- p-x86-registers-20261005/cohort/koperation-data/opcode-manifest.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv: no unambiguous named header; cells retained by position, column meanings need review
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [p-x86-registers-20261005.tar.gz.001.csv](p-x86-registers-20261005.tar.gz.001.csv), [p-x86-registers-20261005.tar.gz.002.csv](p-x86-registers-20261005.tar.gz.002.csv), [p-x86-registers-20261005.tar.gz.003.csv](p-x86-registers-20261005.tar.gz.003.csv), [p-x86-registers-20261005.tar.gz.004.csv](p-x86-registers-20261005.tar.gz.004.csv), [p-x86-registers-20261005.tar.gz.005.csv](p-x86-registers-20261005.tar.gz.005.csv), [p-x86-registers-20261005.tar.gz.006.csv](p-x86-registers-20261005.tar.gz.006.csv), [p-x86-registers-20261005.tar.gz.007.csv](p-x86-registers-20261005.tar.gz.007.csv), [p-x86-registers-20261005.tar.gz.008.csv](p-x86-registers-20261005.tar.gz.008.csv), [p-x86-registers-20261005.tar.gz.009.csv](p-x86-registers-20261005.tar.gz.009.csv), [p-x86-registers-20261005.tar.gz.010.csv](p-x86-registers-20261005.tar.gz.010.csv), [p-x86-registers-20261005.tar.gz.011.csv](p-x86-registers-20261005.tar.gz.011.csv), [p-x86-registers-20261005.tar.gz.012.csv](p-x86-registers-20261005.tar.gz.012.csv).

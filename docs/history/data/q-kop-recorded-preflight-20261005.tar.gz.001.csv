@@ -1,4 +1,6 @@
 member,line_in_preview,record,key,value
+q-kop-recorded-preflight-20261005/tests.log,3,observation,text,Ran 1 test in 0.088s
+q-kop-recorded-preflight-20261005/tests.log,5,observation,text,OK
 q-kop-recorded-preflight-20261005/census/modules.tsv,0,json,rows,0
 q-kop-recorded-preflight-20261005/census/modules.tsv,0,json,columns.length,1
 q-kop-recorded-preflight-20261005/census/modules.tsv,0,json,columns[0],module
@@ -491,3 +493,9 @@ q-kop-recorded-preflight-20261005/inputs.json,0,json,command[6],--strict-table
 q-kop-recorded-preflight-20261005/inputs.json,0,json,command[7],/workspaces/canonical/20261004-f696333e3/p-source-table.tsv
 q-kop-recorded-preflight-20261005/inputs.json,0,json,command[8],--out
 q-kop-recorded-preflight-20261005/inputs.json,0,json,command[9],/workspaces/repository/results/q-kop-recorded-preflight-20261005/paired-report
+q-kop-recorded-preflight-20261005.tar.gz:artifact-counts,0,json,regular_files,9
+q-kop-recorded-preflight-20261005.tar.gz:artifact-counts,0,json,member_bytes,16976
+q-kop-recorded-preflight-20261005.tar.gz:artifact-counts,0,json,extensions..log,2
+q-kop-recorded-preflight-20261005.tar.gz:artifact-counts,0,json,extensions..tsv,4
+q-kop-recorded-preflight-20261005.tar.gz:artifact-counts,0,json,extensions..py,2
+q-kop-recorded-preflight-20261005.tar.gz:artifact-counts,0,json,extensions..json,1

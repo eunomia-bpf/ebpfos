@@ -1,4 +1,10 @@
 member,line_in_preview,record,key,value
+q-kop-intrinsic-data-20261005/canonical-data/intrinsic-opcodes.tsv,0,json,outcomes[3828].lowering_status,not_lowered
+q-kop-intrinsic-data-20261005/canonical-data/intrinsic-opcodes.tsv,0,json,outcomes[3829].function,ns_ioctl
+q-kop-intrinsic-data-20261005/canonical-data/intrinsic-opcodes.tsv,0,json,outcomes[3829].lowering_status,not_lowered
+q-kop-intrinsic-data-20261005/canonical-data/intrinsic-opcodes.tsv,0,json,outcomes[3830].function,ns_ioctl
+q-kop-intrinsic-data-20261005/canonical-data/intrinsic-opcodes.tsv,0,json,outcomes[3830].lowering_status,not_lowered
+q-kop-intrinsic-data-20261005/canonical-data/intrinsic-opcodes.tsv,0,json,outcomes[3831].function,ns_ioctl
 q-kop-intrinsic-data-20261005/canonical-data/intrinsic-opcodes.tsv,0,json,outcomes[3831].lowering_status,not_lowered
 q-kop-intrinsic-data-20261005/canonical-data/intrinsic-opcodes.tsv,0,json,outcomes[3832].function,ns_ioctl
 q-kop-intrinsic-data-20261005/canonical-data/intrinsic-opcodes.tsv,0,json,outcomes[3832].lowering_status,not_lowered
@@ -1710,5 +1716,18 @@ q-kop-intrinsic-data-20261005/pointer-kvm/guest.log,1158,observation,text,proces
 q-kop-intrinsic-data-20261005/pointer-kvm/guest.log,1160,observation,text,PTR_TAG_PROBE_PASS
 q-kop-intrinsic-data-20261005/tests-first.log,3,observation,text,FAIL: test_real_intrinsic_sites_use_mc_encodings_without_mutating_ir (__main__.DataTest.test_real_intrinsic_sites_use_mc_encodings_without_mutating_ir)
 q-kop-intrinsic-data-20261005/tests-first.log,8,observation,text,AssertionError: 10 != 11
+q-kop-intrinsic-data-20261005/tests-first.log,11,observation,text,Ran 5 tests in 0.935s
 q-kop-intrinsic-data-20261005/tests-first.log,13,observation,text,FAILED (failures=1)
 q-kop-intrinsic-data-20261005/tests-first.log,13,field,failures,1)
+q-kop-intrinsic-data-20261005.tar.gz:artifact-counts,0,json,regular_files,32
+q-kop-intrinsic-data-20261005.tar.gz:artifact-counts,0,json,member_bytes,1326770
+q-kop-intrinsic-data-20261005.tar.gz:artifact-counts,0,json,extensions..txt,2
+q-kop-intrinsic-data-20261005.tar.gz:artifact-counts,0,json,extensions..json,2
+q-kop-intrinsic-data-20261005.tar.gz:artifact-counts,0,json,extensions..cpp,1
+q-kop-intrinsic-data-20261005.tar.gz:artifact-counts,0,json,extensions..log,8
+q-kop-intrinsic-data-20261005.tar.gz:artifact-counts,0,json,extensions..tsv,2
+q-kop-intrinsic-data-20261005.tar.gz:artifact-counts,0,json,extensions..h,13
+q-kop-intrinsic-data-20261005.tar.gz:artifact-counts,0,json,extensions..so,1
+q-kop-intrinsic-data-20261005.tar.gz:artifact-counts,0,json,extensions..sha256,2
+q-kop-intrinsic-data-20261005.tar.gz:artifact-counts,0,json,extensions.[no suffix],1
+q-kop-intrinsic-data-20261005.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,1

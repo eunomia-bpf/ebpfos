@@ -1,4 +1,8 @@
 member,line_in_preview,record,key,value
+p-x86-next-20261005/cohort/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[9].function,trace_event_raw_event_initcall_finish
+p-x86-next-20261005/cohort/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[9].lowering_status,not_lowered
+p-x86-next-20261005/cohort/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[10].function,perf_trace_initcall_finish
+p-x86-next-20261005/cohort/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[10].lowering_status,not_lowered
 p-x86-next-20261005/cohort/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[11].function,perf_trace_initcall_finish
 p-x86-next-20261005/cohort/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[11].lowering_status,not_lowered
 p-x86-next-20261005/cohort/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[12].function,rcu_read_unlock
@@ -8158,7 +8162,3 @@ p-x86-next-20261005/cohort/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes
 p-x86-next-20261005/cohort/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4089].function,kernfs_path_from_node_locked
 p-x86-next-20261005/cohort/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4089].lowering_status,not_lowered
 p-x86-next-20261005/cohort/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4090].function,kernfs_path_from_node_locked
-p-x86-next-20261005/cohort/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4090].lowering_status,not_lowered
-p-x86-next-20261005/cohort/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4091].function,kernfs_path_from_node_locked
-p-x86-next-20261005/cohort/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4091].lowering_status,not_lowered
-p-x86-next-20261005/cohort/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4092].function,kernfs_path_from_node_locked

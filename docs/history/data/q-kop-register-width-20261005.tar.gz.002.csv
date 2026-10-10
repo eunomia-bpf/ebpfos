@@ -1,4 +1,9 @@
 member,line_in_preview,record,key,value
+q-kop-register-width-20261005/canonical-data/intrinsic-opcodes.tsv,0,json,outcomes[3848].lowering_status,not_lowered
+q-kop-register-width-20261005/canonical-data/intrinsic-opcodes.tsv,0,json,outcomes[3849].function,pidfs_add_pid
+q-kop-register-width-20261005/canonical-data/intrinsic-opcodes.tsv,0,json,outcomes[3849].lowering_status,not_lowered
+q-kop-register-width-20261005/canonical-data/intrinsic-opcodes.tsv,0,json,outcomes[3850].function,pidfs_add_pid
+q-kop-register-width-20261005/canonical-data/intrinsic-opcodes.tsv,0,json,outcomes[3850].lowering_status,not_lowered
 q-kop-register-width-20261005/canonical-data/intrinsic-opcodes.tsv,0,json,outcomes[3851].function,pidfs_add_pid
 q-kop-register-width-20261005/canonical-data/intrinsic-opcodes.tsv,0,json,outcomes[3851].lowering_status,not_lowered
 q-kop-register-width-20261005/canonical-data/intrinsic-opcodes.tsv,0,json,outcomes[3852].function,pidfs_add_pid
@@ -1539,6 +1544,7 @@ q-kop-register-width-20261005/before-tests.log,23,observation,text,FAIL: test_re
 q-kop-register-width-20261005/before-tests.log,23,field,intrinsic,'llvm.read_register.i128')
 q-kop-register-width-20261005/before-tests.log,33,observation,text,FAIL: test_register_intrinsic_width_cannot_borrow_64_bit_encoding (__main__.DataTest.test_register_intrinsic_width_cannot_borrow_64_bit_encoding) (intrinsic='llvm.write_register.i128')
 q-kop-register-width-20261005/before-tests.log,33,field,intrinsic,'llvm.write_register.i128')
+q-kop-register-width-20261005/before-tests.log,43,observation,text,Ran 1 test in 0.108s
 q-kop-register-width-20261005/before-tests.log,45,observation,text,FAILED (failures=4)
 q-kop-register-width-20261005/before-tests.log,45,field,failures,4)
 q-kop-register-width-20261005/canonical-comparison.json,0,json,files_identical.opcode-manifest.tsv,true
@@ -1558,3 +1564,13 @@ q-kop-register-width-20261005/canonical-comparison.json,0,json,files_identical.k
 q-kop-register-width-20261005/canonical-comparison.json,0,json,intrinsic_sites,4615
 q-kop-register-width-20261005/canonical-comparison.json,0,json,register_width_requires_binding,0
 q-kop-register-width-20261005/canonical-comparison.json,0,json,lowered,0
+q-kop-register-width-20261005.tar.gz:artifact-counts,0,json,regular_files,24
+q-kop-register-width-20261005.tar.gz:artifact-counts,0,json,member_bytes,1338627
+q-kop-register-width-20261005.tar.gz:artifact-counts,0,json,extensions..py,1
+q-kop-register-width-20261005.tar.gz:artifact-counts,0,json,extensions..cpp,1
+q-kop-register-width-20261005.tar.gz:artifact-counts,0,json,extensions..log,4
+q-kop-register-width-20261005.tar.gz:artifact-counts,0,json,extensions..tsv,2
+q-kop-register-width-20261005.tar.gz:artifact-counts,0,json,extensions..h,13
+q-kop-register-width-20261005.tar.gz:artifact-counts,0,json,extensions..json,2
+q-kop-register-width-20261005.tar.gz:artifact-counts,0,json,extensions..so,1
+q-kop-register-width-20261005.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,1

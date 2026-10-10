@@ -1,4 +1,7 @@
 member,line_in_preview,record,key,value
+p-x86-registers-20261005/cohort/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3800].lowering_status,not_lowered
+p-x86-registers-20261005/cohort/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3801].function,perf_trace_wbc_class
+p-x86-registers-20261005/cohort/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3801].lowering_status,not_lowered
 p-x86-registers-20261005/cohort/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3802].function,trace_event_raw_event_global_dirty_state
 p-x86-registers-20261005/cohort/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3802].lowering_status,not_lowered
 p-x86-registers-20261005/cohort/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3803].function,trace_event_raw_event_global_dirty_state
@@ -1726,181 +1729,189 @@ p-x86-registers-20261005/cohort/koperation-data/intrinsic-opcodes.tsv,0,json,out
 p-x86-registers-20261005/cohort/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4664].function,copy_from_user_nmi
 p-x86-registers-20261005/cohort/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4664].lowering_status,not_lowered
 p-x86-registers-20261005/cohort/koperation-data/intrinsic-opcodes.tsv,0,json,small_rows.length,0
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,rows,20
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,rows,19
 p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,columns.length,7
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,columns[0],column_1
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,columns[1],column_2
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,columns[2],column_3
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,columns[3],column_4
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,columns[4],column_5
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,columns[5],column_6
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,columns[6],column_7
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,columns[0],recipe_id
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,columns[1],mc_opcode
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,columns[2],encoding_hex
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,columns[3],operation
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,columns[4],descriptor
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,columns[5],service
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,columns[6],abi
 p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,malformed_rows,0
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,header_recognized,false
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,schema_known,false
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,schema_source,unknown
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,header_recognized,true
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,schema_known,true
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,schema_source,named header
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,counts.mc_opcode.PUSHF64,1
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,counts.mc_opcode.CLI,1
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,counts.mc_opcode.POPF64,1
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,counts.mc_opcode.STI,1
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,counts.mc_opcode.MOV64rc,4
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,counts.mc_opcode.MOV64cr,1
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,counts.mc_opcode.RDTSC,1
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,counts.mc_opcode.RDTSCP,1
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,counts.mc_opcode.RDSEED64r,1
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,counts.mc_opcode.CPUID,1
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,counts.mc_opcode.CLFLUSH,1
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,counts.mc_opcode.CLFLUSHOPT,1
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,counts.mc_opcode.CLWB,1
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,counts.mc_opcode.INVLPG,1
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,counts.mc_opcode.PREFETCHT0,1
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,counts.mc_opcode.PREFETCHW,1
 p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,outcomes.length,0
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows.length,20
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows.length,19
 p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[0].length,7
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[0][0],recipe_id
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[0][1],mc_opcode
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[0][2],encoding_hex
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[0][3],operation
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[0][4],descriptor
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[0][5],service
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[0][6],abi
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[0][0],PUSHF64
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[0][1],PUSHF64
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[0][2],9c
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[0][3],pushf64
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[0][4],bpf_ebpfos_kop_pushf64
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[0][5],bpf_ebpfos_x86_pushf64
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[0][6],u64()
 p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[1].length,7
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[1][0],PUSHF64
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[1][1],PUSHF64
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[1][2],9c
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[1][3],pushf64
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[1][4],bpf_ebpfos_kop_pushf64
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[1][5],bpf_ebpfos_x86_pushf64
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[1][6],u64()
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[1][0],CLI
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[1][1],CLI
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[1][2],fa
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[1][3],cli_save
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[1][4],bpf_ebpfos_kop_cli_save
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[1][5],bpf_local_irq_save
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[1][6],void(unsigned long*)
 p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[2].length,7
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[2][0],CLI
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[2][1],CLI
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[2][2],fa
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[2][3],cli_save
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[2][4],bpf_ebpfos_kop_cli_save
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[2][5],bpf_local_irq_save
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[2][0],POPF64
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[2][1],POPF64
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[2][2],9d
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[2][3],popf64_restore
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[2][4],bpf_ebpfos_kop_popf64_restore
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[2][5],bpf_local_irq_restore
 p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[2][6],void(unsigned long*)
 p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[3].length,7
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[3][0],POPF64
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[3][1],POPF64
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[3][2],9d
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[3][3],popf64_restore
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[3][4],bpf_ebpfos_kop_popf64_restore
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[3][0],STI
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[3][1],STI
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[3][2],fb
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[3][3],sti_restore
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[3][4],bpf_ebpfos_kop_sti_restore
 p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[3][5],bpf_local_irq_restore
 p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[3][6],void(unsigned long*)
 p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[4].length,7
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[4][0],STI
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[4][1],STI
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[4][2],fb
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[4][3],sti_restore
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[4][4],bpf_ebpfos_kop_sti_restore
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[4][5],bpf_local_irq_restore
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[4][6],void(unsigned long*)
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[4][0],MOV64rc
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[4][1],MOV64rc
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[4][2],0f20d8
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[4][3],read_cr3
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[4][4],bpf_ebpfos_kop_read_cr3
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[4][5],bpf_ebpfos_x86_read_cr3
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[4][6],u64()
 p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[5].length,7
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[5][0],MOV64rc
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[5][0],READ_CR0
 p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[5][1],MOV64rc
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[5][2],0f20d8
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[5][3],read_cr3
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[5][4],bpf_ebpfos_kop_read_cr3
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[5][5],bpf_ebpfos_x86_read_cr3
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[5][2],0f20c0
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[5][3],read_cr0
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[5][4],bpf_ebpfos_kop_read_cr0
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[5][5],bpf_ebpfos_x86_read_cr0
 p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[5][6],u64()
 p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[6].length,7
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[6][0],READ_CR0
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[6][0],READ_CR2
 p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[6][1],MOV64rc
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[6][2],0f20c0
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[6][3],read_cr0
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[6][4],bpf_ebpfos_kop_read_cr0
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[6][5],bpf_ebpfos_x86_read_cr0
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[6][2],0f20d0
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[6][3],read_cr2
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[6][4],bpf_ebpfos_kop_read_cr2
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[6][5],bpf_ebpfos_x86_read_cr2
 p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[6][6],u64()
 p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[7].length,7
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[7][0],READ_CR2
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[7][0],READ_CR4
 p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[7][1],MOV64rc
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[7][2],0f20d0
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[7][3],read_cr2
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[7][4],bpf_ebpfos_kop_read_cr2
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[7][5],bpf_ebpfos_x86_read_cr2
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[7][2],0f20e0
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[7][3],read_cr4
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[7][4],bpf_ebpfos_kop_read_cr4
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[7][5],bpf_ebpfos_x86_read_cr4
 p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[7][6],u64()
 p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[8].length,7
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[8][0],READ_CR4
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[8][1],MOV64rc
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[8][2],0f20e0
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[8][3],read_cr4
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[8][4],bpf_ebpfos_kop_read_cr4
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[8][5],bpf_ebpfos_x86_read_cr4
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[8][0],RELOAD_CR3
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[8][1],MOV64cr
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[8][2],0f22d8
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[8][3],reload_cr3
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[8][4],bpf_ebpfos_kop_reload_cr3
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[8][5],bpf_ebpfos_x86_reload_cr3
 p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[8][6],u64()
 p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[9].length,7
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[9][0],RELOAD_CR3
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[9][1],MOV64cr
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[9][2],0f22d8
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[9][3],reload_cr3
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[9][4],bpf_ebpfos_kop_reload_cr3
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[9][5],bpf_ebpfos_x86_reload_cr3
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[9][0],RDTSC
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[9][1],RDTSC
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[9][2],0f31
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[9][3],rdtsc
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[9][4],bpf_ebpfos_kop_rdtsc
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[9][5],bpf_ebpfos_x86_rdtsc
 p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[9][6],u64()
 p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[10].length,7
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[10][0],RDTSC
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[10][1],RDTSC
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[10][2],0f31
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[10][3],rdtsc
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[10][4],bpf_ebpfos_kop_rdtsc
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[10][5],bpf_ebpfos_x86_rdtsc
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[10][6],u64()
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[10][0],RDTSCP
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[10][1],RDTSCP
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[10][2],0f01f9
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[10][3],rdtscp
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[10][4],bpf_ebpfos_kop_rdtscp
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[10][5],bpf_ebpfos_x86_rdtscp
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[10][6],u64(u32*)
 p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[11].length,7
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[11][0],RDTSCP
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[11][1],RDTSCP
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[11][2],0f01f9
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[11][3],rdtscp
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[11][4],bpf_ebpfos_kop_rdtscp
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[11][5],bpf_ebpfos_x86_rdtscp
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[11][6],u64(u32*)
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[11][0],RDSEED64
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[11][1],RDSEED64r
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[11][2],480fc7f8
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[11][3],rdseed64
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[11][4],bpf_ebpfos_kop_rdseed64
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[11][5],bpf_ebpfos_x86_rdseed64
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[11][6],u64(u8*)
 p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[12].length,7
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[12][0],RDSEED64
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[12][1],RDSEED64r
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[12][2],480fc7f8
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[12][3],rdseed64
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[12][4],bpf_ebpfos_kop_rdseed64
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[12][5],bpf_ebpfos_x86_rdseed64
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[12][6],u64(u8*)
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[12][0],CPUID
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[12][1],CPUID
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[12][2],0fa2
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[12][3],cpuid
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[12][4],bpf_ebpfos_kop_cpuid
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[12][5],bpf_ebpfos_x86_cpuid
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[12][6],"u64(u32,u32,u64*)"
 p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[13].length,7
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[13][0],CPUID
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[13][1],CPUID
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[13][2],0fa2
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[13][3],cpuid
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[13][4],bpf_ebpfos_kop_cpuid
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[13][5],bpf_ebpfos_x86_cpuid
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[13][6],"u64(u32,u32,u64*)"
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[13][0],CLFLUSH
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[13][1],CLFLUSH
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[13][2],0fae3f
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[13][3],clflush
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[13][4],bpf_ebpfos_kop_clflush
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[13][5],bpf_ebpfos_x86_clflush
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[13][6],u64(u8*)
 p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[14].length,7
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[14][0],CLFLUSH
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[14][1],CLFLUSH
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[14][2],0fae3f
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[14][3],clflush
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[14][4],bpf_ebpfos_kop_clflush
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[14][5],bpf_ebpfos_x86_clflush
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[14][0],CLFLUSHOPT
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[14][1],CLFLUSHOPT
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[14][2],660fae3f
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[14][3],clflushopt
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[14][4],bpf_ebpfos_kop_clflushopt
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[14][5],bpf_ebpfos_x86_clflushopt
 p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[14][6],u64(u8*)
 p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[15].length,7
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[15][0],CLFLUSHOPT
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[15][1],CLFLUSHOPT
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[15][2],660fae3f
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[15][3],clflushopt
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[15][4],bpf_ebpfos_kop_clflushopt
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[15][5],bpf_ebpfos_x86_clflushopt
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[15][0],CLWB
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[15][1],CLWB
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[15][2],660fae37
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[15][3],clwb
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[15][4],bpf_ebpfos_kop_clwb
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[15][5],bpf_ebpfos_x86_clwb
 p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[15][6],u64(u8*)
 p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[16].length,7
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[16][0],CLWB
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[16][1],CLWB
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[16][2],660fae37
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[16][3],clwb
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[16][4],bpf_ebpfos_kop_clwb
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[16][5],bpf_ebpfos_x86_clwb
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[16][6],u64(u8*)
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[16][0],INVLPG
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[16][1],INVLPG
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[16][2],0f013f
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[16][3],invlpg
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[16][4],bpf_ebpfos_kop_invlpg
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[16][5],bpf_ebpfos_x86_invlpg
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[16][6],u64(u64)
 p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[17].length,7
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[17][0],INVLPG
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[17][1],INVLPG
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[17][2],0f013f
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[17][3],invlpg
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[17][4],bpf_ebpfos_kop_invlpg
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[17][5],bpf_ebpfos_x86_invlpg
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[17][6],u64(u64)
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[17][0],PREFETCHT0
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[17][1],PREFETCHT0
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[17][2],0f180f
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[17][3],prefetcht0
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[17][4],bpf_ebpfos_kop_prefetcht0
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[17][5],bpf_ebpfos_x86_prefetcht0
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[17][6],u64(u8*)
 p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[18].length,7
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[18][0],PREFETCHT0
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[18][1],PREFETCHT0
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[18][2],0f180f
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[18][3],prefetcht0
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[18][4],bpf_ebpfos_kop_prefetcht0
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[18][5],bpf_ebpfos_x86_prefetcht0
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[18][0],PREFETCHW
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[18][1],PREFETCHW
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[18][2],0f0d0f
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[18][3],prefetchw
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[18][4],bpf_ebpfos_kop_prefetchw
+p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[18][5],bpf_ebpfos_x86_prefetchw
 p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[18][6],u64(u8*)
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[19].length,7
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[19][0],PREFETCHW
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[19][1],PREFETCHW
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[19][2],0f0d0f
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[19][3],prefetchw
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[19][4],bpf_ebpfos_kop_prefetchw
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[19][5],bpf_ebpfos_x86_prefetchw
-p-x86-registers-20261005/cohort/koperation-data/btf-bindings.tsv,0,json,small_rows[19][6],u64(u8*)
 p-x86-registers-20261005/cohort/6388-program-entry.json,0,json,schedule_timeout.argument_words,1
 p-x86-registers-20261005/cohort/6388-program-entry.json,0,json,schedule_timeout.attach_btf_id,44106
 p-x86-registers-20261005/cohort/6388-program-entry.json,0,json,schedule_timeout.entry,ebpfos_program
@@ -6403,262 +6414,489 @@ p-x86-registers-20261005/cohort/outcomes.tsv,0,json,"counts.first_failure.error:
 p-x86-registers-20261005/cohort/outcomes.tsv,0,json,"counts.first_failure.error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x5c993b3302a0: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments",1
 p-x86-registers-20261005/cohort/outcomes.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function ebpfos_function_entry ptr (ptr, ptr, ptr, i64, i64, ptr): stack arguments are not supported",1
 p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes.length,1015
-p-x86-registers-20261005/cohort/outcomes.tsv,0,json,small_rows.length,0
-p-x86-registers-20261005/cohort/14078-entry.json,0,json,inode_wait_for_writeback.arguments.length,1
-p-x86-registers-20261005/cohort/14078-entry.json,0,json,inode_wait_for_writeback.arguments[0],ptr
-p-x86-registers-20261005/cohort/14078-entry.json,0,json,inode_wait_for_writeback.btf_func,37137
-p-x86-registers-20261005/cohort/14078-entry.json,0,json,inode_wait_for_writeback.btf_proto,13663
-p-x86-registers-20261005/cohort/14078-entry.json,0,json,inode_wait_for_writeback.entry,ebpfos_function_entry
-p-x86-registers-20261005/cohort/14078-entry.json,0,json,inode_wait_for_writeback.entry_calling_convention,0
-p-x86-registers-20261005/cohort/14078-entry.json,0,json,inode_wait_for_writeback.result,void
-p-x86-registers-20261005/cohort/14078-entry.json,0,json,inode_wait_for_writeback.source_calling_convention,0
-p-x86-registers-20261005/cohort/3552-program-entry.json,0,json,__task_pid_nr_ns.argument_words,3
-p-x86-registers-20261005/cohort/3552-program-entry.json,0,json,__task_pid_nr_ns.attach_btf_id,25624
-p-x86-registers-20261005/cohort/3552-program-entry.json,0,json,__task_pid_nr_ns.entry,ebpfos_program
-p-x86-registers-20261005/cohort/3552-program-entry.json,0,json,__task_pid_nr_ns.entry_mode,typed-export
-p-x86-registers-20261005/cohort/3552-program-entry.json,0,json,__task_pid_nr_ns.expected_attach_type,24
-p-x86-registers-20261005/cohort/3552-program-entry.json,0,json,__task_pid_nr_ns.program_type,26
-p-x86-registers-20261005/cohort/3552-program-entry.json,0,json,__task_pid_nr_ns.role,25624
-p-x86-registers-20261005/cohort/3552-program-entry.json,0,json,__task_pid_nr_ns.source,__task_pid_nr_ns
-p-x86-registers-20261005/cohort/3552-program-entry.json,0,json,__task_pid_nr_ns.typed_entry,ebpfos_function_entry
-p-x86-registers-20261005/cohort/1298-program-entry.json,0,json,arch_setup_new_exec.argument_words,0
-p-x86-registers-20261005/cohort/1298-program-entry.json,0,json,arch_setup_new_exec.attach_btf_id,29062
-p-x86-registers-20261005/cohort/1298-program-entry.json,0,json,arch_setup_new_exec.entry,ebpfos_program
-p-x86-registers-20261005/cohort/1298-program-entry.json,0,json,arch_setup_new_exec.entry_mode,typed-export
-p-x86-registers-20261005/cohort/1298-program-entry.json,0,json,arch_setup_new_exec.expected_attach_type,24
-p-x86-registers-20261005/cohort/1298-program-entry.json,0,json,arch_setup_new_exec.program_type,26
-p-x86-registers-20261005/cohort/1298-program-entry.json,0,json,arch_setup_new_exec.role,29062
-p-x86-registers-20261005/cohort/1298-program-entry.json,0,json,arch_setup_new_exec.source,arch_setup_new_exec
-p-x86-registers-20261005/cohort/1298-program-entry.json,0,json,arch_setup_new_exec.typed_entry,ebpfos_function_entry
-p-x86-registers-20261005/cohort/14280-program-entry.json,0,json,lookup_constant.argument_words,3
-p-x86-registers-20261005/cohort/14280-program-entry.json,0,json,lookup_constant.attach_btf_id,38978
-p-x86-registers-20261005/cohort/14280-program-entry.json,0,json,lookup_constant.entry,ebpfos_program
-p-x86-registers-20261005/cohort/14280-program-entry.json,0,json,lookup_constant.entry_mode,typed-export
-p-x86-registers-20261005/cohort/14280-program-entry.json,0,json,lookup_constant.expected_attach_type,24
-p-x86-registers-20261005/cohort/14280-program-entry.json,0,json,lookup_constant.program_type,26
-p-x86-registers-20261005/cohort/14280-program-entry.json,0,json,lookup_constant.role,38978
-p-x86-registers-20261005/cohort/14280-program-entry.json,0,json,lookup_constant.source,lookup_constant
-p-x86-registers-20261005/cohort/14280-program-entry.json,0,json,lookup_constant.typed_entry,ebpfos_function_entry
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,1,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,1,repeated_observation,last_source_line,4069
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,4072,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,4072,repeated_observation,last_source_line,8140
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,8143,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,8143,repeated_observation,last_source_line,12211
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,12214,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,12214,repeated_observation,last_source_line,16282
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,16285,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,16285,repeated_observation,last_source_line,20353
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,20356,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,20356,repeated_observation,last_source_line,24424
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,24427,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,24427,repeated_observation,last_source_line,28495
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,28498,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,28498,repeated_observation,last_source_line,32566
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,32569,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,32569,repeated_observation,last_source_line,36637
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,36640,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,36640,repeated_observation,last_source_line,40708
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,40711,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,40711,repeated_observation,last_source_line,44779
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,44782,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,44782,repeated_observation,last_source_line,48850
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,48853,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,48853,repeated_observation,last_source_line,52921
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,52924,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,52924,repeated_observation,last_source_line,56992
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,56995,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,56995,repeated_observation,last_source_line,61063
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,61066,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,61066,repeated_observation,last_source_line,65134
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,65137,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,65137,repeated_observation,last_source_line,69205
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,69208,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,69208,repeated_observation,last_source_line,73276
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,73279,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,73279,repeated_observation,last_source_line,77347
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,77350,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,77350,repeated_observation,last_source_line,81418
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,81421,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,81421,repeated_observation,last_source_line,85489
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,85492,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,85492,repeated_observation,last_source_line,89560
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,89563,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,89563,repeated_observation,last_source_line,93631
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,93634,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,93634,repeated_observation,last_source_line,97702
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,97705,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,97705,repeated_observation,last_source_line,101773
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,101776,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,101776,repeated_observation,last_source_line,105844
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,105847,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,105847,repeated_observation,last_source_line,109915
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,109918,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,109918,repeated_observation,last_source_line,113986
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,113989,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,113989,repeated_observation,last_source_line,118057
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,118060,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,118060,repeated_observation,last_source_line,122128
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,122131,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,122131,repeated_observation,last_source_line,126199
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,126202,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,126202,repeated_observation,last_source_line,130270
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,130273,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,130273,repeated_observation,last_source_line,134341
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,134344,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,134344,repeated_observation,last_source_line,138412
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,138415,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,138415,repeated_observation,last_source_line,142483
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,142486,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,142486,repeated_observation,last_source_line,146554
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,146557,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,146557,repeated_observation,last_source_line,150625
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,150628,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,150628,repeated_observation,last_source_line,154696
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,154699,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,154699,repeated_observation,last_source_line,158767
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,158770,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,158770,repeated_observation,last_source_line,162838
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,162841,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,162841,repeated_observation,last_source_line,166909
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,166912,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,166912,repeated_observation,last_source_line,170980
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,170983,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,170983,repeated_observation,last_source_line,175051
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,175054,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,175054,repeated_observation,last_source_line,179122
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,179125,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,179125,repeated_observation,last_source_line,183193
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,183196,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,183196,repeated_observation,last_source_line,187264
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,187267,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,187267,repeated_observation,last_source_line,191335
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,191338,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,191338,repeated_observation,last_source_line,195406
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,195409,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,195409,repeated_observation,last_source_line,199477
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,199480,repeated_observation,occurrences,13
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,199480,repeated_observation,last_source_line,210250
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,199486,repeated_observation,occurrences,2
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,199486,repeated_observation,last_source_line,199489
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,199513,repeated_observation,occurrences,5
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,199513,repeated_observation,last_source_line,199528
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,199531,repeated_observation,occurrences,1130
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,199531,repeated_observation,last_source_line,214894
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,199537,repeated_observation,occurrences,2813
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,199537,repeated_observation,last_source_line,210193
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,210199,repeated_observation,occurrences,2
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,210199,repeated_observation,last_source_line,210202
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,210217,repeated_observation,occurrences,3
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,210217,repeated_observation,last_source_line,210223
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,210232,repeated_observation,occurrences,4
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,210232,repeated_observation,last_source_line,210241
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,210256,repeated_observation,occurrences,1159
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,210256,repeated_observation,last_source_line,214891
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,214897,repeated_observation,occurrences,2
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,214897,repeated_observation,last_source_line,214900
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,214903,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,214903,repeated_observation,last_source_line,218971
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,218974,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,218974,repeated_observation,last_source_line,223042
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,223045,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,223045,repeated_observation,last_source_line,227113
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,227116,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,227116,repeated_observation,last_source_line,231184
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,231187,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,231187,repeated_observation,last_source_line,235255
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,235258,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,235258,repeated_observation,last_source_line,239326
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,239329,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,239329,repeated_observation,last_source_line,243397
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,243400,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,243400,repeated_observation,last_source_line,247468
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,247471,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,247471,repeated_observation,last_source_line,251539
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,251542,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,251542,repeated_observation,last_source_line,255610
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,255613,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,255613,repeated_observation,last_source_line,259681
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,259684,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,259684,repeated_observation,last_source_line,263752
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,263755,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,263755,repeated_observation,last_source_line,267823
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,267826,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,267826,repeated_observation,last_source_line,271894
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,271897,repeated_observation,occurrences,1357
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,271897,repeated_observation,last_source_line,275965
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,1,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_irq_matrix_reserve void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,4072,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_mm_setup_per_zone_wmarks void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,8143,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_pelt_cfs_tp void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,12214,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_x86_fpu_regs_deactivated void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,16285,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_sched_process_free void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,20356,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_initcall_level void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,24427,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_workqueue_execute_start void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,28498,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_pelt_se_tp void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,32569,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_sched_util_est_se_tp void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,36640,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_timer_cancel void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,40711,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_pelt_irq_tp void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,44782,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_exit_mmap void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,48853,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_cpu_frequency_limits void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,52924,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_sched_kthread_stop void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,56995,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_rcu_utilization void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,61066,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_mm_filemap_delete_from_page_cache void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,65137,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_percpu_create_chunk void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,69208,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_pelt_rt_tp void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,73279,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_x86_fpu_copy_dst void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,77350,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_timer_init void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,81421,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_writeback_dirty_inode_enqueue void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,85492,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_sched_cpu_capacity_tp void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,89563,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_pelt_hw_tp void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,93634,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_mem_disconnect void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,97705,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_thermal_temperature void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,101776,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_sb_clear_inode_writeback void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,105847,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_mm_lru_activate void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,109918,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_notifier_register void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,113989,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_irq_matrix_offline void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,118060,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_notifier_unregister void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,122131,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_x86_fpu_after_save void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,126202,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_sched_wakeup_new void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,130273,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_irq_matrix_remove_reserved void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,134344,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_mm_filemap_add_to_page_cache void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,138415,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_mm_lru_insertion void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,142486,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_writeback_sb_inodes_requeue void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,146557,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_hrtimer_cancel void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,150628,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_percpu_destroy_chunk void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,154699,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_workqueue_activate_work void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,158770,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_x86_fpu_before_save void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,162841,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_sched_wait_task void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,166912,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_timer_expire_exit void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,170983,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_mm_vmscan_write_folio void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,175054,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_sched_kthread_work_execute_start void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,179125,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_sched_util_est_cfs_tp void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,183196,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_sched_process_wait void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,187267,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_bpf_xdp_link_attach_failed void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,191338,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_x86_fpu_regs_activated void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,195409,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_notifier_run void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,199480,observation,text,"error: kernel-src/fs/splice.c:0:0: in function splice_direct_to_actor void (ptr, ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,199486,observation,text,"error: kernel-src/fs/splice.c:1047:10: in function splice_direct_to_actor void (ptr, ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,199510,observation,text,"error: kernel-src/fs/splice.c:1082:10: in function splice_direct_to_actor void (ptr, ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,199513,observation,text,"error: kernel-src/fs/splice.c:1084:9: in function splice_direct_to_actor void (ptr, ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,199531,observation,text,"error: <unknown>:0:0: in function splice_direct_to_actor void (ptr, ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,199534,observation,text,"error: kernel-src/fs/splice.c:1095:23: in function splice_direct_to_actor void (ptr, ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,199537,observation,text,"error: kernel-src/fs/splice.c:1103:9: in function splice_direct_to_actor void (ptr, ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,210196,observation,text,"error: kernel-src/fs/splice.c:1111:13: in function splice_direct_to_actor void (ptr, ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,210199,observation,text,"error: kernel-src/fs/splice.c:1114:23: in function splice_direct_to_actor void (ptr, ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,210208,observation,text,"error: kernel-src/fs/splice.c:1110:7: in function splice_direct_to_actor void (ptr, ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,210214,observation,text,"error: kernel-src/include/linux/fs.h:2267:14: in function splice_direct_to_actor void (ptr, ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,210217,observation,text,"error: kernel-src/include/linux/fs.h:2268:3: in function splice_direct_to_actor void (ptr, ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,210229,observation,text,"error: kernel-src/fs/splice.c:1131:15: in function splice_direct_to_actor void (ptr, ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,210232,observation,text,"error: kernel-src/fs/splice.c:947:3: in function splice_direct_to_actor void (ptr, ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,210247,observation,text,"error: kernel-src/fs/splice.c:1138:24: in function splice_direct_to_actor void (ptr, ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,210253,observation,text,"error: kernel-src/fs/splice.c:1139:36: in function splice_direct_to_actor void (ptr, ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,210256,observation,text,"error: kernel-src/include/linux/pipe_fs_i.h:273:2: in function splice_direct_to_actor void (ptr, ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,214897,observation,text,"error: kernel-src/fs/splice.c:1145:6: in function splice_direct_to_actor void (ptr, ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,214903,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_x86_fpu_dropped void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,218974,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_x86_fpu_xstate_check_failed void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,223045,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_writeback_wake_background void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,227116,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_writeback_bdi_register void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,231187,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_sched_wakeup void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,235258,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_sb_mark_inode_writeback void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,239329,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_sched_waking void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-p-x86-registers-20261005/cohort/14147-codegen.log.gz,243400,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_writeback_lazytime void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[0].function,____fput
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[0].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[0].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[1].function,___d_drop
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[1].first_failure_stage,codegen
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[1].first_failure,"error: invalid operand in inline asm: 'shrl $$12,${0:k}"
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[2].function,___free_pages
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[2].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[2].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[3].function,___slab_alloc
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[3].first_failure_stage,entry
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[3].first_failure,native_argument_count
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[4].function,___task_rq_lock
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[4].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[4].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[5].function,__accumulate_pelt_segments
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[5].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[5].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[6].function,__alloc_frozen_pages_noprof
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[6].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[6].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[7].function,__anon_vma_interval_tree_augment_rotate
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[7].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[7].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[8].function,__anon_vma_prepare
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[8].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[8].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[9].function,__cleanup_sighand
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[9].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[9].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[10].function,__common_interrupt
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[10].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[10].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[11].function,__d_alloc
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[11].first_failure_stage,codegen
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[11].first_failure,"error: kernel-src/fs/dcache.c:1839:2: in function __d_alloc void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported."
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[12].function,__d_free
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[12].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[12].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[13].function,__d_instantiate
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[13].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[13].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[14].function,__d_lookup
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[14].first_failure_stage,codegen
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[14].first_failure,"error: invalid operand in inline asm: 'shrl $$12,${0:k}"
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[15].function,__d_lookup_rcu
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[15].first_failure_stage,codegen
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[15].first_failure,"error: invalid operand in inline asm: 'shrl $$12,${0:k}"
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[16].function,__d_lookup_unhash
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[16].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[16].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[17].function,__d_rehash
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[17].first_failure_stage,codegen
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[17].first_failure,"error: invalid operand in inline asm: 'shrl $$12,${0:k}"
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[18].function,__default_send_IPI_dest_field
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[18].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[18].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[19].function,__dentry_kill
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[19].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[19].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[20].function,__dequeue_entity
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[20].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[20].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[21].function,__dequeue_signal
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[21].first_failure_stage,entry
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[21].first_failure,native_parameter_type
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[22].function,__do_fault
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[22].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[22].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[23].function,__do_pipe_flags
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[23].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[23].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[24].function,__do_softirq
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[24].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[24].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[25].function,__do_wait
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[25].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[25].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[26].function,__enqueue_entity
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[26].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[26].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[27].function,__file_ref_put
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[27].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[27].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[28].function,__filename_parentat
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[28].first_failure_stage,codegen
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[28].first_failure,"error: <unknown>:0:0: in function ebpfos_function_entry i32 (i32, ptr, i32, ptr, ptr, ptr, ptr): stack arguments are not supported"
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[29].function,__flush_smp_call_function_queue
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[29].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[29].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[30].function,__folio_batch_add_and_move
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[30].first_failure_stage,lower
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[30].first_failure,opt: /workspaces/repository/.build/r-de109-route/unified/units/units/11160.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3')
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[31].function,__follow_mount_rcu
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[31].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[31].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[32].function,__fput
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[32].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[32].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[33].function,__fput_deferred
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[33].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[33].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[34].function,__free_frozen_pages
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[34].first_failure_stage,codegen
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[34].first_failure,"error: kernel-src/mm/page_alloc.c:2965:8: in function __free_frozen_pages void (ptr, i32, i32, ptr): 0x5e85705cd6e0: i64 = GlobalAddress<ptr @free_frozen_page_commit> 0, kernel-src/mm/page_alloc.c:2965:8 too many arguments"
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[35].function,__free_slab
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[35].first_failure_stage,entry
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[35].first_failure,native_btf_function_count_0
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[36].function,__fs_parse
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[36].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[36].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[37].function,__get_file_rcu
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[37].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[37].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[38].function,__get_pfnblock_flags_mask
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[38].first_failure_stage,entry
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[38].first_failure,native_btf_function_count_0
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[39].function,__get_unmapped_area
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[39].first_failure_stage,codegen
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[39].first_failure,"error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, i64, i64, i64, i64, i64): stack arguments are not supported"
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[40].function,__get_user_pages
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[40].first_failure_stage,codegen
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[40].first_failure,"error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, i64, i64, i32, ptr, ptr): stack arguments are not supported"
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[41].function,__get_vm_area_node
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[41].first_failure_stage,codegen
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[41].first_failure,"error: <unknown>:0:0: in function ebpfos_function_entry ptr (i64, i64, i64, i64, i64, i64, i32, i32, ptr): stack arguments are not supported"
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[42].function,__handle_irq_event_percpu
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[42].first_failure_stage,codegen
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[42].first_failure,<inline asm>:1:2: error: invalid register/token name
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[43].function,__hrtimer_get_next_event
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[43].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[43].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[44].function,__hrtimer_run_queues
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[44].first_failure_stage,codegen
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[44].first_failure,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/ucount.c:0:0: in function __SCT__tp_func_notifier_register void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[45].function,__hrtimer_setup
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[45].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[45].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[46].function,__kernel_read
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[46].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[46].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[47].function,__kmalloc_cache_node_noprof
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[47].first_failure_stage,codegen
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[47].first_failure,"error: kernel-src/mm/slub.c:4548:4: in function slab_alloc_node void (ptr, i32, i32, ptr): A call to built-in function 'memset' is not supported."
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[48].function,__kmalloc_cache_noprof
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[48].first_failure_stage,codegen
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[48].first_failure,"error: kernel-src/mm/slub.c:4548:4: in function slab_alloc_node void (ptr, i32, i32, ptr): A call to built-in function 'memset' is not supported."
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[49].function,__kmalloc_node_noprof
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[49].first_failure_stage,codegen
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[49].first_failure,"error: kernel-src/mm/slub.c:4548:4: in function slab_alloc_node void (ptr, i32, i32, ptr): A call to built-in function 'memset' is not supported."
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[50].function,__kmalloc_node_track_caller_noprof
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[50].first_failure_stage,codegen
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[50].first_failure,"error: kernel-src/mm/slub.c:4548:4: in function slab_alloc_node void (ptr, i32, i32, ptr): A call to built-in function 'memset' is not supported."
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[51].function,__kmalloc_noprof
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[51].first_failure_stage,codegen
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[51].first_failure,"error: kernel-src/mm/slub.c:4548:4: in function slab_alloc_node void (ptr, i32, i32, ptr): A call to built-in function 'memset' is not supported."
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[52].function,__kmem_cache_free_bulk
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[52].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[52].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[53].function,__kvmalloc_node_noprof
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[53].first_failure_stage,codegen
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[53].first_failure,LLVM ERROR: unimplemented opcode: 22
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[54].function,__legitimize_mnt
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[54].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[54].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[55].function,__legitimize_path
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[55].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[55].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[56].function,__local_bh_enable_ip
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[56].first_failure_stage,codegen
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[56].first_failure,error: couldn't allocate output register for constraint '{rsp}' at line 2158858024
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[57].function,__lookup_mnt
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[57].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[57].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[58].function,__lookup_slow
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[58].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[58].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[59].function,__mark_inode_dirty
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[59].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[59].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[60].function,__mmap_complete
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[60].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[60].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[61].function,__mmdrop
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[61].first_failure_stage,codegen
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[61].first_failure,"error: kernel-src/kernel/fork.c:635:4: in function __mmdrop void (ptr, ptr): 0x5b4373418d60: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/kernel/fork.c:635:4 @[ kernel-src/kernel/fork.c:733:2 ] too many arguments"
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[62].function,__mod_zone_page_state
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[62].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[62].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[63].function,__note_gp_changes
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[63].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[63].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[64].function,__ns_ref_active_get
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[64].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[64].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[65].function,__ns_ref_active_put
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[65].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[65].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[66].function,__page_cache_release
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[66].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[66].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[67].function,__pmd_alloc
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[67].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[67].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[68].function,__pte_alloc
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[68].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[68].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[69].function,__pte_offset_map
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[69].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[69].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[70].function,__ptrace_may_access
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[70].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[70].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[71].function,__pud_alloc
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[71].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[71].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[72].function,__put_anon_vma
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[72].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[72].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[73].function,__put_cred
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[73].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[73].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[74].function,__put_unused_fd
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[74].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[74].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[75].function,__queue_work
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[75].first_failure_stage,codegen
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[75].first_failure,error: couldn't allocate output register for constraint '{rsp}' at line 2150934800
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[76].function,__remove_hrtimer
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[76].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[76].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[77].function,__remove_shared_vm_struct
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[77].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[77].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[78].function,__resched_curr
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[78].first_failure_stage,codegen
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[78].first_failure,LLVM ERROR: unimplemented opcode: 22
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[79].function,__sched_balance_update_blocked_averages
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[79].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[79].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[80].function,__sched_fork
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[80].first_failure_stage,entry
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[80].first_failure,native_btf_function_count_0
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[81].function,__send_signal_locked
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[81].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[81].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[82].function,__set_current_blocked
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[82].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[82].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[83].function,__set_task_blocked
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[83].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[83].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[84].function,__set_task_comm
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[84].first_failure_stage,codegen
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[84].first_failure,"error: kernel-src/fs/exec.c:1080:2: in function __set_task_comm void (ptr, ptr, i1, ptr): A call to built-in function 'memcpy' is not supported."
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[85].function,__sigqueue_free
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[85].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[85].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[86].function,__smp_call_single_queue
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[86].first_failure_stage,codegen
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[86].first_failure,LLVM ERROR: unimplemented opcode: 22
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[87].function,__split_vma
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[87].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[87].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[88].function,__start_dirop
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[88].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[88].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[89].function,__sysvec_apic_timer_interrupt
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[89].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[89].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[90].function,__sysvec_call_function_single
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[90].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[90].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[91].function,__task_pid_nr_ns
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[91].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[91].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[92].function,__timekeeping_advance
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[92].first_failure_stage,entry
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[92].first_failure,native_btf_function_count_0
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[93].function,__tlb_gather_mmu
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[93].first_failure_stage,entry
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[93].first_failure,native_argument_count
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[94].function,__tlb_remove_folio_pages_size
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[94].first_failure_stage,entry
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[94].first_failure,native_argument_count
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[95].function,__traverse_mounts
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[95].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[95].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[96].function,__try_to_del_timer_sync
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[96].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[96].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[97].function,__uart_start
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[97].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[97].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[98].function,__unlock_mount
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[98].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[98].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[99].function,__update_load_avg_blocked_se
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[99].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[99].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[100].function,__update_load_avg_cfs_rq
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[100].first_failure_stage,codegen
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[100].first_failure,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/sched/build_policy.c:0:0: in function __SCT__tp_func_mm_filemap_delete_from_page_cache void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[101].function,__update_load_avg_se
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[101].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[101].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[102].function,__vfs_getxattr
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[102].first_failure_stage,codegen
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[102].first_failure,"error: kernel-src/fs/xattr.c:446:9: in function __vfs_getxattr void (ptr): 0x6247faffcec0: i64 = GlobalAddress<ptr @pidfs_xattr_get> 0, kernel-src/fs/xattr.c:446:9 too many arguments"
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[103].function,__vm_enough_memory
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[103].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[103].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[104].function,__vm_munmap
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[104].first_failure_stage,codegen
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[104].first_failure,"error: kernel-src/mm/vma.c:3285:8: in function __vm_munmap void (i64, i64, i1, ptr): 0x62ddc43cc5b0: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/vma.c:3285:8 too many arguments"
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[105].function,__vma_link_file
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[105].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[105].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[106].function,__vma_start_exclude_readers
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[106].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[106].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[107].function,__vma_start_write
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[107].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[107].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[108].function,__vmalloc_node_noprof
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[108].first_failure_stage,codegen
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[108].first_failure,"error: kernel-src/mm/vmalloc.c:4124:9: in function __vmalloc_node_noprof void (ptr): 0x5c08cd5bc9f0: i64 = GlobalAddress<ptr @__vmalloc_node_range_noprof> 0, kernel-src/mm/vmalloc.c:4124:9 too many arguments"
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[109].function,__vmalloc_node_range_noprof
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[109].first_failure_stage,codegen
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[109].first_failure,"error: <unknown>:0:0: in function ebpfos_function_entry ptr (i64, i64, i64, i64, i32, i64, i64, i32, ptr): stack arguments are not supported"
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[110].function,__vmap_pages_range_noflush
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[110].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[110].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[111].function,__vmf_anon_prepare
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[111].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[111].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[112].function,__vunmap_range_noflush
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[112].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[112].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[113].function,__wake_up_bit
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[113].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[113].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[114].function,__wake_up_common
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[114].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[114].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[115].function,__wake_up_common_lock
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[115].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[115].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[116].function,__x64_sys_arch_prctl
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[116].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[116].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[117].function,__x64_sys_brk
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[117].first_failure_stage,codegen
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[117].first_failure,"error: kernel-src/mm/mmap.c:174:7: in function __x64_sys_brk void (ptr, ptr): 0x61db632020f0: i64 = GlobalAddress<ptr @do_vmi_align_munmap> 0, kernel-src/mm/mmap.c:174:7 @[ kernel-src/mm/mmap.c:116:1 @[ kernel-src/mm/mmap.c:116:1 ] ] too many arguments"
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[118].function,__x64_sys_clone
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[118].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[118].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[119].function,__x64_sys_close
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[119].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[119].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[120].function,__x64_sys_dup2
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[120].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[120].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[121].function,__x64_sys_execve
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[121].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[121].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[122].function,__x64_sys_exit_group
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[122].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[122].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[123].function,__x64_sys_fcntl
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[123].first_failure_stage,codegen
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[123].first_failure,error: couldn't allocate output register for constraint '{cx}' at line 5089020
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[124].function,__x64_sys_getppid
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[124].first_failure_stage,entry
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[124].first_failure,native_btf_function_count_0
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[125].function,__x64_sys_getrandom
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[125].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[125].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[126].function,__x64_sys_mmap
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[126].first_failure_stage,codegen
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[126].first_failure,"error: kernel-src/arch/x86/kernel/sys_x86_64.c:89:9: in function __x64_sys_mmap void (ptr, ptr): 0x63321b264040: i64 = GlobalAddress<ptr @ksys_mmap_pgoff> 0, kernel-src/arch/x86/kernel/sys_x86_64.c:89:9 @[ kernel-src/arch/x86/kernel/sys_x86_64.c:82:1 @[ kernel-src/arch/x86/kernel/sys_x86_64.c:82:1 ] ] too many arguments"
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[127].function,__x64_sys_mount
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[127].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[127].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[128].function,__x64_sys_newfstatat
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[128].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[128].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[129].function,__x64_sys_newuname
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[129].first_failure_stage,codegen
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[129].first_failure,error: couldn't allocate output register for constraint '{cx}' at line 5089020
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[130].function,__x64_sys_openat
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[130].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[130].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[131].function,__x64_sys_prctl
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[131].first_failure_stage,codegen
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[131].first_failure,"error: kernel-src/kernel/sys.c:2612:3: in function __x64_sys_prctl void (ptr, ptr): A call to built-in function 'memset' is not supported."
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[132].function,__x64_sys_prlimit64
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[132].first_failure_stage,codegen
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[132].first_failure,error: couldn't allocate output register for constraint '{cx}' at line 5089020
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[133].function,__x64_sys_rseq
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[133].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[133].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[134].function,__x64_sys_rt_sigaction
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[134].first_failure_stage,codegen
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[134].first_failure,error: couldn't allocate output register for constraint '{cx}' at line 5089020
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[135].function,__x64_sys_rt_sigreturn
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[135].first_failure_stage,entry
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[135].first_failure,native_btf_function_count_0
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[136].function,__x64_sys_sendfile64
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[136].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[136].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[137].function,__x64_sys_symlink
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[137].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[137].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[138].function,__x64_sys_wait4
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[138].first_failure_stage,codegen
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[138].first_failure,error: couldn't allocate output register for constraint '{cx}' at line 5089020
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[139].function,__zap_vma_range
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[139].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[139].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[140].function,__zone_watermark_ok
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[140].first_failure_stage,codegen
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[140].first_failure,"error: <unknown>:0:0: in function ebpfos_function_entry i1 (ptr, i32, i64, i32, i32, i64): stack arguments are not supported"
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[141].function,_get_random_bytes
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[141].first_failure_stage,codegen
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[141].first_failure,"error: kernel-src/drivers/char/random.c:403:4: in function _get_random_bytes void (ptr, i64, ptr): A call to built-in function 'memcpy' is not supported."
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[142].function,_install_special_mapping
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[142].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[142].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[143].function,_raw_read_lock
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[143].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[143].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[144].function,_raw_read_unlock
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[144].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[144].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[145].function,_raw_spin_lock
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[145].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[145].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[146].function,_raw_spin_lock_irq
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[146].first_failure_stage,codegen
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[146].first_failure,<inline asm>:1:2: error: invalid register/token name
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[147].function,_raw_spin_lock_irqsave
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[147].first_failure_stage,codegen
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[147].first_failure,<inline asm>:1:2: error: invalid register/token name
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[148].function,_raw_spin_trylock
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[148].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[148].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[149].function,_raw_spin_unlock
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[149].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[149].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[150].function,_raw_spin_unlock_irq
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[150].first_failure_stage,codegen
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[150].first_failure,<inline asm>:1:2: error: invalid register/token name
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[151].function,_raw_spin_unlock_irqrestore
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[151].first_failure_stage,codegen
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[151].first_failure,<inline asm>:1:2: error: invalid register/token name
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[152].function,_raw_write_lock_irq
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[152].first_failure_stage,codegen
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[152].first_failure,<inline asm>:1:2: error: invalid register/token name
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[153].function,_raw_write_unlock_irq
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[153].first_failure_stage,codegen
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[153].first_failure,<inline asm>:1:2: error: invalid register/token name
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[154].function,account_process_tick
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[154].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[154].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[155].function,account_system_time
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[155].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[155].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[156].function,acct_arg_size
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[156].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[156].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[157].function,activate_task
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[157].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[157].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[158].function,add_device_randomness
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[158].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[158].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[159].function,add_interrupt_randomness
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[159].first_failure_stage,codegen
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[159].first_failure,LLVM ERROR: unimplemented opcode: 22
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[160].function,add_wait_queue
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[160].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[160].first_failure,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[161].function,alloc_bprm
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[161].first_failure_stage,
+p-x86-registers-20261005/cohort/outcomes.tsv,0,json,outcomes[161].first_failure,

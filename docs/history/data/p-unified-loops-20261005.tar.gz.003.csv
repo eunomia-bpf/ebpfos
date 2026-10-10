@@ -1956,6 +1956,8 @@ p-unified-loops-20261005/3404-entry.json,0,json,get_work_pool.entry,ebpfos_funct
 p-unified-loops-20261005/3404-entry.json,0,json,get_work_pool.entry_calling_convention,0
 p-unified-loops-20261005/3404-entry.json,0,json,get_work_pool.result,ptr
 p-unified-loops-20261005/3404-entry.json,0,json,get_work_pool.source_calling_convention,8
+p-unified-loops-20261005/loop-recipe-tests.log,9,observation,text,Ran 2 tests in 0.882s
+p-unified-loops-20261005/loop-recipe-tests.log,11,observation,text,OK
 p-unified-loops-20261005/18342-codegen.log,1,repeated_observation,occurrences,2
 p-unified-loops-20261005/18342-codegen.log,1,repeated_observation,last_source_line,5
 p-unified-loops-20261005/18342-codegen.log,1,observation,text,<inline asm>:1:2: error: invalid register/token name
@@ -6135,4 +6137,3 @@ p-unified-loops-20261005/14099-5.log.gz,62623,observation,text,indirect_target	_
 p-unified-loops-20261005/14099-5.log.gz,62624,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	comm_open	native_import
 p-unified-loops-20261005/14099-5.log.gz,62625,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	comm_show	native_import
 p-unified-loops-20261005/14099-5.log.gz,62626,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	compare_xstate_offsets	native_import
-p-unified-loops-20261005/14099-5.log.gz,62627,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	compat_vma_mmap	native_import

@@ -1,4 +1,39 @@
 member,line_in_preview,record,key,value
+p-memset-20261005/before-build.tsv,0,json,small_rows[496][3],"error: kernel-src/fs/inode.c:2106:26: in function inode_update_time void (ptr, i32, i32, ptr): only small returns supported"
+p-memset-20261005/before-build.tsv,0,json,small_rows[496][4],ebpfos_program
+p-memset-20261005/before-build.tsv,0,json,small_rows[496][5],
+p-memset-20261005/before-build.tsv,0,json,small_rows[497].length,6
+p-memset-20261005/before-build.tsv,0,json,small_rows[497][0],14086
+p-memset-20261005/before-build.tsv,0,json,small_rows[497][1],inode_wait_for_writeback
+p-memset-20261005/before-build.tsv,0,json,small_rows[497][2],built
+p-memset-20261005/before-build.tsv,0,json,small_rows[497][3],
+p-memset-20261005/before-build.tsv,0,json,small_rows[497][4],ebpfos_program
+p-memset-20261005/before-build.tsv,0,json,small_rows[497][5],/workspaces/repository/.build/p-x86-active/full/objects/14086.o
+p-memset-20261005/before-build.tsv,0,json,small_rows[498].length,6
+p-memset-20261005/before-build.tsv,0,json,small_rows[498][0],12413
+p-memset-20261005/before-build.tsv,0,json,small_rows[498][1],insert_vm_struct
+p-memset-20261005/before-build.tsv,0,json,small_rows[498][2],built
+p-memset-20261005/before-build.tsv,0,json,small_rows[498][3],
+p-memset-20261005/before-build.tsv,0,json,small_rows[498][4],ebpfos_program
+p-memset-20261005/before-build.tsv,0,json,small_rows[498][5],/workspaces/repository/.build/p-x86-active/full/objects/12413.o
+p-memset-20261005/before-build.tsv,0,json,small_rows[499].length,6
+p-memset-20261005/before-build.tsv,0,json,small_rows[499][0],12294
+p-memset-20261005/before-build.tsv,0,json,small_rows[499][1],insert_vmap_area
+p-memset-20261005/before-build.tsv,0,json,small_rows[499][2],built
+p-memset-20261005/before-build.tsv,0,json,small_rows[499][3],
+p-memset-20261005/before-build.tsv,0,json,small_rows[499][4],ebpfos_program
+p-memset-20261005/before-build.tsv,0,json,small_rows[499][5],/workspaces/repository/.build/p-x86-active/full/objects/12294.o
+p-memset-20261005/before-build.tsv,0,json,small_rows[500].length,6
+p-memset-20261005/before-build.tsv,0,json,small_rows[500][0],12307
+p-memset-20261005/before-build.tsv,0,json,small_rows[500][1],insert_vmap_area_augment
+p-memset-20261005/before-build.tsv,0,json,small_rows[500][2],entry
+p-memset-20261005/before-build.tsv,0,json,small_rows[500][3],native_argument_count
+p-memset-20261005/before-build.tsv,0,json,small_rows[500][4],
+p-memset-20261005/before-build.tsv,0,json,small_rows[500][5],
+p-memset-20261005/before-build.tsv,0,json,small_rows[501].length,6
+p-memset-20261005/before-build.tsv,0,json,small_rows[501][0],6312
+p-memset-20261005/before-build.tsv,0,json,small_rows[501][1],internal_add_timer
+p-memset-20261005/before-build.tsv,0,json,small_rows[501][2],built
 p-memset-20261005/before-build.tsv,0,json,small_rows[501][3],
 p-memset-20261005/before-build.tsv,0,json,small_rows[501][4],ebpfos_program
 p-memset-20261005/before-build.tsv,0,json,small_rows[501][5],/workspaces/repository/.build/p-x86-active/full/objects/6312.o
@@ -10850,32 +10885,3 @@ p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[556].length,5
 p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[556][0],list_lru_add
 p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[556][1],load
 p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[556][2],bounds_or_loop
-p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[556][3],math between ptr_ pointer and register with unbounded min value is not allowed
-p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[556][4],1
-p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[557].length,5
-p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[557][0],list_lru_del
-p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[557][1],load
-p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[557][2],bounds_or_loop
-p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[557][3],math between ptr_ pointer and register with unbounded min value is not allowed
-p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[557][4],1
-p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[558].length,5
-p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[558][0],load_elf_binary
-p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[558][1],codegen
-p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[558][2],"error: kernel-src/fs/binfmt_elf.c:1162:18: in function load_elf_binary void (ptr, ptr): 0x5741147319e0: i64 = GlobalAddress<ptr @elf_load> 0, kernel-src/fs/binfmt_elf.c:1162:18 too many arguments"
-p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[558][3],"error: kernel-src/fs/binfmt_elf.c:1162:18: in function load_elf_binary void (ptr, ptr): 0x5741147319e0: i64 = GlobalAddress<ptr @elf_load> 0, kernel-src/fs/binfmt_elf.c:1162:18 too many arguments"
-p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[558][4],0
-p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[559].length,5
-p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[559][0],load_elf_phdrs
-p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[559][1],load
-p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[559][2],native_kfunc_permission
-p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[559][3],calling kernel function __kmalloc_noprof is not allowed
-p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[559][4],1
-p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[560].length,5
-p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[560][0],load_script
-p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[560][1],load
-p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[560][2],native_kfunc_permission
-p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[560][3],calling kernel function strnchr is not allowed
-p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[560][4],1
-p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[561].length,5
-p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[561][0],lock_for_kill
-p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[561][1],load

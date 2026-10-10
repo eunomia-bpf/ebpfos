@@ -1,4 +1,5 @@
 member,line_in_preview,record,key,value
+p-unified-loops-20261005/14099-5.log.gz,62627,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	compat_vma_mmap	native_import
 p-unified-loops-20261005/14099-5.log.gz,62628,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	component_add	native_import
 p-unified-loops-20261005/14099-5.log.gz,62629,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	component_bind_all	native_import
 p-unified-loops-20261005/14099-5.log.gz,62630,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	component_compare_dev	native_import
@@ -5581,6 +5582,8 @@ p-unified-loops-20261005/12070-entry.json,0,json,tlb_finish_mmu.entry,ebpfos_fun
 p-unified-loops-20261005/12070-entry.json,0,json,tlb_finish_mmu.entry_calling_convention,0
 p-unified-loops-20261005/12070-entry.json,0,json,tlb_finish_mmu.result,void
 p-unified-loops-20261005/12070-entry.json,0,json,tlb_finish_mmu.source_calling_convention,0
+p-unified-loops-20261005/loop-recipe-fixed-tests.log,9,observation,text,Ran 2 tests in 0.877s
+p-unified-loops-20261005/loop-recipe-fixed-tests.log,11,observation,text,OK
 p-unified-loops-20261005/5480-5.log.gz,513,observation,text,indirect_target	handle_edge_irq.step	error	native_import
 p-unified-loops-20261005/5480-5.log.gz,636,observation,text,indirect_target	handle_edge_irq.step	hw_failure_emergency_action_func	native_import
 p-unified-loops-20261005/5480-5.log.gz,651,observation,text,indirect_target	handle_edge_irq.step	iget_failed	native_import
@@ -6539,5 +6542,3 @@ p-unified-loops-20261005/13026-5.log.gz,2232,observation,text,indirect_target	__
 p-unified-loops-20261005/13026-5.log.gz,2233,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	bpf_strspn	native_import
 p-unified-loops-20261005/13026-5.log.gz,2234,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	bpf_strstr	native_import
 p-unified-loops-20261005/13026-5.log.gz,2235,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	bpf_struct_ops_map_link_fill_link_info	native_import
-p-unified-loops-20261005/13026-5.log.gz,2236,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	bpf_struct_ops_map_link_poll	native_import
-p-unified-loops-20261005/13026-5.log.gz,2237,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	bpf_token_release	native_import

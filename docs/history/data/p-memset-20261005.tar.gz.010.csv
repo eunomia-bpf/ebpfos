@@ -1,4 +1,36 @@
 member,line_in_preview,record,key,value
+p-memset-20261005/cohort/build.tsv,0,json,outcomes[833].stage,built
+p-memset-20261005/cohort/build.tsv,0,json,outcomes[833].reason,
+p-memset-20261005/cohort/build.tsv,0,json,outcomes[833].entry,ebpfos_program
+p-memset-20261005/cohort/build.tsv,0,json,outcomes[834].id,3234
+p-memset-20261005/cohort/build.tsv,0,json,outcomes[834].function,signal_setup_done
+p-memset-20261005/cohort/build.tsv,0,json,outcomes[834].stage,built
+p-memset-20261005/cohort/build.tsv,0,json,outcomes[834].reason,
+p-memset-20261005/cohort/build.tsv,0,json,outcomes[834].entry,ebpfos_program
+p-memset-20261005/cohort/build.tsv,0,json,outcomes[835].id,3165
+p-memset-20261005/cohort/build.tsv,0,json,outcomes[835].function,signal_wake_up_state
+p-memset-20261005/cohort/build.tsv,0,json,outcomes[835].stage,built
+p-memset-20261005/cohort/build.tsv,0,json,outcomes[835].reason,
+p-memset-20261005/cohort/build.tsv,0,json,outcomes[835].entry,ebpfos_program
+p-memset-20261005/cohort/build.tsv,0,json,outcomes[836].id,13900
+p-memset-20261005/cohort/build.tsv,0,json,outcomes[836].function,simple_lookup
+p-memset-20261005/cohort/build.tsv,0,json,outcomes[836].stage,built
+p-memset-20261005/cohort/build.tsv,0,json,outcomes[836].reason,
+p-memset-20261005/cohort/build.tsv,0,json,outcomes[836].entry,ebpfos_program
+p-memset-20261005/cohort/build.tsv,0,json,outcomes[837].id,13942
+p-memset-20261005/cohort/build.tsv,0,json,outcomes[837].function,simple_offset_add
+p-memset-20261005/cohort/build.tsv,0,json,outcomes[837].stage,codegen
+p-memset-20261005/cohort/build.tsv,0,json,outcomes[837].reason,"error: kernel-src/fs/libfs.c:297:8: in function simple_offset_add void (ptr, ptr, ptr): 0x56d0b3cf7210: i64 = GlobalAddress<ptr @mtree_alloc_cyclic> 0, kernel-src/fs/libfs.c:297:8 too many arguments"
+p-memset-20261005/cohort/build.tsv,0,json,outcomes[837].entry,ebpfos_program
+p-memset-20261005/cohort/build.tsv,0,json,outcomes[838].id,13881
+p-memset-20261005/cohort/build.tsv,0,json,outcomes[838].function,simple_read_from_buffer
+p-memset-20261005/cohort/build.tsv,0,json,outcomes[838].stage,codegen
+p-memset-20261005/cohort/build.tsv,0,json,outcomes[838].reason,error: couldn't allocate output register for constraint '{cx}' at line 5089020
+p-memset-20261005/cohort/build.tsv,0,json,outcomes[838].entry,ebpfos_program
+p-memset-20261005/cohort/build.tsv,0,json,outcomes[839].id,13886
+p-memset-20261005/cohort/build.tsv,0,json,outcomes[839].function,simple_setattr
+p-memset-20261005/cohort/build.tsv,0,json,outcomes[839].stage,built
+p-memset-20261005/cohort/build.tsv,0,json,outcomes[839].reason,
 p-memset-20261005/cohort/build.tsv,0,json,outcomes[839].entry,ebpfos_program
 p-memset-20261005/cohort/build.tsv,0,json,outcomes[840].id,12632
 p-memset-20261005/cohort/build.tsv,0,json,outcomes[840].function,slab_alloc_node
@@ -11619,33 +11651,3 @@ p-memset-20261005/before-stock-loads.tsv,0,json,small_rows[196][4],libbpf: exter
 p-memset-20261005/before-stock-loads.tsv,0,json,small_rows[197].length,5
 p-memset-20261005/before-stock-loads.tsv,0,json,small_rows[197][0],detach_task_ctx_data
 p-memset-20261005/before-stock-loads.tsv,0,json,small_rows[197][1],0
-p-memset-20261005/before-stock-loads.tsv,0,json,small_rows[197][2],other_verifier_or_interleaved
-p-memset-20261005/before-stock-loads.tsv,0,json,small_rows[197][3],verifier
-p-memset-20261005/before-stock-loads.tsv,0,json,small_rows[197][4],"17: (c3) r1 = atomic_fetch_add((u32 *)(r7 +16), r1)"
-p-memset-20261005/before-stock-loads.tsv,0,json,small_rows[198].length,5
-p-memset-20261005/before-stock-loads.tsv,0,json,small_rows[198][0],devtmpfs_get_tree
-p-memset-20261005/before-stock-loads.tsv,0,json,small_rows[198][1],0
-p-memset-20261005/before-stock-loads.tsv,0,json,small_rows[198][2],libbpf_load_or_diagnostic
-p-memset-20261005/before-stock-loads.tsv,0,json,small_rows[198][3],libbpf_load
-p-memset-20261005/before-stock-loads.tsv,0,json,small_rows[198][4],libbpf: extern (var ksym) 'mnt': not found in kernel BTF
-p-memset-20261005/before-stock-loads.tsv,0,json,small_rows[199].length,5
-p-memset-20261005/before-stock-loads.tsv,0,json,small_rows[199][0],devtmpfs_init_fs_context
-p-memset-20261005/before-stock-loads.tsv,0,json,small_rows[199][1],0
-p-memset-20261005/before-stock-loads.tsv,0,json,small_rows[199][2],libbpf_load_or_diagnostic
-p-memset-20261005/before-stock-loads.tsv,0,json,small_rows[199][3],libbpf_load
-p-memset-20261005/before-stock-loads.tsv,0,json,small_rows[199][4],libbpf: extern (var ksym) 'devtmpfs_context_ops': not found in kernel BTF
-p-memset-20261005/before-stock-loads.tsv,0,json,small_rows[200].length,5
-p-memset-20261005/before-stock-loads.tsv,0,json,small_rows[200][0],direct_splice_actor
-p-memset-20261005/before-stock-loads.tsv,0,json,small_rows[200][1],0
-p-memset-20261005/before-stock-loads.tsv,0,json,small_rows[200][2],scalar_dereference
-p-memset-20261005/before-stock-loads.tsv,0,json,small_rows[200][3],verifier
-p-memset-20261005/before-stock-loads.tsv,0,json,small_rows[200][4],R1 invalid mem access 'scalar'
-p-memset-20261005/before-stock-loads.tsv,0,json,small_rows[201].length,5
-p-memset-20261005/before-stock-loads.tsv,0,json,small_rows[201][0],disassociate_ctty
-p-memset-20261005/before-stock-loads.tsv,0,json,small_rows[201][1],0
-p-memset-20261005/before-stock-loads.tsv,0,json,small_rows[201][2],libbpf_load_or_diagnostic
-p-memset-20261005/before-stock-loads.tsv,0,json,small_rows[201][3],libbpf_load
-p-memset-20261005/before-stock-loads.tsv,0,json,small_rows[201][4],libbpf: extern (var ksym) 'tasklist_lock': not found in kernel BTF
-p-memset-20261005/before-stock-loads.tsv,0,json,small_rows[202].length,5
-p-memset-20261005/before-stock-loads.tsv,0,json,small_rows[202][0],dl_server_start
-p-memset-20261005/before-stock-loads.tsv,0,json,small_rows[202][1],0

@@ -1,4 +1,10 @@
 member,line_in_preview,record,key,value
+q-kop-driver-data-20261005/canonical-one/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3452].function,shrink_dentry_list
+q-kop-driver-data-20261005/canonical-one/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3452].lowering_status,not_lowered
+q-kop-driver-data-20261005/canonical-one/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3453].function,shrink_dentry_list
+q-kop-driver-data-20261005/canonical-one/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3453].lowering_status,not_lowered
+q-kop-driver-data-20261005/canonical-one/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3454].function,shrink_dentry_list
+q-kop-driver-data-20261005/canonical-one/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3454].lowering_status,not_lowered
 q-kop-driver-data-20261005/canonical-one/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3455].function,shrink_dentry_list
 q-kop-driver-data-20261005/canonical-one/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3455].lowering_status,not_lowered
 q-kop-driver-data-20261005/canonical-one/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3456].function,shrink_dentry_list
@@ -2719,3 +2725,18 @@ q-kop-driver-data-20261005/final-compile-result.json,0,json,native_calls,0
 q-kop-driver-data-20261005/final-compile-result.json,0,json,first_failure,backend_select
 q-kop-driver-data-20261005/final-compile-result.json,0,json,koperation_classes,
 q-kop-driver-data-20261005/final-compile-result.json,0,json,evidence,/workspaces/repository/results/q-kop-driver-data-20261005/final-compile/work/5043
+q-kop-driver-data-20261005.tar.gz:artifact-counts,0,json,regular_files,104
+q-kop-driver-data-20261005.tar.gz:artifact-counts,0,json,member_bytes,13994078
+q-kop-driver-data-20261005.tar.gz:artifact-counts,0,json,extensions..log,49
+q-kop-driver-data-20261005.tar.gz:artifact-counts,0,json,extensions..cpp,11
+q-kop-driver-data-20261005.tar.gz:artifact-counts,0,json,extensions..so,10
+q-kop-driver-data-20261005.tar.gz:artifact-counts,0,json,extensions..tsv,8
+q-kop-driver-data-20261005.tar.gz:artifact-counts,0,json,extensions..bc,1
+q-kop-driver-data-20261005.tar.gz:artifact-counts,0,json,extensions..h,14
+q-kop-driver-data-20261005.tar.gz:artifact-counts,0,json,extensions..json,3
+q-kop-driver-data-20261005.tar.gz:artifact-counts,0,json,extensions..txt,3
+q-kop-driver-data-20261005.tar.gz:artifact-counts,0,json,extensions..ll,1
+q-kop-driver-data-20261005.tar.gz:artifact-counts,0,json,extensions.[no suffix],2
+q-kop-driver-data-20261005.tar.gz:artifact-counts,0,json,extensions..sha256,1
+q-kop-driver-data-20261005.tar.gz:artifact-counts,0,json,extensions..py,1
+q-kop-driver-data-20261005.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,10

@@ -25,22 +25,26 @@ Observed results (source statements, including failed attempts):
 - `p-loop-pointers-20261005/kvm-seal-driver.log`: raise RuntimeError(f"direct-slot KVM failed: {out}/console.log")
 - `p-loop-pointers-20261005/kvm-seal-driver.log`: RuntimeError: direct-slot KVM failed: /workspaces/repository/results/p-loop-pointers-20261005/kvm/console.log
 - `p-loop-pointers-20261005/kvm-first/console.log`: ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)
-- `p-loop-pointers-20261005/kvm-seal/console.log`: processed 723 insns (limit 1000000) max_states_per_insn 4 total_states 16 peak_states 16 mark_read 0
-- `p-loop-pointers-20261005/kvm-seal/console.log`: processed 1196 insns (limit 1000000) max_states_per_insn 4 total_states 25 peak_states 21 mark_read 0
-- `p-loop-pointers-20261005/kvm-seal/console.log`: P_DIRECT_STEP_FAIL pointer guards errno=1
+- `p-loop-pointers-20261005.tar.gz:artifact-counts`: regular_files=1571
+- `p-loop-pointers-20261005.tar.gz:artifact-counts`: member_bytes=1527334
+- `p-loop-pointers-20261005.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=8
 
-The extract contains 3,965 observation/field/table rows from 214 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 7,071 observation/field/table rows from 215 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
-Inspection listed 1,571 regular files and read 900 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 1,571 regular files and read 901 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Reader inspection version: 9.
 
 Extraction limitations; raw is retained for further review:
 
 - p-loop-pointers-20261005/post-lifter-selection.tsv: no unambiguous named header; cells retained by position, column meanings need review
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [p-loop-pointers-20261005.tar.gz.001.csv](p-loop-pointers-20261005.tar.gz.001.csv).

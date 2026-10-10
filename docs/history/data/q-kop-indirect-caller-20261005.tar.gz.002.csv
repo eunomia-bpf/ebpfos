@@ -1,4 +1,10 @@
 member,line_in_preview,record,key,value
+q-kop-indirect-caller-20261005/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3779].function,do_splice
+q-kop-indirect-caller-20261005/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3779].lowering_status,not_lowered
+q-kop-indirect-caller-20261005/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3780].function,do_splice
+q-kop-indirect-caller-20261005/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3780].lowering_status,not_lowered
+q-kop-indirect-caller-20261005/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3781].function,do_splice
+q-kop-indirect-caller-20261005/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3781].lowering_status,not_lowered
 q-kop-indirect-caller-20261005/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3782].function,__x64_sys_splice
 q-kop-indirect-caller-20261005/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3782].lowering_status,not_lowered
 q-kop-indirect-caller-20261005/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[3783].function,__x64_sys_splice
@@ -1673,3 +1679,11 @@ q-kop-indirect-caller-20261005/canonical-data-summary.json,0,json,full_canonical
 q-kop-indirect-caller-20261005/canonical-data-summary.json,0,json,intrinsic_sites,4615
 q-kop-indirect-caller-20261005/canonical-data-summary.json,0,json,read_rsp_sites,2344
 q-kop-indirect-caller-20261005/canonical-data-summary.json,0,json,write_rsp_sites,2271
+q-kop-indirect-caller-20261005.tar.gz:artifact-counts,0,json,regular_files,21
+q-kop-indirect-caller-20261005.tar.gz:artifact-counts,0,json,member_bytes,591833
+q-kop-indirect-caller-20261005.tar.gz:artifact-counts,0,json,extensions..txt,2
+q-kop-indirect-caller-20261005.tar.gz:artifact-counts,0,json,extensions..log,2
+q-kop-indirect-caller-20261005.tar.gz:artifact-counts,0,json,extensions..tsv,2
+q-kop-indirect-caller-20261005.tar.gz:artifact-counts,0,json,extensions..h,11
+q-kop-indirect-caller-20261005.tar.gz:artifact-counts,0,json,extensions..json,2
+q-kop-indirect-caller-20261005.tar.gz:artifact-counts,0,json,extensions..py,2

@@ -1,4 +1,28 @@
 member,line_in_preview,record,key,value
+p-memset-20261005/cohort/13886-program-entry.json,0,json,simple_setattr.program_type,26
+p-memset-20261005/cohort/13886-program-entry.json,0,json,simple_setattr.role,45031
+p-memset-20261005/cohort/13886-program-entry.json,0,json,simple_setattr.source,simple_setattr
+p-memset-20261005/cohort/13886-program-entry.json,0,json,simple_setattr.typed_entry,ebpfos_function_entry
+p-memset-20261005/cohort/4748-program-entry.json,0,json,put_prev_task_idle.argument_words,3
+p-memset-20261005/cohort/4748-program-entry.json,0,json,put_prev_task_idle.attach_btf_id,42757
+p-memset-20261005/cohort/4748-program-entry.json,0,json,put_prev_task_idle.entry,ebpfos_program
+p-memset-20261005/cohort/4748-program-entry.json,0,json,put_prev_task_idle.entry_mode,typed-export
+p-memset-20261005/cohort/4748-program-entry.json,0,json,put_prev_task_idle.expected_attach_type,24
+p-memset-20261005/cohort/4748-program-entry.json,0,json,put_prev_task_idle.program_type,26
+p-memset-20261005/cohort/4748-program-entry.json,0,json,put_prev_task_idle.role,42757
+p-memset-20261005/cohort/4748-program-entry.json,0,json,put_prev_task_idle.source,put_prev_task_idle
+p-memset-20261005/cohort/4748-program-entry.json,0,json,put_prev_task_idle.typed_entry,ebpfos_function_entry
+p-memset-20261005/cohort/12077-codegen.log,1,observation,text,"error: kernel-src/mm/mmap.c:408:9: in function do_mmap void (ptr): 0x5e3563366860: i64 = GlobalAddress<ptr @__get_unmapped_area> 0, kernel-src/mm/mmap.c:408:9 too many arguments"
+p-memset-20261005/cohort/12077-codegen.log,3,observation,text,"error: kernel-src/mm/mmap.c:560:9: in function do_mmap void (ptr): 0x5e3563333900: i64 = GlobalAddress<ptr @mmap_region> 0, kernel-src/mm/mmap.c:560:9 too many arguments"
+p-memset-20261005/cohort/11679-program-entry.json,0,json,pcpu_free_area.argument_words,2
+p-memset-20261005/cohort/11679-program-entry.json,0,json,pcpu_free_area.attach_btf_id,40655
+p-memset-20261005/cohort/11679-program-entry.json,0,json,pcpu_free_area.entry,ebpfos_program
+p-memset-20261005/cohort/11679-program-entry.json,0,json,pcpu_free_area.entry_mode,typed-export
+p-memset-20261005/cohort/11679-program-entry.json,0,json,pcpu_free_area.expected_attach_type,24
+p-memset-20261005/cohort/11679-program-entry.json,0,json,pcpu_free_area.program_type,26
+p-memset-20261005/cohort/11679-program-entry.json,0,json,pcpu_free_area.role,40655
+p-memset-20261005/cohort/11679-program-entry.json,0,json,pcpu_free_area.source,pcpu_free_area
+p-memset-20261005/cohort/11679-program-entry.json,0,json,pcpu_free_area.typed_entry,ebpfos_function_entry
 p-memset-20261005/cohort/15440-entry.json,0,json,chacha_permute.arguments.length,2
 p-memset-20261005/cohort/15440-entry.json,0,json,chacha_permute.arguments[0],ptr
 p-memset-20261005/cohort/15440-entry.json,0,json,chacha_permute.arguments[1],i32
@@ -10587,35 +10611,3 @@ p-memset-20261005/cohort/build.tsv,0,json,outcomes[832].reason,
 p-memset-20261005/cohort/build.tsv,0,json,outcomes[832].entry,ebpfos_program
 p-memset-20261005/cohort/build.tsv,0,json,outcomes[833].id,2771
 p-memset-20261005/cohort/build.tsv,0,json,outcomes[833].function,sighand_ctor
-p-memset-20261005/cohort/build.tsv,0,json,outcomes[833].stage,built
-p-memset-20261005/cohort/build.tsv,0,json,outcomes[833].reason,
-p-memset-20261005/cohort/build.tsv,0,json,outcomes[833].entry,ebpfos_program
-p-memset-20261005/cohort/build.tsv,0,json,outcomes[834].id,3234
-p-memset-20261005/cohort/build.tsv,0,json,outcomes[834].function,signal_setup_done
-p-memset-20261005/cohort/build.tsv,0,json,outcomes[834].stage,built
-p-memset-20261005/cohort/build.tsv,0,json,outcomes[834].reason,
-p-memset-20261005/cohort/build.tsv,0,json,outcomes[834].entry,ebpfos_program
-p-memset-20261005/cohort/build.tsv,0,json,outcomes[835].id,3165
-p-memset-20261005/cohort/build.tsv,0,json,outcomes[835].function,signal_wake_up_state
-p-memset-20261005/cohort/build.tsv,0,json,outcomes[835].stage,built
-p-memset-20261005/cohort/build.tsv,0,json,outcomes[835].reason,
-p-memset-20261005/cohort/build.tsv,0,json,outcomes[835].entry,ebpfos_program
-p-memset-20261005/cohort/build.tsv,0,json,outcomes[836].id,13900
-p-memset-20261005/cohort/build.tsv,0,json,outcomes[836].function,simple_lookup
-p-memset-20261005/cohort/build.tsv,0,json,outcomes[836].stage,built
-p-memset-20261005/cohort/build.tsv,0,json,outcomes[836].reason,
-p-memset-20261005/cohort/build.tsv,0,json,outcomes[836].entry,ebpfos_program
-p-memset-20261005/cohort/build.tsv,0,json,outcomes[837].id,13942
-p-memset-20261005/cohort/build.tsv,0,json,outcomes[837].function,simple_offset_add
-p-memset-20261005/cohort/build.tsv,0,json,outcomes[837].stage,codegen
-p-memset-20261005/cohort/build.tsv,0,json,outcomes[837].reason,"error: kernel-src/fs/libfs.c:297:8: in function simple_offset_add void (ptr, ptr, ptr): 0x56d0b3cf7210: i64 = GlobalAddress<ptr @mtree_alloc_cyclic> 0, kernel-src/fs/libfs.c:297:8 too many arguments"
-p-memset-20261005/cohort/build.tsv,0,json,outcomes[837].entry,ebpfos_program
-p-memset-20261005/cohort/build.tsv,0,json,outcomes[838].id,13881
-p-memset-20261005/cohort/build.tsv,0,json,outcomes[838].function,simple_read_from_buffer
-p-memset-20261005/cohort/build.tsv,0,json,outcomes[838].stage,codegen
-p-memset-20261005/cohort/build.tsv,0,json,outcomes[838].reason,error: couldn't allocate output register for constraint '{cx}' at line 5089020
-p-memset-20261005/cohort/build.tsv,0,json,outcomes[838].entry,ebpfos_program
-p-memset-20261005/cohort/build.tsv,0,json,outcomes[839].id,13886
-p-memset-20261005/cohort/build.tsv,0,json,outcomes[839].function,simple_setattr
-p-memset-20261005/cohort/build.tsv,0,json,outcomes[839].stage,built
-p-memset-20261005/cohort/build.tsv,0,json,outcomes[839].reason,

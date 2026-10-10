@@ -22,25 +22,27 @@ Observed results (source statements, including failed attempts):
 - `q-kop-pointer-mc-20261005/koperation-data.md`: `p-x86-koperation-data` module pass emits the existing L1 data headers and
 - `q-kop-pointer-mc-20261005/koperation-data.md`: clang++ -fPIC -shared -O2 tools/componentizer/plan/x86_ir_pass.cpp \
 - `q-kop-pointer-mc-20261005/koperation-data.md`: opt -load-pass-plugin=results/p.so -passes=p-x86-koperation-data \
-- `q-kop-pointer-mc-20261005/interface.md`: result with fault-tolerant reads; it does not supply the requested static proof
-- `q-kop-pointer-mc-20261005/after-ready.tsv.gz`: 582 data rows; columns: 16282, asm, IyBfX3Jhd19zYXZlX2ZsYWdzCglwdXNoZiA7IHBvcCAkMA==, PXIsfnttZW1vcnl9LH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==, aTY0ICgp, start_kernel, 1, call
-- `q-kop-pointer-mc-20261005/README.md`: Nineteen tests pass; live MCInst cases in test_koperation_mc.cpp.
+- `q-kop-pointer-mc-20261005.tar.gz:artifact-counts`: regular_files=56
+- `q-kop-pointer-mc-20261005.tar.gz:artifact-counts`: member_bytes=4572315
+- `q-kop-pointer-mc-20261005.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=1
 
-The extract contains 11,230 observation/field/table rows from 15 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 20,662 observation/field/table rows from 18 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
-Inspection listed 56 regular files and read 33 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 56 regular files and read 34 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Reader inspection version: 9.
 
 Extraction limitations; raw is retained for further review:
 
-- q-kop-pointer-mc-20261005/data/opcode-manifest.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- q-kop-pointer-mc-20261005/data/btf-bindings.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- q-kop-pointer-mc-20261005/after-forms.tsv.gz: decompressed text exceeds 2000000 bytes bytes of text not read
-- q-kop-pointer-mc-20261005/before-forms.tsv.gz: decompressed text exceeds 2000000 bytes bytes of text not read
+- q-kop-pointer-mc-20261005/before-ready.tsv.gz: no unambiguous named header; cells retained by position, column meanings need review
+- q-kop-pointer-mc-20261005/after-ready.tsv.gz: no unambiguous named header; cells retained by position, column meanings need review
 
-CSV extracts: [q-kop-pointer-mc-20261005.tar.gz.001.csv](q-kop-pointer-mc-20261005.tar.gz.001.csv), [q-kop-pointer-mc-20261005.tar.gz.002.csv](q-kop-pointer-mc-20261005.tar.gz.002.csv).
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
+
+CSV extracts: [q-kop-pointer-mc-20261005.tar.gz.001.csv](q-kop-pointer-mc-20261005.tar.gz.001.csv), [q-kop-pointer-mc-20261005.tar.gz.002.csv](q-kop-pointer-mc-20261005.tar.gz.002.csv), [q-kop-pointer-mc-20261005.tar.gz.003.csv](q-kop-pointer-mc-20261005.tar.gz.003.csv).

@@ -23,22 +23,22 @@ Observed results (source statements, including failed attempts):
 - `q-kop-provider-frontier-20261005/providers.tsv`: rows=1
 - `q-kop-provider-frontier-20261005/providers.tsv`: counts.status.compiled=1
 - `q-kop-provider-frontier-20261005/koperation-data.md`: `p-x86-koperation-data` module pass emits the existing L1 data headers and
-- `q-kop-provider-frontier-20261005/canonical/frontier-forms.tsv`: counts.status.not_recorded=355
-- `q-kop-provider-frontier-20261005/canonical/classes.tsv`: rows=1
 - `q-kop-provider-frontier-20261005/canonical/classes.tsv`: counts.status.not_recorded=1
+- `q-kop-provider-frontier-20261005.tar.gz:artifact-counts`: regular_files=12
+- `q-kop-provider-frontier-20261005.tar.gz:artifact-counts`: member_bytes=619256
 
-The extract contains 116 observation/field/table rows from 5 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 146 observation/field/table rows from 7 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
-Inspection listed 12 regular files and read 10 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 12 regular files and read 11 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
 
-Extraction limitations; raw is retained for further review:
+Reader inspection version: 9.
 
-- q-kop-provider-frontier-20261005/canonical/raw/vmlinux.forms.tsv.gz: decompressed text exceeds 2000000 bytes bytes of text not read
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [q-kop-provider-frontier-20261005.tar.gz.001.csv](q-kop-provider-frontier-20261005.tar.gz.001.csv).

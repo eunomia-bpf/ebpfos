@@ -24,25 +24,29 @@ Observed results (source statements, including failed attempts):
 
 - `q-kop-cxx-integration-20261005/before.log`: RuntimeError: cannot build tools/componentizer/plan/x86_ir_pass.cpp: /workspaces/repository/results/q-kop-cxx-integration-20261005/snapshot/build-before.log
 - `q-kop-cxx-integration-20261005/snapshot/build-before.log`: /workspaces/repository/results/q-kop-cxx-integration-20261005/snapshot/p.cpp:25:10: fatal error: 'koperation_data.h' file not found
-- `q-kop-cxx-integration-20261005/data/opcode-manifest.tsv`: rows=21
-- `q-kop-cxx-integration-20261005/data/candidate-opcodes.tsv`: rows=40
-- `q-kop-cxx-integration-20261005/pointer-kvm/guest.log`: processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-- `q-kop-cxx-integration-20261005/pointer-kvm/guest.log`: PTR_TAG_PROBE_PASS
-- `q-kop-cxx-integration-20261005/snapshot-final.log`: FINAL_CXX_SNAPSHOT_BUILD_PASS
+- `q-kop-cxx-integration-20261005/data/opcode-manifest.tsv`: rows=20
+- `q-kop-cxx-integration-20261005/data/opcode-manifest.tsv`: counts.mc_opcode.PAUSE=1
+- `q-kop-cxx-integration-20261005/data/opcode-manifest.tsv`: counts.mc_opcode.PUSHF64=1
+- `q-kop-cxx-integration-20261005.tar.gz:artifact-counts`: regular_files=34
+- `q-kop-cxx-integration-20261005.tar.gz:artifact-counts`: member_bytes=2128904
+- `q-kop-cxx-integration-20261005.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=1
 
-The extract contains 895 observation/field/table rows from 3 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 914 observation/field/table rows from 4 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
-Inspection listed 34 regular files and read 15 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 34 regular files and read 16 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Reader inspection version: 9.
 
 Extraction limitations; raw is retained for further review:
 
-- q-kop-cxx-integration-20261005/data/opcode-manifest.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - q-kop-cxx-integration-20261005/data/candidate-opcodes.tsv: no unambiguous named header; cells retained by position, column meanings need review
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [q-kop-cxx-integration-20261005.tar.gz.001.csv](q-kop-cxx-integration-20261005.tar.gz.001.csv).

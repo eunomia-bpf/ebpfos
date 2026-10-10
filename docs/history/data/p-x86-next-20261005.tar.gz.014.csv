@@ -1,4 +1,9 @@
 member,line_in_preview,record,key,value
+p-x86-next-20261005/report/end-to-end.tsv,0,json,small_rows[111][2],other_verifier_or_interleaved
+p-x86-next-20261005/report/end-to-end.tsv,0,json,small_rows[111][3],recursive call from () to ()
+p-x86-next-20261005/report/end-to-end.tsv,0,json,small_rows[111][4],1
+p-x86-next-20261005/report/end-to-end.tsv,0,json,small_rows[112].length,5
+p-x86-next-20261005/report/end-to-end.tsv,0,json,small_rows[112][0],__wake_up_common_lock
 p-x86-next-20261005/report/end-to-end.tsv,0,json,small_rows[112][1],load
 p-x86-next-20261005/report/end-to-end.tsv,0,json,small_rows[112][2],btf_argument_type_incomplete
 p-x86-next-20261005/report/end-to-end.tsv,0,json,small_rows[112][3],arg#4 reference type('UNKNOWN ') size cannot be determined: -22
@@ -11694,9 +11699,3 @@ p-x86-next-20261005/build.tsv,0,json,small_rows[157][4],ebpfos_program
 p-x86-next-20261005/build.tsv,0,json,small_rows[157][5],/workspaces/repository/.build/p-loop-large/5ed-full/objects/4827.o
 p-x86-next-20261005/build.tsv,0,json,small_rows[158].length,6
 p-x86-next-20261005/build.tsv,0,json,small_rows[158][0],13049
-p-x86-next-20261005/build.tsv,0,json,small_rows[158][1],alloc_bprm
-p-x86-next-20261005/build.tsv,0,json,small_rows[158][2],built
-p-x86-next-20261005/build.tsv,0,json,small_rows[158][3],
-p-x86-next-20261005/build.tsv,0,json,small_rows[158][4],ebpfos_program
-p-x86-next-20261005/build.tsv,0,json,small_rows[158][5],/workspaces/repository/.build/p-loop-large/5ed-full/objects/13049.o
-p-x86-next-20261005/build.tsv,0,json,small_rows[159].length,6

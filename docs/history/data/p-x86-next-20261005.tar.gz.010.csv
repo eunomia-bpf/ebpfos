@@ -1,4 +1,19 @@
 member,line_in_preview,record,key,value
+p-x86-next-20261005/cohort/build.tsv,0,json,outcomes[598].reason,"error: kernel-src/mm/mmap.c:1067:9: in function mmap_action_complete void (ptr, ptr, i1, ptr): 0x5f58cf5e4bf0: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1067:9 @[ kernel-src/mm/util.c:1417:2 @[ kernel-src/mm/util.c:1488:9 ] ] too many arguments"
+p-x86-next-20261005/cohort/build.tsv,0,json,outcomes[598].entry,ebpfos_program
+p-x86-next-20261005/cohort/build.tsv,0,json,outcomes[599].id,11462
+p-x86-next-20261005/cohort/build.tsv,0,json,outcomes[599].function,mmap_action_prepare
+p-x86-next-20261005/cohort/build.tsv,0,json,outcomes[599].stage,built
+p-x86-next-20261005/cohort/build.tsv,0,json,outcomes[599].reason,
+p-x86-next-20261005/cohort/build.tsv,0,json,outcomes[599].entry,ebpfos_program
+p-x86-next-20261005/cohort/build.tsv,0,json,outcomes[600].id,12107
+p-x86-next-20261005/cohort/build.tsv,0,json,outcomes[600].function,mmap_read_lock_maybe_expand
+p-x86-next-20261005/cohort/build.tsv,0,json,outcomes[600].stage,built
+p-x86-next-20261005/cohort/build.tsv,0,json,outcomes[600].reason,
+p-x86-next-20261005/cohort/build.tsv,0,json,outcomes[600].entry,ebpfos_program
+p-x86-next-20261005/cohort/build.tsv,0,json,outcomes[601].id,12405
+p-x86-next-20261005/cohort/build.tsv,0,json,outcomes[601].function,mmap_region
+p-x86-next-20261005/cohort/build.tsv,0,json,outcomes[601].stage,codegen
 p-x86-next-20261005/cohort/build.tsv,0,json,outcomes[601].reason,"error: kernel-src/mm/vma.c:0:0: in function mmap_region void (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
 p-x86-next-20261005/cohort/build.tsv,0,json,outcomes[601].entry,ebpfos_program
 p-x86-next-20261005/cohort/build.tsv,0,json,outcomes[602].id,13626
@@ -11408,17 +11423,3 @@ p-x86-next-20261005/initial-cohort/3987-program-entry.json,0,json,__put_cred.rol
 p-x86-next-20261005/initial-cohort/3987-program-entry.json,0,json,__put_cred.source,__put_cred
 p-x86-next-20261005/initial-cohort/3987-program-entry.json,0,json,__put_cred.typed_entry,ebpfos_function_entry
 p-x86-next-20261005/initial-cohort/13618-program-entry.json,0,json,alloc_vfsmnt.argument_words,1
-p-x86-next-20261005/initial-cohort/13618-program-entry.json,0,json,alloc_vfsmnt.attach_btf_id,28635
-p-x86-next-20261005/initial-cohort/13618-program-entry.json,0,json,alloc_vfsmnt.entry,ebpfos_program
-p-x86-next-20261005/initial-cohort/13618-program-entry.json,0,json,alloc_vfsmnt.entry_mode,typed-pointer-context
-p-x86-next-20261005/initial-cohort/13618-program-entry.json,0,json,alloc_vfsmnt.expected_attach_type,24
-p-x86-next-20261005/initial-cohort/13618-program-entry.json,0,json,alloc_vfsmnt.program_type,26
-p-x86-next-20261005/initial-cohort/13618-program-entry.json,0,json,alloc_vfsmnt.role,28635
-p-x86-next-20261005/initial-cohort/13618-program-entry.json,0,json,alloc_vfsmnt.source,alloc_vfsmnt
-p-x86-next-20261005/initial-cohort/13618-program-entry.json,0,json,alloc_vfsmnt.typed_entry,ebpfos_typed_body
-p-x86-next-20261005/initial-cohort/13622-program-entry.json,0,json,__lookup_mnt.argument_words,2
-p-x86-next-20261005/initial-cohort/13622-program-entry.json,0,json,__lookup_mnt.attach_btf_id,24961
-p-x86-next-20261005/initial-cohort/13622-program-entry.json,0,json,__lookup_mnt.entry,ebpfos_program
-p-x86-next-20261005/initial-cohort/13622-program-entry.json,0,json,__lookup_mnt.entry_mode,typed-pointer-context
-p-x86-next-20261005/initial-cohort/13622-program-entry.json,0,json,__lookup_mnt.expected_attach_type,24
-p-x86-next-20261005/initial-cohort/13622-program-entry.json,0,json,__lookup_mnt.program_type,26

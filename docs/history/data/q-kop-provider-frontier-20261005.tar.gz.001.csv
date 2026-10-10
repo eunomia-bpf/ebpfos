@@ -54,7 +54,27 @@ q-kop-provider-frontier-20261005/koperation-data.md,172,observation,text,still b
 q-kop-provider-frontier-20261005/koperation-data.md,179,observation,text,The indirect frozen-pipeline adapter also launches the C++ data pass when its
 q-kop-provider-frontier-20261005/koperation-data.md,187,observation,text,or composed-execution result.
 q-kop-provider-frontier-20261005/koperation-data.md,189,observation,text,`koperation_frontier.py` inventories provider IR with the C++ pass and joins
-q-kop-provider-frontier-20261005/canonical/raw/vmlinux.forms.tsv.gz,0,limitation,unread_bytes,decompressed text exceeds 2000000 bytes
+q-kop-provider-frontier-20261005/canonical/raw/vmlinux.forms.tsv.gz,0,json,rows,53395
+q-kop-provider-frontier-20261005/canonical/raw/vmlinux.forms.tsv.gz,0,json,columns.length,7
+q-kop-provider-frontier-20261005/canonical/raw/vmlinux.forms.tsv.gz,0,json,columns[0],kind
+q-kop-provider-frontier-20261005/canonical/raw/vmlinux.forms.tsv.gz,0,json,columns[1],asm_or_intrinsic_b64
+q-kop-provider-frontier-20261005/canonical/raw/vmlinux.forms.tsv.gz,0,json,columns[2],constraints_b64
+q-kop-provider-frontier-20261005/canonical/raw/vmlinux.forms.tsv.gz,0,json,columns[3],signature_b64
+q-kop-provider-frontier-20261005/canonical/raw/vmlinux.forms.tsv.gz,0,json,columns[4],function
+q-kop-provider-frontier-20261005/canonical/raw/vmlinux.forms.tsv.gz,0,json,columns[5],side_effect
+q-kop-provider-frontier-20261005/canonical/raw/vmlinux.forms.tsv.gz,0,json,columns[6],call_kind
+q-kop-provider-frontier-20261005/canonical/raw/vmlinux.forms.tsv.gz,0,json,malformed_rows,0
+q-kop-provider-frontier-20261005/canonical/raw/vmlinux.forms.tsv.gz,0,json,header_recognized,false
+q-kop-provider-frontier-20261005/canonical/raw/vmlinux.forms.tsv.gz,0,json,schema_known,true
+q-kop-provider-frontier-20261005/canonical/raw/vmlinux.forms.tsv.gz,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
+q-kop-provider-frontier-20261005/canonical/raw/vmlinux.forms.tsv.gz,0,json,counts.kind.module_asm,16233
+q-kop-provider-frontier-20261005/canonical/raw/vmlinux.forms.tsv.gz,0,json,counts.kind.asm,32547
+q-kop-provider-frontier-20261005/canonical/raw/vmlinux.forms.tsv.gz,0,json,counts.kind.intrinsic,4615
+q-kop-provider-frontier-20261005/canonical/raw/vmlinux.forms.tsv.gz,0,json,counts.call_kind.module,16233
+q-kop-provider-frontier-20261005/canonical/raw/vmlinux.forms.tsv.gz,0,json,counts.call_kind.call,36475
+q-kop-provider-frontier-20261005/canonical/raw/vmlinux.forms.tsv.gz,0,json,counts.call_kind.callbr,687
+q-kop-provider-frontier-20261005/canonical/raw/vmlinux.forms.tsv.gz,0,json,outcomes.length,0
+q-kop-provider-frontier-20261005/canonical/raw/vmlinux.forms.tsv.gz,0,json,small_rows.length,0
 q-kop-provider-frontier-20261005/canonical/frontier-forms.tsv,0,json,rows,355
 q-kop-provider-frontier-20261005/canonical/frontier-forms.tsv,0,json,columns.length,13
 q-kop-provider-frontier-20261005/canonical/frontier-forms.tsv,0,json,columns[0],kind
@@ -115,3 +135,13 @@ q-kop-provider-frontier-20261005/canonical-summary.json,0,json,fresh_kvm_run,fal
 q-kop-provider-frontier-20261005/canonical-summary.json,0,json,measured_roots_unblocked,0
 q-kop-provider-frontier-20261005/canonical-summary.json,0,json,measured_admissions_added,0
 q-kop-provider-frontier-20261005/canonical-summary.json,0,json,measured_composed_functions_added,0
+q-kop-provider-frontier-20261005/tests.log,3,observation,text,Ran 1 test in 0.172s
+q-kop-provider-frontier-20261005/tests.log,5,observation,text,OK
+q-kop-provider-frontier-20261005.tar.gz:artifact-counts,0,json,regular_files,12
+q-kop-provider-frontier-20261005.tar.gz:artifact-counts,0,json,member_bytes,619256
+q-kop-provider-frontier-20261005.tar.gz:artifact-counts,0,json,extensions..json,2
+q-kop-provider-frontier-20261005.tar.gz:artifact-counts,0,json,extensions..py,2
+q-kop-provider-frontier-20261005.tar.gz:artifact-counts,0,json,extensions..tsv,3
+q-kop-provider-frontier-20261005.tar.gz:artifact-counts,0,json,extensions..md,1
+q-kop-provider-frontier-20261005.tar.gz:artifact-counts,0,json,extensions..gz,1
+q-kop-provider-frontier-20261005.tar.gz:artifact-counts,0,json,extensions..log,3

@@ -22,34 +22,38 @@ Observed results (source statements, including failed attempts):
 
 - `q-kop-explicit-reloc-20261005/red-test.log`: FAIL: test_explicit_relocations_cannot_borrow_a_concrete_opcode (__main__.DataTest.test_explicit_relocations_cannot_borrow_a_concrete_opcode) (source='rdtsc\n.reloc 0, R_X86_64_16, target')
 - `q-kop-explicit-reloc-20261005/red-test.log`: AssertionError: 0 == 0
-- `q-kop-explicit-reloc-20261005/data/opcode-manifest.tsv`: rows=21
-- `q-kop-explicit-reloc-20261005/data/intrinsic-opcodes.tsv`: rows=4659
-- `q-kop-explicit-reloc-20261005/data/intrinsic-opcodes.tsv`: counts.mc_opcode.MOV64rr=4659
-- `q-kop-explicit-reloc-20261005/before-data/core-btf-bindings.tsv`: rows=9
-- `q-kop-explicit-reloc-20261005/README.md`: Red regression: three failures. Green suite: all 22 tests pass.
-- `q-kop-explicit-reloc-20261005/README.md`: Development four-vCPU KVM: stock admission and 64 executions pass; scalar cache pointer rejected (-13).
+- `q-kop-explicit-reloc-20261005/data/opcode-manifest.tsv`: rows=20
+- `q-kop-explicit-reloc-20261005/data/opcode-manifest.tsv`: counts.mc_opcode.PAUSE=1
+- `q-kop-explicit-reloc-20261005/data/opcode-manifest.tsv`: counts.mc_opcode.PUSHF64=1
+- `q-kop-explicit-reloc-20261005.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=1
+- `q-kop-explicit-reloc-20261005.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=2
+- `q-kop-explicit-reloc-20261005.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_1=1
 
-The extract contains 23,688 observation/field/table rows from 54 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 23,823 observation/field/table rows from 55 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
-Inspection listed 194 regular files and read 86 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 194 regular files and read 87 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Reader inspection version: 9.
 
 Extraction limitations; raw is retained for further review:
 
-- q-kop-explicit-reloc-20261005/data/opcode-manifest.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- q-kop-explicit-reloc-20261005/data/btf-bindings.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- q-kop-explicit-reloc-20261005/before/0/opcode-manifest.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- q-kop-explicit-reloc-20261005/before/0/btf-bindings.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - q-kop-explicit-reloc-20261005/before/0/candidate-opcodes.tsv: 2 rows disagree with the table header
 - q-kop-explicit-reloc-20261005/before/0/candidate-opcodes.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- q-kop-explicit-reloc-20261005/before/3/opcode-manifest.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- q-kop-explicit-reloc-20261005/before/3/btf-bindings.tsv: no unambiguous named header; cells retained by position, column meanings need review
+- q-kop-explicit-reloc-20261005/before/3/candidate-opcodes.tsv: no unambiguous named header; cells retained by position, column meanings need review
+- q-kop-explicit-reloc-20261005/before/1/candidate-opcodes.tsv: 2 rows disagree with the table header
+- q-kop-explicit-reloc-20261005/before/1/candidate-opcodes.tsv: no unambiguous named header; cells retained by position, column meanings need review
+- q-kop-explicit-reloc-20261005/before/2/candidate-opcodes.tsv: 2 rows disagree with the table header
+- q-kop-explicit-reloc-20261005/before/2/candidate-opcodes.tsv: no unambiguous named header; cells retained by position, column meanings need review
+- q-kop-explicit-reloc-20261005/kvm/ids.tsv: no unambiguous named header; cells retained by position, column meanings need review
 
-25 limitations in total; large-text/table limitations are recorded in the CSV. The displayed list is abbreviated.
+9 limitations in total; large-text/table limitations are recorded in the CSV. The displayed list is abbreviated.
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [q-kop-explicit-reloc-20261005.tar.gz.001.csv](q-kop-explicit-reloc-20261005.tar.gz.001.csv), [q-kop-explicit-reloc-20261005.tar.gz.002.csv](q-kop-explicit-reloc-20261005.tar.gz.002.csv), [q-kop-explicit-reloc-20261005.tar.gz.003.csv](q-kop-explicit-reloc-20261005.tar.gz.003.csv).

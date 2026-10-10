@@ -1,4 +1,8 @@
 member,line_in_preview,record,key,value
+p-memset-20261005/target/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[234].function,__x64_sys_arch_prctl
+p-memset-20261005/target/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[234].lowering_status,not_lowered
+p-memset-20261005/target/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[235].function,__x64_sys_arch_prctl
+p-memset-20261005/target/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[235].lowering_status,not_lowered
 p-memset-20261005/target/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[236].function,trace_event_raw_event_x86_fpu
 p-memset-20261005/target/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[236].lowering_status,not_lowered
 p-memset-20261005/target/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[237].function,trace_event_raw_event_x86_fpu
@@ -8303,7 +8307,3 @@ p-memset-20261005/target/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4
 p-memset-20261005/target/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4386].lowering_status,not_lowered
 p-memset-20261005/target/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4387].function,tty_mode_ioctl
 p-memset-20261005/target/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4387].lowering_status,not_lowered
-p-memset-20261005/target/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4388].function,tty_mode_ioctl
-p-memset-20261005/target/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4388].lowering_status,not_lowered
-p-memset-20261005/target/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4389].function,tty_mode_ioctl
-p-memset-20261005/target/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4389].lowering_status,not_lowered

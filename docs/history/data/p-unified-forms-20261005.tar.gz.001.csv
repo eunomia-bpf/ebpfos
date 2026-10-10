@@ -129,3 +129,7 @@ p-unified-forms-20261005/steps-native.log,9,field,chunk,64
 p-unified-forms-20261005/steps-native.log,9,field,prelude,once
 p-unified-forms-20261005/iterators-kvm.log,7,observation,text,"raise RuntimeError(f""direct-slot KVM failed: {out}/console.log"")"
 p-unified-forms-20261005/iterators-kvm.log,8,observation,text,RuntimeError: direct-slot KVM failed: /workspaces/repository/results/p-loop-iterators-20261005/console.log
+p-unified-forms-20261005.tar.gz:artifact-counts,0,json,regular_files,11
+p-unified-forms-20261005.tar.gz:artifact-counts,0,json,member_bytes,4068
+p-unified-forms-20261005.tar.gz:artifact-counts,0,json,extensions..log,10
+p-unified-forms-20261005.tar.gz:artifact-counts,0,json,extensions..tsv,1

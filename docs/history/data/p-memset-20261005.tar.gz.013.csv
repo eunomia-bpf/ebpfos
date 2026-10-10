@@ -1,4 +1,33 @@
 member,line_in_preview,record,key,value
+p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[556][3],math between ptr_ pointer and register with unbounded min value is not allowed
+p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[556][4],1
+p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[557].length,5
+p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[557][0],list_lru_del
+p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[557][1],load
+p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[557][2],bounds_or_loop
+p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[557][3],math between ptr_ pointer and register with unbounded min value is not allowed
+p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[557][4],1
+p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[558].length,5
+p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[558][0],load_elf_binary
+p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[558][1],codegen
+p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[558][2],"error: kernel-src/fs/binfmt_elf.c:1162:18: in function load_elf_binary void (ptr, ptr): 0x5741147319e0: i64 = GlobalAddress<ptr @elf_load> 0, kernel-src/fs/binfmt_elf.c:1162:18 too many arguments"
+p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[558][3],"error: kernel-src/fs/binfmt_elf.c:1162:18: in function load_elf_binary void (ptr, ptr): 0x5741147319e0: i64 = GlobalAddress<ptr @elf_load> 0, kernel-src/fs/binfmt_elf.c:1162:18 too many arguments"
+p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[558][4],0
+p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[559].length,5
+p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[559][0],load_elf_phdrs
+p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[559][1],load
+p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[559][2],native_kfunc_permission
+p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[559][3],calling kernel function __kmalloc_noprof is not allowed
+p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[559][4],1
+p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[560].length,5
+p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[560][0],load_script
+p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[560][1],load
+p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[560][2],native_kfunc_permission
+p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[560][3],calling kernel function strnchr is not allowed
+p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[560][4],1
+p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[561].length,5
+p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[561][0],lock_for_kill
+p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[561][1],load
 p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[561][2],native_kfunc_permission
 p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[561][3],calling kernel function _raw_spin_trylock is not allowed
 p-memset-20261005/report/end-to-end.tsv,0,json,small_rows[561][4],1
@@ -3545,3 +3574,13 @@ p-memset-20261005/before-comparison.json,0,json,composed.fallbacks,17
 p-memset-20261005/before-comparison.json,0,json,composed.workload_ok,true
 p-memset-20261005/before-comparison.json,0,json,qemu_exit.stock,0
 p-memset-20261005/before-comparison.json,0,json,qemu_exit.composed,0
+p-memset-20261005.tar.gz:artifact-counts,0,json,regular_files,31106
+p-memset-20261005.tar.gz:artifact-counts,0,json,member_bytes,27668433
+p-memset-20261005.tar.gz:artifact-counts,0,json,extensions..tsv,23
+p-memset-20261005.tar.gz:artifact-counts,0,json,extensions..log,14655
+p-memset-20261005.tar.gz:artifact-counts,0,json,extensions..json,1765
+p-memset-20261005.tar.gz:artifact-counts,0,json,extensions..txt,2
+p-memset-20261005.tar.gz:artifact-counts,0,json,extensions..sha256,2
+p-memset-20261005.tar.gz:artifact-counts,0,json,extensions..stdout,14636
+p-memset-20261005.tar.gz:artifact-counts,0,json,extensions..h,22
+p-memset-20261005.tar.gz:artifact-counts,0,json,extensions..md,1
