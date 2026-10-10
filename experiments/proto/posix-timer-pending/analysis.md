@@ -1,25 +1,20 @@
-# KVM analysis: pending POSIX timer notifications
+# Pending POSIX timer notifications
 
-Run: [results/px1-posix-timer-pending-20261010a/](../../../results/px1-posix-timer-pending-20261010a/).
-Key data: adjacent [measurements.csv](measurements.csv), 36 case rows plus
-header, 3,224 bytes. Counts and timings below come from that extract; nanosecond
-columns are integer durations measured with `CLOCK_MONOTONIC`.
+**Native KVM result:** deletion or disarming left stale readiness, but the
+subsequent read discarded the old notification. All 36 reference timers
+delivered their original tag. Replacement notifications delivered only the
+fresh tag. No compiled component or retirement proof was tested.
 
-The existing image ran native Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63,
-PREEMPT_DYNAMIC, four vCPUs/512 MB, selected `kvm-clock`. Host compilation used
-GCC `13.3.0-6ubuntu2~24.04.1`, C++17/O2/static/pthread with warnings as errors;
-QEMU `8.2.2` (`1:8.2.2+ds-0ubuntu1.18`) used KVM and the image in place.
-Raw console/build/version logs are compressed; commands and derived JSON are
-retained. No canonical input or kernel image was copied.
+Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63, PREEMPT_DYNAMIC,
+four vCPUs/512 MB, `kvm-clock`; GCC `13.3.0-6ubuntu2~24.04.1`,
+C++17/O2/static/pthread; QEMU `8.2.2` (`1:8.2.2+ds-0ubuntu1.18`), KVM.
+Existing image read in place.
 
-The single-threaded probe blocks signals 38 and 39. Each case arms candidate
-and reference `CLOCK_MONOTONIC` POSIX timers for one-shot expiry after 1 ms,
-with distinct integer payloads and `SIGEV_SIGNAL`. `sigpending` confirms both
-expirations queued; both signalfds then report poll readiness. Change only
-the candidate, measure its pending bit/readiness immediately after the action,
-and consume notifications through zero-time `sigtimedwait` or nonblocking
-signalfd. The reference uses the same read API and retains its timer until
-consumption. No other consumer, handler or thread is running.
+A single-threaded probe blocks signals 38/39 and arms candidate/reference
+`CLOCK_MONOTONIC` one-shot timers for 1 ms, with distinct integer payloads
+and `SIGEV_SIGNAL`. Both expirations were queued and both signalfds ready
+before the candidate action. Zero-time `sigtimedwait` or nonblocking
+signalfd consumed notifications; no other consumer/handler ran.
 
 | Policy | Action / read | Pending and ready after action | Old delivered | New delivered | Action median, us |
 |---|---|---|---|---|---|
@@ -30,46 +25,37 @@ consumption. No other consumer, handler or thread is running.
 | 4 | Delete, then `sigqueue` on same signal / signal wait | 6/6 | 0/6 | 6/6, `SI_QUEUE` | 0.775 |
 | 5 | Delete, then create/arm replacement / signal wait | 6/6 | 0/6 | 6/6, `SI_TIMER` | 1.075 |
 
-Policies 1–3 returned `EAGAIN` with no record, despite readiness before the
-read. All 36 references delivered exactly their original tag with `SI_TIMER`.
-Policies 4–5 returned only the fresh tag, with the expected distinct origin.
-The replacement case waits up to 200 ms for actual receipt; it does not infer
-replacement expiry from the stale pending bit. Its read includes the newly
-armed timer's 1 ms delay. All final pending bits/readiness cleared; no extra
-records remained. Every completed case deleted two timers, or three for
-replacement, for 78 total; all descriptors closed. This measures logical
-removal/draining, not physical reclamation or old-code reference counts.
+Policies 1–3 returned `EAGAIN`; all references returned `SI_TIMER`.
+Replacement receipt was awaited up to 200 ms, not inferred from stale
+readiness. Final pending bits/readiness cleared, no extra records remained;
+78 timers were deleted and all descriptors closed. These are logical
+removal/draining observations, not physical reclamation or old-code counts.
 
-Delete actions plus clocks took 0.630–5.200 us; disarming 0.610–0.840 us.
-Reads that discarded the stale event took 1.040–1.180 us via signal wait and
-1.360–6.210 us via signalfd. Unrelated `sigqueue` setup took 1.780–284.350 us;
-replacement creation/arming 1.510–6.420 us. Replacement reads took
-1.041–1.091 ms. Reference reads took 0.410–0.910 us. All outliers retained;
-timings include clock calls and establish no retirement or latency bounds.
+Measured action costs include clocks: deletion 0.630–5.200 us;
+disarming 0.610–0.840 us. Stale-discard reads: signal wait
+1.040–1.180 us, signalfd 1.360–6.210 us. `sigqueue` setup
+1.780–284.350 us; replacement creation/arming 1.510–6.420 us;
+replacement reads 1.041–1.091 ms; reference reads 0.410–0.910 us.
+Outliers retained; no retirement/latency bounds.
 
-The inspected [POSIX timer code](../../../kernel/kernel/time/posix-timers.c)
-increments a signal sequence at deletion or setting/disarming. Delivery
-checks that sequence and drops an obsolete signal. The inspected
-[signal code](../../../kernel/kernel/signal.c) removes the queued record,
-calls that delivery check, drops the queued reference and retries;
-[signalfd poll](../../../kernel/fs/signalfd.c) tests pending bits before this
-dequeue. This explains readiness without a deliverable record. Queue-held
-references are a source explanation, not measured allocation lifetimes;
-the image is not claimed identical to every file in the current checkout.
+Inspected [timer](../../../kernel/kernel/time/posix-timers.c),
+[signal](../../../kernel/kernel/signal.c) and
+[signalfd](../../../kernel/fs/signalfd.c) code explains stale readiness:
+a changed sequence invalidates a queued event at delivery. Source-held
+references do not measure allocation lifetimes or identify this image
+with every current checkout file.
 
-Three exact printk insertions split record 4 (mouse input notice) and record
-33 (ACPI S5 and reboot notices). [extract.py](extract.py) removes only those
-exact strings in its parsing view, then checks all 36 complete records and
-the success terminal record. Raw console and runner summary remain unchanged;
-`analysis.json` records the full removed strings. No records were dropped.
-This is the existing [serial-attribution trap](../../../docs/lessons/guest-output-attribution.md).
+Limits: blocked synchronous process-directed one-shot signals and integer
+payloads. Periodic overruns, asynchronous handlers, callbacks, freed pointers,
+BTF migration and eBPF execution remain untested.
 
-Publishing check: Python's default CSV writer emitted CRLF, which
-`git diff --cached --check` rejected as trailing whitespace on all 37 lines.
-The writer now specifies LF; regenerating changed no field values. The failed
-check is retained as `csv-crlf-check.log.gz` in the cited run.
-[Export lesson](../../../docs/lessons/csv-writer-git-whitespace.md).
+[Raw build/console/commands](../../../results/px1-posix-timer-pending-20261010a/);
+[measurements.csv](measurements.csv): 36 cases, 3,224 bytes, integer nanoseconds.
+The extractor removed three exact printk strings only in its parsing view;
+all records/terminal counts checked, raw unchanged.
+[Serial lesson](../../../docs/lessons/guest-output-attribution.md).
+LF export changed no CSV values; failed CRLF check retained as
+`csv-crlf-check.log.gz`. [Export lesson](../../../docs/lessons/csv-writer-git-whitespace.md).
 
-Limits: one-shot process-directed signals, blocked synchronous consumers,
-integer payloads. No periodic overrun study, asynchronous handler, callback,
-freed payload pointer, BTF migration, eBPF execution or retirement proof.
+[Full report/reproduction](../../../docs/history/2026-10-10-proto-posix-timer-pending-rounds.md).
+[Cleanup audit](../../../results/docs-cleanup-posix-timer-pending-20261010.tar.gz); [CSV](cleanup-posix-timer-pending.csv).
