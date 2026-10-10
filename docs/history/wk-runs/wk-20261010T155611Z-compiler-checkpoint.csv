@@ -1,0 +1,21 @@
+scope,metric,value,unit,raw
+completed compilation only,original_denominator,20965,functions,compiler-checkpoint.json.gz
+completed compilation only,compiled_originals,13932,functions,compiler-checkpoint.json.gz
+completed compilation only,compiled_auxiliary,217,functions,compiler-checkpoint.json.gz
+completed compilation only,compiled_total,14149,functions,compiler-checkpoint.json.gz
+compiled originals versus 132432,net,0,functions,compiler-checkpoint.json.gz
+compile cache operation,image/prepared_snapshot_reused,1,operations,cache-metrics.json.gz
+compile cache operation,extraction_reused,1,operations,cache-metrics.json.gz
+compile cache operation,function_result_reused,3338,operations,cache-metrics.json.gz
+compile cache operation,function_result_executed,17971,operations,cache-metrics.json.gz
+compile cache operation,lower/idioms_reused,17971,operations,cache-metrics.json.gz
+compile cache operation,lower/assembly_reused,17971,operations,cache-metrics.json.gz
+compile cache operation,lower/optimize_executed,17964,operations,cache-metrics.json.gz
+compile cache operation,lower/types_reused,13359,operations,cache-metrics.json.gz
+compile cache operation,lower/assembly-requirements_reused,12342,operations,cache-metrics.json.gz
+compile cache operation,lower/codegen_reused,9867,operations,cache-metrics.json.gz
+compile cache operation,lower/optimize_reused,7,operations,cache-metrics.json.gz
+compile cache operation,lower/types_executed,4612,operations,cache-metrics.json.gz
+compile cache operation,lower/assembly-requirements_executed,3655,operations,cache-metrics.json.gz
+compile cache operation,lower/codegen_executed,2450,operations,cache-metrics.json.gz
+before load preparation,cache_elapsed,622.8996121296659,seconds,cache-metrics.json.gz
