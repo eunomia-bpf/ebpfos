@@ -30,6 +30,7 @@ The [ownership and reporting review](history/2026-10-10-lessons-ownership-and-re
 - [Product generators reappeared after removal](lessons/product-generators.md) — Python and regex code generation needed replacement by LLVM and BTF compiler passes.
 - [Assembly spelling is not an instruction semantics](lessons/exact-text-assembly.md) — Exact-text rules gave tiny gains and failed to cover operand, flag and section behavior.
 - [An opcode list omitted actual fixed-register forms](lessons/fixed-register-operand-coverage.md) — Removing unmapped shift fixtures narrowed the differential without implementing their source forms.
+- [LLVM MC named full-width memory immediates differently](lessons/mc-full-width-memory-immediates.md) — An invented mi32 name missed actual ADD32mi/SUB32mi/OR32mi encodings.
 - [Empty assembly was counted as an unmapped machine instruction](lessons/empty-asm-preflight.md) — Correcting 49 excluded closures repaired the original global census.
 - [Whole closures hid local compiler progress](lessons/per-function-compilation.md) — Per-function units expose failures while complete callee closure remains a separate requirement.
 - [Synthetic entry memory](lessons/synthetic-entry-memory.md) — NULL and bounded map inputs test a fixture contract, not the actual Linux object closure.
@@ -42,6 +43,7 @@ The [ownership and reporting review](history/2026-10-10-lessons-ownership-and-re
 - [One LLVM module did not contain every possible callback](lessons/module-local-callback-closure.md) — A linked two-module counterexample disproved signature-wide dispatch over one module’s candidates.
 - [LLVM callx was not stock-verifier input](lessons/indirect-callx.md) — Function-pointer calls require a closed, typed dispatch before BPF code generation.
 - [Native call ABIs exceeded BPF registers and return forms](lessons/bpf-call-abi.md) — Wide arguments and aggregate returns needed generic compiler lowering.
+- [A call’s argument registers were declared read-only](lessons/call-argument-register-clobbers.md) — LLVM kept a live R2 value across a call that overwrote R1–R5.
 - [An odd direct-entry address selected the wrong x86 ftrace form](lessons/ftrace-direct-address-encoding.md) — The reserved address bit carried an entry convention beyond the C prototype.
 - [Address lowering erased a complete record-copy interface](lessons/copy-reader-abi-precedence.md) — Competing copy readers lost the original extent and loaded a pointer from representation bytes.
 - [NULL contracts across argument packing](lessons/nullable-contract-argument-packing.md) — Map source parameters through aggregate and hidden-result lowering.
@@ -70,6 +72,7 @@ The [ownership and reporting review](history/2026-10-10-lessons-ownership-and-re
 - [Optimization reconstructed an unsupported dynamic copy intrinsic](lessons/memory-loop-idiom-reformation.md) — O2 recreated memcpy or overlapping memmove after the first expansion.
 - [A valid high-alignment copy crashed LLVM’s BPF expander](lessons/bpf-memcpy-access-alignment.md) — Supported access alignment preserved full copies while large lengths still needed loops.
 - [A helper scratch slot became a dynamic BPF stack allocation](lessons/static-helper-scratch-allocation.md) — DIV remainder storage at conditional callsites failed backend emission.
+- [Redundant stack saves emitted an invalid BPF register](lessons/fixed-frame-stacksave-r11.md) — Fixed entry frames retained stacksave/restore that selected R11 moves.
 - [Compiler helpers lacked callable ELF symbols](lessons/compiler-subprogram-symbols.md) — Late lowering needed private FUNC symbols and actual lowered-ABI BTF.
 - [Sequential scalar call packets exhausted the BPF stack](lessons/scalar-argument-packet-lifetimes.md) — Missing call-scoped lifetimes retained 33 compiler-owned packets after exact-trip unrolling.
 - [Sequential ABI temporaries accumulated past the BPF stack limit](lessons/abi-temporary-call-lifetimes.md) — Compiler-owned argument and result slots needed exact nonescaping call lifetimes.
