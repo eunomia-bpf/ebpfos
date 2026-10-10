@@ -1,5 +1,10 @@
 # Checked multiplication acquired a wide libcall after IR lowering
 
+An operation that fits in a source integer can require wider arithmetic during backend legalization. Repairing explicit wide IR alone leaves that later expansion unsupported, and discarding the overflow result would change Linux's predicate.
+
+## What happened
+
+On 2026-10-10 [779078b2](https://github.com/eunomia-bpf/ebpfos/commit/779078b2),
 Inlining the bound `tnum_mul` call removed the first aggregate-return failure
 in `adjust_scalar_min_max_vals`, but LLVM 18 BPF still synthesized four
 unsupported `__multi3` calls from `llvm.smul.with.overflow.i64` during code
@@ -21,12 +26,15 @@ Evidence: `results/v-overflow-results-20261010.tar.gz`,
 plugins differ only by this lowering. The selected verifier body emits
 1,701 slots; its execution/admission remain for WK. The host comparison uses
 the unchanged LLVM intrinsics as oracle, including exhaustive byte inputs.
-The KVM control uses separate native/BPF boots and preserves earlier failed
-attempts: a source-name check missed the encoded BTF name, and an optimized
-switch formed table reads through pointer selects that the existing
-constant-table pass does not fold. That address-bound failure remains open;
-the final multiplication control constructs its signed-minimum corner with
-one scalar branch, while the unchanged multiplication exports stay global.
+The recorded comparison matched 4,096 separate native/BPF KVM pairs across
+six output words, including 64 signed-minimum × −1 cases. Three globals
+admitted with 452 processed instructions; 214,380 host pairs included
+exhaustive byte inputs. These results concern the arithmetic control, not
+execution of the 1,701-slot verifier body. Earlier failed attempts remain:
+the encoded BTF source name missed a harness check, and
+[selected constant-table addresses](selected-constant-table-addresses.md)
+lost verifier bounds. The final control uses a scalar branch for the
+signed-minimum input while keeping multiplication exports unchanged and global.
 
 Implementation: `tools/componentizer/component_link/overflow_results.h`,
 called by `abi_debug_pass.cpp`; outcomes are in the short
@@ -53,3 +61,7 @@ Faithful limb lowering costs emitted instructions and compiler arithmetic work b
 ## Notice it early
 
 Inspect both pre-codegen IR and emitted backend diagnostics. Include sign minima, limb boundaries, carries and final truncation, and compare against unchanged native operations. Keep host arithmetic correctness, stock admission and source execution as separate results.
+
+## Related lessons
+
+[Public aggregate calls](public-aggregate-call-binding.md), [native BPF call ABI](bpf-call-abi.md), [selected table addresses](selected-constant-table-addresses.md), [constant-storage address chains](constant-storage-address-chains.md), [source identity versus BTF encoding](btf-source-name-attribution.md).
