@@ -13,7 +13,6 @@ No invocation was recovered from selected text; file labels identify scope, with
 
 | Raw member | Recorded field | Value |
 |---|---|---|
-| `m2-address-layout-census-20261007/edges.tsv` | `rows` | 2084 |
 | `m2-address-layout-census-20261007/delta.json` | `access_layout_count` | 1388 |
 | `m2-address-layout-census-20261007/delta.json` | `address_only_function_count` | 10290 |
 | `m2-address-layout-census-20261007/PARTITION.md` | `diagnostic` | Pin `20261006-2d3e88d9f`; 20,965 original LLVM bodies. **Analysis grouping, not a verified component package.** No native binding or code generation. |
@@ -24,9 +23,14 @@ No invocation was recovered from selected text; file labels identify scope, with
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 
-Inspection streamed 29 regular members; 23 selected text observations. Images, IR/BTF and objects were not copied. Logs up to 2 MB were inspected; larger text remains unreviewed. Line coordinates refer to the inspected text after ANSI removal and CR-to-newline normalization, not raw byte positions.
+Images, IR/BTF and objects were not copied. Recorded small logs retain their selected observations; saved field/partition JSON was parsed in full. No other structured/text member exceeds the original inspection bound. Line coordinates refer to the inspected text after ANSI removal and CR-to-newline normalization, not raw byte positions.
+
+## Recovered key data
+
+[m2-address-layout-census-20261007.tar.gz.structured.001.csv](m2-address-layout-census-20261007.tar.gz.structured.001.csv): saved field/layout summaries, initial/refined component and co-write aggregates, nominal address obligations, and every source-defined caller/callee/trace-count cell. Large nested collections retain lengths and per-field aggregates; row sums can overlap and are not distinct-function coverage or complete migration sets. Earlier edge interpretations remain labelled in the existing extract.
+
+The archived trace parser and edge writer establish caller, callee and observed trace-call count, with no header. The edge count sum agrees with saved trace events. Source grouping and shared fields describe a historical diagnostic partition, not verified component ownership. These are ftrace-visible recorded calls; inlining, notrace code and unrecorded callers remain excluded. No new partition, census, compiler, admission or execution was run.
 
 ## Retention
 
-Raw retained: 3 extraction limitations. m2-address-layout-census-20261007/edges.tsv: column meanings unknown; row count includes the first positional record. m2-address-layout-census-20261007/fields.json: 65920246 m2-address-layout-census-20261007/partition.json: 16457556 Full limitation fields are in the CSV.
-
+The saved JSON/schema holds are resolved. Raw can be retired after this analysis and all linked CSVs are pushed. Historical paths identify the original run.
