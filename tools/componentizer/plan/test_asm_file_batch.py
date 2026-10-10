@@ -12,6 +12,49 @@ BUILD = Path(os.environ.get('ASM_FILE_BATCH_BUILD', '.build/p-asm-batch')).resol
 
 
 class AssemblyBatch(unittest.TestCase):
+    def test_relocatable_constant_contents_and_complete_accesses(self):
+        with tempfile.TemporaryDirectory() as directory:
+            work=Path(directory)
+            (work/'input.ll').write_text('target triple = "x86_64-pc-linux-gnu"\n'
+                'declare i64 @word(i64)\ndeclare ptr @address()\n')
+            (work/'features.tsv').write_text('7 0\n')
+            for mode in ('readonly','store','nobits','crossing','relocated'):
+                kind='nobits' if mode=='nobits' else 'progbits'
+                value='.zero 8' if mode=='nobits' else '.quad word' if mode=='relocated' else '.quad 0xfedcba9876543210'
+                offset='+4' if mode=='crossing' else ''
+                instruction='movq %rdi,table(%rip)\nmovq %rdi,%rax' if mode=='store' else f'movq table{offset}(%rip),%rax'
+                (work/'fixture.S').write_text(f''' .section .literal,"a",@{kind}
+table: {value}
+.text
+.globl word
+.type word,@function
+word: {instruction}
+xorq %rdi,%rax
+retq
+.size word,.-word
+.globl address
+.type address,@function
+address: leaq table+8(%rip),%rax
+retq
+.size address,.-address
+''')
+                subprocess.run(['llvm-mc-18','-triple=x86_64-pc-linux-gnu','-filetype=obj',
+                    work/'fixture.S','-o',work/'fixture.o'],check=True,capture_output=True)
+                (work/'catalog.json').write_text(json.dumps(dict(functions=[dict(function=name,size=1,
+                    source_candidates=[dict(object=str(work/'fixture.o'),nonrelocated_bytes_match=True)])
+                    for name in ('word','address')])))
+                subprocess.run([BUILD/'batch',work/'input.ll',work/'catalog.json',work/'features.tsv','none',
+                    work/'overlay.bc',work/'report.json'],check=True,capture_output=True)
+                rows={r['function']:r for r in json.loads((work/'report.json').read_text())['functions']}
+                self.assertEqual(rows['word']['lifted'],mode=='readonly',(mode,rows))
+                if mode=='crossing':self.assertIn('constant access',rows['word']['failure'])
+                if mode=='nobits':self.assertIn('file-backed',rows['word']['failure'])
+                if mode=='store':self.assertIn('write to ELF constant',rows['word']['failure'])
+                if mode in ('readonly','crossing'):
+                    self.assertTrue(rows['address']['lifted'],rows)
+                    subprocess.run(['llvm-dis-18',work/'overlay.bc','-o',work/'output.ll'],check=True,capture_output=True)
+                    self.assertEqual((work/'output.ll').read_text().count('private constant [8 x i8]'),1)
+
     def test_stripped_image_exact_linked_entries_and_tail_prototypes(self):
         with tempfile.TemporaryDirectory() as directory:
             work=Path(directory)

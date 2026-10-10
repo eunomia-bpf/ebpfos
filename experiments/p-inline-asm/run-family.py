@@ -31,6 +31,7 @@ parser.add_argument('--inline-call-alternatives',action='store_true',help='calle
 parser.add_argument('--native-integer-definitions',action='store_true',help='caller-registers: prove upper halves after unconditional 32-bit integer writes')
 parser.add_argument('--retired-source-objects',action='store_true',help='configured-cfg: recover missing census objects from exact linked image extents')
 parser.add_argument('--linked-entry-tails',action='store_true',help='configured-cfg: stripped linked entries and separate tail-callee prototypes')
+parser.add_argument('--constant-tables',action='store_true',help='configured-cfg: file-backed RIP-relative literals and indexed table addresses from assembled objects')
 parser.add_argument('--immediate-ports',action='store_true',help='port-io: include immediate encodings with a live unchanged RDX')
 parser.add_argument('--string-ports',action='store_true',help='port-io: test INS/OUTS widths, REP, indices, count and flags')
 parser.add_argument('--local-bit-toggle',action='store_true',help='local-bits carry family: also test unlocked BTC and its separate image binding')
@@ -43,6 +44,8 @@ parser.add_argument('--family',choices=('combined-cr3','rep-words','ntstores','c
 args=parser.parse_args()
 if args.linked_entry_tails and args.family!='configured-cfg':
     parser.error('--linked-entry-tails requires configured-cfg')
+if args.constant_tables and (args.family!='configured-cfg' or args.linked_entry_tails or args.retired_source_objects):
+    parser.error('--constant-tables requires configured-cfg with its assembled object')
 admission_btf=args.admission_kernel_build.resolve()/'vmlinux' if args.admission_kernel_build else args.canonical/'vmlinux.btf'
 admission_image=args.admission_kernel_build.resolve()/'arch/x86/boot/bzImage' if args.admission_kernel_build else args.canonical/'image.bzImage'
 out=args.out.resolve();build=args.build.resolve()
@@ -193,6 +196,7 @@ try:
         names=('c_count_leaf1','c_count_leaf2') if args.family=='c-caller-registers' else ('protected_hint','plain_hint') if args.family=='fault-prefetch' else ('zx16_8','zx32_8','zx32_16','zx64_8','zx64_16') if args.family=='fault-movzx' else ('selected_leaf_1','selected_leaf_2') if args.family=='constant-calls' else ('caller_leaf1','caller_leaf2') if args.family=='caller-registers' else ('cfg32','cfg64') if args.family=='configured-cfg' else tuple('shared_load'+str(bits) for bits in (8,16,32,64)) if args.family=='shared-fixups' else ('sha256_state',) if args.family=='sha256' else ('avx2_state','avx2_shuffle') if args.family=='avx2' else ('indexed_frame_state',) if args.family=='indexed-frames' else ('cache_state',) if args.family=='cache' else ('saved_call','saved_stack_call','scalar_call64','scalar_call32','scalar_call32_extend','scalar_call_pointer','scalar_tail64','scalar_tail32') if args.family=='calls' else ('fence_state',) if args.family=='fences' else ('query_cpuid_pair',)
         if args.linked_entry_tails:
             fixture='asm_linked_entries.S';names=('cfg32','cfg64','cfg32_impl','cfg64_impl')
+        if args.constant_tables:fixture='asm_constant_tables.S'
         command('assemble',['llvm-mc-18','-triple=x86_64-pc-linux-gnu','-filetype=obj',
             ROOT/'tools/componentizer/plan/fixtures'/fixture,'-o',build/'calls.o'])
         catalog=dict(functions=[dict(function=name,size=1,
@@ -207,7 +211,7 @@ try:
                 '-Wl,-Map='+str(build/'native.map'),'-DNATIVE_ORACLE',*defines,source,build/'calls.o','-o',build/'oracle'])
             native_built=True;caller_image=str(build/'oracle')
             catalog['linker_map']=str(build/'native.map')
-            if args.family=='configured-cfg':
+            if args.family=='configured-cfg' and not args.constant_tables:
                 # Exercise the unattributed-extent path with a linked ELF.
                 # Its selected replacement JMP crosses executable sections;
                 # an .o relocation must not stand in for that decoder test.
@@ -228,7 +232,7 @@ try:
             for original,retained in (('oracle','native.elf'),('native.map','native.map'),('calls.o','calls.o')):
                 shutil.copy2(build/original,out/retained)
             retained=dict(catalog,linker_map=str(out/'native.map'))
-            if args.family in ('caller-registers','c-caller-registers'):
+            if args.family in ('caller-registers','c-caller-registers') or args.constant_tables:
                 retained['functions']=[dict(function=name,size=1,
                     source_candidates=[dict(object=str(out/'calls.o'),nonrelocated_bytes_match=True)])
                     for name in names]
@@ -411,6 +415,12 @@ try:
         summary['linked_entry_tails']=True
         summary['instructions']+=['ENDBR64','JMP_4']
         summary['observables']='stripped linked ELF; exact cross-extent tail entries; recovered C i32/i64 prototypes; arithmetic carry/sign/overflow paths and input wrap, native/BPF run separately'
+        (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+    if args.constant_tables:
+        summary=json.loads((out/'summary.json').read_text())
+        summary['constant_tables']=True
+        summary['instructions']=['MOVDQUrm','MOVDQUmr','PSHUFDri','MOV32rm','LEA64r','MOV64rm','XOR64rm']
+        summary['observables']='assembled-object PC-relative vector/scalar literals and displaced table address; all four indexed words, i32/i64 inputs and preserved scalars; native/BPF run separately'
         (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     if args.family=='port-io':
         summary=json.loads((out/'summary.json').read_text())

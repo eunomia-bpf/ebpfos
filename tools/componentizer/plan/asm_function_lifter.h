@@ -539,7 +539,18 @@ class FunctionEmitter {
       if (name==decoder.registers->getName(i)) return i;
     return 0;
   }
-  Value *readOnlyAddress(SectionLocation location) {
+  Value *readOnlyAddress(SectionLocation location,unsigned accessBytes) {
+    if (current && decoder.opcodes->get(current->inst.getOpcode()).mayStore()) {
+      error="write to ELF constant requires typed data binding";return nullptr;
+    }
+    if (object::ELFSectionRef(location.section).getType()==ELF::SHT_NOBITS) {
+      error="ELF constant has no file-backed contents";return nullptr;
+    }
+    auto contents=location.section.getContents();
+    if (!contents) {error=toString(contents.takeError());return nullptr;}
+    if (location.offset>contents->size() || accessBytes>contents->size()-location.offset) {
+      error="constant access crosses its ELF section; typed data binding required";return nullptr;
+    }
     // Local ELF constants are one typed immutable object per input section.
     // Preserve sharing across lifted functions: address comparisons must not
     // see a new copy of the same section at each reference.
@@ -586,7 +597,7 @@ class FunctionEmitter {
     int64_t scale=inst.getOperand(first+1).getImm();
     if (scale!=1 && scale!=2 && scale!=4 && scale!=8) {error="invalid memory scale";return nullptr;}
     if (base && StringRef(decoder.registers->getName(base))=="RIP" && !index && current && current->data)
-      return readOnlyAddress(*current->data);
+      return readOnlyAddress(*current->data,bytes);
     auto baseInfo=base?machineRegister(decoder.registers->getName(base)):std::optional<MachineRegister>();
     auto indexInfo=index?machineRegister(decoder.registers->getName(index)):std::optional<MachineRegister>();
     if ((base && !baseInfo) || (index && !indexInfo)) {

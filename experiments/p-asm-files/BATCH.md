@@ -1,9 +1,29 @@
 # Assembly batch
 
-Completed WK `073245`: **13,885/20,965 compiled; 2,856 own-body admitted;
-2,650 closure-complete**. Scoped results below have no attributed full-run gain.
+Completed WK `110731`: **13,896/20,965 compiled; 2,866 own-body admitted;
+2,659 closure-complete**. Scoped results below have no attributed full-run gain.
 Execution rows compare native/BPF separately in KVM. Retired CPU arrays violate design;
 U owns routing.
+
+| Rule | Functions newly admitted | Differential test |
+|---|---|---|
+| ELF literals require file-backed contents and the complete read span; stores require typed writable data. Zero-byte LEA retains one-past addresses and section sharing | **0 image gains.** All-120 unchanged **19/47/54** (definitions/aliases/unavailable), overlay byte-identical; three invalid host cases now refused | **1,024 matching KVM pairs**, vector/scalar literals, displaced/indexed table addresses and all four words; canonical stock family admission (117 processed instructions); 16 host methods pass |
+
+[Constant-section CSV](constant-sections-20261010.csv) cites
+[`results/p-linked-constants-20261010.tar.gz`](../../results/p-linked-constants-20261010.tar.gz)
+(expanded `results/p-linked-constants-20261010/`). LLVM 18.1.3, same frozen
+compiler in both arms, canonical inputs read in place; original ELF streamed
+from its existing archive. The linked RIP decoder candidate is withheld:
+the original `.rodata` has flags `0x33`, including `SHF_WRITE`, so it cannot
+establish immutable tables for seven BLAKE/SHA bodies. No name-based inference.
+Controls reproduce stores to constants, NOBITS literals and crossing reads
+accepted by the old rule. The first indexed-frame family rejected pointer OR;
+the next stopped at unsupported XMM-to-EAX extraction. Neither executed BPF.
+The final family uses supported vector stores/fixed stack loads: native runs
+on canonical Linux, BPF separately on retained `070ca0e24`; stock limits unchanged.
+No original execution or separate whole-image compile/load. Completed WK has
+no admission losses; `132432` is pending. Core descriptor/context/prototype
+requirements remain open; WK supplies full-run attribution.
 
 | Rule | Functions newly admitted | Differential test |
 |---|---|---|
