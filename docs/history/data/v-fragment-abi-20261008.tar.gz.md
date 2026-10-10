@@ -25,7 +25,7 @@ Host type/effect controls explicitly decline stock admission claims. The CSV ret
 | `v-fragment-abi-20261008/notes.json` | `initial_control_failure` | stock verifier rejected pointer-or-NULL select lowered to pointer bitwise AND; retained. Final C control has explicit calls on volatile input branches. Root unchanged. |
 
 
-[Key extract](v-fragment-abi-20261008.tar.gz.key.csv): 2,501 rows, 316,907 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+[Key extract](v-fragment-abi-20261008.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 
