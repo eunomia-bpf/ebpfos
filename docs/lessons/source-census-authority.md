@@ -22,6 +22,15 @@ On October 5 at 00:09 UTC, [a2709c0a](https://github.com/eunomia-bpf/ebpfos/comm
 
 On October 4 at 10:17 UTC, [8fdbf734](https://github.com/eunomia-bpf/ebpfos/commit/8fdbf734) separated direct table stores and global bindings from call-argument uses. Its [whole status](https://github.com/eunomia-bpf/ebpfos/blob/8fdbf734/experiments/m3-components/STATUS.md) records five prior BusyBox assignments supported only by uncertain table references: assigned functions 570→565 of 1,031, associated tables 633→435, with 520 table definitions lacking observed binding. Raw: results/m3-component-discovery-20261004/binding-refinement.json. This is static evidence refinement, not an executed replacement or a compilation/admission loss. The later [compiler-retention problem](compiler-retention-versus-runtime-registration.md) concerns a different kind of non-runtime reference.
 
+The SC [source-effect prerequisite check](../../experiments/sc-static-calls/effect-prerequisites.md)
+found that WK `035509` already runs assembly lifting before target discovery,
+but `__switch_to_asm` remains unavailable on an unbound RSP input, blocking
+8,639 closures. Earlier retained discovery records its unknown write effect
+in `__schedule`. Known callback stores cannot close escaped fields while
+such effects remain unavailable; omitting an uncompiled writer would supply
+unsupported exclusivity. The adjacent CSV cites existing compressed reports;
+no new compiler, stock admission or KVM run is claimed.
+
 ## Root cause
 
 Inference: incomplete observation was at risk of becoming a negative fact or authority grant. Layout identity also did not prove synchronization or lifetime.

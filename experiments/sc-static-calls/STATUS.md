@@ -26,6 +26,8 @@ out-of-range fixed elements and flexible-array capacity. This supplies source
 effects only. APIC and clock still have unknown updates/writes; no immediate
 closure gain is predicted. [Ranking](PRIORITY.md); no SC-owned regression.
 
+[Source-effect prerequisites](effect-prerequisites.md): WK already lifts assembly before SC, but `__switch_to_asm` still lacks its stack-register binding (8,639 closures blocked). Its unavailable effects cannot be discarded. APIC/clock remain open; no product or admission change.
+
 Latest completed WK 001808: **2,813 own-body / 2,605 closure-complete**
 (net **-16 / +3**, no per-rule attribution); **2,168 indirect / 134 binding**
 barriers. No SC-owned admission losses. APIC blocks **8,895** compiled

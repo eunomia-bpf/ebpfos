@@ -1,0 +1,12 @@
+source,metric,value
+results/wk-20261010T035509Z,assembly_selected,120
+results/wk-20261010T035509Z,assembly_lifted,29
+results/wk-20261010T035509Z,assembly_unavailable,44
+results/wk-20261010T035509Z,assembly_aliases,47
+results/wk-20261010T035509Z,__switch_to_asm_closures_blocked,8639
+results/wk-20261010T035509Z,unassociated_static_updates,8
+results/wk-20261010T035509Z,APIC_known_targets,2
+results/wk-20261010T035509Z,APIC_complete,0
+results/wk-20261010T035509Z,clock_read_known_targets,5
+results/wk-20261010T035509Z,clock_read_closed,0
+results/wk-20261010T035509Z,unattributed_writes,19377
