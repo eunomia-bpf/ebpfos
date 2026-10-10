@@ -5,7 +5,8 @@ assembly input consumed by the whole-image comparison.
 
 ## What happened
 
-The initial `152947` replay restored the completed `132432` compiler snapshot
+On 2026-10-10 [0b046918b](https://github.com/eunomia-bpf/ebpfos/commit/0b046918bdc19d7520d5e5970a92e68025566962)
+recorded that the initial `152947` replay restored the completed `132432` compiler snapshot
 and changed exactly `loop-counts.so`; its canonical IR/BTF/image identity
 matched. Its prepared inventory nevertheless gained eleven assembly-derived
 helpers: 21,309 became 21,320, with 344 becoming 355 auxiliaries. The assembly
@@ -37,7 +38,13 @@ and raw asset would duplicate preparation and expand snapshot maintenance.
 The completed baseline already retains its generated prepared IR in the
 content-addressed output cache. Restoring that derived input preserves the
 actual baseline bodies, call graph and source bindings without copying a
-canonical IR/BTF/image asset or inventing a callee body.
+canonical IR/BTF/image asset or inventing a callee body. The retained input
+preserves the same Linux bodies and bindings; it does not make any of them
+acceptable to the stock verifier. Restoring it reduces preparation effort for
+the ablation, at the cost of retaining a derived output and its context. The
+host clocks below measure that repair only; runtime performance and the full
+replay's latency remain unmeasured. This follows the design's cached compiler
+work and accurate source-denominator measurement without adding a safety gate.
 
 ## Decision and rule location
 

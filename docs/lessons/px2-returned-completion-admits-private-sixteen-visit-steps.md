@@ -6,7 +6,8 @@ with larger code, while another step size regresses.
 
 ## What happened
 
-The [returned-completion prototype](../../experiments/proto/bpf-private-continuation-return-flag/README.md)
+On 2026-10-10 [ece9f0872](https://github.com/eunomia-bpf/ebpfos/commit/ece9f0872ed639811b3bfbe344ba19aaef6e449e)
+published the [returned-completion prototype](../../experiments/proto/bpf-private-continuation-return-flag/README.md), which
 compared caller cursor/end reloads with an unsigned completion flag returned
 from the step's captured values. Both forms initialize the same 24-byte private
 stack state, stop after completion and retain identical finite outer ceilings.
@@ -26,7 +27,11 @@ walk patterns. Failed BPF forms never executed. Raw remains compressed under
 `results/proto-bpf-private-continuation-return-flag-20261010/`; the report and
 adjacent CSVs retain counters, execution counts, code and failure excerpts.
 
-## What changed
+## Root cause
+
+Observed result transport changes both caller control flow and step code.
+**Inference:** these changes alter contextual exploration; the retained successful
+logs do not identify a particular pruning mechanism or isolate one instruction's cost.
 
 The flag avoids two caller volatile reloads, but also changes generated step
 code and its result. Entries shrink from 33 to 31 BPF slots. One-visit steps grow
@@ -43,7 +48,21 @@ global recurrence validation, with work-limit messages and no memory rejection.
 Successful logs discard detailed paths, so the measured aggregates do not
 identify a particular verifier pruning mechanism.
 
-## Consequence
+## Options and trade-offs
+
+Retaining the caller's reloads preserves that source observation sequence but
+rejects the measured sixteen-visit form. Returning a Boolean preserves the
+fixture's final results with fewer caller instructions and larger steps, plus
+the measured one-visit regression. Returning the cursor is another available
+interface; its behavior cannot be predicted from this flag control. A Linux
+compiler must justify changing volatile reads, faults and intervening shared
+state before choosing either interface. Automatic lowering would require more
+effect and continuation analysis than this C fixture. Independent global steps
+would require separate pointer contracts; these static pointer calls retain
+caller-context checking. Runtime performance is unmeasured. These alternatives
+fit the design only when Linux effects and unchanged stock checks are retained.
+
+## Decision and rule location
 
 Measure how progress is returned as well as where it is stored. A source-level
 change in result transport can improve admission without shrinking compiled
@@ -57,6 +76,14 @@ not observe that read history or establish a general source-effect argument.
 and unchanged stock semantics. No timings, fault/concurrency or lock/IRQ/RCU
 proof, Linux lowering, source-function admission credit or WK gain is claimed.
 
-Related: [early-completion control](px2-early-completion-does-not-uniformly-reduce-work.md),
+## Notice it early
+
+Compare returned progress, caller reloads, generated bodies and complete stock
+work counters together. Preserve count-zero behavior, source effects and rejected
+forms in the comparison; a lower state peak alone cannot establish admission.
+
+## Related lessons
+
+[early-completion control](px2-early-completion-does-not-uniformly-reduce-work.md),
 [private state and nested work](px2-private-continuation-preserves-bounds-but-nests-work.md),
 [public cursor domain](px2-bpf-continuation-needs-cursor-domain.md).
