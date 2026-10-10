@@ -68,7 +68,7 @@ raw outputs compressed.
 | LS | assistant (assistant model) | Historical review extended: 188 lessons with trade-offs and evidence in [the grouped index](lessons.md), through source `bce656d7`; current compiler/runtime lessons delivered before short earlier-workload lessons | [Current review/checks](history/2026-10-10-lessons-end-state-review.md), [first review](history/2026-10-10-lessons-review.md) and [prior continuation](history/2026-10-10-lessons-review-continuation.md); all 34 starting entries preserved; later source findings remain for continuation |
 | PX1 | assistant (assistant model) | Prototypes: components, switching and the runtime (live replacement, layout migration, effect ledger, waits, rollback, per-process views) | `experiments/proto/<name>/README.md` per prototype; lessons when they teach one |
 | PX2 | assistant (assistant model) | Prototypes: verification and code generation (largest core functions, code quality, dispatch cost, typed-pointer model gap, loops, stack) | Same |
-| PX3 | assistant (assistant model) | Prototypes: machine operations, entry and bootstrap; thirteen measured controls published, follow-up questions below | [PX3 measurements](#px3-prototypes) |
+| PX3 | assistant (assistant model) | Prototypes: machine operations, entry and bootstrap; fourteen measured controls published, follow-up questions below | [PX3 measurements](#px3-prototypes) |
 | H1 | assistant (assistant model) | History as a problem collection, first commit to 2026-09-30: one lesson file per problem with trade-offs, `docs/history/before-2026-10-problems.md` | Every problem of the era linked; open ones marked |
 | H2 | assistant (assistant model) | History as a problem collection, 2026-10-01 to 2026-10-06: one lesson file per problem with trade-offs, `docs/history/2026-10-01-to-06-problems.md` | Same |
 | RW1–RW3, OM1, OM2 | — | Stopped; their documents stay as written | — |
@@ -77,7 +77,7 @@ raw outputs compressed.
 
 ## PX3 prototypes
 
-Thirteen controls measured and published individually on 2026-10-10. Native code
+Fourteen controls measured and published individually on 2026-10-10. Native code
 and entry carriers are confined to the experiments; these are prototype
 observations, not WK admission gains or whole-kernel execution claims.
 Every README gives its exact scope, image/compiler identity and compressed
@@ -98,11 +98,13 @@ raw path. Raw logs are compressed; inputs and images were read in place.
 | [Boot loader stages](../experiments/proto/bootstrap-loader-stages/README.md) | Two instructions/27 JIT bytes execute before workqueue initialization and at four initcall stages; bad-pointer controls reject at all five. Early descriptor publication faults on an uninitialized anonymous inode; late publication works. Early timing remains unresolved. |
 | [Syscall user memory](../experiments/proto/syscall-user-memory/README.md) | 48 native/BPF cases pass their stated contracts. Both helpers compile to 15 instructions/87 JIT bytes. Seven partial copies retain native prefixes that the BPF helper clears; nofault access fails on a valid nonresident mapping. Scalar dereference and sleeping-helper misuse reject. |
 | [Inherited IRQ/RCU state](../experiments/proto/inherited-irq-rcu/README.md) | 36,864 task/hard-timer calls preserve entry IRQ, explicit RCU nesting and preemption state. Hard IRQ protection exists with nesting zero; balanced local scopes admit, four unowned or unfinished scopes reject. |
+| [Message publication](../experiments/proto/message-publication/README.md) | Direct acquire-load/release-store fail Clang 18 BPF v3 selection. A stronger 58-instruction/299-byte component and native acquire/release show zero stale reads; deliberately reversed publication exposes 7,164/807 native/compiled stale reads. Compiler-order-only x86 controls are also clean, so they do not distinguish barrier fidelity. |
 
 Next prototype questions: loading earlier than the measured pre-workqueue
 point, and the extra BTF/kfunc prerequisites of typed components; actual
 task-register typing and user writes at syscall entry; hard interrupts over
 nonzero explicit RCU nesting and protected-pointer access; actual NMI arrival
-during a GS entry sequence; acquire/release message passing and contention costs of the
-locked-atomic barrier. These are
-still open and should remain small controls, with the raw limitations stated.
+during a GS entry sequence; contention costs of shared versus per-CPU
+locked-atomic barrier scratch, and acquire/release controls on a weaker memory
+model. These are still open and should remain small controls, with the raw
+limitations stated.

@@ -16,6 +16,8 @@ universal call cost. Raw: `results/proto-cold-error-outlining-20261010/` and
 `results/proto-cold-error-outlining-long-20261010/`. Stack movement and unchanged
 verifier states remain separately observed facts.
 
+The 2026-10-03 [70f9e6ab](https://github.com/eunomia-bpf/ebpfos/commit/70f9e6ab) control rejected an actual mixed-clock comparison. On matched inputs, concurrent per-call timing improved 14.9%, single-CPU timing moved +0.1%, and BusyBox elapsed time moved +7.3%; the commit explicitly claimed no BusyBox speedup. On 2026-10-06, [runtime timing notes](../history/runtime-before-end-state/README.md) retained negative HPET slope estimates and watchdog timeouts even after increasing to 64 sub-batches. Stage costs were non-additive and the historical 13–14 ns body was a different fixture. Raw: `results/s-composed-perf-20261003/canonical-twelve-diagnostics-*/` and the dated HPET sample record linked from that archive. Matching output validates the tested behavior, not the causal attribution of noisy timing or end-state performance.
+
 ## Root cause
 
 Inference: timer identity, ABI glue, compiler optimization and host scheduling can dominate the effect attributed to a lowering.

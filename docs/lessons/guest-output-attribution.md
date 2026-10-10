@@ -16,6 +16,18 @@ records and an intact archive. Its runner now validates gzip integrity and
 reads the actual negative diagnostics before publishing its summary. This
 check catches the observed transport bug and adds no admission condition.
 
+The [message-publication prototype](../../experiments/proto/message-publication/README.md)
+hit the same archive corruption in `results/px3-message-publication-20261010-02/`
+despite `dmesg -n 1`: emergency-level `reboot: Power down` split base64 output
+while serial data was still pending. Native measurement lines completed, but
+the verifier archive failed gzip validation. The final `-03/` run saves the
+kernel ring buffer, then sets console printk level zero after measurement
+and before export; both guest archives validate. Ordinary printk suppression
+alone did not exclude the shutdown message. The original corrupt output is
+retained, and the execution/report distinction remains unchanged.
+
+An independent 2026-10-03 shutdown defect in [10930374](https://github.com/eunomia-bpf/ebpfos/commit/10930374) powered off a `-no-reboot` guest while its serial tty still held the final log bytes. The dummy-network seed 1234/800 falsely failed 4/8 runs; a one-second drain produced 0/8 failures in that bounded check. The [differential STATUS](../history/toolchain-before-end-state/difftest/STATUS.md) retains the three-seed rerun names. This diagnosis is transport truncation, not a verifier failure or a theorem that a fixed delay always drains serial output. Complete framed output or an acknowledged drain is stronger than assuming a short log or timing delay will suffice.
+
 ## Root cause
 
 The transport lost or interleaved evidence after or during a real load. Inference: failure to observe a complete record was confused with a semantic verdict.
