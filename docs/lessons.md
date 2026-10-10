@@ -20,6 +20,7 @@ The [delay and permission review](history/2026-10-10-lessons-delay-and-permissio
 
 ## Compilation and lifting
 
+- [An encoded Linux error was classified as an unknown pointer](lessons/error-pointer-sentinel-versus-live-object.md) — Encoded Linux errors require preserved value semantics without live-object authority.
 - [A scalar select cannot become a branch without preserving poison semantics](lessons/scalar-select-branch-poison.md) — Freezing the selector avoids introducing immediate undefined behavior when integer choices become branches.
 - [A reduced-content view changed the file contract](lessons/content-abstraction-versus-file-byte-contract.md) — Serving a shortened or transformed file to reduce application input is a new file-content contract.
 - [A runtime generator maintained its own kmalloc size formula](lessons/copied-allocator-size-formula.md) — An independently maintained allocator size formula can drift from the configured Linux source even when its current output happens to match.
@@ -606,6 +607,7 @@ The [delay and permission review](history/2026-10-10-lessons-delay-and-permissio
 
 ## Infrastructure
 
+- [A QMP transport exception masked the guest's reported outcome](lessons/qmp-transport-failure-masked-guest-outcome.md) — A dead diagnostic connection raised a traceback and obscured the original outcome.
 - [Manual additions duplicated existing lesson links](lessons/manual-index-duplicate-insertion.md) — Exact-target checks caught two manual additions to files that already had index entries.
 - [Two unbounded option values produced different cache recipes](lessons/unbounded-option-cache-recipe.md) — Reusing the recorded CLI option repaired a diagnostic cache miss before unchanged restore timing began.
 - [A remote SMP callback ran with IRQs disabled outside hard interrupt context](lessons/smp-callback-task-context.md) — Actual context counters corrected a failed fixture assumption without relaxing source or verifier rules.
