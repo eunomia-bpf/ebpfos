@@ -4,7 +4,10 @@ CPU instruction completion, device command receipt and device operation
 completion need separate source effects. A CPU fence or one register read
 cannot replace a source device-completion wait in the measured control.
 
-On 2026-10-10 PX3's
+## What happened
+
+On 2026-10-10, [d00f0aeb](https://github.com/eunomia-bpf/ebpfos/commit/d00f0aeb)
+published PX3's
 [native EDU DMA prototype](../../experiments/proto/device-doorbell-completion/README.md)
 ran 64 cases / 128 DMA transfers in one four-vCPU KVM guest. Each case
 first joined a transfer of its generation pattern into the device buffer,
@@ -27,6 +30,17 @@ polling and scheduling. It supplies no physical device latency claim.
 [QEMU 8.2.2 DMA implementation](https://raw.githubusercontent.com/qemu/qemu/v8.2.2/hw/misc/edu.c),
 [interface and completion bit](https://raw.githubusercontent.com/qemu/qemu/v8.2.2/docs/specs/edu.rst).
 
+## Root cause
+
+The measured CPU-side actions completed while EDU's RUN bit still described
+an active operation and the destination retained old data. The versioned
+timer copies the data before clearing RUN; a register read observes that
+state, rather than waiting for it to change. [Device source](https://raw.githubusercontent.com/qemu/qemu/v8.2.2/hw/misc/edu.c),
+[native observations](../../experiments/proto/device-doorbell-completion/README.md).
+This is a device-specific completion distinction, not a failed BPF memory proof.
+
+## Options and trade-offs
+
 The compiler must retain the source device's completion protocol alongside
 MMIO and CPU fence semantics. Treating a returned doorbell write, full CPU
 fence or readback as completion would let the caller consume the old bytes
@@ -37,6 +51,22 @@ and no streaming-store/DMA-cache/physical-posted-write or reclamation proof
 follows. This extends [remote CPU completion](remote-tlb-request-completion.md)
 and [multi-CPU collection](collecting-completion-versus-remote-store-order.md).
 
+Keeping the driver's poll/wait preserves the observed bytes at the actual
+device and scheduling cost. A fence or single readback is cheaper to express
+but fails this fixture's completion obligation. Interrupt-driven completion
+could avoid repeated polling if it were the actual source protocol, but would
+need its handler, acknowledgment and lifetime closure; it was not tested
+here. All faithful routes must fit [Design P4/P8](../design.md) and undergo
+their own stock admission when compiled. No runtime-speed comparison or
+physical-device claim follows from EDU's intentional timer.
+
+## Decision and rule location
+
+Retain source-defined device completion separately from MMIO and CPU fences.
+[Design P4/P8](../design.md) owns faithful machine effects;
+[AGENTS.md Execution evidence](../../AGENTS.md) owns this native observation's
+scope. No product/compiler/verifier change or buffer-retirement rule landed.
+
 Raw `results/px3-device-doorbell-completion-20261010-01/` remains compressed;
 the linked README and adjacent
 [71-row CSV](../../experiments/proto/device-doorbell-completion/measurements.csv)
@@ -46,3 +76,18 @@ recovered a separate archive with full gzip checksum validation; original
 console and recovery metadata remain. No guest was rerun. Native Linux #63,
 GCC 13.3.0, QEMU 8.2.2 / AMD EPYC 7R12; [AGENTS.md](../../AGENTS.md)
 owns execution evidence.
+
+## Notice it early
+
+Compare a poison-filled destination before and after the real completion
+protocol, not only command-register values. Include immediate, fenced,
+readback and joined observations; keep buffers alive until all submitted
+operations finish. Check actual source acknowledgment semantics before
+replacing a wait, and distinguish emulator delay from instruction cost.
+
+## Related lessons
+
+- [Device reprogramming retains the original transfer](device-reprogramming-kept-original-dma.md).
+- [Remote TLB request versus completion](remote-tlb-request-completion.md).
+- [Multi-CPU completion collection](collecting-completion-versus-remote-store-order.md).
+- [Performance attribution](performance-attribution.md).
