@@ -1,0 +1,55 @@
+category,name,verdict,count,details,evidence
+WK baseline,nbcon_kthread_create,not_compiled,0,"error: kernel-src/kernel/printk/nbcon.c:1384:7: in function nbcon_kthread_create i1 (ptr): 0x5786c5674490: i64 = GlobalAddress<ptr @kthread_create_on_node> 0, kernel-src/kernel/printk/nbcon.c:1384:7 too many arguments",wk-candidates.json
+WK baseline,logfc,not_compiled,0,"error: kernel-src/fs/fs_context.c:438:13: in function logfc void (ptr, ptr, i8, ptr, ptr): 0x5acdb84d9840: i64 = GlobalAddress<ptr @kasprintf> 0, kernel-src/fs/fs_context.c:438:13 too many arguments",wk-candidates.json
+scoped compiler,nbcon_kthread_create before,failed,0,codegen rc=1; required assembly checks included,linux-5281-before/codegen.log
+scoped compiler,nbcon_kthread_create after,compiled,1,codegen rc=0; required assembly checks included,linux-5281-after/codegen.log
+scoped compiler,logfc before,failed,0,codegen rc=1; required assembly checks included,linux-14296-before/codegen.log
+scoped compiler,logfc after,compiled,1,codegen rc=0; required assembly checks included,linux-14296-after/codegen.log
+KVM differential,pointer-result nullness and scalar effects,match,4096,zero differences; all six request/response words compared,generic-final/comparison.json
+KVM differential,distinct results,observed,4096,,generic-final/comparison.json
+KVM verification,__wk_btf_706f696e7465725f76617269616469635f636f6e74726f6c,independent global admitted,1,,generic-final/stock-verifier.log
+KVM verification,__wk_btf_706f696e7465725f766172617267735f636f6e666967757265,independent global admitted,1,,generic-final/stock-verifier.log
+KVM verification,__wk_btf_706f696e7465725f766172617267735f70726573656e74,independent global admitted,1,,generic-final/stock-verifier.log
+KVM verification,processed instructions,stock limits,344,,generic-final/stock-verifier.log
+KVM identity,image,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b,,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage,generic-final/comparison.json
+KVM identity,native_image,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,generic-final/comparison.json
+host checks,pointer-result comparisons,match,1032,zero differences; existing width/lifetime/copy/linking negatives pass,host-final/summary.json
+initial host check,repeat serialized bitcode,failed,,IR unchanged apart from disassembler filename; corrected semantic repeat check passes,host.log
+initial scoped check,two roots before,missing WK environment,2,EBPFOS_TYPE_BTF required; no verifier or execution verdict,5281-before/assembly.log
+initial scoped check,two roots after,missing WK environment,2,EBPFOS_TYPE_BTF required; no verifier or execution verdict,5281-after/assembly.log
+initial KVM check,wrong source root name,MISSING_GLOBAL_ROOT,0,load succeeded; zero eBPF cases executed; 4096 native cases saved,generic/bpf-kvm.log
+baseline control,pointer-returning varargs,unsupported call ABI,0,stock LLVM codegen failure; no KVM execution,baseline-control/object.log
+compiler identity,abi.so,a494981fb7d1a029f14a74c11b87b187c0ee371e7dc99257d74c51eab60c79d8,204312,SHA256 and bytes of checked artifact/source,compiler/abi.so
+compiler identity,assembly.so,028d5f61276dd0702b7b9e479adb9919bc0c35088c2831b94c8ba804cbc3c4ad,1352928,SHA256 and bytes of checked artifact/source,compiler/assembly.so
+compiler identity,baseline-fences.so,2572e9ee2c9b55b8e878d57d7f99914f3c0fd7b293c67754602873389ae0ddd1,213928,SHA256 and bytes of checked artifact/source,compiler/baseline-fences.so
+compiler identity,bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6,50296,SHA256 and bytes of checked artifact/source,compiler/bounds.so
+compiler identity,clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49,117736,SHA256 and bytes of checked artifact/source,compiler/clamp.so
+compiler identity,control.c,afdce1336f20c8c7a3a99411063a96ceeaf8229c9ab46b868a3d11af2e3fa5e3,118,SHA256 and bytes of checked artifact/source,compiler/control.c
+compiler identity,cttz.so,bb763a84bab88aab597b7950349d1d3bd1aeff2e015ae4942b83cedddcb61650,45320,SHA256 and bytes of checked artifact/source,compiler/cttz.so
+compiler identity,fences.so,411e5eff7d305fe197660664f37f73bf90a053c4e84d94772b3550f1bb14d5f6,214248,SHA256 and bytes of checked artifact/source,compiler/fences.so
+compiler identity,hardware_fences.cpp,313e713c0aab5e3ef56cf1f6648252486f16f1687171c513d8d6401ffa0b226f,9611,SHA256 and bytes of checked artifact/source,compiler/hardware_fences.cpp
+compiler identity,identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3,34488,SHA256 and bytes of checked artifact/source,compiler/identities.so
+compiler identity,induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f,45880,SHA256 and bytes of checked artifact/source,compiler/induction.so
+compiler identity,kop-bindings.so,4be3bbeb6eac960eee6e18ffe64e9f59123cb0e492ea96dea62338b960e61b54,290008,SHA256 and bytes of checked artifact/source,compiler/kop-bindings.so
+compiler identity,loop-counts.so,fcdfd7aa2c4b9b276eff11a330984bfa65d2b701e06ada0ade92c848f1b9fc7a,129480,SHA256 and bytes of checked artifact/source,compiler/loop-counts.so
+compiler identity,memory.so,0199bababd227f70013d6f06f2c2b946bc7e83c14b7148b0cb67cdf194860b93,34960,SHA256 and bytes of checked artifact/source,compiler/memory.so
+compiler identity,native_varargs.c,5329c85d3b5cf6a1f173040df01328fb7793c150b99f9051c394e23cae5af5d3,3224,SHA256 and bytes of checked artifact/source,compiler/native_varargs.c
+compiler identity,native_varargs.h,5d6fd039d13dacb2039fb1d6a144c7d3cba88def786d1279b35bd1e2742839c0,19812,SHA256 and bytes of checked artifact/source,compiler/native_varargs.h
+compiler identity,offsets.so,d2cba7975c125ad81e21d16cf1f312869d70b7e045117b032efce6b909b2cff4,50632,SHA256 and bytes of checked artifact/source,compiler/offsets.so
+compiler identity,packets.so,56a62890c3fab3f8b3b85e0a6cf56d35a0185f401bf4340ea4f1cee6d2a4c6f0,413264,SHA256 and bytes of checked artifact/source,compiler/packets.so
+compiler identity,returns.so,87a5ab519d6e5146352e1ac8b5be6bb820303f0fb306c221ccfaff9bdf12937c,45768,SHA256 and bytes of checked artifact/source,compiler/returns.so
+compiler identity,rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47,45616,SHA256 and bytes of checked artifact/source,compiler/rounded.so
+compiler identity,roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c,40480,SHA256 and bytes of checked artifact/source,compiler/roundtrips.so
+compiler identity,run-scalar-differential.py,c085086599d81ea97e401818e7eca7736db4e5bcbc4ac5e5b8e267f2bd7ab3b3,21951,SHA256 and bytes of checked artifact/source,compiler/run-scalar-differential.py
+compiler identity,scalar-switches.so,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a,50744,SHA256 and bytes of checked artifact/source,compiler/scalar-switches.so
+compiler identity,scalar_arg_packets.cpp,647ce6c19e20de17b8b65572bd447571ae177a7ca0f6cb0881205c6fb972b469,21513,SHA256 and bytes of checked artifact/source,compiler/scalar_arg_packets.cpp
+compiler identity,scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39,35440,SHA256 and bytes of checked artifact/source,compiler/scaled.so
+compiler identity,sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f,74512,SHA256 and bytes of checked artifact/source,compiler/sections.so
+compiler identity,subprograms.so,5ae111a9d494996f0ad4335eb71125fafd0796f36df282e12f4687fefb09badf,226072,SHA256 and bytes of checked artifact/source,compiler/subprograms.so
+compiler identity,tables.so,4a39d5ab0be951bbeea315039809f33c5a4ec35bd6941e79d3ca9233e3490d99,218576,SHA256 and bytes of checked artifact/source,compiler/tables.so
+compiler identity,test_native_varargs.py,be4574e4b46c5f7df3fa82b77b89a11a9e863495bf07796f2d7932385a43b9f4,13202,SHA256 and bytes of checked artifact/source,compiler/test_native_varargs.py
+compiler identity,types.so,eb91076ed1281152ca4cd5887bcbb5c0455baa97f6992785f23bba8c21809230,681368,SHA256 and bytes of checked artifact/source,compiler/types.so
+compiler identity,wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784,63328,SHA256 and bytes of checked artifact/source,compiler/wide-integers.so
+compiler,LLVM/BPF,18.1.3 / v3,,verifier rules and budgets unchanged,generic-final/comparison.json
+whole image,Linux admissions,pending WK,0,two scoped compile repairs; no Linux load loop or full image run,linux-final-commands.json
+evidence,archive,retained,,scoped derived inputs only; canonical IR/BTF/images referenced in place,results/v-varargs-results-20261010.tar.gz

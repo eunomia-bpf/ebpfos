@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Native argument layout controls. Whole-image admission belongs to WK."""
 import argparse
+import ctypes
 import json
 from pathlib import Path
 import resource
+import random
 import subprocess
 
 HERE = Path(__file__).resolve().parent
@@ -41,6 +43,7 @@ def main():
     assert 'call void @llvm.va_start' not in text
     assert 'call void @llvm.va_copy' not in text and 'call void @llvm.va_end' not in text
     assert 'store ptr' in text and 'ptrtoint' not in text
+    assert '!ebpfos.source.value-abi' in next(x for x in text.splitlines() if x.startswith('define') and '@collect(' in x)
     assert 'store i32 8' in text and 'store i32 48' in text
     assert '__ebpfos_sysv_va_list' in text and 'arg:trusted' not in text and 'arg:nonnull' not in text
     # Each source call owns a complete save area only until its callee returns.
@@ -151,7 +154,40 @@ define void @root(ptr %source) {
         run(name + '-link', [a.linker.resolve(), '--members', (a.out / 'members').resolve(),
             '--units', (a.out / 'units.tsv').resolve(), '--out', (a.out / (name + '-linked.bc')).resolve(),
             '--graph', (a.out / (name + '-graph.tsv')).resolve()], failure=name == 'mismatch')
+    # The argument transport retains a pointer result without supplying a
+    # pointer-read contract. Compare source effects and return nullness.
+    run('pointer-source', ['clang-18', '-O2', '-g', '-DPOINTER_RETURN_CONTROL',
+        '-emit-llvm', '-c', HERE / 'fixtures/native_varargs.c', '-o', a.out / 'pointer.bc'])
+    run('pointer-lower', [*opt, a.out / 'pointer.bc', '-o', a.out / 'pointer-fixed.bc'])
+    pointer_ir = run('pointer-ir', ['llvm-dis-18', a.out / 'pointer-fixed.bc', '-o', '-'])
+    header = next(x for x in pointer_ir.splitlines() if x.startswith('define') and '@pointer_collect(' in x)
+    assert 'define internal ptr' in header and 'ptr nocapture readonly align 8 %va_state' in header
+    assert '!ebpfos.source.value-abi' in header
+    assert 'call void @llvm.va_start' not in pointer_ir
+    assert 'call void @llvm.va_copy' not in pointer_ir
+    run('pointer-repeat', [*opt, a.out / 'pointer-fixed.bc', '-o', a.out / 'pointer-twice.bc'])
+    pointer_twice = run('pointer-twice-ir', ['llvm-dis-18', a.out / 'pointer-twice.bc', '-o', '-'])
+    assert pointer_ir.splitlines()[1:] == pointer_twice.splitlines()[1:]
+    class Input(ctypes.Structure):
+        _fields_ = [('argument', ctypes.c_uint64 * 5), ('result', ctypes.c_uint64)]
+    libraries = []
+    for label, bc in [('pointer-native', 'pointer.bc'), ('pointer-transport', 'pointer-fixed.bc')]:
+        run(label, ['clang-18', '-O2', '-shared', '-fPIC', a.out / bc, '-o', a.out / (label + '.so')])
+        lib = ctypes.CDLL(str((a.out / (label + '.so')).resolve()))
+        lib.__v_scalar_driver.argtypes = [ctypes.POINTER(Input)]
+        libraries.append(lib)
+    rng = random.Random(1010819)
+    vectors = [[x] * 5 for x in [0, 1, 7, 255, (1 << 31), (1 << 32) - 1, (1 << 63), (1 << 64) - 1]]
+    vectors += [[rng.getrandbits(64) for _ in range(5)] for _ in range(1024)]
+    for words in vectors:
+        results = []
+        for lib in libraries:
+            data = Input((ctypes.c_uint64 * 5)(*words), 0)
+            lib.__v_scalar_driver(ctypes.byref(data)); results.append(bytes(data))
+        assert results[0] == results[1], words
     summary = {'mixed_integer_widths': True, 'pointer_slots_preserved': True,
+        'pointer_results_and_logical_prototypes_retained': True,
+        'pointer_result_host_pairs': len(vectors), 'pointer_result_differences': 0,
         'va_copy_retains_offset_field_widths': True,
         'repeated_start_and_copy': True, 'fixed_allocas_in_entry': True,
         'idempotent': True, 'unsupported_profiles_unchanged': True,

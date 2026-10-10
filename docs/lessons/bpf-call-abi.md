@@ -89,6 +89,21 @@ objects](../../experiments/u-imports/sha-source-control-20261010.md).
 
 The 2026-10-10 [ab5f03a2 repair](https://github.com/eunomia-bpf/ebpfos/commit/ab5f03a211d4eda79aafee452e81ccf7b6faa658) has two distinct lessons: [allocator-size attributes after packing](allocator-size-attribute-after-packing.md) and [already scalarized source records](scalarized-integer-record-arguments.md). Each records its own cause, alternatives and evidence. The [allocation ABI analysis/CSV](../../experiments/v-verifier/ALLOCATION-ABI-20261010.md) separates two still-blocked Linux callers from matching generic KVM controls; removing an argument-count failure remains no Linux-function admission.
 
+## Argument lowering must not exclude pointer results
+
+The existing SysV varargs rule rejected every pointer-returning callable,
+although it changes argument storage only. Removing that return restriction
+and preserving `ebpfos.source.value-abi` lets two WK core callers,
+`nbcon_kthread_create` and `logfc`, compile through the normal assembly and
+codegen checks. Pointer return values retain their original LLVM type; this
+adds no dereference authority. A separate control matches 4,096 native/eBPF
+KVM cases for nullness and scalar effects; returned-object reads and arbitrary
+pointer identity are unproved. The first guest loaded but executed no cases
+because the harness requested the source name instead of the emitted BTF
+name. [Analysis/CSV](../../experiments/v-verifier/VARARGS-RESULTS-20261010.md),
+raw `results/v-varargs-results-20261010/`: `linux-final-commands.json`,
+`generic/`, `generic-final/`. WK's next admission delta remains pending.
+
 ## Related lessons
 
 [pointer return globals](pointer-return-globals.md), [native caller bridges](native-caller-bridges.md), [debug type recovery](debug-type-recovery.md).

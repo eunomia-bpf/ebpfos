@@ -100,7 +100,9 @@ inline unsigned lowerNativeVarargs(llvm::Module &module) {
         function.hasFnAttribute(Attribute::Naked) ||
         function.hasFnAttribute(Attribute::AllocSize)) continue;
     auto *result = function.getReturnType();
-    bool supported = result->isVoidTy() || (result->isIntegerTy() && result->getIntegerBitWidth() <= 64);
+    // The argument-save ABI changes inputs only. A native pointer result
+    // remains a pointer; its provenance is still checked by the verifier.
+    bool supported = result->isVoidTy() || word(result);
     for (Argument &argument : function.args()) supported &= word(argument.getType());
     Plan plan{&function, nullptr, unsigned(function.arg_size()), {}, {}, {}};
     for (User *user : function.users()) {
@@ -181,6 +183,10 @@ inline unsigned lowerNativeVarargs(llvm::Module &module) {
     auto *next = Function::Create(FunctionType::get(old->getReturnType(), parameters, false),
         old->getLinkage(), old->getAddressSpace(), "", &module);
     next->copyAttributesFrom(old);
+    if (auto *source = old->getMetadata("ebpfos.source.value-abi"))
+      next->setMetadata("ebpfos.source.value-abi", source);
+    else if (auto *scope = old->getSubprogram(); scope && scope->getType())
+      next->setMetadata("ebpfos.source.value-abi", MDNode::get(context, {scope->getType()}));
     next->setAttributes(attributes(old->getAttributes(), plan.fixed));
     next->setCallingConv(old->getCallingConv()); next->takeName(old);
     next->addFnAttr("ebpfos.varargs", "sysv-x86_64-gp6-overflow8");
