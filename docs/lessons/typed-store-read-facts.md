@@ -37,6 +37,8 @@ List the effective facts stock reads attach to each field and test stores that c
 
 [Memory-model gap](typed-memory-model.md), [field permission versus stored value](px2-field-authority-value-type.md), [loaded pointers](loaded-pointer-is-scalar.md), [reference protocols](allocation-reference-protocols.md), [global/static debug linkage](compiler-subprogram-symbols.md), [diagnostic-stream contamination](stderr-contaminated-data-table.md).
 
+The same control's host setup traps have separate records: [PIC libbpf objects](pic-libbpf-shared-llvm-plugin.md) and [the pin's register-state API](pinned-verifier-register-offset-api.md). They establish neither this store rule nor its later KVM outcome.
+
 Archive retirement also caught a member-root mismatch: the validation used
 `results/<run>/...` although tar members began at `<run>/...`. The failed lookup
 kept raw intact; relative lookup then verified every byte before deletion.

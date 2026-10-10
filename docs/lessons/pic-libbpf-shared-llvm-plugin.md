@@ -1,0 +1,27 @@
+# A shared LLVM plugin needed position-independent libbpf objects
+
+A static libbpf archive suitable for a standalone executable is not automatically suitable for a shared LLVM plugin. Incompatible objects can stop host preparation before any BPF emission, verifier outcome or guest result. [Typed-store preparation record](../../experiments/u-imports/typed-pointer-stores-20261010.md).
+
+## What happened
+
+On 2026-10-10 [2fd4a2c8](https://github.com/eunomia-bpf/ebpfos/commit/2fd4a2c8761e07c8cdaea8b0ff3c817d375bde28) retains failed host preparation of its shared LLVM type plugin. The working LLVM 18.1.3 recipe uses PIC `sharedobjs/libbpf-in.o` with LLVM's shared-plugin flags. Build logs and commands remain in `results/u-typed-pointer-stores-20261010.tar.gz`, separate from later KVM cases. [Recipe](../../tests/typed-pointer-stores/README.md), [analysis](../../experiments/u-imports/typed-pointer-stores-20261010.md).
+
+## Root cause
+
+The library objects did not satisfy the shared consumer's position-independent link requirements. This is a host build mismatch, not evidence of a Linux, BTF or verifier defect. [Recorded prerequisite](../../tests/typed-pointer-stores/README.md).
+
+## Options and trade-offs
+
+Using existing PIC objects preserves the same libbpf C API with little preparation work. Rebuilding a PIC archive costs build time and a small output. Dynamic linking adds an actual runtime library/version dependency; a standalone executable changes packaging and invocation. None solves the pointer-store safety argument or demonstrates kernel performance. These choices fit [Design C++ LLVM/libbpf compilation](../design.md), without Python product generation or canonical IR/BTF/image copies.
+
+## Decision and rule location
+
+The [diagnostic README](../../tests/typed-pointer-stores/README.md) owns its PIC recipe; [AGENTS.md](../../AGENTS.md) owns preparation/execution evidence and disk use. The later candidate is still stopped on a wrong-value admission. A working plugin link did not validate it. [Outcome](../../experiments/u-imports/typed-pointer-stores-20261010.md).
+
+## Notice it early
+
+Link the small plugin before launching a guest. Inspect the object form of static dependencies and retain the first linker diagnostic, separately from program emission and admission. [Failed host attempts](../../experiments/u-imports/typed-pointer-stores-20261010.md).
+
+## Related lessons
+
+[Static-library dependencies](static-library-source-dependencies.md), [shared-library drift](frozen-tool-shared-library-drift.md), [frozen headers](frozen-compiler-header-layout.md), [typed-store read facts](typed-store-read-facts.md).

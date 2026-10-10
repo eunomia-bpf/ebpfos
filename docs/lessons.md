@@ -254,7 +254,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Verification model
 
-- [Typed stores contradicted stock read-side nonnull facts](lessons/typed-store-read-facts.md) — The generic candidate admitted NULL into never-NULL `group_leader`; global BTF linkage and transport prerequisites are retained with the control.
+- [A typed store must preserve the verifier's read-side nonnull facts](lessons/typed-store-read-facts.md) — The failed candidate admitted NULL into a stock-never-NULL field despite correct destination and writer authority, so rollout stopped.
 
 - [An inserted offset ceiling lacked its source range argument](lessons/constant-ceiling-without-source-range.md) — A slab offset guard moved the reported verifier frontier without establishing the source bound that made its new condition redundant.
 - [Depending on a loop counter did not prove progress](lessons/ssa-dependence-versus-loop-progress.md) — Machine-operation identity and SSA dependence did not establish an increasing recurrence or a source trip bound.
@@ -872,6 +872,8 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Ordinary build cleanup included experiment results](lessons/build-clean-included-results.md) — A cleanup target that removes saved observations along with rebuildable outputs destroys the evidence needed to review a run.
 - [A workload build searched the parent repository](lessons/parent-git-discovery-pollutes-build-trace.md) — A source tree extracted inside another repository can discover the outer Git metadata.
 - [The static-library target omitted changed source dependencies](lessons/static-library-source-dependencies.md) — A runner can link an existing library archive even after its source has changed when the build graph omits those dependencies.
+- [A shared LLVM plugin needed position-independent libbpf objects](lessons/pic-libbpf-shared-llvm-plugin.md) — Selecting PIC library objects repaired host plugin preparation without supplying a verifier or memory-model result.
+- [The diagnostic used a register-state member absent from its kernel pin](lessons/pinned-verifier-register-offset-api.md) — Matching the internal offset API repaired host compilation while the proposed safety rule still needed independent controls.
 - [Kernel command-line text was counted as a panic](lessons/kernel-commandline-versus-failure-record.md) — Searching boot logs for a failure word can match configuration text rather than a failure event.
 - [Repeated run-ID expansion could split host and guest outputs](lessons/recursive-run-id-expansion.md) — A dynamically generated Make variable can produce different values at separate expansions.
 - [BTF generation crashed with the default debug format](lessons/btf-generator-debug-format-crash.md) — A kernel compiler build can reach BTF generation and crash in the debug-information tool.
