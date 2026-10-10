@@ -1,0 +1,18 @@
+case,function,source_sha256,codegen_rc,instruction_slots,max_stack_offset,admitted,differential_cases,mismatches,verifier_message,raw_record
+old-recipe,sha256_blocks_generic,4cad50b72725a0d308e7371245f8fd4e35743040373a3c736fffa38f540f1399,0,1118,480,,,,,results/u-sha-stack-regression-20261010.tar.gz
+old-recipe-new-packets,sha256_blocks_generic,4cad50b72725a0d308e7371245f8fd4e35743040373a3c736fffa38f540f1399,0,1118,480,,,,,results/u-sha-stack-regression-20261010.tar.gz
+fresh-codegen,sha256_blocks_generic,4cad50b72725a0d308e7371245f8fd4e35743040373a3c736fffa38f540f1399,1,,,,,,BPF stack limit is exceeded,results/u-sha-stack-regression-20261010.tar.gz
+old-abi-codegen,sha256_blocks_generic,4cad50b72725a0d308e7371245f8fd4e35743040373a3c736fffa38f540f1399,1,,,,,,BPF stack limit is exceeded,results/u-sha-stack-regression-20261010.tar.gz
+old-subprograms-codegen,sha256_blocks_generic,4cad50b72725a0d308e7371245f8fd4e35743040373a3c736fffa38f540f1399,1,,,,,,BPF stack limit is exceeded,results/u-sha-stack-regression-20261010.tar.gz
+old-arg-packets-codegen,sha256_blocks_generic,4cad50b72725a0d308e7371245f8fd4e35743040373a3c736fffa38f540f1399,1,,,,,,BPF stack limit is exceeded,results/u-sha-stack-regression-20261010.tar.gz
+opt-old-tables-codegen,sha256_blocks_generic,4cad50b72725a0d308e7371245f8fd4e35743040373a3c736fffa38f540f1399,0,1118,480,,,,,results/u-sha-stack-regression-20261010.tar.gz
+opt-old-assembly-codegen,sha256_blocks_generic,4cad50b72725a0d308e7371245f8fd4e35743040373a3c736fffa38f540f1399,1,,,,,,BPF stack limit is exceeded,results/u-sha-stack-regression-20261010.tar.gz
+post-0-codegen,sha256_blocks_generic,4cad50b72725a0d308e7371245f8fd4e35743040373a3c736fffa38f540f1399,1,,,,,,BPF stack limit is exceeded,results/u-sha-stack-regression-20261010.tar.gz
+post-1-codegen,sha256_blocks_generic,4cad50b72725a0d308e7371245f8fd4e35743040373a3c736fffa38f540f1399,1,,,,,,BPF stack limit is exceeded,results/u-sha-stack-regression-20261010.tar.gz
+post-2-codegen,sha256_blocks_generic,4cad50b72725a0d308e7371245f8fd4e35743040373a3c736fffa38f540f1399,1,,,,,,BPF stack limit is exceeded,results/u-sha-stack-regression-20261010.tar.gz
+working-tables-codegen,sha256_blocks_generic,4cad50b72725a0d308e7371245f8fd4e35743040373a3c736fffa38f540f1399,1,,,,,,BPF stack limit is exceeded,results/u-sha-stack-regression-20261010.tar.gz
+linear-switches-codegen,sha256_blocks_generic,4cad50b72725a0d308e7371245f8fd4e35743040373a3c736fffa38f540f1399,0,2405,456,,,,,results/u-sha-stack-regression-20261010.tar.gz
+mask-switches-codegen,sha256_blocks_generic,4cad50b72725a0d308e7371245f8fd4e35743040373a3c736fffa38f540f1399,0,2812,456,,,,,results/u-sha-stack-regression-20261010.tar.gz
+integrated-working-table-and-switches,sha256_blocks_generic,4cad50b72725a0d308e7371245f8fd4e35743040373a3c736fffa38f540f1399,0,2812,456,,,,,results/u-sha-stack-regression-20261010.tar.gz
+canonical-scalar-control,scalar_mux_control,,0,,,True,,,processed 901 insns (limit 1000000) max_states_per_insn 5 total_states 102 peak_states 87 mark_read 0,results/u-sha-stack-regression-20261010.tar.gz
+separate-four-vcpu-native-bpf,scalar_mux_control,,0,,,True,128,0,processed 901 insns (limit 1000000) max_states_per_insn 5 total_states 102 peak_states 87 mark_read 0,results/u-sha-stack-regression-20261010.tar.gz
