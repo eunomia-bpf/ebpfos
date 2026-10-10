@@ -51,6 +51,8 @@ On October 5 [the M2 console record](../history/m2-busybox-unified-rounds.md) re
 
 On October 1 [the whole E3 record](https://github.com/eunomia-bpf/ebpfos/blob/2fd155b3/experiments/e3-replace/README.md) and [status](https://github.com/eunomia-bpf/ebpfos/blob/2fd155b3/experiments/e3-replace/STATUS.md) retain `results/e3-provider-20261001T085302Z/`: the frozen adapter loaded and the raw console recorded its successful program FD, but kernel printk split E3_PROVIDER_LOAD_PASS and the shell exited one. This was the third reported blocker, after two actual load rejections. The record explicitly leaves package admission/publication, live-object use, migration and rollback unexecuted; recovering a load observation does not supply those results.
 
+On 2026-08-21 [6fc2bd82](https://github.com/eunomia-bpf/ebpfos/commit/6fc2bd82a53097dc06aad442d4ccd422f3b01d77) replaced the split-repair test's ordinary formatted print with one complete write to /dev/kmsg. It formats into a 512-byte local record, refuses overflow, requires the write to consume the whole record and reports open/write/close errors. This is the specific earlier attempt to keep one diagnostic record intact; it does not make every surrounding marker atomic or change the provider operation. The [whole August 18 result](https://github.com/eunomia-bpf/ebpfos/blob/e40a3a1/docs/tmp/provider-split-20260818/split-reader-repair-result.md) and [plan](https://github.com/eunomia-bpf/ebpfos/blob/e40a3a1/docs/tmp/provider-split-20260818/split-reader-repair-plan.md) identify the marker's reader/writer frontiers, pending append and exactly-once scope. Their clean historical KVM run used modified Linux 7.1.8-g99e60ab33538 under a signed test graph, with raw on the then-host at /home/will/workspace/ebpfos/results/split-reader-repair-committed-20260818a. That earlier provider result is not a rerun of the August 21 output repair or current stock-kernel closure credit; the repair commit retains no named new KVM invocation.
+
 ## Root cause
 
 The transport lost or interleaved evidence after or during a real load. Inference: failure to observe a complete record was confused with a semantic verdict.
@@ -60,6 +62,8 @@ The transport lost or interleaved evidence after or during a real load. Inferenc
 Parsing any fragment maximizes apparent coverage but risks false outcomes. Discarding all partial batches loses complete measurements. Preserving complete records and retrying only missing loads on the same frozen inputs costs recovery effort and limits duplicate work. It keeps stock behavior unchanged and fits honest P9 measurement; successful transport says nothing about source execution or speed.
 
 For E3, preserving the FD observation alongside the damaged marker separates admission from transport at small reporting cost. Ignoring the shell error loses an observed harness defect; interpreting it as a checker rejection invents one. Framed output or a matched replay can resolve ambiguous records without changing Linux behavior or stock checks. No runtime speed or replacement result follows. [E3 status](https://github.com/eunomia-bpf/ebpfos/blob/2fd155b3/experiments/e3-replace/STATUS.md).
+
+Formatting once and submitting one kernel-log record reduces opportunities for printk to interrupt an ordinary userspace serial record, with a fixed record-size limit and dependency on access to /dev/kmsg. It cannot prevent later console drain loss or interference during separate artifact exports. Separate framed diagnostic transport avoids that shared channel with more runner effort; parser recovery is appropriate only when retained bytes resolve the record unambiguously. None of these choices changes Linux semantics or stock admission, and the [August 21 patch](https://github.com/eunomia-bpf/ebpfos/commit/6fc2bd82a53097dc06aad442d4ccd422f3b01d77) contains no performance comparison. The later shutdown and base64 failures above retain those remaining limits.
 
 ## Decision and rule location
 
@@ -74,3 +78,5 @@ Compare the program-load syscall outcome, raw console and shell marker before cl
 ## Related lessons
 
 [global verification attribution](global-verification-attribution.md), [test run not execution](test-run-not-execution.md), [offline cache validity](offline-cache-validity.md).
+
+Exercise record-size overflow and output-write failure as transport failures, then check complete records after shutdown. A single kernel-log write strengthens record emission; it does not establish receipt by the host or the operation's functional correctness. [Actual August marker emitter](https://github.com/eunomia-bpf/ebpfos/commit/6fc2bd82a53097dc06aad442d4ccd422f3b01d77).
