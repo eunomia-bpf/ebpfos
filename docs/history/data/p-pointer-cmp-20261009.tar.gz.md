@@ -1,6 +1,6 @@
 # p-pointer-cmp-20261009.tar.gz
 
-Recorded 2026-10-10 from `results/p-pointer-cmp-20261009.tar.gz`. Run date 2026-10-09 (name); lane P; stored allocation 2,609,152 bytes.
+Recorded 2026-10-10 from `results/p-pointer-cmp-20261009.tar.gz`. Run date 2026-10-09 (name); lane P.
 
 No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is p pointer cmp 20261009. The commands, tables and diagnostics below define the recoverable scope.
 
@@ -13,9 +13,8 @@ Observed results (source statements, including failed attempts):
 - `p-pointer-cmp-20261009/baseline-mc.json`: failure_forms[0].constraints=={ax},={cx},={si},{di},0,1,2,~{memory},~{dirflag},~{fpsr},~{flags}
 - `p-pointer-cmp-20261009/family.log`: subprocess.CalledProcessError: Command '['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', '/workspaces/repository/.build/p-pointer-cmp-kvm/lifted.bc', '-o', '/workspaces/repository/.build/p-pointer-cmp-kvm/closure.o']' returned non-zero exit status 1.
 - `p-pointer-cmp-20261009.tar.gz:artifact-counts`: regular_files=26
-- `p-pointer-cmp-20261009.tar.gz:artifact-counts`: member_bytes=4016104
 
-The extract contains 25,587 observation/field/table rows from 9 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
