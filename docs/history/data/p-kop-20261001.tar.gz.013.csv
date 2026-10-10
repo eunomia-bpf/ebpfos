@@ -1,24 +1,4 @@
 member,line_in_preview,record,key,value
-p-kop-20261001/whole-tree-round-4/components/drivers/net/veth/abi-command.txt,1,field,passes,"ebpfos-arena-abi,verify"
-p-kop-20261001/whole-tree-round-4/components/drivers/net/veth/codegen.log,2,repeated_observation,occurrences,18
-p-kop-20261001/whole-tree-round-4/components/drivers/net/veth/codegen.log,2,repeated_observation,last_source_line,210
-p-kop-20261001/whole-tree-round-4/components/drivers/net/veth/codegen.log,6,repeated_observation,occurrences,8
-p-kop-20261001/whole-tree-round-4/components/drivers/net/veth/codegen.log,6,repeated_observation,last_source_line,162
-p-kop-20261001/whole-tree-round-4/components/drivers/net/veth/codegen.log,42,repeated_observation,occurrences,7
-p-kop-20261001/whole-tree-round-4/components/drivers/net/veth/codegen.log,42,repeated_observation,last_source_line,198
-p-kop-20261001/whole-tree-round-4/components/drivers/net/veth/codegen.log,46,repeated_observation,occurrences,7
-p-kop-20261001/whole-tree-round-4/components/drivers/net/veth/codegen.log,46,repeated_observation,last_source_line,202
-p-kop-20261001/whole-tree-round-4/components/drivers/net/veth/codegen.log,50,repeated_observation,occurrences,7
-p-kop-20261001/whole-tree-round-4/components/drivers/net/veth/codegen.log,50,repeated_observation,last_source_line,206
-p-kop-20261001/whole-tree-round-4/components/drivers/net/veth/codegen.log,58,repeated_observation,occurrences,6
-p-kop-20261001/whole-tree-round-4/components/drivers/net/veth/codegen.log,58,repeated_observation,last_source_line,218
-p-kop-20261001/whole-tree-round-4/components/drivers/net/veth/codegen.log,118,repeated_observation,occurrences,4
-p-kop-20261001/whole-tree-round-4/components/drivers/net/veth/codegen.log,118,repeated_observation,last_source_line,236
-p-kop-20261001/whole-tree-round-4/components/drivers/net/veth/codegen.log,1,observation,text,error: couldn't allocate output register for constraint 'q' at line 2163226108
-p-kop-20261001/whole-tree-round-4/components/drivers/net/veth/codegen.log,2,observation,text,<inline asm>:1:2: error: invalid register/token name
-p-kop-20261001/whole-tree-round-4/components/drivers/net/veth/codegen.log,6,observation,text,<inline asm>:1:5: error: invalid register/token name
-p-kop-20261001/whole-tree-round-4/components/drivers/net/veth/codegen.log,42,observation,text,<inline asm>:1:6: error: invalid register/token name
-p-kop-20261001/whole-tree-round-4/components/drivers/net/veth/codegen.log,46,observation,text,<inline asm>:8:2: error: unknown directive
 p-kop-20261001/whole-tree-round-4/components/drivers/net/veth/codegen.log,50,observation,text,<inline asm>:9:2: error: unknown directive
 p-kop-20261001/whole-tree-round-4/components/drivers/net/veth/codegen.log,58,observation,text,<inline asm>:1:3: error: invalid register/token name
 p-kop-20261001/whole-tree-round-4/components/drivers/net/veth/codegen.log,118,observation,text,<inline asm>:1:12: error: unexpected token
@@ -5270,3 +5250,15 @@ p-kop-20261001/register-frontier-round11/register-frontier.tsv,0,json,small_rows
 p-kop-20261001/register-frontier-round11/register-frontier.tsv,0,json,small_rows[51][1],{cx}
 p-kop-20261001/register-frontier-round11/register-frontier.tsv,0,json,small_rows[51][2],user_access_put
 p-kop-20261001/register-frontier-round11/register-frontier.tsv,0,json,small_rows[51][3],call __put_user_${4:c}
+p-kop-20261001/register-frontier-round11/register-frontier.tsv,0,json,small_rows[52].length,4
+p-kop-20261001/register-frontier-round11/register-frontier.tsv,0,json,small_rows[52][0],drivers/net/veth
+p-kop-20261001/register-frontier-round11/register-frontier.tsv,0,json,small_rows[52][1],q
+p-kop-20261001/register-frontier-round11/register-frontier.tsv,0,json,small_rows[52][2],atomic_exchange8
+p-kop-20261001/register-frontier-round11/register-frontier.tsv,0,json,small_rows[52][3],"xchgb ${0:b}, $1"
+p-kop-20261001/whole-tree-round-16/components/drivers/thermal/intel/x86_pkg_temp_thermal/codegen-command.txt,1,observation,text,llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-kop-20261001/whole-tree-round-16/components/drivers/thermal/intel/x86_pkg_temp_thermal/bound.ll -o /workspaces/repository/results/p-kop-20261001/whole-tree-round-16/components/drivers/thermal/intel/x86_pkg_temp_thermal/component.o
+p-kop-20261001/whole-tree-round-16/components/drivers/thermal/intel/x86_pkg_temp_thermal/codegen-command.txt,1,field,mtriple,bpf
+p-kop-20261001/whole-tree-round-16/components/drivers/thermal/intel/x86_pkg_temp_thermal/codegen-command.txt,1,field,mcpu,v3
+p-kop-20261001/whole-tree-round-16/components/drivers/thermal/intel/x86_pkg_temp_thermal/codegen-command.txt,1,field,filetype,obj
+p-kop-20261001/whole-tree-round-16/components/drivers/thermal/intel/x86_pkg_temp_thermal/bind-command.txt,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/results/p-planner-20261001/u-bound.so -passes=u-bound-imports,verify -S /workspaces/repository/results/p-kop-20261001/whole-tree-round-16/components/drivers/thermal/intel/x86_pkg_temp_thermal/lowered.ll -o /workspaces/repository/results/p-kop-20261001/whole-tree-round-16/components/drivers/thermal/intel/x86_pkg_temp_thermal/bound.ll"
+p-kop-20261001/whole-tree-round-16/components/drivers/thermal/intel/x86_pkg_temp_thermal/bind-command.txt,1,field,load-pass-plugin,/workspaces/repository/results/p-planner-20261001/u-bound.so
+p-kop-20261001/whole-tree-round-16/components/drivers/thermal/intel/x86_pkg_temp_thermal/bind-command.txt,1,field,passes,"u-bound-imports,verify"

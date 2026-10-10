@@ -43,7 +43,7 @@ def named_header(cells):
              "failure", "kind", "category", "opcode", "idiom", "reason", "pass", "fail", "index", "id",
              "variant", "mode", "case", "phase", "count", "value", "type", "field", "offset", "size",
              "bytes", "time", "elapsed", "duration", "component", "path", "source", "operation", "seq",
-             "cpu", "event", "number", "module", "site", "caller", "callee", "experiment", "metric",
+             "cpu", "event", "number", "module", "site", "caller", "callee", "experiment", "metric", "observed_group", "first_missing_extern",
              "item", "target", "table", "object", "import", "link_unit", "pattern", "semantic_class",
              "form_id", "form_sha256", "object_type", "type_version", "entry", "program", "test", "recipe_id", "service", "struct", "llvm_type", "unit", "get", "consumer", "global", "section", "class", "command", "stop_reason", "guest_loader_status", "unmapped_import", "owner", "origin_callee"}
     if not cells or not all(cells) or len(set(cells)) != len(cells):
@@ -324,11 +324,11 @@ def inspect(names):
                             header = ["symbol", "native_address_hex"]
                             schema_known = True
                             schema_source = "072b381e:tools/componentizer/indirect/native_identity.cpp input address reader (retired native route)"
-                        elif (not has_header and base == "koperation-ids.tsv" and len(first) == 2
+                        elif (not has_header and base in {"koperation-ids.tsv", "image-btf-ids.tsv", "image-btf-ids-helper.tsv"} and len(first) == 2
                               and re.fullmatch(r"[0-9]+", first[1])):
                             header = ["operation", "btf_id"]
                             schema_known = True
-                            schema_source = "072b381e:tools/componentizer/plan/koperation_image_ids.sh printf output (historical operation descriptors)"
+                            schema_source = ("072b381e" if base == "koperation-ids.tsv" else "12f7f42c9") + ":tools/componentizer/plan/koperation_image_ids.sh printf output (historical operation descriptors)"
                         if not has_header and first:
                             import itertools
                             reader = itertools.chain([first], reader)

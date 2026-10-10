@@ -1,20 +1,4 @@
 member,line_in_preview,record,key,value
-p-kop-20261001/whole-tree-round-14/components/fs/debugfs/file.c_fops_u8_wo/codegen.log,10,observation,text,<inline asm>:9:2: error: unknown directive
-p-kop-20261001/whole-tree-round-14/components/fs/debugfs/file.c_fops_u8_wo/lower-command.txt,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/results/p-kop-20261001/x86-kop-pass-round14.so -passes=p-x86-closure,globaldce,p-x86-lower,p-x86-aggregate-imports,p-x86-variadic-imports,globaldce,verify -S /workspaces/repository/results/p-x86-20261001/round-0/sources/fs/debugfs/file/source.ll -o /workspaces/repository/results/p-kop-20261001/whole-tree-round-14/components/fs/debugfs/file.c_fops_u8_wo/pre-abi.ll"
-p-kop-20261001/whole-tree-round-14/components/fs/debugfs/file.c_fops_u8_wo/lower-command.txt,1,field,load-pass-plugin,/workspaces/repository/results/p-kop-20261001/x86-kop-pass-round14.so
-p-kop-20261001/whole-tree-round-14/components/fs/debugfs/file.c_fops_u8_wo/lower-command.txt,1,field,passes,"p-x86-closure,globaldce,p-x86-lower,p-x86-aggregate-imports,p-x86-variadic-imports,globaldce,verify"
-p-kop-20261001/whole-tree-round-14/components/fs/debugfs/file.c_fops_u8_wo/variadic-imports.tsv,0,json,rows,0
-p-kop-20261001/whole-tree-round-14/components/fs/debugfs/file.c_fops_u8_wo/variadic-imports.tsv,0,json,columns.length,4
-p-kop-20261001/whole-tree-round-14/components/fs/debugfs/file.c_fops_u8_wo/variadic-imports.tsv,0,json,columns[0],symbol
-p-kop-20261001/whole-tree-round-14/components/fs/debugfs/file.c_fops_u8_wo/variadic-imports.tsv,0,json,columns[1],native_symbol
-p-kop-20261001/whole-tree-round-14/components/fs/debugfs/file.c_fops_u8_wo/variadic-imports.tsv,0,json,columns[2],fixed_signature
-p-kop-20261001/whole-tree-round-14/components/fs/debugfs/file.c_fops_u8_wo/variadic-imports.tsv,0,json,columns[3],argument_offsets
-p-kop-20261001/whole-tree-round-14/components/fs/debugfs/file.c_fops_u8_wo/variadic-imports.tsv,0,json,malformed_rows,0
-p-kop-20261001/whole-tree-round-14/components/fs/debugfs/file.c_fops_u8_wo/variadic-imports.tsv,0,json,header_recognized,true
-p-kop-20261001/whole-tree-round-14/components/fs/debugfs/file.c_fops_u8_wo/variadic-imports.tsv,0,json,preface.length,0
-p-kop-20261001/whole-tree-round-14/components/fs/debugfs/file.c_fops_u8_wo/variadic-imports.tsv,0,json,schema_known,true
-p-kop-20261001/whole-tree-round-14/components/fs/debugfs/file.c_fops_u8_wo/variadic-imports.tsv,0,json,schema_source,named header
-p-kop-20261001/whole-tree-round-14/components/fs/debugfs/file.c_fops_u8_wo/variadic-imports.tsv,0,json,outcomes.length,0
 p-kop-20261001/whole-tree-round-14/components/fs/debugfs/file.c_fops_u8_wo/variadic-imports.tsv,0,json,small_rows.length,0
 p-kop-20261001/whole-tree-round-14/components/fs/debugfs/file.c_fops_size_t/codegen-command.txt,1,observation,text,llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-kop-20261001/whole-tree-round-14/components/fs/debugfs/file.c_fops_size_t/bound.ll -o /workspaces/repository/results/p-kop-20261001/whole-tree-round-14/components/fs/debugfs/file.c_fops_size_t/component.o
 p-kop-20261001/whole-tree-round-14/components/fs/debugfs/file.c_fops_size_t/codegen-command.txt,1,field,mtriple,bpf
@@ -5080,3 +5064,17 @@ p-kop-20261001/whole-tree-round-15/components/fs/debugfs/file.c_fops_ulong_ro/va
 p-kop-20261001/whole-tree-round-15/components/fs/debugfs/file.c_fops_ulong_ro/variadic-imports.tsv,0,json,small_rows.length,0
 p-kop-20261001/whole-tree-round-15/components/fs/debugfs/file.c_fops_u64_ro/codegen-command.txt,1,observation,text,llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-kop-20261001/whole-tree-round-15/components/fs/debugfs/file.c_fops_u64_ro/bound.ll -o /workspaces/repository/results/p-kop-20261001/whole-tree-round-15/components/fs/debugfs/file.c_fops_u64_ro/component.o
 p-kop-20261001/whole-tree-round-15/components/fs/debugfs/file.c_fops_u64_ro/codegen-command.txt,1,field,mtriple,bpf
+p-kop-20261001/whole-tree-round-15/components/fs/debugfs/file.c_fops_u64_ro/codegen-command.txt,1,field,mcpu,v3
+p-kop-20261001/whole-tree-round-15/components/fs/debugfs/file.c_fops_u64_ro/codegen-command.txt,1,field,filetype,obj
+p-kop-20261001/whole-tree-round-15/components/fs/debugfs/file.c_fops_u64_ro/bind-command.txt,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/results/p-planner-20261001/u-bound.so -passes=u-bound-imports,verify -S /workspaces/repository/results/p-kop-20261001/whole-tree-round-15/components/fs/debugfs/file.c_fops_u64_ro/lowered.ll -o /workspaces/repository/results/p-kop-20261001/whole-tree-round-15/components/fs/debugfs/file.c_fops_u64_ro/bound.ll"
+p-kop-20261001/whole-tree-round-15/components/fs/debugfs/file.c_fops_u64_ro/bind-command.txt,1,field,load-pass-plugin,/workspaces/repository/results/p-planner-20261001/u-bound.so
+p-kop-20261001/whole-tree-round-15/components/fs/debugfs/file.c_fops_u64_ro/bind-command.txt,1,field,passes,"u-bound-imports,verify"
+p-kop-20261001/whole-tree-round-15/components/fs/debugfs/file.c_fops_u64_ro/abi-command.txt,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/results/p-planner-20261001/arena_abi_pass.so -passes=ebpfos-arena-abi,verify -S /workspaces/repository/results/p-kop-20261001/whole-tree-round-15/components/fs/debugfs/file.c_fops_u64_ro/abi-linked.ll -o /workspaces/repository/results/p-kop-20261001/whole-tree-round-15/components/fs/debugfs/file.c_fops_u64_ro/lowered.ll"
+p-kop-20261001/whole-tree-round-15/components/fs/debugfs/file.c_fops_u64_ro/abi-command.txt,1,field,load-pass-plugin,/workspaces/repository/results/p-planner-20261001/arena_abi_pass.so
+p-kop-20261001/whole-tree-round-15/components/fs/debugfs/file.c_fops_u64_ro/abi-command.txt,1,field,passes,"ebpfos-arena-abi,verify"
+p-kop-20261001/whole-tree-round-15/components/fs/debugfs/file.c_fops_u64_ro/codegen.log,2,repeated_observation,occurrences,2
+p-kop-20261001/whole-tree-round-15/components/fs/debugfs/file.c_fops_u64_ro/codegen.log,2,repeated_observation,last_source_line,14
+p-kop-20261001/whole-tree-round-15/components/fs/debugfs/file.c_fops_u64_ro/codegen.log,6,repeated_observation,occurrences,2
+p-kop-20261001/whole-tree-round-15/components/fs/debugfs/file.c_fops_u64_ro/codegen.log,6,repeated_observation,last_source_line,18
+p-kop-20261001/whole-tree-round-15/components/fs/debugfs/file.c_fops_u64_ro/codegen.log,10,repeated_observation,occurrences,2
+p-kop-20261001/whole-tree-round-15/components/fs/debugfs/file.c_fops_u64_ro/codegen.log,10,repeated_observation,last_source_line,22

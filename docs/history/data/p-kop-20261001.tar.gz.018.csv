@@ -1,18 +1,4 @@
 member,line_in_preview,record,key,value
-p-kop-20261001/whole-tree-round-12/components/fs/debugfs/file.c_debugfs_devm_entry_ops/abi-command.txt,1,field,load-pass-plugin,/workspaces/repository/results/p-planner-20261001/arena_abi_pass.so
-p-kop-20261001/whole-tree-round-12/components/fs/debugfs/file.c_debugfs_devm_entry_ops/abi-command.txt,1,field,passes,"ebpfos-arena-abi,verify"
-p-kop-20261001/whole-tree-round-12/components/fs/debugfs/file.c_debugfs_devm_entry_ops/lower-command.txt,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/results/p-kop-20261001/x86-kop-pass-round12.so -passes=p-x86-closure,globaldce,p-x86-lower,p-x86-aggregate-imports,p-x86-variadic-imports,globaldce,verify -S /workspaces/repository/results/p-x86-20261001/round-0/sources/fs/debugfs/file/source.ll -o /workspaces/repository/results/p-kop-20261001/whole-tree-round-12/components/fs/debugfs/file.c_debugfs_devm_entry_ops/pre-abi.ll"
-p-kop-20261001/whole-tree-round-12/components/fs/debugfs/file.c_debugfs_devm_entry_ops/lower-command.txt,1,field,load-pass-plugin,/workspaces/repository/results/p-kop-20261001/x86-kop-pass-round12.so
-p-kop-20261001/whole-tree-round-12/components/fs/debugfs/file.c_debugfs_devm_entry_ops/lower-command.txt,1,field,passes,"p-x86-closure,globaldce,p-x86-lower,p-x86-aggregate-imports,p-x86-variadic-imports,globaldce,verify"
-p-kop-20261001/whole-tree-round-12/components/fs/debugfs/file.c_debugfs_devm_entry_ops/variadic-imports.tsv,0,json,rows,0
-p-kop-20261001/whole-tree-round-12/components/fs/debugfs/file.c_debugfs_devm_entry_ops/variadic-imports.tsv,0,json,columns.length,4
-p-kop-20261001/whole-tree-round-12/components/fs/debugfs/file.c_debugfs_devm_entry_ops/variadic-imports.tsv,0,json,columns[0],symbol
-p-kop-20261001/whole-tree-round-12/components/fs/debugfs/file.c_debugfs_devm_entry_ops/variadic-imports.tsv,0,json,columns[1],native_symbol
-p-kop-20261001/whole-tree-round-12/components/fs/debugfs/file.c_debugfs_devm_entry_ops/variadic-imports.tsv,0,json,columns[2],fixed_signature
-p-kop-20261001/whole-tree-round-12/components/fs/debugfs/file.c_debugfs_devm_entry_ops/variadic-imports.tsv,0,json,columns[3],argument_offsets
-p-kop-20261001/whole-tree-round-12/components/fs/debugfs/file.c_debugfs_devm_entry_ops/variadic-imports.tsv,0,json,malformed_rows,0
-p-kop-20261001/whole-tree-round-12/components/fs/debugfs/file.c_debugfs_devm_entry_ops/variadic-imports.tsv,0,json,header_recognized,true
-p-kop-20261001/whole-tree-round-12/components/fs/debugfs/file.c_debugfs_devm_entry_ops/variadic-imports.tsv,0,json,preface.length,0
 p-kop-20261001/whole-tree-round-12/components/fs/debugfs/file.c_debugfs_devm_entry_ops/variadic-imports.tsv,0,json,schema_known,true
 p-kop-20261001/whole-tree-round-12/components/fs/debugfs/file.c_debugfs_devm_entry_ops/variadic-imports.tsv,0,json,schema_source,named header
 p-kop-20261001/whole-tree-round-12/components/fs/debugfs/file.c_debugfs_devm_entry_ops/variadic-imports.tsv,0,json,outcomes.length,0
@@ -5235,3 +5221,19 @@ p-kop-20261001/whole-tree-round-14/components/fs/debugfs/file.c_fops_u8_wo/codeg
 p-kop-20261001/whole-tree-round-14/components/fs/debugfs/file.c_fops_u8_wo/codegen.log,1,observation,text,error: couldn't allocate output register for constraint '{ax}' at line 2158238426
 p-kop-20261001/whole-tree-round-14/components/fs/debugfs/file.c_fops_u8_wo/codegen.log,2,observation,text,<inline asm>:1:6: error: invalid register/token name
 p-kop-20261001/whole-tree-round-14/components/fs/debugfs/file.c_fops_u8_wo/codegen.log,6,observation,text,<inline asm>:8:2: error: unknown directive
+p-kop-20261001/whole-tree-round-14/components/fs/debugfs/file.c_fops_u8_wo/codegen.log,10,observation,text,<inline asm>:9:2: error: unknown directive
+p-kop-20261001/whole-tree-round-14/components/fs/debugfs/file.c_fops_u8_wo/lower-command.txt,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/results/p-kop-20261001/x86-kop-pass-round14.so -passes=p-x86-closure,globaldce,p-x86-lower,p-x86-aggregate-imports,p-x86-variadic-imports,globaldce,verify -S /workspaces/repository/results/p-x86-20261001/round-0/sources/fs/debugfs/file/source.ll -o /workspaces/repository/results/p-kop-20261001/whole-tree-round-14/components/fs/debugfs/file.c_fops_u8_wo/pre-abi.ll"
+p-kop-20261001/whole-tree-round-14/components/fs/debugfs/file.c_fops_u8_wo/lower-command.txt,1,field,load-pass-plugin,/workspaces/repository/results/p-kop-20261001/x86-kop-pass-round14.so
+p-kop-20261001/whole-tree-round-14/components/fs/debugfs/file.c_fops_u8_wo/lower-command.txt,1,field,passes,"p-x86-closure,globaldce,p-x86-lower,p-x86-aggregate-imports,p-x86-variadic-imports,globaldce,verify"
+p-kop-20261001/whole-tree-round-14/components/fs/debugfs/file.c_fops_u8_wo/variadic-imports.tsv,0,json,rows,0
+p-kop-20261001/whole-tree-round-14/components/fs/debugfs/file.c_fops_u8_wo/variadic-imports.tsv,0,json,columns.length,4
+p-kop-20261001/whole-tree-round-14/components/fs/debugfs/file.c_fops_u8_wo/variadic-imports.tsv,0,json,columns[0],symbol
+p-kop-20261001/whole-tree-round-14/components/fs/debugfs/file.c_fops_u8_wo/variadic-imports.tsv,0,json,columns[1],native_symbol
+p-kop-20261001/whole-tree-round-14/components/fs/debugfs/file.c_fops_u8_wo/variadic-imports.tsv,0,json,columns[2],fixed_signature
+p-kop-20261001/whole-tree-round-14/components/fs/debugfs/file.c_fops_u8_wo/variadic-imports.tsv,0,json,columns[3],argument_offsets
+p-kop-20261001/whole-tree-round-14/components/fs/debugfs/file.c_fops_u8_wo/variadic-imports.tsv,0,json,malformed_rows,0
+p-kop-20261001/whole-tree-round-14/components/fs/debugfs/file.c_fops_u8_wo/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-14/components/fs/debugfs/file.c_fops_u8_wo/variadic-imports.tsv,0,json,preface.length,0
+p-kop-20261001/whole-tree-round-14/components/fs/debugfs/file.c_fops_u8_wo/variadic-imports.tsv,0,json,schema_known,true
+p-kop-20261001/whole-tree-round-14/components/fs/debugfs/file.c_fops_u8_wo/variadic-imports.tsv,0,json,schema_source,named header
+p-kop-20261001/whole-tree-round-14/components/fs/debugfs/file.c_fops_u8_wo/variadic-imports.tsv,0,json,outcomes.length,0

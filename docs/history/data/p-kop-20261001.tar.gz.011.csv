@@ -1,13 +1,4 @@
 member,line_in_preview,record,key,value
-p-kop-20261001/whole-tree-full-barrier-trial/components/fs/proc/task_mmu.c_proc_pid_maps_operations/codegen-command.txt,1,field,filetype,obj
-p-kop-20261001/whole-tree-full-barrier-trial/components/fs/proc/task_mmu.c_proc_pid_maps_operations/bind-command.txt,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/results/p-planner-20261001/u-bound.so -passes=u-bound-imports,verify -S /workspaces/repository/results/p-kop-20261001/whole-tree-full-barrier-trial/components/fs/proc/task_mmu.c_proc_pid_maps_operations/lowered.ll -o /workspaces/repository/results/p-kop-20261001/whole-tree-full-barrier-trial/components/fs/proc/task_mmu.c_proc_pid_maps_operations/bound.ll"
-p-kop-20261001/whole-tree-full-barrier-trial/components/fs/proc/task_mmu.c_proc_pid_maps_operations/bind-command.txt,1,field,load-pass-plugin,/workspaces/repository/results/p-planner-20261001/u-bound.so
-p-kop-20261001/whole-tree-full-barrier-trial/components/fs/proc/task_mmu.c_proc_pid_maps_operations/bind-command.txt,1,field,passes,"u-bound-imports,verify"
-p-kop-20261001/whole-tree-full-barrier-trial/components/fs/proc/task_mmu.c_proc_pid_maps_operations/abi-command.txt,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/results/p-planner-20261001/arena_abi_pass.so -passes=ebpfos-arena-abi,verify -S /workspaces/repository/results/p-kop-20261001/whole-tree-full-barrier-trial/components/fs/proc/task_mmu.c_proc_pid_maps_operations/abi-linked.ll -o /workspaces/repository/results/p-kop-20261001/whole-tree-full-barrier-trial/components/fs/proc/task_mmu.c_proc_pid_maps_operations/lowered.ll"
-p-kop-20261001/whole-tree-full-barrier-trial/components/fs/proc/task_mmu.c_proc_pid_maps_operations/abi-command.txt,1,field,load-pass-plugin,/workspaces/repository/results/p-planner-20261001/arena_abi_pass.so
-p-kop-20261001/whole-tree-full-barrier-trial/components/fs/proc/task_mmu.c_proc_pid_maps_operations/abi-command.txt,1,field,passes,"ebpfos-arena-abi,verify"
-p-kop-20261001/whole-tree-full-barrier-trial/components/fs/proc/task_mmu.c_proc_pid_maps_operations/codegen.log,11,repeated_observation,occurrences,2
-p-kop-20261001/whole-tree-full-barrier-trial/components/fs/proc/task_mmu.c_proc_pid_maps_operations/codegen.log,11,repeated_observation,last_source_line,27
 p-kop-20261001/whole-tree-full-barrier-trial/components/fs/proc/task_mmu.c_proc_pid_maps_operations/codegen.log,15,repeated_observation,occurrences,8
 p-kop-20261001/whole-tree-full-barrier-trial/components/fs/proc/task_mmu.c_proc_pid_maps_operations/codegen.log,15,repeated_observation,last_source_line,59
 p-kop-20261001/whole-tree-full-barrier-trial/components/fs/proc/task_mmu.c_proc_pid_maps_operations/codegen.log,1,observation,text,"error: kernel/include/linux/uaccess.h:405:3: in function procfs_procmap_ioctl i64 (ptr, i32, i64): A call to built-in function 'memset' is not supported."
@@ -4828,3 +4819,19 @@ p-kop-20261001/whole-tree-round-2/components/fs/proc/fd.c_proc_fd_operations/cod
 p-kop-20261001/whole-tree-round-2/components/fs/proc/fd.c_proc_fd_operations/codegen.log,1,observation,text,"error: kernel/include/linux/fs.h:3592:9: in function proc_readfd_common i32 (ptr, ptr, ptr): 0x57ef93943370: i64,ch = load<(load (s64) from %ir.<badref>)> 0x57ef93606270, 0x57ef939426c0, undef:i64, kernel/include/linux/fs.h:3592:14 @[ kernel/include/linux/fs.h:3603:8 @[ kernel/fs/proc/fd.c:252:7 ] ] too many arguments"
 p-kop-20261001/whole-tree-round-2/components/fs/proc/fd.c_proc_fd_operations/codegen.log,3,observation,text,"error: kernel/include/linux/fs.h:3597:9: in function proc_readfd_common i32 (ptr, ptr, ptr): 0x57ef93913610: i64,ch = load<(load (s64) from %ir.<badref>)> 0x57ef93606270, 0x57ef93942960, undef:i64, kernel/include/linux/fs.h:3597:14 @[ kernel/include/linux/fs.h:3608:8 @[ kernel/fs/proc/fd.c:252:7 ] ] too many arguments"
 p-kop-20261001/whole-tree-round-2/components/fs/proc/fd.c_proc_fd_operations/codegen.log,5,observation,text,<inline asm>:6:7: error: invalid operand for instruction
+p-kop-20261001/whole-tree-round-2/components/fs/proc/fd.c_proc_fd_operations/lower-command.txt,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/results/p-kop-20261001/x86-kop-pass-round2.so -passes=p-x86-closure,globaldce,p-x86-lower,p-x86-aggregate-imports,p-x86-variadic-imports,globaldce,verify -S /workspaces/repository/results/p-x86-20261001/round-0/sources/fs/proc/fd/source.ll -o /workspaces/repository/results/p-kop-20261001/whole-tree-round-2/components/fs/proc/fd.c_proc_fd_operations/pre-abi.ll"
+p-kop-20261001/whole-tree-round-2/components/fs/proc/fd.c_proc_fd_operations/lower-command.txt,1,field,load-pass-plugin,/workspaces/repository/results/p-kop-20261001/x86-kop-pass-round2.so
+p-kop-20261001/whole-tree-round-2/components/fs/proc/fd.c_proc_fd_operations/lower-command.txt,1,field,passes,"p-x86-closure,globaldce,p-x86-lower,p-x86-aggregate-imports,p-x86-variadic-imports,globaldce,verify"
+p-kop-20261001/whole-tree-round-2/components/fs/proc/fd.c_proc_fd_operations/variadic-imports.tsv,0,json,rows,0
+p-kop-20261001/whole-tree-round-2/components/fs/proc/fd.c_proc_fd_operations/variadic-imports.tsv,0,json,columns.length,4
+p-kop-20261001/whole-tree-round-2/components/fs/proc/fd.c_proc_fd_operations/variadic-imports.tsv,0,json,columns[0],symbol
+p-kop-20261001/whole-tree-round-2/components/fs/proc/fd.c_proc_fd_operations/variadic-imports.tsv,0,json,columns[1],native_symbol
+p-kop-20261001/whole-tree-round-2/components/fs/proc/fd.c_proc_fd_operations/variadic-imports.tsv,0,json,columns[2],fixed_signature
+p-kop-20261001/whole-tree-round-2/components/fs/proc/fd.c_proc_fd_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
+p-kop-20261001/whole-tree-round-2/components/fs/proc/fd.c_proc_fd_operations/variadic-imports.tsv,0,json,malformed_rows,0
+p-kop-20261001/whole-tree-round-2/components/fs/proc/fd.c_proc_fd_operations/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-2/components/fs/proc/fd.c_proc_fd_operations/variadic-imports.tsv,0,json,preface.length,0
+p-kop-20261001/whole-tree-round-2/components/fs/proc/fd.c_proc_fd_operations/variadic-imports.tsv,0,json,schema_known,true
+p-kop-20261001/whole-tree-round-2/components/fs/proc/fd.c_proc_fd_operations/variadic-imports.tsv,0,json,schema_source,named header
+p-kop-20261001/whole-tree-round-2/components/fs/proc/fd.c_proc_fd_operations/variadic-imports.tsv,0,json,outcomes.length,0
+p-kop-20261001/whole-tree-round-2/components/fs/proc/fd.c_proc_fd_operations/variadic-imports.tsv,0,json,small_rows.length,0

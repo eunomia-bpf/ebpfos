@@ -1,28 +1,4 @@
 member,line_in_preview,record,key,value
-p-kop-20261001/transitive-frontier-round7/raw/kernel/rcu/tree.forms.tsv,0,json,columns[3],signature_b64
-p-kop-20261001/transitive-frontier-round7/raw/kernel/rcu/tree.forms.tsv,0,json,columns[4],function
-p-kop-20261001/transitive-frontier-round7/raw/kernel/rcu/tree.forms.tsv,0,json,columns[5],side_effect
-p-kop-20261001/transitive-frontier-round7/raw/kernel/rcu/tree.forms.tsv,0,json,columns[6],call_kind
-p-kop-20261001/transitive-frontier-round7/raw/kernel/rcu/tree.forms.tsv,0,json,malformed_rows,0
-p-kop-20261001/transitive-frontier-round7/raw/kernel/rcu/tree.forms.tsv,0,json,header_recognized,false
-p-kop-20261001/transitive-frontier-round7/raw/kernel/rcu/tree.forms.tsv,0,json,preface.length,0
-p-kop-20261001/transitive-frontier-round7/raw/kernel/rcu/tree.forms.tsv,0,json,schema_known,true
-p-kop-20261001/transitive-frontier-round7/raw/kernel/rcu/tree.forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
-p-kop-20261001/transitive-frontier-round7/raw/kernel/rcu/tree.forms.tsv,0,json,counts.kind.module_asm,60
-p-kop-20261001/transitive-frontier-round7/raw/kernel/rcu/tree.forms.tsv,0,json,counts.kind.asm,1414
-p-kop-20261001/transitive-frontier-round7/raw/kernel/rcu/tree.forms.tsv,0,json,counts.kind.intrinsic,12
-p-kop-20261001/transitive-frontier-round7/raw/kernel/rcu/tree.forms.tsv,0,json,counts.call_kind.module,60
-p-kop-20261001/transitive-frontier-round7/raw/kernel/rcu/tree.forms.tsv,0,json,counts.call_kind.call,1329
-p-kop-20261001/transitive-frontier-round7/raw/kernel/rcu/tree.forms.tsv,0,json,counts.call_kind.callbr,97
-p-kop-20261001/transitive-frontier-round7/raw/kernel/rcu/tree.forms.tsv,0,json,outcomes.length,0
-p-kop-20261001/transitive-frontier-round7/raw/kernel/rcu/tree.forms.tsv,0,json,small_rows.length,0
-p-kop-20261001/transitive-frontier-round7/raw/kernel/fork.forms.tsv,0,json,rows,309
-p-kop-20261001/transitive-frontier-round7/raw/kernel/fork.forms.tsv,0,json,columns.length,7
-p-kop-20261001/transitive-frontier-round7/raw/kernel/fork.forms.tsv,0,json,columns[0],kind
-p-kop-20261001/transitive-frontier-round7/raw/kernel/fork.forms.tsv,0,json,columns[1],asm_or_intrinsic_b64
-p-kop-20261001/transitive-frontier-round7/raw/kernel/fork.forms.tsv,0,json,columns[2],constraints_b64
-p-kop-20261001/transitive-frontier-round7/raw/kernel/fork.forms.tsv,0,json,columns[3],signature_b64
-p-kop-20261001/transitive-frontier-round7/raw/kernel/fork.forms.tsv,0,json,columns[4],function
 p-kop-20261001/transitive-frontier-round7/raw/kernel/fork.forms.tsv,0,json,columns[5],side_effect
 p-kop-20261001/transitive-frontier-round7/raw/kernel/fork.forms.tsv,0,json,columns[6],call_kind
 p-kop-20261001/transitive-frontier-round7/raw/kernel/fork.forms.tsv,0,json,malformed_rows,0
@@ -6258,3 +6234,17 @@ p-kop-20261001/whole-tree-round-12/components/fs/debugfs/file.c_debugfs_devm_ent
 p-kop-20261001/whole-tree-round-12/components/fs/debugfs/file.c_debugfs_devm_entry_ops/bind-command.txt,1,field,load-pass-plugin,/workspaces/repository/results/p-planner-20261001/u-bound.so
 p-kop-20261001/whole-tree-round-12/components/fs/debugfs/file.c_debugfs_devm_entry_ops/bind-command.txt,1,field,passes,"u-bound-imports,verify"
 p-kop-20261001/whole-tree-round-12/components/fs/debugfs/file.c_debugfs_devm_entry_ops/abi-command.txt,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/results/p-planner-20261001/arena_abi_pass.so -passes=ebpfos-arena-abi,verify -S /workspaces/repository/results/p-kop-20261001/whole-tree-round-12/components/fs/debugfs/file.c_debugfs_devm_entry_ops/abi-linked.ll -o /workspaces/repository/results/p-kop-20261001/whole-tree-round-12/components/fs/debugfs/file.c_debugfs_devm_entry_ops/lowered.ll"
+p-kop-20261001/whole-tree-round-12/components/fs/debugfs/file.c_debugfs_devm_entry_ops/abi-command.txt,1,field,load-pass-plugin,/workspaces/repository/results/p-planner-20261001/arena_abi_pass.so
+p-kop-20261001/whole-tree-round-12/components/fs/debugfs/file.c_debugfs_devm_entry_ops/abi-command.txt,1,field,passes,"ebpfos-arena-abi,verify"
+p-kop-20261001/whole-tree-round-12/components/fs/debugfs/file.c_debugfs_devm_entry_ops/lower-command.txt,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/results/p-kop-20261001/x86-kop-pass-round12.so -passes=p-x86-closure,globaldce,p-x86-lower,p-x86-aggregate-imports,p-x86-variadic-imports,globaldce,verify -S /workspaces/repository/results/p-x86-20261001/round-0/sources/fs/debugfs/file/source.ll -o /workspaces/repository/results/p-kop-20261001/whole-tree-round-12/components/fs/debugfs/file.c_debugfs_devm_entry_ops/pre-abi.ll"
+p-kop-20261001/whole-tree-round-12/components/fs/debugfs/file.c_debugfs_devm_entry_ops/lower-command.txt,1,field,load-pass-plugin,/workspaces/repository/results/p-kop-20261001/x86-kop-pass-round12.so
+p-kop-20261001/whole-tree-round-12/components/fs/debugfs/file.c_debugfs_devm_entry_ops/lower-command.txt,1,field,passes,"p-x86-closure,globaldce,p-x86-lower,p-x86-aggregate-imports,p-x86-variadic-imports,globaldce,verify"
+p-kop-20261001/whole-tree-round-12/components/fs/debugfs/file.c_debugfs_devm_entry_ops/variadic-imports.tsv,0,json,rows,0
+p-kop-20261001/whole-tree-round-12/components/fs/debugfs/file.c_debugfs_devm_entry_ops/variadic-imports.tsv,0,json,columns.length,4
+p-kop-20261001/whole-tree-round-12/components/fs/debugfs/file.c_debugfs_devm_entry_ops/variadic-imports.tsv,0,json,columns[0],symbol
+p-kop-20261001/whole-tree-round-12/components/fs/debugfs/file.c_debugfs_devm_entry_ops/variadic-imports.tsv,0,json,columns[1],native_symbol
+p-kop-20261001/whole-tree-round-12/components/fs/debugfs/file.c_debugfs_devm_entry_ops/variadic-imports.tsv,0,json,columns[2],fixed_signature
+p-kop-20261001/whole-tree-round-12/components/fs/debugfs/file.c_debugfs_devm_entry_ops/variadic-imports.tsv,0,json,columns[3],argument_offsets
+p-kop-20261001/whole-tree-round-12/components/fs/debugfs/file.c_debugfs_devm_entry_ops/variadic-imports.tsv,0,json,malformed_rows,0
+p-kop-20261001/whole-tree-round-12/components/fs/debugfs/file.c_debugfs_devm_entry_ops/variadic-imports.tsv,0,json,header_recognized,true
+p-kop-20261001/whole-tree-round-12/components/fs/debugfs/file.c_debugfs_devm_entry_ops/variadic-imports.tsv,0,json,preface.length,0

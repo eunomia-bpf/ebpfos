@@ -1,20 +1,4 @@
 member,line_in_preview,record,key,value
-p-kop-20261001/whole-tree-round-2/components/fs/proc/fd.c_proc_fd_operations/lower-command.txt,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/results/p-kop-20261001/x86-kop-pass-round2.so -passes=p-x86-closure,globaldce,p-x86-lower,p-x86-aggregate-imports,p-x86-variadic-imports,globaldce,verify -S /workspaces/repository/results/p-x86-20261001/round-0/sources/fs/proc/fd/source.ll -o /workspaces/repository/results/p-kop-20261001/whole-tree-round-2/components/fs/proc/fd.c_proc_fd_operations/pre-abi.ll"
-p-kop-20261001/whole-tree-round-2/components/fs/proc/fd.c_proc_fd_operations/lower-command.txt,1,field,load-pass-plugin,/workspaces/repository/results/p-kop-20261001/x86-kop-pass-round2.so
-p-kop-20261001/whole-tree-round-2/components/fs/proc/fd.c_proc_fd_operations/lower-command.txt,1,field,passes,"p-x86-closure,globaldce,p-x86-lower,p-x86-aggregate-imports,p-x86-variadic-imports,globaldce,verify"
-p-kop-20261001/whole-tree-round-2/components/fs/proc/fd.c_proc_fd_operations/variadic-imports.tsv,0,json,rows,0
-p-kop-20261001/whole-tree-round-2/components/fs/proc/fd.c_proc_fd_operations/variadic-imports.tsv,0,json,columns.length,4
-p-kop-20261001/whole-tree-round-2/components/fs/proc/fd.c_proc_fd_operations/variadic-imports.tsv,0,json,columns[0],symbol
-p-kop-20261001/whole-tree-round-2/components/fs/proc/fd.c_proc_fd_operations/variadic-imports.tsv,0,json,columns[1],native_symbol
-p-kop-20261001/whole-tree-round-2/components/fs/proc/fd.c_proc_fd_operations/variadic-imports.tsv,0,json,columns[2],fixed_signature
-p-kop-20261001/whole-tree-round-2/components/fs/proc/fd.c_proc_fd_operations/variadic-imports.tsv,0,json,columns[3],argument_offsets
-p-kop-20261001/whole-tree-round-2/components/fs/proc/fd.c_proc_fd_operations/variadic-imports.tsv,0,json,malformed_rows,0
-p-kop-20261001/whole-tree-round-2/components/fs/proc/fd.c_proc_fd_operations/variadic-imports.tsv,0,json,header_recognized,true
-p-kop-20261001/whole-tree-round-2/components/fs/proc/fd.c_proc_fd_operations/variadic-imports.tsv,0,json,preface.length,0
-p-kop-20261001/whole-tree-round-2/components/fs/proc/fd.c_proc_fd_operations/variadic-imports.tsv,0,json,schema_known,true
-p-kop-20261001/whole-tree-round-2/components/fs/proc/fd.c_proc_fd_operations/variadic-imports.tsv,0,json,schema_source,named header
-p-kop-20261001/whole-tree-round-2/components/fs/proc/fd.c_proc_fd_operations/variadic-imports.tsv,0,json,outcomes.length,0
-p-kop-20261001/whole-tree-round-2/components/fs/proc/fd.c_proc_fd_operations/variadic-imports.tsv,0,json,small_rows.length,0
 p-kop-20261001/whole-tree-round-2/components/fs/proc/base.c_proc_tgid_base_operations/codegen-command.txt,1,observation,text,llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-kop-20261001/whole-tree-round-2/components/fs/proc/base.c_proc_tgid_base_operations/bound.ll -o /workspaces/repository/results/p-kop-20261001/whole-tree-round-2/components/fs/proc/base.c_proc_tgid_base_operations/component.o
 p-kop-20261001/whole-tree-round-2/components/fs/proc/base.c_proc_tgid_base_operations/codegen-command.txt,1,field,mtriple,bpf
 p-kop-20261001/whole-tree-round-2/components/fs/proc/base.c_proc_tgid_base_operations/codegen-command.txt,1,field,mcpu,v3
@@ -5597,3 +5581,23 @@ p-kop-20261001/whole-tree-round-4/components/drivers/net/veth/bind-command.txt,1
 p-kop-20261001/whole-tree-round-4/components/drivers/net/veth/bind-command.txt,1,field,passes,"u-bound-imports,verify"
 p-kop-20261001/whole-tree-round-4/components/drivers/net/veth/abi-command.txt,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/results/p-planner-20261001/arena_abi_pass.so -passes=ebpfos-arena-abi,verify -S /workspaces/repository/results/p-kop-20261001/whole-tree-round-4/components/drivers/net/veth/abi-linked.ll -o /workspaces/repository/results/p-kop-20261001/whole-tree-round-4/components/drivers/net/veth/lowered.ll"
 p-kop-20261001/whole-tree-round-4/components/drivers/net/veth/abi-command.txt,1,field,load-pass-plugin,/workspaces/repository/results/p-planner-20261001/arena_abi_pass.so
+p-kop-20261001/whole-tree-round-4/components/drivers/net/veth/abi-command.txt,1,field,passes,"ebpfos-arena-abi,verify"
+p-kop-20261001/whole-tree-round-4/components/drivers/net/veth/codegen.log,2,repeated_observation,occurrences,18
+p-kop-20261001/whole-tree-round-4/components/drivers/net/veth/codegen.log,2,repeated_observation,last_source_line,210
+p-kop-20261001/whole-tree-round-4/components/drivers/net/veth/codegen.log,6,repeated_observation,occurrences,8
+p-kop-20261001/whole-tree-round-4/components/drivers/net/veth/codegen.log,6,repeated_observation,last_source_line,162
+p-kop-20261001/whole-tree-round-4/components/drivers/net/veth/codegen.log,42,repeated_observation,occurrences,7
+p-kop-20261001/whole-tree-round-4/components/drivers/net/veth/codegen.log,42,repeated_observation,last_source_line,198
+p-kop-20261001/whole-tree-round-4/components/drivers/net/veth/codegen.log,46,repeated_observation,occurrences,7
+p-kop-20261001/whole-tree-round-4/components/drivers/net/veth/codegen.log,46,repeated_observation,last_source_line,202
+p-kop-20261001/whole-tree-round-4/components/drivers/net/veth/codegen.log,50,repeated_observation,occurrences,7
+p-kop-20261001/whole-tree-round-4/components/drivers/net/veth/codegen.log,50,repeated_observation,last_source_line,206
+p-kop-20261001/whole-tree-round-4/components/drivers/net/veth/codegen.log,58,repeated_observation,occurrences,6
+p-kop-20261001/whole-tree-round-4/components/drivers/net/veth/codegen.log,58,repeated_observation,last_source_line,218
+p-kop-20261001/whole-tree-round-4/components/drivers/net/veth/codegen.log,118,repeated_observation,occurrences,4
+p-kop-20261001/whole-tree-round-4/components/drivers/net/veth/codegen.log,118,repeated_observation,last_source_line,236
+p-kop-20261001/whole-tree-round-4/components/drivers/net/veth/codegen.log,1,observation,text,error: couldn't allocate output register for constraint 'q' at line 2163226108
+p-kop-20261001/whole-tree-round-4/components/drivers/net/veth/codegen.log,2,observation,text,<inline asm>:1:2: error: invalid register/token name
+p-kop-20261001/whole-tree-round-4/components/drivers/net/veth/codegen.log,6,observation,text,<inline asm>:1:5: error: invalid register/token name
+p-kop-20261001/whole-tree-round-4/components/drivers/net/veth/codegen.log,42,observation,text,<inline asm>:1:6: error: invalid register/token name
+p-kop-20261001/whole-tree-round-4/components/drivers/net/veth/codegen.log,46,observation,text,<inline asm>:8:2: error: unknown directive
