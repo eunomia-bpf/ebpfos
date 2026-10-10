@@ -4,6 +4,14 @@ Numeric BTF function IDs are local to an image. Reusing a frozen object against 
 
 ## What happened
 
+P's [clean typed-store image recheck](../../experiments/p-asm-files/BATCH.md)
+and [CSV](../../experiments/p-asm-files/typed-store-asm-20261010.csv) use fresh
+descriptor discovery and compilation against `094d11884`, without replaying old
+load objects. All 120 MC statuses and the ten selected compilation outcomes
+remain unchanged; two existing safe-MSR global bodies retain admission in KVM.
+Equal descriptor counts did not justify reusing the prior image's objects.
+Raw: `results/p-typed-store-asm-20261010/`; no new differential execution.
+
 The 2026-10-01 implementation revision at [522f8519](https://github.com/eunomia-bpf/ebpfos/blob/522f851966ca46d9b6a07700bf7c7c534a1cceb1/docs/implementation.md) retained a prediction that raising the instruction-budget constant would rebuild the image with no BTF layout change and leave IDs 27631/27632 valid. Its later evidence in the same whole document contradicts that prediction: the rebuilt image changed `bpf_ebpfos_kprog_bounded_memset` from 27631 to 27632. The regenerated request used 27632 and the historical binding check passed. Raw: results/successor-gate-ab7bbbc2b-shift-20260930/kvm-compiler/stdout.log:195 and results/successor-gate-ab7bbbc2b-4M-20261001/kvm-compiler-run.log. The [05:37 UTC commit body](https://github.com/eunomia-bpf/ebpfos/commit/522f851966ca46d9b6a07700bf7c7c534a1cceb1) explicitly records the renumbering. No wrong-operation execution is reported for this pair; the aggregate still rejected a scalar dereference under a modified 4M budget. Those historical budget and bounded-memory changes are retired mechanisms, not today's stock-admission evidence.
 
 The [unified round history](../history/m2-busybox-unified-rounds.md) and [M2 archive](../history/2026-10-10-m2-busybox-set-rounds.md) record `flush_tlb_one_user` carrying an old INVLPG ID 29797 that later named `cmp_mask`. One round’s wrong-descriptor raw admission was explicitly not a semantic gain; another rejected EINVAL before instruction verification. [U archive](../history/2026-10-10-u-imports-rounds.md) records 127 frozen objects with stale IDs after rebuilding registrations. These are October 2026 matching-image lessons.

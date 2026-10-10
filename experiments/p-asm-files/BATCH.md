@@ -13,6 +13,7 @@ input, raw result, compiler rule or admission count changed.
 
 | Rule | Functions newly admitted | Differential test |
 |---|---|---|
+| Rebind existing MC rules against WK's clean typed-store image `094d11884` | **0 new, 0 lost scoped admissions.** All 120 retain **35 definitions/47 aliases/38 unavailable**, five caller variants; ten affected definitions retain eight compiled and two independently admitted safe-MSR bodies | Fresh two-vCPU KVM load only. Existing RDMSR/WRMSR families each retain 1,024 separate native/BPF matches; no new differential execution |
 | Completed WK `162136` checks of all selected assembly bodies | **0 new admissions, 0 losses** versus the eight named admissions in the retained WK `132432` extract. 120 selected: 29 lifted/47 aliases/44 unavailable; **28/29 compile, 8 admitted, 5 rejected, 15 not checked, 1 not compiled**. SHA-RORX retains the 512-byte stack failure | Existing family evidence below; no new execution or compiler rule |
 | Preserve the source C direction-flag ABI on extracted fastcc declarations | **0 scoped gains.** Four of eight queried bodies recover a clear-DF fact at one assembly site; their four prepared units still need linked register-ABI targets and CPU storage. Next containing WK run pending | CALL/LEA/RET family: **1,024/1,024** separate native/BPF KVM matches; eight extraction and 43 existing DF host controls pass |
 | Scoped WK checks of the ten additional configured MC definitions | **Two independently admitted file bodies:** `rdmsr_safe_regs` (213 instructions), `wrmsr_safe_regs` (188). Eight compile; six are unmeasured at pointer sizing, two fail aggregate-return code generation. Full-run delta pending | Existing RDMSR and WRMSR families each retain **1,024/1,024** separate native/BPF KVM matches, including faults and register/flag outputs; no new execution |
@@ -24,6 +25,21 @@ input, raw result, compiler rule or admission count changed.
 | Withheld VPSHUFB trials: shared IR helper; constant-mask byte selection/BSWAP | **0 gains.** SHA RORX still exceeds 512 bytes; spills 66 → 106/97/95. All-120 MC counts unchanged: 29 definitions/47 aliases/44 unavailable | No execution or retained rule; scoped scheduling checks also fail (65–67 spills) |
 | Withheld SIMD representation trials: packed XOR/OR; paired memory words | **0 compiled or admitted gains.** SHA RORX still exceeds the 512-byte stack limit; spill slots 66 → 78 and 66 → 72. Both all-120 MC runs retain 29 definitions/47 aliases/44 unavailable, no lost definitions | No execution: neither trial is published as a product rule |
 | Residual diagnostics retain the object decoder's refusal when assembler byte directives produce no recording-parser instructions | **0.** Two original failures now name `TPAUSE` and `XSHA256`; their instruction effects still need lowerings. The TPAUSE hub blocks 8,565 compiled closures in WK `110731` (overlapping count) | Diagnostic-only: seven host methods pass, including encoded opcodes, truncated bytes and unknown entry state. Both originals' intermediate IR is byte-identical; no new instruction semantics or KVM execution |
+
+[Typed-store image CSV](typed-store-asm-20261010.csv), raw
+`results/p-typed-store-asm-20261010/` (compressed as
+`results/p-typed-store-asm-20261010.tar.gz`): LLVM 18.1.3, frozen WK `162136`
+stages and the prior scoped run's coherent MC plugins; unchanged compiler rules.
+The clean committed `094d11884` image includes U's generic typed-store checks;
+canonical configuration and verifier limits are unchanged. All 120 named MC
+statuses match the prior 77-descriptor handoff. Fresh compilation/load covers
+only its ten additional definitions: six copy bodies remain unmeasured at
+unsized pointer prototypes, two REP bodies fail aggregate-return code generation,
+and `rdmsr_safe_regs`/`wrmsr_safe_regs` retain independent global-body admission.
+No source body was executed. Raw includes the corrected orchestration argument
+error, exact compiler binaries, objects and guest logs. Canonical inputs are read
+in place; WK alone supplies the full-image delta. No private execution fixture
+or new pointer-store semantics is tested by this assembly check.
 
 [WK assembly CSV](wk-assembly-162136.csv) extracts all 120 selected names from
 `results/wk-20261010T162136Z/{assembly-report.json,auxiliary-functions.jsonl}.gz`;
