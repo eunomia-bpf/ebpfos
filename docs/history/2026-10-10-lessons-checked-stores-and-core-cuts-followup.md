@@ -6,7 +6,7 @@ from `4f47def87df595431d56d6da4ada9bc77ec5ae58` through fixed source
 evidence, trade-offs or complete sections. No new lesson file is added; native
 follow-ups remain in their producer's existing lessons. The adjacent
 [92-row CSV](2026-10-10-lessons-checked-stores-and-core-cuts-followup.csv),
-15,632 bytes, records the reading scope and key observations.
+15,539 bytes, records the reading scope and key observations.
 
 All 32 parent commit bodies and 11 changed data-analysis bodies were read.
 Sixteen primary documents were read whole: four idioms, four history reports,
@@ -107,3 +107,9 @@ entries. Two verified explicit-path lesson steps are pushed: `1ab4bf394` and
 `59a967bfa`. The index is edited by hand and no generator is restored. This is
 documentation work: no new results directory, canonical copy, compiler or
 guest run, raw deletion, soundness proof or all-eBPF boot/BusyBox claim.
+
+
+A final full-commit whitespace check detected the CSV writer's CRLF line
+endings after publication. The correction normalizes only record endings to
+LF; a parsed-record comparison retains all 92 observations and every field.
+This documentation check supplies no additional compiler or guest result.
