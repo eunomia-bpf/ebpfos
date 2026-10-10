@@ -9282,6 +9282,10 @@ i-embedded-var-btf-20261005/features/guest.log,9,observation,text,"Linux version
 i-embedded-var-btf-20261005/features/guest.log,170,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
 i-embedded-var-btf-20261005/features/guest.log,172,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
 i-embedded-var-btf-20261005/features/qemu-exit-code.txt,1,observation,text,0
+i-embedded-var-btf-20261005/host-static-tests.log,3,observation,text,Ran 2 tests in 0.102s
+i-embedded-var-btf-20261005/host-static-tests.log,5,observation,text,OK
+i-embedded-var-btf-20261005/host-tests.log,3,observation,text,Ran 4 tests in 0.311s
+i-embedded-var-btf-20261005/host-tests.log,5,observation,text,OK
 i-embedded-var-btf-20261005/measured-summary.json,0,json,image_kernel,6dffecb3079054ffbb5fdc1e00c6edbb8cd602f0
 i-embedded-var-btf-20261005/measured-summary.json,0,json,image,/workspaces/canonical/20261005-6dff-i-globals/image.bzImage
 i-embedded-var-btf-20261005/measured-summary.json,0,json,image_sha256,214fc8b8ae9671bf6df990b9e4be741ca93818655671ff6fead0fb76a640d302
@@ -9426,12 +9430,12 @@ i-embedded-var-btf-20261005/pin/indirect-candidates.log,3619,observation,text,in
 i-embedded-var-btf-20261005/pin/indirect-candidates.log,3620,observation,text,indirect_candidates	input_pass_values	3619	74	type
 i-embedded-var-btf-20261005/pin/koperation-ids.tsv,0,json,rows,29
 i-embedded-var-btf-20261005/pin/koperation-ids.tsv,0,json,columns.length,2
-i-embedded-var-btf-20261005/pin/koperation-ids.tsv,0,json,columns[0],column_1
-i-embedded-var-btf-20261005/pin/koperation-ids.tsv,0,json,columns[1],column_2
+i-embedded-var-btf-20261005/pin/koperation-ids.tsv,0,json,columns[0],operation
+i-embedded-var-btf-20261005/pin/koperation-ids.tsv,0,json,columns[1],btf_id
 i-embedded-var-btf-20261005/pin/koperation-ids.tsv,0,json,malformed_rows,0
 i-embedded-var-btf-20261005/pin/koperation-ids.tsv,0,json,header_recognized,false
-i-embedded-var-btf-20261005/pin/koperation-ids.tsv,0,json,schema_known,false
-i-embedded-var-btf-20261005/pin/koperation-ids.tsv,0,json,schema_source,unknown
+i-embedded-var-btf-20261005/pin/koperation-ids.tsv,0,json,schema_known,true
+i-embedded-var-btf-20261005/pin/koperation-ids.tsv,0,json,schema_source,072b381e:tools/componentizer/plan/koperation_image_ids.sh printf output (historical operation descriptors)
 i-embedded-var-btf-20261005/pin/koperation-ids.tsv,0,json,outcomes.length,0
 i-embedded-var-btf-20261005/pin/koperation-ids.tsv,0,json,small_rows.length,29
 i-embedded-var-btf-20261005/pin/koperation-ids.tsv,0,json,small_rows[0].length,2
@@ -9593,37 +9597,34 @@ i-embedded-var-btf-20261005/pin/native-symbols.tsv,0,json,schema_known,false
 i-embedded-var-btf-20261005/pin/native-symbols.tsv,0,json,schema_source,unknown
 i-embedded-var-btf-20261005/pin/native-symbols.tsv,0,json,outcomes.length,0
 i-embedded-var-btf-20261005/pin/native-symbols.tsv,0,json,small_rows.length,0
-i-embedded-var-btf-20261005/pin/services.tsv,0,json,rows,7
+i-embedded-var-btf-20261005/pin/services.tsv,0,json,rows,6
 i-embedded-var-btf-20261005/pin/services.tsv,0,json,columns.length,2
-i-embedded-var-btf-20261005/pin/services.tsv,0,json,columns[0],column_1
-i-embedded-var-btf-20261005/pin/services.tsv,0,json,columns[1],column_2
+i-embedded-var-btf-20261005/pin/services.tsv,0,json,columns[0],service
+i-embedded-var-btf-20261005/pin/services.tsv,0,json,columns[1],btf_id
 i-embedded-var-btf-20261005/pin/services.tsv,0,json,malformed_rows,0
-i-embedded-var-btf-20261005/pin/services.tsv,0,json,header_recognized,false
-i-embedded-var-btf-20261005/pin/services.tsv,0,json,schema_known,false
-i-embedded-var-btf-20261005/pin/services.tsv,0,json,schema_source,unknown
+i-embedded-var-btf-20261005/pin/services.tsv,0,json,header_recognized,true
+i-embedded-var-btf-20261005/pin/services.tsv,0,json,schema_known,true
+i-embedded-var-btf-20261005/pin/services.tsv,0,json,schema_source,named header
 i-embedded-var-btf-20261005/pin/services.tsv,0,json,outcomes.length,0
-i-embedded-var-btf-20261005/pin/services.tsv,0,json,small_rows.length,7
+i-embedded-var-btf-20261005/pin/services.tsv,0,json,small_rows.length,6
 i-embedded-var-btf-20261005/pin/services.tsv,0,json,small_rows[0].length,2
-i-embedded-var-btf-20261005/pin/services.tsv,0,json,small_rows[0][0],service
-i-embedded-var-btf-20261005/pin/services.tsv,0,json,small_rows[0][1],btf_id
+i-embedded-var-btf-20261005/pin/services.tsv,0,json,small_rows[0][0],bpf_ebpfos_component_fault
+i-embedded-var-btf-20261005/pin/services.tsv,0,json,small_rows[0][1],32960
 i-embedded-var-btf-20261005/pin/services.tsv,0,json,small_rows[1].length,2
-i-embedded-var-btf-20261005/pin/services.tsv,0,json,small_rows[1][0],bpf_ebpfos_component_fault
-i-embedded-var-btf-20261005/pin/services.tsv,0,json,small_rows[1][1],32960
+i-embedded-var-btf-20261005/pin/services.tsv,0,json,small_rows[1][0],ebpfos_component_typed_enter
+i-embedded-var-btf-20261005/pin/services.tsv,0,json,small_rows[1][1],38707
 i-embedded-var-btf-20261005/pin/services.tsv,0,json,small_rows[2].length,2
-i-embedded-var-btf-20261005/pin/services.tsv,0,json,small_rows[2][0],ebpfos_component_typed_enter
-i-embedded-var-btf-20261005/pin/services.tsv,0,json,small_rows[2][1],38707
+i-embedded-var-btf-20261005/pin/services.tsv,0,json,small_rows[2][0],ebpfos_component_typed_exit
+i-embedded-var-btf-20261005/pin/services.tsv,0,json,small_rows[2][1],38712
 i-embedded-var-btf-20261005/pin/services.tsv,0,json,small_rows[3].length,2
-i-embedded-var-btf-20261005/pin/services.tsv,0,json,small_rows[3][0],ebpfos_component_typed_exit
-i-embedded-var-btf-20261005/pin/services.tsv,0,json,small_rows[3][1],38712
+i-embedded-var-btf-20261005/pin/services.tsv,0,json,small_rows[3][0],ebpfos_component_context_export
+i-embedded-var-btf-20261005/pin/services.tsv,0,json,small_rows[3][1],38691
 i-embedded-var-btf-20261005/pin/services.tsv,0,json,small_rows[4].length,2
-i-embedded-var-btf-20261005/pin/services.tsv,0,json,small_rows[4][0],ebpfos_component_context_export
-i-embedded-var-btf-20261005/pin/services.tsv,0,json,small_rows[4][1],38691
+i-embedded-var-btf-20261005/pin/services.tsv,0,json,small_rows[4][0],ebpfos_component_context_free
+i-embedded-var-btf-20261005/pin/services.tsv,0,json,small_rows[4][1],38692
 i-embedded-var-btf-20261005/pin/services.tsv,0,json,small_rows[5].length,2
-i-embedded-var-btf-20261005/pin/services.tsv,0,json,small_rows[5][0],ebpfos_component_context_free
-i-embedded-var-btf-20261005/pin/services.tsv,0,json,small_rows[5][1],38692
-i-embedded-var-btf-20261005/pin/services.tsv,0,json,small_rows[6].length,2
-i-embedded-var-btf-20261005/pin/services.tsv,0,json,small_rows[6][0],bpf_ebpfos_component_pointer_result
-i-embedded-var-btf-20261005/pin/services.tsv,0,json,small_rows[6][1],32961
+i-embedded-var-btf-20261005/pin/services.tsv,0,json,small_rows[5][0],bpf_ebpfos_component_pointer_result
+i-embedded-var-btf-20261005/pin/services.tsv,0,json,small_rows[5][1],32961
 i-embedded-var-btf-20261005/r-c775/build.tsv,0,json,rows,1009
 i-embedded-var-btf-20261005/r-c775/build.tsv,0,json,columns.length,6
 i-embedded-var-btf-20261005/r-c775/build.tsv,0,json,columns[0],id
@@ -9995,4 +9996,3 @@ i-embedded-var-btf-20261005/r-c775/composed-outcomes.tsv,0,json,counts.first_fai
 i-embedded-var-btf-20261005/r-c775/composed-outcomes.tsv,0,json,"counts.first_failure.error: kernel-src/fs/inode.c:2106:26: in function inode_update_time void (ptr, i32, i32, ptr): only small returns supported",1
 i-embedded-var-btf-20261005/r-c775/composed-outcomes.tsv,0,json,counts.first_failure.not_exercised,2
 i-embedded-var-btf-20261005/r-c775/composed-outcomes.tsv,0,json,"counts.first_failure.error: kernel-src/fs/kernfs/inode.c:164:2: in function kernfs_refresh_inode void (ptr, ptr, ptr): only small returns supported",1
-i-embedded-var-btf-20261005/r-c775/composed-outcomes.tsv,0,json,counts.first_failure.LLVM ERROR: unimplemented opcode: 22,2

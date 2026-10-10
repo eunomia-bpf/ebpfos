@@ -25,19 +25,27 @@ Recorded command/input/tool observations:
 
 Observed results (source statements, including failed attempts):
 
+- `r-byval-scalar-20261004/twentyfive-in-group/console.log`: libbpf: prog 'ebpfos_function_entry': BPF program load failed: Permission denied
+- `r-byval-scalar-20261004/twentyfive-in-group/console.log`: libbpf: prog 'ebpfos_function_entry': failed to load: -13
 - `r-byval-scalar-20261004/twentyfive-in-group/console.log`: ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)
 - `r-byval-scalar-20261004/twentyfive-in-group/console.log`: ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
 - `r-byval-scalar-20261004/twentyfive-in-group/console.log`: libbpf: BTF loading error: -22
-- `r-byval-scalar-20261004/selection/unsupported.tsv`: counts.reason.BTF type 3423 is a by-value UNION=1
-- `r-byval-scalar-20261004/selection/unsupported.tsv`: counts.reason.BTF type 47082 is a by-value STRUCT=2
-- `r-byval-scalar-20261004/selection/unsupported.tsv`: counts.reason.init_once.15443: expected one BTF FUNC, found 0=1
+- `r-byval-scalar-20261004/selection/unsupported.tsv`: outcomes[3].reason=init_once.15443: expected one BTF FUNC, found 0
+- `r-byval-scalar-20261004.tar.gz:artifact-counts`: regular_files=6
+- `r-byval-scalar-20261004.tar.gz:artifact-counts`: member_bytes=88405
 
-The extract contains 90 observation/field/table rows from 1 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 106 observation/field/table rows from 2 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
-Inspection listed 6 regular files and read 4 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 6 regular files and read 5 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
-CSV extracts: [r-byval-scalar-20261004.tar.gz.001.csv](r-byval-scalar-20261004.tar.gz.001.csv).
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Diagnostic review streamed the retained console again. Lines 906–907 report an invalid BPF map reference and `BPF map '.data..ro_after' is referenced but wasn't created`. This failed load concerns a missing map; the experiment name does not establish a by-value argument failure. The earlier CSV had omitted the numbered diagnostic while retaining the failed load. Corrected source statements: [r-byval-scalar-20261004.tar.gz.diagnostics.csv](r-byval-scalar-20261004.tar.gz.diagnostics.csv).
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Reader inspection version: 9.
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
+
+CSV extracts: [r-byval-scalar-20261004.tar.gz.001.csv](r-byval-scalar-20261004.tar.gz.001.csv), [r-byval-scalar-20261004.tar.gz.diagnostics.csv](r-byval-scalar-20261004.tar.gz.diagnostics.csv).

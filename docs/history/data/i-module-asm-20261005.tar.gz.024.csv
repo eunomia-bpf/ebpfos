@@ -1,4 +1,11 @@
 member,line_in_preview,record,key,value
+i-module-asm-20261005/archive-manifest.json,0,json,4764.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+i-module-asm-20261005/archive-manifest.json,0,json,6343-8.log,d9e91f47f41b49d12c053371a4646ebdcc4936fa5b3f01b03c9eda80691ace36
+i-module-asm-20261005/archive-manifest.json,0,json,5951-10.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+i-module-asm-20261005/archive-manifest.json,0,json,13338-3.log,8fb12b061feff52a48ccbc024b0b76d02727dfd0bc556595000a6381f7675108
+i-module-asm-20261005/archive-manifest.json,0,json,2776-codegen.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+i-module-asm-20261005/archive-manifest.json,0,json,12233-2.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+i-module-asm-20261005/archive-manifest.json,0,json,13187-0.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 i-module-asm-20261005/archive-manifest.json,0,json,4473-5.log,36306808b56306d6379f36c0f62afac3d4a7e7f608832a2cc37b5554b1486467
 i-module-asm-20261005/archive-manifest.json,0,json,13355.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 i-module-asm-20261005/archive-manifest.json,0,json,13635-1.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
@@ -5583,3 +5590,18 @@ i-module-asm-20261005/archive-manifest.json,0,json,report/python/restored.tsv,aa
 i-module-asm-20261005/archive-manifest.json,0,json,report/python/summary.json,b3e2ab3709eaef4c32385f2507abb9be78d79f8fe58ffc3c9895b75be69d9b96
 i-module-asm-20261005/archive-manifest.json,0,json,base/report/end-to-end.tsv,de6b3a686abdda43f7d230f01e1f1596c4953a2687b76e71d6b21300bb5150b4
 i-module-asm-20261005/archive-manifest.json,0,json,base/report/summary.json,5f261d405828715d15c748d103ee17aae0c44d541e1079b6c08442ec344fbb4e
+i-module-asm-20261005.tar.gz:artifact-counts,0,json,regular_files,33142
+i-module-asm-20261005.tar.gz:artifact-counts,0,json,member_bytes,54232163
+i-module-asm-20261005.tar.gz:artifact-counts,0,json,extensions..stdout,15603
+i-module-asm-20261005.tar.gz:artifact-counts,0,json,extensions..log,15625
+i-module-asm-20261005.tar.gz:artifact-counts,0,json,extensions..json,1770
+i-module-asm-20261005.tar.gz:artifact-counts,0,json,extensions..gz,40
+i-module-asm-20261005.tar.gz:artifact-counts,0,json,extensions..tsv,23
+i-module-asm-20261005.tar.gz:artifact-counts,0,json,extensions..txt,8
+i-module-asm-20261005.tar.gz:artifact-counts,0,json,extensions..sha256,6
+i-module-asm-20261005.tar.gz:artifact-counts,0,json,extensions..h,22
+i-module-asm-20261005.tar.gz:artifact-counts,0,json,extensions.[no suffix],5
+i-module-asm-20261005.tar.gz:artifact-counts,0,json,extensions..cpp,22
+i-module-asm-20261005.tar.gz:artifact-counts,0,json,extensions..so,17
+i-module-asm-20261005.tar.gz:artifact-counts,0,json,extensions..md,1
+i-module-asm-20261005.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,17

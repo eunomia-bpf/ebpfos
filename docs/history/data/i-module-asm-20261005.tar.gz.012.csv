@@ -1,4 +1,5 @@
 member,line_in_preview,record,key,value
+i-module-asm-20261005/4630-5.log.gz,1996,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	param_get_trace_method_name	native_import
 i-module-asm-20261005/4630-5.log.gz,1997,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	param_get_trace_state	native_import
 i-module-asm-20261005/4630-5.log.gz,1998,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	param_get_uint	native_import
 i-module-asm-20261005/4630-5.log.gz,1999,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	param_get_ullong	native_import

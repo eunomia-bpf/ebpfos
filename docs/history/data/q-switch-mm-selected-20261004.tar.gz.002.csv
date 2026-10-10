@@ -1,4 +1,9 @@
 member,line_in_preview,record,key,value
+q-switch-mm-selected-20261004/run/machine-table.tsv,0,json,small_rows[737][10],0
+q-switch-mm-selected-20261004/run/machine-table.tsv,0,json,small_rows[737][11],unmapped
+q-switch-mm-selected-20261004/run/machine-table.tsv,0,json,small_rows[738].length,12
+q-switch-mm-selected-20261004/run/machine-table.tsv,0,json,small_rows[738][0],739
+q-switch-mm-selected-20261004/run/machine-table.tsv,0,json,small_rows[738][1],asm
 q-switch-mm-selected-20261004/run/machine-table.tsv,0,json,small_rows[738][2],others
 q-switch-mm-selected-20261004/run/machine-table.tsv,0,json,small_rows[738][3],bW92ICVkYjcsICQw
 q-switch-mm-selected-20261004/run/machine-table.tsv,0,json,small_rows[738][4],PXIsfntkaXJmbGFnfSx+e2Zwc3J9LH57ZmxhZ3N9
@@ -3061,3 +3066,16 @@ q-switch-mm-selected-20261004/driver.log,2,observation,text,total=1 bpf=0 verifi
 q-switch-mm-selected-20261004/driver.log,2,field,total,1
 q-switch-mm-selected-20261004/driver.log,2,field,bpf,0
 q-switch-mm-selected-20261004/driver.log,2,field,verified,0
+q-switch-mm-selected-20261004.tar.gz:artifact-counts,0,json,regular_files,77
+q-switch-mm-selected-20261004.tar.gz:artifact-counts,0,json,member_bytes,13793531
+q-switch-mm-selected-20261004.tar.gz:artifact-counts,0,json,extensions..cpp,12
+q-switch-mm-selected-20261004.tar.gz:artifact-counts,0,json,extensions..so,11
+q-switch-mm-selected-20261004.tar.gz:artifact-counts,0,json,extensions..log,36
+q-switch-mm-selected-20261004.tar.gz:artifact-counts,0,json,extensions..tsv,8
+q-switch-mm-selected-20261004.tar.gz:artifact-counts,0,json,extensions..bc,1
+q-switch-mm-selected-20261004.tar.gz:artifact-counts,0,json,extensions..py,2
+q-switch-mm-selected-20261004.tar.gz:artifact-counts,0,json,extensions..txt,3
+q-switch-mm-selected-20261004.tar.gz:artifact-counts,0,json,extensions..ll,1
+q-switch-mm-selected-20261004.tar.gz:artifact-counts,0,json,extensions.[no suffix],2
+q-switch-mm-selected-20261004.tar.gz:artifact-counts,0,json,extensions..json,1
+q-switch-mm-selected-20261004.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,11

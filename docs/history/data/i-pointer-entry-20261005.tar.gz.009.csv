@@ -1,4 +1,17 @@
 member,line_in_preview,record,key,value
+i-pointer-entry-20261005/cohort/before-fixes/host-open.tsv,0,json,small_rows[146][0],/workspaces/repository/.build/i-indirect/entry-preserved-cohort/objects/15061.o
+i-pointer-entry-20261005/cohort/before-fixes/host-open.tsv,0,json,small_rows[146][1],0
+i-pointer-entry-20261005/cohort/before-fixes/host-open.tsv,0,json,small_rows[146][2],1
+i-pointer-entry-20261005/cohort/before-fixes/host-open.tsv,0,json,small_rows[146][3],26
+i-pointer-entry-20261005/cohort/before-fixes/host-open.tsv,0,json,small_rows[146][4],24
+i-pointer-entry-20261005/cohort/before-fixes/host-open.tsv,0,json,small_rows[146][5],
+i-pointer-entry-20261005/cohort/before-fixes/host-open.tsv,0,json,small_rows[147].length,6
+i-pointer-entry-20261005/cohort/before-fixes/host-open.tsv,0,json,small_rows[147][0],/workspaces/repository/.build/i-indirect/entry-preserved-cohort/objects/15049.o
+i-pointer-entry-20261005/cohort/before-fixes/host-open.tsv,0,json,small_rows[147][1],0
+i-pointer-entry-20261005/cohort/before-fixes/host-open.tsv,0,json,small_rows[147][2],1
+i-pointer-entry-20261005/cohort/before-fixes/host-open.tsv,0,json,small_rows[147][3],26
+i-pointer-entry-20261005/cohort/before-fixes/host-open.tsv,0,json,small_rows[147][4],24
+i-pointer-entry-20261005/cohort/before-fixes/host-open.tsv,0,json,small_rows[147][5],
 i-pointer-entry-20261005/cohort/before-fixes/host-open.tsv,0,json,small_rows[148].length,6
 i-pointer-entry-20261005/cohort/before-fixes/host-open.tsv,0,json,small_rows[148][0],/workspaces/repository/.build/i-indirect/entry-preserved-cohort/objects/15071.o
 i-pointer-entry-20261005/cohort/before-fixes/host-open.tsv,0,json,small_rows[148][1],0
@@ -7417,12 +7430,3 @@ i-pointer-entry-20261005/cohort/4629-5.log.gz,47883,observation,text,indirect_ta
 i-pointer-entry-20261005/cohort/4629-5.log.gz,47884,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	power_supply_read_temp	native_import
 i-pointer-entry-20261005/cohort/4629-5.log.gz,47885,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	power_supply_uevent	native_import
 i-pointer-entry-20261005/cohort/4629-5.log.gz,47886,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	probes_open	native_import
-i-pointer-entry-20261005/cohort/4629-5.log.gz,47887,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	probes_profile_seq_show	native_import
-i-pointer-entry-20261005/cohort/4629-5.log.gz,47888,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	probes_seq_show	native_import
-i-pointer-entry-20261005/cohort/4629-5.log.gz,47889,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_dma_show	native_import
-i-pointer-entry-20261005/cohort/4629-5.log.gz,47890,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_fd_iterate	native_import
-i-pointer-entry-20261005/cohort/4629-5.log.gz,47891,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_fdinfo_iterate	native_import
-i-pointer-entry-20261005/cohort/4629-5.log.gz,47892,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_fill_super	native_import
-i-pointer-entry-20261005/cohort/4629-5.log.gz,47893,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_map_files_readdir	native_import
-i-pointer-entry-20261005/cohort/4629-5.log.gz,47894,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_map_release	native_import
-i-pointer-entry-20261005/cohort/4629-5.log.gz,47895,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_ns_dir_readdir	native_import

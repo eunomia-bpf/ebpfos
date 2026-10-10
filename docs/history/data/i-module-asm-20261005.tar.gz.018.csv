@@ -1,4 +1,16 @@
 member,line_in_preview,record,key,value
+i-module-asm-20261005/base/stock-loads.tsv,0,json,small_rows[666].length,5
+i-module-asm-20261005/base/stock-loads.tsv,0,json,small_rows[666][0],truncate_setsize
+i-module-asm-20261005/base/stock-loads.tsv,0,json,small_rows[666][1],0
+i-module-asm-20261005/base/stock-loads.tsv,0,json,small_rows[666][2],other_verifier_or_interleaved
+i-module-asm-20261005/base/stock-loads.tsv,0,json,small_rows[666][3],verifier
+i-module-asm-20261005/base/stock-loads.tsv,0,json,small_rows[666][4],14: (7b) *(u64 *)(r8 +56) = r7
+i-module-asm-20261005/base/stock-loads.tsv,0,json,small_rows[667].length,5
+i-module-asm-20261005/base/stock-loads.tsv,0,json,small_rows[667][0],try_grab_folio
+i-module-asm-20261005/base/stock-loads.tsv,0,json,small_rows[667][1],0
+i-module-asm-20261005/base/stock-loads.tsv,0,json,small_rows[667][2],other_verifier_or_interleaved
+i-module-asm-20261005/base/stock-loads.tsv,0,json,small_rows[667][3],verifier
+i-module-asm-20261005/base/stock-loads.tsv,0,json,small_rows[667][4],"30: (c3) r0 = atomic_fetch_add((u32 *)(r1 +0), r0)"
 i-module-asm-20261005/base/stock-loads.tsv,0,json,small_rows[668].length,5
 i-module-asm-20261005/base/stock-loads.tsv,0,json,small_rows[668][0],try_release_thread_stack_to_cache
 i-module-asm-20261005/base/stock-loads.tsv,0,json,small_rows[668][1],0
@@ -11759,12 +11771,3 @@ i-module-asm-20261005/base/build.tsv,0,json,small_rows[880].length,6
 i-module-asm-20261005/base/build.tsv,0,json,small_rows[880][0],11208
 i-module-asm-20261005/base/build.tsv,0,json,small_rows[880][1],truncate_inode_pages_range
 i-module-asm-20261005/base/build.tsv,0,json,small_rows[880][2],codegen
-i-module-asm-20261005/base/build.tsv,0,json,small_rows[880][3],"error: kernel-src/mm/truncate.c:0:0: in function truncate_inode_pages_range void (ptr, i64, i64, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-i-module-asm-20261005/base/build.tsv,0,json,small_rows[880][4],ebpfos_program
-i-module-asm-20261005/base/build.tsv,0,json,small_rows[880][5],
-i-module-asm-20261005/base/build.tsv,0,json,small_rows[881].length,6
-i-module-asm-20261005/base/build.tsv,0,json,small_rows[881][0],11207
-i-module-asm-20261005/base/build.tsv,0,json,small_rows[881][1],truncate_pagecache
-i-module-asm-20261005/base/build.tsv,0,json,small_rows[881][2],built
-i-module-asm-20261005/base/build.tsv,0,json,small_rows[881][3],
-i-module-asm-20261005/base/build.tsv,0,json,small_rows[881][4],ebpfos_program

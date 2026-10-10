@@ -1,4 +1,13 @@
 member,line_in_preview,record,key,value
+i-module-asm-20261005/base/build.tsv,0,json,small_rows[880][3],"error: kernel-src/mm/truncate.c:0:0: in function truncate_inode_pages_range void (ptr, i64, i64, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-module-asm-20261005/base/build.tsv,0,json,small_rows[880][4],ebpfos_program
+i-module-asm-20261005/base/build.tsv,0,json,small_rows[880][5],
+i-module-asm-20261005/base/build.tsv,0,json,small_rows[881].length,6
+i-module-asm-20261005/base/build.tsv,0,json,small_rows[881][0],11207
+i-module-asm-20261005/base/build.tsv,0,json,small_rows[881][1],truncate_pagecache
+i-module-asm-20261005/base/build.tsv,0,json,small_rows[881][2],built
+i-module-asm-20261005/base/build.tsv,0,json,small_rows[881][3],
+i-module-asm-20261005/base/build.tsv,0,json,small_rows[881][4],ebpfos_program
 i-module-asm-20261005/base/build.tsv,0,json,small_rows[881][5],/workspaces/repository/.build/m2-unified-636e/unified/objects/11207.o
 i-module-asm-20261005/base/build.tsv,0,json,small_rows[882].length,6
 i-module-asm-20261005/base/build.tsv,0,json,small_rows[882][0],11205
@@ -9580,13 +9589,3 @@ i-module-asm-20261005/base/report/end-to-end.tsv,0,json,small_rows[790][4],0
 i-module-asm-20261005/base/report/end-to-end.tsv,0,json,small_rows[791].length,5
 i-module-asm-20261005/base/report/end-to-end.tsv,0,json,small_rows[791][0],set_cred_ucounts
 i-module-asm-20261005/base/report/end-to-end.tsv,0,json,small_rows[791][1],load
-i-module-asm-20261005/base/report/end-to-end.tsv,0,json,small_rows[791][2],native_kfunc_permission
-i-module-asm-20261005/base/report/end-to-end.tsv,0,json,small_rows[791][3],calling kernel function alloc_ucounts is not allowed
-i-module-asm-20261005/base/report/end-to-end.tsv,0,json,small_rows[791][4],1
-i-module-asm-20261005/base/report/end-to-end.tsv,0,json,small_rows[792].length,5
-i-module-asm-20261005/base/report/end-to-end.tsv,0,json,small_rows[792][0],set_dumpable
-i-module-asm-20261005/base/report/end-to-end.tsv,0,json,small_rows[792][1],load
-i-module-asm-20261005/base/report/end-to-end.tsv,0,json,small_rows[792][2],instruction_at_verifier_log_end
-i-module-asm-20261005/base/report/end-to-end.tsv,0,json,small_rows[792][3],"29: (db) r0 = atomic64_cmpxchg((u64 *)(r7 +1136), r0, r1)"
-i-module-asm-20261005/base/report/end-to-end.tsv,0,json,small_rows[792][4],1
-i-module-asm-20261005/base/report/end-to-end.tsv,0,json,small_rows[793].length,5

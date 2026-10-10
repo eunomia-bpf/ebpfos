@@ -3090,6 +3090,102 @@ r-section-entry-20261004/features/feature-bits.tsv,0,json,small_rows[770].length
 r-section-entry-20261004/features/feature-bits.tsv,0,json,small_rows[770][0],767
 r-section-entry-20261004/features/feature-bits.tsv,0,json,small_rows[770][1],0
 r-section-entry-20261004/features/feature-bits.tsv,0,json,small_rows[770][2],guest
+r-section-entry-20261004/test-entry.log,3,observation,text,Ran 25 tests in 0.189s
+r-section-entry-20261004/test-entry.log,5,observation,text,OK
+r-section-entry-20261004/all-available/console.log,209,repeated_observation,occurrences,60
+r-section-entry-20261004/all-available/console.log,209,repeated_observation,last_source_line,63811
+r-section-entry-20261004/all-available/console.log,253,repeated_observation,occurrences,4
+r-section-entry-20261004/all-available/console.log,253,repeated_observation,last_source_line,63582
+r-section-entry-20261004/all-available/console.log,256,repeated_observation,occurrences,60
+r-section-entry-20261004/all-available/console.log,256,repeated_observation,last_source_line,64084
+r-section-entry-20261004/all-available/console.log,257,repeated_observation,occurrences,90
+r-section-entry-20261004/all-available/console.log,257,repeated_observation,last_source_line,64217
+r-section-entry-20261004/all-available/console.log,258,repeated_observation,occurrences,90
+r-section-entry-20261004/all-available/console.log,258,repeated_observation,last_source_line,64218
+r-section-entry-20261004/all-available/console.log,477,repeated_observation,occurrences,5
+r-section-entry-20261004/all-available/console.log,477,repeated_observation,last_source_line,63803
+r-section-entry-20261004/all-available/console.log,654,repeated_observation,occurrences,3
+r-section-entry-20261004/all-available/console.log,654,repeated_observation,last_source_line,63980
+r-section-entry-20261004/all-available/console.log,1213,repeated_observation,occurrences,4
+r-section-entry-20261004/all-available/console.log,1213,repeated_observation,last_source_line,62783
+r-section-entry-20261004/all-available/console.log,1214,repeated_observation,occurrences,2
+r-section-entry-20261004/all-available/console.log,1214,repeated_observation,last_source_line,32166
+r-section-entry-20261004/all-available/console.log,1456,repeated_observation,occurrences,2
+r-section-entry-20261004/all-available/console.log,1456,repeated_observation,last_source_line,63530
+r-section-entry-20261004/all-available/console.log,1463,repeated_observation,occurrences,2
+r-section-entry-20261004/all-available/console.log,1463,repeated_observation,last_source_line,36423
+r-section-entry-20261004/all-available/console.log,1701,repeated_observation,occurrences,2
+r-section-entry-20261004/all-available/console.log,1701,repeated_observation,last_source_line,37726
+r-section-entry-20261004/all-available/console.log,1991,repeated_observation,occurrences,2
+r-section-entry-20261004/all-available/console.log,1991,repeated_observation,last_source_line,46598
+r-section-entry-20261004/all-available/console.log,2229,repeated_observation,occurrences,4
+r-section-entry-20261004/all-available/console.log,2229,repeated_observation,last_source_line,62297
+r-section-entry-20261004/all-available/console.log,3426,repeated_observation,occurrences,14
+r-section-entry-20261004/all-available/console.log,3426,repeated_observation,last_source_line,24829
+r-section-entry-20261004/all-available/console.log,6914,repeated_observation,occurrences,2
+r-section-entry-20261004/all-available/console.log,6914,repeated_observation,last_source_line,34058
+r-section-entry-20261004/all-available/console.log,6915,repeated_observation,occurrences,3
+r-section-entry-20261004/all-available/console.log,6915,repeated_observation,last_source_line,60936
+r-section-entry-20261004/all-available/console.log,7613,repeated_observation,occurrences,8
+r-section-entry-20261004/all-available/console.log,7613,repeated_observation,last_source_line,64388
+r-section-entry-20261004/all-available/console.log,7614,repeated_observation,occurrences,8
+r-section-entry-20261004/all-available/console.log,7614,repeated_observation,last_source_line,64389
+r-section-entry-20261004/all-available/console.log,7771,repeated_observation,occurrences,2
+r-section-entry-20261004/all-available/console.log,7771,repeated_observation,last_source_line,43582
+r-section-entry-20261004/all-available/console.log,7897,repeated_observation,occurrences,5
+r-section-entry-20261004/all-available/console.log,7897,repeated_observation,last_source_line,58779
+r-section-entry-20261004/all-available/console.log,8069,repeated_observation,occurrences,3
+r-section-entry-20261004/all-available/console.log,8069,repeated_observation,last_source_line,43897
+r-section-entry-20261004/all-available/console.log,8200,repeated_observation,occurrences,4
+r-section-entry-20261004/all-available/console.log,8200,repeated_observation,last_source_line,64211
+r-section-entry-20261004/all-available/console.log,8920,repeated_observation,occurrences,3
+r-section-entry-20261004/all-available/console.log,8920,repeated_observation,last_source_line,16849
+r-section-entry-20261004/all-available/console.log,9598,repeated_observation,occurrences,5
+r-section-entry-20261004/all-available/console.log,9598,repeated_observation,last_source_line,62784
+r-section-entry-20261004/all-available/console.log,9968,repeated_observation,occurrences,2
+r-section-entry-20261004/all-available/console.log,9968,repeated_observation,last_source_line,35982
+r-section-entry-20261004/all-available/console.log,10300,repeated_observation,occurrences,3
+r-section-entry-20261004/all-available/console.log,10300,repeated_observation,last_source_line,62296
+r-section-entry-20261004/all-available/console.log,10301,repeated_observation,occurrences,3
+r-section-entry-20261004/all-available/console.log,10301,repeated_observation,last_source_line,26054
+r-section-entry-20261004/all-available/console.log,12915,repeated_observation,occurrences,4
+r-section-entry-20261004/all-available/console.log,12915,repeated_observation,last_source_line,25638
+r-section-entry-20261004/all-available/console.log,13793,repeated_observation,occurrences,2
+r-section-entry-20261004/all-available/console.log,13793,repeated_observation,last_source_line,56862
+r-section-entry-20261004/all-available/console.log,13794,repeated_observation,occurrences,2
+r-section-entry-20261004/all-available/console.log,13794,repeated_observation,last_source_line,45488
+r-section-entry-20261004/all-available/console.log,16357,repeated_observation,occurrences,3
+r-section-entry-20261004/all-available/console.log,16357,repeated_observation,last_source_line,41657
+r-section-entry-20261004/all-available/console.log,20919,repeated_observation,occurrences,3
+r-section-entry-20261004/all-available/console.log,20919,repeated_observation,last_source_line,45075
+r-section-entry-20261004/all-available/console.log,30424,repeated_observation,occurrences,2
+r-section-entry-20261004/all-available/console.log,30424,repeated_observation,last_source_line,32180
+r-section-entry-20261004/all-available/console.log,31792,repeated_observation,occurrences,2
+r-section-entry-20261004/all-available/console.log,31792,repeated_observation,last_source_line,58604
+r-section-entry-20261004/all-available/console.log,34966,repeated_observation,occurrences,3
+r-section-entry-20261004/all-available/console.log,34966,repeated_observation,last_source_line,58778
+r-section-entry-20261004/all-available/console.log,36180,repeated_observation,occurrences,4
+r-section-entry-20261004/all-available/console.log,36180,repeated_observation,last_source_line,56487
+r-section-entry-20261004/all-available/console.log,36417,repeated_observation,occurrences,2
+r-section-entry-20261004/all-available/console.log,36417,repeated_observation,last_source_line,64380
+r-section-entry-20261004/all-available/console.log,38211,repeated_observation,occurrences,2
+r-section-entry-20261004/all-available/console.log,38211,repeated_observation,last_source_line,38403
+r-section-entry-20261004/all-available/console.log,43394,repeated_observation,occurrences,2
+r-section-entry-20261004/all-available/console.log,43394,repeated_observation,last_source_line,56988
+r-section-entry-20261004/all-available/console.log,43665,repeated_observation,occurrences,2
+r-section-entry-20261004/all-available/console.log,43665,repeated_observation,last_source_line,43669
+r-section-entry-20261004/all-available/console.log,44217,repeated_observation,occurrences,2
+r-section-entry-20261004/all-available/console.log,44217,repeated_observation,last_source_line,53914
+r-section-entry-20261004/all-available/console.log,48053,repeated_observation,occurrences,3
+r-section-entry-20261004/all-available/console.log,48053,repeated_observation,last_source_line,49881
+r-section-entry-20261004/all-available/console.log,53915,repeated_observation,occurrences,3
+r-section-entry-20261004/all-available/console.log,53915,repeated_observation,last_source_line,57551
+r-section-entry-20261004/all-available/console.log,57828,repeated_observation,occurrences,2
+r-section-entry-20261004/all-available/console.log,57828,repeated_observation,last_source_line,58646
+r-section-entry-20261004/all-available/console.log,58179,repeated_observation,occurrences,2
+r-section-entry-20261004/all-available/console.log,58179,repeated_observation,last_source_line,58278
+r-section-entry-20261004/all-available/console.log,61189,repeated_observation,occurrences,2
+r-section-entry-20261004/all-available/console.log,61189,repeated_observation,last_source_line,61916
 r-section-entry-20261004/all-available/console.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #14 SMP PREEMPT Sun Oct  4 22:34:48 UTC 2026"
 r-section-entry-20261004/all-available/console.log,160,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
 r-section-entry-20261004/all-available/console.log,162,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
@@ -3102,228 +3198,126 @@ r-section-entry-20261004/all-available/console.log,257,observation,text,libbpf: 
 r-section-entry-20261004/all-available/console.log,258,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,259,observation,text,libbpf: failed to load object '/opt/__anon_vma_interval_tree_augment_rotate.o'
 r-section-entry-20261004/all-available/console.log,477,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-r-section-entry-20261004/all-available/console.log,485,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/all-available/console.log,654,observation,text,[89] STRUCT ebpfos_indirect_result size=8 vlen=2
 r-section-entry-20261004/all-available/console.log,654,field,size,8
 r-section-entry-20261004/all-available/console.log,654,field,vlen,2
 r-section-entry-20261004/all-available/console.log,1027,observation,text,[90] FUNC __anon_vma_prepare type_id=87 Invalid arg#2
 r-section-entry-20261004/all-available/console.log,1027,field,type_id,87
-r-section-entry-20261004/all-available/console.log,1030,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,1031,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,1032,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,1033,observation,text,libbpf: failed to load object '/opt/__anon_vma_prepare.o'
 r-section-entry-20261004/all-available/console.log,1213,observation,text,calling kernel function kmem_cache_alloc_noprof is not allowed
 r-section-entry-20261004/all-available/console.log,1214,observation,text,processed 29 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-r-section-entry-20261004/all-available/console.log,1222,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/all-available/console.log,1266,observation,text,[30] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
 r-section-entry-20261004/all-available/console.log,1266,field,type_id,0
 r-section-entry-20261004/all-available/console.log,1266,field,linkage,1
-r-section-entry-20261004/all-available/console.log,1269,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,1270,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,1271,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,1272,observation,text,libbpf: failed to load object '/opt/__file_ref_put.o'
 r-section-entry-20261004/all-available/console.log,1455,observation,text,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8
 r-section-entry-20261004/all-available/console.log,1456,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
 r-section-entry-20261004/all-available/console.log,1463,observation,text,libbpf: failed to find BTF for extern 'phys_base': -2
-r-section-entry-20261004/all-available/console.log,1469,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/all-available/console.log,1701,observation,text,[116] STRUCT ebpfos_indirect_result size=16 vlen=2
 r-section-entry-20261004/all-available/console.log,1701,field,size,16
 r-section-entry-20261004/all-available/console.log,1701,field,vlen,2
 r-section-entry-20261004/all-available/console.log,1824,observation,text,[117] FUNC __hrtimer_get_next_event type_id=114 Invalid arg#3
 r-section-entry-20261004/all-available/console.log,1824,field,type_id,114
-r-section-entry-20261004/all-available/console.log,1827,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,1828,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,1829,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,1830,observation,text,libbpf: failed to load object '/opt/__hrtimer_get_next_event.o'
 r-section-entry-20261004/all-available/console.log,1990,observation,text,calling kernel function hrtimer_bases_first is not allowed
 r-section-entry-20261004/all-available/console.log,1991,observation,text,processed 43 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-r-section-entry-20261004/all-available/console.log,1999,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,2000,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,2001,observation,text,libbpf: failed to load object '/opt/__hrtimer_setup.o'
 r-section-entry-20261004/all-available/console.log,2229,observation,text,processed 24 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-r-section-entry-20261004/all-available/console.log,2237,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/all-available/console.log,2438,observation,text,[101] STRUCT ebpfos_indirect_result size=4 vlen=1
 r-section-entry-20261004/all-available/console.log,2438,field,size,4
 r-section-entry-20261004/all-available/console.log,2438,field,vlen,1
 r-section-entry-20261004/all-available/console.log,2589,observation,text,[102] FUNC __kmem_cache_free_bulk type_id=99 Invalid arg#4
 r-section-entry-20261004/all-available/console.log,2589,field,type_id,99
-r-section-entry-20261004/all-available/console.log,2592,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,2593,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,2594,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,2595,observation,text,libbpf: failed to load object '/opt/__kmem_cache_free_bulk.o'
 r-section-entry-20261004/all-available/console.log,2763,observation,text,calling kernel function build_detached_freelist is not allowed
 r-section-entry-20261004/all-available/console.log,2764,observation,text,processed 46 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-r-section-entry-20261004/all-available/console.log,2772,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/all-available/console.log,2831,observation,text,[37] STRUCT ebpfos_indirect_result size=8 vlen=2
 r-section-entry-20261004/all-available/console.log,2831,field,size,8
 r-section-entry-20261004/all-available/console.log,2831,field,vlen,2
 r-section-entry-20261004/all-available/console.log,2917,observation,text,[38] FUNC __legitimize_mnt type_id=35 Invalid arg#3
 r-section-entry-20261004/all-available/console.log,2917,field,type_id,35
-r-section-entry-20261004/all-available/console.log,2920,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,2921,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,2922,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,2923,observation,text,libbpf: failed to load object '/opt/__legitimize_mnt.o'
-r-section-entry-20261004/all-available/console.log,3126,observation,text,processed 24 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-r-section-entry-20261004/all-available/console.log,3135,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/all-available/console.log,3426,observation,text,timeout type_id=23 bits_offset=128
 r-section-entry-20261004/all-available/console.log,3426,field,type_id,23
 r-section-entry-20261004/all-available/console.log,3426,field,bits_offset,128
-r-section-entry-20261004/all-available/console.log,4484,observation,text,timeout type_id=23 bits_offset=128
-r-section-entry-20261004/all-available/console.log,4484,field,type_id,23
-r-section-entry-20261004/all-available/console.log,4484,field,bits_offset,128
 r-section-entry-20261004/all-available/console.log,5301,observation,text,[625] STRUCT ebpfos_indirect_result size=8 vlen=2
 r-section-entry-20261004/all-available/console.log,5301,field,size,8
 r-section-entry-20261004/all-available/console.log,5301,field,vlen,2
-r-section-entry-20261004/all-available/console.log,5726,observation,text,timeout type_id=23 bits_offset=128
-r-section-entry-20261004/all-available/console.log,5726,field,type_id,23
-r-section-entry-20261004/all-available/console.log,5726,field,bits_offset,128
 r-section-entry-20261004/all-available/console.log,6786,observation,text,[626] FUNC __ptrace_may_access type_id=623 Invalid arg#3
 r-section-entry-20261004/all-available/console.log,6786,field,type_id,623
-r-section-entry-20261004/all-available/console.log,6789,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,6790,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,6791,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,6792,observation,text,libbpf: failed to load object '/opt/__ptrace_may_access.o'
 r-section-entry-20261004/all-available/console.log,6914,observation,text,"R8 pointer arithmetic on rcu_ptr_or_null_ prohibited, null-check it first"
 r-section-entry-20261004/all-available/console.log,6915,observation,text,processed 39 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-r-section-entry-20261004/all-available/console.log,6923,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/all-available/console.log,7136,observation,text,[91] STRUCT ebpfos_indirect_result size=4 vlen=1
 r-section-entry-20261004/all-available/console.log,7136,field,size,4
 r-section-entry-20261004/all-available/console.log,7136,field,vlen,1
 r-section-entry-20261004/all-available/console.log,7286,observation,text,[92] FUNC __sigqueue_free type_id=89 Invalid arg#2
 r-section-entry-20261004/all-available/console.log,7286,field,type_id,89
-r-section-entry-20261004/all-available/console.log,7289,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,7290,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,7291,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,7292,observation,text,libbpf: failed to load object '/opt/__sigqueue_free.o'
 r-section-entry-20261004/all-available/console.log,7506,observation,text,calling kernel function do_dec_rlimit_put_ucounts is not allowed
 r-section-entry-20261004/all-available/console.log,7507,observation,text,processed 31 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-r-section-entry-20261004/all-available/console.log,7529,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/all-available/console.log,7604,observation,text,[24] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
 r-section-entry-20261004/all-available/console.log,7604,field,type_id,0
 r-section-entry-20261004/all-available/console.log,7604,field,linkage,1
-r-section-entry-20261004/all-available/console.log,7607,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
 r-section-entry-20261004/all-available/console.log,7613,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EINVAL
 r-section-entry-20261004/all-available/console.log,7614,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EINVAL
 r-section-entry-20261004/all-available/console.log,7615,observation,text,libbpf: failed to load object '/opt/__zone_watermark_ok.o'
 r-section-entry-20261004/all-available/console.log,7771,observation,text,math between trusted_ptr_ pointer and register with unbounded min value is not allowed
 r-section-entry-20261004/all-available/console.log,7772,observation,text,processed 34 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-r-section-entry-20261004/all-available/console.log,7780,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,7781,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,7782,observation,text,libbpf: failed to load object '/opt/_raw_read_unlock.o'
 r-section-entry-20261004/all-available/console.log,7897,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-r-section-entry-20261004/all-available/console.log,7905,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,7906,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,7907,observation,text,libbpf: failed to load object '/opt/_raw_spin_trylock.o'
 r-section-entry-20261004/all-available/console.log,8069,observation,text,processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-r-section-entry-20261004/all-available/console.log,8077,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,8078,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,8079,observation,text,libbpf: failed to load object '/opt/_raw_spin_unlock.o'
-r-section-entry-20261004/all-available/console.log,8194,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
 r-section-entry-20261004/all-available/console.log,8200,observation,text,libbpf: failed to find BTF for extern 'jiffies': -2
-r-section-entry-20261004/all-available/console.log,8206,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/all-available/console.log,8529,observation,text,[154] STRUCT ebpfos_indirect_result size=4 vlen=1
 r-section-entry-20261004/all-available/console.log,8529,field,size,4
 r-section-entry-20261004/all-available/console.log,8529,field,vlen,1
 r-section-entry-20261004/all-available/console.log,8705,observation,text,[155] FUNC anon_pipe_put_page type_id=152 Invalid arg#3
 r-section-entry-20261004/all-available/console.log,8705,field,type_id,152
-r-section-entry-20261004/all-available/console.log,8708,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,8709,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,8710,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,8711,observation,text,libbpf: failed to load object '/opt/anon_pipe_buf_release.o'
 r-section-entry-20261004/all-available/console.log,8919,observation,text,R4 bitwise operator &= on pointer prohibited
 r-section-entry-20261004/all-available/console.log,8920,observation,text,processed 27 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-r-section-entry-20261004/all-available/console.log,8928,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/all-available/console.log,9101,observation,text,[93] STRUCT ebpfos_indirect_result size=8 vlen=2
 r-section-entry-20261004/all-available/console.log,9101,field,size,8
 r-section-entry-20261004/all-available/console.log,9101,field,vlen,2
 r-section-entry-20261004/all-available/console.log,9408,observation,text,[94] FUNC anon_vma_fork type_id=91 Invalid arg#3
 r-section-entry-20261004/all-available/console.log,9408,field,type_id,91
-r-section-entry-20261004/all-available/console.log,9411,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,9412,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,9413,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,9414,observation,text,libbpf: failed to load object '/opt/anon_vma_fork.o'
 r-section-entry-20261004/all-available/console.log,9598,observation,text,processed 26 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-r-section-entry-20261004/all-available/console.log,9611,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,9612,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,9613,observation,text,libbpf: failed to load object '/opt/avg_vruntime.o'
 r-section-entry-20261004/all-available/console.log,9770,observation,text,processed 56 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-r-section-entry-20261004/all-available/console.log,9781,observation,text,libbpf: failed to find BTF for extern 'jiffies': -2
-r-section-entry-20261004/all-available/console.log,9803,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,9804,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,9805,observation,text,libbpf: failed to load object '/opt/cap_task_prctl.o'
 r-section-entry-20261004/all-available/console.log,9967,observation,text,R5 invalid mem access 'rcu_ptr_or_null_'
 r-section-entry-20261004/all-available/console.log,9968,observation,text,processed 55 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-r-section-entry-20261004/all-available/console.log,9976,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,9977,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,9978,observation,text,libbpf: failed to load object '/opt/chacha_block_generic.o'
 r-section-entry-20261004/all-available/console.log,10051,observation,text,processed 432 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
-r-section-entry-20261004/all-available/console.log,10059,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,10060,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,10061,observation,text,libbpf: failed to load object '/opt/chacha_permute.o'
 r-section-entry-20261004/all-available/console.log,10115,observation,text,processed 339 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-r-section-entry-20261004/all-available/console.log,10123,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,10124,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,10125,observation,text,libbpf: failed to load object '/opt/change_protection.o'
 r-section-entry-20261004/all-available/console.log,10300,observation,text,calling kernel function bpf_ebpfos_effect_fatal_bug is not allowed
 r-section-entry-20261004/all-available/console.log,10301,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-r-section-entry-20261004/all-available/console.log,10309,observation,text,libbpf: BTF loading error: -EINVAL
-r-section-entry-20261004/all-available/console.log,10478,observation,text,[89] STRUCT ebpfos_indirect_result size=8 vlen=2
-r-section-entry-20261004/all-available/console.log,10478,field,size,8
-r-section-entry-20261004/all-available/console.log,10478,field,vlen,2
 r-section-entry-20261004/all-available/console.log,10574,observation,text,[90] FUNC check_vma_flags type_id=87 Invalid arg#3
 r-section-entry-20261004/all-available/console.log,10574,field,type_id,87
-r-section-entry-20261004/all-available/console.log,10577,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,10578,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,10579,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,10580,observation,text,libbpf: failed to load object '/opt/check_vma_flags.o'
 r-section-entry-20261004/all-available/console.log,10743,observation,text,calling kernel function vma_needs_dirty_tracking is not allowed
 r-section-entry-20261004/all-available/console.log,10744,observation,text,processed 44 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
-r-section-entry-20261004/all-available/console.log,10757,observation,text,libbpf: BTF loading error: -EINVAL
-r-section-entry-20261004/all-available/console.log,11048,observation,text,timeout type_id=23 bits_offset=128
-r-section-entry-20261004/all-available/console.log,11048,field,type_id,23
-r-section-entry-20261004/all-available/console.log,11048,field,bits_offset,128
-r-section-entry-20261004/all-available/console.log,12106,observation,text,timeout type_id=23 bits_offset=128
-r-section-entry-20261004/all-available/console.log,12106,field,type_id,23
-r-section-entry-20261004/all-available/console.log,12106,field,bits_offset,128
 r-section-entry-20261004/all-available/console.log,12915,observation,text,[617] STRUCT ebpfos_indirect_result size=8 vlen=2
 r-section-entry-20261004/all-available/console.log,12915,field,size,8
 r-section-entry-20261004/all-available/console.log,12915,field,vlen,2
 r-section-entry-20261004/all-available/console.log,13192,observation,text,[618] FUNC copy_files type_id=615 Invalid arg#4
 r-section-entry-20261004/all-available/console.log,13192,field,type_id,615
-r-section-entry-20261004/all-available/console.log,13195,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,13196,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,13197,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,13198,observation,text,libbpf: failed to load object '/opt/copy_files.o'
-r-section-entry-20261004/all-available/console.log,13411,observation,text,processed 27 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-r-section-entry-20261004/all-available/console.log,13419,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,13420,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,13421,observation,text,libbpf: failed to load object '/opt/copy_from_kernel_nofault.o'
 r-section-entry-20261004/all-available/console.log,13614,observation,text,calling kernel function bpf_ebpfos_effect_cpu_feature is not allowed
 r-section-entry-20261004/all-available/console.log,13615,observation,text,processed 25 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-r-section-entry-20261004/all-available/console.log,13623,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,13624,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,13625,observation,text,libbpf: failed to load object '/opt/copy_from_kernel_nofault_allowed.o'
 r-section-entry-20261004/all-available/console.log,13793,observation,text,"R2 pointer arithmetic on scalar_or_null prohibited, null-check it first"
 r-section-entry-20261004/all-available/console.log,13794,observation,text,processed 13 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-r-section-entry-20261004/all-available/console.log,13802,observation,text,libbpf: BTF loading error: -EINVAL
-r-section-entry-20261004/all-available/console.log,14093,observation,text,timeout type_id=23 bits_offset=128
-r-section-entry-20261004/all-available/console.log,14093,field,type_id,23
-r-section-entry-20261004/all-available/console.log,14093,field,bits_offset,128
-r-section-entry-20261004/all-available/console.log,15151,observation,text,timeout type_id=23 bits_offset=128
-r-section-entry-20261004/all-available/console.log,15151,field,type_id,23
-r-section-entry-20261004/all-available/console.log,15151,field,bits_offset,128
-r-section-entry-20261004/all-available/console.log,15960,observation,text,[617] STRUCT ebpfos_indirect_result size=8 vlen=2
-r-section-entry-20261004/all-available/console.log,15960,field,size,8
-r-section-entry-20261004/all-available/console.log,15960,field,vlen,2
 r-section-entry-20261004/all-available/console.log,16162,observation,text,[618] FUNC copy_fs type_id=615 Invalid arg#3
 r-section-entry-20261004/all-available/console.log,16162,field,type_id,615
-r-section-entry-20261004/all-available/console.log,16165,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,16166,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,16167,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,16168,observation,text,libbpf: failed to load object '/opt/copy_fs.o'
 r-section-entry-20261004/all-available/console.log,16357,observation,text,calling kernel function _raw_spin_lock is not allowed
-r-section-entry-20261004/all-available/console.log,16358,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-r-section-entry-20261004/all-available/console.log,16366,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/all-available/console.log,16452,observation,text,[48] FUNC ebpfos_function_result_ptr type_id=47
 r-section-entry-20261004/all-available/console.log,16452,field,type_id,47
 r-section-entry-20261004/all-available/console.log,16454,observation,text,[50] FUNC bpf_ebpfos_function_result_dae32a388e07 type_id=49
@@ -3333,88 +3327,34 @@ r-section-entry-20261004/all-available/console.log,16507,field,size,16
 r-section-entry-20261004/all-available/console.log,16507,field,vlen,2
 r-section-entry-20261004/all-available/console.log,16650,observation,text,[80] FUNC copy_fs_struct type_id=77 Invalid arg#2
 r-section-entry-20261004/all-available/console.log,16650,field,type_id,77
-r-section-entry-20261004/all-available/console.log,16653,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,16654,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,16655,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,16656,observation,text,libbpf: failed to load object '/opt/copy_fs_struct.o'
 r-section-entry-20261004/all-available/console.log,16799,observation,text,116: .12....... (85) call bpf_ebpfos_function_result_dae32a388e07#30253
-r-section-entry-20261004/all-available/console.log,16848,observation,text,calling kernel function kmem_cache_alloc_noprof is not allowed
-r-section-entry-20261004/all-available/console.log,16849,observation,text,processed 27 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-r-section-entry-20261004/all-available/console.log,16857,observation,text,libbpf: BTF loading error: -EINVAL
-r-section-entry-20261004/all-available/console.log,17148,observation,text,timeout type_id=23 bits_offset=128
-r-section-entry-20261004/all-available/console.log,17148,field,type_id,23
-r-section-entry-20261004/all-available/console.log,17148,field,bits_offset,128
-r-section-entry-20261004/all-available/console.log,18206,observation,text,timeout type_id=23 bits_offset=128
-r-section-entry-20261004/all-available/console.log,18206,field,type_id,23
-r-section-entry-20261004/all-available/console.log,18206,field,bits_offset,128
-r-section-entry-20261004/all-available/console.log,19015,observation,text,[617] STRUCT ebpfos_indirect_result size=8 vlen=2
-r-section-entry-20261004/all-available/console.log,19015,field,size,8
-r-section-entry-20261004/all-available/console.log,19015,field,vlen,2
-r-section-entry-20261004/all-available/console.log,19533,observation,text,timeout type_id=23 bits_offset=128
-r-section-entry-20261004/all-available/console.log,19533,field,type_id,23
-r-section-entry-20261004/all-available/console.log,19533,field,bits_offset,128
 r-section-entry-20261004/all-available/console.log,20725,observation,text,[618] FUNC copy_mm type_id=615 Invalid arg#3
 r-section-entry-20261004/all-available/console.log,20725,field,type_id,615
-r-section-entry-20261004/all-available/console.log,20728,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,20729,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,20730,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,20731,observation,text,libbpf: failed to load object '/opt/copy_mm.o'
 r-section-entry-20261004/all-available/console.log,20919,observation,text,processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-r-section-entry-20261004/all-available/console.log,20927,observation,text,libbpf: BTF loading error: -EINVAL
-r-section-entry-20261004/all-available/console.log,21218,observation,text,timeout type_id=23 bits_offset=128
-r-section-entry-20261004/all-available/console.log,21218,field,type_id,23
-r-section-entry-20261004/all-available/console.log,21218,field,bits_offset,128
-r-section-entry-20261004/all-available/console.log,22276,observation,text,timeout type_id=23 bits_offset=128
-r-section-entry-20261004/all-available/console.log,22276,field,type_id,23
-r-section-entry-20261004/all-available/console.log,22276,field,bits_offset,128
 r-section-entry-20261004/all-available/console.log,23085,observation,text,[617] STRUCT ebpfos_indirect_result size=4 vlen=1
 r-section-entry-20261004/all-available/console.log,23085,field,size,4
 r-section-entry-20261004/all-available/console.log,23085,field,vlen,1
 r-section-entry-20261004/all-available/console.log,23286,observation,text,[618] FUNC copy_oom_score_adj type_id=615 Invalid arg#3
 r-section-entry-20261004/all-available/console.log,23286,field,type_id,615
-r-section-entry-20261004/all-available/console.log,23289,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,23290,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,23291,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,23292,observation,text,libbpf: failed to load object '/opt/copy_oom_score_adj.o'
 r-section-entry-20261004/all-available/console.log,23471,observation,text,calling kernel function __mutex_lock_slowpath is not allowed
-r-section-entry-20261004/all-available/console.log,23472,observation,text,processed 39 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-r-section-entry-20261004/all-available/console.log,23480,observation,text,libbpf: BTF loading error: -EINVAL
-r-section-entry-20261004/all-available/console.log,23771,observation,text,timeout type_id=23 bits_offset=128
-r-section-entry-20261004/all-available/console.log,23771,field,type_id,23
-r-section-entry-20261004/all-available/console.log,23771,field,bits_offset,128
-r-section-entry-20261004/all-available/console.log,24829,observation,text,timeout type_id=23 bits_offset=128
-r-section-entry-20261004/all-available/console.log,24829,field,type_id,23
-r-section-entry-20261004/all-available/console.log,24829,field,bits_offset,128
-r-section-entry-20261004/all-available/console.log,25638,observation,text,[617] STRUCT ebpfos_indirect_result size=8 vlen=2
-r-section-entry-20261004/all-available/console.log,25638,field,size,8
-r-section-entry-20261004/all-available/console.log,25638,field,vlen,2
 r-section-entry-20261004/all-available/console.log,25877,observation,text,[618] FUNC copy_signal type_id=615 Invalid arg#3
 r-section-entry-20261004/all-available/console.log,25877,field,type_id,615
-r-section-entry-20261004/all-available/console.log,25880,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,25881,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,25882,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,25883,observation,text,libbpf: failed to load object '/opt/copy_signal.o'
-r-section-entry-20261004/all-available/console.log,26053,observation,text,calling kernel function kmem_cache_alloc_noprof is not allowed
-r-section-entry-20261004/all-available/console.log,26054,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-r-section-entry-20261004/all-available/console.log,26062,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/all-available/console.log,26199,observation,text,[63] STRUCT ebpfos_indirect_result size=8 vlen=2
 r-section-entry-20261004/all-available/console.log,26199,field,size,8
 r-section-entry-20261004/all-available/console.log,26199,field,vlen,2
 r-section-entry-20261004/all-available/console.log,26348,observation,text,[64] FUNC copy_strings type_id=61 Invalid arg#4
 r-section-entry-20261004/all-available/console.log,26348,field,type_id,61
-r-section-entry-20261004/all-available/console.log,26351,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,26352,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,26353,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,26354,observation,text,libbpf: failed to load object '/opt/copy_strings.o'
 r-section-entry-20261004/all-available/console.log,26474,observation,text,calling kernel function strnlen_user is not allowed
 r-section-entry-20261004/all-available/console.log,26475,observation,text,processed 84 insns (limit 1000000) max_states_per_insn 1 total_states 7 peak_states 7 mark_read 0
-r-section-entry-20261004/all-available/console.log,26483,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,26484,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,26485,observation,text,libbpf: failed to load object '/opt/count_mounts.o'
 r-section-entry-20261004/all-available/console.log,26641,observation,text,R5 is ptr_list_head invalid negative access: off=-16
 r-section-entry-20261004/all-available/console.log,26641,field,off,-16
 r-section-entry-20261004/all-available/console.log,26642,observation,text,processed 65 insns (limit 1000000) max_states_per_insn 1 total_states 7 peak_states 7 mark_read 0
-r-section-entry-20261004/all-available/console.log,26650,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/all-available/console.log,26811,observation,text,[87] FUNC ebpfos_function_result_ptr type_id=86
 r-section-entry-20261004/all-available/console.log,26811,field,type_id,86
 r-section-entry-20261004/all-available/console.log,26813,observation,text,[89] FUNC bpf_ebpfos_function_result_5dfb039dbaf6 type_id=88
@@ -3424,26 +3364,16 @@ r-section-entry-20261004/all-available/console.log,26933,field,size,16
 r-section-entry-20261004/all-available/console.log,26933,field,vlen,2
 r-section-entry-20261004/all-available/console.log,27568,observation,text,[150] FUNC d_alloc type_id=147 Invalid arg#3
 r-section-entry-20261004/all-available/console.log,27568,field,type_id,147
-r-section-entry-20261004/all-available/console.log,27571,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,27572,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,27573,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,27574,observation,text,libbpf: failed to load object '/opt/d_alloc.o'
 r-section-entry-20261004/all-available/console.log,27700,observation,text,95: .12....... (85) call bpf_ebpfos_function_result_5dfb039dbaf6#30247
 r-section-entry-20261004/all-available/console.log,27766,observation,text,calling kernel function __d_alloc is not allowed
 r-section-entry-20261004/all-available/console.log,27767,observation,text,processed 33 insns (limit 1000000) max_states_per_insn 1 total_states 3 peak_states 3 mark_read 0
-r-section-entry-20261004/all-available/console.log,27780,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/all-available/console.log,28400,observation,text,[264] STRUCT ebpfos_indirect_result size=4 vlen=1
 r-section-entry-20261004/all-available/console.log,28400,field,size,4
 r-section-entry-20261004/all-available/console.log,28400,field,vlen,1
 r-section-entry-20261004/all-available/console.log,28695,observation,text,[265] FUNC d_instantiate type_id=262 Invalid arg#3
 r-section-entry-20261004/all-available/console.log,28695,field,type_id,262
-r-section-entry-20261004/all-available/console.log,28698,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,28699,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,28700,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,28701,observation,text,libbpf: failed to load object '/opt/d_instantiate.o'
-r-section-entry-20261004/all-available/console.log,28893,observation,text,calling kernel function bpf_ebpfos_effect_fatal_bug is not allowed
-r-section-entry-20261004/all-available/console.log,28894,observation,text,processed 26 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-r-section-entry-20261004/all-available/console.log,28907,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/all-available/console.log,29431,observation,text,[220] FUNC ebpfos_function_result_ptr type_id=219
 r-section-entry-20261004/all-available/console.log,29431,field,type_id,219
 r-section-entry-20261004/all-available/console.log,29433,observation,text,[222] FUNC bpf_ebpfos_function_result_6c586fb41aa1 type_id=221
@@ -3453,67 +3383,42 @@ r-section-entry-20261004/all-available/console.log,29789,field,size,16
 r-section-entry-20261004/all-available/console.log,29789,field,vlen,2
 r-section-entry-20261004/all-available/console.log,30414,observation,text,[385] FUNC d_splice_alias_ops type_id=382 Invalid arg#4
 r-section-entry-20261004/all-available/console.log,30414,field,type_id,382
-r-section-entry-20261004/all-available/console.log,30417,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,30418,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EINVAL
-r-section-entry-20261004/all-available/console.log,30419,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EINVAL
 r-section-entry-20261004/all-available/console.log,30420,observation,text,libbpf: failed to load object '/opt/d_splice_alias_ops.o'
 r-section-entry-20261004/all-available/console.log,30423,observation,text,The function _printk with variable args is unsupported.
 r-section-entry-20261004/all-available/console.log,30424,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-r-section-entry-20261004/all-available/console.log,30433,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/all-available/console.log,31005,observation,text,[254] STRUCT ebpfos_indirect_result size=4 vlen=1
 r-section-entry-20261004/all-available/console.log,31005,field,size,4
 r-section-entry-20261004/all-available/console.log,31005,field,vlen,1
 r-section-entry-20261004/all-available/console.log,31051,observation,text,[255] FUNC delayed_uprobe_remove type_id=252 Invalid arg#3
 r-section-entry-20261004/all-available/console.log,31051,field,type_id,252
-r-section-entry-20261004/all-available/console.log,31054,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,31055,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,31056,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,31057,observation,text,libbpf: failed to load object '/opt/delayed_uprobe_remove.o'
 r-section-entry-20261004/all-available/console.log,31264,observation,text,R1 pointer |= pointer prohibited
-r-section-entry-20261004/all-available/console.log,31265,observation,text,processed 26 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-r-section-entry-20261004/all-available/console.log,31273,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/all-available/console.log,31489,observation,text,[100] STRUCT ebpfos_indirect_result size=8 vlen=2
 r-section-entry-20261004/all-available/console.log,31489,field,size,8
 r-section-entry-20261004/all-available/console.log,31489,field,vlen,2
 r-section-entry-20261004/all-available/console.log,31603,observation,text,[101] FUNC dequeue_signal type_id=98 Invalid arg#4
 r-section-entry-20261004/all-available/console.log,31603,field,type_id,98
-r-section-entry-20261004/all-available/console.log,31606,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,31607,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,31608,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,31609,observation,text,libbpf: failed to load object '/opt/dequeue_signal.o'
 r-section-entry-20261004/all-available/console.log,31792,observation,text,processed 33 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-r-section-entry-20261004/all-available/console.log,31800,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/all-available/console.log,31931,observation,text,[82] STRUCT ebpfos_indirect_result size=4 vlen=1
 r-section-entry-20261004/all-available/console.log,31931,field,size,4
 r-section-entry-20261004/all-available/console.log,31931,field,vlen,1
 r-section-entry-20261004/all-available/console.log,31983,observation,text,[83] FUNC do_dec_rlimit_put_ucounts type_id=80 Invalid arg#4
 r-section-entry-20261004/all-available/console.log,31983,field,type_id,80
-r-section-entry-20261004/all-available/console.log,31986,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,31987,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,31988,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,31989,observation,text,libbpf: failed to load object '/opt/do_dec_rlimit_put_ucounts.o'
 r-section-entry-20261004/all-available/console.log,32165,observation,text,"R1 is ptr_ucounts invalid variable offset: off=120, var_off=(0x0; 0x7fffffff8)"
 r-section-entry-20261004/all-available/console.log,32165,field,off,"120,"
 r-section-entry-20261004/all-available/console.log,32165,field,var_off,(0x0;
-r-section-entry-20261004/all-available/console.log,32166,observation,text,processed 29 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-r-section-entry-20261004/all-available/console.log,32174,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EINVAL
-r-section-entry-20261004/all-available/console.log,32175,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EINVAL
 r-section-entry-20261004/all-available/console.log,32176,observation,text,libbpf: failed to load object '/opt/do_new_mount.o'
 r-section-entry-20261004/all-available/console.log,32179,observation,text,The function logfc with variable args is unsupported.
-r-section-entry-20261004/all-available/console.log,32180,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-r-section-entry-20261004/all-available/console.log,32188,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/all-available/console.log,32238,observation,text,[36] STRUCT ebpfos_indirect_result size=8 vlen=2
 r-section-entry-20261004/all-available/console.log,32238,field,size,8
 r-section-entry-20261004/all-available/console.log,32238,field,vlen,2
 r-section-entry-20261004/all-available/console.log,32426,observation,text,[37] FUNC do_readlinkat type_id=34 Invalid arg#5
 r-section-entry-20261004/all-available/console.log,32426,field,type_id,34
-r-section-entry-20261004/all-available/console.log,32429,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,32430,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,32431,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,32432,observation,text,libbpf: failed to load object '/opt/do_readlinkat.o'
 r-section-entry-20261004/all-available/console.log,32599,observation,text,calling kernel function do_getname is not allowed
 r-section-entry-20261004/all-available/console.log,32600,observation,text,processed 44 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-r-section-entry-20261004/all-available/console.log,32608,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/all-available/console.log,32693,observation,text,[59] STRUCT ebpfos_indirect_result size=8 vlen=2
 r-section-entry-20261004/all-available/console.log,32693,field,size,8
 r-section-entry-20261004/all-available/console.log,32693,field,vlen,2
@@ -3525,40 +3430,24 @@ r-section-entry-20261004/all-available/console.log,33813,field,size,4
 r-section-entry-20261004/all-available/console.log,33813,field,vlen,1
 r-section-entry-20261004/all-available/console.log,33955,observation,text,[60] FUNC do_sigaction type_id=57 Invalid arg#4
 r-section-entry-20261004/all-available/console.log,33955,field,type_id,57
-r-section-entry-20261004/all-available/console.log,33958,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,33959,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,33960,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,33961,observation,text,libbpf: failed to load object '/opt/do_sigaction.o'
-r-section-entry-20261004/all-available/console.log,34058,observation,text,"R8 pointer arithmetic on rcu_ptr_or_null_ prohibited, null-check it first"
 r-section-entry-20261004/all-available/console.log,34059,observation,text,processed 56 insns (limit 1000000) max_states_per_insn 0 total_states 6 peak_states 6 mark_read 0
-r-section-entry-20261004/all-available/console.log,34067,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/all-available/console.log,34345,observation,text,[144] STRUCT ebpfos_indirect_result size=4 vlen=1
 r-section-entry-20261004/all-available/console.log,34345,field,size,4
 r-section-entry-20261004/all-available/console.log,34345,field,vlen,1
 r-section-entry-20261004/all-available/console.log,34491,observation,text,[145] FUNC dput type_id=142 Invalid arg#2
 r-section-entry-20261004/all-available/console.log,34491,field,type_id,142
-r-section-entry-20261004/all-available/console.log,34494,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,34495,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,34496,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,34497,observation,text,libbpf: failed to load object '/opt/dput.o'
 r-section-entry-20261004/all-available/console.log,34720,observation,text,calling kernel function fast_dput is not allowed
 r-section-entry-20261004/all-available/console.log,34721,observation,text,processed 28 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-r-section-entry-20261004/all-available/console.log,34729,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,34730,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,34731,observation,text,libbpf: failed to load object '/opt/exact_lock.o'
 r-section-entry-20261004/all-available/console.log,34966,observation,text,R1 invalid mem access 'scalar_or_null'
-r-section-entry-20261004/all-available/console.log,34967,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-r-section-entry-20261004/all-available/console.log,34980,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/all-available/console.log,35046,observation,text,[47] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
 r-section-entry-20261004/all-available/console.log,35046,field,type_id,0
 r-section-entry-20261004/all-available/console.log,35046,field,linkage,1
-r-section-entry-20261004/all-available/console.log,35049,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,35055,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/all-available/console.log,35079,observation,text,[13] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
 r-section-entry-20261004/all-available/console.log,35079,field,type_id,0
 r-section-entry-20261004/all-available/console.log,35079,field,linkage,1
-r-section-entry-20261004/all-available/console.log,35082,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,35088,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/all-available/console.log,35259,observation,text,[94] FUNC ebpfos_function_result_ptr type_id=93
 r-section-entry-20261004/all-available/console.log,35259,field,type_id,93
 r-section-entry-20261004/all-available/console.log,35261,observation,text,[96] FUNC bpf_ebpfos_function_result_50c89004073f type_id=95
@@ -3571,76 +3460,37 @@ r-section-entry-20261004/all-available/console.log,35602,field,size,4
 r-section-entry-20261004/all-available/console.log,35602,field,vlen,1
 r-section-entry-20261004/all-available/console.log,35833,observation,text,[113] FUNC filename_create type_id=110 Invalid arg#5
 r-section-entry-20261004/all-available/console.log,35833,field,type_id,110
-r-section-entry-20261004/all-available/console.log,35836,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,35837,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,35838,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,35839,observation,text,libbpf: failed to load object '/opt/filename_create.o'
 r-section-entry-20261004/all-available/console.log,35885,observation,text,390: .12....... (85) call bpf_ebpfos_function_result_50c89004073f#30244
 r-section-entry-20261004/all-available/console.log,35981,observation,text,invalid size of register spill
-r-section-entry-20261004/all-available/console.log,35982,observation,text,processed 55 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-r-section-entry-20261004/all-available/console.log,35990,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,35991,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,35992,observation,text,libbpf: failed to load object '/opt/find_submount.o'
 r-section-entry-20261004/all-available/console.log,36180,observation,text,processed 22 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-r-section-entry-20261004/all-available/console.log,36188,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,36189,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,36190,observation,text,libbpf: failed to load object '/opt/fpstate_reset.o'
 r-section-entry-20261004/all-available/console.log,36417,observation,text,processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-r-section-entry-20261004/all-available/console.log,36423,observation,text,libbpf: failed to find BTF for extern 'phys_base': -2
 r-section-entry-20261004/all-available/console.log,36431,observation,text,libbpf: failed to find BTF for extern '__per_cpu_start': -2
-r-section-entry-20261004/all-available/console.log,36435,observation,text,libbpf: failed to find BTF for extern 'jiffies': -2
-r-section-entry-20261004/all-available/console.log,36441,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/all-available/console.log,36603,observation,text,[90] STRUCT ebpfos_indirect_result size=4 vlen=1
 r-section-entry-20261004/all-available/console.log,36603,field,size,4
 r-section-entry-20261004/all-available/console.log,36603,field,vlen,1
 r-section-entry-20261004/all-available/console.log,36784,observation,text,[91] FUNC free_uid type_id=88 Invalid arg#2
 r-section-entry-20261004/all-available/console.log,36784,field,type_id,88
-r-section-entry-20261004/all-available/console.log,36787,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,36788,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,36789,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,36790,observation,text,libbpf: failed to load object '/opt/free_uid.o'
 r-section-entry-20261004/all-available/console.log,36988,observation,text,calling kernel function refcount_dec_and_lock_irqsave is not allowed
 r-section-entry-20261004/all-available/console.log,36989,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-r-section-entry-20261004/all-available/console.log,36997,observation,text,libbpf: BTF loading error: -EINVAL
-r-section-entry-20261004/all-available/console.log,37041,observation,text,[25] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
-r-section-entry-20261004/all-available/console.log,37041,field,type_id,0
-r-section-entry-20261004/all-available/console.log,37041,field,linkage,1
-r-section-entry-20261004/all-available/console.log,37044,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,37045,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,37046,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,37047,observation,text,libbpf: failed to load object '/opt/free_vmap_area_rb_augment_cb_rotate.o'
-r-section-entry-20261004/all-available/console.log,37250,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-r-section-entry-20261004/all-available/console.log,37273,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,37274,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,37275,observation,text,libbpf: failed to load object '/opt/get_pid_task.o'
 r-section-entry-20261004/all-available/console.log,37428,observation,text,48: .12....... (85) call bpf_ebpfos_function_result_c1a7e6823178#30252
 r-section-entry-20261004/all-available/console.log,37485,observation,text,"R7 is ptr_pid invalid variable offset: off=48, var_off=(0x0; 0x7fffffff8)"
 r-section-entry-20261004/all-available/console.log,37485,field,off,"48,"
 r-section-entry-20261004/all-available/console.log,37485,field,var_off,(0x0;
-r-section-entry-20261004/all-available/console.log,37486,observation,text,processed 22 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-r-section-entry-20261004/all-available/console.log,37494,observation,text,libbpf: BTF loading error: -EINVAL
-r-section-entry-20261004/all-available/console.log,37726,observation,text,[116] STRUCT ebpfos_indirect_result size=16 vlen=2
-r-section-entry-20261004/all-available/console.log,37726,field,size,16
-r-section-entry-20261004/all-available/console.log,37726,field,vlen,2
 r-section-entry-20261004/all-available/console.log,37828,observation,text,[117] FUNC hrtimer_update_next_event type_id=114 Invalid arg#2
 r-section-entry-20261004/all-available/console.log,37828,field,type_id,114
-r-section-entry-20261004/all-available/console.log,37831,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,37832,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,37833,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,37834,observation,text,libbpf: failed to load object '/opt/hrtimer_update_next_event.o'
 r-section-entry-20261004/all-available/console.log,38040,observation,text,calling kernel function __hrtimer_get_next_event is not allowed
-r-section-entry-20261004/all-available/console.log,38041,observation,text,processed 26 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-r-section-entry-20261004/all-available/console.log,38049,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,38050,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,38051,observation,text,libbpf: failed to load object '/opt/in_group_p.o'
 r-section-entry-20261004/all-available/console.log,38211,observation,text,R1 invalid mem access 'rcu_ptr_or_null_'
 r-section-entry-20261004/all-available/console.log,38212,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-r-section-entry-20261004/all-available/console.log,38220,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,38221,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,38222,observation,text,libbpf: failed to load object '/opt/inode_init_owner.o'
-r-section-entry-20261004/all-available/console.log,38403,observation,text,R1 invalid mem access 'rcu_ptr_or_null_'
 r-section-entry-20261004/all-available/console.log,38404,observation,text,processed 34 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-r-section-entry-20261004/all-available/console.log,38417,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/all-available/console.log,38898,observation,text,[207] STRUCT ebpfos_indirect_result size=8 vlen=2
 r-section-entry-20261004/all-available/console.log,38898,field,size,8
 r-section-entry-20261004/all-available/console.log,38898,field,vlen,2
@@ -3649,119 +3499,66 @@ r-section-entry-20261004/all-available/console.log,39222,field,type_id,76
 r-section-entry-20261004/all-available/console.log,39222,field,bits_offset,128
 r-section-entry-20261004/all-available/console.log,40100,observation,text,[208] FUNC inode_newsize_ok type_id=205 Invalid arg#3
 r-section-entry-20261004/all-available/console.log,40100,field,type_id,205
-r-section-entry-20261004/all-available/console.log,40103,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,40104,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,40105,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,40106,observation,text,libbpf: failed to load object '/opt/inode_newsize_ok.o'
 r-section-entry-20261004/all-available/console.log,40276,observation,text,calling kernel function do_send_sig_info is not allowed
 r-section-entry-20261004/all-available/console.log,40277,observation,text,processed 66 insns (limit 1000000) max_states_per_insn 0 total_states 6 peak_states 6 mark_read 0
-r-section-entry-20261004/all-available/console.log,40292,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,40293,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,40294,observation,text,libbpf: failed to load object '/opt/io_serial_in.o'
 r-section-entry-20261004/all-available/console.log,40428,observation,text,calling kernel function bpf_ebpfos_effect_io_port_read8 is not allowed
-r-section-entry-20261004/all-available/console.log,40429,observation,text,processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-r-section-entry-20261004/all-available/console.log,40437,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,40438,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,40439,observation,text,libbpf: failed to load object '/opt/io_serial_out.o'
 r-section-entry-20261004/all-available/console.log,40582,observation,text,calling kernel function bpf_ebpfos_effect_io_port_write8 is not allowed
-r-section-entry-20261004/all-available/console.log,40583,observation,text,processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-r-section-entry-20261004/all-available/console.log,40606,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,40607,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,40608,observation,text,libbpf: failed to load object '/opt/kernel_init_pages.o'
 r-section-entry-20261004/all-available/console.log,40779,observation,text,R1 pointer arithmetic with <<= operator prohibited
 r-section-entry-20261004/all-available/console.log,40780,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-r-section-entry-20261004/all-available/console.log,40798,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/all-available/console.log,40832,observation,text,[20] STRUCT ebpfos_indirect_result size=8 vlen=2
 r-section-entry-20261004/all-available/console.log,40832,field,size,8
 r-section-entry-20261004/all-available/console.log,40832,field,vlen,2
 r-section-entry-20261004/all-available/console.log,41041,observation,text,[21] FUNC ksys_dup3 type_id=18 Invalid arg#4
 r-section-entry-20261004/all-available/console.log,41041,field,type_id,18
-r-section-entry-20261004/all-available/console.log,41044,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,41045,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,41046,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,41047,observation,text,libbpf: failed to load object '/opt/ksys_dup3.o'
-r-section-entry-20261004/all-available/console.log,41197,observation,text,calling kernel function _raw_spin_lock is not allowed
 r-section-entry-20261004/all-available/console.log,41198,observation,text,processed 40 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-r-section-entry-20261004/all-available/console.log,41222,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/all-available/console.log,41299,observation,text,[47] STRUCT ebpfos_indirect_result size=4 vlen=1
 r-section-entry-20261004/all-available/console.log,41299,field,size,4
 r-section-entry-20261004/all-available/console.log,41299,field,vlen,1
 r-section-entry-20261004/all-available/console.log,41473,observation,text,[48] FUNC maybe_free_mountpoint type_id=45 Invalid arg#3
 r-section-entry-20261004/all-available/console.log,41473,field,type_id,45
-r-section-entry-20261004/all-available/console.log,41476,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,41477,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,41478,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,41479,observation,text,libbpf: failed to load object '/opt/maybe_free_mountpoint.o'
-r-section-entry-20261004/all-available/console.log,41657,observation,text,calling kernel function _raw_spin_lock is not allowed
 r-section-entry-20261004/all-available/console.log,41658,observation,text,processed 38 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-r-section-entry-20261004/all-available/console.log,41666,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,41667,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,41668,observation,text,libbpf: failed to load object '/opt/memfd_check_seals_mmap.o'
 r-section-entry-20261004/all-available/console.log,41881,observation,text,R1 is ptr_inode invalid negative access: off=-108
 r-section-entry-20261004/all-available/console.log,41881,field,off,-108
 r-section-entry-20261004/all-available/console.log,41882,observation,text,processed 33 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
-r-section-entry-20261004/all-available/console.log,41890,observation,text,libbpf: BTF loading error: -EINVAL
-r-section-entry-20261004/all-available/console.log,41934,observation,text,[25] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
-r-section-entry-20261004/all-available/console.log,41934,field,type_id,0
-r-section-entry-20261004/all-available/console.log,41934,field,linkage,1
-r-section-entry-20261004/all-available/console.log,41937,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,41938,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,41939,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,41940,observation,text,libbpf: failed to load object '/opt/min_vruntime_cb_rotate.o'
-r-section-entry-20261004/all-available/console.log,42173,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-r-section-entry-20261004/all-available/console.log,42182,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/all-available/console.log,42645,observation,text,[213] STRUCT ebpfos_indirect_result size=8 vlen=2
 r-section-entry-20261004/all-available/console.log,42645,field,size,8
 r-section-entry-20261004/all-available/console.log,42645,field,vlen,2
 r-section-entry-20261004/all-available/console.log,43066,observation,text,[214] FUNC mlock_future_ok type_id=211 Invalid arg#4
 r-section-entry-20261004/all-available/console.log,43066,field,type_id,211
-r-section-entry-20261004/all-available/console.log,43069,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,43070,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,43071,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,43072,observation,text,libbpf: failed to load object '/opt/mlock_future_ok.o'
 r-section-entry-20261004/all-available/console.log,43264,observation,text,calling kernel function cap_capable is not allowed
 r-section-entry-20261004/all-available/console.log,43265,observation,text,processed 36 insns (limit 1000000) max_states_per_insn 1 total_states 2 peak_states 2 mark_read 0
-r-section-entry-20261004/all-available/console.log,43273,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EINVAL
-r-section-entry-20261004/all-available/console.log,43274,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EINVAL
 r-section-entry-20261004/all-available/console.log,43275,observation,text,libbpf: failed to load object '/opt/mmap_action_prepare.o'
 r-section-entry-20261004/all-available/console.log,43394,observation,text,math between fp pointer and register with unbounded min value is not allowed
 r-section-entry-20261004/all-available/console.log,43395,observation,text,processed 93 insns (limit 1000000) max_states_per_insn 1 total_states 6 peak_states 6 mark_read 0
-r-section-entry-20261004/all-available/console.log,43403,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EINVAL
-r-section-entry-20261004/all-available/console.log,43404,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EINVAL
 r-section-entry-20261004/all-available/console.log,43405,observation,text,libbpf: failed to load object '/opt/mprotect_folio_pte_batch.o'
-r-section-entry-20261004/all-available/console.log,43582,observation,text,math between trusted_ptr_ pointer and register with unbounded min value is not allowed
 r-section-entry-20261004/all-available/console.log,43583,observation,text,processed 36 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
 r-section-entry-20261004/all-available/console.log,43591,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -ENOSPC
 r-section-entry-20261004/all-available/console.log,43592,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -ENOSPC
 r-section-entry-20261004/all-available/console.log,43593,observation,text,libbpf: failed to load object '/opt/name_to_int.o'
 r-section-entry-20261004/all-available/console.log,43659,observation,text,processed 53307 insns (limit 1000000) max_states_per_insn 4 total_states 620 peak_states 620 mark_read 0
 r-section-entry-20261004/all-available/console.log,43665,observation,text,libbpf: failed to find BTF for extern '__SCT__apic_call_send_IPI': -2
-r-section-entry-20261004/all-available/console.log,43669,observation,text,libbpf: failed to find BTF for extern '__SCT__apic_call_send_IPI': -2
-r-section-entry-20261004/all-available/console.log,43675,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,43676,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,43677,observation,text,libbpf: failed to load object '/opt/pcpu_block_update.o'
-r-section-entry-20261004/all-available/console.log,43897,observation,text,processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-r-section-entry-20261004/all-available/console.log,43905,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,43906,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,43907,observation,text,libbpf: failed to load object '/opt/pid_child_should_wake.o'
 r-section-entry-20261004/all-available/console.log,44077,observation,text,"R3 is ptr_signal_struct invalid variable offset: off=0, var_off=(0x0; 0xffffffff8)"
 r-section-entry-20261004/all-available/console.log,44077,field,off,"0,"
 r-section-entry-20261004/all-available/console.log,44077,field,var_off,(0x0;
 r-section-entry-20261004/all-available/console.log,44078,observation,text,processed 58 insns (limit 1000000) max_states_per_insn 1 total_states 6 peak_states 6 mark_read 0
-r-section-entry-20261004/all-available/console.log,44086,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,44087,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,44088,observation,text,libbpf: failed to load object '/opt/pid_delete_dentry.o'
 r-section-entry-20261004/all-available/console.log,44217,observation,text,R1 is ptr_inode invalid negative access: off=-72
 r-section-entry-20261004/all-available/console.log,44217,field,off,-72
-r-section-entry-20261004/all-available/console.log,44218,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-r-section-entry-20261004/all-available/console.log,44226,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,44227,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,44228,observation,text,libbpf: failed to load object '/opt/pid_vnr.o'
 r-section-entry-20261004/all-available/console.log,44424,observation,text,"R1 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)"
 r-section-entry-20261004/all-available/console.log,44424,field,off,"136,"
 r-section-entry-20261004/all-available/console.log,44424,field,var_off,(0x0;
-r-section-entry-20261004/all-available/console.log,44425,observation,text,processed 22 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-r-section-entry-20261004/all-available/console.log,44433,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/all-available/console.log,44644,observation,text,[109] STRUCT ebpfos_indirect_result size=4 vlen=1
 r-section-entry-20261004/all-available/console.log,44644,field,size,4
 r-section-entry-20261004/all-available/console.log,44644,field,vlen,1
@@ -3770,20 +3567,10 @@ r-section-entry-20261004/all-available/console.log,44816,field,size,4
 r-section-entry-20261004/all-available/console.log,44816,field,vlen,1
 r-section-entry-20261004/all-available/console.log,44838,observation,text,[110] FUNC __mutex_lock_slowpath type_id=107 Invalid arg#2
 r-section-entry-20261004/all-available/console.log,44838,field,type_id,107
-r-section-entry-20261004/all-available/console.log,44841,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,44842,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,44843,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,44844,observation,text,libbpf: failed to load object '/opt/pipe_lock.o'
-r-section-entry-20261004/all-available/console.log,45075,observation,text,processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-r-section-entry-20261004/all-available/console.log,45083,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,45084,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,45085,observation,text,libbpf: failed to load object '/opt/place_entity.o'
 r-section-entry-20261004/all-available/console.log,45225,observation,text,processed 69 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
-r-section-entry-20261004/all-available/console.log,45233,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,45234,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,45235,observation,text,libbpf: failed to load object '/opt/prep_compound_page.o'
-r-section-entry-20261004/all-available/console.log,45488,observation,text,processed 13 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-r-section-entry-20261004/all-available/console.log,45496,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/all-available/console.log,45826,observation,text,[145] FUNC ebpfos_function_result_ptr type_id=144
 r-section-entry-20261004/all-available/console.log,45826,field,type_id,144
 r-section-entry-20261004/all-available/console.log,45828,observation,text,[147] FUNC bpf_ebpfos_function_result_69676ca4ea16 type_id=146
@@ -3793,14 +3580,9 @@ r-section-entry-20261004/all-available/console.log,46123,field,size,16
 r-section-entry-20261004/all-available/console.log,46123,field,vlen,2
 r-section-entry-20261004/all-available/console.log,46406,observation,text,[272] FUNC proc_pid_get_link type_id=267 Invalid arg#4
 r-section-entry-20261004/all-available/console.log,46406,field,type_id,267
-r-section-entry-20261004/all-available/console.log,46409,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,46410,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,46411,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,46412,observation,text,libbpf: failed to load object '/opt/proc_pid_get_link.o'
 r-section-entry-20261004/all-available/console.log,46521,observation,text,84: .12....... (85) call bpf_ebpfos_function_result_69676ca4ea16#30249
 r-section-entry-20261004/all-available/console.log,46597,observation,text,calling kernel function call_proc_get_link is not allowed
-r-section-entry-20261004/all-available/console.log,46598,observation,text,processed 43 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-r-section-entry-20261004/all-available/console.log,46607,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/all-available/console.log,46936,observation,text,[144] FUNC ebpfos_function_result_ptr type_id=143
 r-section-entry-20261004/all-available/console.log,46936,field,type_id,143
 r-section-entry-20261004/all-available/console.log,46938,observation,text,[146] FUNC bpf_ebpfos_function_result_565c0a4c2aeb type_id=145
@@ -3811,49 +3593,28 @@ r-section-entry-20261004/all-available/console.log,48053,field,bits_offset,128
 r-section-entry-20261004/all-available/console.log,48492,observation,text,[761] STRUCT ebpfos_indirect_result size=16 vlen=2
 r-section-entry-20261004/all-available/console.log,48492,field,size,16
 r-section-entry-20261004/all-available/console.log,48492,field,vlen,2
-r-section-entry-20261004/all-available/console.log,48742,observation,text,timeout type_id=71 bits_offset=128
-r-section-entry-20261004/all-available/console.log,48742,field,type_id,71
-r-section-entry-20261004/all-available/console.log,48742,field,bits_offset,128
-r-section-entry-20261004/all-available/console.log,49881,observation,text,timeout type_id=71 bits_offset=128
-r-section-entry-20261004/all-available/console.log,49881,field,type_id,71
-r-section-entry-20261004/all-available/console.log,49881,field,bits_offset,128
 r-section-entry-20261004/all-available/console.log,53716,observation,text,[762] FUNC proc_pident_lookup type_id=759 Invalid arg#5
 r-section-entry-20261004/all-available/console.log,53716,field,type_id,759
-r-section-entry-20261004/all-available/console.log,53719,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,53720,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,53721,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,53722,observation,text,libbpf: failed to load object '/opt/proc_tgid_base_lookup.o'
 r-section-entry-20261004/all-available/console.log,53863,observation,text,158: .12....... (85) call bpf_ebpfos_function_result_565c0a4c2aeb#30245
-r-section-entry-20261004/all-available/console.log,53914,observation,text,R1 is ptr_inode invalid negative access: off=-72
-r-section-entry-20261004/all-available/console.log,53914,field,off,-72
 r-section-entry-20261004/all-available/console.log,53915,observation,text,processed 21 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-r-section-entry-20261004/all-available/console.log,53923,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/all-available/console.log,54116,observation,text,[107] STRUCT ebpfos_indirect_result size=4 vlen=1
 r-section-entry-20261004/all-available/console.log,54116,field,size,4
 r-section-entry-20261004/all-available/console.log,54116,field,vlen,1
 r-section-entry-20261004/all-available/console.log,54298,observation,text,[108] FUNC put_pid type_id=105 Invalid arg#2
 r-section-entry-20261004/all-available/console.log,54298,field,type_id,105
-r-section-entry-20261004/all-available/console.log,54301,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,54302,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,54303,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,54304,observation,text,libbpf: failed to load object '/opt/put_pid.o'
 r-section-entry-20261004/all-available/console.log,54521,observation,text,"R2 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)"
 r-section-entry-20261004/all-available/console.log,54521,field,off,"136,"
 r-section-entry-20261004/all-available/console.log,54521,field,var_off,(0x0;
-r-section-entry-20261004/all-available/console.log,54522,observation,text,processed 21 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-r-section-entry-20261004/all-available/console.log,54538,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/all-available/console.log,54572,observation,text,[20] STRUCT ebpfos_indirect_result size=16 vlen=2
 r-section-entry-20261004/all-available/console.log,54572,field,size,16
 r-section-entry-20261004/all-available/console.log,54572,field,vlen,2
 r-section-entry-20261004/all-available/console.log,54586,observation,text,[21] FUNC randomize_page type_id=18 Invalid arg#3
 r-section-entry-20261004/all-available/console.log,54586,field,type_id,18
-r-section-entry-20261004/all-available/console.log,54589,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,54590,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,54591,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,54592,observation,text,libbpf: failed to load object '/opt/randomize_page.o'
 r-section-entry-20261004/all-available/console.log,54786,observation,text,calling kernel function get_random_u64 is not allowed
 r-section-entry-20261004/all-available/console.log,54787,observation,text,processed 35 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-r-section-entry-20261004/all-available/console.log,54795,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/all-available/console.log,54964,observation,text,[87] STRUCT ebpfos_indirect_result size=4 vlen=1
 r-section-entry-20261004/all-available/console.log,54964,field,size,4
 r-section-entry-20261004/all-available/console.log,54964,field,vlen,1
@@ -3865,47 +3626,25 @@ r-section-entry-20261004/all-available/console.log,55265,field,type_id,202
 r-section-entry-20261004/all-available/console.log,55265,field,bits_offset,31424
 r-section-entry-20261004/all-available/console.log,55409,observation,text,[88] FUNC __free_slab type_id=85 Invalid arg#4
 r-section-entry-20261004/all-available/console.log,55409,field,type_id,85
-r-section-entry-20261004/all-available/console.log,55412,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,55413,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,55414,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,55415,observation,text,libbpf: failed to load object '/opt/rcu_free_slab.o'
 r-section-entry-20261004/all-available/console.log,55630,observation,text,R7 is ptr_callback_head invalid negative access: off=-16
 r-section-entry-20261004/all-available/console.log,55630,field,off,-16
 r-section-entry-20261004/all-available/console.log,55631,observation,text,processed 21 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-r-section-entry-20261004/all-available/console.log,55639,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,55640,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,55641,observation,text,libbpf: failed to load object '/opt/rcu_gpnum_ovf.o'
-r-section-entry-20261004/all-available/console.log,55858,observation,text,processed 24 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-r-section-entry-20261004/all-available/console.log,55871,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,55872,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,55873,observation,text,libbpf: failed to load object '/opt/rcu_segcblist_accelerate.o'
 r-section-entry-20261004/all-available/console.log,56026,observation,text,processed 58 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
-r-section-entry-20261004/all-available/console.log,56034,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,56035,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,56036,observation,text,libbpf: failed to load object '/opt/rcu_segcblist_advance.o'
 r-section-entry-20261004/all-available/console.log,56245,observation,text,processed 30 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-r-section-entry-20261004/all-available/console.log,56253,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,56254,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,56255,observation,text,libbpf: failed to load object '/opt/rcu_segcblist_extract_done_cbs.o'
-r-section-entry-20261004/all-available/console.log,56487,observation,text,processed 22 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-r-section-entry-20261004/all-available/console.log,56495,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/all-available/console.log,56547,observation,text,[35] STRUCT ebpfos_indirect_result size=4 vlen=1
 r-section-entry-20261004/all-available/console.log,56547,field,size,4
 r-section-entry-20261004/all-available/console.log,56547,field,vlen,1
 r-section-entry-20261004/all-available/console.log,56719,observation,text,[36] FUNC release_pages type_id=33 Invalid arg#3
 r-section-entry-20261004/all-available/console.log,56719,field,type_id,33
-r-section-entry-20261004/all-available/console.log,56722,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,56723,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,56724,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,56725,observation,text,libbpf: failed to load object '/opt/release_pages.o'
-r-section-entry-20261004/all-available/console.log,56862,observation,text,"R2 pointer arithmetic on scalar_or_null prohibited, null-check it first"
 r-section-entry-20261004/all-available/console.log,56863,observation,text,processed 77 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-r-section-entry-20261004/all-available/console.log,56871,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EINVAL
-r-section-entry-20261004/all-available/console.log,56872,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EINVAL
 r-section-entry-20261004/all-available/console.log,56873,observation,text,libbpf: failed to load object '/opt/reusable_anon_vma.o'
-r-section-entry-20261004/all-available/console.log,56988,observation,text,math between fp pointer and register with unbounded min value is not allowed
 r-section-entry-20261004/all-available/console.log,56989,observation,text,processed 87 insns (limit 1000000) max_states_per_insn 1 total_states 3 peak_states 3 mark_read 0
-r-section-entry-20261004/all-available/console.log,57008,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/all-available/console.log,57290,observation,text,[148] STRUCT ebpfos_indirect_result size=4 vlen=1
 r-section-entry-20261004/all-available/console.log,57290,field,size,4
 r-section-entry-20261004/all-available/console.log,57290,field,vlen,1
@@ -3914,97 +3653,51 @@ r-section-entry-20261004/all-available/console.log,57311,field,size,8
 r-section-entry-20261004/all-available/console.log,57311,field,vlen,2
 r-section-entry-20261004/all-available/console.log,57344,observation,text,[149] FUNC d_lru_del type_id=146 Invalid arg#2
 r-section-entry-20261004/all-available/console.log,57344,field,type_id,146
-r-section-entry-20261004/all-available/console.log,57347,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,57348,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,57349,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,57350,observation,text,libbpf: failed to load object '/opt/select_collect.o'
 r-section-entry-20261004/all-available/console.log,57550,observation,text,R7 invalid mem access 'scalar_or_null'
-r-section-entry-20261004/all-available/console.log,57551,observation,text,processed 21 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-r-section-entry-20261004/all-available/console.log,57559,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/all-available/console.log,57601,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
 r-section-entry-20261004/all-available/console.log,57601,field,type_id,0
 r-section-entry-20261004/all-available/console.log,57601,field,linkage,1
-r-section-entry-20261004/all-available/console.log,57604,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,57610,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,57611,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,57612,observation,text,libbpf: failed to load object '/opt/set_tracefs_inode_owner.o'
 r-section-entry-20261004/all-available/console.log,57786,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-r-section-entry-20261004/all-available/console.log,57799,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/all-available/console.log,57828,observation,text,[17] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
 r-section-entry-20261004/all-available/console.log,57828,field,type_id,0
 r-section-entry-20261004/all-available/console.log,57828,field,linkage,1
-r-section-entry-20261004/all-available/console.log,57831,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,57832,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,57833,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,57834,observation,text,libbpf: failed to load object '/opt/shmem_init_inode.o'
-r-section-entry-20261004/all-available/console.log,58044,observation,text,R1 invalid mem access 'scalar_or_null'
-r-section-entry-20261004/all-available/console.log,58045,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-r-section-entry-20261004/all-available/console.log,58053,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/all-available/console.log,58179,observation,text,FS_CONTEXT_FAILED val=6
 r-section-entry-20261004/all-available/console.log,58179,field,val,6
-r-section-entry-20261004/all-available/console.log,58278,observation,text,FS_CONTEXT_FAILED val=6
-r-section-entry-20261004/all-available/console.log,58278,field,val,6
 r-section-entry-20261004/all-available/console.log,58282,observation,text,[115] STRUCT ebpfos_indirect_result size=8 vlen=2
 r-section-entry-20261004/all-available/console.log,58282,field,size,8
 r-section-entry-20261004/all-available/console.log,58282,field,vlen,2
 r-section-entry-20261004/all-available/console.log,58387,observation,text,[116] FUNC shmem_parse_monolithic type_id=113 Invalid arg#3
 r-section-entry-20261004/all-available/console.log,58387,field,type_id,113
-r-section-entry-20261004/all-available/console.log,58390,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,58391,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,58392,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,58393,observation,text,libbpf: failed to load object '/opt/shmem_parse_monolithic.o'
 r-section-entry-20261004/all-available/console.log,58603,observation,text,calling kernel function vfs_parse_monolithic_sep is not allowed
-r-section-entry-20261004/all-available/console.log,58604,observation,text,processed 33 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-r-section-entry-20261004/all-available/console.log,58617,observation,text,libbpf: BTF loading error: -EINVAL
-r-section-entry-20261004/all-available/console.log,58646,observation,text,[17] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
-r-section-entry-20261004/all-available/console.log,58646,field,type_id,0
-r-section-entry-20261004/all-available/console.log,58646,field,linkage,1
-r-section-entry-20261004/all-available/console.log,58649,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,58650,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,58651,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,58652,observation,text,libbpf: failed to load object '/opt/sighand_ctor.o'
-r-section-entry-20261004/all-available/console.log,58778,observation,text,R1 invalid mem access 'scalar_or_null'
-r-section-entry-20261004/all-available/console.log,58779,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-r-section-entry-20261004/all-available/console.log,58787,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/all-available/console.log,59116,observation,text,[173] STRUCT ebpfos_indirect_result size=8 vlen=2
 r-section-entry-20261004/all-available/console.log,59116,field,size,8
 r-section-entry-20261004/all-available/console.log,59116,field,vlen,2
 r-section-entry-20261004/all-available/console.log,59299,observation,text,[174] FUNC simple_offset_add type_id=171 Invalid arg#3
 r-section-entry-20261004/all-available/console.log,59299,field,type_id,171
-r-section-entry-20261004/all-available/console.log,59302,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,59303,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,59304,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,59305,observation,text,libbpf: failed to load object '/opt/simple_offset_add.o'
 r-section-entry-20261004/all-available/console.log,59452,observation,text,R1 bitwise operator &= on pointer prohibited
 r-section-entry-20261004/all-available/console.log,59453,observation,text,processed 73 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
-r-section-entry-20261004/all-available/console.log,59471,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/all-available/console.log,59829,observation,text,[156] STRUCT ebpfos_indirect_result size=4 vlen=1
 r-section-entry-20261004/all-available/console.log,59829,field,size,4
 r-section-entry-20261004/all-available/console.log,59829,field,vlen,1
 r-section-entry-20261004/all-available/console.log,59955,observation,text,[157] FUNC tty_kref_put type_id=154 Invalid arg#2
 r-section-entry-20261004/all-available/console.log,59955,field,type_id,154
-r-section-entry-20261004/all-available/console.log,59958,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,59959,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,59960,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,59961,observation,text,libbpf: failed to load object '/opt/tty_kref_put.o'
 r-section-entry-20261004/all-available/console.log,60192,observation,text,processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-r-section-entry-20261004/all-available/console.log,60200,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/all-available/console.log,60547,observation,text,[175] STRUCT ebpfos_indirect_result size=8 vlen=2
 r-section-entry-20261004/all-available/console.log,60547,field,size,8
 r-section-entry-20261004/all-available/console.log,60547,field,vlen,2
 r-section-entry-20261004/all-available/console.log,60725,observation,text,[176] FUNC unshare_fd type_id=173 Invalid arg#3
 r-section-entry-20261004/all-available/console.log,60725,field,type_id,173
-r-section-entry-20261004/all-available/console.log,60728,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,60729,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,60730,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,60731,observation,text,libbpf: failed to load object '/opt/unshare_fd.o'
 r-section-entry-20261004/all-available/console.log,60935,observation,text,calling kernel function dup_fd is not allowed
-r-section-entry-20261004/all-available/console.log,60936,observation,text,processed 39 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-r-section-entry-20261004/all-available/console.log,60944,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,60945,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,60946,observation,text,libbpf: failed to load object '/opt/update_deadline.o'
 r-section-entry-20261004/all-available/console.log,61139,observation,text,processed 30 insns (limit 1000000) max_states_per_insn 1 total_states 3 peak_states 3 mark_read 0
-r-section-entry-20261004/all-available/console.log,61147,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/all-available/console.log,61189,observation,text,[28] STRUCT ebpfos_indirect_result size=4 vlen=1
 r-section-entry-20261004/all-available/console.log,61189,field,size,4
 r-section-entry-20261004/all-available/console.log,61189,field,vlen,1
@@ -4016,25 +3709,12 @@ r-section-entry-20261004/all-available/console.log,61533,field,type_id,173
 r-section-entry-20261004/all-available/console.log,61533,field,bits_offset,31424
 r-section-entry-20261004/all-available/console.log,61678,observation,text,[29] FUNC vfree type_id=26 Invalid arg#2
 r-section-entry-20261004/all-available/console.log,61678,field,type_id,26
-r-section-entry-20261004/all-available/console.log,61681,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,61682,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,61683,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,61684,observation,text,libbpf: failed to load object '/opt/vfree.o'
 r-section-entry-20261004/all-available/console.log,61865,observation,text,calling kernel function vfree_atomic is not allowed
 r-section-entry-20261004/all-available/console.log,61866,observation,text,processed 31 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-r-section-entry-20261004/all-available/console.log,61874,observation,text,libbpf: BTF loading error: -EINVAL
-r-section-entry-20261004/all-available/console.log,61916,observation,text,[28] STRUCT ebpfos_indirect_result size=4 vlen=1
-r-section-entry-20261004/all-available/console.log,61916,field,size,4
-r-section-entry-20261004/all-available/console.log,61916,field,vlen,1
 r-section-entry-20261004/all-available/console.log,62071,observation,text,[29] FUNC vfree_atomic type_id=26 Invalid arg#2
 r-section-entry-20261004/all-available/console.log,62071,field,type_id,26
-r-section-entry-20261004/all-available/console.log,62074,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,62075,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,62076,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,62077,observation,text,libbpf: failed to load object '/opt/vfree_atomic.o'
-r-section-entry-20261004/all-available/console.log,62296,observation,text,calling kernel function bpf_ebpfos_effect_fatal_bug is not allowed
-r-section-entry-20261004/all-available/console.log,62297,observation,text,processed 24 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-r-section-entry-20261004/all-available/console.log,62305,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/all-available/console.log,62405,observation,text,[53] FUNC ebpfos_function_result_ptr type_id=52
 r-section-entry-20261004/all-available/console.log,62405,field,type_id,52
 r-section-entry-20261004/all-available/console.log,62407,observation,text,[55] FUNC bpf_ebpfos_function_result_660afb24cfad type_id=54
@@ -4044,14 +3724,8 @@ r-section-entry-20261004/all-available/console.log,62473,field,size,16
 r-section-entry-20261004/all-available/console.log,62473,field,vlen,2
 r-section-entry-20261004/all-available/console.log,62588,observation,text,[89] FUNC vm_area_dup type_id=86 Invalid arg#2
 r-section-entry-20261004/all-available/console.log,62588,field,type_id,86
-r-section-entry-20261004/all-available/console.log,62591,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,62592,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,62593,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,62594,observation,text,libbpf: failed to load object '/opt/vm_area_dup.o'
 r-section-entry-20261004/all-available/console.log,62735,observation,text,120: .12....... (85) call bpf_ebpfos_function_result_660afb24cfad#30248
-r-section-entry-20261004/all-available/console.log,62783,observation,text,calling kernel function kmem_cache_alloc_noprof is not allowed
-r-section-entry-20261004/all-available/console.log,62784,observation,text,processed 26 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-r-section-entry-20261004/all-available/console.log,62792,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/all-available/console.log,62952,observation,text,[79] FUNC ebpfos_function_result_ptr type_id=78
 r-section-entry-20261004/all-available/console.log,62952,field,type_id,78
 r-section-entry-20261004/all-available/console.log,62954,observation,text,[81] FUNC bpf_ebpfos_function_result_f1acffcb0c1b type_id=80
@@ -4061,44 +3735,17 @@ r-section-entry-20261004/all-available/console.log,63024,field,size,16
 r-section-entry-20261004/all-available/console.log,63024,field,vlen,2
 r-section-entry-20261004/all-available/console.log,63190,observation,text,[119] FUNC vm_normal_page type_id=115 Invalid arg#4
 r-section-entry-20261004/all-available/console.log,63190,field,type_id,115
-r-section-entry-20261004/all-available/console.log,63193,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,63194,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EINVAL
-r-section-entry-20261004/all-available/console.log,63195,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EINVAL
 r-section-entry-20261004/all-available/console.log,63196,observation,text,libbpf: failed to load object '/opt/vm_normal_page.o'
 r-section-entry-20261004/all-available/console.log,63335,observation,text,processed 50 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
-r-section-entry-20261004/all-available/console.log,63343,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,63344,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,63345,observation,text,libbpf: failed to load object '/opt/vm_stat_account.o'
-r-section-entry-20261004/all-available/console.log,63530,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-r-section-entry-20261004/all-available/console.log,63538,observation,text,libbpf: BTF loading error: -EINVAL
-r-section-entry-20261004/all-available/console.log,63582,observation,text,[25] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
-r-section-entry-20261004/all-available/console.log,63582,field,type_id,0
-r-section-entry-20261004/all-available/console.log,63582,field,linkage,1
-r-section-entry-20261004/all-available/console.log,63585,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,63586,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,63587,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,63588,observation,text,libbpf: failed to load object '/opt/vma_interval_tree_augment_rotate.o'
-r-section-entry-20261004/all-available/console.log,63803,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-r-section-entry-20261004/all-available/console.log,63811,observation,text,libbpf: BTF loading error: -EINVAL
-r-section-entry-20261004/all-available/console.log,63980,observation,text,[89] STRUCT ebpfos_indirect_result size=8 vlen=2
-r-section-entry-20261004/all-available/console.log,63980,field,size,8
-r-section-entry-20261004/all-available/console.log,63980,field,vlen,2
 r-section-entry-20261004/all-available/console.log,64081,observation,text,[92] FUNC vma_wants_writenotify type_id=87 Invalid arg#3
 r-section-entry-20261004/all-available/console.log,64081,field,type_id,87
-r-section-entry-20261004/all-available/console.log,64084,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/all-available/console.log,64085,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,64086,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,64087,observation,text,libbpf: failed to load object '/opt/vma_wants_writenotify.o'
 r-section-entry-20261004/all-available/console.log,64199,observation,text,calling kernel function vma_fs_can_writeback is not allowed
 r-section-entry-20261004/all-available/console.log,64200,observation,text,processed 72 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
-r-section-entry-20261004/all-available/console.log,64211,observation,text,libbpf: failed to find BTF for extern 'jiffies': -2
-r-section-entry-20261004/all-available/console.log,64217,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/all-available/console.log,64218,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/all-available/console.log,64219,observation,text,libbpf: failed to load object '/opt/wq_worker_running.o'
 r-section-entry-20261004/all-available/console.log,64379,observation,text,R6 invalid mem access 'scalar'
-r-section-entry-20261004/all-available/console.log,64380,observation,text,processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-r-section-entry-20261004/all-available/console.log,64388,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EINVAL
-r-section-entry-20261004/all-available/console.log,64389,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EINVAL
 r-section-entry-20261004/all-available/console.log,64390,observation,text,libbpf: failed to load object '/opt/xattr_resolve_name.o'
 r-section-entry-20261004/all-available/console.log,64542,observation,text,74: .12....... (85) call bpf_ebpfos_function_result_3f5a80063de8#30243
 r-section-entry-20261004/all-available/console.log,64613,observation,text,processed 29 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
@@ -4123,7 +3770,9 @@ r-section-entry-20261004/current-selection/unsupported.tsv,0,json,header_recogni
 r-section-entry-20261004/current-selection/unsupported.tsv,0,json,schema_known,true
 r-section-entry-20261004/current-selection/unsupported.tsv,0,json,schema_source,named header
 r-section-entry-20261004/current-selection/unsupported.tsv,0,json,"counts.reason.slab_alloc_node: expected one BTF FUNC, found 0",1
-r-section-entry-20261004/current-selection/unsupported.tsv,0,json,outcomes.length,0
+r-section-entry-20261004/current-selection/unsupported.tsv,0,json,outcomes.length,1
+r-section-entry-20261004/current-selection/unsupported.tsv,0,json,outcomes[0].function,slab_alloc_node
+r-section-entry-20261004/current-selection/unsupported.tsv,0,json,outcomes[0].reason,"slab_alloc_node: expected one BTF FUNC, found 0"
 r-section-entry-20261004/current-selection/unsupported.tsv,0,json,small_rows.length,1
 r-section-entry-20261004/current-selection/unsupported.tsv,0,json,small_rows[0].length,2
 r-section-entry-20261004/current-selection/unsupported.tsv,0,json,small_rows[0][0],slab_alloc_node
@@ -4137,11 +3786,23 @@ r-section-entry-20261004/final-selection/unsupported.tsv,0,json,header_recognize
 r-section-entry-20261004/final-selection/unsupported.tsv,0,json,schema_known,true
 r-section-entry-20261004/final-selection/unsupported.tsv,0,json,schema_source,named header
 r-section-entry-20261004/final-selection/unsupported.tsv,0,json,"counts.reason.slab_alloc_node: expected one BTF FUNC, found 0",1
-r-section-entry-20261004/final-selection/unsupported.tsv,0,json,outcomes.length,0
+r-section-entry-20261004/final-selection/unsupported.tsv,0,json,outcomes.length,1
+r-section-entry-20261004/final-selection/unsupported.tsv,0,json,outcomes[0].function,slab_alloc_node
+r-section-entry-20261004/final-selection/unsupported.tsv,0,json,outcomes[0].reason,"slab_alloc_node: expected one BTF FUNC, found 0"
 r-section-entry-20261004/final-selection/unsupported.tsv,0,json,small_rows.length,1
 r-section-entry-20261004/final-selection/unsupported.tsv,0,json,small_rows[0].length,2
 r-section-entry-20261004/final-selection/unsupported.tsv,0,json,small_rows[0][0],slab_alloc_node
 r-section-entry-20261004/final-selection/unsupported.tsv,0,json,small_rows[0][1],"slab_alloc_node: expected one BTF FUNC, found 0"
+r-section-entry-20261004/control/console.log,200,repeated_observation,occurrences,3
+r-section-entry-20261004/control/console.log,200,repeated_observation,last_source_line,760
+r-section-entry-20261004/control/console.log,280,repeated_observation,occurrences,3
+r-section-entry-20261004/control/console.log,280,repeated_observation,last_source_line,805
+r-section-entry-20261004/control/console.log,316,repeated_observation,occurrences,2
+r-section-entry-20261004/control/console.log,316,repeated_observation,last_source_line,603
+r-section-entry-20261004/control/console.log,317,repeated_observation,occurrences,2
+r-section-entry-20261004/control/console.log,317,repeated_observation,last_source_line,604
+r-section-entry-20261004/control/console.log,501,repeated_observation,occurrences,2
+r-section-entry-20261004/control/console.log,501,repeated_observation,last_source_line,711
 r-section-entry-20261004/control/console.log,8,observation,text,"Booting from ROM...Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #14 SMP PREEMPT Sun Oct  4 22:34:48 UTC 2026"
 r-section-entry-20261004/control/console.log,159,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
 r-section-entry-20261004/control/console.log,161,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
@@ -4155,21 +3816,14 @@ r-section-entry-20261004/control/console.log,317,observation,text,libbpf: prog '
 r-section-entry-20261004/control/console.log,318,observation,text,libbpf: failed to load object '/opt/copy_from_kernel_nofault_allowed.o'
 r-section-entry-20261004/control/console.log,501,observation,text,calling kernel function bpf_ebpfos_effect_cpu_feature is not allowed
 r-section-entry-20261004/control/console.log,502,observation,text,processed 13 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-r-section-entry-20261004/control/console.log,525,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/control/console.log,594,observation,text,[47] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
 r-section-entry-20261004/control/console.log,594,field,type_id,0
 r-section-entry-20261004/control/console.log,594,field,linkage,1
-r-section-entry-20261004/control/console.log,597,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/control/console.log,603,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
-r-section-entry-20261004/control/console.log,604,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
 r-section-entry-20261004/control/console.log,605,observation,text,libbpf: failed to load object '/opt/fault_in_kernel_space.o'
-r-section-entry-20261004/control/console.log,711,observation,text,calling kernel function bpf_ebpfos_effect_cpu_feature is not allowed
 r-section-entry-20261004/control/console.log,712,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-r-section-entry-20261004/control/console.log,760,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/control/console.log,802,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
 r-section-entry-20261004/control/console.log,802,field,type_id,0
 r-section-entry-20261004/control/console.log,802,field,linkage,1
-r-section-entry-20261004/control/console.log,805,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
 r-section-entry-20261004/control/console.log,867,observation,text,COMPOSED_RESULT selected=28 substituted=26 exercised=22 compiled_calls=469 fallbacks=0 native_imports=0 trace_calls=45315 native_trace_calls=38804 share=0.010350 first_divergence=-1
 r-section-entry-20261004/control/console.log,867,field,selected,28
 r-section-entry-20261004/control/console.log,867,field,substituted,26
@@ -4182,6 +3836,10 @@ r-section-entry-20261004/control/console.log,867,field,native_trace_calls,38804
 r-section-entry-20261004/control/console.log,867,field,share,0.010350
 r-section-entry-20261004/control/console.log,867,field,first_divergence,-1
 r-section-entry-20261004/control/console.log,868,observation,text,"COMPOSED_FAIL divergence, incomplete admission, or no compiled calls"
+r-section-entry-20261004/final/console.log,202,repeated_observation,occurrences,4
+r-section-entry-20261004/final/console.log,202,repeated_observation,last_source_line,480
+r-section-entry-20261004/final/console.log,280,repeated_observation,occurrences,4
+r-section-entry-20261004/final/console.log,280,repeated_observation,last_source_line,525
 r-section-entry-20261004/final/console.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #14 SMP PREEMPT Sun Oct  4 22:34:48 UTC 2026"
 r-section-entry-20261004/final/console.log,160,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
 r-section-entry-20261004/final/console.log,162,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
@@ -4190,21 +3848,15 @@ r-section-entry-20261004/final/console.log,277,observation,text,[24] VAR dummy_k
 r-section-entry-20261004/final/console.log,277,field,type_id,0
 r-section-entry-20261004/final/console.log,277,field,linkage,1
 r-section-entry-20261004/final/console.log,280,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/final/console.log,332,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/final/console.log,398,observation,text,[47] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
 r-section-entry-20261004/final/console.log,398,field,type_id,0
 r-section-entry-20261004/final/console.log,398,field,linkage,1
-r-section-entry-20261004/final/console.log,401,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/final/console.log,407,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/final/console.log,431,observation,text,[13] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
 r-section-entry-20261004/final/console.log,431,field,type_id,0
 r-section-entry-20261004/final/console.log,431,field,linkage,1
-r-section-entry-20261004/final/console.log,434,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-r-section-entry-20261004/final/console.log,480,observation,text,libbpf: BTF loading error: -EINVAL
 r-section-entry-20261004/final/console.log,522,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
 r-section-entry-20261004/final/console.log,522,field,type_id,0
 r-section-entry-20261004/final/console.log,522,field,linkage,1
-r-section-entry-20261004/final/console.log,525,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
 r-section-entry-20261004/final/console.log,590,observation,text,COMPOSED_RESULT selected=27 substituted=27 exercised=23 compiled_calls=700 fallbacks=0 native_imports=0 trace_calls=52472 native_trace_calls=38394 share=0.013340 first_divergence=-1
 r-section-entry-20261004/final/console.log,590,field,selected,27
 r-section-entry-20261004/final/console.log,590,field,substituted,27
@@ -4369,3 +4021,9 @@ r-section-entry-20261004/final/calls.tsv,0,json,small_rows[26][0],vruntime_eligi
 r-section-entry-20261004/final/calls.tsv,0,json,small_rows[26][1],23
 r-section-entry-20261004/final/calls.tsv,0,json,small_rows[26][2],0
 r-section-entry-20261004/final/calls.tsv,0,json,small_rows[26][3],0
+r-section-entry-20261004.tar.gz:artifact-counts,0,json,regular_files,25
+r-section-entry-20261004.tar.gz:artifact-counts,0,json,member_bytes,2812272
+r-section-entry-20261004.tar.gz:artifact-counts,0,json,extensions..sha256,8
+r-section-entry-20261004.tar.gz:artifact-counts,0,json,extensions..txt,5
+r-section-entry-20261004.tar.gz:artifact-counts,0,json,extensions..log,8
+r-section-entry-20261004.tar.gz:artifact-counts,0,json,extensions..tsv,4

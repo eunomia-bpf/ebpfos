@@ -445,3 +445,15 @@ lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[5].
 lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[5].exports.length,0
 lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[5].read_type_versions.object,v1
 lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[5].write_type_versions.object,v1
+lk-cpp-import-abi-20261005.tar.gz:artifact-counts,0,json,regular_files,57
+lk-cpp-import-abi-20261005.tar.gz:artifact-counts,0,json,member_bytes,202647
+lk-cpp-import-abi-20261005.tar.gz:artifact-counts,0,json,extensions..log,19
+lk-cpp-import-abi-20261005.tar.gz:artifact-counts,0,json,extensions..md,1
+lk-cpp-import-abi-20261005.tar.gz:artifact-counts,0,json,extensions..ll,15
+lk-cpp-import-abi-20261005.tar.gz:artifact-counts,0,json,extensions..tsv,8
+lk-cpp-import-abi-20261005.tar.gz:artifact-counts,0,json,extensions..c,4
+lk-cpp-import-abi-20261005.tar.gz:artifact-counts,0,json,extensions..json,3
+lk-cpp-import-abi-20261005.tar.gz:artifact-counts,0,json,extensions..o,5
+lk-cpp-import-abi-20261005.tar.gz:artifact-counts,0,json,extensions..txt,2
+lk-cpp-import-abi-20261005.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,4
+lk-cpp-import-abi-20261005.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_1,1

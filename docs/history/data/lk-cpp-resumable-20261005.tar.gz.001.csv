@@ -565,3 +565,15 @@ lk-cpp-resumable-20261005/slots-kvm/summary.json,0,json,composed_busybox,0
 lk-cpp-resumable-20261005/slots-kvm/summary.json,0,json,busybox_gain,0
 lk-cpp-resumable-20261005/slots-kvm/summary.json,0,json,resumable_kvm_admission,null
 lk-cpp-resumable-20261005/slots-kvm/host-control.log,3,observation,text,"LK_CPP_SLOTS_HOST_PASS two real context entries, GPL license, one member set; no KVM admission claim"
+lk-cpp-resumable-20261005.tar.gz:artifact-counts,0,json,regular_files,92
+lk-cpp-resumable-20261005.tar.gz:artifact-counts,0,json,member_bytes,141086
+lk-cpp-resumable-20261005.tar.gz:artifact-counts,0,json,extensions..log,57
+lk-cpp-resumable-20261005.tar.gz:artifact-counts,0,json,extensions..tsv,15
+lk-cpp-resumable-20261005.tar.gz:artifact-counts,0,json,extensions..c,4
+lk-cpp-resumable-20261005.tar.gz:artifact-counts,0,json,extensions..json,4
+lk-cpp-resumable-20261005.tar.gz:artifact-counts,0,json,extensions..o,5
+lk-cpp-resumable-20261005.tar.gz:artifact-counts,0,json,extensions..ll,3
+lk-cpp-resumable-20261005.tar.gz:artifact-counts,0,json,extensions..txt,3
+lk-cpp-resumable-20261005.tar.gz:artifact-counts,0,json,extensions..sha256,1
+lk-cpp-resumable-20261005.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,4
+lk-cpp-resumable-20261005.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_1,1

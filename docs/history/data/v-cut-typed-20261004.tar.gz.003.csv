@@ -1,230 +1,4 @@
 member,line_in_preview,record,key,value
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[960][0],961
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[960][1],asm
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[960][2],others
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[960][3],bXdhaXR4
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[960][4],e2F4fSx7Ynh9LHtjeH0sfntkaXJmbGFnfSx+e2Zwc3J9LH57ZmxhZ3N9
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[960][5],dm9pZCAoaTMyLCBpMzIsIGkzMik=
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[960][6],1
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[960][7],call
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[960][8],1
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[960][9],0
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[960][10],0
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[960][11],unmapped
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[961].length,12
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[961][0],962
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[961][1],asm
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[961][2],others
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[961][3],LmJ5dGUgMHg2NiwgMHgwZiwgMHhhZSwgMHhmMQ==
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[961][4],e2N4fSx7ZHh9LHtheH0sfntkaXJmbGFnfSx+e2Zwc3J9LH57ZmxhZ3N9
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[961][5],dm9pZCAoaTMyLCBpMzIsIGkzMik=
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[961][6],1
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[961][7],call
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[961][8],1
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[961][9],0
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[961][10],0
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[961][11],unmapped
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[962].length,12
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[962][0],963
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[962][1],asm
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[962][2],others
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[962][3],IyBBTFQ6IG9sZGluc3RyCjc3MToKCSMgQUxUOiBvbGRpbnN0cgo3NzE6CglkcyBjbGZsdXNoICQwCjc3MjoKIyBBTFQ6IHBhZGRpbmcKLnNraXAgLSgoKDc3NWYtNzc0ZiktKDc3MmItNzcxYikpID4gMCkgKiAoKDc3NWYtNzc0ZiktKDc3MmItNzcxYikpLDB4OTAKNzczOgoucHVzaHNlY3Rpb24gLmFsdGluc3RydWN0aW9ucywgImFNIiwgQHByb2diaXRzLCAxNAogLmxvbmcgNzcxYiAtIC4KIC5sb25nIDc3NGYgLSAuCiAuNGJ5dGUgKCA5KjMyKzIzKQogLmJ5dGUgNzczYi03NzFiCiAuYnl0ZSA3NzVmLTc3NGYKLnBvcHNlY3Rpb24KLnB1c2hzZWN0aW9uIC5hbHRpbnN0cl9yZXBsYWNlbWVudCwgImF4Igo5MTI6IC5wdXNoc2VjdGlvbiAuZGlzY2FyZC5hbm5vdGF0ZV9kYXRhLCAiTSIsIEBwcm9nYml0cywgODsgLmxvbmcgOTEyYiAtIC4sIDE7IC5wb3BzZWN0aW9uCiMgQUxUOiByZXBsYWNlbWVudAo3NzQ6CgljbGZsdXNob3B0ICQwCjc3NToKLnBvcHNlY3Rpb24KCjc3MjoKIyBBTFQ6IHBhZGRpbmcKLnNraXAgLSgoKDc3NWYtNzc0ZiktKDc3MmItNzcxYikpID4gMCkgKiAoKDc3NWYtNzc0ZiktKDc3MmItNzcxYikpLDB4OTAKNzczOgoucHVzaHNlY3Rpb24gLmFsdGluc3RydWN0aW9ucywgImFNIiwgQHByb2diaXRzLCAxNAogLmxvbmcgNzcxYiAtIC4KIC5sb25nIDc3NGYgLSAuCiAuNGJ5dGUgKCA5KjMyKzI0KQogLmJ5dGUgNzczYi03NzFiCiAuYnl0ZSA3NzVmLTc3NGYKLnBvcHNlY3Rpb24KLnB1c2hzZWN0aW9uIC5hbHRpbnN0cl9yZXBsYWNlbWVudCwgImF4Igo5MTI6IC5wdXNoc2VjdGlvbiAuZGlzY2FyZC5hbm5vdGF0ZV9kYXRhLCAiTSIsIEBwcm9nYml0cywgODsgLmxvbmcgOTEyYiAtIC4sIDE7IC5wb3BzZWN0aW9uCiMgQUxUOiByZXBsYWNlbWVudAo3NzQ6CgljbHdiICQwCjc3NToKLnBvcHNlY3Rpb24K
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[962][4],PSptLCptLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[962][5],dm9pZCAocHRyLCBwdHIp
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[962][6],1
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[962][7],call
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[962][8],6
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[962][9],0
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[962][10],0
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[962][11],unmapped
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[963].length,12
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[963][0],964
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[963][1],asm
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[963][2],others
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[963][3],bW92cSAgICAoJDApLCAlcjgKbW92cSAgIDgoJDApLCAlcjkKbW92cSAgMTYoJDApLCAlcjEwCm1vdnEgIDI0KCQwKSwgJXIxMQptb3ZudGkgICVyOCwgICAoJDEpCm1vdm50aSAgJXI5LCAgOCgkMSkKbW92bnRpICVyMTAsIDE2KCQxKQptb3ZudGkgJXIxMSwgMjQoJDEpCg==
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[963][4],cixyLH57bWVtb3J5fSx+e3I4fSx+e3I5fSx+e3IxMH0sfntyMTF9LH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[963][5],dm9pZCAoaTY0LCBpNjQp
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[963][6],1
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[963][7],call
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[963][8],1
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[963][9],0
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[963][10],0
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[963][11],unmapped
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[964].length,12
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[964][0],965
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[964][1],asm
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[964][2],others
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[964][3],bW92cSAgICAoJDApLCAlcjgKbW92bnRpICAlcjgsICAgKCQxKQo=
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[964][4],cixyLH57bWVtb3J5fSx+e3I4fSx+e2RpcmZsYWd9LH57ZnBzcn0sfntmbGFnc30=
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[964][5],dm9pZCAoaTY0LCBpNjQp
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[964][6],1
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[964][7],call
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[964][8],1
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[964][9],0
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[964][10],0
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[964][11],unmapped
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[965].length,12
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[965][0],966
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[965][1],asm
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[965][2],others
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[965][3],bW92bCAgICAoJDApLCAlcjhkCm1vdm50aSAgJXI4ZCwgICAoJDEpCg==
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[965][4],cixyLH57bWVtb3J5fSx+e3I4fSx+e2RpcmZsYWd9LH57ZnBzcn0sfntmbGFnc30=
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[965][5],dm9pZCAoaTY0LCBpNjQp
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[965][6],1
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[965][7],call
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[965][8],1
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[965][9],0
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[965][10],0
-v-cut-typed-20261004/scalar-fentry/machine-table.tsv,0,json,small_rows[965][11],unmapped
-v-cut-typed-20261004/scalar-fentry/native-btf-functions.txt,355,observation,text,__bpf_trace_bpf_xdp_link_attach_failed
-v-cut-typed-20261004/scalar-fentry/native-btf-functions.txt,445,observation,text,__bpf_trace_mm_vmscan_kswapd_reclaim_fail
-v-cut-typed-20261004/scalar-fentry/native-btf-functions.txt,475,observation,text,__bpf_trace_percpu_alloc_percpu_fail
-v-cut-typed-20261004/scalar-fentry/native-btf-functions.txt,683,observation,text,__dev_probe_failed
-v-cut-typed-20261004/scalar-fentry/native-btf-functions.txt,831,observation,text,__do_trace_mm_vmscan_kswapd_reclaim_fail
-v-cut-typed-20261004/scalar-fentry/native-btf-functions.txt,856,observation,text,__do_trace_percpu_alloc_percpu_fail
-v-cut-typed-20261004/scalar-fentry/native-btf-functions.txt,978,observation,text,__do_trace_x86_fpu_xstate_check_failed
-v-cut-typed-20261004/scalar-fentry/native-btf-functions.txt,1696,observation,text,__probestub_bpf_xdp_link_attach_failed
-v-cut-typed-20261004/scalar-fentry/native-btf-functions.txt,1815,observation,text,__probestub_mm_vmscan_kswapd_reclaim_fail
-v-cut-typed-20261004/scalar-fentry/native-btf-functions.txt,1851,observation,text,__probestub_percpu_alloc_percpu_fail
-v-cut-typed-20261004/scalar-fentry/native-btf-functions.txt,1986,observation,text,__probestub_x86_fpu_xstate_check_failed
-v-cut-typed-20261004/scalar-fentry/native-btf-functions.txt,2247,observation,text,__traceiter_bpf_xdp_link_attach_failed
-v-cut-typed-20261004/scalar-fentry/native-btf-functions.txt,2366,observation,text,__traceiter_mm_vmscan_kswapd_reclaim_fail
-v-cut-typed-20261004/scalar-fentry/native-btf-functions.txt,2402,observation,text,__traceiter_percpu_alloc_percpu_fail
-v-cut-typed-20261004/scalar-fentry/native-btf-functions.txt,2537,observation,text,__traceiter_x86_fpu_xstate_check_failed
-v-cut-typed-20261004/scalar-fentry/native-btf-functions.txt,3445,observation,text,acpi_ds_delete_result_if_not_used
-v-cut-typed-20261004/scalar-fentry/native-btf-functions.txt,3478,observation,text,acpi_ds_is_result_used
-v-cut-typed-20261004/scalar-fentry/native-btf-functions.txt,3498,observation,text,acpi_ds_result_pop
-v-cut-typed-20261004/scalar-fentry/native-btf-functions.txt,3499,observation,text,acpi_ds_result_push
-v-cut-typed-20261004/scalar-fentry/native-btf-functions.txt,3628,observation,text,acpi_evaluation_failure_warn
-v-cut-typed-20261004/scalar-fentry/native-btf-functions.txt,4144,observation,text,acpi_passive_trip_temp
-v-cut-typed-20261004/scalar-fentry/native-btf-functions.txt,4814,observation,text,alps_passthrough_mode_v2
-v-cut-typed-20261004/scalar-fentry/native-btf-functions.txt,4815,observation,text,alps_passthrough_mode_v3
-v-cut-typed-20261004/scalar-fentry/native-btf-functions.txt,5882,observation,text,bpf_jit_bypass_spec_v1
-v-cut-typed-20261004/scalar-fentry/native-btf-functions.txt,5883,observation,text,bpf_jit_bypass_spec_v4
-v-cut-typed-20261004/scalar-fentry/native-btf-functions.txt,6264,observation,text,bpf_selem_unlink_nofail
-v-cut-typed-20261004/scalar-fentry/native-btf-functions.txt,7474,observation,text,cpu_show_spec_store_bypass
-v-cut-typed-20261004/scalar-fentry/native-btf-functions.txt,8896,observation,text,ebpfos_function_route_identity_result
-v-cut-typed-20261004/scalar-fentry/native-btf-functions.txt,8900,observation,text,ebpfos_function_route_pointer_result
-v-cut-typed-20261004/scalar-fentry/native-btf-functions.txt,9112,observation,text,error
-v-cut-typed-20261004/scalar-fentry/native-btf-functions.txt,10829,observation,text,hw_failure_emergency_action_func
-v-cut-typed-20261004/scalar-fentry/native-btf-functions.txt,10944,observation,text,iget_failed
-v-cut-typed-20261004/scalar-fentry/native-btf-functions.txt,11247,observation,text,input_pass_values
-v-cut-typed-20261004/scalar-fentry/native-btf-functions.txt,13670,observation,text,panic
-v-cut-typed-20261004/scalar-fentry/native-btf-functions.txt,14177,observation,text,perf_trace_bpf_xdp_link_attach_failed
-v-cut-typed-20261004/scalar-fentry/native-btf-functions.txt,14274,observation,text,perf_trace_mm_vmscan_kswapd_reclaim_fail
-v-cut-typed-20261004/scalar-fentry/native-btf-functions.txt,14298,observation,text,perf_trace_percpu_alloc_percpu_fail
-v-cut-typed-20261004/scalar-fentry/native-btf-functions.txt,14545,observation,text,platform_probe_fail
-v-cut-typed-20261004/scalar-fentry/native-btf-functions.txt,15620,observation,text,rcu_check_boost_fail
-v-cut-typed-20261004/scalar-fentry/native-btf-functions.txt,17377,observation,text,speculative_store_bypass_ht_init
-v-cut-typed-20261004/scalar-fentry/native-btf-functions.txt,17998,observation,text,thermal_acpi_passive_trip_temp
-v-cut-typed-20261004/scalar-fentry/native-btf-functions.txt,18344,observation,text,trace_event_raw_event_bpf_xdp_link_attach_failed
-v-cut-typed-20261004/scalar-fentry/native-btf-functions.txt,18434,observation,text,trace_event_raw_event_mm_vmscan_kswapd_reclaim_fail
-v-cut-typed-20261004/scalar-fentry/native-btf-functions.txt,18458,observation,text,trace_event_raw_event_percpu_alloc_percpu_fail
-v-cut-typed-20261004/scalar-fentry/native-btf-functions.txt,18666,observation,text,trace_raw_output_bpf_xdp_link_attach_failed
-v-cut-typed-20261004/scalar-fentry/native-btf-functions.txt,18756,observation,text,trace_raw_output_mm_vmscan_kswapd_reclaim_fail
-v-cut-typed-20261004/scalar-fentry/native-btf-functions.txt,18780,observation,text,trace_raw_output_percpu_alloc_percpu_fail
-v-cut-typed-20261004/scalar-fentry/native-btf-functions.txt,18923,observation,text,tracefs_failed_creating
-v-cut-typed-20261004/scalar-fentry/native-btf-functions.txt,19273,observation,text,tty_ldisc_failto
-v-cut-typed-20261004/scalar-fentry/inputs.json,0,json,revision,1ab88fc3bdb8bb41b1938c14d386237d633abe33
-v-cut-typed-20261004/scalar-fentry/inputs.json,0,json,f_revision,91f7e75e15e1fa7928028b24dc2c3d894c6a9482
-v-cut-typed-20261004/scalar-fentry/inputs.json,0,json,prune_revision,1ab88fc3bdb8bb41b1938c14d386237d633abe33
-v-cut-typed-20261004/scalar-fentry/inputs.json,0,json,abi_revision,1ab88fc3bdb8bb41b1938c14d386237d633abe33
-v-cut-typed-20261004/scalar-fentry/inputs.json,0,json,ir,/workspaces/canonical/20261004-f696333e3/linked-ir.bc
-v-cut-typed-20261004/scalar-fentry/inputs.json,0,json,image,/workspaces/repository/.build/u-cut-kfunc-f696-image.bzImage
-v-cut-typed-20261004/scalar-fentry/inputs.json,0,json,link_unit,vmlinux
-v-cut-typed-20261004/scalar-fentry/inputs.json,0,json,native_addresses,/workspaces/canonical/20261004-f696333e3/native-addresses.tsv
-v-cut-typed-20261004/scalar-fentry/inputs.json,0,json,cut_native_callees,true
-v-cut-typed-20261004/scalar-fentry/inputs.json,0,json,wide_abi_fallback,false
-v-cut-typed-20261004/scalar-fentry/inputs.json,0,json,component_exports,null
-v-cut-typed-20261004/scalar-fentry/inputs.json,0,json,provider_coverage_sha256,e30371aff7777a3657831e8960e973d80f415c029b510d57b76066f43ecf5ac0
-v-cut-typed-20261004/scalar-fentry/inputs.json,0,json,denied_native_imports_sha256,null
-v-cut-typed-20261004/scalar-fentry/inputs.json,0,json,section_conventions,true
-v-cut-typed-20261004/scalar-fentry/inputs.json,0,json,section_features_sha256,b99dedd757dc873762988fbbddf2e45742079d1cc99db0d158214de718e8265d
-v-cut-typed-20261004/scalar-fentry/inputs.json,0,json,case_timeout,60
-v-cut-typed-20261004/scalar-fentry/inputs.json,0,json,clang,Ubuntu clang version 18.1.3 (1ubuntu1)
-v-cut-typed-20261004/scalar-fentry/inputs.json,0,json,llc,Ubuntu LLVM version 18.1.3
-v-cut-typed-20261004/scalar-fentry/inputs.json,0,json,kop_ids_sha256,b3a855d1fff44cac37a22ffc4d0387838538c8fa075d72b5b4ac5c2829e5da3f
-v-cut-typed-20261004/scalar-fentry/inputs.json,0,json,normalize_btf_lines,true
-v-cut-typed-20261004/scalar-fentry/inputs.json,0,json,prune_dead_data,true
-v-cut-typed-20261004/scalar-fentry/inputs.json,0,json,pack_defined_abi,true
-v-cut-typed-20261004/scalar-fentry/inputs.json,0,json,pack_defined_return,true
-v-cut-typed-20261004/scalar-fentry/inputs.json,0,json,lower_wide_mul_compare,false
-v-cut-typed-20261004/scalar-fentry/inputs.json,0,json,machine_imports,true
-v-cut-typed-20261004/scalar-fentry/inputs.json,0,json,irq_pairs,false
-v-cut-typed-20261004/scalar-fentry/inputs.json,0,json,entry_context,false
-v-cut-typed-20261004/scalar-fentry/inputs.json,0,json,entry_context_revision,null
-v-cut-typed-20261004/scalar-fentry/inputs.json,0,json,constant_callbacks,true
-v-cut-typed-20261004/scalar-fentry/inputs.json,0,json,checked_output_root,0
-v-cut-typed-20261004/scalar-fentry/inputs.json,0,json,root_after_lowering,false
-v-cut-typed-20261004/scalar-fentry/inputs.json,0,json,checked_root_mode,all-bounded
-v-cut-typed-20261004/scalar-fentry/inputs.json,0,json,checked_root_entries,16
-v-cut-typed-20261004/scalar-fentry/inputs.json,0,json,entry_pointer_fields,false
-v-cut-typed-20261004/scalar-fentry/inputs.json,0,json,entry_pointer_graph,false
-v-cut-typed-20261004/scalar-fentry/inputs.json,0,json,entry_graph_arguments,false
-v-cut-typed-20261004/scalar-fentry/inputs.json,0,json,entry_inline_target,false
-v-cut-typed-20261004/scalar-fentry/inputs.json,0,json,optimize_entry,false
-v-cut-typed-20261004/scalar-fentry/inputs.json,0,json,dead_stackframes,false
-v-cut-typed-20261004/scalar-fentry/inputs.json,0,json,prune_dead_entry,false
-v-cut-typed-20261004/scalar-fentry/inputs.json,0,json,lower_cttz,true
-v-cut-typed-20261004/scalar-fentry/inputs.json,0,json,cttz_revision,9c9ef676f9418787168741912de557d37556c741
-v-cut-typed-20261004/scalar-fentry/inputs.json,0,json,lower_dynamic_memset,true
-v-cut-typed-20261004/scalar-fentry/inputs.json,0,json,memset_revision,9c9ef676f9418787168741912de557d37556c741
-v-cut-typed-20261004/scalar-fentry/inputs.json,0,json,checked_output_root_revision,null
-v-cut-typed-20261004/scalar-fentry/inputs.json,0,json,global_data_probe,fentry
-v-cut-typed-20261004/pinned221/check_globals.tsv,0,json,rows,3
-v-cut-typed-20261004/pinned221/check_globals.tsv,0,json,columns.length,2
-v-cut-typed-20261004/pinned221/check_globals.tsv,0,json,columns[0],column_1
-v-cut-typed-20261004/pinned221/check_globals.tsv,0,json,columns[1],column_2
-v-cut-typed-20261004/pinned221/check_globals.tsv,0,json,malformed_rows,0
-v-cut-typed-20261004/pinned221/check_globals.tsv,0,json,header_recognized,false
-v-cut-typed-20261004/pinned221/check_globals.tsv,0,json,schema_known,false
-v-cut-typed-20261004/pinned221/check_globals.tsv,0,json,schema_source,unknown
-v-cut-typed-20261004/pinned221/check_globals.tsv,0,json,outcomes.length,0
-v-cut-typed-20261004/pinned221/check_globals.tsv,0,json,small_rows.length,3
-v-cut-typed-20261004/pinned221/check_globals.tsv,0,json,small_rows[0].length,2
-v-cut-typed-20261004/pinned221/check_globals.tsv,0,json,small_rows[0][0],file_systems
-v-cut-typed-20261004/pinned221/check_globals.tsv,0,json,small_rows[0][1],-2
-v-cut-typed-20261004/pinned221/check_globals.tsv,0,json,small_rows[1].length,2
-v-cut-typed-20261004/pinned221/check_globals.tsv,0,json,small_rows[1][0],emptied_ns
-v-cut-typed-20261004/pinned221/check_globals.tsv,0,json,small_rows[1][1],-2
-v-cut-typed-20261004/pinned221/check_globals.tsv,0,json,small_rows[2].length,2
-v-cut-typed-20261004/pinned221/check_globals.tsv,0,json,small_rows[2][0],vsyscall_gtod_data
-v-cut-typed-20261004/pinned221/check_globals.tsv,0,json,small_rows[2][1],-2
-v-cut-typed-20261004/pinned221/load-provider/guest-0/qemu-exit-code.txt,1,observation,text,0
-v-cut-typed-20261004/pinned221/load-provider/guest-0/guest.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 06:28:18 UTC 2026"
-v-cut-typed-20261004/pinned221/load-provider/guest-0/guest.log,170,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
-v-cut-typed-20261004/pinned221/load-provider/guest-0/guest.log,172,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
-v-cut-typed-20261004/pinned221/load-provider/guest-0/guest.log,255,observation,text,"libbpf: object '12569__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/pinned221/load-provider/guest-0/guest.log,260,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/pinned221/load-provider/guest-0/guest.log,261,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/pinned221/load-provider/guest-0/guest.log,264,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EINVAL
-v-cut-typed-20261004/pinned221/load-provider/guest-0/guest.log,265,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EINVAL
-v-cut-typed-20261004/pinned221/load-provider/guest-0/guest.log,266,observation,text,libbpf: failed to load object '/objects/12569__unit__closure.o'
-v-cut-typed-20261004/pinned221/load-provider/guest-0/guest.log,650,observation,text,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
-v-cut-typed-20261004/pinned221/load-provider/guest-0/guest.log,651,observation,text,processed 29 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-v-cut-typed-20261004/pinned221/load-provider/guest-0/guest.log,654,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/pinned221/load-provider/guest-0/guest.log,654,field,fd,-2
-v-cut-typed-20261004/pinned221/load-provider/guest-0/guest.log,655,observation,text,LOAD_RESULT -22
-v-cut-typed-20261004/pinned221/load-provider/guest-0/guest.log,714,observation,text,"libbpf: object '12577__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/pinned221/load-provider/guest-0/guest.log,719,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/pinned221/load-provider/guest-0/guest.log,720,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/pinned221/load-provider/guest-0/guest.log,723,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EINVAL
-v-cut-typed-20261004/pinned221/load-provider/guest-0/guest.log,724,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EINVAL
-v-cut-typed-20261004/pinned221/load-provider/guest-0/guest.log,725,observation,text,libbpf: failed to load object '/objects/12577__unit__closure.o'
-v-cut-typed-20261004/pinned221/load-provider/guest-0/guest.log,1092,observation,text,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
-v-cut-typed-20261004/pinned221/load-provider/guest-0/guest.log,1093,observation,text,processed 28 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-v-cut-typed-20261004/pinned221/load-provider/guest-0/guest.log,1096,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/pinned221/load-provider/guest-0/guest.log,1096,field,fd,-2
-v-cut-typed-20261004/pinned221/load-provider/guest-0/guest.log,1097,observation,text,LOAD_RESULT -22
-v-cut-typed-20261004/pinned221/load-provider/guest-0/kernel-head.txt,1,observation,text,350c7a019e750da1398f7045c31e5e6287e85109
-v-cut-typed-20261004/pinned221/load-provider/guest-0/cases.json,0,json,.length,2
-v-cut-typed-20261004/pinned221/load-provider/guest-0/cases.json,0,json,[0].unit,12569
-v-cut-typed-20261004/pinned221/load-provider/guest-0/cases.json,0,json,[0].function,unit
-v-cut-typed-20261004/pinned221/load-provider/guest-0/cases.json,0,json,[0].mode,closure
-v-cut-typed-20261004/pinned221/load-provider/guest-0/cases.json,0,json,[0].object,/workspaces/repository/results/v-cut-typed-20261004/pinned221/compile-provider/objects/12569.o
-v-cut-typed-20261004/pinned221/load-provider/guest-0/cases.json,0,json,[1].unit,12577
-v-cut-typed-20261004/pinned221/load-provider/guest-0/cases.json,0,json,[1].function,unit
-v-cut-typed-20261004/pinned221/load-provider/guest-0/cases.json,0,json,[1].mode,closure
 v-cut-typed-20261004/pinned221/load-provider/guest-0/cases.json,0,json,[1].object,/workspaces/repository/results/v-cut-typed-20261004/pinned221/compile-provider/objects/12577.o
 v-cut-typed-20261004/pinned221/compile/inventory/functions.tsv,0,json,rows,20895
 v-cut-typed-20261004/pinned221/compile/inventory/functions.tsv,0,json,columns.length,14
@@ -312,8 +86,9 @@ v-cut-typed-20261004/pinned221/compile/work/4501/codegen.log,4,field,mcpu,v3
 v-cut-typed-20261004/pinned221/compile/work/4501/codegen.log,4,field,filetype,obj
 v-cut-typed-20261004/pinned221/compile/work/4501/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/v-cut-typed-20261004/pinned221/compile/work/4501/optimized.bc'.
 v-cut-typed-20261004/pinned221/compile/work/4501/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@cpu_util'
+v-cut-typed-20261004/pinned221/compile/work/14124/codegen.log,1,repeated_observation,occurrences,2
+v-cut-typed-20261004/pinned221/compile/work/14124/codegen.log,1,repeated_observation,last_source_line,2
 v-cut-typed-20261004/pinned221/compile/work/14124/codegen.log,1,observation,text,error: couldn't allocate output register for constraint '{@ccs}' at line 2149167766
-v-cut-typed-20261004/pinned221/compile/work/14124/codegen.log,2,observation,text,error: couldn't allocate output register for constraint '{@ccs}' at line 2149167766
 v-cut-typed-20261004/pinned221/compile/work/14124/forms.tsv,0,json,rows,5
 v-cut-typed-20261004/pinned221/compile/work/14124/forms.tsv,0,json,columns.length,7
 v-cut-typed-20261004/pinned221/compile/work/14124/forms.tsv,0,json,columns[0],kind
@@ -331,8 +106,9 @@ v-cut-typed-20261004/pinned221/compile/work/14124/forms.tsv,0,json,counts.kind.a
 v-cut-typed-20261004/pinned221/compile/work/14124/forms.tsv,0,json,counts.call_kind.call,5
 v-cut-typed-20261004/pinned221/compile/work/14124/forms.tsv,0,json,outcomes.length,0
 v-cut-typed-20261004/pinned221/compile/work/14124/forms.tsv,0,json,small_rows.length,5
+v-cut-typed-20261004/pinned221/compile/work/14124/codegen-unoptimized.log,1,repeated_observation,occurrences,2
+v-cut-typed-20261004/pinned221/compile/work/14124/codegen-unoptimized.log,1,repeated_observation,last_source_line,2
 v-cut-typed-20261004/pinned221/compile/work/14124/codegen-unoptimized.log,1,observation,text,error: couldn't allocate output register for constraint '{@ccs}' at line 2149167766
-v-cut-typed-20261004/pinned221/compile/work/14124/codegen-unoptimized.log,2,observation,text,error: couldn't allocate output register for constraint '{@ccs}' at line 2149167766
 v-cut-typed-20261004/pinned221/compile/work/18081/codegen.log,1,observation,text,<inline asm>:1:2: error: invalid register/token name
 v-cut-typed-20261004/pinned221/compile/work/18081/forms.tsv,0,json,rows,5
 v-cut-typed-20261004/pinned221/compile/work/18081/forms.tsv,0,json,columns.length,7
@@ -366,10 +142,9 @@ v-cut-typed-20261004/pinned221/compile/work/11628/codegen.log,4,field,mcpu,v3
 v-cut-typed-20261004/pinned221/compile/work/11628/codegen.log,4,field,filetype,obj
 v-cut-typed-20261004/pinned221/compile/work/11628/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/v-cut-typed-20261004/pinned221/compile/work/11628/optimized.bc'.
 v-cut-typed-20261004/pinned221/compile/work/11628/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@pcpu_next_md_free_region'
+v-cut-typed-20261004/pinned221/compile/work/11458/codegen-unoptimized-asm.log,1,repeated_observation,occurrences,4
+v-cut-typed-20261004/pinned221/compile/work/11458/codegen-unoptimized-asm.log,1,repeated_observation,last_source_line,13
 v-cut-typed-20261004/pinned221/compile/work/11458/codegen-unoptimized-asm.log,1,observation,text,<inline asm>:2:7: error: invalid operand for instruction
-v-cut-typed-20261004/pinned221/compile/work/11458/codegen-unoptimized-asm.log,5,observation,text,<inline asm>:2:7: error: invalid operand for instruction
-v-cut-typed-20261004/pinned221/compile/work/11458/codegen-unoptimized-asm.log,9,observation,text,<inline asm>:2:7: error: invalid operand for instruction
-v-cut-typed-20261004/pinned221/compile/work/11458/codegen-unoptimized-asm.log,13,observation,text,<inline asm>:2:7: error: invalid operand for instruction
 v-cut-typed-20261004/pinned221/compile/work/11458/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
 v-cut-typed-20261004/pinned221/compile/work/11458/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/v-cut-typed-20261004/pinned221/compile/work/11458/optimized.bc -o /workspaces/repository/results/v-cut-typed-20261004/pinned221/compile/objects/11458.o
 v-cut-typed-20261004/pinned221/compile/work/11458/codegen.log,4,field,mtriple,bpf
@@ -401,10 +176,9 @@ v-cut-typed-20261004/pinned221/compile/work/11458/codegen-unoptimized.log,4,fiel
 v-cut-typed-20261004/pinned221/compile/work/11458/codegen-unoptimized.log,4,field,filetype,obj
 v-cut-typed-20261004/pinned221/compile/work/11458/codegen-unoptimized.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/v-cut-typed-20261004/pinned221/compile/work/11458/inline.bc'.
 v-cut-typed-20261004/pinned221/compile/work/11458/codegen-unoptimized.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@__mod_zone_page_state'
+v-cut-typed-20261004/pinned221/compile/work/11458/codegen-asm.log,1,repeated_observation,occurrences,4
+v-cut-typed-20261004/pinned221/compile/work/11458/codegen-asm.log,1,repeated_observation,last_source_line,13
 v-cut-typed-20261004/pinned221/compile/work/11458/codegen-asm.log,1,observation,text,<inline asm>:2:7: error: invalid operand for instruction
-v-cut-typed-20261004/pinned221/compile/work/11458/codegen-asm.log,5,observation,text,<inline asm>:2:7: error: invalid operand for instruction
-v-cut-typed-20261004/pinned221/compile/work/11458/codegen-asm.log,9,observation,text,<inline asm>:2:7: error: invalid operand for instruction
-v-cut-typed-20261004/pinned221/compile/work/11458/codegen-asm.log,13,observation,text,<inline asm>:2:7: error: invalid operand for instruction
 v-cut-typed-20261004/pinned221/compile/work/11618/codegen.log,1,observation,text,LLVM ERROR: unimplemented opcode: 191
 v-cut-typed-20261004/pinned221/compile/work/11618/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/v-cut-typed-20261004/pinned221/compile/work/11618/optimized.bc -o /workspaces/repository/results/v-cut-typed-20261004/pinned221/compile/objects/11618.o
 v-cut-typed-20261004/pinned221/compile/work/11618/codegen.log,4,field,mtriple,bpf
@@ -471,8 +245,9 @@ v-cut-typed-20261004/pinned221/compile/work/18084/forms.tsv,0,json,counts.call_k
 v-cut-typed-20261004/pinned221/compile/work/18084/forms.tsv,0,json,outcomes.length,0
 v-cut-typed-20261004/pinned221/compile/work/18084/forms.tsv,0,json,small_rows.length,3
 v-cut-typed-20261004/pinned221/compile/work/18084/codegen-unoptimized.log,1,observation,text,<inline asm>:1:2: error: invalid register/token name
+v-cut-typed-20261004/pinned221/compile/work/747/codegen-unoptimized-asm.log,1,repeated_observation,occurrences,2
+v-cut-typed-20261004/pinned221/compile/work/747/codegen-unoptimized-asm.log,1,repeated_observation,last_source_line,5
 v-cut-typed-20261004/pinned221/compile/work/747/codegen-unoptimized-asm.log,1,observation,text,<inline asm>:1:3: error: invalid register/token name
-v-cut-typed-20261004/pinned221/compile/work/747/codegen-unoptimized-asm.log,5,observation,text,<inline asm>:1:3: error: invalid register/token name
 v-cut-typed-20261004/pinned221/compile/work/747/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
 v-cut-typed-20261004/pinned221/compile/work/747/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/v-cut-typed-20261004/pinned221/compile/work/747/optimized.bc -o /workspaces/repository/results/v-cut-typed-20261004/pinned221/compile/objects/747.o
 v-cut-typed-20261004/pinned221/compile/work/747/codegen.log,4,field,mtriple,bpf
@@ -504,10 +279,12 @@ v-cut-typed-20261004/pinned221/compile/work/747/codegen-unoptimized.log,4,field,
 v-cut-typed-20261004/pinned221/compile/work/747/codegen-unoptimized.log,4,field,filetype,obj
 v-cut-typed-20261004/pinned221/compile/work/747/codegen-unoptimized.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/v-cut-typed-20261004/pinned221/compile/work/747/inline.bc'.
 v-cut-typed-20261004/pinned221/compile/work/747/codegen-unoptimized.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@set_personality_64bit'
+v-cut-typed-20261004/pinned221/compile/work/747/codegen-asm.log,1,repeated_observation,occurrences,2
+v-cut-typed-20261004/pinned221/compile/work/747/codegen-asm.log,1,repeated_observation,last_source_line,5
 v-cut-typed-20261004/pinned221/compile/work/747/codegen-asm.log,1,observation,text,<inline asm>:1:3: error: invalid register/token name
-v-cut-typed-20261004/pinned221/compile/work/747/codegen-asm.log,5,observation,text,<inline asm>:1:3: error: invalid register/token name
+v-cut-typed-20261004/pinned221/compile/work/12318/codegen.log,1,repeated_observation,occurrences,2
+v-cut-typed-20261004/pinned221/compile/work/12318/codegen.log,1,repeated_observation,last_source_line,5
 v-cut-typed-20261004/pinned221/compile/work/12318/codegen.log,1,observation,text,<inline asm>:1:3: error: invalid register/token name
-v-cut-typed-20261004/pinned221/compile/work/12318/codegen.log,5,observation,text,<inline asm>:1:3: error: invalid register/token name
 v-cut-typed-20261004/pinned221/compile/work/12318/forms.tsv,0,json,rows,3
 v-cut-typed-20261004/pinned221/compile/work/12318/forms.tsv,0,json,columns.length,7
 v-cut-typed-20261004/pinned221/compile/work/12318/forms.tsv,0,json,columns[0],kind
@@ -525,11 +302,12 @@ v-cut-typed-20261004/pinned221/compile/work/12318/forms.tsv,0,json,counts.kind.a
 v-cut-typed-20261004/pinned221/compile/work/12318/forms.tsv,0,json,counts.call_kind.call,3
 v-cut-typed-20261004/pinned221/compile/work/12318/forms.tsv,0,json,outcomes.length,0
 v-cut-typed-20261004/pinned221/compile/work/12318/forms.tsv,0,json,small_rows.length,3
+v-cut-typed-20261004/pinned221/compile/work/12318/codegen-unoptimized.log,1,repeated_observation,occurrences,2
+v-cut-typed-20261004/pinned221/compile/work/12318/codegen-unoptimized.log,1,repeated_observation,last_source_line,5
 v-cut-typed-20261004/pinned221/compile/work/12318/codegen-unoptimized.log,1,observation,text,<inline asm>:1:3: error: invalid register/token name
-v-cut-typed-20261004/pinned221/compile/work/12318/codegen-unoptimized.log,5,observation,text,<inline asm>:1:3: error: invalid register/token name
+v-cut-typed-20261004/pinned221/compile/work/11108/codegen.log,1,repeated_observation,occurrences,3
+v-cut-typed-20261004/pinned221/compile/work/11108/codegen.log,1,repeated_observation,last_source_line,9
 v-cut-typed-20261004/pinned221/compile/work/11108/codegen.log,1,observation,text,<inline asm>:1:3: error: invalid register/token name
-v-cut-typed-20261004/pinned221/compile/work/11108/codegen.log,5,observation,text,<inline asm>:1:3: error: invalid register/token name
-v-cut-typed-20261004/pinned221/compile/work/11108/codegen.log,9,observation,text,<inline asm>:1:3: error: invalid register/token name
 v-cut-typed-20261004/pinned221/compile/work/11108/forms.tsv,0,json,rows,10
 v-cut-typed-20261004/pinned221/compile/work/11108/forms.tsv,0,json,columns.length,7
 v-cut-typed-20261004/pinned221/compile/work/11108/forms.tsv,0,json,columns[0],kind
@@ -548,9 +326,9 @@ v-cut-typed-20261004/pinned221/compile/work/11108/forms.tsv,0,json,counts.kind.i
 v-cut-typed-20261004/pinned221/compile/work/11108/forms.tsv,0,json,counts.call_kind.call,10
 v-cut-typed-20261004/pinned221/compile/work/11108/forms.tsv,0,json,outcomes.length,0
 v-cut-typed-20261004/pinned221/compile/work/11108/forms.tsv,0,json,small_rows.length,10
+v-cut-typed-20261004/pinned221/compile/work/11108/codegen-unoptimized.log,1,repeated_observation,occurrences,3
+v-cut-typed-20261004/pinned221/compile/work/11108/codegen-unoptimized.log,1,repeated_observation,last_source_line,9
 v-cut-typed-20261004/pinned221/compile/work/11108/codegen-unoptimized.log,1,observation,text,<inline asm>:1:3: error: invalid register/token name
-v-cut-typed-20261004/pinned221/compile/work/11108/codegen-unoptimized.log,5,observation,text,<inline asm>:1:3: error: invalid register/token name
-v-cut-typed-20261004/pinned221/compile/work/11108/codegen-unoptimized.log,9,observation,text,<inline asm>:1:3: error: invalid register/token name
 v-cut-typed-20261004/pinned221/compile/work/13519/codegen.log,1,observation,text,<inline asm>:1:2: error: invalid register/token name
 v-cut-typed-20261004/pinned221/compile/work/13519/codegen.log,5,observation,text,<inline asm>:1:13: error: invalid register/token name
 v-cut-typed-20261004/pinned221/compile/work/13519/forms.tsv,0,json,rows,1
@@ -586,10 +364,9 @@ v-cut-typed-20261004/pinned221/compile/work/11619/codegen.log,4,field,mcpu,v3
 v-cut-typed-20261004/pinned221/compile/work/11619/codegen.log,4,field,filetype,obj
 v-cut-typed-20261004/pinned221/compile/work/11619/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/v-cut-typed-20261004/pinned221/compile/work/11619/optimized.bc'.
 v-cut-typed-20261004/pinned221/compile/work/11619/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@pcpu_chunk_relocate'
+v-cut-typed-20261004/pinned221/compile/work/13502/codegen-unoptimized-asm.log,1,repeated_observation,occurrences,4
+v-cut-typed-20261004/pinned221/compile/work/13502/codegen-unoptimized-asm.log,1,repeated_observation,last_source_line,13
 v-cut-typed-20261004/pinned221/compile/work/13502/codegen-unoptimized-asm.log,1,observation,text,<inline asm>:1:3: error: invalid register/token name
-v-cut-typed-20261004/pinned221/compile/work/13502/codegen-unoptimized-asm.log,5,observation,text,<inline asm>:1:3: error: invalid register/token name
-v-cut-typed-20261004/pinned221/compile/work/13502/codegen-unoptimized-asm.log,9,observation,text,<inline asm>:1:3: error: invalid register/token name
-v-cut-typed-20261004/pinned221/compile/work/13502/codegen-unoptimized-asm.log,13,observation,text,<inline asm>:1:3: error: invalid register/token name
 v-cut-typed-20261004/pinned221/compile/work/13502/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
 v-cut-typed-20261004/pinned221/compile/work/13502/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/v-cut-typed-20261004/pinned221/compile/work/13502/optimized.bc -o /workspaces/repository/results/v-cut-typed-20261004/pinned221/compile/objects/13502.o
 v-cut-typed-20261004/pinned221/compile/work/13502/codegen.log,4,field,mtriple,bpf
@@ -621,13 +398,13 @@ v-cut-typed-20261004/pinned221/compile/work/13502/codegen-unoptimized.log,4,fiel
 v-cut-typed-20261004/pinned221/compile/work/13502/codegen-unoptimized.log,4,field,filetype,obj
 v-cut-typed-20261004/pinned221/compile/work/13502/codegen-unoptimized.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/v-cut-typed-20261004/pinned221/compile/work/13502/inline.bc'.
 v-cut-typed-20261004/pinned221/compile/work/13502/codegen-unoptimized.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@__put_unused_fd'
+v-cut-typed-20261004/pinned221/compile/work/13502/codegen-asm.log,1,repeated_observation,occurrences,4
+v-cut-typed-20261004/pinned221/compile/work/13502/codegen-asm.log,1,repeated_observation,last_source_line,13
 v-cut-typed-20261004/pinned221/compile/work/13502/codegen-asm.log,1,observation,text,<inline asm>:1:3: error: invalid register/token name
-v-cut-typed-20261004/pinned221/compile/work/13502/codegen-asm.log,5,observation,text,<inline asm>:1:3: error: invalid register/token name
-v-cut-typed-20261004/pinned221/compile/work/13502/codegen-asm.log,9,observation,text,<inline asm>:1:3: error: invalid register/token name
-v-cut-typed-20261004/pinned221/compile/work/13502/codegen-asm.log,13,observation,text,<inline asm>:1:3: error: invalid register/token name
+v-cut-typed-20261004/pinned221/compile/work/3991/codegen.log,2,repeated_observation,occurrences,2
+v-cut-typed-20261004/pinned221/compile/work/3991/codegen.log,2,repeated_observation,last_source_line,6
 v-cut-typed-20261004/pinned221/compile/work/3991/codegen.log,1,observation,text,error: couldn't allocate output register for constraint '{@cce}' at line 2148234315
 v-cut-typed-20261004/pinned221/compile/work/3991/codegen.log,2,observation,text,<inline asm>:1:3: error: invalid register/token name
-v-cut-typed-20261004/pinned221/compile/work/3991/codegen.log,6,observation,text,<inline asm>:1:3: error: invalid register/token name
 v-cut-typed-20261004/pinned221/compile/work/3991/codegen.log,10,observation,text,<inline asm>:2:7: error: invalid operand for instruction
 v-cut-typed-20261004/pinned221/compile/work/3991/forms.tsv,0,json,rows,10
 v-cut-typed-20261004/pinned221/compile/work/3991/forms.tsv,0,json,columns.length,7
@@ -646,12 +423,14 @@ v-cut-typed-20261004/pinned221/compile/work/3991/forms.tsv,0,json,counts.kind.as
 v-cut-typed-20261004/pinned221/compile/work/3991/forms.tsv,0,json,counts.call_kind.call,10
 v-cut-typed-20261004/pinned221/compile/work/3991/forms.tsv,0,json,outcomes.length,0
 v-cut-typed-20261004/pinned221/compile/work/3991/forms.tsv,0,json,small_rows.length,10
+v-cut-typed-20261004/pinned221/compile/work/3991/codegen-unoptimized.log,2,repeated_observation,occurrences,2
+v-cut-typed-20261004/pinned221/compile/work/3991/codegen-unoptimized.log,2,repeated_observation,last_source_line,6
 v-cut-typed-20261004/pinned221/compile/work/3991/codegen-unoptimized.log,1,observation,text,error: couldn't allocate output register for constraint '{@cce}' at line 2148234315
 v-cut-typed-20261004/pinned221/compile/work/3991/codegen-unoptimized.log,2,observation,text,<inline asm>:1:3: error: invalid register/token name
-v-cut-typed-20261004/pinned221/compile/work/3991/codegen-unoptimized.log,6,observation,text,<inline asm>:1:3: error: invalid register/token name
 v-cut-typed-20261004/pinned221/compile/work/3991/codegen-unoptimized.log,10,observation,text,<inline asm>:2:7: error: invalid operand for instruction
+v-cut-typed-20261004/pinned221/compile/work/12181/codegen.log,1,repeated_observation,occurrences,2
+v-cut-typed-20261004/pinned221/compile/work/12181/codegen.log,1,repeated_observation,last_source_line,2
 v-cut-typed-20261004/pinned221/compile/work/12181/codegen.log,1,observation,text,error: couldn't allocate output register for constraint '{@ccs}' at line 2148585488
-v-cut-typed-20261004/pinned221/compile/work/12181/codegen.log,2,observation,text,error: couldn't allocate output register for constraint '{@ccs}' at line 2148585488
 v-cut-typed-20261004/pinned221/compile/work/12181/codegen.log,3,observation,text,<inline asm>:2:7: error: invalid operand for instruction
 v-cut-typed-20261004/pinned221/compile/work/12181/forms.tsv,0,json,rows,4
 v-cut-typed-20261004/pinned221/compile/work/12181/forms.tsv,0,json,columns.length,7
@@ -670,8 +449,9 @@ v-cut-typed-20261004/pinned221/compile/work/12181/forms.tsv,0,json,counts.kind.a
 v-cut-typed-20261004/pinned221/compile/work/12181/forms.tsv,0,json,counts.call_kind.call,4
 v-cut-typed-20261004/pinned221/compile/work/12181/forms.tsv,0,json,outcomes.length,0
 v-cut-typed-20261004/pinned221/compile/work/12181/forms.tsv,0,json,small_rows.length,4
+v-cut-typed-20261004/pinned221/compile/work/12181/codegen-unoptimized.log,1,repeated_observation,occurrences,2
+v-cut-typed-20261004/pinned221/compile/work/12181/codegen-unoptimized.log,1,repeated_observation,last_source_line,2
 v-cut-typed-20261004/pinned221/compile/work/12181/codegen-unoptimized.log,1,observation,text,error: couldn't allocate output register for constraint '{@ccs}' at line 2148585488
-v-cut-typed-20261004/pinned221/compile/work/12181/codegen-unoptimized.log,2,observation,text,error: couldn't allocate output register for constraint '{@ccs}' at line 2148585488
 v-cut-typed-20261004/pinned221/compile/work/12181/codegen-unoptimized.log,3,observation,text,<inline asm>:2:7: error: invalid operand for instruction
 v-cut-typed-20261004/pinned221/compile/work/13598/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
 v-cut-typed-20261004/pinned221/compile/work/13598/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/v-cut-typed-20261004/pinned221/compile/work/13598/optimized.bc -o /workspaces/repository/results/v-cut-typed-20261004/pinned221/compile/objects/13598.o
@@ -694,10 +474,9 @@ v-cut-typed-20261004/pinned221/compile/work/13566/codegen.log,4,field,mcpu,v3
 v-cut-typed-20261004/pinned221/compile/work/13566/codegen.log,4,field,filetype,obj
 v-cut-typed-20261004/pinned221/compile/work/13566/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/v-cut-typed-20261004/pinned221/compile/work/13566/optimized.bc'.
 v-cut-typed-20261004/pinned221/compile/work/13566/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@__lookup_mnt'
+v-cut-typed-20261004/pinned221/compile/work/12330/codegen.log,1,repeated_observation,occurrences,4
+v-cut-typed-20261004/pinned221/compile/work/12330/codegen.log,1,repeated_observation,last_source_line,13
 v-cut-typed-20261004/pinned221/compile/work/12330/codegen.log,1,observation,text,<inline asm>:1:3: error: invalid register/token name
-v-cut-typed-20261004/pinned221/compile/work/12330/codegen.log,5,observation,text,<inline asm>:1:3: error: invalid register/token name
-v-cut-typed-20261004/pinned221/compile/work/12330/codegen.log,9,observation,text,<inline asm>:1:3: error: invalid register/token name
-v-cut-typed-20261004/pinned221/compile/work/12330/codegen.log,13,observation,text,<inline asm>:1:3: error: invalid register/token name
 v-cut-typed-20261004/pinned221/compile/work/12330/forms.tsv,0,json,rows,1
 v-cut-typed-20261004/pinned221/compile/work/12330/forms.tsv,0,json,columns.length,7
 v-cut-typed-20261004/pinned221/compile/work/12330/forms.tsv,0,json,columns[0],kind
@@ -723,13 +502,13 @@ v-cut-typed-20261004/pinned221/compile/work/12067/codegen.log,4,field,mcpu,v3
 v-cut-typed-20261004/pinned221/compile/work/12067/codegen.log,4,field,filetype,obj
 v-cut-typed-20261004/pinned221/compile/work/12067/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/v-cut-typed-20261004/pinned221/compile/work/12067/optimized.bc'.
 v-cut-typed-20261004/pinned221/compile/work/12067/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@__tlb_gather_mmu'
+v-cut-typed-20261004/pinned221/compile/work/12178/codegen.log,1,repeated_observation,occurrences,2
+v-cut-typed-20261004/pinned221/compile/work/12178/codegen.log,1,repeated_observation,last_source_line,2
+v-cut-typed-20261004/pinned221/compile/work/12178/codegen.log,7,repeated_observation,occurrences,4
+v-cut-typed-20261004/pinned221/compile/work/12178/codegen.log,7,repeated_observation,last_source_line,19
 v-cut-typed-20261004/pinned221/compile/work/12178/codegen.log,1,observation,text,error: couldn't allocate output register for constraint '{@cce}' at line 2148583557
-v-cut-typed-20261004/pinned221/compile/work/12178/codegen.log,2,observation,text,error: couldn't allocate output register for constraint '{@cce}' at line 2148583557
 v-cut-typed-20261004/pinned221/compile/work/12178/codegen.log,3,observation,text,<inline asm>:2:7: error: invalid operand for instruction
 v-cut-typed-20261004/pinned221/compile/work/12178/codegen.log,7,observation,text,<inline asm>:1:3: error: invalid register/token name
-v-cut-typed-20261004/pinned221/compile/work/12178/codegen.log,11,observation,text,<inline asm>:1:3: error: invalid register/token name
-v-cut-typed-20261004/pinned221/compile/work/12178/codegen.log,15,observation,text,<inline asm>:1:3: error: invalid register/token name
-v-cut-typed-20261004/pinned221/compile/work/12178/codegen.log,19,observation,text,<inline asm>:1:3: error: invalid register/token name
 v-cut-typed-20261004/pinned221/compile/work/12178/forms.tsv,0,json,rows,5
 v-cut-typed-20261004/pinned221/compile/work/12178/forms.tsv,0,json,columns.length,7
 v-cut-typed-20261004/pinned221/compile/work/12178/forms.tsv,0,json,columns[0],kind
@@ -747,8 +526,9 @@ v-cut-typed-20261004/pinned221/compile/work/12178/forms.tsv,0,json,counts.kind.a
 v-cut-typed-20261004/pinned221/compile/work/12178/forms.tsv,0,json,counts.call_kind.call,5
 v-cut-typed-20261004/pinned221/compile/work/12178/forms.tsv,0,json,outcomes.length,0
 v-cut-typed-20261004/pinned221/compile/work/12178/forms.tsv,0,json,small_rows.length,5
+v-cut-typed-20261004/pinned221/compile/work/12178/codegen-unoptimized.log,1,repeated_observation,occurrences,2
+v-cut-typed-20261004/pinned221/compile/work/12178/codegen-unoptimized.log,1,repeated_observation,last_source_line,2
 v-cut-typed-20261004/pinned221/compile/work/12178/codegen-unoptimized.log,1,observation,text,error: couldn't allocate output register for constraint '{@cce}' at line 2148583557
-v-cut-typed-20261004/pinned221/compile/work/12178/codegen-unoptimized.log,2,observation,text,error: couldn't allocate output register for constraint '{@cce}' at line 2148583557
 v-cut-typed-20261004/pinned221/compile/work/12178/codegen-unoptimized.log,3,observation,text,<inline asm>:2:7: error: invalid operand for instruction
 v-cut-typed-20261004/pinned221/compile/work/12178/codegen-unoptimized.log,7,observation,text,<inline asm>:1:3: error: invalid register/token name
 v-cut-typed-20261004/pinned221/compile/work/13390/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
@@ -765,16 +545,11 @@ v-cut-typed-20261004/pinned221/compile/work/6624/codegen.log,4,field,mcpu,v3
 v-cut-typed-20261004/pinned221/compile/work/6624/codegen.log,4,field,filetype,obj
 v-cut-typed-20261004/pinned221/compile/work/6624/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/v-cut-typed-20261004/pinned221/compile/work/6624/optimized.bc'.
 v-cut-typed-20261004/pinned221/compile/work/6624/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@update_vsyscall'
+v-cut-typed-20261004/pinned221/compile/work/13538/codegen.log,9,repeated_observation,occurrences,8
+v-cut-typed-20261004/pinned221/compile/work/13538/codegen.log,9,repeated_observation,last_source_line,37
 v-cut-typed-20261004/pinned221/compile/work/13538/codegen.log,1,observation,text,<inline asm>:1:2: error: invalid register/token name
 v-cut-typed-20261004/pinned221/compile/work/13538/codegen.log,5,observation,text,<inline asm>:1:13: error: invalid register/token name
 v-cut-typed-20261004/pinned221/compile/work/13538/codegen.log,9,observation,text,<inline asm>:1:3: error: invalid register/token name
-v-cut-typed-20261004/pinned221/compile/work/13538/codegen.log,13,observation,text,<inline asm>:1:3: error: invalid register/token name
-v-cut-typed-20261004/pinned221/compile/work/13538/codegen.log,17,observation,text,<inline asm>:1:3: error: invalid register/token name
-v-cut-typed-20261004/pinned221/compile/work/13538/codegen.log,21,observation,text,<inline asm>:1:3: error: invalid register/token name
-v-cut-typed-20261004/pinned221/compile/work/13538/codegen.log,25,observation,text,<inline asm>:1:3: error: invalid register/token name
-v-cut-typed-20261004/pinned221/compile/work/13538/codegen.log,29,observation,text,<inline asm>:1:3: error: invalid register/token name
-v-cut-typed-20261004/pinned221/compile/work/13538/codegen.log,33,observation,text,<inline asm>:1:3: error: invalid register/token name
-v-cut-typed-20261004/pinned221/compile/work/13538/codegen.log,37,observation,text,<inline asm>:1:3: error: invalid register/token name
 v-cut-typed-20261004/pinned221/compile/work/13538/forms.tsv,0,json,rows,16
 v-cut-typed-20261004/pinned221/compile/work/13538/forms.tsv,0,json,columns.length,7
 v-cut-typed-20261004/pinned221/compile/work/13538/forms.tsv,0,json,columns[0],kind
@@ -792,16 +567,11 @@ v-cut-typed-20261004/pinned221/compile/work/13538/forms.tsv,0,json,counts.kind.a
 v-cut-typed-20261004/pinned221/compile/work/13538/forms.tsv,0,json,counts.call_kind.call,16
 v-cut-typed-20261004/pinned221/compile/work/13538/forms.tsv,0,json,outcomes.length,0
 v-cut-typed-20261004/pinned221/compile/work/13538/forms.tsv,0,json,small_rows.length,16
+v-cut-typed-20261004/pinned221/compile/work/13538/codegen-unoptimized.log,9,repeated_observation,occurrences,8
+v-cut-typed-20261004/pinned221/compile/work/13538/codegen-unoptimized.log,9,repeated_observation,last_source_line,37
 v-cut-typed-20261004/pinned221/compile/work/13538/codegen-unoptimized.log,1,observation,text,<inline asm>:1:2: error: invalid register/token name
 v-cut-typed-20261004/pinned221/compile/work/13538/codegen-unoptimized.log,5,observation,text,<inline asm>:1:13: error: invalid register/token name
 v-cut-typed-20261004/pinned221/compile/work/13538/codegen-unoptimized.log,9,observation,text,<inline asm>:1:3: error: invalid register/token name
-v-cut-typed-20261004/pinned221/compile/work/13538/codegen-unoptimized.log,13,observation,text,<inline asm>:1:3: error: invalid register/token name
-v-cut-typed-20261004/pinned221/compile/work/13538/codegen-unoptimized.log,17,observation,text,<inline asm>:1:3: error: invalid register/token name
-v-cut-typed-20261004/pinned221/compile/work/13538/codegen-unoptimized.log,21,observation,text,<inline asm>:1:3: error: invalid register/token name
-v-cut-typed-20261004/pinned221/compile/work/13538/codegen-unoptimized.log,25,observation,text,<inline asm>:1:3: error: invalid register/token name
-v-cut-typed-20261004/pinned221/compile/work/13538/codegen-unoptimized.log,29,observation,text,<inline asm>:1:3: error: invalid register/token name
-v-cut-typed-20261004/pinned221/compile/work/13538/codegen-unoptimized.log,33,observation,text,<inline asm>:1:3: error: invalid register/token name
-v-cut-typed-20261004/pinned221/compile/work/13538/codegen-unoptimized.log,37,observation,text,<inline asm>:1:3: error: invalid register/token name
 v-cut-typed-20261004/pinned221/compile/work/3545/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
 v-cut-typed-20261004/pinned221/compile/work/3545/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/v-cut-typed-20261004/pinned221/compile/work/3545/optimized.bc -o /workspaces/repository/results/v-cut-typed-20261004/pinned221/compile/objects/3545.o
 v-cut-typed-20261004/pinned221/compile/work/3545/codegen.log,4,field,mtriple,bpf
@@ -1769,7 +1539,283 @@ v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,schema_source,named h
 v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,counts.first_failure.unmapped_inline_asm,15
 v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,counts.first_failure.,76
 v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,counts.first_failure.backend_select,1
-v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes.length,0
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes.length,92
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[0].id,747
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[0].function,set_personality_64bit
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[0].first_failure,unmapped_inline_asm
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[1].id,1298
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[1].function,arch_setup_new_exec
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[1].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[2].id,2139
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[2].function,apic_ack_edge
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[2].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[3].id,2297
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[3].function,arch_uprobe_clear_state
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[3].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[4].id,2733
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[4].function,set_mm_exe_file
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[4].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[5].id,2921
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[5].function,kill_orphaned_pgrp
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[5].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[6].id,3162
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[6].function,recalc_sigpending
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[6].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[7].id,3163
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[7].function,recalc_sigpending_tsk
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[7].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[8].id,3171
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[8].function,flush_sigqueue_mask
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[8].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[9].id,3172
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[9].function,task_clear_jobctl_pending
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[9].first_failure,unmapped_inline_asm
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[10].id,3191
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[10].function,flush_sigqueue
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[10].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[11].id,3193
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[11].function,__dequeue_signal
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[11].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[12].id,3204
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[12].function,zap_other_threads
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[12].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[13].id,3297
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[13].function,__x64_sys_getppid
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[13].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[14].id,3404
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[14].function,get_work_pool
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[14].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[15].id,3418
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[15].function,move_linked_works
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[15].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[16].id,3503
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[16].function,wq_worker_sleeping
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[16].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[17].id,3545
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[17].function,get_task_pid
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[17].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[18].id,3551
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[18].function,__task_pid_nr_ns
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[18].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[19].id,3579
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[19].function,task_work_add
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[19].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[20].id,3991
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[20].function,commit_creds
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[20].first_failure,unmapped_inline_asm
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[21].id,4472
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[21].function,task_fork_fair
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[21].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[22].id,4491
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[22].function,set_task_max_allowed_capacity
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[22].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[23].id,4501
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[23].function,cpu_util
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[23].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[24].id,4747
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[24].function,put_prev_task_idle
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[24].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[25].id,4748
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[25].function,set_next_task_idle
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[25].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[26].id,4750
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[26].function,task_tick_idle
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[26].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[27].id,5735
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[27].function,exit_tasks_rcu_finish
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[27].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[28].id,5823
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[28].function,rcu_accelerate_cbs
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[28].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[29].id,5824
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[29].function,__note_gp_changes
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[29].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[30].id,5825
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[30].function,rcu_advance_cbs
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[30].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[31].id,5885
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[31].function,rcu_gp_slow
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[31].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[32].id,5894
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[32].function,rcu_stall_kick_kthreads
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[32].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[33].id,6430
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[33].function,timekeeping_update_from_shadow
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[33].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[34].id,6624
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[34].function,update_vsyscall
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[34].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[35].id,10588
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[35].function,perf_event_exit_task
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[35].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[36].id,10714
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[36].function,uprobe_start_dup_mmap
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[36].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[37].id,10715
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[37].function,uprobe_end_dup_mmap
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[37].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[38].id,10860
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[38].function,splice_folio_into_pipe
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[38].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[39].id,11108
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[39].function,__page_cache_release
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[39].first_failure,unmapped_inline_asm
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[40].id,11458
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[40].function,__mod_zone_page_state
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[40].first_failure,unmapped_inline_asm
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[41].id,11617
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[41].function,pcpu_find_block_fit
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[41].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[42].id,11618
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[42].function,pcpu_alloc_area
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[42].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[43].id,11619
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[43].function,pcpu_chunk_relocate
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[43].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[44].id,11627
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[44].function,pcpu_chunk_refresh_hint
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[44].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[45].id,11628
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[45].function,pcpu_next_md_free_region
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[45].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[46].id,11641
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[46].function,pcpu_block_refresh_hint
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[46].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[47].id,11642
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[47].function,pcpu_next_fit_region
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[47].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[48].id,11870
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[48].function,lock_vma_under_rcu
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[48].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[49].id,12064
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[49].function,tlb_remove_table_rcu
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[49].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[50].id,12067
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[50].function,__tlb_gather_mmu
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[50].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[51].id,12070
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[51].function,tlb_finish_mmu
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[51].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[52].id,12178
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[52].function,folio_add_file_rmap_ptes
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[52].first_failure,unmapped_inline_asm
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[53].id,12181
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[53].function,folio_remove_rmap_ptes
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[53].first_failure,unmapped_inline_asm
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[54].id,12238
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[54].function,insert_vmap_area
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[54].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[55].id,12255
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[55].function,find_vmap_area
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[55].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[56].id,12315
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[56].function,commit_merge
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[56].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[57].id,12318
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[57].function,__remove_shared_vm_struct
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[57].first_failure,unmapped_inline_asm
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[58].id,12330
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[58].function,vma_modify
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[58].first_failure,unmapped_inline_asm
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[59].id,12336
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[59].function,unlink_file_vma_batch_add
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[59].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[60].id,12337
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[60].function,unlink_file_vma_batch_process
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[60].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[61].id,12340
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[61].function,vma_link
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[61].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[62].id,12342
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[62].function,find_mergeable_anon_vma
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[62].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[63].id,12385
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[63].function,__get_pfnblock_flags_mask
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[63].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[64].id,12624
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[64].function,kvfree_rcu_cb
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[64].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[65].id,12973
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[65].function,put_arg_page
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[65].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[66].id,12978
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[66].function,copy_string_kernel
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[66].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[67].id,13033
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[67].function,anon_pipe_put_page
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[67].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[68].id,13086
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[68].function,path_get
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[68].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[69].id,13390
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[69].function,inode_init_always_gfp
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[69].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[70].id,13502
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[70].function,__put_unused_fd
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[70].first_failure,unmapped_inline_asm
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[71].id,13519
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[71].function,file_close_fd_locked
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[71].first_failure,unmapped_inline_asm
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[72].id,13524
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[72].function,put_files_struct
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[72].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[73].id,13538
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[73].function,do_dup2
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[73].first_failure,unmapped_inline_asm
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[74].id,13548
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[74].function,find_filesystem
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[74].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[75].id,13566
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[75].function,__lookup_mnt
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[75].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[76].id,13569
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[76].function,mntput_no_expire
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[76].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[77].id,13570
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[77].function,mnt_add_to_ns
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[77].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[78].id,13573
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[78].function,namespace_unlock
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[78].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[79].id,13596
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[79].function,mnt_want_write
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[79].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[80].id,13598
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[80].function,mnt_put_write_access
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[80].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[81].id,14119
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[81].function,page_cache_pipe_buf_release
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[81].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[82].id,14124
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[82].function,page_cache_pipe_buf_confirm
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[82].first_failure,backend_select
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[83].id,14152
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[83].function,prepend_name
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[83].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[84].id,14232
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[84].function,lookup_constant
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[84].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[85].id,14476
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[85].function,has_pid_permissions
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[85].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[86].id,14663
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[86].function,proc_self_get_link
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[86].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[87].id,14801
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[87].function,kernfs_dop_revalidate
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[87].first_failure,
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[88].id,18081
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[88].function,uart_write
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[88].first_failure,unmapped_inline_asm
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[89].id,18084
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[89].function,uart_write_room
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[89].first_failure,unmapped_inline_asm
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[90].id,18091
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[90].function,uart_start
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[90].first_failure,unmapped_inline_asm
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[91].id,19069
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[91].function,devtmpfs_get_tree
+v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,outcomes[91].first_failure,
 v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,numeric.internal_calls.count,92
 v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,numeric.internal_calls.min,0.0
 v-cut-typed-20261004/pinned221/compile/coverage.tsv,0,json,numeric.internal_calls.max,16.0
@@ -9643,3 +9689,22 @@ v-cut-typed-20261004/pinned221/compile/machine-table.tsv,0,json,small_rows[447][
 v-cut-typed-20261004/pinned221/compile/machine-table.tsv,0,json,small_rows[447][7],module
 v-cut-typed-20261004/pinned221/compile/machine-table.tsv,0,json,small_rows[447][8],1
 v-cut-typed-20261004/pinned221/compile/machine-table.tsv,0,json,small_rows[447][9],1
+v-cut-typed-20261004/pinned221/compile/machine-table.tsv,0,json,small_rows[447][10],1
+v-cut-typed-20261004/pinned221/compile/machine-table.tsv,0,json,small_rows[447][11],module_export_metadata
+v-cut-typed-20261004/pinned221/compile/machine-table.tsv,0,json,small_rows[448].length,12
+v-cut-typed-20261004/pinned221/compile/machine-table.tsv,0,json,small_rows[448][0],449
+v-cut-typed-20261004/pinned221/compile/machine-table.tsv,0,json,small_rows[448][1],module_asm
+v-cut-typed-20261004/pinned221/compile/machine-table.tsv,0,json,small_rows[448][2],others
+v-cut-typed-20261004/pinned221/compile/machine-table.tsv,0,json,small_rows[448][3],LnNlY3Rpb24gIi5leHBvcnRfc3ltYm9sIiwiYSIgOyBfX2V4cG9ydF9zeW1ib2xfZXZlbnRmZF9jdHhfZmlsZWdldDogOyAuYXNjaXogIkdQTCIgOyAuYXNjaWkgIiIgIlwwIiA7IC5iYWxpZ24gOCA7IC5xdWFkIGV2ZW50ZmRfY3R4X2ZpbGVnZXQgOyAucHJldmlvdXM=
+v-cut-typed-20261004/pinned221/compile/machine-table.tsv,0,json,small_rows[448][4],
+v-cut-typed-20261004/pinned221/compile/machine-table.tsv,0,json,small_rows[448][5],
+v-cut-typed-20261004/pinned221/compile/machine-table.tsv,0,json,small_rows[448][6],1
+v-cut-typed-20261004/pinned221/compile/machine-table.tsv,0,json,small_rows[448][7],module
+v-cut-typed-20261004/pinned221/compile/machine-table.tsv,0,json,small_rows[448][8],1
+v-cut-typed-20261004/pinned221/compile/machine-table.tsv,0,json,small_rows[448][9],1
+v-cut-typed-20261004/pinned221/compile/machine-table.tsv,0,json,small_rows[448][10],1
+v-cut-typed-20261004/pinned221/compile/machine-table.tsv,0,json,small_rows[448][11],module_export_metadata
+v-cut-typed-20261004/pinned221/compile/machine-table.tsv,0,json,small_rows[449].length,12
+v-cut-typed-20261004/pinned221/compile/machine-table.tsv,0,json,small_rows[449][0],450
+v-cut-typed-20261004/pinned221/compile/machine-table.tsv,0,json,small_rows[449][1],module_asm
+v-cut-typed-20261004/pinned221/compile/machine-table.tsv,0,json,small_rows[449][2],others

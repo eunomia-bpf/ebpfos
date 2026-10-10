@@ -1,4 +1,7 @@
 member,line_in_preview,record,key,value
+i-typed-slot-20261005/cohort/host-open.tsv,0,json,small_rows[303][5],
+i-typed-slot-20261005/cohort/host-open.tsv,0,json,small_rows[304].length,6
+i-typed-slot-20261005/cohort/host-open.tsv,0,json,small_rows[304][0],/workspaces/repository/.build/i-indirect/entry-preserved-cohort/objects/1355.o
 i-typed-slot-20261005/cohort/host-open.tsv,0,json,small_rows[304][1],0
 i-typed-slot-20261005/cohort/host-open.tsv,0,json,small_rows[304][2],1
 i-typed-slot-20261005/cohort/host-open.tsv,0,json,small_rows[304][3],26
@@ -7658,5 +7661,3 @@ i-typed-slot-20261005/cohort/host-open.log.gz,1435026,observation,text,libbpf: s
 i-typed-slot-20261005/cohort/host-open.log.gz,1435027,observation,text,libbpf: prog '__SCT__x86_pmu_limit_period': found extern #359 'perf_trace_bpf_xdp_link_attach_failed' (sym 6771) for insn #6077
 i-typed-slot-20261005/cohort/host-open.log.gz,1435486,observation,text,libbpf: sec '.rel.text': relo #3068: insn #26770 against 'trace_event_raw_event_bpf_xdp_link_attach_failed'
 i-typed-slot-20261005/cohort/host-open.log.gz,1435487,observation,text,libbpf: prog '__SCT__x86_pmu_limit_period': found extern #475 'trace_event_raw_event_bpf_xdp_link_attach_failed' (sym 6886) for insn #8032
-i-typed-slot-20261005/cohort/host-open.log.gz,1435738,observation,text,libbpf: sec '.rel.text': relo #3194: insn #27887 against '__bpf_trace_bpf_xdp_link_attach_failed'
-i-typed-slot-20261005/cohort/host-open.log.gz,1435739,observation,text,libbpf: prog '__SCT__x86_pmu_put_event_constraints': found extern #2 '__bpf_trace_bpf_xdp_link_attach_failed' (sym 6418) for insn #93

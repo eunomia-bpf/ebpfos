@@ -209,6 +209,7 @@ i-typed-slot-20261005/bootstrap-complete.log,20,observation,text,make[1]: *** [/
 i-typed-slot-20261005/bootstrap-complete.log,22,observation,text,make: *** [Makefile:248: __sub-make] Error 2
 i-typed-slot-20261005/bootstrap-complete.log,80,observation,text,CC      arch/x86/boot/compressed/error.o
 i-typed-slot-20261005/bootstrap-complete.log,107,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#53)
+i-typed-slot-20261005/compiler-tests-final.log,3,observation,text,Ran 27 tests in 5.384s
 i-typed-slot-20261005/bootstrap-final.log,11,observation,text,make[4]: *** [/workspaces/repository/.build/i-entry-src/scripts/Makefile.build:548: kernel/ebpfos] Error 2
 i-typed-slot-20261005/bootstrap-final.log,13,observation,text,make[3]: *** [/workspaces/repository/.build/i-entry-src/scripts/Makefile.build:548: kernel] Error 2
 i-typed-slot-20261005/bootstrap-final.log,15,observation,text,make[2]: *** [/workspaces/repository/.build/i-entry-src/Makefile:2165: .] Error 2
@@ -235,6 +236,9 @@ i-typed-slot-20261005/native-bindings.tsv,0,json,schema_known,true
 i-typed-slot-20261005/native-bindings.tsv,0,json,schema_source,named header
 i-typed-slot-20261005/native-bindings.tsv,0,json,outcomes.length,0
 i-typed-slot-20261005/native-bindings.tsv,0,json,small_rows.length,0
+i-typed-slot-20261005/compiler-binding-tests.log,3,observation,text,Ran 5 tests in 1.840s
+i-typed-slot-20261005/compiler-binding-tests.log,5,observation,text,OK
+i-typed-slot-20261005/compiler-tests.log,3,observation,text,Ran 27 tests in 5.534s
 i-typed-slot-20261005/compiler-config.json,0,json,entry_mode,typed-export
 i-typed-slot-20261005/compiler-config.json,0,json,input,/workspaces/canonical/20261004-f696333e3/linked-ir.bc
 i-typed-slot-20261005/compiler-config.json,0,json,btf,/workspaces/canonical/20261004-f696333e3/vmlinux
@@ -6387,6 +6391,3 @@ i-typed-slot-20261005/cohort/12349-codegen.log.gz,338,repeated_observation,last_
 i-typed-slot-20261005/cohort/12349-codegen.log.gz,386,repeated_observation,occurrences,2
 i-typed-slot-20261005/cohort/12349-codegen.log.gz,386,repeated_observation,last_source_line,389
 i-typed-slot-20261005/cohort/12349-codegen.log.gz,410,repeated_observation,occurrences,9
-i-typed-slot-20261005/cohort/12349-codegen.log.gz,410,repeated_observation,last_source_line,443
-i-typed-slot-20261005/cohort/12349-codegen.log.gz,467,repeated_observation,occurrences,2
-i-typed-slot-20261005/cohort/12349-codegen.log.gz,467,repeated_observation,last_source_line,479

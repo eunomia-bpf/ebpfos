@@ -999,3 +999,6 @@ v-f696-standard-merged-audit-20261004/counts.tsv,0,json,small_rows[62].length,3
 v-f696-standard-merged-audit-20261004/counts.tsv,0,json,small_rows[62][0],verifier_pointer_type
 v-f696-standard-merged-audit-20261004/counts.tsv,0,json,small_rows[62][1],only read is supported
 v-f696-standard-merged-audit-20261004/counts.tsv,0,json,small_rows[62][2],5
+v-f696-standard-merged-audit-20261004.tar.gz:artifact-counts,0,json,regular_files,2
+v-f696-standard-merged-audit-20261004.tar.gz:artifact-counts,0,json,member_bytes,16423
+v-f696-standard-merged-audit-20261004.tar.gz:artifact-counts,0,json,extensions..tsv,2

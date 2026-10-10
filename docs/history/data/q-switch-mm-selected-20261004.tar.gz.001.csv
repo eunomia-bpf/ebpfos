@@ -45,8 +45,9 @@ q-switch-mm-selected-20261004/run/inventory/bindings.tsv,0,json,schema_known,tru
 q-switch-mm-selected-20261004/run/inventory/bindings.tsv,0,json,schema_source,named header
 q-switch-mm-selected-20261004/run/inventory/bindings.tsv,0,json,outcomes.length,0
 q-switch-mm-selected-20261004/run/inventory/bindings.tsv,0,json,small_rows.length,0
+q-switch-mm-selected-20261004/run/work/2506/codegen.log,1,repeated_observation,occurrences,2
+q-switch-mm-selected-20261004/run/work/2506/codegen.log,1,repeated_observation,last_source_line,5
 q-switch-mm-selected-20261004/run/work/2506/codegen.log,1,observation,text,<inline asm>:1:2: error: invalid register/token name
-q-switch-mm-selected-20261004/run/work/2506/codegen.log,5,observation,text,<inline asm>:1:2: error: invalid register/token name
 q-switch-mm-selected-20261004/run/work/2506/forms.tsv,0,json,rows,37
 q-switch-mm-selected-20261004/run/work/2506/forms.tsv,0,json,columns.length,7
 q-switch-mm-selected-20261004/run/work/2506/forms.tsv,0,json,columns[0],kind
@@ -66,8 +67,9 @@ q-switch-mm-selected-20261004/run/work/2506/forms.tsv,0,json,counts.call_kind.ca
 q-switch-mm-selected-20261004/run/work/2506/forms.tsv,0,json,counts.call_kind.callbr,4
 q-switch-mm-selected-20261004/run/work/2506/forms.tsv,0,json,outcomes.length,0
 q-switch-mm-selected-20261004/run/work/2506/forms.tsv,0,json,small_rows.length,37
+q-switch-mm-selected-20261004/run/work/2506/codegen-unoptimized.log,1,repeated_observation,occurrences,2
+q-switch-mm-selected-20261004/run/work/2506/codegen-unoptimized.log,1,repeated_observation,last_source_line,5
 q-switch-mm-selected-20261004/run/work/2506/codegen-unoptimized.log,1,observation,text,<inline asm>:1:2: error: invalid register/token name
-q-switch-mm-selected-20261004/run/work/2506/codegen-unoptimized.log,5,observation,text,<inline asm>:1:2: error: invalid register/token name
 q-switch-mm-selected-20261004/run/stream/functions.tsv,0,json,rows,20895
 q-switch-mm-selected-20261004/run/stream/functions.tsv,0,json,columns.length,14
 q-switch-mm-selected-20261004/run/stream/functions.tsv,0,json,columns[0],id
@@ -171,7 +173,10 @@ q-switch-mm-selected-20261004/run/coverage.tsv,0,json,header_recognized,true
 q-switch-mm-selected-20261004/run/coverage.tsv,0,json,schema_known,true
 q-switch-mm-selected-20261004/run/coverage.tsv,0,json,schema_source,named header
 q-switch-mm-selected-20261004/run/coverage.tsv,0,json,counts.first_failure.unmapped_inline_asm,1
-q-switch-mm-selected-20261004/run/coverage.tsv,0,json,outcomes.length,0
+q-switch-mm-selected-20261004/run/coverage.tsv,0,json,outcomes.length,1
+q-switch-mm-selected-20261004/run/coverage.tsv,0,json,outcomes[0].id,2506
+q-switch-mm-selected-20261004/run/coverage.tsv,0,json,outcomes[0].function,switch_mm_irqs_off
+q-switch-mm-selected-20261004/run/coverage.tsv,0,json,outcomes[0].first_failure,unmapped_inline_asm
 q-switch-mm-selected-20261004/run/coverage.tsv,0,json,numeric.internal_calls.count,1
 q-switch-mm-selected-20261004/run/coverage.tsv,0,json,numeric.internal_calls.min,8.0
 q-switch-mm-selected-20261004/run/coverage.tsv,0,json,numeric.internal_calls.max,8.0
@@ -9853,8 +9858,3 @@ q-switch-mm-selected-20261004/run/machine-table.tsv,0,json,small_rows[737][6],0
 q-switch-mm-selected-20261004/run/machine-table.tsv,0,json,small_rows[737][7],call
 q-switch-mm-selected-20261004/run/machine-table.tsv,0,json,small_rows[737][8],3
 q-switch-mm-selected-20261004/run/machine-table.tsv,0,json,small_rows[737][9],0
-q-switch-mm-selected-20261004/run/machine-table.tsv,0,json,small_rows[737][10],0
-q-switch-mm-selected-20261004/run/machine-table.tsv,0,json,small_rows[737][11],unmapped
-q-switch-mm-selected-20261004/run/machine-table.tsv,0,json,small_rows[738].length,12
-q-switch-mm-selected-20261004/run/machine-table.tsv,0,json,small_rows[738][0],739
-q-switch-mm-selected-20261004/run/machine-table.tsv,0,json,small_rows[738][1],asm

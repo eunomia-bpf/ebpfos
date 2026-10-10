@@ -1,4 +1,11 @@
 member,line_in_preview,record,key,value
+i-module-asm-20261005/report/end-to-end.tsv,0,json,small_rows[411][2],error: couldn't allocate input reg for constraint '{ax}' at line 2158939125
+i-module-asm-20261005/report/end-to-end.tsv,0,json,small_rows[411][3],error: couldn't allocate input reg for constraint '{ax}' at line 2158939125
+i-module-asm-20261005/report/end-to-end.tsv,0,json,small_rows[411][4],0
+i-module-asm-20261005/report/end-to-end.tsv,0,json,small_rows[412].length,5
+i-module-asm-20261005/report/end-to-end.tsv,0,json,small_rows[412][0],fpu__drop
+i-module-asm-20261005/report/end-to-end.tsv,0,json,small_rows[412][1],codegen
+i-module-asm-20261005/report/end-to-end.tsv,0,json,small_rows[412][2],"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/arch/x86/kernel/fpu/core.c:0:0: in function __SCT__tp_func_x86_fpu_copy_dst void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
 i-module-asm-20261005/report/end-to-end.tsv,0,json,small_rows[412][3],"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/arch/x86/kernel/fpu/core.c:0:0: in function __SCT__tp_func_x86_fpu_copy_dst void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
 i-module-asm-20261005/report/end-to-end.tsv,0,json,small_rows[412][4],0
 i-module-asm-20261005/report/end-to-end.tsv,0,json,small_rows[413].length,5
@@ -10589,15 +10596,3 @@ i-module-asm-20261005/base/stock-loads.tsv,0,json,small_rows[665][1],0
 i-module-asm-20261005/base/stock-loads.tsv,0,json,small_rows[665][2],native_kfunc_permission
 i-module-asm-20261005/base/stock-loads.tsv,0,json,small_rows[665][3],verifier
 i-module-asm-20261005/base/stock-loads.tsv,0,json,small_rows[665][4],calling kernel function unmap_mapping_pages is not allowed
-i-module-asm-20261005/base/stock-loads.tsv,0,json,small_rows[666].length,5
-i-module-asm-20261005/base/stock-loads.tsv,0,json,small_rows[666][0],truncate_setsize
-i-module-asm-20261005/base/stock-loads.tsv,0,json,small_rows[666][1],0
-i-module-asm-20261005/base/stock-loads.tsv,0,json,small_rows[666][2],other_verifier_or_interleaved
-i-module-asm-20261005/base/stock-loads.tsv,0,json,small_rows[666][3],verifier
-i-module-asm-20261005/base/stock-loads.tsv,0,json,small_rows[666][4],14: (7b) *(u64 *)(r8 +56) = r7
-i-module-asm-20261005/base/stock-loads.tsv,0,json,small_rows[667].length,5
-i-module-asm-20261005/base/stock-loads.tsv,0,json,small_rows[667][0],try_grab_folio
-i-module-asm-20261005/base/stock-loads.tsv,0,json,small_rows[667][1],0
-i-module-asm-20261005/base/stock-loads.tsv,0,json,small_rows[667][2],other_verifier_or_interleaved
-i-module-asm-20261005/base/stock-loads.tsv,0,json,small_rows[667][3],verifier
-i-module-asm-20261005/base/stock-loads.tsv,0,json,small_rows[667][4],"30: (c3) r0 = atomic_fetch_add((u32 *)(r1 +0), r0)"

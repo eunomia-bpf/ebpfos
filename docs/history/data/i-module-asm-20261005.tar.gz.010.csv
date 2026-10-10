@@ -3370,6 +3370,8 @@ i-module-asm-20261005/11928-program-entry.json,0,json,__vma_start_exclude_reader
 i-module-asm-20261005/11928-program-entry.json,0,json,__vma_start_exclude_readers.role,28503
 i-module-asm-20261005/11928-program-entry.json,0,json,__vma_start_exclude_readers.source,__vma_start_exclude_readers
 i-module-asm-20261005/11928-program-entry.json,0,json,__vma_start_exclude_readers.typed_entry,ebpfos_function_entry
+i-module-asm-20261005/recipe-tests.log,3,observation,text,Ran 2 tests in 0.756s
+i-module-asm-20261005/recipe-tests.log,5,observation,text,OK
 i-module-asm-20261005/6404-entry.json,0,json,ktime_get_with_offset.arguments.length,1
 i-module-asm-20261005/6404-entry.json,0,json,ktime_get_with_offset.arguments[0],i32
 i-module-asm-20261005/6404-entry.json,0,json,ktime_get_with_offset.btf_func,45103
@@ -9315,5 +9317,3 @@ i-module-asm-20261005/build.tsv,0,json,small_rows[101][4],ebpfos_program
 i-module-asm-20261005/build.tsv,0,json,small_rows[101][5],
 i-module-asm-20261005/build.tsv,0,json,small_rows[102].length,6
 i-module-asm-20261005/build.tsv,0,json,small_rows[102][0],12385
-i-module-asm-20261005/build.tsv,0,json,small_rows[102][1],__vma_link_file
-i-module-asm-20261005/build.tsv,0,json,small_rows[102][2],built

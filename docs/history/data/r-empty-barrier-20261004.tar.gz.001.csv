@@ -1,4 +1,8 @@
 member,line_in_preview,record,key,value
+r-empty-barrier-20261004/twentyfour-acpi/console.log,207,repeated_observation,occurrences,3
+r-empty-barrier-20261004/twentyfour-acpi/console.log,207,repeated_observation,last_source_line,446
+r-empty-barrier-20261004/twentyfour-acpi/console.log,285,repeated_observation,occurrences,3
+r-empty-barrier-20261004/twentyfour-acpi/console.log,285,repeated_observation,last_source_line,491
 r-empty-barrier-20261004/twentyfour-acpi/console.log,9,observation,text,"Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #3 SMP PREEMPT Sun Oct  4 05:37:26 UTC 2026"
 r-empty-barrier-20261004/twentyfour-acpi/console.log,160,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
 r-empty-barrier-20261004/twentyfour-acpi/console.log,162,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
@@ -7,16 +11,12 @@ r-empty-barrier-20261004/twentyfour-acpi/console.log,282,observation,text,[24] V
 r-empty-barrier-20261004/twentyfour-acpi/console.log,282,field,type_id,0
 r-empty-barrier-20261004/twentyfour-acpi/console.log,282,field,linkage,1
 r-empty-barrier-20261004/twentyfour-acpi/console.log,285,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
-r-empty-barrier-20261004/twentyfour-acpi/console.log,336,observation,text,libbpf: BTF loading error: -22
 r-empty-barrier-20261004/twentyfour-acpi/console.log,402,observation,text,[47] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
 r-empty-barrier-20261004/twentyfour-acpi/console.log,402,field,type_id,0
 r-empty-barrier-20261004/twentyfour-acpi/console.log,402,field,linkage,1
-r-empty-barrier-20261004/twentyfour-acpi/console.log,405,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
-r-empty-barrier-20261004/twentyfour-acpi/console.log,446,observation,text,libbpf: BTF loading error: -22
 r-empty-barrier-20261004/twentyfour-acpi/console.log,488,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
 r-empty-barrier-20261004/twentyfour-acpi/console.log,488,field,type_id,0
 r-empty-barrier-20261004/twentyfour-acpi/console.log,488,field,linkage,1
-r-empty-barrier-20261004/twentyfour-acpi/console.log,491,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
 r-empty-barrier-20261004/twentyfour-acpi/console.log,554,observation,text,COMPOSED_RESULT selected=24 substituted=24 exercised=22 compiled_calls=816 trace_calls=80349 native_trace_calls=72826 share=0.010156 first_divergence=-1
 r-empty-barrier-20261004/twentyfour-acpi/console.log,554,field,selected,24
 r-empty-barrier-20261004/twentyfour-acpi/console.log,554,field,substituted,24
@@ -30,3 +30,8 @@ r-empty-barrier-20261004/twentyfour-acpi/guest-result.txt,1,observation,text,don
 r-empty-barrier-20261004/twentyfour-acpi/guest-result.txt,1,field,done_second,9
 r-empty-barrier-20261004/twentyfour/console.log,9,observation,text,"Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #2 SMP PREEMPT Sun Oct  4 05:31:36 UTC 2026"
 r-empty-barrier-20261004/twentyfour/console.log,158,observation,text,COMPOSED_FAIL native command or trace
+r-empty-barrier-20261004.tar.gz:artifact-counts,0,json,regular_files,5
+r-empty-barrier-20261004.tar.gz:artifact-counts,0,json,member_bytes,41254
+r-empty-barrier-20261004.tar.gz:artifact-counts,0,json,extensions..log,2
+r-empty-barrier-20261004.tar.gz:artifact-counts,0,json,extensions..txt,1
+r-empty-barrier-20261004.tar.gz:artifact-counts,0,json,extensions..sha256,2

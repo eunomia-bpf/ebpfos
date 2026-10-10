@@ -1,4 +1,59 @@
 member,line_in_preview,record,key,value
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[853][4],PSptLGVyLCptLH57bWVtb3J5fSx+e2RpcmZsYWd9LH57ZnBzcn0sfntmbGFnc30=
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[853][5],dm9pZCAocHRyLCBpNjQsIHB0cik=
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[853][6],1
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[853][7],call
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[853][8],9
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[853][9],0
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[853][10],0
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[853][11],kop_atomic64_and
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[854].length,12
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[854][0],855
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[854][1],asm
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[854][2],percpu
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[854][3],ZGVjcSAlZ3M6JDA=
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[854][4],PSptLCptLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[854][5],dm9pZCAocHRyLCBwdHIp
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[854][6],0
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[854][7],call
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[854][8],1
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[854][9],0
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[854][10],0
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[854][11],u_percpu_dec64
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[855].length,12
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[855][0],856
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[855][1],asm
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[855][2],percpu
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[855][3],b3J3ICQxLCAlZ3M6JDA=
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[855][4],PSptLHJpLCptLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[855][5],dm9pZCAocHRyLCBpMTYsIHB0cik=
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[855][6],0
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[855][7],call
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[855][8],14
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[855][9],0
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[855][10],0
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[855][11],u_percpu_or16
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[856].length,12
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[856][0],857
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[856][1],asm
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[856][2],percpu
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[856][3],bW92dyAlZ3M6JDEsICQw
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[856][4],PXIsKm0sfntkaXJmbGFnfSx+e2Zwc3J9LH57ZmxhZ3N9
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[856][5],aTE2IChwdHIp
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[856][6],0
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[856][7],call
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[856][8],11
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[856][9],0
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[856][10],0
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[856][11],u_percpu_read16
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[857].length,12
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[857][0],858
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[857][1],asm
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[857][2],percpu
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[857][3],ZGVjbCAlZ3M6JDA=
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[857][4],PSptLCptLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[857][5],dm9pZCAocHRyLCBwdHIp
+v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[857][6],0
 v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[857][7],call
 v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[857][8],74
 v-cut-typed-20261004/u-latest/compile/machine-table.tsv,0,json,small_rows[857][9],0
@@ -1506,6 +1561,66 @@ v-cut-typed-20261004/u-latest/compile/inputs.json,0,json,memset_revision,ab0a90f
 v-cut-typed-20261004/u-latest/compile/inputs.json,0,json,checked_output_root_revision,b691a79765ff880eb04cf3a764e13f1f9c7650df
 v-cut-typed-20261004/u-latest/compile/inputs.json,0,json,global_data_probe,fentry
 v-cut-typed-20261004/u-latest/load/guest-0/qemu-exit-code.txt,1,observation,text,0
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,240,repeated_observation,occurrences,61
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,240,repeated_observation,last_source_line,18416
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,241,repeated_observation,occurrences,61
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,241,repeated_observation,last_source_line,18417
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,244,repeated_observation,occurrences,52
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,244,repeated_observation,last_source_line,17803
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,245,repeated_observation,occurrences,52
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,245,repeated_observation,last_source_line,17804
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,336,repeated_observation,occurrences,3
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,336,repeated_observation,last_source_line,16943
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,339,repeated_observation,occurrences,61
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,339,repeated_observation,last_source_line,18429
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,340,repeated_observation,occurrences,52
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,340,repeated_observation,last_source_line,17970
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,1114,repeated_observation,occurrences,2
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,1114,repeated_observation,last_source_line,9498
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,1859,repeated_observation,occurrences,2
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,1859,repeated_observation,last_source_line,9775
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2000,repeated_observation,occurrences,2
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2000,repeated_observation,last_source_line,11151
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2055,repeated_observation,occurrences,3
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2055,repeated_observation,last_source_line,8337
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2056,repeated_observation,occurrences,3
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2056,repeated_observation,last_source_line,8338
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2062,repeated_observation,occurrences,3
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2062,repeated_observation,last_source_line,8344
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2225,repeated_observation,occurrences,3
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2225,repeated_observation,last_source_line,17052
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2671,repeated_observation,occurrences,7
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2671,repeated_observation,last_source_line,14757
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3202,repeated_observation,occurrences,2
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3202,repeated_observation,last_source_line,16313
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4074,repeated_observation,occurrences,2
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4074,repeated_observation,last_source_line,4238
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4891,repeated_observation,occurrences,5
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4891,repeated_observation,last_source_line,17564
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4943,repeated_observation,occurrences,3
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4943,repeated_observation,last_source_line,18135
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4944,repeated_observation,occurrences,3
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4944,repeated_observation,last_source_line,18136
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4949,repeated_observation,occurrences,6
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4949,repeated_observation,last_source_line,18426
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4953,repeated_observation,occurrences,3
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4953,repeated_observation,last_source_line,18145
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,7087,repeated_observation,occurrences,2
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,7087,repeated_observation,last_source_line,11563
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,8267,repeated_observation,occurrences,2
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,8267,repeated_observation,last_source_line,8686
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,9048,repeated_observation,occurrences,2
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,9048,repeated_observation,last_source_line,12793
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,11352,repeated_observation,occurrences,2
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,11352,repeated_observation,last_source_line,15210
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,14363,repeated_observation,occurrences,3
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,14363,repeated_observation,last_source_line,17563
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18241,repeated_observation,occurrences,3
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18241,repeated_observation,last_source_line,18421
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18242,repeated_observation,occurrences,3
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18242,repeated_observation,last_source_line,18422
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18250,repeated_observation,occurrences,3
+v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18250,repeated_observation,last_source_line,18430
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #3 SMP PREEMPT Sun Oct  4 11:32:09 UTC 2026"
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,170,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,172,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
@@ -1521,640 +1636,199 @@ v-cut-typed-20261004/u-latest/load/guest-0/guest.log,339,observation,text,PROGRA
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,339,field,fd,-2
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,340,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,394,observation,text,"libbpf: object '1298__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,399,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,400,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,404,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,405,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,406,observation,text,libbpf: failed to load object '/objects/1298__unit__closure.o'
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,613,observation,text,calling kernel function enable_cpuid is not allowed
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,614,observation,text,processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,617,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,617,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,618,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,668,observation,text,"libbpf: object '2139__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,673,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,674,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,678,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,679,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,680,observation,text,libbpf: failed to load object '/objects/2139__unit__closure.o'
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,867,observation,text,calling kernel function __vector_schedule_cleanup is not allowed
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,868,observation,text,processed 27 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,871,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,871,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,872,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,918,observation,text,"libbpf: object '2297__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,921,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,922,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,926,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,927,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,928,observation,text,libbpf: failed to load object '/objects/2297__unit__closure.o'
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,1114,observation,text,processed 6 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,1117,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,1117,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,1118,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,1160,observation,text,"libbpf: object '2733__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,1163,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,1164,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,1168,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,1169,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,1170,observation,text,libbpf: failed to load object '/objects/2733__unit__closure.o'
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,1334,observation,text,processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,1337,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,1337,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,1338,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,1389,observation,text,"libbpf: object '2921__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,1393,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,1394,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,1398,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,1399,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,1400,observation,text,libbpf: failed to load object '/objects/2921__unit__closure.o'
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,1680,observation,text,calling kernel function will_become_orphaned_pgrp is not allowed
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,1681,observation,text,processed 26 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,1684,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,1684,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,1685,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,1730,observation,text,"libbpf: object '3162__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,1734,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,1735,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,1739,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,1740,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,1741,observation,text,libbpf: failed to load object '/objects/3162__unit__closure.o'
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,1858,observation,text,calling kernel function recalc_sigpending_tsk is not allowed
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,1859,observation,text,processed 13 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,1862,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,1862,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,1863,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,1900,observation,text,"libbpf: object '3163__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,1903,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,1904,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,1907,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,1908,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,1909,observation,text,libbpf: failed to load object '/objects/3163__unit__closure.o'
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,1999,observation,text,calling kernel function bpf_ebpfos_effect_atomic_or8 is not allowed
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2000,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2003,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2003,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2004,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2046,observation,text,"libbpf: object '3171__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2049,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2050,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2054,observation,text,libbpf: prog 'f_probe_entry': failed to find kernel BTF type ID of 'flush_sigqueue_mask': -ESRCH
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2055,observation,text,libbpf: prog 'f_probe_entry': failed to prepare load attributes: -ESRCH
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2056,observation,text,libbpf: prog 'f_probe_entry': failed to load: -ESRCH
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2057,observation,text,libbpf: failed to load object '/objects/3171__unit__closure.o'
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2061,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2061,field,fd,-2
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2062,observation,text,LOAD_RESULT -3
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2104,observation,text,"libbpf: object '3191__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2107,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2108,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2112,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2113,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2114,observation,text,libbpf: failed to load object '/objects/3191__unit__closure.o'
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2225,observation,text,processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2228,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2228,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2229,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2271,observation,text,"libbpf: object '3193__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2274,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2275,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2279,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2280,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2281,observation,text,libbpf: failed to load object '/objects/3193__unit__closure.o'
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2670,observation,text,R2 bitwise operator ^= on pointer prohibited
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2671,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2674,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2674,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2675,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2726,observation,text,"libbpf: object '3204__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2730,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2731,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2735,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2736,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2737,observation,text,libbpf: failed to load object '/objects/3204__unit__closure.o'
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2987,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2990,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2990,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,2991,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3039,observation,text,"libbpf: object '3297__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3044,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3045,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3049,observation,text,libbpf: prog 'f_probe_entry': failed to find kernel BTF type ID of '__x64_sys_getppid': -ESRCH
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3050,observation,text,libbpf: prog 'f_probe_entry': failed to prepare load attributes: -ESRCH
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3051,observation,text,libbpf: prog 'f_probe_entry': failed to load: -ESRCH
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3052,observation,text,libbpf: failed to load object '/objects/3297__unit__closure.o'
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3056,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3056,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3057,observation,text,LOAD_RESULT -3
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3085,observation,text,"libbpf: object '3418__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3087,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3088,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3091,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3092,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3093,observation,text,libbpf: failed to load object '/objects/3418__unit__closure.o'
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3202,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3205,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3205,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3206,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3258,observation,text,"libbpf: object '3503__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3263,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3264,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3268,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3269,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3270,observation,text,libbpf: failed to load object '/objects/3503__unit__closure.o'
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3491,observation,text,R7 invalid mem access 'scalar'
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3492,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3495,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3495,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3496,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3542,observation,text,"libbpf: object '3545__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3546,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3547,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3550,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3551,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3552,observation,text,libbpf: failed to load object '/objects/3545__unit__closure.o'
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3662,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3665,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3665,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3666,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3712,observation,text,"libbpf: object '3551__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3716,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3717,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3720,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3721,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3722,observation,text,libbpf: failed to load object '/objects/3551__unit__closure.o'
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3843,observation,text,"R6 is ptr_signal_struct invalid variable offset: off=0, var_off=(0x0; 0xffffffff8)"
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3843,field,off,"0,"
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3843,field,var_off,(0x0;
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3844,observation,text,processed 20 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3847,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3847,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3848,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3890,observation,text,"libbpf: object '4747__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3893,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3894,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3898,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3899,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,3900,observation,text,libbpf: failed to load object '/objects/4747__unit__closure.o'
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4074,observation,text,processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4077,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4077,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4078,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4120,observation,text,"libbpf: object '4750__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4123,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4124,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4128,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4129,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4130,observation,text,libbpf: failed to load object '/objects/4750__unit__closure.o'
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4238,observation,text,processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4241,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4241,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4242,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4289,observation,text,"libbpf: object '5825__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4293,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4294,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4298,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4299,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4300,observation,text,libbpf: failed to load object '/objects/5825__unit__closure.o'
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4474,observation,text,calling kernel function rcu_segcblist_advance is not allowed
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4475,observation,text,processed 23 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4478,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4478,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4479,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4541,observation,text,"libbpf: object '10588__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4548,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4549,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4553,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4554,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4555,observation,text,libbpf: failed to load object '/objects/10588__unit__closure.o'
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4891,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4894,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4894,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4895,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4936,observation,text,"libbpf: object '10860__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4938,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4939,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4943,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EINVAL
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4944,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EINVAL
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4945,observation,text,libbpf: failed to load object '/objects/10860__unit__closure.o'
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4949,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4952,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4952,field,fd,-2
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,4953,observation,text,LOAD_RESULT -22
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,5120,observation,text,"libbpf: object '11143__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,5138,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,5139,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,5143,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,5144,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,5145,observation,text,libbpf: failed to load object '/objects/11143__unit__closure.o'
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,7086,observation,text,R8 invalid mem access 'scalar'
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,7087,observation,text,processed 21 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,7090,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,7090,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,7091,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,7147,observation,text,"libbpf: object '11617__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,7152,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,7153,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,7157,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,7158,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,7159,observation,text,libbpf: failed to load object '/objects/11617__unit__closure.o'
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,7658,observation,text,calling kernel function pcpu_next_fit_region is not allowed
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,7659,observation,text,processed 45 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,7662,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,7662,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,7663,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,7714,observation,text,"libbpf: object '11627__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,7718,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,7719,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,7723,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,7724,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,7725,observation,text,libbpf: failed to load object '/objects/11627__unit__closure.o'
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,8044,observation,text,processed 13 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,8047,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,8047,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,8048,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,8076,observation,text,"libbpf: object '11628__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,8078,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,8079,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,8082,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,8083,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,8084,observation,text,libbpf: failed to load object '/objects/11628__unit__closure.o'
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,8267,observation,text,R1 invalid mem access 'scalar'
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,8268,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,8271,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,8271,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,8272,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,8326,observation,text,"libbpf: object '11641__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,8331,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,8332,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,8336,observation,text,libbpf: prog 'f_probe_entry': failed to find kernel BTF type ID of 'pcpu_block_refresh_hint': -ESRCH
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,8337,observation,text,libbpf: prog 'f_probe_entry': failed to prepare load attributes: -ESRCH
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,8338,observation,text,libbpf: prog 'f_probe_entry': failed to load: -ESRCH
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,8339,observation,text,libbpf: failed to load object '/objects/11641__unit__closure.o'
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,8343,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,8343,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,8344,observation,text,LOAD_RESULT -3
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,8372,observation,text,"libbpf: object '11642__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,8374,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,8375,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,8378,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,8379,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,8380,observation,text,libbpf: failed to load object '/objects/11642__unit__closure.o'
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,8686,observation,text,R1 invalid mem access 'scalar'
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,8687,observation,text,processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,8690,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,8690,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,8691,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,8748,observation,text,"libbpf: object '11870__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,8754,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,8755,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,8759,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,8760,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,8761,observation,text,libbpf: failed to load object '/objects/11870__unit__closure.o'
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,9048,observation,text,calling kernel function mas_walk is not allowed
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,9049,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,9052,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,9052,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,9053,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,9094,observation,text,"libbpf: object '12067__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,9097,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,9098,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,9101,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,9102,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,9103,observation,text,libbpf: failed to load object '/objects/12067__unit__closure.o'
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,9250,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,9253,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,9253,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,9254,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,9301,observation,text,"libbpf: object '12070__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,9305,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,9306,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,9310,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,9311,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,9312,observation,text,libbpf: failed to load object '/objects/12070__unit__closure.o'
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,9498,observation,text,processed 6 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,9501,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,9501,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,9502,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,9544,observation,text,"libbpf: object '12238__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,9547,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,9548,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,9552,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,9553,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,9554,observation,text,libbpf: failed to load object '/objects/12238__unit__closure.o'
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,9774,observation,text,R2 is ptr_rb_node invalid negative access: off=-16
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,9774,field,off,-16
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,9775,observation,text,processed 13 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,9778,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,9778,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,9779,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,9844,observation,text,"libbpf: object '12314__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,9850,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,9851,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,9855,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,9856,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,9857,observation,text,libbpf: failed to load object '/objects/12314__unit__closure.o'
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,10414,observation,text,calling kernel function __vma_start_write is not allowed
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,10415,observation,text,processed 24 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,10418,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,10418,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,10419,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,10476,observation,text,"libbpf: object '12315__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,10482,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,10483,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,10487,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,10488,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,10489,observation,text,libbpf: failed to load object '/objects/12315__unit__closure.o'
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,11151,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,11154,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,11154,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,11155,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,11197,observation,text,"libbpf: object '12318__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,11200,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,11201,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,11205,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,11206,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,11207,observation,text,libbpf: failed to load object '/objects/12318__unit__closure.o'
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,11352,observation,text,processed 17 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,11355,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,11355,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,11356,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,11398,observation,text,"libbpf: object '12336__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,11401,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,11402,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,11406,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,11407,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,11408,observation,text,libbpf: failed to load object '/objects/12336__unit__closure.o'
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,11562,observation,text,calling kernel function unlink_file_vma_batch_process is not allowed
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,11563,observation,text,processed 21 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,11566,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,11566,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,11567,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,11619,observation,text,"libbpf: object '12337__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,11624,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,11625,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,11629,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,11630,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,11631,observation,text,libbpf: failed to load object '/objects/12337__unit__closure.o'
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,11861,observation,text,calling kernel function down_write is not allowed
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,11862,observation,text,processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,11865,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,11865,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,11866,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,11923,observation,text,"libbpf: object '12340__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,11929,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,11930,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,11934,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,11935,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,11936,observation,text,libbpf: failed to load object '/objects/12340__unit__closure.o'
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,12345,observation,text,calling kernel function mas_preallocate is not allowed
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,12346,observation,text,processed 35 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,12349,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,12349,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,12350,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,12410,observation,text,"libbpf: object '12342__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,12415,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,12416,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,12420,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,12421,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,12422,observation,text,libbpf: failed to load object '/objects/12342__unit__closure.o'
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,12793,observation,text,calling kernel function mas_walk is not allowed
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,12794,observation,text,processed 30 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,12797,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,12797,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,12798,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,12903,observation,text,"libbpf: object '12359__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,12917,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,12918,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,12922,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,12923,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,12924,observation,text,libbpf: failed to load object '/objects/12359__unit__closure.o'
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,13914,observation,text,R6 invalid mem access 'scalar'
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,13915,observation,text,processed 38 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,13918,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,13918,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,13919,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,13947,observation,text,"libbpf: object '12836__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,13949,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,13950,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,13953,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,13954,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,13955,observation,text,libbpf: failed to load object '/objects/12836__unit__closure.o'
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,14192,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,14195,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,14195,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,14196,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,14238,observation,text,"libbpf: object '12973__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,14241,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,14242,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,14246,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,14247,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,14248,observation,text,libbpf: failed to load object '/objects/12973__unit__closure.o'
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,14363,observation,text,R2 bitwise operator &= on pointer prohibited
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,14364,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,14367,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,14367,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,14368,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,14410,observation,text,"libbpf: object '13033__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,14413,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,14414,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,14418,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,14419,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,14420,observation,text,libbpf: failed to load object '/objects/13033__unit__closure.o'
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,14598,observation,text,R4 bitwise operator &= on pointer prohibited
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,14599,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,14602,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,14602,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,14603,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,14645,observation,text,"libbpf: object '13086__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,14648,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,14649,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,14653,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,14654,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,14655,observation,text,libbpf: failed to load object '/objects/13086__unit__closure.o'
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,14757,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,14760,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,14760,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,14761,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,14811,observation,text,"libbpf: object '13404__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,14816,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,14817,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,14821,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,14822,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,14823,observation,text,libbpf: failed to load object '/objects/13404__unit__closure.o'
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,15006,observation,text,calling kernel function _raw_spin_lock_irq is not allowed
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,15007,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,15010,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,15010,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,15011,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,15043,observation,text,"libbpf: object '13502__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,15045,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,15046,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,15049,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,15050,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,15051,observation,text,libbpf: failed to load object '/objects/13502__unit__closure.o'
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,15210,observation,text,processed 17 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,15213,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,15213,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,15214,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,15256,observation,text,"libbpf: object '13519__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,15259,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,15260,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,15264,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,15265,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,15266,observation,text,libbpf: failed to load object '/objects/13519__unit__closure.o'
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,15412,observation,text,processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,15415,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,15415,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,15416,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,15474,observation,text,"libbpf: object '13538__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,15479,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,15480,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,15484,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,15485,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,15486,observation,text,libbpf: failed to load object '/objects/13538__unit__closure.o'
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,16139,observation,text,processed 29 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,16142,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,16142,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,16143,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,16191,observation,text,"libbpf: object '13569__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,16196,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,16197,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,16201,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,16202,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,16203,observation,text,libbpf: failed to load object '/objects/13569__unit__closure.o'
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,16313,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,16316,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,16316,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,16317,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,16359,observation,text,"libbpf: object '13570__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,16362,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,16363,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,16367,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,16368,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,16369,observation,text,libbpf: failed to load object '/objects/13570__unit__closure.o'
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,16605,observation,text,processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,16608,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,16608,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,16609,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,16674,observation,text,"libbpf: object '13596__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,16682,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,16683,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,16687,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,16688,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,16689,observation,text,libbpf: failed to load object '/objects/13596__unit__closure.o'
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,16942,observation,text,"R1 type=rdonly_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,16942,field,type,rdonly_untrusted_mem
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,16942,field,expected,"percpu_ptr_,"
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,16943,observation,text,processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,16946,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,16946,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,16947,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,16993,observation,text,"libbpf: object '13598__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,16997,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,16998,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17001,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17002,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17003,observation,text,libbpf: failed to load object '/objects/13598__unit__closure.o'
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17052,observation,text,processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17055,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17055,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17056,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17098,observation,text,"libbpf: object '14119__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17101,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17102,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17106,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17107,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17108,observation,text,libbpf: failed to load object '/objects/14119__unit__closure.o'
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17237,observation,text,R2 bitwise operator &= on pointer prohibited
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17238,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17241,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17241,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17242,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17296,observation,text,"libbpf: object '14124__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17301,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17302,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17306,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17307,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17308,observation,text,libbpf: failed to load object '/objects/14124__unit__closure.o'
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17563,observation,text,R2 bitwise operator &= on pointer prohibited
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17564,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17567,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17567,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17568,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17610,observation,text,"libbpf: object '14232__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17613,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17614,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17618,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17619,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17620,observation,text,libbpf: failed to load object '/objects/14232__unit__closure.o'
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17742,observation,text,calling kernel function strcmp is not allowed
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17743,observation,text,processed 17 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17746,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17746,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17747,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17794,observation,text,"libbpf: object '14476__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17798,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17799,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17803,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17804,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17805,observation,text,libbpf: failed to load object '/objects/14476__unit__closure.o'
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17965,observation,text,calling kernel function in_group_p is not allowed
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17966,observation,text,processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17969,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17969,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,17970,observation,text,LOAD_RESULT -13
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18032,observation,text,"libbpf: object '14663__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18037,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18038,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18044,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18045,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EINVAL
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18046,observation,text,libbpf: failed to load object '/objects/14663__unit__closure.o'
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18048,observation,text,The function sprintf with variable args is unsupported.
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18049,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18052,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18052,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18053,observation,text,LOAD_RESULT -22
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18122,observation,text,"libbpf: object '14801__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18129,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18130,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18135,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18136,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EINVAL
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18137,observation,text,libbpf: failed to load object '/objects/14801__unit__closure.o'
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18141,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18144,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18144,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18145,observation,text,LOAD_RESULT -22
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18228,observation,text,"libbpf: object '18081__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18236,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18237,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18241,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -ENOENT
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18242,observation,text,libbpf: prog 'f_probe_entry': failed to load: -ENOENT
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18243,observation,text,libbpf: failed to load object '/objects/18081__unit__closure.o'
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18246,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18249,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18249,field,fd,-2
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18250,observation,text,LOAD_RESULT -2
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18314,observation,text,"libbpf: object '18084__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18321,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18322,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18326,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -ENOENT
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18327,observation,text,libbpf: prog 'f_probe_entry': failed to load: -ENOENT
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18328,observation,text,libbpf: failed to load object '/objects/18084__unit__closure.o'
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18331,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18334,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18334,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18335,observation,text,LOAD_RESULT -2
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18408,observation,text,"libbpf: object '18091__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18416,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18417,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18421,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -ENOENT
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18422,observation,text,libbpf: prog 'f_probe_entry': failed to load: -ENOENT
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18423,observation,text,libbpf: failed to load object '/objects/18091__unit__closure.o'
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18426,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18429,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18429,field,fd,-2
-v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18430,observation,text,LOAD_RESULT -2
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18435,observation,text,Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000100
 v-cut-typed-20261004/u-latest/load/guest-0/guest.log,18435,field,exitcode,0x00000100
 v-cut-typed-20261004/u-latest/load/guest-0/kernel-head.txt,1,observation,text,73956b48b7c56940d4032fc2a2af2c8cc65ed42f
@@ -2433,7 +2107,190 @@ v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,counts.first_failure.ver
 v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,counts.first_failure.unresolved_external_btf,3
 v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,counts.first_failure.verifier_invalid_access,5
 v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,counts.first_failure.verifier_reject,6
-v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes.length,0
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes.length,61
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[0].id,747
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[0].function,set_personality_64bit
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[0].first_failure,verifier_pointer_type
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[1].id,1298
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[1].function,arch_setup_new_exec
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[1].first_failure,verifier_pointer_type
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[2].id,2139
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[2].function,apic_ack_edge
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[2].first_failure,verifier_pointer_type
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[3].id,2297
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[3].function,arch_uprobe_clear_state
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[3].first_failure,verifier_pointer_type
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[4].id,2733
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[4].function,set_mm_exe_file
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[4].first_failure,verifier_pointer_type
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[5].id,2921
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[5].function,kill_orphaned_pgrp
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[5].first_failure,verifier_pointer_type
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[6].id,3162
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[6].function,recalc_sigpending
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[6].first_failure,verifier_pointer_type
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[7].id,3163
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[7].function,recalc_sigpending_tsk
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[7].first_failure,verifier_pointer_type
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[8].id,3171
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[8].function,flush_sigqueue_mask
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[8].first_failure,unresolved_external_btf
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[9].id,3191
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[9].function,flush_sigqueue
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[9].first_failure,verifier_pointer_type
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[10].id,3193
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[10].function,__dequeue_signal
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[10].first_failure,verifier_pointer_type
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[11].id,3204
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[11].function,zap_other_threads
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[11].first_failure,verifier_pointer_type
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[12].id,3297
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[12].function,__x64_sys_getppid
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[12].first_failure,unresolved_external_btf
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[13].id,3418
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[13].function,move_linked_works
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[13].first_failure,verifier_pointer_type
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[14].id,3503
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[14].function,wq_worker_sleeping
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[14].first_failure,verifier_invalid_access
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[15].id,3545
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[15].function,get_task_pid
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[15].first_failure,verifier_pointer_type
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[16].id,3551
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[16].function,__task_pid_nr_ns
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[16].first_failure,verifier_pointer_type
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[17].id,4747
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[17].function,put_prev_task_idle
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[17].first_failure,verifier_pointer_type
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[18].id,4750
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[18].function,task_tick_idle
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[18].first_failure,verifier_pointer_type
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[19].id,5825
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[19].function,rcu_advance_cbs
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[19].first_failure,verifier_pointer_type
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[20].id,10588
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[20].function,perf_event_exit_task
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[20].first_failure,verifier_pointer_type
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[21].id,10860
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[21].function,splice_folio_into_pipe
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[21].first_failure,verifier_reject
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[22].id,11143
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[22].function,truncate_inode_pages_range
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[22].first_failure,verifier_invalid_access
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[23].id,11617
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[23].function,pcpu_find_block_fit
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[23].first_failure,verifier_pointer_type
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[24].id,11627
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[24].function,pcpu_chunk_refresh_hint
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[24].first_failure,verifier_pointer_type
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[25].id,11628
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[25].function,pcpu_next_md_free_region
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[25].first_failure,verifier_invalid_access
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[26].id,11641
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[26].function,pcpu_block_refresh_hint
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[26].first_failure,unresolved_external_btf
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[27].id,11642
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[27].function,pcpu_next_fit_region
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[27].first_failure,verifier_invalid_access
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[28].id,11870
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[28].function,lock_vma_under_rcu
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[28].first_failure,verifier_pointer_type
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[29].id,12067
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[29].function,__tlb_gather_mmu
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[29].first_failure,verifier_pointer_type
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[30].id,12070
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[30].function,tlb_finish_mmu
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[30].first_failure,verifier_pointer_type
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[31].id,12238
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[31].function,insert_vmap_area
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[31].first_failure,verifier_pointer_type
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[32].id,12314
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[32].function,vma_expand
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[32].first_failure,verifier_pointer_type
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[33].id,12315
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[33].function,commit_merge
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[33].first_failure,verifier_pointer_type
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[34].id,12318
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[34].function,__remove_shared_vm_struct
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[34].first_failure,verifier_pointer_type
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[35].id,12336
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[35].function,unlink_file_vma_batch_add
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[35].first_failure,verifier_pointer_type
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[36].id,12337
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[36].function,unlink_file_vma_batch_process
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[36].first_failure,verifier_pointer_type
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[37].id,12340
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[37].function,vma_link
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[37].first_failure,verifier_pointer_type
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[38].id,12342
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[38].function,find_mergeable_anon_vma
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[38].first_failure,verifier_pointer_type
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[39].id,12359
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[39].function,relocate_vma_down
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[39].first_failure,verifier_invalid_access
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[40].id,12836
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[40].function,file_init_path
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[40].first_failure,verifier_pointer_type
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[41].id,12973
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[41].function,put_arg_page
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[41].first_failure,verifier_pointer_type
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[42].id,13033
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[42].function,anon_pipe_put_page
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[42].first_failure,verifier_pointer_type
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[43].id,13086
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[43].function,path_get
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[43].first_failure,verifier_pointer_type
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[44].id,13404
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[44].function,clear_inode
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[44].first_failure,verifier_pointer_type
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[45].id,13502
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[45].function,__put_unused_fd
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[45].first_failure,verifier_pointer_type
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[46].id,13519
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[46].function,file_close_fd_locked
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[46].first_failure,verifier_pointer_type
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[47].id,13538
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[47].function,do_dup2
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[47].first_failure,verifier_pointer_type
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[48].id,13569
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[48].function,mntput_no_expire
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[48].first_failure,verifier_pointer_type
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[49].id,13570
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[49].function,mnt_add_to_ns
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[49].first_failure,verifier_pointer_type
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[50].id,13596
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[50].function,mnt_want_write
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[50].first_failure,verifier_pointer_type
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[51].id,13598
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[51].function,mnt_put_write_access
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[51].first_failure,verifier_pointer_type
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[52].id,14119
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[52].function,page_cache_pipe_buf_release
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[52].first_failure,verifier_pointer_type
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[53].id,14124
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[53].function,page_cache_pipe_buf_confirm
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[53].first_failure,verifier_pointer_type
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[54].id,14232
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[54].function,lookup_constant
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[54].first_failure,verifier_pointer_type
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[55].id,14476
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[55].function,has_pid_permissions
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[55].first_failure,verifier_pointer_type
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[56].id,14663
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[56].function,proc_self_get_link
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[56].first_failure,verifier_reject
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[57].id,14801
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[57].function,kernfs_dop_revalidate
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[57].first_failure,verifier_reject
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[58].id,18081
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[58].function,uart_write
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[58].first_failure,verifier_reject
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[59].id,18084
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[59].function,uart_write_room
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[59].first_failure,verifier_reject
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[60].id,18091
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[60].function,uart_start
+v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,outcomes[60].first_failure,verifier_reject
 v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,numeric.internal_calls.count,61
 v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,numeric.internal_calls.min,0.0
 v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,numeric.internal_calls.max,23.0
@@ -3732,3 +3589,26 @@ v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,small_rows[60][16],fail
 v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,small_rows[60][17],verifier_reject
 v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,small_rows[60][18],
 v-cut-typed-20261004/u-latest/typed-coverage.tsv,0,json,small_rows[60][19],/workspaces/repository/results/v-cut-typed-20261004/u-latest/compile/work/18091;/workspaces/repository/results/v-cut-typed-20261004/u-latest/load/guest-0/guest.log
+v-cut-typed-20261004.tar.gz:artifact-counts,0,json,regular_files,4655
+v-cut-typed-20261004.tar.gz:artifact-counts,0,json,member_bytes,467081405
+v-cut-typed-20261004.tar.gz:artifact-counts,0,json,extensions..tsv,75
+v-cut-typed-20261004.tar.gz:artifact-counts,0,json,extensions..cpp,80
+v-cut-typed-20261004.tar.gz:artifact-counts,0,json,extensions..so,75
+v-cut-typed-20261004.tar.gz:artifact-counts,0,json,extensions..log,3681
+v-cut-typed-20261004.tar.gz:artifact-counts,0,json,extensions..txt,251
+v-cut-typed-20261004.tar.gz:artifact-counts,0,json,extensions..1,12
+v-cut-typed-20261004.tar.gz:artifact-counts,0,json,extensions..6,4
+v-cut-typed-20261004.tar.gz:artifact-counts,0,json,extensions.[no suffix],36
+v-cut-typed-20261004.tar.gz:artifact-counts,0,json,extensions..2,4
+v-cut-typed-20261004.tar.gz:artifact-counts,0,json,extensions..o,351
+v-cut-typed-20261004.tar.gz:artifact-counts,0,json,extensions..sha256,9
+v-cut-typed-20261004.tar.gz:artifact-counts,0,json,extensions..json,13
+v-cut-typed-20261004.tar.gz:artifact-counts,0,json,extensions..gz,3
+v-cut-typed-20261004.tar.gz:artifact-counts,0,json,extensions..py,12
+v-cut-typed-20261004.tar.gz:artifact-counts,0,json,extensions..h,6
+v-cut-typed-20261004.tar.gz:artifact-counts,0,json,extensions..s,31
+v-cut-typed-20261004.tar.gz:artifact-counts,0,json,extensions..ll,6
+v-cut-typed-20261004.tar.gz:artifact-counts,0,json,extensions..c,1
+v-cut-typed-20261004.tar.gz:artifact-counts,0,json,extensions..bc,5
+v-cut-typed-20261004.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,75
+v-cut-typed-20261004.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,351

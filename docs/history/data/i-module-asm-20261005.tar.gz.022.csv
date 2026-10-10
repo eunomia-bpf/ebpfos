@@ -1,4 +1,11 @@
 member,line_in_preview,record,key,value
+i-module-asm-20261005/archive-manifest.json,0,json,14109-codegen.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+i-module-asm-20261005/archive-manifest.json,0,json,13604-6.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+i-module-asm-20261005/archive-manifest.json,0,json,4483-10.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+i-module-asm-20261005/archive-manifest.json,0,json,18311-5.log,4abe6f2aeab2ef20721b794a0631fb40631a49f38cb9cecf0b0aeeea585d94e3
+i-module-asm-20261005/archive-manifest.json,0,json,4407.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+i-module-asm-20261005/archive-manifest.json,0,json,4407-9.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+i-module-asm-20261005/archive-manifest.json,0,json,11836.stdout,722a7a8f444e101e425c26b1ad79df9198f70b166243d64e728d81b58e5f9ed8
 i-module-asm-20261005/archive-manifest.json,0,json,2733-11.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 i-module-asm-20261005/archive-manifest.json,0,json,12145-8.log,d9e91f47f41b49d12c053371a4646ebdcc4936fa5b3f01b03c9eda80691ace36
 i-module-asm-20261005/archive-manifest.json,0,json,6311-1.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
@@ -7220,10 +7227,3 @@ i-module-asm-20261005/archive-manifest.json,0,json,17786-2.stdout,e3b0c44298fc1c
 i-module-asm-20261005/archive-manifest.json,0,json,13271-entry.json,9d9c147fe76d515bd86a9b769b322f102fb3e9e0e2e4148b28678c9c596a4e73
 i-module-asm-20261005/archive-manifest.json,0,json,13597-1.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 i-module-asm-20261005/archive-manifest.json,0,json,13639-entry-abi.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-i-module-asm-20261005/archive-manifest.json,0,json,5828-before-entry-0.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-i-module-asm-20261005/archive-manifest.json,0,json,13349-9.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-i-module-asm-20261005/archive-manifest.json,0,json,15450-5.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-i-module-asm-20261005/archive-manifest.json,0,json,5951-9.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-i-module-asm-20261005/archive-manifest.json,0,json,5895-4.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-i-module-asm-20261005/archive-manifest.json,0,json,13023-0.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-i-module-asm-20261005/archive-manifest.json,0,json,14165-10.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855

@@ -466,6 +466,24 @@ v-f696-extern-eight-20261004/preflight.tsv,0,json,counts.reason_function.[other 
 v-f696-extern-eight-20261004/preflight.tsv,0,json,outcomes.length,0
 v-f696-extern-eight-20261004/preflight.tsv,0,json,small_rows.length,0
 v-f696-extern-eight-20261004/guests/0/qemu-exit-code.txt,1,observation,text,0
+v-f696-extern-eight-20261004/guests/0/guest.log,226,repeated_observation,occurrences,5
+v-f696-extern-eight-20261004/guests/0/guest.log,226,repeated_observation,last_source_line,460
+v-f696-extern-eight-20261004/guests/0/guest.log,284,repeated_observation,occurrences,4
+v-f696-extern-eight-20261004/guests/0/guest.log,284,repeated_observation,last_source_line,459
+v-f696-extern-eight-20261004/guests/0/guest.log,500,repeated_observation,occurrences,3
+v-f696-extern-eight-20261004/guests/0/guest.log,500,repeated_observation,last_source_line,1422
+v-f696-extern-eight-20261004/guests/0/guest.log,501,repeated_observation,occurrences,3
+v-f696-extern-eight-20261004/guests/0/guest.log,501,repeated_observation,last_source_line,1423
+v-f696-extern-eight-20261004/guests/0/guest.log,506,repeated_observation,occurrences,2
+v-f696-extern-eight-20261004/guests/0/guest.log,506,repeated_observation,last_source_line,682
+v-f696-extern-eight-20261004/guests/0/guest.log,507,repeated_observation,occurrences,2
+v-f696-extern-eight-20261004/guests/0/guest.log,507,repeated_observation,last_source_line,683
+v-f696-extern-eight-20261004/guests/0/guest.log,615,repeated_observation,occurrences,2
+v-f696-extern-eight-20261004/guests/0/guest.log,615,repeated_observation,last_source_line,1367
+v-f696-extern-eight-20261004/guests/0/guest.log,619,repeated_observation,occurrences,3
+v-f696-extern-eight-20261004/guests/0/guest.log,619,repeated_observation,last_source_line,1438
+v-f696-extern-eight-20261004/guests/0/guest.log,620,repeated_observation,occurrences,2
+v-f696-extern-eight-20261004/guests/0/guest.log,620,repeated_observation,last_source_line,1372
 v-f696-extern-eight-20261004/guests/0/guest.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 06:28:18 UTC 2026"
 v-f696-extern-eight-20261004/guests/0/guest.log,158,observation,text,calibrate_delay_direct() failed to get a good estimate for loops_per_jiffy.
 v-f696-extern-eight-20261004/guests/0/guest.log,173,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
@@ -474,13 +492,6 @@ v-f696-extern-eight-20261004/guests/0/guest.log,224,observation,text,libbpf: fai
 v-f696-extern-eight-20261004/guests/0/guest.log,225,observation,text,OPEN_FAIL -2
 v-f696-extern-eight-20261004/guests/0/guest.log,226,observation,text,LOAD_RESULT 1
 v-f696-extern-eight-20261004/guests/0/guest.log,284,observation,text,OPEN_FAIL -4005
-v-f696-extern-eight-20261004/guests/0/guest.log,285,observation,text,LOAD_RESULT 1
-v-f696-extern-eight-20261004/guests/0/guest.log,340,observation,text,OPEN_FAIL -4005
-v-f696-extern-eight-20261004/guests/0/guest.log,341,observation,text,LOAD_RESULT 1
-v-f696-extern-eight-20261004/guests/0/guest.log,402,observation,text,OPEN_FAIL -4005
-v-f696-extern-eight-20261004/guests/0/guest.log,403,observation,text,LOAD_RESULT 1
-v-f696-extern-eight-20261004/guests/0/guest.log,459,observation,text,OPEN_FAIL -4005
-v-f696-extern-eight-20261004/guests/0/guest.log,460,observation,text,LOAD_RESULT 1
 v-f696-extern-eight-20261004/guests/0/guest.log,499,observation,text,"libbpf: object '10860__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
 v-f696-extern-eight-20261004/guests/0/guest.log,500,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
 v-f696-extern-eight-20261004/guests/0/guest.log,501,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
@@ -493,26 +504,14 @@ v-f696-extern-eight-20261004/guests/0/guest.log,619,observation,text,PROGRAM f_p
 v-f696-extern-eight-20261004/guests/0/guest.log,619,field,fd,-2
 v-f696-extern-eight-20261004/guests/0/guest.log,620,observation,text,LOAD_RESULT -13
 v-f696-extern-eight-20261004/guests/0/guest.log,673,observation,text,"libbpf: object '13390__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-f696-extern-eight-20261004/guests/0/guest.log,677,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-f696-extern-eight-20261004/guests/0/guest.log,678,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-f696-extern-eight-20261004/guests/0/guest.log,682,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-f696-extern-eight-20261004/guests/0/guest.log,683,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-f696-extern-eight-20261004/guests/0/guest.log,684,observation,text,libbpf: failed to load object '/objects/13390__unit__closure.o'
-v-f696-extern-eight-20261004/guests/0/guest.log,1367,observation,text,R1 invalid mem access 'scalar'
 v-f696-extern-eight-20261004/guests/0/guest.log,1368,observation,text,processed 68 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-v-f696-extern-eight-20261004/guests/0/guest.log,1371,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-f696-extern-eight-20261004/guests/0/guest.log,1371,field,fd,-2
-v-f696-extern-eight-20261004/guests/0/guest.log,1372,observation,text,LOAD_RESULT -13
 v-f696-extern-eight-20261004/guests/0/guest.log,1421,observation,text,"libbpf: object '18325__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-f696-extern-eight-20261004/guests/0/guest.log,1422,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-f696-extern-eight-20261004/guests/0/guest.log,1423,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 v-f696-extern-eight-20261004/guests/0/guest.log,1429,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EINVAL
 v-f696-extern-eight-20261004/guests/0/guest.log,1430,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EINVAL
 v-f696-extern-eight-20261004/guests/0/guest.log,1431,observation,text,libbpf: failed to load object '/objects/18325__unit__closure.o'
 v-f696-extern-eight-20261004/guests/0/guest.log,1434,observation,text,unknown opcode 8d
 v-f696-extern-eight-20261004/guests/0/guest.log,1435,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-v-f696-extern-eight-20261004/guests/0/guest.log,1438,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-f696-extern-eight-20261004/guests/0/guest.log,1438,field,fd,-2
 v-f696-extern-eight-20261004/guests/0/guest.log,1439,observation,text,LOAD_RESULT -22
 v-f696-extern-eight-20261004/guests/0/guest.log,1444,observation,text,Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000100
 v-f696-extern-eight-20261004/guests/0/guest.log,1444,field,exitcode,0x00000100
@@ -657,7 +656,31 @@ v-f696-extern-eight-20261004/coverage.tsv,0,json,counts.first_failure.unresolved
 v-f696-extern-eight-20261004/coverage.tsv,0,json,counts.first_failure.libbpf_open_failed,4
 v-f696-extern-eight-20261004/coverage.tsv,0,json,counts.first_failure.verifier_invalid_access,2
 v-f696-extern-eight-20261004/coverage.tsv,0,json,counts.first_failure.verifier_unknown_opcode,1
-v-f696-extern-eight-20261004/coverage.tsv,0,json,outcomes.length,0
+v-f696-extern-eight-20261004/coverage.tsv,0,json,outcomes.length,8
+v-f696-extern-eight-20261004/coverage.tsv,0,json,outcomes[0].id,129
+v-f696-extern-eight-20261004/coverage.tsv,0,json,outcomes[0].function,vdso_fault
+v-f696-extern-eight-20261004/coverage.tsv,0,json,outcomes[0].first_failure,unresolved_external_btf
+v-f696-extern-eight-20261004/coverage.tsv,0,json,outcomes[1].id,4307
+v-f696-extern-eight-20261004/coverage.tsv,0,json,outcomes[1].function,set_task_cpu
+v-f696-extern-eight-20261004/coverage.tsv,0,json,outcomes[1].first_failure,libbpf_open_failed
+v-f696-extern-eight-20261004/coverage.tsv,0,json,outcomes[2].id,4315
+v-f696-extern-eight-20261004/coverage.tsv,0,json,outcomes[2].function,__resched_curr
+v-f696-extern-eight-20261004/coverage.tsv,0,json,outcomes[2].first_failure,libbpf_open_failed
+v-f696-extern-eight-20261004/coverage.tsv,0,json,outcomes[3].id,4345
+v-f696-extern-eight-20261004/coverage.tsv,0,json,outcomes[3].function,kick_process
+v-f696-extern-eight-20261004/coverage.tsv,0,json,outcomes[3].first_failure,libbpf_open_failed
+v-f696-extern-eight-20261004/coverage.tsv,0,json,outcomes[4].id,6336
+v-f696-extern-eight-20261004/coverage.tsv,0,json,outcomes[4].function,call_timer_fn
+v-f696-extern-eight-20261004/coverage.tsv,0,json,outcomes[4].first_failure,libbpf_open_failed
+v-f696-extern-eight-20261004/coverage.tsv,0,json,outcomes[5].id,10860
+v-f696-extern-eight-20261004/coverage.tsv,0,json,outcomes[5].function,splice_folio_into_pipe
+v-f696-extern-eight-20261004/coverage.tsv,0,json,outcomes[5].first_failure,verifier_invalid_access
+v-f696-extern-eight-20261004/coverage.tsv,0,json,outcomes[6].id,13390
+v-f696-extern-eight-20261004/coverage.tsv,0,json,outcomes[6].function,inode_init_always_gfp
+v-f696-extern-eight-20261004/coverage.tsv,0,json,outcomes[6].first_failure,verifier_invalid_access
+v-f696-extern-eight-20261004/coverage.tsv,0,json,outcomes[7].id,18325
+v-f696-extern-eight-20261004/coverage.tsv,0,json,outcomes[7].function,memory_open
+v-f696-extern-eight-20261004/coverage.tsv,0,json,outcomes[7].first_failure,verifier_unknown_opcode
 v-f696-extern-eight-20261004/coverage.tsv,0,json,numeric.internal_calls.count,8
 v-f696-extern-eight-20261004/coverage.tsv,0,json,numeric.internal_calls.min,0.0
 v-f696-extern-eight-20261004/coverage.tsv,0,json,numeric.internal_calls.max,3.0
@@ -10404,24 +10427,3 @@ v-f696-extern-eight-20261004/machine-table.tsv,0,json,small_rows[734][2],others
 v-f696-extern-eight-20261004/machine-table.tsv,0,json,small_rows[734][3],bW92ICVkYjEsICQw
 v-f696-extern-eight-20261004/machine-table.tsv,0,json,small_rows[734][4],PXIsfntkaXJmbGFnfSx+e2Zwc3J9LH57ZmxhZ3N9
 v-f696-extern-eight-20261004/machine-table.tsv,0,json,small_rows[734][5],aTY0ICgp
-v-f696-extern-eight-20261004/machine-table.tsv,0,json,small_rows[734][6],0
-v-f696-extern-eight-20261004/machine-table.tsv,0,json,small_rows[734][7],call
-v-f696-extern-eight-20261004/machine-table.tsv,0,json,small_rows[734][8],1
-v-f696-extern-eight-20261004/machine-table.tsv,0,json,small_rows[734][9],0
-v-f696-extern-eight-20261004/machine-table.tsv,0,json,small_rows[734][10],0
-v-f696-extern-eight-20261004/machine-table.tsv,0,json,small_rows[734][11],unmapped
-v-f696-extern-eight-20261004/machine-table.tsv,0,json,small_rows[735].length,12
-v-f696-extern-eight-20261004/machine-table.tsv,0,json,small_rows[735][0],736
-v-f696-extern-eight-20261004/machine-table.tsv,0,json,small_rows[735][1],asm
-v-f696-extern-eight-20261004/machine-table.tsv,0,json,small_rows[735][2],others
-v-f696-extern-eight-20261004/machine-table.tsv,0,json,small_rows[735][3],bW92ICVkYjIsICQw
-v-f696-extern-eight-20261004/machine-table.tsv,0,json,small_rows[735][4],PXIsfntkaXJmbGFnfSx+e2Zwc3J9LH57ZmxhZ3N9
-v-f696-extern-eight-20261004/machine-table.tsv,0,json,small_rows[735][5],aTY0ICgp
-v-f696-extern-eight-20261004/machine-table.tsv,0,json,small_rows[735][6],0
-v-f696-extern-eight-20261004/machine-table.tsv,0,json,small_rows[735][7],call
-v-f696-extern-eight-20261004/machine-table.tsv,0,json,small_rows[735][8],1
-v-f696-extern-eight-20261004/machine-table.tsv,0,json,small_rows[735][9],0
-v-f696-extern-eight-20261004/machine-table.tsv,0,json,small_rows[735][10],0
-v-f696-extern-eight-20261004/machine-table.tsv,0,json,small_rows[735][11],unmapped
-v-f696-extern-eight-20261004/machine-table.tsv,0,json,small_rows[736].length,12
-v-f696-extern-eight-20261004/machine-table.tsv,0,json,small_rows[736][0],737

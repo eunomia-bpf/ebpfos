@@ -1,4 +1,6 @@
 member,line_in_preview,record,key,value
+i-typed-slot-20261005/cohort/1375-5.log.gz,62664,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_release_generic_tr	native_import
+i-typed-slot-20261005/cohort/1375-5.log.gz,62665,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_release_options	native_import
 i-typed-slot-20261005/cohort/1375-5.log.gz,62666,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_release_pipe	native_import
 i-typed-slot-20261005/cohort/1375-5.log.gz,62667,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_saved_cmdlines_open	native_import
 i-typed-slot-20261005/cohort/1375-5.log.gz,62668,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_saved_tgids_open	native_import
@@ -7600,6 +7602,3 @@ i-typed-slot-20261005/cohort/host-open.tsv,0,json,small_rows[303][1],0
 i-typed-slot-20261005/cohort/host-open.tsv,0,json,small_rows[303][2],1
 i-typed-slot-20261005/cohort/host-open.tsv,0,json,small_rows[303][3],26
 i-typed-slot-20261005/cohort/host-open.tsv,0,json,small_rows[303][4],24
-i-typed-slot-20261005/cohort/host-open.tsv,0,json,small_rows[303][5],
-i-typed-slot-20261005/cohort/host-open.tsv,0,json,small_rows[304].length,6
-i-typed-slot-20261005/cohort/host-open.tsv,0,json,small_rows[304][0],/workspaces/repository/.build/i-indirect/entry-preserved-cohort/objects/1355.o

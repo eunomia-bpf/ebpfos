@@ -6536,12 +6536,12 @@ q-kop-rdseed-canonical-20261004/standard/preflight.tsv,0,json,outcomes.length,0
 q-kop-rdseed-canonical-20261004/standard/preflight.tsv,0,json,small_rows.length,0
 q-kop-rdseed-canonical-20261004/standard/koperation-ids.tsv,0,json,rows,10
 q-kop-rdseed-canonical-20261004/standard/koperation-ids.tsv,0,json,columns.length,2
-q-kop-rdseed-canonical-20261004/standard/koperation-ids.tsv,0,json,columns[0],column_1
-q-kop-rdseed-canonical-20261004/standard/koperation-ids.tsv,0,json,columns[1],column_2
+q-kop-rdseed-canonical-20261004/standard/koperation-ids.tsv,0,json,columns[0],operation
+q-kop-rdseed-canonical-20261004/standard/koperation-ids.tsv,0,json,columns[1],btf_id
 q-kop-rdseed-canonical-20261004/standard/koperation-ids.tsv,0,json,malformed_rows,0
 q-kop-rdseed-canonical-20261004/standard/koperation-ids.tsv,0,json,header_recognized,false
-q-kop-rdseed-canonical-20261004/standard/koperation-ids.tsv,0,json,schema_known,false
-q-kop-rdseed-canonical-20261004/standard/koperation-ids.tsv,0,json,schema_source,unknown
+q-kop-rdseed-canonical-20261004/standard/koperation-ids.tsv,0,json,schema_known,true
+q-kop-rdseed-canonical-20261004/standard/koperation-ids.tsv,0,json,schema_source,072b381e:tools/componentizer/plan/koperation_image_ids.sh printf output (historical operation descriptors)
 q-kop-rdseed-canonical-20261004/standard/koperation-ids.tsv,0,json,outcomes.length,0
 q-kop-rdseed-canonical-20261004/standard/koperation-ids.tsv,0,json,small_rows.length,10
 q-kop-rdseed-canonical-20261004/standard/koperation-ids.tsv,0,json,small_rows[0].length,2
@@ -6575,6 +6575,84 @@ q-kop-rdseed-canonical-20261004/standard/koperation-ids.tsv,0,json,small_rows[9]
 q-kop-rdseed-canonical-20261004/standard/koperation-ids.tsv,0,json,small_rows[9][0],pushf64
 q-kop-rdseed-canonical-20261004/standard/koperation-ids.tsv,0,json,small_rows[9][1],29738
 q-kop-rdseed-canonical-20261004/standard/guests/0/qemu-exit-code.txt,1,observation,text,0
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,218,repeated_observation,occurrences,34
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,218,repeated_observation,last_source_line,32970
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,219,repeated_observation,occurrences,35
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,219,repeated_observation,last_source_line,32971
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,263,repeated_observation,occurrences,65
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,263,repeated_observation,last_source_line,32809
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,264,repeated_observation,occurrences,65
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,264,repeated_observation,last_source_line,32810
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,267,repeated_observation,occurrences,8
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,267,repeated_observation,last_source_line,28330
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,268,repeated_observation,occurrences,8
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,268,repeated_observation,last_source_line,28331
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,359,repeated_observation,occurrences,2
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,359,repeated_observation,last_source_line,1407
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,362,repeated_observation,occurrences,27
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,362,repeated_observation,last_source_line,29042
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,363,repeated_observation,occurrences,8
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,363,repeated_observation,last_source_line,28340
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,502,repeated_observation,occurrences,27
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,502,repeated_observation,last_source_line,32893
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,504,repeated_observation,occurrences,38
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,504,repeated_observation,last_source_line,32895
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,817,repeated_observation,occurrences,9
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,817,repeated_observation,last_source_line,28955
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,999,repeated_observation,occurrences,2
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,999,repeated_observation,last_source_line,28524
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1155,repeated_observation,occurrences,5
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1155,repeated_observation,last_source_line,4921
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1304,repeated_observation,occurrences,17
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1304,repeated_observation,last_source_line,27269
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1305,repeated_observation,occurrences,17
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1305,repeated_observation,last_source_line,27270
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1411,repeated_observation,occurrences,17
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1411,repeated_observation,last_source_line,27441
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1547,repeated_observation,occurrences,2
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1547,repeated_observation,last_source_line,2338
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1908,repeated_observation,occurrences,11
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1908,repeated_observation,last_source_line,28707
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1948,repeated_observation,occurrences,2
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1948,repeated_observation,last_source_line,2707
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2337,repeated_observation,occurrences,2
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2337,repeated_observation,last_source_line,23135
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2393,repeated_observation,occurrences,5
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2393,repeated_observation,last_source_line,24940
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2664,repeated_observation,occurrences,3
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2664,repeated_observation,last_source_line,23464
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4150,repeated_observation,occurrences,4
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4150,repeated_observation,last_source_line,26627
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4151,repeated_observation,occurrences,2
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4151,repeated_observation,last_source_line,5651
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4610,repeated_observation,occurrences,3
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4610,repeated_observation,last_source_line,5716
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5432,repeated_observation,occurrences,4
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5432,repeated_observation,last_source_line,28335
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5433,repeated_observation,occurrences,6
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5433,repeated_observation,last_source_line,29039
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,7031,repeated_observation,occurrences,2
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,7031,repeated_observation,last_source_line,7179
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,7282,repeated_observation,occurrences,3
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,7282,repeated_observation,last_source_line,25020
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,7369,repeated_observation,occurrences,2
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,7369,repeated_observation,last_source_line,29032
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,7370,repeated_observation,occurrences,2
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,7370,repeated_observation,last_source_line,29033
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,7380,repeated_observation,occurrences,2
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,7380,repeated_observation,last_source_line,29043
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,22632,repeated_observation,occurrences,2
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,22632,repeated_observation,last_source_line,23463
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,22869,repeated_observation,occurrences,2
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,22869,repeated_observation,last_source_line,27690
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,22907,repeated_observation,occurrences,2
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,22907,repeated_observation,last_source_line,25059
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,24883,repeated_observation,occurrences,2
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,24883,repeated_observation,last_source_line,25144
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,27824,repeated_observation,occurrences,3
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,27824,repeated_observation,last_source_line,32890
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,32930,repeated_observation,occurrences,2
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,32930,repeated_observation,last_source_line,32969
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 06:28:18 UTC 2026"
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,170,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,172,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
@@ -6593,650 +6671,183 @@ q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,362,observation,text
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,362,field,fd,-2
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,363,observation,text,LOAD_RESULT -22
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,415,observation,text,"libbpf: object '1347__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,419,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,420,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,499,observation,text,processed 17 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,502,observation,text,PROGRAM f_probe_entry PASS fd=6
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,502,field,fd,6
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,504,observation,text,LOAD_RESULT 0
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,553,observation,text,"libbpf: object '1354__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,554,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,555,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,814,observation,text,processed 52 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,817,observation,text,PROGRAM f_probe_entry PASS fd=7
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,817,field,fd,7
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,819,observation,text,LOAD_RESULT 0
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,855,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_x86_fpu_regs_deactivated': -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,856,observation,text,OPEN_FAIL -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,857,observation,text,LOAD_RESULT 1
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,893,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_x86_fpu_regs_activated': -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,894,observation,text,OPEN_FAIL -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,895,observation,text,LOAD_RESULT 1
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,939,observation,text,"libbpf: object '2080__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,942,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,943,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,999,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1002,observation,text,PROGRAM f_probe_entry PASS fd=7
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1002,field,fd,7
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1004,observation,text,LOAD_RESULT 0
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1041,observation,text,"libbpf: object '2081__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1044,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1045,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1079,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1082,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1082,field,fd,6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1084,observation,text,LOAD_RESULT 0
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1121,observation,text,"libbpf: object '2422__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1124,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1125,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1155,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1158,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1158,field,fd,6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1160,observation,text,LOAD_RESULT 0
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1202,observation,text,"libbpf: object '2541__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1205,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1206,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1237,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1240,observation,text,PROGRAM f_probe_entry PASS fd=7
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1240,field,fd,7
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1242,observation,text,LOAD_RESULT 0
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1295,observation,text,"libbpf: object '2722__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1300,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1301,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1304,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1305,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1306,observation,text,libbpf: failed to load object '/objects/2722__unit__closure.o'
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1407,observation,text,processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1410,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1410,field,fd,-2
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1411,observation,text,LOAD_RESULT -13
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1445,observation,text,"libbpf: object '2770__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1446,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1447,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1547,observation,text,processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1550,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1550,field,fd,6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1552,observation,text,LOAD_RESULT 0
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1593,observation,text,"libbpf: object '2936__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1594,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1595,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1778,observation,text,processed 38 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1781,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1781,field,fd,6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1783,observation,text,LOAD_RESULT 0
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1824,observation,text,"libbpf: object '3001__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1827,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1828,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1858,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1861,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1861,field,fd,6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1863,observation,text,LOAD_RESULT 0
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1908,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_contention_begin': -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1909,observation,text,OPEN_FAIL -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1910,observation,text,LOAD_RESULT 1
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1948,observation,text,libbpf: failed to find BTF for extern '__ebpfos_packed___SCT__tp_func_cap_capable': -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1949,observation,text,OPEN_FAIL -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1950,observation,text,LOAD_RESULT 1
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,1997,observation,text,"libbpf: object '3162__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2001,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2002,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2007,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EINVAL
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2008,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EINVAL
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2009,observation,text,libbpf: failed to load object '/objects/3162__unit__closure.o'
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2159,observation,text,kernel function bpf_ebpfos_effect_atomic_or8 args#0 pointer type UNKNOWN  is not supported
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2160,observation,text,processed 21 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2163,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2163,field,fd,-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2164,observation,text,LOAD_RESULT -22
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2201,observation,text,"libbpf: object '3163__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2204,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2205,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2208,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2209,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2210,observation,text,libbpf: failed to load object '/objects/3163__unit__closure.o'
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2337,observation,text,R2 invalid mem access 'scalar'
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2338,observation,text,processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2341,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2341,field,fd,-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2342,observation,text,LOAD_RESULT -13
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2370,observation,text,"libbpf: object '3257__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2371,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2372,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2393,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2396,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2396,field,fd,6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2398,observation,text,LOAD_RESULT 0
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2451,observation,text,"libbpf: object '3297__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2455,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2456,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2461,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2462,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2463,observation,text,libbpf: failed to load object '/objects/3297__unit__closure.o'
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2663,observation,text,"R1 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)"
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2663,field,off,"136,"
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2663,field,var_off,(0x0;
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2664,observation,text,processed 19 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2667,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2667,field,fd,-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2668,observation,text,LOAD_RESULT -13
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2707,observation,text,libbpf: failed to find BTF for extern '__ebpfos_packed___SCT__tp_func_cap_capable': -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2708,observation,text,OPEN_FAIL -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2709,observation,text,LOAD_RESULT 1
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2752,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_contention_begin': -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2753,observation,text,OPEN_FAIL -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2754,observation,text,LOAD_RESULT 1
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2794,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_contention_begin': -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2795,observation,text,OPEN_FAIL -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2796,observation,text,LOAD_RESULT 1
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2840,observation,text,"libbpf: object '3404__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2841,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2842,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2848,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2849,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,2850,observation,text,libbpf: failed to load object '/objects/3404__unit__closure.o'
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,3163,observation,text,R0 invalid mem access 'scalar'
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,3164,observation,text,processed 35 insns (limit 1000000) max_states_per_insn 1 total_states 2 peak_states 2 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,3167,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,3167,field,fd,-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,3168,observation,text,LOAD_RESULT -13
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,3214,observation,text,"libbpf: object '3414__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,3217,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,3218,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,3223,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EINVAL
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,3224,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EINVAL
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,3225,observation,text,libbpf: failed to load object '/objects/3414__unit__closure.o'
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,3900,observation,text,math between fp pointer and 7046029254386353131 is not allowed
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,3901,observation,text,processed 53 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,3904,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,3904,field,fd,-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,3905,observation,text,LOAD_RESULT -22
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,3941,observation,text,"libbpf: object '3418__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,3942,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,3943,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,3946,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,3947,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,3948,observation,text,libbpf: failed to load object '/objects/3418__unit__closure.o'
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4150,observation,text,R1 invalid mem access 'scalar'
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4151,observation,text,processed 23 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4154,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4154,field,fd,-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4155,observation,text,LOAD_RESULT -13
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4203,observation,text,"libbpf: object '3502__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4207,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4208,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4545,observation,text,processed 58 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4548,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4548,field,fd,6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4550,observation,text,LOAD_RESULT 0
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4582,observation,text,"libbpf: object '3542__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4583,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4584,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4610,observation,text,processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4613,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4613,field,fd,6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4615,observation,text,LOAD_RESULT 0
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4661,observation,text,"libbpf: object '3545__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4665,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4666,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4669,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4670,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4671,observation,text,libbpf: failed to load object '/objects/3545__unit__closure.o'
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4734,observation,text,R1 invalid mem access 'scalar'
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4735,observation,text,processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4738,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4738,field,fd,-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4739,observation,text,LOAD_RESULT -13
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4785,observation,text,"libbpf: object '3546__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4789,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4790,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4821,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4824,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4824,field,fd,6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4826,observation,text,LOAD_RESULT 0
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4872,observation,text,"libbpf: object '3551__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4876,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4877,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4880,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4881,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4882,observation,text,libbpf: failed to load object '/objects/3551__unit__closure.o'
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4920,observation,text,R1 invalid mem access 'scalar'
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4921,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4924,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4924,field,fd,-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4925,observation,text,LOAD_RESULT -13
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4964,observation,text,"libbpf: object '3570__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4965,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4966,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4971,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4972,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,4973,observation,text,libbpf: failed to load object '/objects/3570__unit__closure.o'
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5319,observation,text,R0 bitwise operator &= on pointer prohibited
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5320,observation,text,processed 35 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5323,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5323,field,fd,-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5324,observation,text,LOAD_RESULT -13
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5352,observation,text,"libbpf: object '3899__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5353,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5354,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5375,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5378,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5378,field,fd,6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5380,observation,text,LOAD_RESULT 0
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5421,observation,text,"libbpf: object '3931__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5422,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5423,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5427,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EINVAL
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5428,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EINVAL
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5429,observation,text,libbpf: failed to load object '/objects/3931__unit__closure.o'
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5432,observation,text,unknown opcode 8d
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5433,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5436,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5436,field,fd,-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5437,observation,text,LOAD_RESULT -22
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5478,observation,text,"libbpf: object '3932__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5479,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5480,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5484,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EINVAL
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5485,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EINVAL
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5486,observation,text,libbpf: failed to load object '/objects/3932__unit__closure.o'
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5490,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5493,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5493,field,fd,-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5494,observation,text,LOAD_RESULT -22
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5530,observation,text,"libbpf: object '3953__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5531,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5532,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5651,observation,text,processed 23 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5654,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5654,field,fd,6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5656,observation,text,LOAD_RESULT 0
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5688,observation,text,"libbpf: object '4104__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5689,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5690,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5716,observation,text,processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5719,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5719,field,fd,6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5721,observation,text,LOAD_RESULT 0
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5839,observation,text,"libbpf: object '4303__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5847,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5848,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5864,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5865,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,5866,observation,text,libbpf: failed to load object '/objects/4303__unit__closure.o'
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,6736,observation,text,processed 36 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,6739,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,6739,field,fd,-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,6740,observation,text,LOAD_RESULT -13
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,6776,observation,text,libbpf: failed to find BTF for extern '__traceiter_sched_migrate_task': -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,6777,observation,text,OPEN_FAIL -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,6778,observation,text,LOAD_RESULT 1
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,6812,observation,text,libbpf: failed to find BTF for extern '__traceiter_sched_wake_idle_without_ipi': -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,6813,observation,text,OPEN_FAIL -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,6814,observation,text,LOAD_RESULT 1
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,6847,observation,text,libbpf: failed to find BTF for extern 'native_smp_send_reschedule': -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,6848,observation,text,OPEN_FAIL -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,6849,observation,text,LOAD_RESULT 1
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,6886,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_sched_wake_idle_without_ipi': -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,6887,observation,text,OPEN_FAIL -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,6888,observation,text,LOAD_RESULT 1
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,6924,observation,text,"libbpf: object '4448__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,6925,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,6926,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,7031,observation,text,processed 20 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,7034,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,7034,field,fd,6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,7036,observation,text,LOAD_RESULT 0
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,7072,observation,text,"libbpf: object '4450__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,7073,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,7074,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,7179,observation,text,processed 20 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,7182,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,7182,field,fd,6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,7184,observation,text,LOAD_RESULT 0
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,7237,observation,text,OPEN_FAIL -4005
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,7238,observation,text,LOAD_RESULT 1
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,7282,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_pelt_se_tp': -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,7283,observation,text,OPEN_FAIL -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,7284,observation,text,LOAD_RESULT 1
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,7355,observation,text,"libbpf: object '4472__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,7361,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,7362,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,7369,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EBUSY
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,7370,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EBUSY
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,7371,observation,text,libbpf: failed to load object '/objects/4472__unit__closure.o'
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,7376,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,7379,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,7379,field,fd,-2
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,7380,observation,text,LOAD_RESULT -16
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,7415,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_sched_stat_runtime': -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,7416,observation,text,OPEN_FAIL -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,7417,observation,text,LOAD_RESULT 1
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,7463,observation,text,"libbpf: object '4483__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,7464,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,7465,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,8172,observation,text,processed 182 insns (limit 1000000) max_states_per_insn 1 total_states 9 peak_states 9 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,8175,observation,text,PROGRAM f_probe_entry PASS fd=7
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,8175,field,fd,7
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,8177,observation,text,LOAD_RESULT 0
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,8211,observation,text,"libbpf: object '4485__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,8212,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,8213,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,8278,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,8281,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,8281,field,fd,6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,8283,observation,text,LOAD_RESULT 0
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,8333,observation,text,"libbpf: object '4486__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,8334,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,8335,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,8346,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,8347,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,8348,observation,text,libbpf: failed to load object '/objects/4486__unit__closure.o'
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,21223,observation,text,invalid read from stack R6 off=64 size=8
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,21223,field,off,64
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,21223,field,size,8
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,21224,observation,text,processed 118 insns (limit 1000000) max_states_per_insn 0 total_states 7 peak_states 7 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,21227,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,21227,field,fd,-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,21228,observation,text,LOAD_RESULT -13
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,21272,observation,text,"libbpf: object '4487__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,21273,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,21274,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,21283,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,21284,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,21285,observation,text,libbpf: failed to load object '/objects/4487__unit__closure.o'
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,22632,observation,text,R6 invalid mem access 'scalar'
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,22633,observation,text,processed 109 insns (limit 1000000) max_states_per_insn 0 total_states 7 peak_states 7 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,22636,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,22636,field,fd,-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,22637,observation,text,LOAD_RESULT -13
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,22677,observation,text,"libbpf: object '4488__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,22678,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,22679,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,22869,observation,text,processed 39 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,22872,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,22872,field,fd,6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,22874,observation,text,LOAD_RESULT 0
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,22907,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_pelt_cfs_tp': -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,22908,observation,text,OPEN_FAIL -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,22909,observation,text,LOAD_RESULT 1
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,22965,observation,text,"libbpf: object '4491__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,22969,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,22970,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,22975,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,22976,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,22977,observation,text,libbpf: failed to load object '/objects/4491__unit__closure.o'
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,23135,observation,text,R2 invalid mem access 'scalar'
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,23136,observation,text,processed 26 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,23139,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,23139,field,fd,-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,23140,observation,text,LOAD_RESULT -13
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,23180,observation,text,"libbpf: object '4499__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,23183,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,23184,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,23275,observation,text,processed 19 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,23278,observation,text,PROGRAM f_probe_entry PASS fd=7
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,23278,field,fd,7
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,23280,observation,text,LOAD_RESULT 0
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,23352,observation,text,"libbpf: object '4501__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,23355,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,23356,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,23362,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,23363,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,23364,observation,text,libbpf: failed to load object '/objects/4501__unit__closure.o'
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,23463,observation,text,R6 invalid mem access 'scalar'
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,23464,observation,text,processed 19 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,23467,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,23467,field,fd,-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,23468,observation,text,LOAD_RESULT -13
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,23506,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_sched_cpu_capacity_tp': -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,23507,observation,text,OPEN_FAIL -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,23508,observation,text,LOAD_RESULT 1
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,23560,observation,text,"libbpf: object '4505__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,23563,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,23564,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,23588,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,23591,observation,text,PROGRAM f_probe_entry PASS fd=9
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,23591,field,fd,9
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,23593,observation,text,LOAD_RESULT 0
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,23644,observation,text,"libbpf: object '4516__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,23645,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,23646,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,24785,observation,text,processed 341 insns (limit 1000000) max_states_per_insn 0 total_states 21 peak_states 21 mark_read 0
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,24788,observation,text,PROGRAM f_probe_entry PASS fd=8
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,24788,field,fd,8
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,24790,observation,text,LOAD_RESULT 0
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,24818,observation,text,"libbpf: object '4556__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,24819,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,24820,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,24841,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,24844,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,24844,field,fd,6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,24846,observation,text,LOAD_RESULT 0
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,24883,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_pelt_rt_tp': -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,24884,observation,text,OPEN_FAIL -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,24885,observation,text,LOAD_RESULT 1
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,24916,observation,text,"libbpf: object '4609__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,24917,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,24918,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,24940,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,24943,observation,text,PROGRAM f_probe_entry PASS fd=7
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,24943,field,fd,7
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,24945,observation,text,LOAD_RESULT 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,24981,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_pelt_se_tp': -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,24982,observation,text,OPEN_FAIL -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,24983,observation,text,LOAD_RESULT 1
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,25020,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_pelt_se_tp': -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,25021,observation,text,OPEN_FAIL -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,25022,observation,text,LOAD_RESULT 1
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,25059,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_pelt_cfs_tp': -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,25060,observation,text,OPEN_FAIL -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,25061,observation,text,LOAD_RESULT 1
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,25098,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_pelt_dl_tp': -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,25099,observation,text,OPEN_FAIL -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,25100,observation,text,LOAD_RESULT 1
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,25144,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_pelt_rt_tp': -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,25145,observation,text,OPEN_FAIL -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,25146,observation,text,LOAD_RESULT 1
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,25197,observation,text,"libbpf: object '4681__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,25201,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,25202,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,25207,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,25208,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,25209,observation,text,libbpf: failed to load object '/objects/4681__unit__closure.o'
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,25510,observation,text,processed 40 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,25513,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,25513,field,fd,-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,25514,observation,text,LOAD_RESULT -13
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,25577,observation,text,"libbpf: object '4685__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,25582,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,25583,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,25588,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,25589,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,25590,observation,text,libbpf: failed to load object '/objects/4685__unit__closure.o'
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,26033,observation,text,processed 53 insns (limit 1000000) max_states_per_insn 1 total_states 4 peak_states 4 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,26036,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,26036,field,fd,-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,26037,observation,text,LOAD_RESULT -13
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,26105,observation,text,"libbpf: object '4748__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,26111,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,26112,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,26120,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,26121,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,26122,observation,text,libbpf: failed to load object '/objects/4748__unit__closure.o'
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,26627,observation,text,R1 invalid mem access 'scalar'
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,26628,observation,text,processed 68 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,26631,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,26631,field,fd,-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,26632,observation,text,LOAD_RESULT -13
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,26668,observation,text,"libbpf: object '4763__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,26669,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,26670,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,26673,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EINVAL
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,26674,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EINVAL
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,26675,observation,text,libbpf: failed to load object '/objects/4763__unit__closure.o'
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,26679,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,26682,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,26682,field,fd,-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,26683,observation,text,LOAD_RESULT -22
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,26738,observation,text,"libbpf: object '4883__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,26739,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,26740,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,27018,observation,text,processed 73 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,27021,observation,text,PROGRAM f_probe_entry PASS fd=7
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,27021,field,fd,7
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,27023,observation,text,LOAD_RESULT 0
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,27062,observation,text,"libbpf: object '4884__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,27063,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,27064,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,27225,observation,text,processed 33 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,27228,observation,text,PROGRAM f_probe_entry PASS fd=7
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,27228,field,fd,7
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,27230,observation,text,LOAD_RESULT 0
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,27264,observation,text,"libbpf: object '4957__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,27265,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,27266,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,27269,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,27270,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,27271,observation,text,libbpf: failed to load object '/objects/4957__unit__closure.o'
+q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,27436,observation,text,R3 bitwise operator |= on pointer prohibited
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,27437,observation,text,processed 23 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,27440,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,27440,field,fd,-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,27441,observation,text,LOAD_RESULT -13
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,27481,observation,text,"libbpf: object '5009__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,27485,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,27486,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,27489,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EINVAL
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,27490,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EINVAL
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,27491,observation,text,libbpf: failed to load object '/objects/5009__unit__closure.o'
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,27687,observation,text,infinite loop detected at insn 23
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,27690,observation,text,processed 39 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,27693,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,27693,field,fd,-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,27694,observation,text,LOAD_RESULT -22
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,27734,observation,text,"libbpf: object '5041__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,27738,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,27739,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,27824,observation,text,processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,27827,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,27827,field,fd,6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,27829,observation,text,LOAD_RESULT 0
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,27869,observation,text,"libbpf: object '5043__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,27873,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,27874,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28019,observation,text,processed 30 insns (limit 1000000) max_states_per_insn 1 total_states 3 peak_states 3 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28022,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28022,field,fd,6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28024,observation,text,LOAD_RESULT 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28062,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_contention_begin': -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28063,observation,text,OPEN_FAIL -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28064,observation,text,LOAD_RESULT 1
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28104,observation,text,"libbpf: object '5051__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28108,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28109,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28198,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28201,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28201,field,fd,6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28203,observation,text,LOAD_RESULT 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28244,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_contention_begin': -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28245,observation,text,OPEN_FAIL -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28246,observation,text,LOAD_RESULT 1
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28283,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_contention_begin': -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28284,observation,text,OPEN_FAIL -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28285,observation,text,LOAD_RESULT 1
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28325,observation,text,"libbpf: object '5477__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28326,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28327,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28330,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EINVAL
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28331,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EINVAL
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28332,observation,text,libbpf: failed to load object '/objects/5477__unit__closure.o'
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28336,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28339,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28339,field,fd,-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28340,observation,text,LOAD_RESULT -22
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28381,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_contention_begin': -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28382,observation,text,OPEN_FAIL -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28383,observation,text,LOAD_RESULT 1
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28418,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_sched_set_state_tp': -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28419,observation,text,OPEN_FAIL -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28420,observation,text,LOAD_RESULT 1
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28465,observation,text,"libbpf: object '5812__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28468,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28469,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28524,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28527,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28527,field,fd,6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28529,observation,text,LOAD_RESULT 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28569,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_contention_begin': -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28570,observation,text,OPEN_FAIL -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28571,observation,text,LOAD_RESULT 1
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28613,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_contention_begin': -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28614,observation,text,OPEN_FAIL -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28615,observation,text,LOAD_RESULT 1
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28661,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_contention_begin': -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28662,observation,text,OPEN_FAIL -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28663,observation,text,LOAD_RESULT 1
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28707,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_contention_begin': -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28708,observation,text,OPEN_FAIL -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28709,observation,text,LOAD_RESULT 1
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28750,observation,text,"libbpf: object '5826__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28751,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28752,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28952,observation,text,processed 43 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28955,observation,text,PROGRAM f_probe_entry PASS fd=7
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28955,field,fd,7
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,28957,observation,text,LOAD_RESULT 0
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,29019,observation,text,"libbpf: object '5887__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,29024,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,29025,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,29032,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EBUSY
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,29033,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EBUSY
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,29034,observation,text,libbpf: failed to load object '/objects/5887__unit__closure.o'
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,29039,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,29042,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,29042,field,fd,-2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,29043,observation,text,LOAD_RESULT -16
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,29093,observation,text,"libbpf: object '5944__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,29094,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,29095,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,29866,observation,text,processed 166 insns (limit 1000000) max_states_per_insn 0 total_states 11 peak_states 11 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,29869,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,29869,field,fd,6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,29871,observation,text,LOAD_RESULT 0
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,29915,observation,text,"libbpf: object '5949__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,29916,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,29917,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,31044,observation,text,processed 182 insns (limit 1000000) max_states_per_insn 2 total_states 13 peak_states 13 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,31047,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,31047,field,fd,6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,31049,observation,text,LOAD_RESULT 0
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,31097,observation,text,"libbpf: object '5950__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,31098,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,31099,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,32607,observation,text,processed 243 insns (limit 1000000) max_states_per_insn 1 total_states 16 peak_states 16 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,32610,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,32610,field,fd,6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,32612,observation,text,LOAD_RESULT 0
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,32646,observation,text,"libbpf: object '6198__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,32647,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,32648,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,32732,observation,text,processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,32735,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,32735,field,fd,6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,32737,observation,text,LOAD_RESULT 0
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,32772,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_timer_cancel': -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,32773,observation,text,OPEN_FAIL -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,32774,observation,text,LOAD_RESULT 1
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,32808,observation,text,"libbpf: object '6309__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,32809,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,32810,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,32890,observation,text,processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,32893,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,32893,field,fd,6
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,32895,observation,text,LOAD_RESULT 0
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,32930,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_timer_start': -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,32931,observation,text,OPEN_FAIL -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,32932,observation,text,LOAD_RESULT 1
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,32969,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_timer_start': -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,32970,observation,text,OPEN_FAIL -2
-q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,32971,observation,text,LOAD_RESULT 1
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,32976,observation,text,Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000100
 q-kop-rdseed-canonical-20261004/standard/guests/0/guest.log,32976,field,exitcode,0x00000100
 q-kop-rdseed-canonical-20261004/standard/guests/0/kernel-head.txt,1,observation,text,1d059800e2376a4a72b6eebbfc9058c8d1beeb9d
@@ -7642,6 +7253,68 @@ q-kop-rdseed-canonical-20261004/standard/guests/0/cases.json,0,json,[99].functio
 q-kop-rdseed-canonical-20261004/standard/guests/0/cases.json,0,json,[99].mode,closure
 q-kop-rdseed-canonical-20261004/standard/guests/0/cases.json,0,json,[99].object,/workspaces/repository/results/q-kop-rdseed-canonical-20261004/standard/objects/6311.o
 q-kop-rdseed-canonical-20261004/standard/guests/1/qemu-exit-code.txt,1,observation,text,0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,235,repeated_observation,occurrences,23
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,235,repeated_observation,last_source_line,85708
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,236,repeated_observation,occurrences,23
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,236,repeated_observation,last_source_line,85709
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,275,repeated_observation,occurrences,77
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,275,repeated_observation,last_source_line,85373
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,276,repeated_observation,occurrences,77
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,276,repeated_observation,last_source_line,85374
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,279,repeated_observation,occurrences,17
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,279,repeated_observation,last_source_line,84913
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,280,repeated_observation,occurrences,17
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,280,repeated_observation,last_source_line,84914
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,695,repeated_observation,occurrences,47
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,695,repeated_observation,last_source_line,85096
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,696,repeated_observation,occurrences,17
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,696,repeated_observation,last_source_line,85097
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,772,repeated_observation,occurrences,27
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,772,repeated_observation,last_source_line,80844
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,773,repeated_observation,occurrences,27
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,773,repeated_observation,last_source_line,80845
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,2579,repeated_observation,occurrences,27
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,2579,repeated_observation,last_source_line,82598
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,4522,repeated_observation,occurrences,23
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,4522,repeated_observation,last_source_line,85398
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,4524,repeated_observation,occurrences,30
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,4524,repeated_observation,last_source_line,85400
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,5248,repeated_observation,occurrences,6
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,5248,repeated_observation,last_source_line,84788
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,5249,repeated_observation,occurrences,9
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,5249,repeated_observation,last_source_line,84789
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,6630,repeated_observation,occurrences,9
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,6630,repeated_observation,last_source_line,80776
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,6680,repeated_observation,occurrences,14
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,6680,repeated_observation,last_source_line,85707
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,7209,repeated_observation,occurrences,6
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,7209,repeated_observation,last_source_line,83935
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,11671,repeated_observation,occurrences,6
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,11671,repeated_observation,last_source_line,83822
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,22821,repeated_observation,occurrences,2
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,22821,repeated_observation,last_source_line,27867
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,28103,repeated_observation,occurrences,2
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,28103,repeated_observation,last_source_line,49726
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,36287,repeated_observation,occurrences,2
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,36287,repeated_observation,last_source_line,47009
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,36999,repeated_observation,occurrences,2
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,36999,repeated_observation,last_source_line,85093
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,47689,repeated_observation,occurrences,4
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,47689,repeated_observation,last_source_line,83932
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,47947,repeated_observation,occurrences,3
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,47947,repeated_observation,last_source_line,84222
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,47948,repeated_observation,occurrences,3
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,47948,repeated_observation,last_source_line,84223
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,47959,repeated_observation,occurrences,3
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,47959,repeated_observation,last_source_line,84232
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,47995,repeated_observation,occurrences,2
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,47995,repeated_observation,last_source_line,84485
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,48168,repeated_observation,occurrences,2
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,48168,repeated_observation,last_source_line,50241
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,48733,repeated_observation,occurrences,4
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,48733,repeated_observation,last_source_line,85395
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,80777,repeated_observation,occurrences,2
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,80777,repeated_observation,last_source_line,84723
 q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 06:28:18 UTC 2026"
 q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,170,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
 q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,172,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
@@ -7660,49 +7333,357 @@ q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,695,observation,text
 q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,695,field,fd,-2
 q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,696,observation,text,LOAD_RESULT -22
 q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,763,observation,text,"libbpf: object '6343__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,764,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,765,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,772,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
 q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,773,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,774,observation,text,libbpf: failed to load object '/objects/6343__unit__closure.o'
 q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,2574,observation,text,R3 invalid mem access 'scalar'
 q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,2575,observation,text,processed 161 insns (limit 1000000) max_states_per_insn 0 total_states 12 peak_states 12 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,2578,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,2578,field,fd,-2
 q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,2579,observation,text,LOAD_RESULT -13
 q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,2624,observation,text,"libbpf: object '6345__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,2625,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,2626,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,2635,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,2636,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,2637,observation,text,libbpf: failed to load object '/objects/6345__unit__closure.o'
 q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,4410,observation,text,invalid variable-offset read from stack R2 var_off=(0x8; 0x1c0) off=120 size=8
 q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,4410,field,var_off,(0x8;
 q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,4410,field,off,120
 q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,4410,field,size,8
 q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,4411,observation,text,processed 109 insns (limit 1000000) max_states_per_insn 1 total_states 9 peak_states 9 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,4414,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,4414,field,fd,-2
-q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,4415,observation,text,LOAD_RESULT -13
 q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,4451,observation,text,"libbpf: object '6346__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,4452,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,4453,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,4519,observation,text,processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
 q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,4522,observation,text,PROGRAM f_probe_entry PASS fd=6
 q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,4522,field,fd,6
 q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,4524,observation,text,LOAD_RESULT 0
 q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,4565,observation,text,"libbpf: object '6355__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,4568,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,4569,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,4572,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,4573,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,4574,observation,text,libbpf: failed to load object '/objects/6355__unit__closure.o'
 q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,4930,observation,text,processed 70 insns (limit 1000000) max_states_per_insn 0 total_states 6 peak_states 6 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,4933,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,4933,field,fd,-2
-q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,4934,observation,text,LOAD_RESULT -13
 q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,4974,observation,text,"libbpf: object '6360__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,4978,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,4979,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,5150,observation,text,processed 35 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,5153,observation,text,PROGRAM f_probe_entry PASS fd=6
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,5191,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_hrtimer_setup': -2
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,5235,observation,text,"libbpf: object '6402__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,5245,observation,text,libbpf: failed to load object '/objects/6402__unit__closure.o'
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,5248,observation,text,unknown opcode 8d
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,5249,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,5295,observation,text,"libbpf: object '6422__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,5305,observation,text,libbpf: failed to load object '/objects/6422__unit__closure.o'
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,5352,observation,text,"libbpf: object '6439__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,5360,observation,text,libbpf: failed to load object '/objects/6439__unit__closure.o'
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,5646,observation,text,infinite loop detected at insn 37
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,5649,observation,text,processed 75 insns (limit 1000000) max_states_per_insn 1 total_states 6 peak_states 6 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,5697,observation,text,"libbpf: object '6452__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,5706,observation,text,libbpf: failed to load object '/objects/6452__unit__closure.o'
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,6012,observation,text,infinite loop detected at insn 14
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,6015,observation,text,processed 67 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,6067,observation,text,"libbpf: object '6624__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,6076,observation,text,libbpf: failed to load object '/objects/6624__unit__closure.o'
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,6630,observation,text,R2 invalid mem access 'scalar'
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,6631,observation,text,processed 58 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,6680,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_contention_begin': -2
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,6728,observation,text,"libbpf: object '10733__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,6738,observation,text,libbpf: failed to load object '/objects/10733__unit__closure.o'
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,6855,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,6883,observation,text,libbpf: failed to find BTF for extern 'page_cache_pipe_buf_confirm': -2
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,6932,observation,text,"libbpf: object '10983__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,7206,observation,text,processed 27 insns (limit 1000000) max_states_per_insn 1 total_states 3 peak_states 3 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,7209,observation,text,PROGRAM f_probe_entry PASS fd=7
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,7209,field,fd,7
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,7249,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_mm_lru_activate': -2
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,7289,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_mm_lru_insertion': -2
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,7327,observation,text,"libbpf: object '11330__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,7468,observation,text,processed 28 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,7507,observation,text,"libbpf: object '11391__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,7984,observation,text,processed 107 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,8034,observation,text,"libbpf: object '11406__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,10436,observation,text,processed 530 insns (limit 1000000) max_states_per_insn 2 total_states 40 peak_states 40 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,10483,observation,text,"libbpf: object '11453__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,10493,observation,text,libbpf: failed to load object '/objects/11453__unit__closure.o'
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,10717,observation,text,"invalid access to map value, value_size=4096 off=4160 size=8"
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,10717,field,value_size,4096
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,10717,field,off,4160
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,10717,field,size,8
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,10719,observation,text,processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,10762,observation,text,"libbpf: object '11458__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,10770,observation,text,libbpf: failed to load object '/objects/11458__unit__closure.o'
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,10943,observation,text,"R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,10943,field,type,scalar
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,10943,field,expected,"percpu_ptr_,"
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,10944,observation,text,processed 13 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,10989,observation,text,"libbpf: object '11617__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,10998,observation,text,libbpf: failed to load object '/objects/11617__unit__closure.o'
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,11671,observation,text,math between map_value pointer and register with unbounded min value is not allowed
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,11672,observation,text,processed 85 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,11770,observation,text,"libbpf: object '11618__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,11807,observation,text,libbpf: failed to load object '/objects/11618__unit__closure.o'
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,16821,observation,text,math between map_value pointer and 2305843009213693824 is not allowed
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,16822,observation,text,processed 452 insns (limit 1000000) max_states_per_insn 1 total_states 29 peak_states 29 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,16875,observation,text,"libbpf: object '11619__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,16883,observation,text,libbpf: failed to load object '/objects/11619__unit__closure.o'
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,17496,observation,text,processed 89 insns (limit 1000000) max_states_per_insn 0 total_states 6 peak_states 6 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,17584,observation,text,"libbpf: object '11623__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,17612,observation,text,libbpf: failed to load object '/objects/11623__unit__closure.o'
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,20842,observation,text,processed 198 insns (limit 1000000) max_states_per_insn 0 total_states 12 peak_states 12 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,20880,observation,text,"libbpf: object '11626__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,21301,observation,text,processed 111 insns (limit 1000000) max_states_per_insn 1 total_states 11 peak_states 11 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,21348,observation,text,"libbpf: object '11627__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,21360,observation,text,libbpf: failed to load object '/objects/11627__unit__closure.o'
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,22401,observation,text,processed 78 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,22445,observation,text,"libbpf: object '11628__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,22452,observation,text,libbpf: failed to load object '/objects/11628__unit__closure.o'
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,22821,observation,text,processed 44 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,22892,observation,text,"libbpf: object '11640__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,22917,observation,text,libbpf: failed to load object '/objects/11640__unit__closure.o'
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,25524,observation,text,"invalid access to map value, value_size=4096 off=-24 size=4"
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,25524,field,value_size,4096
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,25524,field,off,-24
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,25524,field,size,4
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,25526,observation,text,processed 247 insns (limit 1000000) max_states_per_insn 0 total_states 15 peak_states 15 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,25571,observation,text,"libbpf: object '11641__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,25584,observation,text,libbpf: failed to load object '/objects/11641__unit__closure.o'
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,26439,observation,text,R6 invalid mem access 'scalar'
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,26440,observation,text,processed 37 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,26484,observation,text,"libbpf: object '11642__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,26491,observation,text,libbpf: failed to load object '/objects/11642__unit__closure.o'
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,26904,observation,text,processed 45 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,26950,observation,text,"libbpf: object '11768__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,26963,observation,text,libbpf: failed to load object '/objects/11768__unit__closure.o'
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,27865,observation,text,"invalid access to map value, value_size=4096 off=-56 size=8"
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,27865,field,value_size,4096
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,27865,field,off,-56
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,27865,field,size,8
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,27911,observation,text,"libbpf: object '11769__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,28103,observation,text,processed 39 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,28158,observation,text,"libbpf: object '11770__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,28173,observation,text,libbpf: failed to load object '/objects/11770__unit__closure.o'
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,36287,observation,text,R5 invalid mem access 'scalar'
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,36288,observation,text,processed 107 insns (limit 1000000) max_states_per_insn 0 total_states 8 peak_states 8 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,36336,observation,text,"libbpf: object '11774__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,36349,observation,text,libbpf: failed to load object '/objects/11774__unit__closure.o'
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,36999,observation,text,processed 47 insns (limit 1000000) max_states_per_insn 1 total_states 3 peak_states 3 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,37047,observation,text,"libbpf: object '11775__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,37060,observation,text,libbpf: failed to load object '/objects/11775__unit__closure.o'
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,38350,observation,text,"invalid access to map value, value_size=4096 off=-32 size=8"
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,38350,field,value_size,4096
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,38350,field,off,-32
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,38350,field,size,8
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,38352,observation,text,processed 61 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,38398,observation,text,"libbpf: object '11776__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,38632,observation,text,processed 49 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,38687,observation,text,"libbpf: object '11777__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,38702,observation,text,libbpf: failed to load object '/objects/11777__unit__closure.o'
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,47010,observation,text,processed 108 insns (limit 1000000) max_states_per_insn 0 total_states 8 peak_states 8 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,47143,observation,text,"libbpf: object '11804__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,47291,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,47351,observation,text,"libbpf: object '11818__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,47554,observation,text,processed 42 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,47611,observation,text,"libbpf: object '11820__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,47689,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,47692,observation,text,PROGRAM f_probe_entry PASS fd=9
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,47692,field,fd,9
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,47728,observation,text,"libbpf: object '11824__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,47932,observation,text,"libbpf: object '12015__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,47947,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EBUSY
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,47948,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EBUSY
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,47949,observation,text,libbpf: failed to load object '/objects/12015__unit__closure.o'
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,47959,observation,text,LOAD_RESULT -16
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,47995,observation,text,libbpf: failed to find BTF for extern '__ebpfos_packed___SCT__tp_func_cap_capable': -2
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,48050,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_vm_unmapped_area': -2
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,48086,observation,text,"libbpf: object '12042__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,48168,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,48211,observation,text,"libbpf: object '12044__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,48218,observation,text,libbpf: failed to load object '/objects/12044__unit__closure.o'
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,48268,observation,text,"libbpf: object '12047__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,48275,observation,text,libbpf: failed to load object '/objects/12047__unit__closure.o'
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,48322,observation,text,"libbpf: object '12067__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,48331,observation,text,libbpf: failed to load object '/objects/12067__unit__closure.o'
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,48670,observation,text,processed 63 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,48709,observation,text,"libbpf: object '12073__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,48733,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,48796,observation,text,"libbpf: object '12177__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,48809,observation,text,libbpf: failed to load object '/objects/12177__unit__closure.o'
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,49410,observation,text,R0 bitwise operator &= on pointer prohibited
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,49411,observation,text,processed 57 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,49447,observation,text,"libbpf: object '12218__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,49454,observation,text,libbpf: failed to load object '/objects/12218__unit__closure.o'
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,49490,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,49534,observation,text,"libbpf: object '12234__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,49768,observation,text,"libbpf: object '12238__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,49777,observation,text,libbpf: failed to load object '/objects/12238__unit__closure.o'
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,50341,observation,text,"libbpf: object '12251__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,50352,observation,text,libbpf: failed to load object '/objects/12251__unit__closure.o'
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,51129,observation,text,processed 19 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,51240,observation,text,"libbpf: object '12312__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,52700,observation,text,processed 291 insns (limit 1000000) max_states_per_insn 1 total_states 19 peak_states 19 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,52748,observation,text,"libbpf: object '12313__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,53605,observation,text,processed 172 insns (limit 1000000) max_states_per_insn 1 total_states 14 peak_states 14 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,53656,observation,text,"libbpf: object '12318__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,53671,observation,text,libbpf: failed to load object '/objects/12318__unit__closure.o'
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,56607,observation,text,processed 115 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,56649,observation,text,"libbpf: object '12319__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,56662,observation,text,libbpf: failed to load object '/objects/12319__unit__closure.o'
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,57319,observation,text,processed 24 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,57383,observation,text,"libbpf: object '12320__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,57928,observation,text,processed 118 insns (limit 1000000) max_states_per_insn 0 total_states 8 peak_states 8 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,58003,observation,text,"libbpf: object '12342__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,58037,observation,text,libbpf: failed to load object '/objects/12342__unit__closure.o'
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,66021,observation,text,R0 invalid mem access 'scalar'
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,66022,observation,text,processed 99 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,66074,observation,text,"libbpf: object '12343__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,66618,observation,text,processed 123 insns (limit 1000000) max_states_per_insn 0 total_states 10 peak_states 10 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,66703,observation,text,"libbpf: object '12346__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,66718,observation,text,libbpf: failed to load object '/objects/12346__unit__closure.o'
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,66817,observation,text,"libbpf: object '12353__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,66867,observation,text,libbpf: failed to load object '/objects/12353__unit__closure.o'
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,80547,observation,text,R2 32-bit pointer arithmetic prohibited
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,80548,observation,text,processed 94 insns (limit 1000000) max_states_per_insn 0 total_states 6 peak_states 6 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,80586,observation,text,"libbpf: object '12376__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,80708,observation,text,"libbpf: object '12385__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,80718,observation,text,libbpf: failed to load object '/objects/12385__unit__closure.o'
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,80777,observation,text,processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,80835,observation,text,"libbpf: object '12393__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,80846,observation,text,libbpf: failed to load object '/objects/12393__unit__closure.o'
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,82593,observation,text,R1 pointer arithmetic with <<= operator prohibited
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,82594,observation,text,processed 30 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,82635,observation,text,"libbpf: object '12394__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,82698,observation,text,"libbpf: object '12395__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,82805,observation,text,processed 20 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,82859,observation,text,"libbpf: object '12569__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,82870,observation,text,libbpf: failed to load object '/objects/12569__unit__closure.o'
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,83326,observation,text,processed 44 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,83379,observation,text,"libbpf: object '12577__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,83390,observation,text,libbpf: failed to load object '/objects/12577__unit__closure.o'
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,83823,observation,text,processed 42 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,83864,observation,text,"libbpf: object '12696__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,83973,observation,text,"libbpf: object '12769__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,84086,observation,text,processed 23 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,84131,observation,text,"libbpf: object '12796__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,84138,observation,text,libbpf: failed to load object '/objects/12796__unit__closure.o'
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,84214,observation,text,"libbpf: object '12836__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,84224,observation,text,libbpf: failed to load object '/objects/12836__unit__closure.o'
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,84266,observation,text,"libbpf: object '12837__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,84444,observation,text,processed 35 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,84515,observation,text,"libbpf: object '12919__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,84578,observation,text,"libbpf: object '12920__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,84778,observation,text,"libbpf: object '12933__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,84785,observation,text,libbpf: failed to load object '/objects/12933__unit__closure.o'
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,84830,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_fill_mg_cmtime': -2
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,84908,observation,text,"libbpf: object '12984__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,84915,observation,text,libbpf: failed to load object '/objects/12984__unit__closure.o'
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,85090,observation,text,infinite loop detected at insn 29
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,85131,observation,text,"libbpf: object '12995__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,85339,observation,text,processed 56 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,85372,observation,text,"libbpf: object '13002__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,85714,observation,text,Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000100
+q-kop-rdseed-canonical-20261004/standard/guests/1/guest.log,85714,field,exitcode,0x00000100
+q-kop-rdseed-canonical-20261004/standard/guests/1/kernel-head.txt,1,observation,text,1d059800e2376a4a72b6eebbfc9058c8d1beeb9d
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,.length,100
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[0].unit,6336
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[0].function,unit
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[0].mode,closure
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[0].object,/workspaces/repository/results/q-kop-rdseed-canonical-20261004/standard/objects/6336.o
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[1].unit,6341
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[1].function,unit
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[1].mode,closure
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[1].object,/workspaces/repository/results/q-kop-rdseed-canonical-20261004/standard/objects/6341.o
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[2].unit,6343
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[2].function,unit
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[2].mode,closure
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[2].object,/workspaces/repository/results/q-kop-rdseed-canonical-20261004/standard/objects/6343.o
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[3].unit,6345
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[3].function,unit
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[3].mode,closure
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[3].object,/workspaces/repository/results/q-kop-rdseed-canonical-20261004/standard/objects/6345.o
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[4].unit,6346
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[4].function,unit
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[4].mode,closure
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[4].object,/workspaces/repository/results/q-kop-rdseed-canonical-20261004/standard/objects/6346.o
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[5].unit,6355
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[5].function,unit
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[5].mode,closure
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[5].object,/workspaces/repository/results/q-kop-rdseed-canonical-20261004/standard/objects/6355.o
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[6].unit,6360
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[6].function,unit
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[6].mode,closure
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[6].object,/workspaces/repository/results/q-kop-rdseed-canonical-20261004/standard/objects/6360.o
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[7].unit,6363
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[7].function,unit
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[7].mode,closure
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[7].object,/workspaces/repository/results/q-kop-rdseed-canonical-20261004/standard/objects/6363.o
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[8].unit,6402
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[8].function,unit
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[8].mode,closure
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[8].object,/workspaces/repository/results/q-kop-rdseed-canonical-20261004/standard/objects/6402.o
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[9].unit,6422
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[9].function,unit
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[9].mode,closure
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[9].object,/workspaces/repository/results/q-kop-rdseed-canonical-20261004/standard/objects/6422.o
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[10].unit,6439
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[10].function,unit
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[10].mode,closure
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[10].object,/workspaces/repository/results/q-kop-rdseed-canonical-20261004/standard/objects/6439.o
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[11].unit,6452
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[11].function,unit
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[11].mode,closure
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[11].object,/workspaces/repository/results/q-kop-rdseed-canonical-20261004/standard/objects/6452.o
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[12].unit,6624
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[12].function,unit
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[12].mode,closure
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[12].object,/workspaces/repository/results/q-kop-rdseed-canonical-20261004/standard/objects/6624.o
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[13].unit,10710
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[13].function,unit
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[13].mode,closure
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[13].object,/workspaces/repository/results/q-kop-rdseed-canonical-20261004/standard/objects/10710.o
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[14].unit,10733
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[14].function,unit
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[14].mode,closure
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[14].object,/workspaces/repository/results/q-kop-rdseed-canonical-20261004/standard/objects/10733.o
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[15].unit,10860
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[15].function,unit
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[15].mode,closure
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[15].object,/workspaces/repository/results/q-kop-rdseed-canonical-20261004/standard/objects/10860.o
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[16].unit,10983
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[16].function,unit
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[16].mode,closure
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[16].object,/workspaces/repository/results/q-kop-rdseed-canonical-20261004/standard/objects/10983.o
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[17].unit,11111
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[17].function,unit
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[17].mode,closure
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[17].object,/workspaces/repository/results/q-kop-rdseed-canonical-20261004/standard/objects/11111.o
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[18].unit,11114
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[18].function,unit
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[18].mode,closure
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[18].object,/workspaces/repository/results/q-kop-rdseed-canonical-20261004/standard/objects/11114.o
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[19].unit,11330
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[19].function,unit
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[19].mode,closure
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[19].object,/workspaces/repository/results/q-kop-rdseed-canonical-20261004/standard/objects/11330.o
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[20].unit,11391
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[20].function,unit
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[20].mode,closure
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[20].object,/workspaces/repository/results/q-kop-rdseed-canonical-20261004/standard/objects/11391.o
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[21].unit,11406
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[21].function,unit
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[21].mode,closure
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[21].object,/workspaces/repository/results/q-kop-rdseed-canonical-20261004/standard/objects/11406.o
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[22].unit,11453
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[22].function,unit
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[22].mode,closure
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[22].object,/workspaces/repository/results/q-kop-rdseed-canonical-20261004/standard/objects/11453.o
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[23].unit,11458
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[23].function,unit
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[23].mode,closure
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[23].object,/workspaces/repository/results/q-kop-rdseed-canonical-20261004/standard/objects/11458.o
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[24].unit,11617
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[24].function,unit
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[24].mode,closure
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[24].object,/workspaces/repository/results/q-kop-rdseed-canonical-20261004/standard/objects/11617.o
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[25].unit,11618
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[25].function,unit
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[25].mode,closure
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[25].object,/workspaces/repository/results/q-kop-rdseed-canonical-20261004/standard/objects/11618.o
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[26].unit,11619
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[26].function,unit
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[26].mode,closure
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[26].object,/workspaces/repository/results/q-kop-rdseed-canonical-20261004/standard/objects/11619.o
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[27].unit,11623
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[27].function,unit
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[27].mode,closure
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[27].object,/workspaces/repository/results/q-kop-rdseed-canonical-20261004/standard/objects/11623.o
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[28].unit,11626
+q-kop-rdseed-canonical-20261004/standard/guests/1/cases.json,0,json,[28].function,unit

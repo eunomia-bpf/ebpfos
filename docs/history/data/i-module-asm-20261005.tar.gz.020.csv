@@ -1,4 +1,14 @@
 member,line_in_preview,record,key,value
+i-module-asm-20261005/base/report/end-to-end.tsv,0,json,small_rows[791][2],native_kfunc_permission
+i-module-asm-20261005/base/report/end-to-end.tsv,0,json,small_rows[791][3],calling kernel function alloc_ucounts is not allowed
+i-module-asm-20261005/base/report/end-to-end.tsv,0,json,small_rows[791][4],1
+i-module-asm-20261005/base/report/end-to-end.tsv,0,json,small_rows[792].length,5
+i-module-asm-20261005/base/report/end-to-end.tsv,0,json,small_rows[792][0],set_dumpable
+i-module-asm-20261005/base/report/end-to-end.tsv,0,json,small_rows[792][1],load
+i-module-asm-20261005/base/report/end-to-end.tsv,0,json,small_rows[792][2],instruction_at_verifier_log_end
+i-module-asm-20261005/base/report/end-to-end.tsv,0,json,small_rows[792][3],"29: (db) r0 = atomic64_cmpxchg((u64 *)(r7 +1136), r0, r1)"
+i-module-asm-20261005/base/report/end-to-end.tsv,0,json,small_rows[792][4],1
+i-module-asm-20261005/base/report/end-to-end.tsv,0,json,small_rows[793].length,5
 i-module-asm-20261005/base/report/end-to-end.tsv,0,json,small_rows[793][0],set_mm_exe_file
 i-module-asm-20261005/base/report/end-to-end.tsv,0,json,small_rows[793][1],load
 i-module-asm-20261005/base/report/end-to-end.tsv,0,json,small_rows[793][2],instruction_at_verifier_log_end
@@ -7729,10 +7739,3 @@ i-module-asm-20261005/archive-manifest.json,0,json,12830-4.stdout,e3b0c44298fc1c
 i-module-asm-20261005/archive-manifest.json,0,json,13064-4.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 i-module-asm-20261005/archive-manifest.json,0,json,10577-3.log,8fb12b061feff52a48ccbc024b0b76d02727dfd0bc556595000a6381f7675108
 i-module-asm-20261005/archive-manifest.json,0,json,4763-4.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-i-module-asm-20261005/archive-manifest.json,0,json,12387.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-i-module-asm-20261005/archive-manifest.json,0,json,12986-11.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-i-module-asm-20261005/archive-manifest.json,0,json,12247-9.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-i-module-asm-20261005/archive-manifest.json,0,json,2522-0.log,d547a1fdb6363a4fc574c7b7e14e43f59d6a907869cd70313c321bc4feb763a2
-i-module-asm-20261005/archive-manifest.json,0,json,12086-1.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-i-module-asm-20261005/archive-manifest.json,0,json,13044-4.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-i-module-asm-20261005/archive-manifest.json,0,json,4464-9.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855

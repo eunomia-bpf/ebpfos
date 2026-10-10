@@ -2184,3 +2184,15 @@ lk-cpp-admission-units-20261005/final/calls.tsv,0,json,small_rows[6].length,3
 lk-cpp-admission-units-20261005/final/calls.tsv,0,json,small_rows[6][0],ebpfos_program_16367aacb67a
 lk-cpp-admission-units-20261005/final/calls.tsv,0,json,small_rows[6][1],ebpfos_entry_16367aacb67a
 lk-cpp-admission-units-20261005/final/calls.tsv,0,json,small_rows[6][2],compiled_direct
+lk-cpp-admission-units-20261005.tar.gz:artifact-counts,0,json,regular_files,145
+lk-cpp-admission-units-20261005.tar.gz:artifact-counts,0,json,member_bytes,359831
+lk-cpp-admission-units-20261005.tar.gz:artifact-counts,0,json,extensions..json,8
+lk-cpp-admission-units-20261005.tar.gz:artifact-counts,0,json,extensions..tsv,54
+lk-cpp-admission-units-20261005.tar.gz:artifact-counts,0,json,extensions..log,39
+lk-cpp-admission-units-20261005.tar.gz:artifact-counts,0,json,extensions..ll,19
+lk-cpp-admission-units-20261005.tar.gz:artifact-counts,0,json,extensions..o,12
+lk-cpp-admission-units-20261005.tar.gz:artifact-counts,0,json,extensions..c,8
+lk-cpp-admission-units-20261005.tar.gz:artifact-counts,0,json,extensions..txt,4
+lk-cpp-admission-units-20261005.tar.gz:artifact-counts,0,json,extensions..md,1
+lk-cpp-admission-units-20261005.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,10
+lk-cpp-admission-units-20261005.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_1,2

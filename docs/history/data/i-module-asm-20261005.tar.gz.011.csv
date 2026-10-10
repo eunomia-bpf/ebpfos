@@ -1,4 +1,6 @@
 member,line_in_preview,record,key,value
+i-module-asm-20261005/build.tsv,0,json,small_rows[102][1],__vma_link_file
+i-module-asm-20261005/build.tsv,0,json,small_rows[102][2],built
 i-module-asm-20261005/build.tsv,0,json,small_rows[102][3],
 i-module-asm-20261005/build.tsv,0,json,small_rows[102][4],ebpfos_program
 i-module-asm-20261005/build.tsv,0,json,small_rows[102][5],/workspaces/repository/.build/i-module-asm/unified/objects/12385.o
@@ -9525,4 +9527,3 @@ i-module-asm-20261005/4630-5.log.gz,1992,observation,text,indirect_target	__SCT_
 i-module-asm-20261005/4630-5.log.gz,1993,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	param_get_long	native_import
 i-module-asm-20261005/4630-5.log.gz,1994,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	param_get_short	native_import
 i-module-asm-20261005/4630-5.log.gz,1995,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	param_get_string	native_import
-i-module-asm-20261005/4630-5.log.gz,1996,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	param_get_trace_method_name	native_import

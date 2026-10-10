@@ -30,22 +30,26 @@ Observed results (source statements, including failed attempts):
 - `i-entry-bridge-20261005/scalar-slot-metadata-attempt/12570-entry.json`: free_to_partial_list.error=native_argument_count
 - `i-entry-bridge-20261005/scalar-slot-metadata-attempt/3193-entry.json`: __dequeue_signal.error=native_parameter_type
 - `i-entry-bridge-20261005/scalar-slot-metadata-attempt/12042-entry.json`: vm_stat_account.arguments[0]=ptr
-- `i-entry-bridge-20261005/combined/4094-entry.json`: do_dec_rlimit_put_ucounts.result=void
-- `i-entry-bridge-20261005/combined/4094-entry.json`: do_dec_rlimit_put_ucounts.source_calling_convention=8
-- `i-entry-bridge-20261005/combined/12573-entry.json`: __free_slab.error=native_btf_function_count_0
+- `i-entry-bridge-20261005.tar.gz:artifact-counts`: regular_files=16431
+- `i-entry-bridge-20261005.tar.gz:artifact-counts`: member_bytes=7995390
+- `i-entry-bridge-20261005.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=1
 
-The extract contains 39,523 observation/field/table rows from 3114 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 51,918 observation/field/table rows from 3115 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
-Inspection listed 16,431 regular files and read 3,146 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 16,431 regular files and read 3,147 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Reader inspection version: 9.
 
 Extraction limitations; raw is retained for further review:
 
 - i-entry-bridge-20261005/slot-cohort.jsonl: oversized observation omitted
 
-CSV extracts: [i-entry-bridge-20261005.tar.gz.001.csv](i-entry-bridge-20261005.tar.gz.001.csv), [i-entry-bridge-20261005.tar.gz.002.csv](i-entry-bridge-20261005.tar.gz.002.csv), [i-entry-bridge-20261005.tar.gz.003.csv](i-entry-bridge-20261005.tar.gz.003.csv), [i-entry-bridge-20261005.tar.gz.004.csv](i-entry-bridge-20261005.tar.gz.004.csv), [i-entry-bridge-20261005.tar.gz.005.csv](i-entry-bridge-20261005.tar.gz.005.csv).
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
+
+CSV extracts: [i-entry-bridge-20261005.tar.gz.001.csv](i-entry-bridge-20261005.tar.gz.001.csv), [i-entry-bridge-20261005.tar.gz.002.csv](i-entry-bridge-20261005.tar.gz.002.csv), [i-entry-bridge-20261005.tar.gz.003.csv](i-entry-bridge-20261005.tar.gz.003.csv), [i-entry-bridge-20261005.tar.gz.004.csv](i-entry-bridge-20261005.tar.gz.004.csv), [i-entry-bridge-20261005.tar.gz.005.csv](i-entry-bridge-20261005.tar.gz.005.csv), [i-entry-bridge-20261005.tar.gz.006.csv](i-entry-bridge-20261005.tar.gz.006.csv).

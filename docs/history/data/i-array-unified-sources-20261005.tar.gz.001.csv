@@ -3,3 +3,10 @@ i-array-unified-sources-20261005/compiler-version.txt,1,observation,text,Ubuntu 
 i-array-unified-sources-20261005/compiler-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 i-array-unified-sources-20261005/compiler-version.txt,3,observation,text,Thread model: posix
 i-array-unified-sources-20261005/compiler-version.txt,4,observation,text,InstalledDir: /usr/bin
+i-array-unified-sources-20261005.tar.gz:artifact-counts,0,json,regular_files,6
+i-array-unified-sources-20261005.tar.gz:artifact-counts,0,json,member_bytes,55627
+i-array-unified-sources-20261005.tar.gz:artifact-counts,0,json,extensions.[no suffix],1
+i-array-unified-sources-20261005.tar.gz:artifact-counts,0,json,extensions..txt,2
+i-array-unified-sources-20261005.tar.gz:artifact-counts,0,json,extensions..c,1
+i-array-unified-sources-20261005.tar.gz:artifact-counts,0,json,extensions..h,1
+i-array-unified-sources-20261005.tar.gz:artifact-counts,0,json,extensions..config,1

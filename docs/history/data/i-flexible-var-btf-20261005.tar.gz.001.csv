@@ -96,6 +96,8 @@ i-flexible-var-btf-20261005/fixture-layout.tsv,0,json,small_rows[2][1],6
 i-flexible-var-btf-20261005/fixture-layout.tsv,0,json,small_rows[2][2],16
 i-flexible-var-btf-20261005/fixture-layout.tsv,0,json,small_rows[2][3],16
 i-flexible-var-btf-20261005/fixture-layout.tsv,0,json,small_rows[2][4],.data
+i-flexible-var-btf-20261005/flexible-host-test.log,4,observation,text,Ran 1 test in 0.102s
+i-flexible-var-btf-20261005/flexible-host-test.log,6,observation,text,OK
 i-flexible-var-btf-20261005/identities.json,0,json,parent_revision,0552ab5e27e5e2a217a67edc80b9dd7a3cf8562c
 i-flexible-var-btf-20261005/identities.json,0,json,files.tools/componentizer/whole_kernel/pahole-native-vars.patch,a83f42ed257e8f44bbb1217a88c2ad7ffa872915d42c2c4a96f8dac8a5ee4cca
 i-flexible-var-btf-20261005/identities.json,0,json,files.tools/componentizer/function_route/route_globals.cpp,e94212d4560e05f5b62ef5e502be53057d38e3b5eb48b919a19c23cbea8a07bb
@@ -140,6 +142,8 @@ i-flexible-var-btf-20261005/kvm/console.log,9,observation,text,"Linux version 7.
 i-flexible-var-btf-20261005/kvm/console.log,89,observation,text,"Unknown kernel command line parameters ""nokaslr"", will be passed to user space."
 i-flexible-var-btf-20261005/kvm/console.log,167,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
 i-flexible-var-btf-20261005/kvm/console.log,169,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+i-flexible-var-btf-20261005/production-flexible-test.log,5,observation,text,Ran 2 tests in 0.584s
+i-flexible-var-btf-20261005/production-flexible-test.log,7,observation,text,OK
 i-flexible-var-btf-20261005/production-kernel-encoder.log,127,repeated_observation,occurrences,4
 i-flexible-var-btf-20261005/production-kernel-encoder.log,127,repeated_observation,last_source_line,329
 i-flexible-var-btf-20261005/production-kernel-encoder.log,128,repeated_observation,occurrences,4
@@ -152,6 +156,10 @@ i-flexible-var-btf-20261005/production-kernel-encoder.log,127,observation,text,I
 i-flexible-var-btf-20261005/production-kernel-encoder.log,128,observation,text,Ignoring variable 'TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT': DWARF has no matching ELF storage
 i-flexible-var-btf-20261005/production-kernel-encoder.log,129,observation,text,Ignoring variable '__TRACE_SYSTEM____GFP_NOFAIL_BIT': DWARF has no matching ELF storage
 i-flexible-var-btf-20261005/production-kernel-encoder.log,130,observation,text,Ignoring variable 'TRACE_SYSTEM____GFP_NOFAIL_BIT': DWARF has no matching ELF storage
+i-flexible-var-btf-20261005/production-scalar-tests.log,3,observation,text,Ran 4 tests in 0.384s
+i-flexible-var-btf-20261005/production-scalar-tests.log,5,observation,text,OK
+i-flexible-var-btf-20261005/production-static-tests.log,3,observation,text,Ran 2 tests in 0.111s
+i-flexible-var-btf-20261005/production-static-tests.log,5,observation,text,OK
 i-flexible-var-btf-20261005/r-native-image.json,0,json,image,/workspaces/repository/.build/r-6dff-route/native/kernel-build/arch/x86/boot/bzImage
 i-flexible-var-btf-20261005/r-native-image.json,0,json,image_sha256,fe1c96e094658c523ae17f3883a434447fa567cd4a10b4c72145873c7e09fbd1
 i-flexible-var-btf-20261005/r-native-image.json,0,json,kernel_gitlink,6dffecb3079054ffbb5fdc1e00c6edbb8cd602f0
@@ -181,3 +189,16 @@ i-flexible-var-btf-20261005/r-native-layout.tsv,0,json,schema_known,true
 i-flexible-var-btf-20261005/r-native-layout.tsv,0,json,schema_source,named header
 i-flexible-var-btf-20261005/r-native-layout.tsv,0,json,outcomes.length,0
 i-flexible-var-btf-20261005/r-native-layout.tsv,0,json,small_rows.length,0
+i-flexible-var-btf-20261005/route-global-regression.log,3,observation,text,Ran 1 test in 0.274s
+i-flexible-var-btf-20261005/route-global-regression.log,5,observation,text,OK
+i-flexible-var-btf-20261005/scalar-host-tests.log,3,observation,text,Ran 4 tests in 0.327s
+i-flexible-var-btf-20261005/scalar-host-tests.log,5,observation,text,OK
+i-flexible-var-btf-20261005/static-host-tests.log,3,observation,text,Ran 2 tests in 0.099s
+i-flexible-var-btf-20261005/static-host-tests.log,5,observation,text,OK
+i-flexible-var-btf-20261005.tar.gz:artifact-counts,0,json,regular_files,30
+i-flexible-var-btf-20261005.tar.gz:artifact-counts,0,json,member_bytes,919532
+i-flexible-var-btf-20261005.tar.gz:artifact-counts,0,json,extensions..json,4
+i-flexible-var-btf-20261005.tar.gz:artifact-counts,0,json,extensions..txt,2
+i-flexible-var-btf-20261005.tar.gz:artifact-counts,0,json,extensions..log,19
+i-flexible-var-btf-20261005.tar.gz:artifact-counts,0,json,extensions..tsv,4
+i-flexible-var-btf-20261005.tar.gz:artifact-counts,0,json,extensions..sha256,1

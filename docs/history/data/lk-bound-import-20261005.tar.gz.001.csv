@@ -570,3 +570,15 @@ lk-bound-import-20261005/calls.tsv,0,json,small_rows[3].length,3
 lk-bound-import-20261005/calls.tsv,0,json,small_rows[3][0],root
 lk-bound-import-20261005/calls.tsv,0,json,small_rows[3][1],c
 lk-bound-import-20261005/calls.tsv,0,json,small_rows[3][2],component_indirect_entry_pending
+lk-bound-import-20261005.tar.gz:artifact-counts,0,json,regular_files,71
+lk-bound-import-20261005.tar.gz:artifact-counts,0,json,member_bytes,288310
+lk-bound-import-20261005.tar.gz:artifact-counts,0,json,extensions..c,4
+lk-bound-import-20261005.tar.gz:artifact-counts,0,json,extensions..sha256,6
+lk-bound-import-20261005.tar.gz:artifact-counts,0,json,extensions..log,17
+lk-bound-import-20261005.tar.gz:artifact-counts,0,json,extensions..txt,6
+lk-bound-import-20261005.tar.gz:artifact-counts,0,json,extensions..tsv,10
+lk-bound-import-20261005.tar.gz:artifact-counts,0,json,extensions..json,14
+lk-bound-import-20261005.tar.gz:artifact-counts,0,json,extensions..ll,5
+lk-bound-import-20261005.tar.gz:artifact-counts,0,json,extensions..o,9
+lk-bound-import-20261005.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_1,4
+lk-bound-import-20261005.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,5

@@ -8123,6 +8123,8 @@ i-pointer-entry-20261005/dispatch-tests.log,75,observation,text,PASS BPF backend
 i-pointer-entry-20261005/publisher-tests.log,5,observation,text,test_nonstruct_pointer_result_is_explicitly_unsupported (__main__.PublishTest.test_nonstruct_pointer_result_is_explicitly_unsupported) ... ok
 i-pointer-entry-20261005/publisher-tests.log,6,observation,text,test_scalar_result_is_native_long_and_load_root_returns_only_zero (__main__.PublishTest.test_scalar_result_is_native_long_and_load_root_returns_only_zero) ... ok
 i-pointer-entry-20261005/publisher-tests.log,7,observation,text,test_void_result_preserves_actual_type (__main__.PublishTest.test_void_result_preserves_actual_type) ... ok
+i-pointer-entry-20261005/publisher-tests.log,10,observation,text,Ran 7 tests in 1.720s
+i-pointer-entry-20261005/publisher-tests.log,12,observation,text,OK
 i-pointer-entry-20261005/cohort-load-retry-driver.log,6,observation,text,RuntimeError: missing stock load verdicts
 i-pointer-entry-20261005/final-native-kvm-driver.log,9,observation,text,I_POINTER_PASS fixture_compiled=1 fixture_admitted=1 fixture_composed=1 compared=4000 pointer_identity=1 null_result=1 rebind=1 fault=EIO rollback=1 active=0 fallbacks=0 cohort_running_gain=0
 i-pointer-entry-20261005/final-native-kvm-driver.log,9,field,fixture_compiled,1
@@ -8253,5 +8255,3 @@ i-pointer-entry-20261005/cohort-load-retry/guest.log,1614,observation,text,PROGR
 i-pointer-entry-20261005/cohort-load-retry/guest.log,1614,field,fd,-2
 i-pointer-entry-20261005/cohort-load-retry/guest.log,1615,observation,text,LOAD_RESULT -13
 i-pointer-entry-20261005/cohort-load-retry/guest.log,1620,observation,text,CONSOLE_DECODE_FAIL Compressed file ended before the end-of-stream marker was reached
-i-pointer-entry-20261005/cohort-load-retry/guest.log,1622,observation,text,CONSOLE_DECODE_FAIL Not a gzipped file (b'\xe3{')
-i-pointer-entry-20261005/cohort-load-retry/pending.json,0,json,.length,1

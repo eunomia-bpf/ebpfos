@@ -1,4 +1,5 @@
 member,line_in_preview,record,key,value
+i-typed-slot-20261005/cohort/6373-5.log.gz,50277,observation,text,indirect_target	__SCT__tp_func_sched_wakeup_new	__traceiter_bpf_xdp_link_attach_failed	native_import
 i-typed-slot-20261005/cohort/6373-5.log.gz,50339,observation,text,indirect_target	__SCT__tp_func_sched_wakeup_new	__traceiter_x86_fpu_xstate_check_failed	native_import
 i-typed-slot-20261005/cohort/6373-5.log.gz,50404,observation,text,indirect_target	__SCT__tp_func_sched_wakeup_new	acpi_passive_trip_temp	native_import
 i-typed-slot-20261005/cohort/6373-5.log.gz,51050,observation,text,indirect_target	__SCT__tp_func_sched_wakeup_new	thermal_acpi_passive_trip_temp	native_import
@@ -6084,5 +6085,3 @@ i-typed-slot-20261005/cohort/1375-5.log.gz,62660,observation,text,indirect_targe
 i-typed-slot-20261005/cohort/1375-5.log.gz,62661,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_poll_pipe	native_import
 i-typed-slot-20261005/cohort/1375-5.log.gz,62662,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_release	native_import
 i-typed-slot-20261005/cohort/1375-5.log.gz,62663,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_release_file_tr	native_import
-i-typed-slot-20261005/cohort/1375-5.log.gz,62664,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_release_generic_tr	native_import
-i-typed-slot-20261005/cohort/1375-5.log.gz,62665,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_release_options	native_import
