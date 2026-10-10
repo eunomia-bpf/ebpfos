@@ -48,8 +48,11 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-01:** [Passing allow cases did not establish path denial](../lessons/allow-tests-with-failing-deny-tests.md) — Five external socket deny cases remained negative; full conformance withheld.
 - **07-01:** [A resource-control test failed its own unrestricted baseline](../lessons/resource-test-baseline-failure.md) — Baseline and throttle failures retained; root causes unassigned.
 - **07-01:** [A native compiler crashed while building the workload environment](../lessons/compiler-crash-before-workload.md) — External build remained negative; application oracle never ran.
+- **07-01:** [The selected QEMU binary lacked the network backend](../lessons/qemu-build-missing-network-backend.md) — System QEMU bypassed the missing backend; later compat tests passed.
+- **07-01:** [A booted guest was not ready to run the workload](../lessons/guest-boot-versus-service-readiness.md) — Later compat readiness passed; earlier connection-reset diagnosis remains open.
 - **07-02:** [A zero container exit concealed a failed evaluator result](../lessons/evaluator-failure-not-propagated-to-process-exit.md) — C++ row correctly retained as negative despite zero launcher status.
 - **07-02:** [A published evaluation script contained a test-patch placeholder](../lessons/trajectory-placeholder-test-patch.md) — Declared smoke passed; original fail-to-pass oracle remained unavailable.
+- **07-02:** [A source wildcard compiled generated module files](../lessons/generated-module-source-wildcard.md) — Generated-input pollution repaired; an upstream source-list fix is unestablished.
 - **07-25:** [Archiving a document removed a live orchestration input](../lessons/cleanup-external-document-consumers.md) — Fixed in the recorded scope.
 - **07-27:** [Coarse CPU ticks and pending releases mismeasured daemon work](../lessons/daemon-resource-window.md) — Fixed in the recorded scope.
 - **07-27:** [Parsing the guest Makefile eagerly queried source Git](../lessons/eager-make-guest-identity.md) — Fixed in the recorded scope.
