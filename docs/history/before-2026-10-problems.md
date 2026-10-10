@@ -20,6 +20,7 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **06-16:** [Two manifest entries tried to mount the same visible path](../lessons/alias-manifest-duplicate-destinations.md) — Directory/name deduplication repaired the recorded bind-mount harness.
 - **06-16:** [Mounting a FUSE view could hide its own backing files](../lessons/mount-hides-fuse-backing.md) — Hazard avoided in the historical backing/mount layout; no failed recursive run claimed.
 - **06-16:** [The cache-hit parser assumed a log form disabled by its run mode](../lessons/cache-log-mode-dependent-success.md) — Mode-aware cached-result parser repaired the recorded smoke.
+- **06-16:** [Several compile jobs were one experiment, not several repetitions](../lessons/compile-jobs-versus-experiment-repetitions.md) — Job/repetition accounting corrected; neither count implies independent boots.
 - **06-30:** [Available dependencies were incompatible with the historical workload](../lessons/third-party-dependency-abi-drift.md) — Compatibility scoped; original IndexFS remained unavailable, retired workload.
 - **07-25:** [Archiving a document removed a live orchestration input](../lessons/cleanup-external-document-consumers.md) — Fixed in the recorded scope.
 - **07-25:** [Checks without a safety property obstructed delivery](../lessons/unnecessary-admission-gates.md) — Removed; retain checks for real safety properties or observed bugs.

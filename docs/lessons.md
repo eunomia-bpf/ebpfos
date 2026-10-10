@@ -223,6 +223,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Measurement
 
+- [Several compile jobs were one experiment, not several repetitions](lessons/compile-jobs-versus-experiment-repetitions.md) — A count of work items within one prepared run is not the number of times setup, activation or the whole workload was independently repeated.
 - [The cache-hit parser assumed a log form disabled by its run mode](lessons/cache-log-mode-dependent-success.md) — A valid cached compile can use a different success record when statistics are disabled.
 - [Different source directories changed the build oracle](lessons/differential-build-source-paths.md) — A byte comparison can fail because the two builds embed different source paths.
 - [Value-preserving barrier scratch can still cause cache-line contention](lessons/locked-barrier-scratch-false-sharing.md) — Shared and adjacent locked scratch words had much larger concurrent costs than separated words despite unchanged values.
