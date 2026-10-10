@@ -1,8 +1,8 @@
 # Retained result records
 
-Inventory updated 2026-10-10T06:50:28.879475+00:00. 2484 entries.
+Inventory updated 2026-10-10T06:50:28.879475+00:00.
 
-Recorded raw storage: 40,661,884,928 allocated bytes (37.869 GiB). Freed by this lane: 34,771,492,864 allocated bytes (32.383 GiB).
+Storage, recorded observations and retirement are retained in the linked inventory CSV pages.
 
 One row per top-level results/ entry, oldest named run first. Dates come from names; mtime is used only when a name has no date. Archive mtime can be the compression date. Sizes use allocated bytes without following links; live sizes can change. The CSV also retains file bytes, mtime and committed reference candidates. A reference candidate is not yet a reviewed analysis. Blank analysis/extract cells mean pending review. WK data and link targets are excluded from cleanup. Raw younger than 24 hours is retained. Deleted rows remain in the inventory. CSV pages: [inventory.csv](inventory.csv), [inventory-002.csv](inventory-002.csv).
 
@@ -2492,3 +2492,5 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | wk-cache-recovery-import-212020.tar.gz | 8,192 | 2026-10-10T02:46:50.596858+00:00 | WK: wk-cache-recovery-import-212020 | [wk-cache-recovery-import-212020.tar.gz.md](../../../docs/history/data/wk-cache-recovery-import-212020.tar.gz.md) | [wk-cache-recovery-import-212020.tar.gz.001.csv](../../../docs/history/data/wk-cache-recovery-import-212020.tar.gz.001.csv) | retained WK (excluded from cleanup) (further review retained) |
 | wk-history | 351,223,808 | 2026-10-10T03:31:23.014445+00:00 | WK: wk-history | [wk-history.md](../../../docs/history/data/wk-history.md) | [wk-history.001.csv](../../../docs/history/data/wk-history.001.csv) | retained WK (excluded from cleanup) (further review retained) |
 | wk-20261010T033216Z | 6,647,808 | 2026-10-10T03:32:16Z | WK: wk-20261010T033216Z | [wk-20261010T033216Z.md](../../../docs/history/data/wk-20261010T033216Z.md) | [wk-20261010T033216Z.001.csv](../../../docs/history/data/wk-20261010T033216Z.001.csv) | retained WK (excluded from cleanup) (further review retained) |
+| m2-core-wk-035509-20261010.tar.gz | 237568 | 2026-10-10 | M2: saved WK report | [CORE.md](../../../experiments/m2-busybox-set/CORE.md) | [CORE-035509.csv](../../../experiments/m2-busybox-set/CORE-035509.csv) | compressed; retained as current M2 join input |
+| m2-wk-joined-035509-20261010.tar.gz | 32768 | 2026-10-10 | M2: saved WK report | [STATUS.md](../../../experiments/m2-busybox-set/STATUS.md) | [STATUS-035509-counts.csv](../../../experiments/m2-busybox-set/STATUS-035509-counts.csv), [STATUS-035509-changes.csv](../../../experiments/m2-busybox-set/STATUS-035509-changes.csv) | compressed; report evidence younger than one day |
