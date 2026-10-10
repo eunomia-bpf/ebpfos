@@ -70,7 +70,7 @@ raw outputs compressed.
 | PX2 | assistant (assistant model) | Prototypes: verification and code generation (largest core functions, code quality, dispatch cost, typed-pointer model gap, loops, stack) | Same |
 | PX3 | assistant (assistant model) | Prototypes: machine operations, entry and bootstrap; fourteen measured controls published, follow-up questions below | [PX3 measurements](#px3-prototypes) |
 | H1 | assistant (assistant model) | History as a problem collection, first commit to 2026-09-30: one lesson file per problem with trade-offs, `docs/history/before-2026-10-problems.md` | Every problem of the era linked; open ones marked |
-| H2 | assistant (assistant model) | History as a problem collection, 2026-10-01 to 2026-10-06: one lesson file per problem with trade-offs, `docs/history/2026-10-01-to-06-problems.md` | Same |
+| H2 | assistant (assistant model) | Completed October 1–6 problem collection: 23 new lessons and 19 existing lessons extended with era evidence, trade-offs and current rule locations | [80 dated problems, with open obligations marked](history/2026-10-01-to-06-problems.md); local links, commit references and chronology checked |
 | RW1–RW3, OM1, OM2 | — | Stopped; their documents stay as written | — |
 | Q, I, R, S, M3, LK | — | Stopped | — |
 | contributor duty | contributor (cluster `ebpfos-supervisor`, local-large with local-small subagents only, no assistant) | Differential tests of compiled closures against native Linux run separately | Mismatches reported as defects with the failing input |
