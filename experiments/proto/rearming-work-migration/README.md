@@ -1,27 +1,17 @@
 # Migrating a self-rearming work item
 
-**Question.** Does flushing a Linux work queue finish a callback that requeues
-itself? How can that callback's private state move to a new layout without
-creating another old-layout invocation?
+**Native diagnostic; zero eBPF admission credit.** Four-vCPU KVM Linux
+`7.1.8-00269-gb809cfaaf37b-dirty`, GCC 13.3.0, QEMU 8.2.2. One private ordered
+workqueue item holds 24-byte state: old `{id,count,flags}`, new
+`{flags,id,count}`. Each callback increments count.
 
-**Setup.** Native GPL module in four-vCPU KVM Linux
-`7.1.8-00269-gb809cfaaf37b-dirty`, built with GCC 13.3.0 and run with
-QEMU 8.2.2. One work item on a private ordered queue holds private 24-byte
-state. Old code reads `{id,count,flags}`; new code reads `{flags,id,count}`.
-Each callback increments count. Hold the first old callback before its tail
-enqueue and start a separate task that either flushes the queue or calls
-`disable_work_sync`. Observe that task blocked in the operation, hold the
-callback another 10 ms, then release it. Completions coordinate the test;
-there is no timeout-based assumption that flushing has already begun.
-
-The negative control flushes the queue, then holds the second old invocation
-while inspecting the result. Eight positive cases disable the work item,
-try an external enqueue while it remains disabled, manually migrate its
-fields after the old body returns, replace the entry binding, enable the
-item and run a finite chain of 64 new callbacks. Check id, flags and count
-against the expected values after each migration.
-
-**Result.** All nine cases passed and the module unloaded without warnings.
+Hold the first old callback before tail enqueue. A separate task enters
+`flush_workqueue` or `disable_work_sync`; observe it blocked, hold another
+10 ms, then release. Completions coordinate the test, without assuming that
+flushing started from a timeout. The flush control holds the second invocation
+while inspecting results. Eight positive cases disable, attempt external
+enqueue, migrate completed fields, replace the entry, enable and run 64 new
+callbacks. All nine cases passed; module unload had no warnings.
 
 | Observation | Flush control | Disable and migrate, all eight cases |
 |---|---:|---:|
@@ -33,42 +23,32 @@ against the expected values after each migration.
 | Final retained count | 2 | 65 each |
 | Retained id and flags | Original layout | Both correct in new layout |
 
-The flush returned in 13.48 ms while the next old invocation remained
-active. Disable and drain took 11.14–24.24 ms, including the imposed 10 ms
-hold and scheduling. The one-object field migration plus entry assignment
-measured 30–40 ns without subtracting timing overhead; these single-object
-figures do not establish a stable migration cost. Executing the resumed
-64-callback chain took 0.092–10.313 ms.
-These describe this run and do not establish latency bounds or comparative
-throughput. Every case ended with a disabled, drained work item, cleared
-entry and callback pointers, and a destroyed queue.
+Flush returned in 13.48 ms with the next old invocation active. Disable/drain
+took 11.14–24.24 ms, including the imposed hold and scheduling. One-object
+migration plus entry assignment took 30–40 ns without subtracting timing
+overhead; the resumed chain took 0.092–10.313 ms. These single-run figures prove
+neither stable migration cost, latency bounds nor comparative throughput.
+Cleanup disabled/drained each item, cleared entry/callback pointers and
+destroyed the queue.
 
-**What it teaches.** Queue flushing waits for the generation queued at its
-start. Self-rearming work can create a later generation and keep old code
-and old state active after the flush returns. Disabling the work item closes
-that enqueue path and waits for the active body; retaining its completed
-count then permits migration and an explicit resumption under the new code.
-A canceled tail enqueue represents pending progress that the switch must
-account for when it resumes the component.
+Flushing waits for the generation present at its start. Self-rearming creates
+later work that can retain old code/state beyond the flush. Disabling closes
+that enqueue path and drains the body; retaining its completed increment permits
+migration/resumption. Canceled tail enqueue still represents pending progress.
 
-This is a native diagnostic with explicit callback ownership, a manually
-written migration and a runtime adapter. Both code versions remain mapped
-until the whole module unloads. It does not discover arbitrary registration
-graphs, generate BTF migration, replay arbitrary callbacks, test timers or
-delayed work, migrate embedded Linux workqueue fields, unload versions
-individually, prove the protocol or establish eBPF admission.
+**Open:** callback ownership, migration and runtime adapter are explicit and
+manual. Both versions remain mapped until module unload. Arbitrary registration
+discovery, BTF migration, callback replay, timers/delayed work, embedded workqueue
+fields, individual-version unloading and eBPF admission are untested. Rollback
+without losing or duplicating a completed increment remains unanswered.
+Switching obligations remain frozen.
 
-**Raw.** `results/px1-rearming-work-20261010a/`: `console.log.gz`,
-`build.log.gz`, `compiler-qemu.txt.gz`, `commands.json`, `summary.txt` and
-`analysis.json`. The runner reads the existing kernel image in place and
-removes temporary module and initramfs files.
+| Rule | Functions newly admitted | Differential test |
+|---|---|---|
+| Native flush versus disable/migrate control | 0 | Expected values/counts match; compiled eBPF untested |
 
-```sh
-python3 experiments/proto/rcu-function-switch/run.py \
-  --probe experiments/proto/rearming-work-migration \
-  --out results/px1-rearming-work-new
-```
-
-Follow-up question: if migration fails after disabling self-rearming work,
-how can rollback resume the old chain without losing its completed increment
-or running it twice?
+[Raw console/build logs, identities, commands and analysis](../../../results/px1-rearming-work-20261010a/).
+The existing kernel image was read in place; temporary module/initramfs files
+were removed. [Full original and command](../../../docs/history/2026-10-10-proto-rearming-work-migration-rounds.md).
+[Workqueue-generation lesson](../../../docs/lessons/px1-work-flush-generations.md).
+[Preservation evidence](../../../results/docs-cleanup-rearming-work-migration-20261010.tar.gz).
