@@ -12,6 +12,8 @@ A subsequent 512-entry stock checkpoint ran during full load preparation, using 
 
 ## Root cause
 
+The compiler-change watcher had a separate omission: `build_all` compiled `tools/ownership/btf_model.cpp` into the real linker, and Clang's dependency output included its header, but `source_key` scanned only componentizer C++/headers and WK Python. Changing either ownership file alone therefore never reached the correctly keyed build/preparation cache. The watcher now hashes both used files. A regression changes each independently and verifies unrelated prose leaves the key unchanged; all 72 WK tests pass. [Actual Clang dependency output and omitted input paths](../../results/wk-watcher-input-control-20261010/result.json.gz) retain the host-only evidence. This repair does not change the active frozen batch, stock semantics or measured admission counts; it takes effect on watcher reload.
+
 Inference: recipe labels or previous idiom matches would miss changed applicability or real dependency bodies. This is a reuse design risk addressed by the recorded cache, not a claim that every wrong-key scenario occurred.
 
 ## Options and trade-offs

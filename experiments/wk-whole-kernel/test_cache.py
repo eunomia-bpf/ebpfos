@@ -24,6 +24,25 @@ class Caching(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.addCleanup(self.cache.close)
 
+    def test_watcher_detects_linker_sources_outside_componentizer(self):
+        tools = self.root/'tools/componentizer'; tools.mkdir(parents=True)
+        ownership = self.root/'tools/ownership'; ownership.mkdir()
+        (tools/'pass.cpp').write_bytes(b'compiler pass')
+        files = [ownership/name for name in ('btf_model.cpp', 'btf_model.h')]
+        for path in files: path.write_bytes(b'original linker dependency')
+        scripts = self.root/'scripts'; scripts.mkdir()
+        with patch.object(run, 'ROOT', self.root), patch.object(run, 'TOOLS', tools), \
+             patch.object(run, 'HERE', scripts), patch.object(run, 'digest', return_value='fixed canonical input'):
+            original = run.source_key()
+            for path in files:
+                with self.subTest(path=path.name):
+                    path.write_bytes(b'changed linker dependency')
+                    self.assertNotEqual(run.source_key(), original)
+                    path.write_bytes(b'original linker dependency')
+                    self.assertEqual(run.source_key(), original)
+            (ownership/'notes.md').write_bytes(b'unrelated prose')
+            self.assertEqual(run.source_key(), original)
+
     def test_changed_pass_reuses_upstream_and_unchanged_downstream(self):
         source = self.root/'input'; source.write_bytes(b'body')
         calls = []

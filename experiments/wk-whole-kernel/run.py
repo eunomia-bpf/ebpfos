@@ -94,9 +94,13 @@ def configure_image(args, identity=None):
 
 def source_key():
     h = hashlib.sha256()
-    for p in sorted(TOOLS.rglob('*')):
-        if p.suffix in {'.cpp', '.h'}:
-            h.update(str(p.relative_to(ROOT)).encode()); h.update(p.read_bytes())
+    sources = [p for p in TOOLS.rglob('*') if p.suffix in {'.cpp', '.h'}]
+    # The linker also compiles this implementation outside componentizer.
+    # Its build recipe already hashes both files; the watcher must see them
+    # before that recipe can rebuild and invalidate affected preparations.
+    sources += [ROOT/'tools/ownership'/name for name in ('btf_model.cpp', 'btf_model.h')]
+    for p in sorted(sources):
+        h.update(str(p.relative_to(ROOT)).encode()); h.update(p.read_bytes())
     for p in sorted(HERE.glob('*.py')): h.update(p.read_bytes())
     for p in [image_btf(), image_binary(), *[CANONICAL/name for name in
             ['linked-ir.bc','vmlinux.btf','p-source-table.tsv','feature-bits.tsv','libbpf-current-cc0b.a']]]:
