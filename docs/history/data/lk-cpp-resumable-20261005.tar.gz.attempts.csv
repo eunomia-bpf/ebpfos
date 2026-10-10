@@ -1,0 +1,19 @@
+source,scope,observation
+lk-cpp-resumable-20261005/after/internal-refusal.log,"saved host diagnostic, not KVM","/workspaces/repository/.build/lk-component-linker/link --manifest /workspaces/repository/.build/lk-component-linker/resumable/manifest.json --component resumable --units /workspaces/repository/.build/lk-component-linker/resumable/units.tsv --compiled-entries --out /workspaces/repository/.build/lk-component-linker/resumable/linked.bc --graph /workspaces/repository/results/lk-cpp-resumable-20261005/after/calls.tsv --layout /workspaces/repository/results/lk-cpp-resumable-20261005/after/layout.tsv --entries-out /workspaces/repository/results/lk-cpp-resumable-20261005/after/entries.tsv
+entry-only member must be an export: retry
+"
+lk-cpp-resumable-20261005/after/oracle.log,"saved host diagnostic, not KVM","/workspaces/repository/.build/lk-component-linker/resumable/oracle
+LK_RESUMABLE_NATIVE_PASS cases=224 result=final-only
+"
+lk-cpp-resumable-20261005/after/caller-refusal.log,"saved host diagnostic, not KVM","/workspaces/repository/.build/lk-component-linker/link --manifest /workspaces/repository/.build/lk-component-linker/resumable/manifest.json --component resumable --units /workspaces/repository/.build/lk-component-linker/resumable/units.tsv --compiled-entries --out /workspaces/repository/.build/lk-component-linker/resumable/linked.bc --graph /workspaces/repository/results/lk-cpp-resumable-20261005/after/calls.tsv --layout /workspaces/repository/results/lk-cpp-resumable-20261005/after/layout.tsv --entries-out /workspaces/repository/results/lk-cpp-resumable-20261005/after/entries.tsv
+entry-only member has ordinary caller: retry
+"
+lk-cpp-resumable-20261005/loop-native.log,"saved host diagnostic, not KVM","P_LOOP_STEP	retry	8	64
+LOOP_DIRECT_VOID_PASS cases=1000 prelude=once
+P_LOOP_STEP	retry	8	64
+LOOP_DIRECT_RESULT_PASS cases=1000 result=final-only
+P_LOOP_STEP	retry	8	64
+LOOP_DIRECT_SIGNED_PASS cases=1000 result=final-only
+{""retry"":{""arguments"":[""ptr"",""ptr""],""btf_func"":8,""btf_proto"":7,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""void"",""source_calling_convention"":0}}
+PASS: C++ typed entries, 3000 native cases; ordinary callers/byval unchanged
+"

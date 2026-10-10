@@ -1,0 +1,23 @@
+source,source_line,scope,observation
+lk-cpp-resumable-20261005/before/retry-steps.log,2,saved host diagnostic,P_LOOP_STEP	retry	8	64
+lk-cpp-resumable-20261005/after/internal-refusal.log,2,saved host diagnostic,entry-only member must be an export: retry
+lk-cpp-resumable-20261005/after/oracle.log,2,saved host diagnostic,LK_RESUMABLE_NATIVE_PASS cases=224 result=final-only
+lk-cpp-resumable-20261005/after/caller-refusal.log,2,saved host diagnostic,entry-only member has ordinary caller: retry
+lk-cpp-resumable-20261005/after/retry-steps.log,2,saved host diagnostic,P_LOOP_STEP	retry	8	64
+lk-cpp-resumable-20261005/loop-native.log,1,saved host diagnostic,P_LOOP_STEP	retry	8	64
+lk-cpp-resumable-20261005/loop-native.log,2,saved host diagnostic,LOOP_DIRECT_VOID_PASS cases=1000 prelude=once
+lk-cpp-resumable-20261005/loop-native.log,3,saved host diagnostic,P_LOOP_STEP	retry	8	64
+lk-cpp-resumable-20261005/loop-native.log,4,saved host diagnostic,LOOP_DIRECT_RESULT_PASS cases=1000 result=final-only
+lk-cpp-resumable-20261005/loop-native.log,5,saved host diagnostic,P_LOOP_STEP	retry	8	64
+lk-cpp-resumable-20261005/loop-native.log,6,saved host diagnostic,LOOP_DIRECT_SIGNED_PASS cases=1000 result=final-only
+lk-cpp-resumable-20261005/loop-native.log,8,saved host diagnostic,"PASS: C++ typed entries, 3000 native cases; ordinary callers/byval unchanged"
+lk-cpp-resumable-20261005/units/controls.log,1,saved host diagnostic,COMMAND clang -g -O1 -emit-llvm -c /tmp/lk-cpp-units-u335kw3e/source.c -o /tmp/lk-cpp-units-u335kw3e/source.bc
+lk-cpp-resumable-20261005/units/controls.log,3,saved host diagnostic,COMMAND clang -g -O1 -c /tmp/lk-cpp-units-u335kw3e/source.c -o /tmp/lk-cpp-units-u335kw3e/image.o
+lk-cpp-resumable-20261005/units/controls.log,150,saved host diagnostic,COMMAND clang -shared -fPIC /tmp/lk-cpp-units-u335kw3e/linked.bc -o /tmp/lk-cpp-units-u335kw3e/linked.so
+lk-cpp-resumable-20261005/units/controls.log,168,saved host diagnostic,component member address identity mismatch or unavailable: shared
+lk-cpp-resumable-20261005/units/controls.log,171,saved host diagnostic,component member address identity mismatch or unavailable: shared
+lk-cpp-resumable-20261005/units/controls.log,173,saved host diagnostic,COMMAND clang -g -O1 -emit-llvm -c /tmp/lk-cpp-units-u335kw3e/bad.c -o /tmp/lk-cpp-units-u335kw3e/bad.bc
+lk-cpp-resumable-20261005/units/controls.log,176,saved host diagnostic,component unit ABI mismatch: shared
+lk-cpp-resumable-20261005/units/controls.log,178,saved host diagnostic,COMMAND clang -g -O1 -emit-llvm -c /tmp/lk-cpp-units-u335kw3e/state.c -o /tmp/lk-cpp-units-u335kw3e/state.bc
+lk-cpp-resumable-20261005/units/controls.log,185,saved host diagnostic,COMMAND clang -g -O1 -emit-llvm -S /tmp/lk-cpp-units-u335kw3e/context.c -o /tmp/lk-cpp-units-u335kw3e/context.ll
+lk-cpp-resumable-20261005/slots-kvm/host-control.log,3,saved host diagnostic,"LK_CPP_SLOTS_HOST_PASS two real context entries, GPL license, one member set; no KVM admission claim"

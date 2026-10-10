@@ -1,0 +1,30 @@
+source,field,value
+lk-cpp-resumable-20261005/slots-kvm/host/host.json,programs_in_object,2
+lk-cpp-resumable-20261005/slots-kvm/host/host.json,license,GPL
+lk-cpp-resumable-20261005/slots-kvm/host/host.json,admitted,
+lk-cpp-resumable-20261005/slots-kvm/host/host.json,executed,
+lk-cpp-resumable-20261005/slots-kvm/host/host.json,composed_busybox,
+lk-cpp-resumable-20261005/slots-kvm/summary.json,kernel,Linux 7.1.8 #43
+lk-cpp-resumable-20261005/slots-kvm/summary.json,cpus,4
+lk-cpp-resumable-20261005/slots-kvm/summary.json,compiler,LLVM 18.1.3
+lk-cpp-resumable-20261005/slots-kvm/summary.json,libbpf,v1.8
+lk-cpp-resumable-20261005/slots-kvm/summary.json,clocksource_start,tsc
+lk-cpp-resumable-20261005/slots-kvm/summary.json,clocksource_end,tsc
+lk-cpp-resumable-20261005/slots-kvm/summary.json,active_programs,2
+lk-cpp-resumable-20261005/slots-kvm/summary.json,cumulative_programs,6
+lk-cpp-resumable-20261005/slots-kvm/summary.json,admitted_fixture_members,3
+lk-cpp-resumable-20261005/slots-kvm/summary.json,executed_fixture_members,3
+lk-cpp-resumable-20261005/slots-kvm/summary.json,global_members,3
+lk-cpp-resumable-20261005/slots-kvm/summary.json,static_members,0
+lk-cpp-resumable-20261005/slots-kvm/summary.json,member_copies,4
+lk-cpp-resumable-20261005/slots-kvm/summary.json,duplication,1.3333333333333333
+lk-cpp-resumable-20261005/slots-kvm/summary.json,verifier_times_us,"[1001, 579, 551, 628, 702, 531]"
+lk-cpp-resumable-20261005/slots-kvm/summary.json,initial_verifier_us,1580
+lk-cpp-resumable-20261005/slots-kvm/summary.json,cumulative_verifier_us,3992
+lk-cpp-resumable-20261005/slots-kvm/summary.json,median_ns_per_call.0,2.7734375
+lk-cpp-resumable-20261005/slots-kvm/summary.json,median_ns_per_call.2,18.7509765625
+lk-cpp-resumable-20261005/slots-kvm/summary.json,median_ns_per_call.3,18.4775390625
+lk-cpp-resumable-20261005/slots-kvm/summary.json,measurement,"body plus clock and loop amortization, not isolated call cost"
+lk-cpp-resumable-20261005/slots-kvm/summary.json,composed_busybox,0
+lk-cpp-resumable-20261005/slots-kvm/summary.json,busybox_gain,0
+lk-cpp-resumable-20261005/slots-kvm/summary.json,resumable_kvm_admission,

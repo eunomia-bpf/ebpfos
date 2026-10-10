@@ -1,60 +1,13 @@
-# lk-cpp-resumable-20261005.tar.gz
+# Resumable entry contracts survive unit assembly; guest measurements cover a scalar fixture
 
-Recorded 2026-10-10 from `results/lk-cpp-resumable-20261005.tar.gz`. Run date 2026-10-05 (name); lane LK; stored allocation 28,672 bytes.
+Recorded from `results/lk-cpp-resumable-20261005.tar.gz`. Clang/LLVM 18.1.3 and the actual C++ route, slot, loop and component-link passes prepare a resumable C fixture. P's loop pass removes the ordinary source body after making its compiler entry resumable. LK recognizes the resulting checkpoint/entry contract rather than requiring an ordinary source definition. It folds reachable step helpers into the entry through LLVM's inliner while preserving checkpoint services and metadata; the archive also checks consumption after prior inlining and whole-module re-extraction.
 
-The existing committed analysis describes the experiment and its inputs:
+The [host observations](lk-cpp-resumable-20261005.tar.gz.host-observations.csv), [link tables](lk-cpp-resumable-20261005.tar.gz.link-tables.csv) and [oracle/refusal records](lk-cpp-resumable-20261005.tar.gz.attempts.csv) preserve BPF code generation and native final-result comparisons. The resumable entry's `entry_context` policy is distinct from independent global-source admission. Ordinary callers and non-export members refuse because they cannot propagate suspension. Final-only native agreement does not establish intermediate source effects or safe restart after replacement. The [synthetic addresses](lk-cpp-resumable-20261005.tar.gz.synthetic-addresses.csv) are headerless symbol/hexadecimal-address host inputs from the [historical unit fixture](https://github.com/eunomia-bpf/ebpfos/blob/22e36a0b9/tools/componentizer/component_link/test-units.py), not native-image measurements.
 
-From [docs/history/toolchain-before-end-state/lk-native-routes/COORDINATION.md](../../../docs/history/toolchain-before-end-state/lk-native-routes/COORDINATION.md):
+The archive separately reruns the existing scalar L1 slot fixture in four-vCPU KVM. The [guest identity](lk-cpp-resumable-20261005.tar.gz.guest-scope.csv) is unchanged S Linux 7.1.8 #43 SMP PREEMPT, built with Clang/LLD 18.1.3; an earlier #41 prose label was incorrect. The [slot records](lk-cpp-resumable-20261005.tar.gz.slot-records.csv) and [measured scope](lk-cpp-resumable-20261005.tar.gz.measured-scope.csv) preserve accepted BTF, global scalar fixture members, reload epochs, replacement/rollback and sampled TSC timings. Cumulative loads are successive versions of the same fixture members, not new source coverage. Timings include bodies and clock/loop amortization; there is no isolated call overhead or resumable guest admission.
 
-> Actual C++ route/slot/loop controls, 224 host final-result cases, BPF codegen,
-> existing linker tests and P's 3,000 native cases pass. Resumable KVM remains
-> unmeasured. Existing scalar L1 fixture rerun: 2 active/6 cumulative programs,
-> 3 admitted/executed global fixture members, duplication 4/3, verifier 1,580 us
-> initial / 3,992 us all epochs; TSC body-inclusive medians 2.77/18.75/18.48 ns
-> native/owned/borrowed. BusyBox composed count/gain zero. Raw
-> `results/lk-cpp-resumable-20261005/`. Actual S kernel build is #43 (the previous
-> scalar run's raw console also says #43, correcting the earlier #41 label).
-> No removed generators were restored/called; full linked cohort and L1 typed
-> contract calls/publication remain open. This does not address M2's 843-root
-> unavailable-import cluster or establish a unified R running-count increase.
+Current assessment: the [resumable handoff](../toolchain-before-end-state/lk-native-routes/COORDINATION.md) distinguishes completed host resumable controls from that scalar guest rerun. The historical native L1 carrier and coexistence are retired today. The run supplies no complete contract-call publication, executed resumable Linux body, general switching guarantee, eBPF BusyBox boot or WK gain.
 
-Recorded command/input/tool observations:
+Storage, date, raw availability and freed allocation are in the [index](INDEX.md). Original extracts remain indexed alongside the named supplements. No compiler or guest was run for this data review.
 
-- `lk-cpp-resumable-20261005/units/controls.log`: !7 = !{!"Ubuntu clang version 18.1.3 (1ubuntu1)"}
-- `lk-cpp-resumable-20261005/units/controls.log`: !8 = distinct !DICompileUnit(language: DW_LANG_C11, file: !9, producer: "Ubuntu clang version 18.1.3 (1ubuntu1)", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)
-- `lk-cpp-resumable-20261005/units/controls.log`: !10 = distinct !DICompileUnit(language: DW_LANG_C11, file: !9, producer: "Ubuntu clang version 18.1.3 (1ubuntu1)", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)
-
-Observed results (source statements, including failed attempts):
-
-- `lk-cpp-resumable-20261005/units/controls.log`: component member address identity mismatch or unavailable: shared
-- `lk-cpp-resumable-20261005/units/controls.log`: component unit ABI mismatch: shared
-- `lk-cpp-resumable-20261005/before/other-steps.log`: opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/loops.so -passes=p-loop-steps,verify /workspaces/repository/.build/lk-component-linker/resumable/other-slot.bc -o /workspaces/repository/.build/lk-component-linker/resumable/other.bc
-- `lk-cpp-resumable-20261005/before/other-entry.log`: opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_entry.so -passes=ebpfos-route-entry,verify /workspaces/repository/.build/lk-component-linker/resumable/source.bc -o /workspaces/repository/.build/lk-component-linker/resumable/other-entry.bc
-- `lk-cpp-resumable-20261005/before/other-entry.log`: {"other":{"arguments":["i32"],"btf_func":12,"btf_proto":10,"entry":"ebpfos_function_entry","entry_calling_convention":0,"result":"i32","source_calling_convention":0}}
-- `lk-cpp-resumable-20261005.tar.gz:artifact-counts`: member_bytes=141086
-- `lk-cpp-resumable-20261005.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=4
-- `lk-cpp-resumable-20261005.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_1=1
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
-
-Inspection listed 92 regular files and read 80 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- lk-cpp-resumable-20261005/units/addresses.tsv: no unambiguous named header; cells retained by position, column meanings need review
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [lk-cpp-resumable-20261005.tar.gz.001.csv](lk-cpp-resumable-20261005.tar.gz.001.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
