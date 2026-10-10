@@ -23,21 +23,31 @@ are tested; PX2's later optional-BTF fallback remains a separate, static-context
 result. The [options and decisive control](../idioms/memory-model.md) and its
 adjacent CSV preserve that distinction; no new KVM run or extension is claimed.
 
+The earlier October 4 linker census met the same evidence distinction with cached R objects that omitted entry BTF, rather than losing it through fallback. [7b4086ed](https://github.com/eunomia-bpf/ebpfos/commit/7b4086ed) and its [whole census record](https://github.com/eunomia-bpf/ebpfos/blob/7b4086ed/experiments/lk-component-linker/STATUS.md#incremental-cohort-census-and-sixth-composed-source) report that some objects stock-loaded and were then refused by LK's member inspection. A diagnostic `load-only` mode reported `LK_OBJECT_ADMITTED`, closed the object, and performed no member inspection, sealing, publication or execution. Live components kept their member BTF checks. The paired thirteen-source probes reported 3/13 individual admissions versus 1/13 in complete linked objects, with no rejected members dropped and no source workload or call timing in those probes. Raw: `results/lk-cohort-fixed-20261004/`; the separate six-member composed package in that directory was a different experiment.
+
 ## Root cause
 
 libbpf’s optional BTF fallback changed the verification mode. The recorded writer lacked usable ownership metadata and rejected; the successful reader cases used caller-context checks.
+
+Inference from the [cached-object record](https://github.com/eunomia-bpf/ebpfos/blob/7b4086ed/experiments/lk-component-linker/STATUS.md#incremental-cohort-census-and-sixth-composed-source): a stock object load and a typed component/member admission answer different questions. A later inspection refusal cannot erase an already observed stock load, while a metadata-poor load cannot establish the absent member contracts. The report does not identify these cached loads as new optional-BTF failures.
 
 ## Options and trade-offs
 
 Keeping fallback supports ordinary programs with less metadata, but changes the question being tested. Requiring usable program BTF for a typed-contract experiment adds diagnostic effort and avoids attributing caller-context admission to global contracts. It supplies no new authority and does not justify weakening stock semantics. Performance comparisons must use the actual load mode.
 
+Requiring component metadata for every baseline would conflate a loader diagnostic with stock rejection. Counting ordinary loads as typed members would overstate what was checked. The [chosen load-only control](https://github.com/eunomia-bpf/ebpfos/blob/7b4086ed/experiments/lk-component-linker/STATUS.md#incremental-cohort-census-and-sixth-composed-source) retained the ordinary verdict while preserving component checks on live paths. This costs reporting and loader effort; it changes neither Linux bodies nor stock checking and supplies no runtime speed result. Today's [typed exports and admitted compiled bindings](../design.md) still require their actual contracts; diagnostic load-only results cannot replace them.
+
 ## Decision and rule location
 
 [AGENTS.md](../../AGENTS.md) owns honest verifier identity and failures; [design Safety](../design.md) owns typed memory safety. The diagnostic report must retain the BTF failure and actual verification mode.
 
+LK separated `LK_OBJECT_ADMITTED` from component `LK_ADMITTED` in the [October 4 repair](https://github.com/eunomia-bpf/ebpfos/commit/7b4086ed). [AGENTS.md](../../AGENTS.md) owns honest attribution, and [Design Loading and linking](../design.md) owns actual admitted entries and members. No historical baseline success is promoted to current execution.
+
 ## Notice it early
 
 Read libbpf’s BTF diagnostics and global-function records before counting the final load as a typed-contract result.
+
+Follow an object through stock load, metadata inspection, component admission and any publication separately. Check cached entry/member BTF and retain the stock verdict even if a later inspection fails. The [paired census](https://github.com/eunomia-bpf/ebpfos/blob/7b4086ed/experiments/lk-component-linker/STATUS.md#incremental-cohort-census-and-sixth-composed-source) also distinguishes complete objects from unknown transient loads during rollback.
 
 ## Related lessons
 

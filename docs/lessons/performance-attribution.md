@@ -20,23 +20,33 @@ The 2026-10-03 [70f9e6ab](https://github.com/eunomia-bpf/ebpfos/commit/70f9e6ab)
 
 Older setup-window, FUSE baseline, cache-policy and lifecycle comparisons belong to the [historical evaluation summary](historical-evaluation-harnesses.md). Their [published detailed review](https://github.com/eunomia-bpf/ebpfos/blob/4505a83a/docs/lessons/performance-attribution.md) retains the negative and mixed comparisons and the unmeasured causal claims. Those external ratios supplied no current compiler speed evidence; the kernel clocksource and compiled-body controls above remain separate.
 
+On October 4 [992db379](https://github.com/eunomia-bpf/ebpfos/commit/992db379) retained unstable clock-pair costs from earlier non-paravirtualized guests; their diagnostic clocksource was `tsc`, and the paravirtualized guest reported inter-CPU TSC skew. Its [whole source-call record](https://github.com/eunomia-bpf/ebpfos/blob/992db379/experiments/lk-component-linker/STATUS.md#measured-source-call-placement) then compared the original `is_mergeable_anon_vma` calls in two VMA callers on the same feature-config `kvm-clock` image, recording that clock before/after each phase. Instrumentation bracketed the source calls and a consecutive-clock control, preserving the helper body and negative/outlier samples. Corrected copy medians were 50/50 ns versus 1,170/960 ns through the historical L1 path. These estimates included helper work, argument/register setup and timer perturbation. After removing the unused helper export entry, [1fa79546](https://github.com/eunomia-bpf/ebpfos/blob/1fa79546/experiments/lk-component-linker/STATUS.md#entries-separated-from-internal-members) reported copy medians of 60/50 ns and two helper copies totaling 1,243 bytes versus one dynamic copy of 626 bytes. That corrected run retained one negative sample and all outliers. Raw: `results/lk-call-cost-20261004/{copy-kvm-clock,dynamic-kvm-clock}/` and `results/lk-entries-20261004/copy-kvm-clock/`.
+
 ## Root cause
 
 The 2026-10-06 [92ba0f9f longer-sample record](https://github.com/eunomia-bpf/ebpfos/blob/92ba0f9f/experiments/s-composed-perf/README.md#retain-longer-hpet-samples-and-their-raw-durations-2026-10-06) measured unchanged kernel, compiler entry and providers with 64 rather than eight checked sub-batches. The packed-bridge median changed 131.724→58.431 ns and pointer 63.375→55.620 ns; these were sampling changes, not code speedups. Per-ioctl CPU pinning stayed at 2,048/4,096 calls. All 31 post-warmup pairs, negative slopes, raw durations and watchdog timeouts remained; raw sums and derived invocation counts were checked. Three four-vCPU KVM guests completed. Evidence: `results/s-long-batches-20261006.tar.gz`; seven host format/consistency tests also reproduced old-format medians. Longer aggregate sampling narrowed ranges but left substantial noise. It cost measurement time rather than changing source fidelity or stock admission, and cannot turn nonadditive stage loops into a full-call cost decomposition.
 
 Inference: timer identity, ABI glue, compiler optimization and host scheduling can dominate the effect attributed to a lowering.
 
+The [timing record](https://github.com/eunomia-bpf/ebpfos/blob/992db379/experiments/lk-component-linker/STATUS.md#measured-source-call-placement) establishes unstable early clock controls and reported skew, but does not isolate their entire physical cause. Inference: subtracting a noisy clock-pair estimate can dominate a short helper measurement. The instrumented interval also includes source-body/setup work, so it cannot be relabelled as the cost of a call instruction.
+
 ## Options and trade-offs
 
 Microbenchmarks are cheap and isolate one mechanism, but can omit entry cost or compare different work. Same-source, same-machine end-to-end tests plus disassembly and actual timer configuration cost more effort and support P6. Reporting bounded distributions and confounders is honest; no new timer/provenance gate is required without a concrete measurement need. Stock admission and semantic fidelity remain separate prerequisites.
+
+Retaining all samples and pairing clock controls exposes noise; discarding negative corrections or outliers would conceal it. The [same-image kvm-clock comparison](https://github.com/eunomia-bpf/ebpfos/blob/992db379/experiments/lk-component-linker/STATUS.md#measured-source-call-placement) cost a feature-config build and 800 exact BusyBox commands per placement, with 4,000 samples. It preserved source calls and stock verification, but excluded twenty cached providers and used an image different from the canonical cohort. Copying was selected only for this measured helper, trading an extra source-body copy for lower observed call-plus-body latency. S's 13.4–14.1/141–149 ns values used different bodies/images/paths; single verification-time observations were also noisy. Today's [bound direct compiled calls](../design.md) require their own same-source measurements rather than inheriting costs from retired native L1 glue.
 
 ## Decision and rule location
 
 [Design Performance](../design.md) compares against the same Linux source; [AGENTS.md](../../AGENTS.md) requires honest real evidence.
 
+The [placement report](https://github.com/eunomia-bpf/ebpfos/blob/1fa79546/experiments/lk-component-linker/STATUS.md#entries-separated-from-internal-members) chose copies for the measured member and retained the unqualified raw samples; no choice for unmeasured members or full-cohort speedup was inferred. [Design Performance](../design.md) owns the current same-Linux comparison, and [AGENTS.md](../../AGENTS.md) owns honest evidence scope.
+
 ## Notice it early
 
 Inspect native and BPF disassembly, clocksource, caller glue, work per sample and timing spread before assigning a causal gain.
+
+Compare consecutive-clock controls with the measured interval and record the actual guest clocksource. Inspect negative corrections, outliers, helper work, setup and instrumentation before assigning a placement cost. Keep sampled commands separate from primary source-execution counts. [Source-call method and limits](https://github.com/eunomia-bpf/ebpfos/blob/992db379/experiments/lk-component-linker/STATUS.md#measured-source-call-placement).
 
 ## Related lessons
 
