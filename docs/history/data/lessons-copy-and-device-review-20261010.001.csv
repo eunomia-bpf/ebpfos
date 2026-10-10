@@ -1,0 +1,218 @@
+member,line_in_preview,record,key,value
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,summary.source,609e1b7badf4412fcac25c2324c9ed4af52a2682
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,summary.base,da868efc190c6ce0b310b9253dbf01af2f630031
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,summary.delta_commits,63
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,summary.parent_commits,6519
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,summary.era_commits,3461
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,summary.history_files,12258
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,summary.history_markdown,3259
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,summary.idiom_files,32
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,summary.design_changes,45
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,summary.delta_design_changes,0
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,summary.expanded_bytes_including_designs,6041031113
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,summary.changed_history_idiom_paths,60
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,records.length,12290
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs.length,45
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[0].commit,84d7786fcd7a4180c8c558034b4069d5f6130988
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[0].bytes,25043
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[0].exists,true
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[1].commit,6243b3af87a57b879b204394e93372459510eac5
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[1].bytes,23803
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[1].exists,true
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[2].commit,ce08e6a5cf1f0e183a512443a69e4ec90491c817
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[2].bytes,23652
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[2].exists,true
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[3].commit,3ef891ece9ef43d299a66229164aac654de5a4b5
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[3].bytes,22789
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[3].exists,true
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[4].commit,3ccb12e387022a4c52af38ec862849a12130eca8
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[4].bytes,22050
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[4].exists,true
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[5].commit,2b4ae4d7f7db1c9793aacd2015754cc0d883b9b2
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[5].bytes,21301
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[5].exists,true
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[6].commit,7a03732b5b286b4bc5c790713b3025f103f7a60a
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[6].bytes,17026
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[6].exists,true
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[7].commit,b741552c9b8cc7f1b5f9e035f8452dbef2c22e4b
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[7].bytes,15317
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[7].exists,true
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[8].commit,342f87467b5ad5f648a01952d6a6f5f705150290
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[8].bytes,12274
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[8].exists,true
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[9].commit,d26c66864c557549bb1934c0218b1bf000f0edf9
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[9].bytes,12090
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[9].exists,true
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[10].commit,4fc6ead13addfc3ff6a61d34c64148c3a3bde032
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[10].bytes,9466
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[10].exists,true
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[11].commit,c2f61029bb69ef5d146c1322e1b0605a69b0d923
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[11].bytes,23162
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[11].exists,true
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[12].commit,f21b7b53657e668993f73ec3f34d9ffc0e37f163
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[12].bytes,21305
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[12].exists,true
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[13].commit,11276922002b5b2c9c12688296fba8fa012a8aa8
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[13].bytes,20406
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[13].exists,true
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[14].commit,5ad06bb3e2511ffec8b9a4c37fe7550a0b287c04
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[14].bytes,20138
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[14].exists,true
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[15].commit,914c7349cf4017d12c6e1e3af0a9e406d661f422
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[15].bytes,19864
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[15].exists,true
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[16].commit,0a25d0552667ebc9aa46281a386863cad5534040
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[16].bytes,19861
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[16].exists,true
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[17].commit,8e61b2bbde083586395485d1ab195dc55679d1fa
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[17].bytes,19064
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[17].exists,true
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[18].commit,90b5ecb76a33e11cee1c0f3fa9c1685e9f868906
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[18].bytes,17998
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[18].exists,true
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[19].commit,369b8a7b03f81e6e21533a29d2b33fdb6fa64ca2
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[19].bytes,17866
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[19].exists,true
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[20].commit,90b0e7c9c0d423dc0edab11eb1a2e274c8e430fd
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[20].bytes,17865
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[20].exists,true
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[21].commit,bc7f51ea44667faf4b6132fd4a54b49a7c5d524d
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[21].bytes,17756
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[21].exists,true
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[22].commit,e764194333cc0a015b7eb3e5d2de92ea5e9d3238
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[22].bytes,17126
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[22].exists,true
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[23].commit,1997f434b10095e893aa660cc731d45262c11af4
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[23].bytes,15895
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[23].exists,true
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[24].commit,5835e09043a5a7799ae93cc6ee6d2d117151a649
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[24].bytes,14945
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[24].exists,true
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[25].commit,3ad21d2b52eb5641d9d2480e86bdec484906e916
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[25].bytes,14233
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[25].exists,true
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[26].commit,fe0445b2d7aa07d55c4e03200041ad34cd03bca6
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[26].bytes,12795
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[26].exists,true
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[27].commit,10322c0ba88804b0d1a52c74a54bc75cb3584da7
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[27].bytes,12879
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[27].exists,true
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[28].commit,a1afd7ce876532bd680c457f32a37cad46530c26
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[28].bytes,14369
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[28].exists,true
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[29].commit,52643a7eaff39b150dbd6ec11c09480b627df24e
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[29].bytes,12575
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[29].exists,true
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[30].commit,ab01173550624ac086f014f2f00dd7463e9caf9f
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[30].bytes,11736
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[30].exists,true
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[31].commit,446112ed6c675ee6c99b55659c210e9c97199009
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[31].bytes,11737
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[31].exists,true
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[32].commit,a3355f02df4135fdddfa1a49cca33b9eedb94e12
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[32].bytes,10587
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[32].exists,true
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[33].commit,bd4f4bf4f5b48acf18c792a9e144b899e0cbdaa1
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[33].bytes,10065
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[33].exists,true
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[34].commit,2c22453f63897fbbb1d607c30f1ec3fa21e32bfe
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[34].bytes,9552
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[34].exists,true
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[35].commit,ceac5b206f258ca4aa051cda637c82a0aa9fad58
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[35].bytes,4866
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[35].exists,true
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[36].commit,e83b68e5ff7a277b3e5b2e5473e6a9b65375c9d6
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[36].bytes,4547
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[36].exists,true
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[37].commit,cc08ab005963cfcec43128773bf779e22f97c959
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[37].bytes,4296
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[37].exists,true
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[38].commit,1e9d979e8551a4d57a5ac97a614d21a1f4d794b7
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[38].bytes,0
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[38].exists,false
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[39].commit,d8a39e530d59a78f70c4697f10854d95335fd766
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[39].bytes,8720
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[39].exists,true
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[40].commit,45d2f0f0c145d39121006669fb2ea4196eeb7940
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[40].bytes,8522
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[40].exists,true
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[41].commit,8c26e08fa1a58ef815db37163c005e87a944b3be
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[41].bytes,6180
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[41].exists,true
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[42].commit,623fcce6346cf37d8d6477c8abad3dd59dfed98d
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[42].bytes,6157
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[42].exists,true
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[43].commit,79d7dd9ce82c7f3dc570126d268800f1baa37262
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[43].bytes,5823
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[43].exists,true
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[44].commit,179e642a7bdce118edd28ad2df8c7d8180caf7bf
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[44].bytes,5807
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,designs[44].exists,true
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,chronology.length,6519
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology.length,63
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[0],86797731422ba4358216c78db123248c2b4a7deb 2026-10-10 docs: record workload result collisions and rule consolidation
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[1],c2f58d24edd7ee636a5377a0f31508179a547e9e 2026-10-10 docs(data): record resolved archive retirement and native completion measurements
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[2],a6273a78c6daad6a752ec62101a8d5cbfd5dd6f8 2026-10-10 proto: measure explicit zero checks before bounded loop exits
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[3],b58bd6793e91f55a63fd5a1e11cd1a046cd99556 2026-10-10 docs: checkpoint September 25 problem and evidence audit
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[4],a20e68bc6167edd1267ca462a336a53fff9e51a9 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[5],94b4ebdd2332a6feca8e7b23245defd2018e6bbe 2026-10-10 docs(data): recover static-call correction snapshots and table outcomes
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[6],f5c5badaba2091b660be71d13dc950c66f571487 2026-10-10 docs(history): retain fixture parse and guest outcome evidence for October era
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[7],53f8bcca0e88ac2256378e137a142b126c012f83 2026-10-10 docs: separate prefix-aware failure applicability from atomic semantics
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[8],5e96765e2d78cfa5f2c987d1c4455873d42f1a8d 2026-10-10 Describe whole-word integer records with the physical BTF ABI
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[9],f79ba2c5c161c47d6c65bcbe0e810fc995c8a0f3 2026-10-10 docs(lessons): cite recovered cold compiler build failure and control scope
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[10],710e73a4249b55bd308b73df7ea8f5c5d68a8e06 2026-10-10 docs(data): record 1 retained runs through 2026-10-10
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[11],13368b452f037e2745f4f31cea43e3b53d40927f 2026-10-10 docs(data): record cleanup of 2 published raw entries
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[12],5c50da080259f60535ed5490276626db9dc78797 2026-10-10 docs: complete union trust and prepared native-oracle lessons
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[13],d4c9a11c61c664e59560faa34bcc9e64bfcf5223 2026-10-10 docs(lessons): preserve streamed and quoted CSV records in readback
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[14],1c20322afd4c68805ae3c4589932c344cbfc939f 2026-10-10 docs(history): record complete review of recovered October era analyses
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[15],5fe757827ef5cf83ff62f761f06fa853a5037315 2026-10-10 docs(data): retire static-call correction raw after all extracts publish
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[16],7b471c0e9d3b683f139a1957e63b8f31b0387aed 2026-10-10 docs: retain store-control chronology and correct the current lifetime boundary
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[17],74e2d516cd4893678635179da940df2bc306349c 2026-10-10 docs: distinguish arena cast directions and arithmetic evidence
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[18],a16e563f6fdfce0c2ade7540bb62535bab5a9fe5 2026-10-10 docs(data): record 1 retained runs through 2026-10-10
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[19],9e6744fb7d6c60453df9e47ca6a67a7d83bfeae7 2026-10-10 docs(data): record cleanup of 1 published raw entries
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[20],64b31ddc3665a0f8016fba6f2faa6f2be4687f54 2026-10-10 docs(data): index static-call snapshots and raw retirement
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[21],8fe508e94f793faa777013600b94f18c63cfc3ac 2026-10-10 docs: separate loop convergence from termination and frame safety
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[22],657b6b4b916d230a006ab44cd73d619f8dbb287b 2026-10-10 docs(data): record newly aged source-effect raw retirement
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[23],b617b728c5bdf3cf4329440c4804d2cd352110b3 2026-10-10 SC: withhold operand-only operation effect summary
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[24],4849178b3c5fd8d45e776de1e18c63efc95a6875 2026-10-10 docs: complete invalidation position and remote completion-order lessons
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[25],b7333b3fd6f3f1189f51e9431dbcb52e40ab3373 2026-10-10 docs: separate host BPF setup from call-depth and guest verdicts
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[26],1dc570fb6ee74e172d535bba7680e6aed7a217dc 2026-10-10 docs: separate retry address semantics from pinned-file lifetime
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[27],d00f0aeb3c14ccaf90ff696cf46b8889edec014e 2026-10-10 proto: separate PCI DMA doorbell receipt from completion
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[28],f452ab4da3fe8394e15b64fe24fb91a2520eee91 2026-10-10 docs: bound stack-link extensions and canonical scalar execution
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[29],6aef09b53baebd2175c903add28a5e6548e57868 2026-10-10 docs(data): record 4 retained runs through 2026-10-10
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[30],43f78b8a7e25b962d20a50ecc6fe7e50b26a4540 2026-10-10 docs(data): record 1 retained runs through 2026-10-10
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[31],791d271249835767591a349022012709258898f3 2026-10-10 docs: update era-end coordinate evidence and open problem statuses
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[32],3aa89aa4fddc14fb565305906eaa106389fc7df2 2026-10-10 proto: compare captured bounds with prechecked loop exits in stock KVM
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[33],fcaa13915f152afba6ed463219d967e6ac721f01 2026-10-10 docs: complete pre-October era-end problem reading checkpoint
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[34],9dd6fd15dc0c51de0c577e4af545589ced52cf93 2026-10-10 docs(data): recover saved assembly-binding graph and outcome fields
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[35],f7fe461f768c481201366a1583b45a365c0b8586 2026-10-10 docs: complete empty-loop entry and code-shape lesson
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[36],585808a2073df168205b6ae9dcdda023c07feed0 2026-10-10 docs(data): retire published assembly-bindings raw evidence
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[37],8485afb5d32c7ff762bb7a7d988c469f2eb356e3 2026-10-10 docs(data): resolve archived virtio-net route table schemas
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[38],f656a8766ae0c3e8fc6148845e598e514977ecf1 2026-10-10 docs(data): record cleanup of 1 published raw entries
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[39],a7e30090db7c0003f8a5a5e53071aa760ba214e0 2026-10-10 docs(data): index assembly-bindings extracts and retirement
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[40],66ec537f3ac7de4fbe7b7557f0d3dd1d207b0df9 2026-10-10 docs(data): condense following-paths records before retirement
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[41],8e031f46bbdb2151dda4ec56c007496b5028e883 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[42],3c71bfa08bffa2eb242d8bc760a3804b00c06d0a 2026-10-10 docs(data): record cleanup of 2 published raw entries
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[43],f8e24cba2462878dc4f79af316c9bbf6309d603c 2026-10-10 docs: retain October 2 guest success record mismatch
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[44],c3749975782cfcfcdf50e15ba2069bc750c9be97 2026-10-10 docs(data): link following-paths records to published retirement
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[45],c4fac6e726020896fa11f0267a59a12d7fc7e03a 2026-10-10 docs(plan): record M2 evidence retirement through 09:54 UTC
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[46],1770e274925225a71f7f77785f96175ff930a202 2026-10-10 docs: separate repeated timing annotations from report size
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[47],12a66eef217ba9d7466b4998f68c3a342910f740 2026-10-10 PX1: measure native user copy across mapping replacement
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[48],57d55c55c74e6003d964bf54a0622c527b491384 2026-10-10 docs: restore four current completion and loop index lines
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[49],67df402aaf3c9899c97ee88e36bcc8cecca534cc 2026-10-10 docs: distinguish modeled cleanup from real two-role retry
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[50],286ced89ebcca863e7b0b326d57475bdc89c59a9 2026-10-10 docs(data): retain nested guest DMA observations in extracts
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[51],93552adcd25d13373337bea014ba4dbcc3d0d54d 2026-10-10 docs: record complete October runtime revision review
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[52],5954436bed73be9a9ac51835f68dec4c1fbba97e 2026-10-10 proto: measure DMA reprogramming while the original transfer is active
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[53],1e9773d90d507784886fff7806a9bb82c601c94c 2026-10-10 docs: publish lifetime and ordering review with check data
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[54],e72e221727e58311da9e8b871df897d4316a0dcc 2026-10-10 docs(data): recover named tree replay table schemas
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[55],61dcf8e6fc8576d1e33be90c469e9101f41d6b4d 2026-10-10 docs(data): preserve new run scope and JSON log outcomes
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[56],5bf45c12e5151297231977c54a150b6770eba52f 2026-10-10 docs(data): retire published tree replay archives
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[57],486549c1241b14357e1380599f3e9beed76d2cdd 2026-10-10 docs: bring lessons lane status to the lifetime review cut
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[58],d532a557fb1cbad302a80cac5efa54b02e4f1616 2026-10-10 docs(data): index named tree replay extracts and raw retirement
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[59],6eaeb7ef42353224fa06554817e4ccad6edcab6a 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[60],b289b4301250a6089fa230f0bc96d19f4316b1ce 2026-10-10 docs(data): record cleanup of 1 published raw entries
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[61],d50f8130609447d536bfd77c4b02bd3965ba79dd 2026-10-10 docs: recover August target types and BPF build dependencies
+lessons-copy-and-device-review-20261010/source-inventory.json.gz,0,json,delta_chronology[62],609e1b7badf4412fcac25c2324c9ed4af52a2682 2026-10-10 SC: retain scoped tracepoint sentinel span refusals
+lessons-copy-and-device-review-20261010:artifact-counts,0,json,regular_files,1
+lessons-copy-and-device-review-20261010:artifact-counts,0,json,member_bytes,727986
+lessons-copy-and-device-review-20261010:artifact-counts,0,json,extensions..gz,1
