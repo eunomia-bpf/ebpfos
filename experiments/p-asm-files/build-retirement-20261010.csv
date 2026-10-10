@@ -1,0 +1,18 @@
+path,allocated_bytes,action,reason
+.build/p-btc-kernel-20261010,96878592,removed,completed intermediate build; current 77-descriptor handoff retained
+.build/p-local-carry-kernel-20261010,96878592,removed,completed intermediate build; current 77-descriptor handoff retained
+.build/p-movzx-image-20261009,85749760,removed,completed intermediate build; current 77-descriptor handoff retained
+.build/p-msr-default-oracle-20261009,3375104,removed,completed intermediate build; current 77-descriptor handoff retained
+.build/p-ntstore-kernel-20261010,97112064,removed,completed intermediate build; current 77-descriptor handoff retained
+.build/p-port-kernel-20261010,96985088,removed,completed intermediate build; current 77-descriptor handoff retained
+.build/p-prefetch-image-20261009,85827584,removed,completed intermediate build; current 77-descriptor handoff retained
+.build/p-rdmsr-admission-20261009,85909504,removed,completed intermediate build; current 77-descriptor handoff retained
+.build/p-rdmsr-native-20261009,3379200,removed,completed intermediate build; current 77-descriptor handoff retained
+.build/p-rep-word-kernel-20261010,97148928,removed,completed intermediate build; current 77-descriptor handoff retained
+.build/p-rng-kernel-20261010,96874496,removed,completed intermediate build; current 77-descriptor handoff retained
+.build/p-store-image-20261009,85573632,removed,completed intermediate build; current 77-descriptor handoff retained
+.build/p-stream-image-20261009,85659648,removed,completed intermediate build; current 77-descriptor handoff retained
+.build/p-wrmsr-measured-20261009,85983232,removed,completed intermediate build; current 77-descriptor handoff retained
+.build/p-wrmsr-native-20261009,3375104,removed,completed intermediate build; current 77-descriptor handoff retained
+.build/p-canonical-kops-20261010,72491008,retained,WK handoff image/library
+.build/p-string-port-kernel-20261010,86675456,retained,assembly source objects used by preparation

@@ -5,6 +5,12 @@ Completed WK `162136`: **13,964/20,965 compiled; 2,910 own-body admitted;
 Execution rows compare native/BPF separately in KVM. Retired CPU arrays violate design;
 U owns routing.
 
+Build cleanup, 2026-10-10: [path/size CSV](build-retirement-20261010.csv)
+records fifteen completed intermediate builds removed, releasing 1,106,710,528
+allocated bytes. Older retention statements below are historical; only the
+77-descriptor WK handoff and assembled-source object build remain. No canonical
+input, raw result, compiler rule or admission count changed.
+
 | Rule | Functions newly admitted | Differential test |
 |---|---|---|
 | Completed WK `162136` checks of all selected assembly bodies | **0 new admissions, 0 losses** versus the eight named admissions in the retained WK `132432` extract. 120 selected: 29 lifted/47 aliases/44 unavailable; **28/29 compile, 8 admitted, 5 rejected, 15 not checked, 1 not compiled**. SHA-RORX retains the 512-byte stack failure | Existing family evidence below; no new execution or compiler rule |
