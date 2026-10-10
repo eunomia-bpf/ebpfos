@@ -1,0 +1,181 @@
+member,line_in_preview,record,key,value
+r-function-route-20261003/kernel-build.log,66,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#2)
+r-function-route-20261003/live/qemu-exit-code.txt,1,observation,text,host stopped halted guest after result marker
+r-function-route-20261003/live/console.log,13,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #2 SMP PREEMPT Sat Oct  3 07:36:31 UTC 2026"
+r-function-route-20261003/live/console.log,15,observation,text,Command line: console=ttyS0 panic=-1 init=/init full
+r-function-route-20261003/live/console.log,15,field,console,ttyS0
+r-function-route-20261003/live/console.log,15,field,panic,-1
+r-function-route-20261003/live/console.log,15,field,init,/init
+r-function-route-20261003/live/console.log,49,observation,text,last_pfn = 0xbffe0 max_arch_pfn = 0x400000000
+r-function-route-20261003/live/console.log,161,observation,text,Kernel command line: console=ttyS0 panic=-1 init=/init full
+r-function-route-20261003/live/console.log,161,field,console,ttyS0
+r-function-route-20261003/live/console.log,161,field,panic,-1
+r-function-route-20261003/live/console.log,161,field,init,/init
+r-function-route-20261003/live/console.log,167,observation,text,printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+r-function-route-20261003/live/console.log,177,observation,text,"SLUB: HWalign=64, Order=0-1, MinObjects=0, CPUs=4, Nodes=1"
+r-function-route-20261003/live/console.log,177,field,HWalign,"64,"
+r-function-route-20261003/live/console.log,177,field,Order,"0-1,"
+r-function-route-20261003/live/console.log,177,field,MinObjects,"0,"
+r-function-route-20261003/live/console.log,177,field,CPUs,"4,"
+r-function-route-20261003/live/console.log,177,field,Nodes,1
+r-function-route-20261003/live/console.log,185,observation,text,rcu: 	RCU restricting CPUs from NR_CPUS=8 to nr_cpu_ids=4.
+r-function-route-20261003/live/console.log,185,field,NR_CPUS,8
+r-function-route-20261003/live/console.log,185,field,nr_cpu_ids,4.
+r-function-route-20261003/live/console.log,195,observation,text,"rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4"
+r-function-route-20261003/live/console.log,195,field,rcu_fanout_leaf,"16,"
+r-function-route-20261003/live/console.log,195,field,nr_cpu_ids,4
+r-function-route-20261003/live/console.log,197,observation,text,RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+r-function-route-20261003/live/console.log,197,field,rcu_task_cb_adjust,1
+r-function-route-20261003/live/console.log,197,field,rcu_task_cpu_ids,4.
+r-function-route-20261003/live/console.log,199,observation,text,RCU Tasks Rude: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+r-function-route-20261003/live/console.log,199,field,rcu_task_cb_adjust,1
+r-function-route-20261003/live/console.log,199,field,rcu_task_cpu_ids,4.
+r-function-route-20261003/live/console.log,217,observation,text,..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+r-function-route-20261003/live/console.log,217,field,vector,0x30
+r-function-route-20261003/live/console.log,217,field,apic1,0
+r-function-route-20261003/live/console.log,217,field,pin1,2
+r-function-route-20261003/live/console.log,217,field,apic2,-1
+r-function-route-20261003/live/console.log,217,field,pin2,-1
+r-function-route-20261003/live/console.log,227,observation,text,"Calibrating delay loop (skipped), value calculated using timer frequency.. 4397.07 BogoMIPS (lpj=8794156)"
+r-function-route-20261003/live/console.log,227,field,lpj,8794156)
+r-function-route-20261003/live/console.log,319,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-function-route-20261003/live/console.log,323,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-function-route-20261003/live/console.log,335,observation,text,workingset: timestamp_bits=62 (anon: 58) max_order=20 bucket_order=0 (anon: 0)
+r-function-route-20261003/live/console.log,335,field,timestamp_bits,62
+r-function-route-20261003/live/console.log,335,field,max_order,20
+r-function-route-20261003/live/console.log,335,field,bucket_order,0
+r-function-route-20261003/live/console.log,341,observation,text,"serial8250: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
+r-function-route-20261003/live/console.log,377,observation,text,FUNCTION_ROUTE_ADMITTED program=ebpfos_function_entry
+r-function-route-20261003/live/console.log,377,field,program,ebpfos_function_entry
+r-function-route-20261003/live/console.log,383,observation,text,FUNCTION_ROUTE_STATS compiled=43 fallback=42 epoch=1 provider=2
+r-function-route-20261003/live/console.log,383,field,compiled,43
+r-function-route-20261003/live/console.log,383,field,fallback,42
+r-function-route-20261003/live/console.log,383,field,epoch,1
+r-function-route-20261003/live/console.log,383,field,provider,2
+r-function-route-20261003/live/console.log,385,observation,text,FUNCTION_ROUTE_PASS compiled=43 native_fallback=42
+r-function-route-20261003/live/console.log,385,field,compiled,43
+r-function-route-20261003/live/console.log,385,field,native_fallback,42
+r-function-route-20261003/live/console.log,387,observation,text,EBPFOS_ISA_DEBUG_EXIT status=0
+r-function-route-20261003/live/console.log,387,field,status,0
+r-function-route-20261003/live/console.log,389,observation,text,EBPFOS_ISA_DEBUG_EXIT_UNAVAILABLE errno=38
+r-function-route-20261003/live/console.log,389,field,errno,38
+r-function-route-20261003/live/guest-result.txt,1,observation,text,marker=FUNCTION_ROUTE_PASS second=4
+r-function-route-20261003/live/guest-result.txt,1,field,marker,FUNCTION_ROUTE_PASS
+r-function-route-20261003/live/guest-result.txt,1,field,second,4
+r-function-route-20261003/admit-only/qemu-exit-code.txt,1,observation,text,host stopped halted guest after result marker
+r-function-route-20261003/admit-only/console.log,14,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Fri Oct  2 19:40:21 UTC 2026"
+r-function-route-20261003/admit-only/console.log,16,observation,text,Command line: console=ttyS0 panic=-1 init=/init admit-only
+r-function-route-20261003/admit-only/console.log,16,field,console,ttyS0
+r-function-route-20261003/admit-only/console.log,16,field,panic,-1
+r-function-route-20261003/admit-only/console.log,16,field,init,/init
+r-function-route-20261003/admit-only/console.log,48,observation,text,last_pfn = 0xbffe0 max_arch_pfn = 0x400000000
+r-function-route-20261003/admit-only/console.log,160,observation,text,Kernel command line: console=ttyS0 panic=-1 init=/init admit-only
+r-function-route-20261003/admit-only/console.log,160,field,console,ttyS0
+r-function-route-20261003/admit-only/console.log,160,field,panic,-1
+r-function-route-20261003/admit-only/console.log,160,field,init,/init
+r-function-route-20261003/admit-only/console.log,166,observation,text,printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+r-function-route-20261003/admit-only/console.log,176,observation,text,"SLUB: HWalign=64, Order=0-1, MinObjects=0, CPUs=4, Nodes=1"
+r-function-route-20261003/admit-only/console.log,176,field,HWalign,"64,"
+r-function-route-20261003/admit-only/console.log,176,field,Order,"0-1,"
+r-function-route-20261003/admit-only/console.log,176,field,MinObjects,"0,"
+r-function-route-20261003/admit-only/console.log,176,field,CPUs,"4,"
+r-function-route-20261003/admit-only/console.log,176,field,Nodes,1
+r-function-route-20261003/admit-only/console.log,184,observation,text,rcu: 	RCU restricting CPUs from NR_CPUS=8 to nr_cpu_ids=4.
+r-function-route-20261003/admit-only/console.log,184,field,NR_CPUS,8
+r-function-route-20261003/admit-only/console.log,184,field,nr_cpu_ids,4.
+r-function-route-20261003/admit-only/console.log,194,observation,text,"rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4"
+r-function-route-20261003/admit-only/console.log,194,field,rcu_fanout_leaf,"16,"
+r-function-route-20261003/admit-only/console.log,194,field,nr_cpu_ids,4
+r-function-route-20261003/admit-only/console.log,196,observation,text,RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+r-function-route-20261003/admit-only/console.log,196,field,rcu_task_cb_adjust,1
+r-function-route-20261003/admit-only/console.log,196,field,rcu_task_cpu_ids,4.
+r-function-route-20261003/admit-only/console.log,198,observation,text,RCU Tasks Rude: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+r-function-route-20261003/admit-only/console.log,198,field,rcu_task_cb_adjust,1
+r-function-route-20261003/admit-only/console.log,198,field,rcu_task_cpu_ids,4.
+r-function-route-20261003/admit-only/console.log,216,observation,text,..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+r-function-route-20261003/admit-only/console.log,216,field,vector,0x30
+r-function-route-20261003/admit-only/console.log,216,field,apic1,0
+r-function-route-20261003/admit-only/console.log,216,field,pin1,2
+r-function-route-20261003/admit-only/console.log,216,field,apic2,-1
+r-function-route-20261003/admit-only/console.log,216,field,pin2,-1
+r-function-route-20261003/admit-only/console.log,226,observation,text,"Calibrating delay loop (skipped), value calculated using timer frequency.. 4392.28 BogoMIPS (lpj=8784572)"
+r-function-route-20261003/admit-only/console.log,226,field,lpj,8784572)
+r-function-route-20261003/admit-only/console.log,318,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-function-route-20261003/admit-only/console.log,322,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-function-route-20261003/admit-only/console.log,334,observation,text,workingset: timestamp_bits=62 (anon: 58) max_order=20 bucket_order=0 (anon: 0)
+r-function-route-20261003/admit-only/console.log,334,field,timestamp_bits,62
+r-function-route-20261003/admit-only/console.log,334,field,max_order,20
+r-function-route-20261003/admit-only/console.log,334,field,bucket_order,0
+r-function-route-20261003/admit-only/console.log,340,observation,text,"serial8250: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
+r-function-route-20261003/admit-only/console.log,374,observation,text,FUNCTION_ROUTE_ADMITTED program=ebpfos_function_entry
+r-function-route-20261003/admit-only/console.log,374,field,program,ebpfos_function_entry
+r-function-route-20261003/admit-only/console.log,376,observation,text,EBPFOS_ISA_DEBUG_EXIT status=0
+r-function-route-20261003/admit-only/console.log,376,field,status,0
+r-function-route-20261003/admit-only/console.log,378,observation,text,EBPFOS_ISA_DEBUG_EXIT_UNAVAILABLE errno=38
+r-function-route-20261003/admit-only/console.log,378,field,errno,38
+r-function-route-20261003/admit-only/guest-result.txt,1,observation,text,marker=EBPFOS_ISA_DEBUG_EXIT status=0 second=4
+r-function-route-20261003/admit-only/guest-result.txt,1,field,marker,EBPFOS_ISA_DEBUG_EXIT
+r-function-route-20261003/admit-only/guest-result.txt,1,field,status,0
+r-function-route-20261003/admit-only/guest-result.txt,1,field,second,4
+r-function-route-20261003/kvm-test.log,13,observation,text,New value: CONFIG_BPF_SYSCALL=y
+r-function-route-20261003/kvm-test.log,13,field,CONFIG_BPF_SYSCALL,y
+r-function-route-20261003/kvm-test.log,17,observation,text,New value: CONFIG_BPF_JIT=y
+r-function-route-20261003/kvm-test.log,17,field,CONFIG_BPF_JIT,y
+r-function-route-20261003/kvm-test.log,21,observation,text,New value: CONFIG_USERFAULTFD=y
+r-function-route-20261003/kvm-test.log,21,field,CONFIG_USERFAULTFD,y
+r-function-route-20261003/kvm-test.log,25,observation,text,New value: CONFIG_DEBUG_INFO_DWARF_TOOLCHAIN_DEFAULT=y
+r-function-route-20261003/kvm-test.log,25,field,CONFIG_DEBUG_INFO_DWARF_TOOLCHAIN_DEFAULT,y
+r-function-route-20261003/kvm-test.log,29,observation,text,Previous value: CONFIG_ACPI_VIDEO=y
+r-function-route-20261003/kvm-test.log,29,field,CONFIG_ACPI_VIDEO,y
+r-function-route-20261003/kvm-test.log,33,observation,text,Previous value: CONFIG_IPV6=y
+r-function-route-20261003/kvm-test.log,33,field,CONFIG_IPV6,y
+r-function-route-20261003/kvm-test.log,37,observation,text,Previous value: CONFIG_NETFILTER=y
+r-function-route-20261003/kvm-test.log,37,field,CONFIG_NETFILTER,y
+r-function-route-20261003/kvm-test.log,41,observation,text,Previous value: CONFIG_WIRELESS=y
+r-function-route-20261003/kvm-test.log,41,field,CONFIG_WIRELESS,y
+r-function-route-20261003/kvm-test.log,45,observation,text,Previous value: CONFIG_CFG80211=y
+r-function-route-20261003/kvm-test.log,45,field,CONFIG_CFG80211,y
+r-function-route-20261003/kvm-test.log,49,observation,text,Previous value: CONFIG_ETHERNET=y
+r-function-route-20261003/kvm-test.log,49,field,CONFIG_ETHERNET,y
+r-function-route-20261003/kvm-test.log,53,observation,text,Previous value: CONFIG_WLAN=y
+r-function-route-20261003/kvm-test.log,53,field,CONFIG_WLAN,y
+r-function-route-20261003/kvm-test.log,57,observation,text,Previous value: CONFIG_INPUT_JOYSTICK=y
+r-function-route-20261003/kvm-test.log,57,field,CONFIG_INPUT_JOYSTICK,y
+r-function-route-20261003/kvm-test.log,61,observation,text,Previous value: CONFIG_INPUT_TABLET=y
+r-function-route-20261003/kvm-test.log,61,field,CONFIG_INPUT_TABLET,y
+r-function-route-20261003/kvm-test.log,65,observation,text,Previous value: CONFIG_INPUT_TOUCHSCREEN=y
+r-function-route-20261003/kvm-test.log,65,field,CONFIG_INPUT_TOUCHSCREEN,y
+r-function-route-20261003/kvm-test.log,69,observation,text,Previous value: CONFIG_AGP=y
+r-function-route-20261003/kvm-test.log,69,field,CONFIG_AGP,y
+r-function-route-20261003/kvm-test.log,73,observation,text,Previous value: CONFIG_DRM=y
+r-function-route-20261003/kvm-test.log,73,field,CONFIG_DRM,y
+r-function-route-20261003/kvm-test.log,77,observation,text,Previous value: CONFIG_SOUND=y
+r-function-route-20261003/kvm-test.log,77,field,CONFIG_SOUND,y
+r-function-route-20261003/kvm-test.log,81,observation,text,Previous value: CONFIG_HID=y
+r-function-route-20261003/kvm-test.log,81,field,CONFIG_HID,y
+r-function-route-20261003/kvm-test.log,85,observation,text,Previous value: CONFIG_USB_SUPPORT=y
+r-function-route-20261003/kvm-test.log,85,field,CONFIG_USB_SUPPORT,y
+r-function-route-20261003/kvm-test.log,174,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#57)
+r-function-route-20261003/kvm-test.log,177,observation,text,image=/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage vmlinux=/workspaces/repository/.build/kvm-test-kernel-x86_64/vmlinux
+r-function-route-20261003/kvm-test.log,177,field,image,/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+r-function-route-20261003/kvm-test.log,177,field,vmlinux,/workspaces/repository/.build/kvm-test-kernel-x86_64/vmlinux
+r-function-route-20261003/kvm-test.log,179,observation,text,PASS runtime-control raw=/workspaces/repository/results/kvm-test-20261003T073848Z/runtime-control.log
+r-function-route-20261003/kvm-test.log,179,field,raw,/workspaces/repository/results/kvm-test-20261003T073848Z/runtime-control.log
+r-function-route-20261003/kvm-test.log,180,observation,text,PASS component-call raw=/workspaces/repository/results/kvm-test-20261003T073848Z/component-call.log
+r-function-route-20261003/kvm-test.log,180,field,raw,/workspaces/repository/results/kvm-test-20261003T073848Z/component-call.log
+r-function-route-20261003/kvm-test.log,181,observation,text,PASS component-call-nontail raw=/workspaces/repository/results/kvm-test-20261003T073848Z/component-call-nontail.log
+r-function-route-20261003/kvm-test.log,181,field,raw,/workspaces/repository/results/kvm-test-20261003T073848Z/component-call-nontail.log
+r-function-route-20261003/kvm-test.log,182,observation,text,PASS component-call-noop raw=/workspaces/repository/results/kvm-test-20261003T073848Z/component-call-noop.log
+r-function-route-20261003/kvm-test.log,182,field,raw,/workspaces/repository/results/kvm-test-20261003T073848Z/component-call-noop.log
+r-function-route-20261003/kvm-test.log,183,observation,text,PASS component-two-role raw=/workspaces/repository/results/kvm-test-20261003T073848Z/component-two-role.log
+r-function-route-20261003/kvm-test.log,183,field,raw,/workspaces/repository/results/kvm-test-20261003T073848Z/component-two-role.log
+r-function-route-20261003/kvm-test.log,184,observation,text,PASS component-two-role-runtime raw=/workspaces/repository/results/kvm-test-20261003T073848Z/component-two-role-runtime.log
+r-function-route-20261003/kvm-test.log,184,field,raw,/workspaces/repository/results/kvm-test-20261003T073848Z/component-two-role-runtime.log
+r-function-route-20261003/kvm-test.log,185,observation,text,PASS component-replace raw=/workspaces/repository/results/kvm-test-20261003T073848Z/component-replace.log
+r-function-route-20261003/kvm-test.log,185,field,raw,/workspaces/repository/results/kvm-test-20261003T073848Z/component-replace.log
+r-function-route-20261003/kvm-test.log,186,observation,text,PASS component-multimap-lease raw=/workspaces/repository/results/kvm-test-20261003T073848Z/component-multimap-lease.log
+r-function-route-20261003/kvm-test.log,186,field,raw,/workspaces/repository/results/kvm-test-20261003T073848Z/component-multimap-lease.log
+r-function-route-20261003/kvm-test.log,187,observation,text,PASS component-irq-admission raw=/workspaces/repository/results/kvm-test-20261003T073848Z/component-irq-admission.log
+r-function-route-20261003/kvm-test.log,187,field,raw,/workspaces/repository/results/kvm-test-20261003T073848Z/component-irq-admission.log
+r-function-route-20261003/kvm-test.log,188,observation,text,PASS component-native-drain raw=/workspaces/repository/results/kvm-test-20261003T073848Z/component-native-drain.log
+r-function-route-20261003/kvm-test.log,188,field,raw,/workspaces/repository/results/kvm-test-20261003T073848Z/component-native-drain.log

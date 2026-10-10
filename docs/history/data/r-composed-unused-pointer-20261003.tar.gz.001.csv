@@ -1,0 +1,286 @@
+member,line_in_preview,record,key,value
+r-composed-unused-pointer-20261003/five/console.log,14,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #15 SMP PREEMPT Sat Oct  3 19:25:43 UTC 2026"
+r-composed-unused-pointer-20261003/five/console.log,16,observation,text,Command line: console=ttyS0 panic=-1 init=/init
+r-composed-unused-pointer-20261003/five/console.log,16,field,console,ttyS0
+r-composed-unused-pointer-20261003/five/console.log,16,field,panic,-1
+r-composed-unused-pointer-20261003/five/console.log,16,field,init,/init
+r-composed-unused-pointer-20261003/five/console.log,48,observation,text,last_pfn = 0xbffe0 max_arch_pfn = 0x400000000
+r-composed-unused-pointer-20261003/five/console.log,160,observation,text,Kernel command line: console=ttyS0 panic=-1 init=/init
+r-composed-unused-pointer-20261003/five/console.log,160,field,console,ttyS0
+r-composed-unused-pointer-20261003/five/console.log,160,field,panic,-1
+r-composed-unused-pointer-20261003/five/console.log,160,field,init,/init
+r-composed-unused-pointer-20261003/five/console.log,164,observation,text,printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+r-composed-unused-pointer-20261003/five/console.log,174,observation,text,"SLUB: HWalign=64, Order=0-1, MinObjects=0, CPUs=4, Nodes=1"
+r-composed-unused-pointer-20261003/five/console.log,174,field,HWalign,"64,"
+r-composed-unused-pointer-20261003/five/console.log,174,field,Order,"0-1,"
+r-composed-unused-pointer-20261003/five/console.log,174,field,MinObjects,"0,"
+r-composed-unused-pointer-20261003/five/console.log,174,field,CPUs,"4,"
+r-composed-unused-pointer-20261003/five/console.log,174,field,Nodes,1
+r-composed-unused-pointer-20261003/five/console.log,182,observation,text,rcu: 	RCU restricting CPUs from NR_CPUS=8 to nr_cpu_ids=4.
+r-composed-unused-pointer-20261003/five/console.log,182,field,NR_CPUS,8
+r-composed-unused-pointer-20261003/five/console.log,182,field,nr_cpu_ids,4.
+r-composed-unused-pointer-20261003/five/console.log,192,observation,text,"rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4"
+r-composed-unused-pointer-20261003/five/console.log,192,field,rcu_fanout_leaf,"16,"
+r-composed-unused-pointer-20261003/five/console.log,192,field,nr_cpu_ids,4
+r-composed-unused-pointer-20261003/five/console.log,194,observation,text,RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+r-composed-unused-pointer-20261003/five/console.log,194,field,rcu_task_cb_adjust,1
+r-composed-unused-pointer-20261003/five/console.log,194,field,rcu_task_cpu_ids,4.
+r-composed-unused-pointer-20261003/five/console.log,196,observation,text,RCU Tasks Rude: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+r-composed-unused-pointer-20261003/five/console.log,196,field,rcu_task_cb_adjust,1
+r-composed-unused-pointer-20261003/five/console.log,196,field,rcu_task_cpu_ids,4.
+r-composed-unused-pointer-20261003/five/console.log,214,observation,text,..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+r-composed-unused-pointer-20261003/five/console.log,214,field,vector,0x30
+r-composed-unused-pointer-20261003/five/console.log,214,field,apic1,0
+r-composed-unused-pointer-20261003/five/console.log,214,field,pin1,2
+r-composed-unused-pointer-20261003/five/console.log,214,field,apic2,-1
+r-composed-unused-pointer-20261003/five/console.log,214,field,pin2,-1
+r-composed-unused-pointer-20261003/five/console.log,224,observation,text,"Calibrating delay loop (skipped), value calculated using timer frequency.. 4391.03 BogoMIPS (lpj=8782060)"
+r-composed-unused-pointer-20261003/five/console.log,224,field,lpj,8782060)
+r-composed-unused-pointer-20261003/five/console.log,316,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-composed-unused-pointer-20261003/five/console.log,320,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-composed-unused-pointer-20261003/five/console.log,332,observation,text,workingset: timestamp_bits=62 (anon: 58) max_order=20 bucket_order=0 (anon: 0)
+r-composed-unused-pointer-20261003/five/console.log,332,field,timestamp_bits,62
+r-composed-unused-pointer-20261003/five/console.log,332,field,max_order,20
+r-composed-unused-pointer-20261003/five/console.log,332,field,bucket_order,0
+r-composed-unused-pointer-20261003/five/console.log,336,observation,text,"serial8250: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
+r-composed-unused-pointer-20261003/five/console.log,374,observation,text,COMPOSED_TRACE cpu=0 entries=2549 overrun=0 commit_overrun=0 dropped=0
+r-composed-unused-pointer-20261003/five/console.log,374,field,cpu,0
+r-composed-unused-pointer-20261003/five/console.log,374,field,entries,2549
+r-composed-unused-pointer-20261003/five/console.log,374,field,overrun,0
+r-composed-unused-pointer-20261003/five/console.log,374,field,commit_overrun,0
+r-composed-unused-pointer-20261003/five/console.log,374,field,dropped,0
+r-composed-unused-pointer-20261003/five/console.log,376,observation,text,COMPOSED_TRACE cpu=1 entries=23944 overrun=0 commit_overrun=0 dropped=0
+r-composed-unused-pointer-20261003/five/console.log,376,field,cpu,1
+r-composed-unused-pointer-20261003/five/console.log,376,field,entries,23944
+r-composed-unused-pointer-20261003/five/console.log,376,field,overrun,0
+r-composed-unused-pointer-20261003/five/console.log,376,field,commit_overrun,0
+r-composed-unused-pointer-20261003/five/console.log,376,field,dropped,0
+r-composed-unused-pointer-20261003/five/console.log,378,observation,text,COMPOSED_TRACE cpu=2 entries=11317 overrun=0 commit_overrun=0 dropped=0
+r-composed-unused-pointer-20261003/five/console.log,378,field,cpu,2
+r-composed-unused-pointer-20261003/five/console.log,378,field,entries,11317
+r-composed-unused-pointer-20261003/five/console.log,378,field,overrun,0
+r-composed-unused-pointer-20261003/five/console.log,378,field,commit_overrun,0
+r-composed-unused-pointer-20261003/five/console.log,378,field,dropped,0
+r-composed-unused-pointer-20261003/five/console.log,380,observation,text,COMPOSED_TRACE cpu=3 entries=4784 overrun=0 commit_overrun=0 dropped=0
+r-composed-unused-pointer-20261003/five/console.log,380,field,cpu,3
+r-composed-unused-pointer-20261003/five/console.log,380,field,entries,4784
+r-composed-unused-pointer-20261003/five/console.log,380,field,overrun,0
+r-composed-unused-pointer-20261003/five/console.log,380,field,commit_overrun,0
+r-composed-unused-pointer-20261003/five/console.log,380,field,dropped,0
+r-composed-unused-pointer-20261003/five/console.log,398,observation,text,COMPOSED_ENABLED symbol=__accumulate_pelt_segments
+r-composed-unused-pointer-20261003/five/console.log,398,field,symbol,__accumulate_pelt_segments
+r-composed-unused-pointer-20261003/five/console.log,408,observation,text,COMPOSED_ENABLED symbol=irq_fpu_usable
+r-composed-unused-pointer-20261003/five/console.log,408,field,symbol,irq_fpu_usable
+r-composed-unused-pointer-20261003/five/console.log,418,observation,text,COMPOSED_ENABLED symbol=ksoftirqd_should_run
+r-composed-unused-pointer-20261003/five/console.log,418,field,symbol,ksoftirqd_should_run
+r-composed-unused-pointer-20261003/five/console.log,428,observation,text,COMPOSED_ENABLED symbol=rcu_is_cpu_rrupt_from_idle
+r-composed-unused-pointer-20261003/five/console.log,428,field,symbol,rcu_is_cpu_rrupt_from_idle
+r-composed-unused-pointer-20261003/five/console.log,444,observation,text,COMPOSED_REJECT symbol=sigaction_compat_abi rc=-22
+r-composed-unused-pointer-20261003/five/console.log,444,field,symbol,sigaction_compat_abi
+r-composed-unused-pointer-20261003/five/console.log,444,field,rc,-22
+r-composed-unused-pointer-20261003/five/console.log,450,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-composed-unused-pointer-20261003/five/console.log,456,observation,text,COMPOSED_UNAVAILABLE symbol=sigaction_compat_abi errno=22
+r-composed-unused-pointer-20261003/five/console.log,456,field,symbol,sigaction_compat_abi
+r-composed-unused-pointer-20261003/five/console.log,456,field,errno,22
+r-composed-unused-pointer-20261003/five/console.log,458,observation,text,COMPOSED_TRACE cpu=0 entries=1691 overrun=0 commit_overrun=0 dropped=0
+r-composed-unused-pointer-20261003/five/console.log,458,field,cpu,0
+r-composed-unused-pointer-20261003/five/console.log,458,field,entries,1691
+r-composed-unused-pointer-20261003/five/console.log,458,field,overrun,0
+r-composed-unused-pointer-20261003/five/console.log,458,field,commit_overrun,0
+r-composed-unused-pointer-20261003/five/console.log,458,field,dropped,0
+r-composed-unused-pointer-20261003/five/console.log,460,observation,text,COMPOSED_TRACE cpu=1 entries=22990 overrun=0 commit_overrun=0 dropped=0
+r-composed-unused-pointer-20261003/five/console.log,460,field,cpu,1
+r-composed-unused-pointer-20261003/five/console.log,460,field,entries,22990
+r-composed-unused-pointer-20261003/five/console.log,460,field,overrun,0
+r-composed-unused-pointer-20261003/five/console.log,460,field,commit_overrun,0
+r-composed-unused-pointer-20261003/five/console.log,460,field,dropped,0
+r-composed-unused-pointer-20261003/five/console.log,462,observation,text,COMPOSED_TRACE cpu=2 entries=10482 overrun=0 commit_overrun=0 dropped=0
+r-composed-unused-pointer-20261003/five/console.log,462,field,cpu,2
+r-composed-unused-pointer-20261003/five/console.log,462,field,entries,10482
+r-composed-unused-pointer-20261003/five/console.log,462,field,overrun,0
+r-composed-unused-pointer-20261003/five/console.log,462,field,commit_overrun,0
+r-composed-unused-pointer-20261003/five/console.log,462,field,dropped,0
+r-composed-unused-pointer-20261003/five/console.log,464,observation,text,COMPOSED_TRACE cpu=3 entries=4162 overrun=0 commit_overrun=0 dropped=0
+r-composed-unused-pointer-20261003/five/console.log,464,field,cpu,3
+r-composed-unused-pointer-20261003/five/console.log,464,field,entries,4162
+r-composed-unused-pointer-20261003/five/console.log,464,field,overrun,0
+r-composed-unused-pointer-20261003/five/console.log,464,field,commit_overrun,0
+r-composed-unused-pointer-20261003/five/console.log,464,field,dropped,0
+r-composed-unused-pointer-20261003/five/console.log,474,observation,text,COMPOSED_PROVIDER symbol=__accumulate_pelt_segments compiled_calls=14 fallback=0 provider=2 epoch=1
+r-composed-unused-pointer-20261003/five/console.log,474,field,symbol,__accumulate_pelt_segments
+r-composed-unused-pointer-20261003/five/console.log,474,field,compiled_calls,14
+r-composed-unused-pointer-20261003/five/console.log,474,field,fallback,0
+r-composed-unused-pointer-20261003/five/console.log,474,field,provider,2
+r-composed-unused-pointer-20261003/five/console.log,474,field,epoch,1
+r-composed-unused-pointer-20261003/five/console.log,476,observation,text,COMPOSED_PROVIDER symbol=irq_fpu_usable compiled_calls=2 fallback=0 provider=4 epoch=1
+r-composed-unused-pointer-20261003/five/console.log,476,field,symbol,irq_fpu_usable
+r-composed-unused-pointer-20261003/five/console.log,476,field,compiled_calls,2
+r-composed-unused-pointer-20261003/five/console.log,476,field,fallback,0
+r-composed-unused-pointer-20261003/five/console.log,476,field,provider,4
+r-composed-unused-pointer-20261003/five/console.log,476,field,epoch,1
+r-composed-unused-pointer-20261003/five/console.log,478,observation,text,COMPOSED_PROVIDER symbol=ksoftirqd_should_run compiled_calls=0 fallback=0 provider=0 epoch=0
+r-composed-unused-pointer-20261003/five/console.log,478,field,symbol,ksoftirqd_should_run
+r-composed-unused-pointer-20261003/five/console.log,478,field,compiled_calls,0
+r-composed-unused-pointer-20261003/five/console.log,478,field,fallback,0
+r-composed-unused-pointer-20261003/five/console.log,478,field,provider,0
+r-composed-unused-pointer-20261003/five/console.log,478,field,epoch,0
+r-composed-unused-pointer-20261003/five/console.log,480,observation,text,COMPOSED_PROVIDER symbol=rcu_is_cpu_rrupt_from_idle compiled_calls=153 fallback=0 provider=8 epoch=1
+r-composed-unused-pointer-20261003/five/console.log,480,field,symbol,rcu_is_cpu_rrupt_from_idle
+r-composed-unused-pointer-20261003/five/console.log,480,field,compiled_calls,153
+r-composed-unused-pointer-20261003/five/console.log,480,field,fallback,0
+r-composed-unused-pointer-20261003/five/console.log,480,field,provider,8
+r-composed-unused-pointer-20261003/five/console.log,480,field,epoch,1
+r-composed-unused-pointer-20261003/five/console.log,482,observation,text,COMPOSED_RESULT selected=5 substituted=4 exercised=3 compiled_calls=169 trace_calls=39325 native_trace_calls=42594 share=0.004298 first_divergence=-1
+r-composed-unused-pointer-20261003/five/console.log,482,field,selected,5
+r-composed-unused-pointer-20261003/five/console.log,482,field,substituted,4
+r-composed-unused-pointer-20261003/five/console.log,482,field,exercised,3
+r-composed-unused-pointer-20261003/five/console.log,482,field,compiled_calls,169
+r-composed-unused-pointer-20261003/five/console.log,482,field,trace_calls,39325
+r-composed-unused-pointer-20261003/five/console.log,482,field,native_trace_calls,42594
+r-composed-unused-pointer-20261003/five/console.log,482,field,share,0.004298
+r-composed-unused-pointer-20261003/five/console.log,482,field,first_divergence,-1
+r-composed-unused-pointer-20261003/five/console.log,484,observation,text,"COMPOSED_FAIL divergence, incomplete admission, or no compiled calls"
+r-composed-unused-pointer-20261003/five-gpl/console.log,13,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #15 SMP PREEMPT Sat Oct  3 19:25:43 UTC 2026"
+r-composed-unused-pointer-20261003/five-gpl/console.log,15,observation,text,Command line: console=ttyS0 panic=-1 init=/init
+r-composed-unused-pointer-20261003/five-gpl/console.log,15,field,console,ttyS0
+r-composed-unused-pointer-20261003/five-gpl/console.log,15,field,panic,-1
+r-composed-unused-pointer-20261003/five-gpl/console.log,15,field,init,/init
+r-composed-unused-pointer-20261003/five-gpl/console.log,47,observation,text,last_pfn = 0xbffe0 max_arch_pfn = 0x400000000
+r-composed-unused-pointer-20261003/five-gpl/console.log,159,observation,text,Kernel command line: console=ttyS0 panic=-1 init=/init
+r-composed-unused-pointer-20261003/five-gpl/console.log,159,field,console,ttyS0
+r-composed-unused-pointer-20261003/five-gpl/console.log,159,field,panic,-1
+r-composed-unused-pointer-20261003/five-gpl/console.log,159,field,init,/init
+r-composed-unused-pointer-20261003/five-gpl/console.log,163,observation,text,printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+r-composed-unused-pointer-20261003/five-gpl/console.log,173,observation,text,"SLUB: HWalign=64, Order=0-1, MinObjects=0, CPUs=4, Nodes=1"
+r-composed-unused-pointer-20261003/five-gpl/console.log,173,field,HWalign,"64,"
+r-composed-unused-pointer-20261003/five-gpl/console.log,173,field,Order,"0-1,"
+r-composed-unused-pointer-20261003/five-gpl/console.log,173,field,MinObjects,"0,"
+r-composed-unused-pointer-20261003/five-gpl/console.log,173,field,CPUs,"4,"
+r-composed-unused-pointer-20261003/five-gpl/console.log,173,field,Nodes,1
+r-composed-unused-pointer-20261003/five-gpl/console.log,181,observation,text,rcu: 	RCU restricting CPUs from NR_CPUS=8 to nr_cpu_ids=4.
+r-composed-unused-pointer-20261003/five-gpl/console.log,181,field,NR_CPUS,8
+r-composed-unused-pointer-20261003/five-gpl/console.log,181,field,nr_cpu_ids,4.
+r-composed-unused-pointer-20261003/five-gpl/console.log,191,observation,text,"rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4"
+r-composed-unused-pointer-20261003/five-gpl/console.log,191,field,rcu_fanout_leaf,"16,"
+r-composed-unused-pointer-20261003/five-gpl/console.log,191,field,nr_cpu_ids,4
+r-composed-unused-pointer-20261003/five-gpl/console.log,193,observation,text,RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+r-composed-unused-pointer-20261003/five-gpl/console.log,193,field,rcu_task_cb_adjust,1
+r-composed-unused-pointer-20261003/five-gpl/console.log,193,field,rcu_task_cpu_ids,4.
+r-composed-unused-pointer-20261003/five-gpl/console.log,195,observation,text,RCU Tasks Rude: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+r-composed-unused-pointer-20261003/five-gpl/console.log,195,field,rcu_task_cb_adjust,1
+r-composed-unused-pointer-20261003/five-gpl/console.log,195,field,rcu_task_cpu_ids,4.
+r-composed-unused-pointer-20261003/five-gpl/console.log,213,observation,text,..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+r-composed-unused-pointer-20261003/five-gpl/console.log,213,field,vector,0x30
+r-composed-unused-pointer-20261003/five-gpl/console.log,213,field,apic1,0
+r-composed-unused-pointer-20261003/five-gpl/console.log,213,field,pin1,2
+r-composed-unused-pointer-20261003/five-gpl/console.log,213,field,apic2,-1
+r-composed-unused-pointer-20261003/five-gpl/console.log,213,field,pin2,-1
+r-composed-unused-pointer-20261003/five-gpl/console.log,223,observation,text,"Calibrating delay loop (skipped), value calculated using timer frequency.. 4398.90 BogoMIPS (lpj=8797808)"
+r-composed-unused-pointer-20261003/five-gpl/console.log,223,field,lpj,8797808)
+r-composed-unused-pointer-20261003/five-gpl/console.log,291,observation,text,calibrate_delay_direct() dropping max bogoMips estimate 4 = 10169203
+r-composed-unused-pointer-20261003/five-gpl/console.log,317,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-composed-unused-pointer-20261003/five-gpl/console.log,321,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-composed-unused-pointer-20261003/five-gpl/console.log,333,observation,text,workingset: timestamp_bits=62 (anon: 58) max_order=20 bucket_order=0 (anon: 0)
+r-composed-unused-pointer-20261003/five-gpl/console.log,333,field,timestamp_bits,62
+r-composed-unused-pointer-20261003/five-gpl/console.log,333,field,max_order,20
+r-composed-unused-pointer-20261003/five-gpl/console.log,333,field,bucket_order,0
+r-composed-unused-pointer-20261003/five-gpl/console.log,337,observation,text,"serial8250: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
+r-composed-unused-pointer-20261003/five-gpl/console.log,371,observation,text,COMPOSED_TRACE cpu=0 entries=23196 overrun=0 commit_overrun=0 dropped=0
+r-composed-unused-pointer-20261003/five-gpl/console.log,371,field,cpu,0
+r-composed-unused-pointer-20261003/five-gpl/console.log,371,field,entries,23196
+r-composed-unused-pointer-20261003/five-gpl/console.log,371,field,overrun,0
+r-composed-unused-pointer-20261003/five-gpl/console.log,371,field,commit_overrun,0
+r-composed-unused-pointer-20261003/five-gpl/console.log,371,field,dropped,0
+r-composed-unused-pointer-20261003/five-gpl/console.log,373,observation,text,COMPOSED_TRACE cpu=1 entries=1536 overrun=0 commit_overrun=0 dropped=0
+r-composed-unused-pointer-20261003/five-gpl/console.log,373,field,cpu,1
+r-composed-unused-pointer-20261003/five-gpl/console.log,373,field,entries,1536
+r-composed-unused-pointer-20261003/five-gpl/console.log,373,field,overrun,0
+r-composed-unused-pointer-20261003/five-gpl/console.log,373,field,commit_overrun,0
+r-composed-unused-pointer-20261003/five-gpl/console.log,373,field,dropped,0
+r-composed-unused-pointer-20261003/five-gpl/console.log,375,observation,text,COMPOSED_TRACE cpu=2 entries=10065 overrun=0 commit_overrun=0 dropped=0
+r-composed-unused-pointer-20261003/five-gpl/console.log,375,field,cpu,2
+r-composed-unused-pointer-20261003/five-gpl/console.log,375,field,entries,10065
+r-composed-unused-pointer-20261003/five-gpl/console.log,375,field,overrun,0
+r-composed-unused-pointer-20261003/five-gpl/console.log,375,field,commit_overrun,0
+r-composed-unused-pointer-20261003/five-gpl/console.log,375,field,dropped,0
+r-composed-unused-pointer-20261003/five-gpl/console.log,377,observation,text,COMPOSED_TRACE cpu=3 entries=4224 overrun=0 commit_overrun=0 dropped=0
+r-composed-unused-pointer-20261003/five-gpl/console.log,377,field,cpu,3
+r-composed-unused-pointer-20261003/five-gpl/console.log,377,field,entries,4224
+r-composed-unused-pointer-20261003/five-gpl/console.log,377,field,overrun,0
+r-composed-unused-pointer-20261003/five-gpl/console.log,377,field,commit_overrun,0
+r-composed-unused-pointer-20261003/five-gpl/console.log,377,field,dropped,0
+r-composed-unused-pointer-20261003/five-gpl/console.log,401,observation,text,COMPOSED_ENABLED symbol=__accumulate_pelt_segments
+r-composed-unused-pointer-20261003/five-gpl/console.log,401,field,symbol,__accumulate_pelt_segments
+r-composed-unused-pointer-20261003/five-gpl/console.log,413,observation,text,COMPOSED_ENABLED symbol=irq_fpu_usable
+r-composed-unused-pointer-20261003/five-gpl/console.log,413,field,symbol,irq_fpu_usable
+r-composed-unused-pointer-20261003/five-gpl/console.log,423,observation,text,COMPOSED_ENABLED symbol=ksoftirqd_should_run
+r-composed-unused-pointer-20261003/five-gpl/console.log,423,field,symbol,ksoftirqd_should_run
+r-composed-unused-pointer-20261003/five-gpl/console.log,433,observation,text,COMPOSED_ENABLED symbol=rcu_is_cpu_rrupt_from_idle
+r-composed-unused-pointer-20261003/five-gpl/console.log,433,field,symbol,rcu_is_cpu_rrupt_from_idle
+r-composed-unused-pointer-20261003/five-gpl/console.log,443,observation,text,COMPOSED_ENABLED symbol=sigaction_compat_abi
+r-composed-unused-pointer-20261003/five-gpl/console.log,443,field,symbol,sigaction_compat_abi
+r-composed-unused-pointer-20261003/five-gpl/console.log,445,observation,text,COMPOSED_TRACE cpu=0 entries=10709 overrun=0 commit_overrun=0 dropped=0
+r-composed-unused-pointer-20261003/five-gpl/console.log,445,field,cpu,0
+r-composed-unused-pointer-20261003/five-gpl/console.log,445,field,entries,10709
+r-composed-unused-pointer-20261003/five-gpl/console.log,445,field,overrun,0
+r-composed-unused-pointer-20261003/five-gpl/console.log,445,field,commit_overrun,0
+r-composed-unused-pointer-20261003/five-gpl/console.log,445,field,dropped,0
+r-composed-unused-pointer-20261003/five-gpl/console.log,447,observation,text,COMPOSED_TRACE cpu=1 entries=23490 overrun=0 commit_overrun=0 dropped=0
+r-composed-unused-pointer-20261003/five-gpl/console.log,447,field,cpu,1
+r-composed-unused-pointer-20261003/five-gpl/console.log,447,field,entries,23490
+r-composed-unused-pointer-20261003/five-gpl/console.log,447,field,overrun,0
+r-composed-unused-pointer-20261003/five-gpl/console.log,447,field,commit_overrun,0
+r-composed-unused-pointer-20261003/five-gpl/console.log,447,field,dropped,0
+r-composed-unused-pointer-20261003/five-gpl/console.log,449,observation,text,COMPOSED_TRACE cpu=2 entries=4478 overrun=0 commit_overrun=0 dropped=0
+r-composed-unused-pointer-20261003/five-gpl/console.log,449,field,cpu,2
+r-composed-unused-pointer-20261003/five-gpl/console.log,449,field,entries,4478
+r-composed-unused-pointer-20261003/five-gpl/console.log,449,field,overrun,0
+r-composed-unused-pointer-20261003/five-gpl/console.log,449,field,commit_overrun,0
+r-composed-unused-pointer-20261003/five-gpl/console.log,449,field,dropped,0
+r-composed-unused-pointer-20261003/five-gpl/console.log,451,observation,text,COMPOSED_TRACE cpu=3 entries=1697 overrun=0 commit_overrun=0 dropped=0
+r-composed-unused-pointer-20261003/five-gpl/console.log,451,field,cpu,3
+r-composed-unused-pointer-20261003/five-gpl/console.log,451,field,entries,1697
+r-composed-unused-pointer-20261003/five-gpl/console.log,451,field,overrun,0
+r-composed-unused-pointer-20261003/five-gpl/console.log,451,field,commit_overrun,0
+r-composed-unused-pointer-20261003/five-gpl/console.log,451,field,dropped,0
+r-composed-unused-pointer-20261003/five-gpl/console.log,461,observation,text,COMPOSED_PROVIDER symbol=__accumulate_pelt_segments compiled_calls=22 fallback=0 provider=2 epoch=1
+r-composed-unused-pointer-20261003/five-gpl/console.log,461,field,symbol,__accumulate_pelt_segments
+r-composed-unused-pointer-20261003/five-gpl/console.log,461,field,compiled_calls,22
+r-composed-unused-pointer-20261003/five-gpl/console.log,461,field,fallback,0
+r-composed-unused-pointer-20261003/five-gpl/console.log,461,field,provider,2
+r-composed-unused-pointer-20261003/five-gpl/console.log,461,field,epoch,1
+r-composed-unused-pointer-20261003/five-gpl/console.log,463,observation,text,COMPOSED_PROVIDER symbol=irq_fpu_usable compiled_calls=1 fallback=0 provider=4 epoch=1
+r-composed-unused-pointer-20261003/five-gpl/console.log,463,field,symbol,irq_fpu_usable
+r-composed-unused-pointer-20261003/five-gpl/console.log,463,field,compiled_calls,1
+r-composed-unused-pointer-20261003/five-gpl/console.log,463,field,fallback,0
+r-composed-unused-pointer-20261003/five-gpl/console.log,463,field,provider,4
+r-composed-unused-pointer-20261003/five-gpl/console.log,463,field,epoch,1
+r-composed-unused-pointer-20261003/five-gpl/console.log,465,observation,text,COMPOSED_PROVIDER symbol=ksoftirqd_should_run compiled_calls=0 fallback=0 provider=0 epoch=0
+r-composed-unused-pointer-20261003/five-gpl/console.log,465,field,symbol,ksoftirqd_should_run
+r-composed-unused-pointer-20261003/five-gpl/console.log,465,field,compiled_calls,0
+r-composed-unused-pointer-20261003/five-gpl/console.log,465,field,fallback,0
+r-composed-unused-pointer-20261003/five-gpl/console.log,465,field,provider,0
+r-composed-unused-pointer-20261003/five-gpl/console.log,465,field,epoch,0
+r-composed-unused-pointer-20261003/five-gpl/console.log,467,observation,text,COMPOSED_PROVIDER symbol=rcu_is_cpu_rrupt_from_idle compiled_calls=168 fallback=0 provider=8 epoch=1
+r-composed-unused-pointer-20261003/five-gpl/console.log,467,field,symbol,rcu_is_cpu_rrupt_from_idle
+r-composed-unused-pointer-20261003/five-gpl/console.log,467,field,compiled_calls,168
+r-composed-unused-pointer-20261003/five-gpl/console.log,467,field,fallback,0
+r-composed-unused-pointer-20261003/five-gpl/console.log,467,field,provider,8
+r-composed-unused-pointer-20261003/five-gpl/console.log,467,field,epoch,1
+r-composed-unused-pointer-20261003/five-gpl/console.log,469,observation,text,COMPOSED_PROVIDER symbol=sigaction_compat_abi compiled_calls=13 fallback=0 provider=10 epoch=1
+r-composed-unused-pointer-20261003/five-gpl/console.log,469,field,symbol,sigaction_compat_abi
+r-composed-unused-pointer-20261003/five-gpl/console.log,469,field,compiled_calls,13
+r-composed-unused-pointer-20261003/five-gpl/console.log,469,field,fallback,0
+r-composed-unused-pointer-20261003/five-gpl/console.log,469,field,provider,10
+r-composed-unused-pointer-20261003/five-gpl/console.log,469,field,epoch,1
+r-composed-unused-pointer-20261003/five-gpl/console.log,471,observation,text,COMPOSED_RESULT selected=5 substituted=5 exercised=4 compiled_calls=204 trace_calls=40374 native_trace_calls=39021 share=0.005053 first_divergence=-1
+r-composed-unused-pointer-20261003/five-gpl/console.log,471,field,selected,5
+r-composed-unused-pointer-20261003/five-gpl/console.log,471,field,substituted,5
+r-composed-unused-pointer-20261003/five-gpl/console.log,471,field,exercised,4
+r-composed-unused-pointer-20261003/five-gpl/console.log,471,field,compiled_calls,204
+r-composed-unused-pointer-20261003/five-gpl/console.log,471,field,trace_calls,40374
+r-composed-unused-pointer-20261003/five-gpl/console.log,471,field,native_trace_calls,39021
+r-composed-unused-pointer-20261003/five-gpl/console.log,471,field,share,0.005053
+r-composed-unused-pointer-20261003/five-gpl/console.log,471,field,first_divergence,-1
+r-composed-unused-pointer-20261003/five-gpl/guest-result.txt,1,observation,text,done_second=6
+r-composed-unused-pointer-20261003/five-gpl/guest-result.txt,1,field,done_second,6
