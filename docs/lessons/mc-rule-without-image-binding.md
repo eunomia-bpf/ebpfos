@@ -22,6 +22,8 @@ IRQ binding, and one entry-complexity failure without an independent body
 verdict. The diagnostic shares the lowering's actual MC/constraint checks
 without emitting IR. No instruction family or admission gain was added.
 
+The active whole-image compiler analysis later measured 23 original pointer-exchange proof obligations and 22 original missing KOperation-binding obligations under the same canonical image. All 45 bodies remained uncompiled in both `001808` and `035509`; the revised messages clarify existing residuals rather than adding emitted bodies or stock admissions. Raw per-function joins are `results/wk-20261010T035509Z/compiler-clusters/obligation-audit.json.gz`, cited in [analysis and CSV](../history/wk-runs/wk-20261010T035509Z-compiler-clusters.md). Whole-image original failures fell 7,114→7,090 overall, while the largest CPU/context and indirect-target causes stayed unchanged. The two auxiliary rows excluded from this original-only count are recorded in the per-function scope lesson.
+
 ## Root cause
 
 The old generic residual-assembly message did not distinguish missing
