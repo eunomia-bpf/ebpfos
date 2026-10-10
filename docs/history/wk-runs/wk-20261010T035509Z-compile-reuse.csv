@@ -1,0 +1,21 @@
+scope,metric,value,unit,raw_source
+unchanged compilation cache restore,inventory,21322,functions,result.json.gz
+unchanged compilation cache restore,restored_rows,21322,functions,result.json.gz
+unchanged compilation cache restore,compiled_total,14101,functions,result.json.gz
+unchanged compilation cache restore,compiled_originals,13875,functions,result.json.gz
+unchanged compilation cache restore,compiled_auxiliary,226,functions,result.json.gz
+unchanged compilation cache restore,original_denominator,20965,functions,result.json.gz
+unchanged compilation cache restore,matching_row_outcomes,21322,functions,result.json.gz
+unchanged compilation cache restore,nonemitting_outcomes,7221,functions,result.json.gz
+unchanged compilation cache restore,elapsed,579.3051445921883,seconds,result.json.gz
+unchanged compilation cache restore,compiler_invocations,0,invocations,result.json.gz
+unchanged compilation cache restore,kvm_invocations,0,invocations,control.py.gz
+changed-rule end-to-end,measured,False,boolean,result.json.gz
+preflight,failed_attempts,2,attempts,preflight-failures.json.gz
+actual cache operation,extraction_reused,1,operations,result.json.gz
+actual cache operation,lower/idioms_reused,21322,operations,result.json.gz
+actual cache operation,lower/assembly_reused,21322,operations,result.json.gz
+actual cache operation,lower/optimize_reused,21322,operations,result.json.gz
+actual cache operation,lower/types_reused,21322,operations,result.json.gz
+actual cache operation,lower/assembly-requirements_reused,19103,operations,result.json.gz
+actual cache operation,lower/codegen_reused,14414,operations,result.json.gz
