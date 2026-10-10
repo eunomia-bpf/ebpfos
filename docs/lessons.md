@@ -159,6 +159,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Moving JIT bytes missed the tail-call dependencies](lessons/jit-tailcall-dependency-closure.md) — Unrecorded program-array and counter addresses caused a placement panic.
 - [Donor publication did not establish a zero-C kernel](lessons/zero-c-donor-handoff.md) — Root publication and bounded continuation left hardware and compiler dependencies open.
 - [Native imports made compilation appear closure-complete](lessons/native-imports.md) — Registered native callees and D_L accounting measured a transitional route rather than an eBPF kernel.
+- [Resolved component call contracts](lessons/component-call-contract-loss.md) — Preserve target identity and checked boundaries through later dispatch, binding and linkage repair.
 - [Native entries and argument slots solved the wrong ABI](lessons/native-caller-bridges.md) — Native marshalling machinery did not establish compiled component callers.
 - [Tracing and ops-table hooks were not a general replacement runtime](lessons/substitution-hooks.md) — ftrace, fentry, freplace and struct_ops had distinct context and lifetime limits.
 - [Redirecting methods did not transfer a live object](lessons/live-object-ownership.md) — Bounded live-file results and hook demos needed honest ownership limits.
