@@ -1,0 +1,27 @@
+# Native instrumentation flags needed treatment before BPF compilation
+
+A saved native Kbuild command contains both the source's compilation environment and choices for native machine code. Passing it through a BPF front end requires distinguishing those roles. The August 22 source-component parser added an explicit classification for three native function-tracing flags; its bounded parser fixture showed the intended argument transformation, not equivalence of Linux tracing or accepted compiled Linux. [Repair](https://github.com/eunomia-bpf/ebpfos/commit/0468b1bf58d3e2325924ecb3560b402d7d545f80).
+
+## What happened
+
+On 2026-08-22, [0468b1bf](https://github.com/eunomia-bpf/ebpfos/commit/0468b1bf58d3e2325924ecb3560b402d7d545f80) added `-mrecord-mcount`, `-mfentry` and `-pg` to `parse_saved_command`'s recognized native-code-generation/diagnostic prefixes. The [complete parser version](https://github.com/eunomia-bpf/ebpfos/blob/0468b1bf58d3e2325924ecb3560b402d7d545f80/tools/component-gen/source_component.py) preserves include paths, preprocessor definitions/undefinitions, language mode and its listed semantic flags, translates `-m64` to an x86 source definition, and separately handles its own output path/mode. The unclassified-option branch raises an error. Source inference: the three newly classified strings previously reached that branch; the commit supplies no original error log or failing guest run.
+
+The new [whole host fixture](https://github.com/eunomia-bpf/ebpfos/blob/0468b1bf58d3e2325924ecb3560b402d7d545f80/tests/source-component/test_saved_command.py) synthesizes a GCC saved command containing all three flags, checks the retained arguments and their recorded classification, and requires `-munknown-instrumentation` to remain rejected. The [whole check script](https://github.com/eunomia-bpf/ebpfos/blob/0468b1bf58d3e2325924ecb3560b402d7d545f80/tests/source-component/check.sh) invokes that fixture. No retained output is named by the repair, and this lane did not run it. The pinned [kernel Makefile](https://github.com/eunomia-bpf/ebpfos-linux/blob/94b993bb3b098d4761715ddb5c342c82383947b2/Makefile) places `-pg`, and conditionally the other two flags, in `CC_FLAGS_FTRACE` under function-tracer configuration. Their classification is therefore a real native-build concern, rather than an invented invalid flag.
+
+The [contemporary design](https://github.com/eunomia-bpf/ebpfos/blob/0468b1bf58d3e2325924ecb3560b402d7d545f80/docs/design.md) still used transitional native/BPF providers. The parser repair establishes no closure, stock-verifier verdict or zero-native completion for that system.
+
+## Root cause
+
+The parser treated a known native build option as an unknown source-compilation requirement until the classification was added. Compatibility and source behavior are different questions: the fixture tests the former argument transformation for its synthetic input. Inference from the kernel's function-tracer flags: dropping instrumentation flags does not by itself establish preservation of the instrumentation behavior they requested. The source and fixture neither demonstrate a lost tracing event nor prove that all native-code-generation prefixes are safe to omit. [Parser repair](https://github.com/eunomia-bpf/ebpfos/commit/0468b1bf58d3e2325924ecb3560b402d7d545f80), [configured flag producer](https://github.com/eunomia-bpf/ebpfos-linux/blob/94b993bb3b098d4761715ddb5c342c82383947b2/Makefile).
+
+## Options and trade-offs
+
+Explicit classification allowed these saved commands to reach the historical BPF compilation path at modest parser/fixture effort. Rejecting unknown flags made unsupported input visible but limited coverage. Ignoring every unfamiliar flag would reduce compatibility work while leaving the source environment and effects unexamined. The fixture contains one unknown option, so it is not a proof of the parser's whole prefix classification. Keeping the configured native front end and lowering its resulting IR/assembly preserves more of the actual input but requires compiler support for those instructions and effects; [today's compilation design](../design.md) selects that broader work. Native probes instead need their image's compatible toolchain, as [the module-compiler lesson](px1-module-compiler.md) records. None of these choices changes stock-verifier budgets or establishes runtime performance; the August patch records no timing measurement.
+
+## Decision and rule location
+
+The historical parser adopted the three classifications and retained unknown-option rejection. Its source-component route is retired; the choices are evidence about a compiler input boundary, not a current permission to discard tracing. [Design Compilation and Linux fidelity](../design.md) own the configured source environment and complete source effects; [AGENTS.md](../../AGENTS.md) owns honest compiler identities and stock semantics. Complete faithful lowering remains open in [implementation](../implementation.md).
+
+## Notice it early
+
+For an unsupported flag, inspect its producer and the full saved command before changing Linux source or deleting flags broadly. Distinguish source definitions, target code generation and requested effects, then state which transformation the host fixture actually exercises. The [August parser fixture](https://github.com/eunomia-bpf/ebpfos/blob/0468b1bf58d3e2325924ecb3560b402d7d545f80/tests/source-component/test_saved_command.py) establishes argument selection, not tracing execution.
