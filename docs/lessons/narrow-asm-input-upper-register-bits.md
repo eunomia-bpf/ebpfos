@@ -6,7 +6,7 @@ A source assembly constraint carrying an i32 value does not necessarily clear th
 
 On 2026-10-06 [c6a431dc](https://github.com/eunomia-bpf/ebpfos/commit/c6a431dc) records a native differential rejecting the first STOSQ candidate's zero-extension of live i32 AX inputs: register coalescing retained nonzero upper RAX bits. The [whole string-store report](https://github.com/eunomia-bpf/ebpfos/blob/c6a431dc/experiments/p-planner/STRING-STORES.md) leaves those inputs opaque. It accepts only the checked constant-i32-zero case, whose actual native materialization clears RAX on that LLVM version. Final tests compared 90,009 native cases, output registers and guard bytes. Raw, including failed candidates: `results/p-string-stores-20261006.tar.gz`. The matching 1,006-root KVM comparison moved 790→791 compiled, with 22 admissions/21 running unchanged; `dup_task_struct` newly compiled and failed native-import permission. No new admitted object executed, and all 22 prior admissions were byte-identical.
 
-On 2026-10-10 P reused native MC register dataflow for an inline CALL replaced by configured arithmetic. `clear_page`'s native caller executes XOR EAX before the site; carrying that proved high half into SHR/REP STOSQ makes the original body compile to 17 BPF instructions. Its load still stops before verification at missing `init_top_pgt` BTF. Two live-input alternative sites pass 1,024 separate native/eBPF KVM pairs; 16-bit definitions, nonzero high halves and an undefined incoming CFG edge receive no fact. Raw: `results/p-call-registers-20261010.tar.gz`; [report and CSV](../../experiments/p-asm-files/BATCH.md). This binds proved physical-register state; it does not zero-extend arbitrary i32 inputs.
+The distinct 2026-10-10 [inline alternative fact-binding repair](inline-alternative-input-facts.md) carries proved native high halves to the source site even when the named assembly body cannot be lifted. Its controls retain nonzero-high, partial and undefined inputs; they do not authorize blanket i32 zero extension.
 
 ## Root cause
 
@@ -23,3 +23,7 @@ The compiler retained live narrow inputs and checked the supported zero case aga
 ## Notice it early
 
 Compare original native assembly and lifted IR with nonzero high register bits and realistic allocation/coalescing. Inspect the actual defining instruction instead of assuming that the LLVM input width zeroes the rest of the register.
+
+## Related lessons
+
+[Inline alternative input facts](inline-alternative-input-facts.md), [resolved branch facts](mc-branch-register-facts.md), [BPF call ABI](bpf-call-abi.md).

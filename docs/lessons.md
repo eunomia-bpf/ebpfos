@@ -14,6 +14,8 @@ The [state and cache review](history/2026-10-10-lessons-state-and-cache-followup
 
 ## Compilation and lifting
 
+- [A configured inline alternative lost the native caller's register facts](lessons/inline-alternative-input-facts.md) — Binding proved physical register facts at the source site made them available independently of assembly-body lifting.
+
 - [BTF still required a result that the compiled function no longer returned](lessons/physical-void-result-btf.md) — Physical void-result metadata restored the actual callable ABI while retaining the logical source prototype.
 
 - [A separately merged adapter bypassed source analysis](lessons/launch-adapter-outside-source-analysis.md) — Adding executable glue after the compiler’s source analysis means the admitted image contains code whose pointers and imports were not analyzed with the rest of the source.
