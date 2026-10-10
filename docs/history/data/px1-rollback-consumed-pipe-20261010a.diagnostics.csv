@@ -1,0 +1,5 @@
+source,source_line,diagnostic
+build.log.gz,9,"/usr/include/x86_64-linux-gnu/bits/unistd.h:28:10: error: ‘ssize_t __read_alias(int, void*, size_t)’ writing 64 or more bytes into a region of size 32 overflows the destination [-Werror=stringop-overflow=]"
+build.log.gz,13,/workspaces/repository/experiments/proto/rollback-consumed-pipe/client.cpp:23:62: note: destination object ‘Report::data’ of size 32
+build.log.gz,16,"/usr/include/x86_64-linux-gnu/bits/unistd-decl.h:29:16: note: in a call to function ‘ssize_t __read_alias(int, void*, size_t)’ declared with attribute ‘access (write_only, 2, 3)’"
+build.log.gz,19,cc1plus: all warnings being treated as errors

@@ -1,0 +1,2 @@
+stage,compiler,guest_started,outcome,successful_followup
+native C++ client build,G++ 13.3.0,False,fortified read destination bound rejected,px1-rollback-consumed-pipe-20261010b
