@@ -1,0 +1,27 @@
+# A -524 test-run return was not execution
+
+An admitted BPF object may lack a usable execution method on the configured guest. Load success followed by an unsupported test-run is not a function execution result.
+
+## What happened
+
+The 2026-10-05 [explicit-relocation archive](../history/2026-10-10-p-planner-kop-opcodes-rounds.md), raw `results/q-kop-explicit-reloc-20261005/`, records canonical/development comparison: syscall test-run returned `-524` with CONFIG_NET=n after admission. The [inline archive](../history/2026-10-10-p-inline-asm-rounds.md) and [U history](../history/2026-10-10-u-imports-rounds.md) retain later canonical load successes and alternate matching-L1 execution attempts without reclassifying the unsupported result.
+
+## Root cause
+
+The configured test-run facility differed from the admission path. Inference: one success flag could conceal that the body never ran.
+
+## Options and trade-offs
+
+Counting load as execution is easy but false. Enabling a different guest configuration provides a useful execution diagnostic, with build effort and an explicitly different comparison baseline. A supported driver on the intended image best preserves context and fidelity. Stock limits stay unchanged; no performance can be measured from a failed execution request.
+
+## Decision and rule location
+
+[AGENTS.md Execution evidence](../../AGENTS.md) requires real KVM output; [design Measurement](../design.md) separates admission and differential execution.
+
+## Notice it early
+
+Require completed body observations, not only LOAD_RESULT. Keep admission, invocation return and native/eBPF comparison separately reported.
+
+## Related lessons
+
+[global verification attribution](global-verification-attribution.md), [measurement identity drift](measurement-identity-drift.md), [guest output attribution](guest-output-attribution.md).
