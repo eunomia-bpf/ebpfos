@@ -10,6 +10,8 @@ The [2026-10-05 collision repair](../history/m2-busybox-unified-rounds.md) ident
 
 The [2026-07-28 Build Action review](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-28-build-action-rq2-review-repairs.md) already found artifact capture trusting stale build provenance. It checked the actual Bazel and libfuse files being copied and recorded observed values. This repaired the experiment’s identified mismatch; it does not justify a new product provenance gate. The review had not yet run the paired KVM preflight.
 
+The [July 2 SWE-agent reproduction](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-02-swe-agent-workload-reproduction.md) found that a cached directory named `swe-minisandbox/SWE-agent` had the SWE-MiniSandbox remote, rather than the official SWE-agent source. It used official `5f40e63360d654adcd91e30ed11473389bc4909b` for 122 passed/3 xfailed tests. Raw: `results/reproduction/2026-07-02-official-workloads/swe-agent/source-inspection.log` and partition logs. The [OpenHands backend report](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-02-openhands-docker-workspace-reproduction.md) also states client source feca62017e2d and prebuilt server source 31f71fe172f1: a valid published-client/image workload result, explicitly not a same-commit source/image build. Observing the actual source pair catches this scope error without adding a product identity gate.
+
 ## Root cause
 
 Inference: shared names and totals concealed changed experiment inputs. More observed calls can come from a different measurement window, not improved code.
