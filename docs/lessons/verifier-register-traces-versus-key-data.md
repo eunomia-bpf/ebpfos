@@ -1,7 +1,10 @@
 # Register assignments were mistaken for result fields
 
-The October 10 data reader initially selected every log line containing
-`=`. A verifier's instruction/register trace contains many such lines, so
+Treating every log line containing `=` as a measured result copies a verifier's instruction/register trace into committed key data. Splitting that oversized extract into small files does not distinguish useful observations from raw diagnostic detail.
+
+## What happened
+
+On 2026-10-10 [4afe679d](https://github.com/eunomia-bpf/ebpfos/commit/4afe679d) corrected the data reader's broad selection. A verifier's instruction/register trace contains many assignment lines, so
 the CSVs for `results/p-asm-lifter-20261003.tar.gz` totalled about 211 MB.
 Splitting that trace into files below 1 MB did not make it small key data.
 It preserved too much raw log output and obscured the useful observations.
@@ -21,4 +24,24 @@ with the original experiment's scope. The implementation is
 [results-records.py](../../scripts/results-records.py). The evidence/storage
 rule remains in [AGENTS.md](../../AGENTS.md); LS owns the lesson index.
 
-A later raw-console spot check found that excluding every numbered line was too broad. In `results/r-byval-scalar-20261004.tar.gz`, console lines 906–907 say `31: <invalid BPF map reference>` and that `.data..ro_after` was referenced but not created. The failed load was present in the earlier extract, but these two diagnostics were absent. They were recovered from the retained archive in its adjacent diagnostics CSV before cleanup. The trace filter now recognizes numbered instruction encodings, preserving numbered failure text. This is a map-creation failure in the named attempt; its experiment name does not establish a by-value calling-convention failure. Older retained records are reread; there is no new guest execution.
+The separate [numbered-failure lesson](numbered-failure-text-filter.md) records the later [1afb136f](https://github.com/eunomia-bpf/ebpfos/commit/1afb136f) correction: an overbroad numeric-prefix exclusion then removed real rejection text. This file covers oversized key-data selection; both corrections preserve the original execution scopes and claim no new KVM run.
+
+## Root cause
+
+The reader recognized an assignment token without classifying the line's role. Verifier register states use that same token, so the selection copied raw proof diagnostics rather than key results. The approximately 211-MB extract and corrective filter establish this reporting defect; the original admission outcome is unaffected.
+
+## Options and trade-offs
+
+Keeping all logs preserves diagnostic detail at large disk/review cost. Splitting the same detail below 1 MB satisfies a per-file size check but does not produce small key data. Selecting named verdicts, counts, timings and actual reasons costs parser maintenance and retains the useful observations while compressed raw stores the full trace. Narrower filters need negative controls so they do not drop failures. These choices leave Linux fidelity, unchanged stock acceptance and runtime performance intact and fit [Design Measurement](../design.md). A report's line count is not an experiment count.
+
+## Decision and rule location
+
+[The result reader](../../scripts/results-records.py) owns selection; [AGENTS.md Execution evidence](../../AGENTS.md) owns analysis, small extracts and deletion ordering. Previously removed raw is not represented as freshly reread; retained source coordinates can support reduction of an existing extract.
+
+## Notice it early
+
+Inspect sampled CSV values and total size, not only each split's size. Compare real result/failure lines with instruction/register trace lines and verify both selection and exclusion. Preserve per-function verdict and cause separately from its proof trace.
+
+## Related lessons
+
+[Numbered failure text](numbered-failure-text-filter.md), [outcome-column selection](result-outcome-column-selection.md), [bounded previews](bounded-log-previews.md), [publication before deletion](raw-retention-before-data-publication.md), [disk pressure](disk-pressure.md).

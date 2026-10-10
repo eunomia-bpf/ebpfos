@@ -29,7 +29,7 @@ Raw tests and the current progress snapshot are under
 `results/wk-20261010T035509Z/`, cited in its
 [analysis and CSV](../history/wk-runs/wk-20261010T035509Z.md).
 
-The next host retention control used the active `035509` compiler checkpoint and host-test metadata with a fixture completed summary. Its compact archive dropped `progress.json.gz`, `compiler-checkpoint.json.gz` and `evidence-control.json.gz`; regenerating the publication then dropped the host-test CSV row. The existing metadata preservation list now carries those records, including retained interruption records. The repaired control preserves live and archived analysis/CSV exactly, and 85 WK host tests passed. Before/after observations, the compressed reproduction script and the new test log remain under `results/wk-20261010T035509Z/`, cited in its analysis/CSV. These are host diagnostics, not new stock measurements. The earlier 84-test log remains retained separately.
+The later [compact-archive lesson](compact-archive-lost-report-metadata.md) records [4e77e96e](https://github.com/eunomia-bpf/ebpfos/commit/4e77e96e)'s distinct metadata-loss repair: archival dropped inputs needed to reproduce an already published report. Its 85-test host diagnostic preserves the earlier 84-test log and claims no new stock measurement. This file owns the earlier publication-before-deletion trap.
 
 ## Root cause
 
@@ -55,4 +55,4 @@ Refuse the publisher while fixture objects are still present, and verify every a
 
 ## Related lessons
 
-[Interrupted replay](interrupted-replay-request.md), [damaged cache output](damaged-generated-cache-output.md), [register traces versus key data](verifier-register-traces-versus-key-data.md), [disk pressure](disk-pressure.md).
+[Interrupted replay](interrupted-replay-request.md), [damaged cache output](damaged-generated-cache-output.md), [compact metadata loss](compact-archive-lost-report-metadata.md), [register traces versus key data](verifier-register-traces-versus-key-data.md), [disk pressure](disk-pressure.md).
