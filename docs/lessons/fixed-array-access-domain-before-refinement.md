@@ -28,6 +28,18 @@ Leaving indices unchanged preserves source behavior with little compiler work bu
 
 The chosen narrow refinement requires more use-chain and arithmetic analysis, preserves memory operations and ordering for its supported defined accesses, and gives the verifier a bounded index without new authority. It excludes useful harder cases until their source argument exists. Remainder computation may cost instructions, particularly for non-power-of-two extents; this report measured neither runtime cost nor a whole-image gain. Extending the rule to escapes or partial accesses would require a separate semantic argument and controls, not a wider pattern match. [Rule and measured limits](../../experiments/v-verifier/FIXED-ARRAY-BOUNDS-20261010.md).
 
+The later record-field option refines only the actual row index and leaves
+the direct complete integer load intact. Constant member displacement and
+width must fit wholly inside the source row; pointer fields, record stores,
+partial reads, atomics, escaping addresses and dynamic subfields stay
+unsupported. This admits both scoped IO-APIC readers without granting their
+neighboring pointer fields a contract. Whole-record scalarization would add
+unneeded operations and authority questions; rejecting all larger records
+would retain these measured offset failures. The added offset/use analysis
+fits the same defined-access argument, with zero new verifier semantics and
+no measured runtime cost. [2026-10-10 implementation](https://github.com/eunomia-bpf/ebpfos/commit/2601114b9ea67031a39caf2b380e64d5972374bd),
+[paired loads and exclusions](../../experiments/v-verifier/RECORD-ARRAY-BOUNDS-20261010.csv).
+
 ## Decision and rule location
 
 The implementation lives in [fixed_global_array_indices.h](../../tools/componentizer/idioms/fixed_global_array_indices.h), invoked by the constant-pointer-offset pass. [Design Compilation and Verification](../design.md) owns faithful generic lowering; [implementation.md](../implementation.md) requires WK admission evidence before crediting progress. This scalar index rule does not resolve held pointer-provenance or write-authority contracts. [Published boundary](../../experiments/v-verifier/FIXED-ARRAY-BOUNDS-20261010.md).
@@ -35,6 +47,16 @@ The implementation lives in [fixed_global_array_indices.h](../../tools/component
 ## Notice it early
 
 Check the actual initialized allocation, cell width, every pointer use and scaling overflow before inserting a bound. Retain wrapping, escaping, partial, atomic and per-CPU negatives alongside a non-power-of-two positive. Verify emitted IR after optimization and a repeated pass, then inspect the named stock rejection separately from fixture agreement. These checks caught real control and repeat-pass failures in the cited report; wider coverage remains proposed. [Controls and failures](../../experiments/v-verifier/FIXED-ARRAY-BOUNDS-20261010.md).
+
+For a record, retain the original stride, constant subfield and exact load
+type through optimization; reject every other use rather than refining an
+escaping address. Select canonical functions by the original inventory and
+inspect the emitted BTF name before claiming a comparison: this run first
+extracted two unrelated prepared IDs, then loaded a fixture with zero BPF
+cases because its runner requested the source name. Both mistakes remain
+retained, separately from the corrected scoped admissions and 4,096 pairs.
+[Selection coordinates](instruction-coordinate-domains.md), [global attribution](global-verification-attribution.md),
+[original and corrected diagnostics](../../experiments/v-verifier/RECORD-ARRAY-BOUNDS-20261010.md).
 
 ## Related lessons
 
