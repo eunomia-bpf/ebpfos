@@ -8,10 +8,12 @@ import time
 
 def timing_line(data):
     operations=data['operations']
-    return (f'Single-pass whole-image replay (`{data["plugin"]}`): {data["elapsed_seconds"]/60:.2f} minutes including reporting/audit; '
+    delta=data['delta']
+    return (f'Single-pass whole-image replay of the prior `{data["plugin"]}`: {data["elapsed_seconds"]/60:.2f} minutes including reporting/audit; '
+        f'compiled/admitted/closure deltas {delta["compiled"]:+d}/{delta["admitted"]:+d}/{delta["closure_complete"]:+d}; '
         f'{operations.get("stock_load_reused",0)} reused stock loads, '
         f'{operations.get("stock_load_executed",0)} new KVM loads. '
-        f'Raw timing: `{data["run"]}/single-pass-timing.json.gz`.')
+        'Raw timing: `results/wk-cache/single-pass-timing.json.gz`.')
 
 
 def restore(build, snapshot, replacements):
@@ -44,16 +46,18 @@ def pending(args):
     run.run_once(replay)
     elapsed=time.monotonic()-started;measured=run.CACHE.run
     with gzip.open(measured/'cache-metrics.json.gz','rt') as f: metrics=json.load(f)
+    with gzip.open(measured/'summary.json.gz','rt') as f: summary=json.load(f)
     data=dict(scope='all 20965 original functions plus auxiliaries; one compiler plugin changed',
         baseline=str(baseline.relative_to(run.ROOT)),run=str(measured.relative_to(run.ROOT)),plugin=plugin,
         input=identity['input'],
+        change=request.get('purpose'),delta=summary['delta'],
         baseline_plugin=identity['compiler'][plugin],replacement_plugin=run.digest(replacement),
         elapsed_seconds=elapsed,operations=metrics['operations'])
     run.packed(measured/'single-pass-timing.json.gz',json.dumps(data).encode())
     run.packed(baseline/'single-pass-timing.json.gz',json.dumps(data).encode())
     run.packed(run.ROOT/'results/wk-cache/single-pass-timing.json.gz',json.dumps(data).encode())
     path=run.HERE/'STATUS.md'
-    text=path.read_text()
+    text=path.read_text().replace(' Single-pass loop-rule timing queued after initial cache population.','')
     text += '\n'+timing_line(data)+'\n'
     if len(text.split())>800 or len(text.splitlines())>40:
         raise RuntimeError('benchmark completed; one-page timing publication needs report compaction')

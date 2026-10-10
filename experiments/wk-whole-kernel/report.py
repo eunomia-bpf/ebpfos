@@ -522,7 +522,9 @@ def publish(run, rows, inventory, limit, auxiliary=()):
         'Test entries are never executed.\n\n')
     if 'incremental' in summary:
         metrics=summary['incremental']; operations=metrics['operations']
-        header += (f'Content-addressed rerun: {metrics["pre_report_seconds"]:.1f}s before reporting/audit; '
+        phase='Content-addressed rerun' if any(value and name.startswith('lower/') and name.endswith('_reused')
+            for name,value in operations.items()) else 'Initial compile-cache population'
+        header += (f'{phase}: {metrics["pre_report_seconds"]:.1f}s before reporting/audit; '
             f'{operations.get("stock_load_reused",0)} reused stock loads, '
             f'{operations.get("stock_load_executed",0)} new KVM loads. '
             'Cached raw logs undergo the same named-body/closure audit.')
@@ -561,7 +563,10 @@ def publish(run, rows, inventory, limit, auxiliary=()):
         f'per-function table and subprogram verdicts alongside compressed KVM logs. '
         'Completed runs bundle compiler logs, rows and link records as ZIPs of original gzip members '
         'and discard load objects/units; only two completed raw runs remain, with historical comparison tables retained.\n\n'
-        'Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores).\n')
+        'Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores).')
+    if (ROOT/'.build/wk-whole-kernel/single-pass-benchmark.json').exists():
+        header += ' Single-pass loop-rule timing queued after initial cache population.'
+    header += '\n'
     with gzip.open(run/'STATUS.md.gz', 'wt') as stream: stream.write(header)
     # Alternate L1 rounds can finish beside the canonical watcher. Keep their
     # reports with their own image results unless publication was requested.
