@@ -46,7 +46,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Compilation and lifting
 
-- [The idle probe was required to have the state-load ABI](lessons/probe-role-versus-operation-abi.md) — Wrong idle ABI expectation repaired and dispatch claim withdrawn; no actual compiled workload gain follows.
+- [The idle probe was required to have the state-load ABI](lessons/probe-role-versus-operation-abi.md) — Donor, runner and stage ABI expectations repaired; non-negative values alone do not prove instruction compatibility; compiled boot remains open.
 - [Returning from initramfs unpack did not finish file release](lessons/initramfs-writers-outlived-unpack.md) — September 20 removed file-release calls; September 23 restored them in source, with no recorded exec witness.
 - [Compiling the script handler did not register it for exec](lessons/compiled-script-handler-was-not-registered.md) — Script registration added in source; actual compiled script launch remains **open**.
 - [A descriptor store needed its complete destination span](lessons/descriptor-store-complete-destination-span.md) — Exact ten-byte writes permit data-only attribution while short, crossing and callback-overlaid destinations stay unresolved.
@@ -443,7 +443,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Reference guards and context state](lessons/reference-guard-versus-context-state.md) — Release balance, entry lifetime and preemption state require separate evidence.
 - [Hashing an object’s address needed its original numeric value](lessons/pointer-address-hash-versus-storage-pointer.md) — A relocated storage capability did not preserve Linux wait-bucket identity or authorize integer arithmetic.
 - [Address arithmetic equality did not create pointer authority](lessons/pointer-roundtrip-origin.md) — Round-trip and tag rules needed a complete original pointer graph.
-- [A copied object's address was not the original Linux address](lessons/address-representation-substitution.md) — Map/arena substitutions changed source addresses; scalar-class progress and an incorrect physical-address calculation supplied no value proof.
+- [A copied object's address was not the original Linux address](lessons/address-representation-substitution.md) — Kernel, copied-map and arena addresses differ; boot expectation repair does not close source numeric semantics or object identity.
 - [A numeric counter or free call did not prove lifetime](lessons/allocation-reference-protocols.md) — Owning producers, aliases and cleanup paths had to compile together.
 - [Global helpers lost caller-held preemption and RCU state](lessons/global-scope-effects.md) — Independent prototype checks could not transfer scope effects across the call.
 - [A provider load mode rejected the calls its source required](lessons/provider-call-mode-contract.md) — A mode/image contract must permit the actual calls; a stock label alone does not identify it.
