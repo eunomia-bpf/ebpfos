@@ -1,57 +1,25 @@
-# v-const-union-alias-20261009.tar.gz
+# Union aliases and complete NULL-slot fill contracts
 
-Recorded 2026-10-10 from `results/v-const-union-alias-20261009.tar.gz`. Run date 2026-10-09 (name); lane V; stored allocation 18,128,896 bytes.
+Raw: `results/v-const-union-alias-20261009.tar.gz`. [Original 1](v-const-union-alias-20261009.tar.gz.001.csv), [Original 2](v-const-union-alias-20261009.tar.gz.002.csv), [Original 3](v-const-union-alias-20261009.tar.gz.003.csv), [Original 4](v-const-union-alias-20261009.tar.gz.004.csv), [Original 5](v-const-union-alias-20261009.tar.gz.005.csv); [Recovery 1](v-const-union-alias-20261009.tar.gz.recovery.001.csv), [Recovery 2](v-const-union-alias-20261009.tar.gz.recovery.002.csv), [Recovery 3](v-const-union-alias-20261009.tar.gz.recovery.003.csv), [Recovery 4](v-const-union-alias-20261009.tar.gz.recovery.004.csv), [Recovery 5](v-const-union-alias-20261009.tar.gz.recovery.005.csv) retain selected diagnostics, source-defined schemas, saved commands and controls, paired serial outcomes and the prior analysis.
 
-The existing committed analysis describes the experiment and its inputs:
+| Rule | Functions newly admitted | Differential test |
+| --- | --- | --- |
+| Mutable numeric union aliases and complete unowned pointer/RCU NULL fills | No Linux admission established here; writer metadata changes for `vma_set_page_prot` and `inode_init_once` | Final and covered `v_const_union_outputs` controls each report 4,096 native/BPF pairs, zero differences; successful BPF stock load recorded |
 
-From [docs/history/2026-10-10-v-verifier-rounds.md](../../../docs/history/2026-10-10-v-verifier-rounds.md):
+## Current result and open problems
 
-> Union-alias/fill raw: `results/v-const-union-alias-20261009.tar.gz`
-> (whole-image description comparison, unchanged core executable sections/BTF,
-> focused tests, separate KVM boots, baseline rejection and initial diagnostics,
-> source/binary snapshots). Type source base `b47c9d38` plus these rules; other
-> stages frozen from WK `181325`. Execution image #108; kernel admission and
-> new-rule admission awaits WK. Canonical IR/BTF/images referenced only.
+`whole-comparison.json` records newly described writer extents without losing existing descriptions or changing read counts. Both `inode_init_once` arms compile with identical executable sections. `core-btf-comparison.json` retains the same parameter/pointee representation with a repaired `arg:nonnull` tag. Metadata, unchanged instructions and this synthetic entry's load do not establish named Linux body admission, which the saved record leaves to WK.
 
-Recorded command/input/tool observations:
+The run uses type source base `b47c9d38`, other stages frozen from WK `20261009T181325Z`, LLVM 18.1.3, and separate native/BPF boots of image #108 (`48cdc9785170`, recorded SHA in the comparison). Actual commands, driver/control source and the earlier baseline binary's origin remain in the recovery. Canonical inputs were referenced in place. This is an archived comparison, not today's completed WK cohort.
 
-- `v-const-union-alias-20261009/fill-baseline-command.log`: Traceback (most recent call last):
-- `v-const-union-alias-20261009/fill-baseline-command.log`: File "/workspaces/repository/tools/componentizer/idioms/test_record_fills.py", line 107, in <module>
-- `v-const-union-alias-20261009/fill-baseline-command.log`: if __name__=='__main__':main()
+Both successful controls retain every parsed native/BPF CASE value and source coordinate; independent readback matches the saved comparisons. They observe a bounded driver domain on four vCPUs, returning one distinct result, without proving arbitrary aliasing, concurrency or Linux execution. Successful control serials retain their load and completion markers. Early BPF arms do not complete: the initial pointer comparison excludes its writer view, and the expanded padding case leaves bytes beside a const alias uncovered. The final control supplies those bytes through an existing scalar field. Their original rejections remain, separately from later successful boots.
 
-Observed results (source statements, including failed attempts):
+Old `outside` fill and `incoming_followed` pointer-slot exclusions fail identically on baseline and candidate. Corrected expectations pass on both; these failures alone cannot establish a candidate regression. Host summaries preserve atomic/volatile exclusions, idempotence and unchanged executable bytes without adding LLVM nonnull. Source writer extent must be applied before memory-intrinsic lowering; the earlier late-only attempt remains a diagnostic.
 
-- `v-const-union-alias-20261009/fill-baseline-command.log`: AssertionError: outside
-- `v-const-union-alias-20261009/fill-regressions-command.log`: AssertionError: outside
-- `v-const-union-alias-20261009/differential-final/bpf-argument-types.log`: {"call_parameters":20,"container_relations":0,"field_accesses":4,"fixed_memory_equalities":0,"forward_enums":0,"global_storage_roots":0,"import_prototypes":0,"integer_pointer_values":0,"koperation_pointer_results":0,"loop_pointer_values":0,"pointer_exchanges":0,"pointer_values":6,"prototypes":0,"read_chain_loads":4,"same_object_pointer_differences":0,"unused_pointer_operands":0,"user_address_copies":0}
-- `v-const-union-alias-20261009/differential-final/bpf-kvm.log`: ADMITTED btf=13 functions=2 globals=22 instructions=97
-- `v-const-union-alias-20261009.tar.gz:artifact-counts`: member_bytes=50505235
-- `v-const-union-alias-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=49
-- `v-const-union-alias-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=25
+The four formerly positional ownership/expected-ID tables match historical `e3a8a9736`/`1f8543dc9`. Zero-only fields differ from owned pointer/count declarations; decimal expected IDs belong to a historical fixture, not this image. Original extracts retain other selected observations. Repeated diagnostics or reused CASE values do not add independent experiment coverage.
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+This maintenance ran no compiler, stock loader, KVM, whole-image round or fixture and copied no canonical IR/BTF/image. All-eBPF kernel boot and BusyBox remain unestablished here. [Original lane narrative](../2026-10-10-v-verifier-rounds.md).
 
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
+## Retention
 
-Inspection listed 1,702 regular files and read 276 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- v-const-union-alias-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- v-const-union-alias-20261009/baseline-source/tools/componentizer/migrate/rules.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- v-const-union-alias-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- v-const-union-alias-20261009/compiler-source/tools/componentizer/migrate/rules.tsv: no unambiguous named header; cells retained by position, column meanings need review
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [v-const-union-alias-20261009.tar.gz.001.csv](v-const-union-alias-20261009.tar.gz.001.csv), [v-const-union-alias-20261009.tar.gz.002.csv](v-const-union-alias-20261009.tar.gz.002.csv), [v-const-union-alias-20261009.tar.gz.003.csv](v-const-union-alias-20261009.tar.gz.003.csv), [v-const-union-alias-20261009.tar.gz.004.csv](v-const-union-alias-20261009.tar.gz.004.csv), [v-const-union-alias-20261009.tar.gz.005.csv](v-const-union-alias-20261009.tar.gz.005.csv).
+The four schema holds are resolved. No current executable consumer was found. Raw remains until analysis and every linked CSV are pushed/indexed; retirement checks actual age and open readers.
