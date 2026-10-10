@@ -277,6 +277,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Measurement
 
+- [FxMark counted end-of-directory calls as completed entries](lessons/readdir-eof-counted-as-work.md) — A successful directory-read call can return no entry at EOF.
+- [Timed pre-work produced different directory sizes](lessons/duration-dependent-benchmark-fixture.md) — Creating files for a fixed duration lets a faster setup path produce a larger tree.
 - [A generic child EIO hid the stopping stage](lessons/aggregate-child-error-hid-failure-stage.md) — Collapsing early child exit, readiness timeout and failed postconditions into EIO removes the evidence needed to distinguish a launch failure from a workload failure.
 - [Most lookup cost remained before the BPF decision](lessons/negative-dispatch-cost-before-bpf.md) — Reducing program invocations does not remove the dispatch work done to decide whether a program should run.
 - [Disabled hook state still enlarged ordinary lookup code](lessons/inactive-hook-inlined-stack-footprint.md) — A false static-key branch does not by itself remove the compiler’s surrounding stack allocation and control flow.
@@ -407,6 +409,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Infrastructure
 
+- [The FUSE directory callback ignored continuation offsets](lessons/fuse-readdir-offset-continuation.md) — A directory larger than one FUSE reply needs the callback to resume at the supplied offset.
 - [Quiet upstream harness mode discarded the restart assertion](lessons/upstream-harness-suppressed-assertion.md) — A failure code and timeout preserve that a test failed, but suppressing its stderr can discard the cause.
 - [A successful action wrote markers the exact oracle rejected](lessons/marker-newline-versus-exact-oracle.md) — An extra newline in a synchronization marker can make a successful application fail an exact string oracle.
 - [Guest Git rejection silently left kernel metadata empty](lessons/guest-git-ownership-empty-metadata.md) — A command substitution can yield an empty value after its subprocess fails while the surrounding recipe still succeeds.

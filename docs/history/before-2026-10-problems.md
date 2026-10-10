@@ -128,6 +128,9 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-28:** [A successful action wrote markers the exact oracle rejected](../lessons/marker-newline-versus-exact-oracle.md) — Host repair retained; original KVM repair remained unvalidated at budget closure.
 - **07-28:** [A generic child EIO hid the stopping stage](../lessons/aggregate-child-error-hid-failure-stage.md) — Historical generic errors retained; future protocol required explicit failure stages.
 - **07-28:** [Quiet upstream harness mode discarded the restart assertion](../lessons/upstream-harness-suppressed-assertion.md) — Verbose repeat established the actual ownership assertion; warning attribution rejected.
+- **07-28:** [Timed pre-work produced different directory sizes](../lessons/duration-dependent-benchmark-fixture.md) — Corrected fixed-cardinality setup passed scoped KVM preflight.
+- **07-28:** [FxMark counted end-of-directory calls as completed entries](../lessons/readdir-eof-counted-as-work.md) — Corrected work counting passed scoped KVM preflight; source deviation explicit.
+- **07-28:** [The FUSE directory callback ignored continuation offsets](../lessons/fuse-readdir-offset-continuation.md) — Offset forwarding and complete-name validation repaired the historical baseline.
 - **07-29:** [Root reads did not test ConfigMap’s permission behavior](../lessons/configmap-consumer-credentials.md) — Fixed in the recorded scope.
 - **07-29:** [The oracle parser required a JUnit attribute pytest did not emit](../lessons/optional-junit-file-attribute.md) — Fixed in the recorded scope.
 - **07-29:** [Readdir policy invocations exceeded the names returned](../lessons/readdir-candidate-retries.md) — Fixed in the recorded scope.
