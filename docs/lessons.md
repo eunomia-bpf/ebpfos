@@ -46,6 +46,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Compilation and lifting
 
+- [CPU state effects were counted as source-storage writes](lessons/cpu-state-effects-versus-source-storage-writes.md) — Decoded operand direction removed two false writer summaries while preserving machine operations and unresolved effects.
 - [An optional inlining budget rejected callees left unchanged](lessons/inlining-budget-rejected-unmodified-callees.md) — Producer retained over-budget bodies while consumers rejected their records; source-derived preparation mismatch, with no executed control.
 - [A REP word count did not establish a safe byte footprint](lessons/rep-word-count-versus-byte-footprint.md) — Local nonoverflowing word-to-byte proof preserves machine progress while leaving the real aggregate-return barrier unresolved.
 - [A native anonymous record projection lost its containing field](lessons/native-anonymous-record-projection.md) — A unique actual zero-offset storage graph recovers field dependencies without closing unresolved callback targets.
@@ -273,6 +274,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Verification model
 
+- [A descriptor operand did not bound later CPU table reads](lessons/descriptor-operand-versus-later-cpu-reads.md) — Descriptor loads retain opaque reads through their published table address despite a bounded immediate operand.
 - [CMPXCHG16B faults differ from failed comparisons](lessons/cmpxchg16b-alignment-versus-comparison.md) — A mapped word-aligned operand can fault on stronger instruction alignment and preserve different expected-register outputs.
 - [Two visits per iteration admitted a branch walk at greater code and stack cost](lessons/px2-paired-branch-visits-trade-proof-work-for-text.md) — Grouping preserved the bounded fixture's visits and admitted its next bound while increasing code, frames and some verifier work.
 - [A nullable reload did not establish a valid write destination](lessons/nullable-reload-is-not-a-valid-write-destination.md) — A load-only NULL-store/reload chain admitted a destination write despite correct value typing and field authority, stopping rollout.
