@@ -12123,3 +12123,18 @@ fault-init 17:06:21, numeric-call 17:14:16 and numeric-input 17:41:57 UTC.
 No uncovered aged run remains at this check; active WK/tool inputs stay held.
 CORE/STATUS retain canonical `132432` and completed prior-plugin comparison
 `155611`; current-source WK `162136` is active.
+
+## Read-view raw retired — 2026-10-10 16:52 UTC
+
+| Rule | Functions newly admitted | Differential test / saved evidence |
+| --- | --- | --- |
+| Retire raw only after analysis and every companion extract are pushed | 0; data maintenance only | [Read-view analysis/source CSV](data/v-read-view-contracts-20261009.tar.gz.md) retains the matching saved comparison and resolved schemas; retirement pushed in `026d5a479` |
+
+Raw was removed after its actual 24-hour cutoff. Analysis, key CSV and selected
+INDEX/inventory entries agree and are published; concurrently adopted index
+edits were verified against origin. No execution was launched. No uncovered
+aged run or eligible unheld raw remains at check; sequence-cursor is next at
+16:54:27 UTC. Fault-load raw was already retired by DA, not counted again.
+The numeric records' pushed schema recoveries remain prepared for their later
+cutoffs. CORE/STATUS keep canonical `132432` and separate completed prior-plugin
+comparison `155611`; WK `162136` remains active.
