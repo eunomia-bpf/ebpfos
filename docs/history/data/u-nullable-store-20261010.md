@@ -7,3 +7,6 @@ Current assessment: the observed snapshot is active producer preparation with no
 Storage, date and raw status are in the [index](INDEX.md). Raw retirement follows publication of the analysis and all extracts, subject to age and active-use limits. No compiler or guest ran for this data review.
 
 Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.
+
+
+The producer later completed the stricter control and archived this directory. The [final archive analysis](u-nullable-store-20261010.tar.gz.md) preserves actual guest verdicts and host field facts separately; the preparation failure above remains historical evidence, not the final experiment outcome.
