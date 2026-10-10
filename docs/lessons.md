@@ -38,6 +38,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [One LLVM module did not contain every possible callback](lessons/module-local-callback-closure.md) — A linked two-module counterexample disproved signature-wide dispatch over one module’s candidates.
 - [LLVM callx was not stock-verifier input](lessons/indirect-callx.md) — Function-pointer calls require a closed, typed dispatch before BPF code generation.
 - [Native call ABIs exceeded BPF registers and return forms](lessons/bpf-call-abi.md) — Wide arguments and aggregate returns needed generic compiler lowering.
+- [Address lowering erased a complete record-copy interface](lessons/copy-reader-abi-precedence.md) — Competing copy readers lost the original extent and loaded a pointer from representation bytes.
 - [NULL contracts across argument packing](lessons/nullable-contract-argument-packing.md) — Map source parameters through aggregate and hidden-result lowering.
 - [Bound public aggregate calls still needed ABI lowering](lessons/public-aggregate-call-binding.md) — Public visibility had excluded fixed definitions from faithful result inlining while their standalone export ABI remained unsupported.
 - [Unlifted x86 constraints reached LLVM BPF](lessons/assembly-backend-residue.md) — Register and condition-code errors were lifting failures, not verifier rejections.
@@ -388,6 +389,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Infrastructure
 
+- [A debug fragment covered the entire variable and invalidated the fixture](lessons/debug-fragment-whole-variable.md) — LLVM rejected the metadata control before it could test whether a valid partial source description was usable.
 - [Build cleanup failed under the redirected directory view](lessons/cleanup-under-redirected-directory-view.md) — A cleanup traversal can observe a policy’s virtual names rather than the physical build tree it was written to remove.
 - [Host benchmark overrides were not forwarded to guest Make](lessons/host-knobs-not-forwarded-to-guest.md) — An orchestration variable set on the host does not automatically configure a new Make invocation inside a VM.
 - [The guest overlay could not serve as an OverlayFS upper](lessons/overlayfs-upper-on-guest-overlay.md) — A writable guest path is not necessarily a supported upper filesystem for another OverlayFS mount.
