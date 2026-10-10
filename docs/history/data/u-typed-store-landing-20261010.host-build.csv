@@ -1,0 +1,5 @@
+source,line,text,scope
+kernel-build.log,1690,43 warnings generated.,host build; not guest execution
+kernel-build.log,3243,43 warnings generated.,host build; not guest execution
+kernel-build.log,4755,42 warnings generated.,host build; not guest execution
+kernel-build.log,4765,Kernel: arch/x86/boot/bzImage is ready  (#3),host build; not guest execution

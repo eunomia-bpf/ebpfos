@@ -1,36 +1,11 @@
-# u-typed-store-landing-20261010
+# Typed-store landing has a baseline guest assessment and host build
 
-Recorded 2026-10-10 from `results/u-typed-store-landing-20261010`. Run date 2026-10-10 (name); lane U. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/u-typed-store-landing-20261010/` while U is preparing the generic typed-pointer-store landing. The [baseline commands](u-typed-store-landing-20261010.baseline-commands.csv) run separate KVM guests with four CPUs and 1 GiB each, using canonical Linux 7.1.8 #10 for the native control and the earlier nullable-store candidate Linux 7.1.8+ #2. Canonical IR and images are referenced in place. The [baseline scope](u-typed-store-landing-20261010.baseline-scope.csv) preserves image identities and the producer's explicit changed-rule, unchanged-limit diagnostic scope. These guests precede the current landing build.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is u typed store landing 20261010. The commands, tables and diagnostics below define the recoverable scope.
+[Individual verdicts](u-typed-store-landing-20261010.baseline-verdicts.csv) retain accepted chain/current-task/global-untrusted controls, rejected trusted-global and list/tree writers, the hlist-delete BTF preparation failure, and the checked/unchecked nullable matrix. Matrix admission is not execution: its execution fields remain false. The unscoped-field acceptance alongside the publication rejection is a diagnostic boundary, not sufficient write authority. [Guest outcomes](u-typed-store-landing-20261010.baseline-outcomes.csv) retain matching chain return observations and native list/insertion effect histories. No corresponding BPF writer histories exist; the aggregate writer comparison remains false. A matching reader control does not establish the failed writers' behavior. Both guest consoles reach their completion marker before QEMU termination by the orchestrator.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+The [host-build observations](u-typed-store-landing-20261010.host-build.csv) retain warnings and the ready-image marker for the new #3 build. That marker establishes host preparation only. At this inspection there is no terminal new-kernel guest assessment, no before/after causal comparison for the landing, and no evidence of whole-kernel admission or BusyBox execution. Current assessment: the baseline remains useful as the before side of a future comparison; it cannot establish that the new generic rule satisfies type, lifetime and write-authority obligations. Raw remains held for the active producer's completed guest assessment. The existing [typed-store obligations](../../lessons/typed-memory-model.md) and [write-authority lesson](../../lessons/field-write-authority-after-verification.md) explain that distinction.
 
-Observed results (source statements, including failed attempts):
+Storage, date and raw status are in the [index](INDEX.md). Raw retirement follows publication of the analysis and all extracts, subject to age and active-use limits. No compiler or guest ran for this data review.
 
-- `u-typed-store-landing-20261010/before/candidate.serial.log`: libbpf: prog 'control': BPF program load failed: -EACCES
-- `u-typed-store-landing-20261010/before/candidate.serial.log`: libbpf: prog 'control': failed to load: -EACCES
-- `u-typed-store-landing-20261010/before/native.serial.log`: NATIVE input=0 result=0
-- `u-typed-store-landing-20261010/before/native.serial.log`: NATIVE input=1 result=0
-- `u-typed-store-landing-20261010/before/native.serial.log`: NATIVE input=2 result=0
-- `u-typed-store-landing-20261010/before/candidate.serial.log`: MATRIX case=live-rcu-publication admitted=0 errno=13 btf_fd=3 executed=0
-- `u-typed-store-landing-20261010/before/candidate.serial.log`: MATRIX case=live-rcu-unscoped-field admitted=1 errno=0 btf_fd=3 executed=0
-- `u-typed-store-landing-20261010/before/source-describe.log`: {"call_parameters":12,"container_relations":0,"field_accesses":116,"fixed_memory_equalities":0,"forward_enums":0,"global_storage_roots":0,"import_prototypes":2,"integer_pointer_values":16,"koperation_pointer_results":0,"loop_pointer_values":0,"pointer_exchanges":0,"pointer_values":127,"prototypes":0,"read_chain_loads":0,"same_object_pointer_differences":0,"unused_pointer_operands":0,"user_address_copies":0}
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 22 regular files and read 22 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 11.
-
-Table format revision: 2.
-
-CSV extracts: [u-typed-store-landing-20261010.001.csv](u-typed-store-landing-20261010.001.csv).
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.

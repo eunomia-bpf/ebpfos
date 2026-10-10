@@ -1,0 +1,15 @@
+source,field,value
+before/summary.json,native_cases,64
+before/summary.json,bpf_cases,64
+before/summary.json,differential_match,True
+before/summary.json,compilation_failures,[]
+before/summary.json,canonical,/workspaces/canonical/20261006-2d3e88d9f
+before/summary.json,candidate_image,/workspaces/repository/.build/u-nullable-store-kernel/arch/x86/boot/bzImage
+before/summary.json,candidate_sha256,c7afa9b356d9a91ae186c7ba51a69316a5953a9feb5198420ebd7e9b219dde8e
+before/summary.json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+before/summary.json,vcpus,4
+before/summary.json,verifier_rules_changed,True
+before/summary.json,limits_changed,False
+before/summary.json,scope,generic typed-store diagnostic; independent source globals; execution only for admitted valid controls; individual verdicts determine writer coverage
+before/summary.json,writer_cases,"{""insertion"": {""bpf"": 0, ""match"": false, ""native"": 64}, ""lru"": {""bpf"": 0, ""match"": false, ""native"": 64}}"
+before/summary.json,writer_match,False
