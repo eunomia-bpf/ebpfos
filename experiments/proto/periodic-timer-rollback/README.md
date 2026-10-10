@@ -1,78 +1,54 @@
 # Periodic timer rollback and unread expiries
 
-**Question.** Can aborting a periodic timer migration restore the old phase
-and accumulated expiry count after several deadlines have passed?
+**Native process diagnostic; zero eBPF admission credit.** C++17 in four-vCPU
+KVM Linux `7.1.8-00269-gb809cfaaf37b-dirty`, build #63, GCC 13.3.0, QEMU 8.2.2.
+Two monotonic timerfds share a 100 ms phase. Leave the reference unread;
+read/retain the component's initial count, pause 350 ms to accumulate three
+expiries, then query `timerfd_gettime`. Recover its next absolute deadline
+from the known phase and check the query's clock bracket; schedule omits count.
 
-**Setup.** Native C++17 process in four-vCPU KVM Linux
-`7.1.8-00269-gb809cfaaf37b-dirty`, build #63, GCC 13.3.0, QEMU 8.2.2.
-Two real monotonic timerfds share a 100 ms phase. Leave one unread as the
-Linux reference; read the component's initial count. Wait 350 ms to accumulate
-three unread expiries, then query its schedule with `timerfd_gettime`.
-Recover the next absolute deadline from the known phase and check it lies
-within the query's clock bracket. The schedule contains no expiry count.
+Retain registration, restore schedule only, or save unread count before
+disarm/restore. Keep the same old descriptor. Manually write reordered,
+unpublished candidate fields (ID/count/deadline), injecting failure after
+one/two/three writes, four repetitions per position, with a 10 ms hold after
+the first write. Discard candidate; old checkpoint fields must stay intact.
+No candidate code/timer is published. Checkpoints follow any deliberate drain.
 
-Compare three abort policies: retain the timer registration; disarm and
-restore only the schedule; or read and retain the unread count before
-disarming, then restore the schedule. Each uses the same old descriptor
-throughout. Candidate fields are written into a reordered, unpublished
-struct, with failure injected after one, two or three retained-field writes
-(ID, count, deadline), four repetitions per position. Include a 10 ms hold
-after the first candidate write. Discard the candidate and check the old
-checkpoint's fields remain intact. No candidate code or timer is published.
-
-For disarmed policies, rearm the saved absolute deadline and interval on the
-old descriptor before its next deadline. Read the resumed timer and reference
-within one original period, rejecting a boundary-crossing comparison. Add
-the resumed count to the old retained count; close both descriptors. Migration
-is manual, not BTF-generated. Checkpoints are taken after any deliberate drain,
-so their count includes the source progress it transferred.
-
-**Result.** All 36 cases passed, including all 12 negative controls.
-Each negative lost exactly three unread expiries even though the checked old
-fields, descriptor and restored phase stayed intact. Both positive policies
-matched Linux at every failure position.
+Rearm saved absolute deadline/interval before the next deadline. Compare
+resumed/reference reads within one original period; reject boundary-crossing
+observations. Add resumed expiry count to retained count; close both descriptors.
 
 | Abort policy | Cases | Unread count saved | Prepared timer readable | Reported total | Linux total |
 |---|---:|---:|---|---:|---:|
-| Retain registration | 12 | 0, stays inside timerfd | Yes | 4 | 4 |
+| Retain registration | 12 | 0, remains inside timerfd | Yes | 4 | 4 |
 | Restore schedule only | 12 | 0, cleared by disarm | No | 2 | 5 |
 | Save count, disarm, restore schedule | 12 | 3 | No | 5 | 5 |
 
-The retained-timer comparison occurs before the next deadline. Rearmed-timer
-reads wait for that deadline, so their reference total is five. Draining moves
-the unread three into the old count; it does not publish them twice. No timer
-descriptor remained owned after any case.
+All 36 cases pass, including 12 negatives losing exactly three unread expiries
+despite intact fields/descriptor/phase. Both positives match at every failure
+position. Retained comparisons precede the next deadline; rearmed reads wait
+for it, giving reference five. Draining transfers three expiries once;
+no descriptors remain owned.
+Disarm: 680–1,420 ns. Preparation through abort/rearm: 10.12–10.34 ms disarmed,
+10.12–10.36 ms retained, including forced hold; excludes backlog/wait for expiry.
+Clock/scheduling/syscall costs included; no latency bound follows.
 
-Disarming took 680–1,420 ns. Preparation through abort/rearm measured
-10.12–10.34 ms for the disarmed policies, including the forced 10 ms hold;
-retaining the registration measured 10.12–10.36 ms. These intervals exclude
-the 350 ms backlog warmup and the subsequent wait for expiry. They include
-clock, scheduling and syscall costs and establish no latency bound.
+A schedule is not complete timer state. `timerfd_gettime` can forward periodic
+expiry/account overruns internally but returns interval/time remaining.
+`timerfd_settime`, including disarm, clears unread count; restoring schedule
+on the same object cannot restore pending notifications.
 
-**What it teaches.** A schedule snapshot is not a complete timer-state
-snapshot. `timerfd_gettime` can advance a periodic timer and account for
-overruns internally, but returns only the interval and remaining time.
-`timerfd_settime`, including disarm, clears the unread count. Restoring the
-schedule on the same object therefore does not restore those pending
-notifications. Retaining the registration, or transferring the unread count
-before disarm, preserved this source behavior across the injected aborts.
+**Open:** kernel-code replacement, arbitrary timer rollback, concurrent readers,
+in-flight callbacks, deadline crossing while disarmed, clock changes,
+sleeping-frame restart, code retirement and eBPF admission remain untested.
+This supplies no general instruction to drain every timer source.
 
-This tests Linux timer objects managed by a native process. It does not
-replace kernel code or prove rollback for arbitrary timers, concurrent readers,
-callbacks in flight, a deadline crossing during the disarmed interval,
-clock changes, sleeping-frame restart, individual code retirement or eBPF
-admission. No general rule to drain every timer source is established.
+| Rule | Functions newly admitted | Differential test |
+|---|---|---|
+| Native timerfd abort-state control | 0 | Positive totals match unread Linux reference; negative loses three |
 
-**Raw.** `results/px1-periodic-timer-rollback-20261010a/`: compressed console,
-build and compiler/QEMU logs, `commands.json`, `summary.txt`, `analysis.json`.
-The existing image was read in place; temporary executable/initramfs files
-were removed. No whole-image batch ran.
-
-```sh
-python3 experiments/proto/rcu-function-switch/run.py --native \
-  --probe experiments/proto/periodic-timer-rollback \
-  --out results/px1-periodic-timer-rollback-new
-```
-
-Follow-up question: does replacing a timer registration behind an epoll
-watch retain the waiting process's next notification and descriptor identity?
+[Raw console/build/identity logs, commands and analysis](../../../results/px1-periodic-timer-rollback-20261010a/).
+Image read in place; temporary executable/initramfs removed; no whole-image batch.
+[Full record, command and epoll follow-up](../../../docs/history/2026-10-10-proto-periodic-timer-rollback-rounds.md).
+[Unread-count lesson](../../../docs/lessons/px1-timer-disarm-unread-count.md).
+[Preservation audit](../../../results/docs-cleanup-periodic-timer-rollback-20261010.tar.gz).
