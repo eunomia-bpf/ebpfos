@@ -6,6 +6,16 @@ Compiler-owned argument packets for separate calls need not remain live for the 
 
 On 2026-10-10 [5c2a8c44](https://github.com/eunomia-bpf/ebpfos/commit/5c2a8c44) replayed WK's frozen `001808Z` recipe for `show_stat`. Two exact-trip unrolls produced 33 scalar packets, each allocated at entry and retained until exit. Call-scoped LLVM lifetime markers restored emission, with maximum stack offset 384 bytes. The existing ABI suite passed. A 24-call/nested-call control that the old pass failed to emit matched 256 separate native/eBPF four-vCPU KVM results after the correction. Original `show_stat` admission and execution remained unmeasured. Evidence: [U report](../../experiments/u-imports/STATUS.md), `results/u-packet-lifetimes-20261010.tar.gz`, retained `summary.json`, and the commit's C++ packet pass and tests.
 
+The same frozen recipe also restores core `event_trace_init_fields`: eleven
+packets share a 48-byte area, the complete body reaches an 80-byte stack
+offset including its logging path, and code generation emits 221 instructions.
+The targeted `perf_event_ksymbol` check remains a stock stack failure: its
+source already has overlapping 40-byte record and 512-byte name storage.
+Shortening compiler-owned packet lifetimes does not shrink simultaneous
+source objects or authorize moving them into shared storage. Both positive
+and negative logs are in `results/u-packet-core-replay-20261010.tar.gz`, with
+a retained `summary.json`; original-body admission and execution await WK.
+
 ## Root cause
 
 The packets contained only scalar copies, were read-only/noncaptured by the packed callee and loaded at callee entry, yet lacked the lifetime information that would allow sequential stack reuse. This is distinct from allocating a fixed temporary at a dynamic callsite.
