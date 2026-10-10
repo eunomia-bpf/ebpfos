@@ -6,7 +6,7 @@ Delta from previous full run on the same IR/BTF/guest image: compiled +24 (25 ga
 
 Canonical LLVM 18.1.3 IR/BTF; stock Linux `2d3e88d9f` KVM, limits unchanged. Own-body admission is the stock named global-function success, even when a later callee rejects the load. Real callee bodies remain global, except compiler-kept static helpers checked in caller context. Missing bodies/bindings and checks stopped before this body are unmeasured, not caller rejections; no placeholders. Test entries are never executed.
 
-Content-addressed rerun: 10240.0s before reporting/audit; 11161 reused stock loads, 2867 new KVM loads. Cached raw logs pass the named-body/closure audit. Single-plugin replay is queued. Losses: `sha256_blocks_generic` exceeds the backend stack limit; `btf_resolve_size`/`calculate_node_totalpages` stop before their bodies at instruction/jump budgets; `inat_get_avx_attribute` is rejected for map bounds and loses closure-complete.
+Content-addressed rerun: 10240.0s before reporting/audit; 11161 reused stock loads, 2867 new KVM loads. Cached raw logs pass the named-body/closure audit. Single-plugin replay is queued. Losses: `sha256_blocks_generic` exceeds the backend stack limit; `btf_resolve_size`/`calculate_node_totalpages` stop before their bodies at instruction/jump budgets; `inat_get_avx_attribute` is rejected for map bounds and loses closure-complete. Single-pass whole-image replay of the prior `loop-counts.so`: 40.71 minutes including reporting/audit; compiled/admitted/closure deltas +0/+6/+0; 13397 reused stock loads, 631 new KVM loads. Raw timing: `results/wk-cache/single-pass-timing.json.gz`.
 
 | Normalized cause | Functions | Owner |
 |---|---:|---|
