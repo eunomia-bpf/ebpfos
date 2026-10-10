@@ -12,6 +12,7 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 
 ## Compilation and lifting
 
+- [A scoped extraction started every function because stdin was ignored](lessons/scoped-unit-selection.md) — The tool's explicit selection option limited a diagnostic that had accidentally started whole-image extraction.
 - [An array element lost its enclosing callback object](lessons/array-container-origin.md) — Native element relationships recovered callback producers without granting flexible-tail capacity or allocation authority.
 - [A wrapped record stride selected another field in the same row](lessons/record-stride-wrap.md) — Non-power-of-two strides required a complete no-wrap offset proof before mutable row selection.
 - [A read-only address merge made local data look global](lessons/read-only-merge-local-effects.md) — Fixed-offset local observations could be excluded without assigning storage facts to foreign pointer alternatives.
@@ -95,10 +96,13 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 - [An iterator exhaustion edge left loop exit PHIs incomplete](lessons/checkpoint-exit-phi.md) — Added cleanup predecessors needed the source's last-iteration values.
 - [Bounded lowering truncated valid Linux I/O](lessons/loop-caps-short-io.md) — Source quantum limits needed faithful continuation rather than shorter results.
 - [Correct source types disappeared during LLVM transformations](lessons/debug-type-recovery.md) — Metadata repair needed to preserve compile units, scopes and actual optimized ABIs.
+- [Excluding every parameter lost an inlined callee's enclosing-object view](lessons/inlined-parameter-source-views.md) — An inlined callee parameter is a local source view only with its actual scope evidence.
 - [Recursive native types were imported before their nodes were complete](lessons/recursive-debug-graph-construction.md) — Empty record merging and callback cycles lost distinct native graphs.
+- [An empty void debug alias blocked a real native pointer fact](lessons/void-debug-fact-shadowing.md) — An absent pointee must not shadow a checked concrete source origin.
 - [Recursive type comparison revisited the same graph pairs](lessons/btf-graph-comparison-complexity.md) — Shared visited pairs repaired an abandoned exponential traversal.
 - [LLVM and BTF described the same flexible array differently](lessons/btf-flexible-array-representation.md) — Normalize equivalent zero-storage encodings without inferring tail bounds.
 - [A recovered function prototype disagreed with its parameter nodes](lessons/recovered-parameter-node-consistency.md) — Signature repair also needed retained argument variables and debug uses updated.
+- [Packing only the return value discarded unchanged parameter descriptions](lessons/return-abi-versus-parameter-type-facts.md) — A changed result ABI need not erase unchanged, independently checked arguments.
 - [Cloned retained debug variables still belonged to the original function](lessons/cloned-retained-debug-scopes.md) — Clone retained metadata ownership together with the instructions.
 - [Recovering a declaration type used the wrong LLVM metadata storage](lessons/declaration-debug-node-storage.md) — Declaration reconstruction must respect uniqued versus distinct metadata.
 - [Cloned debug nodes stopped a structurally matching call rewrite](lessons/cloned-debug-prototype-identity.md) — Equivalent recreated type nodes failed an in-memory pointer comparison.
