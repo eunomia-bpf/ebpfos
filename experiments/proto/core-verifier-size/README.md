@@ -24,36 +24,10 @@ implementation or a performance measurement.
 | `number` | 246 | libbpf cannot resolve `put_dec` | 55 / 87 | 16 / 3 / 73 |
 | `__bitmap_equal` control | 67 | load entry reaches 8,193 pending jumps | 8 / 12 | 5 / 2 / 36 |
 
-Only the last load reaches the verifier: 172,077 processed instructions of a
-1,000,000 budget, maximum 4 states per instruction, 1,705 total and peak states.
-The named root is **not independently checked** before the entry fails. Thus no
-large core body reaches a measured verifier limit in this setup. Missing
-statistics are unavailable measurements, not zeros or successful admission.
+Only the control load reaches the verifier: 172,077 processed instructions of a 1,000,000 budget, 1,705 states, maximum four states per instruction. Its entry reaches 8,193 pending jumps before the named root is independently checked. No large core body reaches a measured verifier limit here; no entries execute.
 
-What it teaches: instruction size is not yet the first problem for these core
-functions. A block split needs up to 39 live values, beyond the five BPF argument
-registers; up to 16 are pointers whose provenance and bounds must survive.
-For a simple store/load state representation, the static edge totals imply
-9,534 value stores/loads across all slow-allocator edges and 3,670 across all
-`vsnprintf` edges, plus transfer and dispatch instructions. These are sums over
-the graph, not dynamic counts; actual cost depends on the executed path, spills,
-alignment, and the representation of aggregates. The byte column excludes
-objects reached through pointers. Returning to a dispatcher would add re-entry
-overhead; nested BPF calls would encounter call-depth and combined-stack limits.
-Separating global subprogram checks does not remove the load entry's own work.
-No split is proposed as a verifier fix.
+Open: CPU storage, call target/ABI and callee resolution. A block split would move up to 39 live values and 16 pointers; the static edge totals imply 9,534 value stores/loads for slow allocation and 3,670 for `vsnprintf`, not dynamic execution costs. No split is proposed as a verifier fix.
 
-Raw: `results/proto-core-verifier-size-20261010-matched/` (`rows.json.gz`,
-`boundaries.json.gz`, compressed compiler logs, `kvm/0.tar.gz` and serial).
-The earlier `results/proto-core-verifier-size-20261010/` is an **invalid selection
-attempt**, retained only to explain the inventory-numbering trap.
+Raw: `results/proto-core-verifier-size-20261010-matched/` (rows, boundaries, compiler logs and KVM load evidence). The earlier `results/proto-core-verifier-size-20261010/` is an invalid selection attempt. Full cost qualifications and reproduction commands remain in history.
 
-Reproduce after building `boundaries.cpp` against LLVM 18's `core irreader`:
-
-```sh
-python3 experiments/proto/core-verifier-size/run.py \
-  --compiler .build/wk-whole-kernel/20261010T001808Z \
-  --inventory results/wk-20261010T001808Z/functions.tsv.gz \
-  --boundaries .build/proto-core-verifier-size/boundaries \
-  --out results/proto-core-verifier-size-repeat
-```
+[Full technical record and rounds](../../../docs/history/2026-10-10-proto-core-verifier-size-rounds.md#readme).
