@@ -34,4 +34,4 @@ Images, IR/BTF and objects were not copied. Logs were streamed in full; selected
 
 ## Retention
 
-The schema hold is resolved. Raw can be retired after this analysis and all linked CSVs are pushed. Historical paths identify the original run; no replay was run here.
+Raw removed after this analysis and all linked CSVs were pushed (commit `e72e2217`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
