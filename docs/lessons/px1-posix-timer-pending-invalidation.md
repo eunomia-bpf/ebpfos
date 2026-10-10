@@ -1,0 +1,57 @@
+# Timer removal left readiness until obsolete notification dequeue
+
+The [native KVM analysis](../../experiments/proto/posix-timer-pending/analysis.md)
+and adjacent [36-row CSV](../../experiments/proto/posix-timer-pending/measurements.csv)
+record [the retained raw run](../../results/px1-posix-timer-pending-20261010a/).
+Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63 ran four vCPUs; GCC 13.3.0
+compiled the C++ diagnostic. These are POSIX timer signal observations,
+not compiled-component execution.
+
+## Observation and cause
+
+Both candidate and reference one-shot timers were confirmed pending while
+their real-time signals stayed blocked. Deleting or disarming the candidate
+suppressed every old notification in the measured cases. Nevertheless its
+pending bit and signalfd poll readiness remained immediately after the action.
+With no other event, `sigtimedwait` and nonblocking signalfd subsequently
+returned `EAGAIN`, cleared readiness and delivered no record. There was no
+competing consumer that could explain the empty read.
+
+An unrelated `sigqueue` notification on the same signal survived deletion
+with its own integer payload and `SI_QUEUE` origin in all six cases. A new
+timer on that signal delivered its new payload with `SI_TIMER` in all six
+replacement cases. All 36 untouched references delivered their original
+timer payload. Final checks found no notifications; 78 timers were deleted
+and all descriptors closed.
+
+The inspected [timer source](../../kernel/kernel/time/posix-timers.c)
+invalidates a queued notification's sequence at deletion or setting/disarming.
+The [dequeue path](../../kernel/kernel/signal.c) later rejects that obsolete
+notification, drops its queue-held reference and searches again. Meanwhile
+[signalfd poll](../../kernel/fs/signalfd.c) observes pending bits. Thus
+registration removal, readiness, deliverability and lifetime are different
+states. Physical allocation lifetimes were not traced; the source's queued
+reference explains the deferred handling without proving reclamation timing.
+
+## Choices, rule location and limits
+
+Using Linux's own deletion/disarm behavior retained the observed invalidation.
+Treating poll readiness as proof of an event would mishandle the empty read.
+Delivering a copied old record after deletion would change this measured
+behavior; flushing everything with the same signal number would also lose
+independent notifications. A component effect ledger must preserve these
+source semantics rather than infer completion of all effects from successful
+unregistration. This does not demonstrate a generic inverse or a switching
+protocol.
+
+[Design P4/P5 and Safety](../design.md) own faithful behavior and effect
+retirement; no rule or LS-owned index is changed. The test uses integer
+payloads, not code addresses or freed pointers. No asynchronous handler,
+`SIGEV_THREAD` callback, periodic timer, BTF migration, eBPF admission or
+memory retirement was tested.
+
+Delete actions and clocks took 0.630–5.200 us; signalfd stale-event reads
+1.360–6.210 us. All timing outliers remain; these are not retirement bounds.
+Three precisely recorded serial insertions required parsing-view repairs;
+raw output is unchanged. That repeats the
+[existing attribution lesson](guest-output-attribution.md), not a new verdict.
