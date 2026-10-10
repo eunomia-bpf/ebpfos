@@ -22,6 +22,7 @@ Current results stay under `experiments/`. Complete technical content and round 
 | Queued-layout prototype | [Record](2026-10-10-proto-queued-work-layout-rounds.md) |
 | Self-rearming work prototype | [Record](2026-10-10-proto-rearming-work-migration-rounds.md) |
 | Self-rearming rollback prototype | [Record](2026-10-10-proto-rearming-work-rollback-rounds.md) |
+| Work reopening prototype | [Record](2026-10-10-proto-work-reopen-race-rounds.md) |
 | Core-size prototype | [Rounds](2026-10-10-proto-core-verifier-size-rounds.md) |
 
 ## Stopped experiments
