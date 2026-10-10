@@ -1,42 +1,16 @@
-# sc-register-state-effects-20261009.tar.gz
+# Decoded register-state effects — 2026-10-09
 
-Recorded 2026-10-10 from `results/sc-register-state-effects-20261009.tar.gz`. Run date 2026-10-09 (name); lane SC; stored allocation 29,290,496 bytes.
+Saved host run: `results/sc-register-state-effects-20261009.tar.gz`, compared with fixed-dependency SC `7e39e82d` using canonical compiler inputs. This review ran no compiler or guest.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is sc register state effects 20261009. The commands, tables and diagnostics below define the recoverable scope.
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Decode PKRU register effects, including complete single-instruction executable-byte bodies | Unmeasured; original WK acceptance pending | Saved PKRU, full-object memory and refusal controls pass; baseline refuses the new instruction control. KVM differential was not run. |
+| Source-storage effect comparison | Unmeasured; no callback fields or static bindings closed | Removes 26 false global effects in 17 writer functions, including six effects in five historical core functions; global unknown writes change 23,744→23,718. |
 
-Recorded command/input/tool observations:
+[CSV pages](INDEX.md) retain baseline/candidate effect observations, every named removal, source/byte controls, call and binding projections, commands, diagnostics and original identities. Removed effects correspond to opaque assembly calls at actual decoded PKRU sites. Native callback targets/prototypes/sources/unknowns, indirect contracts, registration flows, scoped producers/unknown writes, static bindings/publication/dispatch records and assembly dependencies remain unchanged. No new unassigned write is recorded. Machine register effects remain separate from source-storage writes; this analysis grants no source pointer or storage authority.
 
-- `sc-register-state-effects-20261009/static_calls-suite/__SCK__open-rejection.log`: 0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/results/sc-register-state-effects-20261009/guarded.so -passes=ebpfos-static-call-bind,verify /workspaces/repository/results/sc-register-state-effects-20261009/static_calls-suite/lowered.bc -disable-output
-- `sc-register-state-effects-20261009/static_calls-suite/__SCK__sample-rejection.log`: 0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/results/sc-register-state-effects-20261009/guarded.so -passes=ebpfos-static-call-bind,verify /workspaces/repository/results/sc-register-state-effects-20261009/static_calls-suite/lowered.bc -disable-output
-- `sc-register-state-effects-20261009/static_calls-suite/field-selection-rejection.log`: 0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/results/sc-register-state-effects-20261009/guarded.so -passes=ebpfos-static-call-bind,verify /workspaces/repository/results/sc-register-state-effects-20261009/static_calls-suite/fields-lowered.bc -disable-output
+The failed `baseline-controls.log` assertion remains alongside final passing controls. Static-call open and field-selection refusal logs remain. Unknown writes/values are refused; copies describe only known global spans, and mapping/prototype facts are not guessed.
 
-Observed results (source statements, including failed attempts):
+The original admission headline is WK `091650`; the then-active `121314` preparation predates this rule. Historical priority uses the `091650` graph and core membership, not current admission. Exact integer-carried source declarations were a separately discarded candidate: canonical effect/call sets stayed unchanged and no product commit resulted; [its saved record](sc-integer-source-effects-20261009.tar.gz.md) remains separate.
 
-- `sc-register-state-effects-20261009/baseline-compiler/indirect_calls/README.md`: Unknown writes/values are rejected by completeness analysis before this
-- `sc-register-state-effects-20261009/baseline-controls.log`: baseline-controls: /workspaces/repository/results/sc-register-state-effects-20261009/baseline-compiler/indirect_calls/baseline-state-controls.cpp:27: int main(): Assertion `value && !value->reads && !value->writes && !value->pointerRead && !value->unknownReads && !value->unknownWrites && !value->requiresNoRedZone' failed.
-- `sc-register-state-effects-20261009/baseline-compiler/indirect_calls/README.md`: For a copy from a known global object, the source summary includes only that
-- `sc-register-state-effects-20261009/baseline-compiler/indirect_calls/README.md`: mappings are not guessed. An IR ABI verdict is only reported for an actual
-- `sc-register-state-effects-20261009/baseline-compiler/indirect_calls/README.md`: remain unsupported.
-- `sc-register-state-effects-20261009.tar.gz:artifact-counts`: member_bytes=432997943
-- `sc-register-state-effects-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=6
-- `sc-register-state-effects-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=27
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 814 regular files and read 181 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [sc-register-state-effects-20261009.tar.gz.001.csv](sc-register-state-effects-20261009.tar.gz.001.csv), [sc-register-state-effects-20261009.tar.gz.002.csv](sc-register-state-effects-20261009.tar.gz.002.csv), [sc-register-state-effects-20261009.tar.gz.003.csv](sc-register-state-effects-20261009.tar.gz.003.csv), [sc-register-state-effects-20261009.tar.gz.004.csv](sc-register-state-effects-20261009.tar.gz.004.csv), [sc-register-state-effects-20261009.tar.gz.005.csv](sc-register-state-effects-20261009.tar.gz.005.csv), [sc-register-state-effects-20261009.tar.gz.006.csv](sc-register-state-effects-20261009.tar.gz.006.csv).
+All indexed CSV observations are unchanged. Prior reader corrections remain in Git history. Repeated logs retain counts and first/last coordinates rather than repetition ordering. Host checks and publication metadata do not establish stock admission, equivalence, interleavings, whole-kernel closure or BusyBox boot. No canonical IR/BTF/images or objects were copied.
