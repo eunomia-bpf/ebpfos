@@ -1,43 +1,43 @@
-# p-mc-configured-20261009T055520Z.tar.gz
+# Historical configured-image MC and stock record
 
-Recorded 2026-10-10 from `results/p-mc-configured-20261009T055520Z.tar.gz`. Run date 2026-10-09T05:55:20Z (name); lane P; stored allocation 180,326,400 bytes.
+Raw: `results/p-mc-configured-20261009T055520Z.tar.gz`. This is the saved October 9 snapshot,
+not the current WK graph or a new whole-image run. The saved audit labels
+it the first-image baseline; no admission delta is inferred.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is p mc configured 20261009T055520Z. The commands, tables and diagnostics below define the recoverable scope.
+| Rule | Functions newly admitted | Differential test |
+| --- | --- | --- |
+| Historical assembly/MC configuration; per-rule attribution absent | Saved original snapshot: 14,220 compiled, 2,609 own-body admitted, 2,428 closure-complete of 20,965; no newly admitted delta inferred | Saved stock loads only; entries never executed; all-eBPF boot/BusyBox untested |
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+[Original extract 1](p-mc-configured-20261009T055520Z.tar.gz.001.csv) and
+[original extract 2](p-mc-configured-20261009T055520Z.tar.gz.002.csv) retain identities, assembly reports,
+subprogram successes, resume commands/controls, interrupted-driver diagnostics,
+missing guest records, saved summary and whole-run audit. The audit records
+181 failed loads retaining named global-function success: load failure and
+own-body admission remain separate. The archived STATUS also records indirect
+call, offset-bound and x86-assembly backend failures; their original names and
+counts remain in these extracts.
 
-Observed results (source statements, including failed attempts):
+[Named verdict pages](INDEX.md) now stream every original and auxiliary JSONL
+record through EOF. Columns preserve original field names; empty cells mean
+absent/null, never false. `source` identifies `per-function.jsonl.gz` (original)
+or `auxiliary-functions.jsonl.gz` (auxiliary); `line` is the decoded source line.
+Original compiled/admitted/closure totals agree with saved summary and audit;
+auxiliary measured/compiled/admitted totals agree with saved summary.
+The outcome-summary companion retains complete outcome distributions.
+Dependency lists, object bytes and complete diagnostics are not copied into
+these named-verdict pages; saved summary/ranks remain in the original extract.
 
-- `p-mc-configured-20261009T055520Z/STATUS.md`: | types: LLVM ERROR: unresolved indirect call target set before BPF code generation | 2167 | SC | indirect call, unknown loop bound, pointer walk: 317 | `ZSTD_DCtx_loadDictionary_advanced`, `ZSTD_DCtx_refDDict`, `ZSTD_DCtx_reset` |
-- `p-mc-configured-20261009T055520Z/STATUS.md`: | offset_bounds: math between map_value pointer and register with unbounded min value is not allowed | 63 | V | per CPU: 30 | `acpi_cpc_valid`, `acpi_get_processor_handle`, `acpi_map_cpuid` |
-- `p-mc-configured-20261009T055520Z/STATUS.md`: Last completed run: compiled **14220/20,965**; own-body admitted **2609/20,965**; closure-complete **2428/20,965**. All-eBPF boot/BusyBox untested.
-- `p-mc-configured-20261009T055520Z/STATUS.md`: | codegen: x86 inline assembly reached BPF backend (invalid register/token name: 3259, invalid operand: 299, register constraint {ax}: 257, flag constraint {@cc..}: 255, register constraint {cx}: 190, other register constraint: 46) | 4326 | P | field write, possible write, unknown effects…: 288 | `BUG_func`, `___d_drop`, `___migrate_enable` |
-- `p-mc-configured-20261009T055520Z/whole-run-audit.json.gz`: failed_loads_retaining_global_success=181
-- `p-mc-configured-20261009T055520Z.tar.gz:artifact-counts`: regular_files=734
-- `p-mc-configured-20261009T055520Z.tar.gz:artifact-counts`: member_bytes=246496291
+The debug-name companion reads the complete headerless table, including its
+first record. The [producer](../../../tools/componentizer/whole_kernel/batch_driver.cpp)
+prints LLVM function name then `DISubprogram` name, falling back to the LLVM
+name; [WK caller](../../../experiments/wk-whole-kernel/run.py) saves that
+`--source-names` output. Names are measurements, not new callable bindings.
+All companion pages are linked in this run's [index entry](INDEX.md).
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 734 regular files and read 22 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- p-mc-configured-20261009T055520Z/auxiliary-functions.jsonl.gz: decompressed text exceeds 2000000 bytes bytes of text not read
-- p-mc-configured-20261009T055520Z/function-debug-names.tsv.gz: no unambiguous named header; cells retained by position, column meanings need review
-- p-mc-configured-20261009T055520Z/per-function.jsonl.gz: decompressed text exceeds 2000000 bytes bytes of text not read
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [p-mc-configured-20261009T055520Z.tar.gz.001.csv](p-mc-configured-20261009T055520Z.tar.gz.001.csv), [p-mc-configured-20261009T055520Z.tar.gz.002.csv](p-mc-configured-20261009T055520Z.tar.gz.002.csv).
+The previous text-limit and unresolved-heading diagnostics remain in the
+original CSV pages as historical reader observations; the complete supplemental
+reads resolve those extraction holds. Reader revision 9's selected logs retain
+source coordinates and repetition counts, not repetition order; the earlier
+bounded extraction remains in Git history. Artifact counts and ELF metadata
+are build diagnostics, not guest execution. No compiler, loader or KVM run was
+launched, and no canonical IR/BTF/image was copied.
