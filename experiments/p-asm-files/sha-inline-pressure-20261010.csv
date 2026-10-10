@@ -1,0 +1,7 @@
+kind,rule,function,compiled,spills,verdict,execution,evidence
+scoped_compiler,outlined,__ebpfos_asm_call_sha256_ni_finup2x_zh_3_ar_3_32_40_10001,false,59,codegen: unchanged 512-byte stack limit,not run,outlined-compilation.json; outlined.mir
+scoped_compiler,inline,__ebpfos_asm_call_sha256_ni_finup2x_zh_3_ar_3_32_40_10001,false,150,codegen: unchanged 512-byte stack limit,not run,inline-compilation.json; inline.mir
+scoped_compiler,cells,__ebpfos_asm_call_sha256_ni_finup2x_zh_3_ar_3_32_40_10001,false,428,codegen: unchanged 512-byte stack limit,not run,cells-compilation.json; cells.mir
+WK162136_compiler_checkpoint,existing lowering,sized_strscpy,false,,error: unlowered x86 assembly: exception opcode=MOV64rm type=20 data=20 fixup=.text:3; recovery register state requires binding in sized_strscpy at line 1289962,not run,core-checkpoint.json; results/wk-20261010T162136Z/rows/20778.json.gz
+WK162136_compiler_checkpoint,existing lowering,copy_from_kernel_nofault,false,,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in copy_from_kernel_nofault,not run,core-checkpoint.json; results/wk-20261010T162136Z/rows/11060.json.gz
+WK162136_compiler_checkpoint,existing lowering,_prb_read_valid,false,,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in _prb_read_valid at line 2156437681,not run,core-checkpoint.json; results/wk-20261010T162136Z/rows/5306.json.gz

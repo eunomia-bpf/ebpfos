@@ -37,6 +37,19 @@ The 2026-10-10 [c2dc96b96 shuffle trial](https://github.com/eunomia-bpf/ebpfos/c
 
 ## Decision and rule location
 
+The [SHA-NI pressure CSV](../../experiments/p-asm-files/sha-inline-pressure-20261010.csv),
+raw `results/p-sha-inline-20261010.tar.gz`, isolates two further withheld
+representations on the actual caller-qualified SHA-NI body with LLVM 18.1.3
+and frozen WK `132432` stages. Inlining its local MC computation helper
+removes a 40-byte packet but increases spill slots 59→150. Scalarizing its
+proved, initialized indexed 128-byte frame into bounded i64 cells removes
+that allocation but increases spills 59→428. Both still fail the unchanged
+512-byte backend limit. Source allocation removal can lengthen simultaneous
+SSA lifetimes; that causal explanation is an inference, while the retained
+MIR supplies the measured spill counts. Neither trial is a product rule,
+stock-verifier rejection or executed differential test. Do not repeat stack
+representation probes merely because an IR allocation disappears.
+
 [AGENTS.md](../../AGENTS.md) keeps verifier budgets unchanged; [design Compilation/Execution](../design.md) allows generic transformations and faithful bounded re-entry.
 
 ## Notice it early

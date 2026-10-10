@@ -7,12 +7,27 @@ U owns routing.
 
 | Rule | Functions newly admitted | Differential test |
 |---|---|---|
+| Withheld SHA-NI trials: inline local MC computation helpers; scalarize indexed private-frame bytes into bounded i64 cells | **0 gains.** Same caller-qualified body still exceeds 512 bytes; baseline 59 spills, inlining 150, frame cells 428 | Host compiler diagnostics only; neither trial ships or reaches a stock load/differential execution |
 | Direct C argument ranges, exact SUB/CMP predicates and correlated phase PHIs in private-frame bounds | **0 new image admissions.** All 120: 29 definitions/47 aliases/44 unavailable, plus one new SHA-NI caller-qualified definition; no lost definitions. SHA-NI reaches the 512-byte stack limit; its C caller reaches unsupported stack arguments | 47 host methods pass, including overrun, unknown entry, changed-phase and stale-iteration refusals. Eight literal-length contexts: **1,024/1,024** separate native/BPF KVM matches; canonical stock admission. Variable-length representative retains stack-subtraction rejection |
 | Require assembled-source input for normal preparation; linked-only recovery is explicit | **0 new admissions.** Prevents the observed loss of ten definitions: all-120 restored input retains 29 definitions/47 aliases/44 unavailable and 66 source matches | Three host controls pass; normal old/new catalogs identical. Existing restored-object family: 1,024 native/BPF KVM matches; no new execution |
 | Completed WK named checks of MC file bodies | **19/19 lifted bodies compiled; 8 admitted, five more than WK `110731`:** `__fentry__`, `__sw_hweight32/64`, `ftrace_stub`, `ftrace_stub_graph`. Eleven bodies are unmeasured at prototypes/imports | Existing representative tests retained below; no new execution or per-rule attribution |
 | Withheld VPSHUFB trials: shared IR helper; constant-mask byte selection/BSWAP | **0 gains.** SHA RORX still exceeds 512 bytes; spills 66 → 106/97/95. All-120 MC counts unchanged: 29 definitions/47 aliases/44 unavailable | No execution or retained rule; scoped scheduling checks also fail (65–67 spills) |
 | Withheld SIMD representation trials: packed XOR/OR; paired memory words | **0 compiled or admitted gains.** SHA RORX still exceeds the 512-byte stack limit; spill slots 66 → 78 and 66 → 72. Both all-120 MC runs retain 29 definitions/47 aliases/44 unavailable, no lost definitions | No execution: neither trial is published as a product rule |
 | Residual diagnostics retain the object decoder's refusal when assembler byte directives produce no recording-parser instructions | **0.** Two original failures now name `TPAUSE` and `XSHA256`; their instruction effects still need lowerings. The TPAUSE hub blocks 8,565 compiled closures in WK `110731` (overlapping count) | Diagnostic-only: seven host methods pass, including encoded opcodes, truncated bytes and unknown entry state. Both originals' intermediate IR is byte-identical; no new instruction semantics or KVM execution |
+
+[SHA-NI pressure CSV](sha-inline-pressure-20261010.csv), raw
+`results/p-sha-inline-20261010.tar.gz` (expanded `results/p-sha-inline-20261010/`):
+only the actual newly lifted caller-qualified body was compiled, using LLVM
+18.1.3 and frozen WK `132432` stages. The cells trial removes the 128-byte
+allocation after existing bounds/initialization proofs but increases spills;
+inlining removes the 40-byte helper packet but also increases spills. Candidate
+headers, binaries, derived partial inputs, MIR and failed logs are retained.
+No whole-image backend run, new KVM execution or product rule. WK `162136`
+still stops `sized_strscpy` at missing MOV64 exception recovery binding;
+`copy_from_kernel_nofault`/`_prb_read_valid` need U's typed CPU storage. Existing
+matching-L1 MOV64 lowering and its scoped pointer rejection remain below.
+Latest completed replay has no P-owned admission loss; current WK admission
+and closure counts remain pending.
 
 [WK assembly CSV](wk-assembly-132432.csv) joins all 120 selected names to
 completed `results/wk-20261010T132432Z/{assembly-report.json,auxiliary-functions.jsonl,per-function.jsonl}.gz`
