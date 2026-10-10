@@ -148,7 +148,8 @@ and [format follow-up](../../experiments/proto/xsaveopt-restore-format/analysis.
 ## Header edits after restore
 
 The [saved-header control](../../experiments/proto/xsaveopt-header-edits/README.md)
-and its [analysis/CSV](../../experiments/proto/xsaveopt-header-edits/analysis.md)
+and its [analysis](../../experiments/proto/xsaveopt-header-edits/analysis.md) /
+[CSV](../../experiments/proto/xsaveopt-header-edits/measurements.csv)
 cite `results/px3-xsaveopt-header-edits-20261010-01/`: one four-vCPU AMD/KVM
 guest, 288 pairs / 576 studied saves, zero state/register/flag/context failures.
 Every case records the valid seed header before overwriting saved vector
