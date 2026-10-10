@@ -46,6 +46,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Optimization reconstructed an unsupported dynamic copy intrinsic](lessons/memory-loop-idiom-reformation.md) — O2 recreated memcpy or overlapping memmove after the first expansion.
 - [A valid high-alignment copy crashed LLVM’s BPF expander](lessons/bpf-memcpy-access-alignment.md) — Supported access alignment preserved full copies while large lengths still needed loops.
 - [A helper scratch slot became a dynamic BPF stack allocation](lessons/static-helper-scratch-allocation.md) — DIV remainder storage at conditional callsites failed backend emission.
+- [Sequential scalar call packets exhausted the BPF stack](lessons/scalar-argument-packet-lifetimes.md) — Missing call-scoped lifetimes retained 33 compiler-owned packets after exact-trip unrolling.
 - [Sequential ABI temporaries accumulated past the BPF stack limit](lessons/abi-temporary-call-lifetimes.md) — Compiler-owned argument and result slots needed exact nonescaping call lifetimes.
 - [More loop coverage exceeded the BPF stack limit](lessons/iterator-scope-stack-growth.md) — Disjoint source leaves could reuse iterator storage after balanced cleanup.
 - [Equivalent loop counts lost verifier index bounds](lessons/loop-scalar-range.md) — Pointer-loop normalization could break a scalar countdown that already carried useful bounds.
@@ -89,6 +90,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Verification model
 
+- [Inherited protection does not own a local unlock](lessons/inherited-protection-and-local-unlock.md) — Entry protection did not authorize an unmatched local RCU release or IRQ restore.
 - [The chosen attach API enabled undefined policy composition](lessons/attach-api-implicit-policy-composition.md) — A convenient attachment API can introduce ordering and hierarchy semantics that the component or policy contract never defined.
 - [Catch-up reported success without replaying work](lessons/catchup-success-without-progress.md) — A successful catch-up call can mean either completed work or an empty queue.
 - [A verifier extension called widening with incompatible frame depths](lessons/verifier-extension-frame-invariant.md) — Changing one verifier convergence rule can invalidate invariants assumed by its internal analysis helpers.
@@ -192,9 +194,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 - [A timer alias kept its old epoll watch alive after replacement](lessons/px1-epoll-alias-watch-lifetime.md) — Retained aliases kept an old registration active after its descriptor number named a replacement file.
 
-- [Moving a cold frame did not reduce this verifier's proof work](lessons/px2-cold-outlining-proof-work.md) — Outlining shrank the worker frame while retaining proof states and increasing total JIT text.
 
-- [Inherited protection does not own a local unlock](lessons/inherited-protection-and-local-unlock.md) — Entry protection did not authorize an unmatched local RCU release or IRQ restore.
 
 
 - [Exported loop labels changed the native branch encodings](lessons/px2-exported-loop-branch-encoding.md).
@@ -203,6 +203,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Measurement
 
+- [Moving a cold frame did not reduce this verifier's proof work](lessons/px2-cold-outlining-proof-work.md) — Outlining shrank the worker frame while retaining proof states and increasing total JIT text.
 - [Several policy objects did not establish a need for programmable selection](lessons/policy-count-without-algorithmic-necessity.md) — Different program files and successful branch tests do not demonstrate that a programmable mechanism is necessary when a simpler table satisfies the same workload and budget.
 - [Dirty status did not preserve an experimental implementation](lessons/unrecorded-experiment-patch.md) — A commit plus a list of modified filenames does not reconstruct the code used in an experiment.
 - [A PASS fast path made real redirects slower](lessons/rcu-pass-fastpath-redirect-regression.md) — Optimizing the no-change policy path can add duplicate work to the path that actually redirects.
