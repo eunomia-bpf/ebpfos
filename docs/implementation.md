@@ -68,7 +68,7 @@ raw outputs compressed.
 | LS | assistant (assistant model) | Current-era review through source `a95e05cb`: three further individual traps, twelve current records completed and five related records updated; current compiler/runtime work first; manual index edits preserve concurrent entries; CSV extracts beside ten review analyses | [Loop/retirement review, CSV and checks](history/2026-10-10-lessons-loop-and-retirement-followup.md), [preceding review](history/2026-10-10-lessons-state-and-cache-followup.md) and [October 6–10 problems](history/2026-10-06-to-now-problems.md); 2,880 history files, 32 idioms and 44 design revisions revisited; 366 reviewed records checked; later source findings remain for the next continuation |
 | PX1 | assistant (assistant model) | Prototypes: components, switching and the runtime (live replacement, layout migration, effect ledger, waits, rollback, per-process views) | `experiments/proto/<name>/README.md` per prototype; lessons when they teach one |
 | PX2 | assistant (assistant model) | Prototypes: verification and code generation (largest core functions, code quality, dispatch cost, typed-pointer model gap, loops, stack) | Same |
-| PX3 | assistant (assistant model) | Prototypes: machine operations, entry and bootstrap; twenty-five measured controls published, follow-up questions below | [PX3 measurements](#px3-prototypes) |
+| PX3 | assistant (assistant model) | Prototypes: machine operations, entry and bootstrap; twenty-six measured controls published, follow-up questions below | [PX3 measurements](#px3-prototypes) |
 | H1 | assistant (assistant model) | Continuing full pre-October source reviews: extend existing lessons or add one per distinct problem, with trade-offs and evidence; preserve the grouped index by individual lines | [Chronological collection](history/before-2026-10-problems.md); open obligations and unresolved historical diagnoses marked; first pass contained 130 problems |
 | H2 | assistant (assistant model) | October 1–6 problem collection complete: whole supplied archives and active-lane records, all 2,031 era commit bodies, and historical design/implementation revisions read; existing lessons extended and distinct problems recorded with evidence, trade-offs, current rule locations and early detection | [249 dated entries linking 226 lesson files](history/2026-10-01-to-06-problems.md), sorted by date; open obligations and undiagnosed historical causes marked; index entries and local evidence links verified; small explicit-path commits pushed |
 | DA | assistant (assistant model) | Retained-data review: 2,484 entries inventoried; dated records and CSV extracts pushed in small batches; full guest-log streaming and a saved-table audit recorded; current compiler/runtime work remains separate | [Data index](history/data/INDEX.md); more than 660 records prepared, 6.61 GiB raw freed; 38 deleted runs have explicit saved-cell recovery limits; remaining records and retained-raw rereads continue |
@@ -78,7 +78,7 @@ raw outputs compressed.
 
 ## PX3 prototypes
 
-Twenty-five controls measured and published individually on 2026-10-10. Native code
+Twenty-six controls measured and published individually on 2026-10-10. Native code
 and entry carriers are confined to the experiments; these are prototype
 observations, not WK admission gains or whole-kernel execution claims.
 Every README gives its exact scope, image/compiler identity and compressed
@@ -111,12 +111,13 @@ raw path. Raw logs are compressed; inputs and images were read in place.
 | [Hard interrupt faults](../experiments/proto/hard-interrupt-faults/README.md) | 3,072 compiled reads include 1,536 delivered from 768 hard timers; guard/crossing reads recover with no measured IRQ/preemption/RCU boundary changes. Native retains sentinel/flag; typed reads return zero and the helper reports EFAULT. Initial checked-index fixture rejects before execution; the closed four-case selector admits. |
 | [Nested page-fault scopes](../experiments/proto/nested-pagefault-scopes/README.md) | 3,072 compiled reads and 1,536 native copies preserve explicit counts 0/1/2 in task/hard timer context. Hard interrupts disable fault handling with count zero; task count increments do not disable preemption. Initial native failure-value assumption fails; status-based copy oracle passes. |
 | [Kernel nofault copy prefixes](../experiments/proto/nofault-copy-prefix/README.md) | 4,800 copies per reader and 2,400 hard timers preserve counts 0/2. Both return EFAULT on 3,008 calls, but the helper erases 16,768 completed native prefix bytes on 1,472 failures. Full buffers differ on every failure; writes beyond the requested length remain unchanged. |
+| [Kernel nofault store prefixes](../experiments/proto/nofault-store-prefix/README.md) | 9,600 native stores and 9,600 compiled negative controls, including 4,800 hard timers, preserve counts 0/2. Failed bulk stores retain 16,768 completed prefix bytes; final snapshots show no extra mapped changes from faulting MOVs. The user-write helper changes no kernel bytes and typed untrusted stores reject. Initial private-call module link fails before KVM. |
 
 Next prototype questions: loading earlier than the measured pre-workqueue
 point; prerequisites for registering pointer-taking and sleepable calls earlier
 in bootstrap; actual
 task-register typing and user writes at syscall entry; parent replacement
-during protected reads; nofault stores and partial destination writes; actual NMI arrival
+during protected reads; permission faults on mapped kernel pages; actual NMI arrival
 during a GS entry sequence; private-stack entry under NMI and nested subprogram
 calls; acquire/release controls on a weaker
 memory model. These are still open and should remain small controls, with the raw
