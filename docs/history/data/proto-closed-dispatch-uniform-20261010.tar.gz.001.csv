@@ -1,0 +1,46 @@
+member,line_in_preview,record,key,value
+proto-closed-dispatch-uniform-20261010/results.json.gz,0,json,.length,4
+proto-closed-dispatch-uniform-20261010/results.json.gz,0,json,[0].targets,2
+proto-closed-dispatch-uniform-20261010/results.json.gz,0,json,[0].bpf_mode,direct
+proto-closed-dispatch-uniform-20261010/results.json.gz,0,json,[0].native_mode,direct
+proto-closed-dispatch-uniform-20261010/results.json.gz,0,json,[0].executed,true
+proto-closed-dispatch-uniform-20261010/results.json.gz,0,json,[0].correct,true
+proto-closed-dispatch-uniform-20261010/results.json.gz,0,json,[0].summary.length,2
+proto-closed-dispatch-uniform-20261010/results.json.gz,0,json,[0].summary[0],hardware_cycles_per_function native=6.0085 bpf_minus_syscall=14.1831 baseline=14898
+proto-closed-dispatch-uniform-20261010/results.json.gz,0,json,[0].summary[1],tsc_ticks_per_function native=4.0391 bpf_with_entry=9.5659 bpf_minus_syscall=9.4692 baseline=396 native_sum=522240 bpf_sum=522240 translated_instructions=24 jit_bytes=155
+proto-closed-dispatch-uniform-20261010/results.json.gz,0,json,[0].verifier_tail,"Func#2 ('target_0') is safe for any args that match its prototype
+processed 40974 insns (limit 1000000) max_states_per_insn 4 total_states 590 peak_states 589 mark_read 0
+"
+proto-closed-dispatch-uniform-20261010/results.json.gz,0,json,[1].targets,2
+proto-closed-dispatch-uniform-20261010/results.json.gz,0,json,[1].bpf_mode,switch
+proto-closed-dispatch-uniform-20261010/results.json.gz,0,json,[1].native_mode,indirect
+proto-closed-dispatch-uniform-20261010/results.json.gz,0,json,[1].executed,true
+proto-closed-dispatch-uniform-20261010/results.json.gz,0,json,[1].correct,true
+proto-closed-dispatch-uniform-20261010/results.json.gz,0,json,[1].summary.length,2
+proto-closed-dispatch-uniform-20261010/results.json.gz,0,json,[1].summary[0],hardware_cycles_per_function native=8.5359 bpf_minus_syscall=14.4619 baseline=14897
+proto-closed-dispatch-uniform-20261010/results.json.gz,0,json,[1].summary[1],tsc_ticks_per_function native=5.6826 bpf_with_entry=9.7378 bpf_minus_syscall=9.6304 baseline=440 native_sum=524288 bpf_sum=524288 translated_instructions=32 jit_bytes=198
+proto-closed-dispatch-uniform-20261010/results.json.gz,0,json,[1].verifier_tail,"Func#3 ('target_1') is safe for any args that match its prototype
+processed 40983 insns (limit 1000000) max_states_per_insn 4 total_states 591 peak_states 589 mark_read 0
+"
+proto-closed-dispatch-uniform-20261010/results.json.gz,0,json,[2].targets,8
+proto-closed-dispatch-uniform-20261010/results.json.gz,0,json,[2].bpf_mode,switch
+proto-closed-dispatch-uniform-20261010/results.json.gz,0,json,[2].native_mode,indirect
+proto-closed-dispatch-uniform-20261010/results.json.gz,0,json,[2].executed,true
+proto-closed-dispatch-uniform-20261010/results.json.gz,0,json,[2].correct,true
+proto-closed-dispatch-uniform-20261010/results.json.gz,0,json,[2].summary.length,2
+proto-closed-dispatch-uniform-20261010/results.json.gz,0,json,[2].summary[0],hardware_cycles_per_function native=9.6460 bpf_minus_syscall=17.0857 baseline=14870
+proto-closed-dispatch-uniform-20261010/results.json.gz,0,json,[2].summary[1],tsc_ticks_per_function native=6.4775 bpf_with_entry=11.4404 bpf_minus_syscall=11.3330 baseline=440 native_sum=520192 bpf_sum=520192 translated_instructions=68 jit_bytes=432
+proto-closed-dispatch-uniform-20261010/results.json.gz,0,json,[2].verifier_tail,"Func#9 ('target_6') is safe for any args that match its prototype
+processed 41025 insns (limit 1000000) max_states_per_insn 4 total_states 596 peak_states 589 mark_read 0
+"
+proto-closed-dispatch-uniform-20261010/results.json.gz,0,json,[3].targets,64
+proto-closed-dispatch-uniform-20261010/results.json.gz,0,json,[3].bpf_mode,switch
+proto-closed-dispatch-uniform-20261010/results.json.gz,0,json,[3].native_mode,indirect
+proto-closed-dispatch-uniform-20261010/results.json.gz,0,json,[3].executed,true
+proto-closed-dispatch-uniform-20261010/results.json.gz,0,json,[3].correct,true
+proto-closed-dispatch-uniform-20261010/results.json.gz,0,json,[3].summary.length,2
+proto-closed-dispatch-uniform-20261010/results.json.gz,0,json,[3].summary[0],hardware_cycles_per_function native=10.0117 bpf_minus_syscall=25.4939 baseline=14992
+proto-closed-dispatch-uniform-20261010/results.json.gz,0,json,[3].summary[1],tsc_ticks_per_function native=6.7246 bpf_with_entry=17.2036 bpf_minus_syscall=17.0962 baseline=440 native_sum=417792 bpf_sum=417792 translated_instructions=404 jit_bytes=2994
+proto-closed-dispatch-uniform-20261010/results.json.gz,0,json,[3].verifier_tail,"Func#65 ('target_62') is safe for any args that match its prototype
+processed 41417 insns (limit 1000000) max_states_per_insn 4 total_states 642 peak_states 589 mark_read 0
+"

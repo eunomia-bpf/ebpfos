@@ -1,0 +1,122 @@
+member,line_in_preview,record,key,value
+proto-loop-shapes-20261010/shapes.json.gz,0,json,.length,8
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[0].rc,0
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[0].errno,22
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[0].stage,load
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[0].load_instructions,12
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[0].global_functions,2
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[0].mode,0
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[0].root_checked,true
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[0].diagnostic,
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[0].statistics.length,1
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[0].statistics[0],processed 197 insns (limit 1000000) max_states_per_insn 3 total_states 5 peak_states 5 mark_read 0
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[1].rc,0
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[1].errno,22
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[1].stage,load
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[1].load_instructions,18
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[1].global_functions,2
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[1].mode,1
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[1].root_checked,true
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[1].diagnostic,
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[1].statistics.length,1
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[1].statistics[0],processed 547 insns (limit 1000000) max_states_per_insn 4 total_states 12 peak_states 10 mark_read 0
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[2].rc,-28
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[2].errno,28
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[2].stage,load
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[2].load_instructions,12
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[2].global_functions,0
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[2].mode,2
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[2].root_checked,false
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[2].diagnostic,BPF program is too large. Processed 1000001 insn
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[2].statistics.length,1
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[2].statistics[0],processed 1000001 insns (limit 1000000) max_states_per_insn 4 total_states 9806 peak_states 9806 mark_read 0
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[3].rc,0
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[3].errno,22
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[3].stage,load
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[3].load_instructions,10
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[3].global_functions,2
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[3].mode,3
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[3].root_checked,true
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[3].diagnostic,
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[3].statistics.length,1
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[3].statistics[0],processed 326 insns (limit 1000000) max_states_per_insn 3 total_states 5 peak_states 5 mark_read 0
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[4].rc,-28
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[4].errno,28
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[4].stage,load
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[4].load_instructions,10
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[4].global_functions,0
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[4].mode,4
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[4].root_checked,false
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[4].diagnostic,BPF program is too large. Processed 1000001 insn
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[4].statistics.length,1
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[4].statistics[0],processed 1000001 insns (limit 1000000) max_states_per_insn 4 total_states 10002 peak_states 10002 mark_read 0
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[5].rc,0
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[5].errno,22
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[5].stage,load
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[5].load_instructions,13
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[5].global_functions,2
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[5].mode,5
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[5].root_checked,true
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[5].diagnostic,
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[5].statistics.length,1
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[5].statistics[0],processed 227 insns (limit 1000000) max_states_per_insn 3 total_states 6 peak_states 6 mark_read 0
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[6].rc,-28
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[6].errno,28
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[6].stage,load
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[6].load_instructions,15
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[6].global_functions,0
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[6].mode,6
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[6].root_checked,false
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[6].diagnostic,BPF program is too large. Processed 1000001 insn
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[6].statistics.length,1
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[6].statistics[0],processed 1000001 insns (limit 1000000) max_states_per_insn 4 total_states 9618 peak_states 9618 mark_read 0
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[7].rc,0
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[7].errno,22
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[7].stage,load
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[7].load_instructions,18
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[7].global_functions,2
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[7].mode,7
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[7].root_checked,true
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[7].diagnostic,
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[7].statistics.length,1
+proto-loop-shapes-20261010/shapes.json.gz,0,json,[7].statistics[0],processed 321 insns (limit 1000000) max_states_per_insn 3 total_states 6 peak_states 6 mark_read 0
+proto-loop-shapes-20261010/chunk-64/timing.txt.gz,32,observation,text,chunk=64 reentries=64 total_cycles=43529 cycles_per_step=10.6272 cycles_minus_syscalls_per_step=4.2983 ticks_per_step=4.7158 result=match
+proto-loop-shapes-20261010/chunk-64/timing.txt.gz,32,field,chunk,64
+proto-loop-shapes-20261010/chunk-64/timing.txt.gz,32,field,reentries,64
+proto-loop-shapes-20261010/chunk-64/timing.txt.gz,32,field,total_cycles,43529
+proto-loop-shapes-20261010/chunk-64/timing.txt.gz,32,field,cycles_per_step,10.6272
+proto-loop-shapes-20261010/chunk-64/timing.txt.gz,32,field,cycles_minus_syscalls_per_step,4.2983
+proto-loop-shapes-20261010/chunk-64/timing.txt.gz,32,field,ticks_per_step,4.7158
+proto-loop-shapes-20261010/chunk-64/timing.txt.gz,32,field,result,match
+proto-loop-shapes-20261010/chunk-4096/timing.txt.gz,32,observation,text,chunk=4096 reentries=1 total_cycles=31958 cycles_per_step=7.8022 cycles_minus_syscalls_per_step=4.1836 ticks_per_step=2.8467 result=match
+proto-loop-shapes-20261010/chunk-4096/timing.txt.gz,32,field,chunk,4096
+proto-loop-shapes-20261010/chunk-4096/timing.txt.gz,32,field,reentries,1
+proto-loop-shapes-20261010/chunk-4096/timing.txt.gz,32,field,total_cycles,31958
+proto-loop-shapes-20261010/chunk-4096/timing.txt.gz,32,field,cycles_per_step,7.8022
+proto-loop-shapes-20261010/chunk-4096/timing.txt.gz,32,field,cycles_minus_syscalls_per_step,4.1836
+proto-loop-shapes-20261010/chunk-4096/timing.txt.gz,32,field,ticks_per_step,2.8467
+proto-loop-shapes-20261010/chunk-4096/timing.txt.gz,32,field,result,match
+proto-loop-shapes-20261010/chunk-1/timing.txt.gz,32,observation,text,chunk=1 reentries=4096 total_cycles=991609 cycles_per_step=242.0920 cycles_minus_syscalls_per_step=58.6995 ticks_per_step=163.4746 result=match
+proto-loop-shapes-20261010/chunk-1/timing.txt.gz,32,field,chunk,1
+proto-loop-shapes-20261010/chunk-1/timing.txt.gz,32,field,reentries,4096
+proto-loop-shapes-20261010/chunk-1/timing.txt.gz,32,field,total_cycles,991609
+proto-loop-shapes-20261010/chunk-1/timing.txt.gz,32,field,cycles_per_step,242.0920
+proto-loop-shapes-20261010/chunk-1/timing.txt.gz,32,field,cycles_minus_syscalls_per_step,58.6995
+proto-loop-shapes-20261010/chunk-1/timing.txt.gz,32,field,ticks_per_step,163.4746
+proto-loop-shapes-20261010/chunk-1/timing.txt.gz,32,field,result,match
+proto-loop-shapes-20261010/chunk-16/timing.txt.gz,32,observation,text,chunk=16 reentries=256 total_cycles=87310 cycles_per_step=21.3159 cycles_minus_syscalls_per_step=6.7620 ticks_per_step=11.9238 result=match
+proto-loop-shapes-20261010/chunk-16/timing.txt.gz,32,field,chunk,16
+proto-loop-shapes-20261010/chunk-16/timing.txt.gz,32,field,reentries,256
+proto-loop-shapes-20261010/chunk-16/timing.txt.gz,32,field,total_cycles,87310
+proto-loop-shapes-20261010/chunk-16/timing.txt.gz,32,field,cycles_per_step,21.3159
+proto-loop-shapes-20261010/chunk-16/timing.txt.gz,32,field,cycles_minus_syscalls_per_step,6.7620
+proto-loop-shapes-20261010/chunk-16/timing.txt.gz,32,field,ticks_per_step,11.9238
+proto-loop-shapes-20261010/chunk-16/timing.txt.gz,32,field,result,match
+proto-loop-shapes-20261010/chunk-256/timing.txt.gz,32,observation,text,chunk=256 reentries=16 total_cycles=36446 cycles_per_step=8.8979 cycles_minus_syscalls_per_step=4.1902 ticks_per_step=3.4858 result=match
+proto-loop-shapes-20261010/chunk-256/timing.txt.gz,32,field,chunk,256
+proto-loop-shapes-20261010/chunk-256/timing.txt.gz,32,field,reentries,16
+proto-loop-shapes-20261010/chunk-256/timing.txt.gz,32,field,total_cycles,36446
+proto-loop-shapes-20261010/chunk-256/timing.txt.gz,32,field,cycles_per_step,8.8979
+proto-loop-shapes-20261010/chunk-256/timing.txt.gz,32,field,cycles_minus_syscalls_per_step,4.1902
+proto-loop-shapes-20261010/chunk-256/timing.txt.gz,32,field,ticks_per_step,3.4858
+proto-loop-shapes-20261010/chunk-256/timing.txt.gz,32,field,result,match

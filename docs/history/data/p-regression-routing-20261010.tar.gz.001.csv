@@ -1,0 +1,1052 @@
+member,line_in_preview,record,key,value
+p-regression-routing-20261010/matching-l1.log,1,observation,text,"_prb_read_valid matching-l1 {'stage': 'assembly-requirements', 'rc': 1, 'message': 'error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in _prb_read_valid at line 2156437681'}"
+p-regression-routing-20261010/matching-l1.log,1,field,opcode,MOV32rm;
+p-regression-routing-20261010/matching-l1.log,2,observation,text,"copy_from_kernel_nofault matching-l1 {'stage': 'assembly-requirements', 'rc': 1, 'message': 'error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in copy_from_kernel_nofault'}"
+p-regression-routing-20261010/matching-l1.log,2,field,opcode,MOV64rm;
+p-regression-routing-20261010/selected.json,0,json,.length,11
+p-regression-routing-20261010/selected.json,0,json,[0].id,992
+p-regression-routing-20261010/selected.json,0,json,[0].function,local_touch_nmi
+p-regression-routing-20261010/selected.json,0,json,[0].compiled,false
+p-regression-routing-20261010/selected.json,0,json,[0].compiler_stage,assembly-requirements
+p-regression-routing-20261010/selected.json,0,json,[0].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV64mi32; typed CPU/context storage binding required in local_touch_nmi at line 2159627549
+p-regression-routing-20261010/selected.json,0,json,[1].id,1351
+p-regression-routing-20261010/selected.json,0,json,[1].function,irq_fpu_usable
+p-regression-routing-20261010/selected.json,0,json,[1].compiled,false
+p-regression-routing-20261010/selected.json,0,json,[1].compiler_stage,assembly-requirements
+p-regression-routing-20261010/selected.json,0,json,[1].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in irq_fpu_usable
+p-regression-routing-20261010/selected.json,0,json,[2].id,1557
+p-regression-routing-20261010/selected.json,0,json,[2].function,spec_ctrl_current
+p-regression-routing-20261010/selected.json,0,json,[2].compiled,false
+p-regression-routing-20261010/selected.json,0,json,[2].compiler_stage,assembly-requirements
+p-regression-routing-20261010/selected.json,0,json,[2].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in spec_ctrl_current at line 2159804203
+p-regression-routing-20261010/selected.json,0,json,[3].id,3004
+p-regression-routing-20261010/selected.json,0,json,[3].function,ktimerd_should_run
+p-regression-routing-20261010/selected.json,0,json,[3].compiled,false
+p-regression-routing-20261010/selected.json,0,json,[3].compiler_stage,assembly-requirements
+p-regression-routing-20261010/selected.json,0,json,[3].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in ktimerd_should_run at line 2151122296
+p-regression-routing-20261010/selected.json,0,json,[4].id,3007
+p-regression-routing-20261010/selected.json,0,json,[4].function,ksoftirqd_should_run
+p-regression-routing-20261010/selected.json,0,json,[4].compiled,false
+p-regression-routing-20261010/selected.json,0,json,[4].compiler_stage,assembly-requirements
+p-regression-routing-20261010/selected.json,0,json,[4].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV16rm; typed CPU/context storage binding required in ksoftirqd_should_run at line 2159005170
+p-regression-routing-20261010/selected.json,0,json,[5].id,5306
+p-regression-routing-20261010/selected.json,0,json,[5].function,_prb_read_valid
+p-regression-routing-20261010/selected.json,0,json,[5].compiled,false
+p-regression-routing-20261010/selected.json,0,json,[5].compiler_stage,assembly-requirements
+p-regression-routing-20261010/selected.json,0,json,[5].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in _prb_read_valid at line 2156437681
+p-regression-routing-20261010/selected.json,0,json,[6].id,5818
+p-regression-routing-20261010/selected.json,0,json,[6].function,rcu_is_cpu_rrupt_from_idle
+p-regression-routing-20261010/selected.json,0,json,[6].compiled,false
+p-regression-routing-20261010/selected.json,0,json,[6].compiler_stage,assembly-requirements
+p-regression-routing-20261010/selected.json,0,json,[6].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in rcu_is_cpu_rrupt_from_idle
+p-regression-routing-20261010/selected.json,0,json,[7].id,10825
+p-regression-routing-20261010/selected.json,0,json,[7].function,ct_kernel_enter_state
+p-regression-routing-20261010/selected.json,0,json,[7].compiled,false
+p-regression-routing-20261010/selected.json,0,json,[7].compiler_stage,assembly-requirements
+p-regression-routing-20261010/selected.json,0,json,[7].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in ct_kernel_enter_state at line 2150495494
+p-regression-routing-20261010/selected.json,0,json,[8].id,10828
+p-regression-routing-20261010/selected.json,0,json,[8].function,ct_kernel_exit_state
+p-regression-routing-20261010/selected.json,0,json,[8].compiled,false
+p-regression-routing-20261010/selected.json,0,json,[8].compiler_stage,assembly-requirements
+p-regression-routing-20261010/selected.json,0,json,[8].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in ct_kernel_exit_state at line 2150495494
+p-regression-routing-20261010/selected.json,0,json,[9].id,11060
+p-regression-routing-20261010/selected.json,0,json,[9].function,copy_from_kernel_nofault
+p-regression-routing-20261010/selected.json,0,json,[9].compiled,false
+p-regression-routing-20261010/selected.json,0,json,[9].compiler_stage,assembly-requirements
+p-regression-routing-20261010/selected.json,0,json,[9].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in copy_from_kernel_nofault
+p-regression-routing-20261010/selected.json,0,json,[10].id,20778
+p-regression-routing-20261010/selected.json,0,json,[10].function,sized_strscpy
+p-regression-routing-20261010/selected.json,0,json,[10].compiled,false
+p-regression-routing-20261010/selected.json,0,json,[10].compiler_stage,assembly-requirements
+p-regression-routing-20261010/selected.json,0,json,[10].compiler_message,error: unlowered x86 assembly: exception opcode=MOV64rm type=20 data=20 fixup=.text:3; recovery register state requires binding in sized_strscpy at line 1289962
+p-regression-routing-20261010/load-commands.json,0,json,.length,2
+p-regression-routing-20261010/load-commands.json,0,json,[0].length,9
+p-regression-routing-20261010/load-commands.json,0,json,[0][0],/workspaces/repository/.build/wk-whole-kernel/20261010T001808Z/driver
+p-regression-routing-20261010/load-commands.json,0,json,[0][1],--input
+p-regression-routing-20261010/load-commands.json,0,json,[0][2],/workspaces/repository/results/p-regression-routing-20261010/matching-l1/20778/types.bc
+p-regression-routing-20261010/load-commands.json,0,json,[0][3],--entry
+p-regression-routing-20261010/load-commands.json,0,json,[0][4],sized_strscpy
+p-regression-routing-20261010/load-commands.json,0,json,[0][5],--btf
+p-regression-routing-20261010/load-commands.json,0,json,[0][6],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+p-regression-routing-20261010/load-commands.json,0,json,[0][7],--out
+p-regression-routing-20261010/load-commands.json,0,json,[0][8],/workspaces/repository/results/p-regression-routing-20261010/matching-l1/20778/driver.bc
+p-regression-routing-20261010/load-commands.json,0,json,[1].length,7
+p-regression-routing-20261010/load-commands.json,0,json,[1][0],llc-18
+p-regression-routing-20261010/load-commands.json,0,json,[1][1],-mtriple=bpf
+p-regression-routing-20261010/load-commands.json,0,json,[1][2],-mcpu=v3
+p-regression-routing-20261010/load-commands.json,0,json,[1][3],-filetype=obj
+p-regression-routing-20261010/load-commands.json,0,json,[1][4],/workspaces/repository/results/p-regression-routing-20261010/matching-l1/20778/driver.bc
+p-regression-routing-20261010/load-commands.json,0,json,[1][5],-o
+p-regression-routing-20261010/load-commands.json,0,json,[1][6],/workspaces/repository/results/p-regression-routing-20261010/matching-l1/20778/load.o
+p-regression-routing-20261010/load-sized.log,1,observation,text,"{'function': 'sized_strscpy', 'verification': 'verifier_failure', 'rc': -13, 'errno': 13, 'stage': 'load', 'load_instructions': 108, 'global_functions': 0, 'global_root_verified': False, 'admitted': False, 'stock_verifier_attempted': True, 'verifier_message': 'R2 pointer arithmetic on mem_or_null prohibited, null-check it first', 'verifier_instruction': 21, 'verifier_class': 'pointer_provenance', 'load_verification': 'verifier_failure', 'load_verifier_message': 'R2 pointer arithmetic on mem_or_null prohibited, null-check it first', 'load_verifier_instruction': 21, 'load_verifier_class': 'pointer_provenance', 'subprogram_verdicts': [{'function': 'sized_strscpy', 'raw_function': '__wk_btf_73697a65645f73747273637079', 'subprogram': 1, 'verdict': 'rejected', 'message': 'R2 pointer arithmetic on mem_or_null prohibited, null-check it first', 'instruction': 21}], 'failed_subprogram': 'sized_strscpy', 'own_body_verdict': 'rejected'}"
+p-regression-routing-20261010/current/5306/assembly-requirements.log,1,observation,text,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in _prb_read_valid at line 2156437681
+p-regression-routing-20261010/current/5306/assembly-requirements.log,1,field,opcode,MOV32rm;
+p-regression-routing-20261010/current/5306/types.log,2,observation,text,"{""call_parameters"":3,""container_relations"":0,""field_accesses"":13,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":1,""import_prototypes"":0,""integer_pointer_values"":2,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":16,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-regression-routing-20261010/current/5306/types.log,4,observation,text,pointer_result_abi get_data
+p-regression-routing-20261010/current/5306/types.log,5,observation,text,pointer_result_abi memchr
+p-regression-routing-20261010/current/1351/assembly-requirements.log,1,observation,text,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in irq_fpu_usable
+p-regression-routing-20261010/current/1351/assembly-requirements.log,1,field,opcode,MOV32rm;
+p-regression-routing-20261010/current/1351/types.log,2,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-regression-routing-20261010/current/5818/assembly-requirements.log,1,observation,text,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in rcu_is_cpu_rrupt_from_idle
+p-regression-routing-20261010/current/5818/assembly-requirements.log,1,field,opcode,MOV64rm;
+p-regression-routing-20261010/current/5818/types.log,2,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":1,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-regression-routing-20261010/current/3004/assembly-requirements.log,1,observation,text,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in ktimerd_should_run at line 2151122296
+p-regression-routing-20261010/current/3004/assembly-requirements.log,1,field,opcode,MOV64rm;
+p-regression-routing-20261010/current/3004/types.log,2,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-regression-routing-20261010/current/11060/assembly-requirements.log,1,observation,text,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in copy_from_kernel_nofault
+p-regression-routing-20261010/current/11060/assembly-requirements.log,1,field,opcode,MOV64rm;
+p-regression-routing-20261010/current/11060/assembly-requirements.log,2,observation,text,unlowered x86 assembly: exception opcode=MOV64rm type=3 data=3 fixup=.text:4; recovery successor and register result require binding in copy_from_kernel_nofault
+p-regression-routing-20261010/current/11060/assembly-requirements.log,2,field,opcode,MOV64rm
+p-regression-routing-20261010/current/11060/assembly-requirements.log,2,field,type,3
+p-regression-routing-20261010/current/11060/assembly-requirements.log,2,field,data,3
+p-regression-routing-20261010/current/11060/assembly-requirements.log,2,field,fixup,.text:4;
+p-regression-routing-20261010/current/11060/assembly-requirements.log,3,observation,text,unlowered x86 assembly: exception opcode=MOV32rm type=3 data=3 fixup=.text:4; recovery successor and register result require binding in copy_from_kernel_nofault
+p-regression-routing-20261010/current/11060/assembly-requirements.log,3,field,opcode,MOV32rm
+p-regression-routing-20261010/current/11060/assembly-requirements.log,3,field,type,3
+p-regression-routing-20261010/current/11060/assembly-requirements.log,3,field,data,3
+p-regression-routing-20261010/current/11060/assembly-requirements.log,3,field,fixup,.text:4;
+p-regression-routing-20261010/current/11060/assembly-requirements.log,4,observation,text,unlowered x86 assembly: exception opcode=MOV16rm type=3 data=3 fixup=.text:5; recovery successor and register result require binding in copy_from_kernel_nofault
+p-regression-routing-20261010/current/11060/assembly-requirements.log,4,field,opcode,MOV16rm
+p-regression-routing-20261010/current/11060/assembly-requirements.log,4,field,type,3
+p-regression-routing-20261010/current/11060/assembly-requirements.log,4,field,data,3
+p-regression-routing-20261010/current/11060/assembly-requirements.log,4,field,fixup,.text:5;
+p-regression-routing-20261010/current/11060/assembly-requirements.log,5,observation,text,unlowered x86 assembly: exception opcode=MOV8rm type=3 data=3 fixup=.text:4; recovery successor and register result require binding in copy_from_kernel_nofault at line 2149175997
+p-regression-routing-20261010/current/11060/assembly-requirements.log,5,field,opcode,MOV8rm
+p-regression-routing-20261010/current/11060/assembly-requirements.log,5,field,type,3
+p-regression-routing-20261010/current/11060/assembly-requirements.log,5,field,data,3
+p-regression-routing-20261010/current/11060/assembly-requirements.log,5,field,fixup,.text:4;
+p-regression-routing-20261010/current/11060/types.log,2,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":12,""import_prototypes"":1,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-regression-routing-20261010/current/20778/assembly-requirements.log,1,observation,text,error: unlowered x86 assembly: exception opcode=MOV64rm type=20 data=20 fixup=.text:3; recovery register state requires binding in sized_strscpy at line 1289962
+p-regression-routing-20261010/current/20778/assembly-requirements.log,1,field,opcode,MOV64rm
+p-regression-routing-20261010/current/20778/assembly-requirements.log,1,field,type,20
+p-regression-routing-20261010/current/20778/assembly-requirements.log,1,field,data,20
+p-regression-routing-20261010/current/20778/assembly-requirements.log,1,field,fixup,.text:3;
+p-regression-routing-20261010/current/20778/types.log,2,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-regression-routing-20261010/current/1557/assembly-requirements.log,1,observation,text,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in spec_ctrl_current at line 2159804203
+p-regression-routing-20261010/current/1557/assembly-requirements.log,1,field,opcode,MOV64rm;
+p-regression-routing-20261010/current/1557/types.log,2,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-regression-routing-20261010/current/10828/assembly-requirements.log,1,observation,text,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in ct_kernel_exit_state at line 2150495494
+p-regression-routing-20261010/current/10828/assembly-requirements.log,1,field,opcode,MOV64rm;
+p-regression-routing-20261010/current/10828/types.log,2,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":1,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-regression-routing-20261010/current/3007/assembly-requirements.log,1,observation,text,error: unlowered x86 assembly: segmented opcode=MOV16rm; typed CPU/context storage binding required in ksoftirqd_should_run at line 2159005170
+p-regression-routing-20261010/current/3007/assembly-requirements.log,1,field,opcode,MOV16rm;
+p-regression-routing-20261010/current/3007/types.log,2,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-regression-routing-20261010/current/992/assembly-requirements.log,1,observation,text,error: unlowered x86 assembly: segmented opcode=MOV64mi32; typed CPU/context storage binding required in local_touch_nmi at line 2159627549
+p-regression-routing-20261010/current/992/assembly-requirements.log,1,field,opcode,MOV64mi32;
+p-regression-routing-20261010/current/992/types.log,2,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-regression-routing-20261010/current/10825/assembly-requirements.log,1,observation,text,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in ct_kernel_enter_state at line 2150495494
+p-regression-routing-20261010/current/10825/assembly-requirements.log,1,field,opcode,MOV64rm;
+p-regression-routing-20261010/current/10825/types.log,2,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":1,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-regression-routing-20261010/sized-verdict.json,0,json,function,sized_strscpy
+p-regression-routing-20261010/sized-verdict.json,0,json,verification,verifier_failure
+p-regression-routing-20261010/sized-verdict.json,0,json,rc,-13
+p-regression-routing-20261010/sized-verdict.json,0,json,errno,13
+p-regression-routing-20261010/sized-verdict.json,0,json,stage,load
+p-regression-routing-20261010/sized-verdict.json,0,json,load_instructions,108
+p-regression-routing-20261010/sized-verdict.json,0,json,global_functions,0
+p-regression-routing-20261010/sized-verdict.json,0,json,verifier_log,"func#0 @0
+func#1 @9
+topo_order[0] = __wk_btf_73697a65645f73747273637079
+topo_order[1] = __wk_btf_5f5f776b5f6c6f61645f74657374
+R2 pointer arithmetic on mem_or_null prohibited, null-check it first
+processed 19 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"
+p-regression-routing-20261010/sized-verdict.json,0,json,libbpf_log,"libbpf: elf: skipping unrecognized data section(22) .eh_frame
+libbpf: elf: skipping relo section(23) .rel.eh_frame for section(22) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/20778.o'
+"
+p-regression-routing-20261010/sized-verdict.json,0,json,global_root_verified,false
+p-regression-routing-20261010/sized-verdict.json,0,json,admitted,false
+p-regression-routing-20261010/sized-verdict.json,0,json,stock_verifier_attempted,true
+p-regression-routing-20261010/sized-verdict.json,0,json,verifier_message,"R2 pointer arithmetic on mem_or_null prohibited, null-check it first"
+p-regression-routing-20261010/sized-verdict.json,0,json,verifier_instruction,21
+p-regression-routing-20261010/sized-verdict.json,0,json,verifier_class,pointer_provenance
+p-regression-routing-20261010/sized-verdict.json,0,json,load_verification,verifier_failure
+p-regression-routing-20261010/sized-verdict.json,0,json,load_verifier_message,"R2 pointer arithmetic on mem_or_null prohibited, null-check it first"
+p-regression-routing-20261010/sized-verdict.json,0,json,load_verifier_instruction,21
+p-regression-routing-20261010/sized-verdict.json,0,json,load_verifier_class,pointer_provenance
+p-regression-routing-20261010/sized-verdict.json,0,json,subprogram_verdicts.length,1
+p-regression-routing-20261010/sized-verdict.json,0,json,subprogram_verdicts[0].function,sized_strscpy
+p-regression-routing-20261010/sized-verdict.json,0,json,subprogram_verdicts[0].raw_function,__wk_btf_73697a65645f73747273637079
+p-regression-routing-20261010/sized-verdict.json,0,json,subprogram_verdicts[0].subprogram,1
+p-regression-routing-20261010/sized-verdict.json,0,json,subprogram_verdicts[0].verdict,rejected
+p-regression-routing-20261010/sized-verdict.json,0,json,subprogram_verdicts[0].message,"R2 pointer arithmetic on mem_or_null prohibited, null-check it first"
+p-regression-routing-20261010/sized-verdict.json,0,json,subprogram_verdicts[0].instruction,21
+p-regression-routing-20261010/sized-verdict.json,0,json,failed_subprogram,sized_strscpy
+p-regression-routing-20261010/sized-verdict.json,0,json,own_body_verdict,rejected
+p-regression-routing-20261010/previous-local_touch_nmi-assembly.log,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/source-units/991/idioms.bc"", ""-o"", ""/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/source-units/991/assembly.bc""], ""rc"": 0}"
+p-regression-routing-20261010/previous-local_touch_nmi-assembly.log,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/kop-bindings.so"","
+p-regression-routing-20261010/previous-local_touch_nmi-assembly.log,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/assembly.so"","
+p-regression-routing-20261010/previous-local_touch_nmi-assembly.log,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+p-regression-routing-20261010/previous-irq_fpu_usable-assembly.log,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/source-units/1350/idioms.bc"", ""-o"", ""/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/source-units/1350/assembly.bc""], ""rc"": 0}"
+p-regression-routing-20261010/previous-irq_fpu_usable-assembly.log,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/kop-bindings.so"","
+p-regression-routing-20261010/previous-irq_fpu_usable-assembly.log,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/assembly.so"","
+p-regression-routing-20261010/previous-irq_fpu_usable-assembly.log,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+p-regression-routing-20261010/previous-irq_fpu_usable-idioms.log,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/source-units/1350.bc"", ""-o"", ""/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/source-units/1350/idioms.bc""], ""rc"": 0}"
+p-regression-routing-20261010/previous-irq_fpu_usable-idioms.log,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/sections.so"","
+p-regression-routing-20261010/previous-irq_fpu_usable-idioms.log,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/clamp.so"","
+p-regression-routing-20261010/previous-irq_fpu_usable-idioms.log,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/fences.so"","
+p-regression-routing-20261010/previous-irq_fpu_usable-idioms.log,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+p-regression-routing-20261010/matching-l1.json,0,json,.length,3
+p-regression-routing-20261010/matching-l1.json,0,json,[0].function,_prb_read_valid
+p-regression-routing-20261010/matching-l1.json,0,json,[0].id,5306
+p-regression-routing-20261010/matching-l1.json,0,json,[0].mode,matching-l1
+p-regression-routing-20261010/matching-l1.json,0,json,[0].stages.length,5
+p-regression-routing-20261010/matching-l1.json,0,json,[0].stages[0].stage,idioms
+p-regression-routing-20261010/matching-l1.json,0,json,[0].stages[0].rc,0
+p-regression-routing-20261010/matching-l1.json,0,json,[0].stages[1].stage,assembly
+p-regression-routing-20261010/matching-l1.json,0,json,[0].stages[1].rc,0
+p-regression-routing-20261010/matching-l1.json,0,json,[0].stages[2].stage,optimize
+p-regression-routing-20261010/matching-l1.json,0,json,[0].stages[2].rc,0
+p-regression-routing-20261010/matching-l1.json,0,json,[0].stages[3].stage,types
+p-regression-routing-20261010/matching-l1.json,0,json,[0].stages[3].rc,0
+p-regression-routing-20261010/matching-l1.json,0,json,[0].stages[4].stage,assembly-requirements
+p-regression-routing-20261010/matching-l1.json,0,json,[0].stages[4].rc,1
+p-regression-routing-20261010/matching-l1.json,0,json,[0].stages[4].message,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in _prb_read_valid at line 2156437681
+p-regression-routing-20261010/matching-l1.json,0,json,[1].function,copy_from_kernel_nofault
+p-regression-routing-20261010/matching-l1.json,0,json,[1].id,11060
+p-regression-routing-20261010/matching-l1.json,0,json,[1].mode,matching-l1
+p-regression-routing-20261010/matching-l1.json,0,json,[1].stages.length,5
+p-regression-routing-20261010/matching-l1.json,0,json,[1].stages[0].stage,idioms
+p-regression-routing-20261010/matching-l1.json,0,json,[1].stages[0].rc,0
+p-regression-routing-20261010/matching-l1.json,0,json,[1].stages[1].stage,assembly
+p-regression-routing-20261010/matching-l1.json,0,json,[1].stages[1].rc,0
+p-regression-routing-20261010/matching-l1.json,0,json,[1].stages[2].stage,optimize
+p-regression-routing-20261010/matching-l1.json,0,json,[1].stages[2].rc,0
+p-regression-routing-20261010/matching-l1.json,0,json,[1].stages[3].stage,types
+p-regression-routing-20261010/matching-l1.json,0,json,[1].stages[3].rc,0
+p-regression-routing-20261010/matching-l1.json,0,json,[1].stages[4].stage,assembly-requirements
+p-regression-routing-20261010/matching-l1.json,0,json,[1].stages[4].rc,1
+p-regression-routing-20261010/matching-l1.json,0,json,[1].stages[4].message,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in copy_from_kernel_nofault
+p-regression-routing-20261010/matching-l1.json,0,json,[2].function,sized_strscpy
+p-regression-routing-20261010/matching-l1.json,0,json,[2].id,20778
+p-regression-routing-20261010/matching-l1.json,0,json,[2].mode,matching-l1
+p-regression-routing-20261010/matching-l1.json,0,json,[2].stages.length,6
+p-regression-routing-20261010/matching-l1.json,0,json,[2].stages[0].stage,idioms
+p-regression-routing-20261010/matching-l1.json,0,json,[2].stages[0].rc,0
+p-regression-routing-20261010/matching-l1.json,0,json,[2].stages[1].stage,assembly
+p-regression-routing-20261010/matching-l1.json,0,json,[2].stages[1].rc,0
+p-regression-routing-20261010/matching-l1.json,0,json,[2].stages[2].stage,optimize
+p-regression-routing-20261010/matching-l1.json,0,json,[2].stages[2].rc,0
+p-regression-routing-20261010/matching-l1.json,0,json,[2].stages[3].stage,types
+p-regression-routing-20261010/matching-l1.json,0,json,[2].stages[3].rc,0
+p-regression-routing-20261010/matching-l1.json,0,json,[2].stages[4].stage,assembly-requirements
+p-regression-routing-20261010/matching-l1.json,0,json,[2].stages[4].rc,0
+p-regression-routing-20261010/matching-l1.json,0,json,[2].stages[5].stage,codegen
+p-regression-routing-20261010/matching-l1.json,0,json,[2].stages[5].rc,0
+p-regression-routing-20261010/matching-l1.json,0,json,[2].stages[5].message,
+p-regression-routing-20261010/previous-local_touch_nmi-idioms.log,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/source-units/991.bc"", ""-o"", ""/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/source-units/991/idioms.bc""], ""rc"": 0}"
+p-regression-routing-20261010/previous-local_touch_nmi-idioms.log,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/sections.so"","
+p-regression-routing-20261010/previous-local_touch_nmi-idioms.log,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/clamp.so"","
+p-regression-routing-20261010/previous-local_touch_nmi-idioms.log,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261009T212020Z/fences.so"","
+p-regression-routing-20261010/previous-local_touch_nmi-idioms.log,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+p-regression-routing-20261010/units/functions-0.tsv,0,json,rows,11
+p-regression-routing-20261010/units/functions-0.tsv,0,json,columns.length,5
+p-regression-routing-20261010/units/functions-0.tsv,0,json,columns[0],id
+p-regression-routing-20261010/units/functions-0.tsv,0,json,columns[1],function
+p-regression-routing-20261010/units/functions-0.tsv,0,json,columns[2],callees
+p-regression-routing-20261010/units/functions-0.tsv,0,json,columns[3],indirect
+p-regression-routing-20261010/units/functions-0.tsv,0,json,columns[4],assembly
+p-regression-routing-20261010/units/functions-0.tsv,0,json,malformed_rows,0
+p-regression-routing-20261010/units/functions-0.tsv,0,json,header_recognized,true
+p-regression-routing-20261010/units/functions-0.tsv,0,json,schema_known,true
+p-regression-routing-20261010/units/functions-0.tsv,0,json,schema_source,named header
+p-regression-routing-20261010/units/functions-0.tsv,0,json,outcomes.length,0
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows.length,11
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[0].length,5
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[0][0],992
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[0][1],local_touch_nmi
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[0][2],
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[0][3],0
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[0][4],1
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[1].length,5
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[1][0],1351
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[1][1],irq_fpu_usable
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[1][2],
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[1][3],0
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[1][4],3
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[2].length,5
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[2][0],1557
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[2][1],spec_ctrl_current
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[2][2],
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[2][3],0
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[2][4],1
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[3].length,5
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[3][0],3004
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[3][1],ktimerd_should_run
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[3][2],
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[3][3],0
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[3][4],1
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[4].length,5
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[4][0],3007
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[4][1],ksoftirqd_should_run
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[4][2],
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[4][3],0
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[4][4],1
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[5].length,5
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[5][0],5306
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[5][1],_prb_read_valid
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[5][2],"desc_read_finalized_seq,get_data,memchr,prb_first_seq,prb_next_reserve_seq"
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[5][3],0
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[5][4],1
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[6].length,5
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[6][0],5818
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[6][1],rcu_is_cpu_rrupt_from_idle
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[6][2],
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[6][3],0
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[6][4],2
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[7].length,5
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[7][0],10825
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[7][1],ct_kernel_enter_state
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[7][2],
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[7][3],0
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[7][4],2
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[8].length,5
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[8][0],10828
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[8][1],ct_kernel_exit_state
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[8][2],
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[8][3],0
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[8][4],2
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[9].length,5
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[9][0],11060
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[9][1],copy_from_kernel_nofault
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[9][2],copy_from_kernel_nofault_allowed
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[9][3],0
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[9][4],8
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[10].length,5
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[10][0],20778
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[10][1],sized_strscpy
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[10][2],
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[10][3],0
+p-regression-routing-20261010/units/functions-0.tsv,0,json,small_rows[10][4],2
+p-regression-routing-20261010/previous/5306/types.log,2,observation,text,"{""call_parameters"":3,""container_relations"":0,""field_accesses"":13,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":1,""import_prototypes"":0,""integer_pointer_values"":2,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":16,""prototypes"":0,""read_chain_loads"":1,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-regression-routing-20261010/previous/5306/types.log,4,observation,text,pointer_result_abi get_data
+p-regression-routing-20261010/previous/5306/types.log,5,observation,text,pointer_result_abi memchr
+p-regression-routing-20261010/previous/1351/types.log,2,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":3,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-regression-routing-20261010/previous/5818/types.log,2,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":1,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":2,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-regression-routing-20261010/previous/3004/types.log,2,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":1,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-regression-routing-20261010/previous/11060/assembly-requirements.log,1,observation,text,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in copy_from_kernel_nofault
+p-regression-routing-20261010/previous/11060/assembly-requirements.log,1,field,opcode,MOV64rm;
+p-regression-routing-20261010/previous/11060/assembly-requirements.log,2,observation,text,unlowered x86 assembly: exception opcode=MOV64rm type=3 data=3 fixup=.text:4; recovery successor and register result require binding in copy_from_kernel_nofault
+p-regression-routing-20261010/previous/11060/assembly-requirements.log,2,field,opcode,MOV64rm
+p-regression-routing-20261010/previous/11060/assembly-requirements.log,2,field,type,3
+p-regression-routing-20261010/previous/11060/assembly-requirements.log,2,field,data,3
+p-regression-routing-20261010/previous/11060/assembly-requirements.log,2,field,fixup,.text:4;
+p-regression-routing-20261010/previous/11060/assembly-requirements.log,3,observation,text,unlowered x86 assembly: exception opcode=MOV32rm type=3 data=3 fixup=.text:4; recovery successor and register result require binding in copy_from_kernel_nofault
+p-regression-routing-20261010/previous/11060/assembly-requirements.log,3,field,opcode,MOV32rm
+p-regression-routing-20261010/previous/11060/assembly-requirements.log,3,field,type,3
+p-regression-routing-20261010/previous/11060/assembly-requirements.log,3,field,data,3
+p-regression-routing-20261010/previous/11060/assembly-requirements.log,3,field,fixup,.text:4;
+p-regression-routing-20261010/previous/11060/assembly-requirements.log,4,observation,text,unlowered x86 assembly: exception opcode=MOV16rm type=3 data=3 fixup=.text:5; recovery successor and register result require binding in copy_from_kernel_nofault
+p-regression-routing-20261010/previous/11060/assembly-requirements.log,4,field,opcode,MOV16rm
+p-regression-routing-20261010/previous/11060/assembly-requirements.log,4,field,type,3
+p-regression-routing-20261010/previous/11060/assembly-requirements.log,4,field,data,3
+p-regression-routing-20261010/previous/11060/assembly-requirements.log,4,field,fixup,.text:5;
+p-regression-routing-20261010/previous/11060/assembly-requirements.log,5,observation,text,unlowered x86 assembly: exception opcode=MOV8rm type=3 data=3 fixup=.text:4; recovery successor and register result require binding in copy_from_kernel_nofault at line 2149175997
+p-regression-routing-20261010/previous/11060/assembly-requirements.log,5,field,opcode,MOV8rm
+p-regression-routing-20261010/previous/11060/assembly-requirements.log,5,field,type,3
+p-regression-routing-20261010/previous/11060/assembly-requirements.log,5,field,data,3
+p-regression-routing-20261010/previous/11060/assembly-requirements.log,5,field,fixup,.text:4;
+p-regression-routing-20261010/previous/11060/types.log,2,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":12,""import_prototypes"":1,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-regression-routing-20261010/previous/20778/assembly-requirements.log,1,observation,text,error: unlowered x86 assembly: exception opcode=MOV64rm type=20 data=20 fixup=.text:3; recovery register state requires binding in sized_strscpy at line 1289962
+p-regression-routing-20261010/previous/20778/assembly-requirements.log,1,field,opcode,MOV64rm
+p-regression-routing-20261010/previous/20778/assembly-requirements.log,1,field,type,20
+p-regression-routing-20261010/previous/20778/assembly-requirements.log,1,field,data,20
+p-regression-routing-20261010/previous/20778/assembly-requirements.log,1,field,fixup,.text:3;
+p-regression-routing-20261010/previous/20778/types.log,2,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-regression-routing-20261010/previous/1557/types.log,2,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":1,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-regression-routing-20261010/previous/10828/types.log,2,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":1,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-regression-routing-20261010/previous/3007/types.log,2,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":1,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-regression-routing-20261010/previous/992/types.log,2,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-regression-routing-20261010/previous/10825/types.log,2,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":1,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-regression-routing-20261010/comparison.json,0,json,.length,22
+p-regression-routing-20261010/comparison.json,0,json,[0].function,local_touch_nmi
+p-regression-routing-20261010/comparison.json,0,json,[0].id,992
+p-regression-routing-20261010/comparison.json,0,json,[0].mode,previous
+p-regression-routing-20261010/comparison.json,0,json,[0].stages.length,6
+p-regression-routing-20261010/comparison.json,0,json,[0].stages[0].stage,idioms
+p-regression-routing-20261010/comparison.json,0,json,[0].stages[0].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[0].stages[1].stage,assembly
+p-regression-routing-20261010/comparison.json,0,json,[0].stages[1].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[0].stages[2].stage,optimize
+p-regression-routing-20261010/comparison.json,0,json,[0].stages[2].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[0].stages[3].stage,types
+p-regression-routing-20261010/comparison.json,0,json,[0].stages[3].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[0].stages[4].stage,assembly-requirements
+p-regression-routing-20261010/comparison.json,0,json,[0].stages[4].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[0].stages[5].stage,codegen
+p-regression-routing-20261010/comparison.json,0,json,[0].stages[5].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[0].stages[5].message,
+p-regression-routing-20261010/comparison.json,0,json,[1].function,local_touch_nmi
+p-regression-routing-20261010/comparison.json,0,json,[1].id,992
+p-regression-routing-20261010/comparison.json,0,json,[1].mode,current
+p-regression-routing-20261010/comparison.json,0,json,[1].stages.length,5
+p-regression-routing-20261010/comparison.json,0,json,[1].stages[0].stage,idioms
+p-regression-routing-20261010/comparison.json,0,json,[1].stages[0].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[1].stages[1].stage,assembly
+p-regression-routing-20261010/comparison.json,0,json,[1].stages[1].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[1].stages[2].stage,optimize
+p-regression-routing-20261010/comparison.json,0,json,[1].stages[2].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[1].stages[3].stage,types
+p-regression-routing-20261010/comparison.json,0,json,[1].stages[3].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[1].stages[4].stage,assembly-requirements
+p-regression-routing-20261010/comparison.json,0,json,[1].stages[4].rc,1
+p-regression-routing-20261010/comparison.json,0,json,[1].stages[4].message,error: unlowered x86 assembly: segmented opcode=MOV64mi32; typed CPU/context storage binding required in local_touch_nmi at line 2159627549
+p-regression-routing-20261010/comparison.json,0,json,[2].function,irq_fpu_usable
+p-regression-routing-20261010/comparison.json,0,json,[2].id,1351
+p-regression-routing-20261010/comparison.json,0,json,[2].mode,previous
+p-regression-routing-20261010/comparison.json,0,json,[2].stages.length,6
+p-regression-routing-20261010/comparison.json,0,json,[2].stages[0].stage,idioms
+p-regression-routing-20261010/comparison.json,0,json,[2].stages[0].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[2].stages[1].stage,assembly
+p-regression-routing-20261010/comparison.json,0,json,[2].stages[1].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[2].stages[2].stage,optimize
+p-regression-routing-20261010/comparison.json,0,json,[2].stages[2].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[2].stages[3].stage,types
+p-regression-routing-20261010/comparison.json,0,json,[2].stages[3].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[2].stages[4].stage,assembly-requirements
+p-regression-routing-20261010/comparison.json,0,json,[2].stages[4].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[2].stages[5].stage,codegen
+p-regression-routing-20261010/comparison.json,0,json,[2].stages[5].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[2].stages[5].message,
+p-regression-routing-20261010/comparison.json,0,json,[3].function,irq_fpu_usable
+p-regression-routing-20261010/comparison.json,0,json,[3].id,1351
+p-regression-routing-20261010/comparison.json,0,json,[3].mode,current
+p-regression-routing-20261010/comparison.json,0,json,[3].stages.length,5
+p-regression-routing-20261010/comparison.json,0,json,[3].stages[0].stage,idioms
+p-regression-routing-20261010/comparison.json,0,json,[3].stages[0].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[3].stages[1].stage,assembly
+p-regression-routing-20261010/comparison.json,0,json,[3].stages[1].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[3].stages[2].stage,optimize
+p-regression-routing-20261010/comparison.json,0,json,[3].stages[2].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[3].stages[3].stage,types
+p-regression-routing-20261010/comparison.json,0,json,[3].stages[3].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[3].stages[4].stage,assembly-requirements
+p-regression-routing-20261010/comparison.json,0,json,[3].stages[4].rc,1
+p-regression-routing-20261010/comparison.json,0,json,[3].stages[4].message,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in irq_fpu_usable
+p-regression-routing-20261010/comparison.json,0,json,[4].function,spec_ctrl_current
+p-regression-routing-20261010/comparison.json,0,json,[4].id,1557
+p-regression-routing-20261010/comparison.json,0,json,[4].mode,previous
+p-regression-routing-20261010/comparison.json,0,json,[4].stages.length,6
+p-regression-routing-20261010/comparison.json,0,json,[4].stages[0].stage,idioms
+p-regression-routing-20261010/comparison.json,0,json,[4].stages[0].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[4].stages[1].stage,assembly
+p-regression-routing-20261010/comparison.json,0,json,[4].stages[1].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[4].stages[2].stage,optimize
+p-regression-routing-20261010/comparison.json,0,json,[4].stages[2].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[4].stages[3].stage,types
+p-regression-routing-20261010/comparison.json,0,json,[4].stages[3].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[4].stages[4].stage,assembly-requirements
+p-regression-routing-20261010/comparison.json,0,json,[4].stages[4].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[4].stages[5].stage,codegen
+p-regression-routing-20261010/comparison.json,0,json,[4].stages[5].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[4].stages[5].message,
+p-regression-routing-20261010/comparison.json,0,json,[5].function,spec_ctrl_current
+p-regression-routing-20261010/comparison.json,0,json,[5].id,1557
+p-regression-routing-20261010/comparison.json,0,json,[5].mode,current
+p-regression-routing-20261010/comparison.json,0,json,[5].stages.length,5
+p-regression-routing-20261010/comparison.json,0,json,[5].stages[0].stage,idioms
+p-regression-routing-20261010/comparison.json,0,json,[5].stages[0].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[5].stages[1].stage,assembly
+p-regression-routing-20261010/comparison.json,0,json,[5].stages[1].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[5].stages[2].stage,optimize
+p-regression-routing-20261010/comparison.json,0,json,[5].stages[2].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[5].stages[3].stage,types
+p-regression-routing-20261010/comparison.json,0,json,[5].stages[3].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[5].stages[4].stage,assembly-requirements
+p-regression-routing-20261010/comparison.json,0,json,[5].stages[4].rc,1
+p-regression-routing-20261010/comparison.json,0,json,[5].stages[4].message,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in spec_ctrl_current at line 2159804203
+p-regression-routing-20261010/comparison.json,0,json,[6].function,ktimerd_should_run
+p-regression-routing-20261010/comparison.json,0,json,[6].id,3004
+p-regression-routing-20261010/comparison.json,0,json,[6].mode,previous
+p-regression-routing-20261010/comparison.json,0,json,[6].stages.length,6
+p-regression-routing-20261010/comparison.json,0,json,[6].stages[0].stage,idioms
+p-regression-routing-20261010/comparison.json,0,json,[6].stages[0].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[6].stages[1].stage,assembly
+p-regression-routing-20261010/comparison.json,0,json,[6].stages[1].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[6].stages[2].stage,optimize
+p-regression-routing-20261010/comparison.json,0,json,[6].stages[2].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[6].stages[3].stage,types
+p-regression-routing-20261010/comparison.json,0,json,[6].stages[3].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[6].stages[4].stage,assembly-requirements
+p-regression-routing-20261010/comparison.json,0,json,[6].stages[4].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[6].stages[5].stage,codegen
+p-regression-routing-20261010/comparison.json,0,json,[6].stages[5].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[6].stages[5].message,
+p-regression-routing-20261010/comparison.json,0,json,[7].function,ktimerd_should_run
+p-regression-routing-20261010/comparison.json,0,json,[7].id,3004
+p-regression-routing-20261010/comparison.json,0,json,[7].mode,current
+p-regression-routing-20261010/comparison.json,0,json,[7].stages.length,5
+p-regression-routing-20261010/comparison.json,0,json,[7].stages[0].stage,idioms
+p-regression-routing-20261010/comparison.json,0,json,[7].stages[0].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[7].stages[1].stage,assembly
+p-regression-routing-20261010/comparison.json,0,json,[7].stages[1].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[7].stages[2].stage,optimize
+p-regression-routing-20261010/comparison.json,0,json,[7].stages[2].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[7].stages[3].stage,types
+p-regression-routing-20261010/comparison.json,0,json,[7].stages[3].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[7].stages[4].stage,assembly-requirements
+p-regression-routing-20261010/comparison.json,0,json,[7].stages[4].rc,1
+p-regression-routing-20261010/comparison.json,0,json,[7].stages[4].message,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in ktimerd_should_run at line 2151122296
+p-regression-routing-20261010/comparison.json,0,json,[8].function,ksoftirqd_should_run
+p-regression-routing-20261010/comparison.json,0,json,[8].id,3007
+p-regression-routing-20261010/comparison.json,0,json,[8].mode,previous
+p-regression-routing-20261010/comparison.json,0,json,[8].stages.length,6
+p-regression-routing-20261010/comparison.json,0,json,[8].stages[0].stage,idioms
+p-regression-routing-20261010/comparison.json,0,json,[8].stages[0].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[8].stages[1].stage,assembly
+p-regression-routing-20261010/comparison.json,0,json,[8].stages[1].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[8].stages[2].stage,optimize
+p-regression-routing-20261010/comparison.json,0,json,[8].stages[2].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[8].stages[3].stage,types
+p-regression-routing-20261010/comparison.json,0,json,[8].stages[3].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[8].stages[4].stage,assembly-requirements
+p-regression-routing-20261010/comparison.json,0,json,[8].stages[4].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[8].stages[5].stage,codegen
+p-regression-routing-20261010/comparison.json,0,json,[8].stages[5].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[8].stages[5].message,
+p-regression-routing-20261010/comparison.json,0,json,[9].function,ksoftirqd_should_run
+p-regression-routing-20261010/comparison.json,0,json,[9].id,3007
+p-regression-routing-20261010/comparison.json,0,json,[9].mode,current
+p-regression-routing-20261010/comparison.json,0,json,[9].stages.length,5
+p-regression-routing-20261010/comparison.json,0,json,[9].stages[0].stage,idioms
+p-regression-routing-20261010/comparison.json,0,json,[9].stages[0].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[9].stages[1].stage,assembly
+p-regression-routing-20261010/comparison.json,0,json,[9].stages[1].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[9].stages[2].stage,optimize
+p-regression-routing-20261010/comparison.json,0,json,[9].stages[2].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[9].stages[3].stage,types
+p-regression-routing-20261010/comparison.json,0,json,[9].stages[3].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[9].stages[4].stage,assembly-requirements
+p-regression-routing-20261010/comparison.json,0,json,[9].stages[4].rc,1
+p-regression-routing-20261010/comparison.json,0,json,[9].stages[4].message,error: unlowered x86 assembly: segmented opcode=MOV16rm; typed CPU/context storage binding required in ksoftirqd_should_run at line 2159005170
+p-regression-routing-20261010/comparison.json,0,json,[10].function,_prb_read_valid
+p-regression-routing-20261010/comparison.json,0,json,[10].id,5306
+p-regression-routing-20261010/comparison.json,0,json,[10].mode,previous
+p-regression-routing-20261010/comparison.json,0,json,[10].stages.length,6
+p-regression-routing-20261010/comparison.json,0,json,[10].stages[0].stage,idioms
+p-regression-routing-20261010/comparison.json,0,json,[10].stages[0].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[10].stages[1].stage,assembly
+p-regression-routing-20261010/comparison.json,0,json,[10].stages[1].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[10].stages[2].stage,optimize
+p-regression-routing-20261010/comparison.json,0,json,[10].stages[2].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[10].stages[3].stage,types
+p-regression-routing-20261010/comparison.json,0,json,[10].stages[3].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[10].stages[4].stage,assembly-requirements
+p-regression-routing-20261010/comparison.json,0,json,[10].stages[4].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[10].stages[5].stage,codegen
+p-regression-routing-20261010/comparison.json,0,json,[10].stages[5].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[10].stages[5].message,
+p-regression-routing-20261010/comparison.json,0,json,[11].function,_prb_read_valid
+p-regression-routing-20261010/comparison.json,0,json,[11].id,5306
+p-regression-routing-20261010/comparison.json,0,json,[11].mode,current
+p-regression-routing-20261010/comparison.json,0,json,[11].stages.length,5
+p-regression-routing-20261010/comparison.json,0,json,[11].stages[0].stage,idioms
+p-regression-routing-20261010/comparison.json,0,json,[11].stages[0].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[11].stages[1].stage,assembly
+p-regression-routing-20261010/comparison.json,0,json,[11].stages[1].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[11].stages[2].stage,optimize
+p-regression-routing-20261010/comparison.json,0,json,[11].stages[2].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[11].stages[3].stage,types
+p-regression-routing-20261010/comparison.json,0,json,[11].stages[3].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[11].stages[4].stage,assembly-requirements
+p-regression-routing-20261010/comparison.json,0,json,[11].stages[4].rc,1
+p-regression-routing-20261010/comparison.json,0,json,[11].stages[4].message,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in _prb_read_valid at line 2156437681
+p-regression-routing-20261010/comparison.json,0,json,[12].function,rcu_is_cpu_rrupt_from_idle
+p-regression-routing-20261010/comparison.json,0,json,[12].id,5818
+p-regression-routing-20261010/comparison.json,0,json,[12].mode,previous
+p-regression-routing-20261010/comparison.json,0,json,[12].stages.length,6
+p-regression-routing-20261010/comparison.json,0,json,[12].stages[0].stage,idioms
+p-regression-routing-20261010/comparison.json,0,json,[12].stages[0].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[12].stages[1].stage,assembly
+p-regression-routing-20261010/comparison.json,0,json,[12].stages[1].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[12].stages[2].stage,optimize
+p-regression-routing-20261010/comparison.json,0,json,[12].stages[2].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[12].stages[3].stage,types
+p-regression-routing-20261010/comparison.json,0,json,[12].stages[3].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[12].stages[4].stage,assembly-requirements
+p-regression-routing-20261010/comparison.json,0,json,[12].stages[4].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[12].stages[5].stage,codegen
+p-regression-routing-20261010/comparison.json,0,json,[12].stages[5].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[12].stages[5].message,
+p-regression-routing-20261010/comparison.json,0,json,[13].function,rcu_is_cpu_rrupt_from_idle
+p-regression-routing-20261010/comparison.json,0,json,[13].id,5818
+p-regression-routing-20261010/comparison.json,0,json,[13].mode,current
+p-regression-routing-20261010/comparison.json,0,json,[13].stages.length,5
+p-regression-routing-20261010/comparison.json,0,json,[13].stages[0].stage,idioms
+p-regression-routing-20261010/comparison.json,0,json,[13].stages[0].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[13].stages[1].stage,assembly
+p-regression-routing-20261010/comparison.json,0,json,[13].stages[1].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[13].stages[2].stage,optimize
+p-regression-routing-20261010/comparison.json,0,json,[13].stages[2].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[13].stages[3].stage,types
+p-regression-routing-20261010/comparison.json,0,json,[13].stages[3].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[13].stages[4].stage,assembly-requirements
+p-regression-routing-20261010/comparison.json,0,json,[13].stages[4].rc,1
+p-regression-routing-20261010/comparison.json,0,json,[13].stages[4].message,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in rcu_is_cpu_rrupt_from_idle
+p-regression-routing-20261010/comparison.json,0,json,[14].function,ct_kernel_enter_state
+p-regression-routing-20261010/comparison.json,0,json,[14].id,10825
+p-regression-routing-20261010/comparison.json,0,json,[14].mode,previous
+p-regression-routing-20261010/comparison.json,0,json,[14].stages.length,6
+p-regression-routing-20261010/comparison.json,0,json,[14].stages[0].stage,idioms
+p-regression-routing-20261010/comparison.json,0,json,[14].stages[0].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[14].stages[1].stage,assembly
+p-regression-routing-20261010/comparison.json,0,json,[14].stages[1].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[14].stages[2].stage,optimize
+p-regression-routing-20261010/comparison.json,0,json,[14].stages[2].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[14].stages[3].stage,types
+p-regression-routing-20261010/comparison.json,0,json,[14].stages[3].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[14].stages[4].stage,assembly-requirements
+p-regression-routing-20261010/comparison.json,0,json,[14].stages[4].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[14].stages[5].stage,codegen
+p-regression-routing-20261010/comparison.json,0,json,[14].stages[5].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[14].stages[5].message,
+p-regression-routing-20261010/comparison.json,0,json,[15].function,ct_kernel_enter_state
+p-regression-routing-20261010/comparison.json,0,json,[15].id,10825
+p-regression-routing-20261010/comparison.json,0,json,[15].mode,current
+p-regression-routing-20261010/comparison.json,0,json,[15].stages.length,5
+p-regression-routing-20261010/comparison.json,0,json,[15].stages[0].stage,idioms
+p-regression-routing-20261010/comparison.json,0,json,[15].stages[0].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[15].stages[1].stage,assembly
+p-regression-routing-20261010/comparison.json,0,json,[15].stages[1].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[15].stages[2].stage,optimize
+p-regression-routing-20261010/comparison.json,0,json,[15].stages[2].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[15].stages[3].stage,types
+p-regression-routing-20261010/comparison.json,0,json,[15].stages[3].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[15].stages[4].stage,assembly-requirements
+p-regression-routing-20261010/comparison.json,0,json,[15].stages[4].rc,1
+p-regression-routing-20261010/comparison.json,0,json,[15].stages[4].message,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in ct_kernel_enter_state at line 2150495494
+p-regression-routing-20261010/comparison.json,0,json,[16].function,ct_kernel_exit_state
+p-regression-routing-20261010/comparison.json,0,json,[16].id,10828
+p-regression-routing-20261010/comparison.json,0,json,[16].mode,previous
+p-regression-routing-20261010/comparison.json,0,json,[16].stages.length,6
+p-regression-routing-20261010/comparison.json,0,json,[16].stages[0].stage,idioms
+p-regression-routing-20261010/comparison.json,0,json,[16].stages[0].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[16].stages[1].stage,assembly
+p-regression-routing-20261010/comparison.json,0,json,[16].stages[1].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[16].stages[2].stage,optimize
+p-regression-routing-20261010/comparison.json,0,json,[16].stages[2].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[16].stages[3].stage,types
+p-regression-routing-20261010/comparison.json,0,json,[16].stages[3].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[16].stages[4].stage,assembly-requirements
+p-regression-routing-20261010/comparison.json,0,json,[16].stages[4].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[16].stages[5].stage,codegen
+p-regression-routing-20261010/comparison.json,0,json,[16].stages[5].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[16].stages[5].message,
+p-regression-routing-20261010/comparison.json,0,json,[17].function,ct_kernel_exit_state
+p-regression-routing-20261010/comparison.json,0,json,[17].id,10828
+p-regression-routing-20261010/comparison.json,0,json,[17].mode,current
+p-regression-routing-20261010/comparison.json,0,json,[17].stages.length,5
+p-regression-routing-20261010/comparison.json,0,json,[17].stages[0].stage,idioms
+p-regression-routing-20261010/comparison.json,0,json,[17].stages[0].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[17].stages[1].stage,assembly
+p-regression-routing-20261010/comparison.json,0,json,[17].stages[1].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[17].stages[2].stage,optimize
+p-regression-routing-20261010/comparison.json,0,json,[17].stages[2].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[17].stages[3].stage,types
+p-regression-routing-20261010/comparison.json,0,json,[17].stages[3].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[17].stages[4].stage,assembly-requirements
+p-regression-routing-20261010/comparison.json,0,json,[17].stages[4].rc,1
+p-regression-routing-20261010/comparison.json,0,json,[17].stages[4].message,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in ct_kernel_exit_state at line 2150495494
+p-regression-routing-20261010/comparison.json,0,json,[18].function,copy_from_kernel_nofault
+p-regression-routing-20261010/comparison.json,0,json,[18].id,11060
+p-regression-routing-20261010/comparison.json,0,json,[18].mode,previous
+p-regression-routing-20261010/comparison.json,0,json,[18].stages.length,5
+p-regression-routing-20261010/comparison.json,0,json,[18].stages[0].stage,idioms
+p-regression-routing-20261010/comparison.json,0,json,[18].stages[0].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[18].stages[1].stage,assembly
+p-regression-routing-20261010/comparison.json,0,json,[18].stages[1].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[18].stages[2].stage,optimize
+p-regression-routing-20261010/comparison.json,0,json,[18].stages[2].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[18].stages[3].stage,types
+p-regression-routing-20261010/comparison.json,0,json,[18].stages[3].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[18].stages[4].stage,assembly-requirements
+p-regression-routing-20261010/comparison.json,0,json,[18].stages[4].rc,1
+p-regression-routing-20261010/comparison.json,0,json,[18].stages[4].message,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in copy_from_kernel_nofault
+p-regression-routing-20261010/comparison.json,0,json,[19].function,copy_from_kernel_nofault
+p-regression-routing-20261010/comparison.json,0,json,[19].id,11060
+p-regression-routing-20261010/comparison.json,0,json,[19].mode,current
+p-regression-routing-20261010/comparison.json,0,json,[19].stages.length,5
+p-regression-routing-20261010/comparison.json,0,json,[19].stages[0].stage,idioms
+p-regression-routing-20261010/comparison.json,0,json,[19].stages[0].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[19].stages[1].stage,assembly
+p-regression-routing-20261010/comparison.json,0,json,[19].stages[1].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[19].stages[2].stage,optimize
+p-regression-routing-20261010/comparison.json,0,json,[19].stages[2].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[19].stages[3].stage,types
+p-regression-routing-20261010/comparison.json,0,json,[19].stages[3].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[19].stages[4].stage,assembly-requirements
+p-regression-routing-20261010/comparison.json,0,json,[19].stages[4].rc,1
+p-regression-routing-20261010/comparison.json,0,json,[19].stages[4].message,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in copy_from_kernel_nofault
+p-regression-routing-20261010/comparison.json,0,json,[20].function,sized_strscpy
+p-regression-routing-20261010/comparison.json,0,json,[20].id,20778
+p-regression-routing-20261010/comparison.json,0,json,[20].mode,previous
+p-regression-routing-20261010/comparison.json,0,json,[20].stages.length,5
+p-regression-routing-20261010/comparison.json,0,json,[20].stages[0].stage,idioms
+p-regression-routing-20261010/comparison.json,0,json,[20].stages[0].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[20].stages[1].stage,assembly
+p-regression-routing-20261010/comparison.json,0,json,[20].stages[1].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[20].stages[2].stage,optimize
+p-regression-routing-20261010/comparison.json,0,json,[20].stages[2].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[20].stages[3].stage,types
+p-regression-routing-20261010/comparison.json,0,json,[20].stages[3].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[20].stages[4].stage,assembly-requirements
+p-regression-routing-20261010/comparison.json,0,json,[20].stages[4].rc,1
+p-regression-routing-20261010/comparison.json,0,json,[20].stages[4].message,error: unlowered x86 assembly: exception opcode=MOV64rm type=20 data=20 fixup=.text:3; recovery register state requires binding in sized_strscpy at line 1289962
+p-regression-routing-20261010/comparison.json,0,json,[21].function,sized_strscpy
+p-regression-routing-20261010/comparison.json,0,json,[21].id,20778
+p-regression-routing-20261010/comparison.json,0,json,[21].mode,current
+p-regression-routing-20261010/comparison.json,0,json,[21].stages.length,5
+p-regression-routing-20261010/comparison.json,0,json,[21].stages[0].stage,idioms
+p-regression-routing-20261010/comparison.json,0,json,[21].stages[0].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[21].stages[1].stage,assembly
+p-regression-routing-20261010/comparison.json,0,json,[21].stages[1].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[21].stages[2].stage,optimize
+p-regression-routing-20261010/comparison.json,0,json,[21].stages[2].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[21].stages[3].stage,types
+p-regression-routing-20261010/comparison.json,0,json,[21].stages[3].rc,0
+p-regression-routing-20261010/comparison.json,0,json,[21].stages[4].stage,assembly-requirements
+p-regression-routing-20261010/comparison.json,0,json,[21].stages[4].rc,1
+p-regression-routing-20261010/comparison.json,0,json,[21].stages[4].message,error: unlowered x86 assembly: exception opcode=MOV64rm type=20 data=20 fixup=.text:3; recovery register state requires binding in sized_strscpy at line 1289962
+p-regression-routing-20261010/matching-l1/5306/assembly-requirements.log,1,observation,text,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in _prb_read_valid at line 2156437681
+p-regression-routing-20261010/matching-l1/5306/assembly-requirements.log,1,field,opcode,MOV32rm;
+p-regression-routing-20261010/matching-l1/5306/types.log,2,observation,text,"{""call_parameters"":3,""container_relations"":0,""field_accesses"":12,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":2,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":16,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-regression-routing-20261010/matching-l1/5306/types.log,4,observation,text,pointer_result_abi get_data
+p-regression-routing-20261010/matching-l1/5306/types.log,5,observation,text,pointer_result_abi memchr
+p-regression-routing-20261010/matching-l1/11060/assembly-requirements.log,1,observation,text,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in copy_from_kernel_nofault
+p-regression-routing-20261010/matching-l1/11060/assembly-requirements.log,1,field,opcode,MOV64rm;
+p-regression-routing-20261010/matching-l1/11060/assembly-requirements.log,2,observation,text,unlowered x86 assembly: exception opcode=MOV64rm type=3 data=3 fixup=.text:4; recovery successor and register result require binding in copy_from_kernel_nofault
+p-regression-routing-20261010/matching-l1/11060/assembly-requirements.log,2,field,opcode,MOV64rm
+p-regression-routing-20261010/matching-l1/11060/assembly-requirements.log,2,field,type,3
+p-regression-routing-20261010/matching-l1/11060/assembly-requirements.log,2,field,data,3
+p-regression-routing-20261010/matching-l1/11060/assembly-requirements.log,2,field,fixup,.text:4;
+p-regression-routing-20261010/matching-l1/11060/assembly-requirements.log,3,observation,text,unlowered x86 assembly: exception opcode=MOV32rm type=3 data=3 fixup=.text:4; recovery successor and register result require binding in copy_from_kernel_nofault
+p-regression-routing-20261010/matching-l1/11060/assembly-requirements.log,3,field,opcode,MOV32rm
+p-regression-routing-20261010/matching-l1/11060/assembly-requirements.log,3,field,type,3
+p-regression-routing-20261010/matching-l1/11060/assembly-requirements.log,3,field,data,3
+p-regression-routing-20261010/matching-l1/11060/assembly-requirements.log,3,field,fixup,.text:4;
+p-regression-routing-20261010/matching-l1/11060/assembly-requirements.log,4,observation,text,unlowered x86 assembly: exception opcode=MOV16rm type=3 data=3 fixup=.text:5; recovery successor and register result require binding in copy_from_kernel_nofault at line 2149175997
+p-regression-routing-20261010/matching-l1/11060/assembly-requirements.log,4,field,opcode,MOV16rm
+p-regression-routing-20261010/matching-l1/11060/assembly-requirements.log,4,field,type,3
+p-regression-routing-20261010/matching-l1/11060/assembly-requirements.log,4,field,data,3
+p-regression-routing-20261010/matching-l1/11060/assembly-requirements.log,4,field,fixup,.text:5;
+p-regression-routing-20261010/matching-l1/11060/types.log,2,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":1,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-regression-routing-20261010/matching-l1/20778/types.log,2,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-regression-routing-20261010/summary.json,0,json,scope,"eleven original functions only; previous CPU preparation replayed on selected units, not a whole-image baseline"
+p-regression-routing-20261010/summary.json,0,json,previously_admitted.length,8
+p-regression-routing-20261010/summary.json,0,json,previously_admitted[0],ct_kernel_enter_state
+p-regression-routing-20261010/summary.json,0,json,previously_admitted[1],ct_kernel_exit_state
+p-regression-routing-20261010/summary.json,0,json,previously_admitted[2],irq_fpu_usable
+p-regression-routing-20261010/summary.json,0,json,previously_admitted[3],ksoftirqd_should_run
+p-regression-routing-20261010/summary.json,0,json,previously_admitted[4],ktimerd_should_run
+p-regression-routing-20261010/summary.json,0,json,previously_admitted[5],local_touch_nmi
+p-regression-routing-20261010/summary.json,0,json,previously_admitted[6],rcu_is_cpu_rrupt_from_idle
+p-regression-routing-20261010/summary.json,0,json,previously_admitted[7],spec_ctrl_current
+p-regression-routing-20261010/summary.json,0,json,previously_closure_complete.length,5
+p-regression-routing-20261010/summary.json,0,json,previously_closure_complete[0],irq_fpu_usable
+p-regression-routing-20261010/summary.json,0,json,previously_closure_complete[1],ksoftirqd_should_run
+p-regression-routing-20261010/summary.json,0,json,previously_closure_complete[2],ktimerd_should_run
+p-regression-routing-20261010/summary.json,0,json,previously_closure_complete[3],local_touch_nmi
+p-regression-routing-20261010/summary.json,0,json,previously_closure_complete[4],spec_ctrl_current
+p-regression-routing-20261010/summary.json,0,json,lost_functions.length,59
+p-regression-routing-20261010/summary.json,0,json,lost_functions[0].function,perf_event_nmi_handler
+p-regression-routing-20261010/summary.json,0,json,lost_functions[0].id,171
+p-regression-routing-20261010/summary.json,0,json,lost_functions[0].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[0].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV8rm; typed CPU/context storage binding required in perf_event_nmi_handler at line 2158486916
+p-regression-routing-20261010/summary.json,0,json,lost_functions[1].function,sync_regs
+p-regression-routing-20261010/summary.json,0,json,lost_functions[1].id,790
+p-regression-routing-20261010/summary.json,0,json,lost_functions[1].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[1].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in sync_regs at line 2149255655
+p-regression-routing-20261010/summary.json,0,json,lost_functions[2].function,unregister_nmi_handler
+p-regression-routing-20261010/summary.json,0,json,lost_functions[2].id,979
+p-regression-routing-20261010/summary.json,0,json,lost_functions[2].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[2].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in unregister_nmi_handler at line 2147914184
+p-regression-routing-20261010/summary.json,0,json,lost_functions[3].function,local_touch_nmi
+p-regression-routing-20261010/summary.json,0,json,lost_functions[3].id,992
+p-regression-routing-20261010/summary.json,0,json,lost_functions[3].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[3].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV64mi32; typed CPU/context storage binding required in local_touch_nmi at line 2159627549
+p-regression-routing-20261010/summary.json,0,json,lost_functions[4].function,arch_cpu_idle_enter
+p-regression-routing-20261010/summary.json,0,json,lost_functions[4].id,1312
+p-regression-routing-20261010/summary.json,0,json,lost_functions[4].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[4].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV64mi32; typed CPU/context storage binding required in arch_cpu_idle_enter at line 2159627549
+p-regression-routing-20261010/summary.json,0,json,lost_functions[5].function,kernel_fpu_end
+p-regression-routing-20261010/summary.json,0,json,lost_functions[5].id,1348
+p-regression-routing-20261010/summary.json,0,json,lost_functions[5].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[5].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV8mi; typed CPU/context storage binding required in kernel_fpu_end at line 2159613082
+p-regression-routing-20261010/summary.json,0,json,lost_functions[6].function,irq_fpu_usable
+p-regression-routing-20261010/summary.json,0,json,lost_functions[6].id,1351
+p-regression-routing-20261010/summary.json,0,json,lost_functions[6].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[6].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in irq_fpu_usable
+p-regression-routing-20261010/summary.json,0,json,lost_functions[7].function,spec_ctrl_current
+p-regression-routing-20261010/summary.json,0,json,lost_functions[7].id,1557
+p-regression-routing-20261010/summary.json,0,json,lost_functions[7].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[7].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in spec_ctrl_current at line 2159804203
+p-regression-routing-20261010/summary.json,0,json,lost_functions[8].function,arch_scale_freq_tick
+p-regression-routing-20261010/summary.json,0,json,lost_functions[8].id,1657
+p-regression-routing-20261010/summary.json,0,json,lost_functions[8].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[8].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in arch_scale_freq_tick at line 2153837948
+p-regression-routing-20261010/summary.json,0,json,lost_functions[9].function,arch_ftrace_trampoline_free
+p-regression-routing-20261010/summary.json,0,json,lost_functions[9].id,2273
+p-regression-routing-20261010/summary.json,0,json,lost_functions[9].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[9].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in arch_ftrace_trampoline_free at line 2148304203
+p-regression-routing-20261010/summary.json,0,json,lost_functions[10].function,read_hpet
+p-regression-routing-20261010/summary.json,0,json,lost_functions[10].id,2293
+p-regression-routing-20261010/summary.json,0,json,lost_functions[10].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[10].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in read_hpet at line 2149748494
+p-regression-routing-20261010/summary.json,0,json,lost_functions[11].function,tasklet_kill
+p-regression-routing-20261010/summary.json,0,json,lost_functions[11].id,2990
+p-regression-routing-20261010/summary.json,0,json,lost_functions[11].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[11].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in tasklet_kill at line 2149270344
+p-regression-routing-20261010/summary.json,0,json,lost_functions[12].function,ktimerd_should_run
+p-regression-routing-20261010/summary.json,0,json,lost_functions[12].id,3004
+p-regression-routing-20261010/summary.json,0,json,lost_functions[12].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[12].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in ktimerd_should_run at line 2151122296
+p-regression-routing-20261010/summary.json,0,json,lost_functions[13].function,ksoftirqd_should_run
+p-regression-routing-20261010/summary.json,0,json,lost_functions[13].id,3007
+p-regression-routing-20261010/summary.json,0,json,lost_functions[13].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[13].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV16rm; typed CPU/context storage binding required in ksoftirqd_should_run at line 2159005170
+p-regression-routing-20261010/summary.json,0,json,lost_functions[14].function,__cancel_work_sync
+p-regression-routing-20261010/summary.json,0,json,lost_functions[14].id,3404
+p-regression-routing-20261010/summary.json,0,json,lost_functions[14].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[14].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in __cancel_work_sync at line 2149570736
+p-regression-routing-20261010/summary.json,0,json,lost_functions[15].function,kthread_cancel_delayed_work_timer
+p-regression-routing-20261010/summary.json,0,json,lost_functions[15].id,3678
+p-regression-routing-20261010/summary.json,0,json,lost_functions[15].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[15].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in kthread_cancel_delayed_work_timer at line 2149327094
+p-regression-routing-20261010/summary.json,0,json,lost_functions[16].function,preempt_schedule
+p-regression-routing-20261010/summary.json,0,json,lost_functions[16].id,4346
+p-regression-routing-20261010/summary.json,0,json,lost_functions[16].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[16].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in preempt_schedule at line 2149586595
+p-regression-routing-20261010/summary.json,0,json,lost_functions[17].function,__cond_resched_rwlock_write
+p-regression-routing-20261010/summary.json,0,json,lost_functions[17].id,4360
+p-regression-routing-20261010/summary.json,0,json,lost_functions[17].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[17].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in __cond_resched_rwlock_write at line 2149601277
+p-regression-routing-20261010/summary.json,0,json,lost_functions[18].function,__cond_resched_rwlock_read
+p-regression-routing-20261010/summary.json,0,json,lost_functions[18].id,4361
+p-regression-routing-20261010/summary.json,0,json,lost_functions[18].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[18].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in __cond_resched_rwlock_read at line 2149601277
+p-regression-routing-20261010/summary.json,0,json,lost_functions[19].function,__cond_resched_lock
+p-regression-routing-20261010/summary.json,0,json,lost_functions[19].id,4362
+p-regression-routing-20261010/summary.json,0,json,lost_functions[19].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[19].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in __cond_resched_lock at line 2149601277
+p-regression-routing-20261010/summary.json,0,json,lost_functions[20].function,queued_read_lock_slowpath
+p-regression-routing-20261010/summary.json,0,json,lost_functions[20].id,5105
+p-regression-routing-20261010/summary.json,0,json,lost_functions[20].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[20].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in queued_read_lock_slowpath at line 2149247006
+p-regression-routing-20261010/summary.json,0,json,lost_functions[21].function,__free_percpu_irq
+p-regression-routing-20261010/summary.json,0,json,lost_functions[21].id,5409
+p-regression-routing-20261010/summary.json,0,json,lost_functions[21].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[21].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in __free_percpu_irq at line 2148022766
+p-regression-routing-20261010/summary.json,0,json,lost_functions[22].function,rcu_tasks_postscan
+p-regression-routing-20261010/summary.json,0,json,lost_functions[22].id,5731
+p-regression-routing-20261010/summary.json,0,json,lost_functions[22].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[22].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in rcu_tasks_postscan at line 2149327094
+p-regression-routing-20261010/summary.json,0,json,lost_functions[23].function,cleanup_srcu_struct
+p-regression-routing-20261010/summary.json,0,json,lost_functions[23].id,5786
+p-regression-routing-20261010/summary.json,0,json,lost_functions[23].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[23].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in cleanup_srcu_struct at line 2149327094
+p-regression-routing-20261010/summary.json,0,json,lost_functions[24].function,rcu_is_cpu_rrupt_from_idle
+p-regression-routing-20261010/summary.json,0,json,lost_functions[24].id,5818
+p-regression-routing-20261010/summary.json,0,json,lost_functions[24].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[24].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in rcu_is_cpu_rrupt_from_idle
+p-regression-routing-20261010/summary.json,0,json,lost_functions[25].function,timer_shutdown_sync
+p-regression-routing-20261010/summary.json,0,json,lost_functions[25].id,6306
+p-regression-routing-20261010/summary.json,0,json,lost_functions[25].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[25].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in timer_shutdown_sync at line 2149327094
+p-regression-routing-20261010/summary.json,0,json,lost_functions[26].function,timer_delete_sync
+p-regression-routing-20261010/summary.json,0,json,lost_functions[26].id,6322
+p-regression-routing-20261010/summary.json,0,json,lost_functions[26].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[26].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in timer_delete_sync at line 2149327094
+p-regression-routing-20261010/summary.json,0,json,lost_functions[27].function,flush_smp_call_function_queue
+p-regression-routing-20261010/summary.json,0,json,lost_functions[27].id,6755
+p-regression-routing-20261010/summary.json,0,json,lost_functions[27].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[27].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in flush_smp_call_function_queue
+p-regression-routing-20261010/summary.json,0,json,lost_functions[28].function,rb_irq_work_queue
+p-regression-routing-20261010/summary.json,0,json,lost_functions[28].id,7031
+p-regression-routing-20261010/summary.json,0,json,lost_functions[28].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[28].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in rb_irq_work_queue at line 2148229875
+p-regression-routing-20261010/summary.json,0,json,lost_functions[29].function,ring_buffer_peek
+p-regression-routing-20261010/summary.json,0,json,lost_functions[29].id,7071
+p-regression-routing-20261010/summary.json,0,json,lost_functions[29].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[29].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in ring_buffer_peek at line 2148229875
+p-regression-routing-20261010/summary.json,0,json,lost_functions[30].function,ring_buffer_empty_cpu
+p-regression-routing-20261010/summary.json,0,json,lost_functions[30].id,7094
+p-regression-routing-20261010/summary.json,0,json,lost_functions[30].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[30].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in ring_buffer_empty_cpu at line 2148229875
+p-regression-routing-20261010/summary.json,0,json,lost_functions[31].function,ring_buffer_empty
+p-regression-routing-20261010/summary.json,0,json,lost_functions[31].id,7095
+p-regression-routing-20261010/summary.json,0,json,lost_functions[31].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[31].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in ring_buffer_empty at line 2148229875
+p-regression-routing-20261010/summary.json,0,json,lost_functions[32].function,tracing_record_taskinfo_sched_switch
+p-regression-routing-20261010/summary.json,0,json,lost_functions[32].id,7551
+p-regression-routing-20261010/summary.json,0,json,lost_functions[32].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[32].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV8rm; typed CPU/context storage binding required in tracing_record_taskinfo_sched_switch
+p-regression-routing-20261010/summary.json,0,json,lost_functions[33].function,tracing_record_taskinfo
+p-regression-routing-20261010/summary.json,0,json,lost_functions[33].id,7562
+p-regression-routing-20261010/summary.json,0,json,lost_functions[33].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[33].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV8rm; typed CPU/context storage binding required in tracing_record_taskinfo
+p-regression-routing-20261010/summary.json,0,json,lost_functions[34].function,tracing_record_cmdline
+p-regression-routing-20261010/summary.json,0,json,lost_functions[34].id,7563
+p-regression-routing-20261010/summary.json,0,json,lost_functions[34].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[34].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV8rm; typed CPU/context storage binding required in tracing_record_cmdline
+p-regression-routing-20261010/summary.json,0,json,lost_functions[35].function,graph_trace_open
+p-regression-routing-20261010/summary.json,0,json,lost_functions[35].id,7625
+p-regression-routing-20261010/summary.json,0,json,lost_functions[35].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[35].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in graph_trace_open at line 2149374760
+p-regression-routing-20261010/summary.json,0,json,lost_functions[36].function,bpf_jit_free_exec
+p-regression-routing-20261010/summary.json,0,json,lost_functions[36].id,8363
+p-regression-routing-20261010/summary.json,0,json,lost_functions[36].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[36].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in bpf_jit_free_exec at line 2148304203
+p-regression-routing-20261010/summary.json,0,json,lost_functions[37].function,bpf_prog_put
+p-regression-routing-20261010/summary.json,0,json,lost_functions[37].id,8411
+p-regression-routing-20261010/summary.json,0,json,lost_functions[37].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[37].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in bpf_prog_put at line 2148692179
+p-regression-routing-20261010/summary.json,0,json,lost_functions[38].function,bpf_map_alloc_pages
+p-regression-routing-20261010/summary.json,0,json,lost_functions[38].id,8556
+p-regression-routing-20261010/summary.json,0,json,lost_functions[38].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[38].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in bpf_map_alloc_pages at line 2148692179
+p-regression-routing-20261010/summary.json,0,json,lost_functions[39].function,bpf_timer_cancel_async
+p-regression-routing-20261010/summary.json,0,json,lost_functions[39].id,8935
+p-regression-routing-20261010/summary.json,0,json,lost_functions[39].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[39].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in bpf_timer_cancel_async at line 2148655439
+p-regression-routing-20261010/summary.json,0,json,lost_functions[40].function,bpf_wq_start
+p-regression-routing-20261010/summary.json,0,json,lost_functions[40].id,8938
+p-regression-routing-20261010/summary.json,0,json,lost_functions[40].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[40].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in bpf_wq_start at line 2148655439
+p-regression-routing-20261010/summary.json,0,json,lost_functions[41].function,bpf_async_cancel_and_free
+p-regression-routing-20261010/summary.json,0,json,lost_functions[41].id,8948
+p-regression-routing-20261010/summary.json,0,json,lost_functions[41].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[41].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in bpf_async_cancel_and_free at line 2148655439
+p-regression-routing-20261010/summary.json,0,json,lost_functions[42].function,bpf_timer_start
+p-regression-routing-20261010/summary.json,0,json,lost_functions[42].id,8994
+p-regression-routing-20261010/summary.json,0,json,lost_functions[42].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[42].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in bpf_timer_start at line 2148655439
+p-regression-routing-20261010/summary.json,0,json,lost_functions[43].function,perf_sample_event_took
+p-regression-routing-20261010/summary.json,0,json,lost_functions[43].id,10570
+p-regression-routing-20261010/summary.json,0,json,lost_functions[43].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[43].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in perf_sample_event_took
+p-regression-routing-20261010/summary.json,0,json,lost_functions[44].function,uprobe_free_utask
+p-regression-routing-20261010/summary.json,0,json,lost_functions[44].id,10797
+p-regression-routing-20261010/summary.json,0,json,lost_functions[44].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[44].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in uprobe_free_utask at line 2149327094
+p-regression-routing-20261010/summary.json,0,json,lost_functions[45].function,ct_kernel_enter
+p-regression-routing-20261010/summary.json,0,json,lost_functions[45].id,10824
+p-regression-routing-20261010/summary.json,0,json,lost_functions[45].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[45].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in ct_kernel_enter
+p-regression-routing-20261010/summary.json,0,json,lost_functions[46].function,ct_kernel_enter_state
+p-regression-routing-20261010/summary.json,0,json,lost_functions[46].id,10825
+p-regression-routing-20261010/summary.json,0,json,lost_functions[46].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[46].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in ct_kernel_enter_state at line 2150495494
+p-regression-routing-20261010/summary.json,0,json,lost_functions[47].function,ct_kernel_exit_state
+p-regression-routing-20261010/summary.json,0,json,lost_functions[47].id,10828
+p-regression-routing-20261010/summary.json,0,json,lost_functions[47].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[47].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in ct_kernel_exit_state at line 2150495494
+p-regression-routing-20261010/summary.json,0,json,lost_functions[48].function,ct_nmi_exit
+p-regression-routing-20261010/summary.json,0,json,lost_functions[48].id,10829
+p-regression-routing-20261010/summary.json,0,json,lost_functions[48].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[48].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in ct_nmi_exit
+p-regression-routing-20261010/summary.json,0,json,lost_functions[49].function,ct_nmi_enter
+p-regression-routing-20261010/summary.json,0,json,lost_functions[49].id,10830
+p-regression-routing-20261010/summary.json,0,json,lost_functions[49].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[49].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in ct_nmi_enter
+p-regression-routing-20261010/summary.json,0,json,lost_functions[50].function,folio_end_dropbehind
+p-regression-routing-20261010/summary.json,0,json,lost_functions[50].id,10933
+p-regression-routing-20261010/summary.json,0,json,lost_functions[50].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[50].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in folio_end_dropbehind at line 2149986683
+p-regression-routing-20261010/summary.json,0,json,lost_functions[51].function,execmem_free
+p-regression-routing-20261010/summary.json,0,json,lost_functions[51].id,12780
+p-regression-routing-20261010/summary.json,0,json,lost_functions[51].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[51].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in execmem_free at line 2148304203
+p-regression-routing-20261010/summary.json,0,json,lost_functions[52].function,show_stat
+p-regression-routing-20261010/summary.json,0,json,lost_functions[52].id,14726
+p-regression-routing-20261010/summary.json,0,json,lost_functions[52].compiler_stage,codegen
+p-regression-routing-20261010/summary.json,0,json,lost_functions[52].compiler_message,"error: kernel-src/include/linux/find.h:0:0: in function show_stat i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+p-regression-routing-20261010/summary.json,0,json,lost_functions[53].function,acpi_handle_path
+p-regression-routing-20261010/summary.json,0,json,lost_functions[53].id,15995
+p-regression-routing-20261010/summary.json,0,json,lost_functions[53].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[53].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in acpi_handle_path at line 2149758757
+p-regression-routing-20261010/summary.json,0,json,lost_functions[54].function,kd_mksound
+p-regression-routing-20261010/summary.json,0,json,lost_functions[54].id,17919
+p-regression-routing-20261010/summary.json,0,json,lost_functions[54].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[54].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in kd_mksound at line 2149327094
+p-regression-routing-20261010/summary.json,0,json,lost_functions[55].function,con_flush_chars
+p-regression-routing-20261010/summary.json,0,json,lost_functions[55].id,18076
+p-regression-routing-20261010/summary.json,0,json,lost_functions[55].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[55].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in con_flush_chars at line 2149854193
+p-regression-routing-20261010/summary.json,0,json,lost_functions[56].function,alps_disconnect
+p-regression-routing-20261010/summary.json,0,json,lost_functions[56].id,19558
+p-regression-routing-20261010/summary.json,0,json,lost_functions[56].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[56].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in alps_disconnect at line 2149327094
+p-regression-routing-20261010/summary.json,0,json,lost_functions[57].function,cpumask_any_distribute
+p-regression-routing-20261010/summary.json,0,json,lost_functions[57].id,20451
+p-regression-routing-20261010/summary.json,0,json,lost_functions[57].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[57].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in cpumask_any_distribute
+p-regression-routing-20261010/summary.json,0,json,lost_functions[58].function,cpumask_any_and_distribute
+p-regression-routing-20261010/summary.json,0,json,lost_functions[58].id,20452
+p-regression-routing-20261010/summary.json,0,json,lost_functions[58].compiler_stage,assembly-requirements
+p-regression-routing-20261010/summary.json,0,json,lost_functions[58].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in cpumask_any_and_distribute
+p-regression-routing-20261010/summary.json,0,json,expected_new_admissions,0
+p-regression-routing-20261010/summary.json,0,json,report_tests,44
+p-regression-routing-20261010/summary.json,0,json,compiler.wk-20261009T212020Z.assembly.so,0f32b5676989cf3d05115bc86cf1400b751d88f12b370e18643aafd671ae4686
+p-regression-routing-20261010/summary.json,0,json,compiler.wk-20261009T212020Z.kop-bindings.so,b84378b5c6292951a09dd3eda227d0b8e60893da0336e256f4263ca10f12d168
+p-regression-routing-20261010/summary.json,0,json,compiler.wk-20261009T212020Z.units,5afbb99fae1d92043cc779b08a61e06d379ebdc79436d7a267a11e51f303f2f2
+p-regression-routing-20261010/summary.json,0,json,compiler.wk-20261010T001808Z.assembly.so,a08a337b888281ecaff27e0fbfaabcc281f5b2cce919e50440cfebce82c8b6ba
+p-regression-routing-20261010/summary.json,0,json,compiler.wk-20261010T001808Z.kop-bindings.so,430431309743e2e13950d73db47c76e31be52109ca7640e6e87f1b417921a8ae
+p-regression-routing-20261010/summary.json,0,json,compiler.wk-20261010T001808Z.units,ac8090b1beacbf049e4a77a49a907b33164b89149e1ec45a79157698ee807425
+p-regression-routing-20261010/summary.json,0,json,images./workspaces/canonical/20261006-2d3e88d9f/image.bzImage,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+p-regression-routing-20261010/summary.json,0,json,images..build/p-wrmsr-measured-20261009/arch/x86/boot/bzImage,d728d6d66c2dde37f43125e57da3ee609cd30a2f833188cb5c3f862d39142efc
+p-regression-routing-20261010/summary.json,0,json,images..build/p-wrmsr-measured-20261009/vmlinux,b60015cf1c82d20c82f36182ebf8b45be08002912988767300f92c27fc3d3084
+p-regression-routing-20261010/summary.json,0,json,cpu_arrays.local_touch_nmi.length,1
+p-regression-routing-20261010/summary.json,0,json,cpu_arrays.local_touch_nmi[0],__ebpfos_percpu_last_nmi_rip
+p-regression-routing-20261010/summary.json,0,json,cpu_arrays.irq_fpu_usable.length,2
+p-regression-routing-20261010/summary.json,0,json,cpu_arrays.irq_fpu_usable[0],__ebpfos_percpu___preempt_count
+p-regression-routing-20261010/summary.json,0,json,cpu_arrays.irq_fpu_usable[1],__ebpfos_percpu_kernel_fpu_allowed
+p-regression-routing-20261010/summary.json,0,json,cpu_arrays.spec_ctrl_current.length,1
+p-regression-routing-20261010/summary.json,0,json,cpu_arrays.spec_ctrl_current[0],__ebpfos_percpu_x86_spec_ctrl_current
+p-regression-routing-20261010/summary.json,0,json,cpu_arrays.ktimerd_should_run.length,1
+p-regression-routing-20261010/summary.json,0,json,cpu_arrays.ktimerd_should_run[0],__ebpfos_percpu_pending_timer_softirq
+p-regression-routing-20261010/summary.json,0,json,cpu_arrays.ksoftirqd_should_run.length,1
+p-regression-routing-20261010/summary.json,0,json,cpu_arrays.ksoftirqd_should_run[0],__ebpfos_percpu___softirq_pending
+p-regression-routing-20261010/summary.json,0,json,cpu_arrays.rcu_is_cpu_rrupt_from_idle.length,1
+p-regression-routing-20261010/summary.json,0,json,cpu_arrays.rcu_is_cpu_rrupt_from_idle[0],__ebpfos_percpu_context_tracking
+p-regression-routing-20261010/summary.json,0,json,cpu_arrays.ct_kernel_enter_state.length,1
+p-regression-routing-20261010/summary.json,0,json,cpu_arrays.ct_kernel_enter_state[0],__ebpfos_percpu_context_tracking
+p-regression-routing-20261010/summary.json,0,json,cpu_arrays.ct_kernel_exit_state.length,1
+p-regression-routing-20261010/summary.json,0,json,cpu_arrays.ct_kernel_exit_state[0],__ebpfos_percpu_context_tracking
+p-regression-routing-20261010/summary.json,0,json,fault_descriptor_bindings.current.length,0
+p-regression-routing-20261010/summary.json,0,json,fault_descriptor_bindings.matching-l1.length,1
+p-regression-routing-20261010/summary.json,0,json,fault_descriptor_bindings.matching-l1[0],"!24 = !{!""fault_mov64"", i32 32801}"
+p-regression-routing-20261010/README.txt,1,observation,text,"Eight previously admitted bodies and three core hubs only. Old CPU storage preparation is replayed on each selected unit to expose the retired arrays; eligibility in a selected unit is not a whole-image proof. The arrays and the old compiled objects are host diagnostics, never executed. Matching L1 fa4111f7e sized_strscpy is loaded in stock KVM and its named body is rejected at instruction 21; no new admission or differential execution is claimed. Existing canonical and matching images are referenced in place. Report tests cover failure routing only."
+p-regression-routing-20261010/check.log,2,observation,text,"local_touch_nmi current {'stage': 'assembly-requirements', 'rc': 1, 'message': 'error: unlowered x86 assembly: segmented opcode=MOV64mi32; typed CPU/context storage binding required in local_touch_nmi at line 2159627549'}"
+p-regression-routing-20261010/check.log,2,field,opcode,MOV64mi32;
+p-regression-routing-20261010/check.log,4,observation,text,"irq_fpu_usable current {'stage': 'assembly-requirements', 'rc': 1, 'message': 'error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in irq_fpu_usable'}"
+p-regression-routing-20261010/check.log,4,field,opcode,MOV32rm;
+p-regression-routing-20261010/check.log,6,observation,text,"spec_ctrl_current current {'stage': 'assembly-requirements', 'rc': 1, 'message': 'error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in spec_ctrl_current at line 2159804203'}"
+p-regression-routing-20261010/check.log,6,field,opcode,MOV64rm;
+p-regression-routing-20261010/check.log,8,observation,text,"ktimerd_should_run current {'stage': 'assembly-requirements', 'rc': 1, 'message': 'error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in ktimerd_should_run at line 2151122296'}"
+p-regression-routing-20261010/check.log,8,field,opcode,MOV64rm;
+p-regression-routing-20261010/check.log,10,observation,text,"ksoftirqd_should_run current {'stage': 'assembly-requirements', 'rc': 1, 'message': 'error: unlowered x86 assembly: segmented opcode=MOV16rm; typed CPU/context storage binding required in ksoftirqd_should_run at line 2159005170'}"
+p-regression-routing-20261010/check.log,10,field,opcode,MOV16rm;
+p-regression-routing-20261010/check.log,12,observation,text,"_prb_read_valid current {'stage': 'assembly-requirements', 'rc': 1, 'message': 'error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in _prb_read_valid at line 2156437681'}"
+p-regression-routing-20261010/check.log,12,field,opcode,MOV32rm;
+p-regression-routing-20261010/check.log,14,observation,text,"rcu_is_cpu_rrupt_from_idle current {'stage': 'assembly-requirements', 'rc': 1, 'message': 'error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in rcu_is_cpu_rrupt_from_idle'}"
+p-regression-routing-20261010/check.log,14,field,opcode,MOV64rm;
+p-regression-routing-20261010/check.log,16,observation,text,"ct_kernel_enter_state current {'stage': 'assembly-requirements', 'rc': 1, 'message': 'error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in ct_kernel_enter_state at line 2150495494'}"
+p-regression-routing-20261010/check.log,16,field,opcode,MOV64rm;
+p-regression-routing-20261010/check.log,18,observation,text,"ct_kernel_exit_state current {'stage': 'assembly-requirements', 'rc': 1, 'message': 'error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in ct_kernel_exit_state at line 2150495494'}"
+p-regression-routing-20261010/check.log,18,field,opcode,MOV64rm;
+p-regression-routing-20261010/check.log,19,observation,text,"copy_from_kernel_nofault previous {'stage': 'assembly-requirements', 'rc': 1, 'message': 'error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in copy_from_kernel_nofault'}"
+p-regression-routing-20261010/check.log,19,field,opcode,MOV64rm;
+p-regression-routing-20261010/check.log,20,observation,text,"copy_from_kernel_nofault current {'stage': 'assembly-requirements', 'rc': 1, 'message': 'error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in copy_from_kernel_nofault'}"
+p-regression-routing-20261010/check.log,20,field,opcode,MOV64rm;
+p-regression-routing-20261010/check.log,21,observation,text,"sized_strscpy previous {'stage': 'assembly-requirements', 'rc': 1, 'message': 'error: unlowered x86 assembly: exception opcode=MOV64rm type=20 data=20 fixup=.text:3; recovery register state requires binding in sized_strscpy at line 1289962'}"
+p-regression-routing-20261010/check.log,21,field,opcode,MOV64rm
+p-regression-routing-20261010/check.log,21,field,type,20
+p-regression-routing-20261010/check.log,21,field,data,20
+p-regression-routing-20261010/check.log,21,field,fixup,.text:3;
+p-regression-routing-20261010/check.log,22,observation,text,"sized_strscpy current {'stage': 'assembly-requirements', 'rc': 1, 'message': 'error: unlowered x86 assembly: exception opcode=MOV64rm type=20 data=20 fixup=.text:3; recovery register state requires binding in sized_strscpy at line 1289962'}"
+p-regression-routing-20261010/check.log,22,field,opcode,MOV64rm
+p-regression-routing-20261010/check.log,22,field,type,20
+p-regression-routing-20261010/check.log,22,field,data,20
+p-regression-routing-20261010/check.log,22,field,fixup,.text:3;

@@ -1,0 +1,1561 @@
+member,line_in_preview,record,key,value
+proto-code-quality-20261010/timing-summary.txt.gz,1,observation,text,sample 0 tsc_empty=44 tsc_syscall=4774 tsc_native=16940 tsc_bpf=36608 cycles_empty=17468 cycles_syscall=22172 cycles_native=39810 cycles_bpf=69987
+proto-code-quality-20261010/timing-summary.txt.gz,1,field,tsc_empty,44
+proto-code-quality-20261010/timing-summary.txt.gz,1,field,tsc_syscall,4774
+proto-code-quality-20261010/timing-summary.txt.gz,1,field,tsc_native,16940
+proto-code-quality-20261010/timing-summary.txt.gz,1,field,tsc_bpf,36608
+proto-code-quality-20261010/timing-summary.txt.gz,1,field,cycles_empty,17468
+proto-code-quality-20261010/timing-summary.txt.gz,1,field,cycles_syscall,22172
+proto-code-quality-20261010/timing-summary.txt.gz,1,field,cycles_native,39810
+proto-code-quality-20261010/timing-summary.txt.gz,1,field,cycles_bpf,69987
+proto-code-quality-20261010/timing-summary.txt.gz,2,observation,text,sample 1 tsc_empty=44 tsc_syscall=440 tsc_native=16544 tsc_bpf=36278 cycles_empty=14403 cycles_syscall=15564 cycles_native=39148 cycles_bpf=70210
+proto-code-quality-20261010/timing-summary.txt.gz,2,field,tsc_empty,44
+proto-code-quality-20261010/timing-summary.txt.gz,2,field,tsc_syscall,440
+proto-code-quality-20261010/timing-summary.txt.gz,2,field,tsc_native,16544
+proto-code-quality-20261010/timing-summary.txt.gz,2,field,tsc_bpf,36278
+proto-code-quality-20261010/timing-summary.txt.gz,2,field,cycles_empty,14403
+proto-code-quality-20261010/timing-summary.txt.gz,2,field,cycles_syscall,15564
+proto-code-quality-20261010/timing-summary.txt.gz,2,field,cycles_native,39148
+proto-code-quality-20261010/timing-summary.txt.gz,2,field,cycles_bpf,70210
+proto-code-quality-20261010/timing-summary.txt.gz,3,observation,text,sample 2 tsc_empty=44 tsc_syscall=440 tsc_native=16522 tsc_bpf=36256 cycles_empty=14373 cycles_syscall=15337 cycles_native=39105 cycles_bpf=68856
+proto-code-quality-20261010/timing-summary.txt.gz,3,field,tsc_empty,44
+proto-code-quality-20261010/timing-summary.txt.gz,3,field,tsc_syscall,440
+proto-code-quality-20261010/timing-summary.txt.gz,3,field,tsc_native,16522
+proto-code-quality-20261010/timing-summary.txt.gz,3,field,tsc_bpf,36256
+proto-code-quality-20261010/timing-summary.txt.gz,3,field,cycles_empty,14373
+proto-code-quality-20261010/timing-summary.txt.gz,3,field,cycles_syscall,15337
+proto-code-quality-20261010/timing-summary.txt.gz,3,field,cycles_native,39105
+proto-code-quality-20261010/timing-summary.txt.gz,3,field,cycles_bpf,68856
+proto-code-quality-20261010/timing-summary.txt.gz,4,observation,text,sample 3 tsc_empty=44 tsc_syscall=440 tsc_native=16522 tsc_bpf=36256 cycles_empty=14401 cycles_syscall=14868 cycles_native=39107 cycles_bpf=68865
+proto-code-quality-20261010/timing-summary.txt.gz,4,field,tsc_empty,44
+proto-code-quality-20261010/timing-summary.txt.gz,4,field,tsc_syscall,440
+proto-code-quality-20261010/timing-summary.txt.gz,4,field,tsc_native,16522
+proto-code-quality-20261010/timing-summary.txt.gz,4,field,tsc_bpf,36256
+proto-code-quality-20261010/timing-summary.txt.gz,4,field,cycles_empty,14401
+proto-code-quality-20261010/timing-summary.txt.gz,4,field,cycles_syscall,14868
+proto-code-quality-20261010/timing-summary.txt.gz,4,field,cycles_native,39107
+proto-code-quality-20261010/timing-summary.txt.gz,4,field,cycles_bpf,68865
+proto-code-quality-20261010/timing-summary.txt.gz,5,observation,text,sample 4 tsc_empty=44 tsc_syscall=440 tsc_native=16522 tsc_bpf=51436 cycles_empty=14472 cycles_syscall=14868 cycles_native=39186 cycles_bpf=71083
+proto-code-quality-20261010/timing-summary.txt.gz,5,field,tsc_empty,44
+proto-code-quality-20261010/timing-summary.txt.gz,5,field,tsc_syscall,440
+proto-code-quality-20261010/timing-summary.txt.gz,5,field,tsc_native,16522
+proto-code-quality-20261010/timing-summary.txt.gz,5,field,tsc_bpf,51436
+proto-code-quality-20261010/timing-summary.txt.gz,5,field,cycles_empty,14472
+proto-code-quality-20261010/timing-summary.txt.gz,5,field,cycles_syscall,14868
+proto-code-quality-20261010/timing-summary.txt.gz,5,field,cycles_native,39186
+proto-code-quality-20261010/timing-summary.txt.gz,5,field,cycles_bpf,71083
+proto-code-quality-20261010/timing-summary.txt.gz,6,observation,text,sample 5 tsc_empty=44 tsc_syscall=440 tsc_native=16522 tsc_bpf=36190 cycles_empty=14375 cycles_syscall=14868 cycles_native=39107 cycles_bpf=68836
+proto-code-quality-20261010/timing-summary.txt.gz,6,field,tsc_empty,44
+proto-code-quality-20261010/timing-summary.txt.gz,6,field,tsc_syscall,440
+proto-code-quality-20261010/timing-summary.txt.gz,6,field,tsc_native,16522
+proto-code-quality-20261010/timing-summary.txt.gz,6,field,tsc_bpf,36190
+proto-code-quality-20261010/timing-summary.txt.gz,6,field,cycles_empty,14375
+proto-code-quality-20261010/timing-summary.txt.gz,6,field,cycles_syscall,14868
+proto-code-quality-20261010/timing-summary.txt.gz,6,field,cycles_native,39107
+proto-code-quality-20261010/timing-summary.txt.gz,6,field,cycles_bpf,68836
+proto-code-quality-20261010/timing-summary.txt.gz,7,observation,text,sample 6 tsc_empty=44 tsc_syscall=440 tsc_native=16522 tsc_bpf=36256 cycles_empty=14375 cycles_syscall=15373 cycles_native=39107 cycles_bpf=68905
+proto-code-quality-20261010/timing-summary.txt.gz,7,field,tsc_empty,44
+proto-code-quality-20261010/timing-summary.txt.gz,7,field,tsc_syscall,440
+proto-code-quality-20261010/timing-summary.txt.gz,7,field,tsc_native,16522
+proto-code-quality-20261010/timing-summary.txt.gz,7,field,tsc_bpf,36256
+proto-code-quality-20261010/timing-summary.txt.gz,7,field,cycles_empty,14375
+proto-code-quality-20261010/timing-summary.txt.gz,7,field,cycles_syscall,15373
+proto-code-quality-20261010/timing-summary.txt.gz,7,field,cycles_native,39107
+proto-code-quality-20261010/timing-summary.txt.gz,7,field,cycles_bpf,68905
+proto-code-quality-20261010/timing-summary.txt.gz,8,observation,text,sample 7 tsc_empty=44 tsc_syscall=440 tsc_native=17292 tsc_bpf=36190 cycles_empty=14375 cycles_syscall=14868 cycles_native=39107 cycles_bpf=68810
+proto-code-quality-20261010/timing-summary.txt.gz,8,field,tsc_empty,44
+proto-code-quality-20261010/timing-summary.txt.gz,8,field,tsc_syscall,440
+proto-code-quality-20261010/timing-summary.txt.gz,8,field,tsc_native,17292
+proto-code-quality-20261010/timing-summary.txt.gz,8,field,tsc_bpf,36190
+proto-code-quality-20261010/timing-summary.txt.gz,8,field,cycles_empty,14375
+proto-code-quality-20261010/timing-summary.txt.gz,8,field,cycles_syscall,14868
+proto-code-quality-20261010/timing-summary.txt.gz,8,field,cycles_native,39107
+proto-code-quality-20261010/timing-summary.txt.gz,8,field,cycles_bpf,68810
+proto-code-quality-20261010/timing-summary.txt.gz,9,observation,text,sample 8 tsc_empty=66 tsc_syscall=462 tsc_native=16654 tsc_bpf=36256 cycles_empty=14375 cycles_syscall=14869 cycles_native=39107 cycles_bpf=68910
+proto-code-quality-20261010/timing-summary.txt.gz,9,field,tsc_empty,66
+proto-code-quality-20261010/timing-summary.txt.gz,9,field,tsc_syscall,462
+proto-code-quality-20261010/timing-summary.txt.gz,9,field,tsc_native,16654
+proto-code-quality-20261010/timing-summary.txt.gz,9,field,tsc_bpf,36256
+proto-code-quality-20261010/timing-summary.txt.gz,9,field,cycles_empty,14375
+proto-code-quality-20261010/timing-summary.txt.gz,9,field,cycles_syscall,14869
+proto-code-quality-20261010/timing-summary.txt.gz,9,field,cycles_native,39107
+proto-code-quality-20261010/timing-summary.txt.gz,9,field,cycles_bpf,68910
+proto-code-quality-20261010/timing-summary.txt.gz,10,observation,text,sample 9 tsc_empty=44 tsc_syscall=440 tsc_native=16676 tsc_bpf=36256 cycles_empty=14375 cycles_syscall=56189 cycles_native=40498 cycles_bpf=68913
+proto-code-quality-20261010/timing-summary.txt.gz,10,field,tsc_empty,44
+proto-code-quality-20261010/timing-summary.txt.gz,10,field,tsc_syscall,440
+proto-code-quality-20261010/timing-summary.txt.gz,10,field,tsc_native,16676
+proto-code-quality-20261010/timing-summary.txt.gz,10,field,tsc_bpf,36256
+proto-code-quality-20261010/timing-summary.txt.gz,10,field,cycles_empty,14375
+proto-code-quality-20261010/timing-summary.txt.gz,10,field,cycles_syscall,56189
+proto-code-quality-20261010/timing-summary.txt.gz,10,field,cycles_native,40498
+proto-code-quality-20261010/timing-summary.txt.gz,10,field,cycles_bpf,68913
+proto-code-quality-20261010/timing-summary.txt.gz,11,observation,text,sample 10 tsc_empty=44 tsc_syscall=506 tsc_native=16632 tsc_bpf=36212 cycles_empty=14449 cycles_syscall=15296 cycles_native=39116 cycles_bpf=68837
+proto-code-quality-20261010/timing-summary.txt.gz,11,field,tsc_empty,44
+proto-code-quality-20261010/timing-summary.txt.gz,11,field,tsc_syscall,506
+proto-code-quality-20261010/timing-summary.txt.gz,11,field,tsc_native,16632
+proto-code-quality-20261010/timing-summary.txt.gz,11,field,tsc_bpf,36212
+proto-code-quality-20261010/timing-summary.txt.gz,11,field,cycles_empty,14449
+proto-code-quality-20261010/timing-summary.txt.gz,11,field,cycles_syscall,15296
+proto-code-quality-20261010/timing-summary.txt.gz,11,field,cycles_native,39116
+proto-code-quality-20261010/timing-summary.txt.gz,11,field,cycles_bpf,68837
+proto-code-quality-20261010/timing-summary.txt.gz,12,observation,text,sample 11 tsc_empty=44 tsc_syscall=440 tsc_native=16632 tsc_bpf=36278 cycles_empty=14407 cycles_syscall=14915 cycles_native=39115 cycles_bpf=68913
+proto-code-quality-20261010/timing-summary.txt.gz,12,field,tsc_empty,44
+proto-code-quality-20261010/timing-summary.txt.gz,12,field,tsc_syscall,440
+proto-code-quality-20261010/timing-summary.txt.gz,12,field,tsc_native,16632
+proto-code-quality-20261010/timing-summary.txt.gz,12,field,tsc_bpf,36278
+proto-code-quality-20261010/timing-summary.txt.gz,12,field,cycles_empty,14407
+proto-code-quality-20261010/timing-summary.txt.gz,12,field,cycles_syscall,14915
+proto-code-quality-20261010/timing-summary.txt.gz,12,field,cycles_native,39115
+proto-code-quality-20261010/timing-summary.txt.gz,12,field,cycles_bpf,68913
+proto-code-quality-20261010/timing-summary.txt.gz,13,observation,text,sample 12 tsc_empty=44 tsc_syscall=440 tsc_native=16632 tsc_bpf=36190 cycles_empty=14575 cycles_syscall=14914 cycles_native=39185 cycles_bpf=70108
+proto-code-quality-20261010/timing-summary.txt.gz,13,field,tsc_empty,44
+proto-code-quality-20261010/timing-summary.txt.gz,13,field,tsc_syscall,440
+proto-code-quality-20261010/timing-summary.txt.gz,13,field,tsc_native,16632
+proto-code-quality-20261010/timing-summary.txt.gz,13,field,tsc_bpf,36190
+proto-code-quality-20261010/timing-summary.txt.gz,13,field,cycles_empty,14575
+proto-code-quality-20261010/timing-summary.txt.gz,13,field,cycles_syscall,14914
+proto-code-quality-20261010/timing-summary.txt.gz,13,field,cycles_native,39185
+proto-code-quality-20261010/timing-summary.txt.gz,13,field,cycles_bpf,70108
+proto-code-quality-20261010/timing-summary.txt.gz,14,observation,text,sample 13 tsc_empty=44 tsc_syscall=440 tsc_native=16632 tsc_bpf=36278 cycles_empty=14418 cycles_syscall=14911 cycles_native=39110 cycles_bpf=68913
+proto-code-quality-20261010/timing-summary.txt.gz,14,field,tsc_empty,44
+proto-code-quality-20261010/timing-summary.txt.gz,14,field,tsc_syscall,440
+proto-code-quality-20261010/timing-summary.txt.gz,14,field,tsc_native,16632
+proto-code-quality-20261010/timing-summary.txt.gz,14,field,tsc_bpf,36278
+proto-code-quality-20261010/timing-summary.txt.gz,14,field,cycles_empty,14418
+proto-code-quality-20261010/timing-summary.txt.gz,14,field,cycles_syscall,14911
+proto-code-quality-20261010/timing-summary.txt.gz,14,field,cycles_native,39110
+proto-code-quality-20261010/timing-summary.txt.gz,14,field,cycles_bpf,68913
+proto-code-quality-20261010/timing-summary.txt.gz,15,observation,text,sample 14 tsc_empty=66 tsc_syscall=462 tsc_native=16632 tsc_bpf=36212 cycles_empty=14426 cycles_syscall=14903 cycles_native=39109 cycles_bpf=68836
+proto-code-quality-20261010/timing-summary.txt.gz,15,field,tsc_empty,66
+proto-code-quality-20261010/timing-summary.txt.gz,15,field,tsc_syscall,462
+proto-code-quality-20261010/timing-summary.txt.gz,15,field,tsc_native,16632
+proto-code-quality-20261010/timing-summary.txt.gz,15,field,tsc_bpf,36212
+proto-code-quality-20261010/timing-summary.txt.gz,15,field,cycles_empty,14426
+proto-code-quality-20261010/timing-summary.txt.gz,15,field,cycles_syscall,14903
+proto-code-quality-20261010/timing-summary.txt.gz,15,field,cycles_native,39109
+proto-code-quality-20261010/timing-summary.txt.gz,15,field,cycles_bpf,68836
+proto-code-quality-20261010/timing-summary.txt.gz,16,observation,text,sample 15 tsc_empty=44 tsc_syscall=462 tsc_native=16632 tsc_bpf=36278 cycles_empty=14420 cycles_syscall=14903 cycles_native=39110 cycles_bpf=68913
+proto-code-quality-20261010/timing-summary.txt.gz,16,field,tsc_empty,44
+proto-code-quality-20261010/timing-summary.txt.gz,16,field,tsc_syscall,462
+proto-code-quality-20261010/timing-summary.txt.gz,16,field,tsc_native,16632
+proto-code-quality-20261010/timing-summary.txt.gz,16,field,tsc_bpf,36278
+proto-code-quality-20261010/timing-summary.txt.gz,16,field,cycles_empty,14420
+proto-code-quality-20261010/timing-summary.txt.gz,16,field,cycles_syscall,14903
+proto-code-quality-20261010/timing-summary.txt.gz,16,field,cycles_native,39110
+proto-code-quality-20261010/timing-summary.txt.gz,16,field,cycles_bpf,68913
+proto-code-quality-20261010/timing-summary.txt.gz,17,observation,text,sample 16 tsc_empty=44 tsc_syscall=440 tsc_native=16632 tsc_bpf=36212 cycles_empty=14427 cycles_syscall=14910 cycles_native=39110 cycles_bpf=68835
+proto-code-quality-20261010/timing-summary.txt.gz,17,field,tsc_empty,44
+proto-code-quality-20261010/timing-summary.txt.gz,17,field,tsc_syscall,440
+proto-code-quality-20261010/timing-summary.txt.gz,17,field,tsc_native,16632
+proto-code-quality-20261010/timing-summary.txt.gz,17,field,tsc_bpf,36212
+proto-code-quality-20261010/timing-summary.txt.gz,17,field,cycles_empty,14427
+proto-code-quality-20261010/timing-summary.txt.gz,17,field,cycles_syscall,14910
+proto-code-quality-20261010/timing-summary.txt.gz,17,field,cycles_native,39110
+proto-code-quality-20261010/timing-summary.txt.gz,17,field,cycles_bpf,68835
+proto-code-quality-20261010/timing-summary.txt.gz,18,observation,text,sample 17 tsc_empty=44 tsc_syscall=440 tsc_native=16632 tsc_bpf=36278 cycles_empty=14420 cycles_syscall=14909 cycles_native=39110 cycles_bpf=68913
+proto-code-quality-20261010/timing-summary.txt.gz,18,field,tsc_empty,44
+proto-code-quality-20261010/timing-summary.txt.gz,18,field,tsc_syscall,440
+proto-code-quality-20261010/timing-summary.txt.gz,18,field,tsc_native,16632
+proto-code-quality-20261010/timing-summary.txt.gz,18,field,tsc_bpf,36278
+proto-code-quality-20261010/timing-summary.txt.gz,18,field,cycles_empty,14420
+proto-code-quality-20261010/timing-summary.txt.gz,18,field,cycles_syscall,14909
+proto-code-quality-20261010/timing-summary.txt.gz,18,field,cycles_native,39110
+proto-code-quality-20261010/timing-summary.txt.gz,18,field,cycles_bpf,68913
+proto-code-quality-20261010/timing-summary.txt.gz,19,observation,text,sample 18 tsc_empty=44 tsc_syscall=462 tsc_native=16632 tsc_bpf=36256 cycles_empty=14427 cycles_syscall=15166 cycles_native=39110 cycles_bpf=68924
+proto-code-quality-20261010/timing-summary.txt.gz,19,field,tsc_empty,44
+proto-code-quality-20261010/timing-summary.txt.gz,19,field,tsc_syscall,462
+proto-code-quality-20261010/timing-summary.txt.gz,19,field,tsc_native,16632
+proto-code-quality-20261010/timing-summary.txt.gz,19,field,tsc_bpf,36256
+proto-code-quality-20261010/timing-summary.txt.gz,19,field,cycles_empty,14427
+proto-code-quality-20261010/timing-summary.txt.gz,19,field,cycles_syscall,15166
+proto-code-quality-20261010/timing-summary.txt.gz,19,field,cycles_native,39110
+proto-code-quality-20261010/timing-summary.txt.gz,19,field,cycles_bpf,68924
+proto-code-quality-20261010/timing-summary.txt.gz,20,observation,text,sample 19 tsc_empty=44 tsc_syscall=462 tsc_native=16632 tsc_bpf=36212 cycles_empty=15068 cycles_syscall=14908 cycles_native=39110 cycles_bpf=68825
+proto-code-quality-20261010/timing-summary.txt.gz,20,field,tsc_empty,44
+proto-code-quality-20261010/timing-summary.txt.gz,20,field,tsc_syscall,462
+proto-code-quality-20261010/timing-summary.txt.gz,20,field,tsc_native,16632
+proto-code-quality-20261010/timing-summary.txt.gz,20,field,tsc_bpf,36212
+proto-code-quality-20261010/timing-summary.txt.gz,20,field,cycles_empty,15068
+proto-code-quality-20261010/timing-summary.txt.gz,20,field,cycles_syscall,14908
+proto-code-quality-20261010/timing-summary.txt.gz,20,field,cycles_native,39110
+proto-code-quality-20261010/timing-summary.txt.gz,20,field,cycles_bpf,68825
+proto-code-quality-20261010/timing-summary.txt.gz,21,observation,text,sample 20 tsc_empty=44 tsc_syscall=440 tsc_native=16632 tsc_bpf=36278 cycles_empty=14571 cycles_syscall=14900 cycles_native=40584 cycles_bpf=69359
+proto-code-quality-20261010/timing-summary.txt.gz,21,field,tsc_empty,44
+proto-code-quality-20261010/timing-summary.txt.gz,21,field,tsc_syscall,440
+proto-code-quality-20261010/timing-summary.txt.gz,21,field,tsc_native,16632
+proto-code-quality-20261010/timing-summary.txt.gz,21,field,tsc_bpf,36278
+proto-code-quality-20261010/timing-summary.txt.gz,21,field,cycles_empty,14571
+proto-code-quality-20261010/timing-summary.txt.gz,21,field,cycles_syscall,14900
+proto-code-quality-20261010/timing-summary.txt.gz,21,field,cycles_native,40584
+proto-code-quality-20261010/timing-summary.txt.gz,21,field,cycles_bpf,69359
+proto-code-quality-20261010/timing-summary.txt.gz,22,observation,text,sample 21 tsc_empty=66 tsc_syscall=440 tsc_native=16632 tsc_bpf=36212 cycles_empty=14410 cycles_syscall=14901 cycles_native=39120 cycles_bpf=68826
+proto-code-quality-20261010/timing-summary.txt.gz,22,field,tsc_empty,66
+proto-code-quality-20261010/timing-summary.txt.gz,22,field,tsc_syscall,440
+proto-code-quality-20261010/timing-summary.txt.gz,22,field,tsc_native,16632
+proto-code-quality-20261010/timing-summary.txt.gz,22,field,tsc_bpf,36212
+proto-code-quality-20261010/timing-summary.txt.gz,22,field,cycles_empty,14410
+proto-code-quality-20261010/timing-summary.txt.gz,22,field,cycles_syscall,14901
+proto-code-quality-20261010/timing-summary.txt.gz,22,field,cycles_native,39120
+proto-code-quality-20261010/timing-summary.txt.gz,22,field,cycles_bpf,68826
+proto-code-quality-20261010/timing-summary.txt.gz,23,observation,text,sample 22 tsc_empty=44 tsc_syscall=462 tsc_native=16654 tsc_bpf=36256 cycles_empty=15605 cycles_syscall=15253 cycles_native=39125 cycles_bpf=68924
+proto-code-quality-20261010/timing-summary.txt.gz,23,field,tsc_empty,44
+proto-code-quality-20261010/timing-summary.txt.gz,23,field,tsc_syscall,462
+proto-code-quality-20261010/timing-summary.txt.gz,23,field,tsc_native,16654
+proto-code-quality-20261010/timing-summary.txt.gz,23,field,tsc_bpf,36256
+proto-code-quality-20261010/timing-summary.txt.gz,23,field,cycles_empty,15605
+proto-code-quality-20261010/timing-summary.txt.gz,23,field,cycles_syscall,15253
+proto-code-quality-20261010/timing-summary.txt.gz,23,field,cycles_native,39125
+proto-code-quality-20261010/timing-summary.txt.gz,23,field,cycles_bpf,68924
+proto-code-quality-20261010/timing-summary.txt.gz,24,observation,text,sample 23 tsc_empty=44 tsc_syscall=440 tsc_native=16632 tsc_bpf=36212 cycles_empty=14392 cycles_syscall=14905 cycles_native=39311 cycles_bpf=69476
+proto-code-quality-20261010/timing-summary.txt.gz,24,field,tsc_empty,44
+proto-code-quality-20261010/timing-summary.txt.gz,24,field,tsc_syscall,440
+proto-code-quality-20261010/timing-summary.txt.gz,24,field,tsc_native,16632
+proto-code-quality-20261010/timing-summary.txt.gz,24,field,tsc_bpf,36212
+proto-code-quality-20261010/timing-summary.txt.gz,24,field,cycles_empty,14392
+proto-code-quality-20261010/timing-summary.txt.gz,24,field,cycles_syscall,14905
+proto-code-quality-20261010/timing-summary.txt.gz,24,field,cycles_native,39311
+proto-code-quality-20261010/timing-summary.txt.gz,24,field,cycles_bpf,69476
+proto-code-quality-20261010/timing-summary.txt.gz,25,observation,text,sample 24 tsc_empty=44 tsc_syscall=418 tsc_native=16632 tsc_bpf=41712 cycles_empty=14420 cycles_syscall=14894 cycles_native=39702 cycles_bpf=69962
+proto-code-quality-20261010/timing-summary.txt.gz,25,field,tsc_empty,44
+proto-code-quality-20261010/timing-summary.txt.gz,25,field,tsc_syscall,418
+proto-code-quality-20261010/timing-summary.txt.gz,25,field,tsc_native,16632
+proto-code-quality-20261010/timing-summary.txt.gz,25,field,tsc_bpf,41712
+proto-code-quality-20261010/timing-summary.txt.gz,25,field,cycles_empty,14420
+proto-code-quality-20261010/timing-summary.txt.gz,25,field,cycles_syscall,14894
+proto-code-quality-20261010/timing-summary.txt.gz,25,field,cycles_native,39702
+proto-code-quality-20261010/timing-summary.txt.gz,25,field,cycles_bpf,69962
+proto-code-quality-20261010/timing-summary.txt.gz,26,observation,text,sample 25 tsc_empty=44 tsc_syscall=440 tsc_native=16632 tsc_bpf=42086 cycles_empty=14410 cycles_syscall=14867 cycles_native=39129 cycles_bpf=68825
+proto-code-quality-20261010/timing-summary.txt.gz,26,field,tsc_empty,44
+proto-code-quality-20261010/timing-summary.txt.gz,26,field,tsc_syscall,440
+proto-code-quality-20261010/timing-summary.txt.gz,26,field,tsc_native,16632
+proto-code-quality-20261010/timing-summary.txt.gz,26,field,tsc_bpf,42086
+proto-code-quality-20261010/timing-summary.txt.gz,26,field,cycles_empty,14410
+proto-code-quality-20261010/timing-summary.txt.gz,26,field,cycles_syscall,14867
+proto-code-quality-20261010/timing-summary.txt.gz,26,field,cycles_native,39129
+proto-code-quality-20261010/timing-summary.txt.gz,26,field,cycles_bpf,68825
+proto-code-quality-20261010/timing-summary.txt.gz,27,observation,text,sample 26 tsc_empty=44 tsc_syscall=440 tsc_native=16654 tsc_bpf=36542 cycles_empty=14404 cycles_syscall=14867 cycles_native=39716 cycles_bpf=69278
+proto-code-quality-20261010/timing-summary.txt.gz,27,field,tsc_empty,44
+proto-code-quality-20261010/timing-summary.txt.gz,27,field,tsc_syscall,440
+proto-code-quality-20261010/timing-summary.txt.gz,27,field,tsc_native,16654
+proto-code-quality-20261010/timing-summary.txt.gz,27,field,tsc_bpf,36542
+proto-code-quality-20261010/timing-summary.txt.gz,27,field,cycles_empty,14404
+proto-code-quality-20261010/timing-summary.txt.gz,27,field,cycles_syscall,14867
+proto-code-quality-20261010/timing-summary.txt.gz,27,field,cycles_native,39716
+proto-code-quality-20261010/timing-summary.txt.gz,27,field,cycles_bpf,69278
+proto-code-quality-20261010/timing-summary.txt.gz,28,observation,text,sample 27 tsc_empty=66 tsc_syscall=418 tsc_native=16654 tsc_bpf=36542 cycles_empty=14404 cycles_syscall=14867 cycles_native=39129 cycles_bpf=68913
+proto-code-quality-20261010/timing-summary.txt.gz,28,field,tsc_empty,66
+proto-code-quality-20261010/timing-summary.txt.gz,28,field,tsc_syscall,418
+proto-code-quality-20261010/timing-summary.txt.gz,28,field,tsc_native,16654
+proto-code-quality-20261010/timing-summary.txt.gz,28,field,tsc_bpf,36542
+proto-code-quality-20261010/timing-summary.txt.gz,28,field,cycles_empty,14404
+proto-code-quality-20261010/timing-summary.txt.gz,28,field,cycles_syscall,14867
+proto-code-quality-20261010/timing-summary.txt.gz,28,field,cycles_native,39129
+proto-code-quality-20261010/timing-summary.txt.gz,28,field,cycles_bpf,68913
+proto-code-quality-20261010/timing-summary.txt.gz,29,observation,text,sample 28 tsc_empty=66 tsc_syscall=440 tsc_native=16654 tsc_bpf=100210 cycles_empty=14519 cycles_syscall=14859 cycles_native=39361 cycles_bpf=102420
+proto-code-quality-20261010/timing-summary.txt.gz,29,field,tsc_empty,66
+proto-code-quality-20261010/timing-summary.txt.gz,29,field,tsc_syscall,440
+proto-code-quality-20261010/timing-summary.txt.gz,29,field,tsc_native,16654
+proto-code-quality-20261010/timing-summary.txt.gz,29,field,tsc_bpf,100210
+proto-code-quality-20261010/timing-summary.txt.gz,29,field,cycles_empty,14519
+proto-code-quality-20261010/timing-summary.txt.gz,29,field,cycles_syscall,14859
+proto-code-quality-20261010/timing-summary.txt.gz,29,field,cycles_native,39361
+proto-code-quality-20261010/timing-summary.txt.gz,29,field,cycles_bpf,102420
+proto-code-quality-20261010/timing-summary.txt.gz,30,observation,text,sample 29 tsc_empty=44 tsc_syscall=440 tsc_native=16654 tsc_bpf=36520 cycles_empty=14404 cycles_syscall=14858 cycles_native=39136 cycles_bpf=68933
+proto-code-quality-20261010/timing-summary.txt.gz,30,field,tsc_empty,44
+proto-code-quality-20261010/timing-summary.txt.gz,30,field,tsc_syscall,440
+proto-code-quality-20261010/timing-summary.txt.gz,30,field,tsc_native,16654
+proto-code-quality-20261010/timing-summary.txt.gz,30,field,tsc_bpf,36520
+proto-code-quality-20261010/timing-summary.txt.gz,30,field,cycles_empty,14404
+proto-code-quality-20261010/timing-summary.txt.gz,30,field,cycles_syscall,14858
+proto-code-quality-20261010/timing-summary.txt.gz,30,field,cycles_native,39136
+proto-code-quality-20261010/timing-summary.txt.gz,30,field,cycles_bpf,68933
+proto-code-quality-20261010/timing-summary.txt.gz,31,observation,text,sample 30 tsc_empty=44 tsc_syscall=528 tsc_native=16522 tsc_bpf=36476 cycles_empty=14405 cycles_syscall=14857 cycles_native=39143 cycles_bpf=68805
+proto-code-quality-20261010/timing-summary.txt.gz,31,field,tsc_empty,44
+proto-code-quality-20261010/timing-summary.txt.gz,31,field,tsc_syscall,528
+proto-code-quality-20261010/timing-summary.txt.gz,31,field,tsc_native,16522
+proto-code-quality-20261010/timing-summary.txt.gz,31,field,tsc_bpf,36476
+proto-code-quality-20261010/timing-summary.txt.gz,31,field,cycles_empty,14405
+proto-code-quality-20261010/timing-summary.txt.gz,31,field,cycles_syscall,14857
+proto-code-quality-20261010/timing-summary.txt.gz,31,field,cycles_native,39143
+proto-code-quality-20261010/timing-summary.txt.gz,31,field,cycles_bpf,68805
+proto-code-quality-20261010/timing-summary.txt.gz,32,observation,text,hardware_cycles_per_function native=6.0327 bpf_minus_syscall=13.1860 baseline=14903
+proto-code-quality-20261010/timing-summary.txt.gz,32,field,native,6.0327
+proto-code-quality-20261010/timing-summary.txt.gz,32,field,bpf_minus_syscall,13.1860
+proto-code-quality-20261010/timing-summary.txt.gz,32,field,baseline,14903
+proto-code-quality-20261010/timing-summary.txt.gz,33,observation,text,tsc_ticks_per_function native=4.0498 bpf_with_entry=8.8516 bpf_minus_syscall=8.7441 baseline=440 native_sum=-624 bpf_sum=-624 translated_instructions=40 jit_bytes=186
+proto-code-quality-20261010/timing-summary.txt.gz,33,field,native,4.0498
+proto-code-quality-20261010/timing-summary.txt.gz,33,field,bpf_with_entry,8.8516
+proto-code-quality-20261010/timing-summary.txt.gz,33,field,bpf_minus_syscall,8.7441
+proto-code-quality-20261010/timing-summary.txt.gz,33,field,baseline,440
+proto-code-quality-20261010/timing-summary.txt.gz,33,field,native_sum,-624
+proto-code-quality-20261010/timing-summary.txt.gz,33,field,bpf_sum,-624
+proto-code-quality-20261010/timing-summary.txt.gz,33,field,translated_instructions,40
+proto-code-quality-20261010/timing-summary.txt.gz,33,field,jit_bytes,186
+proto-code-quality-20261010/kvm/timing.missing.json.gz,0,json,missing_ids.length,1
+proto-code-quality-20261010/kvm/timing.missing.json.gz,0,json,missing_ids[0],0
+proto-code-quality-20261010/kvm/timing.missing.json.gz,0,json,reason,loader produced no complete measurement record
+proto-code-quality-20261010/availability.json.gz,0,json,.length,20
+proto-code-quality-20261010/availability.json.gz,0,json,[0].admitted,false
+proto-code-quality-20261010/availability.json.gz,0,json,[0].blocking_callees.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[0].blocking_dependencies.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[0].closure_complete,false
+proto-code-quality-20261010/availability.json.gz,0,json,[0].compiled,true
+proto-code-quality-20261010/availability.json.gz,0,json,[0].compiler_message,
+proto-code-quality-20261010/availability.json.gz,0,json,[0].compiler_stage,compiled
+proto-code-quality-20261010/availability.json.gz,0,json,[0].errno,13
+proto-code-quality-20261010/availability.json.gz,0,json,[0].failed_subprogram,strim
+proto-code-quality-20261010/availability.json.gz,0,json,[0].function,strim
+proto-code-quality-20261010/availability.json.gz,0,json,[0].global_functions,0
+proto-code-quality-20261010/availability.json.gz,0,json,[0].global_root_verified,false
+proto-code-quality-20261010/availability.json.gz,0,json,[0].id,15390
+proto-code-quality-20261010/availability.json.gz,0,json,[0].idiom_candidates.length,3
+proto-code-quality-20261010/availability.json.gz,0,json,[0].idiom_candidates[0],container_of_candidate
+proto-code-quality-20261010/availability.json.gz,0,json,[0].idiom_candidates[1],loop_no_static_bound
+proto-code-quality-20261010/availability.json.gz,0,json,[0].idiom_candidates[2],native_effect:read_only
+proto-code-quality-20261010/availability.json.gz,0,json,[0].instructions,30
+proto-code-quality-20261010/availability.json.gz,0,json,[0].load_instructions,47
+proto-code-quality-20261010/availability.json.gz,0,json,[0].load_verification,verifier_failure
+proto-code-quality-20261010/availability.json.gz,0,json,[0].load_verifier_class,pointer_provenance
+proto-code-quality-20261010/availability.json.gz,0,json,[0].load_verifier_instruction,7
+proto-code-quality-20261010/availability.json.gz,0,json,[0].load_verifier_message,"R0 pointer arithmetic on mem_or_null prohibited, null-check it first"
+proto-code-quality-20261010/availability.json.gz,0,json,[0].own_body_admitted,false
+proto-code-quality-20261010/availability.json.gz,0,json,[0].own_body_evidence.function,strim
+proto-code-quality-20261010/availability.json.gz,0,json,[0].own_body_evidence.instruction,7
+proto-code-quality-20261010/availability.json.gz,0,json,[0].own_body_evidence.load_id,15390
+proto-code-quality-20261010/availability.json.gz,0,json,[0].own_body_evidence.message,"R0 pointer arithmetic on mem_or_null prohibited, null-check it first"
+proto-code-quality-20261010/availability.json.gz,0,json,[0].own_body_evidence.raw_function,__wk_btf_737472696d
+proto-code-quality-20261010/availability.json.gz,0,json,[0].own_body_evidence.subprogram,1
+proto-code-quality-20261010/availability.json.gz,0,json,[0].own_body_evidence.verdict,rejected
+proto-code-quality-20261010/availability.json.gz,0,json,[0].own_body_verdict,rejected
+proto-code-quality-20261010/availability.json.gz,0,json,[0].rc,-13
+proto-code-quality-20261010/availability.json.gz,0,json,[0].shared_state_external,true
+proto-code-quality-20261010/availability.json.gz,0,json,[0].stage,load
+proto-code-quality-20261010/availability.json.gz,0,json,[0].stock_verifier_attempted,true
+proto-code-quality-20261010/availability.json.gz,0,json,[0].subprogram_verdicts.length,1
+proto-code-quality-20261010/availability.json.gz,0,json,[0].subprogram_verdicts[0].function,strim
+proto-code-quality-20261010/availability.json.gz,0,json,[0].subprogram_verdicts[0].instruction,7
+proto-code-quality-20261010/availability.json.gz,0,json,[0].subprogram_verdicts[0].message,"R0 pointer arithmetic on mem_or_null prohibited, null-check it first"
+proto-code-quality-20261010/availability.json.gz,0,json,[0].subprogram_verdicts[0].raw_function,__wk_btf_737472696d
+proto-code-quality-20261010/availability.json.gz,0,json,[0].subprogram_verdicts[0].subprogram,1
+proto-code-quality-20261010/availability.json.gz,0,json,[0].subprogram_verdicts[0].verdict,rejected
+proto-code-quality-20261010/availability.json.gz,0,json,[0].unresolved_compiled_callees.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[0].unresolved_load_symbols.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[0].verification,verifier_failure
+proto-code-quality-20261010/availability.json.gz,0,json,[0].verifier_class,pointer_provenance
+proto-code-quality-20261010/availability.json.gz,0,json,[0].verifier_instruction,7
+proto-code-quality-20261010/availability.json.gz,0,json,[0].verifier_message,"R0 pointer arithmetic on mem_or_null prohibited, null-check it first"
+proto-code-quality-20261010/availability.json.gz,0,json,[1].admitted,false
+proto-code-quality-20261010/availability.json.gz,0,json,[1].blocking_callees.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[1].blocking_dependencies.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[1].closure_complete,false
+proto-code-quality-20261010/availability.json.gz,0,json,[1].compiled,true
+proto-code-quality-20261010/availability.json.gz,0,json,[1].compiler_message,
+proto-code-quality-20261010/availability.json.gz,0,json,[1].compiler_stage,compiled
+proto-code-quality-20261010/availability.json.gz,0,json,[1].errno,28
+proto-code-quality-20261010/availability.json.gz,0,json,[1].failed_subprogram,null
+proto-code-quality-20261010/availability.json.gz,0,json,[1].function,skip_spaces
+proto-code-quality-20261010/availability.json.gz,0,json,[1].global_functions,0
+proto-code-quality-20261010/availability.json.gz,0,json,[1].global_root_verified,false
+proto-code-quality-20261010/availability.json.gz,0,json,[1].id,15391
+proto-code-quality-20261010/availability.json.gz,0,json,[1].idiom_candidates.length,1
+proto-code-quality-20261010/availability.json.gz,0,json,[1].idiom_candidates[0],loop_no_static_bound
+proto-code-quality-20261010/availability.json.gz,0,json,[1].instructions,17
+proto-code-quality-20261010/availability.json.gz,0,json,[1].load_instructions,23
+proto-code-quality-20261010/availability.json.gz,0,json,[1].load_verification,verifier_failure
+proto-code-quality-20261010/availability.json.gz,0,json,[1].load_verifier_class,verifier_limit
+proto-code-quality-20261010/availability.json.gz,0,json,[1].load_verifier_instruction,17
+proto-code-quality-20261010/availability.json.gz,0,json,[1].load_verifier_message,BPF program is too large. Processed 1000001 insn
+proto-code-quality-20261010/availability.json.gz,0,json,[1].own_body_admitted,false
+proto-code-quality-20261010/availability.json.gz,0,json,[1].own_body_verdict,not_checked
+proto-code-quality-20261010/availability.json.gz,0,json,[1].rc,-28
+proto-code-quality-20261010/availability.json.gz,0,json,[1].shared_state_external,true
+proto-code-quality-20261010/availability.json.gz,0,json,[1].stage,load
+proto-code-quality-20261010/availability.json.gz,0,json,[1].stock_verifier_attempted,true
+proto-code-quality-20261010/availability.json.gz,0,json,[1].subprogram_verdicts.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[1].unresolved_compiled_callees.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[1].unresolved_load_symbols.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[1].verification,not_checked
+proto-code-quality-20261010/availability.json.gz,0,json,[1].verifier_class,load_entry
+proto-code-quality-20261010/availability.json.gz,0,json,[1].verifier_instruction,null
+proto-code-quality-20261010/availability.json.gz,0,json,[1].verifier_message,BPF program is too large. Processed 1000001 insn
+proto-code-quality-20261010/availability.json.gz,0,json,[2].admitted,true
+proto-code-quality-20261010/availability.json.gz,0,json,[2].closure_complete,true
+proto-code-quality-20261010/availability.json.gz,0,json,[2].compiled,true
+proto-code-quality-20261010/availability.json.gz,0,json,[2].compiler_message,
+proto-code-quality-20261010/availability.json.gz,0,json,[2].compiler_stage,compiled
+proto-code-quality-20261010/availability.json.gz,0,json,[2].errno,22
+proto-code-quality-20261010/availability.json.gz,0,json,[2].failed_subprogram,null
+proto-code-quality-20261010/availability.json.gz,0,json,[2].function,hex_to_bin
+proto-code-quality-20261010/availability.json.gz,0,json,[2].global_functions,2
+proto-code-quality-20261010/availability.json.gz,0,json,[2].global_root_verified,true
+proto-code-quality-20261010/availability.json.gz,0,json,[2].id,15407
+proto-code-quality-20261010/availability.json.gz,0,json,[2].idiom_candidates.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[2].instructions,21
+proto-code-quality-20261010/availability.json.gz,0,json,[2].load_instructions,26
+proto-code-quality-20261010/availability.json.gz,0,json,[2].load_verification,admitted
+proto-code-quality-20261010/availability.json.gz,0,json,[2].load_verifier_class,null
+proto-code-quality-20261010/availability.json.gz,0,json,[2].load_verifier_instruction,null
+proto-code-quality-20261010/availability.json.gz,0,json,[2].load_verifier_message,
+proto-code-quality-20261010/availability.json.gz,0,json,[2].own_body_admitted,true
+proto-code-quality-20261010/availability.json.gz,0,json,[2].own_body_evidence.function,hex_to_bin
+proto-code-quality-20261010/availability.json.gz,0,json,[2].own_body_evidence.load_id,15407
+proto-code-quality-20261010/availability.json.gz,0,json,[2].own_body_evidence.raw_function,__wk_btf_6865785f746f5f62696e
+proto-code-quality-20261010/availability.json.gz,0,json,[2].own_body_evidence.subprogram,1
+proto-code-quality-20261010/availability.json.gz,0,json,[2].own_body_evidence.verdict,admitted
+proto-code-quality-20261010/availability.json.gz,0,json,[2].own_body_verdict,admitted
+proto-code-quality-20261010/availability.json.gz,0,json,[2].rc,0
+proto-code-quality-20261010/availability.json.gz,0,json,[2].shared_state_external,true
+proto-code-quality-20261010/availability.json.gz,0,json,[2].stage,load
+proto-code-quality-20261010/availability.json.gz,0,json,[2].stock_verifier_attempted,true
+proto-code-quality-20261010/availability.json.gz,0,json,[2].subprogram_verdicts.length,1
+proto-code-quality-20261010/availability.json.gz,0,json,[2].subprogram_verdicts[0].function,hex_to_bin
+proto-code-quality-20261010/availability.json.gz,0,json,[2].subprogram_verdicts[0].raw_function,__wk_btf_6865785f746f5f62696e
+proto-code-quality-20261010/availability.json.gz,0,json,[2].subprogram_verdicts[0].subprogram,1
+proto-code-quality-20261010/availability.json.gz,0,json,[2].subprogram_verdicts[0].verdict,admitted
+proto-code-quality-20261010/availability.json.gz,0,json,[2].verification,admitted
+proto-code-quality-20261010/availability.json.gz,0,json,[2].verifier_class,null
+proto-code-quality-20261010/availability.json.gz,0,json,[2].verifier_instruction,null
+proto-code-quality-20261010/availability.json.gz,0,json,[2].verifier_message,
+proto-code-quality-20261010/availability.json.gz,0,json,[3].admitted,false
+proto-code-quality-20261010/availability.json.gz,0,json,[3].blocking_callees.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[3].blocking_dependencies.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[3].closure_complete,false
+proto-code-quality-20261010/availability.json.gz,0,json,[3].compiled,true
+proto-code-quality-20261010/availability.json.gz,0,json,[3].compiler_message,
+proto-code-quality-20261010/availability.json.gz,0,json,[3].compiler_stage,compiled
+proto-code-quality-20261010/availability.json.gz,0,json,[3].errno,13
+proto-code-quality-20261010/availability.json.gz,0,json,[3].failed_subprogram,hex2bin
+proto-code-quality-20261010/availability.json.gz,0,json,[3].function,hex2bin
+proto-code-quality-20261010/availability.json.gz,0,json,[3].global_functions,0
+proto-code-quality-20261010/availability.json.gz,0,json,[3].global_root_verified,false
+proto-code-quality-20261010/availability.json.gz,0,json,[3].id,15408
+proto-code-quality-20261010/availability.json.gz,0,json,[3].idiom_candidates.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[3].instructions,67
+proto-code-quality-20261010/availability.json.gz,0,json,[3].load_instructions,78
+proto-code-quality-20261010/availability.json.gz,0,json,[3].load_verification,verifier_failure
+proto-code-quality-20261010/availability.json.gz,0,json,[3].load_verifier_class,pointer_provenance
+proto-code-quality-20261010/availability.json.gz,0,json,[3].load_verifier_instruction,68
+proto-code-quality-20261010/availability.json.gz,0,json,[3].load_verifier_message,R8 invalid mem access 'mem_or_null'
+proto-code-quality-20261010/availability.json.gz,0,json,[3].own_body_admitted,false
+proto-code-quality-20261010/availability.json.gz,0,json,[3].own_body_evidence.function,hex2bin
+proto-code-quality-20261010/availability.json.gz,0,json,[3].own_body_evidence.instruction,68
+proto-code-quality-20261010/availability.json.gz,0,json,[3].own_body_evidence.load_id,15408
+proto-code-quality-20261010/availability.json.gz,0,json,[3].own_body_evidence.message,R8 invalid mem access 'mem_or_null'
+proto-code-quality-20261010/availability.json.gz,0,json,[3].own_body_evidence.raw_function,__wk_btf_6865783262696e
+proto-code-quality-20261010/availability.json.gz,0,json,[3].own_body_evidence.subprogram,1
+proto-code-quality-20261010/availability.json.gz,0,json,[3].own_body_evidence.verdict,rejected
+proto-code-quality-20261010/availability.json.gz,0,json,[3].own_body_verdict,rejected
+proto-code-quality-20261010/availability.json.gz,0,json,[3].rc,-13
+proto-code-quality-20261010/availability.json.gz,0,json,[3].shared_state_external,true
+proto-code-quality-20261010/availability.json.gz,0,json,[3].stage,load
+proto-code-quality-20261010/availability.json.gz,0,json,[3].stock_verifier_attempted,true
+proto-code-quality-20261010/availability.json.gz,0,json,[3].subprogram_verdicts.length,1
+proto-code-quality-20261010/availability.json.gz,0,json,[3].subprogram_verdicts[0].function,hex2bin
+proto-code-quality-20261010/availability.json.gz,0,json,[3].subprogram_verdicts[0].instruction,68
+proto-code-quality-20261010/availability.json.gz,0,json,[3].subprogram_verdicts[0].message,R8 invalid mem access 'mem_or_null'
+proto-code-quality-20261010/availability.json.gz,0,json,[3].subprogram_verdicts[0].raw_function,__wk_btf_6865783262696e
+proto-code-quality-20261010/availability.json.gz,0,json,[3].subprogram_verdicts[0].subprogram,1
+proto-code-quality-20261010/availability.json.gz,0,json,[3].subprogram_verdicts[0].verdict,rejected
+proto-code-quality-20261010/availability.json.gz,0,json,[3].unresolved_compiled_callees.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[3].unresolved_load_symbols.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[3].verification,verifier_failure
+proto-code-quality-20261010/availability.json.gz,0,json,[3].verifier_class,pointer_provenance
+proto-code-quality-20261010/availability.json.gz,0,json,[3].verifier_instruction,68
+proto-code-quality-20261010/availability.json.gz,0,json,[3].verifier_message,R8 invalid mem access 'mem_or_null'
+proto-code-quality-20261010/availability.json.gz,0,json,[4].admitted,false
+proto-code-quality-20261010/availability.json.gz,0,json,[4].blocking_callees.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[4].blocking_dependencies.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[4].closure_complete,false
+proto-code-quality-20261010/availability.json.gz,0,json,[4].compiled,true
+proto-code-quality-20261010/availability.json.gz,0,json,[4].compiler_message,
+proto-code-quality-20261010/availability.json.gz,0,json,[4].compiler_stage,compiled
+proto-code-quality-20261010/availability.json.gz,0,json,[4].errno,13
+proto-code-quality-20261010/availability.json.gz,0,json,[4].failed_subprogram,bin2hex
+proto-code-quality-20261010/availability.json.gz,0,json,[4].function,bin2hex
+proto-code-quality-20261010/availability.json.gz,0,json,[4].global_functions,0
+proto-code-quality-20261010/availability.json.gz,0,json,[4].global_root_verified,false
+proto-code-quality-20261010/availability.json.gz,0,json,[4].id,15409
+proto-code-quality-20261010/availability.json.gz,0,json,[4].idiom_candidates.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[4].instructions,26
+proto-code-quality-20261010/availability.json.gz,0,json,[4].load_instructions,37
+proto-code-quality-20261010/availability.json.gz,0,json,[4].load_verification,verifier_failure
+proto-code-quality-20261010/availability.json.gz,0,json,[4].load_verifier_class,pointer_provenance
+proto-code-quality-20261010/availability.json.gz,0,json,[4].load_verifier_instruction,26
+proto-code-quality-20261010/availability.json.gz,0,json,[4].load_verifier_message,R6 invalid mem access 'mem_or_null'
+proto-code-quality-20261010/availability.json.gz,0,json,[4].own_body_admitted,false
+proto-code-quality-20261010/availability.json.gz,0,json,[4].own_body_evidence.function,bin2hex
+proto-code-quality-20261010/availability.json.gz,0,json,[4].own_body_evidence.instruction,26
+proto-code-quality-20261010/availability.json.gz,0,json,[4].own_body_evidence.load_id,15409
+proto-code-quality-20261010/availability.json.gz,0,json,[4].own_body_evidence.message,R6 invalid mem access 'mem_or_null'
+proto-code-quality-20261010/availability.json.gz,0,json,[4].own_body_evidence.raw_function,__wk_btf_62696e32686578
+proto-code-quality-20261010/availability.json.gz,0,json,[4].own_body_evidence.subprogram,1
+proto-code-quality-20261010/availability.json.gz,0,json,[4].own_body_evidence.verdict,rejected
+proto-code-quality-20261010/availability.json.gz,0,json,[4].own_body_verdict,rejected
+proto-code-quality-20261010/availability.json.gz,0,json,[4].rc,-13
+proto-code-quality-20261010/availability.json.gz,0,json,[4].shared_state_external,true
+proto-code-quality-20261010/availability.json.gz,0,json,[4].stage,load
+proto-code-quality-20261010/availability.json.gz,0,json,[4].stock_verifier_attempted,true
+proto-code-quality-20261010/availability.json.gz,0,json,[4].subprogram_verdicts.length,1
+proto-code-quality-20261010/availability.json.gz,0,json,[4].subprogram_verdicts[0].function,bin2hex
+proto-code-quality-20261010/availability.json.gz,0,json,[4].subprogram_verdicts[0].instruction,26
+proto-code-quality-20261010/availability.json.gz,0,json,[4].subprogram_verdicts[0].message,R6 invalid mem access 'mem_or_null'
+proto-code-quality-20261010/availability.json.gz,0,json,[4].subprogram_verdicts[0].raw_function,__wk_btf_62696e32686578
+proto-code-quality-20261010/availability.json.gz,0,json,[4].subprogram_verdicts[0].subprogram,1
+proto-code-quality-20261010/availability.json.gz,0,json,[4].subprogram_verdicts[0].verdict,rejected
+proto-code-quality-20261010/availability.json.gz,0,json,[4].unresolved_compiled_callees.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[4].unresolved_load_symbols.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[4].verification,verifier_failure
+proto-code-quality-20261010/availability.json.gz,0,json,[4].verifier_class,pointer_provenance
+proto-code-quality-20261010/availability.json.gz,0,json,[4].verifier_instruction,26
+proto-code-quality-20261010/availability.json.gz,0,json,[4].verifier_message,R6 invalid mem access 'mem_or_null'
+proto-code-quality-20261010/availability.json.gz,0,json,[5].admitted,false
+proto-code-quality-20261010/availability.json.gz,0,json,[5].blocking_callees.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[5].blocking_dependencies.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[5].closure_complete,false
+proto-code-quality-20261010/availability.json.gz,0,json,[5].compiled,true
+proto-code-quality-20261010/availability.json.gz,0,json,[5].compiler_message,
+proto-code-quality-20261010/availability.json.gz,0,json,[5].compiler_stage,compiled
+proto-code-quality-20261010/availability.json.gz,0,json,[5].errno,28
+proto-code-quality-20261010/availability.json.gz,0,json,[5].failed_subprogram,null
+proto-code-quality-20261010/availability.json.gz,0,json,[5].function,memcmp
+proto-code-quality-20261010/availability.json.gz,0,json,[5].global_functions,0
+proto-code-quality-20261010/availability.json.gz,0,json,[5].global_root_verified,false
+proto-code-quality-20261010/availability.json.gz,0,json,[5].id,20748
+proto-code-quality-20261010/availability.json.gz,0,json,[5].idiom_candidates.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[5].instructions,32
+proto-code-quality-20261010/availability.json.gz,0,json,[5].load_instructions,66
+proto-code-quality-20261010/availability.json.gz,0,json,[5].load_verification,verifier_failure
+proto-code-quality-20261010/availability.json.gz,0,json,[5].load_verifier_class,verifier_limit
+proto-code-quality-20261010/availability.json.gz,0,json,[5].load_verifier_instruction,22
+proto-code-quality-20261010/availability.json.gz,0,json,[5].load_verifier_message,The sequence of 8193 jumps is too complex.
+proto-code-quality-20261010/availability.json.gz,0,json,[5].own_body_admitted,false
+proto-code-quality-20261010/availability.json.gz,0,json,[5].own_body_verdict,not_checked
+proto-code-quality-20261010/availability.json.gz,0,json,[5].rc,-28
+proto-code-quality-20261010/availability.json.gz,0,json,[5].shared_state_external,true
+proto-code-quality-20261010/availability.json.gz,0,json,[5].stage,load
+proto-code-quality-20261010/availability.json.gz,0,json,[5].stock_verifier_attempted,true
+proto-code-quality-20261010/availability.json.gz,0,json,[5].subprogram_verdicts.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[5].unresolved_compiled_callees.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[5].unresolved_load_symbols.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[5].verification,not_checked
+proto-code-quality-20261010/availability.json.gz,0,json,[5].verifier_class,load_entry
+proto-code-quality-20261010/availability.json.gz,0,json,[5].verifier_instruction,null
+proto-code-quality-20261010/availability.json.gz,0,json,[5].verifier_message,The sequence of 8193 jumps is too complex.
+proto-code-quality-20261010/availability.json.gz,0,json,[6].admitted,false
+proto-code-quality-20261010/availability.json.gz,0,json,[6].blocking_callees.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[6].blocking_dependencies.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[6].closure_complete,false
+proto-code-quality-20261010/availability.json.gz,0,json,[6].compiled,true
+proto-code-quality-20261010/availability.json.gz,0,json,[6].compiler_message,
+proto-code-quality-20261010/availability.json.gz,0,json,[6].compiler_stage,compiled
+proto-code-quality-20261010/availability.json.gz,0,json,[6].errno,22
+proto-code-quality-20261010/availability.json.gz,0,json,[6].failed_subprogram,strspn
+proto-code-quality-20261010/availability.json.gz,0,json,[6].function,strspn
+proto-code-quality-20261010/availability.json.gz,0,json,[6].global_functions,0
+proto-code-quality-20261010/availability.json.gz,0,json,[6].global_root_verified,false
+proto-code-quality-20261010/availability.json.gz,0,json,[6].id,20749
+proto-code-quality-20261010/availability.json.gz,0,json,[6].idiom_candidates.length,1
+proto-code-quality-20261010/availability.json.gz,0,json,[6].idiom_candidates[0],loop_no_static_bound
+proto-code-quality-20261010/availability.json.gz,0,json,[6].instructions,42
+proto-code-quality-20261010/availability.json.gz,0,json,[6].load_instructions,50
+proto-code-quality-20261010/availability.json.gz,0,json,[6].load_verification,verifier_failure
+proto-code-quality-20261010/availability.json.gz,0,json,[6].load_verifier_class,loop_bound
+proto-code-quality-20261010/availability.json.gz,0,json,[6].load_verifier_instruction,38
+proto-code-quality-20261010/availability.json.gz,0,json,[6].load_verifier_message,infinite loop detected at insn 39
+proto-code-quality-20261010/availability.json.gz,0,json,[6].own_body_admitted,false
+proto-code-quality-20261010/availability.json.gz,0,json,[6].own_body_evidence.function,strspn
+proto-code-quality-20261010/availability.json.gz,0,json,[6].own_body_evidence.instruction,38
+proto-code-quality-20261010/availability.json.gz,0,json,[6].own_body_evidence.load_id,20749
+proto-code-quality-20261010/availability.json.gz,0,json,[6].own_body_evidence.message,infinite loop detected at insn 39
+proto-code-quality-20261010/availability.json.gz,0,json,[6].own_body_evidence.raw_function,__wk_btf_73747273706e
+proto-code-quality-20261010/availability.json.gz,0,json,[6].own_body_evidence.subprogram,1
+proto-code-quality-20261010/availability.json.gz,0,json,[6].own_body_evidence.verdict,rejected
+proto-code-quality-20261010/availability.json.gz,0,json,[6].own_body_verdict,rejected
+proto-code-quality-20261010/availability.json.gz,0,json,[6].rc,-22
+proto-code-quality-20261010/availability.json.gz,0,json,[6].shared_state_external,true
+proto-code-quality-20261010/availability.json.gz,0,json,[6].stage,load
+proto-code-quality-20261010/availability.json.gz,0,json,[6].stock_verifier_attempted,true
+proto-code-quality-20261010/availability.json.gz,0,json,[6].subprogram_verdicts.length,1
+proto-code-quality-20261010/availability.json.gz,0,json,[6].subprogram_verdicts[0].function,strspn
+proto-code-quality-20261010/availability.json.gz,0,json,[6].subprogram_verdicts[0].instruction,38
+proto-code-quality-20261010/availability.json.gz,0,json,[6].subprogram_verdicts[0].message,infinite loop detected at insn 39
+proto-code-quality-20261010/availability.json.gz,0,json,[6].subprogram_verdicts[0].raw_function,__wk_btf_73747273706e
+proto-code-quality-20261010/availability.json.gz,0,json,[6].subprogram_verdicts[0].subprogram,1
+proto-code-quality-20261010/availability.json.gz,0,json,[6].subprogram_verdicts[0].verdict,rejected
+proto-code-quality-20261010/availability.json.gz,0,json,[6].unresolved_compiled_callees.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[6].unresolved_load_symbols.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[6].verification,verifier_failure
+proto-code-quality-20261010/availability.json.gz,0,json,[6].verifier_class,loop_bound
+proto-code-quality-20261010/availability.json.gz,0,json,[6].verifier_instruction,38
+proto-code-quality-20261010/availability.json.gz,0,json,[6].verifier_message,infinite loop detected at insn 39
+proto-code-quality-20261010/availability.json.gz,0,json,[7].admitted,false
+proto-code-quality-20261010/availability.json.gz,0,json,[7].blocking_callees.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[7].blocking_dependencies.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[7].closure_complete,false
+proto-code-quality-20261010/availability.json.gz,0,json,[7].compiled,true
+proto-code-quality-20261010/availability.json.gz,0,json,[7].compiler_message,
+proto-code-quality-20261010/availability.json.gz,0,json,[7].compiler_stage,compiled
+proto-code-quality-20261010/availability.json.gz,0,json,[7].errno,13
+proto-code-quality-20261010/availability.json.gz,0,json,[7].failed_subprogram,strsep
+proto-code-quality-20261010/availability.json.gz,0,json,[7].function,strsep
+proto-code-quality-20261010/availability.json.gz,0,json,[7].global_functions,0
+proto-code-quality-20261010/availability.json.gz,0,json,[7].global_root_verified,false
+proto-code-quality-20261010/availability.json.gz,0,json,[7].id,20750
+proto-code-quality-20261010/availability.json.gz,0,json,[7].idiom_candidates.length,1
+proto-code-quality-20261010/availability.json.gz,0,json,[7].idiom_candidates[0],loop_no_static_bound
+proto-code-quality-20261010/availability.json.gz,0,json,[7].instructions,46
+proto-code-quality-20261010/availability.json.gz,0,json,[7].load_instructions,54
+proto-code-quality-20261010/availability.json.gz,0,json,[7].load_verification,verifier_failure
+proto-code-quality-20261010/availability.json.gz,0,json,[7].load_verifier_class,pointer_provenance
+proto-code-quality-20261010/availability.json.gz,0,json,[7].load_verifier_instruction,7
+proto-code-quality-20261010/availability.json.gz,0,json,[7].load_verifier_message,R1 invalid mem access 'mem_or_null'
+proto-code-quality-20261010/availability.json.gz,0,json,[7].own_body_admitted,false
+proto-code-quality-20261010/availability.json.gz,0,json,[7].own_body_evidence.function,strsep
+proto-code-quality-20261010/availability.json.gz,0,json,[7].own_body_evidence.instruction,30
+proto-code-quality-20261010/availability.json.gz,0,json,[7].own_body_evidence.load_id,7866
+proto-code-quality-20261010/availability.json.gz,0,json,[7].own_body_evidence.message,R1 invalid mem access 'mem_or_null'
+proto-code-quality-20261010/availability.json.gz,0,json,[7].own_body_evidence.raw_function,__wk_btf_737472736570
+proto-code-quality-20261010/availability.json.gz,0,json,[7].own_body_evidence.subprogram,2
+proto-code-quality-20261010/availability.json.gz,0,json,[7].own_body_evidence.verdict,rejected
+proto-code-quality-20261010/availability.json.gz,0,json,[7].own_body_verdict,rejected
+proto-code-quality-20261010/availability.json.gz,0,json,[7].rc,-13
+proto-code-quality-20261010/availability.json.gz,0,json,[7].shared_state_external,true
+proto-code-quality-20261010/availability.json.gz,0,json,[7].stage,load
+proto-code-quality-20261010/availability.json.gz,0,json,[7].stock_verifier_attempted,true
+proto-code-quality-20261010/availability.json.gz,0,json,[7].subprogram_verdicts.length,1
+proto-code-quality-20261010/availability.json.gz,0,json,[7].subprogram_verdicts[0].function,strsep
+proto-code-quality-20261010/availability.json.gz,0,json,[7].subprogram_verdicts[0].instruction,7
+proto-code-quality-20261010/availability.json.gz,0,json,[7].subprogram_verdicts[0].message,R1 invalid mem access 'mem_or_null'
+proto-code-quality-20261010/availability.json.gz,0,json,[7].subprogram_verdicts[0].raw_function,__wk_btf_737472736570
+proto-code-quality-20261010/availability.json.gz,0,json,[7].subprogram_verdicts[0].subprogram,1
+proto-code-quality-20261010/availability.json.gz,0,json,[7].subprogram_verdicts[0].verdict,rejected
+proto-code-quality-20261010/availability.json.gz,0,json,[7].unresolved_compiled_callees.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[7].unresolved_load_symbols.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[7].verification,verifier_failure
+proto-code-quality-20261010/availability.json.gz,0,json,[7].verifier_class,pointer_provenance
+proto-code-quality-20261010/availability.json.gz,0,json,[7].verifier_instruction,30
+proto-code-quality-20261010/availability.json.gz,0,json,[7].verifier_message,R1 invalid mem access 'mem_or_null'
+proto-code-quality-20261010/availability.json.gz,0,json,[8].admitted,false
+proto-code-quality-20261010/availability.json.gz,0,json,[8].blocking_callees.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[8].blocking_dependencies.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[8].closure_complete,false
+proto-code-quality-20261010/availability.json.gz,0,json,[8].compiled,true
+proto-code-quality-20261010/availability.json.gz,0,json,[8].compiler_message,
+proto-code-quality-20261010/availability.json.gz,0,json,[8].compiler_stage,compiled
+proto-code-quality-20261010/availability.json.gz,0,json,[8].errno,28
+proto-code-quality-20261010/availability.json.gz,0,json,[8].failed_subprogram,null
+proto-code-quality-20261010/availability.json.gz,0,json,[8].function,strnlen
+proto-code-quality-20261010/availability.json.gz,0,json,[8].global_functions,0
+proto-code-quality-20261010/availability.json.gz,0,json,[8].global_root_verified,false
+proto-code-quality-20261010/availability.json.gz,0,json,[8].id,20754
+proto-code-quality-20261010/availability.json.gz,0,json,[8].idiom_candidates.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[8].instructions,19
+proto-code-quality-20261010/availability.json.gz,0,json,[8].load_instructions,28
+proto-code-quality-20261010/availability.json.gz,0,json,[8].load_verification,verifier_failure
+proto-code-quality-20261010/availability.json.gz,0,json,[8].load_verifier_class,verifier_limit
+proto-code-quality-20261010/availability.json.gz,0,json,[8].load_verifier_instruction,23
+proto-code-quality-20261010/availability.json.gz,0,json,[8].load_verifier_message,The sequence of 8193 jumps is too complex.
+proto-code-quality-20261010/availability.json.gz,0,json,[8].own_body_admitted,false
+proto-code-quality-20261010/availability.json.gz,0,json,[8].own_body_verdict,not_checked
+proto-code-quality-20261010/availability.json.gz,0,json,[8].rc,-28
+proto-code-quality-20261010/availability.json.gz,0,json,[8].shared_state_external,true
+proto-code-quality-20261010/availability.json.gz,0,json,[8].stage,load
+proto-code-quality-20261010/availability.json.gz,0,json,[8].stock_verifier_attempted,true
+proto-code-quality-20261010/availability.json.gz,0,json,[8].subprogram_verdicts.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[8].unresolved_compiled_callees.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[8].unresolved_load_symbols.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[8].verification,not_checked
+proto-code-quality-20261010/availability.json.gz,0,json,[8].verifier_class,load_entry
+proto-code-quality-20261010/availability.json.gz,0,json,[8].verifier_instruction,null
+proto-code-quality-20261010/availability.json.gz,0,json,[8].verifier_message,The sequence of 8193 jumps is too complex.
+proto-code-quality-20261010/availability.json.gz,0,json,[9].admitted,false
+proto-code-quality-20261010/availability.json.gz,0,json,[9].blocking_callees.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[9].blocking_dependencies.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[9].closure_complete,false
+proto-code-quality-20261010/availability.json.gz,0,json,[9].compiled,true
+proto-code-quality-20261010/availability.json.gz,0,json,[9].compiler_message,
+proto-code-quality-20261010/availability.json.gz,0,json,[9].compiler_stage,compiled
+proto-code-quality-20261010/availability.json.gz,0,json,[9].errno,13
+proto-code-quality-20261010/availability.json.gz,0,json,[9].failed_subprogram,strncpy
+proto-code-quality-20261010/availability.json.gz,0,json,[9].function,strncpy
+proto-code-quality-20261010/availability.json.gz,0,json,[9].global_functions,0
+proto-code-quality-20261010/availability.json.gz,0,json,[9].global_root_verified,false
+proto-code-quality-20261010/availability.json.gz,0,json,[9].id,20755
+proto-code-quality-20261010/availability.json.gz,0,json,[9].idiom_candidates.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[9].instructions,19
+proto-code-quality-20261010/availability.json.gz,0,json,[9].load_instructions,30
+proto-code-quality-20261010/availability.json.gz,0,json,[9].load_verification,verifier_failure
+proto-code-quality-20261010/availability.json.gz,0,json,[9].load_verifier_class,pointer_provenance
+proto-code-quality-20261010/availability.json.gz,0,json,[9].load_verifier_instruction,21
+proto-code-quality-20261010/availability.json.gz,0,json,[9].load_verifier_message,R9 invalid mem access 'mem_or_null'
+proto-code-quality-20261010/availability.json.gz,0,json,[9].own_body_admitted,false
+proto-code-quality-20261010/availability.json.gz,0,json,[9].own_body_evidence.function,strncpy
+proto-code-quality-20261010/availability.json.gz,0,json,[9].own_body_evidence.instruction,21
+proto-code-quality-20261010/availability.json.gz,0,json,[9].own_body_evidence.load_id,20755
+proto-code-quality-20261010/availability.json.gz,0,json,[9].own_body_evidence.message,R9 invalid mem access 'mem_or_null'
+proto-code-quality-20261010/availability.json.gz,0,json,[9].own_body_evidence.raw_function,__wk_btf_7374726e637079
+proto-code-quality-20261010/availability.json.gz,0,json,[9].own_body_evidence.subprogram,1
+proto-code-quality-20261010/availability.json.gz,0,json,[9].own_body_evidence.verdict,rejected
+proto-code-quality-20261010/availability.json.gz,0,json,[9].own_body_verdict,rejected
+proto-code-quality-20261010/availability.json.gz,0,json,[9].rc,-13
+proto-code-quality-20261010/availability.json.gz,0,json,[9].shared_state_external,true
+proto-code-quality-20261010/availability.json.gz,0,json,[9].stage,load
+proto-code-quality-20261010/availability.json.gz,0,json,[9].stock_verifier_attempted,true
+proto-code-quality-20261010/availability.json.gz,0,json,[9].subprogram_verdicts.length,1
+proto-code-quality-20261010/availability.json.gz,0,json,[9].subprogram_verdicts[0].function,strncpy
+proto-code-quality-20261010/availability.json.gz,0,json,[9].subprogram_verdicts[0].instruction,21
+proto-code-quality-20261010/availability.json.gz,0,json,[9].subprogram_verdicts[0].message,R9 invalid mem access 'mem_or_null'
+proto-code-quality-20261010/availability.json.gz,0,json,[9].subprogram_verdicts[0].raw_function,__wk_btf_7374726e637079
+proto-code-quality-20261010/availability.json.gz,0,json,[9].subprogram_verdicts[0].subprogram,1
+proto-code-quality-20261010/availability.json.gz,0,json,[9].subprogram_verdicts[0].verdict,rejected
+proto-code-quality-20261010/availability.json.gz,0,json,[9].unresolved_compiled_callees.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[9].unresolved_load_symbols.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[9].verification,verifier_failure
+proto-code-quality-20261010/availability.json.gz,0,json,[9].verifier_class,pointer_provenance
+proto-code-quality-20261010/availability.json.gz,0,json,[9].verifier_instruction,21
+proto-code-quality-20261010/availability.json.gz,0,json,[9].verifier_message,R9 invalid mem access 'mem_or_null'
+proto-code-quality-20261010/availability.json.gz,0,json,[10].admitted,false
+proto-code-quality-20261010/availability.json.gz,0,json,[10].blocking_callees.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[10].blocking_dependencies.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[10].closure_complete,false
+proto-code-quality-20261010/availability.json.gz,0,json,[10].compiled,true
+proto-code-quality-20261010/availability.json.gz,0,json,[10].compiler_message,
+proto-code-quality-20261010/availability.json.gz,0,json,[10].compiler_stage,compiled
+proto-code-quality-20261010/availability.json.gz,0,json,[10].errno,28
+proto-code-quality-20261010/availability.json.gz,0,json,[10].failed_subprogram,null
+proto-code-quality-20261010/availability.json.gz,0,json,[10].function,strncmp
+proto-code-quality-20261010/availability.json.gz,0,json,[10].global_functions,0
+proto-code-quality-20261010/availability.json.gz,0,json,[10].global_root_verified,false
+proto-code-quality-20261010/availability.json.gz,0,json,[10].id,20756
+proto-code-quality-20261010/availability.json.gz,0,json,[10].idiom_candidates.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[10].instructions,29
+proto-code-quality-20261010/availability.json.gz,0,json,[10].load_instructions,40
+proto-code-quality-20261010/availability.json.gz,0,json,[10].load_verification,verifier_failure
+proto-code-quality-20261010/availability.json.gz,0,json,[10].load_verifier_class,verifier_limit
+proto-code-quality-20261010/availability.json.gz,0,json,[10].load_verifier_instruction,33
+proto-code-quality-20261010/availability.json.gz,0,json,[10].load_verifier_message,The sequence of 8193 jumps is too complex.
+proto-code-quality-20261010/availability.json.gz,0,json,[10].own_body_admitted,false
+proto-code-quality-20261010/availability.json.gz,0,json,[10].own_body_verdict,not_checked
+proto-code-quality-20261010/availability.json.gz,0,json,[10].rc,-28
+proto-code-quality-20261010/availability.json.gz,0,json,[10].shared_state_external,true
+proto-code-quality-20261010/availability.json.gz,0,json,[10].stage,load
+proto-code-quality-20261010/availability.json.gz,0,json,[10].stock_verifier_attempted,true
+proto-code-quality-20261010/availability.json.gz,0,json,[10].subprogram_verdicts.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[10].unresolved_compiled_callees.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[10].unresolved_load_symbols.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[10].verification,not_checked
+proto-code-quality-20261010/availability.json.gz,0,json,[10].verifier_class,load_entry
+proto-code-quality-20261010/availability.json.gz,0,json,[10].verifier_instruction,null
+proto-code-quality-20261010/availability.json.gz,0,json,[10].verifier_message,The sequence of 8193 jumps is too complex.
+proto-code-quality-20261010/availability.json.gz,0,json,[11].admitted,false
+proto-code-quality-20261010/availability.json.gz,0,json,[11].blocking_callees.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[11].blocking_dependencies.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[11].closure_complete,false
+proto-code-quality-20261010/availability.json.gz,0,json,[11].compiled,true
+proto-code-quality-20261010/availability.json.gz,0,json,[11].compiler_message,
+proto-code-quality-20261010/availability.json.gz,0,json,[11].compiler_stage,compiled
+proto-code-quality-20261010/availability.json.gz,0,json,[11].errno,13
+proto-code-quality-20261010/availability.json.gz,0,json,[11].failed_subprogram,strncat
+proto-code-quality-20261010/availability.json.gz,0,json,[11].function,strncat
+proto-code-quality-20261010/availability.json.gz,0,json,[11].global_functions,0
+proto-code-quality-20261010/availability.json.gz,0,json,[11].global_root_verified,false
+proto-code-quality-20261010/availability.json.gz,0,json,[11].id,20758
+proto-code-quality-20261010/availability.json.gz,0,json,[11].idiom_candidates.length,1
+proto-code-quality-20261010/availability.json.gz,0,json,[11].idiom_candidates[0],loop_no_static_bound
+proto-code-quality-20261010/availability.json.gz,0,json,[11].instructions,25
+proto-code-quality-20261010/availability.json.gz,0,json,[11].load_instructions,36
+proto-code-quality-20261010/availability.json.gz,0,json,[11].load_verification,verifier_failure
+proto-code-quality-20261010/availability.json.gz,0,json,[11].load_verifier_class,pointer_provenance
+proto-code-quality-20261010/availability.json.gz,0,json,[11].load_verifier_instruction,14
+proto-code-quality-20261010/availability.json.gz,0,json,[11].load_verifier_message,"R9 pointer arithmetic on mem_or_null prohibited, null-check it first"
+proto-code-quality-20261010/availability.json.gz,0,json,[11].own_body_admitted,false
+proto-code-quality-20261010/availability.json.gz,0,json,[11].own_body_evidence.function,strncat
+proto-code-quality-20261010/availability.json.gz,0,json,[11].own_body_evidence.instruction,14
+proto-code-quality-20261010/availability.json.gz,0,json,[11].own_body_evidence.load_id,20758
+proto-code-quality-20261010/availability.json.gz,0,json,[11].own_body_evidence.message,"R9 pointer arithmetic on mem_or_null prohibited, null-check it first"
+proto-code-quality-20261010/availability.json.gz,0,json,[11].own_body_evidence.raw_function,__wk_btf_7374726e636174
+proto-code-quality-20261010/availability.json.gz,0,json,[11].own_body_evidence.subprogram,1
+proto-code-quality-20261010/availability.json.gz,0,json,[11].own_body_evidence.verdict,rejected
+proto-code-quality-20261010/availability.json.gz,0,json,[11].own_body_verdict,rejected
+proto-code-quality-20261010/availability.json.gz,0,json,[11].rc,-13
+proto-code-quality-20261010/availability.json.gz,0,json,[11].shared_state_external,true
+proto-code-quality-20261010/availability.json.gz,0,json,[11].stage,load
+proto-code-quality-20261010/availability.json.gz,0,json,[11].stock_verifier_attempted,true
+proto-code-quality-20261010/availability.json.gz,0,json,[11].subprogram_verdicts.length,1
+proto-code-quality-20261010/availability.json.gz,0,json,[11].subprogram_verdicts[0].function,strncat
+proto-code-quality-20261010/availability.json.gz,0,json,[11].subprogram_verdicts[0].instruction,14
+proto-code-quality-20261010/availability.json.gz,0,json,[11].subprogram_verdicts[0].message,"R9 pointer arithmetic on mem_or_null prohibited, null-check it first"
+proto-code-quality-20261010/availability.json.gz,0,json,[11].subprogram_verdicts[0].raw_function,__wk_btf_7374726e636174
+proto-code-quality-20261010/availability.json.gz,0,json,[11].subprogram_verdicts[0].subprogram,1
+proto-code-quality-20261010/availability.json.gz,0,json,[11].subprogram_verdicts[0].verdict,rejected
+proto-code-quality-20261010/availability.json.gz,0,json,[11].unresolved_compiled_callees.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[11].unresolved_load_symbols.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[11].verification,verifier_failure
+proto-code-quality-20261010/availability.json.gz,0,json,[11].verifier_class,pointer_provenance
+proto-code-quality-20261010/availability.json.gz,0,json,[11].verifier_instruction,14
+proto-code-quality-20261010/availability.json.gz,0,json,[11].verifier_message,"R9 pointer arithmetic on mem_or_null prohibited, null-check it first"
+proto-code-quality-20261010/availability.json.gz,0,json,[12].admitted,false
+proto-code-quality-20261010/availability.json.gz,0,json,[12].blocking_callees.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[12].blocking_dependencies.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[12].closure_complete,false
+proto-code-quality-20261010/availability.json.gz,0,json,[12].compiled,true
+proto-code-quality-20261010/availability.json.gz,0,json,[12].compiler_message,
+proto-code-quality-20261010/availability.json.gz,0,json,[12].compiler_stage,compiled
+proto-code-quality-20261010/availability.json.gz,0,json,[12].errno,22
+proto-code-quality-20261010/availability.json.gz,0,json,[12].failed_subprogram,strlen
+proto-code-quality-20261010/availability.json.gz,0,json,[12].function,strlen
+proto-code-quality-20261010/availability.json.gz,0,json,[12].global_functions,0
+proto-code-quality-20261010/availability.json.gz,0,json,[12].global_root_verified,false
+proto-code-quality-20261010/availability.json.gz,0,json,[12].id,20760
+proto-code-quality-20261010/availability.json.gz,0,json,[12].idiom_candidates.length,1
+proto-code-quality-20261010/availability.json.gz,0,json,[12].idiom_candidates[0],loop_no_static_bound
+proto-code-quality-20261010/availability.json.gz,0,json,[12].instructions,11
+proto-code-quality-20261010/availability.json.gz,0,json,[12].load_instructions,17
+proto-code-quality-20261010/availability.json.gz,0,json,[12].load_verification,verifier_failure
+proto-code-quality-20261010/availability.json.gz,0,json,[12].load_verifier_class,loop_bound
+proto-code-quality-20261010/availability.json.gz,0,json,[12].load_verifier_instruction,7
+proto-code-quality-20261010/availability.json.gz,0,json,[12].load_verifier_message,infinite loop detected at insn 8
+proto-code-quality-20261010/availability.json.gz,0,json,[12].own_body_admitted,false
+proto-code-quality-20261010/availability.json.gz,0,json,[12].own_body_evidence.function,strlen
+proto-code-quality-20261010/availability.json.gz,0,json,[12].own_body_evidence.instruction,53
+proto-code-quality-20261010/availability.json.gz,0,json,[12].own_body_evidence.load_id,7777
+proto-code-quality-20261010/availability.json.gz,0,json,[12].own_body_evidence.message,infinite loop detected at insn 45
+proto-code-quality-20261010/availability.json.gz,0,json,[12].own_body_evidence.raw_function,__wk_btf_7374726c656e
+proto-code-quality-20261010/availability.json.gz,0,json,[12].own_body_evidence.subprogram,3
+proto-code-quality-20261010/availability.json.gz,0,json,[12].own_body_evidence.verdict,rejected
+proto-code-quality-20261010/availability.json.gz,0,json,[12].own_body_verdict,rejected
+proto-code-quality-20261010/availability.json.gz,0,json,[12].rc,-22
+proto-code-quality-20261010/availability.json.gz,0,json,[12].shared_state_external,true
+proto-code-quality-20261010/availability.json.gz,0,json,[12].stage,load
+proto-code-quality-20261010/availability.json.gz,0,json,[12].stock_verifier_attempted,true
+proto-code-quality-20261010/availability.json.gz,0,json,[12].subprogram_verdicts.length,1
+proto-code-quality-20261010/availability.json.gz,0,json,[12].subprogram_verdicts[0].function,strlen
+proto-code-quality-20261010/availability.json.gz,0,json,[12].subprogram_verdicts[0].instruction,7
+proto-code-quality-20261010/availability.json.gz,0,json,[12].subprogram_verdicts[0].message,infinite loop detected at insn 8
+proto-code-quality-20261010/availability.json.gz,0,json,[12].subprogram_verdicts[0].raw_function,__wk_btf_7374726c656e
+proto-code-quality-20261010/availability.json.gz,0,json,[12].subprogram_verdicts[0].subprogram,1
+proto-code-quality-20261010/availability.json.gz,0,json,[12].subprogram_verdicts[0].verdict,rejected
+proto-code-quality-20261010/availability.json.gz,0,json,[12].unresolved_compiled_callees.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[12].unresolved_load_symbols.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[12].verification,verifier_failure
+proto-code-quality-20261010/availability.json.gz,0,json,[12].verifier_class,loop_bound
+proto-code-quality-20261010/availability.json.gz,0,json,[12].verifier_instruction,53
+proto-code-quality-20261010/availability.json.gz,0,json,[12].verifier_message,infinite loop detected at insn 45
+proto-code-quality-20261010/availability.json.gz,0,json,[13].admitted,false
+proto-code-quality-20261010/availability.json.gz,0,json,[13].blocking_callees.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[13].blocking_dependencies.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[13].closure_complete,false
+proto-code-quality-20261010/availability.json.gz,0,json,[13].compiled,true
+proto-code-quality-20261010/availability.json.gz,0,json,[13].compiler_message,
+proto-code-quality-20261010/availability.json.gz,0,json,[13].compiler_stage,compiled
+proto-code-quality-20261010/availability.json.gz,0,json,[13].errno,22
+proto-code-quality-20261010/availability.json.gz,0,json,[13].failed_subprogram,strcspn
+proto-code-quality-20261010/availability.json.gz,0,json,[13].function,strcspn
+proto-code-quality-20261010/availability.json.gz,0,json,[13].global_functions,0
+proto-code-quality-20261010/availability.json.gz,0,json,[13].global_root_verified,false
+proto-code-quality-20261010/availability.json.gz,0,json,[13].id,20762
+proto-code-quality-20261010/availability.json.gz,0,json,[13].idiom_candidates.length,1
+proto-code-quality-20261010/availability.json.gz,0,json,[13].idiom_candidates[0],loop_no_static_bound
+proto-code-quality-20261010/availability.json.gz,0,json,[13].instructions,42
+proto-code-quality-20261010/availability.json.gz,0,json,[13].load_instructions,50
+proto-code-quality-20261010/availability.json.gz,0,json,[13].load_verification,verifier_failure
+proto-code-quality-20261010/availability.json.gz,0,json,[13].load_verifier_class,loop_bound
+proto-code-quality-20261010/availability.json.gz,0,json,[13].load_verifier_instruction,29
+proto-code-quality-20261010/availability.json.gz,0,json,[13].load_verifier_message,infinite loop detected at insn 30
+proto-code-quality-20261010/availability.json.gz,0,json,[13].own_body_admitted,false
+proto-code-quality-20261010/availability.json.gz,0,json,[13].own_body_evidence.function,strcspn
+proto-code-quality-20261010/availability.json.gz,0,json,[13].own_body_evidence.instruction,29
+proto-code-quality-20261010/availability.json.gz,0,json,[13].own_body_evidence.load_id,20762
+proto-code-quality-20261010/availability.json.gz,0,json,[13].own_body_evidence.message,infinite loop detected at insn 30
+proto-code-quality-20261010/availability.json.gz,0,json,[13].own_body_evidence.raw_function,__wk_btf_7374726373706e
+proto-code-quality-20261010/availability.json.gz,0,json,[13].own_body_evidence.subprogram,1
+proto-code-quality-20261010/availability.json.gz,0,json,[13].own_body_evidence.verdict,rejected
+proto-code-quality-20261010/availability.json.gz,0,json,[13].own_body_verdict,rejected
+proto-code-quality-20261010/availability.json.gz,0,json,[13].rc,-22
+proto-code-quality-20261010/availability.json.gz,0,json,[13].shared_state_external,true
+proto-code-quality-20261010/availability.json.gz,0,json,[13].stage,load
+proto-code-quality-20261010/availability.json.gz,0,json,[13].stock_verifier_attempted,true
+proto-code-quality-20261010/availability.json.gz,0,json,[13].subprogram_verdicts.length,1
+proto-code-quality-20261010/availability.json.gz,0,json,[13].subprogram_verdicts[0].function,strcspn
+proto-code-quality-20261010/availability.json.gz,0,json,[13].subprogram_verdicts[0].instruction,29
+proto-code-quality-20261010/availability.json.gz,0,json,[13].subprogram_verdicts[0].message,infinite loop detected at insn 30
+proto-code-quality-20261010/availability.json.gz,0,json,[13].subprogram_verdicts[0].raw_function,__wk_btf_7374726373706e
+proto-code-quality-20261010/availability.json.gz,0,json,[13].subprogram_verdicts[0].subprogram,1
+proto-code-quality-20261010/availability.json.gz,0,json,[13].subprogram_verdicts[0].verdict,rejected
+proto-code-quality-20261010/availability.json.gz,0,json,[13].unresolved_compiled_callees.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[13].unresolved_load_symbols.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[13].verification,verifier_failure
+proto-code-quality-20261010/availability.json.gz,0,json,[13].verifier_class,loop_bound
+proto-code-quality-20261010/availability.json.gz,0,json,[13].verifier_instruction,29
+proto-code-quality-20261010/availability.json.gz,0,json,[13].verifier_message,infinite loop detected at insn 30
+proto-code-quality-20261010/availability.json.gz,0,json,[14].admitted,false
+proto-code-quality-20261010/availability.json.gz,0,json,[14].blocking_callees.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[14].blocking_dependencies.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[14].closure_complete,false
+proto-code-quality-20261010/availability.json.gz,0,json,[14].compiled,true
+proto-code-quality-20261010/availability.json.gz,0,json,[14].compiler_message,
+proto-code-quality-20261010/availability.json.gz,0,json,[14].compiler_stage,compiled
+proto-code-quality-20261010/availability.json.gz,0,json,[14].errno,13
+proto-code-quality-20261010/availability.json.gz,0,json,[14].failed_subprogram,strcpy
+proto-code-quality-20261010/availability.json.gz,0,json,[14].function,strcpy
+proto-code-quality-20261010/availability.json.gz,0,json,[14].global_functions,0
+proto-code-quality-20261010/availability.json.gz,0,json,[14].global_root_verified,false
+proto-code-quality-20261010/availability.json.gz,0,json,[14].id,20763
+proto-code-quality-20261010/availability.json.gz,0,json,[14].idiom_candidates.length,1
+proto-code-quality-20261010/availability.json.gz,0,json,[14].idiom_candidates[0],loop_no_static_bound
+proto-code-quality-20261010/availability.json.gz,0,json,[14].instructions,14
+proto-code-quality-20261010/availability.json.gz,0,json,[14].load_instructions,22
+proto-code-quality-20261010/availability.json.gz,0,json,[14].load_verification,verifier_failure
+proto-code-quality-20261010/availability.json.gz,0,json,[14].load_verifier_class,pointer_provenance
+proto-code-quality-20261010/availability.json.gz,0,json,[14].load_verifier_instruction,10
+proto-code-quality-20261010/availability.json.gz,0,json,[14].load_verifier_message,"R9 pointer arithmetic on mem_or_null prohibited, null-check it first"
+proto-code-quality-20261010/availability.json.gz,0,json,[14].own_body_admitted,false
+proto-code-quality-20261010/availability.json.gz,0,json,[14].own_body_evidence.function,strcpy
+proto-code-quality-20261010/availability.json.gz,0,json,[14].own_body_evidence.instruction,10
+proto-code-quality-20261010/availability.json.gz,0,json,[14].own_body_evidence.load_id,20763
+proto-code-quality-20261010/availability.json.gz,0,json,[14].own_body_evidence.message,"R9 pointer arithmetic on mem_or_null prohibited, null-check it first"
+proto-code-quality-20261010/availability.json.gz,0,json,[14].own_body_evidence.raw_function,__wk_btf_737472637079
+proto-code-quality-20261010/availability.json.gz,0,json,[14].own_body_evidence.subprogram,1
+proto-code-quality-20261010/availability.json.gz,0,json,[14].own_body_evidence.verdict,rejected
+proto-code-quality-20261010/availability.json.gz,0,json,[14].own_body_verdict,rejected
+proto-code-quality-20261010/availability.json.gz,0,json,[14].rc,-13
+proto-code-quality-20261010/availability.json.gz,0,json,[14].shared_state_external,true
+proto-code-quality-20261010/availability.json.gz,0,json,[14].stage,load
+proto-code-quality-20261010/availability.json.gz,0,json,[14].stock_verifier_attempted,true
+proto-code-quality-20261010/availability.json.gz,0,json,[14].subprogram_verdicts.length,1
+proto-code-quality-20261010/availability.json.gz,0,json,[14].subprogram_verdicts[0].function,strcpy
+proto-code-quality-20261010/availability.json.gz,0,json,[14].subprogram_verdicts[0].instruction,10
+proto-code-quality-20261010/availability.json.gz,0,json,[14].subprogram_verdicts[0].message,"R9 pointer arithmetic on mem_or_null prohibited, null-check it first"
+proto-code-quality-20261010/availability.json.gz,0,json,[14].subprogram_verdicts[0].raw_function,__wk_btf_737472637079
+proto-code-quality-20261010/availability.json.gz,0,json,[14].subprogram_verdicts[0].subprogram,1
+proto-code-quality-20261010/availability.json.gz,0,json,[14].subprogram_verdicts[0].verdict,rejected
+proto-code-quality-20261010/availability.json.gz,0,json,[14].unresolved_compiled_callees.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[14].unresolved_load_symbols.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[14].verification,verifier_failure
+proto-code-quality-20261010/availability.json.gz,0,json,[14].verifier_class,pointer_provenance
+proto-code-quality-20261010/availability.json.gz,0,json,[14].verifier_instruction,10
+proto-code-quality-20261010/availability.json.gz,0,json,[14].verifier_message,"R9 pointer arithmetic on mem_or_null prohibited, null-check it first"
+proto-code-quality-20261010/availability.json.gz,0,json,[15].admitted,false
+proto-code-quality-20261010/availability.json.gz,0,json,[15].blocking_callees.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[15].blocking_dependencies.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[15].closure_complete,false
+proto-code-quality-20261010/availability.json.gz,0,json,[15].compiled,true
+proto-code-quality-20261010/availability.json.gz,0,json,[15].compiler_message,
+proto-code-quality-20261010/availability.json.gz,0,json,[15].compiler_stage,compiled
+proto-code-quality-20261010/availability.json.gz,0,json,[15].errno,22
+proto-code-quality-20261010/availability.json.gz,0,json,[15].failed_subprogram,strcmp
+proto-code-quality-20261010/availability.json.gz,0,json,[15].function,strcmp
+proto-code-quality-20261010/availability.json.gz,0,json,[15].global_functions,0
+proto-code-quality-20261010/availability.json.gz,0,json,[15].global_root_verified,false
+proto-code-quality-20261010/availability.json.gz,0,json,[15].id,20764
+proto-code-quality-20261010/availability.json.gz,0,json,[15].idiom_candidates.length,1
+proto-code-quality-20261010/availability.json.gz,0,json,[15].idiom_candidates[0],loop_no_static_bound
+proto-code-quality-20261010/availability.json.gz,0,json,[15].instructions,20
+proto-code-quality-20261010/availability.json.gz,0,json,[15].load_instructions,28
+proto-code-quality-20261010/availability.json.gz,0,json,[15].load_verification,verifier_failure
+proto-code-quality-20261010/availability.json.gz,0,json,[15].load_verifier_class,loop_bound
+proto-code-quality-20261010/availability.json.gz,0,json,[15].load_verifier_instruction,23
+proto-code-quality-20261010/availability.json.gz,0,json,[15].load_verifier_message,infinite loop detected at insn 24
+proto-code-quality-20261010/availability.json.gz,0,json,[15].own_body_admitted,false
+proto-code-quality-20261010/availability.json.gz,0,json,[15].own_body_evidence.function,strcmp
+proto-code-quality-20261010/availability.json.gz,0,json,[15].own_body_evidence.instruction,43
+proto-code-quality-20261010/availability.json.gz,0,json,[15].own_body_evidence.load_id,1272
+proto-code-quality-20261010/availability.json.gz,0,json,[15].own_body_evidence.message,infinite loop detected at insn 44
+proto-code-quality-20261010/availability.json.gz,0,json,[15].own_body_evidence.raw_function,__wk_btf_737472636d70
+proto-code-quality-20261010/availability.json.gz,0,json,[15].own_body_evidence.subprogram,2
+proto-code-quality-20261010/availability.json.gz,0,json,[15].own_body_evidence.verdict,rejected
+proto-code-quality-20261010/availability.json.gz,0,json,[15].own_body_verdict,rejected
+proto-code-quality-20261010/availability.json.gz,0,json,[15].rc,-22
+proto-code-quality-20261010/availability.json.gz,0,json,[15].shared_state_external,true
+proto-code-quality-20261010/availability.json.gz,0,json,[15].stage,load
+proto-code-quality-20261010/availability.json.gz,0,json,[15].stock_verifier_attempted,true
+proto-code-quality-20261010/availability.json.gz,0,json,[15].subprogram_verdicts.length,1
+proto-code-quality-20261010/availability.json.gz,0,json,[15].subprogram_verdicts[0].function,strcmp
+proto-code-quality-20261010/availability.json.gz,0,json,[15].subprogram_verdicts[0].instruction,23
+proto-code-quality-20261010/availability.json.gz,0,json,[15].subprogram_verdicts[0].message,infinite loop detected at insn 24
+proto-code-quality-20261010/availability.json.gz,0,json,[15].subprogram_verdicts[0].raw_function,__wk_btf_737472636d70
+proto-code-quality-20261010/availability.json.gz,0,json,[15].subprogram_verdicts[0].subprogram,1
+proto-code-quality-20261010/availability.json.gz,0,json,[15].subprogram_verdicts[0].verdict,rejected
+proto-code-quality-20261010/availability.json.gz,0,json,[15].unresolved_compiled_callees.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[15].unresolved_load_symbols.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[15].verification,verifier_failure
+proto-code-quality-20261010/availability.json.gz,0,json,[15].verifier_class,loop_bound
+proto-code-quality-20261010/availability.json.gz,0,json,[15].verifier_instruction,43
+proto-code-quality-20261010/availability.json.gz,0,json,[15].verifier_message,infinite loop detected at insn 44
+proto-code-quality-20261010/availability.json.gz,0,json,[16].admitted,false
+proto-code-quality-20261010/availability.json.gz,0,json,[16].blocking_callees.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[16].blocking_dependencies.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[16].closure_complete,false
+proto-code-quality-20261010/availability.json.gz,0,json,[16].compiled,true
+proto-code-quality-20261010/availability.json.gz,0,json,[16].compiler_message,
+proto-code-quality-20261010/availability.json.gz,0,json,[16].compiler_stage,compiled
+proto-code-quality-20261010/availability.json.gz,0,json,[16].errno,13
+proto-code-quality-20261010/availability.json.gz,0,json,[16].failed_subprogram,strcat
+proto-code-quality-20261010/availability.json.gz,0,json,[16].function,strcat
+proto-code-quality-20261010/availability.json.gz,0,json,[16].global_functions,0
+proto-code-quality-20261010/availability.json.gz,0,json,[16].global_root_verified,false
+proto-code-quality-20261010/availability.json.gz,0,json,[16].id,20767
+proto-code-quality-20261010/availability.json.gz,0,json,[16].idiom_candidates.length,1
+proto-code-quality-20261010/availability.json.gz,0,json,[16].idiom_candidates[0],loop_no_static_bound
+proto-code-quality-20261010/availability.json.gz,0,json,[16].instructions,18
+proto-code-quality-20261010/availability.json.gz,0,json,[16].load_instructions,26
+proto-code-quality-20261010/availability.json.gz,0,json,[16].load_verification,verifier_failure
+proto-code-quality-20261010/availability.json.gz,0,json,[16].load_verifier_class,pointer_provenance
+proto-code-quality-20261010/availability.json.gz,0,json,[16].load_verifier_instruction,9
+proto-code-quality-20261010/availability.json.gz,0,json,[16].load_verifier_message,R8 invalid mem access 'mem_or_null'
+proto-code-quality-20261010/availability.json.gz,0,json,[16].own_body_admitted,false
+proto-code-quality-20261010/availability.json.gz,0,json,[16].own_body_evidence.function,strcat
+proto-code-quality-20261010/availability.json.gz,0,json,[16].own_body_evidence.instruction,9
+proto-code-quality-20261010/availability.json.gz,0,json,[16].own_body_evidence.load_id,20767
+proto-code-quality-20261010/availability.json.gz,0,json,[16].own_body_evidence.message,R8 invalid mem access 'mem_or_null'
+proto-code-quality-20261010/availability.json.gz,0,json,[16].own_body_evidence.raw_function,__wk_btf_737472636174
+proto-code-quality-20261010/availability.json.gz,0,json,[16].own_body_evidence.subprogram,1
+proto-code-quality-20261010/availability.json.gz,0,json,[16].own_body_evidence.verdict,rejected
+proto-code-quality-20261010/availability.json.gz,0,json,[16].own_body_verdict,rejected
+proto-code-quality-20261010/availability.json.gz,0,json,[16].rc,-13
+proto-code-quality-20261010/availability.json.gz,0,json,[16].shared_state_external,true
+proto-code-quality-20261010/availability.json.gz,0,json,[16].stage,load
+proto-code-quality-20261010/availability.json.gz,0,json,[16].stock_verifier_attempted,true
+proto-code-quality-20261010/availability.json.gz,0,json,[16].subprogram_verdicts.length,1
+proto-code-quality-20261010/availability.json.gz,0,json,[16].subprogram_verdicts[0].function,strcat
+proto-code-quality-20261010/availability.json.gz,0,json,[16].subprogram_verdicts[0].instruction,9
+proto-code-quality-20261010/availability.json.gz,0,json,[16].subprogram_verdicts[0].message,R8 invalid mem access 'mem_or_null'
+proto-code-quality-20261010/availability.json.gz,0,json,[16].subprogram_verdicts[0].raw_function,__wk_btf_737472636174
+proto-code-quality-20261010/availability.json.gz,0,json,[16].subprogram_verdicts[0].subprogram,1
+proto-code-quality-20261010/availability.json.gz,0,json,[16].subprogram_verdicts[0].verdict,rejected
+proto-code-quality-20261010/availability.json.gz,0,json,[16].unresolved_compiled_callees.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[16].unresolved_load_symbols.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[16].verification,verifier_failure
+proto-code-quality-20261010/availability.json.gz,0,json,[16].verifier_class,pointer_provenance
+proto-code-quality-20261010/availability.json.gz,0,json,[16].verifier_instruction,9
+proto-code-quality-20261010/availability.json.gz,0,json,[16].verifier_message,R8 invalid mem access 'mem_or_null'
+proto-code-quality-20261010/availability.json.gz,0,json,[17].admitted,false
+proto-code-quality-20261010/availability.json.gz,0,json,[17].blocking_callees.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[17].blocking_dependencies.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[17].closure_complete,false
+proto-code-quality-20261010/availability.json.gz,0,json,[17].compiled,true
+proto-code-quality-20261010/availability.json.gz,0,json,[17].compiler_message,
+proto-code-quality-20261010/availability.json.gz,0,json,[17].compiler_stage,compiled
+proto-code-quality-20261010/availability.json.gz,0,json,[17].errno,22
+proto-code-quality-20261010/availability.json.gz,0,json,[17].failed_subprogram,null
+proto-code-quality-20261010/availability.json.gz,0,json,[17].function,memchr_inv
+proto-code-quality-20261010/availability.json.gz,0,json,[17].global_functions,0
+proto-code-quality-20261010/availability.json.gz,0,json,[17].global_root_verified,false
+proto-code-quality-20261010/availability.json.gz,0,json,[17].id,20772
+proto-code-quality-20261010/availability.json.gz,0,json,[17].idiom_candidates.length,1
+proto-code-quality-20261010/availability.json.gz,0,json,[17].idiom_candidates[0],tagged_pointer_candidate
+proto-code-quality-20261010/availability.json.gz,0,json,[17].instructions,97
+proto-code-quality-20261010/availability.json.gz,0,json,[17].load_instructions,111
+proto-code-quality-20261010/availability.json.gz,0,json,[17].load_verification,verifier_failure
+proto-code-quality-20261010/availability.json.gz,0,json,[17].load_verifier_class,btf_prototype
+proto-code-quality-20261010/availability.json.gz,0,json,[17].load_verifier_instruction,8
+proto-code-quality-20261010/availability.json.gz,0,json,[17].load_verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+proto-code-quality-20261010/availability.json.gz,0,json,[17].own_body_admitted,false
+proto-code-quality-20261010/availability.json.gz,0,json,[17].own_body_verdict,not_checked
+proto-code-quality-20261010/availability.json.gz,0,json,[17].rc,-22
+proto-code-quality-20261010/availability.json.gz,0,json,[17].shared_state_external,true
+proto-code-quality-20261010/availability.json.gz,0,json,[17].stage,load
+proto-code-quality-20261010/availability.json.gz,0,json,[17].stock_verifier_attempted,true
+proto-code-quality-20261010/availability.json.gz,0,json,[17].subprogram_verdicts.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[17].unresolved_compiled_callees.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[17].unresolved_load_symbols.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[17].verification,not_checked
+proto-code-quality-20261010/availability.json.gz,0,json,[17].verifier_class,load_entry
+proto-code-quality-20261010/availability.json.gz,0,json,[17].verifier_instruction,null
+proto-code-quality-20261010/availability.json.gz,0,json,[17].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+proto-code-quality-20261010/availability.json.gz,0,json,[18].admitted,false
+proto-code-quality-20261010/availability.json.gz,0,json,[18].blocking_callees.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[18].blocking_dependencies.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[18].closure_complete,false
+proto-code-quality-20261010/availability.json.gz,0,json,[18].compiled,true
+proto-code-quality-20261010/availability.json.gz,0,json,[18].compiler_message,
+proto-code-quality-20261010/availability.json.gz,0,json,[18].compiler_stage,compiled
+proto-code-quality-20261010/availability.json.gz,0,json,[18].errno,28
+proto-code-quality-20261010/availability.json.gz,0,json,[18].failed_subprogram,null
+proto-code-quality-20261010/availability.json.gz,0,json,[18].function,memchr
+proto-code-quality-20261010/availability.json.gz,0,json,[18].global_functions,0
+proto-code-quality-20261010/availability.json.gz,0,json,[18].global_root_verified,false
+proto-code-quality-20261010/availability.json.gz,0,json,[18].id,20773
+proto-code-quality-20261010/availability.json.gz,0,json,[18].idiom_candidates.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[18].instructions,19
+proto-code-quality-20261010/availability.json.gz,0,json,[18].load_instructions,31
+proto-code-quality-20261010/availability.json.gz,0,json,[18].load_verification,verifier_failure
+proto-code-quality-20261010/availability.json.gz,0,json,[18].load_verifier_class,verifier_limit
+proto-code-quality-20261010/availability.json.gz,0,json,[18].load_verifier_instruction,25
+proto-code-quality-20261010/availability.json.gz,0,json,[18].load_verifier_message,The sequence of 8193 jumps is too complex.
+proto-code-quality-20261010/availability.json.gz,0,json,[18].own_body_admitted,false
+proto-code-quality-20261010/availability.json.gz,0,json,[18].own_body_verdict,not_checked
+proto-code-quality-20261010/availability.json.gz,0,json,[18].rc,-28
+proto-code-quality-20261010/availability.json.gz,0,json,[18].shared_state_external,true
+proto-code-quality-20261010/availability.json.gz,0,json,[18].stage,load
+proto-code-quality-20261010/availability.json.gz,0,json,[18].stock_verifier_attempted,true
+proto-code-quality-20261010/availability.json.gz,0,json,[18].subprogram_verdicts.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[18].unresolved_compiled_callees.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[18].unresolved_load_symbols.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[18].verification,not_checked
+proto-code-quality-20261010/availability.json.gz,0,json,[18].verifier_class,load_entry
+proto-code-quality-20261010/availability.json.gz,0,json,[18].verifier_instruction,null
+proto-code-quality-20261010/availability.json.gz,0,json,[18].verifier_message,The sequence of 8193 jumps is too complex.
+proto-code-quality-20261010/availability.json.gz,0,json,[19].admitted,false
+proto-code-quality-20261010/availability.json.gz,0,json,[19].blocking_callees.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[19].blocking_dependencies.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[19].closure_complete,false
+proto-code-quality-20261010/availability.json.gz,0,json,[19].compiled,true
+proto-code-quality-20261010/availability.json.gz,0,json,[19].compiler_message,
+proto-code-quality-20261010/availability.json.gz,0,json,[19].compiler_stage,compiled
+proto-code-quality-20261010/availability.json.gz,0,json,[19].errno,28
+proto-code-quality-20261010/availability.json.gz,0,json,[19].failed_subprogram,null
+proto-code-quality-20261010/availability.json.gz,0,json,[19].function,bcmp
+proto-code-quality-20261010/availability.json.gz,0,json,[19].global_functions,0
+proto-code-quality-20261010/availability.json.gz,0,json,[19].global_root_verified,false
+proto-code-quality-20261010/availability.json.gz,0,json,[19].id,20774
+proto-code-quality-20261010/availability.json.gz,0,json,[19].idiom_candidates.length,1
+proto-code-quality-20261010/availability.json.gz,0,json,[19].idiom_candidates[0],native_effect:read_only
+proto-code-quality-20261010/availability.json.gz,0,json,[19].instructions,2
+proto-code-quality-20261010/availability.json.gz,0,json,[19].load_instructions,68
+proto-code-quality-20261010/availability.json.gz,0,json,[19].load_verification,verifier_failure
+proto-code-quality-20261010/availability.json.gz,0,json,[19].load_verifier_class,verifier_limit
+proto-code-quality-20261010/availability.json.gz,0,json,[19].load_verifier_instruction,24
+proto-code-quality-20261010/availability.json.gz,0,json,[19].load_verifier_message,The sequence of 8193 jumps is too complex.
+proto-code-quality-20261010/availability.json.gz,0,json,[19].own_body_admitted,false
+proto-code-quality-20261010/availability.json.gz,0,json,[19].own_body_verdict,not_checked
+proto-code-quality-20261010/availability.json.gz,0,json,[19].rc,-28
+proto-code-quality-20261010/availability.json.gz,0,json,[19].shared_state_external,true
+proto-code-quality-20261010/availability.json.gz,0,json,[19].stage,load
+proto-code-quality-20261010/availability.json.gz,0,json,[19].stock_verifier_attempted,true
+proto-code-quality-20261010/availability.json.gz,0,json,[19].subprogram_verdicts.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[19].unresolved_compiled_callees.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[19].unresolved_load_symbols.length,0
+proto-code-quality-20261010/availability.json.gz,0,json,[19].verification,not_checked
+proto-code-quality-20261010/availability.json.gz,0,json,[19].verifier_class,load_entry
+proto-code-quality-20261010/availability.json.gz,0,json,[19].verifier_instruction,null
+proto-code-quality-20261010/availability.json.gz,0,json,[19].verifier_message,The sequence of 8193 jumps is too complex.
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,1,observation,text,sample 0 tsc_empty=44 tsc_syscall=6578 tsc_native=17028 tsc_bpf=34452 cycles_empty=18154 cycles_syscall=25035 cycles_native=40482 cycles_bpf=66732
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,1,field,tsc_empty,44
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,1,field,tsc_syscall,6578
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,1,field,tsc_native,17028
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,1,field,tsc_bpf,34452
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,1,field,cycles_empty,18154
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,1,field,cycles_syscall,25035
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,1,field,cycles_native,40482
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,1,field,cycles_bpf,66732
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,2,observation,text,sample 1 tsc_empty=44 tsc_syscall=418 tsc_native=16566 tsc_bpf=33550 cycles_empty=14651 cycles_syscall=15072 cycles_native=39244 cycles_bpf=64973
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,2,field,tsc_empty,44
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,2,field,tsc_syscall,418
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,2,field,tsc_native,16566
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,2,field,tsc_bpf,33550
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,2,field,cycles_empty,14651
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,2,field,cycles_syscall,15072
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,2,field,cycles_native,39244
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,2,field,cycles_bpf,64973
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,3,observation,text,sample 2 tsc_empty=66 tsc_syscall=418 tsc_native=16566 tsc_bpf=33550 cycles_empty=14671 cycles_syscall=15398 cycles_native=39170 cycles_bpf=117557
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,3,field,tsc_empty,66
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,3,field,tsc_syscall,418
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,3,field,tsc_native,16566
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,3,field,tsc_bpf,33550
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,3,field,cycles_empty,14671
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,3,field,cycles_syscall,15398
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,3,field,cycles_native,39170
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,3,field,cycles_bpf,117557
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,4,observation,text,sample 3 tsc_empty=44 tsc_syscall=418 tsc_native=16566 tsc_bpf=343266 cycles_empty=14608 cycles_syscall=15008 cycles_native=39219 cycles_bpf=359716
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,4,field,tsc_empty,44
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,4,field,tsc_syscall,418
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,4,field,tsc_native,16566
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,4,field,tsc_bpf,343266
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,4,field,cycles_empty,14608
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,4,field,cycles_syscall,15008
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,4,field,cycles_native,39219
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,4,field,cycles_bpf,359716
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,5,observation,text,sample 4 tsc_empty=66 tsc_syscall=440 tsc_native=16588 tsc_bpf=33594 cycles_empty=14541 cycles_syscall=15006 cycles_native=39199 cycles_bpf=65202
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,5,field,tsc_empty,66
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,5,field,tsc_syscall,440
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,5,field,tsc_native,16588
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,5,field,tsc_bpf,33594
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,5,field,cycles_empty,14541
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,5,field,cycles_syscall,15006
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,5,field,cycles_native,39199
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,5,field,cycles_bpf,65202
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,6,observation,text,sample 5 tsc_empty=44 tsc_syscall=418 tsc_native=16566 tsc_bpf=33528 cycles_empty=14852 cycles_syscall=14975 cycles_native=39174 cycles_bpf=64905
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,6,field,tsc_empty,44
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,6,field,tsc_syscall,418
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,6,field,tsc_native,16566
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,6,field,tsc_bpf,33528
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,6,field,cycles_empty,14852
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,6,field,cycles_syscall,14975
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,6,field,cycles_native,39174
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,6,field,cycles_bpf,64905
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,7,observation,text,sample 6 tsc_empty=44 tsc_syscall=440 tsc_native=16566 tsc_bpf=34056 cycles_empty=14721 cycles_syscall=15397 cycles_native=39418 cycles_bpf=65715
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,7,field,tsc_empty,44
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,7,field,tsc_syscall,440
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,7,field,tsc_native,16566
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,7,field,tsc_bpf,34056
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,7,field,cycles_empty,14721
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,7,field,cycles_syscall,15397
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,7,field,cycles_native,39418
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,7,field,cycles_bpf,65715
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,8,observation,text,sample 7 tsc_empty=44 tsc_syscall=418 tsc_native=16566 tsc_bpf=33528 cycles_empty=14553 cycles_syscall=14988 cycles_native=39241 cycles_bpf=64970
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,8,field,tsc_empty,44
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,8,field,tsc_syscall,418
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,8,field,tsc_native,16566
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,8,field,tsc_bpf,33528
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,8,field,cycles_empty,14553
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,8,field,cycles_syscall,14988
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,8,field,cycles_native,39241
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,8,field,cycles_bpf,64970
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,9,observation,text,sample 8 tsc_empty=44 tsc_syscall=440 tsc_native=16566 tsc_bpf=39072 cycles_empty=14538 cycles_syscall=15048 cycles_native=39239 cycles_bpf=64959
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,9,field,tsc_empty,44
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,9,field,tsc_syscall,440
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,9,field,tsc_native,16566
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,9,field,tsc_bpf,39072
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,9,field,cycles_empty,14538
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,9,field,cycles_syscall,15048
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,9,field,cycles_native,39239
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,9,field,cycles_bpf,64959
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,10,observation,text,sample 9 tsc_empty=44 tsc_syscall=462 tsc_native=16566 tsc_bpf=39204 cycles_empty=14593 cycles_syscall=16066 cycles_native=39339 cycles_bpf=65055
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,10,field,tsc_empty,44
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,10,field,tsc_syscall,462
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,10,field,tsc_native,16566
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,10,field,tsc_bpf,39204
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,10,field,cycles_empty,14593
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,10,field,cycles_syscall,16066
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,10,field,cycles_native,39339
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,10,field,cycles_bpf,65055
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,11,observation,text,sample 10 tsc_empty=66 tsc_syscall=440 tsc_native=16588 tsc_bpf=33748 cycles_empty=14657 cycles_syscall=15128 cycles_native=39508 cycles_bpf=64762
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,11,field,tsc_empty,66
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,11,field,tsc_syscall,440
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,11,field,tsc_native,16588
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,11,field,tsc_bpf,33748
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,11,field,cycles_empty,14657
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,11,field,cycles_syscall,15128
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,11,field,cycles_native,39508
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,11,field,cycles_bpf,64762
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,12,observation,text,sample 11 tsc_empty=44 tsc_syscall=418 tsc_native=16588 tsc_bpf=33814 cycles_empty=14629 cycles_syscall=15069 cycles_native=39289 cycles_bpf=64862
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,12,field,tsc_empty,44
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,12,field,tsc_syscall,418
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,12,field,tsc_native,16588
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,12,field,tsc_bpf,33814
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,12,field,cycles_empty,14629
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,12,field,cycles_syscall,15069
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,12,field,cycles_native,39289
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,12,field,cycles_bpf,64862
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,13,observation,text,sample 12 tsc_empty=44 tsc_syscall=440 tsc_native=16566 tsc_bpf=33748 cycles_empty=14615 cycles_syscall=15082 cycles_native=39204 cycles_bpf=64796
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,13,field,tsc_empty,44
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,13,field,tsc_syscall,440
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,13,field,tsc_native,16566
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,13,field,tsc_bpf,33748
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,13,field,cycles_empty,14615
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,13,field,cycles_syscall,15082
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,13,field,cycles_native,39204
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,13,field,cycles_bpf,64796
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,14,observation,text,sample 13 tsc_empty=44 tsc_syscall=440 tsc_native=16588 tsc_bpf=33814 cycles_empty=14573 cycles_syscall=15038 cycles_native=39785 cycles_bpf=64947
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,14,field,tsc_empty,44
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,14,field,tsc_syscall,440
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,14,field,tsc_native,16588
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,14,field,tsc_bpf,33814
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,14,field,cycles_empty,14573
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,14,field,cycles_syscall,15038
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,14,field,cycles_native,39785
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,14,field,cycles_bpf,64947
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,15,observation,text,sample 14 tsc_empty=44 tsc_syscall=418 tsc_native=16566 tsc_bpf=40502 cycles_empty=14676 cycles_syscall=15283 cycles_native=39259 cycles_bpf=95040
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,15,field,tsc_empty,44
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,15,field,tsc_syscall,418
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,15,field,tsc_native,16566
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,15,field,tsc_bpf,40502
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,15,field,cycles_empty,14676
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,15,field,cycles_syscall,15283
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,15,field,cycles_native,39259
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,15,field,cycles_bpf,95040
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,16,observation,text,sample 15 tsc_empty=44 tsc_syscall=440 tsc_native=16566 tsc_bpf=33990 cycles_empty=14589 cycles_syscall=15038 cycles_native=39196 cycles_bpf=67780
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,16,field,tsc_empty,44
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,16,field,tsc_syscall,440
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,16,field,tsc_native,16566
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,16,field,tsc_bpf,33990
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,16,field,cycles_empty,14589
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,16,field,cycles_syscall,15038
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,16,field,cycles_native,39196
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,16,field,cycles_bpf,67780
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,17,observation,text,sample 16 tsc_empty=44 tsc_syscall=440 tsc_native=16566 tsc_bpf=33770 cycles_empty=14818 cycles_syscall=15041 cycles_native=39534 cycles_bpf=64896
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,17,field,tsc_empty,44
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,17,field,tsc_syscall,440
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,17,field,tsc_native,16566
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,17,field,tsc_bpf,33770
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,17,field,cycles_empty,14818
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,17,field,cycles_syscall,15041
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,17,field,cycles_native,39534
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,17,field,cycles_bpf,64896
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,18,observation,text,sample 17 tsc_empty=44 tsc_syscall=418 tsc_native=16588 tsc_bpf=33704 cycles_empty=14601 cycles_syscall=15048 cycles_native=39205 cycles_bpf=65707
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,18,field,tsc_empty,44
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,18,field,tsc_syscall,418
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,18,field,tsc_native,16588
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,18,field,tsc_bpf,33704
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,18,field,cycles_empty,14601
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,18,field,cycles_syscall,15048
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,18,field,cycles_native,39205
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,18,field,cycles_bpf,65707
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,19,observation,text,sample 18 tsc_empty=44 tsc_syscall=440 tsc_native=16566 tsc_bpf=33770 cycles_empty=14596 cycles_syscall=15050 cycles_native=39205 cycles_bpf=65350
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,19,field,tsc_empty,44
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,19,field,tsc_syscall,440
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,19,field,tsc_native,16566
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,19,field,tsc_bpf,33770
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,19,field,cycles_empty,14596
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,19,field,cycles_syscall,15050
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,19,field,cycles_native,39205
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,19,field,cycles_bpf,65350
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,20,observation,text,sample 19 tsc_empty=44 tsc_syscall=440 tsc_native=16566 tsc_bpf=33726 cycles_empty=14597 cycles_syscall=15048 cycles_native=39206 cycles_bpf=64892
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,20,field,tsc_empty,44
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,20,field,tsc_syscall,440
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,20,field,tsc_native,16566
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,20,field,tsc_bpf,33726
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,20,field,cycles_empty,14597
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,20,field,cycles_syscall,15048
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,20,field,cycles_native,39206
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,20,field,cycles_bpf,64892
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,21,observation,text,sample 20 tsc_empty=66 tsc_syscall=440 tsc_native=16588 tsc_bpf=33770 cycles_empty=14593 cycles_syscall=15050 cycles_native=39203 cycles_bpf=64942
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,21,field,tsc_empty,66
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,21,field,tsc_syscall,440
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,21,field,tsc_native,16588
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,21,field,tsc_bpf,33770
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,21,field,cycles_empty,14593
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,21,field,cycles_syscall,15050
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,21,field,cycles_native,39203
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,21,field,cycles_bpf,64942
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,22,observation,text,sample 21 tsc_empty=44 tsc_syscall=418 tsc_native=60610 tsc_bpf=33726 cycles_empty=14598 cycles_syscall=15049 cycles_native=68135 cycles_bpf=64789
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,22,field,tsc_empty,44
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,22,field,tsc_syscall,418
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,22,field,tsc_native,60610
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,22,field,tsc_bpf,33726
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,22,field,cycles_empty,14598
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,22,field,cycles_syscall,15049
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,22,field,cycles_native,68135
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,22,field,cycles_bpf,64789
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,23,observation,text,sample 22 tsc_empty=66 tsc_syscall=462 tsc_native=16588 tsc_bpf=91058 cycles_empty=14701 cycles_syscall=15647 cycles_native=39428 cycles_bpf=108936
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,23,field,tsc_empty,66
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,23,field,tsc_syscall,462
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,23,field,tsc_native,16588
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,23,field,tsc_bpf,91058
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,23,field,cycles_empty,14701
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,23,field,cycles_syscall,15647
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,23,field,cycles_native,39428
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,23,field,cycles_bpf,108936
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,24,observation,text,sample 23 tsc_empty=44 tsc_syscall=484 tsc_native=16566 tsc_bpf=33704 cycles_empty=14532 cycles_syscall=15045 cycles_native=39120 cycles_bpf=65252
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,24,field,tsc_empty,44
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,24,field,tsc_syscall,484
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,24,field,tsc_native,16566
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,24,field,tsc_bpf,33704
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,24,field,cycles_empty,14532
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,24,field,cycles_syscall,15045
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,24,field,cycles_native,39120
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,24,field,cycles_bpf,65252
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,25,observation,text,sample 24 tsc_empty=44 tsc_syscall=418 tsc_native=16456 tsc_bpf=33770 cycles_empty=14526 cycles_syscall=14958 cycles_native=39068 cycles_bpf=64863
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,25,field,tsc_empty,44
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,25,field,tsc_syscall,418
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,25,field,tsc_native,16456
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,25,field,tsc_bpf,33770
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,25,field,cycles_empty,14526
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,25,field,cycles_syscall,14958
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,25,field,cycles_native,39068
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,25,field,cycles_bpf,64863
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,26,observation,text,sample 25 tsc_empty=66 tsc_syscall=418 tsc_native=16456 tsc_bpf=33836 cycles_empty=14481 cycles_syscall=14921 cycles_native=39535 cycles_bpf=65679
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,26,field,tsc_empty,66
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,26,field,tsc_syscall,418
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,26,field,tsc_native,16456
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,26,field,tsc_bpf,33836
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,26,field,cycles_empty,14481
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,26,field,cycles_syscall,14921
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,26,field,cycles_native,39535
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,26,field,cycles_bpf,65679
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,27,observation,text,sample 26 tsc_empty=44 tsc_syscall=418 tsc_native=16456 tsc_bpf=33726 cycles_empty=14560 cycles_syscall=14925 cycles_native=39153 cycles_bpf=64869
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,27,field,tsc_empty,44
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,27,field,tsc_syscall,418
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,27,field,tsc_native,16456
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,27,field,tsc_bpf,33726
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,27,field,cycles_empty,14560
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,27,field,cycles_syscall,14925
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,27,field,cycles_native,39153
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,27,field,cycles_bpf,64869
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,28,observation,text,sample 27 tsc_empty=44 tsc_syscall=396 tsc_native=16456 tsc_bpf=33770 cycles_empty=14506 cycles_syscall=15475 cycles_native=39117 cycles_bpf=64948
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,28,field,tsc_empty,44
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,28,field,tsc_syscall,396
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,28,field,tsc_native,16456
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,28,field,tsc_bpf,33770
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,28,field,cycles_empty,14506
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,28,field,cycles_syscall,15475
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,28,field,cycles_native,39117
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,28,field,cycles_bpf,64948
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,29,observation,text,sample 28 tsc_empty=44 tsc_syscall=418 tsc_native=16456 tsc_bpf=33704 cycles_empty=14516 cycles_syscall=14924 cycles_native=39144 cycles_bpf=64836
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,29,field,tsc_empty,44
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,29,field,tsc_syscall,418
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,29,field,tsc_native,16456
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,29,field,tsc_bpf,33704
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,29,field,cycles_empty,14516
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,29,field,cycles_syscall,14924
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,29,field,cycles_native,39144
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,29,field,cycles_bpf,64836
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,30,observation,text,sample 29 tsc_empty=44 tsc_syscall=418 tsc_native=16456 tsc_bpf=33770 cycles_empty=14526 cycles_syscall=14926 cycles_native=39132 cycles_bpf=64879
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,30,field,tsc_empty,44
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,30,field,tsc_syscall,418
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,30,field,tsc_native,16456
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,30,field,tsc_bpf,33770
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,30,field,cycles_empty,14526
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,30,field,cycles_syscall,14926
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,30,field,cycles_native,39132
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,30,field,cycles_bpf,64879
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,31,observation,text,sample 30 tsc_empty=44 tsc_syscall=418 tsc_native=16434 tsc_bpf=33704 cycles_empty=14729 cycles_syscall=15283 cycles_native=39116 cycles_bpf=64839
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,31,field,tsc_empty,44
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,31,field,tsc_syscall,418
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,31,field,tsc_native,16434
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,31,field,tsc_bpf,33704
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,31,field,cycles_empty,14729
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,31,field,cycles_syscall,15283
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,31,field,cycles_native,39116
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,31,field,cycles_bpf,64839
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,32,observation,text,hardware_cycles_per_function native=6.0081 bpf_minus_syscall=12.1853 baseline=15048
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,32,field,native,6.0081
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,32,field,bpf_minus_syscall,12.1853
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,32,field,baseline,15048
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,33,observation,text,tsc_ticks_per_function native=4.0337 bpf_with_entry=8.2446 bpf_minus_syscall=8.1426 baseline=418 native_sum=-624 bpf_sum=-624 translated_instructions=40 jit_bytes=186
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,33,field,native,4.0337
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,33,field,bpf_with_entry,8.2446
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,33,field,bpf_minus_syscall,8.1426
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,33,field,baseline,418
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,33,field,native_sum,-624
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,33,field,bpf_sum,-624
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,33,field,translated_instructions,40
+proto-code-quality-20261010/corrected-first-timing/timing-summary.txt.gz,33,field,jit_bytes,186
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,1,observation,text,hardware_cycles_per_function native=9.5259 bpf_minus_syscall=11.1924 baseline=14791
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,1,field,native,9.5259
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,1,field,bpf_minus_syscall,11.1924
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,1,field,baseline,14791
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,2,observation,text,tsc_ticks_per_function native=4.0283 bpf_with_entry=7.5732 bpf_minus_syscall=7.4658 baseline=440 native_sum=-624 bpf_sum=-624 translated_instructions=40 jit_bytes=186
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,2,field,native,4.0283
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,2,field,bpf_with_entry,7.5732
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,2,field,bpf_minus_syscall,7.4658
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,2,field,baseline,440
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,2,field,native_sum,-624
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,2,field,bpf_sum,-624
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,2,field,translated_instructions,40
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,2,field,jit_bytes,186
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,3,observation,text,sample 0 base=418 native=16434 bpf=30734
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,3,field,base,418
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,3,field,native,16434
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,3,field,bpf,30734
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,4,observation,text,sample 1 base=440 native=16434 bpf=30734
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,4,field,base,440
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,4,field,native,16434
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,4,field,bpf,30734
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,5,observation,text,sample 2 base=440 native=16434 bpf=30734
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,5,field,base,440
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,5,field,native,16434
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,5,field,bpf,30734
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,6,observation,text,sample 3 base=440 native=16434 bpf=30756
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,6,field,base,440
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,6,field,native,16434
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,6,field,bpf,30756
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,7,observation,text,sample 4 base=440 native=16434 bpf=30800
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,7,field,base,440
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,7,field,native,16434
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,7,field,bpf,30800
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,8,observation,text,sample 5 base=440 native=16434 bpf=30800
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,8,field,base,440
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,8,field,native,16434
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,8,field,bpf,30800
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,9,observation,text,sample 6 base=440 native=16456 bpf=30954
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,9,field,base,440
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,9,field,native,16456
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,9,field,bpf,30954
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,10,observation,text,sample 7 base=440 native=16456 bpf=30976
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,10,field,base,440
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,10,field,native,16456
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,10,field,bpf,30976
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,11,observation,text,sample 8 base=440 native=16500 bpf=30976
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,11,field,base,440
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,11,field,native,16500
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,11,field,bpf,30976
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,12,observation,text,sample 9 base=440 native=16500 bpf=30976
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,12,field,base,440
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,12,field,native,16500
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,12,field,bpf,30976
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,13,observation,text,sample 10 base=440 native=16500 bpf=30976
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,13,field,base,440
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,13,field,native,16500
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,13,field,bpf,30976
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,14,observation,text,sample 11 base=440 native=16500 bpf=30976
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,14,field,base,440
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,14,field,native,16500
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,14,field,bpf,30976
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,15,observation,text,sample 12 base=440 native=16500 bpf=30976
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,15,field,base,440
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,15,field,native,16500
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,15,field,bpf,30976
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,16,observation,text,sample 13 base=440 native=16500 bpf=30976
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,16,field,base,440
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,16,field,native,16500
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,16,field,bpf,30976
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,17,observation,text,sample 14 base=440 native=16500 bpf=30976
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,17,field,base,440
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,17,field,native,16500
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,17,field,bpf,30976
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,18,observation,text,sample 15 base=440 native=16500 bpf=31020
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,18,field,base,440
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,18,field,native,16500
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,18,field,bpf,31020
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,19,observation,text,sample 16 base=440 native=16500 bpf=31020
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,19,field,base,440
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,19,field,native,16500
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,19,field,bpf,31020
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,20,observation,text,sample 17 base=440 native=16522 bpf=31020
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,20,field,base,440
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,20,field,native,16522
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,20,field,bpf,31020
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,21,observation,text,sample 18 base=440 native=16522 bpf=31020
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,21,field,base,440
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,21,field,native,16522
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,21,field,bpf,31020
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,22,observation,text,sample 19 base=462 native=16566 bpf=31020
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,22,field,base,462
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,22,field,native,16566
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,22,field,bpf,31020
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,23,observation,text,sample 20 base=462 native=16566 bpf=31020
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,23,field,base,462
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,23,field,native,16566
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,23,field,bpf,31020
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,24,observation,text,sample 21 base=462 native=16566 bpf=31042
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,24,field,base,462
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,24,field,native,16566
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,24,field,bpf,31042
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,25,observation,text,sample 22 base=462 native=16566 bpf=31042
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,25,field,base,462
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,25,field,native,16566
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,25,field,bpf,31042
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,26,observation,text,sample 23 base=462 native=16588 bpf=31042
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,26,field,base,462
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,26,field,native,16588
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,26,field,bpf,31042
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,27,observation,text,sample 24 base=462 native=16610 bpf=31042
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,27,field,base,462
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,27,field,native,16610
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,27,field,bpf,31042
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,28,observation,text,sample 25 base=462 native=16632 bpf=31042
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,28,field,base,462
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,28,field,native,16632
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,28,field,bpf,31042
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,29,observation,text,sample 26 base=462 native=16632 bpf=31504
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,29,field,base,462
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,29,field,native,16632
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,29,field,bpf,31504
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,30,observation,text,sample 27 base=462 native=16632 bpf=31680
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,30,field,base,462
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,30,field,native,16632
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,30,field,bpf,31680
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,31,observation,text,sample 28 base=484 native=16632 bpf=32736
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,31,field,base,484
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,31,field,native,16632
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,31,field,bpf,32736
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,32,observation,text,sample 29 base=748 native=17930 bpf=47366
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,32,field,base,748
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,32,field,native,17930
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,32,field,bpf,47366
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,33,observation,text,sample 30 base=5852 native=20526 bpf=52470
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,33,field,base,5852
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,33,field,native,20526
+proto-code-quality-20261010/first-timing/timing-summary.txt.gz,33,field,bpf,52470

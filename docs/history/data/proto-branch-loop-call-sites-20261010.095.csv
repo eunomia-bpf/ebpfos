@@ -1,0 +1,1387 @@
+member,line_in_preview,record,key,value
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16231,field,got,1894946290677164867
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16231,field,expected,1894946290677164867
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16232,observation,text,comparison mode=9 raw_count=18446744073709551590 count=38 seed=11400714819323198485 raw_selector=18446744073709551584 selected=0 got=9628968781726242345 expected=9628968781726242345
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16232,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16232,field,raw_count,18446744073709551590
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16232,field,count,38
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16232,field,seed,11400714819323198485
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16232,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16232,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16232,field,got,9628968781726242345
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16232,field,expected,9628968781726242345
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16233,observation,text,comparison mode=9 raw_count=18446744073709551589 count=37 seed=0 raw_selector=18446744073709551584 selected=0 got=9170788582020976455 expected=9170788582020976455
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16233,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16233,field,raw_count,18446744073709551589
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16233,field,count,37
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16233,field,seed,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16233,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16233,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16233,field,got,9170788582020976455
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16233,field,expected,9170788582020976455
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16234,observation,text,comparison mode=9 raw_count=18446744073709551589 count=37 seed=1 raw_selector=18446744073709551584 selected=0 got=13767818154015793258 expected=13767818154015793258
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16234,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16234,field,raw_count,18446744073709551589
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16234,field,count,37
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16234,field,seed,1
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16234,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16234,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16234,field,got,13767818154015793258
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16234,field,expected,13767818154015793258
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16235,observation,text,comparison mode=9 raw_count=18446744073709551589 count=37 seed=18446744073709551615 raw_selector=18446744073709551584 selected=0 got=11310849412554348584 expected=11310849412554348584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16235,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16235,field,raw_count,18446744073709551589
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16235,field,count,37
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16235,field,seed,18446744073709551615
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16235,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16235,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16235,field,got,11310849412554348584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16235,field,expected,11310849412554348584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16236,observation,text,comparison mode=9 raw_count=18446744073709551589 count=37 seed=11400714819323198485 raw_selector=18446744073709551584 selected=0 got=7942304211290254118 expected=7942304211290254118
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16236,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16236,field,raw_count,18446744073709551589
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16236,field,count,37
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16236,field,seed,11400714819323198485
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16236,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16236,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16236,field,got,7942304211290254118
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16236,field,expected,7942304211290254118
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16237,observation,text,comparison mode=9 raw_count=18446744073709551588 count=36 seed=0 raw_selector=18446744073709551584 selected=0 got=14407045341509103420 expected=14407045341509103420
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16237,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16237,field,raw_count,18446744073709551588
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16237,field,count,36
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16237,field,seed,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16237,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16237,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16237,field,got,14407045341509103420
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16237,field,expected,14407045341509103420
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16238,observation,text,comparison mode=9 raw_count=18446744073709551588 count=36 seed=1 raw_selector=18446744073709551584 selected=0 got=10630115972924532523 expected=10630115972924532523
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16238,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16238,field,raw_count,18446744073709551588
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16238,field,count,36
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16238,field,seed,1
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16238,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16238,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16238,field,got,10630115972924532523
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16238,field,expected,10630115972924532523
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16239,observation,text,comparison mode=9 raw_count=18446744073709551588 count=36 seed=18446744073709551615 raw_selector=18446744073709551584 selected=0 got=7642485024261217377 expected=7642485024261217377
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16239,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16239,field,raw_count,18446744073709551588
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16239,field,count,36
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16239,field,seed,18446744073709551615
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16239,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16239,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16239,field,got,7642485024261217377
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16239,field,expected,7642485024261217377
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16240,observation,text,comparison mode=9 raw_count=18446744073709551588 count=36 seed=11400714819323198485 raw_selector=18446744073709551584 selected=0 got=12913229867177445847 expected=12913229867177445847
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16240,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16240,field,raw_count,18446744073709551588
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16240,field,count,36
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16240,field,seed,11400714819323198485
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16240,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16240,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16240,field,got,12913229867177445847
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16240,field,expected,12913229867177445847
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16241,observation,text,comparison mode=9 raw_count=18446744073709551587 count=35 seed=0 raw_selector=18446744073709551584 selected=0 got=15488513482083565253 expected=15488513482083565253
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16241,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16241,field,raw_count,18446744073709551587
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16241,field,count,35
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16241,field,seed,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16241,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16241,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16241,field,got,15488513482083565253
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16241,field,expected,15488513482083565253
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16242,observation,text,comparison mode=9 raw_count=18446744073709551587 count=35 seed=1 raw_selector=18446744073709551584 selected=0 got=2556778697750622640 expected=2556778697750622640
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16242,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16242,field,raw_count,18446744073709551587
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16242,field,count,35
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16242,field,seed,1
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16242,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16242,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16242,field,got,2556778697750622640
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16242,field,expected,2556778697750622640
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16243,observation,text,comparison mode=9 raw_count=18446744073709551587 count=35 seed=18446744073709551615 raw_selector=18446744073709551584 selected=0 got=8468966551676335166 expected=8468966551676335166
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16243,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16243,field,raw_count,18446744073709551587
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16243,field,count,35
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16243,field,seed,18446744073709551615
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16243,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16243,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16243,field,got,8468966551676335166
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16243,field,expected,8468966551676335166
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16244,observation,text,comparison mode=9 raw_count=18446744073709551587 count=35 seed=11400714819323198485 raw_selector=18446744073709551584 selected=0 got=9221235372191645708 expected=9221235372191645708
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16244,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16244,field,raw_count,18446744073709551587
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16244,field,count,35
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16244,field,seed,11400714819323198485
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16244,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16244,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16244,field,got,9221235372191645708
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16244,field,expected,9221235372191645708
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16245,observation,text,comparison mode=9 raw_count=18446744073709551586 count=34 seed=0 raw_selector=18446744073709551584 selected=0 got=1151215133087386418 expected=1151215133087386418
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16245,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16245,field,raw_count,18446744073709551586
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16245,field,count,34
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16245,field,seed,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16245,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16245,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16245,field,got,1151215133087386418
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16245,field,expected,1151215133087386418
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16246,observation,text,comparison mode=9 raw_count=18446744073709551586 count=34 seed=1 raw_selector=18446744073709551584 selected=0 got=2589610664439693833 expected=2589610664439693833
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16246,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16246,field,raw_count,18446744073709551586
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16246,field,count,34
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16246,field,seed,1
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16246,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16246,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16246,field,got,2589610664439693833
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16246,field,expected,2589610664439693833
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16247,observation,text,comparison mode=9 raw_count=18446744073709551586 count=34 seed=18446744073709551615 raw_selector=18446744073709551584 selected=0 got=12248813820083669327 expected=12248813820083669327
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16247,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16247,field,raw_count,18446744073709551586
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16247,field,count,34
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16247,field,seed,18446744073709551615
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16247,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16247,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16247,field,got,12248813820083669327
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16247,field,expected,12248813820083669327
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16248,observation,text,comparison mode=9 raw_count=18446744073709551586 count=34 seed=11400714819323198485 raw_selector=18446744073709551584 selected=0 got=5980816710909374165 expected=5980816710909374165
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16248,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16248,field,raw_count,18446744073709551586
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16248,field,count,34
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16248,field,seed,11400714819323198485
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16248,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16248,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16248,field,got,5980816710909374165
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16248,field,expected,5980816710909374165
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16249,observation,text,comparison mode=9 raw_count=18446744073709551585 count=33 seed=0 raw_selector=18446744073709551584 selected=0 got=6803283805972599571 expected=6803283805972599571
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16249,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16249,field,raw_count,18446744073709551585
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16249,field,count,33
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16249,field,seed,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16249,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16249,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16249,field,got,6803283805972599571
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16249,field,expected,6803283805972599571
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16250,observation,text,comparison mode=9 raw_count=18446744073709551585 count=33 seed=1 raw_selector=18446744073709551584 selected=0 got=11973836578340368006 expected=11973836578340368006
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16250,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16250,field,raw_count,18446744073709551585
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16250,field,count,33
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16250,field,seed,1
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16250,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16250,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16250,field,got,11973836578340368006
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16250,field,expected,11973836578340368006
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16251,observation,text,comparison mode=9 raw_count=18446744073709551585 count=33 seed=18446744073709551615 raw_selector=18446744073709551584 selected=0 got=17337015523071285092 expected=17337015523071285092
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16251,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16251,field,raw_count,18446744073709551585
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16251,field,count,33
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16251,field,seed,18446744073709551615
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16251,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16251,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16251,field,got,17337015523071285092
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16251,field,expected,17337015523071285092
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16252,observation,text,comparison mode=9 raw_count=18446744073709551585 count=33 seed=11400714819323198485 raw_selector=18446744073709551584 selected=0 got=261501241483282306 expected=261501241483282306
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16252,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16252,field,raw_count,18446744073709551585
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16252,field,count,33
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16252,field,seed,11400714819323198485
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16252,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16252,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16252,field,got,261501241483282306
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16252,field,expected,261501241483282306
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16253,observation,text,comparison mode=9 raw_count=18446744073709551584 count=32 seed=0 raw_selector=18446744073709551584 selected=0 got=12880447777397816120 expected=12880447777397816120
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16253,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16253,field,raw_count,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16253,field,count,32
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16253,field,seed,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16253,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16253,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16253,field,got,12880447777397816120
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16253,field,expected,12880447777397816120
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16254,observation,text,comparison mode=9 raw_count=18446744073709551584 count=32 seed=1 raw_selector=18446744073709551584 selected=0 got=17722745445573075639 expected=17722745445573075639
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16254,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16254,field,raw_count,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16254,field,count,32
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16254,field,seed,1
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16254,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16254,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16254,field,got,17722745445573075639
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16254,field,expected,17722745445573075639
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16255,observation,text,comparison mode=9 raw_count=18446744073709551584 count=32 seed=18446744073709551615 raw_selector=18446744073709551584 selected=0 got=1137041998308255117 expected=1137041998308255117
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16255,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16255,field,raw_count,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16255,field,count,32
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16255,field,seed,18446744073709551615
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16255,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16255,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16255,field,got,1137041998308255117
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16255,field,expected,1137041998308255117
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16256,observation,text,comparison mode=9 raw_count=18446744073709551584 count=32 seed=11400714819323198485 raw_selector=18446744073709551584 selected=0 got=13810968090620181667 expected=13810968090620181667
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16256,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16256,field,raw_count,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16256,field,count,32
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16256,field,seed,11400714819323198485
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16256,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16256,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16256,field,got,13810968090620181667
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16256,field,expected,13810968090620181667
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16257,observation,text,comparison mode=9 raw_count=18446744073709551583 count=31 seed=0 raw_selector=18446744073709551584 selected=0 got=15963942685108197297 expected=15963942685108197297
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16257,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16257,field,raw_count,18446744073709551583
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16257,field,count,31
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16257,field,seed,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16257,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16257,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16257,field,got,15963942685108197297
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16257,field,expected,15963942685108197297
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16258,observation,text,comparison mode=9 raw_count=18446744073709551583 count=31 seed=1 raw_selector=18446744073709551584 selected=0 got=10988453022717486188 expected=10988453022717486188
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16258,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16258,field,raw_count,18446744073709551583
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16258,field,count,31
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16258,field,seed,1
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16258,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16258,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16258,field,got,10988453022717486188
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16258,field,expected,10988453022717486188
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16259,observation,text,comparison mode=9 raw_count=18446744073709551583 count=31 seed=18446744073709551615 raw_selector=18446744073709551584 selected=0 got=3001904141580329754 expected=3001904141580329754
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16259,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16259,field,raw_count,18446744073709551583
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16259,field,count,31
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16259,field,seed,18446744073709551615
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16259,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16259,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16259,field,got,3001904141580329754
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16259,field,expected,3001904141580329754
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16260,observation,text,comparison mode=9 raw_count=18446744073709551583 count=31 seed=11400714819323198485 raw_selector=18446744073709551584 selected=0 got=2747296207684843272 expected=2747296207684843272
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16260,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16260,field,raw_count,18446744073709551583
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16260,field,count,31
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16260,field,seed,11400714819323198485
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16260,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16260,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16260,field,got,2747296207684843272
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16260,field,expected,2747296207684843272
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16261,observation,text,comparison mode=9 raw_count=18446744073709551582 count=30 seed=0 raw_selector=18446744073709551584 selected=0 got=18098149238762690766 expected=18098149238762690766
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16261,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16261,field,raw_count,18446744073709551582
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16261,field,count,30
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16261,field,seed,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16261,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16261,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16261,field,got,18098149238762690766
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16261,field,expected,18098149238762690766
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16262,observation,text,comparison mode=9 raw_count=18446744073709551582 count=30 seed=1 raw_selector=18446744073709551584 selected=0 got=11842461109572119733 expected=11842461109572119733
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16262,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16262,field,raw_count,18446744073709551582
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16262,field,count,30
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16262,field,seed,1
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16262,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16262,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16262,field,got,11842461109572119733
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16262,field,expected,11842461109572119733
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16263,observation,text,comparison mode=9 raw_count=18446744073709551582 count=30 seed=18446744073709551615 raw_selector=18446744073709551584 selected=0 got=2465722043436972187 expected=2465722043436972187
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16263,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16263,field,raw_count,18446744073709551582
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16263,field,count,30
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16263,field,seed,18446744073709551615
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16263,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16263,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16263,field,got,2465722043436972187
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16263,field,expected,2465722043436972187
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16264,observation,text,comparison mode=9 raw_count=18446744073709551582 count=30 seed=11400714819323198485 raw_selector=18446744073709551584 selected=0 got=13409779705695116993 expected=13409779705695116993
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16264,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16264,field,raw_count,18446744073709551582
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16264,field,count,30
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16264,field,seed,11400714819323198485
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16264,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16264,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16264,field,got,13409779705695116993
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16264,field,expected,13409779705695116993
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16265,observation,text,comparison mode=9 raw_count=18446744073709551581 count=29 seed=0 raw_selector=18446744073709551584 selected=0 got=7847212193017146399 expected=7847212193017146399
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16265,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16265,field,raw_count,18446744073709551581
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16265,field,count,29
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16265,field,seed,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16265,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16265,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16265,field,got,7847212193017146399
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16265,field,expected,7847212193017146399
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16266,observation,text,comparison mode=9 raw_count=18446744073709551581 count=29 seed=1 raw_selector=18446744073709551584 selected=0 got=13151335150414734562 expected=13151335150414734562
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16266,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16266,field,raw_count,18446744073709551581
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16266,field,count,29
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16266,field,seed,1
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16266,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16266,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16266,field,got,13151335150414734562
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16266,field,expected,13151335150414734562
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16267,observation,text,comparison mode=9 raw_count=18446744073709551581 count=29 seed=18446744073709551615 raw_selector=18446744073709551584 selected=0 got=1455704232006180064 expected=1455704232006180064
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16267,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16267,field,raw_count,18446744073709551581
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16267,field,count,29
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16267,field,seed,18446744073709551615
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16267,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16267,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16267,field,got,1455704232006180064
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16267,field,expected,1455704232006180064
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16268,observation,text,comparison mode=9 raw_count=18446744073709551581 count=29 seed=11400714819323198485 raw_selector=18446744073709551584 selected=0 got=1999396733812869150 expected=1999396733812869150
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16268,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16268,field,raw_count,18446744073709551581
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16268,field,count,29
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16268,field,seed,11400714819323198485
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16268,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16268,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16268,field,got,1999396733812869150
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16268,field,expected,1999396733812869150
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16269,observation,text,comparison mode=9 raw_count=18446744073709551580 count=28 seed=0 raw_selector=18446744073709551584 selected=0 got=11729187165102547316 expected=11729187165102547316
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16269,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16269,field,raw_count,18446744073709551580
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16269,field,count,28
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16269,field,seed,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16269,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16269,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16269,field,got,11729187165102547316
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16269,field,expected,11729187165102547316
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16270,observation,text,comparison mode=9 raw_count=18446744073709551580 count=28 seed=1 raw_selector=18446744073709551584 selected=0 got=17922050005684918147 expected=17922050005684918147
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16270,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16270,field,raw_count,18446744073709551580
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16270,field,count,28
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16270,field,seed,1
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16270,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16270,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16270,field,got,17922050005684918147
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16270,field,expected,17922050005684918147
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16271,observation,text,comparison mode=9 raw_count=18446744073709551580 count=28 seed=18446744073709551615 raw_selector=18446744073709551584 selected=0 got=4960510193782095353 expected=4960510193782095353
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16271,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16271,field,raw_count,18446744073709551580
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16271,field,count,28
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16271,field,seed,18446744073709551615
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16271,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16271,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16271,field,got,4960510193782095353
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16271,field,expected,4960510193782095353
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16272,observation,text,comparison mode=9 raw_count=18446744073709551580 count=28 seed=11400714819323198485 raw_selector=18446744073709551584 selected=0 got=5248417259151135919 expected=5248417259151135919
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16272,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16272,field,raw_count,18446744073709551580
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16272,field,count,28
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16272,field,seed,11400714819323198485
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16272,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16272,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16272,field,got,5248417259151135919
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16272,field,expected,5248417259151135919
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16273,observation,text,comparison mode=9 raw_count=18446744073709551579 count=27 seed=0 raw_selector=18446744073709551584 selected=0 got=6260778956439987165 expected=6260778956439987165
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16273,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16273,field,raw_count,18446744073709551579
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16273,field,count,27
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16273,field,seed,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16273,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16273,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16273,field,got,6260778956439987165
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16273,field,expected,6260778956439987165
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16274,observation,text,comparison mode=9 raw_count=18446744073709551579 count=27 seed=1 raw_selector=18446744073709551584 selected=0 got=15902472266956088680 expected=15902472266956088680
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16274,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16274,field,raw_count,18446744073709551579
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16274,field,count,27
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16274,field,seed,1
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16274,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16274,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16274,field,got,15902472266956088680
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16274,field,expected,15902472266956088680
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16275,observation,text,comparison mode=9 raw_count=18446744073709551579 count=27 seed=18446744073709551615 raw_selector=18446744073709551584 selected=0 got=17952233235153882678 expected=17952233235153882678
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16275,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16275,field,raw_count,18446744073709551579
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16275,field,count,27
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16275,field,seed,18446744073709551615
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16275,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16275,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16275,field,got,17952233235153882678
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16275,field,expected,17952233235153882678
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16276,observation,text,comparison mode=9 raw_count=18446744073709551579 count=27 seed=11400714819323198485 raw_selector=18446744073709551584 selected=0 got=16509031477393659972 expected=16509031477393659972
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16276,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16276,field,raw_count,18446744073709551579
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16276,field,count,27
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16276,field,seed,11400714819323198485
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16276,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16276,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16276,field,got,16509031477393659972
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16276,field,expected,16509031477393659972
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16277,observation,text,comparison mode=9 raw_count=18446744073709551578 count=26 seed=0 raw_selector=18446744073709551584 selected=0 got=16426402552353855146 expected=16426402552353855146
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16277,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16277,field,raw_count,18446744073709551578
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16277,field,count,26
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16277,field,seed,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16277,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16277,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16277,field,got,16426402552353855146
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16277,field,expected,16426402552353855146
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16278,observation,text,comparison mode=9 raw_count=18446744073709551578 count=26 seed=1 raw_selector=18446744073709551584 selected=0 got=4689268811898326689 expected=4689268811898326689
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16278,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16278,field,raw_count,18446744073709551578
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16278,field,count,26
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16278,field,seed,1
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16278,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16278,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16278,field,got,4689268811898326689
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16278,field,expected,4689268811898326689
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16279,observation,text,comparison mode=9 raw_count=18446744073709551578 count=26 seed=18446744073709551615 raw_selector=18446744073709551584 selected=0 got=5517637763424159015 expected=5517637763424159015
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16279,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16279,field,raw_count,18446744073709551578
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16279,field,count,26
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16279,field,seed,18446744073709551615
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16279,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16279,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16279,field,got,5517637763424159015
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16279,field,expected,5517637763424159015
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16280,observation,text,comparison mode=9 raw_count=18446744073709551578 count=26 seed=11400714819323198485 raw_selector=18446744073709551584 selected=0 got=16840587028116771309 expected=16840587028116771309
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16280,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16280,field,raw_count,18446744073709551578
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16280,field,count,26
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16280,field,seed,11400714819323198485
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16280,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16280,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16280,field,got,16840587028116771309
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16280,field,expected,16840587028116771309
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16281,observation,text,comparison mode=9 raw_count=18446744073709551577 count=25 seed=0 raw_selector=18446744073709551584 selected=0 got=7381145601186719339 expected=7381145601186719339
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16281,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16281,field,raw_count,18446744073709551577
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16281,field,count,25
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16281,field,seed,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16281,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16281,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16281,field,got,7381145601186719339
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16281,field,expected,7381145601186719339
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16282,observation,text,comparison mode=9 raw_count=18446744073709551577 count=25 seed=1 raw_selector=18446744073709551584 selected=0 got=18391690088164499326 expected=18391690088164499326
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16282,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16282,field,raw_count,18446744073709551577
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16282,field,count,25
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16282,field,seed,1
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16282,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16282,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16282,field,got,18391690088164499326
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16282,field,expected,18391690088164499326
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16283,observation,text,comparison mode=9 raw_count=18446744073709551577 count=25 seed=18446744073709551615 raw_selector=18446744073709551584 selected=0 got=14564023744749233308 expected=14564023744749233308
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16283,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16283,field,raw_count,18446744073709551577
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16283,field,count,25
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16283,field,seed,18446744073709551615
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16283,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16283,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16283,field,got,14564023744749233308
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16283,field,expected,14564023744749233308
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16284,observation,text,comparison mode=9 raw_count=18446744073709551577 count=25 seed=11400714819323198485 raw_selector=18446744073709551584 selected=0 got=5467312429479086330 expected=5467312429479086330
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16284,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16284,field,raw_count,18446744073709551577
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16284,field,count,25
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16284,field,seed,11400714819323198485
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16284,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16284,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16284,field,got,5467312429479086330
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16284,field,expected,5467312429479086330
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16285,observation,text,comparison mode=9 raw_count=18446744073709551576 count=24 seed=0 raw_selector=18446744073709551584 selected=0 got=17542234392772091376 expected=17542234392772091376
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16285,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16285,field,raw_count,18446744073709551576
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16285,field,count,24
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16285,field,seed,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16285,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16285,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16285,field,got,17542234392772091376
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16285,field,expected,17542234392772091376
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16286,observation,text,comparison mode=9 raw_count=18446744073709551576 count=24 seed=1 raw_selector=18446744073709551584 selected=0 got=6364568578556334479 expected=6364568578556334479
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16286,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16286,field,raw_count,18446744073709551576
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16286,field,count,24
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16286,field,seed,1
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16286,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16286,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16286,field,got,6364568578556334479
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16286,field,expected,6364568578556334479
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16287,observation,text,comparison mode=9 raw_count=18446744073709551576 count=24 seed=18446744073709551615 raw_selector=18446744073709551584 selected=0 got=8293416198672978341 expected=8293416198672978341
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16287,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16287,field,raw_count,18446744073709551576
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16287,field,count,24
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16287,field,seed,18446744073709551615
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16287,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16287,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16287,field,got,8293416198672978341
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16287,field,expected,8293416198672978341
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16288,observation,text,comparison mode=9 raw_count=18446744073709551576 count=24 seed=11400714819323198485 raw_selector=18446744073709551584 selected=0 got=59914129120861691 expected=59914129120861691
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16288,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16288,field,raw_count,18446744073709551576
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16288,field,count,24
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16288,field,seed,11400714819323198485
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16288,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16288,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16288,field,got,59914129120861691
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16288,field,expected,59914129120861691
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16289,observation,text,comparison mode=9 raw_count=18446744073709551575 count=23 seed=0 raw_selector=18446744073709551584 selected=0 got=5190399741161148233 expected=5190399741161148233
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16289,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16289,field,raw_count,18446744073709551575
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16289,field,count,23
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16289,field,seed,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16289,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16289,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16289,field,got,5190399741161148233
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16289,field,expected,5190399741161148233
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16290,observation,text,comparison mode=9 raw_count=18446744073709551575 count=23 seed=1 raw_selector=18446744073709551584 selected=0 got=15389333262385819812 expected=15389333262385819812
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16290,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16290,field,raw_count,18446744073709551575
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16290,field,count,23
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16290,field,seed,1
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16290,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16290,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16290,field,got,15389333262385819812
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16290,field,expected,15389333262385819812
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16291,observation,text,comparison mode=9 raw_count=18446744073709551575 count=23 seed=18446744073709551615 raw_selector=18446744073709551584 selected=0 got=3618205513477575058 expected=3618205513477575058
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16291,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16291,field,raw_count,18446744073709551575
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16291,field,count,23
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16291,field,seed,18446744073709551615
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16291,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16291,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16291,field,got,3618205513477575058
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16291,field,expected,3618205513477575058
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16292,observation,text,comparison mode=9 raw_count=18446744073709551575 count=23 seed=11400714819323198485 raw_selector=18446744073709551584 selected=0 got=8528207903561801664 expected=8528207903561801664
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16292,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16292,field,raw_count,18446744073709551575
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16292,field,count,23
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16292,field,seed,11400714819323198485
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16292,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16292,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16292,field,got,8528207903561801664
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16292,field,expected,8528207903561801664
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16293,observation,text,comparison mode=9 raw_count=18446744073709551574 count=22 seed=0 raw_selector=18446744073709551584 selected=0 got=6195810660651393222 expected=6195810660651393222
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16293,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16293,field,raw_count,18446744073709551574
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16293,field,count,22
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16293,field,seed,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16293,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16293,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16293,field,got,6195810660651393222
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16293,field,expected,6195810660651393222
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16294,observation,text,comparison mode=9 raw_count=18446744073709551574 count=22 seed=1 raw_selector=18446744073709551584 selected=0 got=2310433395158471629 expected=2310433395158471629
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16294,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16294,field,raw_count,18446744073709551574
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16294,field,count,22
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16294,field,seed,1
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16294,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16294,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16294,field,got,2310433395158471629
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16294,field,expected,2310433395158471629
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16295,observation,text,comparison mode=9 raw_count=18446744073709551574 count=22 seed=18446744073709551615 raw_selector=18446744073709551584 selected=0 got=5371287549686872819 expected=5371287549686872819
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16295,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16295,field,raw_count,18446744073709551574
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16295,field,count,22
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16295,field,seed,18446744073709551615
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16295,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16295,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16295,field,got,5371287549686872819
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16295,field,expected,5371287549686872819
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16296,observation,text,comparison mode=9 raw_count=18446744073709551574 count=22 seed=11400714819323198485 raw_selector=18446744073709551584 selected=0 got=16949609774770369625 expected=16949609774770369625
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16296,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16296,field,raw_count,18446744073709551574
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16296,field,count,22
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16296,field,seed,11400714819323198485
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16296,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16296,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16296,field,got,16949609774770369625
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16296,field,expected,16949609774770369625
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16297,observation,text,comparison mode=9 raw_count=18446744073709551573 count=21 seed=0 raw_selector=18446744073709551584 selected=0 got=15959816058333269495 expected=15959816058333269495
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16297,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16297,field,raw_count,18446744073709551573
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16297,field,count,21
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16297,field,seed,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16297,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16297,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16297,field,got,15959816058333269495
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16297,field,expected,15959816058333269495
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16298,observation,text,comparison mode=9 raw_count=18446744073709551573 count=21 seed=1 raw_selector=18446744073709551584 selected=0 got=10761921813406317146 expected=10761921813406317146
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16298,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16298,field,raw_count,18446744073709551573
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16298,field,count,21
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16298,field,seed,1
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16298,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16298,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16298,field,got,10761921813406317146
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16298,field,expected,10761921813406317146
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16299,observation,text,comparison mode=9 raw_count=18446744073709551573 count=21 seed=18446744073709551615 raw_selector=18446744073709551584 selected=0 got=12485330132149938840 expected=12485330132149938840
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16299,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16299,field,raw_count,18446744073709551573
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16299,field,count,21
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16299,field,seed,18446744073709551615
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16299,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16299,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16299,field,got,12485330132149938840
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16299,field,expected,12485330132149938840
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16300,observation,text,comparison mode=9 raw_count=18446744073709551573 count=21 seed=11400714819323198485 raw_selector=18446744073709551584 selected=0 got=7598148180850304534 expected=7598148180850304534
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16300,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16300,field,raw_count,18446744073709551573
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16300,field,count,21
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16300,field,seed,11400714819323198485
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16300,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16300,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16300,field,got,7598148180850304534
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16300,field,expected,7598148180850304534
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16301,observation,text,comparison mode=9 raw_count=18446744073709551572 count=20 seed=0 raw_selector=18446744073709551584 selected=0 got=4415924232973855916 expected=4415924232973855916
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16301,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16301,field,raw_count,18446744073709551572
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16301,field,count,20
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16301,field,seed,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16301,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16301,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16301,field,got,4415924232973855916
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16301,field,expected,4415924232973855916
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16302,observation,text,comparison mode=9 raw_count=18446744073709551572 count=20 seed=1 raw_selector=18446744073709551584 selected=0 got=8128365411456392411 expected=8128365411456392411
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16302,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16302,field,raw_count,18446744073709551572
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16302,field,count,20
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16302,field,seed,1
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16302,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16302,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16302,field,got,8128365411456392411
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16302,field,expected,8128365411456392411
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16303,observation,text,comparison mode=9 raw_count=18446744073709551572 count=20 seed=18446744073709551615 raw_selector=18446744073709551584 selected=0 got=14603092993064635537 expected=14603092993064635537
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16303,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16303,field,raw_count,18446744073709551572
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16303,field,count,20
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16303,field,seed,18446744073709551615
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16303,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16303,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16303,field,got,14603092993064635537
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16303,field,expected,14603092993064635537
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16304,observation,text,comparison mode=9 raw_count=18446744073709551572 count=20 seed=11400714819323198485 raw_selector=18446744073709551584 selected=0 got=7653288023777977479 expected=7653288023777977479
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16304,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16304,field,raw_count,18446744073709551572
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16304,field,count,20
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16304,field,seed,11400714819323198485
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16304,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16304,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16304,field,got,7653288023777977479
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16304,field,expected,7653288023777977479
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16305,observation,text,comparison mode=9 raw_count=18446744073709551571 count=19 seed=0 raw_selector=18446744073709551584 selected=0 got=11731822688030459381 expected=11731822688030459381
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16305,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16305,field,raw_count,18446744073709551571
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16305,field,count,19
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16305,field,seed,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16305,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16305,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16305,field,got,11731822688030459381
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16305,field,expected,11731822688030459381
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16306,observation,text,comparison mode=9 raw_count=18446744073709551571 count=19 seed=1 raw_selector=18446744073709551584 selected=0 got=6410166024397423136 expected=6410166024397423136
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16306,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16306,field,raw_count,18446744073709551571
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16306,field,count,19
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16306,field,seed,1
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16306,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16306,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16306,field,got,6410166024397423136
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16306,field,expected,6410166024397423136
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16307,observation,text,comparison mode=9 raw_count=18446744073709551571 count=19 seed=18446744073709551615 raw_selector=18446744073709551584 selected=0 got=15877368892549597486 expected=15877368892549597486
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16307,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16307,field,raw_count,18446744073709551571
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16307,field,count,19
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16307,field,seed,18446744073709551615
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16307,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16307,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16307,field,got,15877368892549597486
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16307,field,expected,15877368892549597486
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16308,observation,text,comparison mode=9 raw_count=18446744073709551571 count=19 seed=11400714819323198485 raw_selector=18446744073709551584 selected=0 got=16465424122106546556 expected=16465424122106546556
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16308,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16308,field,raw_count,18446744073709551571
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16308,field,count,19
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16308,field,seed,11400714819323198485
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16308,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16308,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16308,field,got,16465424122106546556
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16308,field,expected,16465424122106546556
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16309,observation,text,comparison mode=9 raw_count=18446744073709551570 count=18 seed=0 raw_selector=18446744073709551584 selected=0 got=916179729590276898 expected=916179729590276898
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16309,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16309,field,raw_count,18446744073709551570
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16309,field,count,18
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16309,field,seed,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16309,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16309,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16309,field,got,916179729590276898
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16309,field,expected,916179729590276898
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16310,observation,text,comparison mode=9 raw_count=18446744073709551570 count=18 seed=1 raw_selector=18446744073709551584 selected=0 got=17959016465822656569 expected=17959016465822656569
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16310,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16310,field,raw_count,18446744073709551570
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16310,field,count,18
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16310,field,seed,1
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16310,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16310,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16310,field,got,17959016465822656569
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16310,field,expected,17959016465822656569
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16311,observation,text,comparison mode=9 raw_count=18446744073709551570 count=18 seed=18446744073709551615 raw_selector=18446744073709551584 selected=0 got=7319195285988271615 expected=7319195285988271615
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16311,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16311,field,raw_count,18446744073709551570
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16311,field,count,18
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16311,field,seed,18446744073709551615
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16311,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16311,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16311,field,got,7319195285988271615
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16311,field,expected,7319195285988271615
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16312,observation,text,comparison mode=9 raw_count=18446744073709551570 count=18 seed=11400714819323198485 raw_selector=18446744073709551584 selected=0 got=4819641176527860229 expected=4819641176527860229
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16312,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16312,field,raw_count,18446744073709551570
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16312,field,count,18
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16312,field,seed,11400714819323198485
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16312,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16312,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16312,field,got,4819641176527860229
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16312,field,expected,4819641176527860229
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16313,observation,text,comparison mode=9 raw_count=18446744073709551569 count=17 seed=0 raw_selector=18446744073709551584 selected=0 got=5766757344519958211 expected=5766757344519958211
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16313,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16313,field,raw_count,18446744073709551569
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16313,field,count,17
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16313,field,seed,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16313,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16313,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16313,field,got,5766757344519958211
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16313,field,expected,5766757344519958211
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16314,observation,text,comparison mode=9 raw_count=18446744073709551569 count=17 seed=1 raw_selector=18446744073709551584 selected=0 got=17167604029430665590 expected=17167604029430665590
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16314,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16314,field,raw_count,18446744073709551569
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16314,field,count,17
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16314,field,seed,1
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16314,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16314,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16314,field,got,17167604029430665590
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16314,field,expected,17167604029430665590
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16315,observation,text,comparison mode=9 raw_count=18446744073709551569 count=17 seed=18446744073709551615 raw_selector=18446744073709551584 selected=0 got=14996234027221527252 expected=14996234027221527252
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16315,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16315,field,raw_count,18446744073709551569
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16315,field,count,17
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16315,field,seed,18446744073709551615
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16315,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16315,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16315,field,got,14996234027221527252
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16315,field,expected,14996234027221527252
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16316,observation,text,comparison mode=9 raw_count=18446744073709551569 count=17 seed=11400714819323198485 raw_selector=18446744073709551584 selected=0 got=4681072343415389042 expected=4681072343415389042
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16316,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16316,field,raw_count,18446744073709551569
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16316,field,count,17
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16316,field,seed,11400714819323198485
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16316,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16316,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16316,field,got,4681072343415389042
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16316,field,expected,4681072343415389042
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16317,observation,text,comparison mode=9 raw_count=18446744073709551568 count=16 seed=0 raw_selector=18446744073709551584 selected=0 got=3441496926394681768 expected=3441496926394681768
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16317,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16317,field,raw_count,18446744073709551568
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16317,field,count,16
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16317,field,seed,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16317,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16317,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16317,field,got,3441496926394681768
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16317,field,expected,3441496926394681768
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16318,observation,text,comparison mode=9 raw_count=18446744073709551568 count=16 seed=1 raw_selector=18446744073709551584 selected=0 got=315257055030576487 expected=315257055030576487
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16318,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16318,field,raw_count,18446744073709551568
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16318,field,count,16
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16318,field,seed,1
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16318,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16318,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16318,field,got,315257055030576487
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16318,field,expected,315257055030576487
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16319,observation,text,comparison mode=9 raw_count=18446744073709551568 count=16 seed=18446744073709551615 raw_selector=18446744073709551584 selected=0 got=509672314588158653 expected=509672314588158653
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16319,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16319,field,raw_count,18446744073709551568
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16319,field,count,16
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16319,field,seed,18446744073709551615
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16319,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16319,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16319,field,got,509672314588158653
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16319,field,expected,509672314588158653
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16320,observation,text,comparison mode=9 raw_count=18446744073709551568 count=16 seed=11400714819323198485 raw_selector=18446744073709551584 selected=0 got=12762076593028248659 expected=12762076593028248659
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16320,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16320,field,raw_count,18446744073709551568
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16320,field,count,16
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16320,field,seed,11400714819323198485
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16320,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16320,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16320,field,got,12762076593028248659
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16320,field,expected,12762076593028248659
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16321,observation,text,comparison mode=9 raw_count=18446744073709551567 count=15 seed=0 raw_selector=18446744073709551584 selected=0 got=14842099247464231905 expected=14842099247464231905
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16321,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16321,field,raw_count,18446744073709551567
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16321,field,count,15
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16321,field,seed,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16321,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16321,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16321,field,got,14842099247464231905
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16321,field,expected,14842099247464231905
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16322,observation,text,comparison mode=9 raw_count=18446744073709551567 count=15 seed=1 raw_selector=18446744073709551584 selected=0 got=5204009522623878620 expected=5204009522623878620
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16322,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16322,field,raw_count,18446744073709551567
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16322,field,count,15
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16322,field,seed,1
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16322,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16322,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16322,field,got,5204009522623878620
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16322,field,expected,5204009522623878620
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16323,observation,text,comparison mode=9 raw_count=18446744073709551567 count=15 seed=18446744073709551615 raw_selector=18446744073709551584 selected=0 got=14368495943329665290 expected=14368495943329665290
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16323,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16323,field,raw_count,18446744073709551567
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16323,field,count,15
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16323,field,seed,18446744073709551615
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16323,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16323,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16323,field,got,14368495943329665290
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16323,field,expected,14368495943329665290
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16324,observation,text,comparison mode=9 raw_count=18446744073709551567 count=15 seed=11400714819323198485 raw_selector=18446744073709551584 selected=0 got=977598384107573624 expected=977598384107573624
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16324,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16324,field,raw_count,18446744073709551567
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16324,field,count,15
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16324,field,seed,11400714819323198485
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16324,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16324,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16324,field,got,977598384107573624
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16324,field,expected,977598384107573624
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16325,observation,text,comparison mode=9 raw_count=18446744073709551566 count=14 seed=0 raw_selector=18446744073709551584 selected=0 got=14937336190392519102 expected=14937336190392519102
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16325,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16325,field,raw_count,18446744073709551566
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16325,field,count,14
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16325,field,seed,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16325,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16325,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16325,field,got,14937336190392519102
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16325,field,expected,14937336190392519102
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16326,observation,text,comparison mode=9 raw_count=18446744073709551566 count=14 seed=1 raw_selector=18446744073709551584 selected=0 got=16817551243609405413 expected=16817551243609405413
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16326,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16326,field,raw_count,18446744073709551566
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16326,field,count,14
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16326,field,seed,1
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16326,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16326,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16326,field,got,16817551243609405413
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16326,field,expected,16817551243609405413
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16327,observation,text,comparison mode=9 raw_count=18446744073709551566 count=14 seed=18446744073709551615 raw_selector=18446744073709551584 selected=0 got=473732080125399627 expected=473732080125399627
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16327,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16327,field,raw_count,18446744073709551566
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16327,field,count,14
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16327,field,seed,18446744073709551615
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16327,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16327,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16327,field,got,473732080125399627
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16327,field,expected,473732080125399627
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16328,observation,text,comparison mode=9 raw_count=18446744073709551566 count=14 seed=11400714819323198485 raw_selector=18446744073709551584 selected=0 got=6765426608650516209 expected=6765426608650516209
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16328,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16328,field,raw_count,18446744073709551566
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16328,field,count,14
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16328,field,seed,11400714819323198485
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16328,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16328,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16328,field,got,6765426608650516209
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16328,field,expected,6765426608650516209
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16329,observation,text,comparison mode=9 raw_count=18446744073709551565 count=13 seed=0 raw_selector=18446744073709551584 selected=0 got=486953590478312655 expected=486953590478312655
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16329,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16329,field,raw_count,18446744073709551565
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16329,field,count,13
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16329,field,seed,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16329,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16329,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16329,field,got,486953590478312655
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16329,field,expected,486953590478312655
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16330,observation,text,comparison mode=9 raw_count=18446744073709551565 count=13 seed=1 raw_selector=18446744073709551584 selected=0 got=532436426658939090 expected=532436426658939090
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16330,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16330,field,raw_count,18446744073709551565
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16330,field,count,13
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16330,field,seed,1
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16330,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16330,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16330,field,got,532436426658939090
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16330,field,expected,532436426658939090
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16331,observation,text,comparison mode=9 raw_count=18446744073709551565 count=13 seed=18446744073709551615 raw_selector=18446744073709551584 selected=0 got=256156270558749008 expected=256156270558749008
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16331,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16331,field,raw_count,18446744073709551565
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16331,field,count,13
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16331,field,seed,18446744073709551615
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16331,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16331,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16331,field,got,256156270558749008
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16331,field,expected,256156270558749008
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16332,observation,text,comparison mode=9 raw_count=18446744073709551565 count=13 seed=11400714819323198485 raw_selector=18446744073709551584 selected=0 got=9572185549282993422 expected=9572185549282993422
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16332,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16332,field,raw_count,18446744073709551565
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16332,field,count,13
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16332,field,seed,11400714819323198485
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16332,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16332,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16332,field,got,9572185549282993422
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16332,field,expected,9572185549282993422
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16333,observation,text,comparison mode=9 raw_count=18446744073709551564 count=12 seed=0 raw_selector=18446744073709551584 selected=0 got=10625209623218073828 expected=10625209623218073828
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16333,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16333,field,raw_count,18446744073709551564
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16333,field,count,12
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16333,field,seed,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16333,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16333,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16333,field,got,10625209623218073828
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16333,field,expected,10625209623218073828
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16334,observation,text,comparison mode=9 raw_count=18446744073709551564 count=12 seed=1 raw_selector=18446744073709551584 selected=0 got=3161178409747994419 expected=3161178409747994419
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16334,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16334,field,raw_count,18446744073709551564
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16334,field,count,12
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16334,field,seed,1
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16334,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16334,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16334,field,got,3161178409747994419
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16334,field,expected,3161178409747994419
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16335,observation,text,comparison mode=9 raw_count=18446744073709551564 count=12 seed=18446744073709551615 raw_selector=18446744073709551584 selected=0 got=12187169204744005673 expected=12187169204744005673
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16335,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16335,field,raw_count,18446744073709551564
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16335,field,count,12
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16335,field,seed,18446744073709551615
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16335,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16335,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16335,field,got,12187169204744005673
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16335,field,expected,12187169204744005673
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16336,observation,text,comparison mode=9 raw_count=18446744073709551564 count=12 seed=11400714819323198485 raw_selector=18446744073709551584 selected=0 got=5914832983861303647 expected=5914832983861303647
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16336,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16336,field,raw_count,18446744073709551564
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16336,field,count,12
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16336,field,seed,11400714819323198485
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16336,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16336,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16336,field,got,5914832983861303647
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16336,field,expected,5914832983861303647
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16337,observation,text,comparison mode=9 raw_count=18446744073709551563 count=11 seed=0 raw_selector=18446744073709551584 selected=0 got=2884481926811911437 expected=2884481926811911437
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16337,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16337,field,raw_count,18446744073709551563
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16337,field,count,11
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16337,field,seed,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16337,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16337,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16337,field,got,2884481926811911437
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16337,field,expected,2884481926811911437
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16338,observation,text,comparison mode=9 raw_count=18446744073709551563 count=11 seed=1 raw_selector=18446744073709551584 selected=0 got=1107975724867856344 expected=1107975724867856344
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16338,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16338,field,raw_count,18446744073709551563
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16338,field,count,11
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16338,field,seed,1
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16338,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16338,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16338,field,got,1107975724867856344
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16338,field,expected,1107975724867856344
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16339,observation,text,comparison mode=9 raw_count=18446744073709551563 count=11 seed=18446744073709551615 raw_selector=18446744073709551584 selected=0 got=17038558409904653606 expected=17038558409904653606
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16339,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16339,field,raw_count,18446744073709551563
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16339,field,count,11
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16339,field,seed,18446744073709551615
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16339,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16339,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16339,field,got,17038558409904653606
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16339,field,expected,17038558409904653606
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16340,observation,text,comparison mode=9 raw_count=18446744073709551563 count=11 seed=11400714819323198485 raw_selector=18446744073709551584 selected=0 got=10849773269330310068 expected=10849773269330310068
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16340,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16340,field,raw_count,18446744073709551563
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16340,field,count,11
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16340,field,seed,11400714819323198485
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16340,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16340,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16340,field,got,10849773269330310068
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16340,field,expected,10849773269330310068
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16341,observation,text,comparison mode=9 raw_count=18446744073709551562 count=10 seed=0 raw_selector=18446744073709551584 selected=0 got=3395104740655227034 expected=3395104740655227034
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16341,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16341,field,raw_count,18446744073709551562
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16341,field,count,10
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16341,field,seed,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16341,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16341,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16341,field,got,3395104740655227034
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16341,field,expected,3395104740655227034
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16342,observation,text,comparison mode=9 raw_count=18446744073709551562 count=10 seed=1 raw_selector=18446744073709551584 selected=0 got=5424802406419066577 expected=5424802406419066577
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16342,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16342,field,raw_count,18446744073709551562
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16342,field,count,10
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16342,field,seed,1
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16342,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16342,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16342,field,got,5424802406419066577
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16342,field,expected,5424802406419066577
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16343,observation,text,comparison mode=9 raw_count=18446744073709551562 count=10 seed=18446744073709551615 raw_selector=18446744073709551584 selected=0 got=17114885036314495959 expected=17114885036314495959
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16343,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16343,field,raw_count,18446744073709551562
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16343,field,count,10
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16343,field,seed,18446744073709551615
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16343,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16343,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16343,field,got,17114885036314495959
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16343,field,expected,17114885036314495959
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16344,observation,text,comparison mode=9 raw_count=18446744073709551562 count=10 seed=11400714819323198485 raw_selector=18446744073709551584 selected=0 got=16774018748165917 expected=16774018748165917
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16344,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16344,field,raw_count,18446744073709551562
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16344,field,count,10
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16344,field,seed,11400714819323198485
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16344,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16344,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16344,field,got,16774018748165917
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16344,field,expected,16774018748165917
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16345,observation,text,comparison mode=9 raw_count=18446744073709551561 count=9 seed=0 raw_selector=18446744073709551584 selected=0 got=16056706812590803995 expected=16056706812590803995
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16345,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16345,field,raw_count,18446744073709551561
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16345,field,count,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16345,field,seed,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16345,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16345,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16345,field,got,16056706812590803995
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16345,field,expected,16056706812590803995
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16346,observation,text,comparison mode=9 raw_count=18446744073709551561 count=9 seed=1 raw_selector=18446744073709551584 selected=0 got=8301622682887562350 expected=8301622682887562350
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16346,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16346,field,raw_count,18446744073709551561
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16346,field,count,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16346,field,seed,1
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16346,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16346,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16346,field,got,8301622682887562350
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16346,field,expected,8301622682887562350
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16347,observation,text,comparison mode=9 raw_count=18446744073709551561 count=9 seed=18446744073709551615 raw_selector=18446744073709551584 selected=0 got=17724876333310183948 expected=17724876333310183948
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16347,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16347,field,raw_count,18446744073709551561
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16347,field,count,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16347,field,seed,18446744073709551615
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16347,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16347,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16347,field,got,17724876333310183948
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16347,field,expected,17724876333310183948
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16348,observation,text,comparison mode=9 raw_count=18446744073709551561 count=9 seed=11400714819323198485 raw_selector=18446744073709551584 selected=0 got=11544961600947338986 expected=11544961600947338986
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16348,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16348,field,raw_count,18446744073709551561
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16348,field,count,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16348,field,seed,11400714819323198485
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16348,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16348,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16348,field,got,11544961600947338986
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16348,field,expected,11544961600947338986
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16349,observation,text,comparison mode=9 raw_count=18446744073709551560 count=8 seed=0 raw_selector=18446744073709551584 selected=0 got=4913241928531730016 expected=4913241928531730016
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16349,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16349,field,raw_count,18446744073709551560
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16349,field,count,8
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16349,field,seed,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16349,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16349,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16349,field,got,4913241928531730016
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16349,field,expected,4913241928531730016
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16350,observation,text,comparison mode=9 raw_count=18446744073709551560 count=8 seed=1 raw_selector=18446744073709551584 selected=0 got=1691838031065472575 expected=1691838031065472575
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16350,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16350,field,raw_count,18446744073709551560
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16350,field,count,8
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16350,field,seed,1
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16350,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16350,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16350,field,got,1691838031065472575
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16350,field,expected,1691838031065472575
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16351,observation,text,comparison mode=9 raw_count=18446744073709551560 count=8 seed=18446744073709551615 raw_selector=18446744073709551584 selected=0 got=11806336900409155797 expected=11806336900409155797
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16351,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16351,field,raw_count,18446744073709551560
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16351,field,count,8
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16351,field,seed,18446744073709551615
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16351,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16351,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16351,field,got,11806336900409155797
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16351,field,expected,11806336900409155797
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16352,observation,text,comparison mode=9 raw_count=18446744073709551560 count=8 seed=11400714819323198485 raw_selector=18446744073709551584 selected=0 got=747119326348795819 expected=747119326348795819
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16352,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16352,field,raw_count,18446744073709551560
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16352,field,count,8
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16352,field,seed,11400714819323198485
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16352,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16352,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16352,field,got,747119326348795819
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16352,field,expected,747119326348795819
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16353,observation,text,comparison mode=9 raw_count=18446744073709551559 count=7 seed=0 raw_selector=18446744073709551584 selected=0 got=516271300170130809 expected=516271300170130809
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16353,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16353,field,raw_count,18446744073709551559
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16353,field,count,7
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16353,field,seed,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16353,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16353,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16353,field,got,516271300170130809
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16353,field,expected,516271300170130809
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16354,observation,text,comparison mode=9 raw_count=18446744073709551559 count=7 seed=1 raw_selector=18446744073709551584 selected=0 got=6336143561415078932 expected=6336143561415078932
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16354,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16354,field,raw_count,18446744073709551559
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16354,field,count,7
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16354,field,seed,1
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16354,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16354,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16354,field,got,6336143561415078932
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16354,field,expected,6336143561415078932
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16355,observation,text,comparison mode=9 raw_count=18446744073709551559 count=7 seed=18446744073709551615 raw_selector=18446744073709551584 selected=0 got=3640748996072685954 expected=3640748996072685954
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16355,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16355,field,raw_count,18446744073709551559
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16355,field,count,7
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16355,field,seed,18446744073709551615
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16355,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16355,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16355,field,got,3640748996072685954
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16355,field,expected,3640748996072685954
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16356,observation,text,comparison mode=9 raw_count=18446744073709551559 count=7 seed=11400714819323198485 raw_selector=18446744073709551584 selected=0 got=17615318091208485936 expected=17615318091208485936
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16356,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16356,field,raw_count,18446744073709551559
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16356,field,count,7
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16356,field,seed,11400714819323198485
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16356,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16356,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16356,field,got,17615318091208485936
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16356,field,expected,17615318091208485936
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16357,observation,text,comparison mode=9 raw_count=18446744073709551558 count=6 seed=0 raw_selector=18446744073709551584 selected=0 got=10033481998968550326 expected=10033481998968550326
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16357,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16357,field,raw_count,18446744073709551558
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16357,field,count,6
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16357,field,seed,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16357,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16357,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16357,field,got,10033481998968550326
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16357,field,expected,10033481998968550326
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16358,observation,text,comparison mode=9 raw_count=18446744073709551558 count=6 seed=1 raw_selector=18446744073709551584 selected=0 got=10199132441912932605 expected=10199132441912932605
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16358,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16358,field,raw_count,18446744073709551558
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16358,field,count,6
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16358,field,seed,1
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16358,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16358,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16358,field,got,10199132441912932605
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16358,field,expected,10199132441912932605
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16359,observation,text,comparison mode=9 raw_count=18446744073709551558 count=6 seed=18446744073709551615 raw_selector=18446744073709551584 selected=0 got=4486300437924257443 expected=4486300437924257443
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16359,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16359,field,raw_count,18446744073709551558
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16359,field,count,6
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16359,field,seed,18446744073709551615
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16359,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16359,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16359,field,got,4486300437924257443
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16359,field,expected,4486300437924257443
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16360,observation,text,comparison mode=9 raw_count=18446744073709551558 count=6 seed=11400714819323198485 raw_selector=18446744073709551584 selected=0 got=7177065996974212745 expected=7177065996974212745
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16360,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16360,field,raw_count,18446744073709551558
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16360,field,count,6
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16360,field,seed,11400714819323198485
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16360,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16360,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16360,field,got,7177065996974212745
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16360,field,expected,7177065996974212745
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16361,observation,text,comparison mode=9 raw_count=18446744073709551557 count=5 seed=0 raw_selector=18446744073709551584 selected=0 got=17754384209770586279 expected=17754384209770586279
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16361,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16361,field,raw_count,18446744073709551557
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16361,field,count,5
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16361,field,seed,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16361,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16361,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16361,field,got,17754384209770586279
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16361,field,expected,17754384209770586279
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16362,observation,text,comparison mode=9 raw_count=18446744073709551557 count=5 seed=1 raw_selector=18446744073709551584 selected=0 got=6523383914320402506 expected=6523383914320402506
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16362,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16362,field,raw_count,18446744073709551557
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16362,field,count,5
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16362,field,seed,1
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16362,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16362,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16362,field,got,6523383914320402506
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16362,field,expected,6523383914320402506
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16363,observation,text,comparison mode=9 raw_count=18446744073709551557 count=5 seed=18446744073709551615 raw_selector=18446744073709551584 selected=0 got=16743266241440522504 expected=16743266241440522504
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16363,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16363,field,raw_count,18446744073709551557
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16363,field,count,5
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16363,field,seed,18446744073709551615
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16363,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16363,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16363,field,got,16743266241440522504
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16363,field,expected,16743266241440522504
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16364,observation,text,comparison mode=9 raw_count=18446744073709551557 count=5 seed=11400714819323198485 raw_selector=18446744073709551584 selected=0 got=4417581299621094662 expected=4417581299621094662
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16364,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16364,field,raw_count,18446744073709551557
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16364,field,count,5
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16364,field,seed,11400714819323198485
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16364,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16364,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16364,field,got,4417581299621094662
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16364,field,expected,4417581299621094662
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16365,observation,text,comparison mode=9 raw_count=18446744073709551556 count=4 seed=0 raw_selector=18446744073709551584 selected=0 got=9983677474255244828 expected=9983677474255244828
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16365,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16365,field,raw_count,18446744073709551556
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16365,field,count,4
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16365,field,seed,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16365,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16365,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16365,field,got,9983677474255244828
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16365,field,expected,9983677474255244828
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16366,observation,text,comparison mode=9 raw_count=18446744073709551556 count=4 seed=1 raw_selector=18446744073709551584 selected=0 got=9686975734514689675 expected=9686975734514689675
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16366,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16366,field,raw_count,18446744073709551556
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16366,field,count,4
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16366,field,seed,1
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16366,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16366,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16366,field,got,9686975734514689675
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16366,field,expected,9686975734514689675
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16367,observation,text,comparison mode=9 raw_count=18446744073709551556 count=4 seed=18446744073709551615 raw_selector=18446744073709551584 selected=0 got=5554363736835961025 expected=5554363736835961025
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16367,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16367,field,raw_count,18446744073709551556
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16367,field,count,4
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16367,field,seed,18446744073709551615
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16367,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16367,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16367,field,got,5554363736835961025
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16367,field,expected,5554363736835961025
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16368,observation,text,comparison mode=9 raw_count=18446744073709551556 count=4 seed=11400714819323198485 raw_selector=18446744073709551584 selected=0 got=17140743512270656311 expected=17140743512270656311
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16368,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16368,field,raw_count,18446744073709551556
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16368,field,count,4
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16368,field,seed,11400714819323198485
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16368,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16368,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16368,field,got,17140743512270656311
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16368,field,expected,17140743512270656311
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16369,observation,text,comparison mode=9 raw_count=18446744073709551555 count=3 seed=0 raw_selector=18446744073709551584 selected=0 got=15958255731484721445 expected=15958255731484721445
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16369,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16369,field,raw_count,18446744073709551555
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16369,field,count,3
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16369,field,seed,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16369,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16369,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16369,field,got,15958255731484721445
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16369,field,expected,15958255731484721445
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16370,observation,text,comparison mode=9 raw_count=18446744073709551555 count=3 seed=1 raw_selector=18446744073709551584 selected=0 got=11346450400220018320 expected=11346450400220018320
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16370,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16370,field,raw_count,18446744073709551555
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16370,field,count,3
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16370,field,seed,1
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16370,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16370,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16370,field,got,11346450400220018320
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16370,field,expected,11346450400220018320
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16371,observation,text,comparison mode=9 raw_count=18446744073709551555 count=3 seed=18446744073709551615 raw_selector=18446744073709551584 selected=0 got=8404100670307951134 expected=8404100670307951134
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16371,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16371,field,raw_count,18446744073709551555
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16371,field,count,3
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16371,field,seed,18446744073709551615
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16371,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16371,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16371,field,got,8404100670307951134
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16371,field,expected,8404100670307951134
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16372,observation,text,comparison mode=9 raw_count=18446744073709551555 count=3 seed=11400714819323198485 raw_selector=18446744073709551584 selected=0 got=5263708829673912044 expected=5263708829673912044
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16372,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16372,field,raw_count,18446744073709551555
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16372,field,count,3
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16372,field,seed,11400714819323198485
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16372,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16372,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16372,field,got,5263708829673912044
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16372,field,expected,5263708829673912044
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16373,observation,text,comparison mode=9 raw_count=18446744073709551554 count=2 seed=0 raw_selector=18446744073709551584 selected=0 got=7210877059653672722 expected=7210877059653672722
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16373,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16373,field,raw_count,18446744073709551554
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16373,field,count,2
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16373,field,seed,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16373,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16373,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16373,field,got,7210877059653672722
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16373,field,expected,7210877059653672722
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16374,observation,text,comparison mode=9 raw_count=18446744073709551554 count=2 seed=1 raw_selector=18446744073709551584 selected=0 got=7210874289010197097 expected=7210874289010197097
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16374,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16374,field,raw_count,18446744073709551554
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16374,field,count,2
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16374,field,seed,1
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16374,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16374,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16374,field,got,7210874289010197097
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16374,field,expected,7210874289010197097
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16375,observation,text,comparison mode=9 raw_count=18446744073709551554 count=2 seed=18446744073709551615 raw_selector=18446744073709551584 selected=0 got=11239239583293789871 expected=11239239583293789871
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16375,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16375,field,raw_count,18446744073709551554
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16375,field,count,2
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16375,field,seed,18446744073709551615
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16375,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16375,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16375,field,got,11239239583293789871
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16375,field,expected,11239239583293789871
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16376,observation,text,comparison mode=9 raw_count=18446744073709551554 count=2 seed=11400714819323198485 raw_selector=18446744073709551584 selected=0 got=1687669940693301 expected=1687669940693301
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16376,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16376,field,raw_count,18446744073709551554
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16376,field,count,2
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16376,field,seed,11400714819323198485
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16376,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16376,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16376,field,got,1687669940693301
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16376,field,expected,1687669940693301
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16377,observation,text,comparison mode=9 raw_count=18446744073709551553 count=1 seed=0 raw_selector=18446744073709551584 selected=0 got=463454499809566323 expected=463454499809566323
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16377,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16377,field,raw_count,18446744073709551553
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16377,field,count,1
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16377,field,seed,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16377,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16377,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16377,field,got,463454499809566323
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16377,field,expected,463454499809566323
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16378,observation,text,comparison mode=9 raw_count=18446744073709551553 count=1 seed=1 raw_selector=18446744073709551584 selected=0 got=463454499807901798 expected=463454499807901798
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16378,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16378,field,raw_count,18446744073709551553
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16378,field,count,1
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16378,field,seed,1
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16378,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16378,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16378,field,got,463454499807901798
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16378,field,expected,463454499807901798
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16379,observation,text,comparison mode=9 raw_count=18446744073709551553 count=1 seed=18446744073709551615 raw_selector=18446744073709551584 selected=0 got=17983289575926129220 expected=17983289575926129220
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16379,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16379,field,raw_count,18446744073709551553
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16379,field,count,1
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16379,field,seed,18446744073709551615
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16379,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16379,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16379,field,got,17983289575926129220
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16379,field,expected,17983289575926129220
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16380,observation,text,comparison mode=9 raw_count=18446744073709551553 count=1 seed=11400714819323198485 raw_selector=18446744073709551584 selected=0 got=1013904226 expected=1013904226
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16380,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16380,field,raw_count,18446744073709551553
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16380,field,count,1
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16380,field,seed,11400714819323198485
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16380,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16380,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16380,field,got,1013904226
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16380,field,expected,1013904226
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16381,observation,text,comparison mode=9 raw_count=18446744073709551552 count=0 seed=0 raw_selector=18446744073709551584 selected=0 got=11400714819323198488 expected=11400714819323198488
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16381,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16381,field,raw_count,18446744073709551552
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16381,field,count,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16381,field,seed,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16381,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16381,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16381,field,got,11400714819323198488
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16381,field,expected,11400714819323198488
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16382,observation,text,comparison mode=9 raw_count=18446744073709551552 count=0 seed=1 raw_selector=18446744073709551584 selected=0 got=11400714819323198487 expected=11400714819323198487
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16382,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16382,field,raw_count,18446744073709551552
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16382,field,count,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16382,field,seed,1
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16382,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16382,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16382,field,got,11400714819323198487
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16382,field,expected,11400714819323198487
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16383,observation,text,comparison mode=9 raw_count=18446744073709551552 count=0 seed=18446744073709551615 raw_selector=18446744073709551584 selected=0 got=7046029254386353133 expected=7046029254386353133
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16383,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16383,field,raw_count,18446744073709551552
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16383,field,count,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16383,field,seed,18446744073709551615
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16383,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16383,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16383,field,got,7046029254386353133
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16383,field,expected,7046029254386353133
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16384,observation,text,comparison mode=9 raw_count=18446744073709551552 count=0 seed=11400714819323198485 raw_selector=18446744073709551584 selected=0 got=3 expected=3
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16384,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16384,field,raw_count,18446744073709551552
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16384,field,count,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16384,field,seed,11400714819323198485
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16384,field,raw_selector,18446744073709551584
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16384,field,selected,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16384,field,got,3
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16384,field,expected,3
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16385,observation,text,result mode=9 load_rc=0 errno=22 comparisons=16384 translated_slots=182 jit_bytes=1055
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16385,field,mode,9
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16385,field,load_rc,0
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16385,field,errno,22
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16385,field,comparisons,16384
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16385,field,translated_slots,182
+proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16385,field,jit_bytes,1055
