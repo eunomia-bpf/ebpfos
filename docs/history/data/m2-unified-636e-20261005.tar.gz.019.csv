@@ -1,0 +1,201 @@
+member,line_in_preview,record,key,value
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[731][4],"invalid kptr access, R1 type=scalar expected=ptr_page or untrusted_ptr_page"
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[732].length,5
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[732][0],vm_stat_account
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[732][1],0
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[732][2],other_verifier_or_interleaved
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[732][3],verifier
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[732][4],8: (7b) *(u64 *)(r1 +296) = r4
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[733].length,5
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[733][0],vm_unmapped_area
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[733][1],0
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[733][2],typed_container_offset
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[733][3],verifier
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[733][4],access beyond the end of member flags (mend:8) in struct vm_unmapped_area_info with off 0 size 56
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[734].length,5
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[734][0],vma_complete
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[734][1],0
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[734][2],native_kfunc_permission
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[734][3],verifier
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[734][4],calling kernel function vma_interval_tree_insert is not allowed
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[735].length,5
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[735][0],vma_expand
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[735][1],0
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[735][2],typed_container_offset
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[735][3],verifier
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[735][4],cannot access ptr member mm with moff 0 in struct vma_merge_struct with off 0 size 136
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[736].length,5
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[736][0],vma_interval_tree_augment_rotate
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[736][1],0
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[736][2],typed_container_offset
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[736][3],verifier
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[736][4],access beyond struct rb_node at off 24 size 8
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[737].length,5
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[737][0],vma_interval_tree_insert
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[737][1],0
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[737][2],typed_container_offset
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[737][3],verifier
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[737][4],access beyond struct rb_node at off 24 size 8
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[738].length,5
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[738][0],vma_interval_tree_insert_after
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[738][1],0
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[738][2],typed_container_offset
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[738][3],verifier
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[738][4],access beyond struct rb_node at off 24 size 8
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[739].length,5
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[739][0],vma_interval_tree_remove
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[739][1],0
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[739][2],bounds_or_loop
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[739][3],verifier
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[739][4],infinite loop detected at insn 23
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[740].length,5
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[740][0],vma_link
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[740][1],0
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[740][2],native_kfunc_permission
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[740][3],verifier
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[740][4],calling kernel function mas_preallocate is not allowed
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[741].length,5
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[741][0],vma_link_file
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[741][1],0
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[741][2],native_kfunc_permission
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[741][3],verifier
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[741][4],calling kernel function down_write is not allowed
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[742].length,5
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[742][0],vma_merge_new_range
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[742][1],0
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[742][2],other_verifier_or_interleaved
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[742][3],verifier
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[742][4],46: (63) *(u32 *)(r7 +112) = r1
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[743].length,5
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[743][0],vma_modify
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[743][1],0
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[743][2],other_verifier_or_interleaved
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[743][3],verifier
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[743][4],62: (63) *(u32 *)(r9 +112) = r1
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[744].length,5
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[744][0],vma_modify_flags
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[744][1],0
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[744][2],native_kfunc_permission
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[744][3],verifier
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[744][4],calling kernel function vma_modify is not allowed
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[745].length,5
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[745][0],vma_prepare
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[745][1],0
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[745][2],native_kfunc_permission
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[745][3],verifier
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[745][4],calling kernel function uprobe_munmap is not allowed
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[746].length,5
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[746][0],vma_set_page_prot
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[746][1],0
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[746][2],native_kfunc_permission
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[746][3],verifier
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[746][4],calling kernel function vma_wants_writenotify is not allowed
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[747].length,5
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[747][0],vma_shrink
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[747][1],0
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[747][2],other_verifier_or_interleaved
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[747][3],verifier
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[747][4],40: (7b) *(u64 *)(r6 +8) = r3
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[748].length,5
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[748][0],vma_wants_writenotify
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[748][1],0
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[748][2],native_kfunc_permission
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[748][3],verifier
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[748][4],calling kernel function vma_fs_can_writeback is not allowed
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[749].length,5
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[749][0],vms_complete_munmap_vmas
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[749][1],0
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[749][2],scalar_dereference
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[749][3],verifier
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[749][4],R4 invalid mem access 'scalar'
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[750].length,5
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[750][0],vms_gather_munmap_vmas
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[750][1],0
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[750][2],native_kfunc_permission
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[750][3],verifier
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[750][4],calling kernel function __split_vma is not allowed
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[751].length,5
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[751][0],vruntime_eligible
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[751][1],1
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[751][2],
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[751][3],verifier
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[751][4],
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[752].length,5
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[752][0],wait_consider_task
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[752][1],0
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[752][2],other_verifier_or_interleaved
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[752][3],verifier
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[752][4],74: (63) *(u32 *)(r7 +80) = r1
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[753].length,5
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[753][0],wait_for_space
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[753][1],0
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[753][2],scalar_dereference
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[753][3],verifier
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[753][4],R2 invalid mem access 'scalar'
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[754].length,5
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[754][0],wake_up_new_task
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[754][1],0
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[754][2],native_kfunc_permission
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[754][3],verifier
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[754][4],calling kernel function _raw_spin_lock_irqsave is not allowed
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[755].length,5
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[755][0],wakeup_preempt
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[755][1],0
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[755][2],native_kfunc_permission
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[755][3],verifier
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[755][4],calling kernel function wakeup_preempt_dl is not allowed
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[756].length,5
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[756][0],wakeup_preempt_fair
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[756][1],0
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[756][2],other_verifier_or_interleaved
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[756][3],verifier
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[756][4],178: (7b) *(u64 *)(r6 +264) = r1
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[757].length,5
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[757][0],wakeup_preempt_idle
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[757][1],0
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[757][2],native_kfunc_permission
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[757][3],verifier
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[757][4],calling kernel function __resched_curr is not allowed
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[758].length,5
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[758][0],woken_wake_function
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[758][1],0
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[758][2],other_verifier_or_interleaved
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[758][3],verifier
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[758][4],arg#3 reference type('UNKNOWN ') size cannot be determined: -22
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[759].length,5
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[759][0],workingset_activation
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[759][1],0
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[759][2],other_verifier_or_interleaved
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[759][3],verifier
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[759][4],"18: (db) r0 = atomic64_fetch_add((u64 *)(r1 +0), r0)"
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[760].length,5
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[760][0],would_dump
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[760][1],0
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[760][2],native_kfunc_permission
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[760][3],verifier
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[760][4],calling kernel function inode_permission is not allowed
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[761].length,5
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[761][0],xattr_resolve_name
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[761][1],0
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[761][2],other_verifier_or_interleaved
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[761][3],verifier
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[761][4],"invalid kptr access, R0 type=scalar expected=ptr_xattr_handler or untrusted_ptr_xattr_handler"
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[762].length,5
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[762][0],zap_other_threads
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[762][1],0
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[762][2],other_verifier_or_interleaved
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[762][3],verifier
+m2-unified-636e-20261005/stock-loads.tsv,0,json,small_rows[762][4],18: (63) *(u32 *)(r1 +112) = r9
+m2-unified-636e-20261005/whole-0.log,264,observation,text,indirect_candidates	__traceiter_x86_fpu_xstate_check_failed	263	388	type
+m2-unified-636e-20261005/whole-0.log,278,observation,text,indirect_candidates	__do_trace_x86_fpu_xstate_check_failed	277	740	static:__SCK__tp_func_x86_fpu_xstate_check_failed:type
+m2-unified-636e-20261005/whole-0.log,727,observation,text,indirect_candidates	hw_failure_emergency_action_func	726	161	type
+m2-unified-636e-20261005/whole-0.log,1564,observation,text,indirect_candidates	__traceiter_bpf_xdp_link_attach_failed	1563	388	type
+m2-unified-636e-20261005/whole-0.log,1805,observation,text,indirect_candidates	bpf_ebpfos_component_pointer_result	1804	807	type
+m2-unified-636e-20261005/whole-0.log,1807,observation,text,indirect_candidates	ebpfos_step_result_reset	1806	807	type
+m2-unified-636e-20261005/whole-0.log,2051,observation,text,indirect_candidates	__traceiter_mm_vmscan_kswapd_reclaim_fail	2050	35	type
+m2-unified-636e-20261005/whole-0.log,2061,observation,text,indirect_candidates	__do_trace_mm_vmscan_kswapd_reclaim_fail	2060	27	static:__SCK__tp_func_mm_vmscan_kswapd_reclaim_fail:type
+m2-unified-636e-20261005/whole-0.log,2087,observation,text,indirect_candidates	__traceiter_percpu_alloc_percpu_fail	2086	4	type
+m2-unified-636e-20261005/whole-0.log,2090,observation,text,indirect_candidates	__do_trace_percpu_alloc_percpu_fail	2089	2	static:__SCK__tp_func_percpu_alloc_percpu_fail:type
+m2-unified-636e-20261005/whole-0.log,2940,observation,text,indirect_candidates	tty_ldisc_failto	2939	2	struct.tty_ldisc_ops:2
+m2-unified-636e-20261005/whole-0.log,3619,observation,text,indirect_candidates	input_pass_values	3618	74	type
+m2-unified-636e-20261005/whole-0.log,3620,observation,text,indirect_candidates	input_pass_values	3619	74	type

@@ -1,0 +1,1345 @@
+member,line_in_preview,record,key,value
+m2-repin-983-20261005/r-a306-composed/guest.log,450198,observation,text,[333] FUNC schedule_tail type_id=330 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,450198,field,type_id,330
+m2-repin-983-20261005/r-a306-composed/guest.log,450204,observation,text,libbpf: failed to load object '/objects/4406__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,450231,observation,text,calling kernel function finish_task_switch is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,450579,observation,text,[90] FUNC select_collect type_id=86 Invalid arg#3
+m2-repin-983-20261005/r-a306-composed/guest.log,450579,field,type_id,86
+m2-repin-983-20261005/r-a306-composed/guest.log,450585,observation,text,libbpf: failed to load object '/objects/13330__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,452739,observation,text,[885] STRUCT ebpfos_indirect_result size=8 vlen=2
+m2-repin-983-20261005/r-a306-composed/guest.log,452739,field,size,8
+m2-repin-983-20261005/r-a306-composed/guest.log,452739,field,vlen,2
+m2-repin-983-20261005/r-a306-composed/guest.log,452913,observation,text,[118] FUNC __SCT__tp_func_emulate_vsyscall type_id=115 Invalid arg#1
+m2-repin-983-20261005/r-a306-composed/guest.log,452913,field,type_id,115
+m2-repin-983-20261005/r-a306-composed/guest.log,452919,observation,text,libbpf: failed to load object '/objects/18301__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,453555,observation,text,[118] FUNC serial8250_handle_irq type_id=115 Invalid arg#3
+m2-repin-983-20261005/r-a306-composed/guest.log,453555,field,type_id,115
+m2-repin-983-20261005/r-a306-composed/guest.log,453561,observation,text,libbpf: failed to load object '/objects/18302__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,455720,observation,text,[883] STRUCT ebpfos_indirect_result size=4 vlen=1
+m2-repin-983-20261005/r-a306-composed/guest.log,455720,field,size,4
+m2-repin-983-20261005/r-a306-composed/guest.log,455720,field,vlen,1
+m2-repin-983-20261005/r-a306-composed/guest.log,456034,observation,text,[118] FUNC __SCT__tp_func_pm_qos_update_request type_id=115 Invalid arg#1
+m2-repin-983-20261005/r-a306-composed/guest.log,456034,field,type_id,115
+m2-repin-983-20261005/r-a306-composed/guest.log,456040,observation,text,libbpf: failed to load object '/objects/18303__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,456387,observation,text,[154] STRUCT ebpfos_indirect_result size=8 vlen=2
+m2-repin-983-20261005/r-a306-composed/guest.log,456387,field,size,8
+m2-repin-983-20261005/r-a306-composed/guest.log,456387,field,vlen,2
+m2-repin-983-20261005/r-a306-composed/guest.log,458260,observation,text,[937] STRUCT ebpfos_indirect_result size=8 vlen=2
+m2-repin-983-20261005/r-a306-composed/guest.log,458260,field,size,8
+m2-repin-983-20261005/r-a306-composed/guest.log,458260,field,vlen,2
+m2-repin-983-20261005/r-a306-composed/guest.log,458456,observation,text,[155] FUNC __SCT__tp_func_local_timer_exit type_id=152 Invalid arg#1
+m2-repin-983-20261005/r-a306-composed/guest.log,458456,field,type_id,152
+m2-repin-983-20261005/r-a306-composed/guest.log,458462,observation,text,libbpf: failed to load object '/objects/18305__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,458834,observation,text,[54] FUNC set_cred_ucounts type_id=51 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,458834,field,type_id,51
+m2-repin-983-20261005/r-a306-composed/guest.log,458840,observation,text,libbpf: failed to load object '/objects/3997__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,458875,observation,text,calling kernel function alloc_ucounts is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,458889,observation,text,libbpf: failed to load object '/objects/13042__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,459266,observation,text,[157] STRUCT ebpfos_indirect_result size=8 vlen=2
+m2-repin-983-20261005/r-a306-composed/guest.log,459266,field,size,8
+m2-repin-983-20261005/r-a306-composed/guest.log,459266,field,vlen,2
+m2-repin-983-20261005/r-a306-composed/guest.log,459420,observation,text,[158] FUNC set_mm_exe_file type_id=155 Invalid arg#3
+m2-repin-983-20261005/r-a306-composed/guest.log,459420,field,type_id,155
+m2-repin-983-20261005/r-a306-composed/guest.log,459426,observation,text,libbpf: failed to load object '/objects/2734__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,462328,observation,text,[408] FUNC set_next_task_fair type_id=405 Invalid arg#4
+m2-repin-983-20261005/r-a306-composed/guest.log,462328,field,type_id,405
+m2-repin-983-20261005/r-a306-composed/guest.log,462334,observation,text,libbpf: failed to load object '/objects/4466__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,463705,observation,text,[406] STRUCT ebpfos_indirect_result size=4 vlen=1
+m2-repin-983-20261005/r-a306-composed/guest.log,463705,field,size,4
+m2-repin-983-20261005/r-a306-composed/guest.log,463705,field,vlen,1
+m2-repin-983-20261005/r-a306-composed/guest.log,464044,observation,text,[407] FUNC set_next_task_idle type_id=404 Invalid arg#4
+m2-repin-983-20261005/r-a306-composed/guest.log,464044,field,type_id,404
+m2-repin-983-20261005/r-a306-composed/guest.log,464050,observation,text,libbpf: failed to load object '/objects/4749__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,464085,observation,text,calling kernel function __update_idle_core is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,464099,observation,text,libbpf: failed to load object '/objects/6199__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,464119,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+m2-repin-983-20261005/r-a306-composed/guest.log,464132,observation,text,libbpf: failed to load object '/objects/747__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,464161,observation,text,libbpf: failed to load object '/objects/11994__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,464237,observation,text,libbpf: failed to load object '/objects/4492__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,464279,observation,text,libbpf: failed to load object '/objects/15009__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,464515,observation,text,[116] STRUCT ebpfos_indirect_result size=8 vlen=2
+m2-repin-983-20261005/r-a306-composed/guest.log,464515,field,size,8
+m2-repin-983-20261005/r-a306-composed/guest.log,464515,field,vlen,2
+m2-repin-983-20261005/r-a306-composed/guest.log,465154,observation,text,[117] FUNC setattr_prepare type_id=114 Invalid arg#4
+m2-repin-983-20261005/r-a306-composed/guest.log,465154,field,type_id,114
+m2-repin-983-20261005/r-a306-composed/guest.log,465160,observation,text,libbpf: failed to load object '/objects/13526__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,465203,observation,text,calling kernel function inode_newsize_ok is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,465483,observation,text,[124] STRUCT ebpfos_indirect_result size=8 vlen=2
+m2-repin-983-20261005/r-a306-composed/guest.log,465483,field,size,8
+m2-repin-983-20261005/r-a306-composed/guest.log,465483,field,vlen,2
+m2-repin-983-20261005/r-a306-composed/guest.log,465794,observation,text,[125] FUNC setattr_should_drop_sgid type_id=122 Invalid arg#3
+m2-repin-983-20261005/r-a306-composed/guest.log,465794,field,type_id,122
+m2-repin-983-20261005/r-a306-composed/guest.log,465800,observation,text,libbpf: failed to load object '/objects/13525__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,466740,observation,text,[123] FUNC setattr_should_drop_suidgid type_id=120 Invalid arg#3
+m2-repin-983-20261005/r-a306-composed/guest.log,466740,field,type_id,120
+m2-repin-983-20261005/r-a306-composed/guest.log,466746,observation,text,libbpf: failed to load object '/objects/13524__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,466785,observation,text,calling kernel function setattr_should_drop_sgid is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,467015,observation,text,[103] STRUCT ebpfos_indirect_result size=4 vlen=1
+m2-repin-983-20261005/r-a306-composed/guest.log,467015,field,size,4
+m2-repin-983-20261005/r-a306-composed/guest.log,467015,field,vlen,1
+m2-repin-983-20261005/r-a306-composed/guest.log,467127,observation,text,[104] FUNC setup_mnt type_id=101 Invalid arg#3
+m2-repin-983-20261005/r-a306-composed/guest.log,467127,field,type_id,101
+m2-repin-983-20261005/r-a306-composed/guest.log,467133,observation,text,libbpf: failed to load object '/objects/13621__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,467544,observation,text,[37] FUNC setup_new_exec type_id=34 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,467544,field,type_id,34
+m2-repin-983-20261005/r-a306-composed/guest.log,467550,observation,text,libbpf: failed to load object '/objects/13026__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,467590,observation,text,calling kernel function arch_pick_mmap_layout is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,469435,observation,text,[50] FUNC shmem_fault type_id=46 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,469435,field,type_id,46
+m2-repin-983-20261005/r-a306-composed/guest.log,469441,observation,text,libbpf: failed to load object '/objects/11394__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,469478,observation,text,calling kernel function shmem_falloc_wait is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,469492,observation,text,libbpf: failed to load object '/objects/11388__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,469631,observation,text,[65] STRUCT ebpfos_indirect_result size=16 vlen=2
+m2-repin-983-20261005/r-a306-composed/guest.log,469631,field,size,16
+m2-repin-983-20261005/r-a306-composed/guest.log,469631,field,vlen,2
+m2-repin-983-20261005/r-a306-composed/guest.log,471425,observation,text,[69] FUNC shmem_file_read_iter type_id=63 Invalid arg#3
+m2-repin-983-20261005/r-a306-composed/guest.log,471425,field,type_id,63
+m2-repin-983-20261005/r-a306-composed/guest.log,471431,observation,text,libbpf: failed to load object '/objects/11386__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,471537,observation,text,calling kernel function filemap_get_entry is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,471538,observation,text,processed 89 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+m2-repin-983-20261005/r-a306-composed/guest.log,471551,observation,text,libbpf: failed to load object '/objects/11390__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,471618,observation,text,R5 invalid mem access 'scalar'
+m2-repin-983-20261005/r-a306-composed/guest.log,471619,observation,text,processed 46 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+m2-repin-983-20261005/r-a306-composed/guest.log,471763,observation,text,[69] STRUCT ebpfos_indirect_result size=4 vlen=1
+m2-repin-983-20261005/r-a306-composed/guest.log,471763,field,size,4
+m2-repin-983-20261005/r-a306-composed/guest.log,471763,field,vlen,1
+m2-repin-983-20261005/r-a306-composed/guest.log,471782,observation,text,[70] FUNC shmem_free_fc type_id=67 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,471782,field,type_id,67
+m2-repin-983-20261005/r-a306-composed/guest.log,471788,observation,text,libbpf: failed to load object '/objects/11430__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,471836,observation,text,libbpf: failed to load object '/objects/11410__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,471873,observation,text,R6 is ptr_inode invalid negative access: off=-88
+m2-repin-983-20261005/r-a306-composed/guest.log,471873,field,off,-88
+m2-repin-983-20261005/r-a306-composed/guest.log,471874,observation,text,processed 20 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m2-repin-983-20261005/r-a306-composed/guest.log,472325,observation,text,[70] FUNC shmem_init_fs_context type_id=67 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,472325,field,type_id,67
+m2-repin-983-20261005/r-a306-composed/guest.log,472331,observation,text,libbpf: failed to load object '/objects/11429__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,472382,observation,text,libbpf: failed to load object '/objects/11449__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,473047,observation,text,[185] FUNC shmem_mmap_prepare type_id=182 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,473047,field,type_id,182
+m2-repin-983-20261005/r-a306-composed/guest.log,473053,observation,text,libbpf: failed to load object '/objects/11393__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,473086,observation,text,calling kernel function touch_atime is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,473352,observation,text,[70] FUNC shmem_parse_monolithic type_id=67 Invalid arg#3
+m2-repin-983-20261005/r-a306-composed/guest.log,473352,field,type_id,67
+m2-repin-983-20261005/r-a306-composed/guest.log,473358,observation,text,libbpf: failed to load object '/objects/11432__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,473395,observation,text,calling kernel function vfs_parse_monolithic_sep is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,473622,observation,text,[112] STRUCT fs_parse_result size=16 vlen=2
+m2-repin-983-20261005/r-a306-composed/guest.log,473622,field,size,16
+m2-repin-983-20261005/r-a306-composed/guest.log,473622,field,vlen,2
+m2-repin-983-20261005/r-a306-composed/guest.log,473865,observation,text,[231] STRUCT fs_parse_result size=16 vlen=2
+m2-repin-983-20261005/r-a306-composed/guest.log,473865,field,size,16
+m2-repin-983-20261005/r-a306-composed/guest.log,473865,field,vlen,2
+m2-repin-983-20261005/r-a306-composed/guest.log,474110,observation,text,[82] FUNC shmem_parse_one type_id=79 Invalid arg#3
+m2-repin-983-20261005/r-a306-composed/guest.log,474110,field,type_id,79
+m2-repin-983-20261005/r-a306-composed/guest.log,474116,observation,text,libbpf: failed to load object '/objects/11431__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,474624,observation,text,[210] STRUCT ebpfos_indirect_result size=8 vlen=2
+m2-repin-983-20261005/r-a306-composed/guest.log,474624,field,size,8
+m2-repin-983-20261005/r-a306-composed/guest.log,474624,field,vlen,2
+m2-repin-983-20261005/r-a306-composed/guest.log,474700,observation,text,[211] FUNC shmem_reserve_inode type_id=208 Invalid arg#3
+m2-repin-983-20261005/r-a306-composed/guest.log,474700,field,type_id,208
+m2-repin-983-20261005/r-a306-composed/guest.log,474706,observation,text,libbpf: failed to load object '/objects/11400__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,475110,observation,text,[87] FUNC shrink_dcache_tree type_id=84 Invalid arg#3
+m2-repin-983-20261005/r-a306-composed/guest.log,475110,field,type_id,84
+m2-repin-983-20261005/r-a306-composed/guest.log,475116,observation,text,libbpf: failed to load object '/objects/13328__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,475164,observation,text,calling kernel function d_walk is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,475165,observation,text,processed 38 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+m2-repin-983-20261005/r-a306-composed/guest.log,475405,observation,text,[25] FUNC shrink_dentry_list type_id=22 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,475405,field,type_id,22
+m2-repin-983-20261005/r-a306-composed/guest.log,475411,observation,text,libbpf: failed to load object '/objects/13316__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,475464,observation,text,processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+m2-repin-983-20261005/r-a306-composed/guest.log,475477,observation,text,libbpf: failed to load object '/objects/2771__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,475635,observation,text,"[68] FUNC_PROTO (anon) return=0 args=(2 failed, 12 ksig, 2 stepping, 69 (anon))"
+m2-repin-983-20261005/r-a306-composed/guest.log,475635,field,return,0
+m2-repin-983-20261005/r-a306-composed/guest.log,475635,field,args,(2
+m2-repin-983-20261005/r-a306-composed/guest.log,475637,observation,text,[70] STRUCT ebpfos_indirect_result size=4 vlen=1
+m2-repin-983-20261005/r-a306-composed/guest.log,475637,field,size,4
+m2-repin-983-20261005/r-a306-composed/guest.log,475637,field,vlen,1
+m2-repin-983-20261005/r-a306-composed/guest.log,475659,observation,text,[71] FUNC signal_setup_done type_id=68 Invalid arg#4
+m2-repin-983-20261005/r-a306-composed/guest.log,475659,field,type_id,68
+m2-repin-983-20261005/r-a306-composed/guest.log,475665,observation,text,libbpf: failed to load object '/objects/3234__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,475703,observation,text,calling kernel function force_sigsegv is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,477521,observation,text,[338] FUNC signal_wake_up_state type_id=335 Invalid arg#3
+m2-repin-983-20261005/r-a306-composed/guest.log,477521,field,type_id,335
+m2-repin-983-20261005/r-a306-composed/guest.log,477527,observation,text,libbpf: failed to load object '/objects/3165__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,478193,observation,text,[278] STRUCT ebpfos_indirect_result size=16 vlen=2
+m2-repin-983-20261005/r-a306-composed/guest.log,478193,field,size,16
+m2-repin-983-20261005/r-a306-composed/guest.log,478193,field,vlen,2
+m2-repin-983-20261005/r-a306-composed/guest.log,478553,observation,text,[280] FUNC simple_lookup type_id=221 Invalid arg#4
+m2-repin-983-20261005/r-a306-composed/guest.log,478553,field,type_id,221
+m2-repin-983-20261005/r-a306-composed/guest.log,478559,observation,text,libbpf: failed to load object '/objects/13902__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,479212,observation,text,[117] FUNC simple_setattr type_id=114 Invalid arg#4
+m2-repin-983-20261005/r-a306-composed/guest.log,479212,field,type_id,114
+m2-repin-983-20261005/r-a306-composed/guest.log,479218,observation,text,libbpf: failed to load object '/objects/13888__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,479257,observation,text,calling kernel function setattr_prepare is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,479369,observation,text,[47] FUNC special_mapping_close type_id=44 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,479369,field,type_id,44
+m2-repin-983-20261005/r-a306-composed/guest.log,479374,observation,text,processed 22 insns (limit 1000000) max_states_per_insn 1 total_states 2 peak_states 2 mark_read 0
+m2-repin-983-20261005/r-a306-composed/guest.log,479718,observation,text,[50] FUNC special_mapping_fault type_id=46 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,479718,field,type_id,46
+m2-repin-983-20261005/r-a306-composed/guest.log,479724,observation,text,libbpf: failed to load object '/objects/12105__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,479758,observation,text,calling kernel function vdso_fault is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,479772,observation,text,libbpf: failed to load object '/objects/14168__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,479826,observation,text,calling kernel function pipe_lock is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,479840,observation,text,libbpf: failed to load object '/objects/10918__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,479933,observation,text,"R8 is ptr_pipe_buffer invalid variable offset: off=24, var_off=(0x0; 0x3ffffffff8)"
+m2-repin-983-20261005/r-a306-composed/guest.log,479933,field,off,"24,"
+m2-repin-983-20261005/r-a306-composed/guest.log,479933,field,var_off,(0x0;
+m2-repin-983-20261005/r-a306-composed/guest.log,479934,observation,text,processed 57 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+m2-repin-983-20261005/r-a306-composed/guest.log,480508,observation,text,[258] STRUCT ebpfos_indirect_result size=4 vlen=1
+m2-repin-983-20261005/r-a306-composed/guest.log,480508,field,size,4
+m2-repin-983-20261005/r-a306-composed/guest.log,480508,field,vlen,1
+m2-repin-983-20261005/r-a306-composed/guest.log,481089,observation,text,[513] STRUCT ebpfos_indirect_result size=4 vlen=1
+m2-repin-983-20261005/r-a306-composed/guest.log,481089,field,size,4
+m2-repin-983-20261005/r-a306-composed/guest.log,481089,field,vlen,1
+m2-repin-983-20261005/r-a306-composed/guest.log,481149,observation,text,[544] STRUCT ebpfos_indirect_result size=4 vlen=1
+m2-repin-983-20261005/r-a306-composed/guest.log,481149,field,size,4
+m2-repin-983-20261005/r-a306-composed/guest.log,481149,field,vlen,1
+m2-repin-983-20261005/r-a306-composed/guest.log,481208,observation,text,[574] STRUCT ebpfos_indirect_result size=4 vlen=1
+m2-repin-983-20261005/r-a306-composed/guest.log,481208,field,size,4
+m2-repin-983-20261005/r-a306-composed/guest.log,481208,field,vlen,1
+m2-repin-983-20261005/r-a306-composed/guest.log,481213,observation,text,[578] STRUCT ebpfos_indirect_result size=8 vlen=2
+m2-repin-983-20261005/r-a306-composed/guest.log,481213,field,size,8
+m2-repin-983-20261005/r-a306-composed/guest.log,481213,field,vlen,2
+m2-repin-983-20261005/r-a306-composed/guest.log,483546,observation,text,[1346] FUNC __probestub_bpf_xdp_link_attach_failed type_id=1345
+m2-repin-983-20261005/r-a306-composed/guest.log,483546,field,type_id,1345
+m2-repin-983-20261005/r-a306-composed/guest.log,483670,observation,text,[1470] FUNC __probestub_x86_fpu_xstate_check_failed type_id=1469
+m2-repin-983-20261005/r-a306-composed/guest.log,483670,field,type_id,1469
+m2-repin-983-20261005/r-a306-composed/guest.log,485511,observation,text,[2203] FUNC perf_trace_bpf_xdp_link_attach_failed type_id=2202
+m2-repin-983-20261005/r-a306-composed/guest.log,485511,field,type_id,2202
+m2-repin-983-20261005/r-a306-composed/guest.log,486363,observation,text,[2541] FUNC trace_event_raw_event_bpf_xdp_link_attach_failed type_id=2540
+m2-repin-983-20261005/r-a306-composed/guest.log,486363,field,type_id,2540
+m2-repin-983-20261005/r-a306-composed/guest.log,486608,observation,text,[2694] STRUCT ebpfos_indirect_result size=4 vlen=1
+m2-repin-983-20261005/r-a306-composed/guest.log,486608,field,size,4
+m2-repin-983-20261005/r-a306-composed/guest.log,486608,field,vlen,1
+m2-repin-983-20261005/r-a306-composed/guest.log,486674,observation,text,[2728] STRUCT ebpfos_indirect_result size=4 vlen=1
+m2-repin-983-20261005/r-a306-composed/guest.log,486674,field,size,4
+m2-repin-983-20261005/r-a306-composed/guest.log,486674,field,vlen,1
+m2-repin-983-20261005/r-a306-composed/guest.log,486727,observation,text,[2752] STRUCT ebpfos_indirect_result size=4 vlen=1
+m2-repin-983-20261005/r-a306-composed/guest.log,486727,field,size,4
+m2-repin-983-20261005/r-a306-composed/guest.log,486727,field,vlen,1
+m2-repin-983-20261005/r-a306-composed/guest.log,486734,observation,text,[2758] STRUCT ebpfos_indirect_result size=4 vlen=1
+m2-repin-983-20261005/r-a306-composed/guest.log,486734,field,size,4
+m2-repin-983-20261005/r-a306-composed/guest.log,486734,field,vlen,1
+m2-repin-983-20261005/r-a306-composed/guest.log,487357,observation,text,[259] FUNC __mmput type_id=256 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,487357,field,type_id,256
+m2-repin-983-20261005/r-a306-composed/guest.log,487363,observation,text,libbpf: failed to load object '/objects/14159__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,489841,observation,text,[340] FUNC start_dl_timer type_id=337 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,489841,field,type_id,337
+m2-repin-983-20261005/r-a306-composed/guest.log,489847,observation,text,libbpf: failed to load object '/objects/4659__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,489869,observation,text,R7 is ptr_sched_dl_entity invalid negative access: off=-412
+m2-repin-983-20261005/r-a306-composed/guest.log,489869,field,off,-412
+m2-repin-983-20261005/r-a306-composed/guest.log,489950,observation,text,[41] STRUCT ebpfos_indirect_result size=4 vlen=1
+m2-repin-983-20261005/r-a306-composed/guest.log,489950,field,size,4
+m2-repin-983-20261005/r-a306-composed/guest.log,489950,field,vlen,1
+m2-repin-983-20261005/r-a306-composed/guest.log,490215,observation,text,timeout type_id=47 bits_offset=128
+m2-repin-983-20261005/r-a306-composed/guest.log,490215,field,type_id,47
+m2-repin-983-20261005/r-a306-composed/guest.log,490215,field,bits_offset,128
+m2-repin-983-20261005/r-a306-composed/guest.log,490601,observation,text,[42] FUNC swake_up_locked type_id=39 Invalid arg#3
+m2-repin-983-20261005/r-a306-composed/guest.log,490601,field,type_id,39
+m2-repin-983-20261005/r-a306-composed/guest.log,490607,observation,text,libbpf: failed to load object '/objects/4782__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,490634,observation,text,R9 is ptr_list_head invalid negative access: off=-8
+m2-repin-983-20261005/r-a306-composed/guest.log,490634,field,off,-8
+m2-repin-983-20261005/r-a306-composed/guest.log,490780,observation,text,[42] FUNC swake_up_one type_id=39 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,490780,field,type_id,39
+m2-repin-983-20261005/r-a306-composed/guest.log,490786,observation,text,libbpf: failed to load object '/objects/4781__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,491961,observation,text,[344] STRUCT ebpfos_indirect_result size=4 vlen=1
+m2-repin-983-20261005/r-a306-composed/guest.log,491961,field,size,4
+m2-repin-983-20261005/r-a306-composed/guest.log,491961,field,vlen,1
+m2-repin-983-20261005/r-a306-composed/guest.log,492080,observation,text,[345] FUNC switch_task_namespaces type_id=342 Invalid arg#3
+m2-repin-983-20261005/r-a306-composed/guest.log,492080,field,type_id,342
+m2-repin-983-20261005/r-a306-composed/guest.log,492086,observation,text,libbpf: failed to load object '/objects/3906__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,492118,observation,text,calling kernel function nsproxy_ns_active_get is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,493368,observation,text,[338] FUNC task_clear_jobctl_pending type_id=335 Invalid arg#3
+m2-repin-983-20261005/r-a306-composed/guest.log,493368,field,type_id,335
+m2-repin-983-20261005/r-a306-composed/guest.log,493374,observation,text,libbpf: failed to load object '/objects/3173__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,495431,observation,text,[337] FUNC task_dead_fair type_id=334 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,495431,field,type_id,334
+m2-repin-983-20261005/r-a306-composed/guest.log,495437,observation,text,libbpf: failed to load object '/objects/4474__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,495473,observation,text,calling kernel function _task_rq_lock is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,496230,observation,text,[249] FUNC task_dump_owner type_id=246 Invalid arg#5
+m2-repin-983-20261005/r-a306-composed/guest.log,496230,field,type_id,246
+m2-repin-983-20261005/r-a306-composed/guest.log,496236,observation,text,libbpf: failed to load object '/objects/14530__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,498104,observation,text,[337] FUNC task_fork_fair type_id=334 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,498104,field,type_id,334
+m2-repin-983-20261005/r-a306-composed/guest.log,498110,observation,text,libbpf: failed to load object '/objects/4473__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,498137,observation,text,calling kernel function set_task_max_allowed_capacity is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,500985,observation,text,[408] FUNC task_tick_fair type_id=405 Invalid arg#4
+m2-repin-983-20261005/r-a306-composed/guest.log,500985,field,type_id,405
+m2-repin-983-20261005/r-a306-composed/guest.log,500991,observation,text,libbpf: failed to load object '/objects/4472__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,503521,observation,text,[635] FUNC task_tick_idle type_id=404 Invalid arg#4
+m2-repin-983-20261005/r-a306-composed/guest.log,503521,field,type_id,404
+m2-repin-983-20261005/r-a306-composed/guest.log,503527,observation,text,libbpf: failed to load object '/objects/4751__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,504253,observation,text,[255] STRUCT ebpfos_indirect_result size=8 vlen=2
+m2-repin-983-20261005/r-a306-composed/guest.log,504253,field,size,8
+m2-repin-983-20261005/r-a306-composed/guest.log,504253,field,vlen,2
+m2-repin-983-20261005/r-a306-composed/guest.log,505453,observation,text,[256] FUNC task_work_add type_id=253 Invalid arg#4
+m2-repin-983-20261005/r-a306-composed/guest.log,505453,field,type_id,253
+m2-repin-983-20261005/r-a306-composed/guest.log,505459,observation,text,libbpf: failed to load object '/objects/3580__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,506003,observation,text,[163] FUNC tear_down_vmas type_id=160 Invalid arg#5
+m2-repin-983-20261005/r-a306-composed/guest.log,506003,field,type_id,160
+m2-repin-983-20261005/r-a306-composed/guest.log,506009,observation,text,libbpf: failed to load object '/objects/12097__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,506426,observation,text,[57] FUNC terminate_walk type_id=54 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,506426,field,type_id,54
+m2-repin-983-20261005/r-a306-composed/guest.log,506432,observation,text,libbpf: failed to load object '/objects/13125__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,506480,observation,text,calling kernel function drop_links is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,508333,observation,text,[338] FUNC thread_group_cputime type_id=335 Invalid arg#3
+m2-repin-983-20261005/r-a306-composed/guest.log,508333,field,type_id,335
+m2-repin-983-20261005/r-a306-composed/guest.log,508339,observation,text,libbpf: failed to load object '/objects/4685__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,508374,observation,text,calling kernel function task_sched_runtime is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,508474,observation,text,[27] FUNC thread_stack_free_rcu type_id=24 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,508474,field,type_id,24
+m2-repin-983-20261005/r-a306-composed/guest.log,508480,observation,text,libbpf: failed to load object '/objects/2724__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,508633,observation,text,[58] STRUCT ebpfos_indirect_result size=4 vlen=1
+m2-repin-983-20261005/r-a306-composed/guest.log,508633,field,size,4
+m2-repin-983-20261005/r-a306-composed/guest.log,508633,field,vlen,1
+m2-repin-983-20261005/r-a306-composed/guest.log,508745,observation,text,[59] FUNC tick_handle_periodic type_id=56 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,508745,field,type_id,56
+m2-repin-983-20261005/r-a306-composed/guest.log,508751,observation,text,libbpf: failed to load object '/objects/6591__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,508979,observation,text,[22] FUNC tick_periodic type_id=19 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,508979,field,type_id,19
+m2-repin-983-20261005/r-a306-composed/guest.log,508985,observation,text,libbpf: failed to load object '/objects/6592__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,509173,observation,text,[66] STRUCT ebpfos_indirect_result size=4 vlen=1
+m2-repin-983-20261005/r-a306-composed/guest.log,509173,field,size,4
+m2-repin-983-20261005/r-a306-composed/guest.log,509173,field,vlen,1
+m2-repin-983-20261005/r-a306-composed/guest.log,509296,observation,text,[67] FUNC tlb_finish_mmu type_id=64 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,509296,field,type_id,64
+m2-repin-983-20261005/r-a306-composed/guest.log,509302,observation,text,libbpf: failed to load object '/objects/12128__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,509833,observation,text,[67] FUNC tlb_flush_mmu type_id=64 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,509833,field,type_id,64
+m2-repin-983-20261005/r-a306-composed/guest.log,509839,observation,text,libbpf: failed to load object '/objects/12123__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,509912,observation,text,processed 57 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+m2-repin-983-20261005/r-a306-composed/guest.log,510407,observation,text,[67] FUNC tlb_remove_table type_id=64 Invalid arg#3
+m2-repin-983-20261005/r-a306-composed/guest.log,510407,field,type_id,64
+m2-repin-983-20261005/r-a306-composed/guest.log,510413,observation,text,libbpf: failed to load object '/objects/12119__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,510452,observation,text,calling kernel function get_free_pages_noprof is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,510533,observation,text,kswapd_failures type_id=67 bits_offset=31424
+m2-repin-983-20261005/r-a306-composed/guest.log,510533,field,type_id,67
+m2-repin-983-20261005/r-a306-composed/guest.log,510533,field,bits_offset,31424
+m2-repin-983-20261005/r-a306-composed/guest.log,510815,observation,text,kswapd_failures type_id=161 bits_offset=31424
+m2-repin-983-20261005/r-a306-composed/guest.log,510815,field,type_id,161
+m2-repin-983-20261005/r-a306-composed/guest.log,510815,field,bits_offset,31424
+m2-repin-983-20261005/r-a306-composed/guest.log,510974,observation,text,[27] FUNC tlb_remove_table_rcu type_id=24 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,510974,field,type_id,24
+m2-repin-983-20261005/r-a306-composed/guest.log,510980,observation,text,libbpf: failed to load object '/objects/12122__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,511423,observation,text,[67] FUNC tlb_table_flush type_id=64 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,511423,field,type_id,64
+m2-repin-983-20261005/r-a306-composed/guest.log,511429,observation,text,libbpf: failed to load object '/objects/12121__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,511505,observation,text,processed 60 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+m2-repin-983-20261005/r-a306-composed/guest.log,511820,observation,text,[85] FUNC to_shrink_list type_id=82 Invalid arg#3
+m2-repin-983-20261005/r-a306-composed/guest.log,511820,field,type_id,82
+m2-repin-983-20261005/r-a306-composed/guest.log,511826,observation,text,libbpf: failed to load object '/objects/13333__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,511863,observation,text,calling kernel function d_lru_del is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,512237,observation,text,[25] FUNC touch_atime type_id=22 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,512237,field,type_id,22
+m2-repin-983-20261005/r-a306-composed/guest.log,512243,observation,text,libbpf: failed to load object '/objects/13434__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,512274,observation,text,calling kernel function atime_needs_update is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,512565,observation,text,[123] STRUCT ebpfos_indirect_result size=8 vlen=2
+m2-repin-983-20261005/r-a306-composed/guest.log,512565,field,size,8
+m2-repin-983-20261005/r-a306-composed/guest.log,512565,field,vlen,2
+m2-repin-983-20261005/r-a306-composed/guest.log,512836,observation,text,[124] FUNC tracefs_permission type_id=121 Invalid arg#4
+m2-repin-983-20261005/r-a306-composed/guest.log,512836,field,type_id,121
+m2-repin-983-20261005/r-a306-composed/guest.log,512842,observation,text,libbpf: failed to load object '/objects/15006__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,512877,observation,text,calling kernel function set_tracefs_inode_owner is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,513307,observation,text,[117] FUNC tracefs_setattr type_id=114 Invalid arg#4
+m2-repin-983-20261005/r-a306-composed/guest.log,513307,field,type_id,114
+m2-repin-983-20261005/r-a306-composed/guest.log,513313,observation,text,libbpf: failed to load object '/objects/15007__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,513471,observation,text,[64] STRUCT ebpfos_indirect_result size=4 vlen=1
+m2-repin-983-20261005/r-a306-composed/guest.log,513471,field,size,4
+m2-repin-983-20261005/r-a306-composed/guest.log,513471,field,vlen,1
+m2-repin-983-20261005/r-a306-composed/guest.log,513599,observation,text,[65] FUNC truncate_inode_pages_final type_id=62 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,513599,field,type_id,62
+m2-repin-983-20261005/r-a306-composed/guest.log,513605,observation,text,libbpf: failed to load object '/objects/11206__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,514002,observation,text,[118] FUNC truncate_pagecache type_id=115 Invalid arg#3
+m2-repin-983-20261005/r-a306-composed/guest.log,514002,field,type_id,115
+m2-repin-983-20261005/r-a306-composed/guest.log,514008,observation,text,libbpf: failed to load object '/objects/11200__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,514047,observation,text,calling kernel function unmap_mapping_pages is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,514565,observation,text,[118] FUNC truncate_setsize type_id=115 Invalid arg#3
+m2-repin-983-20261005/r-a306-composed/guest.log,514565,field,type_id,115
+m2-repin-983-20261005/r-a306-composed/guest.log,514571,observation,text,libbpf: failed to load object '/objects/11198__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,514809,observation,text,kswapd_failures type_id=114 bits_offset=31424
+m2-repin-983-20261005/r-a306-composed/guest.log,514809,field,type_id,114
+m2-repin-983-20261005/r-a306-composed/guest.log,514809,field,bits_offset,31424
+m2-repin-983-20261005/r-a306-composed/guest.log,515027,observation,text,kswapd_failures type_id=176 bits_offset=31424
+m2-repin-983-20261005/r-a306-composed/guest.log,515027,field,type_id,176
+m2-repin-983-20261005/r-a306-composed/guest.log,515027,field,bits_offset,31424
+m2-repin-983-20261005/r-a306-composed/guest.log,515183,observation,text,[82] FUNC try_grab_folio type_id=79 Invalid arg#4
+m2-repin-983-20261005/r-a306-composed/guest.log,515183,field,type_id,79
+m2-repin-983-20261005/r-a306-composed/guest.log,515189,observation,text,libbpf: failed to load object '/objects/11878__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,515233,observation,text,libbpf: failed to load object '/objects/2723__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,515502,observation,text,[59] FUNC try_to_unlazy type_id=56 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,515502,field,type_id,56
+m2-repin-983-20261005/r-a306-composed/guest.log,515508,observation,text,libbpf: failed to load object '/objects/13127__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,517628,observation,text,[732] STRUCT ebpfos_indirect_result size=4 vlen=1
+m2-repin-983-20261005/r-a306-composed/guest.log,517628,field,size,4
+m2-repin-983-20261005/r-a306-composed/guest.log,517628,field,vlen,1
+m2-repin-983-20261005/r-a306-composed/guest.log,518340,observation,text,[972] FUNC __bpf_trace_bpf_xdp_link_attach_failed type_id=971
+m2-repin-983-20261005/r-a306-composed/guest.log,518340,field,type_id,971
+m2-repin-983-20261005/r-a306-composed/guest.log,519830,observation,text,[1462] FUNC __probestub_bpf_xdp_link_attach_failed type_id=1461
+m2-repin-983-20261005/r-a306-composed/guest.log,519830,field,type_id,1461
+m2-repin-983-20261005/r-a306-composed/guest.log,519954,observation,text,[1586] FUNC __probestub_x86_fpu_xstate_check_failed type_id=1585
+m2-repin-983-20261005/r-a306-composed/guest.log,519954,field,type_id,1585
+m2-repin-983-20261005/r-a306-composed/guest.log,521830,observation,text,[2332] FUNC perf_trace_bpf_xdp_link_attach_failed type_id=2331
+m2-repin-983-20261005/r-a306-composed/guest.log,521830,field,type_id,2331
+m2-repin-983-20261005/r-a306-composed/guest.log,522680,observation,text,[2668] FUNC trace_event_raw_event_bpf_xdp_link_attach_failed type_id=2667
+m2-repin-983-20261005/r-a306-composed/guest.log,522680,field,type_id,2667
+m2-repin-983-20261005/r-a306-composed/guest.log,522879,observation,text,[2803] STRUCT ebpfos_indirect_result size=4 vlen=1
+m2-repin-983-20261005/r-a306-composed/guest.log,522879,field,size,4
+m2-repin-983-20261005/r-a306-composed/guest.log,522879,field,vlen,1
+m2-repin-983-20261005/r-a306-composed/guest.log,523014,observation,text,[2865] STRUCT ebpfos_indirect_result size=4 vlen=1
+m2-repin-983-20261005/r-a306-composed/guest.log,523014,field,size,4
+m2-repin-983-20261005/r-a306-composed/guest.log,523014,field,vlen,1
+m2-repin-983-20261005/r-a306-composed/guest.log,523074,observation,text,[2896] STRUCT ebpfos_indirect_result size=4 vlen=1
+m2-repin-983-20261005/r-a306-composed/guest.log,523074,field,size,4
+m2-repin-983-20261005/r-a306-composed/guest.log,523074,field,vlen,1
+m2-repin-983-20261005/r-a306-composed/guest.log,523132,observation,text,[2925] STRUCT ebpfos_indirect_result size=4 vlen=1
+m2-repin-983-20261005/r-a306-composed/guest.log,523132,field,size,4
+m2-repin-983-20261005/r-a306-composed/guest.log,523132,field,vlen,1
+m2-repin-983-20261005/r-a306-composed/guest.log,523233,observation,text,[2969] STRUCT ebpfos_indirect_result size=4 vlen=1
+m2-repin-983-20261005/r-a306-composed/guest.log,523233,field,size,4
+m2-repin-983-20261005/r-a306-composed/guest.log,523233,field,vlen,1
+m2-repin-983-20261005/r-a306-composed/guest.log,523299,observation,text,[3003] STRUCT ebpfos_indirect_result size=4 vlen=1
+m2-repin-983-20261005/r-a306-composed/guest.log,523299,field,size,4
+m2-repin-983-20261005/r-a306-composed/guest.log,523299,field,vlen,1
+m2-repin-983-20261005/r-a306-composed/guest.log,523352,observation,text,[3027] STRUCT ebpfos_indirect_result size=4 vlen=1
+m2-repin-983-20261005/r-a306-composed/guest.log,523352,field,size,4
+m2-repin-983-20261005/r-a306-composed/guest.log,523352,field,vlen,1
+m2-repin-983-20261005/r-a306-composed/guest.log,523359,observation,text,[3033] STRUCT ebpfos_indirect_result size=4 vlen=1
+m2-repin-983-20261005/r-a306-composed/guest.log,523359,field,size,4
+m2-repin-983-20261005/r-a306-composed/guest.log,523359,field,vlen,1
+m2-repin-983-20261005/r-a306-composed/guest.log,525282,observation,text,libbpf: failed to load object '/objects/4309__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,528959,observation,text,[337] FUNC ttwu_queue_wakelist type_id=334 Invalid arg#4
+m2-repin-983-20261005/r-a306-composed/guest.log,528959,field,type_id,334
+m2-repin-983-20261005/r-a306-composed/guest.log,528965,observation,text,libbpf: failed to load object '/objects/4306__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,529004,observation,text,"R3 is ptr_cpumask invalid variable offset: off=0, var_off=(0x0; 0x1ffffff8)"
+m2-repin-983-20261005/r-a306-composed/guest.log,529004,field,off,"0,"
+m2-repin-983-20261005/r-a306-composed/guest.log,529004,field,var_off,(0x0;
+m2-repin-983-20261005/r-a306-composed/guest.log,529427,observation,text,[93] FUNC tty_kref_put type_id=90 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,529427,field,type_id,90
+m2-repin-983-20261005/r-a306-composed/guest.log,529433,observation,text,libbpf: failed to load object '/objects/17578__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,529835,observation,text,[155] FUNC bpf_ebpfos_component_pointer_result type_id=150
+m2-repin-983-20261005/r-a306-composed/guest.log,529835,field,type_id,150
+m2-repin-983-20261005/r-a306-composed/guest.log,529977,observation,text,[203] STRUCT ebpfos_indirect_result size=16 vlen=2
+m2-repin-983-20261005/r-a306-composed/guest.log,529977,field,size,16
+m2-repin-983-20261005/r-a306-composed/guest.log,529977,field,vlen,2
+m2-repin-983-20261005/r-a306-composed/guest.log,530050,observation,text,[204] FUNC tty_ldisc_ref_wait type_id=201 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,530050,field,type_id,201
+m2-repin-983-20261005/r-a306-composed/guest.log,530056,observation,text,libbpf: failed to load object '/objects/17724__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,530103,observation,text,calling kernel function ldsem_down_read is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,530307,observation,text,[94] STRUCT ebpfos_indirect_result size=4 vlen=1
+m2-repin-983-20261005/r-a306-composed/guest.log,530307,field,size,4
+m2-repin-983-20261005/r-a306-composed/guest.log,530307,field,vlen,1
+m2-repin-983-20261005/r-a306-composed/guest.log,530572,observation,text,[95] FUNC tty_port_default_wakeup type_id=92 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,530572,field,type_id,92
+m2-repin-983-20261005/r-a306-composed/guest.log,530578,observation,text,libbpf: failed to load object '/objects/17778__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,530611,observation,text,calling kernel function tty_port_tty_get is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,531206,observation,text,[235] FUNC bpf_ebpfos_component_pointer_result type_id=230
+m2-repin-983-20261005/r-a306-composed/guest.log,531206,field,type_id,230
+m2-repin-983-20261005/r-a306-composed/guest.log,531339,observation,text,[284] STRUCT ebpfos_indirect_result size=16 vlen=2
+m2-repin-983-20261005/r-a306-composed/guest.log,531339,field,size,16
+m2-repin-983-20261005/r-a306-composed/guest.log,531339,field,vlen,2
+m2-repin-983-20261005/r-a306-composed/guest.log,531397,observation,text,[285] FUNC tty_port_tty_get type_id=282 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,531397,field,type_id,282
+m2-repin-983-20261005/r-a306-composed/guest.log,531403,observation,text,libbpf: failed to load object '/objects/17763__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,531807,observation,text,[93] FUNC tty_update_time type_id=90 Invalid arg#3
+m2-repin-983-20261005/r-a306-composed/guest.log,531807,field,type_id,90
+m2-repin-983-20261005/r-a306-composed/guest.log,531813,observation,text,libbpf: failed to load object '/objects/17597__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,532330,observation,text,[93] FUNC tty_wakeup type_id=90 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,532330,field,type_id,90
+m2-repin-983-20261005/r-a306-composed/guest.log,532336,observation,text,libbpf: failed to load object '/objects/17571__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,532372,observation,text,calling kernel function tty_ldisc_ref is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,532646,observation,text,[93] FUNC tty_write_lock type_id=90 Invalid arg#3
+m2-repin-983-20261005/r-a306-composed/guest.log,532646,field,type_id,90
+m2-repin-983-20261005/r-a306-composed/guest.log,532652,observation,text,libbpf: failed to load object '/objects/17596__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,532688,observation,text,calling kernel function mutex_trylock is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,533084,observation,text,[93] FUNC uart_flush_chars type_id=90 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,533084,field,type_id,90
+m2-repin-983-20261005/r-a306-composed/guest.log,533090,observation,text,libbpf: failed to load object '/objects/18141__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,533123,observation,text,calling kernel function uart_start is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,533696,observation,text,[93] FUNC uart_start type_id=90 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,533696,field,type_id,90
+m2-repin-983-20261005/r-a306-composed/guest.log,533702,observation,text,libbpf: failed to load object '/objects/18149__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,534151,observation,text,[93] FUNC uart_write_room type_id=90 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,534151,field,type_id,90
+m2-repin-983-20261005/r-a306-composed/guest.log,534157,observation,text,libbpf: failed to load object '/objects/18142__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,534339,observation,text,[57] FUNC unlink_file_vma_batch_add type_id=54 Invalid arg#3
+m2-repin-983-20261005/r-a306-composed/guest.log,534339,field,type_id,54
+m2-repin-983-20261005/r-a306-composed/guest.log,534345,observation,text,libbpf: failed to load object '/objects/12394__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,534384,observation,text,calling kernel function unlink_file_vma_batch_process is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,534504,observation,text,[59] STRUCT ebpfos_indirect_result size=4 vlen=1
+m2-repin-983-20261005/r-a306-composed/guest.log,534504,field,size,4
+m2-repin-983-20261005/r-a306-composed/guest.log,534504,field,vlen,1
+m2-repin-983-20261005/r-a306-composed/guest.log,534678,observation,text,[60] FUNC unlink_file_vma_batch_process type_id=57 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,534678,field,type_id,57
+m2-repin-983-20261005/r-a306-composed/guest.log,534684,observation,text,libbpf: failed to load object '/objects/12395__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,534723,observation,text,calling kernel function down_write is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,535002,observation,text,[54] FUNC unlock_page type_id=51 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,535002,field,type_id,51
+m2-repin-983-20261005/r-a306-composed/guest.log,535008,observation,text,libbpf: failed to load object '/objects/11107__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,535237,observation,text,[67] FUNC unmap_mapping_pages type_id=64 Invalid arg#5
+m2-repin-983-20261005/r-a306-composed/guest.log,535237,field,type_id,64
+m2-repin-983-20261005/r-a306-composed/guest.log,535243,observation,text,libbpf: failed to load object '/objects/11979__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,535802,observation,text,[30] FUNC unmap_region type_id=27 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,535802,field,type_id,27
+m2-repin-983-20261005/r-a306-composed/guest.log,535808,observation,text,libbpf: failed to load object '/objects/12368__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,535862,observation,text,calling kernel function __tlb_gather_mmu is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,536272,observation,text,[74] FUNC unmap_vmas type_id=71 Invalid arg#3
+m2-repin-983-20261005/r-a306-composed/guest.log,536272,field,type_id,71
+m2-repin-983-20261005/r-a306-composed/guest.log,536278,observation,text,libbpf: failed to load object '/objects/12014__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,536334,observation,text,calling kernel function __zap_vma_range is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,536461,observation,text,[26] FUNC unmapped_area_topdown type_id=23 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,536461,field,type_id,23
+m2-repin-983-20261005/r-a306-composed/guest.log,536467,observation,text,libbpf: failed to load object '/objects/12411__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,536540,observation,text,calling kernel function mas_empty_area_rev is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,536541,observation,text,processed 58 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+m2-repin-983-20261005/r-a306-composed/guest.log,536747,observation,text,[102] STRUCT ebpfos_indirect_result size=8 vlen=2
+m2-repin-983-20261005/r-a306-composed/guest.log,536747,field,size,8
+m2-repin-983-20261005/r-a306-composed/guest.log,536747,field,vlen,2
+m2-repin-983-20261005/r-a306-composed/guest.log,536847,observation,text,[103] FUNC unshare_fd type_id=100 Invalid arg#3
+m2-repin-983-20261005/r-a306-composed/guest.log,536847,field,type_id,100
+m2-repin-983-20261005/r-a306-composed/guest.log,536853,observation,text,libbpf: failed to load object '/objects/2773__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,536899,observation,text,calling kernel function dup_fd is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,537072,observation,text,[22] FUNC unshare_files type_id=19 Invalid arg#1
+m2-repin-983-20261005/r-a306-composed/guest.log,537072,field,type_id,19
+m2-repin-983-20261005/r-a306-composed/guest.log,537078,observation,text,libbpf: failed to load object '/objects/2775__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,537113,observation,text,calling kernel function unshare_fd is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,537806,observation,text,[253] STRUCT ebpfos_indirect_result size=4 vlen=1
+m2-repin-983-20261005/r-a306-composed/guest.log,537806,field,size,4
+m2-repin-983-20261005/r-a306-composed/guest.log,537806,field,vlen,1
+m2-repin-983-20261005/r-a306-composed/guest.log,538477,observation,text,[254] FUNC unwind_deferred_task_exit type_id=251 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,538477,field,type_id,251
+m2-repin-983-20261005/r-a306-composed/guest.log,538483,observation,text,libbpf: failed to load object '/objects/6180__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,538516,observation,text,calling kernel function process_unwind_deferred is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,538665,observation,text,[48] FUNC up_read type_id=45 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,538665,field,type_id,45
+m2-repin-983-20261005/r-a306-composed/guest.log,538671,observation,text,libbpf: failed to load object '/objects/5001__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,538844,observation,text,[48] FUNC up_write type_id=45 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,538844,field,type_id,45
+m2-repin-983-20261005/r-a306-composed/guest.log,538850,observation,text,libbpf: failed to load object '/objects/4998__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,540723,observation,text,[56] FUNC update_curr type_id=53 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,540723,field,type_id,53
+m2-repin-983-20261005/r-a306-composed/guest.log,540729,observation,text,libbpf: failed to load object '/objects/4482__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,540767,observation,text,calling kernel function update_se is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,543016,observation,text,[407] FUNC update_curr_dl_se type_id=404 Invalid arg#4
+m2-repin-983-20261005/r-a306-composed/guest.log,543016,field,type_id,404
+m2-repin-983-20261005/r-a306-composed/guest.log,543022,observation,text,libbpf: failed to load object '/objects/4656__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,543092,observation,text,calling kernel function __do_trace_sched_dl_throttle_tp is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,543248,observation,text,[62] STRUCT ebpfos_indirect_result size=8 vlen=2
+m2-repin-983-20261005/r-a306-composed/guest.log,543248,field,size,8
+m2-repin-983-20261005/r-a306-composed/guest.log,543248,field,vlen,2
+m2-repin-983-20261005/r-a306-composed/guest.log,543323,observation,text,[63] FUNC update_deadline type_id=60 Invalid arg#3
+m2-repin-983-20261005/r-a306-composed/guest.log,543323,field,type_id,60
+m2-repin-983-20261005/r-a306-composed/guest.log,543329,observation,text,libbpf: failed to load object '/objects/4484__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,544702,observation,text,[409] STRUCT ebpfos_indirect_result size=8 vlen=2
+m2-repin-983-20261005/r-a306-composed/guest.log,544702,field,size,8
+m2-repin-983-20261005/r-a306-composed/guest.log,544702,field,vlen,2
+m2-repin-983-20261005/r-a306-composed/guest.log,545068,observation,text,[410] FUNC update_dl_rq_load_avg type_id=407 Invalid arg#4
+m2-repin-983-20261005/r-a306-composed/guest.log,545068,field,type_id,407
+m2-repin-983-20261005/r-a306-composed/guest.log,545074,observation,text,libbpf: failed to load object '/objects/4631__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,548012,observation,text,[410] FUNC update_other_load_avgs type_id=407 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,548012,field,type_id,407
+m2-repin-983-20261005/r-a306-composed/guest.log,548018,observation,text,libbpf: failed to load object '/objects/4633__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,548062,observation,text,calling kernel function update_rt_rq_load_avg is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,549489,observation,text,[408] FUNC update_rq_clock type_id=405 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,549489,field,type_id,405
+m2-repin-983-20261005/r-a306-composed/guest.log,549495,observation,text,libbpf: failed to load object '/objects/4304__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,551222,observation,text,[410] FUNC update_rt_rq_load_avg type_id=407 Invalid arg#4
+m2-repin-983-20261005/r-a306-composed/guest.log,551222,field,type_id,407
+m2-repin-983-20261005/r-a306-composed/guest.log,551228,observation,text,libbpf: failed to load object '/objects/4608__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,552592,observation,text,[411] STRUCT ebpfos_indirect_result size=16 vlen=2
+m2-repin-983-20261005/r-a306-composed/guest.log,552592,field,size,16
+m2-repin-983-20261005/r-a306-composed/guest.log,552592,field,vlen,2
+m2-repin-983-20261005/r-a306-composed/guest.log,553312,observation,text,[412] FUNC update_se type_id=409 Invalid arg#3
+m2-repin-983-20261005/r-a306-composed/guest.log,553312,field,type_id,409
+m2-repin-983-20261005/r-a306-composed/guest.log,553318,observation,text,libbpf: failed to load object '/objects/4483__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,553361,observation,text,libbpf: failed to load object '/objects/6625__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,554220,observation,text,[124] FUNC uprobe_clear_state type_id=121 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,554220,field,type_id,121
+m2-repin-983-20261005/r-a306-composed/guest.log,554226,observation,text,libbpf: failed to load object '/objects/10771__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,554261,observation,text,libbpf: failed to load object '/objects/10791__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,554420,observation,text,[22] FUNC uprobe_end_dup_mmap type_id=19 Invalid arg#1
+m2-repin-983-20261005/r-a306-composed/guest.log,554420,field,type_id,19
+m2-repin-983-20261005/r-a306-composed/guest.log,554426,observation,text,libbpf: failed to load object '/objects/10773__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,555288,observation,text,[249] FUNC uprobe_free_utask type_id=246 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,555288,field,type_id,246
+m2-repin-983-20261005/r-a306-composed/guest.log,555294,observation,text,libbpf: failed to load object '/objects/10778__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,555523,observation,text,[54] FUNC uprobe_munmap type_id=51 Invalid arg#4
+m2-repin-983-20261005/r-a306-composed/guest.log,555523,field,type_id,51
+m2-repin-983-20261005/r-a306-composed/guest.log,555529,observation,text,libbpf: failed to load object '/objects/10768__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,555579,observation,text,calling kernel function vma_has_uprobes is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,555770,observation,text,[22] FUNC uprobe_start_dup_mmap type_id=19 Invalid arg#1
+m2-repin-983-20261005/r-a306-composed/guest.log,555770,field,type_id,19
+m2-repin-983-20261005/r-a306-composed/guest.log,555776,observation,text,libbpf: failed to load object '/objects/10772__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,556492,observation,text,[252] STRUCT ebpfos_indirect_result size=4 vlen=1
+m2-repin-983-20261005/r-a306-composed/guest.log,556492,field,size,4
+m2-repin-983-20261005/r-a306-composed/guest.log,556492,field,vlen,1
+m2-repin-983-20261005/r-a306-composed/guest.log,557161,observation,text,[253] FUNC user_disable_single_step type_id=250 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,557161,field,type_id,250
+m2-repin-983-20261005/r-a306-composed/guest.log,557167,observation,text,libbpf: failed to load object '/objects/1443__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,557198,observation,text,calling kernel function set_task_blockstep is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,557317,observation,text,[33] FUNC user_path_at type_id=30 Invalid arg#5
+m2-repin-983-20261005/r-a306-composed/guest.log,557317,field,type_id,30
+m2-repin-983-20261005/r-a306-composed/guest.log,557323,observation,text,libbpf: failed to load object '/objects/13161__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,557476,observation,text,kswapd_failures type_id=79 bits_offset=31424
+m2-repin-983-20261005/r-a306-composed/guest.log,557476,field,type_id,79
+m2-repin-983-20261005/r-a306-composed/guest.log,557476,field,bits_offset,31424
+m2-repin-983-20261005/r-a306-composed/guest.log,557749,observation,text,kswapd_failures type_id=166 bits_offset=31424
+m2-repin-983-20261005/r-a306-composed/guest.log,557749,field,type_id,166
+m2-repin-983-20261005/r-a306-composed/guest.log,557749,field,bits_offset,31424
+m2-repin-983-20261005/r-a306-composed/guest.log,557913,observation,text,[24] FUNC vfree type_id=21 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,557913,field,type_id,21
+m2-repin-983-20261005/r-a306-composed/guest.log,557919,observation,text,libbpf: failed to load object '/objects/12280__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,557955,observation,text,calling kernel function vfree_atomic is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,558252,observation,text,[24] FUNC vfree_atomic type_id=21 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,558252,field,type_id,21
+m2-repin-983-20261005/r-a306-composed/guest.log,558258,observation,text,libbpf: failed to load object '/objects/12281__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,558833,observation,text,[143] FUNC vfs_create_mount type_id=140 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,558833,field,type_id,140
+m2-repin-983-20261005/r-a306-composed/guest.log,558839,observation,text,libbpf: failed to load object '/objects/13619__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,558887,observation,text,calling kernel function alloc_vfsmnt is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,559081,observation,text,[54] FUNC vfs_fstatat type_id=51 Invalid arg#5
+m2-repin-983-20261005/r-a306-composed/guest.log,559081,field,type_id,51
+m2-repin-983-20261005/r-a306-composed/guest.log,559087,observation,text,libbpf: failed to load object '/objects/13005__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,559604,observation,text,[56] FUNC vfs_getattr_nosec type_id=53 Invalid arg#5
+m2-repin-983-20261005/r-a306-composed/guest.log,559604,field,type_id,53
+m2-repin-983-20261005/r-a306-composed/guest.log,559610,observation,text,libbpf: failed to load object '/objects/12991__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,559806,observation,text,[80] STRUCT ebpfos_indirect_result size=8 vlen=2
+m2-repin-983-20261005/r-a306-composed/guest.log,559806,field,size,8
+m2-repin-983-20261005/r-a306-composed/guest.log,559806,field,vlen,2
+m2-repin-983-20261005/r-a306-composed/guest.log,559849,observation,text,[81] FUNC vfs_parse_fs_param_source type_id=78 Invalid arg#3
+m2-repin-983-20261005/r-a306-composed/guest.log,559849,field,type_id,78
+m2-repin-983-20261005/r-a306-composed/guest.log,559855,observation,text,libbpf: failed to load object '/objects/14277__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,560341,observation,text,duration type_id=114 bits_offset=288
+m2-repin-983-20261005/r-a306-composed/guest.log,560341,field,type_id,114
+m2-repin-983-20261005/r-a306-composed/guest.log,560341,field,bits_offset,288
+m2-repin-983-20261005/r-a306-composed/guest.log,561007,observation,text,timeout type_id=91 bits_offset=128
+m2-repin-983-20261005/r-a306-composed/guest.log,561007,field,type_id,91
+m2-repin-983-20261005/r-a306-composed/guest.log,561007,field,bits_offset,128
+m2-repin-983-20261005/r-a306-composed/guest.log,562445,observation,text,[73] FUNC vfs_parse_monolithic_sep type_id=70 Invalid arg#4
+m2-repin-983-20261005/r-a306-composed/guest.log,562445,field,type_id,70
+m2-repin-983-20261005/r-a306-composed/guest.log,562451,observation,text,libbpf: failed to load object '/objects/14273__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,562492,observation,text,calling kernel function acpi_fwnode_get_name is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,562672,observation,text,[96] STRUCT ebpfos_indirect_result size=16 vlen=2
+m2-repin-983-20261005/r-a306-composed/guest.log,562672,field,size,16
+m2-repin-983-20261005/r-a306-composed/guest.log,562672,field,vlen,2
+m2-repin-983-20261005/r-a306-composed/guest.log,563308,observation,text,[101] FUNC vfs_read type_id=94 Invalid arg#5
+m2-repin-983-20261005/r-a306-composed/guest.log,563308,field,type_id,94
+m2-repin-983-20261005/r-a306-composed/guest.log,563314,observation,text,libbpf: failed to load object '/objects/12854__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,563378,observation,text,libbpf: failed to load object '/objects/13006__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,563451,observation,text,calling kernel function filename_lookup is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,563452,observation,text,processed 64 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+m2-repin-983-20261005/r-a306-composed/guest.log,563643,observation,text,[56] FUNC vfs_statx_path type_id=53 Invalid arg#5
+m2-repin-983-20261005/r-a306-composed/guest.log,563643,field,type_id,53
+m2-repin-983-20261005/r-a306-composed/guest.log,563649,observation,text,libbpf: failed to load object '/objects/13007__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,563687,observation,text,calling kernel function vfs_getattr_nosec is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,564547,observation,text,[102] FUNC vfs_write type_id=95 Invalid arg#5
+m2-repin-983-20261005/r-a306-composed/guest.log,564547,field,type_id,95
+m2-repin-983-20261005/r-a306-composed/guest.log,564553,observation,text,libbpf: failed to load object '/objects/12855__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,564770,observation,text,[63] FUNC bpf_ebpfos_component_pointer_result type_id=58
+m2-repin-983-20261005/r-a306-composed/guest.log,564770,field,type_id,58
+m2-repin-983-20261005/r-a306-composed/guest.log,564842,observation,text,[101] STRUCT ebpfos_indirect_result size=16 vlen=2
+m2-repin-983-20261005/r-a306-composed/guest.log,564842,field,size,16
+m2-repin-983-20261005/r-a306-composed/guest.log,564842,field,vlen,2
+m2-repin-983-20261005/r-a306-composed/guest.log,565003,observation,text,[103] FUNC vm_normal_page type_id=99 Invalid arg#4
+m2-repin-983-20261005/r-a306-composed/guest.log,565003,field,type_id,99
+m2-repin-983-20261005/r-a306-composed/guest.log,565009,observation,text,libbpf: failed to load object '/objects/11949__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,565078,observation,text,calling kernel function print_bad_page_map is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,565079,observation,text,processed 90 insns (limit 1000000) max_states_per_insn 0 total_states 7 peak_states 7 mark_read 0
+m2-repin-983-20261005/r-a306-composed/guest.log,565092,observation,text,libbpf: failed to load object '/objects/12100__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,565233,observation,text,[26] FUNC vm_unmapped_area type_id=23 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,565233,field,type_id,23
+m2-repin-983-20261005/r-a306-composed/guest.log,565239,observation,text,libbpf: failed to load object '/objects/12082__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,565275,observation,text,calling kernel function unmapped_area_topdown is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,565603,observation,text,[141] STRUCT ebpfos_indirect_result size=4 vlen=1
+m2-repin-983-20261005/r-a306-composed/guest.log,565603,field,size,4
+m2-repin-983-20261005/r-a306-composed/guest.log,565603,field,vlen,1
+m2-repin-983-20261005/r-a306-composed/guest.log,565938,observation,text,[142] FUNC vma_complete type_id=139 Invalid arg#4
+m2-repin-983-20261005/r-a306-composed/guest.log,565938,field,type_id,139
+m2-repin-983-20261005/r-a306-composed/guest.log,565944,observation,text,libbpf: failed to load object '/objects/12375__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,565987,observation,text,calling kernel function vma_interval_tree_insert is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,566233,observation,text,[42] FUNC vma_expand type_id=39 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,566233,field,type_id,39
+m2-repin-983-20261005/r-a306-composed/guest.log,566239,observation,text,libbpf: failed to load object '/objects/12372__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,566284,observation,text,calling kernel function __vma_start_write is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,566298,observation,text,libbpf: failed to load object '/objects/11827__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,566454,observation,text,[57] FUNC vma_interval_tree_insert type_id=54 Invalid arg#3
+m2-repin-983-20261005/r-a306-composed/guest.log,566454,field,type_id,54
+m2-repin-983-20261005/r-a306-composed/guest.log,566460,observation,text,libbpf: failed to load object '/objects/11826__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,566637,observation,text,[57] FUNC vma_interval_tree_insert_after type_id=54 Invalid arg#4
+m2-repin-983-20261005/r-a306-composed/guest.log,566637,field,type_id,54
+m2-repin-983-20261005/r-a306-composed/guest.log,566643,observation,text,libbpf: failed to load object '/objects/11832__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,566822,observation,text,[57] FUNC vma_interval_tree_remove type_id=54 Invalid arg#3
+m2-repin-983-20261005/r-a306-composed/guest.log,566822,field,type_id,54
+m2-repin-983-20261005/r-a306-composed/guest.log,566828,observation,text,libbpf: failed to load object '/objects/11828__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,567340,observation,text,[152] FUNC vma_link type_id=149 Invalid arg#3
+m2-repin-983-20261005/r-a306-composed/guest.log,567340,field,type_id,149
+m2-repin-983-20261005/r-a306-composed/guest.log,567346,observation,text,libbpf: failed to load object '/objects/12398__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,567399,observation,text,calling kernel function mas_preallocate is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,567400,observation,text,processed 41 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+m2-repin-983-20261005/r-a306-composed/guest.log,567687,observation,text,[56] FUNC vma_link_file type_id=53 Invalid arg#3
+m2-repin-983-20261005/r-a306-composed/guest.log,567687,field,type_id,53
+m2-repin-983-20261005/r-a306-composed/guest.log,567693,observation,text,libbpf: failed to load object '/objects/12399__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,568004,observation,text,[120] FUNC bpf_ebpfos_component_pointer_result type_id=115
+m2-repin-983-20261005/r-a306-composed/guest.log,568004,field,type_id,115
+m2-repin-983-20261005/r-a306-composed/guest.log,568047,observation,text,[136] STRUCT ebpfos_indirect_result size=16 vlen=2
+m2-repin-983-20261005/r-a306-composed/guest.log,568047,field,size,16
+m2-repin-983-20261005/r-a306-composed/guest.log,568047,field,vlen,2
+m2-repin-983-20261005/r-a306-composed/guest.log,568209,observation,text,[137] FUNC vma_merge_new_range type_id=134 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,568209,field,type_id,134
+m2-repin-983-20261005/r-a306-composed/guest.log,568215,observation,text,libbpf: failed to load object '/objects/12369__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,568822,observation,text,[137] FUNC vma_modify type_id=134 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,568822,field,type_id,134
+m2-repin-983-20261005/r-a306-composed/guest.log,568828,observation,text,libbpf: failed to load object '/objects/12388__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,568899,observation,text,libbpf: failed to load object '/objects/12387__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,569000,observation,text,calling kernel function vma_modify is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,569001,observation,text,processed 76 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+m2-repin-983-20261005/r-a306-composed/guest.log,569254,observation,text,[31] FUNC vma_prepare type_id=28 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,569254,field,type_id,28
+m2-repin-983-20261005/r-a306-composed/guest.log,569260,observation,text,libbpf: failed to load object '/objects/12374__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,569301,observation,text,calling kernel function uprobe_munmap is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,569508,observation,text,[54] FUNC vma_set_page_prot type_id=51 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,569508,field,type_id,51
+m2-repin-983-20261005/r-a306-composed/guest.log,569514,observation,text,libbpf: failed to load object '/objects/12073__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,569569,observation,text,calling kernel function vma_wants_writenotify is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,569570,observation,text,processed 45 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+m2-repin-983-20261005/r-a306-composed/guest.log,569583,observation,text,libbpf: failed to load object '/objects/12379__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,569846,observation,text,[60] FUNC vma_wants_writenotify type_id=55 Invalid arg#3
+m2-repin-983-20261005/r-a306-composed/guest.log,569846,field,type_id,55
+m2-repin-983-20261005/r-a306-composed/guest.log,569852,observation,text,libbpf: failed to load object '/objects/12404__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,569927,observation,text,calling kernel function vma_fs_can_writeback is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,569928,observation,text,processed 65 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+m2-repin-983-20261005/r-a306-composed/guest.log,570046,observation,text,[42] STRUCT ebpfos_indirect_result size=4 vlen=1
+m2-repin-983-20261005/r-a306-composed/guest.log,570046,field,size,4
+m2-repin-983-20261005/r-a306-composed/guest.log,570046,field,vlen,1
+m2-repin-983-20261005/r-a306-composed/guest.log,570565,observation,text,[43] FUNC vms_complete_munmap_vmas type_id=40 Invalid arg#3
+m2-repin-983-20261005/r-a306-composed/guest.log,570565,field,type_id,40
+m2-repin-983-20261005/r-a306-composed/guest.log,570571,observation,text,libbpf: failed to load object '/objects/12382__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,570881,observation,text,[43] FUNC vms_gather_munmap_vmas type_id=40 Invalid arg#3
+m2-repin-983-20261005/r-a306-composed/guest.log,570881,field,type_id,40
+m2-repin-983-20261005/r-a306-composed/guest.log,570887,observation,text,libbpf: failed to load object '/objects/12381__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,570946,observation,text,calling kernel function __split_vma is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,570960,observation,text,processed 211 insns (limit 1000000) max_states_per_insn 0 total_states 6 peak_states 6 mark_read 0
+m2-repin-983-20261005/r-a306-composed/guest.log,571294,observation,text,timeout type_id=40 bits_offset=128
+m2-repin-983-20261005/r-a306-composed/guest.log,571294,field,type_id,40
+m2-repin-983-20261005/r-a306-composed/guest.log,571294,field,bits_offset,128
+m2-repin-983-20261005/r-a306-composed/guest.log,572110,observation,text,[346] STRUCT ebpfos_indirect_result size=8 vlen=2
+m2-repin-983-20261005/r-a306-composed/guest.log,572110,field,size,8
+m2-repin-983-20261005/r-a306-composed/guest.log,572110,field,vlen,2
+m2-repin-983-20261005/r-a306-composed/guest.log,574400,observation,text,[986] STRUCT ebpfos_indirect_result size=4 vlen=1
+m2-repin-983-20261005/r-a306-composed/guest.log,574400,field,size,4
+m2-repin-983-20261005/r-a306-composed/guest.log,574400,field,vlen,1
+m2-repin-983-20261005/r-a306-composed/guest.log,574625,observation,text,[347] FUNC wait_consider_task type_id=344 Invalid arg#4
+m2-repin-983-20261005/r-a306-composed/guest.log,574625,field,type_id,344
+m2-repin-983-20261005/r-a306-composed/guest.log,574631,observation,text,libbpf: failed to load object '/objects/2940__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,574696,observation,text,processed 67 insns (limit 1000000) max_states_per_insn 0 total_states 7 peak_states 7 mark_read 0
+m2-repin-983-20261005/r-a306-composed/guest.log,576185,observation,text,[90] FUNC wait_for_space type_id=87 Invalid arg#3
+m2-repin-983-20261005/r-a306-composed/guest.log,576185,field,type_id,87
+m2-repin-983-20261005/r-a306-composed/guest.log,576191,observation,text,libbpf: failed to load object '/objects/14169__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,576262,observation,text,calling kernel function pipe_wait_writable is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,578301,observation,text,[333] FUNC wake_up_new_task type_id=330 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,578301,field,type_id,330
+m2-repin-983-20261005/r-a306-composed/guest.log,578307,observation,text,libbpf: failed to load object '/objects/4398__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,580516,observation,text,[405] FUNC wakeup_preempt type_id=402 Invalid arg#4
+m2-repin-983-20261005/r-a306-composed/guest.log,580516,field,type_id,402
+m2-repin-983-20261005/r-a306-composed/guest.log,580522,observation,text,libbpf: failed to load object '/objects/4305__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,580564,observation,text,calling kernel function wakeup_preempt_dl is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,583247,observation,text,[635] FUNC wakeup_preempt_idle type_id=404 Invalid arg#4
+m2-repin-983-20261005/r-a306-composed/guest.log,583247,field,type_id,404
+m2-repin-983-20261005/r-a306-composed/guest.log,583253,observation,text,libbpf: failed to load object '/objects/4746__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,583285,observation,text,calling kernel function __resched_curr is not allowed
+m2-repin-983-20261005/r-a306-composed/guest.log,583616,observation,text,timeout type_id=39 bits_offset=128
+m2-repin-983-20261005/r-a306-composed/guest.log,583616,field,type_id,39
+m2-repin-983-20261005/r-a306-composed/guest.log,583616,field,bits_offset,128
+m2-repin-983-20261005/r-a306-composed/guest.log,584003,observation,text,[32] FUNC woken_wake_function type_id=29 Invalid arg#5
+m2-repin-983-20261005/r-a306-composed/guest.log,584003,field,type_id,29
+m2-repin-983-20261005/r-a306-composed/guest.log,584009,observation,text,libbpf: failed to load object '/objects/4760__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,584063,observation,text,libbpf: failed to load object '/objects/11862__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,584789,observation,text,[97] FUNC would_dump type_id=94 Invalid arg#3
+m2-repin-983-20261005/r-a306-composed/guest.log,584789,field,type_id,94
+m2-repin-983-20261005/r-a306-composed/guest.log,584795,observation,text,libbpf: failed to load object '/objects/13024__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,584844,observation,text,libbpf: failed to load object '/objects/3503__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,584863,observation,text,R6 invalid mem access 'scalar'
+m2-repin-983-20261005/r-a306-composed/guest.log,586183,observation,text,[338] FUNC wq_worker_sleeping type_id=335 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,586183,field,type_id,335
+m2-repin-983-20261005/r-a306-composed/guest.log,586189,observation,text,libbpf: failed to load object '/objects/3504__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,586221,observation,text,libbpf: failed to load object '/objects/13814__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/guest.log,586266,observation,text,"invalid kptr access, R0 type=scalar expected=ptr_xattr_handler or untrusted_ptr_xattr_handler"
+m2-repin-983-20261005/r-a306-composed/guest.log,586266,field,type,scalar
+m2-repin-983-20261005/r-a306-composed/guest.log,586266,field,expected,ptr_xattr_handler
+m2-repin-983-20261005/r-a306-composed/guest.log,588573,observation,text,[342] FUNC zap_other_threads type_id=339 Invalid arg#2
+m2-repin-983-20261005/r-a306-composed/guest.log,588573,field,type_id,339
+m2-repin-983-20261005/r-a306-composed/guest.log,588579,observation,text,libbpf: failed to load object '/objects/3205__unit__closure.o'
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,rows,1020
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,columns.length,5
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,columns[0],function
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,columns[1],first_failure_stage
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,columns[2],first_failure
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,columns[3],detail
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,columns[4],compiler_emitted
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,malformed_rows,0
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,header_recognized,true
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,schema_known,true
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,schema_source,named header
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure_stage.load,658
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure_stage.codegen,179
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure_stage.entry,70
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure_stage.,14
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure_stage.resolve,82
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure_stage.extract,11
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure_stage.lower,2
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure_stage.link,1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure_stage.workload,3
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.native_kfunc_permission,332
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,"counts.first_failure.error: invalid operand in inline asm: 'shrl $$12,${0:k}",4
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.other_verifier_or_interleaved,174
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.native_argument_count,16
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.,14
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.missing_extern_variable_btf,53
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.typed_container_offset,49
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.extern_btf_type_mismatch,29
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.[other values],45
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.unavailable_native_import,11
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/fs/dcache.c:1839:2: in function __d_alloc void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.pointer_integer_operation,11
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.bounds_or_loop,14
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.native_parameter_type,4
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.<inline asm>:1:2: error: invalid register/token name,52
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.opt: /workspaces/repository/.build/r-a306-route/unified/units/units/11170.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.native_btf_function_count_0,18
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.unsupported_call_abi,15
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.scalar_dereference,20
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/mm/vmalloc.c:3226:7: in function __get_vm_area_node void (ptr): 0x5bfb6a69ae20: i64 = GlobalAddress<ptr @alloc_vmap_area> 0, kernel-src/mm/vmalloc.c:3226:7 too many arguments",1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.btf_argument_type_incomplete,6
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: publish_entry_nonstruct_pointer_result,26
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.error: couldn't allocate output register for constraint '{rsp}' at line 2158858041,1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.native_readonly_access,16
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.error: couldn't allocate output register for constraint '{rsp}' at line 2150934800,1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/fs/exec.c:1080:2: in function __set_task_comm void (ptr, ptr, i1, ptr): A call to built-in function 'memcpy' is not supported.",1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/fs/xattr.c:446:9: in function __vfs_getxattr void (ptr): 0x5c9f593580e0: i64 = GlobalAddress<ptr @pidfs_xattr_get> 0, kernel-src/fs/xattr.c:446:9 too many arguments",1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/mm/vma.c:3285:8: in function __vm_munmap void (i64, i64, i1, ptr): 0x594fcd83a1c0: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/vma.c:3285:8 too many arguments",1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.error: couldn't allocate output register for constraint '{cx}' at line 5089020,11
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/kernel/sys.c:2612:3: in function __x64_sys_prctl void (ptr, ptr): A call to built-in function 'memset' is not supported.",1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/drivers/char/random.c:403:4: in function _get_random_bytes void (ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.nullable_rcu_dereference,4
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.unknown_effect_pointer,6
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/fs/inode.c:2236:8: in function atime_needs_update void (ptr, ptr, ptr): only small returns supported",1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/lib/crypto/blake2s.c:118:3: in function blake2s_update void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.scalar_for_pointer_argument,7
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.nullable_pointer_access,1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.error: couldn't allocate input reg for constraint '{cx}' at line 1746616,1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/fs/seq_file.c:827:3: in function t_show.7630 void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: Not supported instr: <MCInst 1536 <MCOperand Reg:2> <MCOperand Reg:10> <MCOperand Imm:0>>,1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/kernel/fork.c:2113:3: in function copy_process void (ptr, i32, i32, ptr, ptr): A call to built-in function 'memset' is not supported.",1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/kernel/fork.c:1667:2: in function copy_sighand void (i64, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/include/linux/highmem.h:553:2: in function copy_string_kernel void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,"counts.first_failure.error: invalid operand in inline asm: 'movl %es,${0:k}' at line 2149297537",1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.libbpf_call_relocation,1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/fs/libfs.c:2125:25: in function create_pipe_files void (ptr, i32, ptr): only small returns supported",1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/drivers/char/random.c:319:2: in function crng_make_state void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: publish_entry_context_result_abi,4
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.error: couldn't allocate output register for constraint '{rsp}' at line 2151089584,3
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/mm/mmap.c:408:9: in function do_mmap void (ptr): 0x5dae2d9671f0: i64 = GlobalAddress<ptr @__get_unmapped_area> 0, kernel-src/mm/mmap.c:408:9 too many arguments",1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/mm/vma.c:1652:9: in function do_vmi_munmap void (ptr): 0x586020e21830: i64 = GlobalAddress<ptr @do_vmi_align_munmap> 0, kernel-src/mm/vma.c:1652:9 too many arguments",1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/include/linux/bitmap.h:286:2: in function dup_fd void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/lib/string_helpers.c:1011:3: in function dup_task_struct void (ptr, i32, ptr): A call to built-in function 'memcpy' is not supported.",1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/fs/file.c:149:2: in function expand_files void (ptr, i32, ptr): A call to built-in function 'memcpy' is not supported.",1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.native_return_type,2
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: Cannot select: 0x5fe0939cc350: i64 = ConstantPool<i32 0> 0,1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.koperation_permission,2
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.error: couldn't allocate input reg for constraint '{ax}' at line 2158938769,1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.error: couldn't allocate output register for constraint '{cx}' at line 5861942,1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/kernel/kallsyms.c:780:3: in function s_show void (ptr, ptr, ptr): 0x5a4119d71170: i64 = GlobalAddress<ptr @seq_printf> 0, kernel-src/kernel/kallsyms.c:780:3 too many arguments",1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/fs/exec.c:163:8: in function get_arg_page void (ptr, i64, i32, ptr): 0x650c2d342000: i64 = GlobalAddress<ptr @get_user_pages_remote> 0, kernel-src/fs/exec.c:163:8 too many arguments",1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/mm/gup.c:1292:2: in function gup_vma_lookup void (ptr, i64, ptr): 0x63c66a799090: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/gup.c:1292:2 too many arguments",1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.global_argument_type_unsupported,1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/fs/inode.c:2106:26: in function inode_update_time void (ptr, i32, i32, ptr): only small returns supported",1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.not_exercised,2
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/fs/kernfs/inode.c:164:2: in function kernfs_refresh_inode void (ptr, ptr, ptr): only small returns supported",1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: unimplemented opcode: 22,2
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/mm/slub.c:2650:4: in function kmem_cache_free_bulk void (ptr, i64, ptr, ptr): A call to built-in function 'memset' is not supported.",1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/mm/mmap.c:606:11: in function ksys_mmap_pgoff void (ptr): 0x56df1eab1aa0: i64 = GlobalAddress<ptr @vm_mmap_pgoff> 0, kernel-src/mm/mmap.c:606:11 too many arguments",1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/fs/binfmt_elf.c:1162:18: in function load_elf_binary void (ptr, ptr): 0x5cda7d2a4880: i64 = GlobalAddress<ptr @elf_load> 0, kernel-src/fs/binfmt_elf.c:1162:18 too many arguments",1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.opt: /workspaces/repository/.build/r-a306-route/unified/units/units/11178.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/mm/mmap.c:1346:3: in function may_expand_vm void (ptr, ptr, i64, ptr): 0x591d8b553110: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/mmap.c:1346:3 too many arguments",1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.error: kernel-src/kernel/fork.c:1170:2: in function mm_alloc void (ptr): A call to built-in function 'memset' is not supported.,1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/mm/mprotect.c:789:8: in function mprotect_fixup void (ptr): 0x57f63044cc20: i64 = GlobalAddress<ptr @vma_modify_flags> 0, kernel-src/mm/mprotect.c:789:8 too many arguments",1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/fs/attr.c:465:8: in function notify_change void (ptr, ptr, ptr, ptr, ptr): only small returns supported",1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/kernel/events/internal.h:182:2: in function perf_event_exit_event void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",2
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/arch/x86/include/asm/pgtable.h:1460:2: in function pgd_alloc void (ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/fs/d_path.c:51:3: in function prepend void (ptr, ptr, i32, ptr): A call to built-in function 'memset' is not supported.",1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/fs/libfs.c:2125:25: in function proc_pid_make_inode void (ptr, ptr, i16, ptr): only small returns supported",1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.error: couldn't allocate input reg for constraint '{cx}' at line 3376852,1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.error: couldn't allocate input reg for constraint '{ax}' at line 2149592721,1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.error: couldn't allocate input reg for constraint '{ax}' at line 2158923941,1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.error: <unknown>:0:0: in function sched_balance_rq void (ptr): unsupported dynamic stack allocation,1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.error: couldn't allocate output register for constraint '{rsp}' at line 2151017354,1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/fs/attr.c:300:9: in function setattr_copy void (ptr, ptr, ptr, ptr): only small returns supported",1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/fs/exec.c:670:8: in function setup_arg_pages void (ptr, i64, i32, ptr): 0x627a5d2afa40: i64 = GlobalAddress<ptr @mprotect_fixup> 0, kernel-src/fs/exec.c:670:8 too many arguments",1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.error: kernel-src/fs/libfs.c:2125:25: in function shmem_get_inode void (ptr): only small returns supported,1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.native_fallback,1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/fs/libfs.c:297:8: in function simple_offset_add void (ptr, ptr, ptr): 0x56f475e47620: i64 = GlobalAddress<ptr @mtree_alloc_cyclic> 0, kernel-src/fs/libfs.c:297:8 too many arguments",1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.error: couldn't allocate output register for constraint '{rsp}' at line 2149121590,1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.error: couldn't allocate output register for constraint '{rsp}' at line 2149604675,1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,counts.first_failure.error: couldn't allocate output register for constraint '{ax}' at line 2386096,1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/lib/kfifo.c:105:2: in function uart_write void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/fs/exec.c:1060:3: in function unshare_sighand void (ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,"counts.first_failure.error: <unknown>:0:0: in function vfs_parse_fs_qstr void (ptr, ptr, ptr, ptr): unsupported dynamic stack allocation",1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x6298ac203890: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments",1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/mm/util.c:581:9: in function vm_mmap_pgoff void (ptr): 0x592e71c52660: i64 = GlobalAddress<ptr @do_mmap> 0, kernel-src/mm/util.c:581:9 too many arguments",1
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,outcomes.length,1020
+m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv,0,json,small_rows.length,0
+m2-repin-983-20261005/r-a306-composed/report/first-stage-counts.json,0,json,load,658
+m2-repin-983-20261005/r-a306-composed/report/first-stage-counts.json,0,json,codegen,179
+m2-repin-983-20261005/r-a306-composed/report/first-stage-counts.json,0,json,entry,70
+m2-repin-983-20261005/r-a306-composed/report/first-stage-counts.json,0,json,running,14
+m2-repin-983-20261005/r-a306-composed/report/first-stage-counts.json,0,json,resolve,82
+m2-repin-983-20261005/r-a306-composed/report/first-stage-counts.json,0,json,extract,11
+m2-repin-983-20261005/r-a306-composed/report/first-stage-counts.json,0,json,lower,2
+m2-repin-983-20261005/r-a306-composed/report/first-stage-counts.json,0,json,link,1
+m2-repin-983-20261005/r-a306-composed/report/first-stage-counts.json,0,json,workload,3
+m2-repin-983-20261005/r-a306-composed/report/import-hubs.tsv,0,json,rows,4
+m2-repin-983-20261005/r-a306-composed/report/import-hubs.tsv,0,json,columns.length,3
+m2-repin-983-20261005/r-a306-composed/report/import-hubs.tsv,0,json,columns[0],callee
+m2-repin-983-20261005/r-a306-composed/report/import-hubs.tsv,0,json,columns[1],functions
+m2-repin-983-20261005/r-a306-composed/report/import-hubs.tsv,0,json,columns[2],failure
+m2-repin-983-20261005/r-a306-composed/report/import-hubs.tsv,0,json,malformed_rows,0
+m2-repin-983-20261005/r-a306-composed/report/import-hubs.tsv,0,json,header_recognized,true
+m2-repin-983-20261005/r-a306-composed/report/import-hubs.tsv,0,json,schema_known,true
+m2-repin-983-20261005/r-a306-composed/report/import-hubs.tsv,0,json,schema_source,named header
+m2-repin-983-20261005/r-a306-composed/report/import-hubs.tsv,0,json,counts.failure.unavailable_native_import,4
+m2-repin-983-20261005/r-a306-composed/report/import-hubs.tsv,0,json,outcomes.length,0
+m2-repin-983-20261005/r-a306-composed/report/import-hubs.tsv,0,json,small_rows.length,4
+m2-repin-983-20261005/r-a306-composed/report/import-hubs.tsv,0,json,small_rows[0].length,3
+m2-repin-983-20261005/r-a306-composed/report/import-hubs.tsv,0,json,small_rows[0][0],__static_call_return
+m2-repin-983-20261005/r-a306-composed/report/import-hubs.tsv,0,json,small_rows[0][1],5
+m2-repin-983-20261005/r-a306-composed/report/import-hubs.tsv,0,json,small_rows[0][2],unavailable_native_import
+m2-repin-983-20261005/r-a306-composed/report/import-hubs.tsv,0,json,small_rows[1].length,3
+m2-repin-983-20261005/r-a306-composed/report/import-hubs.tsv,0,json,small_rows[1][0],asm_load_gs_index
+m2-repin-983-20261005/r-a306-composed/report/import-hubs.tsv,0,json,small_rows[1][1],3
+m2-repin-983-20261005/r-a306-composed/report/import-hubs.tsv,0,json,small_rows[1][2],unavailable_native_import
+m2-repin-983-20261005/r-a306-composed/report/import-hubs.tsv,0,json,small_rows[2].length,3
+m2-repin-983-20261005/r-a306-composed/report/import-hubs.tsv,0,json,small_rows[2][0],copy_mc_enhanced_fast_string
+m2-repin-983-20261005/r-a306-composed/report/import-hubs.tsv,0,json,small_rows[2][1],2
+m2-repin-983-20261005/r-a306-composed/report/import-hubs.tsv,0,json,small_rows[2][2],unavailable_native_import
+m2-repin-983-20261005/r-a306-composed/report/import-hubs.tsv,0,json,small_rows[3].length,3
+m2-repin-983-20261005/r-a306-composed/report/import-hubs.tsv,0,json,small_rows[3][0],blake2s_compress_avx512
+m2-repin-983-20261005/r-a306-composed/report/import-hubs.tsv,0,json,small_rows[3][1],1
+m2-repin-983-20261005/r-a306-composed/report/import-hubs.tsv,0,json,small_rows[3][2],unavailable_native_import
+m2-repin-983-20261005/r-a306-composed/report/python/restored.tsv,0,json,rows,0
+m2-repin-983-20261005/r-a306-composed/report/python/restored.tsv,0,json,columns.length,2
+m2-repin-983-20261005/r-a306-composed/report/python/restored.tsv,0,json,columns[0],path
+m2-repin-983-20261005/r-a306-composed/report/python/restored.tsv,0,json,columns[1],role
+m2-repin-983-20261005/r-a306-composed/report/python/restored.tsv,0,json,malformed_rows,0
+m2-repin-983-20261005/r-a306-composed/report/python/restored.tsv,0,json,header_recognized,true
+m2-repin-983-20261005/r-a306-composed/report/python/restored.tsv,0,json,schema_known,true
+m2-repin-983-20261005/r-a306-composed/report/python/restored.tsv,0,json,schema_source,named header
+m2-repin-983-20261005/r-a306-composed/report/python/restored.tsv,0,json,outcomes.length,0
+m2-repin-983-20261005/r-a306-composed/report/python/restored.tsv,0,json,small_rows.length,0
+m2-repin-983-20261005/r-a306-composed/report/python/summary.json,0,json,cleanup_commit,bf36c00535c90ae25e584fe26f4ba5d869a3af70
+m2-repin-983-20261005/r-a306-composed/report/python/summary.json,0,json,inspected_revision,17f92ccf5cd63f0fe4d281b11ccd8a7a80f29860
+m2-repin-983-20261005/r-a306-composed/report/python/summary.json,0,json,removed_python_paths,82
+m2-repin-983-20261005/r-a306-composed/report/python/summary.json,0,json,present,0
+m2-repin-983-20261005/r-a306-composed/report/python/summary.json,0,json,implementation_paths,0
+m2-repin-983-20261005/r-a306-composed/report/python/summary.json,0,json,test_paths,0
+m2-repin-983-20261005/r-a306-composed/report/python/summary.json,0,json,note,Filesystem snapshot only; presence does not establish runtime use.
+m2-repin-983-20261005/r-a306-composed/report/round.md,6,observation,text,| codegen | <inline asm>:1:2: error: invalid register/token name (52); call_argument_limit (41); bpf_stack_limit (20); … | 179 |
+m2-repin-983-20261005/r-a306-composed/report/round.md,8,observation,text,| entry | LLVM ERROR: publish_entry_nonstruct_pointer_result (26); native_btf_function_count_0 (18); native_argument_count (16); … | 70 |
+m2-repin-983-20261005/r-a306-composed/report/round.md,11,observation,text,| lower | opt: /workspaces/repository/.build/r-a306-route/unified/units/units/11170.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3') (1); opt: /workspaces/repository/.build/r-a306-route/unified/units/units/11178.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3') (1) | 2 |
+m2-repin-983-20261005/r-a306-composed/report/round.md,21,observation,text,Import hubs count distinct failed roots; targets can overlap and lie in transitive closures; full table `results/m2-repin-983-20261005/r-a306-composed/report/import-hubs.tsv`.
+m2-repin-983-20261005/r-a306-composed/report/round.md,25,observation,text,"Round `0a66e466a7df`; raw `results/m2-repin-983-20261005/r-a306-composed/report`. Substituted 17, exercised 15, compiled calls 989; executed-call share unmeasured (no trace denominator); first divergence -1. Workload oracle passed."
+m2-repin-983-20261005/r-a306-composed/report/round.md,28,observation,text,"Full classes and per-function outcomes: `results/m2-repin-983-20261005/r-a306-composed/report/summary.json`, `results/m2-repin-983-20261005/r-a306-composed/report/end-to-end.tsv`."
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,running,14
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,cohort_size,1020
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,substituted,17
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,guest_substituted,17
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,exercised,15
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,compiled_calls,989
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,trace_calls,null
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,native_imports,null
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,first_divergence,-1
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,workload_ok,true
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters.length,47
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[0].stage,load
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[0].failure,native_kfunc_permission
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[0].functions,332
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[1].stage,load
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[1].failure,other_verifier_or_interleaved
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[1].functions,174
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[2].stage,resolve
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[2].failure,missing_extern_variable_btf
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[2].functions,53
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[3].stage,codegen
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[3].failure,<inline asm>:1:2: error: invalid register/token name
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[3].functions,52
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[4].stage,load
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[4].failure,typed_container_offset
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[4].functions,49
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[5].stage,codegen
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[5].failure,call_argument_limit
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[5].functions,41
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[6].stage,resolve
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[6].failure,extern_btf_type_mismatch
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[6].functions,29
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[7].stage,entry
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[7].failure,LLVM ERROR: publish_entry_nonstruct_pointer_result
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[7].functions,26
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[8].stage,codegen
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[8].failure,bpf_stack_limit
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[8].functions,20
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[9].stage,load
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[9].failure,scalar_dereference
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[9].functions,20
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[10].stage,entry
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[10].failure,native_btf_function_count_0
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[10].functions,18
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[11].stage,entry
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[11].failure,native_argument_count
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[11].functions,16
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[12].stage,codegen
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[12].failure,unsupported_builtin:memcpy
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[12].functions,16
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[13].stage,load
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[13].failure,native_readonly_access
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[13].functions,16
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[14].stage,load
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[14].failure,unsupported_call_abi
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[14].functions,15
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[15].stage,load
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[15].failure,bounds_or_loop
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[15].functions,14
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[16].stage,codegen
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[16].failure,register_constraint_output:{cx}
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[16].functions,12
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[17].stage,extract
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[17].failure,unavailable_native_import
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[17].functions,11
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[18].stage,load
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[18].failure,pointer_integer_operation
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[18].functions,11
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[19].stage,codegen
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[19].failure,register_constraint_output:{rsp}
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[19].functions,8
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[20].stage,codegen
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[20].failure,return_size_limit
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[20].functions,8
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[21].stage,load
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[21].failure,scalar_for_pointer_argument
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[21].functions,7
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[22].stage,load
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[22].failure,btf_argument_type_incomplete
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[22].functions,6
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[23].stage,load
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[23].failure,unknown_effect_pointer
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[23].functions,6
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[24].stage,codegen
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[24].failure,unsupported_builtin:memset
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[24].functions,5
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[25].stage,entry
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[25].failure,LLVM ERROR: publish_entry_context_result_abi
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[25].functions,4
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[26].stage,entry
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[26].failure,native_parameter_type
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[26].functions,4
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[27].stage,codegen
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[27].failure,"error: invalid operand in inline asm: 'shrl $$12,${0:k}"
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[27].functions,4
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[28].stage,load
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[28].failure,nullable_rcu_dereference
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[28].functions,4
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[29].stage,codegen
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[29].failure,register_constraint_input:{ax}
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[29].functions,3
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[30].stage,entry
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[30].failure,native_return_type
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[30].functions,2
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[31].stage,codegen
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[31].failure,LLVM ERROR: unimplemented opcode: 22
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[31].functions,2
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[32].stage,codegen
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[32].failure,register_constraint_input:{cx}
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[32].functions,2
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[33].stage,load
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[33].failure,koperation_permission
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[33].functions,2
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[34].stage,workload
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[34].failure,not_exercised
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[34].functions,2
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[35].stage,lower
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[35].failure,opt: /workspaces/repository/.build/r-a306-route/unified/units/units/11170.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3')
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[35].functions,1
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[36].stage,lower
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[36].failure,opt: /workspaces/repository/.build/r-a306-route/unified/units/units/11178.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3')
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[36].functions,1
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[37].stage,codegen
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[37].failure,LLVM ERROR: Cannot select: 0x5fe0939cc350: i64 = ConstantPool<i32 0> 0
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[37].functions,1
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[38].stage,codegen
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[38].failure,LLVM ERROR: Not supported instr: <MCInst 1536 <MCOperand Reg:2> <MCOperand Reg:10> <MCOperand Imm:0>>
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[38].functions,1
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[39].stage,codegen
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[39].failure,error: <unknown>:0:0: in function sched_balance_rq void (ptr): unsupported dynamic stack allocation
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[39].functions,1
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[40].stage,codegen
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[40].failure,"error: <unknown>:0:0: in function vfs_parse_fs_qstr void (ptr, ptr, ptr, ptr): unsupported dynamic stack allocation"
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[40].functions,1
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[41].stage,codegen
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[41].failure,"error: invalid operand in inline asm: 'movl %es,${0:k}' at line 2149297537"
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[41].functions,1
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[42].stage,codegen
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[42].failure,register_constraint_output:{ax}
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[42].functions,1
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[43].stage,link
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[43].failure,libbpf_call_relocation
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[43].functions,1
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[44].stage,load
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[44].failure,global_argument_type_unsupported
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[44].functions,1
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[45].stage,load
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[45].failure,nullable_pointer_access
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[45].functions,1
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[46].stage,workload
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[46].failure,native_fallback
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,clusters[46].functions,1
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,import_rejections,332
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,stock_loaded,17
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,console_recovery.length,2
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,console_recovery[0].console_lines.length,3
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,console_recovery[0].console_lines[0],rcu: INFO: rcu_sched detected stalls on CPUs/tasks:
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,console_recovery[0].console_lines[1],rcu: 	3-....: (1 GPs behind) idle=161c/1/0x4000000000000000 softirq=999/1000 fqs=2541
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,console_recovery[0].console_lines[2],"rcu: 	(detected by 0, t=5252 jiffies, g=2905, q=15842 ncpus=4)"
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,console_recovery[0].errors.length,0
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,console_recovery[0].objects.length,0
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,console_recovery[0].crc_checked,true
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,console_recovery[1].console_lines.length,3
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,console_recovery[1].console_lines[0],rcu: INFO: rcu_sched detected stalls on CPUs/tasks:
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,console_recovery[1].console_lines[1],rcu: 	3-....: (1 GPs behind) idle=1c04/1/0x4000000000000000 softirq=1133/1134 fqs=2519
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,console_recovery[1].console_lines[2],"rcu: 	(detected by 1, t=5253 jiffies, g=3141, q=26626 ncpus=4)"
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,console_recovery[1].errors.length,0
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,console_recovery[1].objects.length,0
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,console_recovery[1].crc_checked,true
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,unparsed_stock_cases.length,0
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,stock_guest_log,/workspaces/repository/results/m2-repin-983-20261005/r-a306-composed/guest-wire.log
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,revision,0a66e466a7df01b8d037fe72f73812c26f821ae0
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,guest_log,/workspaces/repository/results/m2-repin-983-20261005/r-a306-composed/composed/guest.log
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,canonical_cohort,20261005-a306306fe
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,import_hubs.length,4
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,import_hubs[0].callee,__static_call_return
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,import_hubs[0].functions,5
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,import_hubs[0].failure,unavailable_native_import
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,import_hubs[1].callee,asm_load_gs_index
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,import_hubs[1].functions,3
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,import_hubs[1].failure,unavailable_native_import
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,import_hubs[2].callee,copy_mc_enhanced_fast_string
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,import_hubs[2].functions,2
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,import_hubs[2].failure,unavailable_native_import
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,import_hubs[3].callee,blake2s_compress_avx512
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,import_hubs[3].functions,1
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,import_hubs[3].failure,unavailable_native_import
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,python_restoration.cleanup_commit,bf36c00535c90ae25e584fe26f4ba5d869a3af70
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,python_restoration.inspected_revision,17f92ccf5cd63f0fe4d281b11ccd8a7a80f29860
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,python_restoration.removed_python_paths,82
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,python_restoration.present,0
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,python_restoration.implementation_paths,0
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,python_restoration.test_paths,0
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,python_restoration.note,Filesystem snapshot only; presence does not establish runtime use.
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,first_stage_counts.load,658
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,first_stage_counts.codegen,179
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,first_stage_counts.entry,70
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,first_stage_counts.running,14
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,first_stage_counts.resolve,82
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,first_stage_counts.extract,11
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,first_stage_counts.lower,2
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,first_stage_counts.link,1
+m2-repin-983-20261005/r-a306-composed/report/summary.json,0,json,first_stage_counts.workload,3
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,cohort,1020
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,built,758
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,accepted,17
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,load_attempted,17
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,loaded,17
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,bound,17
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,running,14
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,exercised,15
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,compiled_calls,989
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,fallbacks,17
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,typed_lease_present,true
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,native_control_equal,true
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,component,true
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,note,"Exact admitted objects, native bindings emitted by LLVM."
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,workload_ok,true
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters.length,47
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[0].stage,load
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[0].failure,native_kfunc_permission
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[0].functions,332
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[1].stage,load
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[1].failure,other_verifier_or_interleaved
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[1].functions,174
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[2].stage,resolve
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[2].failure,missing_extern_variable_btf
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[2].functions,53
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[3].stage,codegen
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[3].failure,<inline asm>:1:2: error: invalid register/token name
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[3].functions,52
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[4].stage,load
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[4].failure,typed_container_offset
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[4].functions,49
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[5].stage,codegen
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[5].failure,call_argument_limit
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[5].functions,41
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[6].stage,resolve
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[6].failure,extern_btf_type_mismatch
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[6].functions,29
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[7].stage,entry
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[7].failure,LLVM ERROR: publish_entry_nonstruct_pointer_result
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[7].functions,26
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[8].stage,codegen
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[8].failure,bpf_stack_limit
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[8].functions,20
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[9].stage,load
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[9].failure,scalar_dereference
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[9].functions,20
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[10].stage,entry
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[10].failure,native_btf_function_count_0
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[10].functions,18
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[11].stage,entry
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[11].failure,native_argument_count
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[11].functions,16
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[12].stage,codegen
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[12].failure,unsupported_builtin:memcpy
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[12].functions,16
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[13].stage,load
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[13].failure,native_readonly_access
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[13].functions,16
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[14].stage,load
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[14].failure,unsupported_call_abi
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[14].functions,15
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[15].stage,load
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[15].failure,bounds_or_loop
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[15].functions,14
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[16].stage,codegen
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[16].failure,register_constraint_output:{cx}
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[16].functions,12
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[17].stage,extract
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[17].failure,unavailable_native_import
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[17].functions,11
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[18].stage,load
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[18].failure,pointer_integer_operation
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[18].functions,11
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[19].stage,codegen
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[19].failure,register_constraint_output:{rsp}
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[19].functions,8
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[20].stage,codegen
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[20].failure,return_size_limit
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[20].functions,8
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[21].stage,load
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[21].failure,scalar_for_pointer_argument
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[21].functions,7
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[22].stage,load
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[22].failure,btf_argument_type_incomplete
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[22].functions,6
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[23].stage,load
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[23].failure,unknown_effect_pointer
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[23].functions,6
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[24].stage,codegen
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[24].failure,unsupported_builtin:memset
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[24].functions,5
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[25].stage,entry
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[25].failure,LLVM ERROR: publish_entry_context_result_abi
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[25].functions,4
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[26].stage,entry
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[26].failure,native_parameter_type
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[26].functions,4
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[27].stage,codegen
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[27].failure,"error: invalid operand in inline asm: 'shrl $$12,${0:k}"
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[27].functions,4
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[28].stage,load
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[28].failure,nullable_rcu_dereference
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[28].functions,4
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[29].stage,codegen
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[29].failure,register_constraint_input:{ax}
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[29].functions,3
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[30].stage,entry
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[30].failure,native_return_type
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[30].functions,2
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[31].stage,codegen
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[31].failure,LLVM ERROR: unimplemented opcode: 22
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[31].functions,2
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[32].stage,codegen
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[32].failure,register_constraint_input:{cx}
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[32].functions,2
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[33].stage,load
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[33].failure,koperation_permission
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[33].functions,2
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[34].stage,workload
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[34].failure,not_exercised
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[34].functions,2
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[35].stage,lower
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[35].failure,opt: /workspaces/repository/.build/r-a306-route/unified/units/units/11170.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3')
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[35].functions,1
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[36].stage,lower
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[36].failure,opt: /workspaces/repository/.build/r-a306-route/unified/units/units/11178.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3')
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[36].functions,1
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[37].stage,codegen
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[37].failure,LLVM ERROR: Cannot select: 0x5fe0939cc350: i64 = ConstantPool<i32 0> 0
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[37].functions,1
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[38].stage,codegen
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[38].failure,LLVM ERROR: Not supported instr: <MCInst 1536 <MCOperand Reg:2> <MCOperand Reg:10> <MCOperand Imm:0>>
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[38].functions,1
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[39].stage,codegen
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[39].failure,error: <unknown>:0:0: in function sched_balance_rq void (ptr): unsupported dynamic stack allocation
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[39].functions,1
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[40].stage,codegen
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[40].failure,"error: <unknown>:0:0: in function vfs_parse_fs_qstr void (ptr, ptr, ptr, ptr): unsupported dynamic stack allocation"
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[40].functions,1
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[41].stage,codegen
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[41].failure,"error: invalid operand in inline asm: 'movl %es,${0:k}' at line 2149297537"
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[41].functions,1
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[42].stage,codegen
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[42].failure,register_constraint_output:{ax}
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[42].functions,1
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[43].stage,link
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[43].failure,libbpf_call_relocation
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[43].functions,1
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[44].stage,load
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[44].failure,global_argument_type_unsupported
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[44].functions,1
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[45].stage,load
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[45].failure,nullable_pointer_access
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[45].functions,1
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[46].stage,workload
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[46].failure,native_fallback
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,clusters[46].functions,1
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,stock_load_attempted,758
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,trace_calls,null
+m2-repin-983-20261005/r-a306-composed/round-summary.json,0,json,native_imports,null
+m2-repin-983-20261005/services.tsv,0,json,rows,7
+m2-repin-983-20261005/services.tsv,0,json,columns.length,2
+m2-repin-983-20261005/services.tsv,0,json,columns[0],column_1
+m2-repin-983-20261005/services.tsv,0,json,columns[1],column_2
+m2-repin-983-20261005/services.tsv,0,json,malformed_rows,0
+m2-repin-983-20261005/services.tsv,0,json,header_recognized,false
+m2-repin-983-20261005/services.tsv,0,json,schema_known,false
+m2-repin-983-20261005/services.tsv,0,json,schema_source,unknown
+m2-repin-983-20261005/services.tsv,0,json,outcomes.length,0
+m2-repin-983-20261005/services.tsv,0,json,small_rows.length,7
+m2-repin-983-20261005/services.tsv,0,json,small_rows[0].length,2
+m2-repin-983-20261005/services.tsv,0,json,small_rows[0][0],service
+m2-repin-983-20261005/services.tsv,0,json,small_rows[0][1],btf_id
+m2-repin-983-20261005/services.tsv,0,json,small_rows[1].length,2
+m2-repin-983-20261005/services.tsv,0,json,small_rows[1][0],bpf_ebpfos_component_fault
+m2-repin-983-20261005/services.tsv,0,json,small_rows[1][1],32871
+m2-repin-983-20261005/services.tsv,0,json,small_rows[2].length,2
+m2-repin-983-20261005/services.tsv,0,json,small_rows[2][0],ebpfos_component_typed_enter
+m2-repin-983-20261005/services.tsv,0,json,small_rows[2][1],38554
+m2-repin-983-20261005/services.tsv,0,json,small_rows[3].length,2
+m2-repin-983-20261005/services.tsv,0,json,small_rows[3][0],ebpfos_component_typed_exit
+m2-repin-983-20261005/services.tsv,0,json,small_rows[3][1],38559
+m2-repin-983-20261005/services.tsv,0,json,small_rows[4].length,2
+m2-repin-983-20261005/services.tsv,0,json,small_rows[4][0],ebpfos_component_context_export
+m2-repin-983-20261005/services.tsv,0,json,small_rows[4][1],38538
+m2-repin-983-20261005/services.tsv,0,json,small_rows[5].length,2
+m2-repin-983-20261005/services.tsv,0,json,small_rows[5][0],ebpfos_component_context_free
+m2-repin-983-20261005/services.tsv,0,json,small_rows[5][1],38539
+m2-repin-983-20261005/services.tsv,0,json,small_rows[6].length,2
+m2-repin-983-20261005/services.tsv,0,json,small_rows[6][0],bpf_ebpfos_component_pointer_result
+m2-repin-983-20261005/services.tsv,0,json,small_rows[6][1],32872
+m2-repin-983-20261005/trace/console.log,8,observation,text,"Booting from ROM...ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+m2-repin-983-20261005/trace/console.log,10,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+m2-repin-983-20261005/trace-driver.log,1,observation,text,BUSYBOX_TRACE_PASS /workspaces/repository/.build/m2-canonical-de109/trace-983
