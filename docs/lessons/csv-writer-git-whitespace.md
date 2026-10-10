@@ -48,6 +48,18 @@ Inspect the writer dialect as well as the stream's newline setting. Run the exis
 
 [Timer notification invalidation](px1-posix-timer-pending-invalidation.md), [streaming CSV extraction](streaming-tar-text-wrapper.md), [archive relocation](archive-relocation.md).
 
+## Trailing spaces in copied log fields
+
+The [three-hub core extract](../history/data/p-core-20261009.tar.gz.md)
+retained complete verifier and guest lines, including original trailing
+spaces. LF record endings alone did not satisfy `git diff --check`: a final
+unquoted CSV field still ended the Git line with those spaces. Quoting the
+affected records moved the closing quote after the preserved spaces, and
+comparing decoded CSV records confirmed identical field values. Its adjacent
+CSV retains the publication failure and preserved-value comparison. Trimming
+the source fields would have discarded raw text; this formatting repair
+changes no compiler, verifier or guest result.
+
 ## CSV amendments left displayed totals stale
 
 The October 10 M2 data review found 80 analyses whose displayed extract row/byte totals lagged their adjacent CSVs: 73 had added retention records; seven had recovered evidence. The [null-slot analysis](../history/data/v-source-null-slots-20261008.tar.gz.md) was one of the latter. Its comma-formatted total did not match a repair expression accepting only digits, leaving the summary unchanged after named cells were added. The retirement helper also appended CSV records without updating the displayed totals.

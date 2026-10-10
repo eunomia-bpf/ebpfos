@@ -41,3 +41,15 @@ repaired codegen exit; the CSV additionally retains their complete lines.
 No compiler or guest is rerun. This fixes selection for the observed layout,
 not all possible compressed names; the source recipe and recorded binary
 identity remain distinct from the summary's repair label.
+
+The [three-hub core record](../history/data/p-core-20261009.tar.gz.md) supplied
+the same omission under numeric function directories: `20773/types.gz` and
+the other saved compiler stages were skipped, so the earlier report said no
+invocation was recovered. Its saved `quick-check.py`, complete stage command
+and exit records, load JSON and KVM output identify the actual check. Reader
+version 11 recognizes the observed stage names under numeric directories.
+A single saved-archive inspection verifies their selection; the adjacent CSV
+retains complete stage lines. The three hubs do not constitute a whole-image
+result, and their saved fault-load image is distinct from the later
+stream-image requirement quoted in the earlier report. No compiler or guest
+is rerun to make this correction.
