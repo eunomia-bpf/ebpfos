@@ -36,6 +36,14 @@ body does not establish the full image's next admission or closure delta.
 The audit independently checks every triplet, full loaded-ELF key and blocker
 rank with zero new loads. The whole-image headline stays at completed 073245.
 
+The [two remaining gains and CSV](../history/wk-runs/wk-20261010T110731Z-early-ready-stock-tail.md)
+complete that selected compilation-gain cohort: `cpu_device_create` and
+`devm_kasprintf` both have missing dependency stops, with no own-body checks,
+in a real stock-KVM guest. The 6.293-second stock phase and 0.289-second
+saved-record audit retain the same scope limits. All fourteen compilation
+gains now have dependency-stop observations; this still supplies no complete
+image delta or changed-rule timing.
+
 The later `073245Z` compilation checkpoint restores ten original bodies with
 zero compilation losses, but its [ten-gain stock cohort/CSV](../history/wk-runs/wk-20261010T073245Z-early-compile-gains.md)
 admits none: eight dependency-not-compiled stops, `kernel_init_pages` rejected
