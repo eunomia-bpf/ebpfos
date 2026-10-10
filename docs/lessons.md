@@ -335,6 +335,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Infrastructure
 
+- [Kernel notices interrupted structured guest records](lessons/interleaved-serial-records.md) — Exact parsing reconstruction retained all cases while compressed raw console output and clock warnings stayed unchanged.
 - [A native compiler crashed while building the workload environment](lessons/compiler-crash-before-workload.md) — An internal compiler error during environment setup prevents the workload and its oracle from executing.
 - [A fixed header count rejected the compiler's complete catalog](lessons/catalog-header-count-assumption.md) — An obsolete eleven-header assertion failed while the C++ emitter produced twenty-two checked descriptions.
 - [CTest knew test names before their executables existed](lessons/ctest-registration-versus-built-tests.md) — CTest registration can describe tests that were never built or were invoked from the wrong build directory.
