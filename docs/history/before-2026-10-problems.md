@@ -178,7 +178,7 @@ Reading completed: [coverage analysis and 940-path register](before-2026-10-read
 - **08-15:** [Existing component interfaces were mistaken for the research gap](../lessons/novelty-from-interface-or-execution-format.md) — Claim boundary corrected; surveys supplied no completed compiler/runtime result.
 - **08-15:** [Several writers shared one serialized open file description](../lessons/shared-ofd-false-concurrency.md) — Fixed in the recorded scope.
 - **08-15:** [Tracing and ops-table hooks were not a general replacement runtime](../lessons/substitution-hooks.md) — Native hook route retired; compiled replacement remains **open**.
-- **08-15:** [Catch-up reported success without replaying work](../lessons/catchup-success-without-progress.md) — No-progress contract repaired in the historical streaming provider.
+- **08-15:** [Catch-up reported success without replaying work](../lessons/catchup-success-without-progress.md) — No-progress contract repaired in the historical streaming provider. Compiled-runtime migration remains **open**.
 - **08-16:** [Supervisor activity and retry timing did not track real work](../lessons/automation-activity-and-retry.md) — Fixed in the recorded scope.
 - **08-17:** [An oracle required initial values after the protocol had advanced](../lessons/protocol-oracle-phase-state.md) — Fixed in the recorded scope.
 - **08-18:** [Read calls advanced the call sequence without changing file state](../lessons/call-sequence-state-frontier.md) — Fixed in the recorded scope.
