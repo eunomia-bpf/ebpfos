@@ -24,4 +24,4 @@ Compile the C++ loader with its actual warning flags before launching KVM. Read 
 
 ## Related lessons
 
-[Wrapper module flags](px2-wrapper-module-flags.md), [oracle stack alignment](native-oracle-module-stack-alignment.md), [guest output attribution](guest-output-attribution.md).
+[Wrapper module flags](px2-wrapper-module-flags.md), [oracle stack alignment](native-oracle-module-stack-alignment.md), [guest output attribution](interleaved-serial-records.md).

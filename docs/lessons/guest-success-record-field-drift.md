@@ -26,4 +26,4 @@ When a wrapper disagrees with a passing guest, compare its complete expected rec
 
 ## Related lessons
 
-[Interleaved serial records](interleaved-serial-records.md), [guest output attribution](guest-output-attribution.md), [QEMU versus guest outcomes](qemu-exit-ignored-after-success-markers.md).
+[Interleaved serial records](interleaved-serial-records.md), [guest output attribution](interleaved-serial-records.md), [QEMU versus guest outcomes](qemu-exit-ignored-after-success-markers.md).

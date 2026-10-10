@@ -30,4 +30,4 @@ Keep guest panic text, loader return, complete result markers and host counters 
 
 ## Related lessons
 
-[Host group OOM](workspace-group-oom.md), [guest output attribution](guest-output-attribution.md), [deferred BPF destruction](deferred-bpf-object-destruction.md), [offline cache validity](offline-cache-validity.md).
+[Host group OOM](workspace-group-oom.md), [guest output attribution](interleaved-serial-records.md), [deferred BPF destruction](deferred-bpf-object-destruction.md), [offline cache validity](offline-cache-validity.md).

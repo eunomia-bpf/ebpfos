@@ -52,4 +52,4 @@ Inspect every length/pointer pair before a second info syscall. Include optional
 
 ## Related lessons
 
-[bootstrap code and loader dependencies](bootstrap-code-and-loader-dependencies.md), [guest output attribution](guest-output-attribution.md).
+[bootstrap code and loader dependencies](bootstrap-code-and-loader-dependencies.md), [guest output attribution](interleaved-serial-records.md).

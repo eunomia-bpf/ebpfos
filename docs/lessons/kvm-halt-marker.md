@@ -24,4 +24,4 @@ Distinguish complete artifacts, halted CPU, boot stall and missing results in ti
 
 ## Related lessons
 
-[guest output attribution](guest-output-attribution.md), [test run not execution](test-run-not-execution.md), [workspace group oom](workspace-group-oom.md).
+[guest output attribution](interleaved-serial-records.md), [test run not execution](test-run-not-execution.md), [workspace group oom](workspace-group-oom.md).
