@@ -1,0 +1,959 @@
+member,line_in_preview,record,key,value
+px1-pipe-restart-fd-rebind-20261010a/commands.json,0,json,.length,4
+px1-pipe-restart-fd-rebind-20261010a/commands.json,0,json,[0].length,8
+px1-pipe-restart-fd-rebind-20261010a/commands.json,0,json,[0][0],make
+px1-pipe-restart-fd-rebind-20261010a/commands.json,0,json,[0][1],-s
+px1-pipe-restart-fd-rebind-20261010a/commands.json,0,json,[0][2],-C
+px1-pipe-restart-fd-rebind-20261010a/commands.json,0,json,[0][3],/workspaces/repository/kernel
+px1-pipe-restart-fd-rebind-20261010a/commands.json,0,json,[0][4],O=/workspaces/repository/.build/kvm-test-kernel-x86_64
+px1-pipe-restart-fd-rebind-20261010a/commands.json,0,json,[0][5],M=/workspaces/repository/results/px1-pipe-restart-fd-rebind-20261010a/px1-flpzang0/module
+px1-pipe-restart-fd-rebind-20261010a/commands.json,0,json,[0][6],-j2
+px1-pipe-restart-fd-rebind-20261010a/commands.json,0,json,[0][7],modules
+px1-pipe-restart-fd-rebind-20261010a/commands.json,0,json,[1].length,11
+px1-pipe-restart-fd-rebind-20261010a/commands.json,0,json,[1][0],g++
+px1-pipe-restart-fd-rebind-20261010a/commands.json,0,json,[1][1],-std=c++17
+px1-pipe-restart-fd-rebind-20261010a/commands.json,0,json,[1][2],-O2
+px1-pipe-restart-fd-rebind-20261010a/commands.json,0,json,[1][3],-static
+px1-pipe-restart-fd-rebind-20261010a/commands.json,0,json,[1][4],-pthread
+px1-pipe-restart-fd-rebind-20261010a/commands.json,0,json,[1][5],-Wall
+px1-pipe-restart-fd-rebind-20261010a/commands.json,0,json,[1][6],-Wextra
+px1-pipe-restart-fd-rebind-20261010a/commands.json,0,json,[1][7],-Werror
+px1-pipe-restart-fd-rebind-20261010a/commands.json,0,json,[1][8],/workspaces/repository/experiments/proto/pipe-restart-fd-rebind/client.cpp
+px1-pipe-restart-fd-rebind-20261010a/commands.json,0,json,[1][9],-o
+px1-pipe-restart-fd-rebind-20261010a/commands.json,0,json,[1][10],/workspaces/repository/results/px1-pipe-restart-fd-rebind-20261010a/px1-flpzang0/root/client
+px1-pipe-restart-fd-rebind-20261010a/commands.json,0,json,[2].length,6
+px1-pipe-restart-fd-rebind-20261010a/commands.json,0,json,[2][0],cpio
+px1-pipe-restart-fd-rebind-20261010a/commands.json,0,json,[2][1],--null
+px1-pipe-restart-fd-rebind-20261010a/commands.json,0,json,[2][2],-o
+px1-pipe-restart-fd-rebind-20261010a/commands.json,0,json,[2][3],-H
+px1-pipe-restart-fd-rebind-20261010a/commands.json,0,json,[2][4],newc
+px1-pipe-restart-fd-rebind-20261010a/commands.json,0,json,[2][5],--quiet
+px1-pipe-restart-fd-rebind-20261010a/commands.json,0,json,[3].length,16
+px1-pipe-restart-fd-rebind-20261010a/commands.json,0,json,[3][0],qemu-system-x86_64
+px1-pipe-restart-fd-rebind-20261010a/commands.json,0,json,[3][1],-enable-kvm
+px1-pipe-restart-fd-rebind-20261010a/commands.json,0,json,[3][2],-cpu
+px1-pipe-restart-fd-rebind-20261010a/commands.json,0,json,[3][3],host
+px1-pipe-restart-fd-rebind-20261010a/commands.json,0,json,[3][4],-smp
+px1-pipe-restart-fd-rebind-20261010a/commands.json,0,json,[3][5],4
+px1-pipe-restart-fd-rebind-20261010a/commands.json,0,json,[3][6],-m
+px1-pipe-restart-fd-rebind-20261010a/commands.json,0,json,[3][7],512
+px1-pipe-restart-fd-rebind-20261010a/commands.json,0,json,[3][8],-kernel
+px1-pipe-restart-fd-rebind-20261010a/commands.json,0,json,[3][9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+px1-pipe-restart-fd-rebind-20261010a/commands.json,0,json,[3][10],-initrd
+px1-pipe-restart-fd-rebind-20261010a/commands.json,0,json,[3][11],/workspaces/repository/results/px1-pipe-restart-fd-rebind-20261010a/px1-flpzang0/initrd.gz
+px1-pipe-restart-fd-rebind-20261010a/commands.json,0,json,[3][12],-append
+px1-pipe-restart-fd-rebind-20261010a/commands.json,0,json,[3][13],console=ttyS0 loglevel=7 panic=-1 kunit.enable=0
+px1-pipe-restart-fd-rebind-20261010a/commands.json,0,json,[3][14],-nographic
+px1-pipe-restart-fd-rebind-20261010a/commands.json,0,json,[3][15],-no-reboot
+px1-pipe-restart-fd-rebind-20261010a/console.log.gz,9,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+px1-pipe-restart-fd-rebind-20261010a/console.log.gz,349,observation,text,"[    1.265409] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+px1-pipe-restart-fd-rebind-20261010a/console.log.gz,351,observation,text,[    1.277972] busybox (67) used greatest stack depth: 13848 bytes left
+px1-pipe-restart-fd-rebind-20261010a/console.log.gz,381,observation,text,PX1_ROW index=23 old_view=2 rebind=1 replacement_view=1 reader_task_view=1 target_fd=4 source_fd=6 dup_rc=4 dup_error=0 dup_ns=2070 signal_to_ha[    2.982022] PX1_RESULT created=48 freed=48 live=0 wrong_layout=0 reads=72 writes=48 sleeping_reads=48 entries=96 interrupted_waits=24
+px1-pipe-restart-fd-rebind-20261010a/console.log.gz,381,field,index,23
+px1-pipe-restart-fd-rebind-20261010a/console.log.gz,381,field,old_view,2
+px1-pipe-restart-fd-rebind-20261010a/console.log.gz,381,field,rebind,1
+px1-pipe-restart-fd-rebind-20261010a/console.log.gz,381,field,replacement_view,1
+px1-pipe-restart-fd-rebind-20261010a/console.log.gz,381,field,reader_task_view,1
+px1-pipe-restart-fd-rebind-20261010a/console.log.gz,381,field,target_fd,4
+px1-pipe-restart-fd-rebind-20261010a/console.log.gz,381,field,source_fd,6
+px1-pipe-restart-fd-rebind-20261010a/console.log.gz,381,field,dup_rc,4
+px1-pipe-restart-fd-rebind-20261010a/console.log.gz,381,field,dup_error,0
+px1-pipe-restart-fd-rebind-20261010a/console.log.gz,381,field,dup_ns,2070
+px1-pipe-restart-fd-rebind-20261010a/console.log.gz,381,field,created,48
+px1-pipe-restart-fd-rebind-20261010a/console.log.gz,381,field,freed,48
+px1-pipe-restart-fd-rebind-20261010a/console.log.gz,381,field,live,0
+px1-pipe-restart-fd-rebind-20261010a/console.log.gz,381,field,wrong_layout,0
+px1-pipe-restart-fd-rebind-20261010a/console.log.gz,381,field,reads,72
+px1-pipe-restart-fd-rebind-20261010a/console.log.gz,381,field,writes,48
+px1-pipe-restart-fd-rebind-20261010a/console.log.gz,381,field,sleeping_reads,48
+px1-pipe-restart-fd-rebind-20261010a/console.log.gz,381,field,entries,96
+px1-pipe-restart-fd-rebind-20261010a/console.log.gz,381,field,interrupted_waits,24
+px1-pipe-restart-fd-rebind-20261010a/console.log.gz,383,observation,text,PX1_CLIENT cases=24 status=pass
+px1-pipe-restart-fd-rebind-20261010a/console.log.gz,383,field,cases,24
+px1-pipe-restart-fd-rebind-20261010a/console.log.gz,383,field,status,pass
+px1-pipe-restart-fd-rebind-20261010a/console.log.gz,384,observation,text,[    3.007380] busybox (99) used greatest stack depth: 13840 bytes left
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(1, 0).dup_ns.length",2
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(1, 0).dup_ns[0]",0
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(1, 0).dup_ns[1]",0
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(1, 0).signal_to_handler_ns.length",2
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(1, 0).signal_to_handler_ns[0]",43300
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(1, 0).signal_to_handler_ns[1]",118350
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(1, 0).signal_to_rewait_ns.length",2
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(1, 0).signal_to_rewait_ns[0]",94820
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(1, 0).signal_to_rewait_ns[1]",176280
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(1, 0).wrong_write_quiet_ns.length",2
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(1, 0).wrong_write_quiet_ns[0]",30088880
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(1, 0).wrong_write_quiet_ns[1]",30173630
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(1, 0).wrong_close_quiet_ns.length",2
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(1, 0).wrong_close_quiet_ns[0]",30114080
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(1, 0).wrong_close_quiet_ns[1]",30164500
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(1, 0).write_to_read_ns.length",2
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(1, 0).write_to_read_ns[0]",58830
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(1, 0).write_to_read_ns[1]",100180
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(1, 0).close_to_eof_ns.length",2
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(1, 0).close_to_eof_ns[0]",21750
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(1, 0).close_to_eof_ns[1]",102020
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(1, 1).dup_ns.length",2
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(1, 1).dup_ns[0]",1430
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(1, 1).dup_ns[1]",2090
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(1, 1).signal_to_handler_ns.length",2
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(1, 1).signal_to_handler_ns[0]",58480
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(1, 1).signal_to_handler_ns[1]",107070
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(1, 1).signal_to_rewait_ns.length",2
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(1, 1).signal_to_rewait_ns[0]",116970
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(1, 1).signal_to_rewait_ns[1]",175280
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(1, 1).wrong_write_quiet_ns.length",2
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(1, 1).wrong_write_quiet_ns[0]",30089300
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(1, 1).wrong_write_quiet_ns[1]",30245330
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(1, 1).wrong_close_quiet_ns.length",2
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(1, 1).wrong_close_quiet_ns[0]",30133580
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(1, 1).wrong_close_quiet_ns[1]",30312570
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(1, 1).write_to_read_ns.length",2
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(1, 1).write_to_read_ns[0]",72060
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(1, 1).write_to_read_ns[1]",259590
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(1, 1).close_to_eof_ns.length",2
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(1, 1).close_to_eof_ns[0]",83500
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(1, 1).close_to_eof_ns[1]",219670
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(2, 0).dup_ns.length",2
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(2, 0).dup_ns[0]",0
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(2, 0).dup_ns[1]",0
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(2, 0).signal_to_handler_ns.length",2
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(2, 0).signal_to_handler_ns[0]",53690
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(2, 0).signal_to_handler_ns[1]",85010
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(2, 0).signal_to_rewait_ns.length",2
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(2, 0).signal_to_rewait_ns[0]",111470
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(2, 0).signal_to_rewait_ns[1]",152180
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(2, 0).wrong_write_quiet_ns.length",2
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(2, 0).wrong_write_quiet_ns[0]",30104190
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(2, 0).wrong_write_quiet_ns[1]",30317540
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(2, 0).wrong_close_quiet_ns.length",2
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(2, 0).wrong_close_quiet_ns[0]",30112690
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(2, 0).wrong_close_quiet_ns[1]",30229620
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(2, 0).write_to_read_ns.length",2
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(2, 0).write_to_read_ns[0]",71000
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(2, 0).write_to_read_ns[1]",194430
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(2, 0).close_to_eof_ns.length",2
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(2, 0).close_to_eof_ns[0]",71010
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(2, 0).close_to_eof_ns[1]",183920
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(2, 1).dup_ns.length",2
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(2, 1).dup_ns[0]",1690
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(2, 1).dup_ns[1]",2740
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(2, 1).signal_to_handler_ns.length",2
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(2, 1).signal_to_handler_ns[0]",62390
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(2, 1).signal_to_handler_ns[1]",90530
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(2, 1).signal_to_rewait_ns.length",2
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(2, 1).signal_to_rewait_ns[0]",123810
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(2, 1).signal_to_rewait_ns[1]",216440
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(2, 1).wrong_write_quiet_ns.length",2
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(2, 1).wrong_write_quiet_ns[0]",30093640
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(2, 1).wrong_write_quiet_ns[1]",30253660
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(2, 1).wrong_close_quiet_ns.length",2
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(2, 1).wrong_close_quiet_ns[0]",30138080
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(2, 1).wrong_close_quiet_ns[1]",30254510
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(2, 1).write_to_read_ns.length",2
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(2, 1).write_to_read_ns[0]",46490
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(2, 1).write_to_read_ns[1]",143560
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(2, 1).close_to_eof_ns.length",2
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(2, 1).close_to_eof_ns[0]",85980
+px1-pipe-restart-fd-rebind-20261010a/statistics.json.gz,0,json,"(2, 1).close_to_eof_ns[1]",130910
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,1,observation,text,PX1_ROW index=0 old_view=1 rebind=0 replacement_view=2 reader_task_view=2 target_fd=4 source_fd=6 dup_rc=-1 dup_error=0 dup_ns=0 signal_to_handler_ns=63700 signal_to_rewait_ns=153670 old_entries_after=2 old_interrupts=1 old_interrupt_rc=-512 old_waiters_after=1 new_entries_after=0 new_interrupts=0 new_waiters_after=0 returned_view=1 unselected_queued=32 wrong_write_quiet_ns=30123450 selected_entries_eof=3 wrong_close_quiet_ns=30164500 payload_bytes=32 payload_bad=0 write_to_read_ns=61470 close_to_eof_ns=21750 drain_bytes=32 drain_bad=0 final_old_waiters=0 final_new_waiters=0 child_status=0 eof_rc=0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,1,field,index,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,1,field,old_view,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,1,field,rebind,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,1,field,replacement_view,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,1,field,reader_task_view,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,1,field,target_fd,4
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,1,field,source_fd,6
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,1,field,dup_rc,-1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,1,field,dup_error,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,1,field,dup_ns,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,1,field,signal_to_handler_ns,63700
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,1,field,signal_to_rewait_ns,153670
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,1,field,old_entries_after,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,1,field,old_interrupts,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,1,field,old_interrupt_rc,-512
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,1,field,old_waiters_after,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,1,field,new_entries_after,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,1,field,new_interrupts,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,1,field,new_waiters_after,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,1,field,returned_view,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,1,field,unselected_queued,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,1,field,wrong_write_quiet_ns,30123450
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,1,field,selected_entries_eof,3
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,1,field,wrong_close_quiet_ns,30164500
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,1,field,payload_bytes,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,1,field,payload_bad,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,1,field,write_to_read_ns,61470
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,1,field,close_to_eof_ns,21750
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,1,field,drain_bytes,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,1,field,drain_bad,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,1,field,final_old_waiters,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,1,field,final_new_waiters,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,1,field,child_status,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,1,field,eof_rc,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,2,observation,text,PX1_ROW index=1 old_view=1 rebind=0 replacement_view=2 reader_task_view=2 target_fd=4 source_fd=6 dup_rc=-1 dup_error=0 dup_ns=0 signal_to_handler_ns=43300 signal_to_rewait_ns=94820 old_entries_after=2 old_interrupts=1 old_interrupt_rc=-512 old_waiters_after=1 new_entries_after=0 new_interrupts=0 new_waiters_after=0 returned_view=1 unselected_queued=32 wrong_write_quiet_ns=30173630 selected_entries_eof=3 wrong_close_quiet_ns=30148590 payload_bytes=32 payload_bad=0 write_to_read_ns=58830 close_to_eof_ns=82750 drain_bytes=32 drain_bad=0 final_old_waiters=0 final_new_waiters=0 child_status=0 eof_rc=0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,2,field,index,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,2,field,old_view,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,2,field,rebind,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,2,field,replacement_view,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,2,field,reader_task_view,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,2,field,target_fd,4
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,2,field,source_fd,6
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,2,field,dup_rc,-1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,2,field,dup_error,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,2,field,dup_ns,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,2,field,signal_to_handler_ns,43300
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,2,field,signal_to_rewait_ns,94820
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,2,field,old_entries_after,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,2,field,old_interrupts,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,2,field,old_interrupt_rc,-512
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,2,field,old_waiters_after,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,2,field,new_entries_after,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,2,field,new_interrupts,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,2,field,new_waiters_after,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,2,field,returned_view,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,2,field,unselected_queued,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,2,field,wrong_write_quiet_ns,30173630
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,2,field,selected_entries_eof,3
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,2,field,wrong_close_quiet_ns,30148590
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,2,field,payload_bytes,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,2,field,payload_bad,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,2,field,write_to_read_ns,58830
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,2,field,close_to_eof_ns,82750
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,2,field,drain_bytes,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,2,field,drain_bad,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,2,field,final_old_waiters,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,2,field,final_new_waiters,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,2,field,child_status,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,2,field,eof_rc,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,3,observation,text,PX1_ROW index=2 old_view=1 rebind=0 replacement_view=2 reader_task_view=2 target_fd=4 source_fd=6 dup_rc=-1 dup_error=0 dup_ns=0 signal_to_handler_ns=84480 signal_to_rewait_ns=176070 old_entries_after=2 old_interrupts=1 old_interrupt_rc=-512 old_waiters_after=1 new_entries_after=0 new_interrupts=0 new_waiters_after=0 returned_view=1 unselected_queued=32 wrong_write_quiet_ns=30120860 selected_entries_eof=3 wrong_close_quiet_ns=30125260 payload_bytes=32 payload_bad=0 write_to_read_ns=93200 close_to_eof_ns=69130 drain_bytes=32 drain_bad=0 final_old_waiters=0 final_new_waiters=0 child_status=0 eof_rc=0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,3,field,index,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,3,field,old_view,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,3,field,rebind,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,3,field,replacement_view,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,3,field,reader_task_view,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,3,field,target_fd,4
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,3,field,source_fd,6
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,3,field,dup_rc,-1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,3,field,dup_error,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,3,field,dup_ns,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,3,field,signal_to_handler_ns,84480
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,3,field,signal_to_rewait_ns,176070
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,3,field,old_entries_after,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,3,field,old_interrupts,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,3,field,old_interrupt_rc,-512
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,3,field,old_waiters_after,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,3,field,new_entries_after,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,3,field,new_interrupts,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,3,field,new_waiters_after,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,3,field,returned_view,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,3,field,unselected_queued,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,3,field,wrong_write_quiet_ns,30120860
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,3,field,selected_entries_eof,3
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,3,field,wrong_close_quiet_ns,30125260
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,3,field,payload_bytes,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,3,field,payload_bad,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,3,field,write_to_read_ns,93200
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,3,field,close_to_eof_ns,69130
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,3,field,drain_bytes,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,3,field,drain_bad,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,3,field,final_old_waiters,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,3,field,final_new_waiters,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,3,field,child_status,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,3,field,eof_rc,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,4,observation,text,PX1_ROW index=3 old_view=1 rebind=0 replacement_view=2 reader_task_view=2 target_fd=4 source_fd=6 dup_rc=-1 dup_error=0 dup_ns=0 signal_to_handler_ns=56780 signal_to_rewait_ns=119670 old_entries_after=2 old_interrupts=1 old_interrupt_rc=-512 old_waiters_after=1 new_entries_after=0 new_interrupts=0 new_waiters_after=0 returned_view=1 unselected_queued=32 wrong_write_quiet_ns=30089780 selected_entries_eof=3 wrong_close_quiet_ns=30148610 payload_bytes=32 payload_bad=0 write_to_read_ns=70570 close_to_eof_ns=83690 drain_bytes=32 drain_bad=0 final_old_waiters=0 final_new_waiters=0 child_status=0 eof_rc=0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,4,field,index,3
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,4,field,old_view,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,4,field,rebind,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,4,field,replacement_view,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,4,field,reader_task_view,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,4,field,target_fd,4
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,4,field,source_fd,6
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,4,field,dup_rc,-1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,4,field,dup_error,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,4,field,dup_ns,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,4,field,signal_to_handler_ns,56780
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,4,field,signal_to_rewait_ns,119670
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,4,field,old_entries_after,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,4,field,old_interrupts,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,4,field,old_interrupt_rc,-512
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,4,field,old_waiters_after,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,4,field,new_entries_after,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,4,field,new_interrupts,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,4,field,new_waiters_after,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,4,field,returned_view,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,4,field,unselected_queued,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,4,field,wrong_write_quiet_ns,30089780
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,4,field,selected_entries_eof,3
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,4,field,wrong_close_quiet_ns,30148610
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,4,field,payload_bytes,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,4,field,payload_bad,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,4,field,write_to_read_ns,70570
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,4,field,close_to_eof_ns,83690
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,4,field,drain_bytes,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,4,field,drain_bad,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,4,field,final_old_waiters,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,4,field,final_new_waiters,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,4,field,child_status,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,4,field,eof_rc,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,5,observation,text,PX1_ROW index=4 old_view=1 rebind=0 replacement_view=2 reader_task_view=2 target_fd=4 source_fd=6 dup_rc=-1 dup_error=0 dup_ns=0 signal_to_handler_ns=118350 signal_to_rewait_ns=176280 old_entries_after=2 old_interrupts=1 old_interrupt_rc=-512 old_waiters_after=1 new_entries_after=0 new_interrupts=0 new_waiters_after=0 returned_view=1 unselected_queued=32 wrong_write_quiet_ns=30089710 selected_entries_eof=3 wrong_close_quiet_ns=30121190 payload_bytes=32 payload_bad=0 write_to_read_ns=77880 close_to_eof_ns=92800 drain_bytes=32 drain_bad=0 final_old_waiters=0 final_new_waiters=0 child_status=0 eof_rc=0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,5,field,index,4
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,5,field,old_view,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,5,field,rebind,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,5,field,replacement_view,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,5,field,reader_task_view,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,5,field,target_fd,4
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,5,field,source_fd,6
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,5,field,dup_rc,-1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,5,field,dup_error,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,5,field,dup_ns,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,5,field,signal_to_handler_ns,118350
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,5,field,signal_to_rewait_ns,176280
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,5,field,old_entries_after,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,5,field,old_interrupts,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,5,field,old_interrupt_rc,-512
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,5,field,old_waiters_after,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,5,field,new_entries_after,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,5,field,new_interrupts,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,5,field,new_waiters_after,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,5,field,returned_view,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,5,field,unselected_queued,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,5,field,wrong_write_quiet_ns,30089710
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,5,field,selected_entries_eof,3
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,5,field,wrong_close_quiet_ns,30121190
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,5,field,payload_bytes,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,5,field,payload_bad,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,5,field,write_to_read_ns,77880
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,5,field,close_to_eof_ns,92800
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,5,field,drain_bytes,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,5,field,drain_bad,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,5,field,final_old_waiters,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,5,field,final_new_waiters,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,5,field,child_status,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,5,field,eof_rc,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,6,observation,text,PX1_ROW index=5 old_view=1 rebind=0 replacement_view=2 reader_task_view=2 target_fd=4 source_fd=6 dup_rc=-1 dup_error=0 dup_ns=0 signal_to_handler_ns=56980 signal_to_rewait_ns=152850 old_entries_after=2 old_interrupts=1 old_interrupt_rc=-512 old_waiters_after=1 new_entries_after=0 new_interrupts=0 new_waiters_after=0 returned_view=1 unselected_queued=32 wrong_write_quiet_ns=30088880 selected_entries_eof=3 wrong_close_quiet_ns=30114080 payload_bytes=32 payload_bad=0 write_to_read_ns=100180 close_to_eof_ns=102020 drain_bytes=32 drain_bad=0 final_old_waiters=0 final_new_waiters=0 child_status=0 eof_rc=0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,6,field,index,5
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,6,field,old_view,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,6,field,rebind,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,6,field,replacement_view,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,6,field,reader_task_view,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,6,field,target_fd,4
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,6,field,source_fd,6
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,6,field,dup_rc,-1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,6,field,dup_error,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,6,field,dup_ns,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,6,field,signal_to_handler_ns,56980
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,6,field,signal_to_rewait_ns,152850
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,6,field,old_entries_after,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,6,field,old_interrupts,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,6,field,old_interrupt_rc,-512
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,6,field,old_waiters_after,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,6,field,new_entries_after,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,6,field,new_interrupts,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,6,field,new_waiters_after,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,6,field,returned_view,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,6,field,unselected_queued,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,6,field,wrong_write_quiet_ns,30088880
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,6,field,selected_entries_eof,3
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,6,field,wrong_close_quiet_ns,30114080
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,6,field,payload_bytes,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,6,field,payload_bad,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,6,field,write_to_read_ns,100180
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,6,field,close_to_eof_ns,102020
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,6,field,drain_bytes,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,6,field,drain_bad,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,6,field,final_old_waiters,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,6,field,final_new_waiters,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,6,field,child_status,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,6,field,eof_rc,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,7,observation,text,PX1_ROW index=6 old_view=1 rebind=1 replacement_view=2 reader_task_view=2 target_fd=4 source_fd=6 dup_rc=4 dup_error=0 dup_ns=1750 signal_to_handler_ns=58480 signal_to_rewait_ns=116970 old_entries_after=1 old_interrupts=1 old_interrupt_rc=-512 old_waiters_after=0 new_entries_after=1 new_interrupts=0 new_waiters_after=1 returned_view=2 unselected_queued=32 wrong_write_quiet_ns=30115080 selected_entries_eof=2 wrong_close_quiet_ns=30133580 payload_bytes=32 payload_bad=0 write_to_read_ns=72060 close_to_eof_ns=83500 drain_bytes=32 drain_bad=0 final_old_waiters=0 final_new_waiters=0 child_status=0 eof_rc=0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,7,field,index,6
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,7,field,old_view,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,7,field,rebind,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,7,field,replacement_view,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,7,field,reader_task_view,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,7,field,target_fd,4
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,7,field,source_fd,6
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,7,field,dup_rc,4
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,7,field,dup_error,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,7,field,dup_ns,1750
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,7,field,signal_to_handler_ns,58480
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,7,field,signal_to_rewait_ns,116970
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,7,field,old_entries_after,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,7,field,old_interrupts,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,7,field,old_interrupt_rc,-512
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,7,field,old_waiters_after,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,7,field,new_entries_after,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,7,field,new_interrupts,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,7,field,new_waiters_after,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,7,field,returned_view,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,7,field,unselected_queued,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,7,field,wrong_write_quiet_ns,30115080
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,7,field,selected_entries_eof,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,7,field,wrong_close_quiet_ns,30133580
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,7,field,payload_bytes,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,7,field,payload_bad,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,7,field,write_to_read_ns,72060
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,7,field,close_to_eof_ns,83500
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,7,field,drain_bytes,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,7,field,drain_bad,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,7,field,final_old_waiters,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,7,field,final_new_waiters,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,7,field,child_status,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,7,field,eof_rc,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,8,observation,text,PX1_ROW index=7 old_view=1 rebind=1 replacement_view=2 reader_task_view=2 target_fd=4 source_fd=6 dup_rc=4 dup_error=0 dup_ns=2090 signal_to_handler_ns=73080 signal_to_rewait_ns=141320 old_entries_after=1 old_interrupts=1 old_interrupt_rc=-512 old_waiters_after=0 new_entries_after=1 new_interrupts=0 new_waiters_after=1 returned_view=2 unselected_queued=32 wrong_write_quiet_ns=30089300 selected_entries_eof=2 wrong_close_quiet_ns=30143140 payload_bytes=32 payload_bad=0 write_to_read_ns=132170 close_to_eof_ns=87810 drain_bytes=32 drain_bad=0 final_old_waiters=0 final_new_waiters=0 child_status=0 eof_rc=0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,8,field,index,7
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,8,field,old_view,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,8,field,rebind,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,8,field,replacement_view,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,8,field,reader_task_view,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,8,field,target_fd,4
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,8,field,source_fd,6
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,8,field,dup_rc,4
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,8,field,dup_error,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,8,field,dup_ns,2090
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,8,field,signal_to_handler_ns,73080
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,8,field,signal_to_rewait_ns,141320
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,8,field,old_entries_after,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,8,field,old_interrupts,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,8,field,old_interrupt_rc,-512
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,8,field,old_waiters_after,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,8,field,new_entries_after,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,8,field,new_interrupts,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,8,field,new_waiters_after,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,8,field,returned_view,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,8,field,unselected_queued,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,8,field,wrong_write_quiet_ns,30089300
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,8,field,selected_entries_eof,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,8,field,wrong_close_quiet_ns,30143140
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,8,field,payload_bytes,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,8,field,payload_bad,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,8,field,write_to_read_ns,132170
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,8,field,close_to_eof_ns,87810
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,8,field,drain_bytes,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,8,field,drain_bad,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,8,field,final_old_waiters,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,8,field,final_new_waiters,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,8,field,child_status,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,8,field,eof_rc,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,9,observation,text,PX1_ROW index=8 old_view=1 rebind=1 replacement_view=2 reader_task_view=2 target_fd=4 source_fd=6 dup_rc=4 dup_error=0 dup_ns=1970 signal_to_handler_ns=73950 signal_to_rewait_ns=146160 old_entries_after=1 old_interrupts=1 old_interrupt_rc=-512 old_waiters_after=0 new_entries_after=1 new_interrupts=0 new_waiters_after=1 returned_view=2 unselected_queued=32 wrong_write_quiet_ns=30245330 selected_entries_eof=2 wrong_close_quiet_ns=30140870 payload_bytes=32 payload_bad=0 write_to_read_ns=141270 close_to_eof_ns=179500 drain_bytes=32 drain_bad=0 final_old_waiters=0 final_new_waiters=0 child_status=0 eof_rc=0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,9,field,index,8
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,9,field,old_view,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,9,field,rebind,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,9,field,replacement_view,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,9,field,reader_task_view,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,9,field,target_fd,4
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,9,field,source_fd,6
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,9,field,dup_rc,4
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,9,field,dup_error,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,9,field,dup_ns,1970
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,9,field,signal_to_handler_ns,73950
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,9,field,signal_to_rewait_ns,146160
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,9,field,old_entries_after,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,9,field,old_interrupts,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,9,field,old_interrupt_rc,-512
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,9,field,old_waiters_after,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,9,field,new_entries_after,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,9,field,new_interrupts,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,9,field,new_waiters_after,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,9,field,returned_view,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,9,field,unselected_queued,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,9,field,wrong_write_quiet_ns,30245330
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,9,field,selected_entries_eof,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,9,field,wrong_close_quiet_ns,30140870
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,9,field,payload_bytes,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,9,field,payload_bad,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,9,field,write_to_read_ns,141270
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,9,field,close_to_eof_ns,179500
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,9,field,drain_bytes,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,9,field,drain_bad,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,9,field,final_old_waiters,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,9,field,final_new_waiters,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,9,field,child_status,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,9,field,eof_rc,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,10,observation,text,PX1_ROW index=9 old_view=1 rebind=1 replacement_view=2 reader_task_view=2 target_fd=4 source_fd=6 dup_rc=4 dup_error=0 dup_ns=1430 signal_to_handler_ns=64250 signal_to_rewait_ns=127490 old_entries_after=1 old_interrupts=1 old_interrupt_rc=-512 old_waiters_after=0 new_entries_after=1 new_interrupts=0 new_waiters_after=1 returned_view=2 unselected_queued=32 wrong_write_quiet_ns=30104990 selected_entries_eof=2 wrong_close_quiet_ns=30312570 payload_bytes=32 payload_bad=0 write_to_read_ns=259590 close_to_eof_ns=219670 drain_bytes=32 drain_bad=0 final_old_waiters=0 final_new_waiters=0 child_status=0 eof_rc=0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,10,field,index,9
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,10,field,old_view,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,10,field,rebind,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,10,field,replacement_view,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,10,field,reader_task_view,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,10,field,target_fd,4
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,10,field,source_fd,6
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,10,field,dup_rc,4
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,10,field,dup_error,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,10,field,dup_ns,1430
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,10,field,signal_to_handler_ns,64250
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,10,field,signal_to_rewait_ns,127490
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,10,field,old_entries_after,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,10,field,old_interrupts,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,10,field,old_interrupt_rc,-512
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,10,field,old_waiters_after,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,10,field,new_entries_after,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,10,field,new_interrupts,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,10,field,new_waiters_after,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,10,field,returned_view,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,10,field,unselected_queued,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,10,field,wrong_write_quiet_ns,30104990
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,10,field,selected_entries_eof,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,10,field,wrong_close_quiet_ns,30312570
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,10,field,payload_bytes,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,10,field,payload_bad,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,10,field,write_to_read_ns,259590
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,10,field,close_to_eof_ns,219670
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,10,field,drain_bytes,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,10,field,drain_bad,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,10,field,final_old_waiters,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,10,field,final_new_waiters,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,10,field,child_status,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,10,field,eof_rc,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,11,observation,text,PX1_ROW index=10 old_view=1 rebind=1 replacement_view=2 reader_task_view=2 target_fd=4 source_fd=6 dup_rc=4 dup_error=0 dup_ns=1980 signal_to_handler_ns=62590 signal_to_rewait_ns=128670 old_entries_after=1 old_interrupts=1 old_interrupt_rc=-512 old_waiters_after=0 new_entries_after=1 new_interrupts=0 new_waiters_after=1 returned_view=2 unselected_queued=32 wrong_write_quiet_ns=30232470 selected_entries_eof=2 wrong_close_quiet_ns=30211930 payload_bytes=32 payload_bad=0 write_to_read_ns=84400 close_to_eof_ns=84590 drain_bytes=32 drain_bad=0 final_old_waiters=0 final_new_waiters=0 child_status=0 eof_rc=0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,11,field,index,10
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,11,field,old_view,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,11,field,rebind,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,11,field,replacement_view,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,11,field,reader_task_view,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,11,field,target_fd,4
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,11,field,source_fd,6
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,11,field,dup_rc,4
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,11,field,dup_error,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,11,field,dup_ns,1980
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,11,field,signal_to_handler_ns,62590
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,11,field,signal_to_rewait_ns,128670
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,11,field,old_entries_after,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,11,field,old_interrupts,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,11,field,old_interrupt_rc,-512
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,11,field,old_waiters_after,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,11,field,new_entries_after,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,11,field,new_interrupts,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,11,field,new_waiters_after,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,11,field,returned_view,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,11,field,unselected_queued,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,11,field,wrong_write_quiet_ns,30232470
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,11,field,selected_entries_eof,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,11,field,wrong_close_quiet_ns,30211930
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,11,field,payload_bytes,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,11,field,payload_bad,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,11,field,write_to_read_ns,84400
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,11,field,close_to_eof_ns,84590
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,11,field,drain_bytes,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,11,field,drain_bad,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,11,field,final_old_waiters,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,11,field,final_new_waiters,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,11,field,child_status,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,11,field,eof_rc,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,12,observation,text,PX1_ROW index=11 old_view=1 rebind=1 replacement_view=2 reader_task_view=2 target_fd=4 source_fd=6 dup_rc=4 dup_error=0 dup_ns=1430 signal_to_handler_ns=107070 signal_to_rewait_ns=175280 old_entries_after=1 old_interrupts=1 old_interrupt_rc=-512 old_waiters_after=0 new_entries_after=1 new_interrupts=0 new_waiters_after=1 returned_view=2 unselected_queued=32 wrong_write_quiet_ns=30094950 selected_entries_eof=2 wrong_close_quiet_ns=30219890 payload_bytes=32 payload_bad=0 write_to_read_ns=151540 close_to_eof_ns=196130 drain_bytes=32 drain_bad=0 final_old_waiters=0 final_new_waiters=0 child_status=0 eof_rc=0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,12,field,index,11
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,12,field,old_view,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,12,field,rebind,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,12,field,replacement_view,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,12,field,reader_task_view,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,12,field,target_fd,4
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,12,field,source_fd,6
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,12,field,dup_rc,4
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,12,field,dup_error,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,12,field,dup_ns,1430
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,12,field,signal_to_handler_ns,107070
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,12,field,signal_to_rewait_ns,175280
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,12,field,old_entries_after,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,12,field,old_interrupts,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,12,field,old_interrupt_rc,-512
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,12,field,old_waiters_after,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,12,field,new_entries_after,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,12,field,new_interrupts,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,12,field,new_waiters_after,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,12,field,returned_view,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,12,field,unselected_queued,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,12,field,wrong_write_quiet_ns,30094950
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,12,field,selected_entries_eof,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,12,field,wrong_close_quiet_ns,30219890
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,12,field,payload_bytes,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,12,field,payload_bad,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,12,field,write_to_read_ns,151540
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,12,field,close_to_eof_ns,196130
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,12,field,drain_bytes,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,12,field,drain_bad,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,12,field,final_old_waiters,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,12,field,final_new_waiters,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,12,field,child_status,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,12,field,eof_rc,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,13,observation,text,PX1_ROW index=12 old_view=2 rebind=0 replacement_view=1 reader_task_view=1 target_fd=4 source_fd=6 dup_rc=-1 dup_error=0 dup_ns=0 signal_to_handler_ns=64180 signal_to_rewait_ns=124660 old_entries_after=2 old_interrupts=1 old_interrupt_rc=-512 old_waiters_after=1 new_entries_after=0 new_interrupts=0 new_waiters_after=0 returned_view=2 unselected_queued=32 wrong_write_quiet_ns=30130920 selected_entries_eof=3 wrong_close_quiet_ns=30138760 payload_bytes=32 payload_bad=0 write_to_read_ns=71000 close_to_eof_ns=71010 drain_bytes=32 drain_bad=0 final_old_waiters=0 final_new_waiters=0 child_status=0 eof_rc=0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,13,field,index,12
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,13,field,old_view,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,13,field,rebind,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,13,field,replacement_view,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,13,field,reader_task_view,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,13,field,target_fd,4
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,13,field,source_fd,6
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,13,field,dup_rc,-1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,13,field,dup_error,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,13,field,dup_ns,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,13,field,signal_to_handler_ns,64180
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,13,field,signal_to_rewait_ns,124660
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,13,field,old_entries_after,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,13,field,old_interrupts,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,13,field,old_interrupt_rc,-512
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,13,field,old_waiters_after,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,13,field,new_entries_after,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,13,field,new_interrupts,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,13,field,new_waiters_after,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,13,field,returned_view,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,13,field,unselected_queued,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,13,field,wrong_write_quiet_ns,30130920
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,13,field,selected_entries_eof,3
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,13,field,wrong_close_quiet_ns,30138760
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,13,field,payload_bytes,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,13,field,payload_bad,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,13,field,write_to_read_ns,71000
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,13,field,close_to_eof_ns,71010
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,13,field,drain_bytes,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,13,field,drain_bad,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,13,field,final_old_waiters,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,13,field,final_new_waiters,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,13,field,child_status,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,13,field,eof_rc,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,14,observation,text,PX1_ROW index=13 old_view=2 rebind=0 replacement_view=1 reader_task_view=1 target_fd=4 source_fd=6 dup_rc=-1 dup_error=0 dup_ns=0 signal_to_handler_ns=82900 signal_to_rewait_ns=152180 old_entries_after=2 old_interrupts=1 old_interrupt_rc=-512 old_waiters_after=1 new_entries_after=0 new_interrupts=0 new_waiters_after=0 returned_view=2 unselected_queued=32 wrong_write_quiet_ns=30104190 selected_entries_eof=3 wrong_close_quiet_ns=30229620 payload_bytes=32 payload_bad=0 write_to_read_ns=131960 close_to_eof_ns=183920 drain_bytes=32 drain_bad=0 final_old_waiters=0 final_new_waiters=0 child_status=0 eof_rc=0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,14,field,index,13
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,14,field,old_view,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,14,field,rebind,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,14,field,replacement_view,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,14,field,reader_task_view,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,14,field,target_fd,4
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,14,field,source_fd,6
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,14,field,dup_rc,-1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,14,field,dup_error,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,14,field,dup_ns,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,14,field,signal_to_handler_ns,82900
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,14,field,signal_to_rewait_ns,152180
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,14,field,old_entries_after,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,14,field,old_interrupts,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,14,field,old_interrupt_rc,-512
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,14,field,old_waiters_after,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,14,field,new_entries_after,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,14,field,new_interrupts,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,14,field,new_waiters_after,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,14,field,returned_view,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,14,field,unselected_queued,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,14,field,wrong_write_quiet_ns,30104190
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,14,field,selected_entries_eof,3
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,14,field,wrong_close_quiet_ns,30229620
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,14,field,payload_bytes,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,14,field,payload_bad,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,14,field,write_to_read_ns,131960
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,14,field,close_to_eof_ns,183920
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,14,field,drain_bytes,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,14,field,drain_bad,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,14,field,final_old_waiters,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,14,field,final_new_waiters,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,14,field,child_status,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,14,field,eof_rc,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,15,observation,text,PX1_ROW index=14 old_view=2 rebind=0 replacement_view=1 reader_task_view=1 target_fd=4 source_fd=6 dup_rc=-1 dup_error=0 dup_ns=0 signal_to_handler_ns=83810 signal_to_rewait_ns=150410 old_entries_after=2 old_interrupts=1 old_interrupt_rc=-512 old_waiters_after=1 new_entries_after=0 new_interrupts=0 new_waiters_after=0 returned_view=2 unselected_queued=32 wrong_write_quiet_ns=30243460 selected_entries_eof=3 wrong_close_quiet_ns=30112690 payload_bytes=32 payload_bad=0 write_to_read_ns=130590 close_to_eof_ns=78280 drain_bytes=32 drain_bad=0 final_old_waiters=0 final_new_waiters=0 child_status=0 eof_rc=0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,15,field,index,14
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,15,field,old_view,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,15,field,rebind,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,15,field,replacement_view,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,15,field,reader_task_view,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,15,field,target_fd,4
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,15,field,source_fd,6
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,15,field,dup_rc,-1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,15,field,dup_error,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,15,field,dup_ns,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,15,field,signal_to_handler_ns,83810
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,15,field,signal_to_rewait_ns,150410
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,15,field,old_entries_after,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,15,field,old_interrupts,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,15,field,old_interrupt_rc,-512
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,15,field,old_waiters_after,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,15,field,new_entries_after,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,15,field,new_interrupts,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,15,field,new_waiters_after,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,15,field,returned_view,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,15,field,unselected_queued,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,15,field,wrong_write_quiet_ns,30243460
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,15,field,selected_entries_eof,3
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,15,field,wrong_close_quiet_ns,30112690
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,15,field,payload_bytes,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,15,field,payload_bad,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,15,field,write_to_read_ns,130590
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,15,field,close_to_eof_ns,78280
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,15,field,drain_bytes,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,15,field,drain_bad,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,15,field,final_old_waiters,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,15,field,final_new_waiters,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,15,field,child_status,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,15,field,eof_rc,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,16,observation,text,PX1_ROW index=15 old_view=2 rebind=0 replacement_view=1 reader_task_view=1 target_fd=4 source_fd=6 dup_rc=-1 dup_error=0 dup_ns=0 signal_to_handler_ns=85010 signal_to_rewait_ns=147460 old_entries_after=2 old_interrupts=1 old_interrupt_rc=-512 old_waiters_after=1 new_entries_after=0 new_interrupts=0 new_waiters_after=0 returned_view=2 unselected_queued=32 wrong_write_quiet_ns=30104550 selected_entries_eof=3 wrong_close_quiet_ns=30149730 payload_bytes=32 payload_bad=0 write_to_read_ns=74710 close_to_eof_ns=75030 drain_bytes=32 drain_bad=0 final_old_waiters=0 final_new_waiters=0 child_status=0 eof_rc=0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,16,field,index,15
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,16,field,old_view,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,16,field,rebind,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,16,field,replacement_view,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,16,field,reader_task_view,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,16,field,target_fd,4
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,16,field,source_fd,6
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,16,field,dup_rc,-1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,16,field,dup_error,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,16,field,dup_ns,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,16,field,signal_to_handler_ns,85010
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,16,field,signal_to_rewait_ns,147460
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,16,field,old_entries_after,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,16,field,old_interrupts,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,16,field,old_interrupt_rc,-512
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,16,field,old_waiters_after,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,16,field,new_entries_after,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,16,field,new_interrupts,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,16,field,new_waiters_after,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,16,field,returned_view,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,16,field,unselected_queued,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,16,field,wrong_write_quiet_ns,30104550
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,16,field,selected_entries_eof,3
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,16,field,wrong_close_quiet_ns,30149730
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,16,field,payload_bytes,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,16,field,payload_bad,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,16,field,write_to_read_ns,74710
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,16,field,close_to_eof_ns,75030
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,16,field,drain_bytes,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,16,field,drain_bad,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,16,field,final_old_waiters,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,16,field,final_new_waiters,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,16,field,child_status,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,16,field,eof_rc,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,17,observation,text,PX1_ROW index=16 old_view=2 rebind=0 replacement_view=1 reader_task_view=1 target_fd=4 source_fd=6 dup_rc=-1 dup_error=0 dup_ns=0 signal_to_handler_ns=53690 signal_to_rewait_ns=111470 old_entries_after=2 old_interrupts=1 old_interrupt_rc=-512 old_waiters_after=1 new_entries_after=0 new_interrupts=0 new_waiters_after=0 returned_view=2 unselected_queued=32 wrong_write_quiet_ns=30317540 selected_entries_eof=3 wrong_close_quiet_ns=30179180 payload_bytes=32 payload_bad=0 write_to_read_ns=194430 close_to_eof_ns=150650 drain_bytes=32 drain_bad=0 final_old_waiters=0 final_new_waiters=0 child_status=0 eof_rc=0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,17,field,index,16
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,17,field,old_view,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,17,field,rebind,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,17,field,replacement_view,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,17,field,reader_task_view,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,17,field,target_fd,4
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,17,field,source_fd,6
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,17,field,dup_rc,-1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,17,field,dup_error,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,17,field,dup_ns,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,17,field,signal_to_handler_ns,53690
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,17,field,signal_to_rewait_ns,111470
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,17,field,old_entries_after,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,17,field,old_interrupts,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,17,field,old_interrupt_rc,-512
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,17,field,old_waiters_after,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,17,field,new_entries_after,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,17,field,new_interrupts,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,17,field,new_waiters_after,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,17,field,returned_view,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,17,field,unselected_queued,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,17,field,wrong_write_quiet_ns,30317540
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,17,field,selected_entries_eof,3
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,17,field,wrong_close_quiet_ns,30179180
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,17,field,payload_bytes,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,17,field,payload_bad,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,17,field,write_to_read_ns,194430
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,17,field,close_to_eof_ns,150650
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,17,field,drain_bytes,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,17,field,drain_bad,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,17,field,final_old_waiters,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,17,field,final_new_waiters,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,17,field,child_status,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,17,field,eof_rc,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,18,observation,text,PX1_ROW index=17 old_view=2 rebind=0 replacement_view=1 reader_task_view=1 target_fd=4 source_fd=6 dup_rc=-1 dup_error=0 dup_ns=0 signal_to_handler_ns=81780 signal_to_rewait_ns=149510 old_entries_after=2 old_interrupts=1 old_interrupt_rc=-512 old_waiters_after=1 new_entries_after=0 new_interrupts=0 new_waiters_after=0 returned_view=2 unselected_queued=32 wrong_write_quiet_ns=30139640 selected_entries_eof=3 wrong_close_quiet_ns=30151360 payload_bytes=32 payload_bad=0 write_to_read_ns=87880 close_to_eof_ns=81850 drain_bytes=32 drain_bad=0 final_old_waiters=0 final_new_waiters=0 child_status=0 eof_rc=0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,18,field,index,17
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,18,field,old_view,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,18,field,rebind,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,18,field,replacement_view,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,18,field,reader_task_view,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,18,field,target_fd,4
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,18,field,source_fd,6
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,18,field,dup_rc,-1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,18,field,dup_error,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,18,field,dup_ns,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,18,field,signal_to_handler_ns,81780
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,18,field,signal_to_rewait_ns,149510
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,18,field,old_entries_after,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,18,field,old_interrupts,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,18,field,old_interrupt_rc,-512
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,18,field,old_waiters_after,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,18,field,new_entries_after,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,18,field,new_interrupts,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,18,field,new_waiters_after,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,18,field,returned_view,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,18,field,unselected_queued,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,18,field,wrong_write_quiet_ns,30139640
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,18,field,selected_entries_eof,3
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,18,field,wrong_close_quiet_ns,30151360
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,18,field,payload_bytes,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,18,field,payload_bad,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,18,field,write_to_read_ns,87880
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,18,field,close_to_eof_ns,81850
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,18,field,drain_bytes,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,18,field,drain_bad,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,18,field,final_old_waiters,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,18,field,final_new_waiters,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,18,field,child_status,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,18,field,eof_rc,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,19,observation,text,PX1_ROW index=18 old_view=2 rebind=1 replacement_view=1 reader_task_view=1 target_fd=4 source_fd=6 dup_rc=4 dup_error=0 dup_ns=2740 signal_to_handler_ns=87420 signal_to_rewait_ns=216440 old_entries_after=1 old_interrupts=1 old_interrupt_rc=-512 old_waiters_after=0 new_entries_after=1 new_interrupts=0 new_waiters_after=1 returned_view=1 unselected_queued=32 wrong_write_quiet_ns=30124330 selected_entries_eof=2 wrong_close_quiet_ns=30217220 payload_bytes=32 payload_bad=0 write_to_read_ns=82530 close_to_eof_ns=85980 drain_bytes=32 drain_bad=0 final_old_waiters=0 final_new_waiters=0 child_status=0 eof_rc=0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,19,field,index,18
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,19,field,old_view,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,19,field,rebind,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,19,field,replacement_view,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,19,field,reader_task_view,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,19,field,target_fd,4
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,19,field,source_fd,6
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,19,field,dup_rc,4
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,19,field,dup_error,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,19,field,dup_ns,2740
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,19,field,signal_to_handler_ns,87420
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,19,field,signal_to_rewait_ns,216440
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,19,field,old_entries_after,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,19,field,old_interrupts,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,19,field,old_interrupt_rc,-512
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,19,field,old_waiters_after,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,19,field,new_entries_after,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,19,field,new_interrupts,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,19,field,new_waiters_after,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,19,field,returned_view,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,19,field,unselected_queued,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,19,field,wrong_write_quiet_ns,30124330
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,19,field,selected_entries_eof,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,19,field,wrong_close_quiet_ns,30217220
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,19,field,payload_bytes,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,19,field,payload_bad,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,19,field,write_to_read_ns,82530
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,19,field,close_to_eof_ns,85980
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,19,field,drain_bytes,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,19,field,drain_bad,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,19,field,final_old_waiters,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,19,field,final_new_waiters,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,19,field,child_status,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,19,field,eof_rc,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,20,observation,text,PX1_ROW index=19 old_view=2 rebind=1 replacement_view=1 reader_task_view=1 target_fd=4 source_fd=6 dup_rc=4 dup_error=0 dup_ns=2210 signal_to_handler_ns=90530 signal_to_rewait_ns=161450 old_entries_after=1 old_interrupts=1 old_interrupt_rc=-512 old_waiters_after=0 new_entries_after=1 new_interrupts=0 new_waiters_after=1 returned_view=1 unselected_queued=32 wrong_write_quiet_ns=30156110 selected_entries_eof=2 wrong_close_quiet_ns=30167130 payload_bytes=32 payload_bad=0 write_to_read_ns=125290 close_to_eof_ns=130910 drain_bytes=32 drain_bad=0 final_old_waiters=0 final_new_waiters=0 child_status=0 eof_rc=0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,20,field,index,19
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,20,field,old_view,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,20,field,rebind,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,20,field,replacement_view,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,20,field,reader_task_view,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,20,field,target_fd,4
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,20,field,source_fd,6
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,20,field,dup_rc,4
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,20,field,dup_error,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,20,field,dup_ns,2210
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,20,field,signal_to_handler_ns,90530
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,20,field,signal_to_rewait_ns,161450
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,20,field,old_entries_after,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,20,field,old_interrupts,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,20,field,old_interrupt_rc,-512
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,20,field,old_waiters_after,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,20,field,new_entries_after,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,20,field,new_interrupts,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,20,field,new_waiters_after,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,20,field,returned_view,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,20,field,unselected_queued,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,20,field,wrong_write_quiet_ns,30156110
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,20,field,selected_entries_eof,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,20,field,wrong_close_quiet_ns,30167130
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,20,field,payload_bytes,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,20,field,payload_bad,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,20,field,write_to_read_ns,125290
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,20,field,close_to_eof_ns,130910
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,20,field,drain_bytes,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,20,field,drain_bad,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,20,field,final_old_waiters,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,20,field,final_new_waiters,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,20,field,child_status,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,20,field,eof_rc,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,21,observation,text,PX1_ROW index=20 old_view=2 rebind=1 replacement_view=1 reader_task_view=1 target_fd=4 source_fd=6 dup_rc=4 dup_error=0 dup_ns=1690 signal_to_handler_ns=90050 signal_to_rewait_ns=157290 old_entries_after=1 old_interrupts=1 old_interrupt_rc=-512 old_waiters_after=0 new_entries_after=1 new_interrupts=0 new_waiters_after=1 returned_view=1 unselected_queued=32 wrong_write_quiet_ns=30116450 selected_entries_eof=2 wrong_close_quiet_ns=30202800 payload_bytes=32 payload_bad=0 write_to_read_ns=112480 close_to_eof_ns=102390 drain_bytes=32 drain_bad=0 final_old_waiters=0 final_new_waiters=0 child_status=0 eof_rc=0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,21,field,index,20
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,21,field,old_view,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,21,field,rebind,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,21,field,replacement_view,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,21,field,reader_task_view,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,21,field,target_fd,4
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,21,field,source_fd,6
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,21,field,dup_rc,4
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,21,field,dup_error,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,21,field,dup_ns,1690
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,21,field,signal_to_handler_ns,90050
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,21,field,signal_to_rewait_ns,157290
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,21,field,old_entries_after,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,21,field,old_interrupts,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,21,field,old_interrupt_rc,-512
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,21,field,old_waiters_after,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,21,field,new_entries_after,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,21,field,new_interrupts,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,21,field,new_waiters_after,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,21,field,returned_view,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,21,field,unselected_queued,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,21,field,wrong_write_quiet_ns,30116450
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,21,field,selected_entries_eof,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,21,field,wrong_close_quiet_ns,30202800
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,21,field,payload_bytes,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,21,field,payload_bad,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,21,field,write_to_read_ns,112480
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,21,field,close_to_eof_ns,102390
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,21,field,drain_bytes,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,21,field,drain_bad,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,21,field,final_old_waiters,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,21,field,final_new_waiters,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,21,field,child_status,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,21,field,eof_rc,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,22,observation,text,PX1_ROW index=21 old_view=2 rebind=1 replacement_view=1 reader_task_view=1 target_fd=4 source_fd=6 dup_rc=4 dup_error=0 dup_ns=2120 signal_to_handler_ns=85650 signal_to_rewait_ns=159590 old_entries_after=1 old_interrupts=1 old_interrupt_rc=-512 old_waiters_after=0 new_entries_after=1 new_interrupts=0 new_waiters_after=1 returned_view=1 unselected_queued=32 wrong_write_quiet_ns=30253660 selected_entries_eof=2 wrong_close_quiet_ns=30254510 payload_bytes=32 payload_bad=0 write_to_read_ns=143560 close_to_eof_ns=127540 drain_bytes=32 drain_bad=0 final_old_waiters=0 final_new_waiters=0 child_status=0 eof_rc=0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,22,field,index,21
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,22,field,old_view,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,22,field,rebind,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,22,field,replacement_view,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,22,field,reader_task_view,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,22,field,target_fd,4
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,22,field,source_fd,6
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,22,field,dup_rc,4
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,22,field,dup_error,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,22,field,dup_ns,2120
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,22,field,signal_to_handler_ns,85650
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,22,field,signal_to_rewait_ns,159590
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,22,field,old_entries_after,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,22,field,old_interrupts,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,22,field,old_interrupt_rc,-512
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,22,field,old_waiters_after,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,22,field,new_entries_after,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,22,field,new_interrupts,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,22,field,new_waiters_after,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,22,field,returned_view,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,22,field,unselected_queued,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,22,field,wrong_write_quiet_ns,30253660
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,22,field,selected_entries_eof,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,22,field,wrong_close_quiet_ns,30254510
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,22,field,payload_bytes,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,22,field,payload_bad,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,22,field,write_to_read_ns,143560
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,22,field,close_to_eof_ns,127540
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,22,field,drain_bytes,32
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,22,field,drain_bad,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,22,field,final_old_waiters,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,22,field,final_new_waiters,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,22,field,child_status,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,22,field,eof_rc,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,23,observation,text,PX1_ROW index=22[    2.906458] tsc: Marking TSC unstable due to clocksource watchdog
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,23,field,index,22[
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,24,observation,text,PX1_ROW index=23 old_view=2 rebind=1 replacement_view=1 reader_task_view=1 target_fd=4 source_fd=6 dup_rc=4 dup_error=0 dup_ns=2070 signal_to_ha[    2.982022] PX1_RESULT created=48 freed=48 live=0 wrong_layout=0 reads=72 writes=48 sleeping_reads=48 entries=96 interrupted_waits=24
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,24,field,index,23
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,24,field,old_view,2
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,24,field,rebind,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,24,field,replacement_view,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,24,field,reader_task_view,1
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,24,field,target_fd,4
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,24,field,source_fd,6
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,24,field,dup_rc,4
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,24,field,dup_error,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,24,field,dup_ns,2070
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,24,field,created,48
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,24,field,freed,48
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,24,field,live,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,24,field,wrong_layout,0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,24,field,reads,72
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,24,field,writes,48
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,24,field,sleeping_reads,48
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,24,field,entries,96
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,24,field,interrupted_waits,24
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,25,observation,text,PX1_CLIENT cases=24 status=pass
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,25,field,cases,24
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,25,field,status,pass
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,26,observation,text,PX1_EXIT=0
+px1-pipe-restart-fd-rebind-20261010a/summary.txt.gz,26,field,PX1_EXIT,0
+px1-pipe-restart-fd-rebind-20261010a:artifact-counts,0,json,regular_files,6
+px1-pipe-restart-fd-rebind-20261010a:artifact-counts,0,json,member_bytes,13492
+px1-pipe-restart-fd-rebind-20261010a:artifact-counts,0,json,extensions..json,1
+px1-pipe-restart-fd-rebind-20261010a:artifact-counts,0,json,extensions..gz,5

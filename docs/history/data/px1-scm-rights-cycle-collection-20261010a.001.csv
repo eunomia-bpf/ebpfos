@@ -1,0 +1,6 @@
+member,line_in_preview,record,key,value
+px1-scm-rights-cycle-collection-20261010a/build.log.gz,1,observation,text,/workspaces/repository/experiments/proto/scm-rights-cycle-collection/client.cpp:32:17: error: ‘unsigned int poll_events(int)’ defined but not used [-Werror=unused-function]
+px1-scm-rights-cycle-collection-20261010a/build.log.gz,1,field,Werror,unused-function]
+px1-scm-rights-cycle-collection-20261010a:artifact-counts,0,json,regular_files,1
+px1-scm-rights-cycle-collection-20261010a:artifact-counts,0,json,member_bytes,268
+px1-scm-rights-cycle-collection-20261010a:artifact-counts,0,json,extensions..gz,1

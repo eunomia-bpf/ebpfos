@@ -1,0 +1,827 @@
+member,line_in_preview,record,key,value
+px1-pipe-signal-restart-20261010a/commands.json,0,json,.length,4
+px1-pipe-signal-restart-20261010a/commands.json,0,json,[0].length,8
+px1-pipe-signal-restart-20261010a/commands.json,0,json,[0][0],make
+px1-pipe-signal-restart-20261010a/commands.json,0,json,[0][1],-s
+px1-pipe-signal-restart-20261010a/commands.json,0,json,[0][2],-C
+px1-pipe-signal-restart-20261010a/commands.json,0,json,[0][3],/workspaces/repository/kernel
+px1-pipe-signal-restart-20261010a/commands.json,0,json,[0][4],O=/workspaces/repository/.build/kvm-test-kernel-x86_64
+px1-pipe-signal-restart-20261010a/commands.json,0,json,[0][5],M=/workspaces/repository/results/px1-pipe-signal-restart-20261010a/px1-xyblfjsf/module
+px1-pipe-signal-restart-20261010a/commands.json,0,json,[0][6],-j2
+px1-pipe-signal-restart-20261010a/commands.json,0,json,[0][7],modules
+px1-pipe-signal-restart-20261010a/commands.json,0,json,[1].length,11
+px1-pipe-signal-restart-20261010a/commands.json,0,json,[1][0],g++
+px1-pipe-signal-restart-20261010a/commands.json,0,json,[1][1],-std=c++17
+px1-pipe-signal-restart-20261010a/commands.json,0,json,[1][2],-O2
+px1-pipe-signal-restart-20261010a/commands.json,0,json,[1][3],-static
+px1-pipe-signal-restart-20261010a/commands.json,0,json,[1][4],-pthread
+px1-pipe-signal-restart-20261010a/commands.json,0,json,[1][5],-Wall
+px1-pipe-signal-restart-20261010a/commands.json,0,json,[1][6],-Wextra
+px1-pipe-signal-restart-20261010a/commands.json,0,json,[1][7],-Werror
+px1-pipe-signal-restart-20261010a/commands.json,0,json,[1][8],/workspaces/repository/experiments/proto/pipe-signal-restart/client.cpp
+px1-pipe-signal-restart-20261010a/commands.json,0,json,[1][9],-o
+px1-pipe-signal-restart-20261010a/commands.json,0,json,[1][10],/workspaces/repository/results/px1-pipe-signal-restart-20261010a/px1-xyblfjsf/root/client
+px1-pipe-signal-restart-20261010a/commands.json,0,json,[2].length,6
+px1-pipe-signal-restart-20261010a/commands.json,0,json,[2][0],cpio
+px1-pipe-signal-restart-20261010a/commands.json,0,json,[2][1],--null
+px1-pipe-signal-restart-20261010a/commands.json,0,json,[2][2],-o
+px1-pipe-signal-restart-20261010a/commands.json,0,json,[2][3],-H
+px1-pipe-signal-restart-20261010a/commands.json,0,json,[2][4],newc
+px1-pipe-signal-restart-20261010a/commands.json,0,json,[2][5],--quiet
+px1-pipe-signal-restart-20261010a/commands.json,0,json,[3].length,16
+px1-pipe-signal-restart-20261010a/commands.json,0,json,[3][0],qemu-system-x86_64
+px1-pipe-signal-restart-20261010a/commands.json,0,json,[3][1],-enable-kvm
+px1-pipe-signal-restart-20261010a/commands.json,0,json,[3][2],-cpu
+px1-pipe-signal-restart-20261010a/commands.json,0,json,[3][3],host
+px1-pipe-signal-restart-20261010a/commands.json,0,json,[3][4],-smp
+px1-pipe-signal-restart-20261010a/commands.json,0,json,[3][5],4
+px1-pipe-signal-restart-20261010a/commands.json,0,json,[3][6],-m
+px1-pipe-signal-restart-20261010a/commands.json,0,json,[3][7],512
+px1-pipe-signal-restart-20261010a/commands.json,0,json,[3][8],-kernel
+px1-pipe-signal-restart-20261010a/commands.json,0,json,[3][9],/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage
+px1-pipe-signal-restart-20261010a/commands.json,0,json,[3][10],-initrd
+px1-pipe-signal-restart-20261010a/commands.json,0,json,[3][11],/workspaces/repository/results/px1-pipe-signal-restart-20261010a/px1-xyblfjsf/initrd.gz
+px1-pipe-signal-restart-20261010a/commands.json,0,json,[3][12],-append
+px1-pipe-signal-restart-20261010a/commands.json,0,json,[3][13],console=ttyS0 loglevel=7 panic=-1 kunit.enable=0
+px1-pipe-signal-restart-20261010a/commands.json,0,json,[3][14],-nographic
+px1-pipe-signal-restart-20261010a/commands.json,0,json,[3][15],-no-reboot
+px1-pipe-signal-restart-20261010a/console.log.gz,9,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+px1-pipe-signal-restart-20261010a/console.log.gz,349,observation,text,"[    1.735330] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+px1-pipe-signal-restart-20261010a/console.log.gz,351,observation,text,[    1.754006] busybox (68) used greatest stack depth: 13848 bytes left
+px1-pipe-signal-restart-20261010a/console.log.gz,355,observation,text,[    1.888048] busybox (72) used greatest stack depth: 13800 bytes left
+px1-pipe-signal-restart-20261010a/console.log.gz,380,observation,text,PX1_CLIENT cases=24 status=pass
+px1-pipe-signal-restart-20261010a/console.log.gz,380,field,cases,24
+px1-pipe-signal-restart-20261010a/console.log.gz,380,field,status,pass
+px1-pipe-signal-restart-20261010a/console.log.gz,381,observation,text,[    2.899111] PX1_RESULT created=48 freed=48 live=0 wrong_layout=0 reads=72 writes=48 sleeping_reads=48 entries=96 interrupted_waits=24
+px1-pipe-signal-restart-20261010a/console.log.gz,381,field,created,48
+px1-pipe-signal-restart-20261010a/console.log.gz,381,field,freed,48
+px1-pipe-signal-restart-20261010a/console.log.gz,381,field,live,0
+px1-pipe-signal-restart-20261010a/console.log.gz,381,field,wrong_layout,0
+px1-pipe-signal-restart-20261010a/console.log.gz,381,field,reads,72
+px1-pipe-signal-restart-20261010a/console.log.gz,381,field,writes,48
+px1-pipe-signal-restart-20261010a/console.log.gz,381,field,sleeping_reads,48
+px1-pipe-signal-restart-20261010a/console.log.gz,381,field,entries,96
+px1-pipe-signal-restart-20261010a/console.log.gz,381,field,interrupted_waits,24
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(1, 0).quiet_ns.length",2
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(1, 0).quiet_ns[0]",30119700
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(1, 0).quiet_ns[1]",30261650
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(1, 0).signal_to_handler_ns.length",2
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(1, 0).signal_to_handler_ns[0]",48880
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(1, 0).signal_to_handler_ns[1]",364290
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(1, 0).signal_to_interrupt_ns.length",2
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(1, 0).signal_to_interrupt_ns[0]",70320
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(1, 0).signal_to_interrupt_ns[1]",506690
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(1, 0).signal_to_rewait_ns.length",2
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(1, 0).signal_to_rewait_ns[0]",1231560
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(1, 0).signal_to_rewait_ns[1]",1963670
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(1, 0).write_to_read_ns.length",2
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(1, 0).write_to_read_ns[0]",74020
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(1, 0).write_to_read_ns[1]",137560
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(1, 0).close_to_eof_ns.length",2
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(1, 0).close_to_eof_ns[0]",28200
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(1, 0).close_to_eof_ns[1]",88640
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(1, 1).quiet_ns.length",2
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(1, 1).quiet_ns[0]",30115850
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(1, 1).quiet_ns[1]",30215850
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(1, 1).signal_to_handler_ns.length",2
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(1, 1).signal_to_handler_ns[0]",66270
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(1, 1).signal_to_handler_ns[1]",145700
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(1, 1).signal_to_interrupt_ns.length",2
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(1, 1).signal_to_interrupt_ns[0]",0
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(1, 1).signal_to_interrupt_ns[1]",0
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(1, 1).signal_to_rewait_ns.length",2
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(1, 1).signal_to_rewait_ns[0]",140150
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(1, 1).signal_to_rewait_ns[1]",339800
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(1, 1).write_to_read_ns.length",2
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(1, 1).write_to_read_ns[0]",110870
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(1, 1).write_to_read_ns[1]",261190
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(1, 1).close_to_eof_ns.length",2
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(1, 1).close_to_eof_ns[0]",44080
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(1, 1).close_to_eof_ns[1]",191420
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(2, 0).quiet_ns.length",2
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(2, 0).quiet_ns[0]",30116970
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(2, 0).quiet_ns[1]",31354520
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(2, 0).signal_to_handler_ns.length",2
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(2, 0).signal_to_handler_ns[0]",69430
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(2, 0).signal_to_handler_ns[1]",186090
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(2, 0).signal_to_interrupt_ns.length",2
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(2, 0).signal_to_interrupt_ns[0]",98420
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(2, 0).signal_to_interrupt_ns[1]",211040
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(2, 0).signal_to_rewait_ns.length",2
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(2, 0).signal_to_rewait_ns[0]",1389450
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(2, 0).signal_to_rewait_ns[1]",2821320
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(2, 0).write_to_read_ns.length",2
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(2, 0).write_to_read_ns[0]",84730
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(2, 0).write_to_read_ns[1]",161100
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(2, 0).close_to_eof_ns.length",2
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(2, 0).close_to_eof_ns[0]",42880
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(2, 0).close_to_eof_ns[1]",141940
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(2, 1).quiet_ns.length",2
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(2, 1).quiet_ns[0]",30120330
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(2, 1).quiet_ns[1]",30934200
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(2, 1).signal_to_handler_ns.length",2
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(2, 1).signal_to_handler_ns[0]",63300
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(2, 1).signal_to_handler_ns[1]",109710
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(2, 1).signal_to_interrupt_ns.length",2
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(2, 1).signal_to_interrupt_ns[0]",0
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(2, 1).signal_to_interrupt_ns[1]",0
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(2, 1).signal_to_rewait_ns.length",2
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(2, 1).signal_to_rewait_ns[0]",125920
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(2, 1).signal_to_rewait_ns[1]",442010
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(2, 1).write_to_read_ns.length",2
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(2, 1).write_to_read_ns[0]",81980
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(2, 1).write_to_read_ns[1]",1140110
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(2, 1).close_to_eof_ns.length",2
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(2, 1).close_to_eof_ns[0]",34690
+px1-pipe-signal-restart-20261010a/statistics.json.gz,0,json,"(2, 1).close_to_eof_ns[1]",650970
+px1-pipe-signal-restart-20261010a/summary.txt.gz,1,observation,text,PX1_ROW index=0 creator_view=1 restart=0 reader_view=1 changed_view=2 new_view=2 first_entries=1 after_signal_entries=1 after_signal_waiters=0 after_signal_registered=0 interrupted_waits=1 kernel_interrupt_rc=-512 user_eintr=1 signal_count=1 early_data_returned=0 quiet_ns=30199030 signal_to_handler_ns=364290 signal_to_interrupt_ns=506690 signal_to_rewait_ns=1963670 data_entries=2 eof_entries=3 payload_bytes=32 payload_bad=0 write_to_read_ns=137560 close_to_eof_ns=32180 child_status=0 eof_rc=0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,1,field,index,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,1,field,creator_view,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,1,field,restart,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,1,field,reader_view,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,1,field,changed_view,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,1,field,new_view,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,1,field,first_entries,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,1,field,after_signal_entries,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,1,field,after_signal_waiters,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,1,field,after_signal_registered,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,1,field,interrupted_waits,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,1,field,kernel_interrupt_rc,-512
+px1-pipe-signal-restart-20261010a/summary.txt.gz,1,field,user_eintr,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,1,field,signal_count,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,1,field,early_data_returned,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,1,field,quiet_ns,30199030
+px1-pipe-signal-restart-20261010a/summary.txt.gz,1,field,signal_to_handler_ns,364290
+px1-pipe-signal-restart-20261010a/summary.txt.gz,1,field,signal_to_interrupt_ns,506690
+px1-pipe-signal-restart-20261010a/summary.txt.gz,1,field,signal_to_rewait_ns,1963670
+px1-pipe-signal-restart-20261010a/summary.txt.gz,1,field,data_entries,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,1,field,eof_entries,3
+px1-pipe-signal-restart-20261010a/summary.txt.gz,1,field,payload_bytes,32
+px1-pipe-signal-restart-20261010a/summary.txt.gz,1,field,payload_bad,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,1,field,write_to_read_ns,137560
+px1-pipe-signal-restart-20261010a/summary.txt.gz,1,field,close_to_eof_ns,32180
+px1-pipe-signal-restart-20261010a/summary.txt.gz,1,field,child_status,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,1,field,eof_rc,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,2,observation,text,PX1_ROW index=1 creator_view=1 restart=0 reader_view=1 changed_view=2 new_view=2 first_entries=1 after_signal_entries=1 after_signal_waiters=0 after_signal_registered=0 interrupted_waits=1 kernel_interrupt_rc=-512 user_eintr=1 signal_count=1 early_data_returned=0 quiet_ns=30144130 signal_to_handler_ns=48880 signal_to_interrupt_ns=70320 signal_to_rewait_ns=1231560 data_entries=2 eof_entries=3 payload_bytes=32 payload_bad=0 write_to_read_ns=74020 close_to_eof_ns=28200 child_status=0 eof_rc=0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,2,field,index,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,2,field,creator_view,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,2,field,restart,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,2,field,reader_view,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,2,field,changed_view,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,2,field,new_view,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,2,field,first_entries,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,2,field,after_signal_entries,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,2,field,after_signal_waiters,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,2,field,after_signal_registered,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,2,field,interrupted_waits,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,2,field,kernel_interrupt_rc,-512
+px1-pipe-signal-restart-20261010a/summary.txt.gz,2,field,user_eintr,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,2,field,signal_count,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,2,field,early_data_returned,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,2,field,quiet_ns,30144130
+px1-pipe-signal-restart-20261010a/summary.txt.gz,2,field,signal_to_handler_ns,48880
+px1-pipe-signal-restart-20261010a/summary.txt.gz,2,field,signal_to_interrupt_ns,70320
+px1-pipe-signal-restart-20261010a/summary.txt.gz,2,field,signal_to_rewait_ns,1231560
+px1-pipe-signal-restart-20261010a/summary.txt.gz,2,field,data_entries,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,2,field,eof_entries,3
+px1-pipe-signal-restart-20261010a/summary.txt.gz,2,field,payload_bytes,32
+px1-pipe-signal-restart-20261010a/summary.txt.gz,2,field,payload_bad,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,2,field,write_to_read_ns,74020
+px1-pipe-signal-restart-20261010a/summary.txt.gz,2,field,close_to_eof_ns,28200
+px1-pipe-signal-restart-20261010a/summary.txt.gz,2,field,child_status,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,2,field,eof_rc,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,3,observation,text,PX1_ROW index=2 creator_view=1 restart=0 reader_view=1 changed_view=2 new_view=2 first_entries=1 after_signal_entries=1 after_signal_waiters=0 after_signal_registered=0 interrupted_waits=1 kernel_interrupt_rc=-512 user_eintr=1 signal_count=1 early_data_returned=0 quiet_ns=30119700 signal_to_handler_ns=130360 signal_to_interrupt_ns=155250 signal_to_rewait_ns=1368960 data_entries=2 eof_entries=3 payload_bytes=32 payload_bad=0 write_to_read_ns=76420 close_to_eof_ns=88640 child_status=0 eof_rc=0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,3,field,index,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,3,field,creator_view,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,3,field,restart,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,3,field,reader_view,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,3,field,changed_view,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,3,field,new_view,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,3,field,first_entries,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,3,field,after_signal_entries,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,3,field,after_signal_waiters,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,3,field,after_signal_registered,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,3,field,interrupted_waits,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,3,field,kernel_interrupt_rc,-512
+px1-pipe-signal-restart-20261010a/summary.txt.gz,3,field,user_eintr,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,3,field,signal_count,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,3,field,early_data_returned,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,3,field,quiet_ns,30119700
+px1-pipe-signal-restart-20261010a/summary.txt.gz,3,field,signal_to_handler_ns,130360
+px1-pipe-signal-restart-20261010a/summary.txt.gz,3,field,signal_to_interrupt_ns,155250
+px1-pipe-signal-restart-20261010a/summary.txt.gz,3,field,signal_to_rewait_ns,1368960
+px1-pipe-signal-restart-20261010a/summary.txt.gz,3,field,data_entries,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,3,field,eof_entries,3
+px1-pipe-signal-restart-20261010a/summary.txt.gz,3,field,payload_bytes,32
+px1-pipe-signal-restart-20261010a/summary.txt.gz,3,field,payload_bad,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,3,field,write_to_read_ns,76420
+px1-pipe-signal-restart-20261010a/summary.txt.gz,3,field,close_to_eof_ns,88640
+px1-pipe-signal-restart-20261010a/summary.txt.gz,3,field,child_status,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,3,field,eof_rc,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,4,observation,text,PX1_ROW index=3 creator_view=1 restart=0 reader_view=1 changed_view=2 new_view=2 first_entries=1 after_signal_entries=1 after_signal_waiters=0 after_signal_registered=0 interrupted_waits=1 kernel_interrupt_rc=-512 user_eintr=1 signal_count=1 early_data_returned=0 quiet_ns=30261650 signal_to_handler_ns=66930 signal_to_interrupt_ns=86720 signal_to_rewait_ns=1256370 data_entries=2 eof_entries=3 payload_bytes=32 payload_bad=0 write_to_read_ns=90510 close_to_eof_ns=73860 child_status=0 eof_rc=0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,4,field,index,3
+px1-pipe-signal-restart-20261010a/summary.txt.gz,4,field,creator_view,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,4,field,restart,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,4,field,reader_view,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,4,field,changed_view,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,4,field,new_view,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,4,field,first_entries,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,4,field,after_signal_entries,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,4,field,after_signal_waiters,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,4,field,after_signal_registered,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,4,field,interrupted_waits,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,4,field,kernel_interrupt_rc,-512
+px1-pipe-signal-restart-20261010a/summary.txt.gz,4,field,user_eintr,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,4,field,signal_count,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,4,field,early_data_returned,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,4,field,quiet_ns,30261650
+px1-pipe-signal-restart-20261010a/summary.txt.gz,4,field,signal_to_handler_ns,66930
+px1-pipe-signal-restart-20261010a/summary.txt.gz,4,field,signal_to_interrupt_ns,86720
+px1-pipe-signal-restart-20261010a/summary.txt.gz,4,field,signal_to_rewait_ns,1256370
+px1-pipe-signal-restart-20261010a/summary.txt.gz,4,field,data_entries,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,4,field,eof_entries,3
+px1-pipe-signal-restart-20261010a/summary.txt.gz,4,field,payload_bytes,32
+px1-pipe-signal-restart-20261010a/summary.txt.gz,4,field,payload_bad,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,4,field,write_to_read_ns,90510
+px1-pipe-signal-restart-20261010a/summary.txt.gz,4,field,close_to_eof_ns,73860
+px1-pipe-signal-restart-20261010a/summary.txt.gz,4,field,child_status,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,4,field,eof_rc,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,5,observation,text,PX1_ROW index=4 creator_view=1 restart=0 reader_view=1 changed_view=2 new_view=2 first_entries=1 after_signal_entries=1 after_signal_waiters=0 after_signal_registered=0 interrupted_waits=1 kernel_interrupt_rc=-512 user_eintr=1 signal_count=1 early_data_returned=0 quiet_ns=30147130 signal_to_handler_ns=112320 signal_to_interrupt_ns=141050 signal_to_rewait_ns=1387100 data_entries=2 eof_entries=3 payload_bytes=32 payload_bad=0 write_to_read_ns=88900 close_to_eof_ns=41490 child_status=0 eof_rc=0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,5,field,index,4
+px1-pipe-signal-restart-20261010a/summary.txt.gz,5,field,creator_view,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,5,field,restart,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,5,field,reader_view,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,5,field,changed_view,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,5,field,new_view,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,5,field,first_entries,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,5,field,after_signal_entries,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,5,field,after_signal_waiters,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,5,field,after_signal_registered,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,5,field,interrupted_waits,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,5,field,kernel_interrupt_rc,-512
+px1-pipe-signal-restart-20261010a/summary.txt.gz,5,field,user_eintr,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,5,field,signal_count,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,5,field,early_data_returned,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,5,field,quiet_ns,30147130
+px1-pipe-signal-restart-20261010a/summary.txt.gz,5,field,signal_to_handler_ns,112320
+px1-pipe-signal-restart-20261010a/summary.txt.gz,5,field,signal_to_interrupt_ns,141050
+px1-pipe-signal-restart-20261010a/summary.txt.gz,5,field,signal_to_rewait_ns,1387100
+px1-pipe-signal-restart-20261010a/summary.txt.gz,5,field,data_entries,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,5,field,eof_entries,3
+px1-pipe-signal-restart-20261010a/summary.txt.gz,5,field,payload_bytes,32
+px1-pipe-signal-restart-20261010a/summary.txt.gz,5,field,payload_bad,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,5,field,write_to_read_ns,88900
+px1-pipe-signal-restart-20261010a/summary.txt.gz,5,field,close_to_eof_ns,41490
+px1-pipe-signal-restart-20261010a/summary.txt.gz,5,field,child_status,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,5,field,eof_rc,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,6,observation,text,PX1_ROW index=5 creator_view=1 restart=0 reader_view=1 changed_view=2 new_view=2 first_entries=1 after_signal_entries=1 after_signal_waiters=0 after_signal_registered=0 interrupted_waits=1 kernel_interrupt_rc=-512 user_eintr=1 signal_count=1 early_data_returned=0 quiet_ns=30121450 signal_to_handler_ns=75380 signal_to_interrupt_ns=97480 signal_to_rewait_ns=1375750 data_entries=2 eof_entries=3 payload_bytes=32 payload_bad=0 write_to_read_ns=129110 close_to_eof_ns=47070 child_status=0 eof_rc=0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,6,field,index,5
+px1-pipe-signal-restart-20261010a/summary.txt.gz,6,field,creator_view,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,6,field,restart,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,6,field,reader_view,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,6,field,changed_view,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,6,field,new_view,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,6,field,first_entries,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,6,field,after_signal_entries,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,6,field,after_signal_waiters,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,6,field,after_signal_registered,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,6,field,interrupted_waits,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,6,field,kernel_interrupt_rc,-512
+px1-pipe-signal-restart-20261010a/summary.txt.gz,6,field,user_eintr,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,6,field,signal_count,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,6,field,early_data_returned,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,6,field,quiet_ns,30121450
+px1-pipe-signal-restart-20261010a/summary.txt.gz,6,field,signal_to_handler_ns,75380
+px1-pipe-signal-restart-20261010a/summary.txt.gz,6,field,signal_to_interrupt_ns,97480
+px1-pipe-signal-restart-20261010a/summary.txt.gz,6,field,signal_to_rewait_ns,1375750
+px1-pipe-signal-restart-20261010a/summary.txt.gz,6,field,data_entries,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,6,field,eof_entries,3
+px1-pipe-signal-restart-20261010a/summary.txt.gz,6,field,payload_bytes,32
+px1-pipe-signal-restart-20261010a/summary.txt.gz,6,field,payload_bad,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,6,field,write_to_read_ns,129110
+px1-pipe-signal-restart-20261010a/summary.txt.gz,6,field,close_to_eof_ns,47070
+px1-pipe-signal-restart-20261010a/summary.txt.gz,6,field,child_status,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,6,field,eof_rc,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,7,observation,text,PX1_ROW index=6 creator_view=1 restart=1 reader_view=1 changed_view=2 new_view=2 first_entries=1 after_signal_entries=2 after_signal_waiters=1 after_signal_registered=1 interrupted_waits=1 kernel_interrupt_rc=-512 user_eintr=0 signal_count=1 early_data_returned=0 quiet_ns=30215850 signal_to_handler_ns=103530 signal_to_interrupt_ns=0 signal_to_rewait_ns=230670 data_entries=2 eof_entries=3 payload_bytes=32 payload_bad=0 write_to_read_ns=128080 close_to_eof_ns=46970 child_status=0 eof_rc=0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,7,field,index,6
+px1-pipe-signal-restart-20261010a/summary.txt.gz,7,field,creator_view,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,7,field,restart,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,7,field,reader_view,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,7,field,changed_view,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,7,field,new_view,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,7,field,first_entries,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,7,field,after_signal_entries,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,7,field,after_signal_waiters,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,7,field,after_signal_registered,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,7,field,interrupted_waits,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,7,field,kernel_interrupt_rc,-512
+px1-pipe-signal-restart-20261010a/summary.txt.gz,7,field,user_eintr,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,7,field,signal_count,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,7,field,early_data_returned,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,7,field,quiet_ns,30215850
+px1-pipe-signal-restart-20261010a/summary.txt.gz,7,field,signal_to_handler_ns,103530
+px1-pipe-signal-restart-20261010a/summary.txt.gz,7,field,signal_to_interrupt_ns,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,7,field,signal_to_rewait_ns,230670
+px1-pipe-signal-restart-20261010a/summary.txt.gz,7,field,data_entries,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,7,field,eof_entries,3
+px1-pipe-signal-restart-20261010a/summary.txt.gz,7,field,payload_bytes,32
+px1-pipe-signal-restart-20261010a/summary.txt.gz,7,field,payload_bad,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,7,field,write_to_read_ns,128080
+px1-pipe-signal-restart-20261010a/summary.txt.gz,7,field,close_to_eof_ns,46970
+px1-pipe-signal-restart-20261010a/summary.txt.gz,7,field,child_status,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,7,field,eof_rc,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,8,observation,text,PX1_ROW index=7 creator_view=1 restart=1 reader_view=1 changed_view=2 new_view=2 first_entries=1 after_signal_entries=2 after_signal_waiters=1 after_signal_registered=1 interrupted_waits=1 kernel_interrupt_rc=-512 user_eintr=0 signal_count=1 early_data_returned=0 quiet_ns=30168590 signal_to_handler_ns=72070 signal_to_interrupt_ns=0 signal_to_rewait_ns=143730 data_entries=2 eof_entries=3 payload_bytes=32 payload_bad=0 write_to_read_ns=261190 close_to_eof_ns=191420 child_status=0 eof_rc=0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,8,field,index,7
+px1-pipe-signal-restart-20261010a/summary.txt.gz,8,field,creator_view,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,8,field,restart,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,8,field,reader_view,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,8,field,changed_view,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,8,field,new_view,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,8,field,first_entries,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,8,field,after_signal_entries,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,8,field,after_signal_waiters,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,8,field,after_signal_registered,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,8,field,interrupted_waits,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,8,field,kernel_interrupt_rc,-512
+px1-pipe-signal-restart-20261010a/summary.txt.gz,8,field,user_eintr,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,8,field,signal_count,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,8,field,early_data_returned,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,8,field,quiet_ns,30168590
+px1-pipe-signal-restart-20261010a/summary.txt.gz,8,field,signal_to_handler_ns,72070
+px1-pipe-signal-restart-20261010a/summary.txt.gz,8,field,signal_to_interrupt_ns,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,8,field,signal_to_rewait_ns,143730
+px1-pipe-signal-restart-20261010a/summary.txt.gz,8,field,data_entries,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,8,field,eof_entries,3
+px1-pipe-signal-restart-20261010a/summary.txt.gz,8,field,payload_bytes,32
+px1-pipe-signal-restart-20261010a/summary.txt.gz,8,field,payload_bad,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,8,field,write_to_read_ns,261190
+px1-pipe-signal-restart-20261010a/summary.txt.gz,8,field,close_to_eof_ns,191420
+px1-pipe-signal-restart-20261010a/summary.txt.gz,8,field,child_status,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,8,field,eof_rc,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,9,observation,text,PX1_ROW index=8 creator_view=1 restart=1 reader_view=1 changed_view=2 new_view=2 first_entries=1 after_signal_entries=2 after_signal_waiters=1 after_signal_registered=1 interrupted_waits=1 kernel_interrupt_rc=-512 user_eintr=0 signal_count=1 early_data_returned=0 quiet_ns=30124740 signal_to_handler_ns=78900 signal_to_interrupt_ns=0 signal_to_rewait_ns=339800 data_entries=2 eof_entries=3 payload_bytes=32 payload_bad=0 write_to_read_ns=126610 close_to_eof_ns=70300 child_status=0 eof_rc=0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,9,field,index,8
+px1-pipe-signal-restart-20261010a/summary.txt.gz,9,field,creator_view,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,9,field,restart,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,9,field,reader_view,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,9,field,changed_view,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,9,field,new_view,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,9,field,first_entries,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,9,field,after_signal_entries,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,9,field,after_signal_waiters,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,9,field,after_signal_registered,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,9,field,interrupted_waits,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,9,field,kernel_interrupt_rc,-512
+px1-pipe-signal-restart-20261010a/summary.txt.gz,9,field,user_eintr,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,9,field,signal_count,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,9,field,early_data_returned,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,9,field,quiet_ns,30124740
+px1-pipe-signal-restart-20261010a/summary.txt.gz,9,field,signal_to_handler_ns,78900
+px1-pipe-signal-restart-20261010a/summary.txt.gz,9,field,signal_to_interrupt_ns,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,9,field,signal_to_rewait_ns,339800
+px1-pipe-signal-restart-20261010a/summary.txt.gz,9,field,data_entries,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,9,field,eof_entries,3
+px1-pipe-signal-restart-20261010a/summary.txt.gz,9,field,payload_bytes,32
+px1-pipe-signal-restart-20261010a/summary.txt.gz,9,field,payload_bad,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,9,field,write_to_read_ns,126610
+px1-pipe-signal-restart-20261010a/summary.txt.gz,9,field,close_to_eof_ns,70300
+px1-pipe-signal-restart-20261010a/summary.txt.gz,9,field,child_status,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,9,field,eof_rc,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,10,observation,text,PX1_ROW index=9 creator_view=1 restart=1 reader_view=1 changed_view=2 new_view=2 first_entries=1 after_signal_entries=2 after_signal_waiters=1 after_signal_registered=1 interrupted_waits=1 kernel_interrupt_rc=-512 user_eintr=0 signal_count=1 early_data_returned=0 quiet_ns=30148250 signal_to_handler_ns=66270 signal_to_interrupt_ns=0 signal_to_rewait_ns=140150 data_entries=2 eof_entries=3 payload_bytes=32 payload_bad=0 write_to_read_ns=128190 close_to_eof_ns=44080 child_status=0 eof_rc=0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,10,field,index,9
+px1-pipe-signal-restart-20261010a/summary.txt.gz,10,field,creator_view,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,10,field,restart,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,10,field,reader_view,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,10,field,changed_view,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,10,field,new_view,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,10,field,first_entries,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,10,field,after_signal_entries,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,10,field,after_signal_waiters,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,10,field,after_signal_registered,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,10,field,interrupted_waits,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,10,field,kernel_interrupt_rc,-512
+px1-pipe-signal-restart-20261010a/summary.txt.gz,10,field,user_eintr,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,10,field,signal_count,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,10,field,early_data_returned,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,10,field,quiet_ns,30148250
+px1-pipe-signal-restart-20261010a/summary.txt.gz,10,field,signal_to_handler_ns,66270
+px1-pipe-signal-restart-20261010a/summary.txt.gz,10,field,signal_to_interrupt_ns,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,10,field,signal_to_rewait_ns,140150
+px1-pipe-signal-restart-20261010a/summary.txt.gz,10,field,data_entries,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,10,field,eof_entries,3
+px1-pipe-signal-restart-20261010a/summary.txt.gz,10,field,payload_bytes,32
+px1-pipe-signal-restart-20261010a/summary.txt.gz,10,field,payload_bad,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,10,field,write_to_read_ns,128190
+px1-pipe-signal-restart-20261010a/summary.txt.gz,10,field,close_to_eof_ns,44080
+px1-pipe-signal-restart-20261010a/summary.txt.gz,10,field,child_status,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,10,field,eof_rc,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,11,observation,text,PX1_ROW index=10 creator_view=1 restart=1 reader_view=1 changed_view=2 new_view=2 first_entries=1 after_signal_entries=2 after_signal_waiters=1 after_signal_registered=1 interrupted_waits=1 kernel_interrupt_rc=-512 user_eintr=0 signal_count=1 early_data_returned=0 quiet_ns=30115850 signal_to_handler_ns=91160 signal_to_interrupt_ns=0 signal_to_rewait_ns=160790 data_entries=2 eof_entries=3 payload_bytes=32 payload_bad=0 write_to_read_ns=110870 close_to_eof_ns=55320 child_status=0 eof_rc=0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,11,field,index,10
+px1-pipe-signal-restart-20261010a/summary.txt.gz,11,field,creator_view,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,11,field,restart,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,11,field,reader_view,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,11,field,changed_view,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,11,field,new_view,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,11,field,first_entries,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,11,field,after_signal_entries,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,11,field,after_signal_waiters,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,11,field,after_signal_registered,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,11,field,interrupted_waits,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,11,field,kernel_interrupt_rc,-512
+px1-pipe-signal-restart-20261010a/summary.txt.gz,11,field,user_eintr,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,11,field,signal_count,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,11,field,early_data_returned,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,11,field,quiet_ns,30115850
+px1-pipe-signal-restart-20261010a/summary.txt.gz,11,field,signal_to_handler_ns,91160
+px1-pipe-signal-restart-20261010a/summary.txt.gz,11,field,signal_to_interrupt_ns,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,11,field,signal_to_rewait_ns,160790
+px1-pipe-signal-restart-20261010a/summary.txt.gz,11,field,data_entries,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,11,field,eof_entries,3
+px1-pipe-signal-restart-20261010a/summary.txt.gz,11,field,payload_bytes,32
+px1-pipe-signal-restart-20261010a/summary.txt.gz,11,field,payload_bad,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,11,field,write_to_read_ns,110870
+px1-pipe-signal-restart-20261010a/summary.txt.gz,11,field,close_to_eof_ns,55320
+px1-pipe-signal-restart-20261010a/summary.txt.gz,11,field,child_status,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,11,field,eof_rc,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,12,observation,text,PX1_ROW index=11 creator_view=1 restart=1 reader_view=1 changed_view=2 new_view=2 first_entries=1 after_signal_entries=2 after_signal_waiters=1 after_signal_registered=1 interrupted_waits=1 kernel_interrupt_rc=-512 user_eintr=0 signal_count=1 early_data_returned=0 quiet_ns=30123650 signal_to_handler_ns=145700 signal_to_interrupt_ns=0 signal_to_rewait_ns=236540 data_entries=2 eof_entries=3 payload_bytes=32 payload_bad=0 write_to_read_ns=165130 close_to_eof_ns=73230 child_status=0 eof_rc=0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,12,field,index,11
+px1-pipe-signal-restart-20261010a/summary.txt.gz,12,field,creator_view,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,12,field,restart,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,12,field,reader_view,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,12,field,changed_view,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,12,field,new_view,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,12,field,first_entries,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,12,field,after_signal_entries,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,12,field,after_signal_waiters,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,12,field,after_signal_registered,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,12,field,interrupted_waits,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,12,field,kernel_interrupt_rc,-512
+px1-pipe-signal-restart-20261010a/summary.txt.gz,12,field,user_eintr,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,12,field,signal_count,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,12,field,early_data_returned,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,12,field,quiet_ns,30123650
+px1-pipe-signal-restart-20261010a/summary.txt.gz,12,field,signal_to_handler_ns,145700
+px1-pipe-signal-restart-20261010a/summary.txt.gz,12,field,signal_to_interrupt_ns,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,12,field,signal_to_rewait_ns,236540
+px1-pipe-signal-restart-20261010a/summary.txt.gz,12,field,data_entries,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,12,field,eof_entries,3
+px1-pipe-signal-restart-20261010a/summary.txt.gz,12,field,payload_bytes,32
+px1-pipe-signal-restart-20261010a/summary.txt.gz,12,field,payload_bad,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,12,field,write_to_read_ns,165130
+px1-pipe-signal-restart-20261010a/summary.txt.gz,12,field,close_to_eof_ns,73230
+px1-pipe-signal-restart-20261010a/summary.txt.gz,12,field,child_status,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,12,field,eof_rc,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,13,observation,text,PX1_ROW index=12 creator_view=2 restart=0 reader_view=2 changed_view=1 new_view=1 first_entries=1 after_signal_entries=1 after_signal_waiters=0 after_signal_registered=0 interrupted_waits=1 kernel_interrupt_rc=-512 user_eintr=1 signal_count=1 early_data_returned=0 quiet_ns=30130830 signal_to_handler_ns=138870 signal_to_interrupt_ns=157560 signal_to_rewait_ns=2821320 data_entries=2 eof_entries=3 payload_bytes=32 payload_bad=0 write_to_read_ns=161030 close_to_eof_ns=45310 child_status=0 eof_rc=0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,13,field,index,12
+px1-pipe-signal-restart-20261010a/summary.txt.gz,13,field,creator_view,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,13,field,restart,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,13,field,reader_view,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,13,field,changed_view,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,13,field,new_view,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,13,field,first_entries,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,13,field,after_signal_entries,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,13,field,after_signal_waiters,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,13,field,after_signal_registered,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,13,field,interrupted_waits,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,13,field,kernel_interrupt_rc,-512
+px1-pipe-signal-restart-20261010a/summary.txt.gz,13,field,user_eintr,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,13,field,signal_count,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,13,field,early_data_returned,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,13,field,quiet_ns,30130830
+px1-pipe-signal-restart-20261010a/summary.txt.gz,13,field,signal_to_handler_ns,138870
+px1-pipe-signal-restart-20261010a/summary.txt.gz,13,field,signal_to_interrupt_ns,157560
+px1-pipe-signal-restart-20261010a/summary.txt.gz,13,field,signal_to_rewait_ns,2821320
+px1-pipe-signal-restart-20261010a/summary.txt.gz,13,field,data_entries,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,13,field,eof_entries,3
+px1-pipe-signal-restart-20261010a/summary.txt.gz,13,field,payload_bytes,32
+px1-pipe-signal-restart-20261010a/summary.txt.gz,13,field,payload_bad,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,13,field,write_to_read_ns,161030
+px1-pipe-signal-restart-20261010a/summary.txt.gz,13,field,close_to_eof_ns,45310
+px1-pipe-signal-restart-20261010a/summary.txt.gz,13,field,child_status,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,13,field,eof_rc,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,14,observation,text,PX1_ROW index=13 creator_view=2 restart=0 reader_view=2 changed_view=1 new_view=1 first_entries=1 after_signal_entries=1 after_signal_waiters=0 after_signal_registered=0 interrupted_waits=1 kernel_interrupt_rc=-512 user_eintr=1 signal_count=1 early_data_returned=0 quiet_ns=30797540 signal_to_handler_ns=186090 signal_to_interrupt_ns=211040 signal_to_rewait_ns=1558530 data_entries=2 eof_entries=3 payload_bytes=32 payload_bad=0 write_to_read_ns=88280 close_to_eof_ns=141940 child_status=0 eof_rc=0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,14,field,index,13
+px1-pipe-signal-restart-20261010a/summary.txt.gz,14,field,creator_view,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,14,field,restart,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,14,field,reader_view,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,14,field,changed_view,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,14,field,new_view,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,14,field,first_entries,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,14,field,after_signal_entries,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,14,field,after_signal_waiters,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,14,field,after_signal_registered,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,14,field,interrupted_waits,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,14,field,kernel_interrupt_rc,-512
+px1-pipe-signal-restart-20261010a/summary.txt.gz,14,field,user_eintr,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,14,field,signal_count,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,14,field,early_data_returned,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,14,field,quiet_ns,30797540
+px1-pipe-signal-restart-20261010a/summary.txt.gz,14,field,signal_to_handler_ns,186090
+px1-pipe-signal-restart-20261010a/summary.txt.gz,14,field,signal_to_interrupt_ns,211040
+px1-pipe-signal-restart-20261010a/summary.txt.gz,14,field,signal_to_rewait_ns,1558530
+px1-pipe-signal-restart-20261010a/summary.txt.gz,14,field,data_entries,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,14,field,eof_entries,3
+px1-pipe-signal-restart-20261010a/summary.txt.gz,14,field,payload_bytes,32
+px1-pipe-signal-restart-20261010a/summary.txt.gz,14,field,payload_bad,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,14,field,write_to_read_ns,88280
+px1-pipe-signal-restart-20261010a/summary.txt.gz,14,field,close_to_eof_ns,141940
+px1-pipe-signal-restart-20261010a/summary.txt.gz,14,field,child_status,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,14,field,eof_rc,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,15,observation,text,PX1_ROW index=14 creator_view=2 restart=0 reader_view=2 changed_view=1 new_view=1 first_entries=1 after_signal_entries=1 after_signal_waiters=0 after_signal_registered=0 interrupted_waits=1 kernel_interrupt_rc=-512 user_eintr=1 signal_count=1 early_data_returned=0 quiet_ns=31354520 signal_to_handler_ns=81310 signal_to_interrupt_ns=106430 signal_to_rewait_ns=1410210 data_entries=2 eof_entries=3 payload_bytes=32 payload_bad=0 write_to_read_ns=84730 close_to_eof_ns=60170 child_status=0 eof_rc=0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,15,field,index,14
+px1-pipe-signal-restart-20261010a/summary.txt.gz,15,field,creator_view,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,15,field,restart,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,15,field,reader_view,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,15,field,changed_view,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,15,field,new_view,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,15,field,first_entries,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,15,field,after_signal_entries,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,15,field,after_signal_waiters,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,15,field,after_signal_registered,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,15,field,interrupted_waits,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,15,field,kernel_interrupt_rc,-512
+px1-pipe-signal-restart-20261010a/summary.txt.gz,15,field,user_eintr,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,15,field,signal_count,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,15,field,early_data_returned,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,15,field,quiet_ns,31354520
+px1-pipe-signal-restart-20261010a/summary.txt.gz,15,field,signal_to_handler_ns,81310
+px1-pipe-signal-restart-20261010a/summary.txt.gz,15,field,signal_to_interrupt_ns,106430
+px1-pipe-signal-restart-20261010a/summary.txt.gz,15,field,signal_to_rewait_ns,1410210
+px1-pipe-signal-restart-20261010a/summary.txt.gz,15,field,data_entries,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,15,field,eof_entries,3
+px1-pipe-signal-restart-20261010a/summary.txt.gz,15,field,payload_bytes,32
+px1-pipe-signal-restart-20261010a/summary.txt.gz,15,field,payload_bad,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,15,field,write_to_read_ns,84730
+px1-pipe-signal-restart-20261010a/summary.txt.gz,15,field,close_to_eof_ns,60170
+px1-pipe-signal-restart-20261010a/summary.txt.gz,15,field,child_status,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,15,field,eof_rc,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,16,observation,text,PX1_ROW index=15 creator_view=2 restart=0 reader_view=2 changed_view=1 new_view=1 first_entries=1 after_signal_entries=1 after_signal_waiters=0 after_signal_registered=0 interrupted_waits=1 kernel_interrupt_rc=-512 user_eintr=1 signal_count=1 early_data_returned=0 quiet_ns=30116970 signal_to_handler_ns=69430 signal_to_interrupt_ns=98420 signal_to_rewait_ns=1389450 data_entries=2 eof_entries=3 payload_bytes=32 payload_bad=0 write_to_read_ns=89370 close_to_eof_ns=53450 child_status=0 eof_rc=0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,16,field,index,15
+px1-pipe-signal-restart-20261010a/summary.txt.gz,16,field,creator_view,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,16,field,restart,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,16,field,reader_view,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,16,field,changed_view,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,16,field,new_view,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,16,field,first_entries,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,16,field,after_signal_entries,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,16,field,after_signal_waiters,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,16,field,after_signal_registered,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,16,field,interrupted_waits,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,16,field,kernel_interrupt_rc,-512
+px1-pipe-signal-restart-20261010a/summary.txt.gz,16,field,user_eintr,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,16,field,signal_count,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,16,field,early_data_returned,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,16,field,quiet_ns,30116970
+px1-pipe-signal-restart-20261010a/summary.txt.gz,16,field,signal_to_handler_ns,69430
+px1-pipe-signal-restart-20261010a/summary.txt.gz,16,field,signal_to_interrupt_ns,98420
+px1-pipe-signal-restart-20261010a/summary.txt.gz,16,field,signal_to_rewait_ns,1389450
+px1-pipe-signal-restart-20261010a/summary.txt.gz,16,field,data_entries,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,16,field,eof_entries,3
+px1-pipe-signal-restart-20261010a/summary.txt.gz,16,field,payload_bytes,32
+px1-pipe-signal-restart-20261010a/summary.txt.gz,16,field,payload_bad,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,16,field,write_to_read_ns,89370
+px1-pipe-signal-restart-20261010a/summary.txt.gz,16,field,close_to_eof_ns,53450
+px1-pipe-signal-restart-20261010a/summary.txt.gz,16,field,child_status,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,16,field,eof_rc,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,17,observation,text,PX1_ROW index=16 creator_view=2 restart=0 reader_view=2 changed_view=1 new_view=1 first_entries=1 after_signal_entries=1 after_signal_waiters=0 after_signal_registered=0 interrupted_waits=1 kernel_interrupt_rc=-512 user_eintr=1 signal_count=1 early_data_returned=0 quiet_ns=30233500 signal_to_handler_ns=90870 signal_to_interrupt_ns=115760 signal_to_rewait_ns=1425120 data_entries=2 eof_entries=3 payload_bytes=32 payload_bad=0 write_to_read_ns=112130 close_to_eof_ns=42880 child_status=0 eof_rc=0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,17,field,index,16
+px1-pipe-signal-restart-20261010a/summary.txt.gz,17,field,creator_view,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,17,field,restart,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,17,field,reader_view,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,17,field,changed_view,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,17,field,new_view,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,17,field,first_entries,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,17,field,after_signal_entries,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,17,field,after_signal_waiters,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,17,field,after_signal_registered,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,17,field,interrupted_waits,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,17,field,kernel_interrupt_rc,-512
+px1-pipe-signal-restart-20261010a/summary.txt.gz,17,field,user_eintr,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,17,field,signal_count,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,17,field,early_data_returned,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,17,field,quiet_ns,30233500
+px1-pipe-signal-restart-20261010a/summary.txt.gz,17,field,signal_to_handler_ns,90870
+px1-pipe-signal-restart-20261010a/summary.txt.gz,17,field,signal_to_interrupt_ns,115760
+px1-pipe-signal-restart-20261010a/summary.txt.gz,17,field,signal_to_rewait_ns,1425120
+px1-pipe-signal-restart-20261010a/summary.txt.gz,17,field,data_entries,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,17,field,eof_entries,3
+px1-pipe-signal-restart-20261010a/summary.txt.gz,17,field,payload_bytes,32
+px1-pipe-signal-restart-20261010a/summary.txt.gz,17,field,payload_bad,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,17,field,write_to_read_ns,112130
+px1-pipe-signal-restart-20261010a/summary.txt.gz,17,field,close_to_eof_ns,42880
+px1-pipe-signal-restart-20261010a/summary.txt.gz,17,field,child_status,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,17,field,eof_rc,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,18,observation,text,PX1_ROW index=17 creator_view=2 restart=0 reader_view=2 changed_view=1 new_view=1 first_entries=1 after_signal_entries=1 after_signal_waiters=0 after_signal_registered=0 interrupted_waits=1 kernel_interrupt_rc=-512 user_eintr=1 signal_count=1 early_data_returned=0 quiet_ns=30128310 signal_to_handler_ns=104990 signal_to_interrupt_ns=129020 signal_to_rewait_ns=1499870 data_entries=2 eof_entries=3 payload_bytes=32 payload_bad=0 write_to_read_ns=161100 close_to_eof_ns=43330 child_status=0 eof_rc=0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,18,field,index,17
+px1-pipe-signal-restart-20261010a/summary.txt.gz,18,field,creator_view,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,18,field,restart,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,18,field,reader_view,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,18,field,changed_view,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,18,field,new_view,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,18,field,first_entries,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,18,field,after_signal_entries,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,18,field,after_signal_waiters,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,18,field,after_signal_registered,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,18,field,interrupted_waits,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,18,field,kernel_interrupt_rc,-512
+px1-pipe-signal-restart-20261010a/summary.txt.gz,18,field,user_eintr,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,18,field,signal_count,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,18,field,early_data_returned,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,18,field,quiet_ns,30128310
+px1-pipe-signal-restart-20261010a/summary.txt.gz,18,field,signal_to_handler_ns,104990
+px1-pipe-signal-restart-20261010a/summary.txt.gz,18,field,signal_to_interrupt_ns,129020
+px1-pipe-signal-restart-20261010a/summary.txt.gz,18,field,signal_to_rewait_ns,1499870
+px1-pipe-signal-restart-20261010a/summary.txt.gz,18,field,data_entries,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,18,field,eof_entries,3
+px1-pipe-signal-restart-20261010a/summary.txt.gz,18,field,payload_bytes,32
+px1-pipe-signal-restart-20261010a/summary.txt.gz,18,field,payload_bad,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,18,field,write_to_read_ns,161100
+px1-pipe-signal-restart-20261010a/summary.txt.gz,18,field,close_to_eof_ns,43330
+px1-pipe-signal-restart-20261010a/summary.txt.gz,18,field,child_status,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,18,field,eof_rc,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,19,observation,text,PX1_ROW index=18 creator_view=2 restart=1 reader_view=2 changed_view=1 new_view=1 first_entries=1 after_signal_entries=2 after_signal_waiters=1 after_signal_registered=1 interrupted_waits=1 kernel_interrupt_rc=-512 user_eintr=0 signal_count=1 early_data_returned=0 quiet_ns=30120330 signal_to_handler_ns=63300 signal_to_interrupt_ns=0 signal_to_rewait_ns=125920 data_entries=2 eof_entries=3 payload_bytes=32 payload_bad=0 write_to_read_ns=93540 close_to_eof_ns=46420 child_status=0 eof_rc=0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,19,field,index,18
+px1-pipe-signal-restart-20261010a/summary.txt.gz,19,field,creator_view,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,19,field,restart,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,19,field,reader_view,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,19,field,changed_view,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,19,field,new_view,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,19,field,first_entries,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,19,field,after_signal_entries,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,19,field,after_signal_waiters,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,19,field,after_signal_registered,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,19,field,interrupted_waits,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,19,field,kernel_interrupt_rc,-512
+px1-pipe-signal-restart-20261010a/summary.txt.gz,19,field,user_eintr,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,19,field,signal_count,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,19,field,early_data_returned,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,19,field,quiet_ns,30120330
+px1-pipe-signal-restart-20261010a/summary.txt.gz,19,field,signal_to_handler_ns,63300
+px1-pipe-signal-restart-20261010a/summary.txt.gz,19,field,signal_to_interrupt_ns,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,19,field,signal_to_rewait_ns,125920
+px1-pipe-signal-restart-20261010a/summary.txt.gz,19,field,data_entries,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,19,field,eof_entries,3
+px1-pipe-signal-restart-20261010a/summary.txt.gz,19,field,payload_bytes,32
+px1-pipe-signal-restart-20261010a/summary.txt.gz,19,field,payload_bad,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,19,field,write_to_read_ns,93540
+px1-pipe-signal-restart-20261010a/summary.txt.gz,19,field,close_to_eof_ns,46420
+px1-pipe-signal-restart-20261010a/summary.txt.gz,19,field,child_status,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,19,field,eof_rc,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,20,observation,text,PX1_ROW index=19 creator_view=2 restart=1 reader_view=2 changed_view=1 new_view=1 first_entries=1 after_signal_entries=2 after_signal_waiters=1 after_signal_registered=1 interrupted_waits=1 kernel_interrupt_rc=-512 user_eintr=0 signal_count=1 early_data_returned=0 quiet_ns=30187750 signal_to_handler_ns=96430 signal_to_interrupt_ns=0 signal_to_rewait_ns=192520 data_entries=2 eof_entries=3 payload_bytes=32 payload_bad=0 write_to_read_ns=105660 close_to_eof_ns=34690 child_status=0 eof_rc=0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,20,field,index,19
+px1-pipe-signal-restart-20261010a/summary.txt.gz,20,field,creator_view,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,20,field,restart,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,20,field,reader_view,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,20,field,changed_view,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,20,field,new_view,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,20,field,first_entries,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,20,field,after_signal_entries,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,20,field,after_signal_waiters,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,20,field,after_signal_registered,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,20,field,interrupted_waits,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,20,field,kernel_interrupt_rc,-512
+px1-pipe-signal-restart-20261010a/summary.txt.gz,20,field,user_eintr,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,20,field,signal_count,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,20,field,early_data_returned,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,20,field,quiet_ns,30187750
+px1-pipe-signal-restart-20261010a/summary.txt.gz,20,field,signal_to_handler_ns,96430
+px1-pipe-signal-restart-20261010a/summary.txt.gz,20,field,signal_to_interrupt_ns,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,20,field,signal_to_rewait_ns,192520
+px1-pipe-signal-restart-20261010a/summary.txt.gz,20,field,data_entries,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,20,field,eof_entries,3
+px1-pipe-signal-restart-20261010a/summary.txt.gz,20,field,payload_bytes,32
+px1-pipe-signal-restart-20261010a/summary.txt.gz,20,field,payload_bad,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,20,field,write_to_read_ns,105660
+px1-pipe-signal-restart-20261010a/summary.txt.gz,20,field,close_to_eof_ns,34690
+px1-pipe-signal-restart-20261010a/summary.txt.gz,20,field,child_status,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,20,field,eof_rc,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,21,observation,text,PX1_ROW index=20 creator_view=2 restart=1 reader_view=2 changed_view=1 new_view=1 first_entries=1 after_signal_entries=2 after_signal_waiters=1 after_signal_registered=1 interrupted_waits=1 kernel_interrupt_rc=-512 user_eintr=0 signal_count=1 early_data_returned=0 quiet_ns=30193860 signal_to_handler_ns=95170 signal_to_interrupt_ns=0 signal_to_rewait_ns=170410 data_entries=2 eof_entries=3 payload_bytes=32 payload_bad=0 write_to_read_ns=182860 close_to_eof_ns=53250 child_status=0 eof_rc=0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,21,field,index,20
+px1-pipe-signal-restart-20261010a/summary.txt.gz,21,field,creator_view,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,21,field,restart,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,21,field,reader_view,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,21,field,changed_view,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,21,field,new_view,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,21,field,first_entries,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,21,field,after_signal_entries,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,21,field,after_signal_waiters,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,21,field,after_signal_registered,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,21,field,interrupted_waits,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,21,field,kernel_interrupt_rc,-512
+px1-pipe-signal-restart-20261010a/summary.txt.gz,21,field,user_eintr,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,21,field,signal_count,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,21,field,early_data_returned,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,21,field,quiet_ns,30193860
+px1-pipe-signal-restart-20261010a/summary.txt.gz,21,field,signal_to_handler_ns,95170
+px1-pipe-signal-restart-20261010a/summary.txt.gz,21,field,signal_to_interrupt_ns,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,21,field,signal_to_rewait_ns,170410
+px1-pipe-signal-restart-20261010a/summary.txt.gz,21,field,data_entries,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,21,field,eof_entries,3
+px1-pipe-signal-restart-20261010a/summary.txt.gz,21,field,payload_bytes,32
+px1-pipe-signal-restart-20261010a/summary.txt.gz,21,field,payload_bad,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,21,field,write_to_read_ns,182860
+px1-pipe-signal-restart-20261010a/summary.txt.gz,21,field,close_to_eof_ns,53250
+px1-pipe-signal-restart-20261010a/summary.txt.gz,21,field,child_status,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,21,field,eof_rc,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,22,observation,text,PX1_ROW index=21 creator_view=2 restart=1 reader_view=2 changed_view=1 new_view=1 first_entries=1 after_signal_entries=2 after_signal_waiters=1 after_signal_registered=1 interrupted_waits=1 kernel_interrupt_rc=-512 user_eintr=0 signal_count=1 early_data_returned=0 quiet_ns=30210270 signal_to_handler_ns=109710 signal_to_interrupt_ns=0 signal_to_rewait_ns=168620 data_entries=2 eof_entries=3 payload_bytes=32 payload_bad=0 write_to_read_ns=81980 close_to_eof_ns=650970 child_status=0 eof_rc=0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,22,field,index,21
+px1-pipe-signal-restart-20261010a/summary.txt.gz,22,field,creator_view,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,22,field,restart,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,22,field,reader_view,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,22,field,changed_view,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,22,field,new_view,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,22,field,first_entries,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,22,field,after_signal_entries,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,22,field,after_signal_waiters,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,22,field,after_signal_registered,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,22,field,interrupted_waits,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,22,field,kernel_interrupt_rc,-512
+px1-pipe-signal-restart-20261010a/summary.txt.gz,22,field,user_eintr,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,22,field,signal_count,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,22,field,early_data_returned,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,22,field,quiet_ns,30210270
+px1-pipe-signal-restart-20261010a/summary.txt.gz,22,field,signal_to_handler_ns,109710
+px1-pipe-signal-restart-20261010a/summary.txt.gz,22,field,signal_to_interrupt_ns,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,22,field,signal_to_rewait_ns,168620
+px1-pipe-signal-restart-20261010a/summary.txt.gz,22,field,data_entries,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,22,field,eof_entries,3
+px1-pipe-signal-restart-20261010a/summary.txt.gz,22,field,payload_bytes,32
+px1-pipe-signal-restart-20261010a/summary.txt.gz,22,field,payload_bad,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,22,field,write_to_read_ns,81980
+px1-pipe-signal-restart-20261010a/summary.txt.gz,22,field,close_to_eof_ns,650970
+px1-pipe-signal-restart-20261010a/summary.txt.gz,22,field,child_status,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,22,field,eof_rc,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,23,observation,text,PX1_ROW index=22 creator_view=2 restart=1 reader_view=2 changed_view=1 new_view=1 first_entries=1 after_signal_entries=2 after_signal_waiters=1 after_signal_registered=1 interrupted_waits=1 kernel_interrupt_rc=-512 user_eintr=0 signal_count=1 early_data_returned=0 quiet_ns=30121910 signal_to_handler_ns=104590 signal_to_interrupt_ns=0 signal_to_rewait_ns=442010 data_entries=2 eof_entries=3 payload_bytes=32 payload_bad=0 write_to_read_ns=138620 close_to_eof_ns=52900 child_status=0 eof_rc=0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,23,field,index,22
+px1-pipe-signal-restart-20261010a/summary.txt.gz,23,field,creator_view,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,23,field,restart,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,23,field,reader_view,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,23,field,changed_view,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,23,field,new_view,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,23,field,first_entries,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,23,field,after_signal_entries,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,23,field,after_signal_waiters,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,23,field,after_signal_registered,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,23,field,interrupted_waits,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,23,field,kernel_interrupt_rc,-512
+px1-pipe-signal-restart-20261010a/summary.txt.gz,23,field,user_eintr,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,23,field,signal_count,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,23,field,early_data_returned,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,23,field,quiet_ns,30121910
+px1-pipe-signal-restart-20261010a/summary.txt.gz,23,field,signal_to_handler_ns,104590
+px1-pipe-signal-restart-20261010a/summary.txt.gz,23,field,signal_to_interrupt_ns,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,23,field,signal_to_rewait_ns,442010
+px1-pipe-signal-restart-20261010a/summary.txt.gz,23,field,data_entries,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,23,field,eof_entries,3
+px1-pipe-signal-restart-20261010a/summary.txt.gz,23,field,payload_bytes,32
+px1-pipe-signal-restart-20261010a/summary.txt.gz,23,field,payload_bad,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,23,field,write_to_read_ns,138620
+px1-pipe-signal-restart-20261010a/summary.txt.gz,23,field,close_to_eof_ns,52900
+px1-pipe-signal-restart-20261010a/summary.txt.gz,23,field,child_status,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,23,field,eof_rc,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,24,observation,text,PX1_ROW index=23 creator_view=2 restart=1 reader_view=2 changed_view=1 new_view=1 first_entries=1 after_signal_entries=2 after_signal_waiters=1 after_signal_registered=1 interrupted_waits=1 kernel_interrupt_rc=-512 user_eintr=0 signal_count=1 early_data_returned=0 quiet_ns=30934200 signal_to_handler_ns=103780 signal_to_interrupt_ns=0 signal_to_rewait_ns=371550 data_entries=2 eof_entries=3 payload_bytes=32 payload_bad=0 write_to_read_ns=1140110 close_to_eof_ns=81840 child_status=0 eof_rc=0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,24,field,index,23
+px1-pipe-signal-restart-20261010a/summary.txt.gz,24,field,creator_view,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,24,field,restart,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,24,field,reader_view,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,24,field,changed_view,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,24,field,new_view,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,24,field,first_entries,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,24,field,after_signal_entries,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,24,field,after_signal_waiters,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,24,field,after_signal_registered,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,24,field,interrupted_waits,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,24,field,kernel_interrupt_rc,-512
+px1-pipe-signal-restart-20261010a/summary.txt.gz,24,field,user_eintr,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,24,field,signal_count,1
+px1-pipe-signal-restart-20261010a/summary.txt.gz,24,field,early_data_returned,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,24,field,quiet_ns,30934200
+px1-pipe-signal-restart-20261010a/summary.txt.gz,24,field,signal_to_handler_ns,103780
+px1-pipe-signal-restart-20261010a/summary.txt.gz,24,field,signal_to_interrupt_ns,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,24,field,signal_to_rewait_ns,371550
+px1-pipe-signal-restart-20261010a/summary.txt.gz,24,field,data_entries,2
+px1-pipe-signal-restart-20261010a/summary.txt.gz,24,field,eof_entries,3
+px1-pipe-signal-restart-20261010a/summary.txt.gz,24,field,payload_bytes,32
+px1-pipe-signal-restart-20261010a/summary.txt.gz,24,field,payload_bad,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,24,field,write_to_read_ns,1140110
+px1-pipe-signal-restart-20261010a/summary.txt.gz,24,field,close_to_eof_ns,81840
+px1-pipe-signal-restart-20261010a/summary.txt.gz,24,field,child_status,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,24,field,eof_rc,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,25,observation,text,PX1_CLIENT cases=24 status=pass
+px1-pipe-signal-restart-20261010a/summary.txt.gz,25,field,cases,24
+px1-pipe-signal-restart-20261010a/summary.txt.gz,25,field,status,pass
+px1-pipe-signal-restart-20261010a/summary.txt.gz,26,observation,text,[    2.899111] PX1_RESULT created=48 freed=48 live=0 wrong_layout=0 reads=72 writes=48 sleeping_reads=48 entries=96 interrupted_waits=24
+px1-pipe-signal-restart-20261010a/summary.txt.gz,26,field,created,48
+px1-pipe-signal-restart-20261010a/summary.txt.gz,26,field,freed,48
+px1-pipe-signal-restart-20261010a/summary.txt.gz,26,field,live,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,26,field,wrong_layout,0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,26,field,reads,72
+px1-pipe-signal-restart-20261010a/summary.txt.gz,26,field,writes,48
+px1-pipe-signal-restart-20261010a/summary.txt.gz,26,field,sleeping_reads,48
+px1-pipe-signal-restart-20261010a/summary.txt.gz,26,field,entries,96
+px1-pipe-signal-restart-20261010a/summary.txt.gz,26,field,interrupted_waits,24
+px1-pipe-signal-restart-20261010a/summary.txt.gz,27,observation,text,PX1_EXIT=0
+px1-pipe-signal-restart-20261010a/summary.txt.gz,27,field,PX1_EXIT,0
+px1-pipe-signal-restart-20261010a:artifact-counts,0,json,regular_files,6
+px1-pipe-signal-restart-20261010a:artifact-counts,0,json,member_bytes,13033
+px1-pipe-signal-restart-20261010a:artifact-counts,0,json,extensions..json,1
+px1-pipe-signal-restart-20261010a:artifact-counts,0,json,extensions..gz,5
