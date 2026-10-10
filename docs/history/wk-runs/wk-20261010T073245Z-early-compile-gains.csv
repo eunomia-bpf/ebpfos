@@ -1507,3 +1507,10 @@ blocking callee (overlapping sets),not compiled,wait_for_device_probe,2,function
 blocking callee (overlapping sets),not compiled,wait_on_new_inode,2,functions,early-compile-gains/result.json.gz
 blocking callee (overlapping sets),not compiled,devm_component_match_release,1,functions,early-compile-gains/result.json.gz
 blocking callee (overlapping sets),unavailable body or binding,init_top_pgt,1,functions,early-compile-gains/result.json.gz
+published cohort cleanup,removed_files,results/wk-20261010T073245Z/early-compile-gains/load-objects,10,files,early-compile-gains/cleanup-audit.json.gz
+published cohort cleanup,removed_bytes,results/wk-20261010T073245Z/early-compile-gains/load-objects,786265,bytes,early-compile-gains/cleanup-audit.json.gz
+published cohort cleanup,removed_files,.build/wk-whole-kernel/early-compile-gains-073245,29,files,early-compile-gains/cleanup-audit.json.gz
+published cohort cleanup,removed_bytes,.build/wk-whole-kernel/early-compile-gains-073245,15819032,bytes,early-compile-gains/cleanup-audit.json.gz
+published cohort cleanup,borrowed_links_removed,,2,symlinks,early-compile-gains/cleanup-audit.json.gz
+published cohort cleanup,parent_units_preserved,,14111,units,early-compile-gains/cleanup-audit.json.gz
+published cohort cleanup,parent_objects_preserved,,14111,objects,early-compile-gains/cleanup-audit.json.gz
