@@ -143,6 +143,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [A 32-bit test-run result could not carry a 64-bit sentinel](lessons/test-run-return-width.md) — The oracle compared the narrow syscall result with a full-width memory word.
 - [An ext4 mount could still have memory-backed or shared-host storage](lessons/benchmark-storage-backing.md) — The visible filesystem type concealed the actual timed I/O substrate.
 - [A page cutoff hid required low-frequency failure causes](lessons/cause-table-mandatory-blockers.md) — A correct full ranking could still publish a misleading truncated cause table.
+- [Emitting frequently called bodies did not make their JIT cost measurable](lessons/hot-functions-without-executable-closures.md) — Seven hot-function objects stopped at unresolved real callees before verification or timing.
+- [Function-entry frequency did not identify time spent in the kernel](lessons/trace-frequency-versus-cpu-time.md) — A complete entry trace ranks calls for one workload, not their cycle cost.
 
 
 ## Infrastructure

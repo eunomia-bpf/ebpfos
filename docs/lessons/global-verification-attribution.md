@@ -26,12 +26,6 @@ The emitted BTF name can differ between compiler snapshots and from the source n
 The initial controls in `results/v-register-results-20261010.tar.gz` and
 `results/v-packed-tables-20261010.tar.gz` loaded but stopped before execution on a wrong expected name; the corrected separate-KVM runs are distinct evidence.
 
-The twenty most frequent functions in the retained canonical native trace
-produced seven objects but zero complete loads; all seven stopped at unresolved
-real callees before verification (`results/proto-hot-twenty-admission-20261010/`).
-Their JIT cycles remain unmeasured: emitted instruction counts do not establish
-executable bodies or substitute for the missing performance comparison.
-
 ## Related lessons
 
-[per function compilation](per-function-compilation.md), [pointer return globals](pointer-return-globals.md), [guest output attribution](guest-output-attribution.md).
+[per function compilation](per-function-compilation.md), [pointer return globals](pointer-return-globals.md), [guest output attribution](guest-output-attribution.md), [hot functions without executable closures](hot-functions-without-executable-closures.md).
