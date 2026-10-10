@@ -1,0 +1,10 @@
+source,failure,scope
+audit-first.log.gz,"Traceback (most recent call last):
+  File ""/workspaces/repository/experiments/proto/xsaveopt-save-history/analyze.py"", line 128, in <module>
+    args = parser.parse_args(); print(json.dumps(audit(args.out.resolve()), indent=2))
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/workspaces/repository/experiments/proto/xsaveopt-save-history/analyze.py"", line 112, in audit
+    reference_changed=sorted({int(r['reference_changed']) for r in cohort}),
+                                  ~^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'reference_changed'
+",host reporting KeyError; not a failed guest

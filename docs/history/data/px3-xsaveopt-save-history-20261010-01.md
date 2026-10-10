@@ -1,37 +1,15 @@
-# px3-xsaveopt-save-history-20261010-01
+# Optimized saves depend on restored-state history and destination contents
 
-Recorded 2026-10-10 from `results/px3-xsaveopt-save-history-20261010-01`. Run date 2026-10-10 (name); lane PX3. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/px3-xsaveopt-save-history-20261010-01/`. Native GCC 13.3/GNU ld 2.42 runs four-vCPU/512-MiB QEMU 8.2.2 KVM on existing Linux 7.1.8-b809cfaaf37b-dirty #63, AMD EPYC 7R12, XCR0 7 and enabled span 832 bytes. [Commands](px3-xsaveopt-save-history-20261010-01.commands.csv) preserve actual execution. [Measurements](px3-xsaveopt-save-history-20261010-01.measurements.csv) retain six restore/destination/register-history modes, masks 2/4/7, both fillers and repetitions, per-word/control/register state, byte-change maps, watchdog notice and terminal success.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is px3 xsaveopt save history 20261010 01. The commands, tables and diagnostics below define the recoverable scope.
+The CPU-1 task owns the FPU, disables preemption and masks interrupts during assembly. It captures/restores valid original state, prepares a valid saved/restored seed, chooses either a fresh filler-filled destination or the restored seed, optionally overwrites seed vector words without changing registers, optionally rewrites identical or changed registers, then compares ordinary XSAVE64 with XSAVEOPT64. The initial-state variant is distinct. The baseline byte sample is captured before the studied optimized save; diagnostic overwritten payload is never restored again. Original state is restored before ordinary C and observed YMM0/MXCSR and caller state agree.
 
-Recorded command/input/tool observations:
+[Audit groups](px3-xsaveopt-save-history-20261010-01.audit-groups.csv) retain the actual byte differences. Optimized saves into the restored seed leave unchanged state alone; even overwritten diagnostic vector words can remain at their filler while live register patterns are unchanged. Explicit same-value register writes after restore cause the measured selected payload words to update, as do changed-value writes. Fresh destination and initial-state variants retain their own histories. Selected state and a successful save do not establish that destination payload now equals live registers; the recorded CPU's optimization history matters.
 
-- `px3-xsaveopt-save-history-20261010-01/linux-console.log.gz`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
-- `px3-xsaveopt-save-history-20261010-01/guest-logs.tar.gz:kernel.log`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+[Audit](px3-xsaveopt-save-history-20261010-01.audit.csv) preserves bounded guest success. This review checked every extracted scalar field and changed-byte map against complete compressed guest records and retained baseline/destination bytes. The [first host audit failure](px3-xsaveopt-save-history-20261010-01.audit-failure.csv) is a KeyError from selecting `reference_changed` instead of the actual `ref_changed` CSV column; correcting the report required no guest rerun and did not repair a failed save. The original watchdog notice remains separate from source measurements.
 
-Observed results (source statements, including failed attempts):
+Current assessment: [the save-history lesson](../../lessons/xsaveopt-restored-payload-can-retain-overwrites.md) preserves conditional destination updates and the finite tracking observation. It is not a general CPU tracking proof, permission for arbitrary memory mutation, fault/atomicity/interrupt-safety result, or BPF admission/boot gain. Timing spans preparation, both saves, observation and restoration, not an isolated instruction price. The terminal producer assessment remains active, so raw is held for it.
 
-- `px3-xsaveopt-save-history-20261010-01/audit.json.gz`: failures=0
-- `px3-xsaveopt-save-history-20261010-01/audit-first.log.gz`: KeyError: 'reference_changed'
-- `px3-xsaveopt-save-history-20261010-01/linux-summary.txt.gz`: PX3_EXIT=0
-- `px3-xsaveopt-save-history-20261010-01/guest-logs.tar.gz:kernel.log`: [    1.055426] busybox (69) used greatest stack depth: 13848 bytes left
-- `px3-xsaveopt-save-history-20261010-01/guest-logs.tar.gz:kernel.log`: [    1.190765] PX3_SAVE_HISTORY_RESULT cases=288 save_instructions=576 failures=0
-- `px3-xsaveopt-save-history-20261010-01/guest-logs.tar.gz:kernel.log`: [    1.202379] busybox (75) used greatest stack depth: 13800 bytes left
+Storage, date and raw status are in the [index](INDEX.md). Raw retirement follows publication of the analysis and all extracts, subject to age and active-use limits. No compiler or guest ran for this data review.
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 17 regular files and read 12 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 11.
-
-Table format revision: 2.
-
-CSV extracts: [px3-xsaveopt-save-history-20261010-01.001.csv](px3-xsaveopt-save-history-20261010-01.001.csv).
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.
