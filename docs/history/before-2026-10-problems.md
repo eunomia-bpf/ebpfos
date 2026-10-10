@@ -207,6 +207,9 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **08-02:** [Successful printing masked a failed report expression](../lessons/command-substitution-error-masked-by-output.md) — Derived report failure propagated; original completed raw root preserved.
 - **08-07:** [The FUSE baseline cached more than the focal policy objects](../lessons/fuse-cache-scope-confound.md) — Performance credit withdrawn; matched cache scope required.
 - **08-07:** [An invalidation reply did not establish pathname withdrawal](../lessons/fuse-invalidation-visible-state.md) — Fixed in the recorded scope.
+- **08-07:** [The phase sum was reported as complete lifecycle time](../lessons/active-phase-sum-versus-lifecycle-wall-time.md) — Primary metric corrected to wall span before KVM admission.
+- **08-07:** [An untimed correctness audit perturbed later timed samples](../lessons/correctness-audit-perturbed-later-timing.md) — Audits deferred beyond all timed conditions; no quantified perturbation claimed.
+- **08-07:** [Live directory snapshots were counted as cumulative object creation](../lessons/live-namespace-inventory-versus-cumulative-object-churn.md) — Live counts distinguished from unmeasured cumulative creation history.
 - **08-08:** [An ext4 mount could still have memory-backed or shared-host storage](../lessons/benchmark-storage-backing.md) — Backing ambiguity identified; mount type alone supplied no performance control.
 - **08-08:** [A fresh ext4 filesystem was not an empty directory](../lessons/ext4-lost-found-cleanup.md) — Fixed in the recorded scope.
 - **08-08:** [Unmount success was rejected by the wrong mountpoint exit code](../lessons/mountpoint-exit-status-contract.md) — Fixed in the recorded scope.

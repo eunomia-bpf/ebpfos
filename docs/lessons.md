@@ -311,6 +311,9 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 
 ## Measurement
 
+- [Live directory snapshots were counted as cumulative object creation](lessons/live-namespace-inventory-versus-cumulative-object-churn.md) — A namespace snapshot counts objects still visible at observation time.
+- [An untimed correctness audit perturbed later timed samples](lessons/correctness-audit-perturbed-later-timing.md) — Moving an exhaustive audit outside one sample timer is insufficient when that audit runs before later samples.
+- [The phase sum was reported as complete lifecycle time](lessons/active-phase-sum-versus-lifecycle-wall-time.md) — The sum of timed active phases does not necessarily equal elapsed time from lifecycle start to completion.
 - [The direct loader wrote valid progress to stderr](lessons/progress-on-stderr-versus-application-failure.md) — An empty-stderr success rule can reject a correct application when its normal progress stream uses stderr.
 - [Trace shutdown raced with a marked writer operation](lessons/tracer-shutdown-versus-writer-operation.md) — Stopping instrumentation while the measured writer continues can leave an update in the raw trace without its required association markers.
 - [A live KCSAN gauge was counted as cumulative activity](lessons/live-gauge-versus-cumulative-engagement.md) — A resource gauge can start and end at zero despite substantial intervening activity.
