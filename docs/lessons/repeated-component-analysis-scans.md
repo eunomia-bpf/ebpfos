@@ -4,6 +4,18 @@ Component analysis repeatedly scanned whole collections, rebuilt the same lookup
 
 ## What happened
 
+On 2026-10-10 the [complete WK compilation checkpoint and CSV](../history/wk-runs/wk-20261010T132432Z-compiler-checkpoint.md)
+record a related host-audit recurrence. Its first script rebuilds the entire
+baseline CSV name set inside a per-row membership generator. The audit is
+interrupted with exit 130 while parsing that CSV; `audit-first.py.gz` and
+`audit-first-console.log.gz` preserve the source and KeyboardInterrupt.
+There is no completed first-arm timing or comparative speedup. Loading the
+baseline inventory once permits the corrected 1.971111-second saved-output
+audit to check all 7,160 terminal failure exits, the original failure partition
+and fifteen independent reverse-graph blocker counts. No compiler/KVM call,
+parent row change or watcher interruption occurs. This is diagnostic metadata
+work rather than September compiler cost or whole-image incremental timing.
+
 On 2026-09-24 the old request generator accumulated a sequence of cost repairs. At 15:55 [3b8f0ac8](https://github.com/eunomia-bpf/ebpfos/commit/3b8f0ac8) indexed incoming calls by provider and immutable addresses by caller, replacing repeated scans of all selected calls and all addresses. At 16:05 [96331126](https://github.com/eunomia-bpf/ebpfos/commit/96331126) moved construction of a typed-pointer-load set outside the per-instruction window. At 16:15 [6ede4305](https://github.com/eunomia-bpf/ebpfos/commit/6ede4305) cached a function's code bytes within a pointer query; at 16:41 [7c119117](https://github.com/eunomia-bpf/ebpfos/commit/7c119117) shared those immutable body slices across queries and recursive visits within one packing operation. These are source changes, not retained measurements of elapsed build time.
 
 Two intermediate changes reduced expensive queries: [913954ed](https://github.com/eunomia-bpf/ebpfos/commit/913954ed) first checked whether a pointer copy had been integerized before checking whether the result was dereferenced; [afd20eee](https://github.com/eunomia-bpf/ebpfos/commit/afd20eee) restricted analysis to copies whose sources had relevant pointer lineage. In the evening [696669ac](https://github.com/eunomia-bpf/ebpfos/commit/696669ac) replaced a linear search for the next subprogram entry with a binary search, and [14f1a0b0](https://github.com/eunomia-bpf/ebpfos/commit/14f1a0b0) indexed caller sites and exit instructions instead of scanning them for each query. The complete patches add no test fixture or named results directory; their one-line commit bodies give no numerical cost claim.

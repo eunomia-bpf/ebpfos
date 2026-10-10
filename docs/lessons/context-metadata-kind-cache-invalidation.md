@@ -14,6 +14,16 @@ The explicit later [4daa068c control](https://github.com/eunomia-bpf/ebpfos/comm
 
 ## Root cause
 
+The next [132432 complete compilation checkpoint and CSV](../history/wk-runs/wk-20261010T132432Z-compiler-checkpoint.md)
+adopt the isolated-context serializer: 13,932 originals compile, +36 with no
+losses, and zero original input hashes match the preceding representation.
+All 21,309 outcomes are accounted for by 21,308 terminal misses and one real
+`tnum_const` hit from the earlier selected control. The 1,864.085743-second
+clock includes canonical setup and completed compilation; source contracts
+and multiple compiler artifacts also changed. This records the migration
+boundary, not evidence that the subsequent warmed changed-rule replay meets
+the minutes target. Full admission and closure remain pending.
+
 The observed trap is assuming that standalone bitcode contains only its unit's registered metadata names. Reusing the source context during cloning carries unrelated registrations into serialization. The saved sample's analyzer and identical printed IR establish this serialization difference; attributing every whole-image miss to that sample would be an unsupported inference. [Checkpoint scope](../history/wk-runs/wk-20261010T110731Z-compiler-checkpoint.md).
 
 ## Options and trade-offs
