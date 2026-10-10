@@ -51,6 +51,8 @@ original return values and first-warning/terminal-error distinction are in
 `results/proto-paired-byte-counter-20261010/` and the
 [eight-row extract](../../experiments/proto/paired-byte-counter/results.csv).
 
+On October 5 the [V form-origin report](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/v-verifier/ABI-TYPE-PROPAGATION.md) retained early verbose guests that exhausted the 4-MiB log buffer or timed out while printing libbpf tables. Exact objects were retried at log level one with libbpf DEBUG output disabled; WARN/ERROR and verifier output remained. Raw `results/v-form-origin-20261005.tar.gz`. Later guests saved complete output in their guest filesystem and transferred it compressed; six corrupt transport blocks were replayed with printk retained separately. Saturation and transport errors were excluded from terminal rejection counts. Less verbosity reduces memory/time but can lose earlier named-function attribution; retaining compressed full output avoids flooding serial transport at orchestration effort. These are separate from verifier proof budgets and change neither program source nor stock acceptance policy. Check capacity, actual syscall outcome and complete case logs before calling a timeout or ENOSPC a semantic rejection.
+
 ## Root cause
 
 The V [type ABI regression checks](../../experiments/v-verifier/REGRESSIONS-20261010.md)
