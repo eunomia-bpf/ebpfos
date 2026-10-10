@@ -10,7 +10,9 @@ On 2026-10-10 [47b094c2](https://github.com/eunomia-bpf/ebpfos/commit/47b094c2) 
 
 ## Root cause
 
-The checkpoint has a deliberately prioritized selection and incomplete global coverage. Inference: treating those rows as a new headline would conflate early feedback with the fixed whole-image denominator; multiple compiler changes also prevent single-rule attribution.
+A later overlap checkpoint retained complete raw records for 7,810 originals and seven auxiliaries while the full batch continued preparing loads: 7,305 reused triplets and 512 new stock-KVM triplets. Named checks admitted 1,854 original bodies and six auxiliaries. The same original-name cohort gained 12 and lost 14 admissions against `212020`; nine losses had own-body stops (eight offset rejections, one without a terminating diagnostic) and five remained unmeasured. Thirty-five saturated `ENOSPC` logs stayed uncached; 7,782 complete raw verdicts were reusable. The diagnostic publisher was stopped before its remaining queued groups could duplicate the full batch's stock phase; complete archives were audited and its interrupted serial retained as unmeasured. A raw-only recovery corrected its numeric-ID selection/comparison scope without rerunning KVM. Generated control objects and units were deleted after the compressed tables were published. [Summary and raw audit](../../results/wk-ready-stock-20261010/summary.json.gz), [named losses](../../results/wk-ready-stock-20261010/cohort-losses.json.gz), [scope correction](../../results/wk-ready-stock-20261010/cohort-scope-control.json.gz), [stop record](../../results/wk-ready-stock-20261010/stop.json.gz). These are partial measurements and cache reuse, not a whole-image delta or single-rule elapsed time.
+
+The checkpoints have incomplete global coverage: the first prioritized selected entries, while the ready-object snapshot excludes unprepared and incomplete groups. Inference: treating those rows as a new headline would conflate early feedback with the fixed whole-image denominator; multiple compiler changes also prevent single-rule attribution.
 
 ## Options and trade-offs
 
