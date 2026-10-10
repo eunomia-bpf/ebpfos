@@ -61,6 +61,7 @@ Prototype diagnostics follow lane records.
 | Bootstrap btf kfunc | [Record](2026-10-10-proto-bootstrap-btf-kfunc-rounds.md) |
 | Branch loop bounds | [Record](2026-10-10-proto-branch-loop-bounds-rounds.md) |
 | Robust futex relocation | [Record](2026-10-10-proto-robust-futex-relocation-rounds.md) |
+| Call bound mask placement | [Record](2026-10-10-proto-call-bound-mask-placement-rounds.md) |
 | Core-size prototype | [Rounds](2026-10-10-proto-core-verifier-size-rounds.md) |
 
 ## Stopped experiments
