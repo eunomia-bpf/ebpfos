@@ -4,6 +4,12 @@ The same ELF, verifier counters and JIT sizes did not select an argument-order
 winner in one KVM guest. Repeated loads changed the measured ranking, while
 reversing windows within a load preserved its sign.
 
+## What happened
+
+On 2026-10-10 [7f9a83e12](https://github.com/eunomia-bpf/ebpfos/commit/7f9a83e1221d8e8cea3cd54119f5e17c5eb7fe36)
+published this eight-group comparison. The [producer](../../experiments/proto/bpf-private-continuation-repeated-loads/README.md)
+retains LLVM 18.1.3/BPF v3, canonical #10 guest and hardware/control identities.
+
 The [repeated-load prototype](../../experiments/proto/bpf-private-continuation-repeated-loads/README.md)
 loads eight groups of pointer-first/last size-4/16 steps and an empty control
 from one small object, keeping all forty stock loads alive. Native code and
@@ -51,6 +57,47 @@ concurrency, lock/IRQ/RCU safety, independent pointer authority, compiler rule
 or WK gain; [Design Performance and Verification](../design.md) retain those
 obligations.
 
-Related: [window reversal](px2-window-reversal-does-not-select-argument-order.md),
+## Root cause
+
+Each independent load places new JIT functions and a new map while leaving ELF
+bytes, stock counters and JIT sizes fixed. Native group labels instead repeat
+the same code/data. These facts and observed sign changes establish that fixed
+object/counter equality cannot choose the fastest argument order. They do not
+assign the changes to placement alone. [Loaded bytes/addresses and complete
+timing contrasts](../../experiments/proto/bpf-private-continuation-repeated-loads/README.md).
+
+## Options and trade-offs
+
+The inferred measurement choices are one favorable load, multiple resident
+copies, or a further repetition with shared data. One load is cheap but hides
+the observed ranking variation. Resident repeated loads add map/code memory
+and timing work; they expose load variation while changing code and data
+together. Sharing a map could separate that factor but is only a next question
+here and needs controlled entry/map behavior. Forcing a universal physical
+argument order from these samples supplies no reliable cost advantage.
+Both orders preserve this fixture's reads/stores and unchanged stock admission.
+[Design P4/P6](../design.md) requires source fidelity and measured performance,
+without changing budgets. Entry/filter, dispatch and measurement effects stay
+inside costs; this is neither an isolated call price nor a kernel-wide ratio.
+
+## Decision and rule location
+
+The [repeated-load report and 23 CSVs](../../experiments/proto/bpf-private-continuation-repeated-loads/README.md)
+retain all forty admissions, actual code addresses and each group/order sample.
+The existing [performance design](../design.md) owns measured cost; no compiler
+rule follows. The data-lane record's earlier pending assessment is superseded
+by this completed producer, not another KVM run.
+
+## Notice it early
+
+Compare placed function bytes/addresses as well as ELF and JIT sizes. Keep
+each map identity, temporal native controls, paired group contrasts and
+both schedules. State the single-workload scope and distinguish final timed
+snapshots from intermediate replay histories. [Actual admission, code and
+timing extracts](../../experiments/proto/bpf-private-continuation-repeated-loads/README.md).
+
+## Related lessons
+
+[Window reversal](px2-window-reversal-does-not-select-argument-order.md),
 [argument cycles](px2-argument-order-cycles-vary-with-work.md),
 [performance attribution](performance-attribution.md).
