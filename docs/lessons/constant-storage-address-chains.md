@@ -1,0 +1,27 @@
+# The final GEP did not describe the complete constant-storage address
+
+A load’s last address operation may describe only a cell inside an earlier row or record address. Matching that operation alone loses the original allocation and the full modular offset.
+
+## What happened
+
+On 2026-10-10 [8a3bd107](https://github.com/eunomia-bpf/ebpfos/commit/8a3bd107) found chained row/cell GEPs in base64_encode and dense `{i32,i32}` fields in HUF_selectDecoder. Recovering the full chain and checking actual storage offsets removed nine/four loads; bodies grew 132→1,068 and 27→458 instruction slots. The 32-word scalar-selection limit stayed unchanged. [The host control](../../tools/componentizer/idioms/test_constant_storage_tables.py) covers 1,290 defined addresses, negative constant offsets, wrapped row crossings, eight exclusions, unchanged native IR and idempotence. Corrected HUF execution matched 4,096 separate KVM pairs; whole-image gain remains pending. Evidence: `results/v-type-next-20261010.tar.gz` and [table idiom](../idioms/constant-tables.md).
+
+## Root cause
+
+The matcher interpreted one GEP spelling as the allocation description. The load instead needs all constant/scaled offsets rooted in the real immutable global, with DataLayout-checked dense storage.
+
+## Options and trade-offs
+
+Keeping source loads is faithful but leaves their verifier-bound barrier. Summing the complete modular byte address and proving homogeneous cell offsets preserves supported values without runtime checks, at static-analysis and substantial code-size cost. Flattening padding/mixed fields or partial byte reinterpretations would invent contents and remains excluded. P2/P3/P4 require faithful generic lowering; stock verification stays unchanged and independent HUF success supplies neither image gain nor P6 timing.
+
+## Decision and rule location
+
+[The immutable-table idiom](../idioms/constant-tables.md) and [C++ pass](../../tools/componentizer/idioms/constant_table_loads.cpp) own supported storage/offset limits. [Design Measurement](../design.md) owns image-gain accounting.
+
+## Notice it early
+
+Test row and cell addresses formed in separate instructions, negative/wrapped offsets, dense records and padding exclusions. Compare actual allocation offsets rather than final GEP syntax.
+
+## Related lessons
+
+[nested table modular addresses](nested-table-modular-addresses.md), [array member bounds versus allocation](array-member-bounds-versus-allocation.md), [target triple before specific pass](target-triple-before-specific-pass.md).

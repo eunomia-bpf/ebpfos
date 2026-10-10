@@ -6,7 +6,6 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Compilation and lifting
 
-- [One LLVM module did not contain every possible callback](lessons/module-local-callback-closure.md) — A two-module counterexample withdrew 1,506 alleged indirect-call conversions.
 - [Moving the verifier frontier did not compile Linux](lessons/successor-verifier-frontier.md) — The execve successor accumulated bytecode repairs and verifier changes without passing BusyBox.
 - [Product generators reappeared after removal](lessons/product-generators.md) — Python and regex code generation needed replacement by LLVM and BTF compiler passes.
 - [Assembly spelling is not an instruction semantics](lessons/exact-text-assembly.md) — Exact-text rules gave tiny gains and failed to cover operand, flag and section behavior.
@@ -29,6 +28,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Equivalent loop counts lost verifier index bounds](lessons/loop-scalar-range.md) — Pointer-loop normalization could break a scalar countdown that already carried useful bounds.
 - [Bounded lowering truncated valid Linux I/O](lessons/loop-caps-short-io.md) — Source quantum limits needed faithful continuation rather than shorter results.
 - [Correct source types disappeared during LLVM transformations](lessons/debug-type-recovery.md) — Metadata repair needed to preserve compile units, scopes and actual optimized ABIs.
+- [Substring parsing changed unsigned BTF enums into signed values](lessons/btf-integer-encoding.md) — The SIGNED test also matched UNSIGNED in 28 historical signatures.
 - [Stale purity attributes erased real call effects](lessons/optimizer-attributes-effects.md) — Dead returns and old memory(none) promises did not justify removing work.
 - [Debug storage extents did not always match linked ELF](lessons/btf-storage-extent.md) — Discarded variables, duplicate DATASEC entries and pre-LTO sizes broke BTF loads.
 - [Globalizing maps did not repair section relocations](lessons/map-section-relocations.md) — Two-map controls caught a relocation still naming the wrong storage object.
@@ -57,12 +57,11 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [The generated global’s unnamed parameter invalidated program BTF](lessons/unnamed-btf-function-parameters.md) — A wrapper’s missing parameter metadata caused libbpf to discard the typed-contract experiment.
 - [Loop state consumed preserved registers before all inputs fit](lessons/px2-call-live-value-spills.md) — Call-boundary spills depended on loop state and retained addresses as well as explicit inputs.
 - [Seeing a callee did not remove its call-boundary spills](lessons/px2-visible-callee-call-boundary.md) — Stronger inferred effects left caller allocation unchanged when the call was retained.
+- [The final GEP did not describe the complete constant-storage address](lessons/constant-storage-address-chains.md) — Separated row/cell addresses and dense record fields escaped the table matcher.
 
 
 ## Verification model
 
-- [The verifier checked a different program from the one executed](lessons/verified-executed-program-divergence.md) — Substituted values and loop/call projections had no implemented restoration.
-- [A copied object's address was not the original Linux address](lessons/address-representation-substitution.md) — Map, arena and kernel addresses behaved differently under physical-address arithmetic.
 - [L1/L2/L3 compatibility layers changed the proof goal](lessons/compatibility-layering.md) — Arena-isolated compatibility components preserved an intermediate architecture rather than typed static safety.
 - [Runtime fallback did not supply static admission](lessons/native-fallback.md) — Checked entry and native fallback transferred unresolved compiler obligations to execution.
 - [Per-variable CPU arrays changed Linux addresses](lessons/percpu-instance-arrays.md) — A verifier-friendly representation broke the in-place per-CPU design.
@@ -72,6 +71,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Repeated narrow contracts signaled a memory-model gap](lessons/typed-memory-model.md) — Per-pattern field and pointer rules could not replace one coherent typed-object contract.
 - [Arena acceptance did not prove object memory safety](lessons/arena-confinement.md) — Confinement and successful casts left type, lifetime and fault semantics unresolved.
 - [An arena free call returned without freeing the intended page](lessons/arena-free-representation.md) — Address-space conversion changed the value consumed by the allocator.
+- [A zero-delta atomic read selected a rejected arena instruction](lessons/arena-atomic-read-selection.md) — Constant and runtime operands selected different atomic opcodes and contracts.
 - [Pointer-return functions could not be BTF-global](lessons/pointer-return-globals.md) — Static caller-context checks remained necessary for real pointer returns.
 - [Admitted faulting reads could return zero](lessons/fault-semantics.md) — JIT exception recovery differed from native Linux fault behavior.
 - [Privileged admission tolerated uninitialized stack reads](lessons/privileged-stack-reads.md) — A privilege-dependent load verdict did not establish defined source behavior.
@@ -97,7 +97,6 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Components and switching
 
-- [Placed code and fault lookup records outlived their retirement check](lessons/jit-placement-concurrent-lifetime.md) — Three kernel oopses coexisted with a passing concurrent-placement probe.
 - [Donor publication did not establish a zero-C kernel](lessons/zero-c-donor-handoff.md) — Root publication and bounded continuation left hardware and compiler dependencies open.
 - [Native imports made compilation appear closure-complete](lessons/native-imports.md) — Registered native callees and D_L accounting measured a transitional route rather than an eBPF kernel.
 - [Native entries and argument slots solved the wrong ABI](lessons/native-caller-bridges.md) — Native marshalling machinery did not establish compiled component callers.
@@ -109,6 +108,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Rollback from a stale snapshot lost completed work](lessons/switching-rollback-state.md) — Abort must preserve post-drain state and new arrivals.
 - [Unregistering callbacks did not retire every code reference](lessons/effect-ledger-retirement.md) — Queued, executing and rearming effects needed separate holders and inverses.
 - [Opaque pointers hid incompatible source layouts](lessons/stale-pointee-layouts.md) — Equal entry ABIs and equal record sizes did not make linked callers compatible.
+- [Equal storage layouts concealed different pointer tags](lessons/btf-pointer-tag-versions.md) — Dropped user/RCU tags collided in type versions and migration contracts.
+- [An exclusive component lease prevented shared arena methods](lessons/arena-map-lease-sharing.md) — Ordinary arena sharing worked while a project lease rejected the second method.
 - [Path selection was not implementation ownership](lessons/namei-ownership-boundary.md) — The original VFS hook solved a narrower problem than replaceable OS components.
 - [Executing pre-admitted code has fewer dependencies than loading new code](lessons/bootstrap-code-and-loader-dependencies.md) — executing already-admitted self-contained code and loading a new component have different prerequisite closures.
 - [BTF layout information does not supply live-object ownership](lessons/px1-btf-migration-quiescence.md) — offsets and widths describe a transform but supply neither stable source memory nor a complete live-object registry.
@@ -176,6 +177,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [A typed helper result did not prove single-instruction emission](lessons/typed-helper-versus-instruction-emission.md) — The per-CPU control’s JIT still called a native selector despite accepted pointer typing.
 - [Zero BPF stack storage still produced a machine frame](lessons/px2-jit-zero-stack-frames.md) — The stock x86 JIT’s prologue and epilogue remained even for tiny stackless BPF callees.
 - [Early boot clock differences hid loader work](lessons/early-boot-timing-resolution.md) — Zero durations before the clocksource switch did not show free verification or JIT compilation.
+- [Thousands of sequential cases left one argument untested](lessons/multivariate-input-sampling.md) — Mixed-radix seeds stayed on one input axis and missed the decoder’s other return.
 
 
 ## Infrastructure
@@ -224,6 +226,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [An L1 image from another configuration had different source layouts](lessons/configured-btf-layout-cohort.md) — Reusing a NET-enabled build for NET-disabled canonical IR produced missing field descriptions.
 - [Separate globals did not form the assumed userspace structure](lessons/px2-global-map-layout.md) — Equal map size concealed different ELF offsets for the harness’s fields.
 - [Program descriptor publication added a filesystem boot dependency](lessons/bootstrap-file-descriptor-publication.md) — The public loader wrapper reached anonymous-inode publication before that service had initialized.
+- [The diagnostic’s native triple disabled a BPF-specific pass](lessons/target-triple-before-specific-pass.md) — Matching pass names did not mean the source unit took the intended lowering path.
 
 
 ## Process

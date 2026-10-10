@@ -1,0 +1,27 @@
+# Thousands of sequential cases left one argument untested
+
+A large case count can still cover only one slice of a multi-argument function. Sampling all rows is also insufficient if every sampled input selects the same outcome.
+
+## What happened
+
+On 2026-10-10 [8a3bd107](https://github.com/eunomia-bpf/ebpfos/commit/8a3bd107) found sequential scalar seeds leaving the second argument zero when the first range exceeded the sample count. A wider small-value sample reached every HUF decoder row but still returned only zero. An optional seed stride scattered both axes: 4,096 separate native/eBPF KVM pairs covered all sixteen rows, 256 scale values and both returns, including 281 ones. Earlier restricted samples and a 128-case default-input comparison remain in `results/v-type-next-20261010.tar.gz`; [the driver](../../experiments/v-verifier/run-scalar-differential.py) leaves its default corpus unchanged.
+
+## Root cause
+
+The mixed-radix enumeration did not carry into later argument axes within the chosen prefix; a second attempted range still missed the branch outcome.
+
+## Options and trade-offs
+
+Scattered/stratified samples add small harness effort and more meaningful coverage, but remain bounded tests. Exhaustive Cartesian enumeration is expensive; checking only sample count is cheap and misleading. Preserving explicit coverage and the same inputs on both sides supports P4 without changing Linux or stock verification. Coverage is not proof or image-admission gain, and none of these samples measures performance.
+
+## Decision and rule location
+
+The diagnostic offers a seed stride. [AGENTS.md](../../AGENTS.md) owns honest bounded evidence and [design P4](../design.md) owns differential comparisons.
+
+## Notice it early
+
+Report per-axis values, table rows and observed branch outputs alongside count. Include at least one nontrivial result and retain the exact sampled corpus.
+
+## Related lessons
+
+[workload oracle boundaries](workload-oracle-boundaries.md), [source less admissions](source-less-admissions.md), [target triple before specific pass](target-triple-before-specific-pass.md).
