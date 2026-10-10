@@ -1,5 +1,10 @@
 # The stock private-stack guard skipped every same-program NMI call
 
+Preserved private-stack words do not establish that required nested work ran. A stock entry guard can protect an active program by skipping its nested invocation entirely; a kernel entry strategy must account for both storage safety and completion of the source work.
+
+## What happened
+
+On 2026-10-10 [e6b47f92](https://github.com/eunomia-bpf/ebpfos/commit/e6b47f92),
 The [NMI private-stack prototype](../../experiments/proto/private-stack-nmi/README.md)
 delivers 768 actual APIC NMIs across native, same-program and distinct-program
 controls. Every NMI interrupts a task function with sixteen volatile stack
@@ -21,14 +26,6 @@ The [raw-tracepoint entry](../../kernel/kernel/trace/bpf_trace.c) checks the
 [program's recursion context](../../kernel/include/linux/bpf.h) before
 invocation and records a miss when it skips. No guard is bypassed here.
 
-Memory preservation and completion of required NMI work are separate
-properties. This guard achieves the former for the shared instance by
-omitting all nested compiled work. Separate instances answer this bounded
-task/NMI question, with extra code and private storage; they do not establish
-a general kernel entry strategy. [Design P4/P7/P8](../design.md) owns faithful
-entry/context semantics; [AGENTS.md](../../AGENTS.md) owns safety and evidence.
-No product gate, verifier change or runtime implementation is introduced.
-
 The NMI interrupts native request code while BPF words remain live, not a
 random JIT instruction. NMI-to-NMI nesting, private storage in nested BPF
 subprograms, cross-CPU overlap and latency remain open. This extends the
@@ -41,3 +38,23 @@ the prototype README and its neighboring
 which also covers the two preceding setup failures. Linux KVM test image
 `7.1.8-00269-gb809cfaaf37b-dirty`, build #63, 2026-10-03 23:25:12 UTC;
 GCC 13.3.0, Clang 18.1.3, QEMU 8.2.2. No image copy or whole-image run.
+
+## Root cause
+
+The measured raw-tracepoint path checks per-program recursion before executing the compiled body. Actual hardware delivery and the native handler therefore succeed while the same compiled program contributes no inner work. Its zero value errors are consistent with suppressed execution, not a demonstration of safe simultaneous use of one private frame. The [probe, controller and exact JIT analysis](../../experiments/proto/private-stack-nmi/README.md) distinguish handler fires, body calls and misses. The source array is 128 bytes, while compiler spills produce the measured 344-byte frame; source-local size alone does not describe the storage at risk.
+
+## Options and trade-offs
+
+Keeping the guard preserves stock storage safety but drops all nested compiled work in this control, failing Linux fidelity if that work is required. Bypassing it is not a supported repair: the [earlier hard-timer negative](private-stack-entry-guard.md) demonstrates corruption, and stock semantics remain unchanged. Separate admitted instances execute the tested task/NMI overlap with extra JIT text and per-program private storage. They do not establish arbitrary NMI nesting, nested subprogram storage, cross-CPU overlap or a complete OS entry protocol. A compiler/runtime entry design covering those contexts requires more analysis and measured controls; no latency trade-off is isolated here. These obligations follow [Design P4/P7/P8](../design.md), rather than a new native/BPF coexistence mechanism.
+
+## Decision and rule location
+
+The [prototype README](../../experiments/proto/private-stack-nmi/README.md) and CSV retain the observed suppression and separate-instance control. [Design execution/context](../design.md) owns faithful compiled entry; [AGENTS.md](../../AGENTS.md) owns unchanged stock safety and honest evidence. No runtime implementation or product policy is selected. The [implementation's PX3 questions](../implementation.md#px3-prototypes) retain deeper nesting and subprogram storage as open work.
+
+## Notice it early
+
+Count requested interrupts, actual handler fires, compiled body executions and recursion misses separately. Keep outer storage live across the interruption and inspect the actual private allocation and JIT frame, including spills. A successful outer value comparison with zero inner body calls is evidence of omission. Record the actual interrupted code: this NMI arrives inside a native request kfunc with BPF locals live, not at a random JIT instruction. The [retained 18-record extract](../../experiments/proto/private-stack-nmi/measurements.csv) preserves the two failed setups as well as final success.
+
+## Related lessons
+
+[Private-stack timer guard](private-stack-entry-guard.md), [recursion misses and omitted work](recursion-guard-skipped-work.md), [queued IST reuse](nmi-queued-ist-reuse.md), [exception-return live stack](nmi-exception-return-live-stack.md), [APIC request setup](x2apic-self-ipi-nmi-request.md).

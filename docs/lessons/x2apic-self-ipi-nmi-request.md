@@ -1,5 +1,10 @@
 # The selected self-IPI method did not construct an NMI request
 
+An interrupt API's vector name does not establish its delivery mode. A completed request and intact task values can hide a fixture that delivered no NMI, while an internal header can expose a wrapper that the configured module cannot link.
+
+## What happened
+
+On 2026-10-10 [e6b47f92](https://github.com/eunomia-bpf/ebpfos/commit/e6b47f92),
 The first [NMI private-stack control](../../experiments/proto/private-stack-nmi/README.md)
 called `__apic_send_IPI_self(NMI_VECTOR)` with task IRQs disabled. Its Linux
 KVM guest selected physical x2APIC routing. All 256 native attempts timed
@@ -22,12 +27,6 @@ its direct interface works. Internal header availability did not establish
 module linkage. The first run also supplied an unrecognized `nmi_watchdog=0`
 option; that option was removed, and the image has no hard-lockup detector.
 
-Use the actual selected driver and observed handler context to assess an
-interrupt request, rather than infer delivery from a vector's name or a
-completed API call. This is fixture setup knowledge, not a new product check
-or an architectural claim about every APIC driver.
-[AGENTS.md](../../AGENTS.md) owns honest execution and failure reporting.
-
 Evidence: `results/px3-private-stack-nmi-20261010-01/` retains the failed
 native delivery run; `results/px3-private-stack-nmi-20261010-02/` retains
 the two-symbol modpost failure; `results/px3-private-stack-nmi-20261010-03/`
@@ -36,3 +35,23 @@ README with its neighboring [18-record CSV](../../experiments/proto/private-stac
 Guest Linux `7.1.8-00269-gb809cfaaf37b-dirty`, GCC 13.3.0 / GNU ld 2.42,
 build #63, 2026-10-03 23:25:12 UTC; QEMU 8.2.2 with KVM. The intermediate
 build has no guest execution claim. Raw remains retained.
+
+## Root cause
+
+The selected physical x2APIC self method writes the vector to SELF_IPI; the CPU-addressed path builds the ICR request. The [selected driver source](../../kernel/arch/x86/kernel/apic/x2apic_phys.c) and actual zero-versus-768 handler observations distinguish those paths for this image. The wrapper link failure is a separate configured-module export constraint: header availability did not export its two static-call symbols. No stock verifier rejection or private-stack result follows from either failed setup.
+
+## Options and trade-offs
+
+The self interface is concise but supplies no measured NMI delivery in this configuration. The CPU-addressed internal wrapper expresses the intended request but cannot link in this module build. Using the exported APIC driver interface keeps the actual selected routing semantics and permits this bounded diagnostic; it is experiment code, with no native import proposed for the end-state kernel. Changing the image or exporting a wrapper would take more effort and change the experiment scope. Neither request-path duration nor NMI latency is isolated here. [Design P1/P4/P7/P8](../design.md) still requires compiled machine entry and faithful instruction/request semantics; this fixture repair proves neither product lowering nor general APIC-driver behavior.
+
+## Decision and rule location
+
+The [prototype](../../experiments/proto/private-stack-nmi/README.md) owns the corrected CPU-addressed request and three-run evidence. [AGENTS.md](../../AGENTS.md) owns honest execution/failure reporting; no product check or new policy is introduced. The unrecognized watchdog option and pre-KVM modpost failure remain recorded rather than silently removed from the experiment's history.
+
+## Notice it early
+
+Inspect the selected driver's emitted request, then observe the native handler's real context before attributing missed compiled work to BPF. Test module linkage independently of source-header inclusion. Keep requested attempts, timeouts, delivered interrupts and inner body calls distinct; only the corrected run supports a nested-work comparison. The [18-record CSV](../../experiments/proto/private-stack-nmi/measurements.csv) separates the failed guest, failed module build and successful final control.
+
+## Related lessons
+
+[Same-program NMI suppression](private-stack-nmi-work-suppression.md), [private kernel-call module thunk](private-kernel-call-module-thunk.md), [interrupt component context](execution-context.md), [GS ownership at NMI entry](nmi-interrupted-gs-owner.md).
