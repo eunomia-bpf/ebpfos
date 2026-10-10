@@ -271,6 +271,9 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **09-08:** [Stale purity attributes erased real call effects](../lessons/optimizer-attributes-effects.md) — Fixed in the recorded scope.
 - **09-08:** [The publication model excluded new operations after rollback](../lessons/model-excluded-post-rollback-acquisition.md) — Finite model transition repaired; liveness, composition and real compiled continuity remain open.
 - **09-08:** [Equivalent JSON records produced different identity bytes](../lessons/dictionary-order-dependent-record-digest.md) — Serialization repaired in retired packaging; no new identity gate justified.
+- **09-08:** [A newer LLVM reader rejected legacy textual constant expressions](../lessons/llvm-text-ir-version-upgrade.md) — Upstream bitcode upgrade repaired parsing; full pointer admission remained open.
+- **09-08:** [Two LLVM versions encoded the indirect-call operand differently](../lessons/callx-operand-version-encoding.md) — Both emitted encodings parsed; stock indirect-call admission remained a separate obligation.
+- **09-08:** [The generic BPF target could not emit atomic fetched results](../lessons/atomic-return-required-bpf-isa-target.md) — BPF v3 emitted and executed the bounded source atomic fixture; whole workload remained incomplete.
 - **09-09:** [Freelist storage overwrote a constructed slab payload](../lessons/slab-constructor-freelist-storage.md) — Historical payload repair recorded; complete compiled allocator bootstrap remains **open**.
 - **09-09:** [Flat allocator pools placed objects across slab page boundaries](../lessons/slab-slot-geometry-versus-flat-pool.md) — Frozen geometry repaired; complete compiled allocator/bootstrap remains open.
 - **09-16:** [A sentinel-loop countdown overwrote the lookup result](../lessons/sentinel-loop-result-clobber.md) — Fixed in the recorded scope.

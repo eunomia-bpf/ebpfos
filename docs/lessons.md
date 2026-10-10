@@ -12,6 +12,9 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 
 ## Compilation and lifting
 
+- [The generic BPF target could not emit atomic fetched results](lessons/atomic-return-required-bpf-isa-target.md) — Source atomics that return the old value require an instruction form the selected target can emit.
+- [Two LLVM versions encoded the indirect-call operand differently](lessons/callx-operand-version-encoding.md) — A consumer that decodes BPF indirect calls must read the emitted operand form for the actual backend.
+- [A newer LLVM reader rejected legacy textual constant expressions](lessons/llvm-text-ir-version-upgrade.md) — Separating the Linux frontend from the BPF backend also separates their IR dialects.
 - [Flat allocator pools placed objects across slab page boundaries](lessons/slab-slot-geometry-versus-flat-pool.md) — A flat sequence of object addresses can fit a byte reservation while violating Linux slab geometry.
 - [A scoped extraction started every function because stdin was ignored](lessons/scoped-unit-selection.md) — The tool's explicit selection option limited a diagnostic that had accidentally started whole-image extraction.
 - [An array element lost its enclosing callback object](lessons/array-container-origin.md) — Native element relationships recovered callback producers without granting flexible-tail capacity or allocation authority.
