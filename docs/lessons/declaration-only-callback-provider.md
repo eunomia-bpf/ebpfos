@@ -1,0 +1,23 @@
+# A callback declaration was counted as a local provider body
+
+A function named in an ops slot may have only a declaration in the analyzed code. Counting the symbol as a local member/export invents a supplied implementation and hides a real compiled dependency.
+
+## What happened
+
+On October 4 at 22:57 UTC, 41cde869 removed the declaration-only ftrace_stub from struct:ftrace_iterator's local members/exports and recorded it as an import in external-slots.tsv. All other census counts and layout hashes remained unchanged. Raw census/comparison: results/m3-external-slots-20261004/. The source regression verifies that an import-only callback becomes an external slot/import, then adds a definition plus a declaration from another unit and keeps the real definition local. The accompanying four-vCPU migration trial still staged and aborted diagnostic pipe state; it did not execute ftrace_stub through a newly supplied compiled provider or replace pipe methods. [Whole dated status](https://github.com/eunomia-bpf/ebpfos/blob/41cde869/experiments/m3-components/STATUS.md), [source repair and cross-unit controls](https://github.com/eunomia-bpf/ebpfos/commit/41cde869), [whole README contract](https://github.com/eunomia-bpf/ebpfos/blob/41cde869/experiments/m3-components/README.md).
+
+## Root cause
+
+The generator added every assigned table's callback symbols to member_set without using the PPLAN signature record's import/definition kind. The source repair collects all kinds per symbol and excludes a symbol only when its set is exactly import. Inference: symbol presence in a slot was treated as presence of its body. A declaration in one unit must also not erase a genuine definition in another. [Whole dated status](https://github.com/eunomia-bpf/ebpfos/blob/41cde869/experiments/m3-components/STATUS.md), [source repair and cross-unit controls](https://github.com/eunomia-bpf/ebpfos/commit/41cde869), [whole README contract](https://github.com/eunomia-bpf/ebpfos/blob/41cde869/experiments/m3-components/README.md).
+
+## Options and trade-offs
+
+Counting slot symbols directly simplifies discovery but hides unavailable Linux callees. Dropping every symbol with any declaration would lose separately compiled definitions. Aggregating definition/declaration kinds and retaining true external slots as imports costs small graph-analysis effort and preserves source dependencies without fabricating bodies. Typed BTF signatures remain necessary but do not supply implementation or stock admission. Native-call fallback historically exposed missing methods; restoring it today would violate [Design Compilation and Loading and linking](../design.md), which requires the complete compiled closure. More real callees may increase verification work and text; this correction measured no runtime cost or admission gain. [Whole dated status](https://github.com/eunomia-bpf/ebpfos/blob/41cde869/experiments/m3-components/STATUS.md), [source repair and cross-unit controls](https://github.com/eunomia-bpf/ebpfos/commit/41cde869), [whole README contract](https://github.com/eunomia-bpf/ebpfos/blob/41cde869/experiments/m3-components/README.md).
+
+## Decision and rule location
+
+Historical discovery separates external callback slots from actual local members and exports. [Design Loading and linking](../design.md) owns real compiled target availability; [AGENTS.md](../../AGENTS.md) owns truthful source/execution accounting. The declaration classification defect was repaired; supplying and admitting the actual complete source closure remains open. [Private membership versus exports](component-export-ownership.md) records the different case where a real local body exists but is not publicly callable. [Whole dated status](https://github.com/eunomia-bpf/ebpfos/blob/41cde869/experiments/m3-components/STATUS.md), [source repair and cross-unit controls](https://github.com/eunomia-bpf/ebpfos/commit/41cde869), [whole README contract](https://github.com/eunomia-bpf/ebpfos/blob/41cde869/experiments/m3-components/README.md).
+
+## Notice it early
+
+Use the same slot with a declaration alone, then with a definition in one unit and an import declaration in another. Check members, exports, external slots and imports together. A compatible prototype or unchanged top-line census cannot replace inspection of the actual provider body. [Whole dated status](https://github.com/eunomia-bpf/ebpfos/blob/41cde869/experiments/m3-components/STATUS.md), [source repair and cross-unit controls](https://github.com/eunomia-bpf/ebpfos/commit/41cde869), [whole README contract](https://github.com/eunomia-bpf/ebpfos/blob/41cde869/experiments/m3-components/README.md).

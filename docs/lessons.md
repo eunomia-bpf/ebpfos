@@ -342,6 +342,7 @@ The [return and sharing review](history/2026-10-10-lessons-return-and-sharing-fo
 - [Writer overlap overrode a conflicting typed registration target](lessons/writer-overlap-overrode-typed-target.md) — A callback/writer-overlap winner cannot contradict an observed typed object destination.
 - [Different field names were assigned owners for overlapping storage](lessons/overlapping-btf-member-ownership.md) — A single writer source per field name did not establish disjoint bytes; overlapping BTF members remained ambiguous.
 - [LLVM and BTF member numbers did not identify the same field](lessons/llvm-btf-member-index-mismatch.md) — Match a unique layout, byte offset and table-pointer type; LLVM and BTF field indices can differ.
+- [An ops table's folded LLVM type name selected the wrong BTF layout](lessons/folded-ir-ops-type-versus-btf-layout.md) — Corroborate a table's source layout from actual callback and binding contracts after LLVM type folding.
 - [Pointer canonicalization erased an explicit first-field path](lessons/zero-offset-member-path.md) — Equal byte addresses can retain different source member paths.
 - [A bitfield access was labeled with the storage word's first member](lessons/bitfield-storage-word-versus-member-identity.md) — Recover the actual member and bit span before converting a word-level observation into a typed field import.
 - [An arena reservation was not a trapping guard page](lessons/reserved-arena-guard.md) — Allocation exclusion did not detect invalid accesses.
@@ -429,6 +430,7 @@ The [return and sharing review](history/2026-10-10-lessons-return-and-sharing-fo
 - [Linker addresses were mistaken for allocated storage](lessons/linker-address-versus-storage.md) — Scalar address binding cleared resolution without granting memory authority.
 - [Resolved component call contracts](lessons/component-call-contract-loss.md) — Preserve target identity and checked boundaries through later dispatch, binding and linkage repair.
 - [Private membership was mistaken for an exported implementation](lessons/component-export-ownership.md) — A private body copy created a false competing callable provider.
+- [A callback declaration was counted as a local provider body](lessons/declaration-only-callback-provider.md) — A declaration in an ops slot is an import; only a real definition supplies a local member body.
 - [Component extraction lost required private source bodies](lessons/retained-local-closure.md) — Explicit member and export lists omitted retained helper bodies and their real callees.
 - [A dead declaration still created a native data BTF relocation](lessons/unused-native-extern-metadata.md) — A metadata-only dependency must be distinguished from a reachable source access.
 - [A closed provider slice replaced a full source translation unit](lessons/provider-slice-versus-full-unit.md) — One helper’s slice hid six sibling callbacks needed by another component.
