@@ -831,6 +831,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Infrastructure
 
+- [Host BPF setup failed before verifier admission](lessons/host-bpf-capabilities-versus-guest-verdict.md) — Host arena-map EPERM occurred before any program verdict on the intended guest.
 - [Workload fixture IDs split or shared a result directory](lessons/workload-fixture-id-result-collision.md) — Whitespace tokenization and duplicate path names changed invocation grouping before any guest verdict.
 - [A prepared retry reused an obsolete native oracle](lessons/prepared-native-oracle.md) — Rebuilding the changed native initializer restored 64/64 insertion snapshots; cached preparation had retained an earlier executable.
 - [Linking a few functions still read every image body](lessons/eager-image-reading-for-selected-functions.md) — Lazy body materialization reduced selected host link time while preserving actual prototypes, storage and output bytes.
