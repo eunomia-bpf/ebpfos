@@ -6,16 +6,6 @@ A synthetic-entry census and a separately rebuilt native-entry runtime can repor
 
 The [retired two-pipeline report](../history/m2-busybox-two-pipeline-20261005.md) records its retirement on 2026-10-05 and distinguishes 115 source-bearing admissions, 107 probe-only admissions and 28 composed functions. Its route image differs from the census image. [Unified rounds](../history/m2-busybox-unified-rounds.md) and [native cohort history](../history/runtime-before-end-state/NATIVE-COHORT.md) retain the convergence attempts and their limits. The [2026-10-06 removal](../history/2026-10-06-transitional-removal.md) later removed the unified native route itself.
 
-On 2026-10-10, the scalar diagnostic driver retained a source unit's native
-target triple until export lowering. Its earlier BPF-only constant-table pass
-therefore correctly did nothing: `HUF_selectDecoder` still failed at its table
-offset, with 4,096 native cases and zero eBPF cases. The runner now selects
-`-mtriple=bpf` for that pass while leaving the native oracle unchanged.
-The corrected source body independently admitted and matched 4,096 separate
-KVM pairs. Raw failure, pass output and corrected execution:
-`results/v-type-next-20261010.tar.gz`. A matching pass list alone did not
-establish matching compiler behavior; module target and pass order mattered.
-
 ## Root cause
 
 Inference: selecting the best census object then rebuilding its executable entry broke the evidence chain for a claimed end-to-end result. Unified native measurement repaired that reporting issue but retained an abandoned architecture.
@@ -35,3 +25,5 @@ For each metric row compare the actual source, pass order, object and caller con
 ## Related lessons
 
 [source less admissions](source-less-admissions.md), [native caller bridges](native-caller-bridges.md), [measurement identity drift](measurement-identity-drift.md).
+
+The diagnostic target/order recurrence is recorded separately in [target triple before a specific pass](target-triple-before-specific-pass.md).

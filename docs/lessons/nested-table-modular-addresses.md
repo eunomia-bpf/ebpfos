@@ -10,15 +10,6 @@ On 2026-10-10 [abe004d0](https://github.com/eunomia-bpf/ebpfos/commit/abe004d0) 
 
 The former matcher recognized only one array dimension. The nested case needs the complete offset at the LLVM GEP index width, including sign extension, scale and modular addition; logical row bounds are not a substitute for that address.
 
-The next continuation found separately formed row/cell addresses in
-`base64_encode` and dense `{i32, i32}` record fields in `HUF_selectDecoder`.
-Collecting the entire GEP chain and checking actual storage offsets removes
-nine and four loads respectively. The bodies grow 132→1,068 and 27→458
-instruction slots; the 32-word scalar selection limit is unchanged.
-The added host control covers 1,290 defined addresses, including negative
-constant offsets and wrapped row crossing, with eight exclusions.
-Evidence: `results/v-type-next-20261010.tar.gz`; full admission gains await WK.
-
 ## Options and trade-offs
 
 Keeping the original lookup preserves Linux but leaves its pointer/bounds barrier. Bounding each dimension independently is cheap but changes valid row-crossing accesses. Flattening the exact modular address preserves supported source accesses and converts reads into scalar selections or selections of original constant pointers, which the stock verifier can inspect. It costs code size and compiler effort; narrow-cell packing and limits keep expansion finite. No integer-to-pointer trust or function-table dispatch is introduced. This fits P2/P3/P4; admission does not establish P6 performance.
@@ -33,4 +24,4 @@ Test negative indices, a column crossing into an adjacent row, modular wrap, omi
 
 ## Related lessons
 
-[immutable table bounds](immutable-table-bounds.md), [signed index bounds folding](signed-index-bounds-folding.md), [zero gain probes](zero-gain-probes.md).
+[constant storage address chains](constant-storage-address-chains.md), [immutable table bounds](immutable-table-bounds.md), [signed index bounds folding](signed-index-bounds-folding.md), [zero gain probes](zero-gain-probes.md).
