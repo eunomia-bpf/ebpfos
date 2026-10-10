@@ -1,6 +1,6 @@
 # sc-native-view-effects-20261009.tar.gz
 
-Recorded 2026-10-10 from `results/sc-native-view-effects-20261009.tar.gz`. Run date 2026-10-09 (name); lane SC; stored allocation 20,213,760 bytes.
+Recorded 2026-10-10 from `results/sc-native-view-effects-20261009.tar.gz`. Run date 2026-10-09 (name); lane SC.
 
 No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is sc native view effects 20261009. The commands, tables and diagnostics below define the recoverable scope.
 
@@ -17,7 +17,6 @@ Observed results (source statements, including failed attempts):
 - `sc-native-view-effects-20261009/before-fields.json`: write_effects.unattributed_by_reason.memory_intrinsic=1951
 - `sc-native-view-effects-20261009/before-fields.json`: write_effects.unattributed_by_reason.opaque_call_memory_effect=4488
 - `sc-native-view-effects-20261009/before-fields.json`: write_effects.unattributed_by_reason.opaque_indirect_memory_effect=1774
-- `sc-native-view-effects-20261009.tar.gz:artifact-counts`: member_bytes=306854607
 - `sc-native-view-effects-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=5
 - `sc-native-view-effects-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=29
 
@@ -39,4 +38,4 @@ Table format revision: 2.
 
 This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
-CSV extracts: [sc-native-view-effects-20261009.tar.gz.001.csv](sc-native-view-effects-20261009.tar.gz.001.csv), [sc-native-view-effects-20261009.tar.gz.002.csv](sc-native-view-effects-20261009.tar.gz.002.csv), [sc-native-view-effects-20261009.tar.gz.003.csv](sc-native-view-effects-20261009.tar.gz.003.csv), [sc-native-view-effects-20261009.tar.gz.004.csv](sc-native-view-effects-20261009.tar.gz.004.csv), [sc-native-view-effects-20261009.tar.gz.005.csv](sc-native-view-effects-20261009.tar.gz.005.csv).
+CSV extracts: [Adjacent extract pages listed in the data index](INDEX.md). Each source-page link remains in that run's indexed entry.
