@@ -1,61 +1,45 @@
-# v-bounded-writer-loops-20261009.tar.gz
+# Bounded writer loops: historical evidence
 
-Recorded 2026-10-10 from `results/v-bounded-writer-loops-20261009.tar.gz`. Run date 2026-10-09 (name); lane V; stored allocation 13,611,008 bytes.
+Raw: `results/v-bounded-writer-loops-20261009.tar.gz`. Original CSV pages: [v-bounded-writer-loops-20261009.tar.gz.001.csv](v-bounded-writer-loops-20261009.tar.gz.001.csv), [v-bounded-writer-loops-20261009.tar.gz.002.csv](v-bounded-writer-loops-20261009.tar.gz.002.csv), [v-bounded-writer-loops-20261009.tar.gz.003.csv](v-bounded-writer-loops-20261009.tar.gz.003.csv).
+[Source/schema evidence](v-bounded-writer-loops-20261009.tar.gz.schema.csv) preserves the actual writers,
+commands, saved delta and previous analysis's technical observations.
+[Named contract tables](v-bounded-writer-loops-20261009.tar.gz.contracts.csv) preserve every before/after entry.
+[Lane round history](../2026-10-10-v-verifier-rounds.md) retains the sequence.
+This review ran no compiler, verifier or guest.
 
-The existing committed analysis describes the experiment and its inputs:
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Bounded source writer loops | Unmeasured; no rule admission credit | Separate saved native/eBPF KVM boots for `v_loop_byte_outputs`: 4,096 pairs, zero differences; six-word observations also report zero differences. |
 
-From [docs/history/2026-10-10-v-verifier-rounds.md](../../../docs/history/2026-10-10-v-verifier-rounds.md):
+Baseline BPF loading rejects R0 nullable-memory access. Non-null proof
+controls retain the LLVM error requiring a statically proven non-null object.
+An initial comparison imposed unusable 1 GiB bitmap requirements; the final
+rule excludes large symbolic loop domains. Source linking types and
+executable bytes remain unchanged. Core execution, pointer-result admission
+and WK delta remain unmeasured. The historical differential image digest is
+`7ed994436eae`; source/compiler identities and exact commands remain in CSV.
+No BusyBox run or whole-image runtime coverage follows.
 
-> Bounded-writer raw: `results/v-bounded-writer-loops-20261009.tar.gz`
-> (`global-root-contract-delta.json`, whole-image LLVM logs, `core-observations.json`,
-> `byte-writers-verified/`, separate KVM boots/verifier logs, compiler snapshots and
-> recipes). The final rule excludes large symbolic loop domains: an initial
-> comparison imposed unusable 1 GiB bitmap requirements. Executable bytes and
-> source linking types remain unchanged; no separate whole-image load loop ran.
-> Core execution, pointer-result admission and WK delta are unmeasured.
+## Contract table meaning
 
-Recorded command/input/tool observations:
+Saved `contracts.cpp` emits function name, zero-based LLVM argument index
+and terminal debug-type size in bytes, after stripping `DIDerivedType`
+wrappers and selecting nonnull-memory arguments. This third value is not
+`writableByteExtent`, allocation extent or lifetime. The global-root script
+changes definitions to external linkage and `dso_local` for isolated-root
+compiler diagnostics; it performs no stock loads. Independent comparison
+of the saved before/after global tables agrees with the recorded delta.
+No current image was prepared or compiled for this comparison.
 
-- `v-bounded-writer-loops-20261009/byte-writers-final/ir.log`: !2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: "Ubuntu clang version 18.1.3 (1ubuntu1)", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !18, splitDebugInlining: false, nameTableKind: None)
-- `v-bounded-writer-loops-20261009/byte-writers-final/ir.log`: !24 = !{!"Ubuntu clang version 18.1.3 (1ubuntu1)"}
-- `v-bounded-writer-loops-20261009/byte-writers-final/null-check.log`: 0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/v-bounded-writer-loops-20261009/compiler/subprograms.so -passes=ebpfos-component-subprograms,verify results/v-bounded-writer-loops-20261009/byte-writers-final/null-typed.bc -disable-output
+The other saved tables match historical `e3a8a9736` ownership declarations
+and `1f8543dc9` fixture operation/decimal BTF IDs, as defined by the
+[consuming source](v-global-address-words-20261009.tar.gz.schema.csv).
+Fixture IDs belong to their historical fixture image. Prior positional data
+and repetition-count/first-last-coordinate limitations remain recorded;
+artifact classifications stay build diagnostics.
 
-Observed results (source statements, including failed attempts):
+## Retention
 
-- `v-bounded-writer-loops-20261009/byte-writers-final/null-check.log`: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
-- `v-bounded-writer-loops-20261009/byte-writers-verified/null-check.log`: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
-- `v-bounded-writer-loops-20261009/after-v_loop_byte_outputs-type.log`: {"call_parameters":1,"container_relations":0,"field_accesses":1,"fixed_memory_equalities":0,"forward_enums":0,"global_storage_roots":0,"import_prototypes":0,"integer_pointer_values":0,"koperation_pointer_results":0,"loop_pointer_values":0,"pointer_exchanges":0,"pointer_values":2,"prototypes":0,"read_chain_loads":0,"same_object_pointer_differences":0,"unused_pointer_operands":0,"user_address_copies":0}
-- `v-bounded-writer-loops-20261009/byte-writers-final/ir.log`: !446 = distinct !DISubprogram(name: "loop_result", scope: !3, file: !3, line: 42, type: !447, scopeLine: 42, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2, retainedNodes: !449)
-- `v-bounded-writer-loops-20261009/byte-writers-final/typed.log`: {"call_parameters":18,"container_relations":0,"field_accesses":4,"fixed_memory_equalities":0,"forward_enums":0,"global_storage_roots":0,"import_prototypes":0,"integer_pointer_values":1,"koperation_pointer_results":0,"loop_pointer_values":0,"pointer_exchanges":0,"pointer_values":23,"prototypes":0,"read_chain_loads":0,"same_object_pointer_differences":0,"unused_pointer_operands":0,"user_address_copies":0}
-- `v-bounded-writer-loops-20261009.tar.gz:artifact-counts`: member_bytes=39808453
-- `v-bounded-writer-loops-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=24
-- `v-bounded-writer-loops-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=27
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 1,055 regular files and read 217 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- v-bounded-writer-loops-20261009/before-contracts.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- v-bounded-writer-loops-20261009/before-global-contracts.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- v-bounded-writer-loops-20261009/after-contracts.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- v-bounded-writer-loops-20261009/after-global-contracts.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/migrate/rules.tsv: no unambiguous named header; cells retained by position, column meanings need review
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [v-bounded-writer-loops-20261009.tar.gz.001.csv](v-bounded-writer-loops-20261009.tar.gz.001.csv), [v-bounded-writer-loops-20261009.tar.gz.002.csv](v-bounded-writer-loops-20261009.tar.gz.002.csv), [v-bounded-writer-loops-20261009.tar.gz.003.csv](v-bounded-writer-loops-20261009.tar.gz.003.csv).
+All six table-schema holds are resolved from the actual source. Raw remains
+until this analysis and every companion CSV are pushed and its actual
+archive/member timestamps are older than a day.

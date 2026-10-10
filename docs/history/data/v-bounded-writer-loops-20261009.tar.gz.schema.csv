@@ -1,0 +1,216 @@
+member,line_in_preview,record,key,value
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,1,prior_analysis,text,# v-bounded-writer-loops-20261009.tar.gz
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,2,prior_analysis,text,
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,3,prior_analysis,text,"Recorded 2026-10-10 from `results/v-bounded-writer-loops-20261009.tar.gz`. Run date 2026-10-09 (name); lane V; stored allocation 13,611,008 bytes."
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,4,prior_analysis,text,
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,5,prior_analysis,text,The existing committed analysis describes the experiment and its inputs:
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,6,prior_analysis,text,
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,7,prior_analysis,text,From [docs/history/2026-10-10-v-verifier-rounds.md](../../../docs/history/2026-10-10-v-verifier-rounds.md):
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,8,prior_analysis,text,
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,9,prior_analysis,text,> Bounded-writer raw: `results/v-bounded-writer-loops-20261009.tar.gz`
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,10,prior_analysis,text,"> (`global-root-contract-delta.json`, whole-image LLVM logs, `core-observations.json`,"
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,11,prior_analysis,text,"> `byte-writers-verified/`, separate KVM boots/verifier logs, compiler snapshots and"
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,12,prior_analysis,text,> recipes). The final rule excludes large symbolic loop domains: an initial
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,13,prior_analysis,text,> comparison imposed unusable 1 GiB bitmap requirements. Executable bytes and
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,14,prior_analysis,text,> source linking types remain unchanged; no separate whole-image load loop ran.
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,15,prior_analysis,text,"> Core execution, pointer-result admission and WK delta are unmeasured."
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,16,prior_analysis,text,
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,17,prior_analysis,text,Recorded command/input/tool observations:
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,18,prior_analysis,text,
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,19,prior_analysis,text,"- `v-bounded-writer-loops-20261009/byte-writers-final/ir.log`: !2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !18, splitDebugInlining: false, nameTableKind: None)"
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,20,prior_analysis,text,"- `v-bounded-writer-loops-20261009/byte-writers-final/ir.log`: !24 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,21,prior_analysis,text,"- `v-bounded-writer-loops-20261009/byte-writers-final/null-check.log`: 0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/v-bounded-writer-loops-20261009/compiler/subprograms.so -passes=ebpfos-component-subprograms,verify results/v-bounded-writer-loops-20261009/byte-writers-final/null-typed.bc -disable-output"
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,22,prior_analysis,text,
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,23,prior_analysis,text,"Observed results (source statements, including failed attempts):"
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,24,prior_analysis,text,
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,25,prior_analysis,text,- `v-bounded-writer-loops-20261009/byte-writers-final/null-check.log`: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,26,prior_analysis,text,- `v-bounded-writer-loops-20261009/byte-writers-verified/null-check.log`: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,27,prior_analysis,text,"- `v-bounded-writer-loops-20261009/after-v_loop_byte_outputs-type.log`: {""call_parameters"":1,""container_relations"":0,""field_accesses"":1,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":2,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,28,prior_analysis,text,"- `v-bounded-writer-loops-20261009/byte-writers-final/ir.log`: !446 = distinct !DISubprogram(name: ""loop_result"", scope: !3, file: !3, line: 42, type: !447, scopeLine: 42, flags: DIFlagPrototyped | DIFlagAllCallsDescribed, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !2, retainedNodes: !449)"
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,29,prior_analysis,text,"- `v-bounded-writer-loops-20261009/byte-writers-final/typed.log`: {""call_parameters"":18,""container_relations"":0,""field_accesses"":4,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":1,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":23,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,30,prior_analysis,text,- `v-bounded-writer-loops-20261009.tar.gz:artifact-counts`: member_bytes=39808453
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,31,prior_analysis,text,- `v-bounded-writer-loops-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=24
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,32,prior_analysis,text,- `v-bounded-writer-loops-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=27
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,33,prior_analysis,text,
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,34,prior_analysis,text,"The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle."
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,35,prior_analysis,text,
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,36,prior_analysis,text,"Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence."
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,37,prior_analysis,text,
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,38,prior_analysis,text,"Inspection listed 1,055 regular files and read 217 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs."
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,39,prior_analysis,text,
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,40,prior_analysis,text,Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,41,prior_analysis,text,
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,42,prior_analysis,text,"Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied."
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,43,prior_analysis,text,
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,44,prior_analysis,text,Key-data format revision: 2.
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,45,prior_analysis,text,
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,46,prior_analysis,text,Reader inspection version: 9.
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,47,prior_analysis,text,
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,48,prior_analysis,text,Table format revision: 2.
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,49,prior_analysis,text,
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,50,prior_analysis,text,Extraction limitations (current raw availability is recorded in the inventory):
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,51,prior_analysis,text,
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,52,prior_analysis,text,"- v-bounded-writer-loops-20261009/before-contracts.tsv: no unambiguous named header; cells retained by position, column meanings need review"
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,53,prior_analysis,text,"- v-bounded-writer-loops-20261009/before-global-contracts.tsv: no unambiguous named header; cells retained by position, column meanings need review"
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,54,prior_analysis,text,"- v-bounded-writer-loops-20261009/after-contracts.tsv: no unambiguous named header; cells retained by position, column meanings need review"
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,55,prior_analysis,text,"- v-bounded-writer-loops-20261009/after-global-contracts.tsv: no unambiguous named header; cells retained by position, column meanings need review"
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,56,prior_analysis,text,"- v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv: no unambiguous named header; cells retained by position, column meanings need review"
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,57,prior_analysis,text,"- v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/migrate/rules.tsv: no unambiguous named header; cells retained by position, column meanings need review"
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,58,prior_analysis,text,
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,59,prior_analysis,text,"This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here."
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,60,prior_analysis,text,
+docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,61,prior_analysis,text,"CSV extracts: [v-bounded-writer-loops-20261009.tar.gz.001.csv](v-bounded-writer-loops-20261009.tar.gz.001.csv), [v-bounded-writer-loops-20261009.tar.gz.002.csv](v-bounded-writer-loops-20261009.tar.gz.002.csv), [v-bounded-writer-loops-20261009.tar.gz.003.csv](v-bounded-writer-loops-20261009.tar.gz.003.csv)."
+v-bounded-writer-loops-20261009/contracts.cpp,1,actual_source,text,"#include ""llvm/IRReader/IRReader.h"""
+v-bounded-writer-loops-20261009/contracts.cpp,2,actual_source,text,"#include ""llvm/Bitcode/BitcodeWriter.h"""
+v-bounded-writer-loops-20261009/contracts.cpp,3,actual_source,text,"#include ""llvm/Support/SourceMgr.h"""
+v-bounded-writer-loops-20261009/contracts.cpp,4,actual_source,text,"#include ""component_link/memory_call_contracts.h"""
+v-bounded-writer-loops-20261009/contracts.cpp,5,actual_source,text,using namespace llvm;
+v-bounded-writer-loops-20261009/contracts.cpp,6,actual_source,text,"int main(int argc,char **argv) {"
+v-bounded-writer-loops-20261009/contracts.cpp,7,actual_source,text," LLVMContext context;SMDiagnostic error;auto module=parseIRFile(argv[1],error,context);if(!module)return 1;"
+v-bounded-writer-loops-20261009/contracts.cpp,8,actual_source,text, if(argc==3) {
+v-bounded-writer-loops-20261009/contracts.cpp,9,actual_source,text,  for(Function &f:*module)if(!f.isDeclaration()) {f.setLinkage(GlobalValue::ExternalLinkage);f.setDSOLocal(true);}
+v-bounded-writer-loops-20261009/contracts.cpp,10,actual_source,text,"  std::error_code error;raw_fd_ostream out(argv[2],error);if(error)return 2;WriteBitcodeToFile(*module,out);return 0;"
+v-bounded-writer-loops-20261009/contracts.cpp,11,actual_source,text, }
+v-bounded-writer-loops-20261009/contracts.cpp,12,actual_source,text, for(Function &function:*module) {
+v-bounded-writer-loops-20261009/contracts.cpp,13,actual_source,text,  auto *scope=function.getSubprogram();if(function.isDeclaration() || !scope || !scope->getType())continue;
+v-bounded-writer-loops-20261009/contracts.cpp,14,actual_source,text,  auto signature=scope->getType()->getTypeArray();if(signature.size()!=function.arg_size()+1)continue;
+v-bounded-writer-loops-20261009/contracts.cpp,15,actual_source,text,  for(Argument &argument:function.args()) {
+v-bounded-writer-loops-20261009/contracts.cpp,16,actual_source,text,   if(!component_link::nonnullMemoryArgument(argument))continue;
+v-bounded-writer-loops-20261009/contracts.cpp,17,actual_source,text,   auto *type=dyn_cast_or_null<DIType>(signature[argument.getArgNo()+1]);
+v-bounded-writer-loops-20261009/contracts.cpp,18,actual_source,text,   while(auto *derived=dyn_cast_or_null<DIDerivedType>(type))type=derived->getBaseType();
+v-bounded-writer-loops-20261009/contracts.cpp,19,actual_source,text,   if(type && type->getSizeInBits())outs()<<function.getName()<<'\t'<<argument.getArgNo()<<'\t'<<type->getSizeInBits()/8<<'\n';
+v-bounded-writer-loops-20261009/contracts.cpp,20,actual_source,text,  }
+v-bounded-writer-loops-20261009/contracts.cpp,21,actual_source,text, }
+v-bounded-writer-loops-20261009/contracts.cpp,22,actual_source,text,}
+v-bounded-writer-loops-20261009/contracts-build-command.json,0,saved_json,data,"[""clang++-18"", ""-I/usr/lib/llvm-18/include"", ""-std=c++17"", ""-fno-exceptions"", ""-funwind-tables"", ""-D_GNU_SOURCE"", ""-D__STDC_CONSTANT_MACROS"", ""-D__STDC_FORMAT_MACROS"", ""-D__STDC_LIMIT_MACROS"", ""-L/usr/lib/llvm-18/lib"", ""-lLLVM-18"", ""-std=c++17"", ""-I.build/v-bounded-writer-loops-20261009/tools/componentizer"", ""results/v-bounded-writer-loops-20261009/contracts.cpp"", ""-o"", "".build/v-bounded-writer-loops-20261009/contracts""]"
+v-bounded-writer-loops-20261009/measurement-commands.json,0,saved_json,data,"[{""argv"": ["".build/v-bounded-writer-loops-20261009/contracts"", "".build/v-bounded-writer-loops-20261009/whole-before/linked.bc"", "".build/v-bounded-writer-loops-20261009/global-roots.bc""], ""returncode"": 0}, {""argv"": [""opt-18"", ""-mtriple=bpf"", ""-load-pass-plugin=/workspaces/repository/.build/v-bounded-writer-loops-20261009/types-before.so"", ""-passes=ebpfos-btf-types,verify"", "".build/v-bounded-writer-loops-20261009/global-roots.bc"", ""-o"", "".build/v-bounded-writer-loops-20261009/before-global-roots-typed.bc""], ""returncode"": 0}, {""argv"": ["".build/v-bounded-writer-loops-20261009/contracts"", "".build/v-bounded-writer-loops-20261009/before-global-roots-typed.bc""], ""returncode"": 0}, {""argv"": [""opt-18"", ""-mtriple=bpf"", ""-load-pass-plugin=/workspaces/repository/.build/v-bounded-writer-loops-20261009/types-after.so"", ""-passes=ebpfos-btf-types,verify"", "".build/v-bounded-writer-loops-20261009/global-roots.bc"", ""-o"", "".build/v-bounded-writer-loops-20261009/after-global-roots-typed.bc""], ""returncode"": 0}, {""argv"": ["".build/v-bounded-writer-loops-20261009/contracts"", "".build/v-bounded-writer-loops-20261009/after-global-roots-typed.bc""], ""returncode"": 0}]"
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,source_schema,exact_table_source,1f8543dc9:tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,source_schema,consumer_evidence,docs/history/data/v-global-address-words-20261009.tar.gz.schema.csv
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,1,original,text,xadd64	29746
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,1,source_defined,operation,xadd64
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,1,source_defined,fixture_image_btf_function_id_decimal,29746
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,1,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,2,original,text,atomic64	29723
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,2,source_defined,operation,atomic64
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,2,source_defined,fixture_image_btf_function_id_decimal,29723
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,2,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,3,original,text,atomic32	29722
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,3,source_defined,operation,atomic32
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,3,source_defined,fixture_image_btf_function_id_decimal,29722
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,3,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,4,original,text,bit64	29724
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,4,source_defined,operation,bit64
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,4,source_defined,fixture_image_btf_function_id_decimal,29724
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,4,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,5,original,text,compiler_barrier	29730
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,5,source_defined,operation,compiler_barrier
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,5,source_defined,fixture_image_btf_function_id_decimal,29730
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,5,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,6,original,text,tzcnt64	29745
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,6,source_defined,operation,tzcnt64
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,6,source_defined,fixture_image_btf_function_id_decimal,29745
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,6,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,7,original,text,load32	29734
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,7,source_defined,operation,load32
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,7,source_defined,fixture_image_btf_function_id_decimal,29734
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,7,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,8,original,text,current_task	29732
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,8,source_defined,operation,current_task
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,8,source_defined,fixture_image_btf_function_id_decimal,29732
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,8,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,9,original,text,cmp_mask	29729
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,9,source_defined,operation,cmp_mask
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,9,source_defined,fixture_image_btf_function_id_decimal,29729
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,9,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,10,original,text,pushf64	29738
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,10,source_defined,operation,pushf64
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,10,source_defined,fixture_image_btf_function_id_decimal,29738
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,10,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,11,original,text,cli_save	29727
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,11,source_defined,operation,cli_save
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,11,source_defined,fixture_image_btf_function_id_decimal,29727
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,11,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,12,original,text,popf64_restore	29735
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,12,source_defined,operation,popf64_restore
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,12,source_defined,fixture_image_btf_function_id_decimal,29735
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,12,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,13,original,text,read_cr3	29743
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,13,source_defined,operation,read_cr3
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,13,source_defined,fixture_image_btf_function_id_decimal,29743
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,13,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,14,original,text,read_cr0	29741
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,14,source_defined,operation,read_cr0
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,14,source_defined,fixture_image_btf_function_id_decimal,29741
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,14,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,15,original,text,read_cr2	29742
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,15,source_defined,operation,read_cr2
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,15,source_defined,fixture_image_btf_function_id_decimal,29742
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,15,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,16,original,text,read_cr4	29744
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,16,source_defined,operation,read_cr4
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,16,source_defined,fixture_image_btf_function_id_decimal,29744
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,16,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,17,original,text,rdtsc	29739
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,17,source_defined,operation,rdtsc
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,17,source_defined,fixture_image_btf_function_id_decimal,29739
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,17,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,18,original,text,rdtscp	29740
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,18,source_defined,operation,rdtscp
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,18,source_defined,fixture_image_btf_function_id_decimal,29740
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,18,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,19,original,text,cpuid	29731
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,19,source_defined,operation,cpuid
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,19,source_defined,fixture_image_btf_function_id_decimal,29731
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,19,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,20,original,text,clflush	29725
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,20,source_defined,operation,clflush
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,20,source_defined,fixture_image_btf_function_id_decimal,29725
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,20,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,21,original,text,clflushopt	29726
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,21,source_defined,operation,clflushopt
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,21,source_defined,fixture_image_btf_function_id_decimal,29726
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,21,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,22,original,text,clwb	29728
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,22,source_defined,operation,clwb
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,22,source_defined,fixture_image_btf_function_id_decimal,29728
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,22,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,23,original,text,prefetcht0	29736
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,23,source_defined,operation,prefetcht0
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,23,source_defined,fixture_image_btf_function_id_decimal,29736
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,23,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,24,original,text,prefetchw	29737
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,24,source_defined,operation,prefetchw
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,24,source_defined,fixture_image_btf_function_id_decimal,29737
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,24,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/migrate/rules.tsv,0,source_schema,exact_table_source,e3a8a9736:tools/componentizer/migrate/rules.tsv
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/migrate/rules.tsv,0,source_schema,consumer_evidence,docs/history/data/v-global-address-words-20261009.tar.gz.schema.csv
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/migrate/rules.tsv,1,original,text,"# Owned array cardinality is a semantic ownership fact, not encoded in BTF."
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/migrate/rules.tsv,2,original,text,# owner_type pointer_field scalar_count_field
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/migrate/rules.tsv,3,original,text,pipe_inode_info bufs ring_size
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/migrate/rules.tsv,3,source_defined,record_kind,owned_array_cardinality
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/migrate/rules.tsv,3,source_defined,owner_type,pipe_inode_info
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/migrate/rules.tsv,3,source_defined,pointer_field,bufs
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/migrate/rules.tsv,3,source_defined,scalar_count_field,ring_size
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/migrate/rules.tsv,4,original,text,"# BTF calls private an integer, but pipe_buf_operations can use it as an"
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/migrate/rules.tsv,5,original,text,# opaque pointer. Only the zero-valued anonymous-buffer case is portable.
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/migrate/rules.tsv,6,original,text,zero pipe_buffer private
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/migrate/rules.tsv,6,source_defined,record_kind,zero_only
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/migrate/rules.tsv,6,source_defined,owner_type,pipe_buffer
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/migrate/rules.tsv,6,source_defined,field,private
+v-bounded-writer-loops-20261009/compiler-source-after/tools/componentizer/migrate/rules.tsv,6,source_defined,generator_field_kind,GM_ZERO
+v-bounded-writer-loops-20261009/measure-final.py,1,actual_source,text,from pathlib import Path
+v-bounded-writer-loops-20261009/measure-final.py,2,actual_source,text,"import subprocess,json,os"
+v-bounded-writer-loops-20261009/measure-final.py,3,actual_source,text,b=Path('.build/v-bounded-writer-loops-20261009');r=Path('results/v-bounded-writer-loops-20261009');commands=[];contracts={}
+v-bounded-writer-loops-20261009/measure-final.py,4,actual_source,text,"def run(label,cmd,env=None,output=None):"
+v-bounded-writer-loops-20261009/measure-final.py,5,actual_source,text," cmd=list(map(str,cmd));p=subprocess.run(cmd,stdout=(output.open('w') if output else subprocess.PIPE),stderr=subprocess.PIPE,text=True,env=env);(r/(label+'.log')).write_text((p.stdout or '')+p.stderr);commands.append(dict(argv=cmd,returncode=p.returncode));(r/'measurement-commands.json').write_text(json.dumps(commands,indent=2));p.check_returncode()"
+v-bounded-writer-loops-20261009/measure-final.py,6,actual_source,text,"run('globalize',[b/'contracts',b/'whole-before/linked.bc',b/'global-roots.bc'])"
+v-bounded-writer-loops-20261009/measure-final.py,7,actual_source,text,"for side in ['before','after']:"
+v-bounded-writer-loops-20261009/measure-final.py,8,actual_source,text," run(side+'-global-roots-type',['opt-18','-mtriple=bpf','-load-pass-plugin='+str((b/('types-'+side+'.so')).resolve()),'-passes=ebpfos-btf-types,verify',b/'global-roots.bc','-o',b/(side+'-global-roots-typed.bc')],dict(os.environ,EBPFOS_TYPE_BTF='/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf'))"
+v-bounded-writer-loops-20261009/measure-final.py,9,actual_source,text," run(side+'-global-contracts',[b/'contracts',b/(side+'-global-roots-typed.bc')],output=r/(side+'-global-contracts.tsv'))"
+v-bounded-writer-loops-20261009/measure-final.py,10,actual_source,text," contracts[side]={(x[0],int(x[1])):int(x[2]) for x in [line.split('\t') for line in (r/(side+'-global-contracts.tsv')).read_text().splitlines()]}"
+v-bounded-writer-loops-20261009/measure-final.py,11,actual_source,text,"changed=[dict(function=name,argument=arg,before=contracts['before'].get((name,arg)),after=size) for (name,arg),size in contracts['after'].items() if contracts['before'].get((name,arg))!=size];lost=[dict(function=name,argument=arg,extent=size) for (name,arg),size in contracts['before'].items() if (name,arg) not in contracts['after']]"
+v-bounded-writer-loops-20261009/measure-final.py,12,actual_source,text,"summary=dict(before=len(contracts['before']),after=len(contracts['after']),changed=changed,lost=lost,analysis='Compiler-only whole-image definitions with external linkage and dso_local, as for an isolated WK root; no stock loads',WK_admission_delta=None)"
+v-bounded-writer-loops-20261009/measure-final.py,13,actual_source,text,"(r/'global-root-contract-delta.json').write_text(json.dumps(summary,indent=2));print(json.dumps(summary,indent=2),flush=True)"
+v-bounded-writer-loops-20261009/global-root-contract-delta.json,0,saved_json,data,"{""WK_admission_delta"": null, ""after"": 2140, ""analysis"": ""Compiler-only whole-image definitions with external linkage and dso_local, as for an isolated WK root; no stock loads"", ""before"": 2137, ""changed"": [{""after"": 41, ""argument"": 0, ""before"": null, ""function"": ""ip6_string""}, {""after"": 8, ""argument"": 0, ""before"": null, ""function"": ""put_dec_trunc8""}, {""after"": 8, ""argument"": 0, ""before"": null, ""function"": ""put_dec_full8""}], ""lost"": []}"
+v-bounded-writer-loops-20261009.tar.gz,0,independent_saved_table_check,global_delta_matches_saved,true
+v-bounded-writer-loops-20261009.tar.gz,0,contract_schema,terminal_debug_type_bytes,"contracts.cpp strips DIDerivedType wrappers and emits DIType::getSizeInBits()/8; not writableByteExtent, allocation extent, lifetime or admission"
