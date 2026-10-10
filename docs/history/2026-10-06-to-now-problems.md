@@ -38,6 +38,8 @@ The [code/queued-owners follow-up](2026-10-10-lessons-code-and-queued-owners-fol
 continues through source `b0e8b468`, adding two distinct observed-code/recursive-walk traps, completing six current records and updating six related records, with adjacent CSV and compressed source/check data. Later source findings retain their own scopes.
 The [private-frames follow-up](2026-10-10-lessons-private-frames-followup.md)
 continues through source `594f665b`, adding one distinct unavailable-callee-effect trap, completing seven current records and updating six related records, with adjacent CSV and compressed source/check data. Later indexed findings remain outside its complete-structure review.
+The [syscall/owners follow-up](2026-10-10-lessons-syscall-owners-followup.md)
+continues through source `ce2d5108`, adding one distinct shutdown-readiness trap, completing seven current records and updating six related records, with adjacent CSV and compressed source/check data. Completed WK counts replace the preceding pending status only for their frozen cohort; later indexed findings remain outside this review.
 H1 owns [the pre-October collection](before-2026-10-problems.md); H2 owns
 [October 1–6](2026-10-01-to-06-problems.md). October 6 overlaps deliberately:
 H2 records the abandoned routes, while this review follows the end-state

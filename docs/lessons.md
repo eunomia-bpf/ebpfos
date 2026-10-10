@@ -32,6 +32,8 @@ The [code and queued-owners review](history/2026-10-10-lessons-code-and-queued-o
 
 The [private-frames review](history/2026-10-10-lessons-private-frames-followup.md) extends the source review through `594f665b`: unavailable callee effects, scalar assembly binding, private caller/callee storage, installed file owners and equal-width sharing costs, with its adjacent CSV and retained compressed checks.
 
+The [syscall and owners review](history/2026-10-10-lessons-syscall-owners-followup.md) extends the source review through `ce2d5108`: typed entry pointers, partial user writes, socket ownership/readiness, sharing timing and completed whole-image gains and losses, with its adjacent CSV and retained compressed checks.
+
 ## Compilation and lifting
 
 - [A traversal matcher required the loaded value to reuse its address register](lessons/traversal-matcher-required-one-register.md) — A nonzero next-field load can use distinct address and result registers; matching grants no traversal proof.
@@ -235,6 +237,8 @@ The [private-frames review](history/2026-10-10-lessons-private-frames-followup.m
 
 ## Verification model
 
+- [A bounded string length does not describe the whole destination](lessons/user-string-termination-and-tail.md) — Equal successful string lengths concealed truncation ambiguity and different tail bytes at page boundaries.
+- [A typed syscall register frame differs from its raw address](lessons/syscall-task-register-pointer-types.md) — Actual entry/helper pointer types permitted readable fields without granting register writes or authority to raw frame bits.
 - [EFAULT at syscall entry can leave user bytes written](lessons/syscall-user-store-failure-effects.md) — Matching nofault helper effects did not establish direct pointer authority, faulting-copy equivalence or completed-byte counts.
 - [Unavailable callee effects kept otherwise known callback bindings open](lessons/unavailable-callee-effects-keep-bindings-open.md) — Missing writing bodies remained explicit effects even when other callback stores and pass ordering were known.
 
@@ -386,6 +390,8 @@ The [private-frames review](history/2026-10-10-lessons-private-frames-followup.m
 
 ## Components and switching
 
+- [Losing the last external descriptor need not schedule cycle collection](lessons/px1-scm-rights-cycle-collection.md) — Unreachable socket cycles retained queued readers until collection was requested and actual file releases completed.
+- [A queued socket can retain files inside its own receive queue](lessons/px1-scm-rights-nested-receiver.md) — Queued socket ownership retained an inner queue and its original files after every direct descriptor closed.
 - [Receive shutdown reports readability without a queued datagram](lessons/receive-shutdown-readiness-with-empty-queue.md) — Shutdown readiness survived queue consumption while actual nonblocking receive returned EAGAIN.
 - [A truncated MSG_PEEK does not discard the queued file suffix](lessons/px1-scm-rights-partial-peek.md) — Partial peek installation destroyed only the copied list, leaving both original queued owners for a later receive.
 - [Read shutdown does not release queued file owners](lessons/px1-scm-rights-read-shutdown.md) — Receive shutdown retained existing datagrams and their file references until consumption or final socket release.
@@ -549,6 +555,8 @@ The [private-frames review](history/2026-10-10-lessons-private-frames-followup.m
 
 ## Measurement
 
+- [Repeating a shuffled trace during warmup changed measured costs](lessons/px2-shuffled-caller-warmup.md) — Identical timed records had different placement costs after replayed versus other warmup permutations.
+- [Equal caller counts did not determine the cost of sharing](lessons/px2-caller-order-sharing.md) — Complete-record order changed observed timing on the same loaded code without establishing a consistent change in sharing cost.
 - [Smaller eight-caller text left mixed-input timing inconclusive](lessons/px2-eight-caller-sharing-cycles.md) — Shared helpers saved loaded text while mixed-input paired cycle distributions supplied no consistent execution gain.
 - [Holding group width equal changed the apparent sharing threshold](lessons/px2-eight-step-sharing-break-even.md) — A matched-width comparison separated helper-sharing cost from the text savings of narrower groups.
 - [Group width changed repeated caller text and verifier state counts](lessons/px2-group-width-reuse.md) — Shorter shared bodies and caller tails reduced text without determining explored states or runtime speed.
