@@ -6,6 +6,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 The [ownership and reporting review](history/2026-10-10-lessons-ownership-and-reporting-followup.md) extends LS's fixed source review through `aed5879e`, completing current copy-interface, loop, robust-futex and infrastructure records while preserving the earlier reports' scopes.
 
+The [effects and observation review](history/2026-10-10-lessons-effects-and-observation-followup.md) extends the source review through `0da8e37c`: current array/record rules, random-instruction evidence, RCU entries, robust cleanup and completed whole-image losses, with a CSV beside its analysis.
+
 ## Compilation and lifting
 
 - [An array element lost its enclosing callback object](lessons/array-container-origin.md) — Native element relationships recovered callback producers without granting flexible-tail capacity or allocation authority.
