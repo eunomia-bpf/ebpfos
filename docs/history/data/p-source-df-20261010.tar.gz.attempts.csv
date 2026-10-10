@@ -1,0 +1,27 @@
+source,outcome
+family/admission-execution.log,"libbpf: elf: skipping unrecognized data section(20) .eh_frame
+libbpf: elf: skipping relo section(21) .rel.eh_frame for section(20) .eh_frame
+VERIFIER_SAVED bytes=98
+WRITE_BODY name=write_closure_driver
+WRITE_ADMITTED jited_len=229 subprograms=1"
+family/admission-verifier.log,processed 73 insns (limit 1000000) max_states_per_insn 1 total_states 5 peak_states 5 mark_read 0
+frozen-source-controls.log,PASS 8 extracted source ABI/DF controls; no KVM execution
+source-controls.log,"Traceback (most recent call last):
+  File ""/workspaces/repository/tools/componentizer/plan/test_asm_source_direction.py"", line 58, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File ""/workspaces/repository/tools/componentizer/plan/test_asm_source_direction.py"", line 55, in main
+    assert 'declare fastcc i64 @leaf()' in ir
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError"
+compile-scoped.log,"[(144, 'assembly-requirements', False), (3123, 'assembly-requirements', False), (3125, 'assembly-requirements', False), (12899, 'assembly-requirements', False)]"
+direction-controls.log,"Traceback (most recent call last):
+  File ""/workspaces/repository/tools/componentizer/plan/test_asm_direction_flag.py"", line 146, in <module>
+    main()
+  File ""/workspaces/repository/tools/componentizer/plan/test_asm_direction_flag.py"", line 124, in main
+    run(name + '-lift', [args.lifter.resolve(), out / (name + '-input.bc'), out / 'calls.o',
+  File ""/workspaces/repository/tools/componentizer/plan/test_asm_direction_flag.py"", line 29, in run
+    assert status == expected, (label, status, (out / (label + '.log')).read_text())
+           ^^^^^^^^^^^^^^^^^^
+AssertionError: ('metadata-lift', 0, '')"
+direction-controls-final.log,PASS: 43 source direction-flag controls

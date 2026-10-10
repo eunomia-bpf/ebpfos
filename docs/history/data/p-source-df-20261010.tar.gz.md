@@ -1,56 +1,15 @@
-# p-source-df-20261010.tar.gz
+# Source C direction-flag facts survive extracted fastcc declarations
 
-Recorded 2026-10-10 from `results/p-source-df-20261010.tar.gz`. Run date 2026-10-10 (name); lane P. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/p-source-df-20261010.tar.gz`. The committed [assembly analysis](../../../experiments/p-asm-files/BATCH.md) and its source-direction CSV analyze this run. [Named source-function observations](p-source-df-20261010.tar.gz.source-functions.csv) preserve queried Linux inputs and prepared-unit barriers. Canonical IR/BTF remain referenced in place. LLVM 18.1.3, matched before/after source readers and frozen WK 162136 backend stages recover clear-direction state at affected assembly sites by preserving the original C ABI before debug scopes disappear. The extracted LLVM fastcc spelling alone does not grant that source contract.
 
-The existing committed document records experiment context and inputs:
+The original bodies still stop at assembly requirements for linked register-ABI targets or CPU storage. Their scoped IDs change after extraction, so the named source observations retain identities rather than equating old/new numeric IDs. No original body reaches a stock load or execution, and this archive contains no whole-image run or attributed WK admission gain.
 
-From [experiments/p-asm-files/BATCH.md](../../../experiments/p-asm-files/BATCH.md):
+[Family summary](p-source-df-20261010.tar.gz.family-summary.csv) separately preserves actual CALL/LEA/RET representative scalar argument/result and proved stack-forwarding matches in native/BPF KVM. Canonical Linux 7.1.8 #10 supplies stock admission and separate native execution; BPF execution uses the retained L1 070ca0e24 image. The admission log processes 73 instructions at the unchanged one-million limit. Those representative outcomes exercise the CALL family, not the original user-access functions.
 
-> Source DF CSV, raw
-> `results/p-source-df-20261010.tar.gz` (expanded run
-> `results/p-source-df-20261010/`): LLVM 18.1.3, matched source-unit readers,
-> eight original units queried and only four affected prepared units compiled
-> with frozen WK `162136` stages plus coherent current MC plugins. No original
-> body reached a stock load or execution; no whole-image run. The representative
-> has canonical stock admission; native execution uses canonical Linux separately
-> from BPF execution on retained L1 `070ca0e24`. Its outputs test the CALL family,
-> not the original user-access functions. Extraction preserves a source ABI fact
-> before debug scopes disappear; it supplies no unknown/set DF or memory permission.
-> WK's newly completed run has no losses and does not contain this repair.
-> Its leading P hub is `_copy_from_user` (9,174 overlapping blocked roots),
-> whose STAC still needs the user-access execution-context semantics.
+[Attempts](p-source-df-20261010.tar.gz.attempts.csv) retain the initial host assertion expecting an old fastcc declaration, initial metadata-lift refusal expectation that became an unexpected success, corrected frozen source controls and final direction controls. These are host preparation/control results, separate from guest admission and paired execution.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+Current assessment: source C entry contracts can survive extraction without turning unknown or set DF into clear DF or supplying memory permission. The source functions remain blocked, and the leading later user-copy hub still requires its own user-access execution context. [Machine flags](../../lessons/machine-flags-and-atomicity.md) already records this source-ABI recurrence. No full-run benefit, general direction safety, native/eBPF coexistence permission or BusyBox progress follows.
 
-Observed results (source statements, including failed attempts):
+Storage, date and raw status are in the [index](INDEX.md). Raw retirement follows publication of the analysis and all extracts, subject to age and active-use limits. No compiler or guest ran for this data review.
 
-- `p-source-df-20261010/family/execution-assembly-report.json`: functions[0].abi_failure=
-- `p-source-df-20261010/family/execution-assembly-report.json`: functions[0].decode_failure=
-- `p-source-df-20261010/family/admission-verifier.log`: processed 73 insns (limit 1000000) max_states_per_insn 1 total_states 5 peak_states 5 mark_read 0
-- `p-source-df-20261010/direction-controls/metadata.json`: functions[0].failure=
-- `p-source-df-20261010/direction-controls/naked-entry.json`: functions[0].failure=C ABI call or return requires a clear direction flag
-- `p-source-df-20261010/direction-controls/c-call.json`: functions[0].failure=
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 1,443 regular files and read 420 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 11.
-
-Table format revision: 2.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- p-source-df-20261010/prepared/functions-0.tsv: scalar small_rows[0][2] too large for a key-data record
-- p-source-df-20261010/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- p-source-df-20261010/compiler-source/tools/componentizer/migrate/rules.tsv: no unambiguous named header; cells retained by position, column meanings need review
-
-CSV extracts: [p-source-df-20261010.tar.gz.001.csv](p-source-df-20261010.tar.gz.001.csv), [p-source-df-20261010.tar.gz.002.csv](p-source-df-20261010.tar.gz.002.csv), [p-source-df-20261010.tar.gz.003.csv](p-source-df-20261010.tar.gz.003.csv).
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.
