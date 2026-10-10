@@ -1,5 +1,15 @@
 # Two visits per iteration admitted a branch walk at greater code and stack cost
 
+Grouping loop visits can buy stock admission while increasing code, stack
+and some verification costs. Counting fewer source iterations as an
+unqualified improvement hides these separate objectives and changes in
+generated addressing. [Paired fixture](../../experiments/proto/bpf-loop-paired-command-visits/README.md).
+
+## What happened
+
+On 2026-10-10, [556ebcd4](https://github.com/eunomia-bpf/ebpfos/commit/556ebcd41a028a78e11f2925a925981f1f4deca9)
+published the one/two-visit comparison below.
+
 The [paired-visit prototype](../../experiments/proto/bpf-loop-paired-command-visits/README.md)
 compares one-visit countdowns with two-visit groups and an odd final visit at
 guarded bounds 31, 32 and 33. Both source forms preserve ordered circular
@@ -54,3 +64,51 @@ logs, public code dumps and generated-work archive. The cited README
 analyzes this run and adjacent CSVs retain its small key data. Compressed
 raw remains; archived uncompressed work retires only after publication.
 No whole-image batch or canonical input copy.
+
+## Root cause
+
+The compiler changes more than the iteration count: group guards, command
+addressing, ordinal width, three dispatches and live-value spills all differ.
+The completed data establish admission and work differences; assigning
+them to one pruning decision would be an inference unsupported by the
+statistics-only successful logs. [Loop/code inspection](../../experiments/proto/bpf-loop-paired-command-visits/loop-code.csv),
+[analysis](../../experiments/proto/bpf-loop-paired-command-visits/README.md).
+
+## Options and trade-offs
+
+One visit retains smaller entries and zero-byte frames, and processes less
+verifier work at bound 31; at 33 it exhausts the unchanged budget. Two visits
+preserve the fixture's source order and odd tail and admit 33, at 800 extra
+ELF bytes, 458 extra JIT bytes and a 32-byte frame. At 32 the paired form
+reduces processed work, but both completed comparisons increase peak states.
+The source guard is the workload definition, not a proposed Linux cap.
+[Admission, code and state costs](../../experiments/proto/bpf-loop-paired-command-visits/README.md).
+
+General grouping would require preserving every Linux effect, context and
+odd-path condition, at compiler effort and code-growth costs. Arbitrary
+unrolling, changing budgets or removing command reads would not preserve
+this comparison. Runtime performance and bounded-step reentry were not
+measured; lower verifier work is not CPU speed. These distinctions fit
+[design P3/P4/P6/P7 and Execution](../design.md).
+
+## Decision and rule location
+
+No generic product lowering or WK gain is claimed. The [prototype and CSVs](../../experiments/proto/bpf-loop-paired-command-visits/README.md)
+retain the bounded result. [Design Verification and Performance](../design.md)
+and [implementation.md](../implementation.md) require source fidelity,
+unchanged stock limits and real containing-run evidence before adoption.
+
+## Notice it early
+
+Measure completed verifier work, peak states, code and frames separately.
+Exercise zero, one and odd visits; inspect retained volatile tail reads,
+static call sites versus executed calls and address induction. Report
+stopped controls without subtracting their counters as completed costs.
+The [code extract](../../experiments/proto/bpf-loop-paired-command-visits/code.csv)
+and [proof delta](../../experiments/proto/bpf-loop-paired-command-visits/proof-delta.csv)
+make those trade-offs visible here.
+
+## Related lessons
+
+[Derived ordinal](px2-derived-ordinal-restores-pointer-progress.md), [countdown work](px2-countdown-walk-verification-work.md),
+[paired odd placement](px2-paired-odd-placement.md), [eight-step sharing](px2-eight-step-sharing-break-even.md).

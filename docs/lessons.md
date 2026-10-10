@@ -273,6 +273,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Verification model
 
+- [Two visits per iteration admitted a branch walk at greater code and stack cost](lessons/px2-paired-branch-visits-trade-proof-work-for-text.md) — Grouping preserved the bounded fixture's visits and admitted its next bound while increasing code, frames and some verifier work.
 - [A nullable reload did not establish a valid write destination](lessons/nullable-reload-is-not-a-valid-write-destination.md) — A load-only NULL-store/reload chain admitted a destination write despite correct value typing and field authority, stopping rollout.
 - [A typed store must preserve the verifier's read-side nonnull facts](lessons/typed-store-read-facts.md) — Source-derived views admit real LRU execution, but a nullable field reload still admits an invalid write destination; rollout stops.
 - [Union pointers and expired RCU pointers share a trust modifier](lessons/union-pointers-and-expired-rcu-share-trust.md) — Initial union walks and expired RCU stores shared PTR_UNTRUSTED; source-derived subobject arguments pass stock global checking without a trust waiver.
@@ -655,6 +656,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Measurement
 
+- [A derived command ordinal became advancing pointer progress](lessons/px2-derived-ordinal-restores-pointer-progress.md) — Different source arithmetic converged to the same generated address progress and measured stock work.
 - [The model's write-return state differed from the guest](lessons/model-write-return-versus-guest-acknowledgement.md) — Replica synchronization and syscall acknowledgement differed; the abstract append/read history omitted return events.
 - [End-of-test summaries were mistaken for execution order](lessons/end-of-test-summary-versus-event-timeline.md) — Final printed order and a reused successful reply did not describe earlier conversion events.
 - [A return value did not identify the relocated callee](lessons/return-value-versus-relocated-call-target.md) — Identical old and moved bodies could produce the same scalar; the target-selection oracle limit is inferred.

@@ -1,5 +1,16 @@
 # A derived command ordinal became advancing pointer progress
 
+Changing a source index from an incremented ordinal to a difference from
+remaining work need not change the generated address progress. Attributing
+verification or runtime cost to that source expression before inspecting
+the final code can misidentify what the experiment actually compares.
+[Measured source/code comparison](../../experiments/proto/bpf-loop-derived-command-index/README.md).
+
+## What happened
+
+On 2026-10-10, [6804fc67](https://github.com/eunomia-bpf/ebpfos/commit/6804fc6780fd6fa21345fac642afdc882e966187)
+published the source-form comparison below.
+
 The [derived-index prototype](../../experiments/proto/bpf-loop-derived-command-index/README.md)
 compared two countdown source forms at guarded bounds 31, 32 and 33. A
 control increments a separate unsigned command ordinal; its pair computes
@@ -36,6 +47,8 @@ BPF checks and 3,168 native checks match the independent oracle, including
 empty sentinels. Only valid guarded counts are compared on execution;
 rejected BPF forms are never executed. Successful logs lack detailed traces.
 
+## Root cause
+
 Different source arithmetic and optimized IR did not isolate subtraction
 cost here: ordinary BPF code generation recovered pointer induction and
 left measured admission and work unchanged. Inspect the emitted progress
@@ -49,3 +62,44 @@ logs, public code dumps and generated-work archive. The cited README
 analyzes this run; adjacent CSVs retain its small key data. Compressed raw
 remains and archived uncompressed work retires only after publication.
 No whole-image batch, canonical input copy or product/kernel edit.
+
+## Options and trade-offs
+
+Retaining either source form preserves this guarded fixture's visits,
+command reads and volatile recurrence writes; ordinary LLVM codegen gives
+both the same advancing pointer and measured stock work. Choosing the
+derived form for expected subtraction savings adds source complexity with
+no demonstrated benefit. Forcing the arithmetic to survive would create a
+different compiler experiment and require evidence that source effects and
+stock admission remain intact. Adding caps or changing verifier budgets
+would not answer the question. [Source and limits](../../experiments/proto/bpf-loop-derived-command-index/README.md),
+[design P3/P4/P6](../design.md).
+
+These are two fixed-domain fixtures, not a generic transformation of Linux
+loops. A compiler rule would need the relation between captured count,
+remaining count and every intervening effect. Bounds 31/32 retain identical
+completed verification work; stopped bound-33 counters cannot estimate the
+cost to finish. No CPU cycles or resumable-step costs were measured.
+[Proof delta](../../experiments/proto/bpf-loop-derived-command-index/proof-delta.csv).
+
+## Decision and rule location
+
+No product rule was adopted. The [prototype](../../experiments/proto/bpf-loop-derived-command-index/README.md)
+retains emitted-code, admission and execution evidence; [design Verification,
+Performance and Measurement](../design.md) keeps these separate. The compiler
+must preserve actual Linux work, and [implementation.md](../implementation.md)
+requires a containing WK gain before crediting a generic lowering.
+
+## Notice it early
+
+Inspect optimized IR, unlinked instructions, relocations and final pointer
+progress before naming a source-operation cost. Compare complete pairs and
+stopped pairs separately, preserve valid-domain oracle checks, and do not
+infer loaded/JIT byte identity from a small unlinked byte difference.
+The [index-code extract](../../experiments/proto/bpf-loop-derived-command-index/index-code.csv)
+caught the advancing pointer and independent-write swaps in this run.
+
+## Related lessons
+
+[Countdown work](px2-countdown-walk-verification-work.md), [equivalent wide guards](px2-wide-guard-source-forms-merge.md),
+[loop counter direction](px2-loop-counter-direction.md), [two visits per iteration](px2-paired-branch-visits-trade-proof-work-for-text.md).
