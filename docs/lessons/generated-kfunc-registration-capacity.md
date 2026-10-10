@@ -1,0 +1,23 @@
+# Generated argument accessors exhausted the stock registration table
+
+Generating a native argument accessor for each routable function and slot made the kernel registration set grow with the cohort. Trimming unused accessors was insufficient because the stock per-hook table also contained other registered sets.
+
+## What happened
+
+On 2026-10-04 [07efa1d9](https://github.com/eunomia-bpf/ebpfos/commit/07efa1d9) records `R_ARG_KFUNC_INIT rc=-7 count=213`; restricting generation to 110 built candidates reduced the argument IDs to 166. Later [b2adc465](https://github.com/eunomia-bpf/ebpfos/commit/b2adc465) pruned unused accessors for 141 candidates, 217→209 total generated entries. This still exceeded the remaining capacity under the stock 256-entry per-hook limit after other sets; typed accessor calls were denied and only eight pointer-free providers enabled. Equal BusyBox output did not make that incomplete 141-object trial pass. [345e86ac](https://github.com/eunomia-bpf/ebpfos/commit/345e86ac) shared accessors only by matching BTF pointer type and argument slot: a 129-candidate route went from 166→87 argument accessors and 195→116 total registrations. The final KVM run enabled 25 providers, with no compiled/admitted/composed count gain. Evidence: [complete capacity and sharing record](../history/runtime-before-end-state/composed-canonical.md), `results/r-uv-composed-20261004/diagnostic141/`, and `results/r-shared-route-20261004/{diagnostic129,final25-selected}/`.
+
+## Root cause
+
+Per-function native adapters turned cohort size into registration consumption. Counting only one generated set ignored capacity already used by other sets at the same hook. This was an interface-resource failure, not evidence that the checker needed weaker analyses.
+
+## Options and trade-offs
+
+Pruning unused accessors has low effort but cannot remove all linear growth. Sharing exact type/slot-compatible accessors reduced registration work while preserving the tested argument type; it added dispatch logic and did not establish a speed improvement. Splitting a diagnostic selection gives feedback but cannot be reported as full composition. Raising the stock limit to accommodate this project violates the current safety invariant. Today's complete compiled calls avoid those native marshalling accessors; they still require actual stock admission and faithful source contracts.
+
+## Decision and rule location
+
+The historical route shared typed accessors and kept failed complete selections visible. That native interface was retired in the [removal record](../history/2026-10-06-transitional-removal.md). [Design component calls](../design.md) owns compiled typed exports; [AGENTS.md](../../AGENTS.md) owns unchanged verifier semantics and budgets. The native registration mechanism is **retired**; full compiled composition remains **open**, inferred from today's plan.
+
+## Notice it early
+
+Count every registered set at the actual hook before building a large generated cohort. Preserve registration errors separately from verifier failures. Exercise the full candidate set and report its unsuccessful selection even if a smaller admitted subset produces matching output.
