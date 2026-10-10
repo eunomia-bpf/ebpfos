@@ -1,52 +1,11 @@
-# p-table-flow-20261002.tar.gz
+# Host operations-table parameter and return flow
 
-Recorded 2026-10-10 from `results/p-table-flow-20261002.tar.gz`. Run date 2026-10-02 (name); lane P; stored allocation 3,072,000 bytes.
+This record analyzes `results/p-table-flow-20261002.tar.gz`. The [original experiment analysis](../../../experiments/p-planner/entry-table-flow.md) documents the same-build Kbuild replay and BTF comparison. The [inventory](INDEX.md) records storage and raw availability. This is a host LLVM/planner query, with no new guest or BPF admission result.
 
-The existing committed analysis describes the experiment and its inputs:
+Saved Clang 18.1.3 Kbuild commands replayed `fs/anon_inodes.c` and `fs/file_table.c`. A C++ query follows selected pointer parameters through SSA casts/freezes and uniquely resolved direct calls to constant-offset struct stores. The [historical parameter reader/writer](https://github.com/eunomia-bpf/ebpfos/blob/124f1c22b/tools/componentizer/plan/table_parameter_flow.cpp) consumes headerless function/zero-based argument roots and emits an explicit `root_function` heading. The [return-use reader/writer](https://github.com/eunomia-bpf/ebpfos/blob/2a23a28e9/tools/componentizer/plan/table_return_uses.cpp) consumes callee/zero-based argument/table roots and records immediate uses of the returned pointer. The retained source files have the same contents as those historical versions.
 
-From [experiments/p-planner/entry-table-flow.md](../../../experiments/p-planner/entry-table-flow.md):
+The [supplemental CSV](p-table-flow-20261002.tar.gz.diagnostics.csv) names both input schemas and all selected flow, return-use and boundary-summary cells. The flow paths reach the same `file_init_path` store into `file.f_op`: argument routes through anonymous-file creation and pipe-file allocation converge on one source store. LLVM field index and byte offset remain distinct; the matching BTF comparison in the original analysis identifies the file-operations pointer. `flow.tsv` and `flow-verified.tsv` agree byte for byte. The latter filename describes the host flow check, not stock verification. Return-use outputs also agree with their v2 table and stop at the named `fd_install`, `alloc_file_clone`, `fput` or caller-memory uses.
 
-> All stores are LLVM field index 2 in a 184-byte `struct file`. The same-image
-> BTF names `f_op` as a `file_operations *` at byte 8 in all three size-matched
-> variants. These are three uses but one provider store instruction. The saved
-> Clang 18.1.3 Kbuild commands replayed `fs/anon_inodes.c` and `fs/file_table.c`;
-> the root list, IR, trace TSV, replay log, and regenerated planner output are
-> under `results/p-table-flow-20261002/`.
+These findings still describe the saved source query. It excludes pointer flow through memory, PHIs, selects, indirect calls and unresolved calls, and does not establish live registration, aliasing, ownership, lifetime or update safety. Repeated paths to the same store are not independent provider stores. Historical planner categories and native/eBPF coexistence proposals remain retired under the [current design](../../design.md); no current compiler admission or kernel boot follows. This review streamed only selected tables and logs, copied no IR/BTF/image and ran no compiler or guest.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
-
-Observed results (source statements, including failed attempts):
-
-- `p-table-flow-20261002/return-roots.tsv`: rows=3
-- `p-table-flow-20261002/raw/discovery.tsv`: rows=23084
-- `p-table-flow-20261002/raw/discovery.tsv`: counts.kind.ops_table=8180
-- `p-table-flow-20261002/return-uses-v2.tsv`: numeric.destination_offset_bytes.count=2
-- `p-table-flow-20261002.tar.gz:artifact-counts`: regular_files=2812
-- `p-table-flow-20261002.tar.gz:artifact-counts`: member_bytes=28304656
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
-
-Inspection listed 2,812 regular files and read 2,806 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- p-table-flow-20261002/return-roots.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- p-table-flow-20261002/flow-verified.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- p-table-flow-20261002/roots.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- p-table-flow-20261002/flow.tsv: no unambiguous named header; cells retained by position, column meanings need review
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [p-table-flow-20261002.tar.gz.001.csv](p-table-flow-20261002.tar.gz.001.csv), [p-table-flow-20261002.tar.gz.002.csv](p-table-flow-20261002.tar.gz.002.csv).
+Earlier extracts remain: [part 1](p-table-flow-20261002.tar.gz.001.csv), [part 2](p-table-flow-20261002.tar.gz.002.csv).
