@@ -1,0 +1,3 @@
+entry,prior_raw,current_argument,prior_argument,current_admitted,prior_admitted,current_text_bytes,prior_text_bytes,equal_unlinked_text,equal_relocations,processed_delta,total_states_delta,peak_states_delta,max_states_per_insn_delta
+o40_guard_inline,results/proto-bpf-loop-four-static-dispatch-20261010,record-pointer,uint32-index,0,1,1200,984,0,0,992983,38451,73,20
+s40_guard_inline,results/proto-bpf-loop-four-static-dispatch-20261010,record-pointer,uint32-index,1,1,1200,984,0,0,-29753,1014,9,-8

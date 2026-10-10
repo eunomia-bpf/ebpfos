@@ -1,0 +1,2 @@
+entry,log_bytes,caller_global_assumption_messages,independent_dispatch_validation_messages,final_rejection,callee_nullability_verdict
+o40_guard_inline,72676,40,0,caller processed-instruction budget,not reached

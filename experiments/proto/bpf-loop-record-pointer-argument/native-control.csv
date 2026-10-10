@@ -1,0 +1,2 @@
+prior_raw,current_argument,prior_argument,native_cases,same_case_domain,equal_result_observed_and_unchanged_flags
+results/proto-bpf-loop-four-static-dispatch-20261010,record-pointer,uint32-index,1312,1,1
