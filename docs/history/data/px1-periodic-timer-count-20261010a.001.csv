@@ -1065,3 +1065,8 @@ px1-periodic-timer-count-20261010a/analysis.json,0,json,policies.3.switch_ns[1],
 px1-periodic-timer-count-20261010a/analysis.json,0,json,policies.3.phase_shift_ns.length,2
 px1-periodic-timer-count-20261010a/analysis.json,0,json,policies.3.phase_shift_ns[0],0
 px1-periodic-timer-count-20261010a/analysis.json,0,json,policies.3.phase_shift_ns[1],0
+px1-periodic-timer-count-20261010a:artifact-counts,0,json,regular_files,6
+px1-periodic-timer-count-20261010a:artifact-counts,0,json,member_bytes,18388
+px1-periodic-timer-count-20261010a:artifact-counts,0,json,extensions..json,2
+px1-periodic-timer-count-20261010a:artifact-counts,0,json,extensions..txt,1
+px1-periodic-timer-count-20261010a:artifact-counts,0,json,extensions..gz,3

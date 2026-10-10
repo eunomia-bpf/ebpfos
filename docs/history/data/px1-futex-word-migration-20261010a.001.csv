@@ -1994,3 +1994,8 @@ px1-futex-word-migration-20261010a/analysis.json,0,json,policies.4.reference_lat
 px1-futex-word-migration-20261010a/analysis.json,0,json,policies.4.reference_latency_ns.max,40160
 px1-futex-word-migration-20261010a/analysis.json,0,json,kernel_identity.length,1
 px1-futex-word-migration-20261010a/analysis.json,0,json,kernel_identity[0],"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+px1-futex-word-migration-20261010a:artifact-counts,0,json,regular_files,6
+px1-futex-word-migration-20261010a:artifact-counts,0,json,member_bytes,28871
+px1-futex-word-migration-20261010a:artifact-counts,0,json,extensions..json,2
+px1-futex-word-migration-20261010a:artifact-counts,0,json,extensions..txt,1
+px1-futex-word-migration-20261010a:artifact-counts,0,json,extensions..gz,3

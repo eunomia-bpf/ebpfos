@@ -22,18 +22,26 @@ Observed results (source statements, including failed attempts):
 - `px1-wait-rebind-20261010b/summary.txt`: [    1.131746] PX1_WAIT index=0 policy=0 ready=1 stalled=1 repaired=1 old_at_observation=0 new_at_observation=0 old_calls=0 new_calls=1 resumes=1 queue_active=0 rebind_ns=0 wake_to_join_ns=20345200 observation_ns=20227020 error=0
 - `px1-wait-rebind-20261010b/summary.txt`: [    1.137885] PX1_WAIT index=1 policy=1 ready=1 stalled=0 repaired=0 old_at_observation=0 new_at_observation=1 old_calls=0 new_calls=1 resumes=1 queue_active=0 rebind_ns=0 wake_to_join_ns=33390 observation_ns=0 error=0
 - `px1-wait-rebind-20261010b/summary.txt`: [    1.143472] PX1_WAIT index=2 policy=1 ready=1 stalled=0 repaired=0 old_at_observation=0 new_at_observation=1 old_calls=0 new_calls=1 resumes=1 queue_active=0 rebind_ns=0 wake_to_join_ns=33110 observation_ns=0 error=0
-- `px1-wait-rebind-20261010b/analysis.json`: rows[14].error=0
-- `px1-wait-rebind-20261010b/analysis.json`: rows[15].error=0
 - `px1-wait-rebind-20261010b/analysis.json`: rows[16].error=0
+- `px1-wait-rebind-20261010b:artifact-counts`: regular_files=6
+- `px1-wait-rebind-20261010b:artifact-counts`: member_bytes=20724
 
-The extract contains 866 observation/field/table rows from 2 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Inspection listed 6 regular files and read 6 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 6 regular files and read 7 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 9.
+
+Table format revision: 2.
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [px1-wait-rebind-20261010b.001.csv](px1-wait-rebind-20261010b.001.csv).

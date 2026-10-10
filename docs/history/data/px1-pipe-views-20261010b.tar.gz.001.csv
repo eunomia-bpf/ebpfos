@@ -70,3 +70,8 @@ px1-pipe-views-20261010b/console.log.gz,357,observation,text,[    2.984552] busy
 px1-pipe-views-20261010b/console.log.gz,413,observation,text,[    3.074263] px1-b (76) used greatest stack depth: 13592 bytes left
 px1-pipe-views-20261010b/console.log.gz,463,observation,text,[    3.529608] Oops: invalid opcode: 0000 [#1] SMP NOPTI
 px1-pipe-views-20261010b/console.log.gz,504,observation,text,Segmentation fault
+px1-pipe-views-20261010b.tar.gz:artifact-counts,0,json,regular_files,4
+px1-pipe-views-20261010b.tar.gz:artifact-counts,0,json,member_bytes,12635
+px1-pipe-views-20261010b.tar.gz:artifact-counts,0,json,extensions..json,1
+px1-pipe-views-20261010b.tar.gz:artifact-counts,0,json,extensions..txt,1
+px1-pipe-views-20261010b.tar.gz:artifact-counts,0,json,extensions..gz,2

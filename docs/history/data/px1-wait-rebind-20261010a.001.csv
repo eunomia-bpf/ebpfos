@@ -43,3 +43,8 @@ px1-wait-rebind-20261010a/console.log.gz,348,observation,text,"[    1.211484] x8
 px1-wait-rebind-20261010a/console.log.gz,350,observation,text,[    1.217248] busybox (68) used greatest stack depth: 13848 bytes left
 px1-wait-rebind-20261010a/console.log.gz,351,observation,text,Linux (none) 7.1.8-00269-gb809cf[    1.221124] busybox (71) used greatest stack depth: 13840 bytes left
 px1-wait-rebind-20261010a/console.log.gz,409,observation,text,[    1.333596] busybox (72) used greatest stack depth: 13112 bytes left
+px1-wait-rebind-20261010a:artifact-counts,0,json,regular_files,6
+px1-wait-rebind-20261010a:artifact-counts,0,json,member_bytes,11298
+px1-wait-rebind-20261010a:artifact-counts,0,json,extensions..json,2
+px1-wait-rebind-20261010a:artifact-counts,0,json,extensions..txt,1
+px1-wait-rebind-20261010a:artifact-counts,0,json,extensions..gz,3

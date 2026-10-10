@@ -128,3 +128,8 @@ px1-timer-rebind-20261010c/console.log.gz,358,field,binding_code_ref,0
 px1-timer-rebind-20261010c/console.log.gz,358,field,error,-22
 px1-timer-rebind-20261010c/console.log.gz,359,observation,text,insmod: can't insert '/probe.ko': Invalid argument
 px1-timer-rebind-20261010c/console.log.gz,360,observation,text,[    2.492589] busybox (72) used greatest stack depth: 13632 bytes left
+px1-timer-rebind-20261010c:artifact-counts,0,json,regular_files,4
+px1-timer-rebind-20261010c:artifact-counts,0,json,member_bytes,10625
+px1-timer-rebind-20261010c:artifact-counts,0,json,extensions..json,1
+px1-timer-rebind-20261010c:artifact-counts,0,json,extensions..txt,1
+px1-timer-rebind-20261010c:artifact-counts,0,json,extensions..gz,2

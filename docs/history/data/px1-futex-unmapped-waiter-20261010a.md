@@ -22,18 +22,26 @@ Observed results (source statements, including failed attempts):
 - `px1-futex-unmapped-waiter-20261010a/summary.txt`: PX1_UNMAP index=0 policy=0 same_address=0 sleeping=1 wchan=futex_do_wait survived_unmap=0 old_first=0 new_blocked_ready=0 first_wake=1 second_wake=0 old_result=0 old_errno=0 old_dereference=0 new_value=8 reference_value=8 unmap_ns=0 remap_ns=0 unmapped_hold_ns=0 drain_ns=72330 first_wake_ns=22330 stranded_ns=0 completion_ns=42020 reference_ns=55530 live_waiters=0 live_mappings=0 error=0
 - `px1-futex-unmapped-waiter-20261010a/summary.txt`: PX1_UNMAP index=1 policy=0 same_address=0 sleeping=1 wchan=futex_do_wait survived_unmap=0 old_first=0 new_blocked_ready=0 first_wake=1 second_wake=0 old_result=0 old_errno=0 old_dereference=0 new_value=8 reference_value=8 unmap_ns=0 remap_ns=0 unmapped_hold_ns=0 drain_ns=82230 first_wake_ns=21290 stranded_ns=0 completion_ns=46280 reference_ns=56570 live_waiters=0 live_mappings=0 error=0
 - `px1-futex-unmapped-waiter-20261010a/summary.txt`: PX1_UNMAP index=2 policy=0 same_address=0 sleeping=1 wchan=futex_do_wait survived_unmap=0 old_first=0 new_blocked_ready=0 first_wake=1 second_wake=0 old_result=0 old_errno=0 old_dereference=0 new_value=8 reference_value=8 unmap_ns=0 remap_ns=0 unmapped_hold_ns=0 drain_ns=100310 first_wake_ns=20820 stranded_ns=0 completion_ns=40240 reference_ns=54460 live_waiters=0 live_mappings=0 error=0
-- `px1-futex-unmapped-waiter-20261010a/analysis.json`: records[29].error=0
-- `px1-futex-unmapped-waiter-20261010a/analysis.json`: records[30].error=0
 - `px1-futex-unmapped-waiter-20261010a/analysis.json`: records[31].error=0
+- `px1-futex-unmapped-waiter-20261010a:artifact-counts`: regular_files=6
+- `px1-futex-unmapped-waiter-20261010a:artifact-counts`: member_bytes=48627
 
-The extract contains 2,640 observation/field/table rows from 2 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Inspection listed 6 regular files and read 6 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 6 regular files and read 7 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 9.
+
+Table format revision: 2.
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [px1-futex-unmapped-waiter-20261010a.001.csv](px1-futex-unmapped-waiter-20261010a.001.csv).

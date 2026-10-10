@@ -49,3 +49,8 @@ px3-bootstrap-20261010-01/linux-command.json,0,json,[12],-append
 px3-bootstrap-20261010-01/linux-command.json,0,json,[13],console=ttyS0 loglevel=6 panic=-1 kunit.enable=0 init=/init mitigations=off
 px3-bootstrap-20261010-01/linux-command.json,0,json,[14],-nographic
 px3-bootstrap-20261010-01/linux-command.json,0,json,[15],-no-reboot
+px3-bootstrap-20261010-01.tar.gz:artifact-counts,0,json,regular_files,6
+px3-bootstrap-20261010-01.tar.gz:artifact-counts,0,json,member_bytes,3043
+px3-bootstrap-20261010-01.tar.gz:artifact-counts,0,json,extensions..json,2
+px3-bootstrap-20261010-01.tar.gz:artifact-counts,0,json,extensions..gz,3
+px3-bootstrap-20261010-01.tar.gz:artifact-counts,0,json,extensions..txt,1

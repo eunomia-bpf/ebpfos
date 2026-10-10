@@ -19,18 +19,26 @@ Observed results (source statements, including failed attempts):
 - `px3-barrier-scratch-20261010-02/build.log.gz`: 0000000000000328:  R_X86_64_PLT32	__stack_chk_fail-0x4
 - `px3-barrier-scratch-20261010-02/build.log.gz`: 00000000000008ed:  R_X86_64_PLT32	__stack_chk_fail-0x4
 - `px3-barrier-scratch-20261010-02/build.log.gz`: 0000000000000000 <_binary__workspaces_repository_results_px3_barrier_scratch_20261010_02_build_xtho7k6y_jit_bin_start>:
-- `px3-barrier-scratch-20261010-02/native/jit-disassembly.log.gz`: 36: 75 22                        	jne	0x5a <_binary__workspaces_repository_results_px3_barrier_scratch_20261010_02_build_xtho7k6y_jit_bin_start+0x5a>
-- `px3-barrier-scratch-20261010-02/native/jit-disassembly.log.gz`: 43: eb 0e                        	jmp	0x53 <_binary__workspaces_repository_results_px3_barrier_scratch_20261010_02_build_xtho7k6y_jit_bin_start+0x53>
 - `px3-barrier-scratch-20261010-02/native/jit-disassembly.log.gz`: 5d: e9 52 44 1c c2               	jmp	0xffffffffc21c44b4 <_binary__workspaces_repository_results_px3_barrier_scratch_20261010_02_build_xtho7k6y_jit_bin_end+0xffffffffc21c4452>
+- `px3-barrier-scratch-20261010-02:artifact-counts`: regular_files=18
+- `px3-barrier-scratch-20261010-02:artifact-counts`: member_bytes=99580
 
-The extract contains 3,639 observation/field/table rows from 4 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Inspection listed 18 regular files and read 14 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 18 regular files and read 15 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 9.
+
+Table format revision: 2.
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [px3-barrier-scratch-20261010-02.001.csv](px3-barrier-scratch-20261010-02.001.csv).

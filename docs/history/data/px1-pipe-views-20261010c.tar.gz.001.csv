@@ -81,3 +81,8 @@ px1-pipe-views-20261010c/console.log.gz,361,field,wrong_layout,0
 px1-pipe-views-20261010c/console.log.gz,361,field,live_objects,0
 px1-pipe-views-20261010c/console.log.gz,361,field,ring_size,4136
 px1-pipe-views-20261010c/console.log.gz,361,field,linear_size,4136
+px1-pipe-views-20261010c.tar.gz:artifact-counts,0,json,regular_files,4
+px1-pipe-views-20261010c.tar.gz:artifact-counts,0,json,member_bytes,10666
+px1-pipe-views-20261010c.tar.gz:artifact-counts,0,json,extensions..json,1
+px1-pipe-views-20261010c.tar.gz:artifact-counts,0,json,extensions..txt,1
+px1-pipe-views-20261010c.tar.gz:artifact-counts,0,json,extensions..gz,2

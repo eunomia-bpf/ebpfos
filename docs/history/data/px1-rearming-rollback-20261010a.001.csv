@@ -747,3 +747,8 @@ px1-rearming-rollback-20261010a/analysis.json,0,json,positive_ranges_ns.resume_n
 px1-rearming-rollback-20261010a/analysis.json,0,json,positive_ranges_ns.resume_ns[0],57820
 px1-rearming-rollback-20261010a/analysis.json,0,json,positive_ranges_ns.resume_ns[1],166600
 px1-rearming-rollback-20261010a/analysis.json,0,json,kernel_line,Linux (none) 7.1.8-00269-gb809cfaaf37b-dirty #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026 x86_64 GNU/Linux
+px1-rearming-rollback-20261010a:artifact-counts,0,json,regular_files,6
+px1-rearming-rollback-20261010a:artifact-counts,0,json,member_bytes,19490
+px1-rearming-rollback-20261010a:artifact-counts,0,json,extensions..json,2
+px1-rearming-rollback-20261010a:artifact-counts,0,json,extensions..txt,1
+px1-rearming-rollback-20261010a:artifact-counts,0,json,extensions..gz,3

@@ -299,3 +299,8 @@ px1-timer-rebind-20261010d/analysis.json,0,json,grace_ns.max,28794150
 px1-timer-rebind-20261010d/analysis.json,0,json,held_ns.min,10713900
 px1-timer-rebind-20261010d/analysis.json,0,json,held_ns.median,13152430
 px1-timer-rebind-20261010d/analysis.json,0,json,held_ns.max,18320820
+px1-timer-rebind-20261010d:artifact-counts,0,json,regular_files,6
+px1-timer-rebind-20261010d:artifact-counts,0,json,member_bytes,12490
+px1-timer-rebind-20261010d:artifact-counts,0,json,extensions..json,2
+px1-timer-rebind-20261010d:artifact-counts,0,json,extensions..txt,1
+px1-timer-rebind-20261010d:artifact-counts,0,json,extensions..gz,3

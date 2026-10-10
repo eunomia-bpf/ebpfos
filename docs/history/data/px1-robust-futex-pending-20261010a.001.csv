@@ -2470,3 +2470,8 @@ px1-robust-futex-pending-20261010a/analysis.json,0,json,rows[26].error,0
 px1-robust-futex-pending-20261010a/analysis.json,0,json,failed_case_index_inferred,27
 px1-robust-futex-pending-20261010a/analysis.json,0,json,source_snapshot,probe-before-fix.cpp.gz
 px1-robust-futex-pending-20261010a/analysis.json,0,json,failure_reason,probe compared an earlier read with post-reap final state
+px1-robust-futex-pending-20261010a:artifact-counts,0,json,regular_files,7
+px1-robust-futex-pending-20261010a:artifact-counts,0,json,member_bytes,52845
+px1-robust-futex-pending-20261010a:artifact-counts,0,json,extensions..json,2
+px1-robust-futex-pending-20261010a:artifact-counts,0,json,extensions..txt,1
+px1-robust-futex-pending-20261010a:artifact-counts,0,json,extensions..gz,4

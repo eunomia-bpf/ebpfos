@@ -118,3 +118,8 @@ px3-bootstrap-20261010-03/summary.json,0,json,result,74565
 px3-bootstrap-20261010-03/summary.json,0,json,verifier_and_jit_in_early_guest,false
 px3-bootstrap-20261010-03/summary.json,0,json,setup,"host-supplied long mode, page tables, executable code and stack"
 px3-bootstrap-20261010-03/summary.json,0,json,scope,self-contained pre-admitted constant-return function; not the compiled Linux verifier/JIT
+px3-bootstrap-20261010-03:artifact-counts,0,json,regular_files,8
+px3-bootstrap-20261010-03:artifact-counts,0,json,member_bytes,7171
+px3-bootstrap-20261010-03:artifact-counts,0,json,extensions..json,3
+px3-bootstrap-20261010-03:artifact-counts,0,json,extensions..gz,4
+px3-bootstrap-20261010-03:artifact-counts,0,json,extensions..txt,1

@@ -65,3 +65,8 @@ px1-ledger-20261010b/console.log.gz,358,field,timer_pending,0
 px1-ledger-20261010b/console.log.gz,358,field,work_busy,0
 px1-ledger-20261010b/console.log.gz,358,field,wait_linked,0
 px1-ledger-20261010b/console.log.gz,359,observation,text,[    2.504870] busybox (71) used greatest stack depth: 13800 bytes left
+px1-ledger-20261010b.tar.gz:artifact-counts,0,json,regular_files,4
+px1-ledger-20261010b.tar.gz:artifact-counts,0,json,member_bytes,10183
+px1-ledger-20261010b.tar.gz:artifact-counts,0,json,extensions..json,1
+px1-ledger-20261010b.tar.gz:artifact-counts,0,json,extensions..txt,1
+px1-ledger-20261010b.tar.gz:artifact-counts,0,json,extensions..gz,2

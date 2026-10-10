@@ -3278,3 +3278,8 @@ px1-robust-futex-pending-20261010b/analysis.json,0,json,rows[35].error,0
 px1-robust-futex-pending-20261010b/analysis.json,0,json,owners_reaped,72
 px1-robust-futex-pending-20261010b/analysis.json,0,json,threads_joined,72
 px1-robust-futex-pending-20261010b/analysis.json,0,json,live_waiters,0
+px1-robust-futex-pending-20261010b:artifact-counts,0,json,regular_files,6
+px1-robust-futex-pending-20261010b:artifact-counts,0,json,member_bytes,60834
+px1-robust-futex-pending-20261010b:artifact-counts,0,json,extensions..json,2
+px1-robust-futex-pending-20261010b:artifact-counts,0,json,extensions..txt,1
+px1-robust-futex-pending-20261010b:artifact-counts,0,json,extensions..gz,3

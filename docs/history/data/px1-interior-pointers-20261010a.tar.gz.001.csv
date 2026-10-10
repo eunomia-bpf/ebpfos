@@ -85,3 +85,8 @@ px1-interior-pointers-20261010a/console.log.gz,358,field,unsupported_rejected,2
 px1-interior-pointers-20261010a/console.log.gz,358,field,failed_preflight,1
 px1-interior-pointers-20261010a/console.log.gz,358,field,aliases_intact,1
 px1-interior-pointers-20261010a/console.log.gz,360,observation,text,[    2.922602] probe (72) used greatest stack depth: 13680 bytes left
+px1-interior-pointers-20261010a.tar.gz:artifact-counts,0,json,regular_files,4
+px1-interior-pointers-20261010a.tar.gz:artifact-counts,0,json,member_bytes,10832
+px1-interior-pointers-20261010a.tar.gz:artifact-counts,0,json,extensions..json,1
+px1-interior-pointers-20261010a.tar.gz:artifact-counts,0,json,extensions..txt,1
+px1-interior-pointers-20261010a.tar.gz:artifact-counts,0,json,extensions..gz,2

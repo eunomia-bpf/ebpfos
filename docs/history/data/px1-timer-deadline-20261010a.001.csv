@@ -1745,3 +1745,8 @@ px1-timer-deadline-20261010a/analysis.json,0,json,policies.4.expiry_after_rearm_
 px1-timer-deadline-20261010a/analysis.json,0,json,policies.4.observation_ns.length,2
 px1-timer-deadline-20261010a/analysis.json,0,json,policies.4.observation_ns[0],20850450
 px1-timer-deadline-20261010a/analysis.json,0,json,policies.4.observation_ns[1],21024080
+px1-timer-deadline-20261010a:artifact-counts,0,json,regular_files,6
+px1-timer-deadline-20261010a:artifact-counts,0,json,member_bytes,25836
+px1-timer-deadline-20261010a:artifact-counts,0,json,extensions..json,2
+px1-timer-deadline-20261010a:artifact-counts,0,json,extensions..txt,1
+px1-timer-deadline-20261010a:artifact-counts,0,json,extensions..gz,3

@@ -13,18 +13,26 @@ Observed results (source statements, including failed attempts):
 - `px1-timer-rebind-20261010a/summary.txt`: [    1.308949] PX1_REBIND index=0 reload=1 old_first=1 old_last=2 future_first=2 future_last=2 timer_cpu=0 publish_ns=180 grace_ns=15076410 held_ns=10971050 active_after_grace=0 error=0
 - `px1-timer-rebind-20261010a/summary.txt`: [    1.331942] PX1_REBIND index=1 reload=0 old_first=1 old_last=1 future_first=2 future_last=2 timer_cpu=0 publish_ns=100 grace_ns=15034560 held_ns=10975680 active_after_grace=0 error=0
 - `px1-timer-rebind-20261010a/summary.txt`: [    1.354943] PX1_REBIND index=2 reload=0 old_first=1 old_last=1 future_first=2 future_last=2 timer_cpu=0 publish_ns=90 grace_ns=15079900 held_ns=11002950 active_after_grace=0 error=0
-- `px1-timer-rebind-20261010a/console.log.gz`: [    1.502976] PX1_REBIND index=8 reload=0 old_first=1 old_last=1 future_first=2 future_last=2 timer_cpu=0 publish_ns=170 grace_ns=15130730 held_ns=11002660 active_after_grace=0 error=0
-- `px1-timer-rebind-20261010a/console.log.gz`: [    1.507959] PX1_RESULT cases=9 expected_mixed_control=1 snapshot_cases=8 active=0 timer_pending=0 timer_code_ref=0 binding_code_ref=0 error=0
 - `px1-timer-rebind-20261010a/console.log.gz`: [    1.511811] busybox (70) used greatest stack depth: 13800 bytes left
+- `px1-timer-rebind-20261010a.tar.gz:artifact-counts`: regular_files=4
+- `px1-timer-rebind-20261010a.tar.gz:artifact-counts`: member_bytes=11877
 
-The extract contains 293 observation/field/table rows from 1 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Inspection listed 4 regular files and read 4 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 4 regular files and read 5 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 9.
+
+Table format revision: 2.
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [px1-timer-rebind-20261010a.tar.gz.001.csv](px1-timer-rebind-20261010a.tar.gz.001.csv).

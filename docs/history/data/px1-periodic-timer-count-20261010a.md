@@ -23,18 +23,26 @@ Observed results (source statements, including failed attempts):
 - `px1-periodic-timer-count-20261010a/summary.txt`: PX1_PERIODIC index=0 policy=0 old_count=1 new_count=3 reported=4 reference=4 expected=4 lost=0 close_ns=0 pause_ns=350248060 switch_ns=350250020 phase_shift_ns=0 live_fds=0 error=0
 - `px1-periodic-timer-count-20261010a/summary.txt`: PX1_PERIODIC index=1 policy=0 old_count=1 new_count=3 reported=4 reference=4 expected=4 lost=0 close_ns=0 pause_ns=350200240 switch_ns=350202130 phase_shift_ns=0 live_fds=0 error=0
 - `px1-periodic-timer-count-20261010a/summary.txt`: PX1_PERIODIC index=2 policy=0 old_count=1 new_count=3 reported=4 reference=4 expected=4 lost=0 close_ns=0 pause_ns=350219410 switch_ns=350221240 phase_shift_ns=0 live_fds=0 error=0
-- `px1-periodic-timer-count-20261010a/console.log.gz`: PX1_PERIODIC index=31 policy=3 old_count=1 new_count=3 reported=[   16.509494] probe (71) used greatest stack depth: 13808 bytes left
-- `px1-periodic-timer-count-20261010a/console.log.gz`: 4 reference=4 expected=4 lost=0 close_ns=8990 pause_ns=350196670 switch_ns=350256240 phase_shift_ns=0 live_fds=0 error=0
 - `px1-periodic-timer-count-20261010a/console.log.gz`: PX1_RESULT cases=32 expected_cases=32 live_fds=0 error=0
+- `px1-periodic-timer-count-20261010a:artifact-counts`: regular_files=6
+- `px1-periodic-timer-count-20261010a:artifact-counts`: member_bytes=18388
 
-The extract contains 1,065 observation/field/table rows from 2 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Inspection listed 6 regular files and read 6 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 6 regular files and read 7 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 9.
+
+Table format revision: 2.
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [px1-periodic-timer-count-20261010a.001.csv](px1-periodic-timer-count-20261010a.001.csv).

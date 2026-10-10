@@ -1468,3 +1468,8 @@ px1-periodic-timer-rollback-20261010a/analysis.json,0,json,policies.2.warmup_ns[
 px1-periodic-timer-rollback-20261010a/analysis.json,0,json,policies.2.abort_ns.length,2
 px1-periodic-timer-rollback-20261010a/analysis.json,0,json,policies.2.abort_ns[0],10122410
 px1-periodic-timer-rollback-20261010a/analysis.json,0,json,policies.2.abort_ns[1],10263280
+px1-periodic-timer-rollback-20261010a:artifact-counts,0,json,regular_files,6
+px1-periodic-timer-rollback-20261010a:artifact-counts,0,json,member_bytes,21884
+px1-periodic-timer-rollback-20261010a:artifact-counts,0,json,extensions..json,2
+px1-periodic-timer-rollback-20261010a:artifact-counts,0,json,extensions..txt,1
+px1-periodic-timer-rollback-20261010a:artifact-counts,0,json,extensions..gz,3
