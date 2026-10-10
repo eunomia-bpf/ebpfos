@@ -1,0 +1,9 @@
+entry,admitted,log_bytes,log_lines,memory_failures,work_limits
+flag1,1,176,2,,0
+cursor1,1,177,2,,0
+flag4,1,177,2,,0
+cursor4,1,177,2,,0
+flag16,1,178,2,,0
+cursor16,0,333364,3306,,1
+flag40,0,192113,2364,,1
+cursor40,0,516509,5291,,1

@@ -1,0 +1,13 @@
+quantum,role,flag_object_slots,cursor_object_slots,bytes_equal
+1,entry,31,31,0
+1,step,42,37,0
+1,record,28,28,1
+4,entry,31,31,0
+4,step,60,56,0
+4,record,28,28,1
+16,entry,31,31,0
+16,step,60,56,0
+16,record,28,28,1
+40,entry,31,31,0
+40,step,60,56,0
+40,record,28,28,1
