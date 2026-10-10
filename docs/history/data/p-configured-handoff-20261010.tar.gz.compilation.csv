@@ -1,0 +1,13 @@
+source,id,function,compiled,stage,message,instructions
+canonical-compilation.json,13178,full_name_hash,False,assembly-requirements,error: unlowered x86 assembly: exception opcode=MOV64rm type=20 data=20 fixup=.text:3; recovery register state requires binding in full_name_hash at line 11757064,
+canonical-compilation.json,20739,__siphash_unaligned,False,assembly-requirements,error: unlowered x86 assembly: exception opcode=MOV64rm type=20 data=20 fixup=.text:3; recovery register state requires binding in __siphash_unaligned at line 3550534,
+canonical-compilation.json,20740,__hsiphash_unaligned,False,assembly-requirements,error: unlowered x86 assembly: exception opcode=MOV64rm type=20 data=20 fixup=.text:3; recovery register state requires binding in __hsiphash_unaligned at line 3550534,
+canonical-compilation.json,20764,sized_strscpy,False,assembly-requirements,error: unlowered x86 assembly: exception opcode=MOV64rm type=20 data=20 fixup=.text:3; recovery register state requires binding in sized_strscpy at line 1289962,
+configured-compilation.json,13178,full_name_hash,True,compiled,,57
+configured-compilation.json,20739,__siphash_unaligned,True,compiled,,386
+configured-compilation.json,20740,__hsiphash_unaligned,True,compiled,,281
+configured-compilation.json,20764,sized_strscpy,True,compiled,,99
+standard-compilation.json,13178,full_name_hash,True,compiled,,57
+standard-compilation.json,20739,__siphash_unaligned,True,compiled,,386
+standard-compilation.json,20740,__hsiphash_unaligned,True,compiled,,281
+standard-compilation.json,20764,sized_strscpy,True,compiled,,99

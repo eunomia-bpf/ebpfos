@@ -1,0 +1,70 @@
+source,line,observation
+differential.log,6,    elif 'ASM_RC=0' not in text:raise RuntimeError(f'{mode} failed: {path}')
+probe-btf-kvm.log,13,TYPE 5 FLAGS 0 FD -22 ERRNO 22 LOG in-kernel BTF is malformed
+probe-btf-kvm.log,14,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+probe-btf-kvm.log,16,TYPE 5 FLAGS 16 FD -22 ERRNO 22 LOG in-kernel BTF is malformed
+probe-btf-kvm.log,17,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+probe-btf-kvm.log,19,TYPE 31 FLAGS 0 FD -22 ERRNO 22 LOG in-kernel BTF is malformed
+probe-btf-kvm.log,20,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+probe-btf-kvm.log,22,TYPE 31 FLAGS 16 FD -22 ERRNO 22 LOG in-kernel BTF is malformed
+probe-btf-kvm.log,23,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+probe-btf-kvm.log,199,BPF: 	 type_id=41907 offset=892928 size=704
+probe-btf-kvm.log,200,BPF:  
+probe-btf-kvm.log,201,BPF: Invalid offset
+probe-btf-kvm.log,202,BPF: 
+probe-btf-kvm.log,215,qemu-system-x86_64: terminating on signal 15 from pid 1625255 (python3)
+probe-standard-kvm.log,28,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+probe-standard-kvm.log,45,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+probe-standard-kvm.log,49,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+probe-standard-kvm.log,66,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+probe-standard-kvm.log,254,qemu-system-x86_64: terminating on signal 15 from pid 1630695 (python3)
+probe-kvm.log,13,TYPE 5 FLAGS 0 FD -22 ERRNO 22 LOG in-kernel BTF is malformed
+probe-kvm.log,14,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+probe-kvm.log,16,TYPE 5 FLAGS 16 FD -22 ERRNO 22 LOG in-kernel BTF is malformed
+probe-kvm.log,17,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+probe-kvm.log,19,TYPE 31 FLAGS 0 FD -22 ERRNO 22 LOG in-kernel BTF is malformed
+probe-kvm.log,20,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+probe-kvm.log,22,TYPE 31 FLAGS 16 FD -22 ERRNO 22 LOG in-kernel BTF is malformed
+probe-kvm.log,23,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+probe-kvm.log,26,qemu-system-x86_64: terminating on signal 15 from pid 1624884 (python3)
+differential-retry.log,6,    elif 'ASM_RC=0' not in text:raise RuntimeError(f'{mode} failed: {path}')
+differential.tar.gz:differential/bpf-execution.log,3,libbpf: Error in bpf_object__probe_loading(): -EINVAL. Couldn't load trivial BPF program. Make sure your kernel supports BPF (CONFIG_BPF_SYSCALL=y) and/or that RLIMIT_MEMLOCK is set to big enough value.
+differential.tar.gz:differential/bpf-execution.log,5,WRITE_REJECT status=-22 errno=22
+differential.tar.gz:differential/bpf-kvm.log,22,ASM_RC=1
+differential.tar.gz:differential/bpf-kvm.log,23,qemu-system-x86_64: terminating on signal 15 from pid 1587248 (python3)
+differential.tar.gz:differential/native-kvm.log,310,ASM_RC=0
+differential.tar.gz:differential/native-kvm.log,311,qemu-system-x86_64: terminating on signal 15 from pid 1587248 (python3)
+kvm/2.tar.gz:./20740.verifier,883,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+kvm/2.tar.gz:./20740.verifier,891,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+kvm/2.tar.gz:./20740.verifier,893,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+kvm/2.tar.gz:./20764.verifier,317,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+kvm/2.tar.gz:./20764.verifier,358,processed 19 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+kvm/2.tar.gz:./20739.verifier,1198,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+kvm/2.tar.gz:./20739.verifier,1206,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+kvm/2.tar.gz:./20739.verifier,1208,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+kvm/2.tar.gz:./13178.verifier,209,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+kvm/2.tar.gz:./13178.verifier,258,processed 27 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+kvm/1.tar.gz:./20764.libbpf,3,libbpf: Error in bpf_object__probe_loading(): -EINVAL. Couldn't load trivial BPF program. Make sure your kernel supports BPF (CONFIG_BPF_SYSCALL=y) and/or that RLIMIT_MEMLOCK is set to big enough value.
+kvm/1.tar.gz:./20740.libbpf,3,libbpf: Error in bpf_object__probe_loading(): -EINVAL. Couldn't load trivial BPF program. Make sure your kernel supports BPF (CONFIG_BPF_SYSCALL=y) and/or that RLIMIT_MEMLOCK is set to big enough value.
+kvm/1.tar.gz:./13178.libbpf,3,libbpf: Error in bpf_object__probe_loading(): -EINVAL. Couldn't load trivial BPF program. Make sure your kernel supports BPF (CONFIG_BPF_SYSCALL=y) and/or that RLIMIT_MEMLOCK is set to big enough value.
+kvm/1.tar.gz:./20739.libbpf,3,libbpf: Error in bpf_object__probe_loading(): -EINVAL. Couldn't load trivial BPF program. Make sure your kernel supports BPF (CONFIG_BPF_SYSCALL=y) and/or that RLIMIT_MEMLOCK is set to big enough value.
+kvm/0.tar.gz:./20764.libbpf,3,libbpf: Error in bpf_object__probe_loading(): -EINVAL. Couldn't load trivial BPF program. Make sure your kernel supports BPF (CONFIG_BPF_SYSCALL=y) and/or that RLIMIT_MEMLOCK is set to big enough value.
+kvm/0.tar.gz:./20740.libbpf,3,libbpf: Error in bpf_object__probe_loading(): -EINVAL. Couldn't load trivial BPF program. Make sure your kernel supports BPF (CONFIG_BPF_SYSCALL=y) and/or that RLIMIT_MEMLOCK is set to big enough value.
+kvm/0.tar.gz:./13178.libbpf,3,libbpf: Error in bpf_object__probe_loading(): -EINVAL. Couldn't load trivial BPF program. Make sure your kernel supports BPF (CONFIG_BPF_SYSCALL=y) and/or that RLIMIT_MEMLOCK is set to big enough value.
+kvm/0.tar.gz:./20739.libbpf,3,libbpf: Error in bpf_object__probe_loading(): -EINVAL. Couldn't load trivial BPF program. Make sure your kernel supports BPF (CONFIG_BPF_SYSCALL=y) and/or that RLIMIT_MEMLOCK is set to big enough value.
+differential-retry.tar.gz:differential-retry/bpf-execution.log,3,libbpf: Error in bpf_object__probe_loading(): -EINVAL. Couldn't load trivial BPF program. Make sure your kernel supports BPF (CONFIG_BPF_SYSCALL=y) and/or that RLIMIT_MEMLOCK is set to big enough value.
+differential-retry.tar.gz:differential-retry/bpf-execution.log,5,WRITE_REJECT status=-22 errno=22
+differential-retry.tar.gz:differential-retry/bpf-kvm.log,22,ASM_RC=1
+differential-retry.tar.gz:differential-retry/bpf-kvm.log,23,qemu-system-x86_64: terminating on signal 15 from pid 1623532 (python3)
+differential-retry.tar.gz:differential-retry/native-kvm.log,310,ASM_RC=0
+differential-retry.tar.gz:differential-retry/native-kvm.log,311,qemu-system-x86_64: terminating on signal 15 from pid 1623532 (python3)
+differential-standard.tar.gz:differential-standard/admission-execution.log,5,WRITE_ADMITTED jited_len=2107 subprograms=1
+differential-standard.tar.gz:differential-standard/admission-kvm.log,21,ASM_RC=0
+differential-standard.tar.gz:differential-standard/admission-kvm.log,22,qemu-system-x86_64: terminating on signal 15 from pid 1631634 (python3)
+differential-standard.tar.gz:differential-standard/admission-verifier.log,1,processed 5859 insns (limit 1000000) max_states_per_insn 20 total_states 164 peak_states 56 mark_read 0
+differential-standard.tar.gz:differential-standard/bpf-execution.log,5,WRITE_ADMITTED jited_len=2107 subprograms=1
+differential-standard.tar.gz:differential-standard/bpf-kvm.log,320,ASM_RC=0
+differential-standard.tar.gz:differential-standard/bpf-kvm.log,321,qemu-system-x86_64: terminating on signal 15 from pid 1631634 (python3)
+differential-standard.tar.gz:differential-standard/bpf-verifier.log,1,processed 5859 insns (limit 1000000) max_states_per_insn 20 total_states 164 peak_states 56 mark_read 0
+differential-standard.tar.gz:differential-standard/native-kvm.log,310,ASM_RC=0
+differential-standard.tar.gz:differential-standard/native-kvm.log,311,qemu-system-x86_64: terminating on signal 15 from pid 1631634 (python3)
