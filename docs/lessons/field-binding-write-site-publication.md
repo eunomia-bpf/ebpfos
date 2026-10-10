@@ -37,15 +37,8 @@ Three existing controls retain 28 producer rows without changing target-set or
 representation decisions. Raw `results/sc-producer-sites-20261010.tar.gz` retains
 `checks.json`, reports, commands and the original failed comparison.
 
-That comparison exposed two reordered entries in the dispatcher array and its
-metadata. They were iterated from `std::set<Function *>`; report allocations
-preceded creation of the dispatchers. Inference: allocation history changed their
-host-address order. Publication now sorts generated dispatchers by function name.
-Reporting on/off emits byte-identical IR in all three controls; comparison with
-the previous compiler normalizes only the observed dispatcher membership order.
-This is an ordering repair and source evidence, with no admission or execution gain.
-
-The comparison helper also initially tried to assign through `MDNode::operands()`.
-LLVM 18 supplies const operands; `replaceOperandWith` is the mutation API.
-`build-compare-failure.log` retains the actual error. The repaired comparison uses
-separate LLVM contexts and leaves every other instruction and metadata unchanged.
+The distinct [dispatcher-order trap](dispatcher-publication-order-used-host-addresses.md)
+records the failed byte comparison and stable publication repair. The host
+helper's [metadata mutation API trap](llvm-metadata-operands-are-not-mutable-range.md)
+has its own failure and alternatives. Neither repair closes the source target
+sets or grants admission credit; the report above remains discovery evidence.

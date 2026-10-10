@@ -112,6 +112,14 @@ These canonical-plugin preparations do not prewarm the queued changed-plugin
 comparison. Neither the selected positive result nor its smaller clock
 replaces whole-image coverage or the end-to-end incremental measurement.
 
+The [queued loop-count replay request](../history/wk-runs/wk-20261010T132432Z-incremental-replay-request.md)
+changes the comparison plugin after this canonical batch, using the same prior
+artifact rather than starting another full-image batch. At this review's fixed
+source `7399801f`, that replay has no execution or timing result. The earlier
+35.10-minute completed one-plugin clock and the 23.358236-second selected
+checkpoint cannot fill that missing measurement. A requested rerun is a plan,
+even when its inputs and cache recipe are already specified.
+
 Waiting for every verdict gives the complete metric but delays useful blocker feedback. A scoped checkpoint provides earlier evidence and can reuse actual complete verdicts, at additional reporting and cache bookkeeping effort. Extrapolating its fraction or combining it with an old completed denominator is easy and unsupported. Retaining separate completed and active reports preserves [Design P9 and Measurement](../design.md), with unchanged Linux semantics and stock limits. Elapsed checkpoint time measures that recipe, not compiler-rule speed or runtime performance.
 
 ## Decision and rule location

@@ -60,4 +60,4 @@ stages without turning this host repair into an execution claim.
 
 [Metadata operands require replacement APIs](llvm-metadata-operands-are-not-mutable-range.md),
 [BPF call ABI](bpf-call-abi.md),
-[result parameter facts belong to the generated signature](return-abi-parameter-facts.md).
+[result parameter facts belong to the generated signature](return-abi-versus-parameter-type-facts.md).

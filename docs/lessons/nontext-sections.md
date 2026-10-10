@@ -14,21 +14,13 @@ The later [exception-spanning alternative report](https://github.com/eunomia-bpf
 
 ## Root cause
 
-The [2026-10-10 constant-section check](../../experiments/p-asm-files/BATCH.md)
-adds another classification trap. In `results/p-linked-constants-20261010/`
-(compressed alongside the cited CSV), the original image's `.rodata` has
-ELF flags `0x33`, including WRITE. A linked RIP decoder candidate therefore
-established no immutable table for seven BLAKE/SHA bodies and was withheld.
-The section name alone is insufficient. Host controls also exposed three
-old false acceptances: writing a materialized constant, reading NOBITS as
-file contents and reading past the section end. The MC literal rule now
-refuses these while permitting one-past address formation and shared sections.
-Sixteen host methods pass; 1,024 native/BPF KVM pairs match for the supported
-literal family. All 120 image results and overlay bytes stay unchanged.
-Earlier fixture attempts stopped at private-frame pointer OR and unsupported
-vector extraction, before any BPF execution; they establish no differential
-result or original-body admission. The design's typed data/effect obligations
-remain authoritative.
+The 2026-10-10 constant-section findings have separate records:
+[writable rodata](elf-rodata-name-is-not-immutability.md),
+[NOBITS without file contents](elf-nobits-is-not-file-backed-literal.md),
+[stores needing real writable data](mc-literal-store-needs-writable-binding.md)
+and [complete read spans](mc-literal-needs-complete-access-span.md).
+Each retains the same failed/final controls and zero image-gain scope; section
+classification alone supplies neither immutable bytes nor memory authority.
 
 Inference: an encoder’s acceptance was mistaken for correct classification of text versus metadata. Feature and exception meaning belonged to the section interpreter first.
 
