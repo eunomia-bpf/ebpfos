@@ -65,5 +65,6 @@ repair in this case.
 ## Related lessons
 
 [Double-shift defined counts](double-shift-width-and-defined-count.md) records
-the successful native experiment; [builds are not runs](builds-are-not-runs.md)
-records the broader evidence distinction.
+the successful native experiment;
+[analysis failure versus a collected run](analysis-failure-versus-collected-run.md)
+records another separation of tool failure from guest evidence.

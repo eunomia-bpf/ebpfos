@@ -99,4 +99,19 @@ The 2026-10-10 [a028b3bf repair](https://github.com/eunomia-bpf/ebpfos/commit/a0
 
 ## Related lessons
 
+The 2026-10-10 [integer-result archive analysis](../history/data/v-integer-results-20261010.tar.gz.md)
+and its [stock-load CSV](../history/data/v-integer-results-20261010.tar.gz.stock.csv)
+record a later physical output-buffer ABI: actual `ns_to_timespec64` and
+`tnum_const` bodies compile and independently admit as globals, without being
+executed. The separate generic representative compares native/BPF results and
+callee state; failed fragment/debug/build attempts stay in the archive. Exact
+integer layouts and private-padding initialization are required; unsupported
+pointer/float or incomplete-layout cases retain their prior ABI. This is
+evidence for the output-storage option above, with extra caller storage and
+load/lifetime obligations, not a universal aggregate-return fix. The
+[early WK leaf checkpoint](../history/wk-runs/wk-20261010T132432Z-early-integer-results.md)
+confirms those two selected admissions; the full-image per-rule gain remains
+pending at that snapshot. Neither fixture execution nor a successful leaf
+load establishes an all-eBPF kernel boot.
+
 [pointer return globals](pointer-return-globals.md), [native caller bridges](native-caller-bridges.md), [debug type recovery](debug-type-recovery.md).
