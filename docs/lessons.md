@@ -463,7 +463,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Union embedding type walk](lessons/union-embedding-type-walk.md) — Follow exact source and BTF storage relationships without treating overlapping alternatives as interchangeable.
 - [Repeated narrow contracts signaled a memory-model gap](lessons/typed-memory-model.md) — The approved typed-store rule must check values, modeled lifetime and writer authority, with its decisive matrix still required.
 - [A const scalar pointer did not describe a native function's buffer extent](lessons/native-buffer-argument-extent.md) — Readonly is a permission, not a buffer-length proof.
-- [Arena acceptance did not prove object memory safety](lessons/arena-confinement.md) — A length ceiling, final-byte store and verifier-only cast did not establish object extent or faults; the incomplete authority audit was corrected.
+- [Arena acceptance did not prove object memory safety](lessons/arena-confinement.md) — Cast and subtraction-byte controls do not prove object extent, authority or faults; the incomplete authority audit was corrected.
 - [An arena free call returned without freeing the intended page](lessons/arena-free-representation.md) — Address-space conversion changed the value consumed by the allocator.
 - [A zero-delta atomic read selected a rejected arena instruction](lessons/arena-atomic-read-selection.md) — Constant and runtime operands selected different atomic opcodes and contracts.
 - [Pointer-return functions could not be BTF-global](lessons/pointer-return-globals.md) — Static caller-context checks remained necessary for real pointer returns.
@@ -481,7 +481,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Reference guards and context state](lessons/reference-guard-versus-context-state.md) — Release balance, entry lifetime and preemption state require separate evidence.
 - [Hashing an object’s address needed its original numeric value](lessons/pointer-address-hash-versus-storage-pointer.md) — A relocated storage capability did not preserve Linux wait-bucket identity or authorize integer arithmetic.
 - [Address arithmetic equality did not create pointer authority](lessons/pointer-roundtrip-origin.md) — Round-trip and tag rules needed a complete original pointer graph.
-- [A copied object's address was not the original Linux address](lessons/address-representation-substitution.md) — Kernel/map/arena addresses differ; boot expectations and cache-object alias repair do not close Linux numeric classification, type checks or object identity; faithful compiled behavior remains open.
+- [A copied object's address was not the original Linux address](lessons/address-representation-substitution.md) — Kernel/map/arena addresses differ; alias repairs and September subtraction casts need a full-width source-value argument; faithful compiled behavior remains open.
 - [A numeric counter or free call did not prove lifetime](lessons/allocation-reference-protocols.md) — Owning producers, aliases and cleanup paths had to compile together.
 - [Global helpers lost caller-held preemption and RCU state](lessons/global-scope-effects.md) — Independent prototype checks could not transfer scope effects across the call.
 - [A provider load mode rejected the calls its source required](lessons/provider-call-mode-contract.md) — A mode/image contract must permit the actual calls; a stock label alone does not identify it.
