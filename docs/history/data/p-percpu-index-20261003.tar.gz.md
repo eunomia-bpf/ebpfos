@@ -1,5 +1,7 @@
 # p-percpu-index-20261003.tar.gz
 
+Extract review, 2026-10-10: numbered verifier instructions/register states and IR dump lines were removed from the committed key-data extract. Verdicts, named counts/timings, failure reasons and recorded tool/input observations remain. This review used the saved CSV; it does not claim a fresh read of removed raw data.
+
 Recorded 2026-10-10 from `results/p-percpu-index-20261003.tar.gz`. Run date 2026-10-03 (name); lane P; stored allocation 154,877,952 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
@@ -35,7 +37,7 @@ Observed results (source statements, including failed attempts):
 - `p-percpu-index-20261003/full/paired.log`: DONE control-shared compiled= 233 verified= 76
 - `p-percpu-index-20261003/full/paired.log`: DONE candidate-shared compiled= 233 verified= 77
 
-The extract contains 150,737 observation/field/table rows from 88 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 41,725 observation/field/table rows from 88 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
@@ -54,4 +56,4 @@ Extraction limitations; raw is retained for further review:
 
 76 limitations in total; large-text/table limitations are recorded in the CSV. The displayed list is abbreviated.
 
-CSV extracts: [p-percpu-index-20261003.tar.gz.001.csv](p-percpu-index-20261003.tar.gz.001.csv), [p-percpu-index-20261003.tar.gz.002.csv](p-percpu-index-20261003.tar.gz.002.csv), [p-percpu-index-20261003.tar.gz.003.csv](p-percpu-index-20261003.tar.gz.003.csv), [p-percpu-index-20261003.tar.gz.004.csv](p-percpu-index-20261003.tar.gz.004.csv), [p-percpu-index-20261003.tar.gz.005.csv](p-percpu-index-20261003.tar.gz.005.csv), [p-percpu-index-20261003.tar.gz.006.csv](p-percpu-index-20261003.tar.gz.006.csv), [p-percpu-index-20261003.tar.gz.007.csv](p-percpu-index-20261003.tar.gz.007.csv), [p-percpu-index-20261003.tar.gz.008.csv](p-percpu-index-20261003.tar.gz.008.csv), [p-percpu-index-20261003.tar.gz.009.csv](p-percpu-index-20261003.tar.gz.009.csv), [p-percpu-index-20261003.tar.gz.010.csv](p-percpu-index-20261003.tar.gz.010.csv), [p-percpu-index-20261003.tar.gz.011.csv](p-percpu-index-20261003.tar.gz.011.csv), [p-percpu-index-20261003.tar.gz.012.csv](p-percpu-index-20261003.tar.gz.012.csv), [p-percpu-index-20261003.tar.gz.013.csv](p-percpu-index-20261003.tar.gz.013.csv), [p-percpu-index-20261003.tar.gz.014.csv](p-percpu-index-20261003.tar.gz.014.csv), [p-percpu-index-20261003.tar.gz.015.csv](p-percpu-index-20261003.tar.gz.015.csv), [p-percpu-index-20261003.tar.gz.016.csv](p-percpu-index-20261003.tar.gz.016.csv), [p-percpu-index-20261003.tar.gz.017.csv](p-percpu-index-20261003.tar.gz.017.csv), [p-percpu-index-20261003.tar.gz.018.csv](p-percpu-index-20261003.tar.gz.018.csv).
+CSV extracts: [p-percpu-index-20261003.tar.gz.key-001.csv](p-percpu-index-20261003.tar.gz.key-001.csv), [p-percpu-index-20261003.tar.gz.key-002.csv](p-percpu-index-20261003.tar.gz.key-002.csv), [p-percpu-index-20261003.tar.gz.key-003.csv](p-percpu-index-20261003.tar.gz.key-003.csv), [p-percpu-index-20261003.tar.gz.key-004.csv](p-percpu-index-20261003.tar.gz.key-004.csv), [p-percpu-index-20261003.tar.gz.key-005.csv](p-percpu-index-20261003.tar.gz.key-005.csv).

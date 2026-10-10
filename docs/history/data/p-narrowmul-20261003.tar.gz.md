@@ -1,5 +1,7 @@
 # p-narrowmul-20261003.tar.gz
 
+Extract review, 2026-10-10: numbered verifier instructions/register states and IR dump lines were removed from the committed key-data extract. Verdicts, named counts/timings, failure reasons and recorded tool/input observations remain. This review used the saved CSV; it does not claim a fresh read of removed raw data.
+
 Recorded 2026-10-10 from `results/p-narrowmul-20261003.tar.gz`. Run date 2026-10-03 (name); lane P; stored allocation 68,202,496 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
@@ -37,7 +39,7 @@ Observed results (source statements, including failed attempts):
 - `p-narrowmul-20261003/full/p-table.tsv`: counts.call_kind.callbr=11
 - `p-narrowmul-20261003/full/p-table.tsv`: counts.call_kind.module=384
 
-The extract contains 200,631 observation/field/table rows from 179 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 56,879 observation/field/table rows from 179 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
@@ -56,4 +58,4 @@ Extraction limitations; raw is retained for further review:
 
 167 limitations in total; large-text/table limitations are recorded in the CSV. The displayed list is abbreviated.
 
-CSV extracts: [p-narrowmul-20261003.tar.gz.001.csv](p-narrowmul-20261003.tar.gz.001.csv), [p-narrowmul-20261003.tar.gz.002.csv](p-narrowmul-20261003.tar.gz.002.csv), [p-narrowmul-20261003.tar.gz.003.csv](p-narrowmul-20261003.tar.gz.003.csv), [p-narrowmul-20261003.tar.gz.004.csv](p-narrowmul-20261003.tar.gz.004.csv), [p-narrowmul-20261003.tar.gz.005.csv](p-narrowmul-20261003.tar.gz.005.csv), [p-narrowmul-20261003.tar.gz.006.csv](p-narrowmul-20261003.tar.gz.006.csv), [p-narrowmul-20261003.tar.gz.007.csv](p-narrowmul-20261003.tar.gz.007.csv), [p-narrowmul-20261003.tar.gz.008.csv](p-narrowmul-20261003.tar.gz.008.csv), [p-narrowmul-20261003.tar.gz.009.csv](p-narrowmul-20261003.tar.gz.009.csv), [p-narrowmul-20261003.tar.gz.010.csv](p-narrowmul-20261003.tar.gz.010.csv), [p-narrowmul-20261003.tar.gz.011.csv](p-narrowmul-20261003.tar.gz.011.csv), [p-narrowmul-20261003.tar.gz.012.csv](p-narrowmul-20261003.tar.gz.012.csv), [p-narrowmul-20261003.tar.gz.013.csv](p-narrowmul-20261003.tar.gz.013.csv), [p-narrowmul-20261003.tar.gz.014.csv](p-narrowmul-20261003.tar.gz.014.csv), [p-narrowmul-20261003.tar.gz.015.csv](p-narrowmul-20261003.tar.gz.015.csv), [p-narrowmul-20261003.tar.gz.016.csv](p-narrowmul-20261003.tar.gz.016.csv), [p-narrowmul-20261003.tar.gz.017.csv](p-narrowmul-20261003.tar.gz.017.csv), [p-narrowmul-20261003.tar.gz.018.csv](p-narrowmul-20261003.tar.gz.018.csv), [p-narrowmul-20261003.tar.gz.019.csv](p-narrowmul-20261003.tar.gz.019.csv), [p-narrowmul-20261003.tar.gz.020.csv](p-narrowmul-20261003.tar.gz.020.csv), [p-narrowmul-20261003.tar.gz.021.csv](p-narrowmul-20261003.tar.gz.021.csv), [p-narrowmul-20261003.tar.gz.022.csv](p-narrowmul-20261003.tar.gz.022.csv), [p-narrowmul-20261003.tar.gz.023.csv](p-narrowmul-20261003.tar.gz.023.csv).
+CSV extracts: [p-narrowmul-20261003.tar.gz.key-001.csv](p-narrowmul-20261003.tar.gz.key-001.csv), [p-narrowmul-20261003.tar.gz.key-002.csv](p-narrowmul-20261003.tar.gz.key-002.csv), [p-narrowmul-20261003.tar.gz.key-003.csv](p-narrowmul-20261003.tar.gz.key-003.csv), [p-narrowmul-20261003.tar.gz.key-004.csv](p-narrowmul-20261003.tar.gz.key-004.csv), [p-narrowmul-20261003.tar.gz.key-005.csv](p-narrowmul-20261003.tar.gz.key-005.csv), [p-narrowmul-20261003.tar.gz.key-006.csv](p-narrowmul-20261003.tar.gz.key-006.csv).
