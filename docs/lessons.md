@@ -1070,3 +1070,4 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Checks without a safety property obstructed delivery](lessons/unnecessary-admission-gates.md) — Retired signatures, unrelated digests and a byte-distinct role rule exceeded the actual safety properties their controls checked.
 - [Concurrent Git operations needed explicit-path commits and retries](lessons/shared-checkout-commits.md) — Index locks and remote ref races occurred during this documentation lane.
 - [Adding timing overflowed the compact cause-ranked report](lessons/report-timing-page-budget.md) — Appending another section exceeded the existing one-page publication limit.
+- [A repeated report appended an inherited timing as another current result](lessons/repeated-report-inherited-timing.md) — Repeated formatting must replace the generated annotation while preserving prior raw timing and distinguishing a queued replay from a measurement.
