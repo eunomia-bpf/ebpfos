@@ -615,6 +615,7 @@ The [delay and permission review](history/2026-10-10-lessons-delay-and-permissio
 
 ## Infrastructure
 
+- [A remote SMP callback ran with IRQs disabled outside hard interrupt context](lessons/smp-callback-task-context.md) — Actual context counters corrected a failed fixture assumption without relaxing source or verifier rules.
 - [A cgroup-wide clear coupled supposedly independent registry tests](lessons/clear-scope-coupled-independent-tests.md) — An operation that clears an entire registry cannot be treated as removing one test object when several independent test cells share that registry.
 - [A partial compiler snapshot mixed two copies of its headers](lessons/partial-source-snapshot-mixed-headers.md) — Capturing the enclosing compiler tree repaired relative includes that mixed archived and live definitions.
 - [A rejected load retained its logs but lost the producer object](lessons/failed-producer-object-retention.md) — Failure-path retention now preserves actual producer inputs while the earlier missing object remains unavailable.
