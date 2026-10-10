@@ -6,6 +6,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Compilation and lifting
 
+- [Separate function extractions duplicated shared source state](lessons/separate-extractions-duplicate-state.md) — Independently extracted per-CPU functions carried duplicate definitions before the host control could link.
 - [An unlocked bit update needed its original carry result](lessons/unlocked-bit-carry-contract.md) — Neither void unlocked operations nor result-bearing locked operations preserved the source contract.
 - [A bounded stack index became a prohibited pointer OR](lessons/bpf-stack-index-or-selection.md) — Backend address selection made the no-atomic control fail before it could test the barrier.
 - [Checked multiplication acquired a wide libcall after IR lowering](lessons/backend-overflow-libcalls.md) — Backend expansion of a narrow overflow intrinsic needed faithful two-result lowering before code generation. LLVM BPF expanded scalar overflow intrinsics after the pass for explicit wide operations had run.
@@ -338,6 +339,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Infrastructure
 
+- [A host control exited before receiving its required IR input](lessons/test-runner-required-input.md) — A missing runtime argument stopped the diagnostic before it checked the compiler property.
 - [Kernel notices interrupted structured guest records](lessons/interleaved-serial-records.md) — Exact parsing reconstruction retained all cases while compressed raw console output and clock warnings stayed unchanged.
 - [A native compiler crashed while building the workload environment](lessons/compiler-crash-before-workload.md) — An internal compiler error during environment setup prevents the workload and its oracle from executing.
 - [A fixed header count rejected the compiler's complete catalog](lessons/catalog-header-count-assumption.md) — An obsolete eleven-header assertion failed while the C++ emitter produced twenty-two checked descriptions.

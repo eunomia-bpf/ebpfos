@@ -1,0 +1,27 @@
+# A host control exited before receiving its required IR input
+
+A built test executable can stop during argument validation without exercising the compiler property under study. Treating that exit as a lowering result confuses missing orchestration input with a product failure.
+
+## What happened
+
+On 2026-10-10 [f187c14e](https://github.com/eunomia-bpf/ebpfos/commit/f187c14e) records the U array-analysis removal initially invoking `test_percpu_arguments` without its required IR argument. It exited 2 before any checks. The corrected invocation passes the selected canonical functions explicitly. Both attempts remain in `results/u-percpu-retirement-20261010.tar.gz`; [the frozen U report](https://github.com/eunomia-bpf/ebpfos/blob/f187c14e/experiments/u-imports/STATUS.md) labels the missing-argument setup failure separately from its seven passing host controls/1,436 checks.
+
+## Root cause
+
+The invocation omitted a required runtime input, rather than losing a fixture from a snapshot or failing to compile the executable. The argument-validation exit supplies no evidence about the retired array analysis or the unchanged source CPU selections.
+
+## Options and trade-offs
+
+Passing the documented selected IR input costs a small orchestration correction and exercises the intended property. Supplying an arbitrary default could test the wrong source; bypassing usage validation would hide the missing input. Rebuilding a working executable or relaxing stock checks cannot fix this invocation. Linux behavior, verifier admission and kernel performance are unaffected. [Design Measurement](../design.md) requires that compiler and execution results correspond to the source actually tested.
+
+## Decision and rule location
+
+The recorded runner passes its required input explicitly. [AGENTS.md Execution evidence](../../AGENTS.md) owns honest setup versus execution claims; [Implementation](../implementation.md) retains the per-CPU blocker. This host correction adds no admission rule.
+
+## Notice it early
+
+Check usage output and required arguments before interpreting a nonzero exit. Record which checks began and keep the failed invocation alongside the corrected command and selected inputs.
+
+## Related lessons
+
+[Runtime fixtures in snapshots](test-snapshot-runtime-fixtures.md), [missing check command](missing-check-command.md), [target triple before a pass](target-triple-before-specific-pass.md), [duplicate extracted state](separate-extractions-duplicate-state.md).
