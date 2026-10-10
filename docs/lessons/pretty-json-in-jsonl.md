@@ -1,0 +1,23 @@
+# Pretty-printed JSON objects violated the line-record format
+
+A parser that accepts a stream of JSON values can hide a writer’s violation of a one-object-per-line contract. The strict downstream consumer then fails after expensive execution has completed.
+
+## What happened
+
+The [2026-07-27 formal-v2 report](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-27-agent-workspace-rq2-formal-v2-analysis-failure.md) records all twenty KVM boots and workload checks completing before analysis failed on launch-order.jsonl line one. jq -n emitted multi-line objects and jq -s accepted them; the line parser rejected them. The writer changed to jq -c -n and validated two lines per block. Raw `results/experiments/agent-workspace-rq2/20260727T-agent-workspace-rq2-formal-v2/`; it remained a failed analysis, not a performance verdict.
+
+## Root cause
+
+The finalizer validated JSON syntax with different record boundaries from the consumer.
+
+## Options and trade-offs
+
+Compact line records permit streaming with modest effort. A whole-document format can also work if every consumer agrees, at different memory/processing cost. Editing old raw output to manufacture a pass obscures the actual run; repairing the writer and reanalyzing/repeating affected evidence preserves scope. This is orchestration failure, not Linux, verifier or performance failure.
+
+## Decision and rule location
+
+[AGENTS.md Execution evidence](../../AGENTS.md) and [design Measurement](../design.md) require the claimed operation to be observed. The historical namei route was retired; its diagnostic is not stock compilation or general replacement evidence.
+
+## Notice it early
+
+Round-trip output through the actual downstream parser on a small complete fixture. Check record boundaries as well as JSON syntax.

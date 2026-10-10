@@ -203,6 +203,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Measurement
 
+- [Coarse CPU ticks and pending releases mismeasured daemon work](lessons/daemon-resource-window.md) — A short resource window can miss a daemon’s CPU time in coarse process ticks, omit callbacks and exclude deferred releases.
+- [The analyzer required states the workload never forced readers to see](lessons/scheduled-state-coverage.md) — A finite history can be complete and correct yet miss the state classes needed by its experiment.
 - [A clean workload oracle coexisted with unresolved sanitizer races](lessons/sanitizer-window-versus-report-attribution.md) — A race detector’s sampling window and retained report completeness determine what can be attributed.
 - [Concurrent lookup did not demonstrate survival of an old borrowed path](lessons/borrowed-target-overlap-oracle.md) — A lookup occurring during registry removal may correctly return ENOENT.
 - [Moving a cold frame did not reduce this verifier's proof work](lessons/px2-cold-outlining-proof-work.md) — Outlining shrank the worker frame while retaining proof states and increasing total JIT text.
@@ -272,6 +274,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Infrastructure
 
+- [Pretty-printed JSON objects violated the line-record format](lessons/pretty-json-in-jsonl.md) — A parser that accepts a stream of JSON values can hide a writer’s violation of a one-object-per-line contract.
 - [A faster workload overwhelmed its complete-history capture](lessons/unbounded-evidence-capture.md) — A fixed-duration workload with per-operation logging generates evidence at machine speed.
 - [An installed tool lacked the required checkpoint feature](lessons/tool-presence-without-required-feature.md) — Finding a program and accepting its help-command exit status do not prove that the requested subcommand or runtime feature exists.
 - [A workspace bind mount concealed missing image inputs](lessons/container-bind-mount-hidden-inputs.md) — A container that succeeds with the source checkout mounted can still lack the files required to run as its built image.
