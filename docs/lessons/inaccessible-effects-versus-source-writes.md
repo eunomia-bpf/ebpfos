@@ -76,3 +76,12 @@ count removed.
 [read-only aliases are not immutable](read-only-alias-not-immutable.md),
 [operand footprints versus effects](operand-footprint-not-call-effects.md),
 [static call bindings](static-call-bindings.md).
+
+## Earlier following-read occurrence
+
+The saved [LOCK byte-mask record/CSVs](../history/data/p-byte-following-20261009.tar.gz.md)
+also reports an initial family blocked by an intervening `llvm.assume` with
+inaccessible memory effects. Its historical ordinary-memory write check was
+corrected while retaining execution-transfer checks. This was a following-read
+lowering condition, distinct from SC's callback-writer inventory; neither
+context grants pointer authority or a per-rule whole-image admission delta.
