@@ -1,39 +1,13 @@
-# px3-bzhi-index-domain-20261010-01
+# BZHI index width versus a shifted mask
 
-Recorded 2026-10-10 from `results/px3-bzhi-index-domain-20261010-01`. Run date 2026-10-10 (name); lane PX3. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/px3-bzhi-index-domain-20261010-01/`. A native GCC 13.3.0 module executes BMI2 BZHI and an actual SHLX/NOT/AND sequence in a four-vCPU KVM guest, Linux 7.1.8-00269-gb809cfaaf37b-dirty #63. The saved CPU setup checks BMI2 and SAHF support; native task cases are pinned/preemption-disabled and paired hard-timer cases record actual hard-IRQ context.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is px3 bzhi index domain 20261010 01. The commands, tables and diagnostics below define the recoverable scope.
+The [case extract](px3-bzhi-index-domain-20261010-01.cases.csv) preserves 32/64-bit widths, source patterns, high count bits, operand-width boundaries and low-byte wraparound, plus returned registers and flag masks. BZHI uses the low byte of the index: an index outside operand width preserves the source and sets carry. The folded sequence masks its shift count to the operand width, then constructs a different mask; final AND also clears carry. Saved cases show different results and cases where results agree while defined flags differ. BZHI parity/auxiliary flags are excluded from its oracle; undefined flags cannot repair a mismatch in defined state. Source/count registers and returned execution context agree with their controls.
 
-Recorded command/input/tool observations:
+The [terminal verdict](px3-bzhi-index-domain-20261010-01.verdict.csv) reports the intended discriminating cases without workload errors or timeout. The [original extracts](INDEX.md) preserve setup and build observations. Elapsed values include instrumentation and instruction-sequence dispatch; hard-timer waiting is a separate interval, not instruction latency.
 
-- `px3-bzhi-index-domain-20261010-01/linux-console.log.gz`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
-- `px3-bzhi-index-domain-20261010-01/guest-logs.tar.gz:kernel.log`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+Current assessment: that unconditional shifted-mask substitution is not equivalent across the measured index domain or when defined flags are observed. A compiler needs the correct index semantics and flag lowering or justified source preconditions. This is native instruction evidence, with no compiler repair, BPF admission or WK gain. The [lesson](../../lessons/bzhi-index-domain-and-defined-flags.md) records the lowering trap.
 
-Observed results (source statements, including failed attempts):
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
-- `px3-bzhi-index-domain-20261010-01/audit-summary.json.gz`: totals.failures=0
-- `px3-bzhi-index-domain-20261010-01/probe-disassembly.log.gz`: cff: R_X86_64_PLT32	__stack_chk_fail-0x4
-- `px3-bzhi-index-domain-20261010-01/linux-summary.txt.gz`: PX3_EXIT=0
-- `px3-bzhi-index-domain-20261010-01/audit-summary.json.gz`: totals.cases=576
-- `px3-bzhi-index-domain-20261010-01/audit-summary.json.gz`: totals.interrupts=288
-- `px3-bzhi-index-domain-20261010-01/guest-logs.tar.gz:kernel.log`: [    2.255645] PX3_BZHI_CASE context=1 width=64 mode=5 index_slot=11 trial=1 task_cpu=1 task_pc=1 cpu=1 pc=65537 hard=65536 irq_disabled=1 pf_disabled=0 cpu_after=1 pc_after=65537 hard_after=65536 irq_after=1 pf_after=0 initial=16053920542468888184 source_input=1 count_input=1311768467463733760 index_byte=0 shift_count=0 source_output=1 folded_source_output=1 count_output=1311768467463733760 folded_count_output=1311768467463733760 initial_arithmetic=64 armed_arithmetic=64 folded_armed=64 output=0 folded_output=0 returned_arithmetic=68 folded_arithmetic=68 expected_output=0 folded_expected_output=0 expected_arithmetic=64 folded_expec
-- `px3-bzhi-index-domain-20261010-01/guest-logs.tar.gz:kernel.log`: [    2.255653] PX3_BZHI_RESULT cases=576 interrupts=288 values_different=184 flags_different=288 same_value_flags_different=104 out_of_width_cases=288 failures=0
-- `px3-bzhi-index-domain-20261010-01/guest-logs.tar.gz:kernel.log`: [    2.256190] busybox (73) used greatest stack depth: 13800 bytes left
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 14 regular files and read 10 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-CSV extracts: [px3-bzhi-index-domain-20261010-01.001.csv](px3-bzhi-index-domain-20261010-01.001.csv), [px3-bzhi-index-domain-20261010-01.002.csv](px3-bzhi-index-domain-20261010-01.002.csv), [px3-bzhi-index-domain-20261010-01.003.csv](px3-bzhi-index-domain-20261010-01.003.csv), [px3-bzhi-index-domain-20261010-01.004.csv](px3-bzhi-index-domain-20261010-01.004.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
