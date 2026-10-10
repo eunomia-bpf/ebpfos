@@ -1207,6 +1207,23 @@ public:
           // OUT changes no source register; both preserve source flags.
           continue;
         }
+        if (unsigned bits=streamingStoreWidth(opcode)) {
+          if (inst.getNumOperands()!=6 || !inst.getOperand(5).isReg())
+            return fail("unsupported non-temporal store operands");
+          unsigned descriptor=koperation_data::descriptorId(*function.getParent(),
+              "ntstore"+std::to_string(bits));
+          if (!descriptor) return fail(Twine("missing KOperation descriptor: ")+opcode);
+          Value *address=memoryAddress(inst,0,bits/8,true);
+          Value *value=read(inst.getOperand(5).getReg());
+          if (!address || !value || !value->getType()->isIntegerTy(bits)) return fail(error);
+          auto *result=cast<ExtractValueInst>(koperation_data::emitKoperation(builder,descriptor,
+              descriptor,{builder.CreateZExtOrTrunc(value,builder.getInt64Ty()),
+                          builder.CreateIntToPtr(address,builder.getPtrTy())},64,true));
+          ebpfos::describeKoperationMemory(*cast<CallInst>(result->getAggregateOperand()),1,bits/8,true);
+          // MOVNTI changes neither registers nor flags. Keep ordering at the
+          // source's fence; a normal IR store loses its non-temporal effect.
+          continue;
+        }
         if (unsigned bits=stringPortWidth(opcode)) {
           bool input=opcode.starts_with("INS"),repeat=prefixes==decoder.repeatPrefix;
           if (inst.getNumOperands()!=(input?1U:2U) ||

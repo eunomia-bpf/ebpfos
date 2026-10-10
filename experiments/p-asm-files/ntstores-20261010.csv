@@ -1,0 +1,140 @@
+kind,subject,verdict,value,detail
+scoped_compile,baseline/__memcpy_flushcache,false,,error: unlowered x86 assembly: opcode=MOV64rm; instruction or operand lowering required in __memcpy_flushcache
+scoped_compile,candidate/__memcpy_flushcache,true,172,
+scoped_load,__memcpy_flushcache,libbpf_failure,-2,libbpf: failed to find BTF for extern 'boot_cpu_data': -2
+all_assembly_count,selected,observed,120,
+all_assembly_count,lifted,observed,34,
+all_assembly_count,assembly_aliases,observed,47,
+all_assembly_count,unavailable,observed,39,
+all_assembly_count,caller_variants,observed,1,
+all_assembly_count,native_inline_register_sites,observed,79,
+assembly_function,copy_mc_enhanced_fast_string,unavailable,False,function reads incoming state not bound by its caller ABI: unbound.register.2
+assembly_function,__switch_to_asm,unavailable,False,function reads incoming state not bound by its caller ABI: unbound.register.4
+assembly_function,blake2s_compress_avx512,lifted,True,
+assembly_function,blake2s_compress_ssse3,lifted,True,
+assembly_function,asm_load_gs_index,unavailable,False,"exception recovery required at offset 3: type/data 1, fixup section .entry.text offset 5196"
+assembly_function,ibt_selftest,unavailable,False,symbolic data relocation requires typed data binding
+assembly_function,int3_selftest_asm,unavailable,False,unsupported opcode (semantics or KOperation required): INT3
+assembly_function,copy_to_nontemporal,lifted,True,
+assembly_function,csum_partial_copy_generic,lifted,True,
+assembly_function,asm_acpi_mp_play_dead,unavailable,False,unresolved external/indirect branch: 
+assembly_function,rdmsr_safe_regs,lifted,True,
+assembly_function,wrmsr_safe_regs,lifted,True,
+assembly_function,__memcpy,lifted,True,
+assembly_function,__pi_startup_64_load_idt,unavailable,False,non-general-purpose memory base requires typed data binding
+assembly_function,copy_page,lifted,True,
+assembly_function,sha256_ni_finup2x,unavailable,False,indexed local memory access lacks a proved frame bound at pc.2042
+assembly_function,sha256_ni_transform,lifted,True,
+assembly_function,sha256_transform_avx,lifted,True,
+assembly_function,sha256_transform_rorx,lifted,True,
+assembly_function,sha256_transform_ssse3,lifted,True,
+assembly_function,write_ibpb,unavailable,False,symbolic data relocation requires typed data binding
+assembly_function,__WARN_trap,unavailable,False,unsupported declared ABI
+assembly_function,__clear_pages_unrolled,lifted,True,
+assembly_function,__fentry__,lifted,True,
+assembly_function,__get_user_1,unavailable,False,unsupported opcode (semantics or KOperation required): STAC
+assembly_function,__get_user_2,unavailable,False,unsupported opcode (semantics or KOperation required): STAC
+assembly_function,__get_user_4,unavailable,False,unsupported opcode (semantics or KOperation required): STAC
+assembly_function,__get_user_8,unavailable,False,unsupported opcode (semantics or KOperation required): STAC
+assembly_function,__get_user_nocheck_1,unavailable,False,unsupported opcode (semantics or KOperation required): STAC
+assembly_function,__get_user_nocheck_2,unavailable,False,no observed caller ABI
+assembly_function,__get_user_nocheck_4,unavailable,False,unsupported opcode (semantics or KOperation required): STAC
+assembly_function,__get_user_nocheck_8,unavailable,False,unsupported opcode (semantics or KOperation required): STAC
+assembly_function,__memmove,lifted,True,
+assembly_function,__memset,lifted,True,
+assembly_function,__pi___startup_64,unavailable,False,no observed caller ABI
+assembly_function,__pi_memcpy,lifted,True,
+assembly_function,__pi_memset,lifted,True,
+assembly_function,__pi_startup_64_setup_gdt_idt,unavailable,False,no observed caller ABI
+assembly_function,__put_user_1,unavailable,False,unsupported opcode (semantics or KOperation required): STAC
+assembly_function,__put_user_2,unavailable,False,unsupported opcode (semantics or KOperation required): STAC
+assembly_function,__put_user_4,unavailable,False,unsupported opcode (semantics or KOperation required): STAC
+assembly_function,__put_user_8,unavailable,False,incompatible single-call register ABIs
+assembly_function,__put_user_nocheck_1,unavailable,False,no observed caller ABI
+assembly_function,__put_user_nocheck_2,unavailable,False,no observed caller ABI
+assembly_function,__put_user_nocheck_4,unavailable,False,unsupported opcode (semantics or KOperation required): STAC
+assembly_function,__put_user_nocheck_8,unavailable,False,incompatible single-call register ABIs
+assembly_function,__static_call_return,lifted,True,
+assembly_function,__sw_hweight32,lifted,True,
+assembly_function,__sw_hweight64,lifted,True,
+assembly_function,arch_bpf_timed_may_goto,unavailable,False,local frame call requires stack argument and escape analysis
+assembly_function,clear_bhb_loop,unavailable,False,call requires a linked scalar C register ABI
+assembly_function,compat_sys_epoll_pwait,assembly alias,False,alias requires prototype-compatible linking to existing IR body
+assembly_function,compat_sys_epoll_pwait2,assembly alias,False,alias requires prototype-compatible linking to existing IR body
+assembly_function,compat_sys_fadvise64_64,assembly alias,False,alias requires prototype-compatible linking to existing IR body
+assembly_function,compat_sys_fanotify_mark,assembly alias,False,alias requires prototype-compatible linking to existing IR body
+assembly_function,compat_sys_get_robust_list,assembly alias,False,alias requires prototype-compatible linking to existing IR body
+assembly_function,compat_sys_getitimer,assembly alias,False,alias requires prototype-compatible linking to existing IR body
+assembly_function,compat_sys_getsockopt,assembly alias,False,alias requires prototype-compatible linking to existing IR body
+assembly_function,compat_sys_io_pgetevents,assembly alias,False,alias requires prototype-compatible linking to existing IR body
+assembly_function,compat_sys_io_pgetevents_time64,assembly alias,False,alias requires prototype-compatible linking to existing IR body
+assembly_function,compat_sys_io_setup,assembly alias,False,alias requires prototype-compatible linking to existing IR body
+assembly_function,compat_sys_io_submit,assembly alias,False,alias requires prototype-compatible linking to existing IR body
+assembly_function,compat_sys_ipc,assembly alias,False,alias requires prototype-compatible linking to existing IR body
+assembly_function,compat_sys_kexec_load,assembly alias,False,alias requires prototype-compatible linking to existing IR body
+assembly_function,compat_sys_keyctl,assembly alias,False,alias requires prototype-compatible linking to existing IR body
+assembly_function,compat_sys_mq_getsetattr,assembly alias,False,alias requires prototype-compatible linking to existing IR body
+assembly_function,compat_sys_mq_notify,assembly alias,False,alias requires prototype-compatible linking to existing IR body
+assembly_function,compat_sys_mq_open,assembly alias,False,alias requires prototype-compatible linking to existing IR body
+assembly_function,compat_sys_msgctl,assembly alias,False,alias requires prototype-compatible linking to existing IR body
+assembly_function,compat_sys_msgrcv,assembly alias,False,alias requires prototype-compatible linking to existing IR body
+assembly_function,compat_sys_msgsnd,assembly alias,False,alias requires prototype-compatible linking to existing IR body
+assembly_function,compat_sys_old_msgctl,assembly alias,False,alias requires prototype-compatible linking to existing IR body
+assembly_function,compat_sys_old_semctl,assembly alias,False,alias requires prototype-compatible linking to existing IR body
+assembly_function,compat_sys_old_shmctl,assembly alias,False,alias requires prototype-compatible linking to existing IR body
+assembly_function,compat_sys_open_by_handle_at,assembly alias,False,alias requires prototype-compatible linking to existing IR body
+assembly_function,compat_sys_ppoll_time32,assembly alias,False,alias requires prototype-compatible linking to existing IR body
+assembly_function,compat_sys_process_vm_readv,assembly alias,False,alias requires prototype-compatible linking to existing IR body
+assembly_function,compat_sys_process_vm_writev,assembly alias,False,alias requires prototype-compatible linking to existing IR body
+assembly_function,compat_sys_pselect6_time32,assembly alias,False,alias requires prototype-compatible linking to existing IR body
+assembly_function,compat_sys_recv,assembly alias,False,alias requires prototype-compatible linking to existing IR body
+assembly_function,compat_sys_recvfrom,assembly alias,False,alias requires prototype-compatible linking to existing IR body
+assembly_function,compat_sys_recvmmsg_time32,assembly alias,False,alias requires prototype-compatible linking to existing IR body
+assembly_function,compat_sys_recvmmsg_time64,assembly alias,False,alias requires prototype-compatible linking to existing IR body
+assembly_function,compat_sys_recvmsg,assembly alias,False,alias requires prototype-compatible linking to existing IR body
+assembly_function,compat_sys_rt_sigtimedwait_time32,assembly alias,False,alias requires prototype-compatible linking to existing IR body
+assembly_function,compat_sys_s390_ipc,assembly alias,False,alias requires prototype-compatible linking to existing IR body
+assembly_function,compat_sys_semctl,assembly alias,False,alias requires prototype-compatible linking to existing IR body
+assembly_function,compat_sys_sendmmsg,assembly alias,False,alias requires prototype-compatible linking to existing IR body
+assembly_function,compat_sys_sendmsg,assembly alias,False,alias requires prototype-compatible linking to existing IR body
+assembly_function,compat_sys_set_robust_list,assembly alias,False,alias requires prototype-compatible linking to existing IR body
+assembly_function,compat_sys_setitimer,assembly alias,False,alias requires prototype-compatible linking to existing IR body
+assembly_function,compat_sys_setsockopt,assembly alias,False,alias requires prototype-compatible linking to existing IR body
+assembly_function,compat_sys_shmat,assembly alias,False,alias requires prototype-compatible linking to existing IR body
+assembly_function,compat_sys_shmctl,assembly alias,False,alias requires prototype-compatible linking to existing IR body
+assembly_function,compat_sys_signalfd,assembly alias,False,alias requires prototype-compatible linking to existing IR body
+assembly_function,compat_sys_signalfd4,assembly alias,False,alias requires prototype-compatible linking to existing IR body
+assembly_function,compat_sys_socketcall,assembly alias,False,alias requires prototype-compatible linking to existing IR body
+assembly_function,compat_sys_timer_create,assembly alias,False,alias requires prototype-compatible linking to existing IR body
+assembly_function,copy_page_regs,lifted,True,
+assembly_function,ftrace_caller,unavailable,False,symbolic data relocation requires typed data binding
+assembly_function,ftrace_regs_caller,unavailable,False,symbolic data relocation requires typed data binding
+assembly_function,ftrace_stub,lifted,True,
+assembly_function,ftrace_stub_direct_tramp,unavailable,False,no observed caller ABI
+assembly_function,ftrace_stub_graph,lifted,True,
+assembly_function,int3_selftest_callee,lifted,True,
+assembly_function,memcpy,lifted,True,
+assembly_function,memcpy_orig,lifted,True,
+assembly_function,memmove,lifted,True,
+assembly_function,memset,lifted,True,
+assembly_function,memset_orig,lifted,True,
+assembly_function,native_save_fl,unavailable,False,no observed caller ABI
+assembly_function,nop_func,lifted,True,
+assembly_function,preempt_schedule_notrace_thunk,lifted,True,
+assembly_function,preempt_schedule_thunk,lifted,True,
+assembly_function,rep_movs_alternative,unavailable,False,"exception recovery required at offset 97: type/data 3, fixup section .text offset 107"
+assembly_function,rep_stos_alternative,lifted,True,
+assembly_function,sev_verify_cbit,unavailable,False,no observed caller ABI
+assembly_function,this_cpu_cmpxchg16b_emu,unavailable,False,no observed caller ABI
+assembly_function,verify_cpu,unavailable,False,no observed caller ABI
+assembly_function,warn_thunk_thunk,unavailable,False,no observed caller ABI
+all_assembly_delta,lost_definitions,observed,0,
+all_assembly_delta,gained_definitions,observed,0,
+differential,native_vs_bpf,matched,1024,"MOVNTI32/64; unaligned buffers, guards, input registers and CF/ZF/SF/OF/PF; source SFENCE retained"
+stock_load,admission,admitted,828,
+stock_load,admission-null,rejected,3,Possibly NULL pointer passed to trusted arg1
+stock_load,admission-bounds,rejected,4,"invalid access to map value, value_size=32 off=25 size=8"
+host_controls,ordinary_ntstore,passed,8,"four address/width positives; missing descriptor, LOCK, GS and 32-bit address negatives"
+host_tests,protected_stores,passed,3,
+host_tests,fault_rep,passed,2,
+family_baseline,old_emitter,not_compiled,0,TEST64rr first-site diagnostic; missing MOVNTI emitter within the sequence
