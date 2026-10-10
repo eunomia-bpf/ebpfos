@@ -2,6 +2,24 @@
 
 Repeated timing samples from one loaded program can understate variation relevant to loading and replacing components. Copies of identical BPF code can reverse a comparison even when each copy has a narrow timing spread.
 
+Read first: equal ELF bytes, verifier work or code size cannot choose a general
+performance winner, and a stable sign within one loaded copy can disagree
+with another copy. Measure the actual placed code and resources, pair trials,
+retain all samples and separate hardware cycles from TSC ticks. Descriptive
+quartiles are not confidence intervals; final snapshots do not observe every
+intermediate operation. The controls below establish no universal argument
+order, isolated CPU cause or whole-kernel speed claim.
+
+The original resident-copy comparison follows. Related controls are retained
+in this file with their complete evidence and trade-offs:
+
+- [Workload and step-size variation](#px2-argument-order-cycles-vary-with-work).
+- [Reversed windows with fixed code](#px2-window-reversal-does-not-select-argument-order).
+- [Repeated loads with separate maps](#px2-repeated-loads-change-argument-cost).
+- [Repeated loads with one shared map](#px2-shared-data-does-not-remove-load-variation).
+- [Two phases without reloading](#px2-retained-load-ranking-across-phases).
+- [Reversed group order](#px2-group-reversal-does-not-select-argument-order).
+
 ## What happened
 
 [7bc1f721](https://github.com/eunomia-bpf/ebpfos/commit/7bc1f721), the [JIT load-placement prototype](../../experiments/proto/jit-load-placement/README.md),

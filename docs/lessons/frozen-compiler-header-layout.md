@@ -2,6 +2,13 @@
 
 A compiler snapshot must preserve both its committed dependencies and their relative directory layout. Headers left by a previous build can hide an incomplete snapshot or override the intended revision.
 
+An archive that resolves omitted relative includes through the live checkout
+has the same incomplete-dependency problem: [mixed archived/live headers](#partial-source-snapshot-mixed-headers)
+produced real redefinitions. Keep the selected include graph together and
+report cold preparation separately from Linux compilation or stock admission.
+The original records below retain missing-header, layout and mixed-tree
+failures; an unexplained retry remains unexplained.
+
 ## What happened
 
 SC's 2026-10-10 [34b00807 host control](https://github.com/eunomia-bpf/ebpfos/commit/34b00807de487d19cadf1e92c2e9ab71965c60bf)
