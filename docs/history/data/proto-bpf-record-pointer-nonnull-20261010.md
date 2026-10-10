@@ -13,3 +13,9 @@ This remains a bounded stock-interface diagnostic, with no generic arbitrary-poi
 Earlier observation extracts: [proto-bpf-record-pointer-nonnull-20261010.001.csv](proto-bpf-record-pointer-nonnull-20261010.001.csv).
 
 Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+
+Published related evidence: [admission.csv](../../../experiments/proto/bpf-record-pointer-nonnull/admission.csv).
+
+Published related evidence: [execution.csv](../../../experiments/proto/bpf-record-pointer-nonnull/execution.csv).
+
+Published related evidence: [px2-global-record-pointer-needs-nonnull-contract.md](../../lessons/px2-global-record-pointer-needs-nonnull-contract.md).

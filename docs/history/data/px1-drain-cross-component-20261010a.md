@@ -11,3 +11,5 @@ All unrelated late callers remain blocked through observation until reopening. T
 Earlier observation extracts: [px1-drain-cross-component-20261010a.001.csv](px1-drain-cross-component-20261010a.001.csv).
 
 Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+
+Published related evidence: [measurements.csv](../../../experiments/proto/drain-cross-component/measurements.csv).

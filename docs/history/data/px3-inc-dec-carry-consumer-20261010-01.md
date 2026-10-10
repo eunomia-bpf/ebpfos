@@ -15,3 +15,5 @@ Reader inspection version: 9.
 Table format revision: 2.
 
 CSV extracts: [px3-inc-dec-carry-consumer-20261010-01.001.csv](px3-inc-dec-carry-consumer-20261010-01.001.csv), [px3-inc-dec-carry-consumer-20261010-01.002.csv](px3-inc-dec-carry-consumer-20261010-01.002.csv).
+
+Published related evidence: [measurements.csv](../../../experiments/proto/inc-dec-carry-consumer/measurements.csv).

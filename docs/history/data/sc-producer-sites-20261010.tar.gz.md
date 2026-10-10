@@ -19,3 +19,7 @@ Extraction limitations (current raw availability is recorded in the inventory):
 - sc-producer-sites-20261010/controls.csv: no unambiguous named header; cells retained by position, column meanings need review
 
 CSV extracts: [sc-producer-sites-20261010.tar.gz.001.csv](sc-producer-sites-20261010.tar.gz.001.csv).
+
+Published related evidence: [PRIORITY.md](../../../experiments/sc-static-calls/PRIORITY.md).
+
+Published related evidence: [priority-110731.csv](../../../experiments/sc-static-calls/priority-110731.csv).
