@@ -28,6 +28,8 @@ On October 5 S’s unused-pointer contract comparison rebuilt and tested the nin
 
 On October 1 U’s inventory at `results/u-imports-repro-20261001/` differed from its earlier guest objects at `results/u-imports-20261001/`: a concurrent architecture-port edit changed pipe’s mutex-initializer import between runs. The guest admitted the pointer-free `round_pipe_size` control, while eventfd, pipe, brd and dummy probes stopped on unresolved sections or imports. The later same-day status distinguishes 149 import occurrences/117 names before the concurrent changes from 172/123 in `results/u-imports-final-20261001/`. Those inventory counts describe candidate imports, not newly admitted or executing components. [October 1 whole U README](https://github.com/eunomia-bpf/ebpfos/blob/12078e06/experiments/u-imports/README.md), [later same-day status](https://github.com/eunomia-bpf/ebpfos/blob/2e82eb01/experiments/u-imports/STATUS.md).
 
+On October 6 the 6531 scalar-write round found its shared ABI dictionary overwritten by the newer e8e round. U stopped the partial build and discarded its objects. The final build reused the completed extraction but regenerated a private dictionary from 6531 BTF with the frozen C++ ABI pass and rebuilt all final objects. Raw diagnostics and final evidence: `results/u-argument-writes-6531-20261006.tar.gz`. The final 824-object run kept 24 admissions; its 33 additional objects came from applying earlier ABI fallback work to the complete cohort. Neither the overwritten attempt nor the dictionary repair supplies an isolated compiler-rule gain. [Whole scalar-write report](https://github.com/eunomia-bpf/ebpfos/blob/3206638d/experiments/u-imports/ARGUMENT-WRITES-6531.md), [3206638d](https://github.com/eunomia-bpf/ebpfos/commit/3206638d).
+
 ## Root cause
 
 Inference: shared names and totals concealed changed experiment inputs. More observed calls can come from a different measurement window, not improved code.
@@ -35,6 +37,8 @@ Inference: shared names and totals concealed changed experiment inputs. More obs
 This recurrence mismatched report input scope with the already executed provider subset. It did not establish a guest failure or a new full-cohort admission result. The report identifies the wrong table directly; why that table was selected is unestablished. [Whole S subset report](https://github.com/eunomia-bpf/ebpfos/blob/8975dffb/experiments/s-composed-perf/README.md#unused-pointer-contracts-on-the-matching-busybox-image-2026-10-05), [8975dffb](https://github.com/eunomia-bpf/ebpfos/commit/8975dffb).
 
 The inventory and guest probe consumed different source-derived objects because architecture changes landed between them. The report names the changed pipe import; the later total movement includes other input changes and does not isolate that one edit. [October 1 whole U README](https://github.com/eunomia-bpf/ebpfos/blob/12078e06/experiments/u-imports/README.md), [later same-day status](https://github.com/eunomia-bpf/ebpfos/blob/2e82eb01/experiments/u-imports/STATUS.md).
+
+A generated ABI input was mutable shared output consumed by builds for different pins. The report directly identifies the later overwrite; no unseen bad object execution is asserted because the partial build was stopped. [Whole scalar-write report](https://github.com/eunomia-bpf/ebpfos/blob/3206638d/experiments/u-imports/ARGUMENT-WRITES-6531.md), [3206638d](https://github.com/eunomia-bpf/ebpfos/commit/3206638d).
 
 ## Options and trade-offs
 
@@ -46,6 +50,8 @@ Replaying the reporter over the matching filtered load table costs little and re
 
 Retaining the earlier guest objects’ scope and naming the later inventory costs reporting effort and avoids assigning execution to untested objects. A matching rebuild and guest retry can test the newer objects but consumes shared compilation/load resources; merely replacing old inventory totals cannot do so. Preserving actual configured Linux layouts matters to typed imports and today’s compiled closures. Stock verification remains unchanged, and candidate-count growth measures neither runtime speed nor admission. [October 1 whole U README](https://github.com/eunomia-bpf/ebpfos/blob/12078e06/experiments/u-imports/README.md), [later same-day status](https://github.com/eunomia-bpf/ebpfos/blob/2e82eb01/experiments/u-imports/STATUS.md).
 
+A small private dictionary from the actual pin costs bounded generation/storage and preserves call and return layout without copying canonical IR/BTF/images. Reusing a mutable shared filename saves little but allows another producer to change ABI input mid-build. Keeping the interrupted objects would mix recipes; rebuilding them restores a consistent comparison at compiler effort. Stock checks and Linux ABI fidelity remain unchanged, and no runtime speed was measured for this repair. [Whole scalar-write report](https://github.com/eunomia-bpf/ebpfos/blob/3206638d/experiments/u-imports/ARGUMENT-WRITES-6531.md), [3206638d](https://github.com/eunomia-bpf/ebpfos/commit/3206638d).
+
 ## Decision and rule location
 
 [Design Measurement](../design.md) requires a full rerun for canonical changes; [AGENTS.md](../../AGENTS.md) requires real compiler/verifier identities.
@@ -54,6 +60,8 @@ The historical decision corrected the report input and kept subset and full-roun
 
 The historical report explicitly separates the earlier guest probe and later inventory; all four component paths remain unexecuted there. [Design Compilation and Measurement](../design.md) requires source-derived closures and honest scoped comparisons; [AGENTS.md](../../AGENTS.md) owns actual compiler/verifier reporting. [October 1 whole U README](https://github.com/eunomia-bpf/ebpfos/blob/12078e06/experiments/u-imports/README.md), [later same-day status](https://github.com/eunomia-bpf/ebpfos/blob/2e82eb01/experiments/u-imports/STATUS.md).
 
+The final recipe used the frozen C++ producer and a private matching-BTF dictionary; the interrupted attempt remained excluded. [Design Compilation and Measurement](../design.md) owns the real configured ABI and comparison scope; [AGENTS.md](../../AGENTS.md) owns preservation of concurrent work and truthful outcomes. This is an orchestration fix, not a product identity gate. [Whole scalar-write report](https://github.com/eunomia-bpf/ebpfos/blob/3206638d/experiments/u-imports/ARGUMENT-WRITES-6531.md), [3206638d](https://github.com/eunomia-bpf/ebpfos/commit/3206638d).
+
 ## Notice it early
 
 Check denominators, actual compiler/pass recipe, image/BTF and workload scope before subtracting counts. Label projections and combined changes.
@@ -61,6 +69,8 @@ Check denominators, actual compiler/pass recipe, image/BTF and workload scope be
 Compare the selected provider names with the rows consumed by the reporter before interpreting totals. A completed guest can remain valid when report generation fails; record the corrected replay separately from execution. [Whole S subset report](https://github.com/eunomia-bpf/ebpfos/blob/8975dffb/experiments/s-composed-perf/README.md#unused-pointer-contracts-on-the-matching-busybox-image-2026-10-05), [8975dffb](https://github.com/eunomia-bpf/ebpfos/commit/8975dffb).
 
 Record which built objects supplied the import inventory and which supplied the guest. A concurrent initializer change can alter undefined symbols even when the translation-unit names stay the same; compare the actual inputs before crediting later counts to an earlier probe. [October 1 whole U README](https://github.com/eunomia-bpf/ebpfos/blob/12078e06/experiments/u-imports/README.md), [later same-day status](https://github.com/eunomia-bpf/ebpfos/blob/2e82eb01/experiments/u-imports/STATUS.md).
+
+Check whether a generated ABI path is writable by another active pin before using it throughout a long build. Retain the observed overwrite and stop mixed builds; regenerate the small actual input and rebuild every dependent object needed by the comparison. [Whole scalar-write report](https://github.com/eunomia-bpf/ebpfos/blob/3206638d/experiments/u-imports/ARGUMENT-WRITES-6531.md), [3206638d](https://github.com/eunomia-bpf/ebpfos/commit/3206638d).
 
 ## Related lessons
 
