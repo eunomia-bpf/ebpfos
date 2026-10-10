@@ -47,3 +47,10 @@ build and checkpatch pass; initial fixture-split and pinned-header failures are
 retained as host diagnostics. Active `.build/u-nullable-store-*` directories
 are reused for the next memory-model step. Raw retires only after this analysis
 and extracts are pushed; its byte-verified archive will remain.
+
+Pushed evidence is now byte-verified in
+`results/u-typed-store-landing-20261010.tar.gz`: **146 files, 52,655,004 raw
+bytes, 7,121,197 compressed bytes**. [Inventory and archive hash](typed-store-landing-retention-20261010.csv).
+The loose directory is retired after this inventory/update is pushed. Canonical
+inputs are untouched; the two active build directories remain for continuing
+construction/publication and storage work, rather than a duplicate WK batch.
