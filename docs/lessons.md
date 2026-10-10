@@ -254,7 +254,8 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Verification model
 
-- [A typed store must preserve the verifier's read-side nonnull facts](lessons/typed-store-read-facts.md) — The failed candidate admitted NULL into a stock-never-NULL field despite correct destination and writer authority, so rollout stopped.
+- [A typed store must preserve the verifier's read-side nonnull facts](lessons/typed-store-read-facts.md) — Sharing stock reader facts rejects the earlier wrong NULL but leaves persistent publication unmodeled and rollout held.
+- [An absent configured field was not a verifier rejection](lessons/missing-fixture-prerequisite-not-verdict.md) — A missing source or BTF prerequisite supplied no verifier verdict and required an explicit untested row.
 
 - [An inserted offset ceiling lacked its source range argument](lessons/constant-ceiling-without-source-range.md) — A slab offset guard moved the reported verifier frontier without establishing the source bound that made its new condition redundant.
 - [Depending on a loop counter did not prove progress](lessons/ssa-dependence-versus-loop-progress.md) — Machine-operation identity and SSA dependence did not establish an increasing recurrence or a source trip bound.
