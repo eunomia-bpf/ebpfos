@@ -12,35 +12,19 @@ of 20,965; no exclusive U attribution. All-eBPF boot/BusyBox remains untested.
 | Retire per-variable CPU arrays; keep original Linux layout | **0 new functions; blocked.** Stock rejects the whole-DATASEC producer BTF. Removed the dormant array-selection analysis; no substitute representation. | Seven host controls pass **1,436 checks**; both compiler consumers build. No end-state execution claim. [Rule/control](../../docs/idioms/per-cpu-pointers.md). |
 | Existing frame-address lowering with matching L1 descriptors | **Pending WK.** Clean kernel pin `c8da94d59`, canonical configuration, image #32. Three affected core bodies compile; 104 RETURNADDR rows are candidates, not predicted admissions. | Four-vCPU KVM: two scalar observations admitted/executed; two dereferences rejected (`invalid mem access 'scalar'`). JIT contains each MOV. No source-PC differential claim. |
 
-## Regressions and next WK check
+## Open and next WK check
 
-The original **fourteen U loop/store regression bodies are restored**.
-Active `001808Z` has eight previously admitted GS bodies failing compilation.
-The ready checkpoint has eight offset rejections, the store loss restored
-above, and five **not checked** before their bodies. CPU losses need a sound
-memory model; arrays would change Linux addresses. The `show_stat` loss is
-repaired by the packet rule above; WK must measure admission in its next run.
-No full run, new loop probe or narrow memory contract was launched. The copy
-fix must apply before preparation expands the source memcpy; changing only
-the later BTF pass cannot recover the lost argument meaning.
+Fourteen U loop/store bodies restored. Active `001808Z`: eight former GS admissions fail compilation. Ready checkpoint: eight offset rejections, restored store loss above, five bodies unchecked. CPU losses need sound memory; arrays change Linux addresses. Packet rule repairs `show_stat` compilation; admission pending. Copy fix must precede preparation's memcpy expansion; later BTF repair cannot recover arguments.
 
-Of 106 active opcode failures, 104 report RETURNADDR (`opcode: 22`); the
-existing frame lowering needs descriptors absent from the canonical image.
-WK can select the verified matching image/BTF with
-`--kernel-build /workspaces/repository/.build/u-endstate-kernel`; fresh
-compilation is required. `stop_one_cpu`, `__kmalloc_cache_noprof` and
-`__kmalloc_cache_node_noprof` emit using frozen WK passes and this image BTF.
-The other two opcode rows also have call-ABI failures. No native replacement
-or new memory representation was added.
+106 opcode failures: 104 RETURNADDR (`opcode: 22`) lack canonical descriptors; two also fail ABI. WK needs fresh compilation with `--kernel-build /workspaces/repository/.build/u-endstate-kernel`. Frozen passes/matching BTF emit `stop_one_cpu`, `__kmalloc_cache_noprof`, `__kmalloc_cache_node_noprof`. No native replacement, new representation, full run, loop probe or narrow memory contract.
 
 Latest raw archives (`results/`): `u-frame-image-20261010.tar.gz`,
 **`u-copy-regression-20261010.tar.gz`**; earlier archives remain as cited.
-Summaries distinguish diagnostics, admission and execution.
+Diagnostics/admission/execution remain distinct.
 [Packet replay](replay-packet-lifetimes.py) changes one frozen pass.
 [Frame image control](../../tests/koperation-frame-image.cpp) is a descriptor
 smoke test; [copy control](../../tests/record-copy-regression/README.md) runs the
 actual body. Initial BTF failures and recovered serial transport are retained.
-Canonical assets stay in place;
-only the active L1 kernel build is retained.
+Canonical assets stay in place; active L1 build retained.
 
-[Earlier rounds and the incomplete `init_rt_rq` execution](../../docs/history/2026-10-10-u-imports-rounds.md#status).
+[Full report/earlier rounds](../../docs/history/2026-10-10-u-imports-rounds.md#copy-abi-report-before-condensation). [Audit](../../results/docs-cleanup-u-copy-abi-report-20261010.tar.gz).
