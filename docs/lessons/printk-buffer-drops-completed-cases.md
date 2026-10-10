@@ -95,5 +95,3 @@ without filling them from summary counters. [Retained loss row and complete repe
 
 [CMPXCHG16B results](cmpxchg16b-alignment-versus-comparison.md), [interleaved serial records](interleaved-serial-records.md),
 [bounded previews](bounded-log-previews.md), [verifier log capacity](px2-verifier-log-capacity.md).
-
-The [first BEXTR run](../history/data/px3-bextr-start-length-domain-20261010-01.md) exposes another logging boundary: native case messages terminate at the per-message limit, leaving inputs and returned registers/flags but omitting trailing error fields and timings. Its case CSV preserves only captured fields and marks the truncation; absent fields remain unknown. The aggregate terminal verdict is a separate observation, and later complete capture cannot retroactively fill this earlier run.
