@@ -23,6 +23,8 @@ On 2026-09-20 [120d3fd1](https://github.com/eunomia-bpf/ebpfos/commit/120d3fd1) 
 
 On 2026-09-21 [cdd75815](https://github.com/eunomia-bpf/ebpfos/commit/cdd7581535213823761bf57713342c06424bc99e) repaired a related attribution error in the old JIT compiler loader. It first loaded without a log and retried a failure with logging; the second syscall could replace the original `errno`. The patch saved `silent_load_errno` and `diagnostic_load_errno` separately, reset `log_true_size` for the retry, reported both errors with buffer/true sizes, and restored the original error before its terminal failure report. The source establishes the repair, but this commit gives no named error-pair control, raw run or new passing KVM result. Inference: diagnostic-buffer failure can mask the primary load failure, so preserving both is stronger than choosing one unexplained errno. No verifier proof budget was changed. A retry that actually loads still has its own admission outcome; the recorded error-preservation branch applies when both loads fail.
 
+The September 21 [BTF-support addition](https://github.com/eunomia-bpf/ebpfos/commit/1b38c3823ec3c48e81ffb16e0c54cb13b10da4e5) supplies another diagnostic distinction. BPF_BTF_LOAD uses the same mapped buffer as a later logged BPF_PROG_LOAD retry. The new path explicitly clears that buffer before the retry, explaining that a successful type dump can otherwise hide an early function-info refusal. Its source reports BTF-load failure separately and keeps the initial program load silent. This is an inspected new-path precaution, with no retained stale-buffer execution or claim that a previously published guest was misclassified. The [blanket BTF-input restriction](function-btf-versus-blanket-load-restrictions.md) is a separate interface defect; clearing a log does not repair it.
+
 The later [private-stack entry prototype](../../experiments/proto/private-stack-entry/README.md)
 reproduced this at much smaller proof work: a 99-instruction entry finished
 1,181 processed instructions but returned `ENOSPC` with a 1-MiB level-2
@@ -96,9 +98,13 @@ The output buffer filled during verbose verification, independently of the instr
 
 Source inspection of [cdd75815](https://github.com/eunomia-bpf/ebpfos/commit/cdd7581535213823761bf57713342c06424bc99e) also shows that failure printing stops duplicating the entire retained buffer after already printing the bounded tail: the terminal marker now references the tail. That reduces serial-drain effort without changing the program or verifier work. A tail preserves the observed terminal refusal at lower output cost but cannot recover earlier named-function checks; true log size and the complete saved data remain separate. Two actual syscalls also mean two attempts, not one verdict with a harmless formatting step. These trade-offs affect diagnostic attribution, not Linux semantics or measured runtime performance. [Observed two outcomes](https://github.com/eunomia-bpf/ebpfos/blob/4408fdf4bfd18f2c75cfa094abc7769adbcf209f/results/jit-call-result-traversal-65ff-diagnostic-kvm-20260921/diagnosis.txt).
 
+Inference from the [shared-buffer sequence](https://github.com/eunomia-bpf/ebpfos/blob/1b38c3823ec3c48e81ffb16e0c54cb13b10da4e5/cmd/ebpfos-upstream-jit-compiler.c): buffer contents name their producing syscall, not whichever operation most recently failed. An early refusal that writes no program-verifier text can leave an earlier BTF dump visible unless it is cleared. This source consequence does not establish that a stale dump occurred in a real run.
+
 ## Options and trade-offs
 
 Verbose logs preserve attribution but cost memory and can cause ENOSPC. A larger buffer or narrower log can suit a one-root performance control with setup effort; WK still requires all named global evidence. Do not raise verifier budgets or infer full load success from an earlier global success. Source semantics/performance measurements remain separate.
+
+Clearing the reused buffer costs a bounded memory write and keeps a no-output refusal distinguishable from an earlier type dump. Separate buffers simplify attribution at extra diagnostic-memory cost; preserving the successful BTF dump separately can retain preparation evidence. Clearing is appropriate between producers after retaining any needed earlier output, not a reason to discard the failed program's own diagnostic. None changes Linux effects, stock checks or measured runtime performance. No allocation/write-cost comparison was run. [Actual buffer consumers and terminal printer](https://github.com/eunomia-bpf/ebpfos/blob/1b38c3823ec3c48e81ffb16e0c54cb13b10da4e5/cmd/ebpfos-upstream-jit-compiler.c), [current honest execution scope](../../AGENTS.md#execution-evidence).
 
 ## Decision and rule location
 
@@ -111,6 +117,8 @@ The September repair preserved the primary and retry errors and reduced redundan
 ## Notice it early
 
 Record load errno and log capacity; distinguish buffer exhaustion from verifier rejection.
+
+Keep the successful type-load dump separate from each program-load attempt. A proposed diagnostic control seeds the buffer with recognizable BTF text, then causes a refusal before instruction logging and checks that the report cannot attribute that old text to the new attempt. This was not executed here; the [historical clear](https://github.com/eunomia-bpf/ebpfos/commit/1b38c3823ec3c48e81ffb16e0c54cb13b10da4e5) is source evidence only.
 
 ## Related lessons
 
