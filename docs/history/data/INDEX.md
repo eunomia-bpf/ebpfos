@@ -1,8 +1,8 @@
 # Retained result records
 
-Inventory updated 2026-10-10T11:07:35.379386+00:00. 2799 entries.
+Inventory updated 2026-10-10T11:07:47.801716+00:00. 2799 entries.
 
-Recorded retained storage: 26,304,638,976 allocated bytes (24.498 GiB). Raw storage freed and recorded in this inventory: 53,039,656,960 allocated bytes (49.397 GiB).
+Recorded retained storage: 26,304,634,880 allocated bytes (24.498 GiB). Raw storage freed and recorded in this inventory: 53,039,661,056 allocated bytes (49.397 GiB).
 
 Coverage and remaining evidence limits: [review](REVIEW.md), [totals](review.csv).
 
@@ -2112,7 +2112,7 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | u-writer-next5-20261009.tar.gz | 4,096 | 2026-10-09 | U: u-writer-next5-20261009 | [u-writer-next5-20261009.tar.gz.md](../../../docs/history/data/u-writer-next5-20261009.tar.gz.md) | [u-writer-next5-20261009.tar.gz.001.csv](../../../docs/history/data/u-writer-next5-20261009.tar.gz.001.csv) | deleted after analysis/extract push 6eaeb7ef |
 | u-writer-next6-20261009.tar.gz | 4,096 | 2026-10-09 | U: u-writer-next6-20261009 | [u-writer-next6-20261009.tar.gz.md](../../../docs/history/data/u-writer-next6-20261009.tar.gz.md) | [u-writer-next6-20261009.tar.gz.001.csv](../../../docs/history/data/u-writer-next6-20261009.tar.gz.001.csv) | deleted after analysis/extract push 8749440c |
 | u-writer-next7-20261009.tar.gz | 4,096 | 2026-10-09 | U: u-writer-next7-20261009 | [u-writer-next7-20261009.tar.gz.md](../../../docs/history/data/u-writer-next7-20261009.tar.gz.md) | [u-writer-next7-20261009.tar.gz.001.csv](../../../docs/history/data/u-writer-next7-20261009.tar.gz.001.csv) | deleted after analysis/extract push 78201b38 |
-| u-writer-next8-20261009.tar.gz | 4,096 | 2026-10-09 | U: u-writer-next8-20261009 | [u-writer-next8-20261009.tar.gz.md](../../../docs/history/data/u-writer-next8-20261009.tar.gz.md) | [u-writer-next8-20261009.tar.gz.001.csv](../../../docs/history/data/u-writer-next8-20261009.tar.gz.001.csv) | retained archive |
+| u-writer-next8-20261009.tar.gz | 4,096 | 2026-10-09 | U: u-writer-next8-20261009 | [u-writer-next8-20261009.tar.gz.md](../../../docs/history/data/u-writer-next8-20261009.tar.gz.md) | [u-writer-next8-20261009.tar.gz.001.csv](../../../docs/history/data/u-writer-next8-20261009.tar.gz.001.csv) | deleted after analysis/extract push 86b14569 |
 | u-writer-next9-20261009.tar.gz | 4,096 | 2026-10-09 | U: u-writer-next9-20261009 | [u-writer-next9-20261009.tar.gz.md](../../../docs/history/data/u-writer-next9-20261009.tar.gz.md) | [u-writer-next9-20261009.tar.gz.001.csv](../../../docs/history/data/u-writer-next9-20261009.tar.gz.001.csv) | retained archive |
 | u-writer-values-20261009.tar.gz | 4,096 | 2026-10-09 | U: u-writer-values-20261009 | [u-writer-values-20261009.tar.gz.md](../../../docs/history/data/u-writer-values-20261009.tar.gz.md) | [u-writer-values-20261009.tar.gz.001.csv](../../../docs/history/data/u-writer-values-20261009.tar.gz.001.csv) | deleted after analysis/extract push a5ac1b40 |
 | u-zero-stores-20261009.tar.gz | 4,096 | 2026-10-09 | U: u-zero-stores-20261009 | [u-zero-stores-20261009.tar.gz.md](../../../docs/history/data/u-zero-stores-20261009.tar.gz.md) | [u-zero-stores-20261009.tar.gz.001.csv](../../../docs/history/data/u-zero-stores-20261009.tar.gz.001.csv) | deleted after analysis/extract push a5ac1b40 |
