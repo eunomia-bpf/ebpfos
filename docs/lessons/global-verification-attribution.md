@@ -8,6 +8,21 @@ A BPF load may contain many global functions, check some successfully and then r
 
 ## Root cause
 
+The completed 2026-10-10 [9cb9fd7d](https://github.com/eunomia-bpf/ebpfos/commit/9cb9fd7d)
+[full-run delta](../history/wk-runs/wk-20261010T035509Z-delta.md) supersedes
+earlier pending/selected counts only for its own complete cohort: 14,028
+loads and 206 failed loads with named global successes pass the independent
+stock-log/closure audit. The 20,965-original denominator yields 2,840 own-body
+admissions and 2,639 closure-complete. Two prior admitted roots,
+`btf_resolve_size` and `calculate_node_totalpages`, now stop before their bodies
+at driver instruction/jump budgets; they are unchecked, not root rejections.
+`inat_get_avx_attribute` is a real own-body map-bounds rejection and the sole
+closure loss. Entries are never executed. Raw:
+`results/wk-20261010T035509Z/{whole-run-audit.json.gz,delta-control.json.gz}`;
+the neighboring delta CSV retains every named gain/loss. The earlier reused
+10,849-object subset remains its own evidence and does not define these
+whole-image counts.
+
 The 2026-10-10 [99d46c39](https://github.com/eunomia-bpf/ebpfos/commit/99d46c39)
 [verdict-reuse control](../history/wk-runs/wk-20261010T035509Z-verdict-reuse.md),
 raw `results/wk-20261010T035509Z/verdict-reuse/`, reused 10,849 exact stock

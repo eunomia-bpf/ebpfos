@@ -24,6 +24,21 @@ The final new-compilation gain, `show_stat`, became prepared and was measured at
 
 ## Root cause
 
+The complete 2026-10-10 [b505452c](https://github.com/eunomia-bpf/ebpfos/commit/b505452c)
+run and [9cb9fd7d](https://github.com/eunomia-bpf/ebpfos/commit/9cb9fd7d)
+[named delta](../history/wk-runs/wk-20261010T035509Z-delta.md) now replace the
+pending whole-image status for frozen `035509`. Across all 20,965 originals,
+counts are 13,875 compiled, 2,840 own-body admitted and 2,639 closure-complete:
+net +24/+27/+34, with 25/30/35 gains and 1/3/1 losses respectively. The prior
+25-compilation-gain selected checks correctly found four named admissions;
+the other 21 remain dependency stops. Their selected denominator cannot
+explain all 30 own-body or 35 closure gains. The completed raw audit joins
+14,028 stock loads; the wider source inventory also has 357 auxiliaries.
+Multiple changed compiler artifacts still prevent per-rule
+attribution; no test entries execute, boot or run BusyBox. The dated partial
+observations above retain their original limits. Raw and key tables:
+`results/wk-20261010T035509Z/`, [complete analysis/CSV](../history/wk-runs/wk-20261010T035509Z.md).
+
 The checkpoints have incomplete global coverage: the October 5 snapshot lacked compiler outcomes, the first October 10 stock checkpoint prioritized selected entries, and the ready-object snapshot excludes unprepared and incomplete groups. Missing outcomes cannot be compared as measured failures. Inference: treating those rows as a new headline would conflate early feedback with the fixed whole-image denominator; multiple compiler changes also prevent single-rule attribution.
 
 ## Options and trade-offs

@@ -35,6 +35,22 @@ outside the frozen selection.
 
 ## Root cause
 
+The complete 2026-10-10 [b505452c](https://github.com/eunomia-bpf/ebpfos/commit/b505452c)
+and [9bf86823](https://github.com/eunomia-bpf/ebpfos/commit/9bf86823)
+[WK publication](../history/wk-runs/wk-20261010T035509Z.md) combines 11,161
+exact reused stock loads with 2,867 new KVM loads. The [named-delta audit](../history/wk-runs/wk-20261010T035509Z-delta.md)
+matches all 14,028 recorded loads in 24 compressed archives, real named
+successes and the closure fixed point. Its 10,240.022932-second pre-report
+clock excludes reporting/audit/publication/cleanup and spans multiple changed
+compiler artifacts. It is neither the earlier 23.890918-second unchanged
+subset restore nor the still-queued single-plugin end-to-end replay. Cached
+results remain valid for their exact inputs; later subtraction/SHA repairs
+are not tested merely because these frozen rows reuse old outcomes.
+[U's saved-row comparison](../../experiments/u-imports/wk-035509-effects-20261010.md)
+retains that applicability boundary. Compilation/admission counts grant no
+entry execution or runtime code-cache permission. Raw:
+`results/wk-20261010T035509Z/`; analysis/CSV precede payload retention cleanup.
+
 The separate [recursive source-walk lesson](repeated-recursive-source-closure-walks.md) owns the 2026-10-10 `7f9546e6` preparation cost left after cache hits. Its exact per-root equality control and scoped timing reduce graph work without changing compilation/verdict keys or granting new admission credit. Graph reuse and evidence-cache validity protect different results.
 
 The separate missed build trigger is recorded in [compiler watcher input omission](compiler-watcher-input-omission.md); a correctly keyed cache alone cannot observe a source the watcher omits.
