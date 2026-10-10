@@ -23,6 +23,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Moving the verifier frontier did not compile Linux](lessons/successor-verifier-frontier.md) — The execve successor accumulated bytecode repairs and verifier changes without passing BusyBox.
 - [Product generators reappeared after removal](lessons/product-generators.md) — Python and regex code generation needed replacement by LLVM and BTF compiler passes.
 - [Assembly spelling is not an instruction semantics](lessons/exact-text-assembly.md) — Exact-text rules gave tiny gains and failed to cover operand, flag and section behavior.
+- [An opcode list omitted actual fixed-register forms](lessons/fixed-register-operand-coverage.md) — Removing unmapped shift fixtures narrowed the differential without implementing their source forms.
 - [Empty assembly was counted as an unmapped machine instruction](lessons/empty-asm-preflight.md) — Correcting 49 excluded closures repaired the original global census.
 - [Whole closures hid local compiler progress](lessons/per-function-compilation.md) — Per-function units expose failures while complete callee closure remains a separate requirement.
 - [Synthetic entry memory](lessons/synthetic-entry-memory.md) — NULL and bounded map inputs test a fixture contract, not the actual Linux object closure.
@@ -327,6 +328,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [A coverage field rename silently removed valid results](lessons/report-schema-silent-skips.md) — Unsupported report schemas were mistaken for empty coverage.
 - [A partial run overwrote the complete result table](lessons/partial-run-overwrites-complete-report.md) — Historical pass tables concealed loss of the current report's later-stage outcomes.
 - [A report check ran before regeneration](lessons/checking-reports-before-generation.md) — Dependency order and meaningful values mattered beyond byte-identical stale output.
+- [A report comparison used the staging index as its baseline](lessons/git-diff-reference-plane.md) — Staging hid committed drift or produced a false mismatch.
 - [The wrong symbol table made source bodies collapse to fault returns](lessons/runtime-symbol-table-body-collapse.md) — Inflated admission totals were excluded after an unchanged control reproduced the collapse.
 - [Restoring a base archive overwrote newer compiled objects](lessons/archive-overlay-order.md) — Wrong extraction order replaced 66 deltas before the replay was corrected.
 - [Two assembly scanners classified the same instruction differently](lessons/assembly-census-class-parity.md) — Correct totals concealed inconsistent subtotals and stale prose.
@@ -441,6 +443,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Recorded arena aliases were absent from the page tables](lessons/arena-aliases-missing-page-tables.md) — The generated successor halted on addresses described but never mapped.
 - [Canonical inputs disappeared from /tmp](lessons/canonical-inputs-tmp.md) — Lost exact IR and traces prevented comparable reruns.
 - [Concurrent builds changed the artifacts a round was using](lessons/shared-build-output-races.md) — Shared library/image outputs raced and resume overwrote an initial failure log.
+- [Another round’s cleanup deleted reused guest scratch](lessons/experiment-scratch-ownership.md) — New admission and composition files needed their own cleanup ownership.
 - [Kernel callback signature propagation](lessons/kernel-callback-signature.md) — Update every implementation and forwarding caller before measuring a coherent build.
 - [A frozen compiler build omitted headers and flattened their paths](lessons/frozen-compiler-header-layout.md) — Cold builds and poisoned reused directories exposed missing dependencies and include precedence.
 - [A retained encoder loaded an older shared library](lessons/frozen-tool-shared-library-drift.md) — The executable alone did not retain the patched BTF encoder implementation.
