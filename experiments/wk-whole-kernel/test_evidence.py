@@ -1,0 +1,60 @@
+"""Cleanup must retain measured raw when its required publication fails."""
+import csv
+import gzip
+import io
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+from evidence import render
+from retention import prune
+
+
+class Evidence(unittest.TestCase):
+    def test_failed_data_publication_preserves_old_raw_and_generated_objects(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            results=Path(tmp)
+            runs=[]
+            for number in range(1,4):
+                folder=results/f'wk-20261010T00000{number}Z';folder.mkdir();runs.append(folder)
+                (folder/'objects').mkdir();(folder/'objects/real.o.gz').write_bytes(gzip.compress(b'compiled object'))
+                (folder/'summary.json.gz').write_bytes(gzip.compress(json.dumps(dict(diagnostic=False)).encode()))
+                (folder/'per-function.jsonl.gz').write_bytes(gzip.compress(b'{}\n'))
+            def failed_publication(root,sources):
+                self.assertEqual(root,results)
+                self.assertEqual(sources,runs)
+                self.assertTrue(all((folder/'objects/real.o.gz').exists() for folder in runs))
+                raise RuntimeError('actual publication operation refused')
+            with self.assertRaisesRegex(RuntimeError,'publication operation refused'):
+                prune(results,publisher=failed_publication)
+            self.assertTrue(all((folder/'objects/real.o.gz').exists() for folder in runs))
+            self.assertTrue(runs[0].exists())
+            prune(results,publisher=lambda *args:None)
+            self.assertFalse(runs[0].exists())
+
+    def test_csv_extract_distinguishes_partial_and_completed_times(self):
+        summary=dict(denominator=20965,measured=20965,compiled=14000,admitted=3000,
+            closure_complete=2600,clusters=[dict(cause='dependency not compiled',functions=9000)],
+            blocking_callees=[dict(callee='real_missing',functions=8900)],
+            incremental=dict(pre_report_seconds=170,operations={'stock_load_reused':9000}))
+        text,table=render('wk-run',{'summary.json.gz':summary})
+        rows=list(csv.DictReader(io.StringIO(table)))
+        self.assertEqual(next(r for r in rows if r['metric']=='own_body_admitted')['value'],'3000')
+        self.assertEqual(next(r for r in rows if r['scope']=='blocking callee (overlapping sets)')['value'],'8900')
+        self.assertNotIn('completed single-plugin comparison',[r['scope'] for r in rows])
+        self.assertIn('not a single-rule end-to-end timing',text)
+        timing=dict(elapsed_seconds=190,phase_seconds={'stock_verdicts':15})
+        text,table=render('wk-run',{'summary.json.gz':summary,'single-pass-timing.json.gz':timing})
+        self.assertIn('completed single-plugin comparison',table)
+        self.assertIn('190.000 seconds',text)
+
+    def test_pending_compilation_does_not_claim_admission(self):
+        text,table=render('wk-pending',{'progress.json.gz':dict(attempted=12000,compiled=8000,inventory=21322)})
+        self.assertIn('incomplete batch',text)
+        rows=list(csv.DictReader(io.StringIO(table)))
+        self.assertEqual(next(r for r in rows if r['metric']=='stock_admission_complete')['value'],'False')
+        self.assertFalse(any(r['metric']=='own_body_admitted' for r in rows))
+
+
+if __name__=='__main__':unittest.main()

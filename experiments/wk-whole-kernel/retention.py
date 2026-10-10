@@ -115,16 +115,19 @@ def bundle_raw(path):
         temporary.unlink(missing_ok=True)
 
 
-def prune(results):
+def prune(results, publisher=None):
     results = Path(results)
+    if publisher is None:
+        from evidence import publish
+        publisher = publish
     # Full runs publish concurrently in this shared checkout. Serialize their
     # archive writes and deletions so one cannot remove another's input.
     with (results / '.wk-retention.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        return _prune_locked(results)
+        return _prune_locked(results, publisher)
 
 
-def _prune_locked(results):
+def _prune_locked(results, publisher):
     completed = []
     for directory in sorted(results.glob('wk-*')):
         if not directory.is_dir() or not re.fullmatch(RUN_NAME, directory.name): continue
@@ -142,6 +145,9 @@ def _prune_locked(results):
                 and preserve_archived_metadata(path, history)]
     latest = sorted({directory.name for directory in completed} |
                     {path.name.removesuffix('.tar.gz') for path in archived})[-2:]
+    # A completed compressed table alone is not the required committed data
+    # record. Publish the analysis and extract before any payload deletion.
+    publisher(results, [*completed, *archived])
     removed = []
     for directory in completed:
         # Only completed WK artifacts. Active compilation and KVM recovery

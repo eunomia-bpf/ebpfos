@@ -74,7 +74,7 @@ class Results(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError,'saved compiler/KVM result audit'):
                     run.audit_results(folder)
             self.assertEqual(previous_reports(results,'wk-20261009T000002Z'),[])
-            prune(results)
+            prune(results,publisher=lambda *args:None)
             self.assertTrue((folder/'per-function.jsonl.gz').exists())
             self.assertEqual(gzip.decompress((folder/'load-objects/0.o.gz').read_bytes()),b'real compiled object')
             with gzip.open(folder/'unverified-summary.json.gz','rt') as f:
@@ -597,7 +597,7 @@ processed 12 insns (limit 1000000)
                 with gzip.open(folder/'function-debug-names.tsv.gz','wt') as f:f.write('source.1\tsource\n')
                 with gzip.open(folder/'function-delta.json.gz','wt') as f:json.dump(dict(gained=['source.1'],lost=['source.0']),f)
                 with gzip.open(folder/'whole-run-audit.json.gz','wt') as f:json.dump(dict(kvm_loads=17),f)
-            prune(root)
+            prune(root,publisher=lambda *args:None)
             self.assertFalse((root/'wk-20261008T000001Z').exists())
             self.assertTrue((root/'wk-history/wk-20261008T000001Z.tar.gz').exists())
             with tarfile.open(root/'wk-history/wk-20261008T000001Z.tar.gz') as archive:
@@ -645,7 +645,7 @@ processed 12 insns (limit 1000000)
             import shutil
             shutil.rmtree(oldest)
             active = root/'wk-20261008T000004Z/units'; active.mkdir(parents=True)
-            self.assertIn(str(raw), prune(root))
+            self.assertIn(str(raw), prune(root,publisher=lambda *args:None))
             self.assertFalse(raw.exists())
             self.assertTrue(active.is_dir())
             for stamp in ['000002','000003']:
@@ -670,7 +670,7 @@ processed 12 insns (limit 1000000)
             expected = {key:dict(net=1, gained=2, lost=1)
                         for key in ['compiled','admitted','closure_complete']}
             self.assertEqual(gradient_delta(iter(after),previous),expected)
-            prune(root)
+            prune(root,publisher=lambda *args:None)
             import shutil
             shutil.rmtree(previous)
             self.assertEqual(gradient_delta(iter(after),previous),expected)
@@ -715,7 +715,7 @@ processed 12 insns (limit 1000000)
                 with gzip.open(folder/'summary.json.gz','wt') as stream: json.dump(summary,stream)
                 with gzip.open(folder/'identity.json.gz','wt') as stream: json.dump(identity,stream)
                 with gzip.open(folder/'per-function.jsonl.gz','wt') as stream: stream.write('{}\n')
-            prune(root)
+            prune(root,publisher=lambda *args:None)
             before = 'wk-20261008T000005Z'
             self.assertEqual([r['compiled'] for r in previous_reports(root,before,comparison_inputs(canonical))],[1,3])
             self.assertEqual([r['compiled'] for r in previous_reports(root,before,comparison_inputs(alternate))],[2,4])

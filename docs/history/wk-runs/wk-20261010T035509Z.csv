@@ -1,0 +1,6 @@
+scope,metric,value,unit,raw_source
+partial compilation,attempted,17300,functions,progress.json.gz
+partial compilation,compiled,11337,functions,progress.json.gz
+partial compilation,inventory,21322,functions,progress.json.gz
+host regression diagnostics,tests_passed,84,tests,evidence-control.json.gz
+incomplete run,stock_admission_complete,False,boolean,no summary.json.gz

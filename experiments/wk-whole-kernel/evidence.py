@@ -1,0 +1,141 @@
+"""Publish the batch's measured analysis and small CSV before raw cleanup."""
+import csv
+import gzip
+import io
+import json
+from pathlib import Path
+import subprocess
+import tarfile
+import time
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def metadata(results, source):
+    names = ['summary.json.gz', 'identity.json.gz', 'single-pass-timing.json.gz',
+             'progress.json.gz', 'batch-failure.json.gz', 'single-pass-interrupted.json.gz',
+             'evidence-control.json.gz']
+    if source.is_dir():
+        return {name:json.loads(gzip.decompress((source/name).read_bytes()))
+                for name in names if (source/name).exists()}
+    # Retention has already preserved compact metadata from external archives.
+    with tarfile.open(results/'wk-history'/source.name, 'r:gz') as archive:
+        return {name:json.loads(gzip.decompress(archive.extractfile(name).read()))
+                for name in names if name in archive.getnames()}
+
+
+def render(name, data):
+    if 'summary.json.gz' not in data:
+        progress=data.get('progress.json.gz',{})
+        failure=data.get('batch-failure.json.gz',data.get('single-pass-interrupted.json.gz'))
+        output=io.StringIO();writer=csv.writer(output,lineterminator='\n')
+        writer.writerow(['scope','metric','value','unit','raw_source'])
+        for metric in ['attempted','compiled','inventory']:
+            if metric in progress:writer.writerow(['partial compilation',metric,progress[metric],'functions','progress.json.gz'])
+        control=data.get('evidence-control.json.gz')
+        if control:writer.writerow(['host regression diagnostics','tests_passed',control['tests_passed'],'tests','evidence-control.json.gz'])
+        writer.writerow(['incomplete run','stock_admission_complete',False,'boolean','no summary.json.gz'])
+        text=(f'# {name}: incomplete batch\n\nRaw: `results/{name}/`. '
+              f'[CSV extract]({name}.csv).\n\n'
+              'The whole-image compiler run has no completed summary. '
+              'Partial compilation does not establish stock admission, closure-complete '
+              'or a completed incremental rerun time. No entry execution is claimed.\n\n')
+        if progress:text+=f'The retained progress snapshot records {progress.get("attempted")} attempts and {progress.get("compiled")} emitted bodies out of {progress.get("inventory")} original/auxiliary inventory entries.\n\n'
+        if failure:
+            text+='The compressed failure record retains the actual interruption: '+json.dumps(failure.get('failure',failure),sort_keys=True)+'.\n\n'
+        if control:text+=f'The retained host regression log reports {control["tests_passed"]} tests passed. These include mocked orchestration controls and establish no KVM execution or admission.\n\n'
+        text+='Raw logs and generated payloads remain until a completed or explicitly abandoned checkpoint is published.\n'
+        return text,output.getvalue()
+    summary = data['summary.json.gz']
+    identity = data.get('identity.json.gz', {})
+    scope = 'single-plugin comparison' if summary.get('benchmark') else 'whole-image batch'
+    rows = []
+    def row(section, metric, value, unit='functions', source='summary.json.gz'):
+        rows.append([section, metric, value, unit, source])
+    for metric in ['denominator','measured','compiled','own_body_admitted','closure_complete']:
+        value = summary.get(metric, summary.get('admitted') if metric=='own_body_admitted' else None)
+        if value is not None: row('original functions',metric,value)
+    for metric,value in summary.get('auxiliary',{}).items():row('auxiliary functions',metric,value)
+    for metric,value in summary.get('delta',{}).items():row('delta versus '+summary.get('previous','recorded prior'),metric,value)
+    for cluster in summary.get('clusters',[])[:20]:row('normalized cause',cluster['cause'],cluster['functions'])
+    for callee in summary.get('blocking_callees',[])[:10]:row('blocking callee (overlapping sets)',callee['callee'],callee['functions'])
+    for metric,value in summary.get('incremental',{}).get('operations',{}).items():row('cache operation',metric,value,'operations')
+    incremental = summary.get('incremental',{})
+    if 'pre_report_seconds' in incremental:row('before report/audit','elapsed',incremental['pre_report_seconds'],'seconds')
+    timing = data.get('single-pass-timing.json.gz')
+    control = data.get('evidence-control.json.gz')
+    if control:row('host regression diagnostics','tests_passed',control['tests_passed'],'tests','evidence-control.json.gz')
+    if timing:
+        row('completed single-plugin comparison','elapsed',timing['elapsed_seconds'],'seconds','single-pass-timing.json.gz')
+        for metric,value in timing.get('phase_seconds',{}).items():row('single-plugin phase',metric,value,'seconds','single-pass-timing.json.gz')
+    output = io.StringIO()
+    writer = csv.writer(output,lineterminator='\n')
+    writer.writerow(['scope','metric','value','unit','raw_source']);writer.writerows(rows)
+    raw = f'results/{name}/'
+    admitted = summary.get('own_body_admitted',summary.get('admitted'))
+    text = (f'# {name}\n\n'
+        f'This {scope} compiled every recorded IR function independently and loaded '
+        'real compiled callees in stock KVM. It measures per-subprogram admission '
+        'and derives closure-complete from the recorded source/auxiliary graph; '
+        'test entries are not executed. Missing bodies and bindings remain unmeasured.\n\n'
+        f'Raw: `{raw}` (or its root-level `.tar.gz` archive); retained compact '
+        f'comparisons: `results/wk-history/{name}.tar.gz`. '
+        f'[CSV extract]({name}.csv) records counts, normalized causes, overlapping '
+        'callee ranks and cache operations. Full idiom/diagnostic breakdowns remain '
+        'in `summary.json.gz`, with compressed per-function and stock logs alongside.\n\n'
+        f'Originals: {summary.get("compiled")} compiled, {admitted} own-body admitted, '
+        f'{summary.get("closure_complete")} closure-complete out of '
+        f'{summary.get("denominator",summary.get("measured"))}. '
+        'These are admission counts, not an all-eBPF boot or BusyBox result.\n\n')
+    if identity:
+        llvm = identity.get('llvm','not recorded').splitlines()[0]
+        image = identity.get('input',{}).get('image.bzImage','not recorded')
+        text += f'Compiler: {llvm}. Recorded stock image SHA256: `{image}`; '
+        text += f'kernel build override: `{identity.get("kernel_build")}`. '
+        text += 'The raw identity and stock logs record the actual measurement inputs.\n\n'
+    if summary.get('delta'):
+        text += f'Delta versus `{summary.get("previous")}`: '+', '.join(
+            f'{metric} {value:+d}' for metric,value in summary['delta'].items())+'. '
+        text += 'Multiple compiler changes prevent per-rule attribution.\n\n'
+    if incremental:
+        text += f'The recorded pre-report cache clock is {incremental.get("pre_report_seconds")} seconds; '
+        text += 'it excludes later report/audit/publication work and is not a single-rule end-to-end timing.\n\n'
+    if timing:
+        text += f'The completed one-plugin comparison took {timing["elapsed_seconds"]:.3f} seconds '
+        text += 'including reporting/audit. Its frozen baseline, changed plugin, phase clocks '
+        text += 'and actual reused/new stock loads are in `single-pass-timing.json.gz`.\n\n'
+    else:
+        text += 'No completed single-plugin end-to-end timing is recorded for this run.\n\n'
+    if control:text+=f'An adjacent host regression log records {control["tests_passed"]} tests passed; mocked orchestration tests are diagnostics, separate from this batch\'s actual stock KVM evidence.\n\n'
+    text += ('The analysis and CSV are committed and pushed before retention removes '
+        'generated objects/units or ages out full raw logs. The newest two complete '
+        'raw runs and compact historical comparisons remain.\n')
+    return text, output.getvalue()
+
+
+def publish(results, sources):
+    """Explicit-path publication; a failed push leaves all raw payloads intact."""
+    paths = []
+    for source in sources:
+        source = Path(source);name=source.name.removesuffix('.tar.gz')
+        text, table = render(name,metadata(results,source))
+        directory=ROOT/'docs/history/wk-runs';directory.mkdir(parents=True,exist_ok=True)
+        for suffix,body in [('md',text),('csv',table)]:
+            path=directory/(name+'.'+suffix);path.write_text(body)
+            paths.append(str(path.relative_to(ROOT)))
+    if not paths:return
+    def git(*args):
+        for attempt in range(3):
+            while (ROOT/'.git/index.lock').exists():time.sleep(1)
+            result=subprocess.run(['git',*args],cwd=ROOT,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+            if result.returncode==0:return result
+            if 'index.lock' not in result.stdout and 'cannot lock ref' not in result.stdout:break
+            time.sleep(1)
+        raise RuntimeError('WK evidence publication failed: '+result.stdout)
+    git('add','--',*paths)
+    difference=subprocess.run(['git','diff','--cached','--quiet','--',*paths],cwd=ROOT)
+    if difference.returncode==1:
+        git('commit','--only','-m','WK: publish measured analysis and CSV before retention','--',*paths)
+    elif difference.returncode:
+        raise RuntimeError('WK evidence staged comparison failed')
+    git('push','origin','main')

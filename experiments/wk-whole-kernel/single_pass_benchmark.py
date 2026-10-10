@@ -117,6 +117,8 @@ def pending(args, runner=None):
             failure=dict(type=type(error).__name__,message=str(error)),
             scope='interrupted replay; no completed whole-image timing')).encode())
         running.rename(running.with_suffix('.failed.json'))
+        from evidence import publish
+        publish(run.ROOT/'results',[interrupted])
         raise
     elapsed=time.monotonic()-started;measured=run.CACHE.run
     with gzip.open(measured/'cache-metrics.json.gz','rt') as f: metrics=json.load(f)
@@ -130,6 +132,8 @@ def pending(args, runner=None):
     run.packed(measured/'single-pass-timing.json.gz',json.dumps(data).encode())
     if baseline.exists():run.packed(baseline/'single-pass-timing.json.gz',json.dumps(data).encode())
     run.packed(run.ROOT/'results/wk-cache/single-pass-timing.json.gz',json.dumps(data).encode())
+    from evidence import publish
+    publish(run.ROOT/'results',[measured])
     text=timed_status(baseline_status,data)
     if len(text.split())>800 or len(text.splitlines())>40:
         raise RuntimeError('benchmark completed; one-page timing publication needs report compaction')

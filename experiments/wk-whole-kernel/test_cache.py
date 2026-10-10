@@ -19,6 +19,8 @@ import run
 
 class Caching(unittest.TestCase):
     def setUp(self):
+        publication=patch('evidence.publish')
+        publication.start();self.addCleanup(publication.stop)
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name)
         self.cache = Cache(self.root/'cache',self.root/'run')

@@ -1057,7 +1057,15 @@ def main():
                 from single_pass_benchmark import pending
                 pending(args, sys.modules[__name__])
         except Exception as error:
-            if CACHE is not None: CACHE.close(False); CACHE = None
+            if CACHE is not None:
+                failed_run = CACHE.run
+                packed(failed_run/'batch-failure.json.gz',json.dumps(dict(
+                    failure=dict(type=type(error).__name__,message=str(error)),complete=False)).encode())
+                CACHE.close(False); CACHE = None
+                from evidence import publish
+                try: publish(ROOT/'results',[failed_run])
+                except RuntimeError as publication:
+                    print(f'analysis/CSV publication failed; raw retained: {publication}',flush=True)
             if not args.watch: raise
             print(f'batch failed; diagnostics retained: {error}', flush=True)
         args.resume = None

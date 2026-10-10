@@ -1,0 +1,42 @@
+scope,metric,value,unit,raw_source
+original functions,denominator,20965,functions,summary.json.gz
+original functions,measured,20965,functions,summary.json.gz
+original functions,compiled,13893,functions,summary.json.gz
+original functions,own_body_admitted,2829,functions,summary.json.gz
+original functions,closure_complete,2602,functions,summary.json.gz
+auxiliary functions,measured,355,functions,summary.json.gz
+auxiliary functions,compiled,224,functions,summary.json.gz
+auxiliary functions,admitted,11,functions,summary.json.gz
+delta versus results/wk-20261009T181325Z,compiled,0,functions,summary.json.gz
+delta versus results/wk-20261009T181325Z,admitted,20,functions,summary.json.gz
+delta versus results/wk-20261009T181325Z,closure_complete,18,functions,summary.json.gz
+normalized cause,dependency not compiled,9334,functions,summary.json.gz
+normalized cause,assembly: typed CPU/context storage binding required,3609,functions,summary.json.gz
+normalized cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2168,functions,summary.json.gz
+normalized cause,assembly: opcode=TRAP; instruction or operand lowering required,228,functions,summary.json.gz
+normalized cause,verifier_limit: The sequence of # jumps is too complex.,196,functions,summary.json.gz
+normalized cause,loop_bound: infinite loop detected at insn #,187,functions,summary.json.gz
+normalized cause,pointer_provenance: # invalid mem access 'mem_or_null',165,functions,summary.json.gz
+normalized cause,no_diagnostic_store,148,functions,summary.json.gz
+normalized cause,dependency binding unresolved,139,functions,summary.json.gz
+normalized cause,"assembly: Linux exception recovery (MOVSB, type 3)",129,functions,summary.json.gz
+normalized cause,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,110,functions,summary.json.gz
+normalized cause,pointer_provenance: # invalid mem access 'scalar',109,functions,summary.json.gz
+normalized cause,codegen: unimplemented opcode,106,functions,summary.json.gz
+normalized cause,"assembly: Linux exception recovery (RDMSR, type 9)",98,functions,summary.json.gz
+normalized cause,codegen: unsupported argument ABI,91,functions,summary.json.gz
+normalized cause,"offset_bounds: # unbounded memory access, make sure to bounds check any such access",76,functions,summary.json.gz
+normalized cause,assembly: opcode=OR8mi; instruction or operand lowering required,72,functions,summary.json.gz
+normalized cause,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",69,functions,summary.json.gz
+normalized cause,"assembly: Linux exception recovery (WRMSR, type 8)",67,functions,summary.json.gz
+normalized cause,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,65,functions,summary.json.gz
+blocking callee (overlapping sets),sized_strscpy,8941,functions,summary.json.gz
+blocking callee (overlapping sets),__ebpfos_bound_apic_call_read,8923,functions,summary.json.gz
+blocking callee (overlapping sets),copy_from_kernel_nofault,8923,functions,summary.json.gz
+blocking callee (overlapping sets),_prb_read_valid,8920,functions,summary.json.gz
+blocking callee (overlapping sets),ktime_get_with_offset,8918,functions,summary.json.gz
+blocking callee (overlapping sets),__mod_zone_page_state,8915,functions,summary.json.gz
+blocking callee (overlapping sets),strncpy_from_user,8914,functions,summary.json.gz
+blocking callee (overlapping sets),cpu_util,8913,functions,summary.json.gz
+blocking callee (overlapping sets),ktime_get,8913,functions,summary.json.gz
+blocking callee (overlapping sets),nbcon_context_can_proceed,8913,functions,summary.json.gz
