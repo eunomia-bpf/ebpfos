@@ -1,0 +1,10 @@
+source,source_line,scope,observation
+build.log.gz,1,host module compilation; no KVM,probe.c: In function ‘control_ioctl’:
+build.log.gz,2,host module compilation; no KVM,probe.c:54:13: error: implicit declaration of function ‘page_ref_count’ [-Werror=implicit-function-declaration]
+build.log.gz,3,host module compilation; no KVM,   54 |   s.refs0 = page_ref_count(b->page); s.match0 = (unsigned long)b->page == original_page;
+build.log.gz,4,host module compilation; no KVM,      |             ^~~~~~~~~~~~~~
+build.log.gz,5,host module compilation; no KVM,cc1: all warnings being treated as errors
+build.log.gz,6,host module compilation; no KVM,make[3]: *** [/workspaces/repository/kernel/scripts/Makefile.build:289: probe.o] Error 1
+build.log.gz,7,host module compilation; no KVM,make[2]: *** [/workspaces/repository/kernel/Makefile:2165: .] Error 2
+build.log.gz,8,host module compilation; no KVM,make[1]: *** [/workspaces/repository/kernel/Makefile:248: __sub-make] Error 2
+build.log.gz,9,host module compilation; no KVM,make: *** [Makefile:248: __sub-make] Error 2
