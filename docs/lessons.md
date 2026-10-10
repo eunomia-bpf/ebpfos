@@ -222,6 +222,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Measurement
 
+- [Different source directories changed the build oracle](lessons/differential-build-source-paths.md) — A byte comparison can fail because the two builds embed different source paths.
 - [Value-preserving barrier scratch can still cause cache-line contention](lessons/locked-barrier-scratch-false-sharing.md) — Shared and adjacent locked scratch words had much larger concurrent costs than separated words despite unchanged values.
 - [Short native batches retained effects of prior target history](lessons/px2-native-call-history.md) — Fixed code and storage still had short-batch timing differences after other call targets.
 - [Fixed instructions still had different scratch-access costs](lessons/px2-native-scratch-access-boundaries.md) — Unaligned boundary-crossing accesses changed native loop costs without changing code or its addresses.

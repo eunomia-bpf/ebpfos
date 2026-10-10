@@ -16,6 +16,7 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **06-15:** [A PASS fast path made real redirects slower](../lessons/rcu-pass-fastpath-redirect-regression.md) — Both proposed optimizations withdrawn after negative redirect measurements.
 - **06-15:** [An installed tool lacked the required checkpoint feature](../lessons/tool-presence-without-required-feature.md) — Feature observation repaired; original checkpoint unavailable, route retired.
 - **06-15:** [Dirty status did not preserve an experimental implementation](../lessons/unrecorded-experiment-patch.md) — Exact dirty patch remains unavailable; historical experiment cannot be reproduced exactly.
+- **06-16:** [Different source directories changed the build oracle](../lessons/differential-build-source-paths.md) — Same-tree oracle repaired; preprocessing scope retained.
 - **07-25:** [Archiving a document removed a live orchestration input](../lessons/cleanup-external-document-consumers.md) — Fixed in the recorded scope.
 - **07-25:** [Checks without a safety property obstructed delivery](../lessons/unnecessary-admission-gates.md) — Removed; retain checks for real safety properties or observed bugs.
 - **07-27:** [Coarse CPU ticks and pending releases mismeasured daemon work](../lessons/daemon-resource-window.md) — Fixed in the recorded scope.
