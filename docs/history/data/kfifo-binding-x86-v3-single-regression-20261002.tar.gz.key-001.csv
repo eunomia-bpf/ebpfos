@@ -1,6 +1,4 @@
 member,line_in_preview,record,key,value
-kfifo-binding-x86-v3-single-regression-20261002/loader-source.txt,1,observation,text,loader_commit=59f89c7
-kfifo-binding-x86-v3-single-regression-20261002/loader-source.txt,1,field,loader_commit,59f89c7
 kfifo-binding-x86-v3-single-regression-20261002/binding-plan.json,0,json,descriptor_size,24
 kfifo-binding-x86-v3-single-regression-20261002/binding-plan.json,0,json,state_size,68
 kfifo-binding-x86-v3-single-regression-20261002/binding-plan.json,0,json,scalars.length,4
@@ -51,8 +49,6 @@ kfifo-binding-x86-v3-single-regression-20261002/console.log,13,observation,text,
 kfifo-binding-x86-v3-single-regression-20261002/console.log,13,field,methods,3
 kfifo-binding-x86-v3-single-regression-20261002/console.log,13,field,calls,8
 kfifo-binding-x86-v3-single-regression-20261002/console.log,13,field,map_checks,6
-kfifo-binding-x86-v3-single-regression-20261002/console.log,15,observation,text,EBPFOS_ISA_DEBUG_EXIT status=0
-kfifo-binding-x86-v3-single-regression-20261002/console.log,15,field,status,0
 kfifo-binding-x86-v3-single-regression-20261002/current-layout/binding-plan.json,0,json,descriptor_size,24
 kfifo-binding-x86-v3-single-regression-20261002/current-layout/binding-plan.json,0,json,state_size,68
 kfifo-binding-x86-v3-single-regression-20261002/current-layout/binding-plan.json,0,json,scalars.length,4
@@ -77,11 +73,6 @@ kfifo-binding-x86-v3-single-regression-20261002/current-layout/binding-plan.json
 kfifo-binding-x86-v3-single-regression-20261002/current-layout/binding-plan.json,0,json,pointers[0].state,data
 kfifo-binding-x86-v3-single-regression-20261002/current-layout/binding-plan.json,0,json,pointers[0].descriptor_offset,16
 kfifo-binding-x86-v3-single-regression-20261002/current-layout/binding-plan.json,0,json,pointers[0].state_offset,20
-kfifo-binding-x86-v3-single-regression-20261002/generator.txt,1,observation,text,descriptor_size=24 state_size=68 scalars=4 pointers=1
-kfifo-binding-x86-v3-single-regression-20261002/generator.txt,1,field,descriptor_size,24
-kfifo-binding-x86-v3-single-regression-20261002/generator.txt,1,field,state_size,68
-kfifo-binding-x86-v3-single-regression-20261002/generator.txt,1,field,scalars,4
-kfifo-binding-x86-v3-single-regression-20261002/generator.txt,1,field,pointers,1
 kfifo-binding-x86-v3-single-regression-20261002/identity.txt,1,observation,text,849a68c8b4595664ca597b693bbc76f0dbfc66a328c1cd13f0455f41ccb3fc45  /workspaces/repository/results/kfifo-binding-x86-v3-single-regression-20261002/work.oJ1A0E/bzImage
 kfifo-binding-x86-v3-single-regression-20261002/identity.txt,2,observation,text,b433fe0cc42dca81cdb426402774cb48771522feb10f1c4ebd7374c75d73c1a0  /workspaces/repository/results/kfifo-binding-x86-v3-single-regression-20261002/binding-plan.json
 kfifo-binding-x86-v3-single-regression-20261002/identity.txt,3,observation,text,da16305a88b0976de43c5d0bd769c4c2390bef30a9b2cfe475f9a3fdb0a4e375  /workspaces/repository/results/kfifo-binding-x86-v3-single-regression-20261002/fifo_binding.h

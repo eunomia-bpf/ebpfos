@@ -1,5 +1,7 @@
 # kfifo-binding-missing-20261002.log
 
+Extract review, 2026-10-10: numbered verifier instructions/register states and IR dump lines were removed from the committed key-data extract. Verdicts, named counts/timings, failure reasons and recorded tool/input observations remain. This review used the saved CSV; it does not claim a fresh read of removed raw data.
+
 Recorded 2026-10-10 from `results/kfifo-binding-missing-20261002.log`. Run date 2026-10-02 (name); lane KFIFO; stored allocation 4,096 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
@@ -24,4 +26,4 @@ Current assessment: the observed outputs remain historical facts for this source
 
 Inspection listed 1 regular files and read 1 selected text members. Images, IR, BTF and objects were not copied. Log extracts use bounded head/tail previews; the CSV coordinates refer to those previews. They preserve key observations rather than large raw logs.
 
-CSV extracts: [kfifo-binding-missing-20261002.log.001.csv](kfifo-binding-missing-20261002.log.001.csv).
+CSV extracts: [kfifo-binding-missing-20261002.log.key-001.csv](kfifo-binding-missing-20261002.log.key-001.csv).
