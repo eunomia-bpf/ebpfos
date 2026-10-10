@@ -216,6 +216,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 - [Moving a futex queue did not move the sleeping call's pointer](lessons/px1-futex-key-saved-pointer.md) — Requeue fixed the waking key while resumed code still read its original predicate address.
 
+- [More recovery calls did not remove native timing history monotonically](lessons/px2-history-recovery-nonmonotonic.md).
+
 ## Measurement
 
 - [Value-preserving barrier scratch can still cause cache-line contention](lessons/locked-barrier-scratch-false-sharing.md) — Shared and adjacent locked scratch words had much larger concurrent costs than separated words despite unchanged values.
