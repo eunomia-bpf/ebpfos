@@ -15,6 +15,10 @@ raw `results/u-typed-pointer-stores-20261010.tar.gz` retains the exact verifier 
 
 The candidate uses four-vCPU KVM, LLVM 18.1.3, pahole 1.31 and Linux image #34 built from kernel `286c34d8` with the archived diagnostic patch. The program has usable BTF and independently checked global writer authority. Its one-row [counterexample extract](../../experiments/u-imports/typed-pointer-stores-nullability-20261010.csv) records actual admission and zero executions. Valid loaded-pointer insertion and the independently checked real LRU writer still reject because persistent destination lifetime/publication is unmodeled. Separately, 64/64 valid `device_is_bound` reads match native/candidate guests; no pointer writer or list topology is executed. [Identities, 33-case matrix and separate read comparison](../../experiments/u-imports/typed-pointer-stores-20261010.md).
 
+On 2026-10-10 [27bc0e18](https://github.com/eunomia-bpf/ebpfos/commit/27bc0e186dc81e692ddec2a5ae613d04780a5d5a) publishes the renewed read-facts control: 39 KVM verdicts (nine admit, thirty reject) and one untested prerequisite. It shares stock `type_is_trusted` / `type_is_rcu` field predicates even outside the writer's RCU section, because later readers can enter it. Four NULL contradictions now reject at five processed instructions; nullable-list NULL admits at eight, never executed. `cgroups` is absent under `CONFIG_CGROUPS=n`, so it is not a rejection. The real global LRU and valid loaded-pointer insertion still reject at thirteen/five on publication lifetime. The four-vCPU image #1 uses kernel base `286c34d8b`, diagnostic plus concurrent P KOperation edits, LLVM 18.1.3 and pahole 1.31, unchanged budgets. No effect of those P edits is attributed to U. [Analysis and verdict/differential CSVs](../../experiments/u-imports/typed-store-read-facts-20261010.md); raw `results/u-typed-store-read-facts-20261010/`.
+
+Its 64/64 valid `device_is_bound` read outputs match separate native/candidate guests. No writer executes, current-task slot dereference remains scalar, and admitted helper typing is not GS lowering. The test patch is removed, preserving P's edits; no product rule or WK gain lands. [Actual renewed scope](../../experiments/u-imports/typed-store-read-facts-20261010.md).
+
 ## Root cause
 
 Effective pointee/nullability/address-space and lifetime facts must agree across
@@ -27,18 +31,9 @@ Using only ordinary BTF is inexpensive and demonstrably insufficient here. Shari
 
 ## Decision and rule location
 
-The candidate is removed and retained only as a failed test patch; the question has returned to the operator. Approval of the generic rule remains distinct from a valid implementation. [Memory-model decision](../idioms/memory-model.md) owns the stop, [implementation U](../implementation.md) holds rollout, and [AGENTS.md](../../AGENTS.md) limits verifier authorization. No unsafe program was executed, submodule change landed or compiler rule rolled out. [Recorded decision](../../experiments/u-imports/typed-pointer-stores-20261010.md).
+The initial candidate is removed and retained only as a failed test patch; its question returned to the operator. The renewed diagnostic rejects the bounded NULL contradictions but is also removed with persistent publication unresolved. Approval of the generic rule remains distinct from a valid implementation. [Memory-model decision](../idioms/memory-model.md) owns the hold, [implementation U](../implementation.md) holds rollout, and [AGENTS.md](../../AGENTS.md) limits verifier authorization. No unsafe program was executed, submodule change landed or compiler rule rolled out. [Initial decision](../../experiments/u-imports/typed-pointer-stores-20261010.md), [renewed outcome](../../experiments/u-imports/typed-store-read-facts-20261010.md).
 
 ## Notice it early
-
-The renewed [read-facts control](../../experiments/u-imports/typed-store-read-facts-20261010.md)
-reuses stock `type_is_trusted` / `type_is_rcu` predicates for stores, including
-outside the writer's RCU section, because later readers can enter that section.
-Four NULL contradictions now reject in four-vCPU KVM, while nullable-list NULL
-still admits. Its 39 verdicts and 64 matching reads do **not** solve publication:
-the real LRU writer and loaded-pointer insertion still reject. No product
-kernel patch landed. This narrows the counterexample without promoting the
-diagnostic to a complete memory model.
 
 List the effective facts stock reads attach to each field and test stores that contradict each one, alongside permitted NULL and valid-publication positives. Require real global BTF validation and distinguish rejected expired pointers from rejection of every publication. A matrix of rejected bad types plus successful reads does not establish safe pointer writes. [Actual cases and exclusions](../idioms/memory-model.md).
 

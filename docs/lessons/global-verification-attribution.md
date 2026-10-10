@@ -6,6 +6,8 @@ A BPF load may contain many global functions, check some successfully and then r
 
 [9a1fbcb4](https://github.com/eunomia-bpf/ebpfos/commit/9a1fbcb4), 2026-10-07, corrected WK to count only the named root. The [WK archive](../history/2026-10-10-wk-whole-kernel-rounds.md) records canonical KVM control `results/wk-subprogram-controls-20261008/`: caller global admitted, real callee rejected scalar-to-pointer access, closure-complete withheld. Stock log level 1 could discard earlier success messages; level 2 retains named checks. Actual callee bodies remain required by BPF_PROG_LOAD.
 
+The 2026-10-10 [a028b3bf varargs control](https://github.com/eunomia-bpf/ebpfos/commit/a028b3bf5333fa8f5cfb7bcfefa9a62418ddd11b) repeats the source/emitted-name mismatch. The initial guest loads successfully but reports `MISSING_GLOBAL_ROOT` and executes zero BPF cases; 4,096 native cases remain saved. The corrected emitted-BTF-name run independently validates the scalar root and matches 4,096 separate native/BPF cases. Its missing-root attempt is not a verifier rejection or executed comparison. Both attempts remain in `results/v-varargs-results-20261010.tar.gz`, `generic/` and `generic-final/`. [Analysis/CSV](../../experiments/v-verifier/VARARGS-RESULTS-20261010.md).
+
 ## Root cause
 
 The completed 2026-10-10 [9cb9fd7d](https://github.com/eunomia-bpf/ebpfos/commit/9cb9fd7d)
@@ -81,7 +83,5 @@ are retained in `results/u-sha-source-control-20261010.tar.gz`,
 [analysis/CSV](../../experiments/u-imports/sha-source-control-20261010.md).
 
 ## Related lessons
-
-The 2026-10-10 [a028b3bf varargs control](https://github.com/eunomia-bpf/ebpfos/commit/a028b3bf5333fa8f5cfb7bcfefa9a62418ddd11b) repeats the source/emitted-name mismatch. The initial guest loads successfully but reports `MISSING_GLOBAL_ROOT` and executes zero BPF cases; 4,096 native cases remain saved. The corrected emitted-BTF-name run independently validates the scalar root and matches 4,096 separate native/BPF cases. Its missing-root attempt is not a verifier rejection or executed comparison. Both attempts remain in `results/v-varargs-results-20261010.tar.gz`, `generic/` and `generic-final/`. [Analysis/CSV](../../experiments/v-verifier/VARARGS-RESULTS-20261010.md).
 
 [per function compilation](per-function-compilation.md), [pointer return globals](pointer-return-globals.md), [guest output attribution](guest-output-attribution.md), [hot functions without executable closures](hot-functions-without-executable-closures.md).
