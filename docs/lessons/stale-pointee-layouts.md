@@ -4,17 +4,21 @@ LLVM opaque pointers can hide a caller/callee disagreement about the layout of t
 
 ## What happened
 
+An earlier instance occurred on 2026-09-21 in the old pointer pass's interprocedural argument analysis. [e587ad8d](https://github.com/eunomia-bpf/ebpfos/commit/e587ad8d97e3c2864132778c8bf6b9ba4f6577a7) added propagation of the callee's object type as well as its span, and refused equal nonzero spans with incompatible known type descriptions. The committed LLVM fixture forwards the same pointer from an entry writing an i64 field of `%other` to a leaf writing an i32 field of `%object`; both records occupy 32 bytes, but their fields differ. The fixture requires refusing the entry's relation while retaining the leaf's own relation. This establishes an inspected compiler rule and a host control, with no passing fixture run or KVM admission claimed by this patch. [Whole argument fixture](https://github.com/eunomia-bpf/ebpfos/blob/e587ad8d97e3c2864132778c8bf6b9ba4f6577a7/tests/llvm-guarded-pointer-integer/test_arena_pointer_arguments.py).
+
 The 2026-10-05 [LK STATUS archive](../history/toolchain-before-end-state/lk-native-routes/STATUS.md), stale source-pointee layout section, records the old linker accepting a caller storing `{100, 7}` and a callee reading the reversed layout: linked host result 100 versus source result 7. Same-size recursive records and array dimensions reproduced the defect. The repaired comparison refused stale layouts while matching layouts/aliases passed twenty-four host cases. This is observed host miscompilation, not KVM execution.
 
 The same type-identity mistake appeared in the 2026-10-05 [source-record analysis](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/v-verifier/BTF-SOURCE-RECORDS.md): matching names and storage sizes assigned native descriptions to different same-size fields and rejected valid duplicates. The first record-only repair still let typedefs bypass comparison. Eight final structural controls required a unique full graph for records and aliases. Descriptions changed in 23 modules and declined overall; all loaded sections and terminal decisions remained the same across 100 objects, zero admissions. Raw: `results/v-btf-source-records-20261005.tar.gz`. This is a repair of descriptive analysis, not new pointer authority. Early controls must include both direct and typedef-wrapped same-size reordered layouts.
 
 ## Root cause
 
-Opaque LLVM pointer types omitted source pointee structure from ordinary ABI checks. The source report identifies the missing layout comparison.
+The September propagation merged span/proved/writable facts without retaining the object type they described. The later opaque LLVM pointer types omitted source pointee structure from ordinary ABI checks. The source report identifies the missing layout comparison.
 
 ## Options and trade-offs
 
 Comparing scalar call types is cheap but insufficient. Comparing only total size misses reordered fields. Recursive source/BTF layout comparison costs analysis effort and catches the observed bug without inventing runtime provenance. Joint type-version publication adds migration/quiescence effort but preserves Linux field meaning. It fits P4/P5; comparisons have build/load cost, while direct calls retain performance.
+
+Propagating actual type descriptions prevents this equal-extent conflation at modest compiler effort; blanket refusal of every forwarded pointer would lose valid calls. The old comparison was still a descriptive arena analysis, and its unequal-span selection of the larger type was not a general layout compatibility proof. Today's C++ source/BTF analysis needs the complete real layout and object facts; a matching size or a sidecar type string cannot create stock pointer authority. No timing or admission gain was measured by the September patch, and the arena route remains retired. [Historical propagation rule](https://github.com/eunomia-bpf/ebpfos/commit/e587ad8d97e3c2864132778c8bf6b9ba4f6577a7), [current typed memory design](../design.md).
 
 ## Decision and rule location
 
@@ -22,7 +26,7 @@ Comparing scalar call types is cheap but insufficient. Comparing only total size
 
 ## Notice it early
 
-Test equal-size field reorder, nested pointer records and changed array dimensions. Keep typedef/file-name differences separate from true layout meaning.
+Test equal-size field reorder, nested pointer records and changed array dimensions. Include a caller forwarding the same pointer after using a different equal-sized record view; inspect the propagated type as well as the maximum span. Keep typedef/file-name differences separate from true layout meaning.
 
 ## Related lessons
 
