@@ -1,0 +1,252 @@
+member,line_in_preview,record,key,value
+lessons-reentry-and-rollback-review-20261010/changed-analysis-scope.json.gz,0,json,paths.length,21
+lessons-reentry-and-rollback-review-20261010/changed-analysis-scope.json.gz,0,json,paths[0].path,docs/history/data/lessons-decoded-and-retried-review-20261010.md
+lessons-reentry-and-rollback-review-20261010/changed-analysis-scope.json.gz,0,json,paths[0].paragraphs,7
+lessons-reentry-and-rollback-review-20261010/changed-analysis-scope.json.gz,0,json,paths[1].path,docs/history/data/lessons-fragments-and-effects-review-20261010.md
+lessons-reentry-and-rollback-review-20261010/changed-analysis-scope.json.gz,0,json,paths[1].paragraphs,6
+lessons-reentry-and-rollback-review-20261010/changed-analysis-scope.json.gz,0,json,paths[2].path,docs/history/data/lessons-merges-and-delivery-review-20261010.md
+lessons-reentry-and-rollback-review-20261010/changed-analysis-scope.json.gz,0,json,paths[2].paragraphs,7
+lessons-reentry-and-rollback-review-20261010/changed-analysis-scope.json.gz,0,json,paths[3].path,docs/history/data/p-vector-pressure-20261010.tar.gz.md
+lessons-reentry-and-rollback-review-20261010/changed-analysis-scope.json.gz,0,json,paths[3].paragraphs,6
+lessons-reentry-and-rollback-review-20261010/changed-analysis-scope.json.gz,0,json,paths[4].path,docs/history/data/proto-bpf-loop-record-static-eleventh-group-20261010.md
+lessons-reentry-and-rollback-review-20261010/changed-analysis-scope.json.gz,0,json,paths[4].paragraphs,7
+lessons-reentry-and-rollback-review-20261010/changed-analysis-scope.json.gz,0,json,paths[5].path,docs/history/data/proto-native-record-loop-reentry-20261010.md
+lessons-reentry-and-rollback-review-20261010/changed-analysis-scope.json.gz,0,json,paths[5].paragraphs,7
+lessons-reentry-and-rollback-review-20261010/changed-analysis-scope.json.gz,0,json,paths[6].path,docs/history/data/px1-work-cancel-pipe-history-20261010a.md
+lessons-reentry-and-rollback-review-20261010/changed-analysis-scope.json.gz,0,json,paths[6].paragraphs,7
+lessons-reentry-and-rollback-review-20261010/changed-analysis-scope.json.gz,0,json,paths[7].path,docs/history/data/px3-cmpxchg-register-aliases-20261010-01.md
+lessons-reentry-and-rollback-review-20261010/changed-analysis-scope.json.gz,0,json,paths[7].paragraphs,6
+lessons-reentry-and-rollback-review-20261010/changed-analysis-scope.json.gz,0,json,paths[8].path,docs/history/data/px3-negation-complement-carry-20261010-01.md
+lessons-reentry-and-rollback-review-20261010/changed-analysis-scope.json.gz,0,json,paths[8].paragraphs,6
+lessons-reentry-and-rollback-review-20261010/changed-analysis-scope.json.gz,0,json,paths[9].path,docs/history/data/px3-negation-complement-carry-20261010-02.md
+lessons-reentry-and-rollback-review-20261010/changed-analysis-scope.json.gz,0,json,paths[9].paragraphs,7
+lessons-reentry-and-rollback-review-20261010/changed-analysis-scope.json.gz,0,json,paths[10].path,docs/history/data/sc-merge-dispatch-20261010.md
+lessons-reentry-and-rollback-review-20261010/changed-analysis-scope.json.gz,0,json,paths[10].paragraphs,7
+lessons-reentry-and-rollback-review-20261010/changed-analysis-scope.json.gz,0,json,paths[11].path,docs/history/data/v-bounded-writer-indices-20261008.tar.gz.md
+lessons-reentry-and-rollback-review-20261010/changed-analysis-scope.json.gz,0,json,paths[11].paragraphs,10
+lessons-reentry-and-rollback-review-20261010/changed-analysis-scope.json.gz,0,json,paths[12].path,docs/history/data/v-cursor-offset-results-20261009.tar.gz.md
+lessons-reentry-and-rollback-review-20261010/changed-analysis-scope.json.gz,0,json,paths[12].paragraphs,8
+lessons-reentry-and-rollback-review-20261010/changed-analysis-scope.json.gz,0,json,paths[13].path,docs/history/data/v-enclosing-writers-20261008.tar.gz.md
+lessons-reentry-and-rollback-review-20261010/changed-analysis-scope.json.gz,0,json,paths[13].paragraphs,10
+lessons-reentry-and-rollback-review-20261010/changed-analysis-scope.json.gz,0,json,paths[14].path,docs/history/data/v-fragment-abi-20261008.tar.gz.md
+lessons-reentry-and-rollback-review-20261010/changed-analysis-scope.json.gz,0,json,paths[14].paragraphs,10
+lessons-reentry-and-rollback-review-20261010/changed-analysis-scope.json.gz,0,json,paths[15].path,docs/history/data/v-result-projections-20261010.md
+lessons-reentry-and-rollback-review-20261010/changed-analysis-scope.json.gz,0,json,paths[15].paragraphs,6
+lessons-reentry-and-rollback-review-20261010/changed-analysis-scope.json.gz,0,json,paths[16].path,docs/history/data/v-result-projections-20261010.tar.gz.md
+lessons-reentry-and-rollback-review-20261010/changed-analysis-scope.json.gz,0,json,paths[16].paragraphs,7
+lessons-reentry-and-rollback-review-20261010/changed-analysis-scope.json.gz,0,json,paths[17].path,docs/history/data/v-source-names-20261008.tar.gz.md
+lessons-reentry-and-rollback-review-20261010/changed-analysis-scope.json.gz,0,json,paths[17].paragraphs,10
+lessons-reentry-and-rollback-review-20261010/changed-analysis-scope.json.gz,0,json,paths[18].path,docs/history/data/v-sret-results-20261010.md
+lessons-reentry-and-rollback-review-20261010/changed-analysis-scope.json.gz,0,json,paths[18].paragraphs,5
+lessons-reentry-and-rollback-review-20261010/changed-analysis-scope.json.gz,0,json,paths[19].path,docs/history/data/v-unused-pointer-args-20261008.tar.gz.md
+lessons-reentry-and-rollback-review-20261010/changed-analysis-scope.json.gz,0,json,paths[19].paragraphs,10
+lessons-reentry-and-rollback-review-20261010/changed-analysis-scope.json.gz,0,json,paths[20].path,docs/history/data/v-writer-observations-20261008.tar.gz.md
+lessons-reentry-and-rollback-review-20261010/changed-analysis-scope.json.gz,0,json,paths[20].paragraphs,10
+lessons-reentry-and-rollback-review-20261010/changed-analysis-scope.json.gz,0,json,reading,Complete prose in named changed analyses; not INDEX/RETIREMENT prose.
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,summary.source,fcf7e2104c2e37a6f2a39f622c22934152f74343
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,summary.base,4a8490921b650d160f30969649ec46353000a106
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,summary.delta_commits,49
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,summary.parent_commits,7613
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,summary.era_commits,4555
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,summary.history_files,13288
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,summary.history_markdown,3512
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,summary.idiom_files,32
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,summary.design_changes,45
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,summary.delta_design_changes,0
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,summary.expanded_bytes_including_designs,6305870916
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,summary.changed_history_idiom_paths,79
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,records.length,13320
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs.length,45
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[0].commit,84d7786fcd7a4180c8c558034b4069d5f6130988
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[0].bytes,25043
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[0].exists,true
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[1].commit,6243b3af87a57b879b204394e93372459510eac5
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[1].bytes,23803
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[1].exists,true
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[2].commit,ce08e6a5cf1f0e183a512443a69e4ec90491c817
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[2].bytes,23652
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[2].exists,true
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[3].commit,3ef891ece9ef43d299a66229164aac654de5a4b5
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[3].bytes,22789
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[3].exists,true
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[4].commit,3ccb12e387022a4c52af38ec862849a12130eca8
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[4].bytes,22050
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[4].exists,true
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[5].commit,2b4ae4d7f7db1c9793aacd2015754cc0d883b9b2
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[5].bytes,21301
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[5].exists,true
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[6].commit,7a03732b5b286b4bc5c790713b3025f103f7a60a
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[6].bytes,17026
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[6].exists,true
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[7].commit,b741552c9b8cc7f1b5f9e035f8452dbef2c22e4b
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[7].bytes,15317
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[7].exists,true
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[8].commit,342f87467b5ad5f648a01952d6a6f5f705150290
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[8].bytes,12274
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[8].exists,true
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[9].commit,d26c66864c557549bb1934c0218b1bf000f0edf9
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[9].bytes,12090
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[9].exists,true
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[10].commit,4fc6ead13addfc3ff6a61d34c64148c3a3bde032
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[10].bytes,9466
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[10].exists,true
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[11].commit,c2f61029bb69ef5d146c1322e1b0605a69b0d923
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[11].bytes,23162
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[11].exists,true
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[12].commit,f21b7b53657e668993f73ec3f34d9ffc0e37f163
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[12].bytes,21305
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[12].exists,true
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[13].commit,11276922002b5b2c9c12688296fba8fa012a8aa8
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[13].bytes,20406
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[13].exists,true
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[14].commit,5ad06bb3e2511ffec8b9a4c37fe7550a0b287c04
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[14].bytes,20138
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[14].exists,true
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[15].commit,914c7349cf4017d12c6e1e3af0a9e406d661f422
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[15].bytes,19864
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[15].exists,true
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[16].commit,0a25d0552667ebc9aa46281a386863cad5534040
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[16].bytes,19861
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[16].exists,true
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[17].commit,8e61b2bbde083586395485d1ab195dc55679d1fa
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[17].bytes,19064
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[17].exists,true
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[18].commit,90b5ecb76a33e11cee1c0f3fa9c1685e9f868906
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[18].bytes,17998
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[18].exists,true
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[19].commit,369b8a7b03f81e6e21533a29d2b33fdb6fa64ca2
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[19].bytes,17866
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[19].exists,true
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[20].commit,90b0e7c9c0d423dc0edab11eb1a2e274c8e430fd
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[20].bytes,17865
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[20].exists,true
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[21].commit,bc7f51ea44667faf4b6132fd4a54b49a7c5d524d
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[21].bytes,17756
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[21].exists,true
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[22].commit,e764194333cc0a015b7eb3e5d2de92ea5e9d3238
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[22].bytes,17126
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[22].exists,true
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[23].commit,1997f434b10095e893aa660cc731d45262c11af4
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[23].bytes,15895
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[23].exists,true
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[24].commit,5835e09043a5a7799ae93cc6ee6d2d117151a649
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[24].bytes,14945
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[24].exists,true
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[25].commit,3ad21d2b52eb5641d9d2480e86bdec484906e916
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[25].bytes,14233
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[25].exists,true
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[26].commit,fe0445b2d7aa07d55c4e03200041ad34cd03bca6
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[26].bytes,12795
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[26].exists,true
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[27].commit,10322c0ba88804b0d1a52c74a54bc75cb3584da7
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[27].bytes,12879
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[27].exists,true
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[28].commit,a1afd7ce876532bd680c457f32a37cad46530c26
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[28].bytes,14369
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[28].exists,true
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[29].commit,52643a7eaff39b150dbd6ec11c09480b627df24e
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[29].bytes,12575
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[29].exists,true
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[30].commit,ab01173550624ac086f014f2f00dd7463e9caf9f
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[30].bytes,11736
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[30].exists,true
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[31].commit,446112ed6c675ee6c99b55659c210e9c97199009
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[31].bytes,11737
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[31].exists,true
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[32].commit,a3355f02df4135fdddfa1a49cca33b9eedb94e12
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[32].bytes,10587
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[32].exists,true
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[33].commit,bd4f4bf4f5b48acf18c792a9e144b899e0cbdaa1
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[33].bytes,10065
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[33].exists,true
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[34].commit,2c22453f63897fbbb1d607c30f1ec3fa21e32bfe
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[34].bytes,9552
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[34].exists,true
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[35].commit,ceac5b206f258ca4aa051cda637c82a0aa9fad58
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[35].bytes,4866
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[35].exists,true
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[36].commit,e83b68e5ff7a277b3e5b2e5473e6a9b65375c9d6
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[36].bytes,4547
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[36].exists,true
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[37].commit,cc08ab005963cfcec43128773bf779e22f97c959
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[37].bytes,4296
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[37].exists,true
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[38].commit,1e9d979e8551a4d57a5ac97a614d21a1f4d794b7
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[38].bytes,0
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[38].exists,false
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[39].commit,d8a39e530d59a78f70c4697f10854d95335fd766
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[39].bytes,8720
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[39].exists,true
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[40].commit,45d2f0f0c145d39121006669fb2ea4196eeb7940
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[40].bytes,8522
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[40].exists,true
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[41].commit,8c26e08fa1a58ef815db37163c005e87a944b3be
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[41].bytes,6180
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[41].exists,true
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[42].commit,623fcce6346cf37d8d6477c8abad3dd59dfed98d
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[42].bytes,6157
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[42].exists,true
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[43].commit,79d7dd9ce82c7f3dc570126d268800f1baa37262
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[43].bytes,5823
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[43].exists,true
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[44].commit,179e642a7bdce118edd28ad2df8c7d8180caf7bf
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[44].bytes,5807
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[44].exists,true
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,chronology.length,7613
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology.length,49
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[0],168cf45c43ac11ac66d2b7a411b4145ac74d1799 2026-10-10 docs: retain recovered native-buffer and field-authority evidence
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[1],"dd93bd707e4db2f3dc6e8b35feeaab5e308d152d 2026-10-10 docs(data): recover saved fragment, name and unused-argument schemas"
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[2],"6df9e9f31c40838afb96ea7341d2b8e536c62758 2026-10-10 docs(data): index fragment, name and unused-argument recovery"
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[3],6d492bb1e2c3935184da0ed4e839f2633c41264c 2026-10-10 docs(data): preserve measured outcomes for p-vector-pressure-20261010.tar.gz
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[4],6a02ee9761288c8cf1ad05246f4588335e86a8fa 2026-10-10 docs(data): preserve measured outcomes for proto-bpf-loop-record-static-eleventh-group-20261010
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[5],2e2514e1aed31b6a3ffc5dc95d19cbbd5801410e 2026-10-10 docs(data): preserve measured outcomes for px1-work-cancel-pipe-history-20261010a
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[6],792d3d86b3349daac84e62c77f849d9f82e2bd2a 2026-10-10 docs(data): preserve measured outcomes for px3-negation-complement-carry-20261010-01
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[7],7a45fa2063b7a0c3e005833e302c6d2ca44641ee 2026-10-10 docs(data): preserve measured outcomes for px3-negation-complement-carry-20261010-02
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[8],64a4ec3afa525b6a8f4d0f72c336332af0a51568 2026-10-10 docs(data): preserve measured outcomes for sc-merge-dispatch-20261010
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[9],fc3d41ce3e069e2f246ee0a5b6cb1aec3e7cb685 2026-10-10 docs(data): hold active merge-dispatch comparison for final outcomes
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[10],0d333c994c5879891dc8c881faaf981d8e5d4222 2026-10-10 docs(data): retire recovered October 8 ABI raw
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[11],22cd3383d964df61c49906394738bef0b42fdf83 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[12],2444a27b87fb1206bc43508ca3fc5cefc8d296f4 2026-10-10 docs: record U table and contract recovery coverage for October 1–6
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[13],80e9aa9172bb8cdd12ae3cc50a8e9d628164cf6f 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[14],6cc728b8291ecb2c36a00b38c06a08f01941a595 2026-10-10 docs(data): record 1 retained runs through 2026-10-10
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[15],54dca0baf5a713af1602b4397a9affa763f48c9a 2026-10-10 docs: complete split-global BTF and static work-limit lessons
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[16],5ec7f6ec4bdb3c69b4610822a9bf3b5ef0133fa8 2026-10-10 docs: retain copied iterator arithmetic and caller-scope limits
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[17],4774115dda20d6fdd9df9df5a3c8359fa101de1b 2026-10-10 docs: complete negation flag and carry-consumer lesson
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[18],4cccd8cf038b1d3280f5d5777dd365b945e22223 2026-10-10 docs: record compiler-barrier bridge cost and measurement scope
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[19],64955b4d6e2050df7de57f9cd9ef9abf453722f1 2026-10-10 docs: retain cancellation history and failed SIMD allocation alternatives
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[20],ae317c9d3f69611e12a51884d9e2d6ef178958ae 2026-10-10 sc: dispatch closed callback sets across source field alternatives
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[21],883d2b1d8b4341eda6473a619844d6d1a228a382 2026-10-10 wk: publish audited ready-object stock checkpoint and streaming-reader lesson
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[22],2097d9dcaec4137b9f5f9a848187cb4fff78e61d 2026-10-10 docs(data): retire aged cursor-offset raw after evidence push
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[23],91ca667b4af3de54e74ee97c44f49325fb37d85b 2026-10-10 docs(data): index retired cursor-offset archive
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[24],7f873580f91791496c68aa651cab3cfc47959a83 2026-10-10 proto: measure failed register cmpxchg writes and aliases
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[25],9540e3818fb5e6f66a65e10648cac6c90aa89654 2026-10-10 docs(data): recover historical writer and observation schemas
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[26],47b6178ad120a836b9da59cbd23bdac989f7d18f 2026-10-10 docs(data): index historical writer schema recovery
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[27],1465f375177cd82e5853f34bec2cf61de0866910 2026-10-10 docs(data): record recovered writer raw retirement
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[28],fc679127a9a1eaeeffde387f920f968910a84c77 2026-10-10 docs(data): preserve measured outcomes for lessons-fragments-and-effects-review-20261010
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[29],a4598b7a4f455e99e152a56eab66849e8a694e08 2026-10-10 docs(data): retain fragment and effect review preparation
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[30],f1a1195f8da0dadd4d3ffedfc932d93eb25fda03 2026-10-10 docs(data): preserve measured outcomes for proto-native-record-loop-reentry-20261010
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[31],fcbf6d5de5478913c8154745a520d62548f091d8 2026-10-10 docs(data): preserve measured outcomes for px3-cmpxchg-register-aliases-20261010-01
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[32],48d95fdb272cf7ae709ecd490de80f94f7ebe529 2026-10-10 docs: record era-end iterator and barrier source review
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[33],6d20264568fb78f7f39de09efc85ddf940f93fac 2026-10-10 docs(data): preserve measured outcomes for v-result-projections-20261010.tar.gz
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[34],22b219d937a1184e3350ddf967c5f6886ddbe4b6 2026-10-10 docs(data): connect result preparation to its completed archive
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[35],74d914b1536e7763635102f6dcc6b77d9c2f4a44 2026-10-10 docs(data): preserve measured outcomes for v-sret-results-20261010
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[36],5423b86d1988d9fdde0952198cd39b9448eb1a42 2026-10-10 docs(data): hold active structure-return preparation for outcomes
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[37],9144e227aace73d51800875a28037c1751faf2a8 2026-10-10 wk: retire published ready-stock checkpoint artifacts
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[38],620f1ed99c90dfc2d561876ef8dac2a5e0974f10 2026-10-10 proto: measure native record-loop continuation cost in KVM
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[39],9af81cc2ff67f8c01abc4f14dfa68b53571a7ef6 2026-10-10 docs(data): resolve published LS assessment preparation holds
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[40],6d39a4be2f159a4760de1247fd19026ecaf15c49 2026-10-10 docs(data): reconcile SC expanded-run archive transition
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[41],26ee66bbe3488f93c84c79d2d658cbc058f6461f 2026-10-10 docs(m2): link partial WK ready-object feedback
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[42],2c9d4c58a466e1c0365982d71c1dc70d82f0d28f 2026-10-10 docs: publish split-global and effect-history review evidence
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[43],55fbcfdbaa1eab8042c60b1c184de2e3093989d8 2026-10-10 docs: index split globals and effect history by hand
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[44],22f0c50aed268b8269948a7826adef08301394e5 2026-10-10 docs: separate copied iterator arithmetic contract from call binding
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[45],885f69ae8879a85e7fda5b3f539b8fc3ae703bb1 2026-10-10 docs(m2): record retired V data and partial WK feedback
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[46],432b1c44e4baf26500af8ae53dea2d03632cf996 2026-10-10 docs: advance LS split-global and effect-history coverage
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[47],f1ea325957d1d46d892cd8c44ab72a4720bff822 2026-10-10 proto: measure rollback after another process reads pipe output
+lessons-reentry-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[48],fcf7e2104c2e37a6f2a39f622c22934152f74343 2026-10-10 docs: update October 1–6 arithmetic problem and reading coverage
+lessons-reentry-and-rollback-review-20261010/full-delta-bodies.txt.gz,159,observation,text,docs: retain cancellation history and failed SIMD allocation alternatives
+lessons-reentry-and-rollback-review-20261010/full-delta-bodies.txt.gz,199,observation,text,proto: measure failed register cmpxchg writes and aliases
+lessons-reentry-and-rollback-review-20261010/full-delta-bodies.txt.gz,271,observation,text,docs(data): preserve measured outcomes for v-result-projections-20261010.tar.gz
+lessons-reentry-and-rollback-review-20261010/full-delta-bodies.txt.gz,279,observation,text,docs(data): connect result preparation to its completed archive
+lessons-reentry-and-rollback-review-20261010:artifact-counts,0,json,regular_files,4
+lessons-reentry-and-rollback-review-20261010:artifact-counts,0,json,member_bytes,825031
+lessons-reentry-and-rollback-review-20261010:artifact-counts,0,json,extensions..gz,4

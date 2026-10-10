@@ -1,0 +1,7 @@
+member,line_in_preview,record,key,value
+px1-rollback-consumed-pipe-20261010a/build.log.gz,9,observation,text,"/usr/include/x86_64-linux-gnu/bits/unistd.h:28:10: error: ‘ssize_t __read_alias(int, void*, size_t)’ writing 64 or more bytes into a region of size 32 overflows the destination [-Werror=stringop-overflow=]"
+px1-rollback-consumed-pipe-20261010a/build.log.gz,9,field,Werror,stringop-overflow=]
+px1-rollback-consumed-pipe-20261010a/build.log.gz,14,observation,text,"23 | struct Report { int64_t bytes, error, begin_ns, end_ns; char data[32]; };"
+px1-rollback-consumed-pipe-20261010a:artifact-counts,0,json,regular_files,2
+px1-rollback-consumed-pipe-20261010a:artifact-counts,0,json,member_bytes,3112
+px1-rollback-consumed-pipe-20261010a:artifact-counts,0,json,extensions..gz,2
