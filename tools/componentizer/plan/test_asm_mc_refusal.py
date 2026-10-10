@@ -53,6 +53,28 @@ define {signature} @probe() {{
         self.assertNotIn('opcode=RET64', diagnostic.stderr)
         self.assertIn('!{!"", !"', output)
 
+    def test_encoded_instructions_keep_the_decoded_failure(self):
+        for body,opcode in [('.byte 0x66,0x0f,0xae,0xf1','TPAUSE'),
+                            ('.byte 0x0f,0x0b','TRAP'),
+                            ('.byte 0x0f,0x01,0xcb','STAC'),
+                            ('.byte 0xf0,0x48,0x83,0x08,0x01','OR64mi8')]:
+            with self.subTest(opcode=opcode):
+                output,diagnostic=self.lower(body)
+                self.assertNotEqual(diagnostic.returncode,0)
+                self.assertIn('opcode='+opcode+';',diagnostic.stderr)
+                if opcode=='OR64mi8':self.assertIn('locked opcode=',diagnostic.stderr)
+                self.assertNotIn('MC instruction parse failed',diagnostic.stderr)
+                self.assertIn(body,output)
+        # No opcode is fabricated when decoding or entry-state proof fails.
+        for body,signature,constraints in [('.byte 0x0f','void','~{flags}'),
+                                            ('.byte 0x90','i64','={ax},~{flags}')]:
+            with self.subTest(body=body):
+                output,diagnostic=self.lower(body,signature,constraints)
+                self.assertNotEqual(diagnostic.returncode,0)
+                self.assertNotIn('MC instruction parse failed',diagnostic.stderr)
+                self.assertNotIn('opcode=RET64',diagnostic.stderr)
+                self.assertIn(body,output)
+
     def test_locked_first_instruction_keeps_its_storage_contract(self):
         for lead in ('', 'movq $$0,%r8;'):
             for operation in ('or', 'and', 'xor'):

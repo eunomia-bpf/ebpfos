@@ -7,6 +7,20 @@ U owns routing.
 
 | Rule | Functions newly admitted | Differential test |
 |---|---|---|
+| Residual diagnostics retain the object decoder's refusal when assembler byte directives produce no recording-parser instructions | **0.** Two original failures now name `TPAUSE` and `XSHA256`; their instruction effects still need lowerings. The TPAUSE hub blocks 8,565 compiled closures in WK `110731` (overlapping count) | Diagnostic-only: seven host methods pass, including encoded opcodes, truncated bytes and unknown entry state. Both originals' intermediate IR is byte-identical; no new instruction semantics or KVM execution |
+
+[Encoded-refusal CSV](encoded-refusals-20261010.csv) cites
+[`results/p-encoded-refusals-20261010.tar.gz`](../../results/p-encoded-refusals-20261010.tar.gz)
+(expanded `results/p-encoded-refusals-20261010/`). LLVM 18.1.3, frozen WK
+`110731` stages; only `delay_halt_tpause` and `sha256_blocks_phe` are checked.
+The initial scope reused a prepared-module ID and selected the wrong SHA
+body; raw preserves it. Selection from the actual input's named inventory
+corrects that mistake. Neither original reaches codegen or stock checking.
+Existing all-120 MC lifting is unchanged; no new all-image run or admission
+credit. Completed WK has no P-owned admission losses; `132432` remains pending.
+
+| Rule | Functions newly admitted | Differential test |
+|---|---|---|
 | SIMD register state stores adjacent dwords in one i64 SSA slot; MC computations remain dword operations | **0 scoped admissions; 1 newly compiled:** `blake2s_compress_avx512`, 2,236 instructions, 456-byte frame; next: nullable-pointer arithmetic (V). Other four compiled vector bodies retained; SHA RORX still exceeds stack | **1,024 matching KVM pairs**, loop-carried AVX2 shuffles, branch joins, aliases, upper-lane clearing, flags and guards; canonical stock family admission (197,450 processed instructions). Three host vector controls pass |
 
 [Packed-state CSV](vector-phis-20261010.csv) cites

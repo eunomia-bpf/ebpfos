@@ -8,6 +8,21 @@
 #include "llvm/IR/InstIterator.h"
 
 namespace asm_lifter {
+// The object decoder sees instruction bytes emitted by assembler directives,
+// which the recording parser does not report as MCInsts. Keep the failed
+// lifting attempt's diagnosis when that second parser has no instructions.
+inline std::optional<std::string> decodedInlineRefusal(const CallBase &call) {
+  auto *record=call.getMetadata("ebpfos.asm.mc-refusal");
+  if (!record || record->getNumOperands()!=3) return std::nullopt;
+  auto *opcode=dyn_cast<MDString>(record->getOperand(0));
+  auto *reason=dyn_cast<MDString>(record->getOperand(1));
+  auto *flags=mdconst::dyn_extract<ConstantInt>(record->getOperand(2));
+  if (!opcode || !reason || !flags || reason->getString().empty()) return std::nullopt;
+  if (opcode->getString().empty()) return reason->getString().str();
+  return ((flags->getZExtValue()&0x10)?"locked opcode=":"opcode=")+
+      opcode->getString().str()+"; "+reason->getString().str();
+}
+
 // Diagnose the actual MC instruction and Linux record before x86 constraints
 // reach the BPF backend. This analysis leaves the source instruction intact.
 inline std::string inlineAssemblyRequirement(CallBase &call, InlineAsm &assembly) {
@@ -46,7 +61,10 @@ inline std::string inlineAssemblyRequirement(CallBase &call, InlineAsm &assembly
   SmallVector<MCInst> instructions;
   std::unique_ptr<MCRegisterInfo> registers;
   std::unique_ptr<MCInstrInfo> opcodes;
-  if (!parse(expanded,instructions,registers,opcodes)) return "MC instruction parse failed";
+  if (!parse(expanded,instructions,registers,opcodes)) {
+    if (auto refusal=decodedInlineRefusal(call)) return *refusal;
+    return "MC instruction parse failed";
+  }
   for (const auto &instruction:instructions)
     for (const auto &operand:instruction)
       if (operand.isReg() && operand.getReg()) {
