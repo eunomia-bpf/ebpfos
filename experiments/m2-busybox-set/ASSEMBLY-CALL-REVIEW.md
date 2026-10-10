@@ -46,6 +46,6 @@ The unchanged stock verifier processes **99 instructions**, limit
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-Recorded raw evidence: [results/m2-assembly-calls-review-20261007.tar.gz](../../results/m2-assembly-calls-review-20261007.tar.gz), [results/v-asm-calls-kvm-20261007.tar.gz](../../results/v-asm-calls-kvm-20261007.tar.gz), `results/m2-assembly-calls-review-20261007`.
+Recorded evidence: [M2 run analysis and key data](../../docs/history/data/m2-assembly-calls-review-20261007.tar.gz.md) (raw removed after publication), [results/v-asm-calls-kvm-20261007.tar.gz](../../results/v-asm-calls-kvm-20261007.tar.gz), historical run `results/m2-assembly-calls-review-20261007`.
 
 [Full technical record and rounds](../../docs/history/2026-10-10-m2-busybox-set-rounds.md#assembly-call-review).
