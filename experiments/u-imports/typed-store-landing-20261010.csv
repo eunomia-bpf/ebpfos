@@ -1,0 +1,53 @@
+kind,case,verdict,admitted,btf_fd,globals_validated,processed,verifier_message,executed,raw_log
+CASE,chain-trusted.o,admitted,1,4,device_is_bound#1,16,processed 16 insns (limit 1000000),0,chain-trusted.o.verifier
+CASE,chain-untrusted.o,admitted,1,4,device_is_bound#1,16,processed 16 insns (limit 1000000),64,chain-untrusted.o.verifier
+CASE,current-task.o,admitted,1,4,task_prio#1,9,processed 9 insns (limit 1000000),0,current-task.o.verifier
+CASE,global-trusted.o,rejected,0,4,,3,Caller passes invalid args into func#1 ('task_prio'),0,global-trusted.o.verifier
+CASE,global-untrusted.o,admitted,1,4,task_prio#1,9,processed 9 insns (limit 1000000),0,global-untrusted.o.verifier
+CASE,invalid-global-typed-arg.o,rejected,0,4,,2,Caller passes invalid args into func#1 ('task_prio'),0,invalid-global-typed-arg.o.verifier
+CASE,list-write.o,rejected,0,4,__bpf_lru_node_move_to_free#1,29,R1 invalid mem access 'ptr_or_null_',0,list-write.o.verifier
+CASE,list-untrusted.o,rejected,0,4,__bpf_lru_node_move_to_free#1,13,pointer store: destination is not writable,0,list-untrusted.o.verifier
+CASE,core-hlist-add.o,rejected,0,4,__add_hash_entry#1,21,"R4 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",0,core-hlist-add.o.verifier
+CASE,core-hlist-del.o,not tested,0,-1,,,prerequisite or object binding missing; no verifier verdict,0,core-hlist-del.o.verifier
+CASE,core-rbtree-insert.o,rejected,0,4,rb_insert_color#1,9,R3 invalid mem access 'scalar',0,core-rbtree-insert.o.verifier
+CASE,core-rbtree-erase.o,rejected,0,4,rb_erase#1,16,R4 invalid mem access 'scalar',0,core-rbtree-erase.o.verifier
+CASE,list-write-missing.o,rejected,0,3,__bpf_lru_node_move_to_free#1,14,pointer store: field authority missing for func#1 type=28822 off=56 size=8,0,list-write-missing.o.verifier
+MATRIX,list-live,rejected,0,3,writer#1,5,R3 invalid mem access 'ptr_or_null_',0,matrix-list-live.verifier
+MATRIX,list-live-checked,admitted,1,3,writer#1,10,processed 10 insns (limit 1000000),0,matrix-list-live-checked.verifier
+MATRIX,null,admitted,1,3,writer#1,8,processed 8 insns (limit 1000000),0,matrix-null.verifier
+MATRIX,scalar7,rejected,0,3,writer#1,6,pointer store: stored value is not a BTF pointer,0,matrix-scalar7.verifier
+MATRIX,immediate7,rejected,0,3,writer#1,5,pointer store: immediate is not a nullable null pointer,0,matrix-immediate7.verifier
+MATRIX,atomic-add7,rejected,0,3,writer#1,6,pointer store: immediate is not a nullable null pointer,0,matrix-atomic-add7.verifier
+MATRIX,incompatible,rejected,0,3,writer#1,6,pointer store: incompatible BTF pointee,0,matrix-incompatible.verifier
+MATRIX,missing,rejected,0,3,writer#1,5,pointer store: field authority missing for func#1 type=37484 off=8 size=8,0,matrix-missing.verifier
+MATRIX,other-global,rejected,0,3,writer#1,5,pointer store: field authority missing for func#1 type=37484 off=8 size=8,0,matrix-other-global.verifier
+MATRIX,invalid-global-arg,rejected,0,3,,2,Caller passes invalid args into func#1 ('writer'),0,matrix-invalid-global-arg.verifier
+MATRIX,partial-pointer,rejected,0,3,writer#1,5,cannot access ptr member prev with moff 8 in struct list_head with off 8 size 4,0,matrix-partial-pointer.verifier
+MATRIX,percpu-address,rejected,0,3,writer#1,6,pointer store: incompatible address space,0,matrix-percpu-address.verifier
+MATRIX,nullable-null-chain,rejected,0,3,writer#1,8,R3 invalid mem access 'ptr_or_null_',0,matrix-nullable-null-chain.verifier
+MATRIX,nullable-null-chain-checked,admitted,1,3,writer#1,13,processed 13 insns (limit 1000000),0,matrix-nullable-null-chain-checked.verifier
+MATRIX,live-rcu-publication,rejected,0,3,writer#1,6,pointer store: nullable value for nonnull field,0,matrix-live-rcu-publication.verifier
+MATRIX,live-rcu-unscoped-field,rejected,0,3,writer#1,7,pointer store: RCU lifetime would escape through ordinary field,0,matrix-live-rcu-unscoped-field.verifier
+MATRIX,walked-rcu-unscoped-field,rejected,0,3,writer#1,9,pointer store: RCU lifetime would escape through ordinary field,0,matrix-walked-rcu-unscoped-field.verifier
+MATRIX,expired-rcu,rejected,0,3,writer#1,7,pointer store: stored value is untrusted or expired,0,matrix-expired-rcu.verifier
+MATRIX,live-reference-publication,rejected,0,3,writer#1,8,pointer store: acquired reference needs ownership transfer,0,matrix-live-reference-publication.verifier
+MATRIX,expired-reference,rejected,0,3,writer#1,10,pointer store: stored value is not a BTF pointer,0,matrix-expired-reference.verifier
+MATRIX,null-nonnullable-group-leader,rejected,0,3,writer#1,5,pointer store: NULL violates read-side nonnull field,0,matrix-null-nonnullable-group-leader.verifier
+MATRIX,null-nonnullable-real-parent,rejected,0,3,writer#1,5,pointer store: NULL violates read-side nonnull field,0,matrix-null-nonnullable-real-parent.verifier
+MATRIX,null-nonnullable-cgroups,not tested,0,,,,prerequisite or object binding missing; no verifier verdict,0,
+MATRIX,null-nonnullable-cpus-ptr,rejected,0,3,writer#1,5,pointer store: NULL violates read-side nonnull field,0,matrix-null-nonnullable-cpus-ptr.verifier
+MATRIX,immediate-null-nonnullable-group-leader,rejected,0,3,writer#1,5,pointer store: immediate is not a nullable null pointer,0,matrix-immediate-null-nonnullable-group-leader.verifier
+CALIBRATION,calibration-0,rejected,0,,,3,R3 invalid mem access 'ptr_or_null_',0,calibration-0.verifier
+CALIBRATION,calibration-1,rejected,0,,,3,R3 invalid mem access 'ptr_or_null_',0,calibration-1.verifier
+CALIBRATION,calibration-2,rejected,0,,,3,R3 invalid mem access 'ptr_or_null_',0,calibration-2.verifier
+CALIBRATION,calibration-3,rejected,0,,,4,R3 invalid mem access 'ptr_or_null_',0,calibration-3.verifier
+CALIBRATION,current-task-slot,rejected,0,,,4,R1 invalid mem access 'scalar',0,current-task-slot.verifier
+CALIBRATION,cpu_number-read,admitted,1,,,4,processed 4 insns (limit 1000000),0,cpu_number-read.verifier
+CALIBRATION,cpu_number-write,rejected,0,,,3,R0 cannot write into rdonly_mem,0,cpu_number-write.verifier
+CALIBRATION,this_cpu_off-read,admitted,1,,,4,processed 4 insns (limit 1000000),0,this_cpu_off-read.verifier
+CALIBRATION,this_cpu_off-write,rejected,0,,,3,R0 cannot write into rdonly_mem,0,this_cpu_off-write.verifier
+CALIBRATION,percpu_struct-read,admitted,1,,,4,processed 4 insns (limit 1000000),0,percpu_struct-read.verifier
+CALIBRATION,percpu_struct-write,admitted,1,,,5,processed 5 insns (limit 1000000),0,percpu_struct-write.verifier
+CASE,list-write.o,rejected,0,4,__bpf_lru_node_move_to_free#1,29,R1 invalid mem access 'ptr_or_null_',0,list-write.o.verifier
+MATRIX,insertion,rejected,0,3,writer#1,6,R3 invalid mem access 'ptr_or_null_',0,matrix-insertion.verifier
+MATRIX,insertion-checked,admitted,1,3,writer#1,13,processed 13 insns (limit 1000000),64,matrix-insertion-checked.verifier

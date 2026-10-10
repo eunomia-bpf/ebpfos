@@ -53,7 +53,7 @@ int main(int argc,char **argv) {
     std::error_code ec;raw_fd_ostream out(argv[4],ec,sys::fs::OF_None);
     if(ec)return 2;WriteBitcodeToFile(*m,out);return 0;
   }
-  if(mode=="fields") {
+  if(mode=="fields" || mode=="fields-named") {
     std::ofstream out(argv[4]);unsigned known=0,unknown=0;
     ebpfos::ImageTypes image(std::getenv("EBPFOS_TYPE_BTF"),m->getDataLayout());
     for(auto &i:instructions(f))if(auto *s=dyn_cast<StoreInst>(&i)) {
@@ -113,10 +113,14 @@ int main(int argc,char **argv) {
               }
             }
           }
-        if(root){out<<root<<'\t'<<offset.getSExtValue()<<'\t'<<width<<'\n';++known;continue;}
+        if(root){
+          if(mode=="fields-named")out<<f->getName().str()<<'\t';
+          out<<root<<'\t'<<offset.getSExtValue()<<'\t'<<width<<'\n';++known;continue;
+        }
         ++unknown;continue;
       }
       auto number=[&](unsigned n){return cast<ConstantInt>(cast<ConstantAsMetadata>(access->getOperand(n))->getValue())->getSExtValue();};
+      if(mode=="fields-named")out<<f->getName().str()<<'\t';
       out << number(0) << '\t' << number(1) << '\t'
           << m->getDataLayout().getTypeStoreSize(s->getValueOperand()->getType()).getFixedValue() << '\n';++known;
     }

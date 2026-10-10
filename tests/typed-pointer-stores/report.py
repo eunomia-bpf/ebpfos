@@ -32,7 +32,7 @@ for line in summary['cases']:
 keys=list(rows[0]);a.csv.parent.mkdir(parents=True,exist_ok=True)
 with a.csv.open('w',newline='') as f:
  w=csv.DictWriter(f,keys,lineterminator='\n');w.writeheader();w.writerows(rows)
-negatives={'nullable-null-chain','scalar7','immediate7','atomic-add7','incompatible','missing','other-global','expired-rcu','expired-reference','invalid-global-arg','partial-pointer','percpu-address','null-nonnullable-group-leader','live-reference-publication'}
+negatives={'nullable-null-chain','scalar7','immediate7','atomic-add7','incompatible','missing','other-global','expired-rcu','expired-reference','invalid-global-arg','partial-pointer','percpu-address','null-nonnullable-group-leader','live-reference-publication','live-rcu-unscoped-field','walked-rcu-unscoped-field'}
 unsafe=[r['case'] for r in rows if r['kind']=='MATRIX' and (r['case'] in negatives or 'null-nonnullable-' in r['case']) and r['admitted']]
 print(json.dumps({'cases':rows,'unsafe_admissions':unsafe,'read_differential_match':summary['differential_match']},indent=2))
 if unsafe:raise SystemExit('STOP: wrong-value/unauthorized/expired store admitted: '+','.join(unsafe))

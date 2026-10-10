@@ -1,5 +1,17 @@
 # Kernel idiom and closure census
 
+## Typed field authority
+
+`field_write_table.cpp` emits named source write sets and conservative
+whole-image pointer-field facts. `field_authority.c` binds those names to the
+final libbpf `func_info` order before `BPF_PROG_LOAD`; callees do not inherit
+another function's rows. The caller supplies program BTF and the final records
+from a libbpf prepare-load callback. Eight host ownership-binding controls and
+the focused KVM matrix are recorded in the [landing report](../../../experiments/u-imports/typed-store-landing-20261010.md).
+Unproved fields remain nullable. No safety-proof annotation or non-null read
+promotion is currently enabled; [the memory model](../../../docs/idioms/memory-model.md)
+owns the remaining construction/publication obligation.
+
 ## Post-LTO parameter declarations
 
 `debug_parameters.h` supplies nominal source-BTF parameter types to the write

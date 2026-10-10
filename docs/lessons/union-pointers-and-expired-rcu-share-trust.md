@@ -51,6 +51,17 @@ A source-derived subobject view would preserve Linux layout and let stock global
 
 ## Decision and rule location
 
+The [landing control](../../experiments/u-imports/typed-store-landing-20261010.md)
+found a further lifetime-erasure path: after a source NULL test, a live
+`MEM_RCU` task pointer could enter ordinary `task_struct.last_wakee`. KVM
+admitted eleven instructions; the negative was never executed. A live scope
+at the store does not extend the pointer's lifetime past that scope. Kernel
+`094d11884` requires an RCU read contract on the destination field and retains
+that contract through ordinary parent walks. The direct and walked negatives
+reject at seven/nine instructions. The remaining matrix and 64/64 read and
+insertion differentials pass with unchanged budgets. This repairs a generic
+modeled-lifetime check, not a new field permission or a blanket trust waiver.
+
 [Memory-model.md](../idioms/memory-model.md) owns the approved modeled-lifetime boundary and unresolved subobject typing. The temporary kernel patch was removed and retained under tests only; no kernel gitlink, function-specific exception, read-trust waiver or compiler rollout landed. [Published cleanup and scope](../../experiments/u-imports/typed-store-modeled-lifetime-20261010.md).
 
 ## Notice it early

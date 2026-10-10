@@ -11,6 +11,24 @@
 #include <fstream>
 #include <string>
 #include <vector>
+#include "../../tools/componentizer/idioms/field_authority.h"
+struct NamedFields {
+  const btf *types=nullptr;
+  std::vector<std::string> names;
+  std::vector<ebpfos_named_field_access> writes;
+  std::vector<bpf_ebpfos_field_access> bound;
+};
+static int bind_fields(bpf_program *, bpf_prog_load_opts *opts, long cookie) {
+  auto &fields=*reinterpret_cast<NamedFields *>(cookie);
+  fields.bound.resize(fields.writes.size());__u32 count=0;
+  int rc=ebpfos_bind_field_authority(fields.types,opts->func_info,opts->func_info_cnt,
+    opts->func_info_rec_size,fields.writes.data(),fields.writes.size(),
+    fields.bound.data(),fields.bound.size(),&count);
+  if(rc)return rc;
+  opts->ebpfos_field_accesses=count?fields.bound.data():nullptr;opts->ebpfos_field_access_cnt=count;
+  printf("AUTHORITY bound=%u functions=%u\n",count,opts->func_info_cnt);
+  return 0;
+}
 static std::vector<char> logbuf(8<<20);
 static bpf_insn op(unsigned char code,unsigned d,unsigned s,short off,int imm) {
   bpf_insn i={};i.code=code;i.dst_reg=d;i.src_reg=s;i.off=off;i.imm=imm;return i;
@@ -21,16 +39,25 @@ static void log(const std::string &name) {
   std::ofstream file(name+".verifier");file<<logbuf.data();
 }
 static int object(const char *path,const char *fieldpath,bool run,bool effects=false) {
+  NamedFields fields;
+  std::ifstream input(fieldpath);std::string name;ebpfos_named_field_access field={};
+  while(input>>name>>field.btf_id>>field.offset>>field.size) {
+    fields.names.push_back(name);fields.writes.push_back(field);
+  }
+  for(unsigned i=0;i<fields.writes.size();i++)fields.writes[i].function=fields.names[i].c_str();
+  LIBBPF_OPTS(libbpf_prog_handler_opts,handler_opts,
+    .cookie=reinterpret_cast<long>(&fields),.prog_prepare_load_fn=bind_fields);
+  int handler=libbpf_register_prog_handler("memory_control",
+    static_cast<bpf_prog_type>(BPF_PROG_TYPE_NETFILTER+1),static_cast<bpf_attach_type>(0),&handler_opts);
+  if(handler<0)return handler;
   LIBBPF_OPTS(bpf_object_open_opts, options,
     .kernel_log_buf=logbuf.data(),.kernel_log_size=logbuf.size(),.kernel_log_level=2);
   auto *obj=bpf_object__open_file(path,&options);
   int rc=libbpf_get_error(obj);
-  std::vector<bpf_ebpfos_field_access> fields;
-  std::ifstream input(fieldpath);bpf_ebpfos_field_access field={};
-  while(input>>field.btf_id>>field.offset>>field.size) {field.func_info_idx=1;fields.push_back(field);}
   bpf_program *program=nullptr;
   if(!rc) {
     const btf *types=bpf_object__btf(obj);
+    fields.types=types;
     for(unsigned id=1;types && id<btf__type_cnt(types);id++) {
       auto *t=btf__type_by_id(types,id);
       if(btf_kind(t)==BTF_KIND_FUNC)
@@ -39,12 +66,11 @@ static int object(const char *path,const char *fieldpath,bool run,bool effects=f
     program=bpf_object__next_program(obj,nullptr);
     bpf_program__set_type(program,static_cast<bpf_prog_type>(BPF_PROG_TYPE_NETFILTER+1));
     bpf_program__set_flags(program,BPF_F_EBPFOS_COMPONENT);
-    bpf_program__set_ebpfos_field_accesses(program,fields.data(),fields.size());
     rc=bpf_object__load(obj);
     // A libbpf fallback without function BTF does not test this model.
     if(!rc && bpf_object__btf_fd(obj)<0)rc=-ENODATA;
   }
-  printf("CASE file=%s rc=%d errno=%d fields=%zu btf_fd=%d\n",path,rc,rc?errno:0,fields.size(),!libbpf_get_error(obj)?bpf_object__btf_fd(obj):-1);log(path);
+  printf("CASE file=%s rc=%d errno=%d fields=%zu btf_fd=%d\n",path,rc,rc?errno:0,fields.bound.size(),!libbpf_get_error(obj)?bpf_object__btf_fd(obj):-1);log(path);
   if(!rc) {
     bpf_prog_info info={};unsigned size=sizeof(info);
     if(!bpf_obj_get_info_by_fd(bpf_program__fd(program),&info,&size) && info.jited_prog_len) {
@@ -70,6 +96,7 @@ static int object(const char *path,const char *fieldpath,bool run,bool effects=f
     if(err)rc=err;
   }
   if(!libbpf_get_error(obj))bpf_object__close(obj);
+  libbpf_unregister_prog_handler(handler);
   return rc;
 }
 static void calibrate(const btf *kernel) {
@@ -313,7 +340,7 @@ static void lifetime_matrix(const btf *kernel,bool nullability_only=false) {
   btf__add_decl_tag(types,"arg:ctx",writer,0);
   if(btf__load_into_kernel(types)<0)return;
   bpf_func_info info[]={{0,static_cast<__u32>(entry)},{2,static_cast<__u32>(writer)}};
-  for(auto *name:{"live-rcu-publication","expired-rcu","live-reference-publication","expired-reference",
+  for(auto *name:{"live-rcu-publication","live-rcu-unscoped-field","walked-rcu-unscoped-field","expired-rcu","live-reference-publication","expired-reference",
                  "null-nonnullable-group-leader","null-nonnullable-real-parent",
                  "null-nonnullable-cgroups","null-nonnullable-cpus-ptr",
                  "immediate-null-nonnullable-group-leader"}) {
@@ -351,6 +378,33 @@ static void lifetime_matrix(const btf *kernel,bool nullability_only=false) {
       op(BPF_LDX|BPF_DW|BPF_MEM,6,1,8,0),op(BPF_ALU64|BPF_MOV|BPF_K,7,0,0,0),
       mode.find("immediate-")==0 ? op(BPF_ST|BPF_DW|BPF_MEM,6,0,target,0)
                                 : op(BPF_STX|BPF_DW|BPF_MEM,6,7,target,0)};
+    if(mode=="live-rcu-unscoped-field" || mode=="walked-rcu-unscoped-field") {
+      target=member_offset(kernel,task,"last_wakee");
+      if(target<0){printf("MATRIX case=%s prerequisite_missing=1\n",name);continue;}
+      // Load-only negative: an explicit NULL test cannot extend an RCU
+      // pointer's lifetime by putting it in an ordinary task pointer field.
+      code={op(BPF_JMP|BPF_CALL,0,BPF_PSEUDO_CALL,0,1),op(BPF_JMP|BPF_EXIT,0,0,0,0),
+        op(BPF_LDX|BPF_DW|BPF_MEM,6,1,8,0),
+        op(BPF_JMP|BPF_CALL,0,BPF_PSEUDO_KFUNC_CALL,0,acquire),
+        op(BPF_LDX|BPF_DW|BPF_MEM,7,6,parent,0),
+        op(BPF_JMP|BPF_JEQ|BPF_K,7,0,1,0),
+        op(BPF_STX|BPF_DW|BPF_MEM,6,7,target,0),
+        op(BPF_JMP|BPF_CALL,0,BPF_PSEUDO_KFUNC_CALL,0,release)};
+      if(mode=="walked-rcu-unscoped-field") {
+        // The first walk yields an ordinary typed pointer. The next walk
+        // must preserve the real_parent field's RCU contract even though
+        // its parent no longer carries PTR_TRUSTED.
+        code={op(BPF_JMP|BPF_CALL,0,BPF_PSEUDO_CALL,0,1),op(BPF_JMP|BPF_EXIT,0,0,0,0),
+          op(BPF_LDX|BPF_DW|BPF_MEM,6,1,8,0),
+          op(BPF_LDX|BPF_DW|BPF_MEM,8,6,target,0),
+          op(BPF_JMP|BPF_JEQ|BPF_K,8,0,5,0),
+          op(BPF_JMP|BPF_CALL,0,BPF_PSEUDO_KFUNC_CALL,0,acquire),
+          op(BPF_LDX|BPF_DW|BPF_MEM,7,8,parent,0),
+          op(BPF_JMP|BPF_JEQ|BPF_K,7,0,1,0),
+          op(BPF_STX|BPF_DW|BPF_MEM,6,7,target,0),
+          op(BPF_JMP|BPF_CALL,0,BPF_PSEUDO_KFUNC_CALL,0,release)};
+      }
+    }
     code.push_back(op(BPF_ALU64|BPF_MOV|BPF_K,0,0,0,0));code.push_back(op(BPF_JMP|BPF_EXIT,0,0,0,0));
     bpf_ebpfos_field_access f={static_cast<__u32>(task),static_cast<__u32>(target),8,1};
     bpf_prog_load_opts opts={};opts.sz=sizeof(opts);
@@ -361,7 +415,9 @@ static void lifetime_matrix(const btf *kernel,bool nullability_only=false) {
     int fd=bpf_prog_load(static_cast<bpf_prog_type>(BPF_PROG_TYPE_NETFILTER+1),"lifetime","GPL",code.data(),code.size(),&opts);
     printf("MATRIX case=%s admitted=%d errno=%d btf_fd=%d executed=0\n",name,fd>=0,fd<0?errno:0,btf__fd(types));
     log("matrix-"+mode);if(fd>=0)close(fd);
-    if(fd>=0 && (null_case || mode.find("expired")!=std::string::npos || mode=="live-reference-publication"))std::exit(3);
+    if(fd>=0 && (null_case || mode.find("expired")!=std::string::npos ||
+                 mode=="live-reference-publication" || mode=="live-rcu-unscoped-field" ||
+                 mode=="walked-rcu-unscoped-field"))std::exit(3);
   }
   btf__free(types);
 }

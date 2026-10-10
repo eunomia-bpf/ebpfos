@@ -1,0 +1,226 @@
+diff --git a/kernel/bpf/btf.c b/kernel/bpf/btf.c
+--- a/kernel/bpf/btf.c
++++ b/kernel/bpf/btf.c
+@@ -6320,6 +6320,7 @@
+ 		break;
+ 	case BPF_PROG_TYPE_TRACEPOINT:
+ 	case BPF_PROG_TYPE_SYSCALL:
++	case BPF_PROG_TYPE_EBPFOS_COMPONENT:
+ 	case BPF_PROG_TYPE_EXT:
+ 		return 0; /* anything goes */
+ 	default:
+@@ -9113,6 +9114,7 @@
+ 	case BPF_PROG_TYPE_STRUCT_OPS:
+ 		return BTF_KFUNC_HOOK_STRUCT_OPS;
+ 	case BPF_PROG_TYPE_TRACING:
++	case BPF_PROG_TYPE_EBPFOS_COMPONENT:
+ 	case BPF_PROG_TYPE_TRACEPOINT:
+ 	case BPF_PROG_TYPE_RAW_TRACEPOINT:
+ 	case BPF_PROG_TYPE_PERF_EVENT:
+diff --git a/include/linux/bpf_types.h b/include/linux/bpf_types.h
+--- a/include/linux/bpf_types.h
++++ b/include/linux/bpf_types.h
+@@ -79,6 +79,10 @@
+ #endif
+ BPF_PROG_TYPE(BPF_PROG_TYPE_SYSCALL, bpf_syscall,
+ 	      void *, void *)
++#ifdef CONFIG_EBPFOS
++BPF_PROG_TYPE(BPF_PROG_TYPE_EBPFOS_COMPONENT, ebpfos_memory_control,
++	      void *, void *)
++#endif
+ #ifdef CONFIG_NETFILTER_BPF_LINK
+ BPF_PROG_TYPE(BPF_PROG_TYPE_NETFILTER, netfilter,
+ 	      struct bpf_nf_ctx, struct bpf_nf_ctx)
+diff --git a/include/uapi/linux/bpf.h b/include/uapi/linux/bpf.h
+--- a/include/uapi/linux/bpf.h
++++ b/include/uapi/linux/bpf.h
+@@ -1091,6 +1091,7 @@
+ 	BPF_PROG_TYPE_SK_LOOKUP,
+ 	BPF_PROG_TYPE_SYSCALL, /* a program that can execute syscalls */
+ 	BPF_PROG_TYPE_NETFILTER,
++	BPF_PROG_TYPE_EBPFOS_COMPONENT,
+ 	__MAX_BPF_PROG_TYPE
+ };
+ 
+diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
+--- a/kernel/bpf/syscall.c
++++ b/kernel/bpf/syscall.c
+@@ -2931,7 +2931,8 @@
+ 		return -EINVAL;
+ 	if (attr->ebpfos_field_access_cnt &&
+ 	    (!(attr->prog_flags & BPF_F_EBPFOS_COMPONENT) ||
+-	     (type != BPF_PROG_TYPE_SYSCALL &&
++	     (type != BPF_PROG_TYPE_EBPFOS_COMPONENT &&
++	      type != BPF_PROG_TYPE_SYSCALL &&
+ 	      type != BPF_PROG_TYPE_RAW_TRACEPOINT &&
+ 	      (type != BPF_PROG_TYPE_TRACING ||
+ 	       attr->expected_attach_type != BPF_TRACE_FENTRY)) ||
+@@ -2953,7 +2954,9 @@
+ 				 BPF_F_TOKEN_FD))
+ 		return -EINVAL;
+ 	if ((attr->prog_flags & BPF_F_EBPFOS_COMPONENT) &&
+-	    !((type == BPF_PROG_TYPE_SYSCALL &&
++	    !((type == BPF_PROG_TYPE_EBPFOS_COMPONENT &&
++	       !(attr->prog_flags & BPF_F_SLEEPABLE)) ||
++	      (type == BPF_PROG_TYPE_SYSCALL &&
+ 	       (attr->prog_flags & BPF_F_SLEEPABLE)) ||
+ 	      (type == BPF_PROG_TYPE_RAW_TRACEPOINT &&
+ 	       !(attr->prog_flags & BPF_F_SLEEPABLE)) ||
+diff --git a/kernel/ebpfos/Makefile b/kernel/ebpfos/Makefile
+--- a/kernel/ebpfos/Makefile
++++ b/kernel/ebpfos/Makefile
+@@ -1,6 +1,7 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ # Component publication algorithms; no native function or object routes.
+ obj-y += admission.o component_graph.o executor_root.o core.o step_scope.o
++obj-y += memory_control.o
+ obj-$(CONFIG_EBPFOS_KOPERATION) += koperation.o pointer_tag.o fault_loads.o fault_rep.o fault_stores.o sfence.o
+ obj-$(CONFIG_EBPFOS_KOPERATION) += fault_movzx.o
+ obj-$(CONFIG_EBPFOS_KOPERATION) += fault_prefetch.o
+diff --git a/kernel/ebpfos/memory_control.c b/kernel/ebpfos/memory_control.c
+new file mode 100644
+--- /dev/null
++++ b/kernel/ebpfos/memory_control.c
+@@ -0,0 +1,142 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/* EXPERIMENT ONLY. This candidate is not the component execution runtime.
++ * Objects below are private test inputs, never objects taken over from Linux.
++ * No write-policy hook is installed. Stores use the generic verifier check.
++ */
++#include <linux/bpf.h>
++#include <linux/bpf_verifier.h>
++#include <linux/btf.h>
++#include <linux/filter.h>
++#include <linux/sched.h>
++#include <linux/slab.h>
++#include <linux/uaccess.h>
++#include "../../drivers/base/base.h"
++#include "../bpf/bpf_lru_list.h"
++
++struct memory_control_ctx {
++	struct device *device;
++	struct task_struct *task;
++	struct list_head *list;
++	u64 value;
++	struct bpf_lru_list *lru;
++	struct bpf_lru_node *node;
++	struct list_head *free;
++	struct list_head *insert;
++	/* Load-only core controls: these slots are never executed until the
++	 * corresponding original-layout fixture and oracle are initialized.
++	 */
++	void *core[8];
++};
++
++static bool memory_control_access(int off, int size, enum bpf_access_type type,
++		const struct bpf_prog *prog, struct bpf_insn_access_aux *info)
++{
++	static const char * const names[] = { "device", "task_struct", "list_head",
++		NULL, "bpf_lru_list", "bpf_lru_node", "list_head", "list_head",
++		"rb_node", "rb_root", "event_trigger_data", "ftrace_hash",
++		"ftrace_func_entry", "mount", "dentry", "mountpoint" };
++	struct btf *btf = bpf_get_btf_vmlinux();
++	int id;
++
++	if (type != BPF_READ || size != 8 || off < 0 || off % 8 || off >= sizeof(struct memory_control_ctx))
++		return false;
++	if (off == 24)
++		return true;
++	id = btf_find_by_name_kind(btf, names[off / 8], BTF_KIND_STRUCT);
++	if (id <= 0)
++		return false;
++	info->reg_type = PTR_TO_BTF_ID | PTR_TRUSTED;
++	info->btf = btf;
++	info->btf_id = id;
++	return true;
++}
++
++static int memory_control_run(struct bpf_prog *prog, const union bpf_attr *attr,
++		union bpf_attr __user *uattr)
++{
++	struct device *dev;
++	struct device_private *private;
++	struct list_head nodes[3];
++	struct bpf_lru_list lru = {};
++	struct bpf_lru_node node = {};
++	u64 output[24] = {};
++	struct memory_control_ctx ctx;
++	u64 input;
++	u32 result;
++	int err = -ENOMEM;
++
++	if (attr->test.ctx_size_in != sizeof(input) || attr->test.data_in ||
++	    attr->test.repeat || attr->test.flags ||
++	    (attr->test.ctx_out && attr->test.ctx_size_out != sizeof(output)))
++		return -EINVAL;
++	if (copy_from_user(&input, u64_to_user_ptr(attr->test.ctx_in), sizeof(input)))
++		return -EFAULT;
++	dev = kzalloc(sizeof(*dev), GFP_KERNEL);
++	private = kzalloc(sizeof(*private), GFP_KERNEL);
++	if (!dev || !private)
++		goto out;
++	dev->p = input & 1 ? private : NULL;
++	private->knode_driver.n_klist = input & 2 ? &private->klist_children : NULL;
++	for (int i = 0; i < 3; i++)
++		INIT_LIST_HEAD(nodes + i);
++	list_add(nodes + 1, nodes);
++	for (int i = 0; i < NR_BPF_LRU_LIST_T; i++)
++		INIT_LIST_HEAD(&lru.lists[i]);
++	node.type = input & 1;
++	node.ref = (input >> 1) & 1;
++	node.pending_free = (input >> 2) & 1;
++	node.cpu = (input >> 3) & 7;
++	list_add(&node.list, &lru.lists[node.type]);
++	lru.counts[node.type] = 1;
++	lru.next_inactive_rotation = input & 8 && node.type == BPF_LRU_LIST_T_INACTIVE ? &node.list : &lru.lists[1];
++	ctx = (struct memory_control_ctx){ dev, current, nodes, input, &lru, &node, &lru.lists[2], &nodes[2] };
++	rcu_read_lock();
++	result = bpf_prog_run_pin_on_cpu(prog, &ctx);
++	rcu_read_unlock();
++	/* Return topology as indices, never guest addresses. Unknown pointers
++	 * remain visible as -1 rather than being silently followed.
++	 */
++	{
++		struct list_head *known[] = { nodes, nodes + 1, nodes + 2,
++			lru.lists, lru.lists + 1, lru.lists + 2, &node.list };
++		int at = 0;
++
++		for (int i = 0; i < ARRAY_SIZE(known); i++) {
++			struct list_head *edges[] = { known[i]->next, known[i]->prev };
++			for (int e = 0; e < 2; e++) {
++				u64 index = -1;
++				for (int j = 0; j < ARRAY_SIZE(known); j++)
++					if (edges[e] == known[j])
++						index = j;
++				output[at++] = index;
++			}
++		}
++		output[14] = lru.counts[0];
++		output[15] = lru.counts[1];
++		output[16] = -1;
++		for (int i = 0; i < ARRAY_SIZE(known); i++)
++			if (lru.next_inactive_rotation == known[i])
++				output[16] = i;
++		output[17] = node.cpu;
++		output[18] = node.type;
++		output[19] = node.ref;
++		output[20] = node.pending_free;
++		output[21] = result;
++	}
++	err = copy_to_user(&uattr->test.retval, &result, sizeof(result)) ? -EFAULT : 0;
++	if (!err && attr->test.ctx_out &&
++	    copy_to_user(u64_to_user_ptr(attr->test.ctx_out), output, sizeof(output)))
++		err = -EFAULT;
++out:
++	kfree(private);
++	kfree(dev);
++	return err;
++}
++
++const struct bpf_verifier_ops ebpfos_memory_control_verifier_ops = {
++	.get_func_proto = tracing_prog_func_proto,
++	.is_valid_access = memory_control_access,
++};
++const struct bpf_prog_ops ebpfos_memory_control_prog_ops = {
++	.test_run = memory_control_run,
++};

@@ -1,5 +1,16 @@
 # Generic typed-store diagnostic
 
+Kernel `094d11884` contains the generic checks and scoped L1 field authority.
+Apply only `l1-execution-fixture.patch` to that pin for the current control;
+the patch adds private input/test-run plumbing and is excluded from the product
+gitlink. [Current messages, before/after RCU counterexample and differentials](../../experiments/u-imports/typed-store-landing-20261010.md).
+`fields-named` and the libbpf C binder resolve each writer from final function
+records before loading. Required unsafe admissions exit 3 before writers run.
+Compile the binder with the pinned `kernel/tools/include/uapi` headers.
+
+The paragraphs below reproduce the preceding diagnostic, not today's product
+patch or current command's numeric field format.
+
 The current control uses `l1-nullable-destination-control.patch`, based on kernel
 `070ca0e24`. **Diagnostic only; do not land:** the preceding source-derived subobject
 arguments and constant field-index branches admit the real LRU writer, whose

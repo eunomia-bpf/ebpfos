@@ -137,3 +137,21 @@ Follow every relative include before choosing the snapshot root. Inspect actual 
 #### Related lessons
 
 [Frozen header layout](frozen-compiler-header-layout.md), [current baseline](current-baseline-before-candidate.md), [compiler artifact races](shared-build-output-races.md), [failed producer retention](failed-producer-object-retention.md).
+
+## Pinned UAPI include path, 2026-10-10
+
+The libbpf C field-authority binder initially selected the host's linux/bpf.h
+when the include list omitted kernel/tools/include/uapi. Clang then diagnosed
+bpf_ebpfos_field_access as incomplete; kernel/tools/include alone does not
+select the pinned UAPI. The corrected compile explicitly selects the submodule's
+UAPI, passes -Wall -Wextra -Werror, and its eight host binding controls pass.
+[Commands, scope and evidence](../../experiments/u-imports/typed-store-landing-20261010.md);
+raw authority-header-mismatch.log. This is a host build fact, not admission.
+
+Splitting the private program type out of the same control also initially
+left two cases in btf.c (context validation and kfunc-hook selection). The
+product object build reported undeclared BPF_PROG_TYPE_EBPFOS_COMPONENT before
+any new guest. Both cases now belong to the execution-fixture patch; the
+product object rebuild and git apply --check succeed. The retained
+product-object-build.log distinguishes this fixture-split failure from a
+verifier verdict; product-object-build-final.log records the correction.

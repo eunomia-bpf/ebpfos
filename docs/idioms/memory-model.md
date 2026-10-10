@@ -41,15 +41,15 @@ Where inference is incomplete, one separate file may hold justified **type- or
 field-level** safety-proof annotations, never per-function exceptions. Every
 store must satisfy them; they add obligations, never unchecked assumptions.
 Source nonzero integer addresses, including Linux list poison, are no pointee
-proof. No such annotation currently enables a read promotion.
+proof. **Safety-proof annotations added: 0.** No annotation enables a read promotion.
 
 ## Current decisive control
 
-Four-vCPU KVM, L1 base `070ca0e24`, LLVM 18.1.3, pahole 1.31, unchanged limits:
-**12 admit / 36 reject**, two prerequisites unmeasured. Actual program BTF and
+Four-vCPU KVM, LLVM 18.1.3, pahole 1.31, unchanged limits:
+**12 admit / 38 reject**, two prerequisites unmeasured. Actual program BTF and
 independent global contracts are checked. Negative programs are never executed.
-[Every verdict/message and identities](../../experiments/u-imports/typed-store-nullable-destination-20261010.md),
-[50-row CSV](../../experiments/u-imports/typed-store-nullable-destination-20261010.csv).
+[Every verdict/message and identities](../../experiments/u-imports/typed-store-landing-20261010.md),
+[52-row CSV](../../experiments/u-imports/typed-store-landing-20261010.csv).
 
 | Case | Result; verifier message/instructions |
 | --- | --- |
@@ -62,6 +62,7 @@ independent global contracts are checked. Negative programs are never executed.
 | Incompatible pointee / address space / partial store | Reject: `incompatible BTF pointee` / `incompatible address space` / `cannot access ptr member prev ... size 4` |
 | Missing field / authority only for another global | Reject, 5: `field authority missing for func#1` |
 | Expired RCU / expired reference / acquired-reference escape | Reject, 7/10/8: untrusted or expired / not a BTF pointer / ownership transfer required |
+| Live RCU pointer into ordinary field, directly / after an ordinary parent walk | Reject, 7/9: `RCU lifetime would escape through ordinary field` |
 | NULL into stock-never-NULL task fields | Reject: `NULL violates read-side nonnull field`; cgroups field absent, unmeasured |
 | Invalid global argument, correct BTF | Reject, 2: `Caller passes invalid args into func#1` |
 | Loaded pointer into global `task_prio` | Untrusted contract admits, 9; trusted rejects, 3 after conservative nullable reload |
@@ -74,22 +75,25 @@ independent global contracts are checked. Negative programs are never executed.
 
 ## Implementation and remaining obligations
 
-The corrected diagnostic conservatively preserves `PTR_MAYBE_NULL` on component
-field reloads without an established image-wide fact. The preceding candidate's
-NULL destination admitted ten instructions; that case is now rejected. The
-old real-LRU admission/native match does **not** establish current strict
-admission. [Historical controls](../history/2026-10-10-memory-model-strict-control-history.md).
+Kernel **`094d11884` is pushed**: generic value/lifetime checking, per-function
+L1 authority, conservative nullable reloads and RCU field contracts; the
+destination-only hook is removed. A new load-only counterexample admitted an
+RCU pointer into ordinary `task_struct.last_wakee` at eleven instructions.
+The rule now rejects that scope erasure, even after an ordinary parent walk.
+The private test-run fixture stays under tests, outside the kernel gitlink.
+The old real-LRU match does **not** establish current strict admission.
+[Historical controls](../history/2026-10-10-memory-model-strict-control-history.md).
 
 [C++ whole-image writer accounting](../../experiments/u-imports/pointer-field-facts-20261010.md)
 visits all 20,965 canonical functions, finds 2,824 resolved pointer-field slots,
 and includes NULL stores/initializers and conservative unresolved writers.
 Nine safety controls and 25 existing scalar controls pass. Facts remain
 candidates, `effective_nullable=1`: **no read promotions**. This is IR analysis,
-not a second compilation/admission batch. Construction/publication checks,
-shared L1 facts, tagged parent provenance and typed current-task/scalar per-CPU
-storage remain to implement. The private test-run fixture must not land as L1.
-Kernel push precedes the parent gitlink; compiler rollout follows checked facts.
-WK alone measures gains; no product-rule landing, gain or all-eBPF boot is claimed.
+not a second compilation/admission batch. The libbpf C binder carries named
+write sets to the final function indices; eight ownership-binding checks pass.
+Construction/publication proof, non-null read promotions, tagged parent
+provenance and typed current-task/scalar per-CPU storage remain to implement.
+WK alone measures gains; no admission gain or all-eBPF boot is claimed.
 
 Typed JIT reads can yield zero where native Linux faults or exception recovery
 retains a sentinel. Valid-object differentials do not resolve that semantic

@@ -1,6 +1,6 @@
 # Per-CPU pointers
 
-The [strict typed-store diagnostic](memory-model.md) admits original-storage
+The [generic typed-store rule](memory-model.md) admits original-storage
 `rcu_data.cpu` read/write controls (four/five processed instructions), not
 executed. Scalar slots remain read-only, current-task slot loads remain scalar,
 and now rejects the earlier NULL-reload invalid destination. The general
@@ -23,8 +23,9 @@ bytes call a helper that reads GS then adds the template. A pointer to the
 whole DATASEC remains unsupported; no alternate storage representation is used.
 
 The compiler preserves source width, volatility and selection points. Writes
-use [field authority](kernel-writes.md), whose pointer-store safety remains
-open. Entry/re-entry must preserve Linux's preemption/migration conditions;
+use [field authority](kernel-writes.md) and the generic typed-store check;
+non-null publication proofs and general CPU storage typing remain open.
+Entry/re-entry must preserve Linux's preemption/migration conditions;
 reacquire current-CPU selection after migration. Code switches retain the
 areas; layout changes quiesce their users, migrate instances and publish
 all users with one live version. Instance arrays are retired.

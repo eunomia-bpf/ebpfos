@@ -1,0 +1,9 @@
+case,passed
+final_function_order,1
+exact_field_span,1
+ambiguous_writer_rejects,1
+capacity_rejects,1
+nonfunction_btf_rejects,1
+invalid_span_rejects,1
+absent_function_grants_nothing,1
+extended_func_info_stride,1

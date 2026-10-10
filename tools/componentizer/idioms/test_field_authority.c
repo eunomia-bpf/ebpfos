@@ -1,0 +1,52 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
+/* Host checks for ownership binding, not verifier admission. */
+#include "field_authority.h"
+#include <bpf/btf.h>
+#include <assert.h>
+#include <errno.h>
+#include <stdio.h>
+
+int main(void)
+{
+	struct btf *types = btf__new_empty();
+	int integer = btf__add_int(types, "int", 4, BTF_INT_SIGNED);
+	int proto = btf__add_func_proto(types, integer);
+	int entry = btf__add_func(types, "entry", BTF_FUNC_GLOBAL, proto);
+	int writer = btf__add_func(types, "writer", BTF_FUNC_GLOBAL, proto);
+	int other = btf__add_func(types, "other", BTF_FUNC_GLOBAL, proto);
+	struct bpf_func_info info[] = {{0, entry}, {2, other}, {4, writer}};
+	struct ebpfos_named_field_access rows[] = {{"writer", 112, 8, 8}, {"absent", 112, 0, 8}};
+	struct bpf_ebpfos_field_access bound[2];
+	__u32 count = 0;
+
+#define BIND(writes, n, cap) ebpfos_bind_field_authority(types, info, 3, sizeof(info[0]), \
+		writes, n, bound, cap, &count)
+	puts("case,passed");
+	assert(!BIND(rows, 2, 2) && count == 1 && bound[0].func_info_idx == 2);
+	puts("final_function_order,1");
+	assert(bound[0].offset == 8 && bound[0].size == 8);
+	puts("exact_field_span,1");
+	info[1].type_id = writer;
+	assert(BIND(rows, 2, 2) == -EINVAL && count == 0);
+	puts("ambiguous_writer_rejects,1");
+	info[1].type_id = other;
+	assert(BIND(rows, 1, 0) == -E2BIG && count == 0);
+	puts("capacity_rejects,1");
+	info[1].type_id = integer;
+	assert(BIND(rows, 1, 2) == -EINVAL && count == 0);
+	puts("nonfunction_btf_rejects,1");
+	info[1].type_id = other;
+	rows[0].size = 9;
+	assert(BIND(rows, 1, 2) == -EINVAL && count == 0);
+	puts("invalid_span_rejects,1");
+	rows[0].size = 8;
+	assert(!BIND(rows + 1, 1, 2) && count == 0);
+	puts("absent_function_grants_nothing,1");
+	struct { struct bpf_func_info info; __u32 extension; } extended[] = {
+		{{0, entry}, 0}, {{2, other}, 0}, {{4, writer}, 0}};
+	assert(!ebpfos_bind_field_authority(types, extended, 3, sizeof(extended[0]),
+		rows, 1, bound, 2, &count) && count == 1 && bound[0].func_info_idx == 2);
+	puts("extended_func_info_stride,1");
+	btf__free(types);
+	return 0;
+}

@@ -53,9 +53,14 @@ def main():
                              ROOT / 'tests/typed-kernel-memory/prepare.cpp',
                              a.build / 'libbpf/libbpf.a', '-lelf', '-lz', '-lzstd',
                              '-o', a.build / 'prepare'])
+      command('field-authority-build', ['clang-18', '-std=c11', '-O2',
+                              '-Ikernel/tools/lib', '-Ikernel/tools/include', '-Ikernel/tools/include/uapi',
+                              '-c', ROOT / 'tools/componentizer/idioms/field_authority.c',
+                              '-o', a.build / 'field-authority.o'])
       command('control-build', ['clang++-18', '-std=c++17', '-O2', '-static',
                               '-Ikernel/tools/lib', '-Ikernel/tools/include', '-Ikernel/include/uapi',
                               ROOT / 'tests/typed-pointer-stores/control.cpp',
+                              a.build / 'field-authority.o',
                               a.build / 'libbpf/libbpf.a', '-lelf', '-lz', '-lzstd',
                               '-o', a.build / 'control'])
     cases = [
@@ -97,7 +102,7 @@ def main():
             command('field-array-types', ['opt-18', '-load-pass-plugin', a.types_plugin,
                                          '-passes=ebpfos-btf-types', array_source,
                                          '-o', field_source], env)
-        command(label + '-fields', [a.build / 'prepare', field_source, name, 'fields', a.build / (label + '.fields')], env)
+        command(label + '-fields', [a.build / 'prepare', field_source, name, 'fields-named', a.build / (label + '.fields')], env)
         if a.prepared:
             compiled_cases.append((label,name,mode))
             continue
