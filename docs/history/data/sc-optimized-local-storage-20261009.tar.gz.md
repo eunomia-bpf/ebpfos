@@ -8,7 +8,7 @@ Raw: `results/sc-optimized-local-storage-20261009.tar.gz`. [Saved comparison and
 
 ## Current result and open problems
 
-The comparison CSV records fewer unattributed writes and the per-function CORE changes. These are effect-description improvements, not admissions. It retains newly uncertain effects in `print_worker_info`, `bitmap_list_string` and `bitmap_string`. No field set closes; APIC and clock-source obligations remain open.
+The comparison CSV records fewer unattributed writes and the per-function CORE changes. These are effect-description improvements, not admissions. The [later site-identity correction](sc-optimized-local-storage-site-counts-20261009.tar.gz.md) supersedes its initial resolved/new-site interpretation: `print_worker_info` and the bitmap writers retain refined descriptions of existing uncertain sites, not new write sites. The original summary remains historical evidence in CSV. No field set closes; APIC and clock-source obligations remain open.
 
 The saved source recognizes whole-storage `dbg.declare`, assignment-tracking addresses and optimized `dbg.value` only when its complete expression dereferences the exact allocation address. It requires one constant allocation in the native address space and matching native storage/type views. Fragments, adjusted addresses, conflicting descriptions and ordinary pointer values do not establish whole pointee storage. The CSV preserves the original source lines and inspected local layouts.
 
