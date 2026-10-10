@@ -2,7 +2,7 @@
 
 One file per trap or learned fact. Read after [the design](design.md) and [the implementation plan](implementation.md). Each file records evidence, inferred causes, design trade-offs and the location of the current rule. Raw results paths identify historical artifacts; their presence today is not assumed.
 
-The [context and loop-exit review](history/2026-10-10-lessons-context-and-loop-exits-followup.md) extends the source review through `fd3f3ebf`, adding two individual lessons, completing nine records and updating one related lesson; its CSV and compressed checks retain source and later publication boundaries, with ten missing committed-file index lines restored by hand.
+The [lifetime, ordering and saved-address review](history/2026-10-10-lessons-lifetimes-and-ordering-followup.md) extends source coverage through `da868efc`: three new lessons, seven completed records and three related updates, with adjacent CSV and compressed checks; four missing committed-file index lines were restored by hand, and the [preceding review](history/2026-10-10-lessons-context-and-loop-exits-followup.md) retains its `fd3f3ebf` scope.
 
 The [publication, source domains and remaining owners review](history/2026-10-10-lessons-publication-and-owners-followup.md) extends the source review through `27bc0e18`, adding five individual lessons, completing seven records and updating five related lessons; its CSV and compressed checks retain source and later publication boundaries. The [preceding stored-values review](history/2026-10-10-lessons-store-and-source-values-followup.md) keeps its `a9022fc1` scope.
 
