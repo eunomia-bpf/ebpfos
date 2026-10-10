@@ -67,3 +67,5 @@ sc-native-view-effects-20261009-archive-audit.json,0,json,owned_files.experiment
 sc-native-view-effects-20261009-archive-audit.json:artifact-counts,0,json,regular_files,1
 sc-native-view-effects-20261009-archive-audit.json:artifact-counts,0,json,member_bytes,3369
 sc-native-view-effects-20261009-archive-audit.json:artifact-counts,0,json,extensions..json,1
+sc-native-view-effects-20261009-archive-audit.json,0,retention,freed_allocated_bytes,4096
+sc-native-view-effects-20261009-archive-audit.json,0,retention,deleted_after_pushed_commit,a1a3efdd2f763672acf4f1ad45baee6a71d551d0

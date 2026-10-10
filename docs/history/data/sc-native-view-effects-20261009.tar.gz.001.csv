@@ -7963,3 +7963,5 @@ sc-native-view-effects-20261009/indirect_calls-suite/assembly-changed-bindings.j
 sc-native-view-effects-20261009/indirect_calls-suite/assembly-changed-bindings.json,0,json,fields[0].writers[1],store_callback
 sc-native-view-effects-20261009/indirect_calls-suite/assembly-changed-bindings.json,0,json,fields[1].closed,false
 sc-native-view-effects-20261009/indirect_calls-suite/assembly-changed-bindings.json,0,json,fields[1].dispatchers.length,0
+sc-native-view-effects-20261009.tar.gz,0,retention,freed_allocated_bytes,20213760
+sc-native-view-effects-20261009.tar.gz,0,retention,deleted_after_pushed_commit,a1a3efdd2f763672acf4f1ad45baee6a71d551d0
