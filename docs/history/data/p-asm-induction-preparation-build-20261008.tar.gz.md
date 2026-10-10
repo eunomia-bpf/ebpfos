@@ -4,27 +4,21 @@ Reviewed 2026-10-10 from `results/p-asm-induction-preparation-build-20261008.tar
 
 ## Scope
 
-Retained p asm induction preparation build 20261008 experiment output.
-Original experiment context: [2026-10-08-assembly-batch-before-short-report.md](../../../docs/history/2026-10-08-assembly-batch-before-short-report.md).
+Saved host compiler preparation logs for the assembly induction cohort. Original context: [assembly batch history](../2026-10-08-assembly-batch-before-short-report.md). Every regular member is gzip-compressed text named after its build target, including `.so.gz`, `driver.gz` and `units.gz`. Each decoded first line records the command's `argv` and `rc`, followed by any compiler diagnostics. These members are not compiled objects.
 
-No invocation was recovered from selected text; file labels identify scope, with original analysis linked where available. Tool/image identity is unknown unless recorded in the CSV.
+## Current record
 
-This is the original diagnostic/reporting output named by the archive. Its selected counts, tool observations and failures are retained in the CSV; no guest success or differential result is inferred from an exit status or verifier processing line.
+| Saved command | Result | Evidence scope |
+| --- | --- | --- |
+| `clang++-18` SC `bindings.so` preparation | `rc=1`; DWARF tag constants unavailable in `llvm::dwarf`; `normalizePrivateParameters` unavailable in `ebpfos` | Host compiler failure |
+| Other saved preparation commands | Recorded `rc=0` | Host process return codes only |
 
-## Observations
+[Key extract](p-asm-induction-preparation-build-20261008.tar.gz.key.csv) preserves every saved invocation, return code and nonempty compiler diagnostic with decoded source-line numbers. Canonical input paths remain recorded references; no IR, BTF or image was copied. Exact compiler/image binaries are not established beyond the command text. The historical report calls this concurrent SC preparation; these logs do not independently establish concurrency as the cause.
 
-| Raw member | Recorded field | Value |
-|---|---|---|
-| Selected raw text | Execution/admission result | Not established |
+## Extraction correction
 
-
-[Key extract](p-asm-induction-preparation-build-20261008.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
-
-Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
-
-Inspection streamed 24 regular members; 0 selected text observations. Images, IR/BTF and objects were not copied. Logs were streamed in full; selected key lines retain source line numbers. JSON over 32 MB and other non-log structured text over 2 MB remains unreviewed. Other text coordinates follow ANSI removal and CR-to-newline normalization, not byte positions.
+The earlier extract said no observations were recovered because target-named gzip logs were not selected as text. Reading each member resolves that omission. Failure remains failure; other return codes do not validate artifacts or supply guest execution, stock admission, Linux coverage or differential results. The [lesson](../../lessons/target-named-build-log-selection.md) records the trap. No compiler rule or generic reader was changed.
 
 ## Retention
 
-Raw retained: 1 extraction limitations. No result observations recovered. Full limitation fields are in the CSV.
-
+The extraction limitation is resolved. Raw can be retired after this analysis and its CSV are pushed.

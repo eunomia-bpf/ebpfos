@@ -1,0 +1,13 @@
+# Target-named preparation logs were skipped as binary artifacts
+
+A gzip member named after a compiler target can contain a command log rather than the target binary. Selecting text by the apparent target suffix alone omitted real host build failures.
+
+## Evidence
+
+The [October 8 preparation record](../history/data/p-asm-induction-preparation-build-20261008.tar.gz.md) originally said no result observations were recovered. Its retained members include `build/bindings.so.gz`, `build/driver.gz` and `build/units.gz`. Decoding them yields a JSON command/return-code first line and compiler output, not ELF objects. The adjacent CSV retains all saved commands and diagnostics with decoded line numbers.
+
+The SC binding command records `rc=1`: `llvm::dwarf` lacks named `DW_TAG_*` constants, and `ebpfos::normalizePrivateParameters` is unavailable. Other saved commands record zero return codes. These are host preparation observations; they validate neither emitted artifacts nor stock admission or guest execution. The historical report labels the build concurrent, but these logs do not establish concurrency as the failure cause.
+
+## Interpretation
+
+The record-only reread recovers omitted fields; it does not change the generic reader or fix the compiler. Check decoded content and command-record format before calling target-named compressed payloads binaries or interpreting an empty extract as an empty run. [Missed summaries](host-test-summary-extraction.md) concerns result selection; [nested compressed tables](nested-compressed-table-extraction.md) concerns table routing. [AGENTS.md Execution evidence](../../AGENTS.md) owns publication and honest scope; no new gate or rule is added.
