@@ -53,7 +53,11 @@ stock admission, then an eBPF kernel that boots and runs BusyBox.
 ## Execution evidence
 
 Execution claims require a real KVM run (host builds and mocks are
-diagnostics) with raw output under `results/<run>/` (untracked). Add no check,
+diagnostics) with raw output under `results/<run>/` (untracked). Every
+`results/<run>/` needs a committed analysis that cites it (what was run, what
+it shows); small key data (tables of counts, verdicts, timings) is extracted
+as CSV of at most 1 MB and committed next to that analysis. Raw output is
+deleted only after its analysis and extract are pushed. Add no check,
 gate, signature, identity binding or provenance list that does not protect a
 real safety property or catch a real observed bug; delete such checks when
 found.
