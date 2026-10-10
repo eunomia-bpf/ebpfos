@@ -126,6 +126,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Inherited execution did not make the child the policy owner](lessons/cgroup-registration-owner-order.md) — Exact-parent registration needed the attached program and registry to share an owner.
 
 
+- [One periodic timer notification contained several expiries](lessons/px1-periodic-expiry-count.md).
+
 ## Measurement
 
 - [A successful callee was mistaken for the named root](lessons/global-verification-attribution.md) — Own-body admission needs the stock verifier’s success for that function.
