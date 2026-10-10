@@ -1,0 +1,29 @@
+# Integer-field address observations needed value transport
+
+An argument whose address bits are only recorded in declared integer fields does not need a readable pointee contract for those observations. Requiring one rejected an otherwise expressible Linux body; treating every integer store as such an observation would instead erase pointer-field, padding and write-authority obligations.
+
+## What happened
+
+On 2026-10-10, [05f8da2a](https://github.com/eunomia-bpf/ebpfos/commit/05f8da2aa3f0adf9cc0283e2976ae81742e8e004) added a C++ terminal for complete declared integer fields and nested fixed arrays at constant displacements. The [analysis and CSV](../../experiments/v-verifier/INTEGER-FIELD-OBSERVATIONS-20261010.md) identify one measured candidate among WK `073245`'s 91 reference-size failures: `bpf_image_ksym_init`. Its baseline reproduces the unknown-size refusal after five processed instructions; the changed Linux body independently admits in scoped canonical stock KVM after fifteen. That diagnostic entry was never executed; a stale nonzero errno alongside successful rc does not change the verdict.
+
+Separate native/eBPF KVM guests compare 4,096 pairs over six output words, with zero differences and 3,297 distinct returns. Three construct/capture/observe exports independently verify; the final fixture processes 53 instructions. Two earlier loaded fixtures execute zero BPF cases because they select the wrong root. Host controls retain six positive profiles, fifteen exclusions, 480 matching field/effect pairs, one producer evaluation, extraction, changed-descriptor rechecks and repeat behavior. LLVM 18.1.3/BPF v3 and actual guest identities remain in the CSV. Raw `results/v-integer-observations-20261010.tar.gz` retains every attempt. No containing WK delta, pointer-read/writer/per-CPU change or typed-store kernel patch follows. [Exact outcomes](../../experiments/v-verifier/INTEGER-FIELD-OBSERVATIONS-20261010.csv).
+
+## Root cause
+
+The numeric argument classifier lacked a terminal for storing observed bits into a source integer member. The source conversion supplies a value, while the separately retained destination pointer supplies the memory contract. The compiler now distinguishes those roles through the declared field graph. Inferring arbitrary pointer authority from integer-valued IR stores would be unsound; the published exclusions keep pointer members, unions, padding, partial fields, bitfields, const/annotations, atomics and reconstructed addresses outside the rule. [Implemented field walk](../../tools/componentizer/idioms/integer_field_observations.h).
+
+## Options and trade-offs
+
+Keeping the argument as a sized pointer is conservative but blocks this numeric-only use. Converting every stored pointer-derived integer to a scalar tail is simpler but ignores source member meaning and subsequent address uses. Proving exact field/width/displacement and every argument use costs compiler analysis and negative controls while reusing the existing scalar transport. Both original stores, caller evaluation and logical linking prototype stay intact; destination safety is still checked. This fits [Design P2/P3/P4](../design.md) without a native helper or verifier change. The measured admission is local; runtime performance and whole-image gain remain unmeasured.
+
+## Decision and rule location
+
+[integer_field_observations.h](../../tools/componentizer/idioms/integer_field_observations.h) supplies a terminal consumed only by [address_value_arguments.h](../../tools/componentizer/idioms/address_value_arguments.h). The [tagged-pointer idiom](../idioms/tagged-pointers.md) owns the numeric observation argument; [Design](../design.md) retains source write authority and logical component types. Pointer-read analysis and the held typed-store rollout remain separate.
+
+## Notice it early
+
+Follow every executable use of the address value, then inspect the declared destination field rather than the IR store type alone. Include nested arrays, aliases, untouched pointer members and producer effects, along with partial/padding/annotated/reconstructed negatives. Check the actual independently safe export and executed-case count before crediting a loaded fixture.
+
+## Related lessons
+
+[Narrowed numeric displacement](narrowed-alignment-displacement.md), [numeric storage refusal](numeric-code-storage-origin.md), [mixed-plugin helpers](mixed-plugin-inline-helper-interposition.md), [typedef widths](debug-typedef-width-follows-base.md), [global execution attribution](global-verification-attribution.md).
