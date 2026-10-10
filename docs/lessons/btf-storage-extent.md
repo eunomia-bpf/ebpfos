@@ -8,6 +8,10 @@ The 2026-10-04–05 [native globals record](../history/toolchain-before-end-stat
 
 The complete [global-VAR handoff](../history/toolchain-before-end-state/i-indirect-metadata/GLOBAL-VAR-BTF.md) records additional 2026-10-05 storage cases. A per-file assembly-declaration prototype emitted conflicting records for a C global declared and defined in different files; the full-LTO definition-aware pass replaced it. Initialized flexible-array objects needed their real DATASEC allocation while keeping the genuine prefix type (`init_mm`: 1,216-byte prefix, 1,224-byte allocation). LLVM-narrowed scalar storage needed its actual one-byte allocation and separate source value reconstruction. A first incomplete-array attempt also admitted zero-size ELF objects into DATASEC and failed stock BTF_LOAD; positive exact allocation fixed it. Raw: `results/i-{whole-link,flexible,narrow,array}-var-btf-20261005.tar.gz`, with exact names and controls in the linked document. Those metadata probes established stock BTF loading, not provider execution; later shared-root controls retained an actual `__x64_sys_rseq` member-boundary regression rather than attributing overall cohort movement to metadata.
 
+The recovered October 5 [flexible-storage allocations](../history/data/i-flexible-var-btf-20261005.tar.gz.added-allocations.csv) retain all three added globals: `init_struct_pid` has a 128-byte prefix and 144-byte allocation, `init_mm` 1,216/1,224, and `bpf_empty_prog_array` 16/40. A valid fixture with an 8-byte prefix and 24-byte allocation first failed `native_global_btf_storage_mismatch: extended` before code generation; later host import controls passed, while the shorter mismatch remained unsupported. [Fixture layouts](../history/data/i-flexible-var-btf-20261005.tar.gz.fixture-layout.csv), [old refusal](../history/data/i-flexible-var-btf-20261005.tar.gz.import-control.csv), [host controls and BTF-only guest scope](../history/data/i-flexible-var-btf-20261005.tar.gz.md). Recording the actual positive ELF allocation in DATASEC while keeping the genuine flexible-array prefix fixes this metadata case; it does not prove an access's dynamic tail bound or pointer lifetime. Raw: `results/i-flexible-var-btf-20261005/`.
+
+The separate [unchanged-object comparison](../history/data/i-embedded-var-btf-20261005.tar.gz.control-delta.csv) moves `calc_global_load`, `calc_global_load_tick` and `vdso_fault` past missing jiffies/phys_base lookup to read-only, operation-permission or later-store failures, with zero paired admission gain. The [embedded-metadata analysis](../history/data/i-embedded-var-btf-20261005.tar.gz.md) explicitly separates copied earlier R execution from the new metadata, native trace and unchanged-object loads. It identifies patched pahole v1.31 and matching Linux 6dffecb30; old image-local operation IDs limit attribution of the next rejection. Raw: `results/i-embedded-var-btf-20261005/`. Better storage metadata did not newly compose or execute those providers.
+
 ## Root cause
 
 Inference: a source description was treated as evidence of actual linked storage. Cached encoder binaries could also fail to match the patched producer source.
@@ -16,9 +20,13 @@ Inference: a source description was treated as evidence of actual linked storage
 
 Emitting every debug node is easy and creates invalid overlap/extent claims. Omitting all variables avoids that failure but loses useful types. Matching actual ELF OBJECT name, section, address and positive exact extent costs encoder work and preserves real source storage. Ambiguous or stale types must stay unavailable. This fits P2/P3/P4, without changing verifier validation or runtime cost.
 
+Preserving the prefix type and exact initialized tail allocation costs encoder/import work while retaining Linux's real storage layout. Pretending the allocation is only the prefix loses legitimate storage; declaring any larger size valid would hide stale or ambiguous allocations. This repair measured no provider runtime speed or isolated admission increase. Today the C++ compiler still needs the actual access extent and source field/lifetime discipline under [Design Memory and Verification](../design.md); the native-global import route is retired. [Recovered allocation and scope](../history/data/i-flexible-var-btf-20261005.tar.gz.md).
+
 ## Decision and rule location
 
 [Design Compilation](../design.md) uses matching LTO layouts/BTF; [AGENTS.md](../../AGENTS.md) requires the real patched compiler identity.
+
+The historical initialized-flexible-allocation mismatch is **fixed in its recorded encoding/import scope**, while real flexible-tail access bounds remain **open**. [The producer/recovered scope](../history/data/i-flexible-var-btf-20261005.tar.gz.md) and [today's typed-memory design](../design.md) keep storage description separate from admitted access.
 
 ## Notice it early
 
