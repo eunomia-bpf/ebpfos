@@ -1,39 +1,13 @@
-# px3-fsbase-width-faults-20261010-01
+# FS-base operand widths and failed writes retain distinct machine effects
 
-Recorded 2026-10-10 from `results/px3-fsbase-width-faults-20261010-01`. Run date 2026-10-10 (name); lane PX3. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/px3-fsbase-width-faults-20261010-01/`. GCC 13.3.0 and GNU ld 2.42 build against frozen `b809cfaaf37b` headers; QEMU 8.2.2 runs four-vCPU KVM on Linux 7.1.8-00269-gb809cfaaf37b-dirty #63 SMP PREEMPT_DYNAMIC, AMD EPYC 7R12. A CPU-1-bound native worker and pinned hard timer execute actual 32/64-bit WRFSBASE and paired RDFSBASE. There is no BPF/verifier/JIT result.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is px3 fsbase width faults 20261010 01. The commands, tables and diagnostics below define the recoverable scope.
+Selected values include zero, narrow/wide integer patterns, a private mapped page, its inspected unmapped guard and an address noncanonical at either supported address width. An IRQ-disabled window saves the original base, installs a known baseline, attempts the selected write through exception-table recovery, reads both widths into sentinel registers and restores the base before C resumes. Separate RDMSR observations verify original/restored values; GS is untouched. Workers/timers join before removal; no memory access through FS occurs.
 
-Recorded command/input/tool observations:
+The [calls, values, contexts and verdicts](px3-fsbase-width-faults-20261010-01.cases.csv) show 32-bit writes selecting only low input bits, 64-bit canonical writes preserving complete inputs even for the unmapped guard, and noncanonical wide writes recovering with the baseline unchanged. Narrow reads clear destination upper halves. Restoration, selector, flags and context checks pass; the watchdog notice remains retained. The recovery matches the documented noncanonical contract but does not directly trace the exception vector.
 
-- `px3-fsbase-width-faults-20261010-01/linux-console.log.gz`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
-- `px3-fsbase-width-faults-20261010-01/guest-logs.tar.gz:kernel.log`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+Current assessment: width, canonicality, mapping and pointer authority are separate obligations. The [producer report](../../../experiments/proto/fsbase-width-faults/README.md) and [FS-base lesson](../../lessons/fsbase-width-and-canonicality-do-not-grant-pointer-authority.md) retain this bounded AMD/KVM evidence. Successful installation grants no dereference bounds or lifetime. Timings include save/install/read/restore/recovery/clocks and untraced outliers, with no isolated cycle cost, user/NMI/GS protocol, compiled replacement or WK gain.
 
-Observed results (source statements, including failed attempts):
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
-- `px3-fsbase-width-faults-20261010-01/audit-summary.json.gz`: totals.failures=0
-- `px3-fsbase-width-faults-20261010-01/probe-disassembly.log.gz`: 2b5: R_X86_64_PLT32	__stack_chk_fail-0x4
-- `px3-fsbase-width-faults-20261010-01/linux-summary.txt.gz`: PX3_EXIT=0
-- `px3-fsbase-width-faults-20261010-01/audit-summary.json.gz`: totals.cases=192
-- `px3-fsbase-width-faults-20261010-01/audit-summary.json.gz`: totals.interrupts=96
-- `px3-fsbase-width-faults-20261010-01/guest-logs.tar.gz:kernel.log`: [    3.986014] PX3_FSBASE_TAIL context=1 width=1 slot=5 trial=6 fault=1 armed=2 returned=2 value_errors=0 flag_errors=0 elapsed_ns=4380 wait_ns=530850 context_errors=0 timeout=0
-- `px3-fsbase-width-faults-20261010-01/guest-logs.tar.gz:kernel.log`: [    3.986594] PX3_FSBASE_TAIL context=1 width=1 slot=5 trial=7 fault=1 armed=2 returned=2 value_errors=0 flag_errors=0 elapsed_ns=4570 wait_ns=531220 context_errors=0 timeout=0
-- `px3-fsbase-width-faults-20261010-01/guest-logs.tar.gz:kernel.log`: [    3.986596] PX3_FSBASE_RESULT cases=192 interrupts=96 fault_cases=16 failures=0
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 14 regular files and read 10 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 10.
-
-Table format revision: 2.
-
-CSV extracts: [px3-fsbase-width-faults-20261010-01.001.csv](px3-fsbase-width-faults-20261010-01.001.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
