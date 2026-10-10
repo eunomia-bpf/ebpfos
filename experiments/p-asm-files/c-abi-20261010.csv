@@ -1,0 +1,15 @@
+metric,before,after,evidence,scope
+selected,120,120,assembly-report-final.json,all-120 MC only; no whole-image BPF batch
+lifted,34,34,assembly-report-final.json,all-120 MC only; no whole-image BPF batch
+assembly_aliases,47,47,assembly-report-final.json,all-120 MC only; no whole-image BPF batch
+unavailable,39,39,assembly-report-final.json,all-120 MC only; no whole-image BPF batch
+native_inline_register_sites,75,75,assembly-report-final.json,all-120 MC only; no whole-image BPF batch
+original_functions_newly_admitted,0,0,assembly-delta.json,no new original definitions; WK next full run pending
+family_pairs,,1024,differential-guarded/summary.json,native/BPF separate KVM runs; two assembly leaves through ordinary C tail wrappers
+family_differences,,0,differential-guarded/summary.json,32-bit counts including all bits and UINT32_MAX consumed as full RDX
+family_stock_admission,,True,differential-guarded/admission-verifier.log,canonical stock verifier; 65 processed instructions; unchanged limits
+host_methods,,11,test-final.log,host diagnostics; includes 11 ordinary-C controls and prior native-register controls
+observed_native_escape_failures_before_fix,,3,native-escapes-before.log,"assembly data pointer, RIP-relative LEA, absolute immediate; host only"
+copy_mc_enhanced_fast_string_closures_blocked,8643,8643,assembly-report-final.json,incoming full RDX remains unbound
+native_index_first_undecoded_extent,,load_gs_index+10,all-120-mc-final.log; lkgs-native.log; lkgs-parser.log,LLVM 18.1.3 rejects LKGS; complete caller index unavailable
+P_owned_WK_regressions,0,0,../../results/wk-20261010T001808Z/summary.json.gz,completed WK regression owners U/V; active sha256_blocks_generic codegen regression U

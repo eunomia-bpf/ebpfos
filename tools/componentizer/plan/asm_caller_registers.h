@@ -15,7 +15,11 @@ class NativeCallerRegisters {
   ObjectDecoder decoder;
   std::vector<LinuxSectionRecord> records;
   bool sectionsValid=false;
-  std::map<std::tuple<std::string,uint64_t,bool>,Calls> cache;
+  std::map<std::tuple<std::string,uint64_t,bool,bool,uint16_t>,Calls> cache;
+  std::function<uint16_t(StringRef)> incoming;
+  std::map<uint64_t,std::map<std::string,unsigned>> incomingCalls;
+  bool incomingIndexed=false,incomingValid=true;
+  std::set<uint64_t> escapingAddresses;
   std::map<uint64_t,uint16_t> leafMasks;
   static uint16_t bit(unsigned bank) {return uint16_t(1)<<bank;}
   static bool memoryString(StringRef opcode) {
@@ -55,7 +59,8 @@ class NativeCallerRegisters {
     }
     return leafMasks[address]=found?preserved:0;
   }
-  Calls analyze(StringRef owner,uint64_t callee,bool useConfigured) {
+  Calls analyze(StringRef owner,uint64_t callee,bool useConfigured,
+                bool tailCalls,uint16_t initial) {
     auto found=symbols.find(owner.str());if (found==symbols.end()) return {};
     const auto &symbol=found->second;
     std::optional<SectionLocation> start;
@@ -170,7 +175,7 @@ class NativeCallerRegisters {
         if (positions.count(start+record.originalLength)) alternativeEdges[start].push_back(start+record.originalLength);
       }
     }
-    std::map<unsigned,uint16_t> entries{{0,0}};std::vector<unsigned> work{0};
+    std::map<unsigned,uint16_t> entries{{0,initial}};std::vector<unsigned> work{0};
     while (!work.empty()) {
       unsigned index=work.back();work.pop_back();uint16_t state=entries.at(index);
       const auto &item=instructions[index];const auto &inst=item.inst;
@@ -242,7 +247,10 @@ class NativeCallerRegisters {
     Calls result;result.valid=true;result.zeroHigh=UINT16_MAX;
     for (unsigned index=0;index<instructions.size();++index) {
       const auto &item=instructions[index];
-      if (!entries.count(index) || !decoder.opcodes->get(item.inst.getOpcode()).isCall() || item.target!=callee) continue;
+      const auto &desc=decoder.opcodes->get(item.inst.getOpcode());
+      bool transfer=desc.isCall() || (tailCalls && desc.isBranch() &&
+          item.target && !positions.count(*item.target));
+      if (!entries.count(index) || !transfer || item.target!=callee) continue;
       ++result.count;result.zeroHigh&=entries.at(index);
     }
     return result;
@@ -254,17 +262,94 @@ public:
     if (parsed) {records=std::move(*parsed);sectionsValid=true;}
     else consumeError(parsed.takeError());
   }
-  bool zeroHigh(StringRef owner,uint64_t callee,unsigned bank,unsigned sourceCalls) {
-    if (!sectionsValid) return false;
-    // The all-alternatives proof also covers source CALLs that are inactive
-    // on this machine. Keep that valid prototype evidence rather than losing
-    // an already lifted helper merely because its native CALL was replaced.
-    for (bool configured:{true,false}) {
-      auto key=std::make_tuple(owner.str(),callee,configured);
-      auto [it,added]=cache.try_emplace(key);if (added) it->second=analyze(owner,callee,configured);
-      if (it->second.valid && it->second.count>=sourceCalls && (it->second.zeroHigh&bit(bank))) return true;
+  // Include every native direct caller, including bodies absent from IR.
+  // This index is compiler analysis, not a separate code-generation batch.
+  const std::map<std::string,unsigned> &callers(uint64_t callee) {
+    if (!incomingIndexed) {
+      incomingIndexed=true;
+      std::set<uint64_t> addresses;
+      for (auto &[name,symbol]:symbols) addresses.insert(symbol.address);
+      // Linked pointer storage can expose an entry without an LLVM user,
+      // including pointers installed by module or file assembly.
+      for (auto section:image.sections()) {
+        uint64_t flags=object::ELFSectionRef(section).getFlags();
+        if (!(flags&ELF::SHF_ALLOC) || (flags&ELF::SHF_EXECINSTR)) continue;
+        auto contents=section.getContents();
+        if (!contents) {consumeError(contents.takeError());incomingValid=false;continue;}
+        for (size_t n=0;n+8<=contents->size();++n) {
+          uint64_t address=support::endian::read64le(contents->data()+n);
+          if (addresses.count(address)) escapingAddresses.insert(address);
+        }
+      }
+      for (auto native:image.symbols()) {
+        auto kind=native.getType();auto section=native.getSection();auto name=native.getName();
+        if (!kind || !section || !name) {
+          if (!kind) consumeError(kind.takeError());
+          if (!section) consumeError(section.takeError());
+          if (!name) consumeError(name.takeError());
+          incomingValid=false;continue;
+        }
+        unsigned type=object::ELFSymbolRef(native).getELFType();
+        if (*section==image.section_end() ||
+            !(object::ELFSectionRef(**section).getFlags()&ELF::SHF_EXECINSTR) ||
+            (type!=ELF::STT_FUNC && type!=ELF::STT_NOTYPE) || name->empty()) continue;
+        uint64_t size=object::ELFSymbolRef(native).getSize();if (!size) continue;
+        ObjectSymbol symbol{name->str(),cantFail(native.getAddress()),size};
+        auto bytes=symbolBytes(image,symbol);
+        if (!bytes) {consumeError(bytes.takeError());incomingValid=false;continue;}
+        for (uint64_t offset=0;offset<bytes->size();) {
+          MCInst inst;uint64_t size,target;
+          if (!decoder.decode(bytes->drop_front(offset),symbol.address+offset,inst,size) ||
+              size>bytes->size()-offset) {
+            if (incomingValid) errs()<<"native caller index: undecoded executable extent "<<*name<<" at "<<offset<<"\n";
+            incomingValid=false;break;
+          }
+          const auto &desc=decoder.opcodes->get(inst.getOpcode());
+          if ((desc.isCall() || desc.isBranch()) &&
+              decoder.analysis->evaluateBranch(inst,symbol.address+offset,size,target) &&
+              (desc.isCall() || target<symbol.address || target-symbol.address>=symbol.size))
+            ++incomingCalls[target][name->str()];
+          if (!desc.isCall() && !desc.isBranch()) {
+            for (unsigned n=0;n<inst.getNumOperands();++n) {
+              const auto &operand=inst.getOperand(n);
+              if (operand.isImm() && addresses.count(uint64_t(operand.getImm())))
+                escapingAddresses.insert(uint64_t(operand.getImm()));
+              if (operand.isReg() && decoder.registers->getName(operand.getReg())==StringRef("RIP") &&
+                  n+3<inst.getNumOperands() && inst.getOperand(n+3).isImm()) {
+                uint64_t address=symbol.address+offset+size+inst.getOperand(n+3).getImm();
+                if (addresses.count(address)) escapingAddresses.insert(address);
+              }
+            }
+          }
+          offset+=size;
+        }
+      }
     }
-    return false;
+    return incomingCalls[callee];
+  }
+  bool addressEscapes(uint64_t address) {
+    callers(address);return escapingAddresses.count(address);
+  }
+  bool completeIncomingIndex() const {return incomingIndexed && incomingValid;}
+  void incomingFacts(std::function<uint16_t(StringRef)> resolver) {incoming=std::move(resolver);}
+  bool zeroHigh(StringRef owner,uint64_t callee,unsigned bank,unsigned sourceCalls,
+                bool tailCalls=false) {
+    if (!sectionsValid) return false;
+    auto prove=[&](uint16_t initial) {
+      // Also cover source CALLs removed by configured alternatives. The
+      // unconfigured analysis conservatively intersects all alternative paths.
+      for (bool configured:{true,false}) {
+        auto key=std::make_tuple(owner.str(),callee,configured,tailCalls,initial);
+        auto [it,added]=cache.try_emplace(key);
+        if (added) it->second=analyze(owner,callee,configured,tailCalls,initial);
+        if (it->second.valid && it->second.count>=sourceCalls &&
+            (it->second.zeroHigh&bit(bank))) return true;
+      }
+      return false;
+    };
+    if (prove(0)) return true;
+    uint16_t initial=incoming?incoming(owner):0;
+    return initial && prove(initial);
   }
 };
 } // namespace asm_lifter

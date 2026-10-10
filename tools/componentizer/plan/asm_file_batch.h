@@ -199,6 +199,63 @@ inline unsigned bindNativeInlineRegisters(AssemblyCallIndex &index,
   return sites;
 }
 
+// A C wrapper can tail-forward a narrow argument without defining its high
+// half. Derive its entry state from every actual native direct caller. Source
+// address escapes retain unknown state; discarded addressability markers do
+// not create runtime calls in the linked image. Cycles start with no facts.
+class NativeCEntryRegisters {
+  Module &module;
+  NativeCallerRegisters &facts;
+  const std::map<std::string,ObjectSymbol> &symbols;
+  std::map<std::string,uint16_t> cache;
+  std::set<std::string> active;
+  bool discardedAddressability=true;
+public:
+  NativeCEntryRegisters(Module &module,NativeCallerRegisters &facts,
+      const object::ObjectFile &image,const std::map<std::string,ObjectSymbol> &symbols):
+      module(module),facts(facts),symbols(symbols) {
+    for (auto section:image.sections()) {
+      auto name=section.getName();
+      if (!name) {consumeError(name.takeError());discardedAddressability=false;continue;}
+      if (*name==".discard.addressable" && section.getSize()) discardedAddressability=false;
+    }
+  }
+  bool callableOnly(Function &function) const {
+    for (auto *user:function.users()) {
+      if (auto *call=dyn_cast<CallBase>(user)) {
+        if (call->getCalledOperand()==&function &&
+            call->getFunctionType()==function.getFunctionType() &&
+            call->getCallingConv()==CallingConv::C) continue;
+      }
+      if (auto *global=dyn_cast<GlobalVariable>(user))
+        if (discardedAddressability && global->hasSection() &&
+            global->getSection()==".discard.addressable") continue;
+      return false;
+    }
+    auto target=symbols.find(function.getName().str());
+    return target!=symbols.end() && !facts.addressEscapes(target->second.address);
+  }
+  uint16_t incoming(StringRef name) {
+    auto known=cache.find(name.str());if (known!=cache.end()) return known->second;
+    if (!active.insert(name.str()).second) return 0;
+    uint16_t mask=0;
+    auto *function=module.getFunction(name);auto target=symbols.find(name.str());
+    FunctionRegisterABI abi;
+    if (function && target!=symbols.end() && cABI(*function,abi) && callableOnly(*function)) {
+      auto callers=facts.callers(target->second.address);
+      if (facts.completeIncomingIndex() && !callers.empty()) for (auto &arg:function->args()) {
+        if (!arg.getType()->isIntegerTy() || arg.getType()->getIntegerBitWidth()>64) continue;
+        auto reg=machineRegister(abi.inputs[arg.getArgNo()]);if (!reg || reg->shift) continue;
+        bool zero=true;
+        for (auto &[owner,count]:callers)
+          if (!facts.zeroHigh(owner,target->second.address,reg->index,count,true)) {zero=false;break;}
+        if (zero) mask|=uint16_t(1)<<reg->index;
+      }
+    }
+    active.erase(name.str());return cache[name.str()]=mask;
+  }
+};
+
 // An original entry tail jump forwards the declared C argument registers
 // unchanged, even when configured alternatives remove that jump. Inspect
 // original object bytes only for ABI discovery; body translation still uses
@@ -295,25 +352,33 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
   unsigned nativeInlineRegisterSites=0;
   if (image && nativeSymbols) {
     NativeCallerRegisters facts(*image,*nativeSymbols,&features);
+    NativeCEntryRegisters incoming(module,facts,*image,*nativeSymbols);
+    facts.incomingFacts([&](StringRef name) {return incoming.incoming(name);});
     nativeInlineRegisterSites=bindNativeInlineRegisters(index,facts,*nativeSymbols);
     for (auto &[name,binding]:bindings) {
-      if (!binding.created || !binding.failure.empty() || index.calls[name].empty()) continue;
+      if (!binding.function || !binding.function->isDeclaration() || !binding.failure.empty()) continue;
       auto target=nativeSymbols->find(name);if (target==nativeSymbols->end()) continue;
       std::map<std::string,unsigned> owners;
       bool compatible=true;
+      if (!binding.created) {
+        compatible=incoming.callableOnly(*binding.function);
+        owners=facts.callers(target->second.address);
+        compatible&=facts.completeIncomingIndex();
+      }
       for (auto *call:index.calls[name]) {
         FunctionRegisterABI observed;
         auto eligible=index.abiCalls.find(call);
         compatible&=eligible!=index.abiCalls.end() && eligible->second.count(name) && inlineABI(*call,observed) &&
             call->getFunctionType()==binding.function->getFunctionType() && observed.inputs==binding.abi.inputs;
-        ++owners[call->getFunction()->getName().str()];
+        if (binding.created) ++owners[call->getFunction()->getName().str()];
+        else compatible&=owners.count(call->getFunction()->getName().str());
       }
-      if (!compatible) continue;
+      if (!compatible || owners.empty()) continue;
       for (auto &argument:binding.function->args()) {
         if (!argument.getType()->isIntegerTy(32)) continue;
         auto reg=machineRegister(binding.abi.inputs[argument.getArgNo()]);if (!reg || reg->shift) continue;
         bool zero=true;
-        for (auto &[owner,count]:owners) zero&=facts.zeroHigh(owner,target->second.address,reg->index,count);
+        for (auto &[owner,count]:owners) zero&=facts.zeroHigh(owner,target->second.address,reg->index,count,!binding.created);
         if (zero) binding.abi.zeroHighInputs.insert(argument.getArgNo());
       }
     }

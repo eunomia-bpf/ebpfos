@@ -321,6 +321,72 @@ declare void @llvm.write_register.i64(metadata,i64)
             escaped=ir.split('define void @escaped()',1)[1].split('}',1)[0]
             self.assertIn('read_register',escaped);self.assertIn('write_register',escaped)
 
+    def test_c_abi_upper_halves_follow_native_tail_callers(self):
+        with tempfile.TemporaryDirectory() as directory:
+            work=Path(directory)
+            source='''target triple = "x86_64-pc-linux-gnu"
+declare i64 @whole(i64,i64,i32)
+define i64 @forward(i64 %a,i64 %b,i32 %count) {
+ %r=tail call i64 @whole(i64 %a,i64 %b,i32 %count)
+ ret i64 %r
+}
+define i64 @seed(i64 %a,i64 %b,i32 %count) {
+ %r=call i64 @forward(i64 %a,i64 %b,i32 %count)
+ ret i64 %r
+}
+'''
+            template=''' .text
+.globl whole
+.type whole,@function
+whole: movq %rdx,%rax
+addq %rdi,%rax
+xorq %rsi,%rax
+retq
+.size whole,.-whole
+.globl forward
+.type forward,@function
+forward: jmp whole
+.size forward,.-forward
+.globl seed
+.type seed,@function
+seed: PREFIX
+call forward
+retq
+.size seed,.-seed
+EXTRA
+'''
+            (work/'features.tsv').write_text('7 0\n')
+            cases=[('defined','movl %edx,%edx','',source,True),
+                   ('wide','movabsq $0x100000000,%rdx','',source,False),
+                   ('partial','movw %dx,%dx','',source,False),
+                   ('unknown-entry','nop','',source,False),
+                   ('escape','movl %edx,%edx','',source+'@escape=global ptr @forward\n',False),
+                   ('unseen-native-caller','movl %edx,%edx',
+                    '.globl unseen\n.type unseen,@function\nunseen: jmp forward\n.size unseen,.-unseen',source,False),
+                   ('incomplete-native-code','movl %edx,%edx',
+                    '.globl incomplete\n.type incomplete,@function\nincomplete: .byte 0x0f\n.size incomplete,.-incomplete',source,False),
+                   ('native-data-address','movl %edx,%edx',
+                    '.data\n.quad forward',source,False),
+                   ('native-code-address','movl %edx,%edx',
+                    '.globl escape_native\n.type escape_native,@function\nescape_native: leaq forward(%rip),%rax\nretq\n.size escape_native,.-escape_native',source,False),
+                   ('native-immediate-address','movl %edx,%edx',
+                    '.globl escape_native\n.type escape_native,@function\nescape_native: movabsq $forward,%rax\nretq\n.size escape_native,.-escape_native',source,False),
+                   ('noncode-data','movl %edx,%edx',
+                    '.data\n.globl noncode\n.type noncode,@object\nnoncode: .byte 0x0f\n.size noncode,.-noncode',source,True)]
+            for name,prefix,extra,text,success in cases:
+                with self.subTest(case=name):
+                    (work/'input.ll').write_text(text)
+                    (work/'fixture.S').write_text(template.replace('PREFIX',prefix).replace('EXTRA',extra))
+                    subprocess.run(['llvm-mc-18','-triple=x86_64-pc-linux-gnu','-filetype=obj',work/'fixture.S','-o',work/'fixture.o'],check=True,capture_output=True)
+                    subprocess.run(['ld.lld-18',work/'fixture.o','-e','seed','-o',work/'native.elf','-Map='+str(work/'linker.map')],check=True,capture_output=True)
+                    row=dict(function='whole',size=1,source_candidates=[dict(object=str(work/'fixture.o'),nonrelocated_bytes_match=True)])
+                    (work/'catalog.json').write_text(json.dumps(dict(functions=[row],linker_map=str(work/'linker.map'))))
+                    subprocess.run([BUILD/'batch',work/'input.ll',work/'catalog.json',work/'features.tsv',work/'native.elf',work/'overlay.bc',work/'report.json'],check=True,capture_output=True)
+                    outcome=json.loads((work/'report.json').read_text())['functions'][0]
+                    self.assertEqual(outcome['lifted'],success,outcome)
+                    if success:self.assertEqual(outcome['native_caller_zero_high_inputs'],[2])
+                    else:self.assertIn('incoming state',outcome['failure'])
+
     def test_native_callers_prove_narrow_register_high_halves(self):
         with tempfile.TemporaryDirectory() as directory:
             work=Path(directory)
