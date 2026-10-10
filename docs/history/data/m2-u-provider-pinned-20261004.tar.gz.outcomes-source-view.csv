@@ -1,0 +1,5 @@
+stage,link_unit,id,function,source,internal_calls,internal_callees,donor_calls,indirect_calls,asm_sites,closure_defs,native_imports,missing_btf_fallbacks,compiled_exports,native_calls,bpf_codegen,guest_load,verified,first_failure,koperation_classes,evidence
+source-view,vmlinux,11347,shmem_symlink,kernel-src/mm/shmem.c,12,"11315,11326,13401,13886",0,0,5,45,35,1,4,52,pass,not_run,not_run,,,/workspaces/repository/results/u-provider-propagation-20261004/affected4/work/11347
+source-view,vmlinux,12969,setup_arg_pages,kernel-src/fs/exec.c,13,"1316,12074",0,0,7,56,27,0,7,31,pass,not_run,not_run,,,/workspaces/repository/results/u-provider-propagation-20261004/affected4/work/12969
+source-view,vmlinux,13194,filename_symlinkat,kernel-src/fs/namei.c,4,"13055,13127",0,1,0,28,11,0,3,14,pass,not_run,not_run,,,/workspaces/repository/results/u-provider-propagation-20261004/affected4/work/13194
+source-view,vmlinux,14378,load_elf_binary,kernel-src/fs/binfmt_elf.c,40,"11399,11435,11436,14382",0,0,10,0,0,0,0,0,fail,not_run,not_run,unmapped_x86_operation,,/workspaces/repository/results/u-provider-propagation-20261004/affected4/preflight.tsv

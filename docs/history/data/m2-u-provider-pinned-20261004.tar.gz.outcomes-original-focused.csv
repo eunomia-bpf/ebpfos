@@ -1,0 +1,4 @@
+stage,id,function,verified,guest
+original-focused,11347,shmem_symlink,pass,0
+original-focused,12969,setup_arg_pages,fail,0
+original-focused,13194,filename_symlinkat,pass,0

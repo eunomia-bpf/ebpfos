@@ -1,0 +1,64 @@
+stage,source,outcome,diagnostic
+candidate-0fe3,m2-u-provider-pinned-20261004/candidate/preflight.log,aborted P inventory: invalid_argument stoul,"terminate called after throwing an instance of 'std::invalid_argument'
+  what():  stoul
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate/p.so -passes=p-x86-inventory -disable-output /workspaces/repository/.build/m2-busybox-canonical/linked-ir.bc
+ #0 0x000072ca7144f3bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x000072ca7144d4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x000072ca7144fb00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x000072ca70259330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x000072ca702b2b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x000072ca7025927e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x000072ca7023c8ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x000072ca704cbff5 (/lib/x86_64-linux-gnu/libstdc++.so.6+0xa5ff5)
+ #8 0x000072ca704e10da (/lib/x86_64-linux-gnu/libstdc++.so.6+0xbb0da)
+ #9 0x000072ca704cba55 std::unexpected() (/lib/x86_64-linux-gnu/libstdc++.so.6+0xa5a55)
+#10 0x000072ca704e1391 (/lib/x86_64-linux-gnu/libstdc++.so.6+0xbb391)
+#11 0x000072ca704cf277 std::__throw_invalid_argument(char const*) (/lib/x86_64-linux-gnu/libstdc++.so.6+0xa9277)
+#12 0x000072ca6dda32a1 unsigned long __gnu_cxx::__stoa<unsigned long, unsigned long, char, int>(unsigned long (*)(char const*, char**, int), char const*, char const*, unsigned long*, int) (/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate/p.so+0xac2a1)
+#13 0x000072ca6dda307a std::__cxx11::stoul(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, unsigned long*, int) (/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate/p.so+0xac07a)
+#14 0x000072ca6dd76b31 asm_lifter::expand(llvm::StringRef, std::vector<asm_lifter::BoundOperand, std::allocator<asm_lifter::BoundOperand>> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>&) p.cpp:0:0
+#15 0x000072ca6dd74696 (anonymous namespace)::matchReadCrKoperation(llvm::CallBase*, llvm::InlineAsm*) p.cpp:0:0
+#16 0x000072ca6dd73e7f (anonymous namespace)::Inventory::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) p.cpp:0:0
+#17 0x000072ca6dd73374 llvm::detail::PassModel<llvm::Module, (anonymous namespace)::Inventory, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) p.cpp:0:0
+#18 0x000072ca715d7261 llvm::PassManager<llvm::Module, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#19 0x0000607beb2e7a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#20 0x0000607beb2f4411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#21 0x000072ca7023e1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#22 0x000072ca7023e28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#23 0x0000607beb2e1705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+candidate-p317,m2-u-provider-pinned-20261004/candidate-p317/inventory.log,whole-IR inventory refused unsupported --provider-targets,"split: Unknown command line argument '--provider-targets'.  Try: '/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-p317/split --help'
+split: Did you mean '--provider-coverage'?
+split: Unknown command line argument '/workspaces/canonical/20261004-f696333e3/provider-targets-cd66.tsv'.  Try: '/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-p317/split --help'
+"
+candidate-cd66,m2-u-provider-pinned-20261004/driver-cd66.log,completed candidate and dead-entry retry,"canonical=1031 image=7767923836531a11a5d2964facd290364dc481f74cbf6a5a9f821d36208d908f ir=c9fc6ff4c7f16747e6702f3868b0323abf4232cf92c024538b35214229936fda
+forms=966 candidates=160 ready=115
+preflight direct_unmapped=1112 closure_unmapped=1124
+functions=100/1031 bpf=8
+functions=200/1031 bpf=98
+functions=300/1031 bpf=192
+functions=400/1031 bpf=290
+functions=500/1031 bpf=377
+functions=600/1031 bpf=467
+functions=700/1031 bpf=556
+functions=800/1031 bpf=652
+functions=900/1031 bpf=739
+functions=1000/1031 bpf=825
+guest=1 verified=18
+guest=2 verified=35
+guest=3 verified=51
+guest=4 verified=69
+guest=5 verified=83
+guest=6 verified=104
+guest=7 verified=120
+guest=8 verified=131
+guest=9 verified=145
+total=1031 bpf=854 verified=145
+external_btf_retries=39
+preflight direct_unmapped=1112 closure_unmapped=1124
+guest=1 verified=2
+total=39 bpf=39 verified=2
+functions=1031 bpf=854 verified=147 btf_retries_selected=2
+"

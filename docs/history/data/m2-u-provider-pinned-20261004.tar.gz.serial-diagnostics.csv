@@ -1,0 +1,84 @@
+case_id,function,source,case_begin_line,reported_verdict,retained_failure_fragment
+12255,find_vmap_area,m2-u-provider-pinned-20261004/selected-full-load/guest-4/guest.log,17311,fail,"29) .BTF.ext, size 2800, link 0, flags 0, type=1
+libbpf: elf: section(35) .symtab, size 2304, link 1, flags 0, type=2
+libbpf: looking for externs among 96 symbols...
+libbpf: failed to find BTF for extern '__SCT__tp_func_contention_begin': -2
+OPEN_FAIL -2
+LOAD_RESULT 1
+F_CASE_RC 1225rcu: INFO: rcu_sched detected stalls on CPUs/tasks:
+5__unit__closurercu: 	3-....: (5243 ticks this GP) idle=068c/1/0x4000000000000000 softirq=113/113 fqs=2416
+ 1
+F_CASE_END 1rcu: 	(detected by 0, t=5252 jiffies, g=-959, q=12027 ncpus=4)
+2255__unit__closure
+F_CASE_BEGISending NMI from CPU 0 to CPUs 3:
+N 12305__unit__cNMI backtrace for cpu 3
+losure
+KERNEL 7CPU: 3 UID: 0 PID: 36 Comm: kworker/u16:1 Not tainted 7.1.8 #1 PREEMPTLAZY 
+.1.8 #1 SMP PREEWorkqueue: events_unbound bpf_map_free_deferred
+MPT Sun Oct  4 0RIP: 0010:io_serial_out+0x19/0x20
+6:28:18 UTC 2026Code: cc f3 0f 1e fa 0f 1f 44 00 00 c3 cc cc cc cc cc cc f3 0f 1e fa 0f 1f 44 00 00 8a 8f c1 00 00 00 d3 e6 03 77 08 89 d0 89 f2 ee <c3> cc cc cc cc cc cc f3 0f 1e fa 0f 1f 44 00 00 8a 8f c1 00 00 00
+
+OBJECT /objectRSP: 0018:ffffc90000130d88 EFLAGS: 00000002
+s/12305__unit__cRAX: 0000000000000032 RBX: ffffffff81c36470 RCX: ffff8881002f4800
+losure.o
+libbpfRDX: 00000000000003f8 RSI: 00000000000003f8 RDI: ffffffff81c36470
+: loading objectRBP: 0000000000000010 R08: 0000000000000004 R09: 0000000000000002
+ from /objects/1R10: ffff888100142d00 R11: 0000000000001217 R12: 0000000000000000
+2305__unit__closR13: 0000000000000001 R14: ffff8881002f4800 R15: 0000000000000000
+ure.o
+libbpf: eFS: "
+13273,d_walk,m2-u-provider-pinned-20261004/selected-full-load/guest-6/guest.log,18828,fail,"lock_slowpath': found extern #2 'cpu_number' (sym 56) for insn #32
+libbpf: sec '.rel.text': relo #3: insn #50 against '__tracepoints'
+libbpf: prog 'queued_spin_lock_slowpath': bad map relo against '__tracepoints' in section '__tracepoints'
+OPEN_FAIL -4005
+LOAD_RESULT 1
+F_CASE_RC 13273__unit__closrcu: INFO: rcu_sched detected stalls on CPUs/tasks:
+ure 1
+F_CASE_ENrcu: 	3-....: (3893 ticks this GP) idle=04e4/1/0x4000000000000000 softirq=104/104 fqs=2354
+D 13273__unit__crcu: 	(detected by 0, t=5252 jiffies, g=-991, q=11751 ncpus=4)
+losure
+F_CASE_BEGIN 13275__unit__closure
+KERNESending NMI from CPU 0 to CPUs 3:
+L 7.1.8 #1 SMP PNMI backtrace for cpu 3
+REEMPT Sun Oct  CPU: 3 UID: 0 PID: 36 Comm: kworker/u16:1 Not tainted 7.1.8 #1 PREEMPTLAZY 
+4 06:28:18 UTC 2Workqueue: events_unbound bpf_map_free_deferred
+026
+OBJECT /objRIP: 0010:io_serial_out+0x19/0x20
+ects/13275__unitCode: cc f3 0f 1e fa 0f 1f 44 00 00 c3 cc cc cc cc cc cc f3 0f 1e fa 0f 1f 44 00 00 8a 8f c1 00 00 00 d3 e6 03 77 08 89 d0 89 f2 ee <c3> cc cc cc cc cc cc f3 0f 1e fa 0f 1f 44 00 00 8a 8f c1 00 00 00
+RSP: 0018:ffffc90000130d88 EFLAGS: 00000002
+RAX: 000000000000006c RBX: ffffffff81c36470 RCX: ffff8881002fe800
+RDX: 00000000000003f8 RSI: 00000000000003f8 RDI: ffffffff81c36470
+RBP: 0000000000000010 R08: 0000000000000004 R09: 0000000000000002
+R10: ffffffff81ad7280 R11: 0000000000001217 R12: 0000000000000000
+R13: 0000000000000001 R14: ffff8881002fe800 R15: 0000000000000000
+FS:  0000000000000000(0000) GS:ffff8881bb1ba000(0000) knlGS:0000000000000000
+CS:  0010"
+13388,new_inode,m2-u-provider-pinned-20261004/selected-full-load/guest-7/guest.log,1297,fail,"              ; R1=0
+11: (85) call alloc_inode#28549
+calling kernel function alloc_inode is not allowed
+processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+
+VERIFIER_LOG_END
+PROGRAM f_probe_entry FAIL fd=-2
+LOAD_RESULT -13
+F_CASE_RCclocksource: Watchdog remote CPU 3 read timed out
+ 13388__unit__closure 1
+F_CASE_END 13388__unit__closure
+F_CASE_BEGIN 13389__unit__closure
+KERNEL 7.1.8 #1 SMP PREEMPT Sun Oct  4 06:28:18 UTC 2026
+OBJECT /objects/13389__unit__closure.o
+libbpf: loading object from /objects/13389__unit__closure.o
+libbpf: elf: section(3) syscall, size 528, link 0, flags 6, type=1
+libbpf: sec 'syscall': found program 'f_probe_entry' at insn offset 0 (0 bytes), code size 66 insns (528 bytes)
+libbpf: elf: section(4) .relsyscall, size 80, link 25, flags 40, type=9
+libbpf: elf: section(5) license, size 4, link 0, flags 2, type=1
+libbpf: license of /objects/13389__unit__closure.o is GPL
+libbpf: elf: section(6) .maps, size 88, link 0, flags 3, type=1
+libbpf: elf: section(16) .BTF, size 10696, link 0, flags 0, type=1
+libbpf: elf: section(18) .BTF.ext, size 208, link 0, flags 0, type=1
+libbpf: elf: section(20) .eh_frame, size 48, link 0, flags 2, type=1
+libbpf: elf: skipping unrecognized data section(20) .eh_frame
+libbpf: elf: section(21) .rel.eh_frame, size 16, link 25, flags 40, type=9
+libbpf: elf: skipping relo section(21) .rel.eh_frame for section(20) .eh_frame
+libbpf: elf: section(25) .symtab, size 504, link 1, flags 0, type=2
+libbpf: looking for externs amo"

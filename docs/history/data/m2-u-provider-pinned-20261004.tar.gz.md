@@ -1,64 +1,21 @@
-# m2-u-provider-pinned-20261004.tar.gz
+# October 4 pinned provider retries
 
-Recorded 2026-10-10 from `results/m2-u-provider-pinned-20261004.tar.gz`. Run date 2026-10-04 (name); lane M2; stored allocation 703,537,152 bytes.
+Recorded from `results/m2-u-provider-pinned-20261004.tar.gz`. Storage and raw availability are in the [index](INDEX.md). The committed [M2 stage report](../m2-busybox-f696-round-detail.md) analyzes the per-function candidate, combined selection and separate composition experiment.
 
-The existing committed analysis describes the experiment and its inputs:
+The run uses the frozen Linux `f696333e3` BusyBox cohort: IR `c9fc6ff4c7f16747e6702f3868b0323abf4232cf92c024538b35214229936fda`, image `7767923836531a11a5d2964facd290364dc481f74cbf6a5a9f821d36208d908f`, feature vector `b10f15f42304`, Clang/LLVM 18.1.3 and frozen libbpf `cc0b1e61`. Actual guests report Linux 7.1.8 #1, Clang/LLD 18.1.3, compiled October 4. Provider coverage/targets, argument-root specialization, pruned data, ABI packing and native-import cuts belong to the historical diagnostic pipeline. The [input extract](m2-u-provider-pinned-20261004.tar.gz.inputs.csv) preserves stage-specific settings rather than assuming copied input metadata identifies every selected object's producer.
 
-From [docs/history/2026-10-10-v-verifier-rounds.md](../../../docs/history/2026-10-10-v-verifier-rounds.md):
+The ordinary `cd66fbfe` candidate, its dead-entry BTF retry and their merged selection are separate outcomes. The retry adds `__vmap_pages_range_noflush` and `__vunmap_range_noflush`; it does not repair every unresolved external. The final `selected` directory combines older successful objects with the candidate and differs substantially from compiling every root with the candidate alone. The [summary](m2-u-provider-pinned-20261004.tar.gz.summary.csv) and stage outcome extracts below retain compilation, admission and first failures independently. The report attributes one compile gain (`memdup_user`) and no admission gain to the provider-target subset; broader selected improvements have mixed compiler/loader causes. `source-view` is an input compilation view without guest verdicts, while the earlier focused load of `shmem_symlink`, `setup_arg_pages` and `filename_symlinkat` is a distinct guest comparison.
 
-> M2's prior selected cut of the pinned 1,031-function cohort has **888
-> compiled / 221 stock-verifier diagnostic admissions / 667 compiled but
-> rejected** in nine complete four-vCPU KVM batches. Its
-> per-function decision table contains
-> all 667 terminal guest or loader messages, source paths, patterns, and
-> first-barrier classes: **(a) 92 type/provenance lost by lowering or entry,
-> (b) 50 source operations that full types do not prove, (c) 525 import,
-> loader, map, compiler-generated arena, or emitted-form barriers**.
-> The exact pinned image SHA-256 is
-> `7767923836531a11a5d2964facd290364dc481f74cbf6a5a9f821d36208d908f`;
-> the frozen libbpf SHA-256 is
-> `cc0b1e6193ebd417cffc19c90b13c06d55b861afb22e3b16da89e791e9f2288b`.
-> Selection and raw guest coverage are
-> `/workspaces/canonical/20261004-f696333e3/selected221/` and
-> `results/m2-u-provider-pinned-20261004/selected-full-load/`.
+The [full reload join](m2-u-provider-pinned-20261004.tar.gz.reload.csv) agrees with the selected verdict table. Every intact serial return record agrees with its table verdict. The [serial diagnostics](m2-u-provider-pinned-20261004.tar.gz.serial-diagnostics.csv) retain interrupted return records for `find_vmap_area`, `d_walk` and `new_inode`: RCU stall and watchdog messages splice the controller's text. Their adjacent original loader/verifier failures remain visible; the damaged structured tokens are not silently repaired into intact records. The [guest facts](m2-u-provider-pinned-20261004.tar.gz.guests.csv) keep completion markers, stalls and later init-exit panic distinct. Load-only diagnostics establish no execution of the Linux body or BusyBox by an eBPF kernel. Composition was run elsewhere and is not rerun evidence from this archive.
 
-Recorded command/input/tool observations:
+Earlier compiler attempts are preserved in the [attempt extract](m2-u-provider-pinned-20261004.tar.gz.attempts.csv): `0fe3d509` aborts during P inventory with `std::invalid_argument` from `stoul` in assembly expansion; `317f5867` with the `cd66fbfe` driver stops because its splitter rejects `--provider-targets`. Neither has a completed census or stock rejection attributable to that attempt. The precise bad operand is not recoverable from the stack trace alone.
 
-- `m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 06:28:18 UTC 2026
-- `m2-u-provider-pinned-20261004/candidate-cd66/guests/4/guest.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 06:28:18 UTC 2026
-- `m2-u-provider-pinned-20261004/candidate-cd66/guests/5/guest.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 06:28:18 UTC 2026
+The generic table limitation treated the first `whole-forms.tsv` data row as a heading. The historical [C++ writer](https://github.com/eunomia-bpf/ebpfos/blob/cd66fbfe/tools/componentizer/plan/x86_ir_pass.cpp#L191) actually emits kind, base64 assembly, constraints and signature, function, side-effect predicate and call kind without a heading. The [form-scope extract](m2-u-provider-pinned-20261004.tar.gz.forms-scope.csv) preserves the complete first module row and the truncated final assembly row. The latter is an interrupted output, not a completed classification. The original positional observations remain linked below; this supplement resolves interpretation without inventing missing cells.
 
-Observed results (source statements, including failed attempts):
+Current assessment: these are historical stock-load observations for specialized diagnostic objects. Native imports, compatibility arenas and entry argument substitutes are retired by [the current design](../../design.md); this record supplies no current closure-complete/WK gain, original-body equivalence or kernel boot. No compiler or guest was run during this review. Selected text was streamed from the archive; canonical inputs and binaries were not copied.
 
-- `m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log`: libbpf: failed to find BTF for extern 'phys_base': -2
-- `m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log`: OPEN_FAIL -2
-- `m2-u-provider-pinned-20261004/candidate-cd66/ready-koperations/classes.tsv`: rows=59
-- `m2-u-provider-pinned-20261004/candidate-cd66/ready-koperations/classes.tsv`: counts.status.ready=44
-- `m2-u-provider-pinned-20261004/candidate-cd66/ready-koperations/classes.tsv`: counts.status.descriptor_needed=11
-- `m2-u-provider-pinned-20261004.tar.gz:artifact-counts`: member_bytes=1938051403
-- `m2-u-provider-pinned-20261004.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=33
-- `m2-u-provider-pinned-20261004.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=2646
+Earlier observation extracts: [m2-u-provider-pinned-20261004.tar.gz.001.csv](m2-u-provider-pinned-20261004.tar.gz.001.csv), [m2-u-provider-pinned-20261004.tar.gz.002.csv](m2-u-provider-pinned-20261004.tar.gz.002.csv), [m2-u-provider-pinned-20261004.tar.gz.003.csv](m2-u-provider-pinned-20261004.tar.gz.003.csv), [m2-u-provider-pinned-20261004.tar.gz.004.csv](m2-u-provider-pinned-20261004.tar.gz.004.csv), [m2-u-provider-pinned-20261004.tar.gz.005.csv](m2-u-provider-pinned-20261004.tar.gz.005.csv).
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+Supplemental extracts: [m2-u-provider-pinned-20261004.tar.gz.outcomes-candidate-cd66-btf-merged.csv](m2-u-provider-pinned-20261004.tar.gz.outcomes-candidate-cd66-btf-merged.csv), [m2-u-provider-pinned-20261004.tar.gz.outcomes-candidate-cd66-btf-retry.csv](m2-u-provider-pinned-20261004.tar.gz.outcomes-candidate-cd66-btf-retry.csv), [m2-u-provider-pinned-20261004.tar.gz.outcomes-candidate-cd66.csv](m2-u-provider-pinned-20261004.tar.gz.outcomes-candidate-cd66.csv), [m2-u-provider-pinned-20261004.tar.gz.outcomes-selected.csv](m2-u-provider-pinned-20261004.tar.gz.outcomes-selected.csv), [m2-u-provider-pinned-20261004.tar.gz.outcomes-selected-full-load.csv](m2-u-provider-pinned-20261004.tar.gz.outcomes-selected-full-load.csv), [m2-u-provider-pinned-20261004.tar.gz.outcomes-selected-after904.csv](m2-u-provider-pinned-20261004.tar.gz.outcomes-selected-after904.csv), [m2-u-provider-pinned-20261004.tar.gz.outcomes-source-view.csv](m2-u-provider-pinned-20261004.tar.gz.outcomes-source-view.csv), [m2-u-provider-pinned-20261004.tar.gz.outcomes-original-focused.csv](m2-u-provider-pinned-20261004.tar.gz.outcomes-original-focused.csv), [m2-u-provider-pinned-20261004.tar.gz.outcomes-provider-positive.csv](m2-u-provider-pinned-20261004.tar.gz.outcomes-provider-positive.csv), [m2-u-provider-pinned-20261004.tar.gz.summary.csv](m2-u-provider-pinned-20261004.tar.gz.summary.csv), [m2-u-provider-pinned-20261004.tar.gz.inputs.csv](m2-u-provider-pinned-20261004.tar.gz.inputs.csv), [m2-u-provider-pinned-20261004.tar.gz.guests.csv](m2-u-provider-pinned-20261004.tar.gz.guests.csv), [m2-u-provider-pinned-20261004.tar.gz.reload.csv](m2-u-provider-pinned-20261004.tar.gz.reload.csv), [m2-u-provider-pinned-20261004.tar.gz.serial-diagnostics.csv](m2-u-provider-pinned-20261004.tar.gz.serial-diagnostics.csv), [m2-u-provider-pinned-20261004.tar.gz.forms-scope.csv](m2-u-provider-pinned-20261004.tar.gz.forms-scope.csv), [m2-u-provider-pinned-20261004.tar.gz.attempts.csv](m2-u-provider-pinned-20261004.tar.gz.attempts.csv).
 
-Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
-
-Inspection listed 20,194 regular files and read 17,219 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- m2-u-provider-pinned-20261004/candidate/whole-forms.tsv: 1 rows disagree with the table header
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [m2-u-provider-pinned-20261004.tar.gz.001.csv](m2-u-provider-pinned-20261004.tar.gz.001.csv), [m2-u-provider-pinned-20261004.tar.gz.002.csv](m2-u-provider-pinned-20261004.tar.gz.002.csv), [m2-u-provider-pinned-20261004.tar.gz.003.csv](m2-u-provider-pinned-20261004.tar.gz.003.csv), [m2-u-provider-pinned-20261004.tar.gz.004.csv](m2-u-provider-pinned-20261004.tar.gz.004.csv), [m2-u-provider-pinned-20261004.tar.gz.005.csv](m2-u-provider-pinned-20261004.tar.gz.005.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
