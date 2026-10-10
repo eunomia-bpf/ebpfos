@@ -1,4 +1,40 @@
 run,bytes,allocated_bytes,date,date_source,lane,analysis,extract,raw_status,references,mtime_utc,freed_bytes,newest_raw_utc
+sc-alternative-control-effects-20261009.tar.audit.json,274,4096,2026-10-09,name,SC,docs/history/data/sc-alternative-control-effects-20261009.tar.audit.json.md,docs/history/data/sc-alternative-control-effects-20261009.tar.audit.json.key.csv,retained archive; M2 reviewed (further review retained),,2026-10-09T03:23:14.387058+00:00,0,2026-10-09T03:23:14+00:00
+sc-alternative-control-effects-20261009.tar.gz,27466253,27471872,2026-10-09,name,SC,docs/history/data/sc-alternative-control-effects-20261009.tar.gz.md,docs/history/data/sc-alternative-control-effects-20261009.tar.gz.key.csv,retained archive; M2 reviewed (further review retained),,2026-10-09T03:23:13.159032+00:00,0,2026-10-09T03:23:06+00:00
+sc-ambiguous-storage-effects-20261009-archive-audit.json,2137,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T14:56:14.414023+00:00,0,
+sc-ambiguous-storage-effects-20261009-commit.json,182,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T14:57:48.105772+00:00,0,
+sc-ambiguous-storage-effects-20261009.tar.gz,20844675,20852736,2026-10-09,name,SC,,,retained archive,,2026-10-09T14:56:13.181000+00:00,0,
+sc-ambiguous-write-domains-20261009-archive-audit.json,2281,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T15:21:05.073786+00:00,0,
+sc-ambiguous-write-domains-20261009-commit.json,641,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T15:22:03.933997+00:00,0,
+sc-ambiguous-write-domains-20261009.tar.gz,38254011,38260736,2026-10-09,name,SC,,,retained archive,,2026-10-09T15:21:02.902741+00:00,0,
+sc-asm-call-effects-20261009-archive-audit.json,360,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T07:56:47.432791+00:00,0,
+sc-asm-call-effects-20261009.tar.gz,27555677,27561984,2026-10-09,name,SC,,,retained archive,,2026-10-09T07:56:17.196149+00:00,0,
+sc-assembly-write-domains-20261009.tar.audit.json,327,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T05:42:54.389531+00:00,0,
+sc-assembly-write-domains-20261009.tar.gz,22036739,22044672,2026-10-09,name,SC,docs/history/data/sc-assembly-write-domains-20261009.tar.gz.md,docs/history/data/sc-assembly-write-domains-20261009.tar.gz.key.csv,retained archive; M2 reviewed (further review retained),,2026-10-09T05:42:53.423509+00:00,0,2026-10-09T05:42:49+00:00
+sc-bit-string-effects-20261009.tar.audit.json,265,4096,2026-10-09,name,SC,docs/history/data/sc-bit-string-effects-20261009.tar.audit.json.md,docs/history/data/sc-bit-string-effects-20261009.tar.audit.json.key.csv,retained archive; M2 reviewed (further review retained),,2026-10-09T02:52:11.629274+00:00,0,2026-10-09T02:52:11+00:00
+sc-bit-string-effects-20261009.tar.gz,19655118,19660800,2026-10-09,name,SC,docs/history/data/sc-bit-string-effects-20261009.tar.gz.md,docs/history/data/sc-bit-string-effects-20261009.tar.gz.key.csv,retained archive; M2 reviewed (further review retained),,2026-10-09T02:52:10.668253+00:00,0,2026-10-09T02:52:06+00:00
+sc-bitfield-code-transport-20261009-archive-audit.json,1916,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T16:16:26.660431+00:00,0,
+sc-bitfield-code-transport-20261009-commit.json,390,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T16:20:59.721390+00:00,0,
+sc-bitfield-code-transport-20261009.tar.gz,18582400,18583552,2026-10-09,name,SC,,,retained archive,,2026-10-09T16:16:25.605408+00:00,0,
+sc-bounded-write-effects-20261009-archive-audit.json,2475,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T10:38:43.517936+00:00,0,
+sc-bounded-write-effects-20261009-commit.json,516,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T10:41:29.252580+00:00,0,
+sc-bounded-write-effects-20261009.tar.gz,33718170,33722368,2026-10-09,name,SC,,,retained archive,,2026-10-09T10:38:41.828899+00:00,0,
+sc-code-transport-fields-20261009-archive-audit.json,2332,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T15:39:08.006180+00:00,0,
+sc-code-transport-fields-20261009-commit.json,639,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T15:39:51.102146+00:00,0,
+sc-code-transport-fields-20261009.tar.gz,20054465,20062208,2026-10-09,name,SC,,,retained archive,,2026-10-09T15:39:06.650149+00:00,0,
+sc-container-source-anchors-20261009.commit.json,432,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T23:23:56.027991+00:00,0,
+sc-container-source-anchors-20261009.tar.audit.json,281,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T23:23:12.535049+00:00,0,
+sc-container-source-anchors-20261009.tar.gz,3791666,3796992,2026-10-09,name,SC,,,retained archive,,2026-10-09T23:23:12.381046+00:00,0,
+sc-containing-field-effects-20261009-archive-audit.json,3654,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T09:43:20.951315+00:00,0,
+sc-containing-field-effects-20261009.tar.gz,23318245,23322624,2026-10-09,name,SC,,,retained archive,,2026-10-09T09:43:19.160277+00:00,0,
+sc-core-load-producers-20261009.commit.json,280,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T22:11:31.168872+00:00,0,
+sc-core-load-producers-20261009.tar.audit.json,255,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T22:10:58.676155+00:00,0,
+sc-core-load-producers-20261009.tar.gz,1275917,1277952,2026-10-09,name,SC,,,retained archive,,2026-10-09T22:10:58.404149+00:00,0,
+sc-core-write-provenance-20261009.commit.json,711,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T17:33:05.247820+00:00,0,
+sc-core-write-provenance-20261009.tar.audit.json,410,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T17:30:10.921147+00:00,0,
+sc-core-write-provenance-20261009.tar.gz,35805699,35811328,2026-10-09,name,SC,,,retained archive,,2026-10-09T17:30:08.410094+00:00,0,
+sc-enclosing-source-effects-20261009.tar.audit.json,378,4096,2026-10-09,name,SC,docs/history/data/sc-enclosing-source-effects-20261009.tar.audit.json.md,docs/history/data/sc-enclosing-source-effects-20261009.tar.audit.json.key.csv,retained archive; M2 reviewed (further review retained),,2026-10-09T04:30:54.238753+00:00,0,2026-10-09T04:30:54+00:00
+sc-enclosing-source-effects-20261009.tar.gz,19482993,19488768,2026-10-09,name,SC,docs/history/data/sc-enclosing-source-effects-20261009.tar.gz.md,docs/history/data/sc-enclosing-source-effects-20261009.tar.gz.key.csv,retained archive; M2 reviewed (further review retained),,2026-10-09T04:30:53.364735+00:00,0,2026-10-09T04:30:33+00:00
 sc-guarded-pointer-effects-20261009-archive-audit.json,2790,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T11:21:26.416134+00:00,0,
 sc-guarded-pointer-effects-20261009-commit.json,953,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T11:22:06.462977+00:00,0,
 sc-guarded-pointer-effects-20261009.tar.gz,32378135,32382976,2026-10-09,name,SC,,,retained archive,,2026-10-09T11:21:24.571095+00:00,0,

@@ -1,0 +1,971 @@
+member,line_in_preview,record,key,value
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[50],__swiotlb_tbl_unmap_single
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[51],__sys_setfsgid
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[52],__sys_setfsuid
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[53],__sys_setgid
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[54],__sys_setregid
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[55],__sys_setresuid
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[56],__sys_setreuid
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[57],__sys_setuid
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[58],__text_poke
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[59],__vmap_pages_range_noflush
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[60],__vunmap_range_noflush
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[61],abort
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[62],abort_creds
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[63],acpi_ec_mask_events
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[64],acpi_ec_unmask_events
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[65],acpi_os_delete_semaphore
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[66],acpi_os_initialize1
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[67],acpi_os_read_memory
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[68],acpi_os_write_memory
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[69],acpi_processor_set_per_cpu
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[70],add_dr
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[71],add_sysfs_param
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[72],alloc_low_pages
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[73],alloc_vmap_area
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[74],allocate_resource
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[75],alternatives_enable_smp
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[76],amd_pstate_register_driver
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[77],analyze_patch_site
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[78],anon_transport_class_unregister
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[79],apply_microcode_amd
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[80],arch_cpu_idle_dead
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[81],arch_early_irq_init
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[82],arch_install_hw_breakpoint
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[83],async_init
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[84],attribute_container_add_attrs
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[85],begin_new_exec
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[86],bpf_arch_poke_desc_update
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[87],bpf_ebpfos_effect_fatal_bug
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[88],bpf_int_jit_compile
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[89],bpf_patch_insn_single
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[90],branch_post_xol_op
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[91],call_usermodehelper_exec_async
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[92],cblist_init_generic
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[93],change_page_attr_set_clr
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[94],change_protection
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[95],chip_data_update
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[96],clear_inode
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[97],clockevents_exchange_device
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[98],commit_creds
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[99],con_shutdown
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[100],copy_mnt_ns
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[101],cp_data_write
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[102],cpu_init
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[103],cpu_stop_init
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[104],cpufreq_core_init
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[105],cpufreq_notify_transition
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[106],cpufreq_online
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[107],cpuhp_issue_call
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[108],cpuhp_report_idle_dead
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[109],cpuhp_threads_init
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[110],crash_nmi_callback
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[111],d_instantiate
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[112],d_instantiate_new
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[113],d_mark_tmpfile
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[114],d_splice_alias_ops
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[115],dentry_open
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[116],dequeue_rt_stack
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[117],destroy_inode
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[118],devm_device_add_group
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[119],devm_free_irq
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[120],devm_free_pages
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[121],devm_input_allocate_device
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[122],devm_ioport_map
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[123],devm_ioport_unmap
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[124],devm_iounmap
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[125],devm_irq_domain_instantiate
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[126],devm_kasprintf_strarray
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[127],devm_kfree
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[128],devm_krealloc
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[129],devm_mbox_controller_register
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[130],devm_memremap
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[131],devm_memunmap
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[132],devm_platform_get_irqs_affinity
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[133],devm_platform_profile_register
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[134],devm_power_supply_get_by_reference
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[135],devm_power_supply_register
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[136],devm_register_reboot_notifier
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[137],devm_release_resource
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[138],devm_request_any_context_irq
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[139],devm_request_resource
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[140],devm_request_threaded_irq
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[141],devm_thermal_of_cooling_device_register
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[142],devres_destroy
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[143],devres_free
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[144],devres_get
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[145],devres_release
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[146],dget_parent
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[147],dl_add_task_root_domain
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[148],dma_alloc_noncontiguous
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[149],dma_direct_get_sgtable
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[150],dma_direct_sync_sg_for_cpu
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[151],dma_direct_sync_sg_for_device
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[152],dma_direct_unmap_sg
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[153],dma_map_phys
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[154],dma_unmap_phys
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[155],dma_unmap_sg_attrs
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[156],dmam_alloc_attrs
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[157],dmam_free_coherent
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[158],dmam_pool_create
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[159],dmam_pool_destroy
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[160],do_exit
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[161],do_idle
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[162],do_iter_readv_writev
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[163],do_kmem_cache_create
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[164],do_nanosleep
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[165],do_remap_pfn_range
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[166],do_task_dead
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[167],do_user_addr_fault
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[168],dup_task_struct
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[169],e820__reallocate_tables
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[170],e820__update_table
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[171],early_alloc_pgt_buf
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[172],early_iounmap
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[173],env_type_is_resolve_sink
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[174],evict
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[175],exec_mmap
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[176],expand_files
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[177],extend_brk
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[178],extract_iter_to_sg
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[179],fd_array_map_free
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[180],filemap_release_folio
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[181],filemap_remove_folio
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[182],finish_open
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[183],first_iovec_segment
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[184],fixup_bad_iret
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[185],fixup_exception
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[186],fixup_user_fault
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[187],folio_add_new_anon_rmap
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[188],folio_mkclean
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[189],folio_unmap_invalidate
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[190],force_hpet_resume
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[191],free_vm_area
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[192],free_vmap_block
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[193],futex_init
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[194],futex_unlock_pi
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[195],futex_unqueue
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[196],futex_unqueue_pi
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[197],futex_wait_requeue_pi
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[198],get_task_cred
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[199],getrusage
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[200],handle_mm_fault
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[201],hrtimers_cpu_dying
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[202],identify_cpu
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[203],idt_install_sysvec
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[204],idt_setup_apic_and_irq_gates
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[205],init_IRQ
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[206],init_cache_modes
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[207],init_cpu_worker_pool
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[208],init_pod_type
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[209],init_pwq
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[210],init_vdso_image
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[211],inode_cgwb_move_to_attached
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[212],inode_io_list_move_locked
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[213],inode_sleep_on_writeback
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[214],inode_sync_complete
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[215],inode_wait_for_writeback
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[216],input_free_device
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[217],input_register_device
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[218],input_unregister_device
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[219],insert_vm_struct
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[220],int3_selftest
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[221],iounmap
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[222],iov_iter_discard
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[223],iov_iter_folio_queue
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[224],iov_iter_get_pages2
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[225],iov_iter_revert
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[226],iov_iter_xarray
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[227],irq_matrix_assign_system
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[228],irq_matrix_online
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[229],irq_move_masked_irq
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[230],irq_work_run_list
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[231],irqentry_nmi_enter
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[232],irqentry_nmi_exit
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[233],kernel_add_sysfs_param
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[234],kernfs_get_inode
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[235],kernfs_node_dentry
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[236],kobject_add_internal
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[237],kswapd_run
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[238],lockref_mark_dead
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[239],mark_wakeup_next_waiter
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[240],mas_store
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[241],mas_store_prealloc
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[242],mas_update_gap
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[243],mas_wmb_replace
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[244],mas_wr_store_entry
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[245],may_delete_dentry
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[246],mayday_cursor_func
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[247],memblock_double_array
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[248],memblock_insert_region
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[249],memblock_merge_regions
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[250],mempool_alloc_from_pool
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[251],mempool_exit
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[252],mempool_free_bulk
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[253],mempool_init_node
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[254],mempool_resize
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[255],memweight
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[256],mincore_hugetlb
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[257],mm_drop_all_locks
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[258],mm_take_all_locks
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[259],mp_irqdomain_free
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[260],mp_register_ioapic
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[261],mp_unregister_ioapic
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[262],mpparse_get_smp_config
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[263],nanosleep_copyout
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[264],native_set_fixmap
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[265],notify_change
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[266],ns_capable_common
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[267],once_deferred
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[268],page_fault_oops
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[269],page_writeback_init
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[270],pagecache_isize_extended
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[271],param_array_get
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[272],param_array_set
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[273],pcc_startup
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[274],pcpu_build_alloc_info
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[275],pcpu_depopulate_chunk
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[276],pcpu_dump_alloc_info
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[277],pcpu_embed_first_chunk
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[278],pcpu_get_vm_areas
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[279],pcpu_page_first_chunk
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[280],pcpu_setup_first_chunk
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[281],perf_trace_sched_switch
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[282],perf_try_init_event
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[283],pgd_free
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[284],pick_next_pushable_task
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[285],pick_task_rt
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[286],pipe_double_lock
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[287],plist_requeue
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[288],poking_init
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[289],preempt_schedule_irq
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[290],prep_patch_site
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[291],prepare_creds
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[292],prio_changed_idle
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[293],prio_changed_stop
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[294],probe_event_enable
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[295],proc_get_inode
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[296],proc_pid_cmdline_read
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[297],propagate_mount_unlock
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[298],ptrace_init_task
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[299],ptrace_link
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[300],ptrace_notify
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[301],pud_free_pmd_page
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[302],queue_io
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[303],radix_tree_extend
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[304],radix_tree_insert
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[305],radix_tree_node_alloc
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[306],radix_tree_tag_set
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[307],ramfs_tmpfile
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[308],read_pages
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[309],redirty_tail_locked
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[310],register_filesystem
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[311],release_task
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[312],relocate_vma_down
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[313],remove_nodes
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[314],remove_waiter
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[315],repair_env_string
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[316],rt_mutex_adjust_pi
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[317],rt_mutex_slowlock_block
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[318],sched_cpu_activate
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[319],sched_cpu_deactivate
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[320],sched_init
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[321],sched_init_smp
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[322],select_fallback_rq
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[323],send_sigio_to_task
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[324],seq_buf_path
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[325],seq_dentry
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[326],seq_escape_mem
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[327],seq_hex_dump
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[328],seq_path
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[329],seq_path_root
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[330],serial8250_tx_chars
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[331],serial_do_unlink
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[332],setup_IO_APIC
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[333],setup_arg_pages
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[334],setup_sgl_buf
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[335],sg_alloc_append_table_from_pages
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[336],sg_init_one
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[337],sg_last
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[338],shmem_tmpfile
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[339],shmem_write_end
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[340],simple_read_folio
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[341],simple_transaction_set
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[342],simple_write_begin
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[343],simple_write_end
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[344],slow_virt_to_phys
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[345],smp_shutdown_nonboot_cpus
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[346],smp_text_poke_batch_add
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[347],smp_text_poke_int3_handler
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[348],smpboot_thread_fn
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[349],sparse_init_early_section
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[350],spawn_ksoftirqd
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[351],srcu_init_notifier_head
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[352],statmount_string
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[353],stop_machine_from_inactive_cpu
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[354],stop_this_cpu
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[355],strlcat
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[356],swiotlb_tbl_map_single
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[357],switching_to_idle
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[358],switching_to_stop
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[359],sync_global_pgds
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[360],sysctl_head_grab
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[361],sysfs_kf_seq_show
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[362],takedown_cpu
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[363],task_blocks_on_rt_mutex
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[364],task_clear_jobctl_pending
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[365],task_set_jobctl_pending
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[366],tick_broadcast_control
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[367],tick_device_uses_broadcast
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[368],tick_install_broadcast_device
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[369],tick_offline_cpu
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[370],tick_resume_local
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[371],tick_setup_device
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[372],topa_insert_table
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[373],trace_event_raw_event_sched_switch
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[374],trace_seq_acquire
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[375],tracefs_create_file
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[376],truncate_inode_partial_folio
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[377],try_to_free_pmd_page
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[378],try_to_take_rt_mutex
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[379],try_to_unlazy
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[380],tty_ldisc_reinit
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[381],uart_handle_cts_change
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[382],uart_register_driver
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[383],uart_write_wakeup
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[384],update_cache_mode_entry
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[385],uprobe_buffer_disable
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[386],uprobes_init
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[387],user_namespace_sysctl_init
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[388],vfree
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[389],vfree_atomic
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[390],vfs_get_tree
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[391],vfs_read
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[392],vfs_write
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[393],vm_area_add_early
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[394],vm_area_register_early
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[395],vm_insert_page
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[396],vm_map_ram
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[397],vm_unmap_ram
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[398],vmap_range_noflush
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[399],vmf_insert_pfn_prot
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[400],vread_iter
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[401],vunmap
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[402],workqueue_init
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[403],workqueue_init_early
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[404],workqueue_offline_cpu
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[405],workqueue_online_cpu
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[406],wq_calc_pod_cpumask
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[407],wq_cpu_intensive_thresh_init
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[408],writeback_iter
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[409],x86_64_start_kernel
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[410],x86_vector_alloc_irqs
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[411],yield_task_stop
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].functions,412
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].instructions,584
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].opcode,TRAP
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].sites,584
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[113].function_names.length,10
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[113].function_names[0],acpi_idle_play_dead
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[113].function_names[1],acpi_processor_ffh_cstate_enter
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[113].function_names[2],acpi_safe_halt
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[113].function_names[3],crash_nmi_callback
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[113].function_names[4],default_idle
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[113].function_names[5],early_fixup_exception
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[113].function_names[6],hlt_play_dead
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[113].function_names[7],mwait_idle
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[113].function_names[8],mwait_play_dead
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[113].function_names[9],stop_this_cpu
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[113].functions,10
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[113].instructions,10
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[113].opcode,VERWm
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[113].sites,10
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[114].function_names.length,3
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[114].function_names[0],bpf_ebpfos_effect_fpu_wait
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[114].function_names[1],fpu__drop
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[114].function_names[2],fpu__init_check_bugs
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[114].functions,3
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[114].instructions,3
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[114].opcode,WAIT
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[114].sites,3
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[115].function_names.length,10
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[115].function_names[0],__cpa_flush_all
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[115].function_names[1],__ebpfos_callback_214
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[115].function_names[2],__ebpfos_callback_215
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[115].function_names[3],__ebpfos_callback_231
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[115].function_names[4],__wbinvd
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[115].function_names[5],__wbnoinvd
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[115].function_names[6],cache_disable
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[115].function_names[7],hlt_play_dead
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[115].function_names[8],mwait_play_dead
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[115].function_names[9],stop_this_cpu
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[115].functions,10
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[115].instructions,11
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[115].opcode,WBINVD
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[115].sites,11
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[116].function_names.length,2
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[116].function_names[0],__switch_to
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[116].function_names[1],do_arch_prctl_64
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[116].functions,2
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[116].instructions,2
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[116].opcode,WRFSBASE64
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[116].sites,2
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[117].function_names.length,1
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[117].function_names[0],__wrgsbase_inactive
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[117].functions,1
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[117].instructions,1
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[117].opcode,WRGSBASE64
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[117].sites,1
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names.length,142
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[0],__apply_microcode
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[1],__apply_microcode_amd
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[2],__intel_pmu_enable_all
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[3],__p4_pmu_enable_event
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[4],__switch_to_xtra
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[5],__wrmsr_on_cpu
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[6],__wrmsr_safe_on_cpu
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[7],__x86_pmu_enable_event
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[8],__x86_pmu_enable_event.422
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[9],__xfd_enable_feature
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[10],acpi_processor_set_throttling_ptc
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[11],amd_pmu_cpu_starting
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[12],amd_pmu_disable_event
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[13],amd_pmu_lbr_disable_all
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[14],amd_pmu_lbr_enable_all
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[15],amd_pmu_lbr_reset
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[16],amd_pmu_v2_disable_all
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[17],amd_pmu_v2_enable_all
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[18],amd_pmu_v2_enable_event
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[19],amd_pmu_v2_handle_irq
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[20],amd_pmu_v2_snapshot_branch_stack
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[21],check_hw_exists
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[22],check_msr
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[23],check_null_seg_clears_base
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[24],check_tsc_sync_target
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[25],clockevents_program_event
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[26],cpu_init
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[27],cpu_init_exception_handling
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[28],do_arch_prctl_64
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[29],early_init_amd
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[30],early_init_intel
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[31],fpu__clear_user_states
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[32],fpu__init_cpu_xstate
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[33],fpu__restore_sig
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[34],fpu__resume_cpu
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[35],get_xsave_compacted_size
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[36],icl_set_topdown_event_period
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[37],icl_update_topdown_event
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[38],identify_cpu
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[39],init_amd
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[40],init_centaur
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[41],init_ia32_feat_ctl
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[42],init_intel
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[43],init_zhaoxin
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[44],intel_collect_cpu_info
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[45],intel_cpufreq_hwp_update
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[46],intel_cpufreq_update_pstate
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[47],intel_init_thermal
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[48],intel_pmu_arch_lbr_init
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[49],intel_pmu_arch_lbr_reset
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[50],intel_pmu_arch_lbr_restore
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[51],intel_pmu_config_acr
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[52],intel_pmu_disable_all
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[53],intel_pmu_disable_bts
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[54],intel_pmu_disable_event
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[55],intel_pmu_disable_event_ext
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[56],intel_pmu_drain_arch_pebs
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[57],intel_pmu_enable_bts
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[58],intel_pmu_enable_event_ext
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[59],intel_pmu_handle_irq
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[60],intel_pmu_lbr_disable_all
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[61],intel_pmu_lbr_enable_all
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[62],intel_pmu_lbr_reset
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[63],intel_pmu_lbr_reset_32
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[64],intel_pmu_lbr_reset_64
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[65],intel_pmu_lbr_restore
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[66],intel_pmu_nhm_enable_all
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[67],intel_pmu_pebs_disable
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[68],intel_pmu_pebs_disable_all
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[69],intel_pmu_pebs_enable
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[70],intel_pmu_pebs_enable_all
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[71],intel_pmu_read_event
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[72],intel_pmu_save_and_restart
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[73],intel_pmu_snapshot_arch_branch_stack
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[74],intel_pmu_snapshot_branch_stack
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[75],intel_pstate_update_util
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[76],intel_pstate_update_util_hwp
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[77],intel_pt_handle_vmx
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[78],intel_set_tfa
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[79],knc_pmu_disable_all
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[80],knc_pmu_disable_event
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[81],knc_pmu_enable_all
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[82],knc_pmu_enable_event
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[83],knc_pmu_handle_irq
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[84],l1d_flush_evaluate
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[85],lapic_next_deadline
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[86],lapic_timer_shutdown
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[87],msr_clear_bit
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[88],msr_set_bit
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[89],msr_update_perf
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[90],p4_pmu_disable_all
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[91],p4_pmu_disable_event
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[92],p4_pmu_handle_irq
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[93],p4_pmu_init
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[94],p4_pmu_set_period
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[95],p6_pmu_disable_all
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[96],p6_pmu_disable_event
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[97],p6_pmu_enable_all
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[98],p6_pmu_enable_event
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[99],pat_cpu_init
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[100],perf_clear_dirty_counters
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[101],perf_ibs_handle_irq
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[102],perf_ibs_start
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[103],perf_ibs_stop
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[104],perf_restore_debug_store
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[105],pt_config_buffer
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[106],pt_config_start
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[107],pt_config_stop
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[108],pt_event_start
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[109],pt_handle_status
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[110],restore_fpregs_from_fpstate
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[111],set_cpuid_faulting
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[112],set_power_ctl_ee_state
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[113],set_task_blockstep
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[114],switch_gdt_and_percpu_base
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[115],syscall_init
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[116],thermal_clear_package_intr_status
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[117],tsc_store_and_check_tsc_adjust
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[118],tsc_verify_tsc_adjust
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[119],tsx_clear_cpuid
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[120],tsx_disable
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[121],tsx_enable
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[122],umwait_cpu_offline
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[123],umwait_update_control_msr
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[124],update_gds_msr
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[125],update_spec_ctrl
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[126],update_spec_ctrl_cond
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[127],update_srbds_msr
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[128],wrmsrq
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[129],x86_gsbase_write_cpu_inactive
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[130],x86_perf_event_set_period
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[131],x86_pmu_amd_ibs_starting_cpu
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[132],x86_pmu_disable_all
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[133],x86_pmu_disable_event
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[134],x86_spec_ctrl_setup_ap
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[135],zhaoxin_pmu_disable_all
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[136],zhaoxin_pmu_disable_event
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[137],zhaoxin_pmu_disable_fixed
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[138],zhaoxin_pmu_enable_all
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[139],zhaoxin_pmu_enable_event
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[140],zhaoxin_pmu_enable_fixed
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].function_names[141],zhaoxin_pmu_handle_irq
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].functions,142
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].instructions,241
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].opcode,WRMSR
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[118].sites,241
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].function_names.length,48
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].function_names[0],__bpf_local_storage_insert_cache
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].function_names[1],__bpf_prog_enter_recur
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].function_names[2],__bpf_prog_enter_recur_rcu
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].function_names[3],__bpf_prog_enter_sleepable_recur
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].function_names[4],__bpf_ringbuf_reserve
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].function_names[5],__htab_lru_percpu_map_update_elem
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].function_names[6],__htab_map_lookup_and_delete_batch
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].function_names[7],__htab_map_lookup_and_delete_elem
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].function_names[8],__pcpu_freelist_pop
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].function_names[9],__pcpu_freelist_push
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].function_names[10],__queue_map_get
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].function_names[11],__stack_map_get
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].function_names[12],arena_alloc_pages
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].function_names[13],arena_free_pages
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].function_names[14],arena_free_worker
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].function_names[15],arena_vm_fault
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].function_names[16],bpf_arena_reserve_pages
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].function_names[17],bpf_local_storage_alloc
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].function_names[18],bpf_local_storage_update
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].function_names[19],bpf_lru_pop_free
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].function_names[20],bpf_lru_push_free
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].function_names[21],bpf_res_spin_lock
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].function_names[22],bpf_res_spin_lock_irqsave
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].function_names[23],bpf_selem_link_map
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].function_names[24],bpf_selem_unlink
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].function_names[25],bpf_selem_unlink_nofail
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].function_names[26],bpf_trace_run1
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].function_names[27],bpf_trace_run10
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].function_names[28],bpf_trace_run11
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].function_names[29],bpf_trace_run12
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].function_names[30],bpf_trace_run2
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].function_names[31],bpf_trace_run3
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].function_names[32],bpf_trace_run4
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].function_names[33],bpf_trace_run5
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].function_names[34],bpf_trace_run6
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].function_names[35],bpf_trace_run7
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].function_names[36],bpf_trace_run8
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].function_names[37],bpf_trace_run9
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].function_names[38],futex_wake_op
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].function_names[39],htab_lru_map_delete_elem
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].function_names[40],htab_lru_map_delete_node
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].function_names[41],htab_lru_map_update_elem
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].function_names[42],htab_map_delete_elem
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].function_names[43],htab_map_update_elem
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].function_names[44],htab_map_update_elem_in_place
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].function_names[45],queue_stack_map_push_elem
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].function_names[46],trie_delete_elem
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].function_names[47],trie_update_elem
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].functions,48
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].instructions,58
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].opcode,XADD32rm
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[119].sites,58
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[120].function_names.length,4
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[120].function_names[0],__dec_node_state
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[120].function_names[1],__dec_zone_state
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[120].function_names[2],__inc_node_state
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[120].function_names[3],__inc_zone_state
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[120].functions,4
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[120].instructions,4
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[120].opcode,XADD8rm
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[120].sites,4
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[121].function_names.length,2
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[121].function_names[0],queued_spin_lock_slowpath
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[121].function_names[1],resilient_queued_spin_lock_slowpath
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[121].functions,2
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[121].instructions,2
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[121].opcode,XCHG16rm
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[121].sites,2
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[122].function_names.length,1
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[122].function_names[0],futex_wake_op
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[122].functions,1
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[122].instructions,1
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[122].opcode,XCHG32rm
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[122].sites,1
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[123].function_names.length,22
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[123].function_names[0],__fd_array_map_delete_elem
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[123].function_names[1],__flush_smp_call_function_queue
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[123].function_names[2],__free_by_rcu
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[123].function_names[3],__free_rcu
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[123].function_names[4],__genradix_free
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[123].function_names[5],arena_free_worker
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[123].function_names[6],bpf_async_irq_worker
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[123].function_names[7],bpf_async_update_prog_callback
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[123].function_names[8],bpf_ebpfos_component_pointer_result
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[123].function_names[9],bpf_fd_array_map_update_elem
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[123].function_names[10],bpf_mem_refill
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[123].function_names[11],bpf_prog_stream_free
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[123].function_names[12],bpf_stackmap_extract
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[123].function_names[13],bpf_stream_stage_free
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[123].function_names[14],bpf_task_work_cancel_and_free
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[123].function_names[15],coredump_task_exit
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[123].function_names[16],delayed_vfree_work
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[123].function_names[17],drain_mem_cache
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[123].function_names[18],kthreadd
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[123].function_names[19],osq_unlock
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[123].function_names[20],stack_map_delete_elem
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[123].function_names[21],umh_complete
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[123].functions,22
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[123].instructions,26
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[123].opcode,XCHG64rm
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[123].sites,26
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[124].function_names.length,1
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[124].function_names[0],copy_fpstate_to_sigframe
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[124].functions,1
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[124].instructions,1
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[124].opcode,XGETBV
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[124].sites,1
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[125].function_names.length,44
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[125].function_names[0],__p4_pmu_enable_event
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[125].function_names[1],__rdmsr_safe_on_cpu
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[125].function_names[2],__switch_to
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[125].function_names[3],__wrmsr_safe_on_cpu
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[125].function_names[4],__x64_sys_rt_sigreturn
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[125].function_names[5],acpi_processor_get_throttling_ptc
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[125].function_names[6],acpi_processor_set_throttling_ptc
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[125].function_names[7],apic_is_x2apic_enabled
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[125].function_names[8],bsp_init_amd
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[125].function_names[9],bsp_init_hygon
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[125].function_names[10],check_hw_exists
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[125].function_names[11],check_msr
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[125].function_names[12],check_x2apic
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[125].function_names[13],copy_fpstate_to_sigframe
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[125].function_names[14],early_init_amd
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[125].function_names[15],early_init_hygon
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[125].function_names[16],fpu__restore_sig
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[125].function_names[17],fpu_clone
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[125].function_names[18],fpu_sync_fpstate
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[125].function_names[19],futex_wake_op
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[125].function_names[20],identify_cpu
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[125].function_names[21],init_amd
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[125].function_names[22],init_ia32_feat_ctl
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[125].function_names[23],init_intel
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[125].function_names[24],intel_pmu_arch_lbr_init
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[125].function_names[25],intel_pmu_handle_irq
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[125].function_names[26],kernel_fpu_begin_mask
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[125].function_names[27],knc_pmu_disable_event
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[125].function_names[28],knc_pmu_enable_event
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[125].function_names[29],lpit_read_residency_counter_us
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[125].function_names[30],msr_clear_bit
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[125].function_names[31],msr_set_bit
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[125].function_names[32],p4_pmu_disable_all
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[125].function_names[33],p4_pmu_disable_event
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[125].function_names[34],p4_pmu_init
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[125].function_names[35],p6_pmu_disable_event
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[125].function_names[36],p6_pmu_enable_event
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[125].function_names[37],perf_msr_probe
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[125].function_names[38],save_fpregs_to_fpstate
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[125].function_names[39],setup_init_fpu_buf
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[125].function_names[40],syscall_init
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[125].function_names[41],x64_setup_rt_frame
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[125].function_names[42],xrstors
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[125].function_names[43],xsaves
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[125].functions,44
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[125].instructions,68
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[125].opcode,XOR32rr
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[125].sites,68
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[126].function_names.length,24
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[126].function_names[0],__filemap_get_folio_mpol
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[126].function_names[1],do_page_mkwrite
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[126].function_names[2],fault_dirty_shared_page
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[126].function_names[3],filemap_fault
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[126].function_names[4],filemap_page_mkwrite
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[126].function_names[5],folio_mark_dirty_lock
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[126].function_names[6],folio_unlock
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[126].function_names[7],get_futex_key
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[126].function_names[8],handle_mm_fault
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[126].function_names[9],invalidate_inode_pages2_range
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[126].function_names[10],mapping_try_invalidate
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[126].function_names[11],page_cache_pipe_buf_try_steal
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[126].function_names[12],shmem_file_read_iter
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[126].function_names[13],shmem_file_splice_read
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[126].function_names[14],shmem_get_folio_gfp
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[126].function_names[15],shmem_get_link
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[126].function_names[16],shmem_get_partial_folio
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[126].function_names[17],shmem_read_folio_gfp
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[126].function_names[18],shmem_symlink
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[126].function_names[19],shmem_undo_range
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[126].function_names[20],truncate_inode_pages_range
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[126].function_names[21],unlock_page
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[126].function_names[22],vfs_dedupe_file_range_compare
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[126].function_names[23],writeback_iter
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[126].functions,24
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[126].instructions,32
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[126].opcode,XOR8mi
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[126].sites,32
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[127].function_names.length,1
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[127].function_names[0],folio_end_read
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[127].functions,1
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[127].instructions,1
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[127].opcode,XOR8mr
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[127].sites,1
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[128].function_names.length,3
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[128].function_names[0],fpu__clear_user_states
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[128].function_names[1],fpu__restore_sig
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[128].function_names[2],restore_fpregs_from_fpstate
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[128].functions,3
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[128].instructions,6
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[128].opcode,XRSTOR64
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[128].sites,6
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[129].function_names.length,5
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[129].function_names[0],fpu__clear_user_states
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[129].function_names[1],fpu__restore_sig
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[129].function_names[2],restore_fpregs_from_fpstate
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[129].function_names[3],setup_init_fpu_buf
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[129].function_names[4],xrstors
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[129].functions,5
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[129].instructions,7
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[129].opcode,XRSTORS64
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[129].sites,7
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[130].function_names.length,6
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[130].function_names[0],__switch_to
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[130].function_names[1],copy_fpstate_to_sigframe
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[130].function_names[2],fpu_clone
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[130].function_names[3],fpu_sync_fpstate
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[130].function_names[4],kernel_fpu_begin_mask
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[130].function_names[5],save_fpregs_to_fpstate
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[130].functions,6
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[130].instructions,6
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[130].opcode,XSAVE64
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[130].sites,6
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[131].function_names.length,5
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[131].function_names[0],__switch_to
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[131].function_names[1],fpu_clone
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[131].function_names[2],fpu_sync_fpstate
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[131].function_names[3],kernel_fpu_begin_mask
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[131].function_names[4],save_fpregs_to_fpstate
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[131].functions,5
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[131].instructions,5
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[131].opcode,XSAVEC64
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[131].sites,5
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[132].function_names.length,5
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[132].function_names[0],__switch_to
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[132].function_names[1],fpu_clone
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[132].function_names[2],fpu_sync_fpstate
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[132].function_names[3],kernel_fpu_begin_mask
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[132].function_names[4],save_fpregs_to_fpstate
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[132].functions,5
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[132].instructions,5
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[132].opcode,XSAVEOPT64
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[132].sites,5
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[133].function_names.length,6
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[133].function_names[0],__switch_to
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[133].function_names[1],fpu_clone
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[133].function_names[2],fpu_sync_fpstate
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[133].function_names[3],kernel_fpu_begin_mask
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[133].function_names[4],save_fpregs_to_fpstate
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[133].function_names[5],xsaves
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[133].functions,6
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[133].instructions,6
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[133].opcode,XSAVES64
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[133].sites,6
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[134].function_names.length,2
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[134].function_names[0],fpu__init_cpu_xstate
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[134].function_names[1],fpu__resume_cpu
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[134].functions,2
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[134].instructions,2
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[134].opcode,XSETBV
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[134].sites,2
+p-byte-following-20261009/candidate-mc.log,147,repeated_observation,occurrences,2
+p-byte-following-20261009/candidate-mc.log,147,repeated_observation,last_source_line,148
+p-byte-following-20261009/candidate-mc.log,147,observation,text,P_ASM_IRQ_REGION	bpf_selem_unlink_nofail	2
+p-byte-following-20261009/candidate-mc.log,592,observation,text,P_MEMCPY_LOOP	trace_event_raw_event_bpf_xdp_link_attach_failed
+p-byte-following-20261009/candidate-mc.log,593,observation,text,P_MEMCPY_LOOP	perf_trace_bpf_xdp_link_attach_failed
+p-byte-following-20261009/core-names.txt,214,observation,text,__traceiter_bpf_xdp_link_attach_failed
+p-byte-following-20261009/core-names.txt,447,observation,text,__traceiter_x86_fpu_xstate_check_failed
+p-byte-following-20261009/core-names.txt,618,observation,text,__bpf_trace_bpf_xdp_link_attach_failed
+p-byte-following-20261009/core-names.txt,708,observation,text,__bpf_trace_mm_vmscan_kswapd_reclaim_fail
+p-byte-following-20261009/core-names.txt,738,observation,text,__bpf_trace_percpu_alloc_percpu_fail
+p-byte-following-20261009/core-names.txt,1343,observation,text,panic
+p-byte-following-20261009/core-names.txt,1391,observation,text,perf_trace_bpf_xdp_link_attach_failed
+p-byte-following-20261009/core-names.txt,1481,observation,text,perf_trace_mm_vmscan_kswapd_reclaim_fail
+p-byte-following-20261009/core-names.txt,1505,observation,text,perf_trace_percpu_alloc_percpu_fail
+p-byte-following-20261009/core-names.txt,1791,observation,text,trace_event_raw_event_bpf_xdp_link_attach_failed
+p-byte-following-20261009/core-names.txt,1881,observation,text,trace_event_raw_event_mm_vmscan_kswapd_reclaim_fail
+p-byte-following-20261009/core-names.txt,1905,observation,text,trace_event_raw_event_percpu_alloc_percpu_fail
+p-byte-following-20261009/delta.json,0,json,leave.length,0
+p-byte-following-20261009/delta.json,0,json,enter.length,0
+p-byte-following-20261009/delta.json,0,json,opcodes.AND8mi.baseline,160
+p-byte-following-20261009/delta.json,0,json,opcodes.AND8mi.candidate,157
+p-byte-following-20261009/delta.json,0,json,opcodes.OR8mi.baseline,402
+p-byte-following-20261009/delta.json,0,json,opcodes.OR8mi.candidate,399
+p-byte-following-20261009/frozen-baseline/tools/componentizer/idioms/README.md,21,observation,text,Aggregate result-buffer checks retain their stricter structural agreement.
+p-byte-following-20261009/frozen-baseline/tools/componentizer/idioms/README.md,59,observation,text,on both sides. The fetching exchange remains even if its result dies;
+p-byte-following-20261009/frozen-baseline/tools/componentizer/idioms/README.md,66,observation,text,"`test_hardware_fences.py --plugin PASS.so --out RESULTS` checks 200,000 host"
+p-byte-following-20261009/frozen-baseline/tools/componentizer/idioms/README.md,76,observation,text,`btf_type_pass.cpp` uses stock `arg:untrusted` for source void/primitive
+p-byte-following-20261009/frozen-baseline/tools/componentizer/idioms/README.md,96,observation,text,A record writer may pass an exact source record or subobject to an ordinary
+p-byte-following-20261009/frozen-baseline/tools/componentizer/idioms/README.md,158,observation,text,result is nonwrapping and at most `a`. In the analysis copy combine LLVM known
+p-byte-following-20261009/frozen-baseline/tools/componentizer/idioms/README.md,170,observation,text,and unsupported/undefined folds supply no extra fact. Executable undef/poison
+p-byte-following-20261009/frozen-baseline/tools/componentizer/idioms/README.md,175,observation,text,now passes with 32 bytes of backing rather than 64; 16 bytes remain rejected.
+p-byte-following-20261009/frozen-baseline/tools/componentizer/idioms/README.md,187,observation,text,"unions, integer addresses and wider/function pointer payloads stay unsupported."
+p-byte-following-20261009/frozen-baseline/tools/componentizer/idioms/field-write-table.md,38,observation,text,KVM differential result.
+p-byte-following-20261009/frozen-baseline/tools/componentizer/plan/README.md,3,observation,text,`inventory_pass.cpp` runs in Kbuild beside E2's `ir_pass.cpp`. It emits typed
+p-byte-following-20261009/frozen-baseline/tools/componentizer/plan/README.md,23,observation,text,pass in the build. This is an inventory of statically discoverable table-backed
+p-byte-following-20261009/frozen-baseline/tools/componentizer/plan/README.md,39,observation,text,bounded type result and provider. Per-call rows are in raw
+p-byte-following-20261009/frozen-baseline/tools/componentizer/plan/README.md,44,observation,text,to constant-offset struct stores. Pass that report as `--table-flow-report`
+p-byte-following-20261009/frozen-baseline/tools/componentizer/plan/README.md,53,observation,text,`caller_result_uses`; a store into caller memory stops the trace.
+p-byte-following-20261009/frozen-baseline/tools/componentizer/plan/README.md,60,observation,text,result; the callee's stored value and path conditions remain unresolved.
+p-byte-following-20261009/frozen-baseline/tools/componentizer/plan/README.md,69,observation,text,sh tools/ownership/build-ir-pass.sh results/p-planner-20261001/ownership-current.so
+p-byte-following-20261009/frozen-baseline/tools/componentizer/plan/README.md,92,observation,text,pass the exact `vmlinux` used for the in-Kbuild records:
+p-byte-following-20261009/frozen-baseline/tools/componentizer/plan/README.md,105,observation,text,were tried in KVM. None reached the verifier or a takeover: 23 fail external
+p-byte-following-20261009/frozen-baseline/tools/componentizer/plan/README.md,110,observation,text,Round 4 reuses M2's `ebpfos-arena-abi` LLVM pass after retargeting and links
+p-byte-following-20261009/frozen-baseline/tools/componentizer/plan/README.md,114,observation,text,`p-x86-aggregate-imports` pass also converts by-value aggregate arguments
+p-byte-following-20261009/frozen-baseline/tools/componentizer/plan/README.md,120,observation,text,"one at missing program type, and one at no program. The full M2 pass alone"
+p-byte-following-20261009/frozen-baseline/tools/componentizer/plan/README.md,136,observation,text,the Linux error code. The pass removes the paired x86 `rsp` read/write
+p-byte-following-20261009/frozen-baseline/tools/componentizer/plan/README.md,146,observation,text,result slot to zero for the fault path and removes only the paired x86 `rsp`
+p-byte-following-20261009/frozen-baseline/tools/componentizer/plan/README.md,161,observation,text,"pass was removed. Of the 30 current call-ABI stops, a diagnostic grouping"
+p-byte-following-20261009/frozen-baseline/tools/componentizer/plan/README.md,167,observation,text,Round 9 applies U's committed `u-bound-imports` pass after M2's arena ABI
+p-byte-following-20261009/frozen-baseline/tools/componentizer/plan/README.md,168,observation,text,"pass, using U's generated `pairs.tsv`. The pass renames only bound `fget`"
+p-byte-following-20261009/frozen-baseline/tools/componentizer/plan/koperation-data.md,4,observation,text,`p-x86-koperation-data` module pass emits the existing L1 data headers and
+p-byte-following-20261009/frozen-baseline/tools/componentizer/plan/koperation-data.md,8,observation,text,clang++ -fPIC -shared -O2 tools/componentizer/plan/x86_ir_pass.cpp \
+p-byte-following-20261009/frozen-baseline/tools/componentizer/plan/koperation-data.md,12,observation,text,opt -load-pass-plugin=results/p.so -passes=p-x86-koperation-data \
+p-byte-following-20261009/frozen-baseline/tools/componentizer/plan/koperation-data.md,12,field,load-pass-plugin,results/p.so
+p-byte-following-20261009/frozen-baseline/tools/componentizer/plan/koperation-data.md,12,field,passes,p-x86-koperation-data
+p-byte-following-20261009/frozen-baseline/tools/componentizer/plan/koperation-data.md,25,observation,text,rejected: the latter reach a separate MC callback whose default implementation
+p-byte-following-20261009/frozen-baseline/tools/componentizer/plan/koperation-data.md,29,observation,text,"and symbolic data expressions, require source lifting and are rejected here."
+p-byte-following-20261009/frozen-baseline/tools/componentizer/plan/koperation-data.md,50,observation,text,P can also pass an existing parsed `MCInst` directly to
+p-byte-following-20261009/frozen-baseline/tools/componentizer/plan/koperation-data.md,54,observation,text,the reviewed ABI. The `Expected<const OpcodeRecipe *>` result is an error for
+p-byte-following-20261009/frozen-baseline/tools/componentizer/plan/koperation-data.md,57,observation,text,the shared encoder behind this API and the data pass's streamer. Neither API
+p-byte-following-20261009/frozen-baseline/tools/componentizer/plan/koperation-data.md,67,observation,text,"The result is an error for unresolved fixups, null for an unreviewed encoding,"
+p-byte-following-20261009/frozen-baseline/tools/componentizer/plan/koperation-data.md,141,observation,text,discovered optional operations. The C++ pass continues to emit the same
+p-byte-following-20261009/frozen-baseline/tools/componentizer/plan/koperation-data.md,146,observation,text,"pass, discover matching-image IDs from its manifest, then run the C++"
+p-byte-following-20261009/frozen-baseline/tools/componentizer/plan/koperation-data.md,158,observation,text,"Unified builds with `lowering.lifter` also invoke the C++ data pass once,"
+p-byte-following-20261009/frozen-baseline/tools/componentizer/plan/koperation-data.md,161,observation,text,that directory. A failed data pass stops preparation with its raw diagnostic.
+p-byte-following-20261009/frozen-baseline/tools/componentizer/plan/koperation-data.md,178,observation,text,execution unmeasured in its host summary.
+p-byte-following-20261009/frozen-candidate/tools/componentizer/idioms/README.md,21,observation,text,Aggregate result-buffer checks retain their stricter structural agreement.
+p-byte-following-20261009/frozen-candidate/tools/componentizer/idioms/README.md,59,observation,text,on both sides. The fetching exchange remains even if its result dies;
+p-byte-following-20261009/frozen-candidate/tools/componentizer/idioms/README.md,66,observation,text,"`test_hardware_fences.py --plugin PASS.so --out RESULTS` checks 200,000 host"
+p-byte-following-20261009/frozen-candidate/tools/componentizer/idioms/README.md,76,observation,text,`btf_type_pass.cpp` uses stock `arg:untrusted` for source void/primitive
+p-byte-following-20261009/frozen-candidate/tools/componentizer/idioms/README.md,96,observation,text,A record writer may pass an exact source record or subobject to an ordinary
+p-byte-following-20261009/frozen-candidate/tools/componentizer/idioms/README.md,158,observation,text,result is nonwrapping and at most `a`. In the analysis copy combine LLVM known
+p-byte-following-20261009/frozen-candidate/tools/componentizer/idioms/README.md,170,observation,text,and unsupported/undefined folds supply no extra fact. Executable undef/poison
+p-byte-following-20261009/frozen-candidate/tools/componentizer/idioms/README.md,175,observation,text,now passes with 32 bytes of backing rather than 64; 16 bytes remain rejected.
+p-byte-following-20261009/frozen-candidate/tools/componentizer/idioms/README.md,187,observation,text,"unions, integer addresses and wider/function pointer payloads stay unsupported."
+p-byte-following-20261009/frozen-candidate/tools/componentizer/idioms/field-write-table.md,38,observation,text,KVM differential result.
+p-byte-following-20261009/frozen-candidate/tools/componentizer/plan/README.md,3,observation,text,`inventory_pass.cpp` runs in Kbuild beside E2's `ir_pass.cpp`. It emits typed
+p-byte-following-20261009/frozen-candidate/tools/componentizer/plan/README.md,23,observation,text,pass in the build. This is an inventory of statically discoverable table-backed
+p-byte-following-20261009/frozen-candidate/tools/componentizer/plan/README.md,39,observation,text,bounded type result and provider. Per-call rows are in raw
+p-byte-following-20261009/frozen-candidate/tools/componentizer/plan/README.md,44,observation,text,to constant-offset struct stores. Pass that report as `--table-flow-report`
+p-byte-following-20261009/frozen-candidate/tools/componentizer/plan/README.md,53,observation,text,`caller_result_uses`; a store into caller memory stops the trace.
+p-byte-following-20261009/frozen-candidate/tools/componentizer/plan/README.md,60,observation,text,result; the callee's stored value and path conditions remain unresolved.
+p-byte-following-20261009/frozen-candidate/tools/componentizer/plan/README.md,69,observation,text,sh tools/ownership/build-ir-pass.sh results/p-planner-20261001/ownership-current.so
+p-byte-following-20261009/frozen-candidate/tools/componentizer/plan/README.md,92,observation,text,pass the exact `vmlinux` used for the in-Kbuild records:
+p-byte-following-20261009/frozen-candidate/tools/componentizer/plan/README.md,105,observation,text,were tried in KVM. None reached the verifier or a takeover: 23 fail external
+p-byte-following-20261009/frozen-candidate/tools/componentizer/plan/README.md,110,observation,text,Round 4 reuses M2's `ebpfos-arena-abi` LLVM pass after retargeting and links
+p-byte-following-20261009/frozen-candidate/tools/componentizer/plan/README.md,114,observation,text,`p-x86-aggregate-imports` pass also converts by-value aggregate arguments
+p-byte-following-20261009/frozen-candidate/tools/componentizer/plan/README.md,120,observation,text,"one at missing program type, and one at no program. The full M2 pass alone"
+p-byte-following-20261009/frozen-candidate/tools/componentizer/plan/README.md,136,observation,text,the Linux error code. The pass removes the paired x86 `rsp` read/write
+p-byte-following-20261009/frozen-candidate/tools/componentizer/plan/README.md,146,observation,text,result slot to zero for the fault path and removes only the paired x86 `rsp`
+p-byte-following-20261009/frozen-candidate/tools/componentizer/plan/README.md,161,observation,text,"pass was removed. Of the 30 current call-ABI stops, a diagnostic grouping"
+p-byte-following-20261009/frozen-candidate/tools/componentizer/plan/README.md,167,observation,text,Round 9 applies U's committed `u-bound-imports` pass after M2's arena ABI
+p-byte-following-20261009/frozen-candidate/tools/componentizer/plan/README.md,168,observation,text,"pass, using U's generated `pairs.tsv`. The pass renames only bound `fget`"
+p-byte-following-20261009/frozen-candidate/tools/componentizer/plan/koperation-data.md,4,observation,text,`p-x86-koperation-data` module pass emits the existing L1 data headers and
+p-byte-following-20261009/frozen-candidate/tools/componentizer/plan/koperation-data.md,8,observation,text,clang++ -fPIC -shared -O2 tools/componentizer/plan/x86_ir_pass.cpp \
+p-byte-following-20261009/frozen-candidate/tools/componentizer/plan/koperation-data.md,12,observation,text,opt -load-pass-plugin=results/p.so -passes=p-x86-koperation-data \
+p-byte-following-20261009/frozen-candidate/tools/componentizer/plan/koperation-data.md,12,field,load-pass-plugin,results/p.so
+p-byte-following-20261009/frozen-candidate/tools/componentizer/plan/koperation-data.md,12,field,passes,p-x86-koperation-data
+p-byte-following-20261009/frozen-candidate/tools/componentizer/plan/koperation-data.md,25,observation,text,rejected: the latter reach a separate MC callback whose default implementation
+p-byte-following-20261009/frozen-candidate/tools/componentizer/plan/koperation-data.md,29,observation,text,"and symbolic data expressions, require source lifting and are rejected here."
+p-byte-following-20261009/frozen-candidate/tools/componentizer/plan/koperation-data.md,50,observation,text,P can also pass an existing parsed `MCInst` directly to
+p-byte-following-20261009/frozen-candidate/tools/componentizer/plan/koperation-data.md,54,observation,text,the reviewed ABI. The `Expected<const OpcodeRecipe *>` result is an error for
+p-byte-following-20261009/frozen-candidate/tools/componentizer/plan/koperation-data.md,57,observation,text,the shared encoder behind this API and the data pass's streamer. Neither API
+p-byte-following-20261009/frozen-candidate/tools/componentizer/plan/koperation-data.md,67,observation,text,"The result is an error for unresolved fixups, null for an unreviewed encoding,"
+p-byte-following-20261009/frozen-candidate/tools/componentizer/plan/koperation-data.md,141,observation,text,discovered optional operations. The C++ pass continues to emit the same
+p-byte-following-20261009/frozen-candidate/tools/componentizer/plan/koperation-data.md,146,observation,text,"pass, discover matching-image IDs from its manifest, then run the C++"
+p-byte-following-20261009/frozen-candidate/tools/componentizer/plan/koperation-data.md,158,observation,text,"Unified builds with `lowering.lifter` also invoke the C++ data pass once,"
+p-byte-following-20261009/frozen-candidate/tools/componentizer/plan/koperation-data.md,161,observation,text,that directory. A failed data pass stops preparation with its raw diagnostic.
+p-byte-following-20261009/frozen-candidate/tools/componentizer/plan/koperation-data.md,178,observation,text,execution unmeasured in its host summary.
+p-byte-following-20261009/identities.json,0,json,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage.size,2978816
+p-byte-following-20261009/identities.json,0,json,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage.sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+p-byte-following-20261009/identities.json,0,json,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf.size,2573062
+p-byte-following-20261009/identities.json,0,json,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf.sha256,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+p-byte-following-20261009/identities.json,0,json,/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage.size,3302400
+p-byte-following-20261009/identities.json,0,json,/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage.sha256,eeb5abc77c15a042de473a54142501dc486c73979b6e139677ef22a593606436
+p-byte-following-20261009/identities.json,0,json,/workspaces/repository/.build/u-endstate-kernel/vmlinux.size,81920608
+p-byte-following-20261009/identities.json,0,json,/workspaces/repository/.build/u-endstate-kernel/vmlinux.sha256,e5848afb4a29187497d11be1ac19f024492660008501f4cbfcd888918c3f75a9
+p-byte-following-20261009/identities.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/assembly.so.size,1211912
+p-byte-following-20261009/identities.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/assembly.so.sha256,c413b72649ce31c1d9c65bc2d6dd00551f27c5d493c652683bfba9f55bcae182
+p-byte-following-20261009/initial-controls.log,3,observation,text,FAIL: test_locked_byte_masks_reuse_a_dominating_scalar_region (__main__.InlineConstraints.test_locked_byte_masks_reuse_a_dominating_scalar_region)
+p-byte-following-20261009/initial-controls.log,8,observation,text,"AssertionError: 'lock;' not found in '; ModuleID = \'/tmp/tmpt2nzp396/input.ll\'\nsource_filename = ""/tmp/tmpt2nzp396/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine noundef i32 @update(ptr %p, ptr nocapture readnone %other) local_unnamed_addr {\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %1 = atomicrmw volatile or ptr %p, i32 128 seq_cst, align 4\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %before = load volatile i32, ptr %p, align 4\n  ret i32 0\n}\n\nattributes #0 = { nounwind }\n'"
+p-byte-following-20261009/initial-controls.log,11,observation,text,FAIL: test_locked_byte_masks_reuse_guaranteed_following_reads (__main__.InlineConstraints.test_locked_byte_masks_reuse_guaranteed_following_reads)
+p-byte-following-20261009/initial-controls.log,16,observation,text,"AssertionError: 'lock;' unexpectedly found in '; ModuleID = \'/tmp/tmpvqpnkawm/input.ll\'\nsource_filename = ""/tmp/tmpvqpnkawm/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine void @update(ptr %p, ptr nocapture readnone %other, i8 %mask, i1 %choice) local_unnamed_addr {\n  %byte = getelementptr i8, ptr %p, i64 6\n  tail call void asm sideeffect ""lock; orb $1,$0"", ""=*m,q,*m,~{flags}""(ptr elementtype(i8) %byte, i8 %mask, ptr elementtype(i8) %byte) #0\n  br i1 %choice, label %left, label %right\n\ncommon.ret:                                       ; preds = %right, %left\n  ret void\n\nleft:                                             ; preds = %0\n  %a = load volatile i64, ptr %p, align 8\n  br label %common.ret\n\nright:                                            ; preds = %0\n  %address = getelementptr i8, ptr %p, i64 4\n  %b = load volatile i32, ptr %address, align 4\n  br label %common.ret\n}\n\nattributes #0 = { nounwind }\n'"
+p-byte-following-20261009/initial-controls.log,21,observation,text,FAILED (failures=2)
+p-byte-following-20261009/initial-controls.log,21,field,failures,2)
+p-byte-following-20261009/initial-probe/family.log,8,observation,text,"subprocess.CalledProcessError: Command '['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', '/workspaces/repository/.build/p-byte-following-kvm/lifted.bc', '-o', '/workspaces/repository/.build/p-byte-following-kvm/closure.o']' returned non-zero exit status 1."
+p-byte-following-20261009/initial-probe/family.log,8,field,mtriple,"bpf',"
+p-byte-following-20261009/initial-probe/family.log,8,field,mcpu,"v3',"
+p-byte-following-20261009/initial-probe/family.log,8,field,filetype,"obj',"
+p-byte-following-20261009/input-reference.json,0,json,path,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/prepared/linked.bc
+p-byte-following-20261009/input-reference.json,0,json,size,140607140
+p-byte-following-20261009/input-reference.json,0,json,sha256,6e3bb2b03386ccf8693b908a4d62a931584193e82578e0a70218a5b3834c7b01
+p-byte-following-20261009/summary.json,0,json,host_controls,61
+p-byte-following-20261009/summary.json,0,json,kvm_pairs,1024
+p-byte-following-20261009/summary.json,0,json,differences,0
+p-byte-following-20261009/summary.json,0,json,sites_removed,6
+p-byte-following-20261009/summary.json,0,json,functions_leave,0
+p-byte-following-20261009/summary.json,0,json,functions_enter,0
+p-byte-following-20261009/summary.json,0,json,full_wk_admission_delta,null
+p-byte-following-20261009/summary.json,0,json,previous_compiler_controls,fail
+p-byte-following-20261009/summary.json,0,json,previous_compiler_family_codegen,fail
+p-byte-following-20261009/summary.json,0,json,initial_controls,Two stale/unproved test expectations; corrected to use the source inbounds address and admit the guaranteed following read.
+p-byte-following-20261009/summary.json,0,json,initial_family,An intervening llvm.assume accesses inaccessible memory; fixed the write check to exclude those writes while retaining execution transfer checks.
+p-byte-following-20261009/versions.log,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+p-byte-following-20261009/versions.log,2,observation,text,Target: x86_64-pc-linux-gnu
+p-byte-following-20261009/versions.log,3,observation,text,Thread model: posix
+p-byte-following-20261009/versions.log,4,observation,text,InstalledDir: /usr/bin

@@ -1,0 +1,384 @@
+member,line_in_preview,record,key,value
+p-byte-flags-20261009/constraint-controls-second-shape.log,288,observation,text,"AssertionError: Regex didn't match: 'zext i1 %\\w+ to i8' not found in '; ModuleID = \'/tmp/tmpvwcwrxy1/input.ll\'\nsource_filename = ""/tmp/tmpvwcwrxy1/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i8 @update(ptr %p, i8 %mask) local_unnamed_addr {\n  %before = load volatile i64, ptr %p, align 8\n  %1 = zext i8 %mask to i32\n  %2 = shl nuw i32 %1, 24\n  %3 = or disjoint i32 %2, 16777215\n  %4 = getelementptr i8, ptr %p, i64 4\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %5 = atomicrmw volatile and ptr %4, i32 %3 seq_cst, align 4\n  %6 = and i32 %5, %2\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %.lobit = lshr i32 %6, 31\n  %7 = trunc i32 %.lobit to i8\n  ret i8 %7\n}\n\nattributes #0 = { nounwind }\n'"
+p-byte-flags-20261009/constraint-controls-second-shape.log,291,observation,text,"FAIL: test_locked_byte_flags_use_the_updated_byte (tools.componentizer.plan.test_asm_inline_constraints.InlineConstraints.test_locked_byte_flags_use_the_updated_byte) (operation='xor', bits=32, offset=0, flag='s', flag_first=False)"
+p-byte-flags-20261009/constraint-controls-second-shape.log,291,field,operation,"'xor',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,291,field,bits,"32,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,291,field,offset,"0,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,291,field,flag,"'s',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,291,field,flag_first,False)
+p-byte-flags-20261009/constraint-controls-second-shape.log,296,observation,text,"AssertionError: Regex didn't match: 'zext i1 %\\w+ to i8' not found in '; ModuleID = \'/tmp/tmp3udcol2d/input.ll\'\nsource_filename = ""/tmp/tmp3udcol2d/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i8 @update(ptr %p, i8 %mask) local_unnamed_addr {\n  %before = load volatile i32, ptr %p, align 4\n  %1 = zext i8 %mask to i32\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %2 = atomicrmw volatile xor ptr %p, i32 %1 seq_cst, align 4\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %3 = trunc i32 %2 to i8\n  %4 = xor i8 %3, %mask\n  %.lobit = lshr i8 %4, 7\n  ret i8 %.lobit\n}\n\nattributes #0 = { nounwind }\n'"
+p-byte-flags-20261009/constraint-controls-second-shape.log,299,observation,text,"FAIL: test_locked_byte_flags_use_the_updated_byte (tools.componentizer.plan.test_asm_inline_constraints.InlineConstraints.test_locked_byte_flags_use_the_updated_byte) (operation='xor', bits=32, offset=0, flag='s', flag_first=True)"
+p-byte-flags-20261009/constraint-controls-second-shape.log,299,field,operation,"'xor',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,299,field,bits,"32,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,299,field,offset,"0,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,299,field,flag,"'s',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,299,field,flag_first,True)
+p-byte-flags-20261009/constraint-controls-second-shape.log,304,observation,text,"AssertionError: Regex didn't match: 'zext i1 %\\w+ to i8' not found in '; ModuleID = \'/tmp/tmp34d_r5l7/input.ll\'\nsource_filename = ""/tmp/tmp34d_r5l7/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i8 @update(ptr %p, i8 %mask) local_unnamed_addr {\n  %before = load volatile i32, ptr %p, align 4\n  %1 = zext i8 %mask to i32\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %2 = atomicrmw volatile xor ptr %p, i32 %1 seq_cst, align 4\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %3 = trunc i32 %2 to i8\n  %4 = xor i8 %3, %mask\n  %.lobit = lshr i8 %4, 7\n  ret i8 %.lobit\n}\n\nattributes #0 = { nounwind }\n'"
+p-byte-flags-20261009/constraint-controls-second-shape.log,307,observation,text,"FAIL: test_locked_byte_flags_use_the_updated_byte (tools.componentizer.plan.test_asm_inline_constraints.InlineConstraints.test_locked_byte_flags_use_the_updated_byte) (operation='xor', bits=32, offset=1, flag='s', flag_first=False)"
+p-byte-flags-20261009/constraint-controls-second-shape.log,307,field,operation,"'xor',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,307,field,bits,"32,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,307,field,offset,"1,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,307,field,flag,"'s',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,307,field,flag_first,False)
+p-byte-flags-20261009/constraint-controls-second-shape.log,312,observation,text,"AssertionError: Regex didn't match: 'zext i1 %\\w+ to i8' not found in '; ModuleID = \'/tmp/tmp_2yd55v8/input.ll\'\nsource_filename = ""/tmp/tmp_2yd55v8/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i8 @update(ptr %p, i8 %mask) local_unnamed_addr {\n  %before = load volatile i32, ptr %p, align 4\n  %1 = zext i8 %mask to i32\n  %2 = shl nuw nsw i32 %1, 8\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %3 = atomicrmw volatile xor ptr %p, i32 %2 seq_cst, align 4\n  %4 = xor i32 %3, %2\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %5 = lshr i32 %4, 15\n  %6 = trunc i32 %5 to i8\n  %7 = and i8 %6, 1\n  ret i8 %7\n}\n\nattributes #0 = { nounwind }\n'"
+p-byte-flags-20261009/constraint-controls-second-shape.log,315,observation,text,"FAIL: test_locked_byte_flags_use_the_updated_byte (tools.componentizer.plan.test_asm_inline_constraints.InlineConstraints.test_locked_byte_flags_use_the_updated_byte) (operation='xor', bits=32, offset=1, flag='s', flag_first=True)"
+p-byte-flags-20261009/constraint-controls-second-shape.log,315,field,operation,"'xor',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,315,field,bits,"32,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,315,field,offset,"1,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,315,field,flag,"'s',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,315,field,flag_first,True)
+p-byte-flags-20261009/constraint-controls-second-shape.log,320,observation,text,"AssertionError: Regex didn't match: 'zext i1 %\\w+ to i8' not found in '; ModuleID = \'/tmp/tmpjwlg3vq5/input.ll\'\nsource_filename = ""/tmp/tmpjwlg3vq5/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i8 @update(ptr %p, i8 %mask) local_unnamed_addr {\n  %before = load volatile i32, ptr %p, align 4\n  %1 = zext i8 %mask to i32\n  %2 = shl nuw nsw i32 %1, 8\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %3 = atomicrmw volatile xor ptr %p, i32 %2 seq_cst, align 4\n  %4 = xor i32 %3, %2\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %5 = lshr i32 %4, 15\n  %6 = trunc i32 %5 to i8\n  %7 = and i8 %6, 1\n  ret i8 %7\n}\n\nattributes #0 = { nounwind }\n'"
+p-byte-flags-20261009/constraint-controls-second-shape.log,323,observation,text,"FAIL: test_locked_byte_flags_use_the_updated_byte (tools.componentizer.plan.test_asm_inline_constraints.InlineConstraints.test_locked_byte_flags_use_the_updated_byte) (operation='xor', bits=32, offset=2, flag='s', flag_first=False)"
+p-byte-flags-20261009/constraint-controls-second-shape.log,323,field,operation,"'xor',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,323,field,bits,"32,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,323,field,offset,"2,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,323,field,flag,"'s',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,323,field,flag_first,False)
+p-byte-flags-20261009/constraint-controls-second-shape.log,328,observation,text,"AssertionError: Regex didn't match: 'zext i1 %\\w+ to i8' not found in '; ModuleID = \'/tmp/tmpi9gvun38/input.ll\'\nsource_filename = ""/tmp/tmpi9gvun38/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i8 @update(ptr %p, i8 %mask) local_unnamed_addr {\n  %before = load volatile i32, ptr %p, align 4\n  %1 = zext i8 %mask to i32\n  %2 = shl nuw nsw i32 %1, 16\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %3 = atomicrmw volatile xor ptr %p, i32 %2 seq_cst, align 4\n  %4 = xor i32 %3, %2\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %5 = lshr i32 %4, 23\n  %6 = trunc i32 %5 to i8\n  %7 = and i8 %6, 1\n  ret i8 %7\n}\n\nattributes #0 = { nounwind }\n'"
+p-byte-flags-20261009/constraint-controls-second-shape.log,331,observation,text,"FAIL: test_locked_byte_flags_use_the_updated_byte (tools.componentizer.plan.test_asm_inline_constraints.InlineConstraints.test_locked_byte_flags_use_the_updated_byte) (operation='xor', bits=32, offset=2, flag='s', flag_first=True)"
+p-byte-flags-20261009/constraint-controls-second-shape.log,331,field,operation,"'xor',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,331,field,bits,"32,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,331,field,offset,"2,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,331,field,flag,"'s',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,331,field,flag_first,True)
+p-byte-flags-20261009/constraint-controls-second-shape.log,336,observation,text,"AssertionError: Regex didn't match: 'zext i1 %\\w+ to i8' not found in '; ModuleID = \'/tmp/tmpkf27jwm1/input.ll\'\nsource_filename = ""/tmp/tmpkf27jwm1/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i8 @update(ptr %p, i8 %mask) local_unnamed_addr {\n  %before = load volatile i32, ptr %p, align 4\n  %1 = zext i8 %mask to i32\n  %2 = shl nuw nsw i32 %1, 16\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %3 = atomicrmw volatile xor ptr %p, i32 %2 seq_cst, align 4\n  %4 = xor i32 %3, %2\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %5 = lshr i32 %4, 23\n  %6 = trunc i32 %5 to i8\n  %7 = and i8 %6, 1\n  ret i8 %7\n}\n\nattributes #0 = { nounwind }\n'"
+p-byte-flags-20261009/constraint-controls-second-shape.log,339,observation,text,"FAIL: test_locked_byte_flags_use_the_updated_byte (tools.componentizer.plan.test_asm_inline_constraints.InlineConstraints.test_locked_byte_flags_use_the_updated_byte) (operation='xor', bits=32, offset=3, flag='s', flag_first=False)"
+p-byte-flags-20261009/constraint-controls-second-shape.log,339,field,operation,"'xor',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,339,field,bits,"32,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,339,field,offset,"3,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,339,field,flag,"'s',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,339,field,flag_first,False)
+p-byte-flags-20261009/constraint-controls-second-shape.log,344,observation,text,"AssertionError: Regex didn't match: 'zext i1 %\\w+ to i8' not found in '; ModuleID = \'/tmp/tmp36818xi3/input.ll\'\nsource_filename = ""/tmp/tmp36818xi3/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i8 @update(ptr %p, i8 %mask) local_unnamed_addr {\n  %before = load volatile i32, ptr %p, align 4\n  %1 = zext i8 %mask to i32\n  %2 = shl nuw i32 %1, 24\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %3 = atomicrmw volatile xor ptr %p, i32 %2 seq_cst, align 4\n  %4 = xor i32 %3, %2\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %.lobit = lshr i32 %4, 31\n  %5 = trunc i32 %.lobit to i8\n  ret i8 %5\n}\n\nattributes #0 = { nounwind }\n'"
+p-byte-flags-20261009/constraint-controls-second-shape.log,347,observation,text,"FAIL: test_locked_byte_flags_use_the_updated_byte (tools.componentizer.plan.test_asm_inline_constraints.InlineConstraints.test_locked_byte_flags_use_the_updated_byte) (operation='xor', bits=32, offset=3, flag='s', flag_first=True)"
+p-byte-flags-20261009/constraint-controls-second-shape.log,347,field,operation,"'xor',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,347,field,bits,"32,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,347,field,offset,"3,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,347,field,flag,"'s',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,347,field,flag_first,True)
+p-byte-flags-20261009/constraint-controls-second-shape.log,352,observation,text,"AssertionError: Regex didn't match: 'zext i1 %\\w+ to i8' not found in '; ModuleID = \'/tmp/tmpkaedjgun/input.ll\'\nsource_filename = ""/tmp/tmpkaedjgun/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i8 @update(ptr %p, i8 %mask) local_unnamed_addr {\n  %before = load volatile i32, ptr %p, align 4\n  %1 = zext i8 %mask to i32\n  %2 = shl nuw i32 %1, 24\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %3 = atomicrmw volatile xor ptr %p, i32 %2 seq_cst, align 4\n  %4 = xor i32 %3, %2\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %.lobit = lshr i32 %4, 31\n  %5 = trunc i32 %.lobit to i8\n  ret i8 %5\n}\n\nattributes #0 = { nounwind }\n'"
+p-byte-flags-20261009/constraint-controls-second-shape.log,355,observation,text,"FAIL: test_locked_byte_flags_use_the_updated_byte (tools.componentizer.plan.test_asm_inline_constraints.InlineConstraints.test_locked_byte_flags_use_the_updated_byte) (operation='xor', bits=64, offset=0, flag='s', flag_first=False)"
+p-byte-flags-20261009/constraint-controls-second-shape.log,355,field,operation,"'xor',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,355,field,bits,"64,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,355,field,offset,"0,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,355,field,flag,"'s',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,355,field,flag_first,False)
+p-byte-flags-20261009/constraint-controls-second-shape.log,360,observation,text,"AssertionError: Regex didn't match: 'zext i1 %\\w+ to i8' not found in '; ModuleID = \'/tmp/tmpyjjiyj6t/input.ll\'\nsource_filename = ""/tmp/tmpyjjiyj6t/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i8 @update(ptr %p, i8 %mask) local_unnamed_addr {\n  %before = load volatile i64, ptr %p, align 8\n  %1 = zext i8 %mask to i32\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %2 = atomicrmw volatile xor ptr %p, i32 %1 seq_cst, align 4\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %3 = trunc i32 %2 to i8\n  %4 = xor i8 %3, %mask\n  %.lobit = lshr i8 %4, 7\n  ret i8 %.lobit\n}\n\nattributes #0 = { nounwind }\n'"
+p-byte-flags-20261009/constraint-controls-second-shape.log,363,observation,text,"FAIL: test_locked_byte_flags_use_the_updated_byte (tools.componentizer.plan.test_asm_inline_constraints.InlineConstraints.test_locked_byte_flags_use_the_updated_byte) (operation='xor', bits=64, offset=0, flag='s', flag_first=True)"
+p-byte-flags-20261009/constraint-controls-second-shape.log,363,field,operation,"'xor',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,363,field,bits,"64,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,363,field,offset,"0,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,363,field,flag,"'s',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,363,field,flag_first,True)
+p-byte-flags-20261009/constraint-controls-second-shape.log,368,observation,text,"AssertionError: Regex didn't match: 'zext i1 %\\w+ to i8' not found in '; ModuleID = \'/tmp/tmpg15z7gtz/input.ll\'\nsource_filename = ""/tmp/tmpg15z7gtz/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i8 @update(ptr %p, i8 %mask) local_unnamed_addr {\n  %before = load volatile i64, ptr %p, align 8\n  %1 = zext i8 %mask to i32\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %2 = atomicrmw volatile xor ptr %p, i32 %1 seq_cst, align 4\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %3 = trunc i32 %2 to i8\n  %4 = xor i8 %3, %mask\n  %.lobit = lshr i8 %4, 7\n  ret i8 %.lobit\n}\n\nattributes #0 = { nounwind }\n'"
+p-byte-flags-20261009/constraint-controls-second-shape.log,371,observation,text,"FAIL: test_locked_byte_flags_use_the_updated_byte (tools.componentizer.plan.test_asm_inline_constraints.InlineConstraints.test_locked_byte_flags_use_the_updated_byte) (operation='xor', bits=64, offset=1, flag='s', flag_first=False)"
+p-byte-flags-20261009/constraint-controls-second-shape.log,371,field,operation,"'xor',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,371,field,bits,"64,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,371,field,offset,"1,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,371,field,flag,"'s',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,371,field,flag_first,False)
+p-byte-flags-20261009/constraint-controls-second-shape.log,376,observation,text,"AssertionError: Regex didn't match: 'zext i1 %\\w+ to i8' not found in '; ModuleID = \'/tmp/tmp2scd5orj/input.ll\'\nsource_filename = ""/tmp/tmp2scd5orj/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i8 @update(ptr %p, i8 %mask) local_unnamed_addr {\n  %before = load volatile i64, ptr %p, align 8\n  %1 = zext i8 %mask to i32\n  %2 = shl nuw nsw i32 %1, 8\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %3 = atomicrmw volatile xor ptr %p, i32 %2 seq_cst, align 4\n  %4 = xor i32 %3, %2\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %5 = lshr i32 %4, 15\n  %6 = trunc i32 %5 to i8\n  %7 = and i8 %6, 1\n  ret i8 %7\n}\n\nattributes #0 = { nounwind }\n'"
+p-byte-flags-20261009/constraint-controls-second-shape.log,379,observation,text,"FAIL: test_locked_byte_flags_use_the_updated_byte (tools.componentizer.plan.test_asm_inline_constraints.InlineConstraints.test_locked_byte_flags_use_the_updated_byte) (operation='xor', bits=64, offset=1, flag='s', flag_first=True)"
+p-byte-flags-20261009/constraint-controls-second-shape.log,379,field,operation,"'xor',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,379,field,bits,"64,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,379,field,offset,"1,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,379,field,flag,"'s',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,379,field,flag_first,True)
+p-byte-flags-20261009/constraint-controls-second-shape.log,384,observation,text,"AssertionError: Regex didn't match: 'zext i1 %\\w+ to i8' not found in '; ModuleID = \'/tmp/tmp9z8err12/input.ll\'\nsource_filename = ""/tmp/tmp9z8err12/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i8 @update(ptr %p, i8 %mask) local_unnamed_addr {\n  %before = load volatile i64, ptr %p, align 8\n  %1 = zext i8 %mask to i32\n  %2 = shl nuw nsw i32 %1, 8\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %3 = atomicrmw volatile xor ptr %p, i32 %2 seq_cst, align 4\n  %4 = xor i32 %3, %2\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %5 = lshr i32 %4, 15\n  %6 = trunc i32 %5 to i8\n  %7 = and i8 %6, 1\n  ret i8 %7\n}\n\nattributes #0 = { nounwind }\n'"
+p-byte-flags-20261009/constraint-controls-second-shape.log,387,observation,text,"FAIL: test_locked_byte_flags_use_the_updated_byte (tools.componentizer.plan.test_asm_inline_constraints.InlineConstraints.test_locked_byte_flags_use_the_updated_byte) (operation='xor', bits=64, offset=2, flag='s', flag_first=False)"
+p-byte-flags-20261009/constraint-controls-second-shape.log,387,field,operation,"'xor',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,387,field,bits,"64,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,387,field,offset,"2,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,387,field,flag,"'s',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,387,field,flag_first,False)
+p-byte-flags-20261009/constraint-controls-second-shape.log,392,observation,text,"AssertionError: Regex didn't match: 'zext i1 %\\w+ to i8' not found in '; ModuleID = \'/tmp/tmpx2vbr4vp/input.ll\'\nsource_filename = ""/tmp/tmpx2vbr4vp/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i8 @update(ptr %p, i8 %mask) local_unnamed_addr {\n  %before = load volatile i64, ptr %p, align 8\n  %1 = zext i8 %mask to i32\n  %2 = shl nuw nsw i32 %1, 16\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %3 = atomicrmw volatile xor ptr %p, i32 %2 seq_cst, align 4\n  %4 = xor i32 %3, %2\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %5 = lshr i32 %4, 23\n  %6 = trunc i32 %5 to i8\n  %7 = and i8 %6, 1\n  ret i8 %7\n}\n\nattributes #0 = { nounwind }\n'"
+p-byte-flags-20261009/constraint-controls-second-shape.log,395,observation,text,"FAIL: test_locked_byte_flags_use_the_updated_byte (tools.componentizer.plan.test_asm_inline_constraints.InlineConstraints.test_locked_byte_flags_use_the_updated_byte) (operation='xor', bits=64, offset=2, flag='s', flag_first=True)"
+p-byte-flags-20261009/constraint-controls-second-shape.log,395,field,operation,"'xor',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,395,field,bits,"64,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,395,field,offset,"2,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,395,field,flag,"'s',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,395,field,flag_first,True)
+p-byte-flags-20261009/constraint-controls-second-shape.log,400,observation,text,"AssertionError: Regex didn't match: 'zext i1 %\\w+ to i8' not found in '; ModuleID = \'/tmp/tmphl7hooah/input.ll\'\nsource_filename = ""/tmp/tmphl7hooah/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i8 @update(ptr %p, i8 %mask) local_unnamed_addr {\n  %before = load volatile i64, ptr %p, align 8\n  %1 = zext i8 %mask to i32\n  %2 = shl nuw nsw i32 %1, 16\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %3 = atomicrmw volatile xor ptr %p, i32 %2 seq_cst, align 4\n  %4 = xor i32 %3, %2\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %5 = lshr i32 %4, 23\n  %6 = trunc i32 %5 to i8\n  %7 = and i8 %6, 1\n  ret i8 %7\n}\n\nattributes #0 = { nounwind }\n'"
+p-byte-flags-20261009/constraint-controls-second-shape.log,403,observation,text,"FAIL: test_locked_byte_flags_use_the_updated_byte (tools.componentizer.plan.test_asm_inline_constraints.InlineConstraints.test_locked_byte_flags_use_the_updated_byte) (operation='xor', bits=64, offset=3, flag='s', flag_first=False)"
+p-byte-flags-20261009/constraint-controls-second-shape.log,403,field,operation,"'xor',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,403,field,bits,"64,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,403,field,offset,"3,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,403,field,flag,"'s',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,403,field,flag_first,False)
+p-byte-flags-20261009/constraint-controls-second-shape.log,408,observation,text,"AssertionError: Regex didn't match: 'zext i1 %\\w+ to i8' not found in '; ModuleID = \'/tmp/tmp02sqy04_/input.ll\'\nsource_filename = ""/tmp/tmp02sqy04_/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i8 @update(ptr %p, i8 %mask) local_unnamed_addr {\n  %before = load volatile i64, ptr %p, align 8\n  %1 = zext i8 %mask to i32\n  %2 = shl nuw i32 %1, 24\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %3 = atomicrmw volatile xor ptr %p, i32 %2 seq_cst, align 4\n  %4 = xor i32 %3, %2\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %.lobit = lshr i32 %4, 31\n  %5 = trunc i32 %.lobit to i8\n  ret i8 %5\n}\n\nattributes #0 = { nounwind }\n'"
+p-byte-flags-20261009/constraint-controls-second-shape.log,411,observation,text,"FAIL: test_locked_byte_flags_use_the_updated_byte (tools.componentizer.plan.test_asm_inline_constraints.InlineConstraints.test_locked_byte_flags_use_the_updated_byte) (operation='xor', bits=64, offset=3, flag='s', flag_first=True)"
+p-byte-flags-20261009/constraint-controls-second-shape.log,411,field,operation,"'xor',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,411,field,bits,"64,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,411,field,offset,"3,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,411,field,flag,"'s',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,411,field,flag_first,True)
+p-byte-flags-20261009/constraint-controls-second-shape.log,416,observation,text,"AssertionError: Regex didn't match: 'zext i1 %\\w+ to i8' not found in '; ModuleID = \'/tmp/tmpwjtr5nxw/input.ll\'\nsource_filename = ""/tmp/tmpwjtr5nxw/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i8 @update(ptr %p, i8 %mask) local_unnamed_addr {\n  %before = load volatile i64, ptr %p, align 8\n  %1 = zext i8 %mask to i32\n  %2 = shl nuw i32 %1, 24\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %3 = atomicrmw volatile xor ptr %p, i32 %2 seq_cst, align 4\n  %4 = xor i32 %3, %2\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %.lobit = lshr i32 %4, 31\n  %5 = trunc i32 %.lobit to i8\n  ret i8 %5\n}\n\nattributes #0 = { nounwind }\n'"
+p-byte-flags-20261009/constraint-controls-second-shape.log,419,observation,text,"FAIL: test_locked_byte_flags_use_the_updated_byte (tools.componentizer.plan.test_asm_inline_constraints.InlineConstraints.test_locked_byte_flags_use_the_updated_byte) (operation='xor', bits=64, offset=4, flag='s', flag_first=False)"
+p-byte-flags-20261009/constraint-controls-second-shape.log,419,field,operation,"'xor',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,419,field,bits,"64,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,419,field,offset,"4,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,419,field,flag,"'s',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,419,field,flag_first,False)
+p-byte-flags-20261009/constraint-controls-second-shape.log,424,observation,text,"AssertionError: Regex didn't match: 'zext i1 %\\w+ to i8' not found in '; ModuleID = \'/tmp/tmpq4i8431l/input.ll\'\nsource_filename = ""/tmp/tmpq4i8431l/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i8 @update(ptr %p, i8 %mask) local_unnamed_addr {\n  %before = load volatile i64, ptr %p, align 8\n  %1 = zext i8 %mask to i32\n  %2 = getelementptr i8, ptr %p, i64 4\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %3 = atomicrmw volatile xor ptr %2, i32 %1 seq_cst, align 4\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %4 = trunc i32 %3 to i8\n  %5 = xor i8 %4, %mask\n  %.lobit = lshr i8 %5, 7\n  ret i8 %.lobit\n}\n\nattributes #0 = { nounwind }\n'"
+p-byte-flags-20261009/constraint-controls-second-shape.log,427,observation,text,"FAIL: test_locked_byte_flags_use_the_updated_byte (tools.componentizer.plan.test_asm_inline_constraints.InlineConstraints.test_locked_byte_flags_use_the_updated_byte) (operation='xor', bits=64, offset=4, flag='s', flag_first=True)"
+p-byte-flags-20261009/constraint-controls-second-shape.log,427,field,operation,"'xor',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,427,field,bits,"64,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,427,field,offset,"4,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,427,field,flag,"'s',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,427,field,flag_first,True)
+p-byte-flags-20261009/constraint-controls-second-shape.log,432,observation,text,"AssertionError: Regex didn't match: 'zext i1 %\\w+ to i8' not found in '; ModuleID = \'/tmp/tmp0971nkxe/input.ll\'\nsource_filename = ""/tmp/tmp0971nkxe/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i8 @update(ptr %p, i8 %mask) local_unnamed_addr {\n  %before = load volatile i64, ptr %p, align 8\n  %1 = zext i8 %mask to i32\n  %2 = getelementptr i8, ptr %p, i64 4\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %3 = atomicrmw volatile xor ptr %2, i32 %1 seq_cst, align 4\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %4 = trunc i32 %3 to i8\n  %5 = xor i8 %4, %mask\n  %.lobit = lshr i8 %5, 7\n  ret i8 %.lobit\n}\n\nattributes #0 = { nounwind }\n'"
+p-byte-flags-20261009/constraint-controls-second-shape.log,435,observation,text,"FAIL: test_locked_byte_flags_use_the_updated_byte (tools.componentizer.plan.test_asm_inline_constraints.InlineConstraints.test_locked_byte_flags_use_the_updated_byte) (operation='xor', bits=64, offset=5, flag='s', flag_first=False)"
+p-byte-flags-20261009/constraint-controls-second-shape.log,435,field,operation,"'xor',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,435,field,bits,"64,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,435,field,offset,"5,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,435,field,flag,"'s',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,435,field,flag_first,False)
+p-byte-flags-20261009/constraint-controls-second-shape.log,440,observation,text,"AssertionError: Regex didn't match: 'zext i1 %\\w+ to i8' not found in '; ModuleID = \'/tmp/tmpmpe5zy8k/input.ll\'\nsource_filename = ""/tmp/tmpmpe5zy8k/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i8 @update(ptr %p, i8 %mask) local_unnamed_addr {\n  %before = load volatile i64, ptr %p, align 8\n  %1 = zext i8 %mask to i32\n  %2 = shl nuw nsw i32 %1, 8\n  %3 = getelementptr i8, ptr %p, i64 4\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %4 = atomicrmw volatile xor ptr %3, i32 %2 seq_cst, align 4\n  %5 = xor i32 %4, %2\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %6 = lshr i32 %5, 15\n  %7 = trunc i32 %6 to i8\n  %8 = and i8 %7, 1\n  ret i8 %8\n}\n\nattributes #0 = { nounwind }\n'"
+p-byte-flags-20261009/constraint-controls-second-shape.log,443,observation,text,"FAIL: test_locked_byte_flags_use_the_updated_byte (tools.componentizer.plan.test_asm_inline_constraints.InlineConstraints.test_locked_byte_flags_use_the_updated_byte) (operation='xor', bits=64, offset=5, flag='s', flag_first=True)"
+p-byte-flags-20261009/constraint-controls-second-shape.log,443,field,operation,"'xor',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,443,field,bits,"64,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,443,field,offset,"5,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,443,field,flag,"'s',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,443,field,flag_first,True)
+p-byte-flags-20261009/constraint-controls-second-shape.log,448,observation,text,"AssertionError: Regex didn't match: 'zext i1 %\\w+ to i8' not found in '; ModuleID = \'/tmp/tmpm2l91aan/input.ll\'\nsource_filename = ""/tmp/tmpm2l91aan/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i8 @update(ptr %p, i8 %mask) local_unnamed_addr {\n  %before = load volatile i64, ptr %p, align 8\n  %1 = zext i8 %mask to i32\n  %2 = shl nuw nsw i32 %1, 8\n  %3 = getelementptr i8, ptr %p, i64 4\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %4 = atomicrmw volatile xor ptr %3, i32 %2 seq_cst, align 4\n  %5 = xor i32 %4, %2\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %6 = lshr i32 %5, 15\n  %7 = trunc i32 %6 to i8\n  %8 = and i8 %7, 1\n  ret i8 %8\n}\n\nattributes #0 = { nounwind }\n'"
+p-byte-flags-20261009/constraint-controls-second-shape.log,451,observation,text,"FAIL: test_locked_byte_flags_use_the_updated_byte (tools.componentizer.plan.test_asm_inline_constraints.InlineConstraints.test_locked_byte_flags_use_the_updated_byte) (operation='xor', bits=64, offset=6, flag='s', flag_first=False)"
+p-byte-flags-20261009/constraint-controls-second-shape.log,451,field,operation,"'xor',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,451,field,bits,"64,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,451,field,offset,"6,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,451,field,flag,"'s',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,451,field,flag_first,False)
+p-byte-flags-20261009/constraint-controls-second-shape.log,456,observation,text,"AssertionError: Regex didn't match: 'zext i1 %\\w+ to i8' not found in '; ModuleID = \'/tmp/tmpvraewhm4/input.ll\'\nsource_filename = ""/tmp/tmpvraewhm4/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i8 @update(ptr %p, i8 %mask) local_unnamed_addr {\n  %before = load volatile i64, ptr %p, align 8\n  %1 = zext i8 %mask to i32\n  %2 = shl nuw nsw i32 %1, 16\n  %3 = getelementptr i8, ptr %p, i64 4\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %4 = atomicrmw volatile xor ptr %3, i32 %2 seq_cst, align 4\n  %5 = xor i32 %4, %2\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %6 = lshr i32 %5, 23\n  %7 = trunc i32 %6 to i8\n  %8 = and i8 %7, 1\n  ret i8 %8\n}\n\nattributes #0 = { nounwind }\n'"
+p-byte-flags-20261009/constraint-controls-second-shape.log,459,observation,text,"FAIL: test_locked_byte_flags_use_the_updated_byte (tools.componentizer.plan.test_asm_inline_constraints.InlineConstraints.test_locked_byte_flags_use_the_updated_byte) (operation='xor', bits=64, offset=6, flag='s', flag_first=True)"
+p-byte-flags-20261009/constraint-controls-second-shape.log,459,field,operation,"'xor',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,459,field,bits,"64,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,459,field,offset,"6,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,459,field,flag,"'s',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,459,field,flag_first,True)
+p-byte-flags-20261009/constraint-controls-second-shape.log,464,observation,text,"AssertionError: Regex didn't match: 'zext i1 %\\w+ to i8' not found in '; ModuleID = \'/tmp/tmpo2lxeqbv/input.ll\'\nsource_filename = ""/tmp/tmpo2lxeqbv/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i8 @update(ptr %p, i8 %mask) local_unnamed_addr {\n  %before = load volatile i64, ptr %p, align 8\n  %1 = zext i8 %mask to i32\n  %2 = shl nuw nsw i32 %1, 16\n  %3 = getelementptr i8, ptr %p, i64 4\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %4 = atomicrmw volatile xor ptr %3, i32 %2 seq_cst, align 4\n  %5 = xor i32 %4, %2\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %6 = lshr i32 %5, 23\n  %7 = trunc i32 %6 to i8\n  %8 = and i8 %7, 1\n  ret i8 %8\n}\n\nattributes #0 = { nounwind }\n'"
+p-byte-flags-20261009/constraint-controls-second-shape.log,467,observation,text,"FAIL: test_locked_byte_flags_use_the_updated_byte (tools.componentizer.plan.test_asm_inline_constraints.InlineConstraints.test_locked_byte_flags_use_the_updated_byte) (operation='xor', bits=64, offset=7, flag='s', flag_first=False)"
+p-byte-flags-20261009/constraint-controls-second-shape.log,467,field,operation,"'xor',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,467,field,bits,"64,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,467,field,offset,"7,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,467,field,flag,"'s',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,467,field,flag_first,False)
+p-byte-flags-20261009/constraint-controls-second-shape.log,472,observation,text,"AssertionError: Regex didn't match: 'zext i1 %\\w+ to i8' not found in '; ModuleID = \'/tmp/tmpbn958y1l/input.ll\'\nsource_filename = ""/tmp/tmpbn958y1l/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i8 @update(ptr %p, i8 %mask) local_unnamed_addr {\n  %before = load volatile i64, ptr %p, align 8\n  %1 = zext i8 %mask to i32\n  %2 = shl nuw i32 %1, 24\n  %3 = getelementptr i8, ptr %p, i64 4\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %4 = atomicrmw volatile xor ptr %3, i32 %2 seq_cst, align 4\n  %5 = xor i32 %4, %2\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %.lobit = lshr i32 %5, 31\n  %6 = trunc i32 %.lobit to i8\n  ret i8 %6\n}\n\nattributes #0 = { nounwind }\n'"
+p-byte-flags-20261009/constraint-controls-second-shape.log,475,observation,text,"FAIL: test_locked_byte_flags_use_the_updated_byte (tools.componentizer.plan.test_asm_inline_constraints.InlineConstraints.test_locked_byte_flags_use_the_updated_byte) (operation='xor', bits=64, offset=7, flag='s', flag_first=True)"
+p-byte-flags-20261009/constraint-controls-second-shape.log,475,field,operation,"'xor',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,475,field,bits,"64,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,475,field,offset,"7,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,475,field,flag,"'s',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,475,field,flag_first,True)
+p-byte-flags-20261009/constraint-controls-second-shape.log,480,observation,text,"AssertionError: Regex didn't match: 'zext i1 %\\w+ to i8' not found in '; ModuleID = \'/tmp/tmprid3h7im/input.ll\'\nsource_filename = ""/tmp/tmprid3h7im/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i8 @update(ptr %p, i8 %mask) local_unnamed_addr {\n  %before = load volatile i64, ptr %p, align 8\n  %1 = zext i8 %mask to i32\n  %2 = shl nuw i32 %1, 24\n  %3 = getelementptr i8, ptr %p, i64 4\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %4 = atomicrmw volatile xor ptr %3, i32 %2 seq_cst, align 4\n  %5 = xor i32 %4, %2\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %.lobit = lshr i32 %5, 31\n  %6 = trunc i32 %.lobit to i8\n  ret i8 %6\n}\n\nattributes #0 = { nounwind }\n'"
+p-byte-flags-20261009/constraint-controls-second-shape.log,485,observation,text,FAILED (failures=60)
+p-byte-flags-20261009/constraint-controls-second-shape.log,485,field,failures,60)
+p-byte-flags-20261009/family-command.json,0,json,argv.length,14
+p-byte-flags-20261009/family-command.json,0,json,argv[0],python3
+p-byte-flags-20261009/family-command.json,0,json,argv[1],experiments/p-inline-asm/run-family.py
+p-byte-flags-20261009/family-command.json,0,json,argv[2],--family
+p-byte-flags-20261009/family-command.json,0,json,argv[3],narrow-bits
+p-byte-flags-20261009/family-command.json,0,json,argv[4],--plugin
+p-byte-flags-20261009/family-command.json,0,json,argv[5],.build/p-byte-flags/candidate.so
+p-byte-flags-20261009/family-command.json,0,json,argv[6],--kop-bindings-plugin
+p-byte-flags-20261009/family-command.json,0,json,argv[7],.build/p-mc-configured/20261009T055520Z/kop-bindings.so
+p-byte-flags-20261009/family-command.json,0,json,argv[8],--test-image
+p-byte-flags-20261009/family-command.json,0,json,argv[9],.build/u-endstate-kernel/arch/x86/boot/bzImage
+p-byte-flags-20261009/family-command.json,0,json,argv[10],--out
+p-byte-flags-20261009/family-command.json,0,json,argv[11],results/p-byte-flags-kvm-20261009
+p-byte-flags-20261009/family-command.json,0,json,argv[12],--build
+p-byte-flags-20261009/family-command.json,0,json,argv[13],.build/p-byte-flags-kvm
+p-byte-flags-20261009/identity.json,0,json,source_key,3c1f95782b7e9a847ef40cbf43081b76ee3736db0ab3c29294441296e24cdc76
+p-byte-flags-20261009/identity.json,0,json,input.linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+p-byte-flags-20261009/identity.json,0,json,input.vmlinux.btf,e5848afb4a29187497d11be1ac19f024492660008501f4cbfcd888918c3f75a9
+p-byte-flags-20261009/identity.json,0,json,input.image.bzImage,eeb5abc77c15a042de473a54142501dc486c73979b6e139677ef22a593606436
+p-byte-flags-20261009/identity.json,0,json,input.p-source-table.tsv,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+p-byte-flags-20261009/identity.json,0,json,input.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+p-byte-flags-20261009/identity.json,0,json,compiler.clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+p-byte-flags-20261009/identity.json,0,json,compiler.roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+p-byte-flags-20261009/identity.json,0,json,compiler.tables.so,6efdad9e39d0444ffc66c1f600108bcd5962b90258d057e2433ccdbdd3745b6a
+p-byte-flags-20261009/identity.json,0,json,compiler.types.so,3ffcb939fbc137440cced1cf1ba578d82a63a25a150397e0162651c1cf6b0d6b
+p-byte-flags-20261009/identity.json,0,json,compiler.memory.so,0199bababd227f70013d6f06f2c2b946bc7e83c14b7148b0cb67cdf194860b93
+p-byte-flags-20261009/identity.json,0,json,compiler.returns.so,87a5ab519d6e5146352e1ac8b5be6bb820303f0fb306c221ccfaff9bdf12937c
+p-byte-flags-20261009/identity.json,0,json,compiler.fences.so,2572e9ee2c9b55b8e878d57d7f99914f3c0fd7b293c67754602873389ae0ddd1
+p-byte-flags-20261009/identity.json,0,json,compiler.kop-bindings.so,b30af816933caff712c571b0e89088def9652fd7e95588a3dbeb733e0e21664b
+p-byte-flags-20261009/identity.json,0,json,compiler.loader,228f9723013f3be899e99ff582287cf53aaab4f35830cfd051ac855c1091f805
+p-byte-flags-20261009/identity.json,0,json,compiler.linker,9274a9bc32b277e67ab88c09168d43bd6f3cd3f433878438ee58823d2e40eaf7
+p-byte-flags-20261009/identity.json,0,json,compiler.asm-files.so,02900c96aec1d0881d7964716f9edb2c9d0bb9c8a048b6b017a1419a9879c5af
+p-byte-flags-20261009/identity.json,0,json,compiler.wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+p-byte-flags-20261009/identity.json,0,json,compiler.loop-counts.so,c81d50ddacea7392e0e4695460c0969a7f38cea8084bfb1e45e5838db5245914
+p-byte-flags-20261009/identity.json,0,json,compiler.cttz.so,bb763a84bab88aab597b7950349d1d3bd1aeff2e015ae4942b83cedddcb61650
+p-byte-flags-20261009/identity.json,0,json,compiler.bindings.so,be7af34f5efa59581d341f7fa0d50d01d42dea5ac6bf2aaa7c998c2f0845708d
+p-byte-flags-20261009/identity.json,0,json,compiler.arg-packets.so,cfce0ac2af95573ec22990281da8b5bb76f08349915441d4eca646dd6a0398a2
+p-byte-flags-20261009/identity.json,0,json,compiler.subprograms.so,4c56b846230ab2f1b52e207fb5c24314ed82f23a6f06aa767e745daca0c0c768
+p-byte-flags-20261009/identity.json,0,json,compiler.offsets.so,d2cba7975c125ad81e21d16cf1f312869d70b7e045117b032efce6b909b2cff4
+p-byte-flags-20261009/identity.json,0,json,compiler.abi.so,2776ef61518f0195294dc54b6bcbb3dce9e38e43ce08e5276229e5e9011dd351
+p-byte-flags-20261009/identity.json,0,json,compiler.induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+p-byte-flags-20261009/identity.json,0,json,compiler.units,b80cb1a393389f088bb3b6da4e15cfd51c6d530130561e390718b393c4998316
+p-byte-flags-20261009/identity.json,0,json,compiler.driver,0bb2de7f33d60fa0f1cc1019628c6ecdfe8af36ab0ac03fc9fad35e4a8bc116c
+p-byte-flags-20261009/identity.json,0,json,compiler.rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+p-byte-flags-20261009/identity.json,0,json,compiler.bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+p-byte-flags-20261009/identity.json,0,json,compiler.assembly.so,022732a746f3aeac2a40026c50515f45f2608116de40eb49cf2bf91c1c52cf1b
+p-byte-flags-20261009/identity.json,0,json,compiler.identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+p-byte-flags-20261009/identity.json,0,json,compiler.sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+p-byte-flags-20261009/identity.json,0,json,compiler.scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+p-byte-flags-20261009/identity.json,0,json,kernel_build,/workspaces/repository/.build/u-endstate-kernel
+p-byte-flags-20261009/identity.json,0,json,git,ab5318e97fa4bee16a4e93f6c7cb193658e97f2e
+p-byte-flags-20261009/identity.json,0,json,kernel_checkout_git,b2d4ace48f2330cd551d4a8b68bbeb1b8bcb9f7d
+p-byte-flags-20261009/identity.json,0,json,llvm,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+p-byte-flags-20261009/identity.json,0,json,measurement_protocol.verifier_log_level,2
+p-byte-flags-20261009/identity.json,0,json,measurement_protocol.section_layout,ordinary BPF sections
+p-byte-flags-20261009/identity.json,0,json,lowering_stages.length,4
+p-byte-flags-20261009/identity.json,0,json,lowering_stages[0].length,3
+p-byte-flags-20261009/identity.json,0,json,lowering_stages[0][0],idioms
+p-byte-flags-20261009/identity.json,0,json,lowering_stages[0][1].length,3
+p-byte-flags-20261009/identity.json,0,json,lowering_stages[0][1][0],sections
+p-byte-flags-20261009/identity.json,0,json,lowering_stages[0][1][1],clamp
+p-byte-flags-20261009/identity.json,0,json,lowering_stages[0][1][2],fences
+p-byte-flags-20261009/identity.json,0,json,lowering_stages[0][2],"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+p-byte-flags-20261009/identity.json,0,json,lowering_stages[1].length,3
+p-byte-flags-20261009/identity.json,0,json,lowering_stages[1][0],assembly
+p-byte-flags-20261009/identity.json,0,json,lowering_stages[1][1].length,2
+p-byte-flags-20261009/identity.json,0,json,lowering_stages[1][1][0],kop-bindings
+p-byte-flags-20261009/identity.json,0,json,lowering_stages[1][1][1],assembly
+p-byte-flags-20261009/identity.json,0,json,lowering_stages[1][2],"ebpfos-koperation-bindings,p-x86-lower,verify"
+p-byte-flags-20261009/identity.json,0,json,lowering_stages[2].length,3
+p-byte-flags-20261009/identity.json,0,json,lowering_stages[2][0],optimize
+p-byte-flags-20261009/identity.json,0,json,lowering_stages[2][1].length,12
+p-byte-flags-20261009/identity.json,0,json,lowering_stages[2][1][0],memory
+p-byte-flags-20261009/identity.json,0,json,lowering_stages[2][1][1],bounds
+p-byte-flags-20261009/identity.json,0,json,lowering_stages[2][1][2],cttz
+p-byte-flags-20261009/identity.json,0,json,lowering_stages[2][1][3],returns
+p-byte-flags-20261009/identity.json,0,json,lowering_stages[2][1][4],induction
+p-byte-flags-20261009/identity.json,0,json,lowering_stages[2][1][5],loop-counts
+p-byte-flags-20261009/identity.json,0,json,lowering_stages[2][1][6],offsets
+p-byte-flags-20261009/identity.json,0,json,lowering_stages[2][1][7],scaled
+p-byte-flags-20261009/identity.json,0,json,lowering_stages[2][1][8],rounded
+p-byte-flags-20261009/identity.json,0,json,lowering_stages[2][1][9],identities
+p-byte-flags-20261009/identity.json,0,json,lowering_stages[2][1][10],roundtrips
+p-byte-flags-20261009/identity.json,0,json,lowering_stages[2][1][11],tables
+p-byte-flags-20261009/identity.json,0,json,lowering_stages[2][2],"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts),ebpfos-rounded-indices,ebpfos-constant-table-loads,verify"
+p-byte-flags-20261009/identity.json,0,json,lowering_stages[3].length,3
+p-byte-flags-20261009/identity.json,0,json,lowering_stages[3][0],types
+p-byte-flags-20261009/identity.json,0,json,lowering_stages[3][1].length,6
+p-byte-flags-20261009/identity.json,0,json,lowering_stages[3][1][0],types
+p-byte-flags-20261009/identity.json,0,json,lowering_stages[3][1][1],abi
+p-byte-flags-20261009/identity.json,0,json,lowering_stages[3][1][2],arg-packets
+p-byte-flags-20261009/identity.json,0,json,lowering_stages[3][1][3],subprograms
+p-byte-flags-20261009/identity.json,0,json,lowering_stages[3][1][4],fences
+p-byte-flags-20261009/identity.json,0,json,lowering_stages[3][1][5],wide-integers
+p-byte-flags-20261009/identity.json,0,json,lowering_stages[3][2],"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+p-byte-flags-20261009/identity.json,0,json,candidate_plugin_sha256,e2991446c9f4cafb7214e8f53f1cd7397b5f2182239ae537b8bca004c13dc50c
+p-byte-flags-20261009/identity.json,0,json,candidate_header_sha256,5d74fceaa7d85316c7168b995ba2155de0a785f148d59c0244a7bcae4a903dde
+p-byte-flags-20261009/identity.json,0,json,prepared_input_reference,/workspaces/repository/.build/p-mc-configured/20261009T055520Z/prepared/linked.bc
+p-byte-flags-20261009/identity.json,0,json,prepared_input_sha256,46f651e40351e5a86156f6633ac33d3bc1d8fe9ad79b70508831da7e5a04c65f
+p-byte-flags-20261009/identity.json,0,json,baseline_source_reference,results/p-mc-configured-20261009T055520Z.tar.gz
+p-byte-flags-20261009/identity.json,0,json,candidate_source_reference,compiler-source in this archive; same frozen tools plus the MC byte-flag rule
+p-byte-flags-20261009/remaining-constraints/command.json,0,json,argv.length,6
+p-byte-flags-20261009/remaining-constraints/command.json,0,json,argv[0],opt-18
+p-byte-flags-20261009/remaining-constraints/command.json,0,json,argv[1],-load-pass-plugin=/workspaces/repository/.build/p-mc-configured/20261009T055520Z/kop-bindings.so
+p-byte-flags-20261009/remaining-constraints/command.json,0,json,argv[2],-load-pass-plugin=/workspaces/repository/.build/p-mc-configured/20261009T055520Z/assembly.so
+p-byte-flags-20261009/remaining-constraints/command.json,0,json,argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,p-x86-inventory,verify"
+p-byte-flags-20261009/remaining-constraints/command.json,0,json,argv[4],/workspaces/repository/.build/p-mc-configured/20261009T055520Z/prepared/linked.bc
+p-byte-flags-20261009/remaining-constraints/command.json,0,json,argv[5],-disable-output
+p-byte-flags-20261009/remaining-constraints/command.json,0,json,env.EBPFOS_TYPE_BTF,/workspaces/repository/.build/u-endstate-kernel/vmlinux
+p-byte-flags-20261009/remaining-constraints/command.json,0,json,env.EBPFOS_ASM_FILES_FEATURES,/workspaces/canonical/20261006-2d3e88d9f/feature-bits.tsv
+p-byte-flags-20261009/remaining-constraints/command.json,0,json,env.P_X86_TABLE,/workspaces/canonical/20261006-2d3e88d9f/p-source-table.tsv
+p-byte-flags-20261009/remaining-constraints/command.json,0,json,env.P_X86_RECORD,/workspaces/repository/results/p-remaining-constraints-20261009/remaining.tsv
+p-byte-flags-20261009/remaining-constraints/compiler.log,147,repeated_observation,occurrences,2
+p-byte-flags-20261009/remaining-constraints/compiler.log,147,repeated_observation,last_source_line,148
+p-byte-flags-20261009/remaining-constraints/compiler.log,147,observation,text,P_ASM_IRQ_REGION	bpf_selem_unlink_nofail	2
+p-byte-flags-20261009/remaining-constraints/compiler.log,592,observation,text,P_MEMCPY_LOOP	trace_event_raw_event_bpf_xdp_link_attach_failed
+p-byte-flags-20261009/remaining-constraints/compiler.log,593,observation,text,P_MEMCPY_LOOP	perf_trace_bpf_xdp_link_attach_failed
+p-byte-flags-20261009/remaining-constraints/remaining.tsv,0,json,rows,30103
+p-byte-flags-20261009/remaining-constraints/remaining.tsv,0,json,columns.length,7
+p-byte-flags-20261009/remaining-constraints/remaining.tsv,0,json,columns[0],kind
+p-byte-flags-20261009/remaining-constraints/remaining.tsv,0,json,columns[1],asm_or_intrinsic_b64
+p-byte-flags-20261009/remaining-constraints/remaining.tsv,0,json,columns[2],constraints_b64
+p-byte-flags-20261009/remaining-constraints/remaining.tsv,0,json,columns[3],signature_b64
+p-byte-flags-20261009/remaining-constraints/remaining.tsv,0,json,columns[4],function
+p-byte-flags-20261009/remaining-constraints/remaining.tsv,0,json,columns[5],side_effect
+p-byte-flags-20261009/remaining-constraints/remaining.tsv,0,json,columns[6],call_kind
+p-byte-flags-20261009/remaining-constraints/remaining.tsv,0,json,malformed_rows,0
+p-byte-flags-20261009/remaining-constraints/remaining.tsv,0,json,header_recognized,false
+p-byte-flags-20261009/remaining-constraints/remaining.tsv,0,json,schema_known,true
+p-byte-flags-20261009/remaining-constraints/remaining.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
+p-byte-flags-20261009/remaining-constraints/remaining.tsv,0,json,counts.kind.asm,28691
+p-byte-flags-20261009/remaining-constraints/remaining.tsv,0,json,counts.kind.intrinsic,1412
+p-byte-flags-20261009/remaining-constraints/remaining.tsv,0,json,counts.call_kind.call,29986
+p-byte-flags-20261009/remaining-constraints/remaining.tsv,0,json,counts.call_kind.callbr,117
+p-byte-flags-20261009/remaining-constraints/remaining.tsv,0,json,outcomes.length,0
+p-byte-flags-20261009/remaining-constraints/remaining.tsv,0,json,small_rows.length,0
+p-byte-flags-20261009/summary.json,0,json,before_nonempty,5258
+p-byte-flags-20261009/summary.json,0,json,after_nonempty,5248
+p-byte-flags-20261009/summary.json,0,json,extra_sites,38
+p-byte-flags-20261009/summary.json,0,json,functions_leaving_assembly.length,10
+p-byte-flags-20261009/summary.json,0,json,functions_leaving_assembly[0],__folio_end_writeback
+p-byte-flags-20261009/summary.json,0,json,functions_leaving_assembly[1],filemap_map_pages
+p-byte-flags-20261009/summary.json,0,json,functions_leaving_assembly[2],filemap_read
+p-byte-flags-20261009/summary.json,0,json,functions_leaving_assembly[3],find_lock_entries
+p-byte-flags-20261009/summary.json,0,json,functions_leaving_assembly[4],folio_end_dropbehind
+p-byte-flags-20261009/summary.json,0,json,functions_leaving_assembly[5],folio_referenced
+p-byte-flags-20261009/summary.json,0,json,functions_leaving_assembly[6],next_uptodate_folio
+p-byte-flags-20261009/summary.json,0,json,functions_leaving_assembly[7],page_cache_pipe_buf_confirm
+p-byte-flags-20261009/summary.json,0,json,functions_leaving_assembly[8],unpin_user_page_range_dirty_lock
+p-byte-flags-20261009/summary.json,0,json,functions_leaving_assembly[9],unpin_user_pages_dirty_lock
+p-byte-flags-20261009/summary.json,0,json,core_functions_leaving_assembly.length,2
+p-byte-flags-20261009/summary.json,0,json,core_functions_leaving_assembly[0],find_lock_entries
+p-byte-flags-20261009/summary.json,0,json,core_functions_leaving_assembly[1],folio_referenced
+p-byte-flags-20261009/summary.json,0,json,functions_entering_assembly.length,0
+p-byte-flags-20261009/summary.json,0,json,admission,WK full-image measurement pending; no admission gain claimed
+p-byte-flags-20261009/summary.json,0,json,controls,39 host tests pass; old compiler retains flag sites
+p-byte-flags-20261009/summary.json,0,json,file_batch.selected,120
+p-byte-flags-20261009/summary.json,0,json,file_batch.lifted,29
+p-byte-flags-20261009/summary.json,0,json,file_batch.aliases,47
+p-byte-flags-20261009/summary.json,0,json,file_batch.unavailable,44
+p-byte-flags-20261009/summary.json,0,json,file_batch.compiled,27
+p-byte-flags-20261009/summary.json,0,json,file_batch.stock_admission,pending
