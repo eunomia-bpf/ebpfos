@@ -1,0 +1,5 @@
+quantum,both_admitted,reload_processed,carry_processed,processed_change_if_complete,total_states_change_if_complete,peak_states_change_if_complete
+1,1,72421,68460,-3961,-464,20
+4,1,76219,62246,-13973,189,-19
+16,1,160559,112768,-47791,219,-32
+40,0,1000001,1000001,,,
