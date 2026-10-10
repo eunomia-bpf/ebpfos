@@ -6,6 +6,8 @@ A short resource window can miss a daemon’s CPU time in coarse process ticks, 
 
 The [2026-07-27 publication-control review](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-27-agent-workspace-rq2-publication-control-repair.md) replaced short-window /proc/PID/stat ticks with per-thread schedstat runtime and wait time, added totals over all twelve callbacks and waited for completed releases before both resource snapshots. It separately increased twenty lifecycle samples to 1,000 before publishing tails. The report’s validation was host build/tests; a fresh two-boot KVM control was still required. It does not itself establish the improved resource or performance result.
 
+The subsequent [July 27 control preflight](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-27-agent-workspace-rq2-control-preflight.md) executed the repaired two-boot protocol under `results/experiments/agent-workspace-rq2-preflight/20260727T-agent-workspace-rq2-control-preflight-v1/`. Its timed FUSE window recorded 22,003 callbacks and 84,646,180 ns of daemon CPU, with release, opened-handle and completed-release counts all 4,012 after quiescence. This supports the particular repaired accounting window; the [formal-v3 review](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-27-agent-workspace-rq2-formal-v3-result-review.md) explicitly limits those daemon-only resources rather than claiming lower total resources for the whole proposed system.
+
 ## Root cause
 
 Coarse timing, selected callback counters and asynchronous cleanup did not cover the actual deployed daemon’s full timed work.
