@@ -1,35 +1,10 @@
 member,line_in_preview,record,key,value
-m3-nullblk-20261001/provider-build/disassembly.txt,7,observation,text,0:	b7 00 00 00 16 00 00 00	r0 = 0x16
-m3-nullblk-20261001/provider-build/disassembly.txt,8,observation,text,1:	61 12 00 00 00 00 00 00	r2 = *(u32 *)(r1 + 0x0)
-m3-nullblk-20261001/provider-build/disassembly.txt,9,observation,text,2:	55 02 0b 00 01 00 00 00	if r2 != 0x1 goto +0xb <LBB0_6>
-m3-nullblk-20261001/provider-build/disassembly.txt,10,observation,text,3:	79 12 10 00 00 00 00 00	r2 = *(u64 *)(r1 + 0x10)
-m3-nullblk-20261001/provider-build/disassembly.txt,11,observation,text,4:	15 02 09 00 00 00 00 00	if r2 == 0x0 goto +0x9 <LBB0_6>
-m3-nullblk-20261001/provider-build/disassembly.txt,12,observation,text,5:	79 12 08 00 00 00 00 00	r2 = *(u64 *)(r1 + 0x8)
-m3-nullblk-20261001/provider-build/disassembly.txt,13,observation,text,6:	55 02 07 00 01 00 00 00	if r2 != 0x1 goto +0x7 <LBB0_6>
-m3-nullblk-20261001/provider-build/disassembly.txt,14,observation,text,7:	61 12 20 00 00 00 00 00	r2 = *(u32 *)(r1 + 0x20)
-m3-nullblk-20261001/provider-build/disassembly.txt,15,observation,text,8:	55 02 05 00 18 00 00 00	if r2 != 0x18 goto +0x5 <LBB0_6>
-m3-nullblk-20261001/provider-build/disassembly.txt,16,observation,text,9:	61 12 30 00 00 00 00 00	r2 = *(u32 *)(r1 + 0x30)
-m3-nullblk-20261001/provider-build/disassembly.txt,17,observation,text,10:	57 02 00 00 ff 01 00 00	r2 &= 0x1ff
-m3-nullblk-20261001/provider-build/disassembly.txt,18,observation,text,11:	55 02 02 00 00 00 00 00	if r2 != 0x0 goto +0x2 <LBB0_6>
-m3-nullblk-20261001/provider-build/disassembly.txt,19,observation,text,12:	b7 00 00 00 00 00 00 00	r0 = 0x0
-m3-nullblk-20261001/provider-build/disassembly.txt,20,observation,text,13:	7b 01 a8 00 00 00 00 00	*(u64 *)(r1 + 0xa8) = r0
-m3-nullblk-20261001/provider-build/front-end.log,1,observation,text,compile_exit=0 source=drivers/block/null_blk/main.c out=/workspaces/repository/results/m3-nullblk-20261001/provider-build/source
-m3-nullblk-20261001/provider-build/front-end.log,1,field,compile_exit,0
-m3-nullblk-20261001/provider-build/front-end.log,1,field,source,drivers/block/null_blk/main.c
-m3-nullblk-20261001/provider-build/front-end.log,1,field,out,/workspaces/repository/results/m3-nullblk-20261001/provider-build/source
-m3-nullblk-20261001/source-initial/scaffold.log,1,observation,text,compile_exit=0
-m3-nullblk-20261001/source-initial/scaffold.log,1,field,compile_exit,0
-m3-nullblk-20261001/source-initial/compile.log,78,observation,text,"LE_INFO_PREFIX __stringify(tag) ""="" info"
 m3-nullblk-20261001/source-initial/compile.log,83,observation,text,/workspaces/repository/kernel/drivers/block/null_blk/main.c:86:1: error: use of undeclared identifier 'KBUILD_MODNAME'
-m3-nullblk-20261001/source-initial/compile.log,90,observation,text,"39 |                 = __MODULE_INFO_PREFIX __stringify(tag) ""="" info"
 m3-nullblk-20261001/source-initial/compile.log,95,observation,text,/workspaces/repository/kernel/drivers/block/null_blk/main.c:86:1: error: expected ';' after top level declarator
-m3-nullblk-20261001/source-initial/compile.log,100,observation,text,"39 |                 = __MODULE_INFO_PREFIX __stringify(tag) ""="" info"
 m3-nullblk-20261001/source-initial/compile.log,105,observation,text,/workspaces/repository/kernel/drivers/block/null_blk/main.c:89:1: error: expected ')'
-m3-nullblk-20261001/source-initial/compile.log,125,observation,text,"300 |         static_assert(sizeof(""""prefix) - 1 <= __MODULE_NAME_LEN);       \"
 m3-nullblk-20261001/source-initial/compile.log,127,observation,text,/workspaces/repository/kernel/drivers/block/null_blk/main.c:89:1: error: use of undeclared identifier 'KBUILD_MODNAME'
 m3-nullblk-20261001/source-initial/compile.log,139,observation,text,/workspaces/repository/kernel/drivers/block/null_blk/main.c:89:1: error: expected ';' after top level declarator
 m3-nullblk-20261001/source-initial/compile.log,149,observation,text,/workspaces/repository/kernel/drivers/block/null_blk/main.c:89:1: error: use of undeclared identifier 'KBUILD_MODNAME'
-m3-nullblk-20261001/source-initial/compile.log,157,observation,text,"39 |                 = __MODULE_INFO_PREFIX __stringify(tag) ""="" info"
 m3-nullblk-20261001/source-initial/compile.log,162,observation,text,"fatal error: too many errors emitted, stopping now [-ferror-limit=]"
 m3-nullblk-20261001/source-initial/compile.log,162,field,ferror-limit,]
 m3-nullblk-20261001/source-initial/module-command.txt,1,observation,text,"clang --target=bpf -mcpu=v3 -O0 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m3-nullblk-20261001/source-initial/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -DMODULE '-DKBUILD_MODNAME=""null_blk""' -MD -MF /workspaces/repository/results/m3-nullblk-20261001/source-initial/source.d -S -emit-llvm /workspaces/repository/kernel/drivers/block/null_blk/main.c -o /workspaces/repository/results/m3-nullblk-20261001/source-initial/source-module.ll"
@@ -57,51 +32,6 @@ m3-nullblk-20261001/source-initial/arch/rq-offsets-command.txt,1,observation,tex
 m3-nullblk-20261001/source-initial/arch/rq-offsets-command.txt,1,field,target,bpf
 m3-nullblk-20261001/source-initial/arch/rq-offsets-command.txt,1,field,mcpu,v3
 m3-nullblk-20261001/source-initial/arch/rq-offsets-command.txt,1,field,std,gnu11
-m3-nullblk-20261001/source-module/disassembly.txt,7,observation,text,0:	bf 37 00 00 00 00 00 00	r7 = r3
-m3-nullblk-20261001/source-module/disassembly.txt,8,observation,text,1:	bf 19 00 00 00 00 00 00	r9 = r1
-m3-nullblk-20261001/source-module/disassembly.txt,9,observation,text,2:	b7 06 00 00 00 00 00 00	r6 = 0x0
-m3-nullblk-20261001/source-module/disassembly.txt,10,observation,text,3:	63 4a fc ff 00 00 00 00	*(u32 *)(r10 - 0x4) = r4
-m3-nullblk-20261001/source-module/disassembly.txt,11,observation,text,4:	79 91 08 00 00 00 00 00	r1 = *(u64 *)(r9 + 0x8)
-m3-nullblk-20261001/source-module/disassembly.txt,12,observation,text,5:	79 18 00 00 00 00 00 00	r8 = *(u64 *)(r1 + 0x0)
-m3-nullblk-20261001/source-module/disassembly.txt,13,observation,text,6:	61 81 e0 00 00 00 00 00	r1 = *(u32 *)(r8 + 0xe0)
-m3-nullblk-20261001/source-module/disassembly.txt,14,observation,text,7:	18 03 00 00 ff ff ff ff 00 00 00 00 00 00 00 00	r3 = 0xffffffff ll
-m3-nullblk-20261001/source-module/disassembly.txt,15,observation,text,9:	1d 31 09 00 00 00 00 00	if r1 == r3 goto +0x9 <LBB0_2>
-m3-nullblk-20261001/source-module/disassembly.txt,16,observation,text,10:	bf 26 00 00 00 00 00 00	r6 = r2
-m3-nullblk-20261001/source-module/disassembly.txt,17,observation,text,11:	bf a3 00 00 00 00 00 00	r3 = r10
-m3-nullblk-20261001/source-module/disassembly.txt,18,observation,text,12:	07 03 00 00 fc ff ff ff	r3 += -0x4
-m3-nullblk-20261001/source-module/disassembly.txt,19,observation,text,13:	bf 91 00 00 00 00 00 00	r1 = r9
-m3-nullblk-20261001/source-module/disassembly.txt,20,observation,text,14:	bf 72 00 00 00 00 00 00	r2 = r7
-m3-nullblk-20261001/source-module/disassembly.txt,23,observation,text,16:	bf 62 00 00 00 00 00 00	r2 = r6
-m3-nullblk-20261001/source-module/disassembly.txt,24,observation,text,17:	bf 06 00 00 00 00 00 00	r6 = r0
-m3-nullblk-20261001/source-module/disassembly.txt,25,observation,text,18:	61 a4 fc ff 00 00 00 00	r4 = *(u32 *)(r10 - 0x4)
-m3-nullblk-20261001/source-module/disassembly.txt,28,observation,text,19:	71 81 bb 01 00 00 00 00	r1 = *(u8 *)(r8 + 0x1bb)
-m3-nullblk-20261001/source-module/disassembly.txt,29,observation,text,20:	57 01 00 00 01 00 00 00	r1 &= 0x1
-m3-nullblk-20261001/source-module/disassembly.txt,30,observation,text,21:	15 01 09 00 00 00 00 00	if r1 == 0x0 goto +0x9 <LBB0_5>
-m3-nullblk-20261001/source-module/disassembly.txt,31,observation,text,22:	67 04 00 00 20 00 00 00	r4 <<= 0x20
-m3-nullblk-20261001/source-module/disassembly.txt,32,observation,text,23:	77 04 00 00 20 00 00 00	r4 >>= 0x20
-m3-nullblk-20261001/source-module/disassembly.txt,33,observation,text,24:	15 04 06 00 00 00 00 00	if r4 == 0x0 goto +0x6 <LBB0_5>
-m3-nullblk-20261001/source-module/disassembly.txt,34,observation,text,25:	bf 91 00 00 00 00 00 00	r1 = r9
-m3-nullblk-20261001/source-module/disassembly.txt,35,observation,text,26:	bf 73 00 00 00 00 00 00	r3 = r7
-m3-nullblk-20261001/source-module/disassembly.txt,38,observation,text,28:	bf 01 00 00 00 00 00 00	r1 = r0
-m3-nullblk-20261001/source-module/disassembly.txt,39,observation,text,29:	57 01 00 00 ff 00 00 00	r1 &= 0xff
-m3-nullblk-20261001/source-module/disassembly.txt,40,observation,text,30:	55 01 01 00 00 00 00 00	if r1 != 0x0 goto +0x1 <LBB0_6>
-m3-nullblk-20261001/source-module/disassembly.txt,43,observation,text,31:	bf 60 00 00 00 00 00 00	r0 = r6
-m3-nullblk-20261001/source-module/disassembly.txt,51,observation,text,0:	b7 00 00 00 16 00 00 00	r0 = 0x16
-m3-nullblk-20261001/source-module/disassembly.txt,52,observation,text,1:	61 12 00 00 00 00 00 00	r2 = *(u32 *)(r1 + 0x0)
-m3-nullblk-20261001/source-module/disassembly.txt,53,observation,text,2:	55 02 0b 00 01 00 00 00	if r2 != 0x1 goto +0xb <LBB1_6>
-m3-nullblk-20261001/source-module/disassembly.txt,54,observation,text,3:	79 12 10 00 00 00 00 00	r2 = *(u64 *)(r1 + 0x10)
-m3-nullblk-20261001/source-module/disassembly.txt,55,observation,text,4:	15 02 09 00 00 00 00 00	if r2 == 0x0 goto +0x9 <LBB1_6>
-m3-nullblk-20261001/source-module/disassembly.txt,56,observation,text,5:	79 12 08 00 00 00 00 00	r2 = *(u64 *)(r1 + 0x8)
-m3-nullblk-20261001/source-module/disassembly.txt,57,observation,text,6:	55 02 07 00 01 00 00 00	if r2 != 0x1 goto +0x7 <LBB1_6>
-m3-nullblk-20261001/source-module/disassembly.txt,58,observation,text,7:	61 12 20 00 00 00 00 00	r2 = *(u32 *)(r1 + 0x20)
-m3-nullblk-20261001/source-module/disassembly.txt,59,observation,text,8:	55 02 05 00 18 00 00 00	if r2 != 0x18 goto +0x5 <LBB1_6>
-m3-nullblk-20261001/source-module/disassembly.txt,60,observation,text,9:	61 12 30 00 00 00 00 00	r2 = *(u32 *)(r1 + 0x30)
-m3-nullblk-20261001/source-module/disassembly.txt,61,observation,text,10:	57 02 00 00 ff 01 00 00	r2 &= 0x1ff
-m3-nullblk-20261001/source-module/disassembly.txt,62,observation,text,11:	55 02 02 00 00 00 00 00	if r2 != 0x0 goto +0x2 <LBB1_6>
-m3-nullblk-20261001/source-module/disassembly.txt,63,observation,text,12:	b7 00 00 00 00 00 00 00	r0 = 0x0
-m3-nullblk-20261001/source-module/disassembly.txt,64,observation,text,13:	7b 01 a8 00 00 00 00 00	*(u64 *)(r1 + 0xa8) = r0
-m3-nullblk-20261001/source-module/scaffold.log,1,observation,text,compile_exit=0
-m3-nullblk-20261001/source-module/scaffold.log,1,field,compile_exit,0
 m3-nullblk-20261001/source-module/command.txt,1,observation,text,"clang --target=bpf -mcpu=v3 -O0 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m3-nullblk-20261001/source-module/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -DMODULE '-DKBUILD_MODNAME=""null_blk""' -MD -MF /workspaces/repository/results/m3-nullblk-20261001/source-module/source.d -S -emit-llvm /workspaces/repository/kernel/drivers/block/null_blk/main.c -o /workspaces/repository/results/m3-nullblk-20261001/source-module/source.ll"
 m3-nullblk-20261001/source-module/command.txt,1,field,target,bpf
 m3-nullblk-20261001/source-module/command.txt,1,field,mcpu,v3
@@ -143,18 +73,9 @@ m3-nullblk-20261001/native-build/build.log,233,observation,text,make[1]: *** [/w
 m3-nullblk-20261001/native-build/build.log,235,observation,text,make: *** [Makefile:248: __sub-make] Error 2
 m3-nullblk-20261001/native-build/final-pinned.log,254,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#3)
 m3-nullblk-20261001/source-provider/scaffold.log,8,observation,text,result.check_returncode()
-m3-nullblk-20261001/source-provider/scaffold.log,11,observation,text,"subprocess.CalledProcessError: Command '['clang', '--target=bpf', '-mcpu=v3', '-O2', '-g', '-nostdinc', '-D__KERNEL__', '-std=gnu11', '-fms-extensions', '-fno-strict-aliasing', '-I', '/workspaces/repository/tools/componentizer/arch/ebpf/include', '-I', '/workspaces/repository/results/m3-nullblk-20261001/source-provider/arch/overlay', '-I', '/workspaces/repository/kernel/include', '-I', '/workspaces/repository/kernel/include/uapi', '-include', '/workspaces/repository/kernel/include/linux/compiler-version.h', '-include', '/workspaces/repository/kernel/include/linux/kconfig.h', '-MD', '-MF', '/workspaces/repository/results/m3-nullblk-20261001/source-provider/arch/rq-offsets.d', '-S', '/workspaces/repository/kernel/kernel/sched/rq-offsets.c', '-o', '/workspaces/repository/results/m3-nullblk-20261001/source-provider/arch/rq-offsets.s']' returned non-zero exit status 1."
-m3-nullblk-20261001/source-provider/scaffold.log,11,field,target,"bpf',"
-m3-nullblk-20261001/source-provider/scaffold.log,11,field,mcpu,"v3',"
-m3-nullblk-20261001/source-provider/scaffold.log,11,field,std,"gnu11',"
 m3-nullblk-20261001/source-provider/arch/rq-offsets.log,44,observation,text,/workspaces/repository/tools/componentizer/arch/ebpf/include/asm/topology.h:8:30: error: expected identifier or '('
 m3-nullblk-20261001/source-provider/arch/rq-offsets.log,55,observation,text,/workspaces/repository/tools/componentizer/arch/ebpf/include/asm/topology.h:8:30: error: expected ')'
 m3-nullblk-20261001/source-provider/arch/rq-offsets.log,68,observation,text,/workspaces/repository/tools/componentizer/arch/ebpf/include/asm/topology.h:8:30: error: expected ')'
-m3-nullblk-20261001/source-provider/arch/rq-offsets.log,91,observation,text,177 |         case 2: set->sig[1] = op(set->sig[1]);                          \
-m3-nullblk-20261001/source-provider/arch/rq-offsets.log,100,observation,text,198 |         case 2: set->sig[1] = 0;
-m3-nullblk-20261001/source-provider/arch/rq-offsets.log,109,observation,text,211 |         case 2: set->sig[1] = -1;
-m3-nullblk-20261001/source-provider/arch/rq-offsets.log,118,observation,text,242 |         case 2: set->sig[1] = 0;
-m3-nullblk-20261001/source-provider/arch/rq-offsets.log,127,observation,text,255 |         case 2: set->sig[1] = -1;
 m3-nullblk-20261001/source-provider/arch/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 m3-nullblk-20261001/source-provider/arch/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 m3-nullblk-20261001/source-provider/arch/clang-version.txt,3,observation,text,Thread model: posix

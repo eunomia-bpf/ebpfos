@@ -72,16 +72,11 @@ m3-config-provider-20261001/filter.log,1,observation,text,context=irq imports=0 
 m3-config-provider-20261001/filter.log,1,field,context,irq
 m3-config-provider-20261001/filter.log,1,field,imports,0
 m3-config-provider-20261001/filter.log,1,field,rejected,0
-m3-config-provider-20261001/lower.log,1,observation,text,P_X86_LOWER changed=0 unmapped=0
-m3-config-provider-20261001/lower.log,1,field,changed,0
-m3-config-provider-20261001/lower.log,1,field,unmapped,0
 m3-config-provider-20261001/layout.tsv,0,table,rows_excluding_header,4
 m3-config-provider-20261001/layout.tsv,1,table_row,columns,"{""field"": ""DPRIV"", ""offset"": ""840""}"
 m3-config-provider-20261001/layout.tsv,2,table_row,columns,"{""field"": ""WORK"", ""offset"": ""48""}"
 m3-config-provider-20261001/layout.tsv,3,table_row,columns,"{""field"": ""FEATURES"", ""offset"": ""824""}"
 m3-config-provider-20261001/layout.tsv,4,table_row,columns,"{""field"": ""OVDEV"", ""offset"": ""112""}"
-m3-config-provider-20261001/owner-bind.log,1,observation,text,ebpfos virtqueue owner binding: config_intr paths=1
-m3-config-provider-20261001/owner-bind.log,1,field,paths,1
 m3-config-provider-20261001/imports.tsv,0,table,rows_excluding_header,0
 m3-config-provider-20261001/kernel-build.log,34,observation,text,CC      kernel/panic.o
 m3-config-provider-20261001/kernel-build.log,308,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#4)
@@ -162,16 +157,11 @@ m3-config-provider-20261001/control/filter.log,1,observation,text,context=irq im
 m3-config-provider-20261001/control/filter.log,1,field,context,irq
 m3-config-provider-20261001/control/filter.log,1,field,imports,0
 m3-config-provider-20261001/control/filter.log,1,field,rejected,0
-m3-config-provider-20261001/control/lower.log,1,observation,text,P_X86_LOWER changed=0 unmapped=0
-m3-config-provider-20261001/control/lower.log,1,field,changed,0
-m3-config-provider-20261001/control/lower.log,1,field,unmapped,0
 m3-config-provider-20261001/control/layout.tsv,0,table,rows_excluding_header,4
 m3-config-provider-20261001/control/layout.tsv,1,table_row,columns,"{""field"": ""DPRIV"", ""offset"": ""840""}"
 m3-config-provider-20261001/control/layout.tsv,2,table_row,columns,"{""field"": ""WORK"", ""offset"": ""16""}"
 m3-config-provider-20261001/control/layout.tsv,3,table_row,columns,"{""field"": ""VDEV"", ""offset"": ""32""}"
 m3-config-provider-20261001/control/layout.tsv,4,table_row,columns,"{""field"": ""OVQ"", ""offset"": ""120""}"
-m3-config-provider-20261001/control/owner-bind.log,1,observation,text,ebpfos virtqueue owner binding: control_intr paths=1
-m3-config-provider-20261001/control/owner-bind.log,1,field,paths,1
 m3-config-provider-20261001/control/imports.tsv,0,table,rows_excluding_header,0
 m3-config-provider-20261001/control/route.tsv,0,table,rows_excluding_header,0
 m3-config-provider-20261001/control/capabilities.tsv,0,table,rows_excluding_header,0

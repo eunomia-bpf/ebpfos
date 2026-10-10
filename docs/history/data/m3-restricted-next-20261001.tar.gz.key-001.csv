@@ -1,6 +1,4 @@
 member,line_in_preview,record,key,value
-m3-restricted-next-20261001/nbd/scaffold.log,1,observation,text,compile_exit=0
-m3-restricted-next-20261001/nbd/scaffold.log,1,field,compile_exit,0
 m3-restricted-next-20261001/nbd/compile.log,100,observation,text,/workspaces/repository/kernel/drivers/block/nbd.c:2749:1: warning: returning 'unsigned int *' from a function with result type 'int *' converts between pointers to integer types with different sign [-Wpointer-sign]
 m3-restricted-next-20261001/nbd/command.txt,1,observation,text,"clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m3-restricted-next-20261001/nbd/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -DMODULE '-DKBUILD_MODNAME=""nbd""' -MD -MF /workspaces/repository/results/m3-restricted-next-20261001/nbd/source.d -S -emit-llvm /workspaces/repository/kernel/drivers/block/nbd.c -o /workspaces/repository/results/m3-restricted-next-20261001/nbd/source.ll"
 m3-restricted-next-20261001/nbd/command.txt,1,field,target,bpf
@@ -28,38 +26,13 @@ m3-restricted-next-20261001/nullblk-route-generic/route.tsv,0,table,rows_excludi
 m3-restricted-next-20261001/nbd-provider/layout.tsv,0,table,rows_excluding_header,1
 m3-restricted-next-20261001/nbd-provider/layout.tsv,1,table_row,columns,"{""command"": ""nbd_cmd"", ""size"": ""48"", ""status_offset"": ""28"", ""timer_offset"": """"}"
 m3-restricted-next-20261001/nbd-provider/capabilities.tsv,0,table,rows_excluding_header,0
-m3-restricted-next-20261001/nbd-provider/frontend.log,1,observation,text,compile_exit=0 source=drivers/block/nbd.c out=/workspaces/repository/results/m3-restricted-next-20261001/nbd-provider/source
-m3-restricted-next-20261001/nbd-provider/frontend.log,1,field,compile_exit,0
-m3-restricted-next-20261001/nbd-provider/frontend.log,1,field,source,drivers/block/nbd.c
-m3-restricted-next-20261001/nbd-provider/frontend.log,1,field,out,/workspaces/repository/results/m3-restricted-next-20261001/nbd-provider/source
 m3-restricted-next-20261001/nbd-provider/imports-softirq.tsv,0,table,rows_excluding_header,0
 m3-restricted-next-20261001/nbd-load/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00165-g616c847ffa68-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #9 SMP PREEMPT_DYNAMIC Thu Oct  1 19:32:43 UTC 2026"
-m3-restricted-next-20261001/nbd-load/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
-m3-restricted-next-20261001/nbd-load/guest.log,16,field,console,ttyS0
-m3-restricted-next-20261001/nbd-load/guest.log,16,field,init,/init
-m3-restricted-next-20261001/nbd-load/guest.log,16,field,panic,-1
-m3-restricted-next-20261001/nbd-load/guest.log,64,observation,text,[    0.000000] last_pfn = 0x3ffdf max_arch_pfn = 0x400000000
-m3-restricted-next-20261001/nbd-load/guest.log,74,observation,text,[    0.002417] last_pfn = 0x3ffdf max_arch_pfn = 0x400000000
-m3-restricted-next-20261001/nbd-load/guest.log,178,observation,text,[    1.302573] workingset: timestamp_bits=56 (anon: 52) max_order=18 bucket_order=0 (anon: 0)
-m3-restricted-next-20261001/nbd-load/guest.log,178,field,timestamp_bits,56
-m3-restricted-next-20261001/nbd-load/guest.log,178,field,max_order,18
-m3-restricted-next-20261001/nbd-load/guest.log,178,field,bucket_order,0
-m3-restricted-next-20261001/nbd-load/guest.log,210,observation,text,"[    1.354115] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
-m3-restricted-next-20261001/nbd-load/guest.log,296,observation,text,"[    1.501493]   ""trace_clock=local"""
-m3-restricted-next-20261001/nbd-load/guest.log,296,field,trace_clock,"local"""
 m3-restricted-next-20261001/nbd-load/guest.log,338,observation,text,libbpf: Error loading ELF section .BTF.ext: -EINVAL. Ignored and continue.
-m3-restricted-next-20261001/nbd-load/guest.log,340,observation,text,M3_RESTRICTED_PROGRAM name=ebpfos_softirq_provider type=17
-m3-restricted-next-20261001/nbd-load/guest.log,340,field,name,ebpfos_softirq_provider
-m3-restricted-next-20261001/nbd-load/guest.log,340,field,type,17
 m3-restricted-next-20261001/nbd-load/guest.log,342,observation,text,libbpf: BTF loading error: -EINVAL
 m3-restricted-next-20261001/nbd-load/guest.log,368,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-m3-restricted-next-20261001/nbd-load/guest.log,370,observation,text,M3_RESTRICTED_FD name=ebpfos_softirq_provider fd=3
-m3-restricted-next-20261001/nbd-load/guest.log,370,field,name,ebpfos_softirq_provider
-m3-restricted-next-20261001/nbd-load/guest.log,370,field,fd,3
 m3-restricted-next-20261001/nbd-load/guest.log,372,observation,text,M3_RESTRICTED_LOAD_PASS programs=1
 m3-restricted-next-20261001/nbd-load/guest.log,372,field,programs,1
-m3-restricted-next-20261001/nbd-load/guest.log,376,observation,text,M3_RESTRICTED_GUEST_RC=0
-m3-restricted-next-20261001/nbd-load/guest.log,376,field,M3_RESTRICTED_GUEST_RC,0
 m3-restricted-next-20261001/nbd-load/provider-build.log,1,observation,text,context=softirq imports=0 rejected=0
 m3-restricted-next-20261001/nbd-load/provider-build.log,1,field,context,softirq
 m3-restricted-next-20261001/nbd-load/provider-build.log,1,field,imports,0
@@ -67,10 +40,6 @@ m3-restricted-next-20261001/nbd-load/provider-build.log,1,field,rejected,0
 m3-restricted-next-20261001/nbd-load/provider/layout.tsv,0,table,rows_excluding_header,1
 m3-restricted-next-20261001/nbd-load/provider/layout.tsv,1,table_row,columns,"{""command"": ""nbd_cmd"", ""size"": ""48"", ""status_offset"": ""28"", ""timer_offset"": """"}"
 m3-restricted-next-20261001/nbd-load/provider/capabilities.tsv,0,table,rows_excluding_header,0
-m3-restricted-next-20261001/nbd-load/provider/frontend.log,1,observation,text,compile_exit=0 source=drivers/block/nbd.c out=/workspaces/repository/results/m3-restricted-next-20261001/nbd-load/provider/source
-m3-restricted-next-20261001/nbd-load/provider/frontend.log,1,field,compile_exit,0
-m3-restricted-next-20261001/nbd-load/provider/frontend.log,1,field,source,drivers/block/nbd.c
-m3-restricted-next-20261001/nbd-load/provider/frontend.log,1,field,out,/workspaces/repository/results/m3-restricted-next-20261001/nbd-load/provider/source
 m3-restricted-next-20261001/nbd-load/provider/imports-softirq.tsv,0,table,rows_excluding_header,0
 m3-restricted-next-20261001/inventory/drivers/char/virtio_console/sources/drivers/char/virtio_console/command.txt,1,observation,text,"clang -nostdinc -I/workspaces/repository/kernel/arch/x86/include -I./arch/x86/include/generated -I/workspaces/repository/kernel/include -I./include -I/workspaces/repository/kernel/arch/x86/include/uapi -I./arch/x86/include/generated/uapi -I/workspaces/repository/kernel/include/uapi -I./include/generated/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -include /workspaces/repository/kernel/include/linux/compiler_types.h -D__KERNEL__ --target=x86_64-linux-gnu -fintegrated-as -Werror=unknown-warning-option -Werror=ignored-optimization-argument -Werror=option-ignored -Werror=unused-command-line-argument -fmacro-prefix-map=/workspaces/repository/kernel/= -Werror -fshort-wchar -funsigned-char -fno-common -fno-PIE -fno-strict-aliasing -std=gnu11 -fms-extensions -Wno-gnu -Wno-microsoft-anon-tag -mno-sse -mno-mmx -mno-sse2 -mno-3dnow -mno-avx -mno-sse4a -fcf-protection=branch -fno-jump-tables -m64 -falign-loops=1 -mno-80387 -mno-fp-ret-in-387 -mstack-alignment=8 -mskip-rax-setup -march=x86-64 -mtune=generic -mno-red-zone -mcmodel=kernel -mstack-protector-guard-reg=gs -mstack-protector-guard-symbol=__ref_stack_chk_guard -Wno-sign-compare -fno-asynchronous-unwind-tables -mretpoline-external-thunk -mindirect-branch-cs-prefix -mfunction-return=thunk-extern -fpatchable-function-entry=16,16 -fno-delete-null-pointer-checks -O2 -fstack-protector-strong -fomit-frame-pointer -ftrivial-auto-var-init=zero -fno-stack-clash-protection -falign-functions=16 -fstrict-flex-arrays=3 -fno-strict-overflow -fno-stack-check -fno-builtin-wcslen -Wall -Wextra -Wundef -Werror=implicit-function-declaration -Werror=implicit-int -Werror=return-type -Werror=strict-prototypes -Wno-format-security -Wno-trigraphs -Wno-frame-address -Wno-address-of-packed-member -Wmissing-declarations -Wmissing-prototypes -Wframe-larger-than=2048 -Wno-format-overflow-non-kprintf -Wno-format-truncation-non-kprintf -Wno-type-limits -Wno-pointer-sign -Wcast-function-type -Wimplicit-fallthrough -Werror=date-time -Werror=incompatible-pointer-types -Wenum-conversion -Wunused -Wno-unused-but-set-variable -Wno-unused-const-variable -Wno-format-overflow -Wno-override-init -Wno-pointer-to-enum-cast -Wno-tautological-constant-out-of-range-compare -Wno-unaligned-access -Wno-enum-compare-conditional -Wno-missing-field-initializers -Wno-shift-negative-value -Wno-enum-enum-conversion -Wno-sign-compare -Wno-unused-parameter -g -I/workspaces/repository/kernel/drivers/char -Idrivers/char '-DKBUILD_MODFILE=""drivers/char/virtio_console""' '-DKBUILD_BASENAME=""virtio_console""' '-DKBUILD_MODNAME=""virtio_console""' -D__KBUILD_MODNAME=virtio_console -o /workspaces/repository/results/m3-restricted-next-20261001/inventory/drivers/char/virtio_console/sources/drivers/char/virtio_console/source.ll /workspaces/repository/kernel/drivers/char/virtio_console.c -S -emit-llvm"
 m3-restricted-next-20261001/inventory/drivers/char/virtio_console/sources/drivers/char/virtio_console/command.txt,1,field,target,x86_64-linux-gnu
@@ -324,91 +293,6 @@ m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net
 m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/command.txt,1,field,DKBUILD_MODNAME,"""virtio_net"""
 m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/command.txt,1,field,D__KBUILD_MODNAME,virtio_net
 m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,0,limitation,table,truncated preview; not a complete table
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,4,observation,text,module_asm	LnByZXZpb3VzCQkJCQk=			<module>	1	module
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,5,observation,text,asm	dHpjbnQgJDEsJDA=	PXIscix+e2RpcmZsYWd9LH57ZnBzcn0sfntmbGFnc30=	aTY0IChpNjQp	virtnet_set_affinity	0	call
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,6,observation,text,asm	LnB1c2hzZWN0aW9uIC5zbXBfbG9ja3MsImEiCi5iYWxpZ24gNAoubG9uZyA2NzFmIC0gLgoucG9wc2VjdGlvbgo2NzE6Cglsb2NrICBidHNxICAkMSwkMA==	Km0sSXIsfnttZW1vcnl9LH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==	dm9pZCAocHRyLCBpNjQp	virtnet_set_affinity	1	call
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,6,field,LnB1c2hzZWN0aW9uIC5zbXBfbG9ja3MsImEiCi5iYWxpZ24gNAoubG9uZyA2NzFmIC0gLgoucG9wc2VjdGlvbgo2NzE6Cglsb2NrICBidHNxICAkMSwkMA,=
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,6,field,e2ZsYWdzfQ,=
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,7,observation,text,asm	dHpjbnQgJDEsJDA=	PXIscix+e2RpcmZsYWd9LH57ZnBzcn0sfntmbGFnc30=	aTY0IChpNjQp	virtnet_set_affinity	0	call
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,8,observation,text,asm	NzIzOiBub3AKCS5wdXNoc2VjdGlvbiAuZGlzY2FyZC5hbm5vdGF0ZV9pbnNuLCAiTSIsIEBwcm9nYml0cywgODsgLmxvbmcgNzIzYiAtIC4sIDM7IC5wb3BzZWN0aW9u	aSx+e2RpcmZsYWd9LH57ZnBzcn0sfntmbGFnc30=	dm9pZCAoaTMyKQ==	virtnet_probe	1	call
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,8,field,dm9pZCAoaTMyKQ,=
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,9,observation,text,asm	MToJIHVkMiAKLnB1c2hzZWN0aW9uIF9fYnVnX3RhYmxlLCJhdyIKCTkxMjogLnB1c2hzZWN0aW9uIC5kaXNjYXJkLmFubm90YXRlX2RhdGEsICJNIiwgQHByb2diaXRzLCA4OyAubG9uZyA5MTJiIC0gLiwgMTsgLnBvcHNlY3Rpb24KCTI6CgkJLmxvbmcgMWIgLSAuCSMgYnVnX2VudHJ5OjpidWdfYWRkcgoJLmxvbmcgJHswOmN9IC0gLgkjIGJ1Z19lbnRyeTo6Zm9ybWF0CgkubG9uZyAkezE6Y30gLSAuCSMgYnVnX2VudHJ5OjpmaWxlCgkud29yZCAkezI6Y30JIyBidWdfZW50cnk6OmxpbmUKCS53b3JkICR7MzpjfQkjIGJ1Z19lbnRyeTo6ZmxhZ3MKCS5vcmcgMmIgKyAkezQ6Y30KLnBvcHNlY3Rpb24KLnB1c2hzZWN0aW9uIC5kaXNjYXJkLmFubm90YXRlX2luc24sICJNIiwgQHByb2diaXRzLCA4OyAubG9uZyAxYiAtIC4sIDg7IC5wb3BzZWN0aW9u	aSxpLGksaSxpLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==	dm9pZCAocHRyLCBwdHIsIGkzMiwgaTMyLCBpNjQp	virtnet_probe	1	call
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,9,field,e2ZsYWdzfQ,=
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,10,observation,text,asm	NzI0OiBub3AKCS5wdXNoc2VjdGlvbiAuZGlzY2FyZC5hbm5vdGF0ZV9pbnNuLCAiTSIsIEBwcm9nYml0cywgODsgLmxvbmcgNzI0YiAtIC4sIDQ7IC5wb3BzZWN0aW9u	aSx+e2RpcmZsYWd9LH57ZnBzcn0sfntmbGFnc30=	dm9pZCAoaTMyKQ==	virtnet_probe	1	call
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,10,field,dm9pZCAoaTMyKQ,=
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,11,observation,text,asm	LnB1c2hzZWN0aW9uIC5zbXBfbG9ja3MsImEiCi5iYWxpZ24gNAoubG9uZyA2NzFmIC0gLgoucG9wc2VjdGlvbgo2NzE6Cglsb2NrICBidHNxICAkMSwkMA==	Km0sSXIsfnttZW1vcnl9LH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==	dm9pZCAocHRyLCBpNjQp	virtnet_probe	1	call
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,11,field,LnB1c2hzZWN0aW9uIC5zbXBfbG9ja3MsImEiCi5iYWxpZ24gNAoubG9uZyA2NzFmIC0gLgoucG9wc2VjdGlvbgo2NzE6Cglsb2NrICBidHNxICAkMSwkMA,=
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,11,field,e2ZsYWdzfQ,=
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,12,observation,text,asm	OTM2OiBub3AKCS5wdXNoc2VjdGlvbiAuZGlzY2FyZC5hbm5vdGF0ZV9pbnNuLCAiTSIsIEBwcm9nYml0cywgODsgLmxvbmcgOTM2YiAtIC4sIDM7IC5wb3BzZWN0aW9u	aSx+e2RpcmZsYWd9LH57ZnBzcn0sfntmbGFnc30=	dm9pZCAoaTMyKQ==	virtnet_restore	1	call
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,12,field,dm9pZCAoaTMyKQ,=
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,13,observation,text,asm	MToJIHVkMiAKLnB1c2hzZWN0aW9uIF9fYnVnX3RhYmxlLCJhdyIKCTkxMjogLnB1c2hzZWN0aW9uIC5kaXNjYXJkLmFubm90YXRlX2RhdGEsICJNIiwgQHByb2diaXRzLCA4OyAubG9uZyA5MTJiIC0gLiwgMTsgLnBvcHNlY3Rpb24KCTI6CgkJLmxvbmcgMWIgLSAuCSMgYnVnX2VudHJ5OjpidWdfYWRkcgoJLmxvbmcgJHswOmN9IC0gLgkjIGJ1Z19lbnRyeTo6Zm9ybWF0CgkubG9uZyAkezE6Y30gLSAuCSMgYnVnX2VudHJ5OjpmaWxlCgkud29yZCAkezI6Y30JIyBidWdfZW50cnk6OmxpbmUKCS53b3JkICR7MzpjfQkjIGJ1Z19lbnRyeTo6ZmxhZ3MKCS5vcmcgMmIgKyAkezQ6Y30KLnBvcHNlY3Rpb24KLnB1c2hzZWN0aW9uIC5kaXNjYXJkLmFubm90YXRlX2luc24sICJNIiwgQHByb2diaXRzLCA4OyAubG9uZyAxYiAtIC4sIDg7IC5wb3BzZWN0aW9u	aSxpLGksaSxpLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==	dm9pZCAocHRyLCBwdHIsIGkzMiwgaTMyLCBpNjQp	virtnet_restore	1	call
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,13,field,e2ZsYWdzfQ,=
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,14,observation,text,asm	OTM3OiBub3AKCS5wdXNoc2VjdGlvbiAuZGlzY2FyZC5hbm5vdGF0ZV9pbnNuLCAiTSIsIEBwcm9nYml0cywgODsgLmxvbmcgOTM3YiAtIC4sIDQ7IC5wb3BzZWN0aW9u	aSx+e2RpcmZsYWd9LH57ZnBzcn0sfntmbGFnc30=	dm9pZCAoaTMyKQ==	virtnet_restore	1	call
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,14,field,dm9pZCAoaTMyKQ,=
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,16,observation,text,asm	YWRkbCAkMSwgJWdzOiQw	PSptLHJpLCptLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==	dm9pZCAocHRyLCBpMzIsIHB0cik=	virtnet_restore	0	call
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,16,field,e2ZsYWdzfQ,=
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,17,observation,text,asm		fnttZW1vcnl9LH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==	dm9pZCAoKQ==	virtnet_restore	1	call
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,17,field,e2ZsYWdzfQ,=
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,17,field,dm9pZCAoKQ,=
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,19,observation,text,asm	YWRkbCAkMSwgJWdzOiQw	PSptLHJpLCptLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==	dm9pZCAocHRyLCBpMzIsIHB0cik=	virtnet_rx_mode_work	0	call
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,19,field,e2ZsYWdzfQ,=
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,20,observation,text,asm		fnttZW1vcnl9LH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==	dm9pZCAoKQ==	virtnet_rx_mode_work	1	call
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,20,field,e2ZsYWdzfQ,=
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,20,field,dm9pZCAoKQ,=
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,21,observation,text,asm	NTMwOiBub3AKCS5wdXNoc2VjdGlvbiAuZGlzY2FyZC5hbm5vdGF0ZV9pbnNuLCAiTSIsIEBwcm9nYml0cywgODsgLmxvbmcgNTMwYiAtIC4sIDM7IC5wb3BzZWN0aW9u	aSx+e2RpcmZsYWd9LH57ZnBzcn0sfntmbGFnc30=	dm9pZCAoaTMyKQ==	virtnet_rx_mode_work	1	call
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,21,field,dm9pZCAoaTMyKQ,=
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,22,observation,text,asm	MToJIHVkMiAKLnB1c2hzZWN0aW9uIF9fYnVnX3RhYmxlLCJhdyIKCTkxMjogLnB1c2hzZWN0aW9uIC5kaXNjYXJkLmFubm90YXRlX2RhdGEsICJNIiwgQHByb2diaXRzLCA4OyAubG9uZyA5MTJiIC0gLiwgMTsgLnBvcHNlY3Rpb24KCTI6CgkJLmxvbmcgMWIgLSAuCSMgYnVnX2VudHJ5OjpidWdfYWRkcgoJLmxvbmcgJHswOmN9IC0gLgkjIGJ1Z19lbnRyeTo6Zm9ybWF0CgkubG9uZyAkezE6Y30gLSAuCSMgYnVnX2VudHJ5OjpmaWxlCgkud29yZCAkezI6Y30JIyBidWdfZW50cnk6OmxpbmUKCS53b3JkICR7MzpjfQkjIGJ1Z19lbnRyeTo6ZmxhZ3MKCS5vcmcgMmIgKyAkezQ6Y30KLnBvcHNlY3Rpb24K	aSxpLGksaSxpLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==	dm9pZCAocHRyLCBwdHIsIGkzMiwgaTMyLCBpNjQp	virtnet_rx_mode_work	1	call
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,22,field,e2ZsYWdzfQ,=
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,23,observation,text,asm	NTMwOiBub3AKCS5wdXNoc2VjdGlvbiAuZGlzY2FyZC5hbm5vdGF0ZV9pbnNuLCAiTSIsIEBwcm9nYml0cywgODsgLmxvbmcgNTMwYiAtIC4sIDM7IC5wb3BzZWN0aW9u	aSx+e2RpcmZsYWd9LH57ZnBzcn0sfntmbGFnc30=	dm9pZCAoaTMyKQ==	virtnet_rx_mode_work	1	call
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,23,field,dm9pZCAoaTMyKQ,=
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,24,observation,text,asm	MToJIHVkMiAKLnB1c2hzZWN0aW9uIF9fYnVnX3RhYmxlLCJhdyIKCTkxMjogLnB1c2hzZWN0aW9uIC5kaXNjYXJkLmFubm90YXRlX2RhdGEsICJNIiwgQHByb2diaXRzLCA4OyAubG9uZyA5MTJiIC0gLiwgMTsgLnBvcHNlY3Rpb24KCTI6CgkJLmxvbmcgMWIgLSAuCSMgYnVnX2VudHJ5OjpidWdfYWRkcgoJLmxvbmcgJHswOmN9IC0gLgkjIGJ1Z19lbnRyeTo6Zm9ybWF0CgkubG9uZyAkezE6Y30gLSAuCSMgYnVnX2VudHJ5OjpmaWxlCgkud29yZCAkezI6Y30JIyBidWdfZW50cnk6OmxpbmUKCS53b3JkICR7MzpjfQkjIGJ1Z19lbnRyeTo6ZmxhZ3MKCS5vcmcgMmIgKyAkezQ6Y30KLnBvcHNlY3Rpb24K	aSxpLGksaSxpLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==	dm9pZCAocHRyLCBwdHIsIGkzMiwgaTMyLCBpNjQp	virtnet_rx_mode_work	1	call
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,24,field,e2ZsYWdzfQ,=
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,25,observation,text,asm	LnB1c2hzZWN0aW9uIC5zbXBfbG9ja3MsImEiCi5iYWxpZ24gNAoubG9uZyA2NzFmIC0gLgoucG9wc2VjdGlvbgo2NzE6Cglsb2NrIG9yYiAkezE6Yn0sJDA=	PSptLGlxLCptLH57bWVtb3J5fSx+e2RpcmZsYWd9LH57ZnBzcn0sfntmbGFnc30=	dm9pZCAocHRyLCBpMzIsIHB0cik=	init_vqs	1	call
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,26,observation,text,asm	OTM2OiBub3AKCS5wdXNoc2VjdGlvbiAuZGlzY2FyZC5hbm5vdGF0ZV9pbnNuLCAiTSIsIEBwcm9nYml0cywgODsgLmxvbmcgOTM2YiAtIC4sIDM7IC5wb3BzZWN0aW9u	aSx+e2RpcmZsYWd9LH57ZnBzcn0sfntmbGFnc30=	dm9pZCAoaTMyKQ==	virtio_device_ready	1	call
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,26,field,dm9pZCAoaTMyKQ,=
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,29,observation,text,wOmN9IC0gLgkjIGJ1Z19lbnRyeTo6Zm9ybWF0CgkubG9uZyAkezE6Y30gLSAuCSMgYnVnX2VudHJ5OjpmaWxlCgkud29yZCAkezI6Y30JIyBidWdfZW50cnk6OmxpbmUKCS53b3JkICR7MzpjfQkjIGJ1Z19lbnRyeTo6ZmxhZ3MKCS5vcmcgMmIgKyAkezQ6Y30KLnBvcHNlY3Rpb24KLnB1c2hzZWN0aW9uIC5kaXNjYXJkLmFubm90YXRlX2luc24sICJNIiwgQHByb2diaXRzLCA4OyAubG9uZyAxYiAtIC4sIDg7IC5wb3BzZWN0aW9u	aSxpLGksaSxpLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==	dm9pZCAocHRyLCBwdHIsIGkzMiwgaTMyLCBpNjQp	xdp_linearize_page	1	call
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,29,field,e2ZsYWdzfQ,=
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,30,observation,text,asm	MTE0NTogbm9wCgkucHVzaHNlY3Rpb24gLmRpc2NhcmQuYW5ub3RhdGVfaW5zbiwgIk0iLCBAcHJvZ2JpdHMsIDg7IC5sb25nIDExNDViIC0gLiwgNDsgLnBvcHNlY3Rpb24=	aSx+e2RpcmZsYWd9LH57ZnBzcn0sfntmbGFnc30=	dm9pZCAoaTMyKQ==	xdp_linearize_page	1	call
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,30,field,dm9pZCAoaTMyKQ,=
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,31,observation,text,asm	LnB1c2hzZWN0aW9uIC5zbXBfbG9ja3MsImEiCi5iYWxpZ24gNAoubG9uZyA2NzFmIC0gLgoucG9wc2VjdGlvbgo2NzE6Cglsb2NrIHhhZGRxICR7MDpxfSwgJDE=	PXIsPSptLDAsKm0sfnttZW1vcnl9LH57Y2N9LH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==	aTY0IChwdHIsIGk2NCwgcHRyKQ==	xdp_linearize_page	1	call
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,31,field,e2ZsYWdzfQ,=
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,31,field,aTY0IChwdHIsIGk2NCwgcHRyKQ,=
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,32,observation,text,asm	MTE0NDogbm9wCgkucHVzaHNlY3Rpb24gLmRpc2NhcmQuYW5ub3RhdGVfaW5zbiwgIk0iLCBAcHJvZ2JpdHMsIDg7IC5sb25nIDExNDRiIC0gLiwgMzsgLnBvcHNlY3Rpb24=	aSx+e2RpcmZsYWd9LH57ZnBzcn0sfntmbGFnc30=	dm9pZCAoaTMyKQ==	xdp_linearize_page	1	call
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,32,field,dm9pZCAoaTMyKQ,=
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,33,observation,text,asm	MToJIHVkMiAKLnB1c2hzZWN0aW9uIF9fYnVnX3RhYmxlLCJhdyIKCTkxMjogLnB1c2hzZWN0aW9uIC5kaXNjYXJkLmFubm90YXRlX2RhdGEsICJNIiwgQHByb2diaXRzLCA4OyAubG9uZyA5MTJiIC0gLiwgMTsgLnBvcHNlY3Rpb24KCTI6CgkJLmxvbmcgMWIgLSAuCSMgYnVnX2VudHJ5OjpidWdfYWRkcgoJLmxvbmcgJHswOmN9IC0gLgkjIGJ1Z19lbnRyeTo6Zm9ybWF0CgkubG9uZyAkezE6Y30gLSAuCSMgYnVnX2VudHJ5OjpmaWxlCgkud29yZCAkezI6Y30JIyBidWdfZW50cnk6OmxpbmUKCS53b3JkICR7MzpjfQkjIGJ1Z19lbnRyeTo6ZmxhZ3MKCS5vcmcgMmIgKyAkezQ6Y30KLnBvcHNlY3Rpb24KLnB1c2hzZWN0aW9uIC5kaXNjYXJkLmFubm90YXRlX2luc24sICJNIiwgQHByb2diaXRzLCA4OyAubG9uZyAxYiAtIC4sIDg7IC5wb3BzZWN0aW9u	aSxpLGksaSxpLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==	dm9pZCAocHRyLCBwdHIsIGkzMiwgaTMyLCBpNjQp	xdp_linearize_page	1	call
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,33,field,e2ZsYWdzfQ,=
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,34,observation,text,asm	MTE0NTogbm9wCgkucHVzaHNlY3Rpb24gLmRpc2NhcmQuYW5ub3RhdGVfaW5zbiwgIk0iLCBAcHJvZ2JpdHMsIDg7IC5sb25nIDExNDViIC0gLiwgNDsgLnBvcHNlY3Rpb24=	aSx+e2RpcmZsYWd9LH57ZnBzcn0sfntmbGFnc30=	dm9pZCAoaTMyKQ==	xdp_linearize_page	1	call
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,34,field,dm9pZCAoaTMyKQ,=
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,35,observation,text,asm	IGluY3EgJDA=	PSptLCptLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==	dm9pZCAocHRyLCBwdHIp	receive_small_xdp	1	call
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,35,field,e2ZsYWdzfQ,=
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,36,observation,text,asm	IGluY3EgJDA=	PSptLCptLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==	dm9pZCAocHRyLCBwdHIp	receive_small_xdp	1	call
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,36,field,e2ZsYWdzfQ,=
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,37,observation,text,asm	LnB1c2hzZWN0aW9uIC5zbXBfbG9ja3MsImEiCi5iYWxpZ24gNAoubG9uZyA2NzFmIC0gLgoucG9wc2VjdGlvbgo2NzE6Cglsb2NrIHhhZGRxICR7MDpxfSwgJDE=	PXIsPSptLDAsKm0sfnttZW1vcnl9LH57Y2N9LH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==	aTY0IChwdHIsIGk2NCwgcHRyKQ==	receive_small_xdp	1	call
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,37,field,e2ZsYWdzfQ,=
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,37,field,aTY0IChwdHIsIGk2NCwgcHRyKQ,=
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,38,observation,text,asm	MTE0NDogbm9wCgkucHVzaHNlY3Rpb24gLmRpc2NhcmQuYW5ub3RhdGVfaW5zbiwgIk0iLCBAcHJvZ2JpdHMsIDg7IC5sb25nIDExNDRiIC0gLiwgMzsgLnBvcHNlY3Rpb24=	aSx+e2RpcmZsYWd9LH57ZnBzcn0sfntmbGFnc30=	dm9pZCAoaTMyKQ==	receive_small_xdp	1	call
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,38,field,dm9pZCAoaTMyKQ,=
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,39,observation,text,asm	MToJIHVkMiAKLnB1c2hzZWN0aW9uIF9fYnVnX3RhYmxlLCJhdyIKCTkxMjogLnB1c2hzZWN0aW9uIC5kaXNjYXJkLmFubm90YXRlX2RhdGEsICJNIiwgQHByb2diaXRzLCA4OyAubG9uZyA5MTJiIC0gLiwgMTsgLnBvcHNlY3Rpb24KCTI6CgkJLmxvbmcgMWIgLSAuCSMgYnVnX2VudHJ5OjpidWdfYWRkcgoJLmxvbmcgJHswOmN9IC0gLgkjIGJ1Z19lbnRyeTo6Zm9ybWF0CgkubG9uZyAkezE6Y30gLSAuCSMgYnVnX2VudHJ5OjpmaWxlCgkud29yZCAkezI6Y30JIyBidWdfZW50cnk6OmxpbmUKCS53b3JkICR7MzpjfQkjIGJ1Z19lbnRyeTo6ZmxhZ3MKCS5vcmcgMmIgKyAkezQ6Y30KLnBvcHNlY3Rpb24KLnB1c2hzZWN0aW9uIC5kaXNjYXJkLmFubm90YXRlX2luc24sICJNIiwgQHByb2diaXRzLCA4OyAubG9uZyAxYiAtIC4sIDg7IC5wb3BzZWN0aW9u	aSxpLGksaSxpLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==	dm9pZCAocHRyLCBwdHIsIGkzMiwgaTMyLCBpNjQp	receive_small_xdp	1	call
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,39,field,e2ZsYWdzfQ,=
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,40,observation,text,asm	MTE0NTogbm9wCgkucHVzaHNlY3Rpb24gLmRpc2NhcmQuYW5ub3RhdGVfaW5zbiwgIk0iLCBAcHJvZ2JpdHMsIDg7IC5sb25nIDExNDViIC0gLiwgNDsgLnBvcHNlY3Rpb24=	aSx+e2RpcmZsYWd9LH57ZnBzcn0sfntmbGFnc30=	dm9pZCAoaTMyKQ==	receive_small_xdp	1	call
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,40,field,dm9pZCAoaTMyKQ,=
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,41,observation,text,asm	IGluY3EgJDA=	PSptLCptLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==	dm9pZCAocHRyLCBwdHIp	skb_xmit_done	1	call
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,41,field,e2ZsYWdzfQ,=
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,42,observation,text,asm	MTE0Mjogbm9wCgkucHVzaHNlY3Rpb24gLmRpc2NhcmQuYW5ub3RhdGVfaW5zbiwgIk0iLCBAcHJvZ2JpdHMsIDg7IC5sb25nIDExNDJiIC0gLiwgMzsgLnBvcHNlY3Rpb24=	aSx+e2RpcmZsYWd9LH57ZnBzcn0sfntmbGFnc30=	dm9pZCAoaTMyKQ==	mergeable_rx_buffer_size_show	1	call
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,42,field,dm9pZCAoaTMyKQ,=
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,43,observation,text,asm	MToJIHVkMiAKLnB1c2hzZWN0aW9uIF9fYnVnX3RhYmxlLCJhdyIKCTkxMjogLnB1c2hzZWN0aW9uIC5kaXNjYXJkLmFubm90YXRlX2RhdGEsICJNIiwgQHByb2diaXRzLCA4OyAubG9uZyA5MTJiIC0gLiwgMTsgLnBvcHNlY3Rpb24KCTI6CgkJLmxvbmcgMWIgLSAuCSMgYnVnX2VudHJ5OjpidWdfYWRkcgoJLmxvbmcgJHswOmN9IC0gLgkjIGJ1Z19lbnRyeTo6Zm9ybWF0CgkubG9uZyAkezE6Y30gLSAuCSMgYnVnX2VudHJ5OjpmaWxlCgkud29yZCAkezI6Y30JIyBidWdfZW50cnk6OmxpbmUKCS53b3JkICR7MzpjfQkjIGJ1Z19lbnRyeTo6ZmxhZ3MKCS5vcmcgMmIgKyAkezQ6Y30KLnBvcHNlY3Rpb24K	aSxpLGksaSxpLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==	dm9pZCAocHRyLCBwdHIsIGkzMiwgaTMyLCBpNjQp	mergeable_rx_buffer_size_show	1	call
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,43,field,e2ZsYWdzfQ,=
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,44,observation,text,asm	MTIzMzogbm9wCgkucHVzaHNlY3Rpb24gLmRpc2NhcmQuYW5ub3RhdGVfaW5zbiwgIk0iLCBAcHJvZ2JpdHMsIDg7IC5sb25nIDEyMzNiIC0gLiwgMzsgLnBvcHNlY3Rpb24=	aSx+e2RpcmZsYWd9LH57ZnBzcn0sfntmbGFnc30=	dm9pZCAoaTMyKQ==	mergeable_rx_buffer_size_show	1	call
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,44,field,dm9pZCAoaTMyKQ,=
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,45,observation,text,asm	MToJIHVkMiAKLnB1c2hzZWN0aW9uIF9fYnVnX3RhYmxlLCJhdyIKCTkxMjogLnB1c2hzZWN0aW9uIC5kaXNjYXJkLmFubm90YXRlX2RhdGEsICJNIiwgQHByb2diaXRzLCA4OyAubG9uZyA5MTJiIC0gLiwgMTsgLnBvcHNlY3Rpb24KCTI6CgkJLmxvbmcgMWIgLSAuCSMgYnVnX2VudHJ5OjpidWdfYWRkcgoJLmxvbmcgJHswOmN9IC0gLgkjIGJ1Z19lbnRyeTo6Zm9ybWF0CgkubG9uZyAkezE6Y30gLSAuCSMgYnVnX2VudHJ5OjpmaWxlCgkud29yZCAkezI6Y30JIyBidWdfZW50cnk6OmxpbmUKCS53b3JkICR7MzpjfQkjIGJ1Z19lbnRyeTo6ZmxhZ3MKCS5vcmcgMmIgKyAkezQ6Y30KLnBvcHNlY3Rpb24K	aSxpLGksaSxpLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==	dm9pZCAocHRyLCBwdHIsIGkzMiwgaTMyLCBpNjQp	mergeable_rx_buffer_size_show	1	call
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,45,field,e2ZsYWdzfQ,=
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,46,observation,text,asm	LnB1c2hzZWN0aW9uIC5zbXBfbG9ja3MsImEiCi5iYWxpZ24gNAoubG9uZyA2NzFmIC0gLgoucG9wc2VjdGlvbgo2NzE6Cglsb2NrIGFuZGIgJHsxOmJ9LCQw	PSptLGlxLCptLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==	dm9pZCAocHRyLCBpMzIsIHB0cik=	remove_vq_common	1	call
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,46,field,e2ZsYWdzfQ,=
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,48,observation,text,asm	YWRkbCAkMSwgJWdzOiQw	PSptLHJpLCptLH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==	dm9pZCAocHRyLCBpMzIsIHB0cik=	virtnet_freeze_down	0	call
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,48,field,e2ZsYWdzfQ,=
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,49,observation,text,asm		fnttZW1vcnl9LH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==	dm9pZCAoKQ==	virtnet_freeze_down	1	call
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,49,field,e2ZsYWdzfQ,=
-m3-restricted-next-20261001/inventory/drivers/net/virtio_net/sources/drivers/net/virtio_net/forms.tsv,49,field,dm9pZCAoKQ,=
 m3-restricted-next-20261001/inventory/callbacks.tsv,0,table,rows_excluding_header,12
 m3-restricted-next-20261001/inventory/callbacks.tsv,1,table_row,columns,"{""source"": ""drivers/char/hw_random/virtio-rng.c"", ""callback"": ""random_recv_done"", ""registration"": ""direct"", ""IR_store_sites"": ""1"", ""raw_closure_imports"": ""complete,virtqueue_get_buf"", ""first_boundary"": ""raw closure imports need bindings""}"
 m3-restricted-next-20261001/inventory/callbacks.tsv,2,table_row,columns,"{""source"": ""drivers/char/virtio_console.c"", ""callback"": ""control_intr"", ""registration"": ""store"", ""IR_store_sites"": ""1"", ""raw_closure_imports"": ""queue_work_on,system_percpu_wq"", ""first_boundary"": ""raw closure imports need bindings""}"
@@ -424,38 +308,11 @@ m3-restricted-next-20261001/inventory/callbacks.tsv,11,table_row,columns,"{""sou
 m3-restricted-next-20261001/inventory/callbacks.tsv,12,table_row,columns,"{""source"": ""drivers/scsi/virtio_scsi.c"", ""callback"": ""virtscsi_req_done"", ""registration"": ""store"", ""IR_store_sites"": ""3"", ""raw_closure_imports"": ""_raw_spin_lock_irqsave,_raw_spin_unlock_irqrestore,virtqueue_disable_cb,virtqueue_enable_cb,virtqueue_get_buf,virtscsi_complete_cmd"", ""first_boundary"": ""raw closure imports need bindings""}"
 m3-restricted-next-20261001/nbd-route/route.tsv,0,table,rows_excluding_header,0
 m3-restricted-next-20261001/nullblk-load-final/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00165-g616c847ffa68-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #9 SMP PREEMPT_DYNAMIC Thu Oct  1 19:32:43 UTC 2026"
-m3-restricted-next-20261001/nullblk-load-final/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
-m3-restricted-next-20261001/nullblk-load-final/guest.log,16,field,console,ttyS0
-m3-restricted-next-20261001/nullblk-load-final/guest.log,16,field,init,/init
-m3-restricted-next-20261001/nullblk-load-final/guest.log,16,field,panic,-1
-m3-restricted-next-20261001/nullblk-load-final/guest.log,64,observation,text,[    0.000000] last_pfn = 0x3ffdf max_arch_pfn = 0x400000000
-m3-restricted-next-20261001/nullblk-load-final/guest.log,74,observation,text,[    0.002400] last_pfn = 0x3ffdf max_arch_pfn = 0x400000000
-m3-restricted-next-20261001/nullblk-load-final/guest.log,174,observation,text,[    1.097453] workingset: timestamp_bits=56 (anon: 52) max_order=18 bucket_order=0 (anon: 0)
-m3-restricted-next-20261001/nullblk-load-final/guest.log,174,field,timestamp_bits,56
-m3-restricted-next-20261001/nullblk-load-final/guest.log,174,field,max_order,18
-m3-restricted-next-20261001/nullblk-load-final/guest.log,174,field,bucket_order,0
-m3-restricted-next-20261001/nullblk-load-final/guest.log,204,observation,text,"[    1.147860] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
-m3-restricted-next-20261001/nullblk-load-final/guest.log,292,observation,text,"[    1.301343]   ""trace_clock=local"""
-m3-restricted-next-20261001/nullblk-load-final/guest.log,292,field,trace_clock,"local"""
 m3-restricted-next-20261001/nullblk-load-final/guest.log,334,observation,text,libbpf: Error loading ELF section .BTF.ext: -EINVAL. Ignored and continue.
-m3-restricted-next-20261001/nullblk-load-final/guest.log,338,observation,text,M name=ebpfos_softirq_provider type=17
-m3-restricted-next-20261001/nullblk-load-final/guest.log,338,field,name,ebpfos_softirq_provider
-m3-restricted-next-20261001/nullblk-load-final/guest.log,338,field,type,17
-m3-restricted-next-20261001/nullblk-load-final/guest.log,340,observation,text,M3_RESTRICTED_PROGRAM name=ebpfos_timer_provider type=17
-m3-restricted-next-20261001/nullblk-load-final/guest.log,340,field,name,ebpfos_timer_provider
-m3-restricted-next-20261001/nullblk-load-final/guest.log,340,field,type,17
 m3-restricted-next-20261001/nullblk-load-final/guest.log,342,observation,text,libbpf: BTF loading error: -EINVAL
 m3-restricted-next-20261001/nullblk-load-final/guest.log,368,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-m3-restricted-next-20261001/nullblk-load-final/guest.log,370,observation,text,M3_RESTRICTED_FD name=ebpfos_softirq_provider fd=3
-m3-restricted-next-20261001/nullblk-load-final/guest.log,370,field,name,ebpfos_softirq_provider
-m3-restricted-next-20261001/nullblk-load-final/guest.log,370,field,fd,3
-m3-restricted-next-20261001/nullblk-load-final/guest.log,372,observation,text,M3_RESTRICTED_FD name=ebpfos_timer_provider fd=4
-m3-restricted-next-20261001/nullblk-load-final/guest.log,372,field,name,ebpfos_timer_provider
-m3-restricted-next-20261001/nullblk-load-final/guest.log,372,field,fd,4
 m3-restricted-next-20261001/nullblk-load-final/guest.log,374,observation,text,M3_RESTRICTED_LOAD_PASS programs=2
 m3-restricted-next-20261001/nullblk-load-final/guest.log,374,field,programs,2
-m3-restricted-next-20261001/nullblk-load-final/guest.log,376,observation,text,M3_RESTRICTED_GUEST_RC=0
-m3-restricted-next-20261001/nullblk-load-final/guest.log,376,field,M3_RESTRICTED_GUEST_RC,0
 m3-restricted-next-20261001/nullblk-load-final/provider-build.log,1,observation,text,context=softirq imports=0 rejected=0
 m3-restricted-next-20261001/nullblk-load-final/provider-build.log,1,field,context,softirq
 m3-restricted-next-20261001/nullblk-load-final/provider-build.log,1,field,imports,0
@@ -467,10 +324,6 @@ m3-restricted-next-20261001/nullblk-load-final/provider-build.log,2,field,reject
 m3-restricted-next-20261001/nullblk-load-final/provider/layout.tsv,0,table,rows_excluding_header,1
 m3-restricted-next-20261001/nullblk-load-final/provider/layout.tsv,1,table_row,columns,"{""command"": ""nullb_cmd"", ""size"": ""96"", ""status_offset"": ""0"", ""timer_offset"": ""16""}"
 m3-restricted-next-20261001/nullblk-load-final/provider/capabilities.tsv,0,table,rows_excluding_header,0
-m3-restricted-next-20261001/nullblk-load-final/provider/frontend.log,1,observation,text,compile_exit=0 source=drivers/block/null_blk/main.c out=/workspaces/repository/results/m3-restricted-next-20261001/nullblk-load-final/provider/source
-m3-restricted-next-20261001/nullblk-load-final/provider/frontend.log,1,field,compile_exit,0
-m3-restricted-next-20261001/nullblk-load-final/provider/frontend.log,1,field,source,drivers/block/null_blk/main.c
-m3-restricted-next-20261001/nullblk-load-final/provider/frontend.log,1,field,out,/workspaces/repository/results/m3-restricted-next-20261001/nullblk-load-final/provider/source
 m3-restricted-next-20261001/nullblk-load-final/provider/imports-softirq.tsv,0,table,rows_excluding_header,0
 m3-restricted-next-20261001/nullblk-load-final/provider/imports-timer.tsv,0,table,rows_excluding_header,0
 m3-restricted-next-20261001/nullblk-live/route/route.tsv,0,table,rows_excluding_header,0
@@ -483,190 +336,33 @@ m3-restricted-next-20261001/nullblk-live/provider-build.log,2,field,context,time
 m3-restricted-next-20261001/nullblk-live/provider-build.log,2,field,imports,0
 m3-restricted-next-20261001/nullblk-live/provider-build.log,2,field,rejected,0
 m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00165-g616c847ffa68-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #9 SMP PREEMPT_DYNAMIC Thu Oct  1 19:32:43 UTC 2026"
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,16,field,console,ttyS0
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,16,field,init,/init
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,16,field,panic,-1
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,64,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,74,observation,text,[    0.002368] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,188,observation,text,"[    2.317478] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,276,observation,text,"[    2.577409]   ""trace_clock=local"""
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,276,field,trace_clock,"local"""
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,332,observation,text,M3_RESTRICTED_WORKLOAD phase=native write=4096 read=4096 dd=0
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,332,field,phase,native
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,332,field,write,4096
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,332,field,read,4096
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,332,field,dd,0
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,334,observation,text,M3_RESTRICTED_WORKLOAD phase=fault write=4096 read=4096 dd=0
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,334,field,phase,fault
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,334,field,write,4096
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,334,field,read,4096
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,334,field,dd,0
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,336,observation,text,M3_RESTRICTED_FAULT mode=1 faults=1 active=0 native=5
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,336,field,mode,1
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,336,field,faults,1
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,336,field,active,0
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,336,field,native,5
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,338,observation,text,M3_RESTRICTED_WORKLOAD phase=provider_fault write=4096 read=4096 dd=0
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,338,field,phase,provider_fault
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,338,field,write,4096
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,338,field,read,4096
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,338,field,dd,0
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,340,observation,text,M3_RESTRICTED_PROVIDER_FAULT mode=1 faults=1 active=0 native=5 softirq=0 timer=0
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,340,field,mode,1
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,340,field,faults,1
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,340,field,active,0
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,340,field,native,5
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,340,field,softirq,0
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,340,field,timer,0
 m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,342,observation,text,M3_RESTRICTED_STOCK_VERIFIER_PASS softirq=5 timer=6
 m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,342,field,softirq,5
 m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,342,field,timer,6
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,344,observation,text,M3_RESTRICTED_WORKLOAD phase=attached_native write=4096 read=4096 dd=0
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,344,field,phase,attached_native
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,344,field,write,4096
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,344,field,read,4096
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,344,field,dd,0
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,346,observation,text,M3_RESTRICTED_WORKLOAD phase=component write=4096 read=4096 dd=0
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,346,field,phase,component
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,346,field,write,4096
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,346,field,read,4096
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,346,field,dd,0
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,348,observation,text,M3_RESTRICTED_TAKEOVER mode=1 native=5 softirq=5 timer=0 softirq_context=5 hardirq_context=0 faults=0
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,348,field,mode,1
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,348,field,native,5
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,348,field,softirq,5
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,348,field,timer,0
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,348,field,softirq_context,5
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,348,field,hardirq_context,0
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,348,field,faults,0
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,350,observation,text,M3_RESTRICTED_WORKLOAD phase=return_native write=4096 read=4096 dd=0
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,350,field,phase,return_native
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,350,field,write,4096
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,350,field,read,4096
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,350,field,dd,0
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,352,observation,text,M3_RESTRICTED_RETURN mode=1 native=10
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,352,field,mode,1
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,352,field,native,10
 m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,354,observation,text,M3_RESTRICTED_PASS mode=1
 m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,354,field,mode,1
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,356,observation,text,M3_RESTRICTED_ORACLE_RC=0
-m3-restricted-next-20261001/nullblk-live/mode-1/guest.log,356,field,M3_RESTRICTED_ORACLE_RC,0
 m3-restricted-next-20261001/nullblk-live/provider/layout.tsv,0,table,rows_excluding_header,1
 m3-restricted-next-20261001/nullblk-live/provider/layout.tsv,1,table_row,columns,"{""command"": ""nullb_cmd"", ""size"": ""96"", ""status_offset"": ""0"", ""timer_offset"": ""16""}"
 m3-restricted-next-20261001/nullblk-live/provider/capabilities.tsv,0,table,rows_excluding_header,0
-m3-restricted-next-20261001/nullblk-live/provider/frontend.log,1,observation,text,compile_exit=0 source=drivers/block/null_blk/main.c out=/workspaces/repository/results/m3-restricted-next-20261001/nullblk-live/provider/source
-m3-restricted-next-20261001/nullblk-live/provider/frontend.log,1,field,compile_exit,0
-m3-restricted-next-20261001/nullblk-live/provider/frontend.log,1,field,source,drivers/block/null_blk/main.c
-m3-restricted-next-20261001/nullblk-live/provider/frontend.log,1,field,out,/workspaces/repository/results/m3-restricted-next-20261001/nullblk-live/provider/source
 m3-restricted-next-20261001/nullblk-live/provider/imports-softirq.tsv,0,table,rows_excluding_header,0
 m3-restricted-next-20261001/nullblk-live/provider/imports-timer.tsv,0,table,rows_excluding_header,0
 m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00165-g616c847ffa68-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #9 SMP PREEMPT_DYNAMIC Thu Oct  1 19:32:43 UTC 2026"
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,16,field,console,ttyS0
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,16,field,init,/init
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,16,field,panic,-1
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,64,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,74,observation,text,[    0.002549] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,190,observation,text,"[    2.207222] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,278,observation,text,"[    2.643303]   ""trace_clock=local"""
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,278,field,trace_clock,"local"""
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,332,observation,text,M3_RESTRICTED_WORKLOAD phase=native write=4096 read=4096 dd=0
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,332,field,phase,native
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,332,field,write,4096
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,332,field,read,4096
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,332,field,dd,0
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,334,observation,text,M3_RESTRICTED_WORKLOAD phase=fault write=4096 read=4096 dd=0
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,334,field,phase,fault
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,334,field,write,4096
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,334,field,read,4096
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,334,field,dd,0
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,336,observation,text,M3_RESTRICTED_FAULT mode=2 faults=1 active=0 native=5
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,336,field,mode,2
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,336,field,faults,1
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,336,field,active,0
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,336,field,native,5
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,338,observation,text,M3_RESTRICTED_WORKLOAD phase=provider_fault write=4096 read=4096 dd=0
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,338,field,phase,provider_fault
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,338,field,write,4096
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,338,field,read,4096
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,338,field,dd,0
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,340,observation,text,M3_RESTRICTED_PROVIDER_FAULT mode=2 faults=1 active=0 native=5 softirq=0 timer=0
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,340,field,mode,2
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,340,field,faults,1
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,340,field,active,0
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,340,field,native,5
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,340,field,softirq,0
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,340,field,timer,0
 m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,342,observation,text,M3_RESTRICTED_STOCK_VERIFIER_PASS softirq=5 timer=6
 m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,342,field,softirq,5
 m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,342,field,timer,6
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,344,observation,text,M3_RESTRICTED_WORKLOAD phase=attached_native write=4096 read=4096 dd=0
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,344,field,phase,attached_native
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,344,field,write,4096
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,344,field,read,4096
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,344,field,dd,0
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,346,observation,text,M3_RESTRICTED_WORKLOAD phase=component write=4096 read=4096 dd=0
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,346,field,phase,component
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,346,field,write,4096
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,346,field,read,4096
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,346,field,dd,0
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,348,observation,text,M3_RESTRICTED_TAKEOVER mode=2 native=5 softirq=0 timer=5 softirq_context=0 hardirq_context=5 faults=0
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,348,field,mode,2
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,348,field,native,5
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,348,field,softirq,0
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,348,field,timer,5
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,348,field,softirq_context,0
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,348,field,hardirq_context,5
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,348,field,faults,0
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,350,observation,text,M3_RESTRICTED_WORKLOAD phase=return_native write=4096 read=4096 dd=0
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,350,field,phase,return_native
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,350,field,write,4096
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,350,field,read,4096
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,350,field,dd,0
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,352,observation,text,M3_RESTRICTED_RETURN mode=2 native=10
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,352,field,mode,2
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,352,field,native,10
 m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,354,observation,text,M3_RESTRICTED_PASS mode=2
 m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,354,field,mode,2
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,356,observation,text,M3_RESTRICTED_ORACLE_RC=0
-m3-restricted-next-20261001/nullblk-live/mode-2/guest.log,356,field,M3_RESTRICTED_ORACLE_RC,0
 m3-restricted-next-20261001/nullblk-regression/layout.tsv,0,table,rows_excluding_header,1
 m3-restricted-next-20261001/nullblk-regression/layout.tsv,1,table_row,columns,"{""command"": ""nullb_cmd"", ""size"": ""96"", ""status_offset"": ""0"", ""timer_offset"": ""16""}"
 m3-restricted-next-20261001/nullblk-regression/capabilities.tsv,0,table,rows_excluding_header,0
-m3-restricted-next-20261001/nullblk-regression/frontend.log,1,observation,text,compile_exit=0 source=drivers/block/null_blk/main.c out=/workspaces/repository/results/m3-restricted-next-20261001/nullblk-regression/source
-m3-restricted-next-20261001/nullblk-regression/frontend.log,1,field,compile_exit,0
-m3-restricted-next-20261001/nullblk-regression/frontend.log,1,field,source,drivers/block/null_blk/main.c
-m3-restricted-next-20261001/nullblk-regression/frontend.log,1,field,out,/workspaces/repository/results/m3-restricted-next-20261001/nullblk-regression/source
 m3-restricted-next-20261001/nullblk-regression/imports-softirq.tsv,0,table,rows_excluding_header,0
 m3-restricted-next-20261001/nullblk-regression/imports-timer.tsv,0,table,rows_excluding_header,0
 m3-restricted-next-20261001/nbd-load-final/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00165-g616c847ffa68-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #9 SMP PREEMPT_DYNAMIC Thu Oct  1 19:32:43 UTC 2026"
-m3-restricted-next-20261001/nbd-load-final/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
-m3-restricted-next-20261001/nbd-load-final/guest.log,16,field,console,ttyS0
-m3-restricted-next-20261001/nbd-load-final/guest.log,16,field,init,/init
-m3-restricted-next-20261001/nbd-load-final/guest.log,16,field,panic,-1
-m3-restricted-next-20261001/nbd-load-final/guest.log,64,observation,text,[    0.000000] last_pfn = 0x3ffdf max_arch_pfn = 0x400000000
-m3-restricted-next-20261001/nbd-load-final/guest.log,74,observation,text,[    0.002491] last_pfn = 0x3ffdf max_arch_pfn = 0x400000000
-m3-restricted-next-20261001/nbd-load-final/guest.log,178,observation,text,[    1.307024] workingset: timestamp_bits=56 (anon: 52) max_order=18 bucket_order=0 (anon: 0)
-m3-restricted-next-20261001/nbd-load-final/guest.log,178,field,timestamp_bits,56
-m3-restricted-next-20261001/nbd-load-final/guest.log,178,field,max_order,18
-m3-restricted-next-20261001/nbd-load-final/guest.log,178,field,bucket_order,0
-m3-restricted-next-20261001/nbd-load-final/guest.log,208,observation,text,"[    1.354209] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
-m3-restricted-next-20261001/nbd-load-final/guest.log,296,observation,text,"[    1.497889]   ""trace_clock=local"""
-m3-restricted-next-20261001/nbd-load-final/guest.log,296,field,trace_clock,"local"""
 m3-restricted-next-20261001/nbd-load-final/guest.log,338,observation,text,libbpf: Error loading ELF section .BTF.ext: -EINVAL. Ignored and continue.
-m3-restricted-next-20261001/nbd-load-final/guest.log,342,observation,text,ESTRICTED_PROGRAM name=ebpfos_softirq_provider type=17
-m3-restricted-next-20261001/nbd-load-final/guest.log,342,field,name,ebpfos_softirq_provider
-m3-restricted-next-20261001/nbd-load-final/guest.log,342,field,type,17
 m3-restricted-next-20261001/nbd-load-final/guest.log,344,observation,text,libbpf: BTF loading error: -EINVAL
 m3-restricted-next-20261001/nbd-load-final/guest.log,370,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
-m3-restricted-next-20261001/nbd-load-final/guest.log,372,observation,text,M3_RESTRICTED_FD name=ebpfos_softirq_provider fd=3
-m3-restricted-next-20261001/nbd-load-final/guest.log,372,field,name,ebpfos_softirq_provider
-m3-restricted-next-20261001/nbd-load-final/guest.log,372,field,fd,3
 m3-restricted-next-20261001/nbd-load-final/guest.log,374,observation,text,M3_RESTRICTED_LOAD_PASS programs=1
 m3-restricted-next-20261001/nbd-load-final/guest.log,374,field,programs,1
-m3-restricted-next-20261001/nbd-load-final/guest.log,376,observation,text,M3_RESTRICTED_GUEST_RC=0
-m3-restricted-next-20261001/nbd-load-final/guest.log,376,field,M3_RESTRICTED_GUEST_RC,0
 m3-restricted-next-20261001/nbd-load-final/provider-build.log,1,observation,text,context=softirq imports=0 rejected=0
 m3-restricted-next-20261001/nbd-load-final/provider-build.log,1,field,context,softirq
 m3-restricted-next-20261001/nbd-load-final/provider-build.log,1,field,imports,0
@@ -674,12 +370,4 @@ m3-restricted-next-20261001/nbd-load-final/provider-build.log,1,field,rejected,0
 m3-restricted-next-20261001/nbd-load-final/provider/layout.tsv,0,table,rows_excluding_header,1
 m3-restricted-next-20261001/nbd-load-final/provider/layout.tsv,1,table_row,columns,"{""command"": ""nbd_cmd"", ""size"": ""48"", ""status_offset"": ""28"", ""timer_offset"": """"}"
 m3-restricted-next-20261001/nbd-load-final/provider/capabilities.tsv,0,table,rows_excluding_header,0
-m3-restricted-next-20261001/nbd-load-final/provider/frontend.log,1,observation,text,compile_exit=0 source=drivers/block/nbd.c out=/workspaces/repository/results/m3-restricted-next-20261001/nbd-load-final/provider/source
-m3-restricted-next-20261001/nbd-load-final/provider/frontend.log,1,field,compile_exit,0
-m3-restricted-next-20261001/nbd-load-final/provider/frontend.log,1,field,source,drivers/block/nbd.c
-m3-restricted-next-20261001/nbd-load-final/provider/frontend.log,1,field,out,/workspaces/repository/results/m3-restricted-next-20261001/nbd-load-final/provider/source
 m3-restricted-next-20261001/nbd-load-final/provider/imports-softirq.tsv,0,table,rows_excluding_header,0
-m3-restricted-next-20261001/nbd-front-end.log,1,observation,text,compile_exit=0 source=drivers/block/nbd.c out=/workspaces/repository/results/m3-restricted-next-20261001/nbd
-m3-restricted-next-20261001/nbd-front-end.log,1,field,compile_exit,0
-m3-restricted-next-20261001/nbd-front-end.log,1,field,source,drivers/block/nbd.c
-m3-restricted-next-20261001/nbd-front-end.log,1,field,out,/workspaces/repository/results/m3-restricted-next-20261001/nbd
