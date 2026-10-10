@@ -1,8 +1,8 @@
 # Retained result records
 
-Inventory updated 2026-10-10T13:10:41.498367+00:00. 2876 entries.
+Inventory updated 2026-10-10T13:11:21.842597+00:00. 2876 entries.
 
-Recorded retained storage: 27,733,520,384 allocated bytes (25.829 GiB). Raw storage freed and recorded in this inventory: 56,651,702,272 allocated bytes (52.761 GiB).
+Recorded retained storage: 27,730,509,824 allocated bytes (25.826 GiB). Raw storage freed and recorded in this inventory: 56,654,712,832 allocated bytes (52.764 GiB).
 
 Coverage and remaining evidence limits: [review](REVIEW.md), [totals](review.csv).
 
@@ -2532,7 +2532,7 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | px1-mapping-sleeping-fault-20261010a | 36,864 | 2026-10-10 | PX1: px1-mapping-sleeping-fault-20261010a | [px1-mapping-sleeping-fault-20261010a.md](../../../docs/history/data/px1-mapping-sleeping-fault-20261010a.md) | [px1-mapping-sleeping-fault-20261010a.001.csv](../../../docs/history/data/px1-mapping-sleeping-fault-20261010a.001.csv) | retained directory |
 | px1-mapping-split-owners-20261010a | 45,056 | 2026-10-10 | PX1: px1-mapping-split-owners-20261010a | [px1-mapping-split-owners-20261010a.md](../../../docs/history/data/px1-mapping-split-owners-20261010a.md) | [px1-mapping-split-owners-20261010a.001.csv](../../../docs/history/data/px1-mapping-split-owners-20261010a.001.csv) | retained directory |
 | px1-notifier-sleeping-unregister-20261010a | 8,192 | 2026-10-10 | PX1: px1-notifier-sleeping-unregister-20261010a | [px1-notifier-sleeping-unregister-20261010a.md](../../../docs/history/data/px1-notifier-sleeping-unregister-20261010a.md) | [px1-notifier-sleeping-unregister-20261010a.001.csv](../../../docs/history/data/px1-notifier-sleeping-unregister-20261010a.001.csv) | retained directory |
-| px1-notifier-sleeping-unregister-20261010b | 61,440 | 2026-10-10 | PX1: px1-notifier-sleeping-unregister-20261010b | [px1-notifier-sleeping-unregister-20261010b.md](../../../docs/history/data/px1-notifier-sleeping-unregister-20261010b.md) | [px1-notifier-sleeping-unregister-20261010b.001.csv](../../../docs/history/data/px1-notifier-sleeping-unregister-20261010b.001.csv) | retained directory |
+| px1-notifier-sleeping-unregister-20261010b | 61,440 | 2026-10-10 | PX1: px1-notifier-sleeping-unregister-20261010b | [px1-notifier-sleeping-unregister-20261010b.md](../../../docs/history/data/px1-notifier-sleeping-unregister-20261010b.md) | [px1-notifier-sleeping-unregister-20261010b.001.csv](../../../docs/history/data/px1-notifier-sleeping-unregister-20261010b.001.csv), [px1-notifier-sleeping-unregister-20261010b.cases.csv](../../../docs/history/data/px1-notifier-sleeping-unregister-20261010b.cases.csv) | retained directory |
 | px1-notifier-sleeping-unregister-20261010c | 65,536 | 2026-10-10 | PX1: px1-notifier-sleeping-unregister-20261010c | [px1-notifier-sleeping-unregister-20261010c.md](../../../docs/history/data/px1-notifier-sleeping-unregister-20261010c.md) | [px1-notifier-sleeping-unregister-20261010c.001.csv](../../../docs/history/data/px1-notifier-sleeping-unregister-20261010c.001.csv) | retained directory |
 | px1-notifier-sleeping-unregister-20261010d | 57,344 | 2026-10-10 | PX1: px1-notifier-sleeping-unregister-20261010d | [px1-notifier-sleeping-unregister-20261010d.md](../../../docs/history/data/px1-notifier-sleeping-unregister-20261010d.md) | [px1-notifier-sleeping-unregister-20261010d.001.csv](../../../docs/history/data/px1-notifier-sleeping-unregister-20261010d.001.csv) | retained directory |
 | px1-periodic-timer-count-20261010a | 40,960 | 2026-10-10 | PX1: px1-periodic-timer-count-20261010a | [px1-periodic-timer-count-20261010a.md](../../../docs/history/data/px1-periodic-timer-count-20261010a.md) | [px1-periodic-timer-count-20261010a.001.csv](../../../docs/history/data/px1-periodic-timer-count-20261010a.001.csv) | retained directory |
