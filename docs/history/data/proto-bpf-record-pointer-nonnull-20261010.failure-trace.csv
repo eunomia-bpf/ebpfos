@@ -1,0 +1,9 @@
+entry,line_number,text
+o1_guard_inline,1,Validating inline_record() func#1...
+o1_guard_inline,2,"15: R1=mem_or_null(id=1,sz=24) R10=fp0"
+o1_guard_inline,3,; __attribute__((noinline)) unsigned long RECORD_NAME(const volatile struct Input *record POINTER_CONTRACT) { @ dispatch.c:11
+o1_guard_inline,4,"15: (bf) r3 = r1                      ; R1=mem_or_null(id=1,sz=24) R3=mem_or_null(id=1,sz=24)"
+o1_guard_inline,5,"; unsigned long n = record->count, x = record->seed; @ dispatch.c:12"
+o1_guard_inline,6,16: (79) r1 = *(u64 *)(r3 +0)
+o1_guard_inline,7,R3 invalid mem access 'mem_or_null'
+o1_guard_inline,8,processed 20 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0

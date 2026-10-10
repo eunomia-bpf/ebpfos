@@ -1,0 +1,17 @@
+path,full_bytes,unique_paragraphs
+docs/history/data/lessons-linkage-and-rollback-review-20261010.md,1155,6
+docs/history/data/p-assembly-inputs-20261010.md,1463,9
+docs/history/data/p-core-hubs-20261009.tar.gz.md,2326,8
+docs/history/data/p-linked-constants-20261010.tar.gz.md,2832,7
+docs/history/data/proto-bpf-loop-record-pointer-argument-20261010.md,2009,6
+docs/history/data/px1-drain-nested-admission-20261010a.md,2464,7
+docs/history/data/px1-rollback-counter-copyback-20261010a.md,2952,10
+docs/history/data/px3-adx-independent-carry-flags-20261010-01.md,2108,6
+docs/history/data/px3-inc-dec-carry-consumer-20261010-01.md,1931,6
+docs/history/data/sc-producer-sites-20261010.tar.gz.md,1873,8
+docs/history/data/v-global-address-words-20261009.tar.gz.md,3449,10
+docs/history/data/v-integer-results-20261010.tar.gz.md,2968,10
+docs/history/data/v-nullable-types-20261009.tar.gz.md,2357,6
+docs/history/data/v-read-cursors-20261009.tar.gz.md,2291,4
+docs/history/data/v-record-fragments-20261010.md,1036,5
+docs/history/data/v-return-read-20261009.tar.gz.md,2322,4

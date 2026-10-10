@@ -1,36 +1,15 @@
 # proto-bpf-record-pointer-nonnull-20261010
 
-Recorded 2026-10-10 from `results/proto-bpf-record-pointer-nonnull-20261010`. Run date 2026-10-10 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/proto-bpf-record-pointer-nonnull-20261010/`. Storage, date and raw status are in the [index](INDEX.md).
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is proto bpf record pointer nonnull 20261010. The commands, tables and diagnostics below define the recoverable scope.
+A stock KVM fixture isolates a one-visit dispatcher receiving a `const volatile Input *`: ordinary global, static noinline and global with the stock BTF parameter declaration tag `arg:nonnull`. It uses Clang/LLVM 18.1.3, BPF v3 and Linux 7.1.8 #10 in a one-vCPU guest. Source-valid calls supply a real record address.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+The [admission extract](proto-bpf-record-pointer-nonnull-20261010.admission.csv) shows the ordinary global rejected on independently checked nullable memory, while static and nonnull global admit. The [failure trace](proto-bpf-record-pointer-nonnull-20261010.failure-trace.csv) retains the first memory read and actual nullable state; removing caller loop work exposes this pointer obligation rather than the predecessor's work-budget failure. The [code comparison](proto-bpf-record-pointer-nonnull-20261010.code-comparisons.csv) preserves equal unlinked global dispatcher bytes/relocations and global entry bytes; their entry relocation names agree only after comparison-time symbol substitution. The tag changes metadata, not executable operations. Static optimization removes the physical pointer parameter and reads record zero through global data, while BTF keeps its original debug prototype, so static is a different physical interface.
 
-Observed results (source statements, including failed attempts):
+The [execution extract](proto-bpf-record-pointer-nonnull-20261010.execution.csv) records successful admitted BPF and separate native checks against a single-step oracle at zero/one visits. Runtime selects only targets zero and seven; the other recurrence targets are verified but unexecuted. Saved outputs and unchanged input snapshots agree, with no timing, nullable-call negative, intermediate-write or concurrency claim. Saved errno on a zero return is incidental.
 
-- `proto-bpf-record-pointer-nonnull-20261010/checks.txt.gz`: libbpf: prog 'o1_guard_inline_entry': BPF program load failed: -EACCES
-- `proto-bpf-record-pointer-nonnull-20261010/checks.txt.gz`: libbpf: prog 'o1_guard_inline_entry': failed to load: -EACCES
-- `proto-bpf-record-pointer-nonnull-20261010/parameters.json.gz`: count_widths[0]=64
-- `proto-bpf-record-pointer-nonnull-20261010/parameters.json.gz`: count_widths[1]=64
-- `proto-bpf-record-pointer-nonnull-20261010/parameters.json.gz`: count_widths[2]=64
-- `proto-bpf-record-pointer-nonnull-20261010/btf-functions.csv.gz`: numeric.arg_count.min=1.0
-- `proto-bpf-record-pointer-nonnull-20261010/btf-functions.csv.gz`: numeric.arg_count.max=2.0
-- `proto-bpf-record-pointer-nonnull-20261010/btf-functions.csv.gz`: numeric.arg_count.sum=22.0
+This remains a bounded stock-interface diagnostic, with no generic arbitrary-pointer repair, Linux closure or WK gain. The [owner analysis](../../../experiments/proto/bpf-record-pointer-nonnull/README.md) explains the actual caller contract and optimized signature. No compiler or guest was run in this review.
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+Earlier observation extracts: [proto-bpf-record-pointer-nonnull-20261010.001.csv](proto-bpf-record-pointer-nonnull-20261010.001.csv).
 
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 143 regular files and read 9 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-CSV extracts: [proto-bpf-record-pointer-nonnull-20261010.001.csv](proto-bpf-record-pointer-nonnull-20261010.001.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
