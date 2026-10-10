@@ -1,0 +1,9 @@
+member,line_in_preview,record,key,value
+p-memory-xor-20261010/kernel-build.log,31,repeated_observation,occurrences,4
+p-memory-xor-20261010/kernel-build.log,31,repeated_observation,last_source_line,108
+p-memory-xor-20261010/kernel-build.log,31,observation,text,Error in reading or end of file.
+p-memory-xor-20261010/kernel-build.log,107,observation,text,Enable full Section mismatch analysis (DEBUG_SECTION_MISMATCH) [N/y/?] (NEW)
+p-memory-xor-20261010/kernel-build.log,110,observation,text,Make section mismatch errors non-fatal (SECTION_MISMATCH_WARN_ONLY) [N/y/?] n
+p-memory-xor-20261010:artifact-counts,0,json,regular_files,2
+p-memory-xor-20261010:artifact-counts,0,json,member_bytes,28959
+p-memory-xor-20261010:artifact-counts,0,json,extensions..log,2
