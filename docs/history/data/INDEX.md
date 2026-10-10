@@ -1,8 +1,8 @@
 # Retained result records
 
-Inventory updated 2026-10-10T05:55:56.485830+00:00. 2484 entries.
+Inventory updated 2026-10-10T05:56:44.261254+00:00. 2484 entries.
 
-Recorded raw storage: 61,517,635,584 allocated bytes (57.293 GiB). Freed by this lane: 13,915,742,208 allocated bytes (12.960 GiB).
+Recorded raw storage: 61,517,623,296 allocated bytes (57.293 GiB). Freed by this lane: 13,915,754,496 allocated bytes (12.960 GiB).
 
 One row per top-level results/ entry, oldest named run first. Dates come from names; mtime is used only when a name has no date. Archive mtime can be the compression date. Sizes use allocated bytes without following links; live sizes can change. The CSV also retains file bytes, mtime and committed reference candidates. A reference candidate is not yet a reviewed analysis. Blank analysis/extract cells mean pending review. WK data and link targets are excluded from cleanup. Raw younger than 24 hours is retained. Deleted rows remain in the inventory. CSV pages: [inventory.csv](inventory.csv), [inventory-002.csv](inventory-002.csv).
 
@@ -1874,7 +1874,7 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | p-cmov-kvm-20261009.tar.gz | 188,416 | 2026-10-09 | P: p-cmov-kvm-20261009 | [p-cmov-kvm-20261009.tar.gz.md](../../../docs/history/data/p-cmov-kvm-20261009.tar.gz.md) | [p-cmov-kvm-20261009.tar.gz.001.csv](../../../docs/history/data/p-cmov-kvm-20261009.tar.gz.001.csv) | retained archive |
 | p-cmp-kop-20261009.tar.gz | 2,834,432 | 2026-10-09 | P: p-cmp-kop-20261009 | [p-cmp-kop-20261009.tar.gz.md](../../../docs/history/data/p-cmp-kop-20261009.tar.gz.md) | [p-cmp-kop-20261009.tar.gz.001.csv](../../../docs/history/data/p-cmp-kop-20261009.tar.gz.001.csv), [p-cmp-kop-20261009.tar.gz.002.csv](../../../docs/history/data/p-cmp-kop-20261009.tar.gz.002.csv), [p-cmp-kop-20261009.tar.gz.003.csv](../../../docs/history/data/p-cmp-kop-20261009.tar.gz.003.csv) | retained archive |
 | p-cmp-kop-kvm-20261009.tar.gz | 118,784 | 2026-10-09 | P: p-cmp-kop-kvm-20261009 | [p-cmp-kop-kvm-20261009.tar.gz.md](../../../docs/history/data/p-cmp-kop-kvm-20261009.tar.gz.md) | [p-cmp-kop-kvm-20261009.tar.gz.001.csv](../../../docs/history/data/p-cmp-kop-kvm-20261009.tar.gz.001.csv) | retained archive |
-| p-configured-report-20261009.tar.gz | 12,288 | 2026-10-09 | P: p-configured-report-20261009 | [p-configured-report-20261009.tar.gz.md](../../../docs/history/data/p-configured-report-20261009.tar.gz.md) | [p-configured-report-20261009.tar.gz.001.csv](../../../docs/history/data/p-configured-report-20261009.tar.gz.001.csv) | retained archive |
+| p-configured-report-20261009.tar.gz | 12,288 | 2026-10-09 | P: p-configured-report-20261009 | [p-configured-report-20261009.tar.gz.md](../../../docs/history/data/p-configured-report-20261009.tar.gz.md) | [p-configured-report-20261009.tar.gz.001.csv](../../../docs/history/data/p-configured-report-20261009.tar.gz.001.csv) | deleted after analysis/extract push 45fc7eae |
 | p-constant-calls-20261009.tar.gz | 339,968 | 2026-10-09 | P: p-constant-calls-20261009 | [p-constant-calls-20261009.tar.gz.md](../../../docs/history/data/p-constant-calls-20261009.tar.gz.md) | [p-constant-calls-20261009.tar.gz.001.csv](../../../docs/history/data/p-constant-calls-20261009.tar.gz.001.csv) | retained archive |
 | p-constant-calls-kvm-20261009.tar.gz | 135,168 | 2026-10-09 | P: p-constant-calls-kvm-20261009 | [p-constant-calls-kvm-20261009.tar.gz.md](../../../docs/history/data/p-constant-calls-kvm-20261009.tar.gz.md) | [p-constant-calls-kvm-20261009.tar.gz.001.csv](../../../docs/history/data/p-constant-calls-kvm-20261009.tar.gz.001.csv) | retained archive |
 | p-core-20261009.tar.gz | 9,916,416 | 2026-10-09 | P: p-core-20261009 | [p-core-20261009.tar.gz.md](../../../docs/history/data/p-core-20261009.tar.gz.md) | [p-core-20261009.tar.gz.001.csv](../../../docs/history/data/p-core-20261009.tar.gz.001.csv) | retained archive |
