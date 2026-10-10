@@ -35,6 +35,4 @@ current-image identity. Exact fixture-table comparison also matches
 
 ## Retention
 
-Both unnamed table-schema holds are resolved; the two explicit-header tables also retain source evidence. Raw remains until this analysis
-and every companion CSV are pushed. Earlier positional observations remain
-alongside the named recovery.
+Both unnamed table-schema holds are resolved, and explicit-header tables retain source evidence. Shared cleanup removed raw after this analysis and every companion CSV were pushed (commit `73cfba23`). Original positional observations and named recovery remain linked. The key CSV records retirement; no rerun or additional deletion is claimed.

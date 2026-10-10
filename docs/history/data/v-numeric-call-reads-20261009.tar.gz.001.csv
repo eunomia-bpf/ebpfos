@@ -5204,3 +5204,5 @@ v-numeric-call-reads-20261009/compiler-source/tools/componentizer/whole_kernel/k
 v-numeric-call-reads-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2311].function,__bpf_prog_enter_sleepable
 v-numeric-call-reads-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2311].lowering_status,not_lowered
 v-numeric-call-reads-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2312].function,__bpf_prog_enter_sleepable
+v-numeric-call-reads-20261009.tar.gz,0,retention,freed_allocated_bytes,8503296
+v-numeric-call-reads-20261009.tar.gz,0,retention,deleted_after_pushed_commit,73cfba23143cb4f5579ab5297e5caa4342e1c33f
