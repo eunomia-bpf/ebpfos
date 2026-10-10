@@ -48,6 +48,6 @@ at /workspaces/canonical/20261005-a306306fe/koperation-ids.tsv.
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-Recorded raw evidence: `results/m2-repin-6566-20261005/current/`, `results/m2-repin-a306-20261005/current/flush_tlb_one_user.log`, `results/m2-repin-12cafe-20261005/`, `results/m2-repin-260-20261005.tar.gz`.
+Recorded raw evidence: `results/m2-repin-6566-20261005/current/`, `results/m2-repin-a306-20261005/current/flush_tlb_one_user.log`, `results/m2-repin-12cafe-20261005/`, [results/m2-repin-260-20261005.tar.gz](../../results/m2-repin-260-20261005.tar.gz).
 
 [Full technical record and rounds](../../docs/history/2026-10-10-m2-busybox-set-rounds.md#koperation-id-drift).

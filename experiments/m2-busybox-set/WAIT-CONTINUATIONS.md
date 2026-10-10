@@ -18,6 +18,6 @@ No transitive/indirect suspension proof, live object graph, stack-byte liveness,
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-Recorded raw evidence: `results/m2-wait-liveness-20261007`, `results/m2-bitmap-write-round-20261007.tar.gz`, `results/m2-wait-liveness-20261007.tar.gz`.
+Recorded raw evidence: `results/m2-wait-liveness-20261007`, [results/m2-bitmap-write-round-20261007.tar.gz](../../results/m2-bitmap-write-round-20261007.tar.gz), [results/m2-wait-liveness-20261007.tar.gz](../../results/m2-wait-liveness-20261007.tar.gz).
 
 [Full technical record and rounds](../../docs/history/2026-10-10-m2-busybox-set-rounds.md#wait-continuations).

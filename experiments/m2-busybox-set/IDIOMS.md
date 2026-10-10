@@ -9,6 +9,6 @@ This pre-batch census is frozen. Current coverage is the WK join in [STATUS.md](
 
 Open at that checkpoint: blocking assembly, writes, pointer/type idioms, missing bodies and incomplete callback/static-call target sets. The traced roots `call_timer_fn`, `genius_detect`, `process_timeout` and `rcu_watching_snap_save` remained unmeasured. Whole eBPF boot and BusyBox execution were untested.
 
-Evidence: `results/m2-linear-sha-round-20261007.tar.gz` and `results/m2-closure-census-20261006.tar.gz`. All per-function rows, idiom definitions, scope restrictions, later corrections and native-route history remain in the full record below.
+Evidence: [results/m2-linear-sha-round-20261007.tar.gz](../../results/m2-linear-sha-round-20261007.tar.gz) and [results/m2-closure-census-20261006.tar.gz](../../results/m2-closure-census-20261006.tar.gz). All per-function rows, idiom definitions, scope restrictions, later corrections and native-route history remain in the full record below.
 
 [Full technical record and rounds](../../docs/history/2026-10-10-m2-busybox-set-rounds.md#idioms).
