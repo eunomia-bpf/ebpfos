@@ -29,3 +29,5 @@ Table format revision: 2.
 This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [sc-addressable-effects-20261010.001.csv](sc-addressable-effects-20261010.001.csv), [sc-addressable-effects-20261010.002.csv](sc-addressable-effects-20261010.002.csv), [sc-addressable-effects-20261010.003.csv](sc-addressable-effects-20261010.003.csv), [sc-addressable-effects-20261010.004.csv](sc-addressable-effects-20261010.004.csv).
+
+The SC lane subsequently archived the completed comparison. Its [archive analysis](sc-addressable-effects-20261010.tar.gz.md) and adjacent CSVs include the after measurements and controls; this directory record retains the earlier inspection snapshot. Raw availability is recorded in the inventory.

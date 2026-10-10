@@ -19,6 +19,8 @@ Observed results (source statements, including failed attempts):
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
+This is the completed archive of the [assembly-refusal diagnostics](p-mc-refusals-20261010.md). Its [CSV](p-mc-refusals-20261010.tar.gz.001.csv) preserves initial host assertion failures, later control results and paired compilation diagnostics. The initial machine-code classification omitted the LOCK prefix; the corrected host controls retain it. The per-function paired tables remain available by position, but their headings still require interpretation, so the raw is retained. Host controls and refusal diagnostics establish no stock verifier admission or guest execution.
+
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
 Inspection listed 56 regular files and read 33 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
