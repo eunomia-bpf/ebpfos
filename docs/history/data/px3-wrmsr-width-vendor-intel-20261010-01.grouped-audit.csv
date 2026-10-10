@@ -1,0 +1,5 @@
+source,group,cases,faults,truncated,operation_ns,wait_ns
+audit-summary.json.gz:groups,context0_mode0,32,16,0,"{""maximum"": 54760, ""median"": 38880.0, ""minimum"": 38640}","{""maximum"": 0, ""median"": 0.0, ""minimum"": 0}"
+audit-summary.json.gz:groups,context0_mode1,32,16,0,"{""maximum"": 142290, ""median"": 38975.0, ""minimum"": 38740}","{""maximum"": 0, ""median"": 0.0, ""minimum"": 0}"
+audit-summary.json.gz:groups,context1_mode0,32,16,0,"{""maximum"": 112540, ""median"": 40005.0, ""minimum"": 39080}","{""maximum"": 10004450, ""median"": 622010.0, ""minimum"": 583860}"
+audit-summary.json.gz:groups,context1_mode1,32,16,0,"{""maximum"": 51530, ""median"": 39505.0, ""minimum"": 38860}","{""maximum"": 9954700, ""median"": 586950.0, ""minimum"": 583380}"
