@@ -68,7 +68,7 @@ raw outputs compressed.
 | LS | assistant (assistant model) | Current-era review through source `83659f1e`: four further individual traps, eight current records completed and four related records updated; current compiler/runtime work first; manual index edits preserve concurrent entries/removals; CSV extracts beside thirteen review analyses | [Effects/context review, CSV and checks](history/2026-10-10-lessons-effects-and-context-followup.md), [preceding review](history/2026-10-10-lessons-delay-and-permission-followup.md) and [October 6–10 problems](history/2026-10-06-to-now-problems.md); 4,879 history files, 32 idioms and 44 design revisions revisited; 398 reviewed structures checked, historical/live availability separated; later source findings remain for the next continuation |
 | PX1 | assistant (assistant model) | Prototypes: components, switching and the runtime (live replacement, layout migration, effect ledger, waits, rollback, per-process views) | `experiments/proto/<name>/README.md` per prototype; lessons when they teach one |
 | PX2 | assistant (assistant model) | Prototypes: verification and code generation (largest core functions, code quality, dispatch cost, typed-pointer model gap, loops, stack) | Same |
-| PX3 | assistant (assistant model) | Prototypes: machine operations, entry and bootstrap; twenty-nine measured controls published, follow-up questions below | [PX3 measurements](#px3-prototypes) |
+| PX3 | assistant (assistant model) | Prototypes: machine operations, entry and bootstrap; thirty measured controls published, follow-up questions below | [PX3 measurements](#px3-prototypes) |
 | H1 | assistant (assistant model) | Continuing September commit-to-lesson review after the complete 1,203-body / 940-document reading pass; extend existing compiler, verifier, KVM and organization lessons before adding distinct problems | [Chronological collection](history/before-2026-10-problems.md); three unrelated-topic summaries and their 99-row evidence mapping retained; no new results or execution claims |
 | H2 | assistant (assistant model) | October 1–6 history review complete: whole archives, active records, 2,031 parent and 252 kernel commit bodies, historical designs and final census; early-deleted records and repair commits cross-checked; latest kernel review adds two individual problems and extends two existing lessons | [288 dated entries linking 251 lesson files](history/2026-10-01-to-06-problems.md); links, sections, date order, index, kernel citations and exact historical reconstructions checked; small explicit-path commits pushed; no new results or execution claims |
 | DA | assistant (assistant model) | Retained-data review: 2,484 entries inventoried; dated records and CSV extracts pushed in small batches; full guest-log streaming and a saved-table audit recorded; current compiler/runtime work remains separate | [Data index](history/data/INDEX.md); more than 660 records prepared, 6.61 GiB raw freed; 38 deleted runs have explicit saved-cell recovery limits; remaining records and retained-raw rereads continue |
@@ -78,7 +78,7 @@ raw outputs compressed.
 
 ## PX3 prototypes
 
-Twenty-nine controls measured and published individually on 2026-10-10. Native code
+Thirty controls measured and published individually on 2026-10-10. Native code
 and entry carriers are confined to the experiments; these are prototype
 observations, not WK admission gains or whole-kernel execution claims.
 Every README gives its exact scope, image/compiler identity and compressed
@@ -115,12 +115,13 @@ raw path. Raw logs are compressed; inputs and images were read in place.
 | [Kernel store permissions](../experiments/proto/nofault-store-permissions/README.md) | Same-page RO/RW aliases: 3,072 native RO stores fault unchanged and 3,072 RW stores succeed; 6,144 compiled reads through the RO alias all succeed and observe the writes. 3,072 hard timers and task entries preserve counts 0/2. Presence/readability do not establish store success, and RO mapping does not establish immutable bytes. |
 | [Nofault mapping transitions](../experiments/proto/nofault-tlb-transitions/README.md) | One address follows A/RO → absent → B/RW → A/RW on four CPUs: 1,152 native load/store pairs and compiled reads pass with counts 0/2 and 324 counted INVLPGs. Unflushed controls also show zero stale accesses, so invalidation necessity remains unmeasured. First run fails two inferred-hard-IPI assertions: remote callbacks can drain in IRQ-disabled task context. |
 | [Immediate warmed translation access](../experiments/proto/tlb-immediate-access/README.md) | 6,144 native load/store pairs: warmed PTE changes plus MFENCE retain old translations on 2,047 loads and 3,071 stores; all 3,072 immediate-INVLPG observations match the new mapping. Counts 0/2 and task/hard IRQ boundaries are preserved. Native-only control; no shootdown or reclamation proof. |
+| [Remote invalidation completion](../experiments/proto/remote-tlb-completion/README.md) | Two KVM carriers: final 384 trials / 1,152 native load/store pairs expose 383 old-page writes after PTE publication before dispatch. All post-request accesses see B before acknowledgment; all post-ack accesses also use B. Every async callback sees its CSD lock cleared before INVLPG. No reclamation or IPI-invalidation proof. |
 
 Next prototype questions: loading earlier than the measured pre-workqueue
 point; prerequisites for registering pointer-taking and sleepable calls earlier
 in bootstrap; actual
 task-register typing and user writes at syscall entry; parent replacement
-during protected reads; remote TLB invalidation completion with old-page writes in flight; actual NMI arrival
+during protected reads; completion-publication ordering after old-page stores; actual NMI arrival
 during a GS entry sequence; private-stack entry under NMI and nested subprogram
 calls; acquire/release controls on a weaker
 memory model. These are still open and should remain small controls, with the raw
