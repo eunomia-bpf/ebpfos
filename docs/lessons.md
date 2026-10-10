@@ -50,6 +50,7 @@ The [syscall and owners review](history/2026-10-10-lessons-syscall-owners-follow
 
 - [A section call addend selected the preceding function](lessons/section-call-addend-selected-preceding-function.md) — The missing instruction bias and containing-function lookup changed the real callee and misdirected the verifier diagnosis.
 - [A loaded numeric offset was mistaken for a pointer value](lessons/loaded-offset-versus-pointer-value.md) — Downstream address use did not distinguish scalar displacement from an independently known pointer base.
+- [Narrowed alignment arithmetic was mistaken for pointer reconstruction](lessons/narrowed-alignment-displacement.md) — A narrowed numeric index retained its independent pointer base; the Linux body still reached the stock instruction limit.
 - [Iterator exhaustion used the wrong branch direction](lessons/iterator-backedge-branch-polarity.md) — Select the exit condition from the actual true or false backedge.
 - [One undecoded native extent blocked a complete incoming-register proof](lessons/incomplete-native-caller-index.md) — An actual LKGS decoder gap retained unknown entry facts instead of treating missing native calls as absent.
 - [A linker-map address did not identify executable instructions](lessons/linker-map-data-as-code.md) — ELF symbol and section classification distinguished machine code from allocated data before native caller decoding.
@@ -108,6 +109,7 @@ The [syscall and owners review](history/2026-10-10-lessons-syscall-owners-follow
 - [Assembly spelling is not an instruction semantics](lessons/exact-text-assembly.md) — Exact-text rules gave tiny gains and failed to cover operand, flag and section behavior.
 - [An opcode list omitted actual fixed-register forms](lessons/fixed-register-operand-coverage.md) — Removing unmapped shift fixtures narrowed the differential without implementing their source forms.
 - [A narrow asm input did not define the whole physical register](lessons/narrow-asm-input-upper-register-bits.md) — Native STOSQ rejected guessed widening; decoded caller definitions now bind proved upper bits across configured CALL replacements.
+- [A later MOV32 masked a register-fact control](lessons/intervening-native-mov-masked-register-test.md) — An intervening native definition let both compiler versions lift the first fixture, so a corrected control was needed to isolate the rule.
 - [LLVM MC named full-width memory immediates differently](lessons/mc-full-width-memory-immediates.md) — An invented mi32 name missed actual ADD32mi/SUB32mi/OR32mi encodings.
 - [Empty assembly was counted as an unmapped machine instruction](lessons/empty-asm-preflight.md) — Correcting 49 excluded closures repaired the original global census.
 - [An empty compiler barrier was implemented as a runtime operation](lessons/compiler-barrier-runtime-call.md) — Preserve compile-time ordering without inventing a machine call.
