@@ -1,47 +1,13 @@
-# sc-binding-dependencies-20261010.tar.gz
+# Binding-value references retain candidate code dependencies without closing them
 
-Recorded 2026-10-10 from `results/sc-binding-dependencies-20261010.tar.gz`. Run date 2026-10-10 (name); lane SC. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/sc-binding-dependencies-20261010.tar.gz`. LLVM 18.1.3 C++ dependency collection and selected unit inventories use the recorded WK `162136` prepared IR, with canonical IR/BTF referenced in place. This review reads only archived selected tables, logs and reports; active WK raw is excluded. Host controls follow binding-entry candidate metadata through instruction constants and used initializers, retaining cycles, aliases and unresolved declarations while excluding module-retention/debug references.
 
-The existing committed document records experiment context and inputs:
+The [inventory comparison](sc-binding-dependencies-20261010.tar.gz.inventory-comparison.csv) preserves named roots, prepared input's unit IDs, and unchanged unresolved-call/assembly counts. Its headerless selection pairs are confirmed against the archived named JSON observations rather than inferred as numeric addresses. The [added edges](sc-binding-dependencies-20261010.tar.gz.added-edges.csv) identify APIC candidates for `update_static_calls` and broad tracepoint candidates for `__schedule` and `ttwu_do_activate`. No existing edge disappears; other selected roots remain unchanged. The direct collector's candidate additions can include dependencies the actual inventory already retained, so its totals are separate from the actual inventory delta.
 
-From [experiments/sc-static-calls/BINDING-DEPENDENCIES-20261010.md](../../../experiments/sc-static-calls/BINDING-DEPENDENCIES-20261010.md):
+The [host controls](sc-binding-dependencies-20261010.tar.gz.host-controls.csv) and [scope/inputs](sc-binding-dependencies-20261010.tar.gz.scope.csv) preserve the completed graph/extraction checks and no-execution boundary. The [preparation record](sc-binding-dependencies-20261010.md) retains the earlier missing `WK_UNITS` environment selection failure; successful archived controls do not erase it. Large callee cells are represented as named edges and per-function summaries rather than capped single cells, resolving this archive's extraction hold.
 
-> Raw: `results/sc-binding-dependencies-20261010.tar.gz` (`inputs.json`, paired
-> selected collector/inventory outputs, `summary.json`, `analyze.py`, compiler
-> control logs and frozen sources). LLVM **18.1.3**; prepared IR and canonical
-> IR/BTF/images read in place. No image batch, new closure fixture or execution.
+Current assessment: the [pushed producer analysis](../../../experiments/sc-static-calls/BINDING-DEPENDENCIES-20261010.md) and [dependency lesson](../../lessons/used-initializer-code-dependencies.md) distinguish candidate dependencies from closed mutable target sets. APIC/clock unknown writes and unassociated updates remain open. Broad tracepoint candidates are not proof that each target can be stored. Expected immediate admission gain remains zero, with no new KVM differential, stock load, image batch, runtime publication, BusyBox boot or WK gain in this host archive.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
-Observed results (source statements, including failed attempts):
-
-- `sc-binding-dependencies-20261010/manifest.json`: selection-invocation-failure.log=f0abe233451211907908ea8472458afb4845cc8f92b8e79b5bb86093dd2f7bef
-- `sc-binding-dependencies-20261010/selection-invocation-failure.log`: KeyError: 'WK_UNITS'
-- `sc-binding-dependencies-20261010/context-controls.log`: PASS: observed unused-kind miss, stable unit bytes, retained changed metadata, identical full IR and BPF ELF
-- `sc-binding-dependencies-20261010/control-after.log`: initializer cycles, aliases, function values, declarations, retention/debug exclusions: pass
-- `sc-binding-dependencies-20261010/control-after.log`: binding values, unselected targets, binding cycles, unresolved entries and declarations: pass
-- `sc-binding-dependencies-20261010/summary.json`: unresolved_counts_unchanged=true
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 30 regular files and read 21 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 10.
-
-Table format revision: 2.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- sc-binding-dependencies-20261010/inventory-after/functions-0.tsv: scalar small_rows[4][2] too large for a key-data record
-- sc-binding-dependencies-20261010/inventory-after/functions-0.tsv: scalar small_rows[5][2] too large for a key-data record
-- sc-binding-dependencies-20261010/selected.tsv: no unambiguous named header; cells retained by position, column meanings need review
-
-CSV extracts: [sc-binding-dependencies-20261010.tar.gz.001.csv](sc-binding-dependencies-20261010.tar.gz.001.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.

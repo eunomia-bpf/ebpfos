@@ -1,0 +1,16 @@
+source,source_line,scope,observation
+control-before.log,1,host controls only; no KVM,"initializer cycles, aliases, function values, declarations, retention/debug exclusions: pass"
+control-after.log,1,host controls only; no KVM,"initializer cycles, aliases, function values, declarations, retention/debug exclusions: pass"
+control-after.log,2,host controls only; no KVM,"binding values, unselected targets, binding cycles, unresolved entries and declarations: pass"
+lazy-controls.log,1,host controls only; no KVM,selected PASS
+lazy-controls.log,2,host controls only; no KVM,shard PASS
+lazy-controls.log,3,host controls only; no KVM,inventory PASS
+lazy-controls.log,4,host controls only; no KVM,prepare PASS
+lazy-controls.log,5,host controls only; no KVM,aliases PASS
+lazy-controls.log,6,host controls only; no KVM,data aliases PASS
+lazy-controls.log,7,host controls only; no KVM,text PASS
+lazy-controls.log,8,host controls only; no KVM,prepared contracts PASS
+selection-controls.log,1,host controls only; no KVM,.
+selection-controls.log,2,host controls only; no KVM,----------------------------------------------------------------------
+selection-controls.log,3,host controls only; no KVM,Ran 1 test in 0.240s
+selection-controls.log,5,host controls only; no KVM,OK

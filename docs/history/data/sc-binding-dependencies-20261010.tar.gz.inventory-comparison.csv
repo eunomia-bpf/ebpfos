@@ -1,0 +1,17 @@
+source,function,prepared_unit_id,callees_before,callees_after,indirect_before,indirect_after,assembly_before,assembly_after,reported_import
+"inventory-{before,after}/functions-0.tsv",native_apic_icr_read,2001,3,3,2,2,0,0,
+"inventory-{before,after}/functions-0.tsv",setup_local_APIC,2035,26,26,16,16,4,4,
+"inventory-{before,after}/functions-0.tsv",update_static_calls,2160,34,47,0,0,0,0,
+"inventory-{before,after}/functions-0.tsv",apic_install_driver,2161,21,21,0,0,0,0,
+"inventory-{before,after}/functions-0.tsv",ttwu_do_activate,4314,6,656,1,1,1,1,
+"inventory-{before,after}/functions-0.tsv",__schedule,4335,64,714,7,7,21,21,
+"inventory-{before,after}/functions-0.tsv",ktime_get_with_offset,6408,1,1,1,1,5,5,
+"inventory-{before,after}/functions-0.tsv",__alloc_pages_noprof,12506,1,1,0,0,0,0,
+"selected.tsv (headerless, matched to selected-before.jsonl)",apic_install_driver,2161,,,,,,,__ebpfos_bound_apic_call_read
+"selected.tsv (headerless, matched to selected-before.jsonl)",setup_local_APIC,2035,,,,,,,__ebpfos_bound_apic_call_read
+"selected.tsv (headerless, matched to selected-before.jsonl)",native_apic_icr_read,2001,,,,,,,__ebpfos_bound_apic_call_read
+"selected.tsv (headerless, matched to selected-before.jsonl)",update_static_calls,2160,,,,,,,__ebpfos_bound_apic_call_read
+"selected.tsv (headerless, matched to selected-before.jsonl)",__schedule,4335,,,,,,,__ebpfos_bound_tp_func_sched_switch
+"selected.tsv (headerless, matched to selected-before.jsonl)",ttwu_do_activate,4314,,,,,,,__ebpfos_bound_tp_func_sched_wakeup
+"selected.tsv (headerless, matched to selected-before.jsonl)",__alloc_pages_noprof,12506,,,,,,,__ebpfos_bound_tp_func_mm_page_alloc
+"selected.tsv (headerless, matched to selected-before.jsonl)",ktime_get_with_offset,6408,,,,,,,__ebpfos_bound_apic_call_read
