@@ -1,5 +1,7 @@
 # r-busybox-root-main-20261002.tar.gz
 
+Extract review, 2026-10-10: numbered verifier instructions/register states and IR dump lines were removed from the committed key-data extract. Verdicts, named counts/timings, failure reasons and recorded tool/input observations remain. This review used the saved CSV; it does not claim a fresh read of removed raw data.
+
 Recorded 2026-10-10 from `results/r-busybox-root-main-20261002.tar.gz`. Run date 2026-10-02 (name); lane R; stored allocation 8,855,552 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
@@ -53,7 +55,7 @@ Observed results (source statements, including failed attempts):
 - `r-busybox-root-main-20261002/current/coverage.tsv`: numeric.donor_calls.count=1021
 - `r-busybox-root-main-20261002/current/coverage.tsv`: numeric.indirect_calls.count=1021
 
-The extract contains 24,837 observation/field/table rows from 32 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 2,098 observation/field/table rows from 32 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
@@ -72,4 +74,4 @@ Extraction limitations; raw is retained for further review:
 
 26 limitations in total; large-text/table limitations are recorded in the CSV. The displayed list is abbreviated.
 
-CSV extracts: [r-busybox-root-main-20261002.tar.gz.001.csv](r-busybox-root-main-20261002.tar.gz.001.csv), [r-busybox-root-main-20261002.tar.gz.002.csv](r-busybox-root-main-20261002.tar.gz.002.csv), [r-busybox-root-main-20261002.tar.gz.003.csv](r-busybox-root-main-20261002.tar.gz.003.csv).
+CSV extracts: [r-busybox-root-main-20261002.tar.gz.key-001.csv](r-busybox-root-main-20261002.tar.gz.key-001.csv).

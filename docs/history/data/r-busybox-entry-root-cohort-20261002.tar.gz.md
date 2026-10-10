@@ -1,5 +1,7 @@
 # r-busybox-entry-root-cohort-20261002.tar.gz
 
+Extract review, 2026-10-10: numbered verifier instructions/register states and IR dump lines were removed from the committed key-data extract. Verdicts, named counts/timings, failure reasons and recorded tool/input observations remain. This review used the saved CSV; it does not claim a fresh read of removed raw data.
+
 Recorded 2026-10-10 from `results/r-busybox-entry-root-cohort-20261002.tar.gz`. Run date 2026-10-02 (name); lane R; stored allocation 11,526,144 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
@@ -44,10 +46,10 @@ Observed results (source statements, including failed attempts):
 - `r-busybox-entry-root-cohort-20261002/4488/control-codegen.log`: 1.	Running pass 'Function Pass Manager' on module '/tmp/component-entry-root.y6ftYJ/control/abi.bc'.
 - `r-busybox-entry-root-cohort-20261002/4488/control-codegen.log`: 2.	Running pass 'BPF Assembly Printer' on function '@min_vruntime_cb_rotate'
 
-The extract contains 38,961 observation/field/table rows from 55 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 2,924 observation/field/table rows from 55 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
 Inspection listed 1,728 regular files and read 1,517 selected text members. Images, IR, BTF and objects were not copied. Selected logs up to 2 MB were read in full; the CSV line column identifies their source lines. They preserve key observations rather than large raw logs.
 
-CSV extracts: [r-busybox-entry-root-cohort-20261002.tar.gz.001.csv](r-busybox-entry-root-cohort-20261002.tar.gz.001.csv), [r-busybox-entry-root-cohort-20261002.tar.gz.002.csv](r-busybox-entry-root-cohort-20261002.tar.gz.002.csv), [r-busybox-entry-root-cohort-20261002.tar.gz.003.csv](r-busybox-entry-root-cohort-20261002.tar.gz.003.csv), [r-busybox-entry-root-cohort-20261002.tar.gz.004.csv](r-busybox-entry-root-cohort-20261002.tar.gz.004.csv), [r-busybox-entry-root-cohort-20261002.tar.gz.005.csv](r-busybox-entry-root-cohort-20261002.tar.gz.005.csv).
+CSV extracts: [r-busybox-entry-root-cohort-20261002.tar.gz.key-001.csv](r-busybox-entry-root-cohort-20261002.tar.gz.key-001.csv).
