@@ -1,0 +1,572 @@
+member,line_in_preview,record,key,value
+lk-bound-import-20261005/oracle-kvm/console.log,9,observation,text,"[    0.000000] Linux version 7.1.8-00303-g48cdc9785170 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #108 SMP PREEMPT_DYNAMIC Mon Oct  5 03:50:19 UTC 2026"
+lk-bound-import-20261005/oracle-kvm/console.log,361,observation,text,"[    1.462432] i2c i2c-0: Memory type 0x07 not supported yet, not instantiating SPD"
+lk-bound-import-20261005/oracle-kvm/console.log,394,observation,text,"[    1.861787] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+lk-bound-import-20261005/oracle-kvm/console.log,396,observation,text,[    1.867506] busybox (82) used greatest stack depth: 13848 bytes left
+lk-bound-import-20261005/oracle-kvm/console.log,406,observation,text,stack depth 0+0+0+0
+lk-bound-import-20261005/oracle-kvm/console.log,407,observation,text,processed 26 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+lk-bound-import-20261005/oracle-kvm/console.log,415,observation,text,LK_COMPONENT_RESULT object=/object-0.o rc=0 object_programs=1 programs_loaded=1 admitted_functions=4 global=4 static=0 member_copies=4 verification_load_wall_ns=1711310 per_call_cost=unmeasured composed_count=0 execution=fixture_test_run comparisons=24
+lk-bound-import-20261005/oracle-kvm/console.log,415,field,object,/object-0.o
+lk-bound-import-20261005/oracle-kvm/console.log,415,field,rc,0
+lk-bound-import-20261005/oracle-kvm/console.log,415,field,object_programs,1
+lk-bound-import-20261005/oracle-kvm/console.log,415,field,programs_loaded,1
+lk-bound-import-20261005/oracle-kvm/console.log,415,field,admitted_functions,4
+lk-bound-import-20261005/oracle-kvm/console.log,415,field,global,4
+lk-bound-import-20261005/oracle-kvm/console.log,415,field,static,0
+lk-bound-import-20261005/oracle-kvm/console.log,415,field,member_copies,4
+lk-bound-import-20261005/oracle-kvm/console.log,415,field,verification_load_wall_ns,1711310
+lk-bound-import-20261005/oracle-kvm/console.log,415,field,per_call_cost,unmeasured
+lk-bound-import-20261005/oracle-kvm/console.log,415,field,composed_count,0
+lk-bound-import-20261005/oracle-kvm/console.log,415,field,execution,fixture_test_run
+lk-bound-import-20261005/oracle-kvm/console.log,415,field,comparisons,24
+lk-bound-import-20261005/oracle-kvm/console.log,419,observation,text,[    1.920949] component-admit (86) used greatest stack depth: 13128 bytes left
+lk-bound-import-20261005/oracle-kvm/guest-command.txt,1,observation,text,qemu-system-x86_64 -enable-kvm -machine q35 -cpu host -smp 4 -m 3G -kernel /workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage -initrd /workspaces/repository/.build/lk-component-linker/component-admission/initramfs.gz -append 'console=ttyS0 panic=-1 kunit.enable=0' -nographic -no-reboot
+lk-bound-import-20261005/oracle-kvm/guest-command.txt,1,field,console,ttyS0
+lk-bound-import-20261005/oracle-kvm/guest-command.txt,1,field,panic,-1
+lk-bound-import-20261005/oracle-kvm/guest-command.txt,1,field,kunit.enable,0'
+lk-bound-import-20261005/oracle-kvm/compiler.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+lk-bound-import-20261005/oracle-kvm/test-returns.tsv,0,json,rows,1
+lk-bound-import-20261005/oracle-kvm/test-returns.tsv,0,json,columns.length,2
+lk-bound-import-20261005/oracle-kvm/test-returns.tsv,0,json,columns[0],column_1
+lk-bound-import-20261005/oracle-kvm/test-returns.tsv,0,json,columns[1],column_2
+lk-bound-import-20261005/oracle-kvm/test-returns.tsv,0,json,malformed_rows,0
+lk-bound-import-20261005/oracle-kvm/test-returns.tsv,0,json,header_recognized,false
+lk-bound-import-20261005/oracle-kvm/test-returns.tsv,0,json,schema_known,false
+lk-bound-import-20261005/oracle-kvm/test-returns.tsv,0,json,schema_source,unknown
+lk-bound-import-20261005/oracle-kvm/test-returns.tsv,0,json,outcomes.length,0
+lk-bound-import-20261005/oracle-kvm/test-returns.tsv,0,json,small_rows.length,1
+lk-bound-import-20261005/oracle-kvm/test-returns.tsv,0,json,small_rows[0].length,2
+lk-bound-import-20261005/oracle-kvm/test-returns.tsv,0,json,small_rows[0][0],root
+lk-bound-import-20261005/oracle-kvm/test-returns.tsv,0,json,small_rows[0][1],142
+lk-bound-import-20261005/bound-results.json,0,json,.length,4
+lk-bound-import-20261005/bound-results.json,0,json,[0].variant,before-bound-explicit
+lk-bound-import-20261005/bound-results.json,0,json,[0].comparisons,24
+lk-bound-import-20261005/bound-results.json,0,json,[0].wrong_results,6
+lk-bound-import-20261005/bound-results.json,0,json,[0].native_calls,6
+lk-bound-import-20261005/bound-results.json,0,json,[0].uncounted_native_b_calls,6
+lk-bound-import-20261005/bound-results.json,0,json,[0].host_only,true
+lk-bound-import-20261005/bound-results.json,0,json,[1].variant,before-bound-automatic
+lk-bound-import-20261005/bound-results.json,0,json,[1].comparisons,24
+lk-bound-import-20261005/bound-results.json,0,json,[1].wrong_results,6
+lk-bound-import-20261005/bound-results.json,0,json,[1].native_calls,6
+lk-bound-import-20261005/bound-results.json,0,json,[1].uncounted_native_b_calls,6
+lk-bound-import-20261005/bound-results.json,0,json,[1].host_only,true
+lk-bound-import-20261005/bound-results.json,0,json,[2].variant,after-bound-explicit
+lk-bound-import-20261005/bound-results.json,0,json,[2].comparisons,24
+lk-bound-import-20261005/bound-results.json,0,json,[2].wrong_results,0
+lk-bound-import-20261005/bound-results.json,0,json,[2].native_calls,6
+lk-bound-import-20261005/bound-results.json,0,json,[2].uncounted_native_b_calls,0
+lk-bound-import-20261005/bound-results.json,0,json,[2].host_only,true
+lk-bound-import-20261005/bound-results.json,0,json,[3].variant,after-bound-automatic
+lk-bound-import-20261005/bound-results.json,0,json,[3].comparisons,24
+lk-bound-import-20261005/bound-results.json,0,json,[3].wrong_results,0
+lk-bound-import-20261005/bound-results.json,0,json,[3].native_calls,6
+lk-bound-import-20261005/bound-results.json,0,json,[3].uncounted_native_b_calls,0
+lk-bound-import-20261005/bound-results.json,0,json,[3].host_only,true
+lk-bound-import-20261005/layout.tsv,0,json,rows,2
+lk-bound-import-20261005/layout.tsv,0,json,columns.length,5
+lk-bound-import-20261005/layout.tsv,0,json,columns[0],function
+lk-bound-import-20261005/layout.tsv,0,json,columns[1],entry_programs
+lk-bound-import-20261005/layout.tsv,0,json,columns[2],entry_users
+lk-bound-import-20261005/layout.tsv,0,json,columns[3],policy
+lk-bound-import-20261005/layout.tsv,0,json,columns[4],reachability
+lk-bound-import-20261005/layout.tsv,0,json,malformed_rows,0
+lk-bound-import-20261005/layout.tsv,0,json,header_recognized,true
+lk-bound-import-20261005/layout.tsv,0,json,schema_known,true
+lk-bound-import-20261005/layout.tsv,0,json,schema_source,named header
+lk-bound-import-20261005/layout.tsv,0,json,outcomes.length,0
+lk-bound-import-20261005/layout.tsv,0,json,small_rows.length,2
+lk-bound-import-20261005/layout.tsv,0,json,small_rows[0].length,5
+lk-bound-import-20261005/layout.tsv,0,json,small_rows[0][0],a
+lk-bound-import-20261005/layout.tsv,0,json,small_rows[0][1],1
+lk-bound-import-20261005/layout.tsv,0,json,small_rows[0][2],root
+lk-bound-import-20261005/layout.tsv,0,json,small_rows[0][3],global
+lk-bound-import-20261005/layout.tsv,0,json,small_rows[0][4],candidate_upper_bound
+lk-bound-import-20261005/layout.tsv,0,json,small_rows[1].length,5
+lk-bound-import-20261005/layout.tsv,0,json,small_rows[1][0],root
+lk-bound-import-20261005/layout.tsv,0,json,small_rows[1][1],1
+lk-bound-import-20261005/layout.tsv,0,json,small_rows[1][2],root
+lk-bound-import-20261005/layout.tsv,0,json,small_rows[1][3],global
+lk-bound-import-20261005/layout.tsv,0,json,small_rows[1][4],candidate_upper_bound
+lk-bound-import-20261005/current-only.log,3,observation,text,libbpf: failed to find BTF for extern 'b' [9] section: -2
+lk-bound-import-20261005/current-only.log,4,observation,text,"LK_INDIRECT_IMPORT_HOST_PASS 24 comparisons, six counted native calls, pending contracts and refusals"
+lk-bound-import-20261005/current-only.log,5,observation,text,"LK_BOUND_IMPORT_HOST_PASS 48 comparisons, 0 baseline wrong results, explicit/automatic binding, component/native IPI controls"
+lk-bound-import-20261005/before-pending-open.json,0,json,error,0
+lk-bound-import-20261005/before-pending-open.json,0,json,scope,old native binding opens unresolved component calls as kfunc imports; not admission
+lk-bound-import-20261005/direct-controls/image-native-calls.tsv,0,json,rows,2
+lk-bound-import-20261005/direct-controls/image-native-calls.tsv,0,json,columns.length,3
+lk-bound-import-20261005/direct-controls/image-native-calls.tsv,0,json,columns[0],caller
+lk-bound-import-20261005/direct-controls/image-native-calls.tsv,0,json,columns[1],callee
+lk-bound-import-20261005/direct-controls/image-native-calls.tsv,0,json,columns[2],kind
+lk-bound-import-20261005/direct-controls/image-native-calls.tsv,0,json,malformed_rows,0
+lk-bound-import-20261005/direct-controls/image-native-calls.tsv,0,json,header_recognized,true
+lk-bound-import-20261005/direct-controls/image-native-calls.tsv,0,json,schema_known,true
+lk-bound-import-20261005/direct-controls/image-native-calls.tsv,0,json,schema_source,named header
+lk-bound-import-20261005/direct-controls/image-native-calls.tsv,0,json,counts.kind.component_entry_pending,1
+lk-bound-import-20261005/direct-controls/image-native-calls.tsv,0,json,counts.kind.indirect_or_machine,1
+lk-bound-import-20261005/direct-controls/image-native-calls.tsv,0,json,outcomes.length,0
+lk-bound-import-20261005/direct-controls/image-native-calls.tsv,0,json,small_rows.length,2
+lk-bound-import-20261005/direct-controls/image-native-calls.tsv,0,json,small_rows[0].length,3
+lk-bound-import-20261005/direct-controls/image-native-calls.tsv,0,json,small_rows[0][0],root
+lk-bound-import-20261005/direct-controls/image-native-calls.tsv,0,json,small_rows[0][1],foo
+lk-bound-import-20261005/direct-controls/image-native-calls.tsv,0,json,small_rows[0][2],component_entry_pending
+lk-bound-import-20261005/direct-controls/image-native-calls.tsv,0,json,small_rows[1].length,3
+lk-bound-import-20261005/direct-controls/image-native-calls.tsv,0,json,small_rows[1][0],root
+lk-bound-import-20261005/direct-controls/image-native-calls.tsv,0,json,small_rows[1][1],?
+lk-bound-import-20261005/direct-controls/image-native-calls.tsv,0,json,small_rows[1][2],indirect_or_machine
+lk-bound-import-20261005/direct-controls/return-abi.log,1,observation,text,component cut import ABI mismatch: foo
+lk-bound-import-20261005/host.log,3,observation,text,libbpf: failed to find BTF for extern 'b' [9] section: -2
+lk-bound-import-20261005/host.log,6,observation,text,"LK_INDIRECT_IMPORT_HOST_PASS 24 comparisons, six counted native calls, pending contracts and refusals"
+lk-bound-import-20261005/host.log,7,observation,text,"LK_BOUND_IMPORT_HOST_PASS 96 comparisons, 12 baseline wrong results, explicit/automatic binding, component/native IPI controls"
+lk-bound-import-20261005/pending-open.json,0,json,error,-2
+lk-bound-import-20261005/pending-open.json,0,json,errno,2
+lk-bound-import-20261005/controls.log,112,repeated_observation,occurrences,6
+lk-bound-import-20261005/controls.log,112,repeated_observation,last_source_line,1064
+lk-bound-import-20261005/controls.log,135,repeated_observation,occurrences,5
+lk-bound-import-20261005/controls.log,135,repeated_observation,last_source_line,673
+lk-bound-import-20261005/controls.log,136,repeated_observation,occurrences,5
+lk-bound-import-20261005/controls.log,136,repeated_observation,last_source_line,674
+lk-bound-import-20261005/controls.log,749,repeated_observation,occurrences,5
+lk-bound-import-20261005/controls.log,749,repeated_observation,last_source_line,989
+lk-bound-import-20261005/controls.log,759,repeated_observation,occurrences,5
+lk-bound-import-20261005/controls.log,759,repeated_observation,last_source_line,999
+lk-bound-import-20261005/controls.log,10,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/indirect.so -passes=ebpfos-indirect-candidates,verify /workspaces/repository/.build/lk-component-linker/bound-import/source.bc -o /workspaces/repository/.build/lk-component-linker/bound-import/candidates.bc"
+lk-bound-import-20261005/controls.log,10,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/indirect.so
+lk-bound-import-20261005/controls.log,10,field,passes,"ebpfos-indirect-candidates,verify"
+lk-bound-import-20261005/controls.log,29,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/indirect.so -passes=ebpfos-indirect-dispatch,verify /workspaces/repository/.build/lk-component-linker/bound-import/linked.bc -o /workspaces/repository/.build/lk-component-linker/bound-import/dispatch.bc"
+lk-bound-import-20261005/controls.log,29,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/indirect.so
+lk-bound-import-20261005/controls.log,29,field,passes,"ebpfos-indirect-dispatch,verify"
+lk-bound-import-20261005/controls.log,112,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+lk-bound-import-20261005/controls.log,135,observation,text,"!25 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+lk-bound-import-20261005/controls.log,136,observation,text,"!26 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !27, splitDebugInlining: false, nameTableKind: None)"
+lk-bound-import-20261005/controls.log,171,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/bound-before.so -passes=u-bound-imports,verify /workspaces/repository/.build/lk-component-linker/bound-import/dispatch.bc -o /workspaces/repository/.build/lk-component-linker/bound-import/before-bound-explicit.bc"
+lk-bound-import-20261005/controls.log,171,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/bound-before.so
+lk-bound-import-20261005/controls.log,171,field,passes,"u-bound-imports,verify"
+lk-bound-import-20261005/controls.log,308,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/bound-before.so -passes=default<O1>,verify /workspaces/repository/.build/lk-component-linker/bound-import/dispatch.bc -o /workspaces/repository/.build/lk-component-linker/bound-import/before-bound-automatic.bc"
+lk-bound-import-20261005/controls.log,308,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/bound-before.so
+lk-bound-import-20261005/controls.log,308,field,passes,"default<O1>,verify"
+lk-bound-import-20261005/controls.log,439,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/bound.so -passes=u-bound-imports,verify /workspaces/repository/.build/lk-component-linker/bound-import/dispatch.bc -o /workspaces/repository/.build/lk-component-linker/bound-import/after-bound-explicit.bc"
+lk-bound-import-20261005/controls.log,439,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/bound.so
+lk-bound-import-20261005/controls.log,439,field,passes,"u-bound-imports,verify"
+lk-bound-import-20261005/controls.log,576,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/bound.so -passes=default<O1>,verify /workspaces/repository/.build/lk-component-linker/bound-import/dispatch.bc -o /workspaces/repository/.build/lk-component-linker/bound-import/after-bound-automatic.bc"
+lk-bound-import-20261005/controls.log,576,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/bound.so
+lk-bound-import-20261005/controls.log,576,field,passes,"default<O1>,verify"
+lk-bound-import-20261005/controls.log,719,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/bound-before.so -passes=u-bound-imports,verify /workspaces/repository/.build/lk-component-linker/bound-import/ipi-linked.bc -o /workspaces/repository/.build/lk-component-linker/bound-import/before-ipi-explicit.bc"
+lk-bound-import-20261005/controls.log,719,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/bound-before.so
+lk-bound-import-20261005/controls.log,719,field,passes,"u-bound-imports,verify"
+lk-bound-import-20261005/controls.log,749,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !2, splitDebugInlining: false, nameTableKind: None)"
+lk-bound-import-20261005/controls.log,759,observation,text,"!10 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+lk-bound-import-20261005/controls.log,778,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/bound-before.so -passes=default<O1>,verify /workspaces/repository/.build/lk-component-linker/bound-import/ipi-linked.bc -o /workspaces/repository/.build/lk-component-linker/bound-import/before-ipi-automatic.bc"
+lk-bound-import-20261005/controls.log,778,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/bound-before.so
+lk-bound-import-20261005/controls.log,778,field,passes,"default<O1>,verify"
+lk-bound-import-20261005/controls.log,837,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/bound.so -passes=u-bound-imports,verify /workspaces/repository/.build/lk-component-linker/bound-import/ipi-linked.bc -o /workspaces/repository/.build/lk-component-linker/bound-import/after-ipi-explicit.bc"
+lk-bound-import-20261005/controls.log,837,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/bound.so
+lk-bound-import-20261005/controls.log,837,field,passes,"u-bound-imports,verify"
+lk-bound-import-20261005/controls.log,896,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/bound.so -passes=default<O1>,verify /workspaces/repository/.build/lk-component-linker/bound-import/ipi-linked.bc -o /workspaces/repository/.build/lk-component-linker/bound-import/after-ipi-automatic.bc"
+lk-bound-import-20261005/controls.log,896,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/bound.so
+lk-bound-import-20261005/controls.log,896,field,passes,"default<O1>,verify"
+lk-bound-import-20261005/controls.log,958,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/bound.so -passes=u-bound-imports,verify /workspaces/repository/.build/lk-component-linker/bound-import/ipi-native.bc -o /workspaces/repository/.build/lk-component-linker/bound-import/ipi-native-bound.bc"
+lk-bound-import-20261005/controls.log,958,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/bound.so
+lk-bound-import-20261005/controls.log,958,field,passes,"u-bound-imports,verify"
+lk-bound-import-20261005/controls.log,1096,observation,text,"!34 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+lk-bound-import-20261005/controls.log,1097,observation,text,"!35 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !36, splitDebugInlining: false, nameTableKind: None)"
+lk-bound-import-20261005/controls.log,1137,observation,text,component cut import ABI mismatch: b
+lk-bound-import-20261005/controls.log,1140,observation,text,component cut import address identity mismatch or unavailable: b
+lk-bound-import-20261005/controls.log,1143,observation,text,component import refused: b: loading image BTF function type mismatch or unavailable
+lk-bound-import-20261005/controls.log,1148,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/indirect.so -passes=ebpfos-indirect-dispatch,verify /workspaces/repository/.build/lk-component-linker/bound-import/all.bc -o /workspaces/repository/.build/lk-component-linker/bound-import/all-dispatch.bc"
+lk-bound-import-20261005/controls.log,1148,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/indirect.so
+lk-bound-import-20261005/controls.log,1148,field,passes,"ebpfos-indirect-dispatch,verify"
+lk-bound-import-20261005/controls.log,1153,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/bound.so -passes=u-bound-imports,verify /workspaces/repository/.build/lk-component-linker/bound-import/all-dispatch.bc -o /workspaces/repository/.build/lk-component-linker/bound-import/all-bound.bc"
+lk-bound-import-20261005/controls.log,1153,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/bound.so
+lk-bound-import-20261005/controls.log,1153,field,passes,"u-bound-imports,verify"
+lk-bound-import-20261005/controls.log,1159,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/bound-before.so -passes=u-bound-imports,verify /workspaces/repository/.build/lk-component-linker/bound-import/all-dispatch.bc -o /workspaces/repository/.build/lk-component-linker/bound-import/before-all-bound.bc"
+lk-bound-import-20261005/controls.log,1159,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/bound-before.so
+lk-bound-import-20261005/controls.log,1159,field,passes,"u-bound-imports,verify"
+lk-bound-import-20261005/controls.log,1169,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/subprograms.so -passes=ebpfos-component-subprograms,verify /workspaces/repository/.build/lk-component-linker/bound-import/oracle.bc -o /workspaces/repository/.build/lk-component-linker/bound-import/oracle.bc"
+lk-bound-import-20261005/controls.log,1169,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/subprograms.so
+lk-bound-import-20261005/controls.log,1169,field,passes,"ebpfos-component-subprograms,verify"
+lk-bound-import-20261005/before-pending-kvm/console.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #24 SMP PREEMPT Mon Oct  5 19:04:46 UTC 2026"
+lk-bound-import-20261005/before-pending-kvm/console.log,172,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+lk-bound-import-20261005/before-pending-kvm/console.log,174,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+lk-bound-import-20261005/before-pending-kvm/console.log,209,observation,text,LK_COMPONENT_RESULT object=/object-0.o rc=-22 object_programs=1 programs_loaded=0 admitted_functions=0 global=0 static=0 member_copies=0 verification_load_wall_ns=14500327 per_call_cost=unmeasured composed_count=0 execution=not_run comparisons=0
+lk-bound-import-20261005/before-pending-kvm/console.log,209,field,object,/object-0.o
+lk-bound-import-20261005/before-pending-kvm/console.log,209,field,rc,-22
+lk-bound-import-20261005/before-pending-kvm/console.log,209,field,object_programs,1
+lk-bound-import-20261005/before-pending-kvm/console.log,209,field,programs_loaded,0
+lk-bound-import-20261005/before-pending-kvm/console.log,209,field,admitted_functions,0
+lk-bound-import-20261005/before-pending-kvm/console.log,209,field,global,0
+lk-bound-import-20261005/before-pending-kvm/console.log,209,field,static,0
+lk-bound-import-20261005/before-pending-kvm/console.log,209,field,member_copies,0
+lk-bound-import-20261005/before-pending-kvm/console.log,209,field,verification_load_wall_ns,14500327
+lk-bound-import-20261005/before-pending-kvm/console.log,209,field,per_call_cost,unmeasured
+lk-bound-import-20261005/before-pending-kvm/console.log,209,field,composed_count,0
+lk-bound-import-20261005/before-pending-kvm/console.log,209,field,execution,not_run
+lk-bound-import-20261005/before-pending-kvm/console.log,209,field,comparisons,0
+lk-bound-import-20261005/before-pending-kvm/guest-command.txt,1,observation,text,qemu-system-x86_64 -enable-kvm -machine q35 -cpu host -smp 4 -m 3G -kernel /workspaces/canonical/20261005-636e0e8a3/image.bzImage -initrd /workspaces/repository/.build/lk-component-linker/component-admission/initramfs.gz -append 'console=ttyS0 panic=-1 kunit.enable=0' -nographic -no-reboot
+lk-bound-import-20261005/before-pending-kvm/guest-command.txt,1,field,console,ttyS0
+lk-bound-import-20261005/before-pending-kvm/guest-command.txt,1,field,panic,-1
+lk-bound-import-20261005/before-pending-kvm/guest-command.txt,1,field,kunit.enable,0'
+lk-bound-import-20261005/before-pending-kvm/compiler.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+lk-bound-import-20261005/inventory.tsv,0,json,rows,4
+lk-bound-import-20261005/inventory.tsv,0,json,columns.length,1
+lk-bound-import-20261005/inventory.tsv,0,json,columns[0],function
+lk-bound-import-20261005/inventory.tsv,0,json,malformed_rows,0
+lk-bound-import-20261005/inventory.tsv,0,json,header_recognized,true
+lk-bound-import-20261005/inventory.tsv,0,json,schema_known,true
+lk-bound-import-20261005/inventory.tsv,0,json,schema_source,named header
+lk-bound-import-20261005/inventory.tsv,0,json,outcomes.length,0
+lk-bound-import-20261005/inventory.tsv,0,json,small_rows.length,4
+lk-bound-import-20261005/inventory.tsv,0,json,small_rows[0].length,1
+lk-bound-import-20261005/inventory.tsv,0,json,small_rows[0][0],root
+lk-bound-import-20261005/inventory.tsv,0,json,small_rows[1].length,1
+lk-bound-import-20261005/inventory.tsv,0,json,small_rows[1][0],a
+lk-bound-import-20261005/inventory.tsv,0,json,small_rows[2].length,1
+lk-bound-import-20261005/inventory.tsv,0,json,small_rows[2][0],b
+lk-bound-import-20261005/inventory.tsv,0,json,small_rows[3].length,1
+lk-bound-import-20261005/inventory.tsv,0,json,small_rows[3][0],c
+lk-bound-import-20261005/pending-kvm/console.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #24 SMP PREEMPT Mon Oct  5 19:04:46 UTC 2026"
+lk-bound-import-20261005/pending-kvm/console.log,170,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+lk-bound-import-20261005/pending-kvm/console.log,172,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+lk-bound-import-20261005/pending-kvm/console.log,203,observation,text,libbpf: failed to find BTF for extern 'b' [9] section: -2
+lk-bound-import-20261005/pending-kvm/console.log,204,observation,text,LK_COMPONENT_HARNESS_FAIL open object
+lk-bound-import-20261005/pending-kvm/guest-command.txt,1,observation,text,qemu-system-x86_64 -enable-kvm -machine q35 -cpu host -smp 4 -m 3G -kernel /workspaces/canonical/20261005-636e0e8a3/image.bzImage -initrd /workspaces/repository/.build/lk-component-linker/component-admission/initramfs.gz -append 'console=ttyS0 panic=-1 kunit.enable=0' -nographic -no-reboot
+lk-bound-import-20261005/pending-kvm/guest-command.txt,1,field,console,ttyS0
+lk-bound-import-20261005/pending-kvm/guest-command.txt,1,field,panic,-1
+lk-bound-import-20261005/pending-kvm/guest-command.txt,1,field,kunit.enable,0'
+lk-bound-import-20261005/pending-kvm/compiler.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+lk-bound-import-20261005/ipi-types.json,0,json,functions.__SCT__apic_call_send_IPI.length,1
+lk-bound-import-20261005/ipi-types.json,0,json,functions.__SCT__apic_call_send_IPI[0].btf_id,5
+lk-bound-import-20261005/ipi-types.json,0,json,functions.__SCT__apic_call_send_IPI[0].canonical_prototype,"[""fn"",""void"",[""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]""]]"
+lk-bound-import-20261005/ipi-types.json,0,json,functions.__SCT__apic_call_send_IPI[0].prototype,"[""fn"",""void"",[""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]""]]"
+lk-bound-import-20261005/ipi-types.json,0,json,functions.root.length,1
+lk-bound-import-20261005/ipi-types.json,0,json,functions.root[0].btf_id,7
+lk-bound-import-20261005/ipi-types.json,0,json,functions.root[0].canonical_prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(void)""]]"
+lk-bound-import-20261005/ipi-types.json,0,json,functions.root[0].prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(void)""]]"
+lk-bound-import-20261005/current-only/bound-results.json,0,json,.length,2
+lk-bound-import-20261005/current-only/bound-results.json,0,json,[0].variant,after-bound-explicit
+lk-bound-import-20261005/current-only/bound-results.json,0,json,[0].comparisons,24
+lk-bound-import-20261005/current-only/bound-results.json,0,json,[0].wrong_results,0
+lk-bound-import-20261005/current-only/bound-results.json,0,json,[0].native_calls,6
+lk-bound-import-20261005/current-only/bound-results.json,0,json,[0].uncounted_native_b_calls,0
+lk-bound-import-20261005/current-only/bound-results.json,0,json,[0].host_only,true
+lk-bound-import-20261005/current-only/bound-results.json,0,json,[1].variant,after-bound-automatic
+lk-bound-import-20261005/current-only/bound-results.json,0,json,[1].comparisons,24
+lk-bound-import-20261005/current-only/bound-results.json,0,json,[1].wrong_results,0
+lk-bound-import-20261005/current-only/bound-results.json,0,json,[1].native_calls,6
+lk-bound-import-20261005/current-only/bound-results.json,0,json,[1].uncounted_native_b_calls,0
+lk-bound-import-20261005/current-only/bound-results.json,0,json,[1].host_only,true
+lk-bound-import-20261005/current-only/layout.tsv,0,json,rows,2
+lk-bound-import-20261005/current-only/layout.tsv,0,json,columns.length,5
+lk-bound-import-20261005/current-only/layout.tsv,0,json,columns[0],function
+lk-bound-import-20261005/current-only/layout.tsv,0,json,columns[1],entry_programs
+lk-bound-import-20261005/current-only/layout.tsv,0,json,columns[2],entry_users
+lk-bound-import-20261005/current-only/layout.tsv,0,json,columns[3],policy
+lk-bound-import-20261005/current-only/layout.tsv,0,json,columns[4],reachability
+lk-bound-import-20261005/current-only/layout.tsv,0,json,malformed_rows,0
+lk-bound-import-20261005/current-only/layout.tsv,0,json,header_recognized,true
+lk-bound-import-20261005/current-only/layout.tsv,0,json,schema_known,true
+lk-bound-import-20261005/current-only/layout.tsv,0,json,schema_source,named header
+lk-bound-import-20261005/current-only/layout.tsv,0,json,outcomes.length,0
+lk-bound-import-20261005/current-only/layout.tsv,0,json,small_rows.length,2
+lk-bound-import-20261005/current-only/layout.tsv,0,json,small_rows[0].length,5
+lk-bound-import-20261005/current-only/layout.tsv,0,json,small_rows[0][0],a
+lk-bound-import-20261005/current-only/layout.tsv,0,json,small_rows[0][1],1
+lk-bound-import-20261005/current-only/layout.tsv,0,json,small_rows[0][2],root
+lk-bound-import-20261005/current-only/layout.tsv,0,json,small_rows[0][3],global
+lk-bound-import-20261005/current-only/layout.tsv,0,json,small_rows[0][4],candidate_upper_bound
+lk-bound-import-20261005/current-only/layout.tsv,0,json,small_rows[1].length,5
+lk-bound-import-20261005/current-only/layout.tsv,0,json,small_rows[1][0],root
+lk-bound-import-20261005/current-only/layout.tsv,0,json,small_rows[1][1],1
+lk-bound-import-20261005/current-only/layout.tsv,0,json,small_rows[1][2],root
+lk-bound-import-20261005/current-only/layout.tsv,0,json,small_rows[1][3],global
+lk-bound-import-20261005/current-only/layout.tsv,0,json,small_rows[1][4],candidate_upper_bound
+lk-bound-import-20261005/current-only/pending-open.json,0,json,error,-2
+lk-bound-import-20261005/current-only/pending-open.json,0,json,errno,2
+lk-bound-import-20261005/current-only/controls.log,112,repeated_observation,occurrences,4
+lk-bound-import-20261005/current-only/controls.log,112,repeated_observation,last_source_line,678
+lk-bound-import-20261005/current-only/controls.log,135,repeated_observation,occurrences,3
+lk-bound-import-20261005/current-only/controls.log,135,repeated_observation,last_source_line,405
+lk-bound-import-20261005/current-only/controls.log,136,repeated_observation,occurrences,3
+lk-bound-import-20261005/current-only/controls.log,136,repeated_observation,last_source_line,406
+lk-bound-import-20261005/current-only/controls.log,481,repeated_observation,occurrences,3
+lk-bound-import-20261005/current-only/controls.log,481,repeated_observation,last_source_line,603
+lk-bound-import-20261005/current-only/controls.log,491,repeated_observation,occurrences,3
+lk-bound-import-20261005/current-only/controls.log,491,repeated_observation,last_source_line,613
+lk-bound-import-20261005/current-only/controls.log,10,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/indirect.so -passes=ebpfos-indirect-candidates,verify /workspaces/repository/.build/lk-component-linker/bound-import/source.bc -o /workspaces/repository/.build/lk-component-linker/bound-import/candidates.bc"
+lk-bound-import-20261005/current-only/controls.log,10,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/indirect.so
+lk-bound-import-20261005/current-only/controls.log,10,field,passes,"ebpfos-indirect-candidates,verify"
+lk-bound-import-20261005/current-only/controls.log,29,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/indirect.so -passes=ebpfos-indirect-dispatch,verify /workspaces/repository/.build/lk-component-linker/bound-import/linked.bc -o /workspaces/repository/.build/lk-component-linker/bound-import/dispatch.bc"
+lk-bound-import-20261005/current-only/controls.log,29,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/indirect.so
+lk-bound-import-20261005/current-only/controls.log,29,field,passes,"ebpfos-indirect-dispatch,verify"
+lk-bound-import-20261005/current-only/controls.log,112,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !4, splitDebugInlining: false, nameTableKind: None)"
+lk-bound-import-20261005/current-only/controls.log,135,observation,text,"!25 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+lk-bound-import-20261005/current-only/controls.log,136,observation,text,"!26 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !27, splitDebugInlining: false, nameTableKind: None)"
+lk-bound-import-20261005/current-only/controls.log,171,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/bound.so -passes=u-bound-imports,verify /workspaces/repository/.build/lk-component-linker/bound-import/dispatch.bc -o /workspaces/repository/.build/lk-component-linker/bound-import/after-bound-explicit.bc"
+lk-bound-import-20261005/current-only/controls.log,171,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/bound.so
+lk-bound-import-20261005/current-only/controls.log,171,field,passes,"u-bound-imports,verify"
+lk-bound-import-20261005/current-only/controls.log,308,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/bound.so -passes=default<O1>,verify /workspaces/repository/.build/lk-component-linker/bound-import/dispatch.bc -o /workspaces/repository/.build/lk-component-linker/bound-import/after-bound-automatic.bc"
+lk-bound-import-20261005/current-only/controls.log,308,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/bound.so
+lk-bound-import-20261005/current-only/controls.log,308,field,passes,"default<O1>,verify"
+lk-bound-import-20261005/current-only/controls.log,451,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/bound.so -passes=u-bound-imports,verify /workspaces/repository/.build/lk-component-linker/bound-import/ipi-linked.bc -o /workspaces/repository/.build/lk-component-linker/bound-import/after-ipi-explicit.bc"
+lk-bound-import-20261005/current-only/controls.log,451,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/bound.so
+lk-bound-import-20261005/current-only/controls.log,451,field,passes,"u-bound-imports,verify"
+lk-bound-import-20261005/current-only/controls.log,481,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !2, splitDebugInlining: false, nameTableKind: None)"
+lk-bound-import-20261005/current-only/controls.log,491,observation,text,"!10 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+lk-bound-import-20261005/current-only/controls.log,510,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/bound.so -passes=default<O1>,verify /workspaces/repository/.build/lk-component-linker/bound-import/ipi-linked.bc -o /workspaces/repository/.build/lk-component-linker/bound-import/after-ipi-automatic.bc"
+lk-bound-import-20261005/current-only/controls.log,510,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/bound.so
+lk-bound-import-20261005/current-only/controls.log,510,field,passes,"default<O1>,verify"
+lk-bound-import-20261005/current-only/controls.log,572,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/bound.so -passes=u-bound-imports,verify /workspaces/repository/.build/lk-component-linker/bound-import/ipi-native.bc -o /workspaces/repository/.build/lk-component-linker/bound-import/ipi-native-bound.bc"
+lk-bound-import-20261005/current-only/controls.log,572,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/bound.so
+lk-bound-import-20261005/current-only/controls.log,572,field,passes,"u-bound-imports,verify"
+lk-bound-import-20261005/current-only/controls.log,710,observation,text,"!34 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+lk-bound-import-20261005/current-only/controls.log,711,observation,text,"!35 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, globals: !36, splitDebugInlining: false, nameTableKind: None)"
+lk-bound-import-20261005/current-only/controls.log,751,observation,text,component cut import ABI mismatch: b
+lk-bound-import-20261005/current-only/controls.log,754,observation,text,component cut import address identity mismatch or unavailable: b
+lk-bound-import-20261005/current-only/controls.log,757,observation,text,component import refused: b: loading image BTF function type mismatch or unavailable
+lk-bound-import-20261005/current-only/controls.log,762,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/indirect.so -passes=ebpfos-indirect-dispatch,verify /workspaces/repository/.build/lk-component-linker/bound-import/all.bc -o /workspaces/repository/.build/lk-component-linker/bound-import/all-dispatch.bc"
+lk-bound-import-20261005/current-only/controls.log,762,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/indirect.so
+lk-bound-import-20261005/current-only/controls.log,762,field,passes,"ebpfos-indirect-dispatch,verify"
+lk-bound-import-20261005/current-only/controls.log,767,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/bound.so -passes=u-bound-imports,verify /workspaces/repository/.build/lk-component-linker/bound-import/all-dispatch.bc -o /workspaces/repository/.build/lk-component-linker/bound-import/all-bound.bc"
+lk-bound-import-20261005/current-only/controls.log,767,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/bound.so
+lk-bound-import-20261005/current-only/controls.log,767,field,passes,"u-bound-imports,verify"
+lk-bound-import-20261005/current-only/controls.log,777,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/subprograms.so -passes=ebpfos-component-subprograms,verify /workspaces/repository/.build/lk-component-linker/bound-import/oracle.bc -o /workspaces/repository/.build/lk-component-linker/bound-import/oracle.bc"
+lk-bound-import-20261005/current-only/controls.log,777,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/subprograms.so
+lk-bound-import-20261005/current-only/controls.log,777,field,passes,"ebpfos-component-subprograms,verify"
+lk-bound-import-20261005/current-only/inventory.tsv,0,json,rows,4
+lk-bound-import-20261005/current-only/inventory.tsv,0,json,columns.length,1
+lk-bound-import-20261005/current-only/inventory.tsv,0,json,columns[0],function
+lk-bound-import-20261005/current-only/inventory.tsv,0,json,malformed_rows,0
+lk-bound-import-20261005/current-only/inventory.tsv,0,json,header_recognized,true
+lk-bound-import-20261005/current-only/inventory.tsv,0,json,schema_known,true
+lk-bound-import-20261005/current-only/inventory.tsv,0,json,schema_source,named header
+lk-bound-import-20261005/current-only/inventory.tsv,0,json,outcomes.length,0
+lk-bound-import-20261005/current-only/inventory.tsv,0,json,small_rows.length,4
+lk-bound-import-20261005/current-only/inventory.tsv,0,json,small_rows[0].length,1
+lk-bound-import-20261005/current-only/inventory.tsv,0,json,small_rows[0][0],root
+lk-bound-import-20261005/current-only/inventory.tsv,0,json,small_rows[1].length,1
+lk-bound-import-20261005/current-only/inventory.tsv,0,json,small_rows[1][0],a
+lk-bound-import-20261005/current-only/inventory.tsv,0,json,small_rows[2].length,1
+lk-bound-import-20261005/current-only/inventory.tsv,0,json,small_rows[2][0],b
+lk-bound-import-20261005/current-only/inventory.tsv,0,json,small_rows[3].length,1
+lk-bound-import-20261005/current-only/inventory.tsv,0,json,small_rows[3][0],c
+lk-bound-import-20261005/current-only/ipi-types.json,0,json,functions.__SCT__apic_call_send_IPI.length,1
+lk-bound-import-20261005/current-only/ipi-types.json,0,json,functions.__SCT__apic_call_send_IPI[0].btf_id,5
+lk-bound-import-20261005/current-only/ipi-types.json,0,json,functions.__SCT__apic_call_send_IPI[0].canonical_prototype,"[""fn"",""void"",[""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]""]]"
+lk-bound-import-20261005/current-only/ipi-types.json,0,json,functions.__SCT__apic_call_send_IPI[0].prototype,"[""fn"",""void"",[""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]""]]"
+lk-bound-import-20261005/current-only/ipi-types.json,0,json,functions.root.length,1
+lk-bound-import-20261005/current-only/ipi-types.json,0,json,functions.root[0].btf_id,7
+lk-bound-import-20261005/current-only/ipi-types.json,0,json,functions.root[0].canonical_prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(void)""]]"
+lk-bound-import-20261005/current-only/ipi-types.json,0,json,functions.root[0].prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(void)""]]"
+lk-bound-import-20261005/current-only/ipi-manifest.json,0,json,components.length,2
+lk-bound-import-20261005/current-only/ipi-manifest.json,0,json,components[0].id,caller
+lk-bound-import-20261005/current-only/ipi-manifest.json,0,json,components[0].member_functions.length,1
+lk-bound-import-20261005/current-only/ipi-manifest.json,0,json,components[0].member_functions[0],root
+lk-bound-import-20261005/current-only/ipi-manifest.json,0,json,components[0].exports.length,0
+lk-bound-import-20261005/current-only/ipi-manifest.json,0,json,components[0].imports.length,1
+lk-bound-import-20261005/current-only/ipi-manifest.json,0,json,components[0].imports[0].symbol,__SCT__apic_call_send_IPI
+lk-bound-import-20261005/current-only/ipi-manifest.json,0,json,components[0].imports[0].btf.length,1
+lk-bound-import-20261005/current-only/ipi-manifest.json,0,json,components[0].imports[0].btf[0].btf_id,5
+lk-bound-import-20261005/current-only/ipi-manifest.json,0,json,components[0].imports[0].btf[0].canonical_prototype,"[""fn"",""void"",[""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]""]]"
+lk-bound-import-20261005/current-only/ipi-manifest.json,0,json,components[0].imports[0].btf[0].prototype,"[""fn"",""void"",[""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]""]]"
+lk-bound-import-20261005/current-only/ipi-manifest.json,0,json,components[1].id,provider
+lk-bound-import-20261005/current-only/ipi-manifest.json,0,json,components[1].member_functions.length,1
+lk-bound-import-20261005/current-only/ipi-manifest.json,0,json,components[1].member_functions[0],__SCT__apic_call_send_IPI
+lk-bound-import-20261005/current-only/ipi-manifest.json,0,json,components[1].imports.length,0
+lk-bound-import-20261005/current-only/ipi-manifest.json,0,json,components[1].exports.length,1
+lk-bound-import-20261005/current-only/ipi-manifest.json,0,json,components[1].exports[0].symbol,__SCT__apic_call_send_IPI
+lk-bound-import-20261005/current-only/ipi-manifest.json,0,json,components[1].exports[0].btf.length,1
+lk-bound-import-20261005/current-only/ipi-manifest.json,0,json,components[1].exports[0].btf[0].btf_id,5
+lk-bound-import-20261005/current-only/ipi-manifest.json,0,json,components[1].exports[0].btf[0].canonical_prototype,"[""fn"",""void"",[""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]""]]"
+lk-bound-import-20261005/current-only/ipi-manifest.json,0,json,components[1].exports[0].btf[0].prototype,"[""fn"",""void"",[""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]""]]"
+lk-bound-import-20261005/current-only/summary.json,0,json,host_comparisons,24
+lk-bound-import-20261005/current-only/summary.json,0,json,native_calls,6
+lk-bound-import-20261005/current-only/summary.json,0,json,bound_pipeline_comparisons,48
+lk-bound-import-20261005/current-only/summary.json,0,json,bound_wrong_results,0
+lk-bound-import-20261005/current-only/summary.json,0,json,before_wrong_results,null
+lk-bound-import-20261005/current-only/summary.json,0,json,cached_units_unchanged,true
+lk-bound-import-20261005/current-only/summary.json,0,json,btf_prototypes_unchanged,true
+lk-bound-import-20261005/current-only/summary.json,0,json,scope_joins,0
+lk-bound-import-20261005/current-only/summary.json,0,json,programs_loaded,0
+lk-bound-import-20261005/current-only/summary.json,0,json,admitted_functions,0
+lk-bound-import-20261005/current-only/summary.json,0,json,per_call_costs,null
+lk-bound-import-20261005/current-only/summary.json,0,json,linked_composed_count,0
+lk-bound-import-20261005/current-only/test-returns.tsv,0,json,rows,1
+lk-bound-import-20261005/current-only/test-returns.tsv,0,json,columns.length,2
+lk-bound-import-20261005/current-only/test-returns.tsv,0,json,columns[0],column_1
+lk-bound-import-20261005/current-only/test-returns.tsv,0,json,columns[1],column_2
+lk-bound-import-20261005/current-only/test-returns.tsv,0,json,malformed_rows,0
+lk-bound-import-20261005/current-only/test-returns.tsv,0,json,header_recognized,false
+lk-bound-import-20261005/current-only/test-returns.tsv,0,json,schema_known,false
+lk-bound-import-20261005/current-only/test-returns.tsv,0,json,schema_source,unknown
+lk-bound-import-20261005/current-only/test-returns.tsv,0,json,outcomes.length,0
+lk-bound-import-20261005/current-only/test-returns.tsv,0,json,small_rows.length,1
+lk-bound-import-20261005/current-only/test-returns.tsv,0,json,small_rows[0].length,2
+lk-bound-import-20261005/current-only/test-returns.tsv,0,json,small_rows[0][0],root
+lk-bound-import-20261005/current-only/test-returns.tsv,0,json,small_rows[0][1],142
+lk-bound-import-20261005/current-only/oracle-btf.json,0,json,functions.a.length,1
+lk-bound-import-20261005/current-only/oracle-btf.json,0,json,functions.a[0].btf_id,3
+lk-bound-import-20261005/current-only/oracle-btf.json,0,json,functions.a[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-bound-import-20261005/current-only/oracle-btf.json,0,json,functions.a[0].prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-bound-import-20261005/current-only/oracle-btf.json,0,json,functions.b.length,1
+lk-bound-import-20261005/current-only/oracle-btf.json,0,json,functions.b[0].btf_id,9
+lk-bound-import-20261005/current-only/oracle-btf.json,0,json,functions.b[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-bound-import-20261005/current-only/oracle-btf.json,0,json,functions.b[0].prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-bound-import-20261005/current-only/oracle-btf.json,0,json,functions.c.length,1
+lk-bound-import-20261005/current-only/oracle-btf.json,0,json,functions.c[0].btf_id,11
+lk-bound-import-20261005/current-only/oracle-btf.json,0,json,functions.c[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-bound-import-20261005/current-only/oracle-btf.json,0,json,functions.c[0].prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-bound-import-20261005/current-only/oracle-btf.json,0,json,functions.root.length,1
+lk-bound-import-20261005/current-only/oracle-btf.json,0,json,functions.root[0].btf_id,7
+lk-bound-import-20261005/current-only/oracle-btf.json,0,json,functions.root[0].canonical_prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(void)""]]"
+lk-bound-import-20261005/current-only/oracle-btf.json,0,json,functions.root[0].prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(void)""]]"
+lk-bound-import-20261005/current-only/calls.tsv,0,json,rows,4
+lk-bound-import-20261005/current-only/calls.tsv,0,json,columns.length,3
+lk-bound-import-20261005/current-only/calls.tsv,0,json,columns[0],caller
+lk-bound-import-20261005/current-only/calls.tsv,0,json,columns[1],callee
+lk-bound-import-20261005/current-only/calls.tsv,0,json,columns[2],kind
+lk-bound-import-20261005/current-only/calls.tsv,0,json,malformed_rows,0
+lk-bound-import-20261005/current-only/calls.tsv,0,json,header_recognized,true
+lk-bound-import-20261005/current-only/calls.tsv,0,json,schema_known,true
+lk-bound-import-20261005/current-only/calls.tsv,0,json,schema_source,named header
+lk-bound-import-20261005/current-only/calls.tsv,0,json,counts.kind.indirect_or_machine,1
+lk-bound-import-20261005/current-only/calls.tsv,0,json,counts.kind.compiled_indirect_candidate,1
+lk-bound-import-20261005/current-only/calls.tsv,0,json,counts.kind.component_indirect_entry_pending,2
+lk-bound-import-20261005/current-only/calls.tsv,0,json,outcomes.length,0
+lk-bound-import-20261005/current-only/calls.tsv,0,json,small_rows.length,4
+lk-bound-import-20261005/current-only/calls.tsv,0,json,small_rows[0].length,3
+lk-bound-import-20261005/current-only/calls.tsv,0,json,small_rows[0][0],root
+lk-bound-import-20261005/current-only/calls.tsv,0,json,small_rows[0][1],?
+lk-bound-import-20261005/current-only/calls.tsv,0,json,small_rows[0][2],indirect_or_machine
+lk-bound-import-20261005/current-only/calls.tsv,0,json,small_rows[1].length,3
+lk-bound-import-20261005/current-only/calls.tsv,0,json,small_rows[1][0],root
+lk-bound-import-20261005/current-only/calls.tsv,0,json,small_rows[1][1],a
+lk-bound-import-20261005/current-only/calls.tsv,0,json,small_rows[1][2],compiled_indirect_candidate
+lk-bound-import-20261005/current-only/calls.tsv,0,json,small_rows[2].length,3
+lk-bound-import-20261005/current-only/calls.tsv,0,json,small_rows[2][0],root
+lk-bound-import-20261005/current-only/calls.tsv,0,json,small_rows[2][1],b
+lk-bound-import-20261005/current-only/calls.tsv,0,json,small_rows[2][2],component_indirect_entry_pending
+lk-bound-import-20261005/current-only/calls.tsv,0,json,small_rows[3].length,3
+lk-bound-import-20261005/current-only/calls.tsv,0,json,small_rows[3][0],root
+lk-bound-import-20261005/current-only/calls.tsv,0,json,small_rows[3][1],c
+lk-bound-import-20261005/current-only/calls.tsv,0,json,small_rows[3][2],component_indirect_entry_pending
+lk-bound-import-20261005/ipi-manifest.json,0,json,components.length,2
+lk-bound-import-20261005/ipi-manifest.json,0,json,components[0].id,caller
+lk-bound-import-20261005/ipi-manifest.json,0,json,components[0].member_functions.length,1
+lk-bound-import-20261005/ipi-manifest.json,0,json,components[0].member_functions[0],root
+lk-bound-import-20261005/ipi-manifest.json,0,json,components[0].exports.length,0
+lk-bound-import-20261005/ipi-manifest.json,0,json,components[0].imports.length,1
+lk-bound-import-20261005/ipi-manifest.json,0,json,components[0].imports[0].symbol,__SCT__apic_call_send_IPI
+lk-bound-import-20261005/ipi-manifest.json,0,json,components[0].imports[0].btf.length,1
+lk-bound-import-20261005/ipi-manifest.json,0,json,components[0].imports[0].btf[0].btf_id,5
+lk-bound-import-20261005/ipi-manifest.json,0,json,components[0].imports[0].btf[0].canonical_prototype,"[""fn"",""void"",[""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]""]]"
+lk-bound-import-20261005/ipi-manifest.json,0,json,components[0].imports[0].btf[0].prototype,"[""fn"",""void"",[""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]""]]"
+lk-bound-import-20261005/ipi-manifest.json,0,json,components[1].id,provider
+lk-bound-import-20261005/ipi-manifest.json,0,json,components[1].member_functions.length,1
+lk-bound-import-20261005/ipi-manifest.json,0,json,components[1].member_functions[0],__SCT__apic_call_send_IPI
+lk-bound-import-20261005/ipi-manifest.json,0,json,components[1].imports.length,0
+lk-bound-import-20261005/ipi-manifest.json,0,json,components[1].exports.length,1
+lk-bound-import-20261005/ipi-manifest.json,0,json,components[1].exports[0].symbol,__SCT__apic_call_send_IPI
+lk-bound-import-20261005/ipi-manifest.json,0,json,components[1].exports[0].btf.length,1
+lk-bound-import-20261005/ipi-manifest.json,0,json,components[1].exports[0].btf[0].btf_id,5
+lk-bound-import-20261005/ipi-manifest.json,0,json,components[1].exports[0].btf[0].canonical_prototype,"[""fn"",""void"",[""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]""]]"
+lk-bound-import-20261005/ipi-manifest.json,0,json,components[1].exports[0].btf[0].prototype,"[""fn"",""void"",[""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]""]]"
+lk-bound-import-20261005/summary.json,0,json,host_comparisons,24
+lk-bound-import-20261005/summary.json,0,json,native_calls,6
+lk-bound-import-20261005/summary.json,0,json,bound_pipeline_comparisons,96
+lk-bound-import-20261005/summary.json,0,json,bound_wrong_results,12
+lk-bound-import-20261005/summary.json,0,json,before_wrong_results,null
+lk-bound-import-20261005/summary.json,0,json,cached_units_unchanged,true
+lk-bound-import-20261005/summary.json,0,json,btf_prototypes_unchanged,true
+lk-bound-import-20261005/summary.json,0,json,scope_joins,0
+lk-bound-import-20261005/summary.json,0,json,programs_loaded,0
+lk-bound-import-20261005/summary.json,0,json,admitted_functions,0
+lk-bound-import-20261005/summary.json,0,json,per_call_costs,null
+lk-bound-import-20261005/summary.json,0,json,linked_composed_count,0
+lk-bound-import-20261005/test-returns.tsv,0,json,rows,1
+lk-bound-import-20261005/test-returns.tsv,0,json,columns.length,2
+lk-bound-import-20261005/test-returns.tsv,0,json,columns[0],column_1
+lk-bound-import-20261005/test-returns.tsv,0,json,columns[1],column_2
+lk-bound-import-20261005/test-returns.tsv,0,json,malformed_rows,0
+lk-bound-import-20261005/test-returns.tsv,0,json,header_recognized,false
+lk-bound-import-20261005/test-returns.tsv,0,json,schema_known,false
+lk-bound-import-20261005/test-returns.tsv,0,json,schema_source,unknown
+lk-bound-import-20261005/test-returns.tsv,0,json,outcomes.length,0
+lk-bound-import-20261005/test-returns.tsv,0,json,small_rows.length,1
+lk-bound-import-20261005/test-returns.tsv,0,json,small_rows[0].length,2
+lk-bound-import-20261005/test-returns.tsv,0,json,small_rows[0][0],root
+lk-bound-import-20261005/test-returns.tsv,0,json,small_rows[0][1],142
+lk-bound-import-20261005/kvm-summary.json,0,json,runs.length,3
+lk-bound-import-20261005/kvm-summary.json,0,json,runs[0].run,oracle-kvm
+lk-bound-import-20261005/kvm-summary.json,0,json,runs[0].result,LK_COMPONENT_RESULT object=/object-0.o rc=0 object_programs=1 programs_loaded=1 admitted_functions=4 global=4 static=0 member_copies=4 verification_load_wall_ns=1711310 per_call_cost=unmeasured composed_count=0 execution=fixture_test_run comparisons=24
+lk-bound-import-20261005/kvm-summary.json,0,json,runs[0].verification_us.length,1
+lk-bound-import-20261005/kvm-summary.json,0,json,runs[0].verification_us[0],408
+lk-bound-import-20261005/kvm-summary.json,0,json,runs[0].guest_exit,LK_COMPONENT_GUEST_EXIT=0
+lk-bound-import-20261005/kvm-summary.json,0,json,runs[0].image,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b  /workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+lk-bound-import-20261005/kvm-summary.json,0,json,runs[0].object_sha256,3c27e60d63986a73acfc7ee5e14324c4b001bdc16176966eddb3cb5f10f41779
+lk-bound-import-20261005/kvm-summary.json,0,json,runs[1].run,pending-kvm
+lk-bound-import-20261005/kvm-summary.json,0,json,runs[1].result,null
+lk-bound-import-20261005/kvm-summary.json,0,json,runs[1].verification_us.length,0
+lk-bound-import-20261005/kvm-summary.json,0,json,runs[1].guest_exit,LK_COMPONENT_GUEST_EXIT=1
+lk-bound-import-20261005/kvm-summary.json,0,json,runs[1].image,c90d0c1b490b5b23bff0d3926226ff92d992ae3201f95b0f26e884345c622c48  /workspaces/canonical/20261005-636e0e8a3/image.bzImage
+lk-bound-import-20261005/kvm-summary.json,0,json,runs[1].object_sha256,e14210a3b468a430d01b9548bfa020c0389e13894676f09363794b2b28cbfa53
+lk-bound-import-20261005/kvm-summary.json,0,json,runs[2].run,before-pending-kvm
+lk-bound-import-20261005/kvm-summary.json,0,json,runs[2].result,LK_COMPONENT_RESULT object=/object-0.o rc=-22 object_programs=1 programs_loaded=0 admitted_functions=0 global=0 static=0 member_copies=0 verification_load_wall_ns=14500327 per_call_cost=unmeasured composed_count=0 execution=not_run comparisons=0
+lk-bound-import-20261005/kvm-summary.json,0,json,runs[2].verification_us.length,0
+lk-bound-import-20261005/kvm-summary.json,0,json,runs[2].guest_exit,LK_COMPONENT_GUEST_EXIT=0
+lk-bound-import-20261005/kvm-summary.json,0,json,runs[2].image,c90d0c1b490b5b23bff0d3926226ff92d992ae3201f95b0f26e884345c622c48  /workspaces/canonical/20261005-636e0e8a3/image.bzImage
+lk-bound-import-20261005/kvm-summary.json,0,json,runs[2].object_sha256,755b698610cb2010e95f30cf50a1737a68ee4eaa419d5c97b688bbaf39b9c87e
+lk-bound-import-20261005/kvm-summary.json,0,json,member_copies,4
+lk-bound-import-20261005/kvm-summary.json,0,json,duplication,1.0
+lk-bound-import-20261005/kvm-summary.json,0,json,scope_joins,0
+lk-bound-import-20261005/kvm-summary.json,0,json,per_call_costs,null
+lk-bound-import-20261005/kvm-summary.json,0,json,linked_composed_count,0
+lk-bound-import-20261005/kvm-summary.json,0,json,busybox_gain,0
+lk-bound-import-20261005/kvm-summary.json,0,json,current_only_objects_equal,true
+lk-bound-import-20261005/direct-host.log,3,observation,text,libbpf: failed to find BTF for extern 'foo' [5] section: -2
+lk-bound-import-20261005/direct-host.log,5,observation,text,"LK_CPP_CUT_IMPORTS_HOST_PASS real native cut, pending component vs counted native, stale contracts/address/ABI and indirect refusals"
+lk-bound-import-20261005/oracle-btf.json,0,json,functions.a.length,1
+lk-bound-import-20261005/oracle-btf.json,0,json,functions.a[0].btf_id,3
+lk-bound-import-20261005/oracle-btf.json,0,json,functions.a[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-bound-import-20261005/oracle-btf.json,0,json,functions.a[0].prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-bound-import-20261005/oracle-btf.json,0,json,functions.b.length,1
+lk-bound-import-20261005/oracle-btf.json,0,json,functions.b[0].btf_id,9
+lk-bound-import-20261005/oracle-btf.json,0,json,functions.b[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-bound-import-20261005/oracle-btf.json,0,json,functions.b[0].prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-bound-import-20261005/oracle-btf.json,0,json,functions.c.length,1
+lk-bound-import-20261005/oracle-btf.json,0,json,functions.c[0].btf_id,11
+lk-bound-import-20261005/oracle-btf.json,0,json,functions.c[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-bound-import-20261005/oracle-btf.json,0,json,functions.c[0].prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-bound-import-20261005/oracle-btf.json,0,json,functions.root.length,1
+lk-bound-import-20261005/oracle-btf.json,0,json,functions.root[0].btf_id,7
+lk-bound-import-20261005/oracle-btf.json,0,json,functions.root[0].canonical_prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(void)""]]"
+lk-bound-import-20261005/oracle-btf.json,0,json,functions.root[0].prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(void)""]]"
+lk-bound-import-20261005/calls.tsv,0,json,rows,4
+lk-bound-import-20261005/calls.tsv,0,json,columns.length,3
+lk-bound-import-20261005/calls.tsv,0,json,columns[0],caller
+lk-bound-import-20261005/calls.tsv,0,json,columns[1],callee
+lk-bound-import-20261005/calls.tsv,0,json,columns[2],kind
+lk-bound-import-20261005/calls.tsv,0,json,malformed_rows,0
+lk-bound-import-20261005/calls.tsv,0,json,header_recognized,true
+lk-bound-import-20261005/calls.tsv,0,json,schema_known,true
+lk-bound-import-20261005/calls.tsv,0,json,schema_source,named header
+lk-bound-import-20261005/calls.tsv,0,json,counts.kind.indirect_or_machine,1
+lk-bound-import-20261005/calls.tsv,0,json,counts.kind.compiled_indirect_candidate,1
+lk-bound-import-20261005/calls.tsv,0,json,counts.kind.component_indirect_entry_pending,2
+lk-bound-import-20261005/calls.tsv,0,json,outcomes.length,0
+lk-bound-import-20261005/calls.tsv,0,json,small_rows.length,4
+lk-bound-import-20261005/calls.tsv,0,json,small_rows[0].length,3
+lk-bound-import-20261005/calls.tsv,0,json,small_rows[0][0],root
+lk-bound-import-20261005/calls.tsv,0,json,small_rows[0][1],?
+lk-bound-import-20261005/calls.tsv,0,json,small_rows[0][2],indirect_or_machine
+lk-bound-import-20261005/calls.tsv,0,json,small_rows[1].length,3
+lk-bound-import-20261005/calls.tsv,0,json,small_rows[1][0],root
+lk-bound-import-20261005/calls.tsv,0,json,small_rows[1][1],a
+lk-bound-import-20261005/calls.tsv,0,json,small_rows[1][2],compiled_indirect_candidate
+lk-bound-import-20261005/calls.tsv,0,json,small_rows[2].length,3
+lk-bound-import-20261005/calls.tsv,0,json,small_rows[2][0],root
+lk-bound-import-20261005/calls.tsv,0,json,small_rows[2][1],b
+lk-bound-import-20261005/calls.tsv,0,json,small_rows[2][2],component_indirect_entry_pending
+lk-bound-import-20261005/calls.tsv,0,json,small_rows[3].length,3
+lk-bound-import-20261005/calls.tsv,0,json,small_rows[3][0],root
+lk-bound-import-20261005/calls.tsv,0,json,small_rows[3][1],c
+lk-bound-import-20261005/calls.tsv,0,json,small_rows[3][2],component_indirect_entry_pending

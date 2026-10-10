@@ -1,0 +1,820 @@
+member,line_in_preview,record,key,value
+i-native-identity-20261005/cohort/rebuilt.tsv,0,json,small_rows[41][4],ebpfos_program
+i-native-identity-20261005/cohort/rebuilt.tsv,0,json,small_rows[41][5],/workspaces/repository/.build/i-indirect/native-identity-cohort/objects/12906.o
+i-native-identity-20261005/cohort/rebuilt.tsv,0,json,small_rows[42].length,6
+i-native-identity-20261005/cohort/rebuilt.tsv,0,json,small_rows[42][0],14273
+i-native-identity-20261005/cohort/rebuilt.tsv,0,json,small_rows[42][1],vfs_parse_fs_param
+i-native-identity-20261005/cohort/rebuilt.tsv,0,json,small_rows[42][2],codegen
+i-native-identity-20261005/cohort/rebuilt.tsv,0,json,small_rows[42][3],"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_writeback_lazytime void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-native-identity-20261005/cohort/rebuilt.tsv,0,json,small_rows[42][4],ebpfos_program
+i-native-identity-20261005/cohort/rebuilt.tsv,0,json,small_rows[42][5],
+i-native-identity-20261005/cohort/rebuilt.tsv,0,json,small_rows[43].length,6
+i-native-identity-20261005/cohort/rebuilt.tsv,0,json,small_rows[43][0],13115
+i-native-identity-20261005/cohort/rebuilt.tsv,0,json,small_rows[43][1],vfs_readlink
+i-native-identity-20261005/cohort/rebuilt.tsv,0,json,small_rows[43][2],codegen
+i-native-identity-20261005/cohort/rebuilt.tsv,0,json,small_rows[43][3],error: couldn't allocate output register for constraint '{cx}' at line 5089020
+i-native-identity-20261005/cohort/rebuilt.tsv,0,json,small_rows[43][4],ebpfos_program
+i-native-identity-20261005/cohort/rebuilt.tsv,0,json,small_rows[43][5],
+i-native-identity-20261005/cohort/2422-program-entry.json,0,json,fault_in_kernel_space.argument_words,1
+i-native-identity-20261005/cohort/2422-program-entry.json,0,json,fault_in_kernel_space.attach_btf_id,34892
+i-native-identity-20261005/cohort/2422-program-entry.json,0,json,fault_in_kernel_space.entry,ebpfos_program
+i-native-identity-20261005/cohort/2422-program-entry.json,0,json,fault_in_kernel_space.entry_mode,typed-export
+i-native-identity-20261005/cohort/2422-program-entry.json,0,json,fault_in_kernel_space.expected_attach_type,24
+i-native-identity-20261005/cohort/2422-program-entry.json,0,json,fault_in_kernel_space.program_type,26
+i-native-identity-20261005/cohort/2422-program-entry.json,0,json,fault_in_kernel_space.role,34892
+i-native-identity-20261005/cohort/2422-program-entry.json,0,json,fault_in_kernel_space.source,fault_in_kernel_space
+i-native-identity-20261005/cohort/2422-program-entry.json,0,json,fault_in_kernel_space.typed_entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/11185-program-entry.json,0,json,folio_add_lru_vma.argument_words,2
+i-native-identity-20261005/cohort/11185-program-entry.json,0,json,folio_add_lru_vma.attach_btf_id,35331
+i-native-identity-20261005/cohort/11185-program-entry.json,0,json,folio_add_lru_vma.entry,ebpfos_program
+i-native-identity-20261005/cohort/11185-program-entry.json,0,json,folio_add_lru_vma.entry_mode,typed-export
+i-native-identity-20261005/cohort/11185-program-entry.json,0,json,folio_add_lru_vma.expected_attach_type,24
+i-native-identity-20261005/cohort/11185-program-entry.json,0,json,folio_add_lru_vma.program_type,26
+i-native-identity-20261005/cohort/11185-program-entry.json,0,json,folio_add_lru_vma.role,35331
+i-native-identity-20261005/cohort/11185-program-entry.json,0,json,folio_add_lru_vma.source,folio_add_lru_vma
+i-native-identity-20261005/cohort/11185-program-entry.json,0,json,folio_add_lru_vma.typed_entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/4790-program-entry.json,0,json,prepare_to_wait_event.argument_words,3
+i-native-identity-20261005/cohort/4790-program-entry.json,0,json,prepare_to_wait_event.attach_btf_id,42063
+i-native-identity-20261005/cohort/4790-program-entry.json,0,json,prepare_to_wait_event.entry,ebpfos_program
+i-native-identity-20261005/cohort/4790-program-entry.json,0,json,prepare_to_wait_event.entry_mode,typed-export
+i-native-identity-20261005/cohort/4790-program-entry.json,0,json,prepare_to_wait_event.expected_attach_type,24
+i-native-identity-20261005/cohort/4790-program-entry.json,0,json,prepare_to_wait_event.program_type,26
+i-native-identity-20261005/cohort/4790-program-entry.json,0,json,prepare_to_wait_event.role,42063
+i-native-identity-20261005/cohort/4790-program-entry.json,0,json,prepare_to_wait_event.source,prepare_to_wait_event
+i-native-identity-20261005/cohort/4790-program-entry.json,0,json,prepare_to_wait_event.typed_entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/4686-program-entry.json,0,json,account_process_tick.argument_words,2
+i-native-identity-20261005/cohort/4686-program-entry.json,0,json,account_process_tick.attach_btf_id,26678
+i-native-identity-20261005/cohort/4686-program-entry.json,0,json,account_process_tick.entry,ebpfos_program
+i-native-identity-20261005/cohort/4686-program-entry.json,0,json,account_process_tick.entry_mode,typed-export
+i-native-identity-20261005/cohort/4686-program-entry.json,0,json,account_process_tick.expected_attach_type,24
+i-native-identity-20261005/cohort/4686-program-entry.json,0,json,account_process_tick.program_type,26
+i-native-identity-20261005/cohort/4686-program-entry.json,0,json,account_process_tick.role,26678
+i-native-identity-20261005/cohort/4686-program-entry.json,0,json,account_process_tick.source,account_process_tick
+i-native-identity-20261005/cohort/4686-program-entry.json,0,json,account_process_tick.typed_entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/18311-entry.json,0,json,serial8250_start_tx.arguments.length,1
+i-native-identity-20261005/cohort/18311-entry.json,0,json,serial8250_start_tx.arguments[0],ptr
+i-native-identity-20261005/cohort/18311-entry.json,0,json,serial8250_start_tx.btf_func,44329
+i-native-identity-20261005/cohort/18311-entry.json,0,json,serial8250_start_tx.btf_proto,21639
+i-native-identity-20261005/cohort/18311-entry.json,0,json,serial8250_start_tx.entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/18311-entry.json,0,json,serial8250_start_tx.entry_calling_convention,0
+i-native-identity-20261005/cohort/18311-entry.json,0,json,serial8250_start_tx.result,void
+i-native-identity-20261005/cohort/18311-entry.json,0,json,serial8250_start_tx.source_calling_convention,0
+i-native-identity-20261005/cohort/11826-program-entry.json,0,json,vma_interval_tree_remove.argument_words,2
+i-native-identity-20261005/cohort/11826-program-entry.json,0,json,vma_interval_tree_remove.attach_btf_id,48951
+i-native-identity-20261005/cohort/11826-program-entry.json,0,json,vma_interval_tree_remove.entry,ebpfos_program
+i-native-identity-20261005/cohort/11826-program-entry.json,0,json,vma_interval_tree_remove.entry_mode,typed-export
+i-native-identity-20261005/cohort/11826-program-entry.json,0,json,vma_interval_tree_remove.expected_attach_type,24
+i-native-identity-20261005/cohort/11826-program-entry.json,0,json,vma_interval_tree_remove.program_type,26
+i-native-identity-20261005/cohort/11826-program-entry.json,0,json,vma_interval_tree_remove.role,48951
+i-native-identity-20261005/cohort/11826-program-entry.json,0,json,vma_interval_tree_remove.source,vma_interval_tree_remove
+i-native-identity-20261005/cohort/11826-program-entry.json,0,json,vma_interval_tree_remove.typed_entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/11977-program-entry.json,0,json,unmap_mapping_pages.argument_words,4
+i-native-identity-20261005/cohort/11977-program-entry.json,0,json,unmap_mapping_pages.attach_btf_id,48240
+i-native-identity-20261005/cohort/11977-program-entry.json,0,json,unmap_mapping_pages.entry,ebpfos_program
+i-native-identity-20261005/cohort/11977-program-entry.json,0,json,unmap_mapping_pages.entry_mode,typed-export
+i-native-identity-20261005/cohort/11977-program-entry.json,0,json,unmap_mapping_pages.expected_attach_type,24
+i-native-identity-20261005/cohort/11977-program-entry.json,0,json,unmap_mapping_pages.program_type,26
+i-native-identity-20261005/cohort/11977-program-entry.json,0,json,unmap_mapping_pages.role,48240
+i-native-identity-20261005/cohort/11977-program-entry.json,0,json,unmap_mapping_pages.source,unmap_mapping_pages
+i-native-identity-20261005/cohort/11977-program-entry.json,0,json,unmap_mapping_pages.typed_entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/13457-program-entry.json,0,json,iput.argument_words,1
+i-native-identity-20261005/cohort/13457-program-entry.json,0,json,iput.attach_btf_id,37736
+i-native-identity-20261005/cohort/13457-program-entry.json,0,json,iput.entry,ebpfos_program
+i-native-identity-20261005/cohort/13457-program-entry.json,0,json,iput.entry_mode,typed-export
+i-native-identity-20261005/cohort/13457-program-entry.json,0,json,iput.expected_attach_type,24
+i-native-identity-20261005/cohort/13457-program-entry.json,0,json,iput.program_type,26
+i-native-identity-20261005/cohort/13457-program-entry.json,0,json,iput.role,37736
+i-native-identity-20261005/cohort/13457-program-entry.json,0,json,iput.source,iput
+i-native-identity-20261005/cohort/13457-program-entry.json,0,json,iput.typed_entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/6331-program-entry.json,0,json,update_process_times.argument_words,1
+i-native-identity-20261005/cohort/6331-program-entry.json,0,json,update_process_times.attach_btf_id,48385
+i-native-identity-20261005/cohort/6331-program-entry.json,0,json,update_process_times.entry,ebpfos_program
+i-native-identity-20261005/cohort/6331-program-entry.json,0,json,update_process_times.entry_mode,typed-export
+i-native-identity-20261005/cohort/6331-program-entry.json,0,json,update_process_times.expected_attach_type,24
+i-native-identity-20261005/cohort/6331-program-entry.json,0,json,update_process_times.program_type,26
+i-native-identity-20261005/cohort/6331-program-entry.json,0,json,update_process_times.role,48385
+i-native-identity-20261005/cohort/6331-program-entry.json,0,json,update_process_times.source,update_process_times
+i-native-identity-20261005/cohort/6331-program-entry.json,0,json,update_process_times.typed_entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/3258-program-entry.json,0,json,sigaction_compat_abi.argument_words,2
+i-native-identity-20261005/cohort/3258-program-entry.json,0,json,sigaction_compat_abi.attach_btf_id,44970
+i-native-identity-20261005/cohort/3258-program-entry.json,0,json,sigaction_compat_abi.entry,ebpfos_program
+i-native-identity-20261005/cohort/3258-program-entry.json,0,json,sigaction_compat_abi.entry_mode,typed-export
+i-native-identity-20261005/cohort/3258-program-entry.json,0,json,sigaction_compat_abi.expected_attach_type,24
+i-native-identity-20261005/cohort/3258-program-entry.json,0,json,sigaction_compat_abi.program_type,26
+i-native-identity-20261005/cohort/3258-program-entry.json,0,json,sigaction_compat_abi.role,44970
+i-native-identity-20261005/cohort/3258-program-entry.json,0,json,sigaction_compat_abi.source,sigaction_compat_abi
+i-native-identity-20261005/cohort/3258-program-entry.json,0,json,sigaction_compat_abi.typed_entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/18311-program-entry.json,0,json,serial8250_start_tx.argument_words,1
+i-native-identity-20261005/cohort/18311-program-entry.json,0,json,serial8250_start_tx.attach_btf_id,44329
+i-native-identity-20261005/cohort/18311-program-entry.json,0,json,serial8250_start_tx.entry,ebpfos_program
+i-native-identity-20261005/cohort/18311-program-entry.json,0,json,serial8250_start_tx.entry_mode,typed-export
+i-native-identity-20261005/cohort/18311-program-entry.json,0,json,serial8250_start_tx.expected_attach_type,24
+i-native-identity-20261005/cohort/18311-program-entry.json,0,json,serial8250_start_tx.program_type,26
+i-native-identity-20261005/cohort/18311-program-entry.json,0,json,serial8250_start_tx.role,44329
+i-native-identity-20261005/cohort/18311-program-entry.json,0,json,serial8250_start_tx.source,serial8250_start_tx
+i-native-identity-20261005/cohort/18311-program-entry.json,0,json,serial8250_start_tx.typed_entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/12825-program-entry.json,0,json,rw_verify_area.argument_words,4
+i-native-identity-20261005/cohort/12825-program-entry.json,0,json,rw_verify_area.attach_btf_id,43923
+i-native-identity-20261005/cohort/12825-program-entry.json,0,json,rw_verify_area.entry,ebpfos_program
+i-native-identity-20261005/cohort/12825-program-entry.json,0,json,rw_verify_area.entry_mode,typed-export
+i-native-identity-20261005/cohort/12825-program-entry.json,0,json,rw_verify_area.expected_attach_type,24
+i-native-identity-20261005/cohort/12825-program-entry.json,0,json,rw_verify_area.program_type,26
+i-native-identity-20261005/cohort/12825-program-entry.json,0,json,rw_verify_area.role,43923
+i-native-identity-20261005/cohort/12825-program-entry.json,0,json,rw_verify_area.source,rw_verify_area
+i-native-identity-20261005/cohort/12825-program-entry.json,0,json,rw_verify_area.typed_entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/build.tsv,0,json,rows,1016
+i-native-identity-20261005/cohort/build.tsv,0,json,columns.length,6
+i-native-identity-20261005/cohort/build.tsv,0,json,columns[0],id
+i-native-identity-20261005/cohort/build.tsv,0,json,columns[1],function
+i-native-identity-20261005/cohort/build.tsv,0,json,columns[2],stage
+i-native-identity-20261005/cohort/build.tsv,0,json,columns[3],reason
+i-native-identity-20261005/cohort/build.tsv,0,json,columns[4],entry
+i-native-identity-20261005/cohort/build.tsv,0,json,columns[5],object
+i-native-identity-20261005/cohort/build.tsv,0,json,malformed_rows,0
+i-native-identity-20261005/cohort/build.tsv,0,json,header_recognized,true
+i-native-identity-20261005/cohort/build.tsv,0,json,schema_known,true
+i-native-identity-20261005/cohort/build.tsv,0,json,schema_source,named header
+i-native-identity-20261005/cohort/build.tsv,0,json,counts.stage.built,766
+i-native-identity-20261005/cohort/build.tsv,0,json,counts.stage.codegen,172
+i-native-identity-20261005/cohort/build.tsv,0,json,counts.stage.entry,65
+i-native-identity-20261005/cohort/build.tsv,0,json,counts.stage.extract,11
+i-native-identity-20261005/cohort/build.tsv,0,json,counts.stage.lower,2
+i-native-identity-20261005/cohort/build.tsv,0,json,counts.reason.,766
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: invalid operand in inline asm: 'shrl $$12,${0:k}",4
+i-native-identity-20261005/cohort/build.tsv,0,json,counts.reason.native_argument_count,15
+i-native-identity-20261005/cohort/build.tsv,0,json,counts.reason.unavailable_native_import,11
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function __d_alloc void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-native-identity-20261005/cohort/build.tsv,0,json,counts.reason.<inline asm>:1:2: error: invalid register/token name,33
+i-native-identity-20261005/cohort/build.tsv,0,json,counts.reason.native_parameter_type,4
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i32 (i32, ptr, i32, ptr, ptr, ptr, ptr): stack arguments are not supported",1
+i-native-identity-20261005/cohort/build.tsv,0,json,counts.reason.opt: /workspaces/repository/.build/r-c58-route/unified/units/units/11168.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+i-native-identity-20261005/cohort/build.tsv,0,json,counts.reason.[other values],32
+i-native-identity-20261005/cohort/build.tsv,0,json,counts.reason.native_btf_function_count_0,18
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, i64, i64, i64, i64, i64): stack arguments are not supported",4
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, i64, i64, i32, ptr, ptr): stack arguments are not supported",2
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_typed_body ptr (i64, i64, i64, i64, i64, i64, i32, i32, ptr): stack arguments are not supported",1
+i-native-identity-20261005/cohort/build.tsv,0,json,counts.reason.LLVM ERROR: publish_entry_nonstruct_pointer_result,26
+i-native-identity-20261005/cohort/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2158858041,1
+i-native-identity-20261005/cohort/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2150934800,1
+i-native-identity-20261005/cohort/build.tsv,0,json,counts.reason.LLVM ERROR: unimplemented opcode: 22,9
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: kernel-src/fs/exec.c:1080:2: in function __set_task_comm void (ptr, ptr, i1, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: kernel-src/fs/xattr.c:446:9: in function __vfs_getxattr void (ptr): 0x5d80e43c0070: i64 = GlobalAddress<ptr @pidfs_xattr_get> 0, kernel-src/fs/xattr.c:446:9 too many arguments",1
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: kernel-src/mm/vma.c:3285:8: in function __vm_munmap void (i64, i64, i1, ptr): 0x635629446690: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/vma.c:3285:8 too many arguments",1
+i-native-identity-20261005/cohort/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 5089020,12
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: kernel-src/kernel/sys.c:2612:3: in function __x64_sys_prctl void (ptr, ptr): A call to built-in function 'memset' is not supported.",1
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i1 (ptr, i32, i64, i32, i32, i64): stack arguments are not supported",1
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: kernel-src/drivers/char/random.c:403:4: in function _get_random_bytes void (ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_typed_body ptr (i64, i64, i64, i64, i32, i32, i64, ptr): stack arguments are not supported",1
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: kernel-src/fs/inode.c:2236:8: in function atime_needs_update void (ptr, ptr, ptr): only small returns supported",1
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: kernel-src/lib/crypto/blake2s.c:118:3: in function blake2s_update void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-native-identity-20261005/cohort/build.tsv,0,json,counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 1746616,1
+i-native-identity-20261005/cohort/build.tsv,0,json,counts.reason.LLVM ERROR: Not supported instr: <MCInst 1536 <MCOperand Reg:2> <MCOperand Reg:10> <MCOperand Imm:0>>,1
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function copy_process void (ptr, i32, i32, ptr, ptr): A call to built-in function 'memset' is not supported.",1
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: kernel-src/kernel/fork.c:1667:2: in function copy_sighand void (i64, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: kernel-src/include/linux/highmem.h:553:2: in function copy_string_kernel void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: invalid operand in inline asm: 'movl %es,${0:k}' at line 2149297537",1
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function create_pipe_files void (ptr, i32, ptr): only small returns supported",1
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: kernel-src/drivers/char/random.c:319:2: in function crng_make_state void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry { i64, i64 } (ptr): aggregate returns are not supported",2
+i-native-identity-20261005/cohort/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2151089584,3
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, i64, i64, i64, i64, i64, i64, ptr, ptr): stack arguments are not supported",1
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i32 (ptr, ptr, i32, i32, ptr, ptr): stack arguments are not supported",1
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, ptr, ptr, ptr, i64, i32, ptr): stack arguments are not supported",1
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i32 (ptr, ptr, ptr, i64, i64, ptr, i1): stack arguments are not supported",1
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i32 (ptr, ptr, i64, i64, ptr, i1): stack arguments are not supported",1
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function dup_fd void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function dup_task_struct void (ptr, i32, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, i64, ptr, i32, i32, i64): stack arguments are not supported",1
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: kernel-src/fs/file.c:149:2: in function expand_files void (ptr, i32, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function filename_create void (i32, ptr, ptr, i32, ptr): 0x64fc954e57a0: i64 = GlobalAddress<ptr @__filename_parentat> 0 too many arguments",1
+i-native-identity-20261005/cohort/build.tsv,0,json,counts.reason.native_return_type,2
+i-native-identity-20261005/cohort/build.tsv,0,json,counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2158938769,1
+i-native-identity-20261005/cohort/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 5861942,1
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i1 (ptr, ptr, ptr, i32, i32, i32): stack arguments are not supported",1
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function get_arg_page void (ptr, i64, i32, ptr): 0x57d7f42fd410: i64 = GlobalAddress<ptr @get_user_pages_remote> 0 too many arguments",1
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function get_page_from_freelist void (i32, i32, i32, ptr, ptr): 0x5e4f074a6260: i64 = GlobalAddress<ptr @__zone_watermark_ok> 0 too many arguments",1
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function gup_vma_lookup void (ptr, i64, ptr): 0x557147fdd600: i64 = GlobalAddress<ptr @_printk> 0 too many arguments",1
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry { i64, i64 } (ptr, i64, i64): aggregate returns are not supported",1
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: kernel-src/fs/inode.c:2106:26: in function inode_update_time void (ptr, i32, i32, ptr): only small returns supported",1
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: kernel-src/fs/kernfs/inode.c:164:2: in function kernfs_refresh_inode void (ptr, ptr, ptr): only small returns supported",1
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: kernel-src/mm/slub.c:2650:4: in function kmem_cache_free_bulk void (ptr, i64, ptr, ptr): A call to built-in function 'memset' is not supported.",1
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i64 (i64, i64, i64, i64, i64, i64): stack arguments are not supported",1
+i-native-identity-20261005/cohort/build.tsv,0,json,counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 3823699,1
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: kernel-src/fs/binfmt_elf.c:1162:18: in function load_elf_binary void (ptr, ptr): 0x580a59ca7a70: i64 = GlobalAddress<ptr @elf_load> 0, kernel-src/fs/binfmt_elf.c:1162:18 too many arguments",1
+i-native-identity-20261005/cohort/build.tsv,0,json,counts.reason.opt: /workspaces/repository/.build/r-c58-route/unified/units/units/11176.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: kernel-src/mm/mmap.c:1346:3: in function may_expand_vm void (ptr, ptr, i64, ptr): 0x57514a981c10: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/mmap.c:1346:3 too many arguments",1
+i-native-identity-20261005/cohort/build.tsv,0,json,counts.reason.error: <unknown>:0:0: in function mm_alloc void (ptr): A call to built-in function 'memset' is not supported.,1
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, i64, i64, i64, i64, ptr): stack arguments are not supported",1
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i32 (ptr, ptr, ptr, ptr, i64, i64, i64): stack arguments are not supported",1
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: kernel-src/fs/attr.c:465:8: in function notify_change void (ptr, ptr, ptr, ptr, ptr): only small returns supported",1
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: kernel-src/kernel/events/internal.h:182:2: in function perf_event_exit_event void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",2
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function pgd_alloc void (ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: kernel-src/fs/d_path.c:51:3: in function prepend void (ptr, ptr, i32, ptr): A call to built-in function 'memset' is not supported.",1
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function proc_pid_make_inode void (ptr, ptr, i16, ptr): only small returns supported",1
+i-native-identity-20261005/cohort/build.tsv,0,json,counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 3376852,1
+i-native-identity-20261005/cohort/build.tsv,0,json,counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2149592721,1
+i-native-identity-20261005/cohort/build.tsv,0,json,counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2158923941,1
+i-native-identity-20261005/cohort/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2151017354,1
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: kernel-src/fs/attr.c:300:9: in function setattr_copy void (ptr, ptr, ptr, ptr): only small returns supported",1
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: kernel-src/fs/exec.c:670:8: in function setup_arg_pages void (ptr, i64, i32, ptr): 0x5d9ef4f0ff00: i64 = GlobalAddress<ptr @mprotect_fixup> 0, kernel-src/fs/exec.c:670:8 too many arguments",1
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_typed_body ptr (ptr, ptr, ptr, i16, i32, i64): stack arguments are not supported",1
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: kernel-src/fs/libfs.c:297:8: in function simple_offset_add void (ptr, ptr, ptr): 0x58b0bc3e38d0: i64 = GlobalAddress<ptr @mtree_alloc_cyclic> 0, kernel-src/fs/libfs.c:297:8 too many arguments",1
+i-native-identity-20261005/cohort/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2149121590,1
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: kernel-src/fs/inode.c:2792:0: in function ebpfos_function_entry { i64, i64 } (i64, i64, ptr): aggregate returns are not supported",1
+i-native-identity-20261005/cohort/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2149604675,1
+i-native-identity-20261005/cohort/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{ax}' at line 2386096,1
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: kernel-src/lib/kfifo.c:105:2: in function uart_write void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: kernel-src/fs/exec.c:1060:3: in function unshare_sighand void (ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x5c1a5a500ab0: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments",1
+i-native-identity-20261005/cohort/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_typed_body ptr (ptr, ptr, ptr, i64, i64, ptr): stack arguments are not supported",1
+i-native-identity-20261005/cohort/build.tsv,0,json,outcomes.length,1016
+i-native-identity-20261005/cohort/build.tsv,0,json,small_rows.length,0
+i-native-identity-20261005/cohort/13127-program-entry.json,0,json,__legitimize_path.argument_words,3
+i-native-identity-20261005/cohort/13127-program-entry.json,0,json,__legitimize_path.attach_btf_id,24958
+i-native-identity-20261005/cohort/13127-program-entry.json,0,json,__legitimize_path.entry,ebpfos_program
+i-native-identity-20261005/cohort/13127-program-entry.json,0,json,__legitimize_path.entry_mode,typed-export
+i-native-identity-20261005/cohort/13127-program-entry.json,0,json,__legitimize_path.expected_attach_type,24
+i-native-identity-20261005/cohort/13127-program-entry.json,0,json,__legitimize_path.program_type,26
+i-native-identity-20261005/cohort/13127-program-entry.json,0,json,__legitimize_path.role,24958
+i-native-identity-20261005/cohort/13127-program-entry.json,0,json,__legitimize_path.source,__legitimize_path
+i-native-identity-20261005/cohort/13127-program-entry.json,0,json,__legitimize_path.typed_entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/12181-program-entry.json,0,json,pte_offset_map_lock.argument_words,4
+i-native-identity-20261005/cohort/12181-program-entry.json,0,json,pte_offset_map_lock.attach_btf_id,42638
+i-native-identity-20261005/cohort/12181-program-entry.json,0,json,pte_offset_map_lock.entry,ebpfos_program
+i-native-identity-20261005/cohort/12181-program-entry.json,0,json,pte_offset_map_lock.entry_mode,typed-pointer-context
+i-native-identity-20261005/cohort/12181-program-entry.json,0,json,pte_offset_map_lock.expected_attach_type,24
+i-native-identity-20261005/cohort/12181-program-entry.json,0,json,pte_offset_map_lock.program_type,26
+i-native-identity-20261005/cohort/12181-program-entry.json,0,json,pte_offset_map_lock.role,42638
+i-native-identity-20261005/cohort/12181-program-entry.json,0,json,pte_offset_map_lock.source,pte_offset_map_lock
+i-native-identity-20261005/cohort/12181-program-entry.json,0,json,pte_offset_map_lock.typed_entry,ebpfos_typed_body
+i-native-identity-20261005/cohort/3906-program-entry.json,0,json,switch_task_namespaces.argument_words,2
+i-native-identity-20261005/cohort/3906-program-entry.json,0,json,switch_task_namespaces.attach_btf_id,45675
+i-native-identity-20261005/cohort/3906-program-entry.json,0,json,switch_task_namespaces.entry,ebpfos_program
+i-native-identity-20261005/cohort/3906-program-entry.json,0,json,switch_task_namespaces.entry_mode,typed-export
+i-native-identity-20261005/cohort/3906-program-entry.json,0,json,switch_task_namespaces.expected_attach_type,24
+i-native-identity-20261005/cohort/3906-program-entry.json,0,json,switch_task_namespaces.program_type,26
+i-native-identity-20261005/cohort/3906-program-entry.json,0,json,switch_task_namespaces.role,45675
+i-native-identity-20261005/cohort/3906-program-entry.json,0,json,switch_task_namespaces.source,switch_task_namespaces
+i-native-identity-20261005/cohort/3906-program-entry.json,0,json,switch_task_namespaces.typed_entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/14539-program-entry.json,0,json,proc_pident_instantiate.argument_words,3
+i-native-identity-20261005/cohort/14539-program-entry.json,0,json,proc_pident_instantiate.attach_btf_id,42345
+i-native-identity-20261005/cohort/14539-program-entry.json,0,json,proc_pident_instantiate.entry,ebpfos_program
+i-native-identity-20261005/cohort/14539-program-entry.json,0,json,proc_pident_instantiate.entry_mode,typed-pointer-context
+i-native-identity-20261005/cohort/14539-program-entry.json,0,json,proc_pident_instantiate.expected_attach_type,24
+i-native-identity-20261005/cohort/14539-program-entry.json,0,json,proc_pident_instantiate.program_type,26
+i-native-identity-20261005/cohort/14539-program-entry.json,0,json,proc_pident_instantiate.role,42345
+i-native-identity-20261005/cohort/14539-program-entry.json,0,json,proc_pident_instantiate.source,proc_pident_instantiate
+i-native-identity-20261005/cohort/14539-program-entry.json,0,json,proc_pident_instantiate.typed_entry,ebpfos_typed_body
+i-native-identity-20261005/cohort/3228-program-entry.json,0,json,get_signal.argument_words,1
+i-native-identity-20261005/cohort/3228-program-entry.json,0,json,get_signal.attach_btf_id,36264
+i-native-identity-20261005/cohort/3228-program-entry.json,0,json,get_signal.entry,ebpfos_program
+i-native-identity-20261005/cohort/3228-program-entry.json,0,json,get_signal.entry_mode,typed-export
+i-native-identity-20261005/cohort/3228-program-entry.json,0,json,get_signal.expected_attach_type,24
+i-native-identity-20261005/cohort/3228-program-entry.json,0,json,get_signal.program_type,26
+i-native-identity-20261005/cohort/3228-program-entry.json,0,json,get_signal.role,36264
+i-native-identity-20261005/cohort/3228-program-entry.json,0,json,get_signal.source,get_signal
+i-native-identity-20261005/cohort/3228-program-entry.json,0,json,get_signal.typed_entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/13132-program-entry.json,0,json,lookup_slow.argument_words,3
+i-native-identity-20261005/cohort/13132-program-entry.json,0,json,lookup_slow.attach_btf_id,39010
+i-native-identity-20261005/cohort/13132-program-entry.json,0,json,lookup_slow.entry,ebpfos_program
+i-native-identity-20261005/cohort/13132-program-entry.json,0,json,lookup_slow.entry_mode,typed-pointer-context
+i-native-identity-20261005/cohort/13132-program-entry.json,0,json,lookup_slow.expected_attach_type,24
+i-native-identity-20261005/cohort/13132-program-entry.json,0,json,lookup_slow.program_type,26
+i-native-identity-20261005/cohort/13132-program-entry.json,0,json,lookup_slow.role,39010
+i-native-identity-20261005/cohort/13132-program-entry.json,0,json,lookup_slow.source,lookup_slow
+i-native-identity-20261005/cohort/13132-program-entry.json,0,json,lookup_slow.typed_entry,ebpfos_typed_body
+i-native-identity-20261005/cohort/13316-program-entry.json,0,json,dentry_free.argument_words,1
+i-native-identity-20261005/cohort/13316-program-entry.json,0,json,dentry_free.attach_btf_id,33171
+i-native-identity-20261005/cohort/13316-program-entry.json,0,json,dentry_free.entry,ebpfos_program
+i-native-identity-20261005/cohort/13316-program-entry.json,0,json,dentry_free.entry_mode,typed-export
+i-native-identity-20261005/cohort/13316-program-entry.json,0,json,dentry_free.expected_attach_type,24
+i-native-identity-20261005/cohort/13316-program-entry.json,0,json,dentry_free.program_type,26
+i-native-identity-20261005/cohort/13316-program-entry.json,0,json,dentry_free.role,33171
+i-native-identity-20261005/cohort/13316-program-entry.json,0,json,dentry_free.source,dentry_free
+i-native-identity-20261005/cohort/13316-program-entry.json,0,json,dentry_free.typed_entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/12413-program-entry.json,0,json,insert_vm_struct.argument_words,2
+i-native-identity-20261005/cohort/12413-program-entry.json,0,json,insert_vm_struct.attach_btf_id,37297
+i-native-identity-20261005/cohort/12413-program-entry.json,0,json,insert_vm_struct.entry,ebpfos_program
+i-native-identity-20261005/cohort/12413-program-entry.json,0,json,insert_vm_struct.entry_mode,typed-export
+i-native-identity-20261005/cohort/12413-program-entry.json,0,json,insert_vm_struct.expected_attach_type,24
+i-native-identity-20261005/cohort/12413-program-entry.json,0,json,insert_vm_struct.program_type,26
+i-native-identity-20261005/cohort/12413-program-entry.json,0,json,insert_vm_struct.role,37297
+i-native-identity-20261005/cohort/12413-program-entry.json,0,json,insert_vm_struct.source,insert_vm_struct
+i-native-identity-20261005/cohort/12413-program-entry.json,0,json,insert_vm_struct.typed_entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/12461-program-entry.json,0,json,free_tail_page_prepare.argument_words,2
+i-native-identity-20261005/cohort/12461-program-entry.json,0,json,free_tail_page_prepare.attach_btf_id,35602
+i-native-identity-20261005/cohort/12461-program-entry.json,0,json,free_tail_page_prepare.entry,ebpfos_program
+i-native-identity-20261005/cohort/12461-program-entry.json,0,json,free_tail_page_prepare.entry_mode,typed-export
+i-native-identity-20261005/cohort/12461-program-entry.json,0,json,free_tail_page_prepare.expected_attach_type,24
+i-native-identity-20261005/cohort/12461-program-entry.json,0,json,free_tail_page_prepare.program_type,26
+i-native-identity-20261005/cohort/12461-program-entry.json,0,json,free_tail_page_prepare.role,35602
+i-native-identity-20261005/cohort/12461-program-entry.json,0,json,free_tail_page_prepare.source,free_tail_page_prepare
+i-native-identity-20261005/cohort/12461-program-entry.json,0,json,free_tail_page_prepare.typed_entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/10568-program-entry.json,0,json,perf_adjust_freq_unthr_context.argument_words,2
+i-native-identity-20261005/cohort/10568-program-entry.json,0,json,perf_adjust_freq_unthr_context.attach_btf_id,40943
+i-native-identity-20261005/cohort/10568-program-entry.json,0,json,perf_adjust_freq_unthr_context.entry,ebpfos_program
+i-native-identity-20261005/cohort/10568-program-entry.json,0,json,perf_adjust_freq_unthr_context.entry_mode,typed-export
+i-native-identity-20261005/cohort/10568-program-entry.json,0,json,perf_adjust_freq_unthr_context.expected_attach_type,24
+i-native-identity-20261005/cohort/10568-program-entry.json,0,json,perf_adjust_freq_unthr_context.program_type,26
+i-native-identity-20261005/cohort/10568-program-entry.json,0,json,perf_adjust_freq_unthr_context.role,40943
+i-native-identity-20261005/cohort/10568-program-entry.json,0,json,perf_adjust_freq_unthr_context.source,perf_adjust_freq_unthr_context
+i-native-identity-20261005/cohort/10568-program-entry.json,0,json,perf_adjust_freq_unthr_context.typed_entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/17671-program-entry.json,0,json,do_output_char.argument_words,3
+i-native-identity-20261005/cohort/17671-program-entry.json,0,json,do_output_char.attach_btf_id,33863
+i-native-identity-20261005/cohort/17671-program-entry.json,0,json,do_output_char.entry,ebpfos_program
+i-native-identity-20261005/cohort/17671-program-entry.json,0,json,do_output_char.entry_mode,typed-export
+i-native-identity-20261005/cohort/17671-program-entry.json,0,json,do_output_char.expected_attach_type,24
+i-native-identity-20261005/cohort/17671-program-entry.json,0,json,do_output_char.program_type,26
+i-native-identity-20261005/cohort/17671-program-entry.json,0,json,do_output_char.role,33863
+i-native-identity-20261005/cohort/17671-program-entry.json,0,json,do_output_char.source,do_output_char
+i-native-identity-20261005/cohort/17671-program-entry.json,0,json,do_output_char.typed_entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/12367-program-entry.json,0,json,vma_merge_new_range.argument_words,1
+i-native-identity-20261005/cohort/12367-program-entry.json,0,json,vma_merge_new_range.attach_btf_id,48963
+i-native-identity-20261005/cohort/12367-program-entry.json,0,json,vma_merge_new_range.entry,ebpfos_program
+i-native-identity-20261005/cohort/12367-program-entry.json,0,json,vma_merge_new_range.entry_mode,typed-pointer-context
+i-native-identity-20261005/cohort/12367-program-entry.json,0,json,vma_merge_new_range.expected_attach_type,24
+i-native-identity-20261005/cohort/12367-program-entry.json,0,json,vma_merge_new_range.program_type,26
+i-native-identity-20261005/cohort/12367-program-entry.json,0,json,vma_merge_new_range.role,48963
+i-native-identity-20261005/cohort/12367-program-entry.json,0,json,vma_merge_new_range.source,vma_merge_new_range
+i-native-identity-20261005/cohort/12367-program-entry.json,0,json,vma_merge_new_range.typed_entry,ebpfos_typed_body
+i-native-identity-20261005/cohort/5882-codegen.log,1,repeated_observation,occurrences,6
+i-native-identity-20261005/cohort/5882-codegen.log,1,repeated_observation,last_source_line,21
+i-native-identity-20261005/cohort/5882-codegen.log,1,observation,text,<inline asm>:1:2: error: invalid register/token name
+i-native-identity-20261005/cohort/5841-program-entry.json,0,json,rcu_note_context_switch.argument_words,1
+i-native-identity-20261005/cohort/5841-program-entry.json,0,json,rcu_note_context_switch.attach_btf_id,43202
+i-native-identity-20261005/cohort/5841-program-entry.json,0,json,rcu_note_context_switch.entry,ebpfos_program
+i-native-identity-20261005/cohort/5841-program-entry.json,0,json,rcu_note_context_switch.entry_mode,typed-export
+i-native-identity-20261005/cohort/5841-program-entry.json,0,json,rcu_note_context_switch.expected_attach_type,24
+i-native-identity-20261005/cohort/5841-program-entry.json,0,json,rcu_note_context_switch.program_type,26
+i-native-identity-20261005/cohort/5841-program-entry.json,0,json,rcu_note_context_switch.role,43202
+i-native-identity-20261005/cohort/5841-program-entry.json,0,json,rcu_note_context_switch.source,rcu_note_context_switch
+i-native-identity-20261005/cohort/5841-program-entry.json,0,json,rcu_note_context_switch.typed_entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/13261-program-entry.json,0,json,kill_fasync.argument_words,3
+i-native-identity-20261005/cohort/13261-program-entry.json,0,json,kill_fasync.attach_btf_id,38362
+i-native-identity-20261005/cohort/13261-program-entry.json,0,json,kill_fasync.entry,ebpfos_program
+i-native-identity-20261005/cohort/13261-program-entry.json,0,json,kill_fasync.entry_mode,typed-export
+i-native-identity-20261005/cohort/13261-program-entry.json,0,json,kill_fasync.expected_attach_type,24
+i-native-identity-20261005/cohort/13261-program-entry.json,0,json,kill_fasync.program_type,26
+i-native-identity-20261005/cohort/13261-program-entry.json,0,json,kill_fasync.role,38362
+i-native-identity-20261005/cohort/13261-program-entry.json,0,json,kill_fasync.source,kill_fasync
+i-native-identity-20261005/cohort/13261-program-entry.json,0,json,kill_fasync.typed_entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/13148-program-entry.json,0,json,filename_lookup.argument_words,5
+i-native-identity-20261005/cohort/13148-program-entry.json,0,json,filename_lookup.attach_btf_id,35082
+i-native-identity-20261005/cohort/13148-program-entry.json,0,json,filename_lookup.entry,ebpfos_program
+i-native-identity-20261005/cohort/13148-program-entry.json,0,json,filename_lookup.entry_mode,typed-export
+i-native-identity-20261005/cohort/13148-program-entry.json,0,json,filename_lookup.expected_attach_type,24
+i-native-identity-20261005/cohort/13148-program-entry.json,0,json,filename_lookup.program_type,26
+i-native-identity-20261005/cohort/13148-program-entry.json,0,json,filename_lookup.role,35082
+i-native-identity-20261005/cohort/13148-program-entry.json,0,json,filename_lookup.source,filename_lookup
+i-native-identity-20261005/cohort/13148-program-entry.json,0,json,filename_lookup.typed_entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/4998-program-entry.json,0,json,up_write.argument_words,1
+i-native-identity-20261005/cohort/4998-program-entry.json,0,json,up_write.attach_btf_id,48350
+i-native-identity-20261005/cohort/4998-program-entry.json,0,json,up_write.entry,ebpfos_program
+i-native-identity-20261005/cohort/4998-program-entry.json,0,json,up_write.entry_mode,typed-export
+i-native-identity-20261005/cohort/4998-program-entry.json,0,json,up_write.expected_attach_type,24
+i-native-identity-20261005/cohort/4998-program-entry.json,0,json,up_write.program_type,26
+i-native-identity-20261005/cohort/4998-program-entry.json,0,json,up_write.role,48350
+i-native-identity-20261005/cohort/4998-program-entry.json,0,json,up_write.source,up_write
+i-native-identity-20261005/cohort/4998-program-entry.json,0,json,up_write.typed_entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/15068-program-entry.json,0,json,get_vfs_caps_from_disk.argument_words,3
+i-native-identity-20261005/cohort/15068-program-entry.json,0,json,get_vfs_caps_from_disk.attach_btf_id,36297
+i-native-identity-20261005/cohort/15068-program-entry.json,0,json,get_vfs_caps_from_disk.entry,ebpfos_program
+i-native-identity-20261005/cohort/15068-program-entry.json,0,json,get_vfs_caps_from_disk.entry_mode,typed-export
+i-native-identity-20261005/cohort/15068-program-entry.json,0,json,get_vfs_caps_from_disk.expected_attach_type,24
+i-native-identity-20261005/cohort/15068-program-entry.json,0,json,get_vfs_caps_from_disk.program_type,26
+i-native-identity-20261005/cohort/15068-program-entry.json,0,json,get_vfs_caps_from_disk.role,36297
+i-native-identity-20261005/cohort/15068-program-entry.json,0,json,get_vfs_caps_from_disk.source,get_vfs_caps_from_disk
+i-native-identity-20261005/cohort/15068-program-entry.json,0,json,get_vfs_caps_from_disk.typed_entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/12635-codegen.log,2,observation,text,"!841900 = distinct !DICompileUnit(language: DW_LANG_C11, file: !11041, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !841901, retainedTypes: !841902, globals: !841946, splitDebugInlining: false, nameTableKind: None)"
+i-native-identity-20261005/cohort/12635-codegen.log,3,observation,text,warning: ignoring invalid debug info in /workspaces/repository/.build/i-indirect/native-identity-cohort/functions/12635/9.bc
+i-native-identity-20261005/cohort/2773-program-entry.json,0,json,unshare_fd.argument_words,2
+i-native-identity-20261005/cohort/2773-program-entry.json,0,json,unshare_fd.attach_btf_id,48305
+i-native-identity-20261005/cohort/2773-program-entry.json,0,json,unshare_fd.entry,ebpfos_program
+i-native-identity-20261005/cohort/2773-program-entry.json,0,json,unshare_fd.entry_mode,typed-export
+i-native-identity-20261005/cohort/2773-program-entry.json,0,json,unshare_fd.expected_attach_type,24
+i-native-identity-20261005/cohort/2773-program-entry.json,0,json,unshare_fd.program_type,26
+i-native-identity-20261005/cohort/2773-program-entry.json,0,json,unshare_fd.role,48305
+i-native-identity-20261005/cohort/2773-program-entry.json,0,json,unshare_fd.source,unshare_fd
+i-native-identity-20261005/cohort/2773-program-entry.json,0,json,unshare_fd.typed_entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/4310-program-entry.json,0,json,activate_task.argument_words,3
+i-native-identity-20261005/cohort/4310-program-entry.json,0,json,activate_task.attach_btf_id,28479
+i-native-identity-20261005/cohort/4310-program-entry.json,0,json,activate_task.entry,ebpfos_program
+i-native-identity-20261005/cohort/4310-program-entry.json,0,json,activate_task.entry_mode,typed-export
+i-native-identity-20261005/cohort/4310-program-entry.json,0,json,activate_task.expected_attach_type,24
+i-native-identity-20261005/cohort/4310-program-entry.json,0,json,activate_task.program_type,26
+i-native-identity-20261005/cohort/4310-program-entry.json,0,json,activate_task.role,28479
+i-native-identity-20261005/cohort/4310-program-entry.json,0,json,activate_task.source,activate_task
+i-native-identity-20261005/cohort/4310-program-entry.json,0,json,activate_task.typed_entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/6389-program-entry.json,0,json,process_timeout.argument_words,1
+i-native-identity-20261005/cohort/6389-program-entry.json,0,json,process_timeout.attach_btf_id,42448
+i-native-identity-20261005/cohort/6389-program-entry.json,0,json,process_timeout.entry,ebpfos_program
+i-native-identity-20261005/cohort/6389-program-entry.json,0,json,process_timeout.entry_mode,typed-export
+i-native-identity-20261005/cohort/6389-program-entry.json,0,json,process_timeout.expected_attach_type,24
+i-native-identity-20261005/cohort/6389-program-entry.json,0,json,process_timeout.program_type,26
+i-native-identity-20261005/cohort/6389-program-entry.json,0,json,process_timeout.role,42448
+i-native-identity-20261005/cohort/6389-program-entry.json,0,json,process_timeout.source,process_timeout
+i-native-identity-20261005/cohort/6389-program-entry.json,0,json,process_timeout.typed_entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/4505-program-entry.json,0,json,update_group_capacity.argument_words,2
+i-native-identity-20261005/cohort/4505-program-entry.json,0,json,update_group_capacity.attach_btf_id,48370
+i-native-identity-20261005/cohort/4505-program-entry.json,0,json,update_group_capacity.entry,ebpfos_program
+i-native-identity-20261005/cohort/4505-program-entry.json,0,json,update_group_capacity.entry_mode,typed-export
+i-native-identity-20261005/cohort/4505-program-entry.json,0,json,update_group_capacity.expected_attach_type,24
+i-native-identity-20261005/cohort/4505-program-entry.json,0,json,update_group_capacity.program_type,26
+i-native-identity-20261005/cohort/4505-program-entry.json,0,json,update_group_capacity.role,48370
+i-native-identity-20261005/cohort/4505-program-entry.json,0,json,update_group_capacity.source,update_group_capacity
+i-native-identity-20261005/cohort/4505-program-entry.json,0,json,update_group_capacity.typed_entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/11824-program-entry.json,0,json,vma_interval_tree_insert.argument_words,2
+i-native-identity-20261005/cohort/11824-program-entry.json,0,json,vma_interval_tree_insert.attach_btf_id,48947
+i-native-identity-20261005/cohort/11824-program-entry.json,0,json,vma_interval_tree_insert.entry,ebpfos_program
+i-native-identity-20261005/cohort/11824-program-entry.json,0,json,vma_interval_tree_insert.entry_mode,typed-export
+i-native-identity-20261005/cohort/11824-program-entry.json,0,json,vma_interval_tree_insert.expected_attach_type,24
+i-native-identity-20261005/cohort/11824-program-entry.json,0,json,vma_interval_tree_insert.program_type,26
+i-native-identity-20261005/cohort/11824-program-entry.json,0,json,vma_interval_tree_insert.role,48947
+i-native-identity-20261005/cohort/11824-program-entry.json,0,json,vma_interval_tree_insert.source,vma_interval_tree_insert
+i-native-identity-20261005/cohort/11824-program-entry.json,0,json,vma_interval_tree_insert.typed_entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/6374-entry.json,0,json,__hrtimer_run_queues.arguments.length,4
+i-native-identity-20261005/cohort/6374-entry.json,0,json,__hrtimer_run_queues.arguments[0],ptr
+i-native-identity-20261005/cohort/6374-entry.json,0,json,__hrtimer_run_queues.arguments[1],i64
+i-native-identity-20261005/cohort/6374-entry.json,0,json,__hrtimer_run_queues.arguments[2],i64
+i-native-identity-20261005/cohort/6374-entry.json,0,json,__hrtimer_run_queues.arguments[3],i32
+i-native-identity-20261005/cohort/6374-entry.json,0,json,__hrtimer_run_queues.btf_func,24510
+i-native-identity-20261005/cohort/6374-entry.json,0,json,__hrtimer_run_queues.btf_proto,14001
+i-native-identity-20261005/cohort/6374-entry.json,0,json,__hrtimer_run_queues.entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/6374-entry.json,0,json,__hrtimer_run_queues.entry_calling_convention,0
+i-native-identity-20261005/cohort/6374-entry.json,0,json,__hrtimer_run_queues.result,void
+i-native-identity-20261005/cohort/6374-entry.json,0,json,__hrtimer_run_queues.source_calling_convention,8
+i-native-identity-20261005/cohort/14532-program-entry.json,0,json,has_pid_permissions.argument_words,3
+i-native-identity-20261005/cohort/14532-program-entry.json,0,json,has_pid_permissions.attach_btf_id,36436
+i-native-identity-20261005/cohort/14532-program-entry.json,0,json,has_pid_permissions.entry,ebpfos_program
+i-native-identity-20261005/cohort/14532-program-entry.json,0,json,has_pid_permissions.entry_mode,typed-export
+i-native-identity-20261005/cohort/14532-program-entry.json,0,json,has_pid_permissions.expected_attach_type,24
+i-native-identity-20261005/cohort/14532-program-entry.json,0,json,has_pid_permissions.program_type,26
+i-native-identity-20261005/cohort/14532-program-entry.json,0,json,has_pid_permissions.role,36436
+i-native-identity-20261005/cohort/14532-program-entry.json,0,json,has_pid_permissions.source,has_pid_permissions
+i-native-identity-20261005/cohort/14532-program-entry.json,0,json,has_pid_permissions.typed_entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/14534-program-entry.json,0,json,pid_delete_dentry.argument_words,1
+i-native-identity-20261005/cohort/14534-program-entry.json,0,json,pid_delete_dentry.attach_btf_id,41562
+i-native-identity-20261005/cohort/14534-program-entry.json,0,json,pid_delete_dentry.entry,ebpfos_program
+i-native-identity-20261005/cohort/14534-program-entry.json,0,json,pid_delete_dentry.entry_mode,typed-export
+i-native-identity-20261005/cohort/14534-program-entry.json,0,json,pid_delete_dentry.expected_attach_type,24
+i-native-identity-20261005/cohort/14534-program-entry.json,0,json,pid_delete_dentry.program_type,26
+i-native-identity-20261005/cohort/14534-program-entry.json,0,json,pid_delete_dentry.role,41562
+i-native-identity-20261005/cohort/14534-program-entry.json,0,json,pid_delete_dentry.source,pid_delete_dentry
+i-native-identity-20261005/cohort/14534-program-entry.json,0,json,pid_delete_dentry.typed_entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/18140-program-entry.json,0,json,uart_write_room.argument_words,1
+i-native-identity-20261005/cohort/18140-program-entry.json,0,json,uart_write_room.attach_btf_id,48135
+i-native-identity-20261005/cohort/18140-program-entry.json,0,json,uart_write_room.entry,ebpfos_program
+i-native-identity-20261005/cohort/18140-program-entry.json,0,json,uart_write_room.entry_mode,typed-export
+i-native-identity-20261005/cohort/18140-program-entry.json,0,json,uart_write_room.expected_attach_type,24
+i-native-identity-20261005/cohort/18140-program-entry.json,0,json,uart_write_room.program_type,26
+i-native-identity-20261005/cohort/18140-program-entry.json,0,json,uart_write_room.role,48135
+i-native-identity-20261005/cohort/18140-program-entry.json,0,json,uart_write_room.source,uart_write_room
+i-native-identity-20261005/cohort/18140-program-entry.json,0,json,uart_write_room.typed_entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/13233-program-entry.json,0,json,do_file_open.argument_words,3
+i-native-identity-20261005/cohort/13233-program-entry.json,0,json,do_file_open.attach_btf_id,33810
+i-native-identity-20261005/cohort/13233-program-entry.json,0,json,do_file_open.entry,ebpfos_program
+i-native-identity-20261005/cohort/13233-program-entry.json,0,json,do_file_open.entry_mode,typed-pointer-context
+i-native-identity-20261005/cohort/13233-program-entry.json,0,json,do_file_open.expected_attach_type,24
+i-native-identity-20261005/cohort/13233-program-entry.json,0,json,do_file_open.program_type,26
+i-native-identity-20261005/cohort/13233-program-entry.json,0,json,do_file_open.role,33810
+i-native-identity-20261005/cohort/13233-program-entry.json,0,json,do_file_open.source,do_file_open
+i-native-identity-20261005/cohort/13233-program-entry.json,0,json,do_file_open.typed_entry,ebpfos_typed_body
+i-native-identity-20261005/cohort/4303-program-entry.json,0,json,___task_rq_lock.argument_words,2
+i-native-identity-20261005/cohort/4303-program-entry.json,0,json,___task_rq_lock.attach_btf_id,23572
+i-native-identity-20261005/cohort/4303-program-entry.json,0,json,___task_rq_lock.entry,ebpfos_program
+i-native-identity-20261005/cohort/4303-program-entry.json,0,json,___task_rq_lock.entry_mode,typed-pointer-context
+i-native-identity-20261005/cohort/4303-program-entry.json,0,json,___task_rq_lock.expected_attach_type,24
+i-native-identity-20261005/cohort/4303-program-entry.json,0,json,___task_rq_lock.program_type,26
+i-native-identity-20261005/cohort/4303-program-entry.json,0,json,___task_rq_lock.role,23572
+i-native-identity-20261005/cohort/4303-program-entry.json,0,json,___task_rq_lock.source,___task_rq_lock
+i-native-identity-20261005/cohort/4303-program-entry.json,0,json,___task_rq_lock.typed_entry,ebpfos_typed_body
+i-native-identity-20261005/cohort/2080-program-entry.json,0,json,native_smp_send_reschedule.argument_words,1
+i-native-identity-20261005/cohort/2080-program-entry.json,0,json,native_smp_send_reschedule.attach_btf_id,39903
+i-native-identity-20261005/cohort/2080-program-entry.json,0,json,native_smp_send_reschedule.entry,ebpfos_program
+i-native-identity-20261005/cohort/2080-program-entry.json,0,json,native_smp_send_reschedule.entry_mode,typed-export
+i-native-identity-20261005/cohort/2080-program-entry.json,0,json,native_smp_send_reschedule.expected_attach_type,24
+i-native-identity-20261005/cohort/2080-program-entry.json,0,json,native_smp_send_reschedule.program_type,26
+i-native-identity-20261005/cohort/2080-program-entry.json,0,json,native_smp_send_reschedule.role,39903
+i-native-identity-20261005/cohort/2080-program-entry.json,0,json,native_smp_send_reschedule.source,native_smp_send_reschedule
+i-native-identity-20261005/cohort/2080-program-entry.json,0,json,native_smp_send_reschedule.typed_entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/17569-program-entry.json,0,json,tty_wakeup.argument_words,1
+i-native-identity-20261005/cohort/17569-program-entry.json,0,json,tty_wakeup.attach_btf_id,48033
+i-native-identity-20261005/cohort/17569-program-entry.json,0,json,tty_wakeup.entry,ebpfos_program
+i-native-identity-20261005/cohort/17569-program-entry.json,0,json,tty_wakeup.entry_mode,typed-export
+i-native-identity-20261005/cohort/17569-program-entry.json,0,json,tty_wakeup.expected_attach_type,24
+i-native-identity-20261005/cohort/17569-program-entry.json,0,json,tty_wakeup.program_type,26
+i-native-identity-20261005/cohort/17569-program-entry.json,0,json,tty_wakeup.role,48033
+i-native-identity-20261005/cohort/17569-program-entry.json,0,json,tty_wakeup.source,tty_wakeup
+i-native-identity-20261005/cohort/17569-program-entry.json,0,json,tty_wakeup.typed_entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/13525-program-entry.json,0,json,inode_newsize_ok.argument_words,2
+i-native-identity-20261005/cohort/13525-program-entry.json,0,json,inode_newsize_ok.attach_btf_id,37125
+i-native-identity-20261005/cohort/13525-program-entry.json,0,json,inode_newsize_ok.entry,ebpfos_program
+i-native-identity-20261005/cohort/13525-program-entry.json,0,json,inode_newsize_ok.entry_mode,typed-export
+i-native-identity-20261005/cohort/13525-program-entry.json,0,json,inode_newsize_ok.expected_attach_type,24
+i-native-identity-20261005/cohort/13525-program-entry.json,0,json,inode_newsize_ok.program_type,26
+i-native-identity-20261005/cohort/13525-program-entry.json,0,json,inode_newsize_ok.role,37125
+i-native-identity-20261005/cohort/13525-program-entry.json,0,json,inode_newsize_ok.source,inode_newsize_ok
+i-native-identity-20261005/cohort/13525-program-entry.json,0,json,inode_newsize_ok.typed_entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/13081-entry.json,0,json,anon_pipe_read.arguments.length,2
+i-native-identity-20261005/cohort/13081-entry.json,0,json,anon_pipe_read.arguments[0],ptr
+i-native-identity-20261005/cohort/13081-entry.json,0,json,anon_pipe_read.arguments[1],ptr
+i-native-identity-20261005/cohort/13081-entry.json,0,json,anon_pipe_read.btf_func,28881
+i-native-identity-20261005/cohort/13081-entry.json,0,json,anon_pipe_read.btf_proto,15873
+i-native-identity-20261005/cohort/13081-entry.json,0,json,anon_pipe_read.entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/13081-entry.json,0,json,anon_pipe_read.entry_calling_convention,0
+i-native-identity-20261005/cohort/13081-entry.json,0,json,anon_pipe_read.result,i64
+i-native-identity-20261005/cohort/13081-entry.json,0,json,anon_pipe_read.source_calling_convention,0
+i-native-identity-20261005/cohort/11860-program-entry.json,0,json,workingset_activation.argument_words,1
+i-native-identity-20261005/cohort/11860-program-entry.json,0,json,workingset_activation.attach_btf_id,49310
+i-native-identity-20261005/cohort/11860-program-entry.json,0,json,workingset_activation.entry,ebpfos_program
+i-native-identity-20261005/cohort/11860-program-entry.json,0,json,workingset_activation.entry_mode,typed-export
+i-native-identity-20261005/cohort/11860-program-entry.json,0,json,workingset_activation.expected_attach_type,24
+i-native-identity-20261005/cohort/11860-program-entry.json,0,json,workingset_activation.program_type,26
+i-native-identity-20261005/cohort/11860-program-entry.json,0,json,workingset_activation.role,49310
+i-native-identity-20261005/cohort/11860-program-entry.json,0,json,workingset_activation.source,workingset_activation
+i-native-identity-20261005/cohort/11860-program-entry.json,0,json,workingset_activation.typed_entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/14094-5.log,315,observation,text,indirect_target	sync_lazytime	error	native_import
+i-native-identity-20261005/cohort/14094-5.log,389,observation,text,indirect_target	sync_lazytime	hw_failure_emergency_action_func	native_import
+i-native-identity-20261005/cohort/14094-5.log,1123,observation,text,indirect_target	__SCT__amd_pmu_branch_add	error	native_import
+i-native-identity-20261005/cohort/14094-5.log,1197,observation,text,indirect_target	__SCT__amd_pmu_branch_add	hw_failure_emergency_action_func	native_import
+i-native-identity-20261005/cohort/14094-5.log,1930,observation,text,indirect_target	__SCT__amd_pmu_branch_del	error	native_import
+i-native-identity-20261005/cohort/14094-5.log,2004,observation,text,indirect_target	__SCT__amd_pmu_branch_del	hw_failure_emergency_action_func	native_import
+i-native-identity-20261005/cohort/14094-5.log,2737,observation,text,indirect_target	__SCT__intel_pmu_disable_event_ext	error	native_import
+i-native-identity-20261005/cohort/14094-5.log,2811,observation,text,indirect_target	__SCT__intel_pmu_disable_event_ext	hw_failure_emergency_action_func	native_import
+i-native-identity-20261005/cohort/14094-5.log,3544,observation,text,indirect_target	__SCT__intel_pmu_enable_acr_event	error	native_import
+i-native-identity-20261005/cohort/14094-5.log,3618,observation,text,indirect_target	__SCT__intel_pmu_enable_acr_event	hw_failure_emergency_action_func	native_import
+i-native-identity-20261005/cohort/14094-5.log,4351,observation,text,indirect_target	__SCT__intel_pmu_enable_event_ext	error	native_import
+i-native-identity-20261005/cohort/14094-5.log,4425,observation,text,indirect_target	__SCT__intel_pmu_enable_event_ext	hw_failure_emergency_action_func	native_import
+i-native-identity-20261005/cohort/14094-5.log,5158,observation,text,indirect_target	__SCT__x86_pmu_add	error	native_import
+i-native-identity-20261005/cohort/14094-5.log,5232,observation,text,indirect_target	__SCT__x86_pmu_add	hw_failure_emergency_action_func	native_import
+i-native-identity-20261005/cohort/14094-5.log,5965,observation,text,indirect_target	__SCT__x86_pmu_del	error	native_import
+i-native-identity-20261005/cohort/14094-5.log,6039,observation,text,indirect_target	__SCT__x86_pmu_del	hw_failure_emergency_action_func	native_import
+i-native-identity-20261005/cohort/14094-5.log,6772,observation,text,indirect_target	__SCT__x86_pmu_disable	error	native_import
+i-native-identity-20261005/cohort/14094-5.log,6846,observation,text,indirect_target	__SCT__x86_pmu_disable	hw_failure_emergency_action_func	native_import
+i-native-identity-20261005/cohort/14094-5.log,7579,observation,text,indirect_target	__SCT__x86_pmu_enable	error	native_import
+i-native-identity-20261005/cohort/14094-5.log,7653,observation,text,indirect_target	__SCT__x86_pmu_enable	hw_failure_emergency_action_func	native_import
+i-native-identity-20261005/cohort/14094-5.log,8386,observation,text,indirect_target	__SCT__x86_pmu_pebs_aliases	error	native_import
+i-native-identity-20261005/cohort/14094-5.log,8460,observation,text,indirect_target	__SCT__x86_pmu_pebs_aliases	hw_failure_emergency_action_func	native_import
+i-native-identity-20261005/cohort/14094-5.log,9193,observation,text,indirect_target	__SCT__x86_pmu_pebs_disable	error	native_import
+i-native-identity-20261005/cohort/14094-5.log,9267,observation,text,indirect_target	__SCT__x86_pmu_pebs_disable	hw_failure_emergency_action_func	native_import
+i-native-identity-20261005/cohort/14094-5.log,10000,observation,text,indirect_target	__SCT__x86_pmu_pebs_enable	error	native_import
+i-native-identity-20261005/cohort/14094-5.log,10074,observation,text,indirect_target	__SCT__x86_pmu_pebs_enable	hw_failure_emergency_action_func	native_import
+i-native-identity-20261005/cohort/14094-5.log,10807,observation,text,indirect_target	__SCT__x86_pmu_read	error	native_import
+i-native-identity-20261005/cohort/14094-5.log,10881,observation,text,indirect_target	__SCT__x86_pmu_read	hw_failure_emergency_action_func	native_import
+i-native-identity-20261005/cohort/14094-5.log,11614,observation,text,indirect_target	__SCT__x86_pmu_start_scheduling	error	native_import
+i-native-identity-20261005/cohort/14094-5.log,11688,observation,text,indirect_target	__SCT__x86_pmu_start_scheduling	hw_failure_emergency_action_func	native_import
+i-native-identity-20261005/cohort/14094-5.log,12421,observation,text,indirect_target	__SCT__x86_pmu_stop_scheduling	error	native_import
+i-native-identity-20261005/cohort/14094-5.log,12495,observation,text,indirect_target	__SCT__x86_pmu_stop_scheduling	hw_failure_emergency_action_func	native_import
+i-native-identity-20261005/cohort/13328-program-entry.json,0,json,select_collect.argument_words,2
+i-native-identity-20261005/cohort/13328-program-entry.json,0,json,select_collect.attach_btf_id,44153
+i-native-identity-20261005/cohort/13328-program-entry.json,0,json,select_collect.entry,ebpfos_program
+i-native-identity-20261005/cohort/13328-program-entry.json,0,json,select_collect.entry_mode,typed-export
+i-native-identity-20261005/cohort/13328-program-entry.json,0,json,select_collect.expected_attach_type,24
+i-native-identity-20261005/cohort/13328-program-entry.json,0,json,select_collect.program_type,26
+i-native-identity-20261005/cohort/13328-program-entry.json,0,json,select_collect.role,44153
+i-native-identity-20261005/cohort/13328-program-entry.json,0,json,select_collect.source,select_collect
+i-native-identity-20261005/cohort/13328-program-entry.json,0,json,select_collect.typed_entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/13900-program-entry.json,0,json,simple_lookup.argument_words,3
+i-native-identity-20261005/cohort/13900-program-entry.json,0,json,simple_lookup.attach_btf_id,45013
+i-native-identity-20261005/cohort/13900-program-entry.json,0,json,simple_lookup.entry,ebpfos_program
+i-native-identity-20261005/cohort/13900-program-entry.json,0,json,simple_lookup.entry_mode,typed-pointer-context
+i-native-identity-20261005/cohort/13900-program-entry.json,0,json,simple_lookup.expected_attach_type,24
+i-native-identity-20261005/cohort/13900-program-entry.json,0,json,simple_lookup.program_type,26
+i-native-identity-20261005/cohort/13900-program-entry.json,0,json,simple_lookup.role,45013
+i-native-identity-20261005/cohort/13900-program-entry.json,0,json,simple_lookup.source,simple_lookup
+i-native-identity-20261005/cohort/13900-program-entry.json,0,json,simple_lookup.typed_entry,ebpfos_typed_body
+i-native-identity-20261005/cohort/18300-program-entry.json,0,json,serial8250_handle_irq.argument_words,2
+i-native-identity-20261005/cohort/18300-program-entry.json,0,json,serial8250_handle_irq.attach_btf_id,44295
+i-native-identity-20261005/cohort/18300-program-entry.json,0,json,serial8250_handle_irq.entry,ebpfos_program
+i-native-identity-20261005/cohort/18300-program-entry.json,0,json,serial8250_handle_irq.entry_mode,typed-export
+i-native-identity-20261005/cohort/18300-program-entry.json,0,json,serial8250_handle_irq.expected_attach_type,24
+i-native-identity-20261005/cohort/18300-program-entry.json,0,json,serial8250_handle_irq.program_type,26
+i-native-identity-20261005/cohort/18300-program-entry.json,0,json,serial8250_handle_irq.role,44295
+i-native-identity-20261005/cohort/18300-program-entry.json,0,json,serial8250_handle_irq.source,serial8250_handle_irq
+i-native-identity-20261005/cohort/18300-program-entry.json,0,json,serial8250_handle_irq.typed_entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/10776-program-entry.json,0,json,uprobe_free_utask.argument_words,1
+i-native-identity-20261005/cohort/10776-program-entry.json,0,json,uprobe_free_utask.attach_btf_id,48430
+i-native-identity-20261005/cohort/10776-program-entry.json,0,json,uprobe_free_utask.entry,ebpfos_program
+i-native-identity-20261005/cohort/10776-program-entry.json,0,json,uprobe_free_utask.entry_mode,typed-export
+i-native-identity-20261005/cohort/10776-program-entry.json,0,json,uprobe_free_utask.expected_attach_type,24
+i-native-identity-20261005/cohort/10776-program-entry.json,0,json,uprobe_free_utask.program_type,26
+i-native-identity-20261005/cohort/10776-program-entry.json,0,json,uprobe_free_utask.role,48430
+i-native-identity-20261005/cohort/10776-program-entry.json,0,json,uprobe_free_utask.source,uprobe_free_utask
+i-native-identity-20261005/cohort/10776-program-entry.json,0,json,uprobe_free_utask.typed_entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/4659-program-entry.json,0,json,start_dl_timer.argument_words,1
+i-native-identity-20261005/cohort/4659-program-entry.json,0,json,start_dl_timer.attach_btf_id,45422
+i-native-identity-20261005/cohort/4659-program-entry.json,0,json,start_dl_timer.entry,ebpfos_program
+i-native-identity-20261005/cohort/4659-program-entry.json,0,json,start_dl_timer.entry_mode,typed-export
+i-native-identity-20261005/cohort/4659-program-entry.json,0,json,start_dl_timer.expected_attach_type,24
+i-native-identity-20261005/cohort/4659-program-entry.json,0,json,start_dl_timer.program_type,26
+i-native-identity-20261005/cohort/4659-program-entry.json,0,json,start_dl_timer.role,45422
+i-native-identity-20261005/cohort/4659-program-entry.json,0,json,start_dl_timer.source,start_dl_timer
+i-native-identity-20261005/cohort/4659-program-entry.json,0,json,start_dl_timer.typed_entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/18299-program-entry.json,0,json,serial8250_default_handle_irq.argument_words,1
+i-native-identity-20261005/cohort/18299-program-entry.json,0,json,serial8250_default_handle_irq.attach_btf_id,44271
+i-native-identity-20261005/cohort/18299-program-entry.json,0,json,serial8250_default_handle_irq.entry,ebpfos_program
+i-native-identity-20261005/cohort/18299-program-entry.json,0,json,serial8250_default_handle_irq.entry_mode,typed-export
+i-native-identity-20261005/cohort/18299-program-entry.json,0,json,serial8250_default_handle_irq.expected_attach_type,24
+i-native-identity-20261005/cohort/18299-program-entry.json,0,json,serial8250_default_handle_irq.program_type,26
+i-native-identity-20261005/cohort/18299-program-entry.json,0,json,serial8250_default_handle_irq.role,44271
+i-native-identity-20261005/cohort/18299-program-entry.json,0,json,serial8250_default_handle_irq.source,serial8250_default_handle_irq
+i-native-identity-20261005/cohort/18299-program-entry.json,0,json,serial8250_default_handle_irq.typed_entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/1344-program-entry.json,0,json,kernel_fpu_end.argument_words,0
+i-native-identity-20261005/cohort/1344-program-entry.json,0,json,kernel_fpu_end.attach_btf_id,38169
+i-native-identity-20261005/cohort/1344-program-entry.json,0,json,kernel_fpu_end.entry,ebpfos_program
+i-native-identity-20261005/cohort/1344-program-entry.json,0,json,kernel_fpu_end.entry_mode,typed-export
+i-native-identity-20261005/cohort/1344-program-entry.json,0,json,kernel_fpu_end.expected_attach_type,24
+i-native-identity-20261005/cohort/1344-program-entry.json,0,json,kernel_fpu_end.program_type,26
+i-native-identity-20261005/cohort/1344-program-entry.json,0,json,kernel_fpu_end.role,38169
+i-native-identity-20261005/cohort/1344-program-entry.json,0,json,kernel_fpu_end.source,kernel_fpu_end
+i-native-identity-20261005/cohort/1344-program-entry.json,0,json,kernel_fpu_end.typed_entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/11956-program-entry.json,0,json,__pud_alloc.argument_words,3
+i-native-identity-20261005/cohort/11956-program-entry.json,0,json,__pud_alloc.attach_btf_id,25430
+i-native-identity-20261005/cohort/11956-program-entry.json,0,json,__pud_alloc.entry,ebpfos_program
+i-native-identity-20261005/cohort/11956-program-entry.json,0,json,__pud_alloc.entry_mode,typed-export
+i-native-identity-20261005/cohort/11956-program-entry.json,0,json,__pud_alloc.expected_attach_type,24
+i-native-identity-20261005/cohort/11956-program-entry.json,0,json,__pud_alloc.program_type,26
+i-native-identity-20261005/cohort/11956-program-entry.json,0,json,__pud_alloc.role,25430
+i-native-identity-20261005/cohort/11956-program-entry.json,0,json,__pud_alloc.source,__pud_alloc
+i-native-identity-20261005/cohort/11956-program-entry.json,0,json,__pud_alloc.typed_entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/4628-program-entry.json,0,json,__update_load_avg_se.argument_words,3
+i-native-identity-20261005/cohort/4628-program-entry.json,0,json,__update_load_avg_se.attach_btf_id,26017
+i-native-identity-20261005/cohort/4628-program-entry.json,0,json,__update_load_avg_se.entry,ebpfos_program
+i-native-identity-20261005/cohort/4628-program-entry.json,0,json,__update_load_avg_se.entry_mode,typed-export
+i-native-identity-20261005/cohort/4628-program-entry.json,0,json,__update_load_avg_se.expected_attach_type,24
+i-native-identity-20261005/cohort/4628-program-entry.json,0,json,__update_load_avg_se.program_type,26
+i-native-identity-20261005/cohort/4628-program-entry.json,0,json,__update_load_avg_se.role,26017
+i-native-identity-20261005/cohort/4628-program-entry.json,0,json,__update_load_avg_se.source,__update_load_avg_se
+i-native-identity-20261005/cohort/4628-program-entry.json,0,json,__update_load_avg_se.typed_entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/5057-program-entry.json,0,json,_raw_read_lock.argument_words,1
+i-native-identity-20261005/cohort/5057-program-entry.json,0,json,_raw_read_lock.attach_btf_id,26623
+i-native-identity-20261005/cohort/5057-program-entry.json,0,json,_raw_read_lock.entry,ebpfos_program
+i-native-identity-20261005/cohort/5057-program-entry.json,0,json,_raw_read_lock.entry_mode,typed-export
+i-native-identity-20261005/cohort/5057-program-entry.json,0,json,_raw_read_lock.expected_attach_type,24
+i-native-identity-20261005/cohort/5057-program-entry.json,0,json,_raw_read_lock.program_type,26
+i-native-identity-20261005/cohort/5057-program-entry.json,0,json,_raw_read_lock.role,26623
+i-native-identity-20261005/cohort/5057-program-entry.json,0,json,_raw_read_lock.source,_raw_read_lock
+i-native-identity-20261005/cohort/5057-program-entry.json,0,json,_raw_read_lock.typed_entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/11831-program-entry.json,0,json,anon_vma_interval_tree_insert.argument_words,2
+i-native-identity-20261005/cohort/11831-program-entry.json,0,json,anon_vma_interval_tree_insert.attach_btf_id,28893
+i-native-identity-20261005/cohort/11831-program-entry.json,0,json,anon_vma_interval_tree_insert.entry,ebpfos_program
+i-native-identity-20261005/cohort/11831-program-entry.json,0,json,anon_vma_interval_tree_insert.entry_mode,typed-export
+i-native-identity-20261005/cohort/11831-program-entry.json,0,json,anon_vma_interval_tree_insert.expected_attach_type,24
+i-native-identity-20261005/cohort/11831-program-entry.json,0,json,anon_vma_interval_tree_insert.program_type,26
+i-native-identity-20261005/cohort/11831-program-entry.json,0,json,anon_vma_interval_tree_insert.role,28893
+i-native-identity-20261005/cohort/11831-program-entry.json,0,json,anon_vma_interval_tree_insert.source,anon_vma_interval_tree_insert
+i-native-identity-20261005/cohort/11831-program-entry.json,0,json,anon_vma_interval_tree_insert.typed_entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/12098-program-entry.json,0,json,vm_stat_account.argument_words,3
+i-native-identity-20261005/cohort/12098-program-entry.json,0,json,vm_stat_account.attach_btf_id,48929
+i-native-identity-20261005/cohort/12098-program-entry.json,0,json,vm_stat_account.entry,ebpfos_program
+i-native-identity-20261005/cohort/12098-program-entry.json,0,json,vm_stat_account.entry_mode,typed-export
+i-native-identity-20261005/cohort/12098-program-entry.json,0,json,vm_stat_account.expected_attach_type,24
+i-native-identity-20261005/cohort/12098-program-entry.json,0,json,vm_stat_account.program_type,26
+i-native-identity-20261005/cohort/12098-program-entry.json,0,json,vm_stat_account.role,48929
+i-native-identity-20261005/cohort/12098-program-entry.json,0,json,vm_stat_account.source,vm_stat_account
+i-native-identity-20261005/cohort/12098-program-entry.json,0,json,vm_stat_account.typed_entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/14157-entry.json,0,json,splice_from_pipe_next.arguments.length,2
+i-native-identity-20261005/cohort/14157-entry.json,0,json,splice_from_pipe_next.arguments[0],ptr
+i-native-identity-20261005/cohort/14157-entry.json,0,json,splice_from_pipe_next.arguments[1],ptr
+i-native-identity-20261005/cohort/14157-entry.json,0,json,splice_from_pipe_next.btf_func,45304
+i-native-identity-20261005/cohort/14157-entry.json,0,json,splice_from_pipe_next.btf_proto,17753
+i-native-identity-20261005/cohort/14157-entry.json,0,json,splice_from_pipe_next.entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/14157-entry.json,0,json,splice_from_pipe_next.entry_calling_convention,0
+i-native-identity-20261005/cohort/14157-entry.json,0,json,splice_from_pipe_next.result,i32
+i-native-identity-20261005/cohort/14157-entry.json,0,json,splice_from_pipe_next.source_calling_convention,8
+i-native-identity-20261005/cohort/12095-program-entry.json,0,json,tear_down_vmas.argument_words,4
+i-native-identity-20261005/cohort/12095-program-entry.json,0,json,tear_down_vmas.attach_btf_id,46029
+i-native-identity-20261005/cohort/12095-program-entry.json,0,json,tear_down_vmas.entry,ebpfos_program
+i-native-identity-20261005/cohort/12095-program-entry.json,0,json,tear_down_vmas.entry_mode,typed-export
+i-native-identity-20261005/cohort/12095-program-entry.json,0,json,tear_down_vmas.expected_attach_type,24
+i-native-identity-20261005/cohort/12095-program-entry.json,0,json,tear_down_vmas.program_type,26
+i-native-identity-20261005/cohort/12095-program-entry.json,0,json,tear_down_vmas.role,46029
+i-native-identity-20261005/cohort/12095-program-entry.json,0,json,tear_down_vmas.source,tear_down_vmas
+i-native-identity-20261005/cohort/12095-program-entry.json,0,json,tear_down_vmas.typed_entry,ebpfos_function_entry
+i-native-identity-20261005/cohort/13125-program-entry.json,0,json,try_to_unlazy.argument_words,1
+i-native-identity-20261005/cohort/13125-program-entry.json,0,json,try_to_unlazy.attach_btf_id,47817
+i-native-identity-20261005/cohort/13125-program-entry.json,0,json,try_to_unlazy.entry,ebpfos_program
+i-native-identity-20261005/cohort/13125-program-entry.json,0,json,try_to_unlazy.entry_mode,typed-export
+i-native-identity-20261005/cohort/13125-program-entry.json,0,json,try_to_unlazy.expected_attach_type,24
+i-native-identity-20261005/cohort/13125-program-entry.json,0,json,try_to_unlazy.program_type,26
+i-native-identity-20261005/cohort/13125-program-entry.json,0,json,try_to_unlazy.role,47817
+i-native-identity-20261005/cohort/13125-program-entry.json,0,json,try_to_unlazy.source,try_to_unlazy
+i-native-identity-20261005/cohort/13125-program-entry.json,0,json,try_to_unlazy.typed_entry,ebpfos_function_entry
+i-native-identity-20261005/resolved-configuration/native-identities.tsv,0,json,rows,42426
+i-native-identity-20261005/resolved-configuration/native-identities.tsv,0,json,columns.length,2
+i-native-identity-20261005/resolved-configuration/native-identities.tsv,0,json,columns[0],symbol
+i-native-identity-20261005/resolved-configuration/native-identities.tsv,0,json,columns[1],native_address_hex
+i-native-identity-20261005/resolved-configuration/native-identities.tsv,0,json,malformed_rows,0
+i-native-identity-20261005/resolved-configuration/native-identities.tsv,0,json,header_recognized,false
+i-native-identity-20261005/resolved-configuration/native-identities.tsv,0,json,schema_known,true
+i-native-identity-20261005/resolved-configuration/native-identities.tsv,0,json,schema_source,072b381e:tools/componentizer/indirect/native_identity.cpp output loop (retired native route)
+i-native-identity-20261005/resolved-configuration/native-identities.tsv,0,json,outcomes.length,0
+i-native-identity-20261005/resolved-configuration/native-identities.tsv,0,json,small_rows.length,0
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,entry_mode,typed-export
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,canonical_manifest,/workspaces/repository/.build/r-c58-route/compiler/canonical.json
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,input,/workspaces/canonical/20261005-c58c6a6dc/linked-ir.bc
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,btf,/workspaces/canonical/20261005-c58c6a6dc/vmlinux
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,cohort,/workspaces/repository/.build/r-c58-route/compiler/cohort.tsv
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,jobs,4
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,entry_plugin,/workspaces/repository/.build/r-c58-route/compiler/route_entry.so
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,native_abi_plugin,/workspaces/repository/.build/r-c58-route/compiler/route_native_abi.so
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,splitter,/workspaces/repository/.build/r-c58-route/compiler/cut-splitter
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,native_addresses,/workspaces/repository/results/i-native-identity-20261005/resolved-configuration/native-identities.tsv
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,native_btf_functions,/workspaces/repository/.build/r-c58-route/runtime-inputs/native-btf-functions.txt
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,kop_ids,/workspaces/repository/.build/r-c58-route/runtime-inputs/koperation-ids.tsv
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,env.P_X86_TABLE,/workspaces/canonical/20261004-f696333e3/p-source-table.tsv
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,env.U_SECTION_FEATURES,/workspaces/canonical/20261005-c58c6a6dc/feature-bits.tsv
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,env.EBPFOS_NATIVE_ADDRESSES,/workspaces/repository/results/i-native-identity-20261005/resolved-configuration/native-identities.tsv
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,env.EBPFOS_TYPE_BTF,/workspaces/repository/.build/r-c58-route/native/kernel-build/vmlinux
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,env.EBPFOS_ROUTE_RUNTIME_BTF,/workspaces/repository/.build/r-c58-route/native/kernel-build/vmlinux
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,lowering.sections,/workspaces/repository/.build/r-c58-route/compiler/sections.so
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,lowering.machine,/workspaces/repository/.build/r-c58-route/compiler/machine.so
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,lowering.lifter,/workspaces/repository/.build/r-c58-route/compiler/lifter.so
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,whole_steps.length,1
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,whole_steps[0].plugins.length,1
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,whole_steps[0].plugins[0],/workspaces/repository/.build/r-c58-route/compiler/indirect.so
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,whole_steps[0].passes,"ebpfos-indirect-candidates,verify"
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,pre_entry_steps.length,1
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,pre_entry_steps[0].stage,lower
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,pre_entry_steps[0].plugins.length,1
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,pre_entry_steps[0].plugins[0],/workspaces/repository/.build/r-c58-route/compiler/btf_types.so
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,pre_entry_steps[0].passes,"ebpfos-btf-types,verify"
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,steps.length,6
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,steps[0].stage,lower
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,steps[0].plugins.length,1
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,steps[0].plugins[0],/workspaces/repository/.build/r-c58-route/compiler/loops.so
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,steps[0].passes,"p-loop-iterators,p-loop-steps,verify"
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,steps[1].stage,link
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,steps[1].plugins.length,1
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,steps[1].plugins[0],/workspaces/repository/.build/r-c58-route/compiler/indirect.so
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,steps[1].passes,"ebpfos-indirect-dispatch,verify"
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,steps[1].args.length,1
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,steps[1].args[0],-mtriple=bpf
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,steps[2].stage,lower
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,steps[2].plugins.length,1
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,steps[2].plugins[0],/workspaces/repository/.build/r-c58-route/compiler/route_globals.so
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,steps[2].passes,"ebpfos-native-globals,globaldce,verify"
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,steps[3].stage,lower
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,steps[3].plugins.length,1
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,steps[3].plugins[0],/workspaces/repository/.build/r-c58-route/compiler/btf_types.so
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,steps[3].passes,"ebpfos-btf-types,verify"
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,steps[4].stage,lower
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,steps[4].plugins.length,1
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,steps[4].plugins[0],/workspaces/repository/.build/r-c58-route/compiler/abi.so
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,steps[4].passes,"ebpfos-pack-defined-return,ebpfos-pack-defined-abi,ebpfos-lower-wide-mul-compare,ebpfos-lower-wide-mul-shift,ebpfos-lower-const-tables,internalize,globaldce,verify"
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,steps[4].args.length,1
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,steps[4].args[0],"-internalize-public-api-list=ebpfos_function_entry,ebpfos_program,ebpfos_entry_license,i_native_calls"
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,steps[5].stage,lower
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,steps[5].plugins.length,1
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,steps[5].plugins[0],/workspaces/repository/.build/r-c58-route/compiler/machine.so
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,steps[5].passes,"function(instcombine,dce),u-prune-unused-externs,verify"
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,program_type,TRACING
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,entry_steps.length,1
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,entry_steps[0].plugins.length,1
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,entry_steps[0].plugins[0],/workspaces/repository/.build/r-c58-route/compiler/route_publish.so
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,entry_steps[0].passes,"ebpfos-route-publish-entry,verify"
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,entry_steps[0].report,true
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,load_command.length,9
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,load_command[0],python3
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,load_command[1],/workspaces/repository/runtime/run_unified_load.py
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,load_command[2],--image
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,load_command[3],/workspaces/repository/.build/r-c58-route/native/kernel-build/arch/x86/boot/bzImage
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,load_command[4],--component
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,load_command[5],--libbpf
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,load_command[6],/workspaces/canonical/20261005-c58c6a6dc/libbpf-current-cc0b.a
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,load_command[7],--work
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,load_command[8],/workspaces/repository/.build/r-c58-route/compiler/load-guest
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,native_abi,/workspaces/repository/.build/r-c58-route/unified/native-abi.bc
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,koperation_data,/workspaces/repository/results/r-unified-c58-20261005/koperation-data
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,runtime_btf,/workspaces/repository/.build/r-c58-route/native/kernel-build/vmlinux
+i-native-identity-20261005/resolved-configuration/compiler-config.json,0,json,native_identity_tool,/workspaces/repository/.build/i-indirect/native-identity
+i-native-identity-20261005/composed-driver.log,1,observation,text,"{""cohort"": 1016, ""built"": 766, ""accepted"": 10, ""load_attempted"": 10, ""loaded"": 10, ""bound"": 10, ""running"": 10, ""exercised"": 10, ""compiled_calls"": 637, ""fallbacks"": 0, ""typed_lease_present"": true, ""native_control_equal"": true, ""component"": true, ""note"": ""Exact admitted objects, native bindings emitted by LLVM."", ""workload_ok"": true, ""clusters"": [{""stage"": ""resolve"", ""failure"": ""missing_extern_variable_btf"", ""functions"": 276}, {""stage"": ""load"", ""failure"": ""native_kfunc_permission"", ""functions"": 181}, {""stage"": ""open"", ""failure"": ""missing_object_btf"", ""functions"": 81}, {""stage"": ""load"", ""failure"": ""other_verifier_or_interleaved"", ""functions"": 72}, {""stage"": ""load"", ""failure"": ""typed_container_offset"", ""functions"": 57}, {""stage"": ""codegen"", ""failure"": ""<inline asm>:1:2: error: invalid register/token name"", ""functions"": 33}, {""stage"": ""codegen"", ""failure"": ""call_argument_limit"", ""functions"": 27}, {""stage"": ""entry"", ""failure"": ""LLVM ERROR: publish_entry_nonstruct_pointer_result"", ""functions"": 26}, {""stage"": ""codegen"", ""failure"": ""native_entry_stack_arguments"", ""functions"": 22}, {""stage"": ""entry"", ""failure"": ""native_btf_function_count_0"", ""functions"": 18}, {""stage"": ""codegen"", ""failure"": ""bpf_stack_limit"", ""functions"": 16}, {""stage"": ""entry"", ""failure"": ""native_argument_count"", ""functions"": 15}, {""stage"": ""codegen"", ""failure"": ""unsupported_builtin:memcpy"", ""functions"": 15}, {""stage"": ""codegen"", ""failure"": ""register_constraint_output:{cx}"", ""functions"": 13}, {""stage"": ""extract"", ""failure"": ""unavailable_native_import"", ""functions"": 11}, {""stage"": ""resolve"", ""failure"": ""missing_extern_function_btf"", ""functions"": 11}, {""stage"": ""load"", ""failure"": ""native_readonly_access"", ""functions"": 10}, {""stage"": ""load"", ""failure"": ""unsupported_call_abi"", ""functions"": 10}, {""stage"": ""codegen"", ""failure"": ""LLVM ERROR: unimplemented opcode: 22"", ""functions"": 9}, {""stage"": ""resolve"", ""failure"": ""extern_btf_type_mismatch"", ""functions"": 9}, {""stage"": ""codegen"", ""failure"": ""register_constraint_output:{rsp}"", ""functions"": 8}, {""stage"": ""codegen"", ""failure"": ""return_size_limit"", ""functions"": 7}, {""stage"": ""load"", ""failure"": ""btf_argument_type_incomplete"", ""functions"": 7}, {""stage"": ""load"", ""failure"": ""scalar_dereference"", ""functions"": 7}, {""stage"": ""open"", ""failure"": ""bad_native_data_relocation"", ""functions"": 6}, {""stage"": ""load"", ""failure"": ""bounds_or_loop"", ""functions"": 6}, {""stage"": ""load"", ""failure"": ""pointer_integer_operation"", ""functions"": 6}, {""stage"": ""load"", ""failure"": ""scalar_for_pointer_argument"", ""functions"": 6}, {""stage"": ""codegen"", ""failure"": ""unsupported_builtin:memset"", ""functions"": 5}, {""stage"": ""entry"", ""failure"": ""native_parameter_type"", ""functions"": 4}, {""stage"": ""codegen"", ""failure"": ""error: invalid operand in inline asm: 'shrl $$12,${0:k}"", ""functions"": 4}, {""stage"": ""codegen"", ""failure"": ""native_entry_aggregate_return"", ""functions"": 4}, {""stage"": ""load"", ""failure"": ""unknown_effect_pointer"", ""functions"": 4}, {""stage"": ""codegen"", ""failure"": ""register_constraint_input:{ax}"", ""functions"": 3}, {""stage"": ""codegen"", ""failure"": ""register_constraint_input:{cx}"", ""functions"": 3}, {""stage"": ""entry"", ""failure"": ""native_return_type"", ""functions"": 2}, {""stage"": ""load"", ""failure"": ""koperation_permission"", ""functions"": 2}, {""stage"": ""load"", ""failure"": ""nullable_pointer_access"", ""functions"": 2}, {""stage"": ""lower"", ""failure"": ""opt: /workspaces/repository/.build/r-c58-route/unified/units/units/11168.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3')"", ""functions"": 1}, {""stage"": ""lower"", ""failure"": ""opt: /workspaces/repository/.build/r-c58-route/unified/units/units/11176.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3')"", ""functions"": 1}, {""stage"": ""codegen"", ""failure"": ""LLVM ERROR: Not supported instr: <MCInst 1536 <MCOperand Reg:2> <MCOperand Reg:10> <MCOperand Imm:0>>"", ""functions"": 1}, {""stage"": ""codegen"", ""failure"": ""error: invalid operand in inline asm: 'movl %es,${0:k}' at line 2149297537"", ""functions"": 1}, {""stage"": ""codegen"", ""failure"": ""register_constraint_output:{ax}"", ""functions"": 1}, {""stage"": ""link"", ""failure"": ""libbpf_call_relocation"", ""functions"": 1}, {""stage"": ""open"", ""failure"": ""missing_extern_btf"", ""functions"": 1}, {""stage"": ""load"", ""failure"": ""global_argument_type_unsupported"", ""functions"": 1}]}"
+i-native-identity-20261005/unified-tests.log,120,repeated_observation,occurrences,2
+i-native-identity-20261005/unified-tests.log,120,repeated_observation,last_source_line,143
+i-native-identity-20261005/unified-tests.log,123,repeated_observation,occurrences,3
+i-native-identity-20261005/unified-tests.log,123,repeated_observation,last_source_line,146
+i-native-identity-20261005/unified-tests.log,7,observation,text,"..{""cohort"": 2, ""entry_ready"": 1, ""entry_failures"": {""source_definition_missing"": 1}, ""built"": null, ""accepted"": null, ""loaded"": null, ""running"": null, ""compiled_calls"": null, ""fallbacks"": null, ""note"": ""Host LLVM entry diagnostic only; no BPF codegen or guest run.""}"
+i-native-identity-20261005/unified-tests.log,90,observation,text,ERROR: test_data_emission_and_authoritative_ids_reach_build (test_unified_koperations.KoperationTest.test_data_emission_and_authoritative_ids_reach_build)
+i-native-identity-20261005/unified-tests.log,99,observation,text,"execute([cfg.get('opt', 'opt'), '-load-pass-plugin=' + lifter,"
+i-native-identity-20261005/unified-tests.log,99,field,load-pass-plugin,'
+i-native-identity-20261005/unified-tests.log,101,observation,text,result.check_returncode()
+i-native-identity-20261005/unified-tests.log,104,observation,text,"subprocess.CalledProcessError: Command '['opt', '-load-pass-plugin=/workspaces/repository/.build/r-unified/lowering/lifter.so', '-passes=p-x86-koperation-data,verify', '-disable-output', '/tmp/r-unified-6_b6l29v/source.bc']' returned non-zero exit status 1."
+i-native-identity-20261005/unified-tests.log,104,field,load-pass-plugin,"/workspaces/repository/.build/r-unified/lowering/lifter.so',"
+i-native-identity-20261005/unified-tests.log,104,field,passes,"p-x86-koperation-data,verify',"
+i-native-identity-20261005/unified-tests.log,107,observation,text,FAIL: test_recovered_import_survives_typed_export_and_tracing_admission (test_unified_btf.BTFRecipeTest.test_recovered_import_survives_typed_export_and_tracing_admission)
+i-native-identity-20261005/unified-tests.log,111,observation,text,"self.assertEqual(error, 0)"
+i-native-identity-20261005/unified-tests.log,112,observation,text,AssertionError: -4005 != 0
+i-native-identity-20261005/unified-tests.log,115,observation,text,FAIL: test_context_entry_keeps_resumable_calls (test_unified_slot.SlotRecipeTest.test_context_entry_keeps_resumable_calls)
+i-native-identity-20261005/unified-tests.log,120,observation,text,AssertionError: 'entry' != 'built'
+i-native-identity-20261005/unified-tests.log,123,observation,text,: LLVM ERROR: Could not load library '/workspaces/repository/.build/r-unified/lowering/route_slot.so': /workspaces/repository/.build/r-unified/lowering/route_slot.so: cannot open shared object file: No such file or directory
+i-native-identity-20261005/unified-tests.log,126,observation,text,FAIL: test_lost_context_export_is_rejected_before_codegen (test_unified_slot.SlotRecipeTest.test_lost_context_export_is_rejected_before_codegen)
+i-native-identity-20261005/unified-tests.log,131,observation,text,AssertionError: 'entry' != 'entry_abi'
+i-native-identity-20261005/unified-tests.log,138,observation,text,FAIL: test_scalar_is_built_in_its_slot_form (test_unified_slot.SlotRecipeTest.test_scalar_is_built_in_its_slot_form)
+i-native-identity-20261005/unified-tests.log,149,observation,text,FAIL: test_wide_result_is_an_explicit_entry_failure (test_unified_slot.SlotRecipeTest.test_wide_result_is_an_explicit_entry_failure)
+i-native-identity-20261005/unified-tests.log,152,observation,text,"File ""/workspaces/repository/runtime/test_unified_slot.py"", line 80, in test_wide_result_is_an_explicit_entry_failure"
+i-native-identity-20261005/unified-tests.log,153,observation,text,"self.assertIn('slot_result_not_u32_or_void', row['reason'])"
+i-native-identity-20261005/unified-tests.log,154,observation,text,"AssertionError: 'slot_result_not_u32_or_void' not found in ""LLVM ERROR: Could not load library '/workspaces/repository/.build/r-unified/lowering/route_slot.so': /workspaces/repository/.build/r-unified/lowering/route_slot.so: cannot open shared object file: No such file or directory"""
+i-native-identity-20261005/unified-tests.log,159,observation,text,"FAILED (failures=5, errors=1, skipped=3)"
+i-native-identity-20261005/unified-tests.log,159,field,failures,"5,"
+i-native-identity-20261005/unified-tests.log,159,field,errors,"1,"
+i-native-identity-20261005/unified-tests.log,159,field,skipped,3)

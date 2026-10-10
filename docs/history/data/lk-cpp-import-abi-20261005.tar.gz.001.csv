@@ -1,0 +1,447 @@
+member,line_in_preview,record,key,value
+lk-cpp-import-abi-20261005/before/return-abi.log,1,observation,text,/workspaces/repository/.build/lk-component-linker/link: /tmp/lk-cpp-cut-7wc9vcmc/bad.ll:7:17: error: expected type
+lk-cpp-import-abi-20261005/before/NOTE.md,1,observation,text,"The initial return-attribute fixture placed signext before declaration metadata, which is invalid LLVM syntax. This run diagnoses a test harness error, not an observed ABI rejection or successful binding. The corrected fixture and actual signed-char/byval controls are under after/ and actual/."
+lk-cpp-import-abi-20261005/after.log,3,observation,text,libbpf: failed to find BTF for extern 'foo' [5] section: -2
+lk-cpp-import-abi-20261005/after.log,9,observation,text,assert failure.returncode and 'component cut import ABI mismatch: foo' in failure.stderr
+lk-cpp-import-abi-20261005/actual-final/extension-return-refused.log,1,observation,text,component cut import ABI mismatch: foo
+lk-cpp-import-abi-20261005/actual-final/storage-alignment-refused.log,1,observation,text,component cut import ABI mismatch: foo
+lk-cpp-import-abi-20261005/actual-final/storage-named-refused.log,1,observation,text,component import call ABI mismatch: foo
+lk-cpp-import-abi-20261005/actual-final/extension-named-refused.log,1,observation,text,component import call ABI mismatch: foo
+lk-cpp-import-abi-20261005/actual-final/controls.log,52,repeated_observation,occurrences,3
+lk-cpp-import-abi-20261005/actual-final/controls.log,52,repeated_observation,last_source_line,222
+lk-cpp-import-abi-20261005/actual-final/controls.log,53,repeated_observation,occurrences,3
+lk-cpp-import-abi-20261005/actual-final/controls.log,53,repeated_observation,last_source_line,223
+lk-cpp-import-abi-20261005/actual-final/controls.log,100,repeated_observation,occurrences,4
+lk-cpp-import-abi-20261005/actual-final/controls.log,100,repeated_observation,last_source_line,631
+lk-cpp-import-abi-20261005/actual-final/controls.log,109,repeated_observation,occurrences,2
+lk-cpp-import-abi-20261005/actual-final/controls.log,109,repeated_observation,last_source_line,280
+lk-cpp-import-abi-20261005/actual-final/controls.log,296,repeated_observation,occurrences,3
+lk-cpp-import-abi-20261005/actual-final/controls.log,296,repeated_observation,last_source_line,660
+lk-cpp-import-abi-20261005/actual-final/controls.log,302,repeated_observation,occurrences,2
+lk-cpp-import-abi-20261005/actual-final/controls.log,302,repeated_observation,last_source_line,663
+lk-cpp-import-abi-20261005/actual-final/controls.log,356,repeated_observation,occurrences,3
+lk-cpp-import-abi-20261005/actual-final/controls.log,356,repeated_observation,last_source_line,575
+lk-cpp-import-abi-20261005/actual-final/controls.log,357,repeated_observation,occurrences,3
+lk-cpp-import-abi-20261005/actual-final/controls.log,357,repeated_observation,last_source_line,576
+lk-cpp-import-abi-20261005/actual-final/controls.log,432,repeated_observation,occurrences,2
+lk-cpp-import-abi-20261005/actual-final/controls.log,432,repeated_observation,last_source_line,639
+lk-cpp-import-abi-20261005/actual-final/controls.log,52,observation,text,"!7 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+lk-cpp-import-abi-20261005/actual-final/controls.log,53,observation,text,"!8 = distinct !DICompileUnit(language: DW_LANG_C11, file: !9, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+lk-cpp-import-abi-20261005/actual-final/controls.log,55,observation,text,"!10 = distinct !DICompileUnit(language: DW_LANG_C11, file: !9, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+lk-cpp-import-abi-20261005/actual-final/controls.log,100,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+lk-cpp-import-abi-20261005/actual-final/controls.log,109,observation,text,"!9 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+lk-cpp-import-abi-20261005/actual-final/controls.log,296,observation,text,component cut import ABI mismatch: foo
+lk-cpp-import-abi-20261005/actual-final/controls.log,302,observation,text,component import call ABI mismatch: foo
+lk-cpp-import-abi-20261005/actual-final/controls.log,356,observation,text,"!6 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+lk-cpp-import-abi-20261005/actual-final/controls.log,357,observation,text,"!7 = distinct !DICompileUnit(language: DW_LANG_C11, file: !8, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+lk-cpp-import-abi-20261005/actual-final/controls.log,359,observation,text,"!9 = distinct !DICompileUnit(language: DW_LANG_C11, file: !8, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+lk-cpp-import-abi-20261005/actual-final/controls.log,432,observation,text,"!8 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+lk-cpp-import-abi-20261005/actual-final/extension-argument-refused.log,1,observation,text,component cut import ABI mismatch: foo
+lk-cpp-import-abi-20261005/actual/controls.log,52,observation,text,"!7 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+lk-cpp-import-abi-20261005/actual/controls.log,53,observation,text,"!8 = distinct !DICompileUnit(language: DW_LANG_C11, file: !9, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+lk-cpp-import-abi-20261005/actual/controls.log,55,observation,text,"!10 = distinct !DICompileUnit(language: DW_LANG_C11, file: !9, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+lk-cpp-import-abi-20261005/after/return-abi.log,1,observation,text,/workspaces/repository/.build/lk-component-linker/link: /tmp/lk-cpp-cut-8_fuljp5/bad.ll:7:17: error: expected type
+lk-cpp-import-abi-20261005/before.log,3,observation,text,libbpf: failed to find BTF for extern 'foo' [5] section: -2
+lk-cpp-import-abi-20261005/before.log,9,observation,text,assert failure.returncode and 'component cut import ABI mismatch: foo' in failure.stderr
+lk-cpp-import-abi-20261005/plan.log,1,observation,text,"LK_CPP_PLAN_HOST_PASS typed bindings, refusals, SCC order, members, counted-native separation"
+lk-cpp-import-abi-20261005/cut-final.log,3,observation,text,libbpf: failed to find BTF for extern 'foo' [5] section: -2
+lk-cpp-import-abi-20261005/cut-final.log,5,observation,text,"LK_CPP_CUT_IMPORTS_HOST_PASS real native cut, pending component vs counted native, stale contracts/address/ABI and indirect refusals"
+lk-cpp-import-abi-20261005/units.log,1,observation,text,"LK_CPP_UNITS_HOST_PASS actual per-function U/R units; 3 members, 2 entries, one shared ELF body; native ABI preserved; stale identity/ABI/state refused"
+lk-cpp-import-abi-20261005/actual-final.log,1,observation,text,LK_IMPORT_ABI_HOST_PASS actual signed-char/byval calls; extension and storage alignment preserved; mismatches refused
+lk-cpp-import-abi-20261005/units/units.tsv,0,json,rows,3
+lk-cpp-import-abi-20261005/units/units.tsv,0,json,columns.length,2
+lk-cpp-import-abi-20261005/units/units.tsv,0,json,columns[0],function
+lk-cpp-import-abi-20261005/units/units.tsv,0,json,columns[1],unit
+lk-cpp-import-abi-20261005/units/units.tsv,0,json,malformed_rows,0
+lk-cpp-import-abi-20261005/units/units.tsv,0,json,header_recognized,true
+lk-cpp-import-abi-20261005/units/units.tsv,0,json,schema_known,true
+lk-cpp-import-abi-20261005/units/units.tsv,0,json,schema_source,named header
+lk-cpp-import-abi-20261005/units/units.tsv,0,json,outcomes.length,0
+lk-cpp-import-abi-20261005/units/units.tsv,0,json,small_rows.length,3
+lk-cpp-import-abi-20261005/units/units.tsv,0,json,small_rows[0].length,2
+lk-cpp-import-abi-20261005/units/units.tsv,0,json,small_rows[0][0],first
+lk-cpp-import-abi-20261005/units/units.tsv,0,json,small_rows[0][1],context.bc
+lk-cpp-import-abi-20261005/units/units.tsv,0,json,small_rows[1].length,2
+lk-cpp-import-abi-20261005/units/units.tsv,0,json,small_rows[1][0],shared
+lk-cpp-import-abi-20261005/units/units.tsv,0,json,small_rows[1][1],shared.bc
+lk-cpp-import-abi-20261005/units/units.tsv,0,json,small_rows[2].length,2
+lk-cpp-import-abi-20261005/units/units.tsv,0,json,small_rows[2][0],second
+lk-cpp-import-abi-20261005/units/units.tsv,0,json,small_rows[2][1],second.bc
+lk-cpp-import-abi-20261005/units/manifest.json,0,json,components.length,1
+lk-cpp-import-abi-20261005/units/manifest.json,0,json,components[0].id,selected
+lk-cpp-import-abi-20261005/units/manifest.json,0,json,components[0].member_functions.length,3
+lk-cpp-import-abi-20261005/units/manifest.json,0,json,components[0].member_functions[0],first
+lk-cpp-import-abi-20261005/units/manifest.json,0,json,components[0].member_functions[1],second
+lk-cpp-import-abi-20261005/units/manifest.json,0,json,components[0].member_functions[2],shared
+lk-cpp-import-abi-20261005/units/manifest.json,0,json,components[0].exports.length,1
+lk-cpp-import-abi-20261005/units/manifest.json,0,json,components[0].exports[0].symbol,first
+lk-cpp-import-abi-20261005/units/manifest.json,0,json,components[0].imports.length,0
+lk-cpp-import-abi-20261005/units/typed-layout.tsv,0,json,rows,5
+lk-cpp-import-abi-20261005/units/typed-layout.tsv,0,json,columns.length,4
+lk-cpp-import-abi-20261005/units/typed-layout.tsv,0,json,columns[0],function
+lk-cpp-import-abi-20261005/units/typed-layout.tsv,0,json,columns[1],entry_programs
+lk-cpp-import-abi-20261005/units/typed-layout.tsv,0,json,columns[2],entry_users
+lk-cpp-import-abi-20261005/units/typed-layout.tsv,0,json,columns[3],policy
+lk-cpp-import-abi-20261005/units/typed-layout.tsv,0,json,malformed_rows,0
+lk-cpp-import-abi-20261005/units/typed-layout.tsv,0,json,header_recognized,true
+lk-cpp-import-abi-20261005/units/typed-layout.tsv,0,json,schema_known,true
+lk-cpp-import-abi-20261005/units/typed-layout.tsv,0,json,schema_source,named header
+lk-cpp-import-abi-20261005/units/typed-layout.tsv,0,json,outcomes.length,0
+lk-cpp-import-abi-20261005/units/typed-layout.tsv,0,json,small_rows.length,5
+lk-cpp-import-abi-20261005/units/typed-layout.tsv,0,json,small_rows[0].length,4
+lk-cpp-import-abi-20261005/units/typed-layout.tsv,0,json,small_rows[0][0],ebpfos_entry_16367aacb67a
+lk-cpp-import-abi-20261005/units/typed-layout.tsv,0,json,small_rows[0][1],1
+lk-cpp-import-abi-20261005/units/typed-layout.tsv,0,json,small_rows[0][2],ebpfos_entry_16367aacb67a
+lk-cpp-import-abi-20261005/units/typed-layout.tsv,0,json,small_rows[0][3],global
+lk-cpp-import-abi-20261005/units/typed-layout.tsv,0,json,small_rows[1].length,4
+lk-cpp-import-abi-20261005/units/typed-layout.tsv,0,json,small_rows[1][0],ebpfos_entry_a7937b64b8ca
+lk-cpp-import-abi-20261005/units/typed-layout.tsv,0,json,small_rows[1][1],1
+lk-cpp-import-abi-20261005/units/typed-layout.tsv,0,json,small_rows[1][2],ebpfos_entry_a7937b64b8ca
+lk-cpp-import-abi-20261005/units/typed-layout.tsv,0,json,small_rows[1][3],global
+lk-cpp-import-abi-20261005/units/typed-layout.tsv,0,json,small_rows[2].length,4
+lk-cpp-import-abi-20261005/units/typed-layout.tsv,0,json,small_rows[2][0],first
+lk-cpp-import-abi-20261005/units/typed-layout.tsv,0,json,small_rows[2][1],1
+lk-cpp-import-abi-20261005/units/typed-layout.tsv,0,json,small_rows[2][2],ebpfos_entry_a7937b64b8ca
+lk-cpp-import-abi-20261005/units/typed-layout.tsv,0,json,small_rows[2][3],global
+lk-cpp-import-abi-20261005/units/typed-layout.tsv,0,json,small_rows[3].length,4
+lk-cpp-import-abi-20261005/units/typed-layout.tsv,0,json,small_rows[3][0],second
+lk-cpp-import-abi-20261005/units/typed-layout.tsv,0,json,small_rows[3][1],1
+lk-cpp-import-abi-20261005/units/typed-layout.tsv,0,json,small_rows[3][2],ebpfos_entry_16367aacb67a
+lk-cpp-import-abi-20261005/units/typed-layout.tsv,0,json,small_rows[3][3],global
+lk-cpp-import-abi-20261005/units/typed-layout.tsv,0,json,small_rows[4].length,4
+lk-cpp-import-abi-20261005/units/typed-layout.tsv,0,json,small_rows[4][0],shared
+lk-cpp-import-abi-20261005/units/typed-layout.tsv,0,json,small_rows[4][1],2
+lk-cpp-import-abi-20261005/units/typed-layout.tsv,0,json,small_rows[4][2],"ebpfos_entry_16367aacb67a,ebpfos_entry_a7937b64b8ca"
+lk-cpp-import-abi-20261005/units/typed-layout.tsv,0,json,small_rows[4][3],global
+lk-cpp-import-abi-20261005/units/layout.tsv,0,json,rows,3
+lk-cpp-import-abi-20261005/units/layout.tsv,0,json,columns.length,4
+lk-cpp-import-abi-20261005/units/layout.tsv,0,json,columns[0],function
+lk-cpp-import-abi-20261005/units/layout.tsv,0,json,columns[1],entry_programs
+lk-cpp-import-abi-20261005/units/layout.tsv,0,json,columns[2],entry_users
+lk-cpp-import-abi-20261005/units/layout.tsv,0,json,columns[3],policy
+lk-cpp-import-abi-20261005/units/layout.tsv,0,json,malformed_rows,0
+lk-cpp-import-abi-20261005/units/layout.tsv,0,json,header_recognized,true
+lk-cpp-import-abi-20261005/units/layout.tsv,0,json,schema_known,true
+lk-cpp-import-abi-20261005/units/layout.tsv,0,json,schema_source,named header
+lk-cpp-import-abi-20261005/units/layout.tsv,0,json,outcomes.length,0
+lk-cpp-import-abi-20261005/units/layout.tsv,0,json,small_rows.length,3
+lk-cpp-import-abi-20261005/units/layout.tsv,0,json,small_rows[0].length,4
+lk-cpp-import-abi-20261005/units/layout.tsv,0,json,small_rows[0][0],ebpfos_entry_a7937b64b8ca
+lk-cpp-import-abi-20261005/units/layout.tsv,0,json,small_rows[0][1],1
+lk-cpp-import-abi-20261005/units/layout.tsv,0,json,small_rows[0][2],ebpfos_entry_a7937b64b8ca
+lk-cpp-import-abi-20261005/units/layout.tsv,0,json,small_rows[0][3],global
+lk-cpp-import-abi-20261005/units/layout.tsv,0,json,small_rows[1].length,4
+lk-cpp-import-abi-20261005/units/layout.tsv,0,json,small_rows[1][0],first
+lk-cpp-import-abi-20261005/units/layout.tsv,0,json,small_rows[1][1],1
+lk-cpp-import-abi-20261005/units/layout.tsv,0,json,small_rows[1][2],ebpfos_entry_a7937b64b8ca
+lk-cpp-import-abi-20261005/units/layout.tsv,0,json,small_rows[1][3],global
+lk-cpp-import-abi-20261005/units/layout.tsv,0,json,small_rows[2].length,4
+lk-cpp-import-abi-20261005/units/layout.tsv,0,json,small_rows[2][0],shared
+lk-cpp-import-abi-20261005/units/layout.tsv,0,json,small_rows[2][1],1
+lk-cpp-import-abi-20261005/units/layout.tsv,0,json,small_rows[2][2],ebpfos_entry_a7937b64b8ca
+lk-cpp-import-abi-20261005/units/layout.tsv,0,json,small_rows[2][3],global
+lk-cpp-import-abi-20261005/units/addresses.tsv,0,json,rows,4
+lk-cpp-import-abi-20261005/units/addresses.tsv,0,json,columns.length,2
+lk-cpp-import-abi-20261005/units/addresses.tsv,0,json,columns[0],column_1
+lk-cpp-import-abi-20261005/units/addresses.tsv,0,json,columns[1],column_2
+lk-cpp-import-abi-20261005/units/addresses.tsv,0,json,malformed_rows,0
+lk-cpp-import-abi-20261005/units/addresses.tsv,0,json,header_recognized,false
+lk-cpp-import-abi-20261005/units/addresses.tsv,0,json,schema_known,false
+lk-cpp-import-abi-20261005/units/addresses.tsv,0,json,schema_source,unknown
+lk-cpp-import-abi-20261005/units/addresses.tsv,0,json,outcomes.length,0
+lk-cpp-import-abi-20261005/units/addresses.tsv,0,json,small_rows.length,4
+lk-cpp-import-abi-20261005/units/addresses.tsv,0,json,small_rows[0].length,2
+lk-cpp-import-abi-20261005/units/addresses.tsv,0,json,small_rows[0][0],first
+lk-cpp-import-abi-20261005/units/addresses.tsv,0,json,small_rows[0][1],1000
+lk-cpp-import-abi-20261005/units/addresses.tsv,0,json,small_rows[1].length,2
+lk-cpp-import-abi-20261005/units/addresses.tsv,0,json,small_rows[1][0],second
+lk-cpp-import-abi-20261005/units/addresses.tsv,0,json,small_rows[1][1],2000
+lk-cpp-import-abi-20261005/units/addresses.tsv,0,json,small_rows[2].length,2
+lk-cpp-import-abi-20261005/units/addresses.tsv,0,json,small_rows[2][0],shared
+lk-cpp-import-abi-20261005/units/addresses.tsv,0,json,small_rows[2][1],3000
+lk-cpp-import-abi-20261005/units/addresses.tsv,0,json,small_rows[3].length,2
+lk-cpp-import-abi-20261005/units/addresses.tsv,0,json,small_rows[3][0],unrelated
+lk-cpp-import-abi-20261005/units/addresses.tsv,0,json,small_rows[3][1],4000
+lk-cpp-import-abi-20261005/units/typed-calls.tsv,0,json,rows,5
+lk-cpp-import-abi-20261005/units/typed-calls.tsv,0,json,columns.length,3
+lk-cpp-import-abi-20261005/units/typed-calls.tsv,0,json,columns[0],caller
+lk-cpp-import-abi-20261005/units/typed-calls.tsv,0,json,columns[1],callee
+lk-cpp-import-abi-20261005/units/typed-calls.tsv,0,json,columns[2],kind
+lk-cpp-import-abi-20261005/units/typed-calls.tsv,0,json,malformed_rows,0
+lk-cpp-import-abi-20261005/units/typed-calls.tsv,0,json,header_recognized,true
+lk-cpp-import-abi-20261005/units/typed-calls.tsv,0,json,schema_known,true
+lk-cpp-import-abi-20261005/units/typed-calls.tsv,0,json,schema_source,named header
+lk-cpp-import-abi-20261005/units/typed-calls.tsv,0,json,counts.kind.compiled_direct,5
+lk-cpp-import-abi-20261005/units/typed-calls.tsv,0,json,outcomes.length,0
+lk-cpp-import-abi-20261005/units/typed-calls.tsv,0,json,small_rows.length,5
+lk-cpp-import-abi-20261005/units/typed-calls.tsv,0,json,small_rows[0].length,3
+lk-cpp-import-abi-20261005/units/typed-calls.tsv,0,json,small_rows[0][0],first
+lk-cpp-import-abi-20261005/units/typed-calls.tsv,0,json,small_rows[0][1],shared
+lk-cpp-import-abi-20261005/units/typed-calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-cpp-import-abi-20261005/units/typed-calls.tsv,0,json,small_rows[1].length,3
+lk-cpp-import-abi-20261005/units/typed-calls.tsv,0,json,small_rows[1][0],first
+lk-cpp-import-abi-20261005/units/typed-calls.tsv,0,json,small_rows[1][1],shared
+lk-cpp-import-abi-20261005/units/typed-calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-cpp-import-abi-20261005/units/typed-calls.tsv,0,json,small_rows[2].length,3
+lk-cpp-import-abi-20261005/units/typed-calls.tsv,0,json,small_rows[2][0],ebpfos_entry_a7937b64b8ca
+lk-cpp-import-abi-20261005/units/typed-calls.tsv,0,json,small_rows[2][1],first
+lk-cpp-import-abi-20261005/units/typed-calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-cpp-import-abi-20261005/units/typed-calls.tsv,0,json,small_rows[3].length,3
+lk-cpp-import-abi-20261005/units/typed-calls.tsv,0,json,small_rows[3][0],second
+lk-cpp-import-abi-20261005/units/typed-calls.tsv,0,json,small_rows[3][1],shared
+lk-cpp-import-abi-20261005/units/typed-calls.tsv,0,json,small_rows[3][2],compiled_direct
+lk-cpp-import-abi-20261005/units/typed-calls.tsv,0,json,small_rows[4].length,3
+lk-cpp-import-abi-20261005/units/typed-calls.tsv,0,json,small_rows[4][0],ebpfos_entry_16367aacb67a
+lk-cpp-import-abi-20261005/units/typed-calls.tsv,0,json,small_rows[4][1],second
+lk-cpp-import-abi-20261005/units/typed-calls.tsv,0,json,small_rows[4][2],compiled_direct
+lk-cpp-import-abi-20261005/units/entries.tsv,0,json,rows,1
+lk-cpp-import-abi-20261005/units/entries.tsv,0,json,columns.length,3
+lk-cpp-import-abi-20261005/units/entries.tsv,0,json,columns[0],symbol
+lk-cpp-import-abi-20261005/units/entries.tsv,0,json,columns[1],entry
+lk-cpp-import-abi-20261005/units/entries.tsv,0,json,columns[2],policy
+lk-cpp-import-abi-20261005/units/entries.tsv,0,json,malformed_rows,0
+lk-cpp-import-abi-20261005/units/entries.tsv,0,json,header_recognized,true
+lk-cpp-import-abi-20261005/units/entries.tsv,0,json,schema_known,true
+lk-cpp-import-abi-20261005/units/entries.tsv,0,json,schema_source,named header
+lk-cpp-import-abi-20261005/units/entries.tsv,0,json,outcomes.length,0
+lk-cpp-import-abi-20261005/units/entries.tsv,0,json,small_rows.length,1
+lk-cpp-import-abi-20261005/units/entries.tsv,0,json,small_rows[0].length,3
+lk-cpp-import-abi-20261005/units/entries.tsv,0,json,small_rows[0][0],first
+lk-cpp-import-abi-20261005/units/entries.tsv,0,json,small_rows[0][1],ebpfos_entry_a7937b64b8ca
+lk-cpp-import-abi-20261005/units/entries.tsv,0,json,small_rows[0][2],global
+lk-cpp-import-abi-20261005/units/controls.log,168,repeated_observation,occurrences,2
+lk-cpp-import-abi-20261005/units/controls.log,168,repeated_observation,last_source_line,171
+lk-cpp-import-abi-20261005/units/controls.log,20,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_entry.so -passes=ebpfos-route-entry,verify /tmp/lk-cpp-units-mbl8gjob/cut/units/0.bc -o /tmp/lk-cpp-units-mbl8gjob/first.bc"
+lk-cpp-import-abi-20261005/units/controls.log,20,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_entry.so
+lk-cpp-import-abi-20261005/units/controls.log,20,field,passes,"ebpfos-route-entry,verify"
+lk-cpp-import-abi-20261005/units/controls.log,21,observation,text,"{""first"":{""arguments"":[""i64""],""btf_func"":3,""btf_proto"":2,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i64"",""source_calling_convention"":0}}"
+lk-cpp-import-abi-20261005/units/controls.log,23,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_entry.so -passes=ebpfos-route-entry,verify /tmp/lk-cpp-units-mbl8gjob/cut/units/1.bc -o /tmp/lk-cpp-units-mbl8gjob/shared.bc"
+lk-cpp-import-abi-20261005/units/controls.log,23,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_entry.so
+lk-cpp-import-abi-20261005/units/controls.log,23,field,passes,"ebpfos-route-entry,verify"
+lk-cpp-import-abi-20261005/units/controls.log,24,observation,text,"{""shared"":{""arguments"":[""i64""],""btf_func"":4,""btf_proto"":2,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i64"",""source_calling_convention"":8}}"
+lk-cpp-import-abi-20261005/units/controls.log,26,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/i-indirect/route_entry.so -passes=ebpfos-route-entry,verify /tmp/lk-cpp-units-mbl8gjob/cut/units/2.bc -o /tmp/lk-cpp-units-mbl8gjob/second.bc"
+lk-cpp-import-abi-20261005/units/controls.log,26,field,load-pass-plugin,/workspaces/repository/.build/i-indirect/route_entry.so
+lk-cpp-import-abi-20261005/units/controls.log,26,field,passes,"ebpfos-route-entry,verify"
+lk-cpp-import-abi-20261005/units/controls.log,27,observation,text,"{""second"":{""arguments"":[""i64""],""btf_func"":5,""btf_proto"":2,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""i64"",""source_calling_convention"":0}}"
+lk-cpp-import-abi-20261005/units/controls.log,100,observation,text,"!7 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+lk-cpp-import-abi-20261005/units/controls.log,101,observation,text,"!8 = distinct !DICompileUnit(language: DW_LANG_C11, file: !9, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+lk-cpp-import-abi-20261005/units/controls.log,103,observation,text,"!10 = distinct !DICompileUnit(language: DW_LANG_C11, file: !9, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+lk-cpp-import-abi-20261005/units/controls.log,104,observation,text,"!11 = distinct !DICompileUnit(language: DW_LANG_C11, file: !9, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+lk-cpp-import-abi-20261005/units/controls.log,168,observation,text,component member address identity mismatch or unavailable: shared
+lk-cpp-import-abi-20261005/units/controls.log,176,observation,text,component unit ABI mismatch: shared
+lk-cpp-import-abi-20261005/units/controls.log,246,observation,text,"!0 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+lk-cpp-import-abi-20261005/units/controls.log,248,observation,text,"!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !1, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+lk-cpp-import-abi-20261005/units/controls.log,249,observation,text,"!3 = distinct !DICompileUnit(language: DW_LANG_C11, file: !4, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !5, splitDebugInlining: false, nameTableKind: None)"
+lk-cpp-import-abi-20261005/units/controls.log,261,observation,text,"!15 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}"
+lk-cpp-import-abi-20261005/units/typed-entries.tsv,0,json,rows,2
+lk-cpp-import-abi-20261005/units/typed-entries.tsv,0,json,columns.length,3
+lk-cpp-import-abi-20261005/units/typed-entries.tsv,0,json,columns[0],symbol
+lk-cpp-import-abi-20261005/units/typed-entries.tsv,0,json,columns[1],entry
+lk-cpp-import-abi-20261005/units/typed-entries.tsv,0,json,columns[2],policy
+lk-cpp-import-abi-20261005/units/typed-entries.tsv,0,json,malformed_rows,0
+lk-cpp-import-abi-20261005/units/typed-entries.tsv,0,json,header_recognized,true
+lk-cpp-import-abi-20261005/units/typed-entries.tsv,0,json,schema_known,true
+lk-cpp-import-abi-20261005/units/typed-entries.tsv,0,json,schema_source,named header
+lk-cpp-import-abi-20261005/units/typed-entries.tsv,0,json,outcomes.length,0
+lk-cpp-import-abi-20261005/units/typed-entries.tsv,0,json,small_rows.length,2
+lk-cpp-import-abi-20261005/units/typed-entries.tsv,0,json,small_rows[0].length,3
+lk-cpp-import-abi-20261005/units/typed-entries.tsv,0,json,small_rows[0][0],second
+lk-cpp-import-abi-20261005/units/typed-entries.tsv,0,json,small_rows[0][1],ebpfos_entry_16367aacb67a
+lk-cpp-import-abi-20261005/units/typed-entries.tsv,0,json,small_rows[0][2],global
+lk-cpp-import-abi-20261005/units/typed-entries.tsv,0,json,small_rows[1].length,3
+lk-cpp-import-abi-20261005/units/typed-entries.tsv,0,json,small_rows[1][0],first
+lk-cpp-import-abi-20261005/units/typed-entries.tsv,0,json,small_rows[1][1],ebpfos_entry_a7937b64b8ca
+lk-cpp-import-abi-20261005/units/typed-entries.tsv,0,json,small_rows[1][2],global
+lk-cpp-import-abi-20261005/units/calls.tsv,0,json,rows,4
+lk-cpp-import-abi-20261005/units/calls.tsv,0,json,columns.length,3
+lk-cpp-import-abi-20261005/units/calls.tsv,0,json,columns[0],caller
+lk-cpp-import-abi-20261005/units/calls.tsv,0,json,columns[1],callee
+lk-cpp-import-abi-20261005/units/calls.tsv,0,json,columns[2],kind
+lk-cpp-import-abi-20261005/units/calls.tsv,0,json,malformed_rows,0
+lk-cpp-import-abi-20261005/units/calls.tsv,0,json,header_recognized,true
+lk-cpp-import-abi-20261005/units/calls.tsv,0,json,schema_known,true
+lk-cpp-import-abi-20261005/units/calls.tsv,0,json,schema_source,named header
+lk-cpp-import-abi-20261005/units/calls.tsv,0,json,counts.kind.compiled_direct,4
+lk-cpp-import-abi-20261005/units/calls.tsv,0,json,outcomes.length,0
+lk-cpp-import-abi-20261005/units/calls.tsv,0,json,small_rows.length,4
+lk-cpp-import-abi-20261005/units/calls.tsv,0,json,small_rows[0].length,3
+lk-cpp-import-abi-20261005/units/calls.tsv,0,json,small_rows[0][0],first
+lk-cpp-import-abi-20261005/units/calls.tsv,0,json,small_rows[0][1],shared
+lk-cpp-import-abi-20261005/units/calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-cpp-import-abi-20261005/units/calls.tsv,0,json,small_rows[1].length,3
+lk-cpp-import-abi-20261005/units/calls.tsv,0,json,small_rows[1][0],first
+lk-cpp-import-abi-20261005/units/calls.tsv,0,json,small_rows[1][1],shared
+lk-cpp-import-abi-20261005/units/calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-cpp-import-abi-20261005/units/calls.tsv,0,json,small_rows[2].length,3
+lk-cpp-import-abi-20261005/units/calls.tsv,0,json,small_rows[2][0],ebpfos_entry_a7937b64b8ca
+lk-cpp-import-abi-20261005/units/calls.tsv,0,json,small_rows[2][1],first
+lk-cpp-import-abi-20261005/units/calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-cpp-import-abi-20261005/units/calls.tsv,0,json,small_rows[3].length,3
+lk-cpp-import-abi-20261005/units/calls.tsv,0,json,small_rows[3][0],second
+lk-cpp-import-abi-20261005/units/calls.tsv,0,json,small_rows[3][1],shared
+lk-cpp-import-abi-20261005/units/calls.tsv,0,json,small_rows[3][2],compiled_direct
+lk-cpp-import-abi-20261005/cut-final/return-abi.log,1,observation,text,component cut import ABI mismatch: foo
+lk-cpp-import-abi-20261005/actual.log,8,observation,text,RuntimeError: /workspaces/repository/.build/lk-component-linker/link --manifest /tmp/lk-import-abi-cqmabokb/extension/manifest.json --component caller --input /tmp/lk-import-abi-cqmabokb/extension/unit.ll --out /tmp/lk-import-abi-cqmabokb/extension/linked.bc --graph /tmp/lk-import-abi-cqmabokb/extension/calls.tsv --native-addresses /tmp/lk-import-abi-cqmabokb/extension/addresses --image-btf /tmp/lk-import-abi-cqmabokb/extension/image.o
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,ambiguous_members.duplicate.length,2
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,ambiguous_members.duplicate[0],d
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,ambiguous_members.duplicate[1],e
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,ambiguous_members.foo.length,2
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,ambiguous_members.foo[0],b
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,ambiguous_members.foo[1],private-copy
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,bindings.length,3
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,bindings[0].btf_prototype,"[""fn"",""long"",[""long""]]"
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,bindings[0].exporter,b
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,bindings[0].importer,a
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,bindings[0].interface_type_versions.object,v1
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,bindings[0].shared_type_versions.object,v1
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,bindings[0].symbol,foo
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,bindings[1].btf_prototype,"[""fn"",""long"",[""long""]]"
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,bindings[1].exporter,c
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,bindings[1].importer,b
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,bindings[1].interface_type_versions.object,v1
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,bindings[1].shared_type_versions.object,v1
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,bindings[1].symbol,bar
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,bindings[2].btf_prototype,"[""fn"",""long"",[""long""]]"
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,bindings[2].exporter,b
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,bindings[2].importer,c
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,bindings[2].interface_type_versions.object,v1
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,bindings[2].shared_type_versions.object,v1
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,bindings[2].symbol,foo
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,components.length,1
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,components[0].all_members.length,2
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,components[0].all_members[0],root
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,components[0].all_members[1],member_only
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,components[0].id,a
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,components[0].ownership,fixture
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,components[0].per_function_admitted,1
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,components[0].per_function_compiled,1
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,components[0].selected_cohort_members.length,1
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,components[0].selected_cohort_members[0],root
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,dependency_order.length,5
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,dependency_order[0].components.length,2
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,dependency_order[0].components[0],b
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,dependency_order[0].components[1],c
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,dependency_order[0].stubs_first,true
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,dependency_order[1].components.length,1
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,dependency_order[1].components[0],a
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,dependency_order[1].stubs_first,false
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,dependency_order[2].components.length,1
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,dependency_order[2].components[0],d
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,dependency_order[2].stubs_first,false
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,dependency_order[3].components.length,1
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,dependency_order[3].components[0],e
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,dependency_order[3].stubs_first,false
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,dependency_order[4].components.length,1
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,dependency_order[4].components[0],private-copy
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,dependency_order[4].stubs_first,false
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,native_candidates.length,1
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,native_candidates[0].importer,a
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,native_candidates[0].kind,native_candidate_requires_counted_U_binding
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,native_candidates[0].symbol,outside
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,refused_bindings.length,0
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,replacement_importers.a.length,0
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,replacement_importers.b.length,2
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,replacement_importers.b[0],a
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,replacement_importers.b[1],c
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,replacement_importers.c.length,1
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,replacement_importers.c[0],b
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,replacement_importers.d.length,0
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,replacement_importers.e.length,0
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,replacement_importers.private-copy.length,0
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,schema,ebpfos-component-link-plan-1
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,scope,static diagnostic
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,summary.ambiguous,2
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,summary.cohort,4
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,summary.per_function_admitted,2
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,summary.per_function_compiled,3
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,summary.selected_component_candidates,1
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,summary.unassigned,1
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,summary.uniquely_assigned,1
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,unassigned_members.length,1
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,0,json,unassigned_members[0],absent
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components.length,6
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[0].id,a
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[0].member_functions.length,2
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[0].member_functions[0],root
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[0].member_functions[1],member_only
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[0].ownership,fixture
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[0].imports.length,2
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[0].imports[0].symbol,foo
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[0].imports[0].btf.length,1
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[0].imports[0].btf[0].prototype,"[""fn"",""long"",[""long""]]"
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[0].imports[0].btf[0].type_versions.object,v1
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[0].imports[1].symbol,outside
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[0].imports[1].btf.length,1
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[0].imports[1].btf[0].prototype,"[""fn"",""long"",[""long""]]"
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[0].imports[1].btf[0].type_versions.object,v1
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[0].exports.length,1
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[0].exports[0].symbol,root
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[0].exports[0].btf.length,1
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[0].exports[0].btf[0].prototype,"[""fn"",""long"",[""long""]]"
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[0].exports[0].btf[0].type_versions.object,v1
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[0].read_type_versions.object,v1
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[0].write_type_versions.object,v1
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[1].id,b
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[1].member_functions.length,1
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[1].member_functions[0],foo
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[1].ownership,fixture
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[1].imports.length,1
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[1].imports[0].symbol,bar
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[1].imports[0].btf.length,1
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[1].imports[0].btf[0].prototype,"[""fn"",""long"",[""long""]]"
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[1].imports[0].btf[0].type_versions.object,v1
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[1].exports.length,1
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[1].exports[0].symbol,foo
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[1].exports[0].btf.length,1
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[1].exports[0].btf[0].prototype,"[""fn"",""long"",[""long""]]"
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[1].exports[0].btf[0].type_versions.object,v1
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[1].read_type_versions.object,v1
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[1].write_type_versions.object,v1
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[2].id,c
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[2].member_functions.length,1
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[2].member_functions[0],bar
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[2].ownership,fixture
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[2].imports.length,1
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[2].imports[0].symbol,foo
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[2].imports[0].btf.length,1
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[2].imports[0].btf[0].prototype,"[""fn"",""long"",[""long""]]"
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[2].imports[0].btf[0].type_versions.object,v1
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[2].exports.length,1
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[2].exports[0].symbol,bar
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[2].exports[0].btf.length,1
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[2].exports[0].btf[0].prototype,"[""fn"",""long"",[""long""]]"
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[2].exports[0].btf[0].type_versions.object,v1
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[2].read_type_versions.object,v1
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[2].write_type_versions.object,v1
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[3].id,d
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[3].member_functions.length,1
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[3].member_functions[0],duplicate
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[3].ownership,fixture
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[3].imports.length,0
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[3].exports.length,1
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[3].exports[0].symbol,duplicate
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[3].exports[0].btf.length,1
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[3].exports[0].btf[0].prototype,"[""fn"",""long"",[""long""]]"
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[3].exports[0].btf[0].type_versions.object,v1
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[3].read_type_versions.object,v1
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[3].write_type_versions.object,v1
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[4].id,e
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[4].member_functions.length,1
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[4].member_functions[0],duplicate
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[4].ownership,fixture
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[4].imports.length,0
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[4].exports.length,1
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[4].exports[0].symbol,duplicate
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[4].exports[0].btf.length,1
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[4].exports[0].btf[0].prototype,"[""fn"",""long"",[""long""]]"
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[4].exports[0].btf[0].type_versions.object,v1
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[4].read_type_versions.object,v1
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[4].write_type_versions.object,v1
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[5].id,private-copy
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[5].member_functions.length,1
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[5].member_functions[0],foo
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[5].ownership,fixture
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[5].imports.length,0
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[5].exports.length,0
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[5].read_type_versions.object,v1
+lk-cpp-import-abi-20261005/plan/private-copy-manifest.json,0,json,components[5].write_type_versions.object,v1

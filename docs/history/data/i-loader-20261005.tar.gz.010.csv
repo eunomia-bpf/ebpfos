@@ -1,0 +1,1395 @@
+member,line_in_preview,record,key,value
+i-loader-20261005/13519-entry.json,0,json,file_close_fd_locked.arguments.length,2
+i-loader-20261005/13519-entry.json,0,json,file_close_fd_locked.arguments[0],ptr
+i-loader-20261005/13519-entry.json,0,json,file_close_fd_locked.arguments[1],i32
+i-loader-20261005/13519-entry.json,0,json,file_close_fd_locked.btf_func,34885
+i-loader-20261005/13519-entry.json,0,json,file_close_fd_locked.btf_proto,18256
+i-loader-20261005/13519-entry.json,0,json,file_close_fd_locked.entry,ebpfos_function_entry
+i-loader-20261005/13519-entry.json,0,json,file_close_fd_locked.entry_calling_convention,0
+i-loader-20261005/13519-entry.json,0,json,file_close_fd_locked.result,ptr
+i-loader-20261005/13519-entry.json,0,json,file_close_fd_locked.source_calling_convention,0
+i-loader-20261005/12357-entry.json,0,json,insert_vm_struct.arguments.length,2
+i-loader-20261005/12357-entry.json,0,json,insert_vm_struct.arguments[0],ptr
+i-loader-20261005/12357-entry.json,0,json,insert_vm_struct.arguments[1],ptr
+i-loader-20261005/12357-entry.json,0,json,insert_vm_struct.btf_func,37184
+i-loader-20261005/12357-entry.json,0,json,insert_vm_struct.btf_proto,19261
+i-loader-20261005/12357-entry.json,0,json,insert_vm_struct.entry,ebpfos_function_entry
+i-loader-20261005/12357-entry.json,0,json,insert_vm_struct.entry_calling_convention,0
+i-loader-20261005/12357-entry.json,0,json,insert_vm_struct.result,i32
+i-loader-20261005/12357-entry.json,0,json,insert_vm_struct.source_calling_convention,0
+i-loader-20261005/13407-5.log.gz,511,observation,text,indirect_target	i_callback	error	native_import
+i-loader-20261005/13407-5.log.gz,634,observation,text,indirect_target	i_callback	hw_failure_emergency_action_func	native_import
+i-loader-20261005/13407-5.log.gz,649,observation,text,indirect_target	i_callback	iget_failed	native_import
+i-loader-20261005/13407-5.log.gz,1883,observation,text,indirect_target	__SCT__amd_pmu_branch_add	error	native_import
+i-loader-20261005/13407-5.log.gz,2006,observation,text,indirect_target	__SCT__amd_pmu_branch_add	hw_failure_emergency_action_func	native_import
+i-loader-20261005/13407-5.log.gz,2021,observation,text,indirect_target	__SCT__amd_pmu_branch_add	iget_failed	native_import
+i-loader-20261005/13407-5.log.gz,3254,observation,text,indirect_target	__SCT__amd_pmu_branch_del	error	native_import
+i-loader-20261005/13407-5.log.gz,3377,observation,text,indirect_target	__SCT__amd_pmu_branch_del	hw_failure_emergency_action_func	native_import
+i-loader-20261005/13407-5.log.gz,3392,observation,text,indirect_target	__SCT__amd_pmu_branch_del	iget_failed	native_import
+i-loader-20261005/13407-5.log.gz,4625,observation,text,indirect_target	__SCT__intel_pmu_disable_event_ext	error	native_import
+i-loader-20261005/13407-5.log.gz,4748,observation,text,indirect_target	__SCT__intel_pmu_disable_event_ext	hw_failure_emergency_action_func	native_import
+i-loader-20261005/13407-5.log.gz,4763,observation,text,indirect_target	__SCT__intel_pmu_disable_event_ext	iget_failed	native_import
+i-loader-20261005/13407-5.log.gz,5996,observation,text,indirect_target	__SCT__intel_pmu_enable_acr_event	error	native_import
+i-loader-20261005/13407-5.log.gz,6119,observation,text,indirect_target	__SCT__intel_pmu_enable_acr_event	hw_failure_emergency_action_func	native_import
+i-loader-20261005/13407-5.log.gz,6134,observation,text,indirect_target	__SCT__intel_pmu_enable_acr_event	iget_failed	native_import
+i-loader-20261005/13407-5.log.gz,7367,observation,text,indirect_target	__SCT__intel_pmu_enable_event_ext	error	native_import
+i-loader-20261005/13407-5.log.gz,7490,observation,text,indirect_target	__SCT__intel_pmu_enable_event_ext	hw_failure_emergency_action_func	native_import
+i-loader-20261005/13407-5.log.gz,7505,observation,text,indirect_target	__SCT__intel_pmu_enable_event_ext	iget_failed	native_import
+i-loader-20261005/13407-5.log.gz,8738,observation,text,indirect_target	__SCT__x86_pmu_add	error	native_import
+i-loader-20261005/13407-5.log.gz,8861,observation,text,indirect_target	__SCT__x86_pmu_add	hw_failure_emergency_action_func	native_import
+i-loader-20261005/13407-5.log.gz,8876,observation,text,indirect_target	__SCT__x86_pmu_add	iget_failed	native_import
+i-loader-20261005/13407-5.log.gz,10109,observation,text,indirect_target	__SCT__x86_pmu_del	error	native_import
+i-loader-20261005/13407-5.log.gz,10232,observation,text,indirect_target	__SCT__x86_pmu_del	hw_failure_emergency_action_func	native_import
+i-loader-20261005/13407-5.log.gz,10247,observation,text,indirect_target	__SCT__x86_pmu_del	iget_failed	native_import
+i-loader-20261005/13407-5.log.gz,11480,observation,text,indirect_target	__SCT__x86_pmu_disable	error	native_import
+i-loader-20261005/13407-5.log.gz,11603,observation,text,indirect_target	__SCT__x86_pmu_disable	hw_failure_emergency_action_func	native_import
+i-loader-20261005/13407-5.log.gz,11618,observation,text,indirect_target	__SCT__x86_pmu_disable	iget_failed	native_import
+i-loader-20261005/13407-5.log.gz,12851,observation,text,indirect_target	__SCT__x86_pmu_enable	error	native_import
+i-loader-20261005/13407-5.log.gz,12974,observation,text,indirect_target	__SCT__x86_pmu_enable	hw_failure_emergency_action_func	native_import
+i-loader-20261005/13407-5.log.gz,12989,observation,text,indirect_target	__SCT__x86_pmu_enable	iget_failed	native_import
+i-loader-20261005/13407-5.log.gz,14222,observation,text,indirect_target	__SCT__x86_pmu_pebs_aliases	error	native_import
+i-loader-20261005/13407-5.log.gz,14345,observation,text,indirect_target	__SCT__x86_pmu_pebs_aliases	hw_failure_emergency_action_func	native_import
+i-loader-20261005/13407-5.log.gz,14360,observation,text,indirect_target	__SCT__x86_pmu_pebs_aliases	iget_failed	native_import
+i-loader-20261005/13407-5.log.gz,15593,observation,text,indirect_target	__SCT__x86_pmu_pebs_disable	error	native_import
+i-loader-20261005/13407-5.log.gz,15716,observation,text,indirect_target	__SCT__x86_pmu_pebs_disable	hw_failure_emergency_action_func	native_import
+i-loader-20261005/13407-5.log.gz,15731,observation,text,indirect_target	__SCT__x86_pmu_pebs_disable	iget_failed	native_import
+i-loader-20261005/13407-5.log.gz,16964,observation,text,indirect_target	__SCT__x86_pmu_pebs_enable	error	native_import
+i-loader-20261005/13407-5.log.gz,17087,observation,text,indirect_target	__SCT__x86_pmu_pebs_enable	hw_failure_emergency_action_func	native_import
+i-loader-20261005/13407-5.log.gz,17102,observation,text,indirect_target	__SCT__x86_pmu_pebs_enable	iget_failed	native_import
+i-loader-20261005/13407-5.log.gz,18335,observation,text,indirect_target	__SCT__x86_pmu_read	error	native_import
+i-loader-20261005/13407-5.log.gz,18458,observation,text,indirect_target	__SCT__x86_pmu_read	hw_failure_emergency_action_func	native_import
+i-loader-20261005/13407-5.log.gz,18473,observation,text,indirect_target	__SCT__x86_pmu_read	iget_failed	native_import
+i-loader-20261005/13407-5.log.gz,19706,observation,text,indirect_target	__SCT__x86_pmu_start_scheduling	error	native_import
+i-loader-20261005/13407-5.log.gz,19829,observation,text,indirect_target	__SCT__x86_pmu_start_scheduling	hw_failure_emergency_action_func	native_import
+i-loader-20261005/13407-5.log.gz,19844,observation,text,indirect_target	__SCT__x86_pmu_start_scheduling	iget_failed	native_import
+i-loader-20261005/13407-5.log.gz,21077,observation,text,indirect_target	__SCT__x86_pmu_stop_scheduling	error	native_import
+i-loader-20261005/13407-5.log.gz,21200,observation,text,indirect_target	__SCT__x86_pmu_stop_scheduling	hw_failure_emergency_action_func	native_import
+i-loader-20261005/13407-5.log.gz,21215,observation,text,indirect_target	__SCT__x86_pmu_stop_scheduling	iget_failed	native_import
+i-loader-20261005/11140-program-entry.json,0,json,truncate_setsize.argument_words,2
+i-loader-20261005/11140-program-entry.json,0,json,truncate_setsize.attach_btf_id,47678
+i-loader-20261005/11140-program-entry.json,0,json,truncate_setsize.entry,ebpfos_program
+i-loader-20261005/11140-program-entry.json,0,json,truncate_setsize.entry_mode,typed-export
+i-loader-20261005/11140-program-entry.json,0,json,truncate_setsize.expected_attach_type,24
+i-loader-20261005/11140-program-entry.json,0,json,truncate_setsize.program_type,26
+i-loader-20261005/11140-program-entry.json,0,json,truncate_setsize.source,truncate_setsize
+i-loader-20261005/11140-program-entry.json,0,json,truncate_setsize.typed_entry,ebpfos_function_entry
+i-loader-20261005/11883-program-entry.json,0,json,vm_area_dup.argument_words,1
+i-loader-20261005/11883-program-entry.json,0,json,vm_area_dup.attach_btf_id,48775
+i-loader-20261005/11883-program-entry.json,0,json,vm_area_dup.entry,ebpfos_program
+i-loader-20261005/11883-program-entry.json,0,json,vm_area_dup.entry_mode,typed-export
+i-loader-20261005/11883-program-entry.json,0,json,vm_area_dup.expected_attach_type,24
+i-loader-20261005/11883-program-entry.json,0,json,vm_area_dup.program_type,26
+i-loader-20261005/11883-program-entry.json,0,json,vm_area_dup.source,vm_area_dup
+i-loader-20261005/11883-program-entry.json,0,json,vm_area_dup.typed_entry,ebpfos_function_entry
+i-loader-20261005/14215-program-entry.json,0,json,vfs_parse_monolithic_sep.argument_words,3
+i-loader-20261005/14215-program-entry.json,0,json,vfs_parse_monolithic_sep.attach_btf_id,48707
+i-loader-20261005/14215-program-entry.json,0,json,vfs_parse_monolithic_sep.entry,ebpfos_program
+i-loader-20261005/14215-program-entry.json,0,json,vfs_parse_monolithic_sep.entry_mode,typed-export
+i-loader-20261005/14215-program-entry.json,0,json,vfs_parse_monolithic_sep.expected_attach_type,24
+i-loader-20261005/14215-program-entry.json,0,json,vfs_parse_monolithic_sep.program_type,26
+i-loader-20261005/14215-program-entry.json,0,json,vfs_parse_monolithic_sep.source,vfs_parse_monolithic_sep
+i-loader-20261005/14215-program-entry.json,0,json,vfs_parse_monolithic_sep.typed_entry,ebpfos_function_entry
+i-loader-20261005/11925-codegen.log.gz,1,observation,text,"error: kernel-src/arch/x86/lib/copy_mc.c:79:2: in function handle_mm_fault void (ptr, i64, i32, ptr, ptr): A call to built-in function 'memcpy' is not supported."
+i-loader-20261005/11925-codegen.log.gz,3,observation,text,error: couldn't allocate output register for constraint '{cx}' at line 6435972
+i-loader-20261005/11925-codegen.log.gz,4,observation,text,LLVM ERROR: Named registers not implemented for this target
+i-loader-20261005/11925-codegen.log.gz,7,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/i-indirect/entry-preserved-cohort/functions/11925/8.bc -o /workspaces/repository/.build/i-indirect/entry-preserved-cohort/objects/11925.o
+i-loader-20261005/11925-codegen.log.gz,7,field,mtriple,bpf
+i-loader-20261005/11925-codegen.log.gz,7,field,mcpu,v3
+i-loader-20261005/11925-codegen.log.gz,7,field,filetype,obj
+i-loader-20261005/11925-codegen.log.gz,8,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/.build/i-indirect/entry-preserved-cohort/functions/11925/8.bc'.
+i-loader-20261005/11925-codegen.log.gz,9,observation,text,2.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@handle_mm_fault'
+i-loader-20261005/2422-program-entry.json,0,json,fault_in_kernel_space.argument_words,1
+i-loader-20261005/2422-program-entry.json,0,json,fault_in_kernel_space.attach_btf_id,34779
+i-loader-20261005/2422-program-entry.json,0,json,fault_in_kernel_space.entry,ebpfos_program
+i-loader-20261005/2422-program-entry.json,0,json,fault_in_kernel_space.entry_mode,typed-export
+i-loader-20261005/2422-program-entry.json,0,json,fault_in_kernel_space.expected_attach_type,24
+i-loader-20261005/2422-program-entry.json,0,json,fault_in_kernel_space.program_type,26
+i-loader-20261005/2422-program-entry.json,0,json,fault_in_kernel_space.source,fault_in_kernel_space
+i-loader-20261005/2422-program-entry.json,0,json,fault_in_kernel_space.typed_entry,ebpfos_function_entry
+i-loader-20261005/13538-program-entry.json,0,json,do_dup2.argument_words,4
+i-loader-20261005/13538-program-entry.json,0,json,do_dup2.attach_btf_id,33729
+i-loader-20261005/13538-program-entry.json,0,json,do_dup2.entry,ebpfos_program
+i-loader-20261005/13538-program-entry.json,0,json,do_dup2.entry_mode,typed-export
+i-loader-20261005/13538-program-entry.json,0,json,do_dup2.expected_attach_type,24
+i-loader-20261005/13538-program-entry.json,0,json,do_dup2.program_type,26
+i-loader-20261005/13538-program-entry.json,0,json,do_dup2.source,do_dup2
+i-loader-20261005/13538-program-entry.json,0,json,do_dup2.typed_entry,ebpfos_function_entry
+i-loader-20261005/5816-entry.json,0,json,rcu_gp_kthread_wake.arguments.length,0
+i-loader-20261005/5816-entry.json,0,json,rcu_gp_kthread_wake.btf_func,43062
+i-loader-20261005/5816-entry.json,0,json,rcu_gp_kthread_wake.btf_proto,822
+i-loader-20261005/5816-entry.json,0,json,rcu_gp_kthread_wake.entry,ebpfos_function_entry
+i-loader-20261005/5816-entry.json,0,json,rcu_gp_kthread_wake.entry_calling_convention,0
+i-loader-20261005/5816-entry.json,0,json,rcu_gp_kthread_wake.result,void
+i-loader-20261005/5816-entry.json,0,json,rcu_gp_kthread_wake.source_calling_convention,8
+i-loader-20261005/17705-entry.json,0,json,tty_port_tty_get.arguments.length,1
+i-loader-20261005/17705-entry.json,0,json,tty_port_tty_get.arguments[0],ptr
+i-loader-20261005/17705-entry.json,0,json,tty_port_tty_get.btf_func,47871
+i-loader-20261005/17705-entry.json,0,json,tty_port_tty_get.btf_proto,22593
+i-loader-20261005/17705-entry.json,0,json,tty_port_tty_get.entry,ebpfos_function_entry
+i-loader-20261005/17705-entry.json,0,json,tty_port_tty_get.entry_calling_convention,0
+i-loader-20261005/17705-entry.json,0,json,tty_port_tty_get.result,ptr
+i-loader-20261005/17705-entry.json,0,json,tty_port_tty_get.source_calling_convention,0
+i-loader-20261005/14030-program-entry.json,0,json,inode_wait_for_writeback.argument_words,1
+i-loader-20261005/14030-program-entry.json,0,json,inode_wait_for_writeback.attach_btf_id,37034
+i-loader-20261005/14030-program-entry.json,0,json,inode_wait_for_writeback.entry,ebpfos_program
+i-loader-20261005/14030-program-entry.json,0,json,inode_wait_for_writeback.entry_mode,typed-export
+i-loader-20261005/14030-program-entry.json,0,json,inode_wait_for_writeback.expected_attach_type,24
+i-loader-20261005/14030-program-entry.json,0,json,inode_wait_for_writeback.program_type,26
+i-loader-20261005/14030-program-entry.json,0,json,inode_wait_for_writeback.source,inode_wait_for_writeback
+i-loader-20261005/14030-program-entry.json,0,json,inode_wait_for_writeback.typed_entry,ebpfos_function_entry
+i-loader-20261005/14309-program-entry.json,0,json,pidfs_exit.argument_words,1
+i-loader-20261005/14309-program-entry.json,0,json,pidfs_exit.attach_btf_id,41482
+i-loader-20261005/14309-program-entry.json,0,json,pidfs_exit.entry,ebpfos_program
+i-loader-20261005/14309-program-entry.json,0,json,pidfs_exit.entry_mode,typed-export
+i-loader-20261005/14309-program-entry.json,0,json,pidfs_exit.expected_attach_type,24
+i-loader-20261005/14309-program-entry.json,0,json,pidfs_exit.program_type,26
+i-loader-20261005/14309-program-entry.json,0,json,pidfs_exit.source,pidfs_exit
+i-loader-20261005/14309-program-entry.json,0,json,pidfs_exit.typed_entry,ebpfos_function_entry
+i-loader-20261005/18334-entry.json,0,json,extract_entropy.error,native_argument_count
+i-loader-20261005/2710-codegen.log.gz,1,observation,text,"error: kernel-src/kernel/fork.c:635:4: in function __mmdrop void (ptr, ptr): 0x58ff5c5eb4d0: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/kernel/fork.c:635:4 @[ kernel-src/kernel/fork.c:733:2 ] too many arguments"
+i-loader-20261005/18325-entry.json,0,json,memory_open.arguments.length,2
+i-loader-20261005/18325-entry.json,0,json,memory_open.arguments[0],ptr
+i-loader-20261005/18325-entry.json,0,json,memory_open.arguments[1],ptr
+i-loader-20261005/18325-entry.json,0,json,memory_open.btf_func,39312
+i-loader-20261005/18325-entry.json,0,json,memory_open.btf_proto,17056
+i-loader-20261005/18325-entry.json,0,json,memory_open.entry,ebpfos_function_entry
+i-loader-20261005/18325-entry.json,0,json,memory_open.entry_calling_convention,0
+i-loader-20261005/18325-entry.json,0,json,memory_open.result,i32
+i-loader-20261005/18325-entry.json,0,json,memory_open.source_calling_convention,0
+i-loader-20261005/12934-program-entry.json,0,json,generic_fillattr.argument_words,4
+i-loader-20261005/12934-program-entry.json,0,json,generic_fillattr.attach_btf_id,35996
+i-loader-20261005/12934-program-entry.json,0,json,generic_fillattr.entry,ebpfos_program
+i-loader-20261005/12934-program-entry.json,0,json,generic_fillattr.entry_mode,typed-export
+i-loader-20261005/12934-program-entry.json,0,json,generic_fillattr.expected_attach_type,24
+i-loader-20261005/12934-program-entry.json,0,json,generic_fillattr.program_type,26
+i-loader-20261005/12934-program-entry.json,0,json,generic_fillattr.source,generic_fillattr
+i-loader-20261005/12934-program-entry.json,0,json,generic_fillattr.typed_entry,ebpfos_function_entry
+i-loader-20261005/12349-entry.json,0,json,mmap_region.arguments.length,6
+i-loader-20261005/12349-entry.json,0,json,mmap_region.arguments[0],ptr
+i-loader-20261005/12349-entry.json,0,json,mmap_region.arguments[1],i64
+i-loader-20261005/12349-entry.json,0,json,mmap_region.arguments[2],i64
+i-loader-20261005/12349-entry.json,0,json,mmap_region.arguments[3],i64
+i-loader-20261005/12349-entry.json,0,json,mmap_region.arguments[4],i64
+i-loader-20261005/12349-entry.json,0,json,mmap_region.arguments[5],ptr
+i-loader-20261005/12349-entry.json,0,json,mmap_region.btf_func,39462
+i-loader-20261005/12349-entry.json,0,json,mmap_region.btf_proto,20123
+i-loader-20261005/12349-entry.json,0,json,mmap_region.entry,ebpfos_function_entry
+i-loader-20261005/12349-entry.json,0,json,mmap_region.entry_calling_convention,0
+i-loader-20261005/12349-entry.json,0,json,mmap_region.result,i64
+i-loader-20261005/12349-entry.json,0,json,mmap_region.source_calling_convention,0
+i-loader-20261005/15012-entry.json,0,json,get_vfs_caps_from_disk.arguments.length,3
+i-loader-20261005/15012-entry.json,0,json,get_vfs_caps_from_disk.arguments[0],ptr
+i-loader-20261005/15012-entry.json,0,json,get_vfs_caps_from_disk.arguments[1],ptr
+i-loader-20261005/15012-entry.json,0,json,get_vfs_caps_from_disk.arguments[2],ptr
+i-loader-20261005/15012-entry.json,0,json,get_vfs_caps_from_disk.btf_func,36184
+i-loader-20261005/15012-entry.json,0,json,get_vfs_caps_from_disk.btf_proto,18876
+i-loader-20261005/15012-entry.json,0,json,get_vfs_caps_from_disk.entry,ebpfos_function_entry
+i-loader-20261005/15012-entry.json,0,json,get_vfs_caps_from_disk.entry_calling_convention,0
+i-loader-20261005/15012-entry.json,0,json,get_vfs_caps_from_disk.result,i32
+i-loader-20261005/15012-entry.json,0,json,get_vfs_caps_from_disk.source_calling_convention,0
+i-loader-20261005/5479-program-entry.json,0,json,irq_can_handle_pm.argument_words,1
+i-loader-20261005/5479-program-entry.json,0,json,irq_can_handle_pm.attach_btf_id,37650
+i-loader-20261005/5479-program-entry.json,0,json,irq_can_handle_pm.entry,ebpfos_program
+i-loader-20261005/5479-program-entry.json,0,json,irq_can_handle_pm.entry_mode,typed-export
+i-loader-20261005/5479-program-entry.json,0,json,irq_can_handle_pm.expected_attach_type,24
+i-loader-20261005/5479-program-entry.json,0,json,irq_can_handle_pm.program_type,26
+i-loader-20261005/5479-program-entry.json,0,json,irq_can_handle_pm.source,irq_can_handle_pm
+i-loader-20261005/5479-program-entry.json,0,json,irq_can_handle_pm.typed_entry,ebpfos_function_entry
+i-loader-20261005/14958-entry.json,0,json,tracefs_d_revalidate.arguments.length,4
+i-loader-20261005/14958-entry.json,0,json,tracefs_d_revalidate.arguments[0],ptr
+i-loader-20261005/14958-entry.json,0,json,tracefs_d_revalidate.arguments[1],ptr
+i-loader-20261005/14958-entry.json,0,json,tracefs_d_revalidate.arguments[2],ptr
+i-loader-20261005/14958-entry.json,0,json,tracefs_d_revalidate.arguments[3],i32
+i-loader-20261005/14958-entry.json,0,json,tracefs_d_revalidate.btf_func,47414
+i-loader-20261005/14958-entry.json,0,json,tracefs_d_revalidate.btf_proto,22448
+i-loader-20261005/14958-entry.json,0,json,tracefs_d_revalidate.entry,ebpfos_function_entry
+i-loader-20261005/14958-entry.json,0,json,tracefs_d_revalidate.entry_calling_convention,0
+i-loader-20261005/14958-entry.json,0,json,tracefs_d_revalidate.result,i32
+i-loader-20261005/14958-entry.json,0,json,tracefs_d_revalidate.source_calling_convention,0
+i-loader-20261005/11617-program-entry.json,0,json,pcpu_find_block_fit.argument_words,4
+i-loader-20261005/11617-program-entry.json,0,json,pcpu_find_block_fit.attach_btf_id,40539
+i-loader-20261005/11617-program-entry.json,0,json,pcpu_find_block_fit.entry,ebpfos_program
+i-loader-20261005/11617-program-entry.json,0,json,pcpu_find_block_fit.entry_mode,typed-export
+i-loader-20261005/11617-program-entry.json,0,json,pcpu_find_block_fit.expected_attach_type,24
+i-loader-20261005/11617-program-entry.json,0,json,pcpu_find_block_fit.program_type,26
+i-loader-20261005/11617-program-entry.json,0,json,pcpu_find_block_fit.source,pcpu_find_block_fit
+i-loader-20261005/11617-program-entry.json,0,json,pcpu_find_block_fit.typed_entry,ebpfos_function_entry
+i-loader-20261005/11402-entry.json,0,json,strndup_user.arguments.length,2
+i-loader-20261005/11402-entry.json,0,json,strndup_user.arguments[0],ptr
+i-loader-20261005/11402-entry.json,0,json,strndup_user.arguments[1],i64
+i-loader-20261005/11402-entry.json,0,json,strndup_user.btf_func,45442
+i-loader-20261005/11402-entry.json,0,json,strndup_user.btf_proto,22036
+i-loader-20261005/11402-entry.json,0,json,strndup_user.entry,ebpfos_function_entry
+i-loader-20261005/11402-entry.json,0,json,strndup_user.entry_calling_convention,0
+i-loader-20261005/11402-entry.json,0,json,strndup_user.result,ptr
+i-loader-20261005/11402-entry.json,0,json,strndup_user.source_calling_convention,0
+i-loader-20261005/11929-program-entry.json,0,json,__do_fault.argument_words,1
+i-loader-20261005/11929-program-entry.json,0,json,__do_fault.attach_btf_id,24033
+i-loader-20261005/11929-program-entry.json,0,json,__do_fault.entry,ebpfos_program
+i-loader-20261005/11929-program-entry.json,0,json,__do_fault.entry_mode,typed-export
+i-loader-20261005/11929-program-entry.json,0,json,__do_fault.expected_attach_type,24
+i-loader-20261005/11929-program-entry.json,0,json,__do_fault.program_type,26
+i-loader-20261005/11929-program-entry.json,0,json,__do_fault.source,__do_fault
+i-loader-20261005/11929-program-entry.json,0,json,__do_fault.typed_entry,ebpfos_function_entry
+i-loader-20261005/4490-program-entry.json,0,json,attach_entity_load_avg.argument_words,2
+i-loader-20261005/4490-program-entry.json,0,json,attach_entity_load_avg.attach_btf_id,29191
+i-loader-20261005/4490-program-entry.json,0,json,attach_entity_load_avg.entry,ebpfos_program
+i-loader-20261005/4490-program-entry.json,0,json,attach_entity_load_avg.entry_mode,typed-export
+i-loader-20261005/4490-program-entry.json,0,json,attach_entity_load_avg.expected_attach_type,24
+i-loader-20261005/4490-program-entry.json,0,json,attach_entity_load_avg.program_type,26
+i-loader-20261005/4490-program-entry.json,0,json,attach_entity_load_avg.source,attach_entity_load_avg
+i-loader-20261005/4490-program-entry.json,0,json,attach_entity_load_avg.typed_entry,ebpfos_function_entry
+i-loader-20261005/10714-program-entry.json,0,json,uprobe_start_dup_mmap.argument_words,0
+i-loader-20261005/10714-program-entry.json,0,json,uprobe_start_dup_mmap.attach_btf_id,48329
+i-loader-20261005/10714-program-entry.json,0,json,uprobe_start_dup_mmap.entry,ebpfos_program
+i-loader-20261005/10714-program-entry.json,0,json,uprobe_start_dup_mmap.entry_mode,typed-export
+i-loader-20261005/10714-program-entry.json,0,json,uprobe_start_dup_mmap.expected_attach_type,24
+i-loader-20261005/10714-program-entry.json,0,json,uprobe_start_dup_mmap.program_type,26
+i-loader-20261005/10714-program-entry.json,0,json,uprobe_start_dup_mmap.source,uprobe_start_dup_mmap
+i-loader-20261005/10714-program-entry.json,0,json,uprobe_start_dup_mmap.typed_entry,ebpfos_function_entry
+i-loader-20261005/12960-program-entry.json,0,json,do_readlinkat.argument_words,4
+i-loader-20261005/12960-program-entry.json,0,json,do_readlinkat.attach_btf_id,33818
+i-loader-20261005/12960-program-entry.json,0,json,do_readlinkat.entry,ebpfos_program
+i-loader-20261005/12960-program-entry.json,0,json,do_readlinkat.entry_mode,typed-export
+i-loader-20261005/12960-program-entry.json,0,json,do_readlinkat.expected_attach_type,24
+i-loader-20261005/12960-program-entry.json,0,json,do_readlinkat.program_type,26
+i-loader-20261005/12960-program-entry.json,0,json,do_readlinkat.source,do_readlinkat
+i-loader-20261005/12960-program-entry.json,0,json,do_readlinkat.typed_entry,ebpfos_function_entry
+i-loader-20261005/3258-program-entry.json,0,json,do_sigaction.argument_words,3
+i-loader-20261005/3258-program-entry.json,0,json,do_sigaction.attach_btf_id,33834
+i-loader-20261005/3258-program-entry.json,0,json,do_sigaction.entry,ebpfos_program
+i-loader-20261005/3258-program-entry.json,0,json,do_sigaction.entry_mode,typed-export
+i-loader-20261005/3258-program-entry.json,0,json,do_sigaction.expected_attach_type,24
+i-loader-20261005/3258-program-entry.json,0,json,do_sigaction.program_type,26
+i-loader-20261005/3258-program-entry.json,0,json,do_sigaction.source,do_sigaction
+i-loader-20261005/3258-program-entry.json,0,json,do_sigaction.typed_entry,ebpfos_function_entry
+i-loader-20261005/11618-program-entry.json,0,json,pcpu_alloc_area.argument_words,4
+i-loader-20261005/11618-program-entry.json,0,json,pcpu_alloc_area.attach_btf_id,40514
+i-loader-20261005/11618-program-entry.json,0,json,pcpu_alloc_area.entry,ebpfos_program
+i-loader-20261005/11618-program-entry.json,0,json,pcpu_alloc_area.entry_mode,typed-export
+i-loader-20261005/11618-program-entry.json,0,json,pcpu_alloc_area.expected_attach_type,24
+i-loader-20261005/11618-program-entry.json,0,json,pcpu_alloc_area.program_type,26
+i-loader-20261005/11618-program-entry.json,0,json,pcpu_alloc_area.source,pcpu_alloc_area
+i-loader-20261005/11618-program-entry.json,0,json,pcpu_alloc_area.typed_entry,ebpfos_function_entry
+i-loader-20261005/12825-program-entry.json,0,json,__fput_deferred.argument_words,1
+i-loader-20261005/12825-program-entry.json,0,json,__fput_deferred.attach_btf_id,24363
+i-loader-20261005/12825-program-entry.json,0,json,__fput_deferred.entry,ebpfos_program
+i-loader-20261005/12825-program-entry.json,0,json,__fput_deferred.entry_mode,typed-export
+i-loader-20261005/12825-program-entry.json,0,json,__fput_deferred.expected_attach_type,24
+i-loader-20261005/12825-program-entry.json,0,json,__fput_deferred.program_type,26
+i-loader-20261005/12825-program-entry.json,0,json,__fput_deferred.source,__fput_deferred
+i-loader-20261005/12825-program-entry.json,0,json,__fput_deferred.typed_entry,ebpfos_function_entry
+i-loader-20261005/build.tsv,0,json,rows,1031
+i-loader-20261005/build.tsv,0,json,columns.length,6
+i-loader-20261005/build.tsv,0,json,columns[0],id
+i-loader-20261005/build.tsv,0,json,columns[1],function
+i-loader-20261005/build.tsv,0,json,columns[2],stage
+i-loader-20261005/build.tsv,0,json,columns[3],reason
+i-loader-20261005/build.tsv,0,json,columns[4],entry
+i-loader-20261005/build.tsv,0,json,columns[5],object
+i-loader-20261005/build.tsv,0,json,malformed_rows,0
+i-loader-20261005/build.tsv,0,json,header_recognized,true
+i-loader-20261005/build.tsv,0,json,schema_known,true
+i-loader-20261005/build.tsv,0,json,schema_source,named header
+i-loader-20261005/build.tsv,0,json,counts.stage.built,784
+i-loader-20261005/build.tsv,0,json,counts.stage.codegen,205
+i-loader-20261005/build.tsv,0,json,counts.stage.entry,40
+i-loader-20261005/build.tsv,0,json,counts.stage.lower,2
+i-loader-20261005/build.tsv,0,json,counts.reason.,784
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: invalid operand in inline asm: 'shrl $$12,${0:k}",4
+i-loader-20261005/build.tsv,0,json,counts.reason.native_argument_count,16
+i-loader-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: Branch target out of insn range,4
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/fs/dcache.c:1839:2: in function __d_alloc void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-loader-20261005/build.tsv,0,json,counts.reason.<inline asm>:1:2: error: invalid register/token name,40
+i-loader-20261005/build.tsv,0,json,counts.reason.native_parameter_type,4
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i32 (i32, ptr, i32, ptr, ptr, ptr, ptr): stack arguments are not supported",1
+i-loader-20261005/build.tsv,0,json,counts.reason.opt: /workspaces/repository/.build/r-f696-route/unified/units/units/11112.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+i-loader-20261005/build.tsv,0,json,counts.reason.[other values],36
+i-loader-20261005/build.tsv,0,json,counts.reason.native_btf_function_count_0,18
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, i64, i64, i64, i64, i64): stack arguments are not supported",4
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, i64, i64, i32, ptr, ptr): stack arguments are not supported",2
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry ptr (i64, i64, i64, i64, i64, i64, i32, i32, ptr): stack arguments are not supported",1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/mm/slub.c:4548:4: in function slab_alloc_node void (ptr, i32, i32, ptr): A call to built-in function 'memset' is not supported.",8
+i-loader-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: unimplemented opcode: 22,12
+i-loader-20261005/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2158856457,1
+i-loader-20261005/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2150934824,1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/fs/exec.c:1080:2: in function __set_task_comm void (ptr, ptr, i1, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/fs/xattr.c:446:9: in function __vfs_getxattr void (ptr): 0x5633f578c2c0: i64 = GlobalAddress<ptr @pidfs_xattr_get> 0, kernel-src/fs/xattr.c:446:9 too many arguments",1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/mm/vma.c:3285:8: in function __vm_munmap void (i64, i64, i1, ptr): 0x629375e6aae0: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/vma.c:3285:8 too many arguments",1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry ptr (i64, i64, i64, i64, i32, i64, i64, i32, ptr): stack arguments are not supported",1
+i-loader-20261005/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 5089044,12
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/kernel/sys.c:2612:3: in function __x64_sys_prctl void (ptr, ptr): A call to built-in function 'memset' is not supported.",1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i1 (ptr, i32, i64, i32, i32, i64): stack arguments are not supported",1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/drivers/char/random.c:403:4: in function _get_random_bytes void (ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry ptr (i64, i64, i64, i64, i32, i32, i64, ptr): stack arguments are not supported",1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/fs/inode.c:2236:8: in function atime_needs_update void (ptr, ptr, ptr): only small returns supported",1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/lib/crypto/blake2s.c:118:3: in function blake2s_update void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-loader-20261005/build.tsv,0,json,counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 1746640,1
+i-loader-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: Not supported instr: <MCInst 1536 <MCOperand Reg:2> <MCOperand Reg:10> <MCOperand Imm:0>>,1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/arch/x86/lib/copy_mc.c:79:2: in function copy_page_range void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/kernel/fork.c:2113:3: in function copy_process void (ptr, i32, i32, ptr, ptr): A call to built-in function 'memset' is not supported.",1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/kernel/fork.c:1667:2: in function copy_sighand void (i64, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/include/linux/highmem.h:553:2: in function copy_string_kernel void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: invalid operand in inline asm: 'movl %es,${0:k}' at line 2149297561",1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function create_pipe_files void (ptr, i32, ptr): only small returns supported",1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/drivers/char/random.c:319:2: in function crng_make_state void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry { i64, i64 } (ptr): aggregate returns are not supported",2
+i-loader-20261005/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2151089608,3
+i-loader-20261005/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 2158715819,1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, i64, i64, i64, i64, i64, i64, ptr, ptr): stack arguments are not supported",1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i32 (ptr, ptr, i32, i32, ptr, ptr): stack arguments are not supported",1
+i-loader-20261005/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2158881549,1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, ptr, ptr, ptr, i64, i32, ptr): stack arguments are not supported",1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i32 (ptr, ptr, ptr, i64, i64, ptr, i1): stack arguments are not supported",1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i32 (ptr, ptr, i64, i64, ptr, i1): stack arguments are not supported",1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/include/linux/bitmap.h:286:2: in function dup_fd void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/lib/string_helpers.c:1011:3: in function dup_task_struct void (ptr, i32, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, i64, ptr, i32, i32, i64): stack arguments are not supported",1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/fs/file.c:149:2: in function expand_files void (ptr, i32, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-loader-20261005/build.tsv,0,json,counts.reason.native_return_type,2
+i-loader-20261005/build.tsv,0,json,counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2158937185,1
+i-loader-20261005/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 5861966,1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i1 (ptr, ptr, ptr, i32, i32, i32): stack arguments are not supported",1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/fs/exec.c:163:8: in function get_arg_page void (ptr, i64, i32, ptr): 0x584cb99809d0: i64 = GlobalAddress<ptr @get_user_pages_remote> 0, kernel-src/fs/exec.c:163:8 too many arguments",1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/mm/gup.c:1292:2: in function gup_vma_lookup void (ptr, i64, ptr): 0x557dbfdfef00: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/gup.c:1292:2 too many arguments",1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/arch/x86/lib/copy_mc.c:79:2: in function handle_mm_fault void (ptr, i64, i32, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/kernel/softirq.c:625:4: in function handle_softirqs void (i1, ptr): 0x57298d89f0e0: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/kernel/softirq.c:625:4 too many arguments",1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry { i64, i64 } (ptr, i64, i64): aggregate returns are not supported",1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/fs/inode.c:2106:26: in function inode_update_time void (ptr, i32, i32, ptr): only small returns supported",1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/fs/kernfs/inode.c:164:2: in function kernfs_refresh_inode void (ptr, ptr, ptr): only small returns supported",1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/mm/slub.c:4548:4: in function kmem_cache_alloc_from_sheaf_noprof void (ptr, i32, ptr, ptr): A call to built-in function 'memset' is not supported.",1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/mm/slub.c:2650:4: in function kmem_cache_free_bulk void (ptr, i64, ptr, ptr): A call to built-in function 'memset' is not supported.",1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i64 (i64, i64, i64, i64, i64, i64): stack arguments are not supported",1
+i-loader-20261005/build.tsv,0,json,counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 3823723,1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/fs/binfmt_elf.c:1162:18: in function load_elf_binary void (ptr, ptr): 0x62ec0aac6090: i64 = GlobalAddress<ptr @elf_load> 0, kernel-src/fs/binfmt_elf.c:1162:18 too many arguments",1
+i-loader-20261005/build.tsv,0,json,counts.reason.opt: /workspaces/repository/.build/r-f696-route/unified/units/units/11120.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/mm/mmap.c:1346:3: in function may_expand_vm void (ptr, ptr, i64, ptr): 0x62311f6bf980: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/mmap.c:1346:3 too many arguments",1
+i-loader-20261005/build.tsv,0,json,counts.reason.error: kernel-src/kernel/fork.c:1170:2: in function mm_alloc void (ptr): A call to built-in function 'memset' is not supported.,1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, i64, i64, i64, i64, ptr): stack arguments are not supported",1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i32 (ptr, ptr, ptr, ptr, i64, i64, i64): stack arguments are not supported",1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/fs/attr.c:465:8: in function notify_change void (ptr, ptr, ptr, ptr, ptr): only small returns supported",1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/mm/percpu.c:1893:3: in function pcpu_alloc_noprof void (i64, i64, i1, i32, ptr): A call to built-in function 'memset' is not supported.",1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/kernel/events/internal.h:182:2: in function perf_event_exit_event void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",2
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/arch/x86/include/asm/pgtable.h:1460:2: in function pgd_alloc void (ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/fs/d_path.c:51:3: in function prepend void (ptr, ptr, i32, ptr): A call to built-in function 'memset' is not supported.",1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function proc_pid_make_inode void (ptr, ptr, i16, ptr): only small returns supported",1
+i-loader-20261005/build.tsv,0,json,counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 3376876,1
+i-loader-20261005/build.tsv,0,json,counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2149592745,1
+i-loader-20261005/build.tsv,0,json,counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2158922357,1
+i-loader-20261005/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2151017378,1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/fs/attr.c:300:9: in function setattr_copy void (ptr, ptr, ptr, ptr): only small returns supported",1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/fs/exec.c:670:8: in function setup_arg_pages void (ptr, i64, i32, ptr): 0x59b03b899890: i64 = GlobalAddress<ptr @mprotect_fixup> 0, kernel-src/fs/exec.c:670:8 too many arguments",1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry ptr (ptr, ptr, ptr, i16, i32, i64): stack arguments are not supported",1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/fs/libfs.c:297:8: in function simple_offset_add void (ptr, ptr, ptr): 0x5eb4500957a0: i64 = GlobalAddress<ptr @mtree_alloc_cyclic> 0, kernel-src/fs/libfs.c:297:8 too many arguments",1
+i-loader-20261005/build.tsv,0,json,counts.reason.<inline asm>:1:5: error: invalid register/token name,1
+i-loader-20261005/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2149121614,1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/fs/inode.c:2792:0: in function ebpfos_function_entry { i64, i64 } (i64, i64, ptr): aggregate returns are not supported",1
+i-loader-20261005/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2149604699,1
+i-loader-20261005/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{ax}' at line 2386120,1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/lib/kfifo.c:105:2: in function uart_write void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/fs/exec.c:1060:3: in function unshare_sighand void (ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x621ac7f55550: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments",1
+i-loader-20261005/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry ptr (ptr, ptr, ptr, i64, i64, ptr): stack arguments are not supported",1
+i-loader-20261005/build.tsv,0,json,outcomes.length,1031
+i-loader-20261005/build.tsv,0,json,small_rows.length,0
+i-loader-20261005/13523-entry.json,0,json,sane_fdtable_size.error,native_btf_function_count_0
+i-loader-20261005/13284-entry.json,0,json,d_lru_add.arguments.length,1
+i-loader-20261005/13284-entry.json,0,json,d_lru_add.arguments[0],ptr
+i-loader-20261005/13284-entry.json,0,json,d_lru_add.btf_func,32955
+i-loader-20261005/13284-entry.json,0,json,d_lru_add.btf_proto,13230
+i-loader-20261005/13284-entry.json,0,json,d_lru_add.entry,ebpfos_function_entry
+i-loader-20261005/13284-entry.json,0,json,d_lru_add.entry_calling_convention,0
+i-loader-20261005/13284-entry.json,0,json,d_lru_add.result,void
+i-loader-20261005/13284-entry.json,0,json,d_lru_add.source_calling_convention,8
+i-loader-20261005/12020-entry.json,0,json,mlock_future_ok.arguments.length,3
+i-loader-20261005/12020-entry.json,0,json,mlock_future_ok.arguments[0],ptr
+i-loader-20261005/12020-entry.json,0,json,mlock_future_ok.arguments[1],i1
+i-loader-20261005/12020-entry.json,0,json,mlock_future_ok.arguments[2],i64
+i-loader-20261005/12020-entry.json,0,json,mlock_future_ok.btf_func,39421
+i-loader-20261005/12020-entry.json,0,json,mlock_future_ok.btf_proto,20114
+i-loader-20261005/12020-entry.json,0,json,mlock_future_ok.entry,ebpfos_function_entry
+i-loader-20261005/12020-entry.json,0,json,mlock_future_ok.entry_calling_convention,0
+i-loader-20261005/12020-entry.json,0,json,mlock_future_ok.result,i1
+i-loader-20261005/12020-entry.json,0,json,mlock_future_ok.source_calling_convention,0
+i-loader-20261005/12181-program-entry.json,0,json,folio_remove_rmap_ptes.argument_words,4
+i-loader-20261005/12181-program-entry.json,0,json,folio_remove_rmap_ptes.attach_btf_id,35257
+i-loader-20261005/12181-program-entry.json,0,json,folio_remove_rmap_ptes.entry,ebpfos_program
+i-loader-20261005/12181-program-entry.json,0,json,folio_remove_rmap_ptes.entry_mode,typed-export
+i-loader-20261005/12181-program-entry.json,0,json,folio_remove_rmap_ptes.expected_attach_type,24
+i-loader-20261005/12181-program-entry.json,0,json,folio_remove_rmap_ptes.program_type,26
+i-loader-20261005/12181-program-entry.json,0,json,folio_remove_rmap_ptes.source,folio_remove_rmap_ptes
+i-loader-20261005/12181-program-entry.json,0,json,folio_remove_rmap_ptes.typed_entry,ebpfos_function_entry
+i-loader-20261005/13076-program-entry.json,0,json,lookup_slow.argument_words,3
+i-loader-20261005/13076-program-entry.json,0,json,lookup_slow.attach_btf_id,38896
+i-loader-20261005/13076-program-entry.json,0,json,lookup_slow.entry,ebpfos_program
+i-loader-20261005/13076-program-entry.json,0,json,lookup_slow.entry_mode,typed-export
+i-loader-20261005/13076-program-entry.json,0,json,lookup_slow.expected_attach_type,24
+i-loader-20261005/13076-program-entry.json,0,json,lookup_slow.program_type,26
+i-loader-20261005/13076-program-entry.json,0,json,lookup_slow.source,lookup_slow
+i-loader-20261005/13076-program-entry.json,0,json,lookup_slow.typed_entry,ebpfos_function_entry
+i-loader-20261005/12955-codegen.log.gz,1,observation,text,error: couldn't allocate output register for constraint '{cx}' at line 5089044
+i-loader-20261005/12955-codegen.log.gz,2,observation,text,LLVM ERROR: Named registers not implemented for this target
+i-loader-20261005/12955-codegen.log.gz,5,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/i-indirect/entry-preserved-cohort/functions/12955/8.bc -o /workspaces/repository/.build/i-indirect/entry-preserved-cohort/objects/12955.o
+i-loader-20261005/12955-codegen.log.gz,5,field,mtriple,bpf
+i-loader-20261005/12955-codegen.log.gz,5,field,mcpu,v3
+i-loader-20261005/12955-codegen.log.gz,5,field,filetype,obj
+i-loader-20261005/12955-codegen.log.gz,6,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/.build/i-indirect/entry-preserved-cohort/functions/12955/8.bc'.
+i-loader-20261005/12955-codegen.log.gz,7,observation,text,2.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@cp_new_stat'
+i-loader-20261005/2935-entry.json,0,json,__x64_sys_exit_group.arguments.length,1
+i-loader-20261005/2935-entry.json,0,json,__x64_sys_exit_group.arguments[0],ptr
+i-loader-20261005/2935-entry.json,0,json,__x64_sys_exit_group.btf_func,26095
+i-loader-20261005/2935-entry.json,0,json,__x64_sys_exit_group.btf_proto,14689
+i-loader-20261005/2935-entry.json,0,json,__x64_sys_exit_group.entry,ebpfos_function_entry
+i-loader-20261005/2935-entry.json,0,json,__x64_sys_exit_group.entry_calling_convention,0
+i-loader-20261005/2935-entry.json,0,json,__x64_sys_exit_group.result,i64
+i-loader-20261005/2935-entry.json,0,json,__x64_sys_exit_group.source_calling_convention,0
+i-loader-20261005/11775-entry.json,0,json,anon_vma_interval_tree_insert.arguments.length,2
+i-loader-20261005/11775-entry.json,0,json,anon_vma_interval_tree_insert.arguments[0],ptr
+i-loader-20261005/11775-entry.json,0,json,anon_vma_interval_tree_insert.arguments[1],ptr
+i-loader-20261005/11775-entry.json,0,json,anon_vma_interval_tree_insert.btf_func,28837
+i-loader-20261005/11775-entry.json,0,json,anon_vma_interval_tree_insert.btf_proto,15848
+i-loader-20261005/11775-entry.json,0,json,anon_vma_interval_tree_insert.entry,ebpfos_function_entry
+i-loader-20261005/11775-entry.json,0,json,anon_vma_interval_tree_insert.entry_calling_convention,0
+i-loader-20261005/11775-entry.json,0,json,anon_vma_interval_tree_insert.result,void
+i-loader-20261005/11775-entry.json,0,json,anon_vma_interval_tree_insert.source_calling_convention,0
+i-loader-20261005/4473-entry.json,0,json,task_dead_fair.arguments.length,1
+i-loader-20261005/4473-entry.json,0,json,task_dead_fair.arguments[0],ptr
+i-loader-20261005/4473-entry.json,0,json,task_dead_fair.btf_func,45808
+i-loader-20261005/4473-entry.json,0,json,task_dead_fair.btf_proto,13797
+i-loader-20261005/4473-entry.json,0,json,task_dead_fair.entry,ebpfos_function_entry
+i-loader-20261005/4473-entry.json,0,json,task_dead_fair.entry_calling_convention,0
+i-loader-20261005/4473-entry.json,0,json,task_dead_fair.result,void
+i-loader-20261005/4473-entry.json,0,json,task_dead_fair.source_calling_convention,0
+i-loader-20261005/13316-program-entry.json,0,json,d_invalidate.argument_words,1
+i-loader-20261005/13316-program-entry.json,0,json,d_invalidate.attach_btf_id,32953
+i-loader-20261005/13316-program-entry.json,0,json,d_invalidate.entry,ebpfos_program
+i-loader-20261005/13316-program-entry.json,0,json,d_invalidate.entry_mode,typed-export
+i-loader-20261005/13316-program-entry.json,0,json,d_invalidate.expected_attach_type,24
+i-loader-20261005/13316-program-entry.json,0,json,d_invalidate.program_type,26
+i-loader-20261005/13316-program-entry.json,0,json,d_invalidate.source,d_invalidate
+i-loader-20261005/13316-program-entry.json,0,json,d_invalidate.typed_entry,ebpfos_function_entry
+i-loader-20261005/12764-program-entry.json,0,json,__x64_sys_close.argument_words,1
+i-loader-20261005/12764-program-entry.json,0,json,__x64_sys_close.attach_btf_id,26075
+i-loader-20261005/12764-program-entry.json,0,json,__x64_sys_close.entry,ebpfos_program
+i-loader-20261005/12764-program-entry.json,0,json,__x64_sys_close.entry_mode,typed-export
+i-loader-20261005/12764-program-entry.json,0,json,__x64_sys_close.expected_attach_type,24
+i-loader-20261005/12764-program-entry.json,0,json,__x64_sys_close.program_type,26
+i-loader-20261005/12764-program-entry.json,0,json,__x64_sys_close.source,__x64_sys_close
+i-loader-20261005/12764-program-entry.json,0,json,__x64_sys_close.typed_entry,ebpfos_function_entry
+i-loader-20261005/5000-program-entry.json,0,json,up_read.argument_words,1
+i-loader-20261005/5000-program-entry.json,0,json,up_read.attach_btf_id,48230
+i-loader-20261005/5000-program-entry.json,0,json,up_read.entry,ebpfos_program
+i-loader-20261005/5000-program-entry.json,0,json,up_read.entry_mode,typed-export
+i-loader-20261005/5000-program-entry.json,0,json,up_read.expected_attach_type,24
+i-loader-20261005/5000-program-entry.json,0,json,up_read.program_type,26
+i-loader-20261005/5000-program-entry.json,0,json,up_read.source,up_read
+i-loader-20261005/5000-program-entry.json,0,json,up_read.typed_entry,ebpfos_function_entry
+i-loader-20261005/13377-codegen.log.gz,1,observation,text,"error: kernel-src/fs/inode.c:2236:8: in function atime_needs_update void (ptr, ptr, ptr): only small returns supported"
+i-loader-20261005/4997-entry.json,0,json,up_write.arguments.length,1
+i-loader-20261005/4997-entry.json,0,json,up_write.arguments[0],ptr
+i-loader-20261005/4997-entry.json,0,json,up_write.btf_func,48231
+i-loader-20261005/4997-entry.json,0,json,up_write.btf_proto,17909
+i-loader-20261005/4997-entry.json,0,json,up_write.entry,ebpfos_function_entry
+i-loader-20261005/4997-entry.json,0,json,up_write.entry_calling_convention,0
+i-loader-20261005/4997-entry.json,0,json,up_write.result,void
+i-loader-20261005/4997-entry.json,0,json,up_write.source_calling_convention,0
+i-loader-20261005/748-codegen.log.gz,1,observation,text,error: couldn't allocate output register for constraint '{cx}' at line 2158715819
+i-loader-20261005/748-codegen.log.gz,2,observation,text,LLVM ERROR: Named registers not implemented for this target
+i-loader-20261005/748-codegen.log.gz,5,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/i-indirect/entry-preserved-cohort/functions/748/8.bc -o /workspaces/repository/.build/i-indirect/entry-preserved-cohort/objects/748.o
+i-loader-20261005/748-codegen.log.gz,5,field,mtriple,bpf
+i-loader-20261005/748-codegen.log.gz,5,field,mcpu,v3
+i-loader-20261005/748-codegen.log.gz,5,field,filetype,obj
+i-loader-20261005/748-codegen.log.gz,6,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/.build/i-indirect/entry-preserved-cohort/functions/748/8.bc'.
+i-loader-20261005/748-codegen.log.gz,7,observation,text,2.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@do_arch_prctl_64'
+i-loader-20261005/13025-codegen.log.gz,1,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,1,repeated_observation,last_source_line,5419
+i-loader-20261005/13025-codegen.log.gz,5422,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,5422,repeated_observation,last_source_line,10840
+i-loader-20261005/13025-codegen.log.gz,10843,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,10843,repeated_observation,last_source_line,16261
+i-loader-20261005/13025-codegen.log.gz,16264,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,16264,repeated_observation,last_source_line,21682
+i-loader-20261005/13025-codegen.log.gz,21685,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,21685,repeated_observation,last_source_line,27103
+i-loader-20261005/13025-codegen.log.gz,27106,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,27106,repeated_observation,last_source_line,32524
+i-loader-20261005/13025-codegen.log.gz,32527,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,32527,repeated_observation,last_source_line,37945
+i-loader-20261005/13025-codegen.log.gz,37948,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,37948,repeated_observation,last_source_line,43366
+i-loader-20261005/13025-codegen.log.gz,43369,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,43369,repeated_observation,last_source_line,48787
+i-loader-20261005/13025-codegen.log.gz,48790,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,48790,repeated_observation,last_source_line,54208
+i-loader-20261005/13025-codegen.log.gz,54211,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,54211,repeated_observation,last_source_line,59629
+i-loader-20261005/13025-codegen.log.gz,59632,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,59632,repeated_observation,last_source_line,65050
+i-loader-20261005/13025-codegen.log.gz,65053,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,65053,repeated_observation,last_source_line,70471
+i-loader-20261005/13025-codegen.log.gz,70474,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,70474,repeated_observation,last_source_line,75892
+i-loader-20261005/13025-codegen.log.gz,75895,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,75895,repeated_observation,last_source_line,81313
+i-loader-20261005/13025-codegen.log.gz,81316,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,81316,repeated_observation,last_source_line,86734
+i-loader-20261005/13025-codegen.log.gz,86737,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,86737,repeated_observation,last_source_line,92155
+i-loader-20261005/13025-codegen.log.gz,92158,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,92158,repeated_observation,last_source_line,97576
+i-loader-20261005/13025-codegen.log.gz,97579,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,97579,repeated_observation,last_source_line,102997
+i-loader-20261005/13025-codegen.log.gz,103000,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,103000,repeated_observation,last_source_line,108418
+i-loader-20261005/13025-codegen.log.gz,108421,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,108421,repeated_observation,last_source_line,113839
+i-loader-20261005/13025-codegen.log.gz,113842,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,113842,repeated_observation,last_source_line,119260
+i-loader-20261005/13025-codegen.log.gz,119263,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,119263,repeated_observation,last_source_line,124681
+i-loader-20261005/13025-codegen.log.gz,124684,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,124684,repeated_observation,last_source_line,130102
+i-loader-20261005/13025-codegen.log.gz,130105,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,130105,repeated_observation,last_source_line,135523
+i-loader-20261005/13025-codegen.log.gz,135526,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,135526,repeated_observation,last_source_line,140944
+i-loader-20261005/13025-codegen.log.gz,140947,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,140947,repeated_observation,last_source_line,146365
+i-loader-20261005/13025-codegen.log.gz,146368,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,146368,repeated_observation,last_source_line,151786
+i-loader-20261005/13025-codegen.log.gz,151789,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,151789,repeated_observation,last_source_line,157207
+i-loader-20261005/13025-codegen.log.gz,157210,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,157210,repeated_observation,last_source_line,162628
+i-loader-20261005/13025-codegen.log.gz,162631,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,162631,repeated_observation,last_source_line,168049
+i-loader-20261005/13025-codegen.log.gz,168052,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,168052,repeated_observation,last_source_line,173470
+i-loader-20261005/13025-codegen.log.gz,173473,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,173473,repeated_observation,last_source_line,178891
+i-loader-20261005/13025-codegen.log.gz,178894,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,178894,repeated_observation,last_source_line,184312
+i-loader-20261005/13025-codegen.log.gz,184315,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,184315,repeated_observation,last_source_line,189733
+i-loader-20261005/13025-codegen.log.gz,189736,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,189736,repeated_observation,last_source_line,195154
+i-loader-20261005/13025-codegen.log.gz,195157,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,195157,repeated_observation,last_source_line,200575
+i-loader-20261005/13025-codegen.log.gz,200578,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,200578,repeated_observation,last_source_line,205996
+i-loader-20261005/13025-codegen.log.gz,205999,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,205999,repeated_observation,last_source_line,211417
+i-loader-20261005/13025-codegen.log.gz,211420,repeated_observation,occurrences,27
+i-loader-20261005/13025-codegen.log.gz,211420,repeated_observation,last_source_line,235138
+i-loader-20261005/13025-codegen.log.gz,211438,repeated_observation,occurrences,4
+i-loader-20261005/13025-codegen.log.gz,211438,repeated_observation,last_source_line,235147
+i-loader-20261005/13025-codegen.log.gz,211444,repeated_observation,occurrences,1515
+i-loader-20261005/13025-codegen.log.gz,211444,repeated_observation,last_source_line,235207
+i-loader-20261005/13025-codegen.log.gz,211513,repeated_observation,occurrences,3712
+i-loader-20261005/13025-codegen.log.gz,211513,repeated_observation,last_source_line,225505
+i-loader-20261005/13025-codegen.log.gz,225514,repeated_observation,occurrences,4
+i-loader-20261005/13025-codegen.log.gz,225514,repeated_observation,last_source_line,225526
+i-loader-20261005/13025-codegen.log.gz,225517,repeated_observation,occurrences,3
+i-loader-20261005/13025-codegen.log.gz,225517,repeated_observation,last_source_line,225532
+i-loader-20261005/13025-codegen.log.gz,225538,repeated_observation,occurrences,2
+i-loader-20261005/13025-codegen.log.gz,225538,repeated_observation,last_source_line,225541
+i-loader-20261005/13025-codegen.log.gz,225571,repeated_observation,occurrences,2627
+i-loader-20261005/13025-codegen.log.gz,225571,repeated_observation,last_source_line,235036
+i-loader-20261005/13025-codegen.log.gz,235072,repeated_observation,occurrences,5
+i-loader-20261005/13025-codegen.log.gz,235072,repeated_observation,last_source_line,235162
+i-loader-20261005/13025-codegen.log.gz,235087,repeated_observation,occurrences,2
+i-loader-20261005/13025-codegen.log.gz,235087,repeated_observation,last_source_line,235090
+i-loader-20261005/13025-codegen.log.gz,235099,repeated_observation,occurrences,8
+i-loader-20261005/13025-codegen.log.gz,235099,repeated_observation,last_source_line,235132
+i-loader-20261005/13025-codegen.log.gz,235174,repeated_observation,occurrences,4
+i-loader-20261005/13025-codegen.log.gz,235174,repeated_observation,last_source_line,235195
+i-loader-20261005/13025-codegen.log.gz,235183,repeated_observation,occurrences,3
+i-loader-20261005/13025-codegen.log.gz,235183,repeated_observation,last_source_line,235189
+i-loader-20261005/13025-codegen.log.gz,235201,repeated_observation,occurrences,2
+i-loader-20261005/13025-codegen.log.gz,235201,repeated_observation,last_source_line,235204
+i-loader-20261005/13025-codegen.log.gz,235213,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,235213,repeated_observation,last_source_line,240631
+i-loader-20261005/13025-codegen.log.gz,240634,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,240634,repeated_observation,last_source_line,246052
+i-loader-20261005/13025-codegen.log.gz,246055,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,246055,repeated_observation,last_source_line,251473
+i-loader-20261005/13025-codegen.log.gz,251476,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,251476,repeated_observation,last_source_line,256894
+i-loader-20261005/13025-codegen.log.gz,256897,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,256897,repeated_observation,last_source_line,262315
+i-loader-20261005/13025-codegen.log.gz,262318,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,262318,repeated_observation,last_source_line,267736
+i-loader-20261005/13025-codegen.log.gz,267739,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,267739,repeated_observation,last_source_line,273157
+i-loader-20261005/13025-codegen.log.gz,273160,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,273160,repeated_observation,last_source_line,278578
+i-loader-20261005/13025-codegen.log.gz,278581,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,278581,repeated_observation,last_source_line,283999
+i-loader-20261005/13025-codegen.log.gz,284002,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,284002,repeated_observation,last_source_line,289420
+i-loader-20261005/13025-codegen.log.gz,289423,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,289423,repeated_observation,last_source_line,294841
+i-loader-20261005/13025-codegen.log.gz,294844,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,294844,repeated_observation,last_source_line,300262
+i-loader-20261005/13025-codegen.log.gz,300265,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,300265,repeated_observation,last_source_line,305683
+i-loader-20261005/13025-codegen.log.gz,305686,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,305686,repeated_observation,last_source_line,311104
+i-loader-20261005/13025-codegen.log.gz,311107,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,311107,repeated_observation,last_source_line,316525
+i-loader-20261005/13025-codegen.log.gz,316528,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,316528,repeated_observation,last_source_line,321946
+i-loader-20261005/13025-codegen.log.gz,321949,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,321949,repeated_observation,last_source_line,327367
+i-loader-20261005/13025-codegen.log.gz,327370,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,327370,repeated_observation,last_source_line,332788
+i-loader-20261005/13025-codegen.log.gz,332791,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,332791,repeated_observation,last_source_line,338209
+i-loader-20261005/13025-codegen.log.gz,338212,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,338212,repeated_observation,last_source_line,343630
+i-loader-20261005/13025-codegen.log.gz,343633,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,343633,repeated_observation,last_source_line,349051
+i-loader-20261005/13025-codegen.log.gz,349054,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,349054,repeated_observation,last_source_line,354472
+i-loader-20261005/13025-codegen.log.gz,354475,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,354475,repeated_observation,last_source_line,359893
+i-loader-20261005/13025-codegen.log.gz,359896,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,359896,repeated_observation,last_source_line,365314
+i-loader-20261005/13025-codegen.log.gz,365317,repeated_observation,occurrences,1807
+i-loader-20261005/13025-codegen.log.gz,365317,repeated_observation,last_source_line,370735
+i-loader-20261005/13025-codegen.log.gz,1,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_sched_wakeup_new void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,5422,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_irq_matrix_reserve void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,10843,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_notifier_register void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,16264,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_mm_lru_activate void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,21685,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_initcall_level void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,27106,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_x86_fpu_xstate_check_failed void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,32527,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_writeback_sb_inodes_requeue void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,37948,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_workqueue_activate_work void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,43369,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_irq_matrix_offline void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,48790,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_hrtimer_cancel void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,54211,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_percpu_destroy_chunk void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,59632,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_writeback_bdi_register void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,65053,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_sb_clear_inode_writeback void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,70474,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_pelt_rt_tp void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,75895,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_exit_mmap void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,81316,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_irq_matrix_online void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,86737,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_x86_fpu_after_save void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,92158,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_percpu_create_chunk void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,97579,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_mm_filemap_add_to_page_cache void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,103000,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_notifier_unregister void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,108421,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_x86_fpu_regs_activated void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,113842,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_sched_cpu_capacity_tp void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,119263,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_pelt_hw_tp void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,124684,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_pelt_cfs_tp void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,130105,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_sched_kthread_work_execute_start void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,135526,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_thermal_temperature void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,140947,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_bpf_xdp_link_attach_failed void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,146368,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_sched_util_est_se_tp void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,151789,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_pelt_se_tp void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,157210,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_rcu_utilization void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,162631,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_timer_cancel void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,168052,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_x86_fpu_copy_dst void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,173473,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_notifier_run void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,178894,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_x86_fpu_regs_deactivated void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,184315,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_bpf_trace_printk void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,189736,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_sched_process_free void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,195157,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_timer_expire_exit void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,200578,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_mm_setup_per_zone_wmarks void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,205999,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_mm_lru_insertion void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,211420,observation,text,"error: kernel-src/fs/pipe.c:0:0: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,211438,observation,text,"error: kernel-src/kernel/locking/mutex.c:319:3: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,211444,observation,text,"error: <unknown>:0:0: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,211513,observation,text,"error: kernel-src/include/linux/pipe_fs_i.h:286:9: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,225514,observation,text,"error: kernel-src/fs/pipe.c:343:48: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,225517,observation,text,"error: kernel-src/fs/pipe.c:343:14: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,225538,observation,text,"error: kernel-src/fs/pipe.c:345:9: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,225571,observation,text,"error: kernel-src/include/linux/pipe_fs_i.h:273:2: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,235060,observation,text,"error: kernel-src/fs/pipe.c:374:14: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,235063,observation,text,"error: kernel-src/fs/pipe.c:375:14: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,235066,observation,text,"error: kernel-src/kernel/locking/mutex.c:0:0: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,235069,observation,text,"error: kernel-src/arch/x86/include/asm/atomic64_64.h:0:0: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,235072,observation,text,"error: kernel-src/kernel/locking/mutex.c:582:2: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,235081,observation,text,"error: kernel-src/include/linux/list.h:46:2: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,235084,observation,text,"error: kernel-src/kernel/sched/wait.c:282:18: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,235087,observation,text,"error: kernel-src/kernel/sched/wait.c:283:20: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,235093,observation,text,"error: kernel-src/kernel/sched/wait.c:284:17: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,235096,observation,text,"error: kernel-src/include/linux/list.h:45:2: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,235099,observation,text,"error: kernel-src/fs/pipe.c:388:7: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,235141,observation,text,"error: kernel-src/arch/x86/include/asm/atomic64_64.h:101:9: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,235153,observation,text,"error: kernel-src/include/linux/pipe_fs_i.h:0:0: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,235168,observation,text,"error: kernel-src/fs/pipe.c:398:6: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,235171,observation,text,"error: kernel-src/fs/pipe.c:399:3: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,235174,observation,text,"error: kernel-src/kernel/sched/wait.c:192:2: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,235183,observation,text,"error: kernel-src/fs/pipe.c:400:6: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,235201,observation,text,"error: kernel-src/fs/pipe.c:402:2: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,235210,observation,text,"error: kernel-src/fs/pipe.c:404:1: in function anon_pipe_read void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,235213,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_mm_filemap_delete_from_page_cache void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,240634,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_irq_matrix_remove_reserved void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,246055,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_workqueue_execute_start void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,251476,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_initcall_start void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,256897,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_writeback_dirty_inode_enqueue void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,262318,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_sched_kthread_stop void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,267739,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_mm_page_free_batched void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,273160,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_sb_mark_inode_writeback void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,278581,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_writeback_lazytime void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,284002,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_timer_init void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,289423,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_hrtimer_expire_exit void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,294844,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_mm_vmscan_write_folio void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,300265,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_pelt_irq_tp void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,305686,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_x86_fpu_dropped void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,311107,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_sched_wakeup void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,316528,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_mem_disconnect void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,321949,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_sched_util_est_cfs_tp void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,327370,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_sched_wait_task void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,332791,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_writeback_wake_background void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,338212,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_x86_fpu_before_save void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,343633,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_cpu_frequency_limits void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,349054,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_oom_score_adj_update void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,354475,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_pelt_dl_tp void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,359896,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_sched_waking void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13025-codegen.log.gz,365317,observation,text,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_sched_process_wait void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-loader-20261005/13825-codegen.log.gz,1,observation,text,error: couldn't allocate output register for constraint '{cx}' at line 5089044
+i-loader-20261005/13825-codegen.log.gz,2,observation,text,LLVM ERROR: Named registers not implemented for this target
+i-loader-20261005/13825-codegen.log.gz,5,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/i-indirect/entry-preserved-cohort/functions/13825/8.bc -o /workspaces/repository/.build/i-indirect/entry-preserved-cohort/objects/13825.o
+i-loader-20261005/13825-codegen.log.gz,5,field,mtriple,bpf
+i-loader-20261005/13825-codegen.log.gz,5,field,mcpu,v3
+i-loader-20261005/13825-codegen.log.gz,5,field,filetype,obj
+i-loader-20261005/13825-codegen.log.gz,6,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/.build/i-indirect/entry-preserved-cohort/functions/13825/8.bc'.
+i-loader-20261005/13825-codegen.log.gz,7,observation,text,2.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@simple_read_from_buffer'
+i-loader-20261005/11804-program-entry.json,0,json,workingset_activation.argument_words,1
+i-loader-20261005/11804-program-entry.json,0,json,workingset_activation.attach_btf_id,49191
+i-loader-20261005/11804-program-entry.json,0,json,workingset_activation.entry,ebpfos_program
+i-loader-20261005/11804-program-entry.json,0,json,workingset_activation.entry_mode,typed-export
+i-loader-20261005/11804-program-entry.json,0,json,workingset_activation.expected_attach_type,24
+i-loader-20261005/11804-program-entry.json,0,json,workingset_activation.program_type,26
+i-loader-20261005/11804-program-entry.json,0,json,workingset_activation.source,workingset_activation
+i-loader-20261005/11804-program-entry.json,0,json,workingset_activation.typed_entry,ebpfos_function_entry
+i-loader-20261005/11453-entry.json,0,json,mod_node_page_state.arguments.length,3
+i-loader-20261005/11453-entry.json,0,json,mod_node_page_state.arguments[0],ptr
+i-loader-20261005/11453-entry.json,0,json,mod_node_page_state.arguments[1],i32
+i-loader-20261005/11453-entry.json,0,json,mod_node_page_state.arguments[2],i64
+i-loader-20261005/11453-entry.json,0,json,mod_node_page_state.btf_func,39532
+i-loader-20261005/11453-entry.json,0,json,mod_node_page_state.btf_proto,14106
+i-loader-20261005/11453-entry.json,0,json,mod_node_page_state.entry,ebpfos_function_entry
+i-loader-20261005/11453-entry.json,0,json,mod_node_page_state.entry_calling_convention,0
+i-loader-20261005/11453-entry.json,0,json,mod_node_page_state.result,void
+i-loader-20261005/11453-entry.json,0,json,mod_node_page_state.source_calling_convention,0
+i-loader-20261005/12369-entry.json,0,json,get_free_pages_noprof.arguments.length,2
+i-loader-20261005/12369-entry.json,0,json,get_free_pages_noprof.arguments[0],i32
+i-loader-20261005/12369-entry.json,0,json,get_free_pages_noprof.arguments[1],i32
+i-loader-20261005/12369-entry.json,0,json,get_free_pages_noprof.btf_func,36083
+i-loader-20261005/12369-entry.json,0,json,get_free_pages_noprof.btf_proto,18798
+i-loader-20261005/12369-entry.json,0,json,get_free_pages_noprof.entry,ebpfos_function_entry
+i-loader-20261005/12369-entry.json,0,json,get_free_pages_noprof.entry_calling_convention,0
+i-loader-20261005/12369-entry.json,0,json,get_free_pages_noprof.result,i64
+i-loader-20261005/12369-entry.json,0,json,get_free_pages_noprof.source_calling_convention,0
+i-loader-20261005/13566-entry.json,0,json,__lookup_mnt.arguments.length,2
+i-loader-20261005/13566-entry.json,0,json,__lookup_mnt.arguments[0],ptr
+i-loader-20261005/13566-entry.json,0,json,__lookup_mnt.arguments[1],ptr
+i-loader-20261005/13566-entry.json,0,json,__lookup_mnt.btf_func,24905
+i-loader-20261005/13566-entry.json,0,json,__lookup_mnt.btf_proto,14091
+i-loader-20261005/13566-entry.json,0,json,__lookup_mnt.entry,ebpfos_function_entry
+i-loader-20261005/13566-entry.json,0,json,__lookup_mnt.entry_calling_convention,0
+i-loader-20261005/13566-entry.json,0,json,__lookup_mnt.result,ptr
+i-loader-20261005/13566-entry.json,0,json,__lookup_mnt.source_calling_convention,0
+i-loader-20261005/13261-program-entry.json,0,json,__dentry_kill.argument_words,1
+i-loader-20261005/13261-program-entry.json,0,json,__dentry_kill.attach_btf_id,23989
+i-loader-20261005/13261-program-entry.json,0,json,__dentry_kill.entry,ebpfos_program
+i-loader-20261005/13261-program-entry.json,0,json,__dentry_kill.entry_mode,typed-export
+i-loader-20261005/13261-program-entry.json,0,json,__dentry_kill.expected_attach_type,24
+i-loader-20261005/13261-program-entry.json,0,json,__dentry_kill.program_type,26
+i-loader-20261005/13261-program-entry.json,0,json,__dentry_kill.source,__dentry_kill
+i-loader-20261005/13261-program-entry.json,0,json,__dentry_kill.typed_entry,ebpfos_function_entry
+i-loader-20261005/12015-entry.json,0,json,vma_set_page_prot.arguments.length,1
+i-loader-20261005/12015-entry.json,0,json,vma_set_page_prot.arguments[0],ptr
+i-loader-20261005/12015-entry.json,0,json,vma_set_page_prot.btf_func,48863
+i-loader-20261005/12015-entry.json,0,json,vma_set_page_prot.btf_proto,15966
+i-loader-20261005/12015-entry.json,0,json,vma_set_page_prot.entry,ebpfos_function_entry
+i-loader-20261005/12015-entry.json,0,json,vma_set_page_prot.entry_calling_convention,0
+i-loader-20261005/12015-entry.json,0,json,vma_set_page_prot.result,void
+i-loader-20261005/12015-entry.json,0,json,vma_set_page_prot.source_calling_convention,0
+i-loader-20261005/4685-entry.json,0,json,account_process_tick.arguments.length,2
+i-loader-20261005/4685-entry.json,0,json,account_process_tick.arguments[0],ptr
+i-loader-20261005/4685-entry.json,0,json,account_process_tick.arguments[1],i32
+i-loader-20261005/4685-entry.json,0,json,account_process_tick.btf_func,26622
+i-loader-20261005/4685-entry.json,0,json,account_process_tick.btf_proto,14761
+i-loader-20261005/4685-entry.json,0,json,account_process_tick.entry,ebpfos_function_entry
+i-loader-20261005/4685-entry.json,0,json,account_process_tick.entry_calling_convention,0
+i-loader-20261005/4685-entry.json,0,json,account_process_tick.result,void
+i-loader-20261005/4685-entry.json,0,json,account_process_tick.source_calling_convention,0
+i-loader-20261005/13148-program-entry.json,0,json,may_open.argument_words,4
+i-loader-20261005/13148-program-entry.json,0,json,may_open.attach_btf_id,39134
+i-loader-20261005/13148-program-entry.json,0,json,may_open.entry,ebpfos_program
+i-loader-20261005/13148-program-entry.json,0,json,may_open.entry_mode,typed-export
+i-loader-20261005/13148-program-entry.json,0,json,may_open.expected_attach_type,24
+i-loader-20261005/13148-program-entry.json,0,json,may_open.program_type,26
+i-loader-20261005/13148-program-entry.json,0,json,may_open.source,may_open
+i-loader-20261005/13148-program-entry.json,0,json,may_open.typed_entry,ebpfos_function_entry
+i-loader-20261005/12722-program-entry.json,0,json,filp_flush.argument_words,2
+i-loader-20261005/12722-program-entry.json,0,json,filp_flush.attach_btf_id,34998
+i-loader-20261005/12722-program-entry.json,0,json,filp_flush.entry,ebpfos_program
+i-loader-20261005/12722-program-entry.json,0,json,filp_flush.entry_mode,typed-export
+i-loader-20261005/12722-program-entry.json,0,json,filp_flush.expected_attach_type,24
+i-loader-20261005/12722-program-entry.json,0,json,filp_flush.program_type,26
+i-loader-20261005/12722-program-entry.json,0,json,filp_flush.source,filp_flush
+i-loader-20261005/12722-program-entry.json,0,json,filp_flush.typed_entry,ebpfos_function_entry
+i-loader-20261005/1070-entry.json,0,json,__x64_sys_mmap.arguments.length,1
+i-loader-20261005/1070-entry.json,0,json,__x64_sys_mmap.arguments[0],ptr
+i-loader-20261005/1070-entry.json,0,json,__x64_sys_mmap.btf_func,26230
+i-loader-20261005/1070-entry.json,0,json,__x64_sys_mmap.btf_proto,14689
+i-loader-20261005/1070-entry.json,0,json,__x64_sys_mmap.entry,ebpfos_function_entry
+i-loader-20261005/1070-entry.json,0,json,__x64_sys_mmap.entry_calling_convention,0
+i-loader-20261005/1070-entry.json,0,json,__x64_sys_mmap.result,i64
+i-loader-20261005/1070-entry.json,0,json,__x64_sys_mmap.source_calling_convention,0
+i-loader-20261005/11937-program-entry.json,0,json,map_anon_folio_pte_nopf.argument_words,5
+i-loader-20261005/11937-program-entry.json,0,json,map_anon_folio_pte_nopf.attach_btf_id,38975
+i-loader-20261005/11937-program-entry.json,0,json,map_anon_folio_pte_nopf.entry,ebpfos_program
+i-loader-20261005/11937-program-entry.json,0,json,map_anon_folio_pte_nopf.entry_mode,typed-export
+i-loader-20261005/11937-program-entry.json,0,json,map_anon_folio_pte_nopf.expected_attach_type,24
+i-loader-20261005/11937-program-entry.json,0,json,map_anon_folio_pte_nopf.program_type,26
+i-loader-20261005/11937-program-entry.json,0,json,map_anon_folio_pte_nopf.source,map_anon_folio_pte_nopf
+i-loader-20261005/11937-program-entry.json,0,json,map_anon_folio_pte_nopf.typed_entry,ebpfos_function_entry
+i-loader-20261005/2740-entry.json,0,json,__cleanup_sighand.arguments.length,1
+i-loader-20261005/2740-entry.json,0,json,__cleanup_sighand.arguments[0],ptr
+i-loader-20261005/2740-entry.json,0,json,__cleanup_sighand.btf_func,23920
+i-loader-20261005/2740-entry.json,0,json,__cleanup_sighand.btf_proto,13579
+i-loader-20261005/2740-entry.json,0,json,__cleanup_sighand.entry,ebpfos_function_entry
+i-loader-20261005/2740-entry.json,0,json,__cleanup_sighand.entry_calling_convention,0
+i-loader-20261005/2740-entry.json,0,json,__cleanup_sighand.result,void
+i-loader-20261005/2740-entry.json,0,json,__cleanup_sighand.source_calling_convention,0
+i-loader-20261005/1291-codegen.log.gz,2,repeated_observation,occurrences,3
+i-loader-20261005/1291-codegen.log.gz,2,repeated_observation,last_source_line,10
+i-loader-20261005/1291-codegen.log.gz,1,observation,text,error: couldn't allocate input reg for constraint '{ax}' at line 2149592745
+i-loader-20261005/1291-codegen.log.gz,2,observation,text,<inline asm>:1:2: error: invalid register/token name
+i-loader-20261005/12359-entry.json,0,json,relocate_vma_down.arguments.length,2
+i-loader-20261005/12359-entry.json,0,json,relocate_vma_down.arguments[0],ptr
+i-loader-20261005/12359-entry.json,0,json,relocate_vma_down.arguments[1],i64
+i-loader-20261005/12359-entry.json,0,json,relocate_vma_down.btf_func,43391
+i-loader-20261005/12359-entry.json,0,json,relocate_vma_down.btf_proto,21318
+i-loader-20261005/12359-entry.json,0,json,relocate_vma_down.entry,ebpfos_function_entry
+i-loader-20261005/12359-entry.json,0,json,relocate_vma_down.entry_calling_convention,0
+i-loader-20261005/12359-entry.json,0,json,relocate_vma_down.result,i32
+i-loader-20261005/12359-entry.json,0,json,relocate_vma_down.source_calling_convention,0
+i-loader-20261005/11373-program-entry.json,0,json,shmem_parse_one.argument_words,2
+i-loader-20261005/11373-program-entry.json,0,json,shmem_parse_one.attach_btf_id,44679
+i-loader-20261005/11373-program-entry.json,0,json,shmem_parse_one.entry,ebpfos_program
+i-loader-20261005/11373-program-entry.json,0,json,shmem_parse_one.entry_mode,typed-export
+i-loader-20261005/11373-program-entry.json,0,json,shmem_parse_one.expected_attach_type,24
+i-loader-20261005/11373-program-entry.json,0,json,shmem_parse_one.program_type,26
+i-loader-20261005/11373-program-entry.json,0,json,shmem_parse_one.source,shmem_parse_one
+i-loader-20261005/11373-program-entry.json,0,json,shmem_parse_one.typed_entry,ebpfos_function_entry
+i-loader-20261005/2934-entry.json,0,json,do_group_exit.arguments.length,1
+i-loader-20261005/2934-entry.json,0,json,do_group_exit.arguments[0],i32
+i-loader-20261005/2934-entry.json,0,json,do_group_exit.btf_func,33752
+i-loader-20261005/2934-entry.json,0,json,do_group_exit.btf_proto,17816
+i-loader-20261005/2934-entry.json,0,json,do_group_exit.entry,ebpfos_function_entry
+i-loader-20261005/2934-entry.json,0,json,do_group_exit.entry_calling_convention,0
+i-loader-20261005/2934-entry.json,0,json,do_group_exit.result,void
+i-loader-20261005/2934-entry.json,0,json,do_group_exit.source_calling_convention,0
+i-loader-20261005/4511-program-entry.json,0,json,pick_next_entity.argument_words,3
+i-loader-20261005/4511-program-entry.json,0,json,pick_next_entity.attach_btf_id,41434
+i-loader-20261005/4511-program-entry.json,0,json,pick_next_entity.entry,ebpfos_program
+i-loader-20261005/4511-program-entry.json,0,json,pick_next_entity.entry_mode,typed-export
+i-loader-20261005/4511-program-entry.json,0,json,pick_next_entity.expected_attach_type,24
+i-loader-20261005/4511-program-entry.json,0,json,pick_next_entity.program_type,26
+i-loader-20261005/4511-program-entry.json,0,json,pick_next_entity.source,pick_next_entity
+i-loader-20261005/4511-program-entry.json,0,json,pick_next_entity.typed_entry,ebpfos_function_entry
+i-loader-20261005/14751-program-entry.json,0,json,kernfs_iop_permission.argument_words,3
+i-loader-20261005/14751-program-entry.json,0,json,kernfs_iop_permission.attach_btf_id,38157
+i-loader-20261005/14751-program-entry.json,0,json,kernfs_iop_permission.entry,ebpfos_program
+i-loader-20261005/14751-program-entry.json,0,json,kernfs_iop_permission.entry_mode,typed-export
+i-loader-20261005/14751-program-entry.json,0,json,kernfs_iop_permission.expected_attach_type,24
+i-loader-20261005/14751-program-entry.json,0,json,kernfs_iop_permission.program_type,26
+i-loader-20261005/14751-program-entry.json,0,json,kernfs_iop_permission.source,kernfs_iop_permission
+i-loader-20261005/14751-program-entry.json,0,json,kernfs_iop_permission.typed_entry,ebpfos_function_entry
+i-loader-20261005/11824-program-entry.json,0,json,is_valid_gup_args.argument_words,4
+i-loader-20261005/11824-program-entry.json,0,json,is_valid_gup_args.attach_btf_id,37926
+i-loader-20261005/11824-program-entry.json,0,json,is_valid_gup_args.entry,ebpfos_program
+i-loader-20261005/11824-program-entry.json,0,json,is_valid_gup_args.entry_mode,typed-export
+i-loader-20261005/11824-program-entry.json,0,json,is_valid_gup_args.expected_attach_type,24
+i-loader-20261005/11824-program-entry.json,0,json,is_valid_gup_args.program_type,26
+i-loader-20261005/11824-program-entry.json,0,json,is_valid_gup_args.source,is_valid_gup_args
+i-loader-20261005/11824-program-entry.json,0,json,is_valid_gup_args.typed_entry,ebpfos_function_entry
+i-loader-20261005/14801-program-entry.json,0,json,kernfs_dop_revalidate.argument_words,4
+i-loader-20261005/14801-program-entry.json,0,json,kernfs_dop_revalidate.attach_btf_id,38116
+i-loader-20261005/14801-program-entry.json,0,json,kernfs_dop_revalidate.entry,ebpfos_program
+i-loader-20261005/14801-program-entry.json,0,json,kernfs_dop_revalidate.entry_mode,typed-export
+i-loader-20261005/14801-program-entry.json,0,json,kernfs_dop_revalidate.expected_attach_type,24
+i-loader-20261005/14801-program-entry.json,0,json,kernfs_dop_revalidate.program_type,26
+i-loader-20261005/14801-program-entry.json,0,json,kernfs_dop_revalidate.source,kernfs_dop_revalidate
+i-loader-20261005/14801-program-entry.json,0,json,kernfs_dop_revalidate.typed_entry,ebpfos_function_entry
+i-loader-20261005/2721-entry.json,0,json,put_task_stack.arguments.length,1
+i-loader-20261005/2721-entry.json,0,json,put_task_stack.arguments[0],ptr
+i-loader-20261005/2721-entry.json,0,json,put_task_stack.btf_func,42645
+i-loader-20261005/2721-entry.json,0,json,put_task_stack.btf_proto,14216
+i-loader-20261005/2721-entry.json,0,json,put_task_stack.entry,ebpfos_function_entry
+i-loader-20261005/2721-entry.json,0,json,put_task_stack.entry_calling_convention,0
+i-loader-20261005/2721-entry.json,0,json,put_task_stack.result,void
+i-loader-20261005/2721-entry.json,0,json,put_task_stack.source_calling_convention,0
+i-loader-20261005/17539-entry.json,0,json,tty_update_time.arguments.length,2
+i-loader-20261005/17539-entry.json,0,json,tty_update_time.arguments[0],ptr
+i-loader-20261005/17539-entry.json,0,json,tty_update_time.arguments[1],i1
+i-loader-20261005/17539-entry.json,0,json,tty_update_time.btf_func,47909
+i-loader-20261005/17539-entry.json,0,json,tty_update_time.btf_proto,22610
+i-loader-20261005/17539-entry.json,0,json,tty_update_time.entry,ebpfos_function_entry
+i-loader-20261005/17539-entry.json,0,json,tty_update_time.entry_calling_convention,0
+i-loader-20261005/17539-entry.json,0,json,tty_update_time.result,void
+i-loader-20261005/17539-entry.json,0,json,tty_update_time.source_calling_convention,8
+i-loader-20261005/13383-codegen.log.gz,1,observation,text,"error: <unknown>:0:0: in function ebpfos_function_entry { i64, i64 } (ptr, i64, i64): aggregate returns are not supported"
+i-loader-20261005/13383-codegen.log.gz,3,observation,text,"error: kernel-src/fs/inode.c:2773:0: in function ebpfos_function_entry { i64, i64 } (ptr, i64, i64): aggregate returns are not supported"
+i-loader-20261005/13383-codegen.log.gz,5,observation,text,error: kernel-src/fs/inode.c:2773:0: in function ebpfos_program i32 (ptr): only small returns supported
+i-loader-20261005/13438-entry.json,0,json,get_next_ino.arguments.length,0
+i-loader-20261005/13438-entry.json,0,json,get_next_ino.btf_func,36112
+i-loader-20261005/13438-entry.json,0,json,get_next_ino.btf_proto,2259
+i-loader-20261005/13438-entry.json,0,json,get_next_ino.entry,ebpfos_function_entry
+i-loader-20261005/13438-entry.json,0,json,get_next_ino.entry_calling_convention,0
+i-loader-20261005/13438-entry.json,0,json,get_next_ino.result,i32
+i-loader-20261005/13438-entry.json,0,json,get_next_ino.source_calling_convention,0
+i-loader-20261005/14505-codegen.log.gz,1,observation,text,error: couldn't allocate output register for constraint '{cx}' at line 5089044
+i-loader-20261005/14505-codegen.log.gz,2,observation,text,LLVM ERROR: Named registers not implemented for this target
+i-loader-20261005/14505-codegen.log.gz,5,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/i-indirect/entry-preserved-cohort/functions/14505/8.bc -o /workspaces/repository/.build/i-indirect/entry-preserved-cohort/objects/14505.o
+i-loader-20261005/14505-codegen.log.gz,5,field,mtriple,bpf
+i-loader-20261005/14505-codegen.log.gz,5,field,mcpu,v3
+i-loader-20261005/14505-codegen.log.gz,5,field,filetype,obj
+i-loader-20261005/14505-codegen.log.gz,6,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/.build/i-indirect/entry-preserved-cohort/functions/14505/8.bc'.
+i-loader-20261005/14505-codegen.log.gz,7,observation,text,2.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@proc_pid_readlink'
+i-loader-20261005/2731-codegen.log.gz,1,observation,text,error: kernel-src/kernel/fork.c:1170:2: in function mm_alloc void (ptr): A call to built-in function 'memset' is not supported.
+i-loader-20261005/12624-entry.json,0,json,kvfree_rcu_cb.arguments.length,1
+i-loader-20261005/12624-entry.json,0,json,kvfree_rcu_cb.arguments[0],ptr
+i-loader-20261005/12624-entry.json,0,json,kvfree_rcu_cb.btf_func,38592
+i-loader-20261005/12624-entry.json,0,json,kvfree_rcu_cb.btf_proto,13577
+i-loader-20261005/12624-entry.json,0,json,kvfree_rcu_cb.entry,ebpfos_function_entry
+i-loader-20261005/12624-entry.json,0,json,kvfree_rcu_cb.entry_calling_convention,0
+i-loader-20261005/12624-entry.json,0,json,kvfree_rcu_cb.result,void
+i-loader-20261005/12624-entry.json,0,json,kvfree_rcu_cb.source_calling_convention,0
+i-loader-20261005/4303-program-entry.json,0,json,update_rq_clock.argument_words,1
+i-loader-20261005/4303-program-entry.json,0,json,update_rq_clock.attach_btf_id,48272
+i-loader-20261005/4303-program-entry.json,0,json,update_rq_clock.entry,ebpfos_program
+i-loader-20261005/4303-program-entry.json,0,json,update_rq_clock.entry_mode,typed-export
+i-loader-20261005/4303-program-entry.json,0,json,update_rq_clock.expected_attach_type,24
+i-loader-20261005/4303-program-entry.json,0,json,update_rq_clock.program_type,26
+i-loader-20261005/4303-program-entry.json,0,json,update_rq_clock.source,update_rq_clock
+i-loader-20261005/4303-program-entry.json,0,json,update_rq_clock.typed_entry,ebpfos_function_entry
+i-loader-20261005/2080-program-entry.json,0,json,native_smp_send_reschedule.argument_words,1
+i-loader-20261005/2080-program-entry.json,0,json,native_smp_send_reschedule.attach_btf_id,39789
+i-loader-20261005/2080-program-entry.json,0,json,native_smp_send_reschedule.entry,ebpfos_program
+i-loader-20261005/2080-program-entry.json,0,json,native_smp_send_reschedule.entry_mode,typed-export
+i-loader-20261005/2080-program-entry.json,0,json,native_smp_send_reschedule.expected_attach_type,24
+i-loader-20261005/2080-program-entry.json,0,json,native_smp_send_reschedule.program_type,26
+i-loader-20261005/2080-program-entry.json,0,json,native_smp_send_reschedule.source,native_smp_send_reschedule
+i-loader-20261005/2080-program-entry.json,0,json,native_smp_send_reschedule.typed_entry,ebpfos_function_entry
+i-loader-20261005/6731-entry.json,0,json,__smp_call_single_queue.arguments.length,2
+i-loader-20261005/6731-entry.json,0,json,__smp_call_single_queue.arguments[0],i32
+i-loader-20261005/6731-entry.json,0,json,__smp_call_single_queue.arguments[1],ptr
+i-loader-20261005/6731-entry.json,0,json,__smp_call_single_queue.btf_func,25515
+i-loader-20261005/6731-entry.json,0,json,__smp_call_single_queue.btf_proto,14322
+i-loader-20261005/6731-entry.json,0,json,__smp_call_single_queue.entry,ebpfos_function_entry
+i-loader-20261005/6731-entry.json,0,json,__smp_call_single_queue.entry_calling_convention,0
+i-loader-20261005/6731-entry.json,0,json,__smp_call_single_queue.result,void
+i-loader-20261005/6731-entry.json,0,json,__smp_call_single_queue.source_calling_convention,0
+i-loader-20261005/11890-program-entry.json,0,json,__zap_vma_range.argument_words,5
+i-loader-20261005/11890-program-entry.json,0,json,__zap_vma_range.attach_btf_id,26498
+i-loader-20261005/11890-program-entry.json,0,json,__zap_vma_range.entry,ebpfos_program
+i-loader-20261005/11890-program-entry.json,0,json,__zap_vma_range.entry_mode,typed-export
+i-loader-20261005/11890-program-entry.json,0,json,__zap_vma_range.expected_attach_type,24
+i-loader-20261005/11890-program-entry.json,0,json,__zap_vma_range.program_type,26
+i-loader-20261005/11890-program-entry.json,0,json,__zap_vma_range.source,__zap_vma_range
+i-loader-20261005/11890-program-entry.json,0,json,__zap_vma_range.typed_entry,ebpfos_function_entry
+i-loader-20261005/10589-entry.json,0,json,perf_event_exit_task_context.arguments.length,2
+i-loader-20261005/10589-entry.json,0,json,perf_event_exit_task_context.arguments[0],ptr
+i-loader-20261005/10589-entry.json,0,json,perf_event_exit_task_context.arguments[1],i1
+i-loader-20261005/10589-entry.json,0,json,perf_event_exit_task_context.btf_func,40908
+i-loader-20261005/10589-entry.json,0,json,perf_event_exit_task_context.btf_proto,20526
+i-loader-20261005/10589-entry.json,0,json,perf_event_exit_task_context.entry,ebpfos_function_entry
+i-loader-20261005/10589-entry.json,0,json,perf_event_exit_task_context.entry_calling_convention,0
+i-loader-20261005/10589-entry.json,0,json,perf_event_exit_task_context.result,void
+i-loader-20261005/10589-entry.json,0,json,perf_event_exit_task_context.source_calling_convention,8
+i-loader-20261005/4461-entry.json,0,json,wakeup_preempt_fair.arguments.length,3
+i-loader-20261005/4461-entry.json,0,json,wakeup_preempt_fair.arguments[0],ptr
+i-loader-20261005/4461-entry.json,0,json,wakeup_preempt_fair.arguments[1],ptr
+i-loader-20261005/4461-entry.json,0,json,wakeup_preempt_fair.arguments[2],i32
+i-loader-20261005/4461-entry.json,0,json,wakeup_preempt_fair.btf_func,49090
+i-loader-20261005/4461-entry.json,0,json,wakeup_preempt_fair.btf_proto,23017
+i-loader-20261005/4461-entry.json,0,json,wakeup_preempt_fair.entry,ebpfos_function_entry
+i-loader-20261005/4461-entry.json,0,json,wakeup_preempt_fair.entry_calling_convention,0
+i-loader-20261005/4461-entry.json,0,json,wakeup_preempt_fair.result,void
+i-loader-20261005/4461-entry.json,0,json,wakeup_preempt_fair.source_calling_convention,0
+i-loader-20261005/13525-program-entry.json,0,json,exit_files.argument_words,1
+i-loader-20261005/13525-program-entry.json,0,json,exit_files.attach_btf_id,34714
+i-loader-20261005/13525-program-entry.json,0,json,exit_files.entry,ebpfos_program
+i-loader-20261005/13525-program-entry.json,0,json,exit_files.entry_mode,typed-export
+i-loader-20261005/13525-program-entry.json,0,json,exit_files.expected_attach_type,24
+i-loader-20261005/13525-program-entry.json,0,json,exit_files.program_type,26
+i-loader-20261005/13525-program-entry.json,0,json,exit_files.source,exit_files
+i-loader-20261005/13525-program-entry.json,0,json,exit_files.typed_entry,ebpfos_function_entry
+i-loader-20261005/3542-entry.json,0,json,pid_vnr.arguments.length,1
+i-loader-20261005/3542-entry.json,0,json,pid_vnr.arguments[0],ptr
+i-loader-20261005/3542-entry.json,0,json,pid_vnr.btf_func,41464
+i-loader-20261005/3542-entry.json,0,json,pid_vnr.btf_proto,20654
+i-loader-20261005/3542-entry.json,0,json,pid_vnr.entry,ebpfos_function_entry
+i-loader-20261005/3542-entry.json,0,json,pid_vnr.entry_calling_convention,0
+i-loader-20261005/3542-entry.json,0,json,pid_vnr.result,i32
+i-loader-20261005/3542-entry.json,0,json,pid_vnr.source_calling_convention,0
+i-loader-20261005/13081-entry.json,0,json,pick_link.arguments.length,4
+i-loader-20261005/13081-entry.json,0,json,pick_link.arguments[0],ptr
+i-loader-20261005/13081-entry.json,0,json,pick_link.arguments[1],ptr
+i-loader-20261005/13081-entry.json,0,json,pick_link.arguments[2],ptr
+i-loader-20261005/13081-entry.json,0,json,pick_link.arguments[3],i32
+i-loader-20261005/13081-entry.json,0,json,pick_link.btf_func,41433
+i-loader-20261005/13081-entry.json,0,json,pick_link.btf_proto,20642
+i-loader-20261005/13081-entry.json,0,json,pick_link.entry,ebpfos_function_entry
+i-loader-20261005/13081-entry.json,0,json,pick_link.entry_calling_convention,0
+i-loader-20261005/13081-entry.json,0,json,pick_link.result,ptr
+i-loader-20261005/13081-entry.json,0,json,pick_link.source_calling_convention,8
+i-loader-20261005/10526-codegen.log.gz,3,repeated_observation,occurrences,2
+i-loader-20261005/10526-codegen.log.gz,3,repeated_observation,last_source_line,7
+i-loader-20261005/10526-codegen.log.gz,1,observation,text,"error: kernel-src/kernel/events/internal.h:182:2: in function perf_event_exit_event void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported."
+i-loader-20261005/10526-codegen.log.gz,3,observation,text,<inline asm>:1:2: error: invalid register/token name
+i-loader-20261005/12122-program-entry.json,0,json,__pte_offset_map.argument_words,3
+i-loader-20261005/12122-program-entry.json,0,json,__pte_offset_map.attach_btf_id,25369
+i-loader-20261005/12122-program-entry.json,0,json,__pte_offset_map.entry,ebpfos_program
+i-loader-20261005/12122-program-entry.json,0,json,__pte_offset_map.entry_mode,typed-export
+i-loader-20261005/12122-program-entry.json,0,json,__pte_offset_map.expected_attach_type,24
+i-loader-20261005/12122-program-entry.json,0,json,__pte_offset_map.program_type,26
+i-loader-20261005/12122-program-entry.json,0,json,__pte_offset_map.source,__pte_offset_map
+i-loader-20261005/12122-program-entry.json,0,json,__pte_offset_map.typed_entry,ebpfos_function_entry
+i-loader-20261005/13115-program-entry.json,0,json,lookup_one_qstr_excl.argument_words,3
+i-loader-20261005/13115-program-entry.json,0,json,lookup_one_qstr_excl.attach_btf_id,38890
+i-loader-20261005/13115-program-entry.json,0,json,lookup_one_qstr_excl.entry,ebpfos_program
+i-loader-20261005/13115-program-entry.json,0,json,lookup_one_qstr_excl.entry_mode,typed-export
+i-loader-20261005/13115-program-entry.json,0,json,lookup_one_qstr_excl.expected_attach_type,24
+i-loader-20261005/13115-program-entry.json,0,json,lookup_one_qstr_excl.program_type,26
+i-loader-20261005/13115-program-entry.json,0,json,lookup_one_qstr_excl.source,lookup_one_qstr_excl
+i-loader-20261005/13115-program-entry.json,0,json,lookup_one_qstr_excl.typed_entry,ebpfos_function_entry
+i-loader-20261005/11776-program-entry.json,0,json,__anon_vma_interval_tree_augment_rotate.argument_words,2
+i-loader-20261005/11776-program-entry.json,0,json,__anon_vma_interval_tree_augment_rotate.attach_btf_id,23556
+i-loader-20261005/11776-program-entry.json,0,json,__anon_vma_interval_tree_augment_rotate.entry,ebpfos_program
+i-loader-20261005/11776-program-entry.json,0,json,__anon_vma_interval_tree_augment_rotate.entry_mode,typed-export
+i-loader-20261005/11776-program-entry.json,0,json,__anon_vma_interval_tree_augment_rotate.expected_attach_type,24
+i-loader-20261005/11776-program-entry.json,0,json,__anon_vma_interval_tree_augment_rotate.program_type,26
+i-loader-20261005/11776-program-entry.json,0,json,__anon_vma_interval_tree_augment_rotate.source,__anon_vma_interval_tree_augment_rotate
+i-loader-20261005/11776-program-entry.json,0,json,__anon_vma_interval_tree_augment_rotate.typed_entry,ebpfos_function_entry
+i-loader-20261005/4094-entry.json,0,json,do_dec_rlimit_put_ucounts.arguments.length,3
+i-loader-20261005/4094-entry.json,0,json,do_dec_rlimit_put_ucounts.arguments[0],ptr
+i-loader-20261005/4094-entry.json,0,json,do_dec_rlimit_put_ucounts.arguments[1],ptr
+i-loader-20261005/4094-entry.json,0,json,do_dec_rlimit_put_ucounts.arguments[2],i32
+i-loader-20261005/4094-entry.json,0,json,do_dec_rlimit_put_ucounts.btf_func,33727
+i-loader-20261005/4094-entry.json,0,json,do_dec_rlimit_put_ucounts.btf_proto,17794
+i-loader-20261005/4094-entry.json,0,json,do_dec_rlimit_put_ucounts.entry,ebpfos_function_entry
+i-loader-20261005/4094-entry.json,0,json,do_dec_rlimit_put_ucounts.entry_calling_convention,0
+i-loader-20261005/4094-entry.json,0,json,do_dec_rlimit_put_ucounts.result,void
+i-loader-20261005/4094-entry.json,0,json,do_dec_rlimit_put_ucounts.source_calling_convention,8
+i-loader-20261005/13290-program-entry.json,0,json,d_flags_for_inode.argument_words,1
+i-loader-20261005/13290-program-entry.json,0,json,d_flags_for_inode.attach_btf_id,32949
+i-loader-20261005/13290-program-entry.json,0,json,d_flags_for_inode.entry,ebpfos_program
+i-loader-20261005/13290-program-entry.json,0,json,d_flags_for_inode.entry_mode,typed-export
+i-loader-20261005/13290-program-entry.json,0,json,d_flags_for_inode.expected_attach_type,24
+i-loader-20261005/13290-program-entry.json,0,json,d_flags_for_inode.program_type,26
+i-loader-20261005/13290-program-entry.json,0,json,d_flags_for_inode.source,d_flags_for_inode
+i-loader-20261005/13290-program-entry.json,0,json,d_flags_for_inode.typed_entry,ebpfos_function_entry
+i-loader-20261005/11640-program-entry.json,0,json,pcpu_block_update_hint_alloc.argument_words,3
+i-loader-20261005/11640-program-entry.json,0,json,pcpu_block_update_hint_alloc.attach_btf_id,40522
+i-loader-20261005/11640-program-entry.json,0,json,pcpu_block_update_hint_alloc.entry,ebpfos_program
+i-loader-20261005/11640-program-entry.json,0,json,pcpu_block_update_hint_alloc.entry_mode,typed-export
+i-loader-20261005/11640-program-entry.json,0,json,pcpu_block_update_hint_alloc.expected_attach_type,24
+i-loader-20261005/11640-program-entry.json,0,json,pcpu_block_update_hint_alloc.program_type,26
+i-loader-20261005/11640-program-entry.json,0,json,pcpu_block_update_hint_alloc.source,pcpu_block_update_hint_alloc
+i-loader-20261005/11640-program-entry.json,0,json,pcpu_block_update_hint_alloc.typed_entry,ebpfos_function_entry
+i-loader-20261005/6624-entry.json,0,json,update_vsyscall.arguments.length,1
+i-loader-20261005/6624-entry.json,0,json,update_vsyscall.arguments[0],ptr
+i-loader-20261005/6624-entry.json,0,json,update_vsyscall.btf_func,48287
+i-loader-20261005/6624-entry.json,0,json,update_vsyscall.btf_proto,22260
+i-loader-20261005/6624-entry.json,0,json,update_vsyscall.entry,ebpfos_function_entry
+i-loader-20261005/6624-entry.json,0,json,update_vsyscall.entry_calling_convention,0
+i-loader-20261005/6624-entry.json,0,json,update_vsyscall.result,void
+i-loader-20261005/6624-entry.json,0,json,update_vsyscall.source_calling_convention,0
+i-loader-20261005/12024-program-entry.json,0,json,vm_unmapped_area.argument_words,1
+i-loader-20261005/12024-program-entry.json,0,json,vm_unmapped_area.attach_btf_id,48816
+i-loader-20261005/12024-program-entry.json,0,json,vm_unmapped_area.entry,ebpfos_program
+i-loader-20261005/12024-program-entry.json,0,json,vm_unmapped_area.entry_mode,typed-export
+i-loader-20261005/12024-program-entry.json,0,json,vm_unmapped_area.expected_attach_type,24
+i-loader-20261005/12024-program-entry.json,0,json,vm_unmapped_area.program_type,26
+i-loader-20261005/12024-program-entry.json,0,json,vm_unmapped_area.source,vm_unmapped_area
+i-loader-20261005/12024-program-entry.json,0,json,vm_unmapped_area.typed_entry,ebpfos_function_entry
+i-loader-20261005/12800-entry.json,0,json,ksys_write.arguments.length,3
+i-loader-20261005/12800-entry.json,0,json,ksys_write.arguments[0],i32
+i-loader-20261005/12800-entry.json,0,json,ksys_write.arguments[1],ptr
+i-loader-20261005/12800-entry.json,0,json,ksys_write.arguments[2],i64
+i-loader-20261005/12800-entry.json,0,json,ksys_write.btf_func,38494
+i-loader-20261005/12800-entry.json,0,json,ksys_write.btf_proto,19778
+i-loader-20261005/12800-entry.json,0,json,ksys_write.entry,ebpfos_function_entry
+i-loader-20261005/12800-entry.json,0,json,ksys_write.entry_calling_convention,0
+i-loader-20261005/12800-entry.json,0,json,ksys_write.result,i64
+i-loader-20261005/12800-entry.json,0,json,ksys_write.source_calling_convention,0
+i-loader-20261005/2749-codegen.log.gz,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 1536 <MCOperand Reg:2> <MCOperand Reg:10> <MCOperand Imm:0>>
+i-loader-20261005/2749-codegen.log.gz,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/i-indirect/entry-preserved-cohort/functions/2749/8.bc -o /workspaces/repository/.build/i-indirect/entry-preserved-cohort/objects/2749.o
+i-loader-20261005/2749-codegen.log.gz,4,field,mtriple,bpf
+i-loader-20261005/2749-codegen.log.gz,4,field,mcpu,v3
+i-loader-20261005/2749-codegen.log.gz,4,field,filetype,obj
+i-loader-20261005/2749-codegen.log.gz,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/.build/i-indirect/entry-preserved-cohort/functions/2749/8.bc'.
+i-loader-20261005/2749-codegen.log.gz,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@copy_mm'
+i-loader-20261005/2139-entry.json,0,json,apic_ack_edge.arguments.length,1
+i-loader-20261005/2139-entry.json,0,json,apic_ack_edge.arguments[0],ptr
+i-loader-20261005/2139-entry.json,0,json,apic_ack_edge.btf_func,28850
+i-loader-20261005/2139-entry.json,0,json,apic_ack_edge.btf_proto,15851
+i-loader-20261005/2139-entry.json,0,json,apic_ack_edge.entry,ebpfos_function_entry
+i-loader-20261005/2139-entry.json,0,json,apic_ack_edge.entry_calling_convention,0
+i-loader-20261005/2139-entry.json,0,json,apic_ack_edge.result,void
+i-loader-20261005/2139-entry.json,0,json,apic_ack_edge.source_calling_convention,0
+i-loader-20261005/12245-codegen.log.gz,1,observation,text,"error: <unknown>:0:0: in function ebpfos_function_entry ptr (i64, i64, i64, i64, i32, i32, i64, ptr): stack arguments are not supported"
+i-loader-20261005/12245-codegen.log.gz,3,observation,text,"error: kernel-src/mm/vmalloc.c:2023:0: in function ebpfos_program i32 (ptr): 0x58eebb9bdcd0: i64 = GlobalAddress<ptr @ebpfos_function_entry> 0, kernel-src/mm/vmalloc.c:2023 too many arguments"
+i-loader-20261005/12245-codegen.log.gz,5,observation,text,"error: kernel-src/include/trace/events/vmalloc.h:23:1: in function alloc_vmap_area void (ptr): 0x58eebb9bd640: i64 = GlobalAddress<ptr @__do_trace_alloc_vmap_area> 0, kernel-src/include/trace/events/vmalloc.h:23:1 @[ kernel-src/mm/vmalloc.c:2085:2 ] too many arguments"
+i-loader-20261005/12065-entry.json,0,json,tlb_flush_mmu.arguments.length,1
+i-loader-20261005/12065-entry.json,0,json,tlb_flush_mmu.arguments[0],ptr
+i-loader-20261005/12065-entry.json,0,json,tlb_flush_mmu.btf_func,46194
+i-loader-20261005/12065-entry.json,0,json,tlb_flush_mmu.btf_proto,22276
+i-loader-20261005/12065-entry.json,0,json,tlb_flush_mmu.entry,ebpfos_function_entry
+i-loader-20261005/12065-entry.json,0,json,tlb_flush_mmu.entry_calling_convention,0
+i-loader-20261005/12065-entry.json,0,json,tlb_flush_mmu.result,void
+i-loader-20261005/12065-entry.json,0,json,tlb_flush_mmu.source_calling_convention,0
+i-loader-20261005/10720-program-entry.json,0,json,uprobe_free_utask.argument_words,1
+i-loader-20261005/10720-program-entry.json,0,json,uprobe_free_utask.attach_btf_id,48311
+i-loader-20261005/10720-program-entry.json,0,json,uprobe_free_utask.entry,ebpfos_program
+i-loader-20261005/10720-program-entry.json,0,json,uprobe_free_utask.entry_mode,typed-export
+i-loader-20261005/10720-program-entry.json,0,json,uprobe_free_utask.expected_attach_type,24
+i-loader-20261005/10720-program-entry.json,0,json,uprobe_free_utask.program_type,26
+i-loader-20261005/10720-program-entry.json,0,json,uprobe_free_utask.source,uprobe_free_utask
+i-loader-20261005/10720-program-entry.json,0,json,uprobe_free_utask.typed_entry,ebpfos_function_entry
+i-loader-20261005/12827-program-entry.json,0,json,____fput.argument_words,1
+i-loader-20261005/12827-program-entry.json,0,json,____fput.attach_btf_id,23506
+i-loader-20261005/12827-program-entry.json,0,json,____fput.entry,ebpfos_program
+i-loader-20261005/12827-program-entry.json,0,json,____fput.entry_mode,typed-export
+i-loader-20261005/12827-program-entry.json,0,json,____fput.expected_attach_type,24
+i-loader-20261005/12827-program-entry.json,0,json,____fput.program_type,26
+i-loader-20261005/12827-program-entry.json,0,json,____fput.source,____fput
+i-loader-20261005/12827-program-entry.json,0,json,____fput.typed_entry,ebpfos_function_entry
+i-loader-20261005/1344-program-entry.json,0,json,kernel_fpu_end.argument_words,0
+i-loader-20261005/1344-program-entry.json,0,json,kernel_fpu_end.attach_btf_id,38055
+i-loader-20261005/1344-program-entry.json,0,json,kernel_fpu_end.entry,ebpfos_program
+i-loader-20261005/1344-program-entry.json,0,json,kernel_fpu_end.entry_mode,typed-export
+i-loader-20261005/1344-program-entry.json,0,json,kernel_fpu_end.expected_attach_type,24
+i-loader-20261005/1344-program-entry.json,0,json,kernel_fpu_end.program_type,26
+i-loader-20261005/1344-program-entry.json,0,json,kernel_fpu_end.source,kernel_fpu_end
+i-loader-20261005/1344-program-entry.json,0,json,kernel_fpu_end.typed_entry,ebpfos_function_entry
+i-loader-20261005/1316-entry.json,0,json,arch_align_stack.arguments.length,1
+i-loader-20261005/1316-entry.json,0,json,arch_align_stack.arguments[0],i64
+i-loader-20261005/1316-entry.json,0,json,arch_align_stack.btf_func,28911
+i-loader-20261005/1316-entry.json,0,json,arch_align_stack.btf_proto,15879
+i-loader-20261005/1316-entry.json,0,json,arch_align_stack.entry,ebpfos_function_entry
+i-loader-20261005/1316-entry.json,0,json,arch_align_stack.entry_calling_convention,0
+i-loader-20261005/1316-entry.json,0,json,arch_align_stack.result,i64
+i-loader-20261005/1316-entry.json,0,json,arch_align_stack.source_calling_convention,0
+i-loader-20261005/11956-program-entry.json,0,json,unmap_vmas.argument_words,2
+i-loader-20261005/11956-program-entry.json,0,json,unmap_vmas.attach_btf_id,48126
+i-loader-20261005/11956-program-entry.json,0,json,unmap_vmas.entry,ebpfos_program
+i-loader-20261005/11956-program-entry.json,0,json,unmap_vmas.entry_mode,typed-export
+i-loader-20261005/11956-program-entry.json,0,json,unmap_vmas.expected_attach_type,24
+i-loader-20261005/11956-program-entry.json,0,json,unmap_vmas.program_type,26
+i-loader-20261005/11956-program-entry.json,0,json,unmap_vmas.source,unmap_vmas
+i-loader-20261005/11956-program-entry.json,0,json,unmap_vmas.typed_entry,ebpfos_function_entry
+i-loader-20261005/13471-codegen.log.gz,1,observation,text,"error: kernel-src/fs/attr.c:465:8: in function notify_change void (ptr, ptr, ptr, ptr, ptr): only small returns supported"
+i-loader-20261005/13471-codegen.log.gz,3,observation,text,"error: kernel-src/fs/attr.c:468:20: in function notify_change void (ptr, ptr, ptr, ptr, ptr): only small returns supported"
+i-loader-20261005/13471-codegen.log.gz,5,observation,text,"error: kernel-src/fs/attr.c:472:20: in function notify_change void (ptr, ptr, ptr, ptr, ptr): only small returns supported"
+i-loader-20261005/13471-codegen.log.gz,7,observation,text,"error: kernel-src/fs/attr.c:476:20: in function notify_change void (ptr, ptr, ptr, ptr, ptr): only small returns supported"
+i-loader-20261005/757-entry.json,0,json,x64_setup_rt_frame.arguments.length,2
+i-loader-20261005/757-entry.json,0,json,x64_setup_rt_frame.arguments[0],ptr
+i-loader-20261005/757-entry.json,0,json,x64_setup_rt_frame.arguments[1],ptr
+i-loader-20261005/757-entry.json,0,json,x64_setup_rt_frame.btf_func,49294
+i-loader-20261005/757-entry.json,0,json,x64_setup_rt_frame.btf_proto,23085
+i-loader-20261005/757-entry.json,0,json,x64_setup_rt_frame.entry,ebpfos_function_entry
+i-loader-20261005/757-entry.json,0,json,x64_setup_rt_frame.entry_calling_convention,0
+i-loader-20261005/757-entry.json,0,json,x64_setup_rt_frame.result,i32
+i-loader-20261005/757-entry.json,0,json,x64_setup_rt_frame.source_calling_convention,0
+i-loader-20261005/4382-entry.json,0,json,sched_ttwu_pending.arguments.length,1
+i-loader-20261005/4382-entry.json,0,json,sched_ttwu_pending.arguments[0],ptr
+i-loader-20261005/4382-entry.json,0,json,sched_ttwu_pending.btf_func,43983
+i-loader-20261005/4382-entry.json,0,json,sched_ttwu_pending.btf_proto,13270
+i-loader-20261005/4382-entry.json,0,json,sched_ttwu_pending.entry,ebpfos_function_entry
+i-loader-20261005/4382-entry.json,0,json,sched_ttwu_pending.entry_calling_convention,0
+i-loader-20261005/4382-entry.json,0,json,sched_ttwu_pending.result,void
+i-loader-20261005/4382-entry.json,0,json,sched_ttwu_pending.source_calling_convention,0
+i-loader-20261005/6310-entry.json,0,json,enqueue_timer.arguments.length,4
+i-loader-20261005/6310-entry.json,0,json,enqueue_timer.arguments[0],ptr
+i-loader-20261005/6310-entry.json,0,json,enqueue_timer.arguments[1],ptr
+i-loader-20261005/6310-entry.json,0,json,enqueue_timer.arguments[2],i32
+i-loader-20261005/6310-entry.json,0,json,enqueue_timer.arguments[3],i64
+i-loader-20261005/6310-entry.json,0,json,enqueue_timer.btf_func,34496
+i-loader-20261005/6310-entry.json,0,json,enqueue_timer.btf_proto,18121
+i-loader-20261005/6310-entry.json,0,json,enqueue_timer.entry,ebpfos_function_entry
+i-loader-20261005/6310-entry.json,0,json,enqueue_timer.entry_calling_convention,0
+i-loader-20261005/6310-entry.json,0,json,enqueue_timer.result,void
+i-loader-20261005/6310-entry.json,0,json,enqueue_timer.source_calling_convention,8
+i-loader-20261005/12356-entry.json,0,json,__vm_munmap.arguments.length,3
+i-loader-20261005/12356-entry.json,0,json,__vm_munmap.arguments[0],i64
+i-loader-20261005/12356-entry.json,0,json,__vm_munmap.arguments[1],i64
+i-loader-20261005/12356-entry.json,0,json,__vm_munmap.arguments[2],i1
+i-loader-20261005/12356-entry.json,0,json,__vm_munmap.btf_func,25991
+i-loader-20261005/12356-entry.json,0,json,__vm_munmap.btf_proto,14654
+i-loader-20261005/12356-entry.json,0,json,__vm_munmap.entry,ebpfos_function_entry
+i-loader-20261005/12356-entry.json,0,json,__vm_munmap.entry_calling_convention,0
+i-loader-20261005/12356-entry.json,0,json,__vm_munmap.result,i32
+i-loader-20261005/12356-entry.json,0,json,__vm_munmap.source_calling_convention,0
+i-loader-20261005/13039-entry.json,0,json,do_pipe2.arguments.length,2
+i-loader-20261005/13039-entry.json,0,json,do_pipe2.arguments[0],ptr
+i-loader-20261005/13039-entry.json,0,json,do_pipe2.arguments[1],i32
+i-loader-20261005/13039-entry.json,0,json,do_pipe2.btf_func,33798
+i-loader-20261005/13039-entry.json,0,json,do_pipe2.btf_proto,17845
+i-loader-20261005/13039-entry.json,0,json,do_pipe2.entry,ebpfos_function_entry
+i-loader-20261005/13039-entry.json,0,json,do_pipe2.entry_calling_convention,0
+i-loader-20261005/13039-entry.json,0,json,do_pipe2.result,i32
+i-loader-20261005/13039-entry.json,0,json,do_pipe2.source_calling_convention,8
+i-loader-20261005/3579-entry.json,0,json,task_work_add.arguments.length,3
+i-loader-20261005/3579-entry.json,0,json,task_work_add.arguments[0],ptr
+i-loader-20261005/3579-entry.json,0,json,task_work_add.arguments[1],ptr
+i-loader-20261005/3579-entry.json,0,json,task_work_add.arguments[2],i32
+i-loader-20261005/3579-entry.json,0,json,task_work_add.btf_func,45861
+i-loader-20261005/3579-entry.json,0,json,task_work_add.btf_proto,22192
+i-loader-20261005/3579-entry.json,0,json,task_work_add.entry,ebpfos_function_entry
+i-loader-20261005/3579-entry.json,0,json,task_work_add.entry_calling_convention,0
+i-loader-20261005/3579-entry.json,0,json,task_work_add.result,i32
+i-loader-20261005/3579-entry.json,0,json,task_work_add.source_calling_convention,0
+i-loader-20261005/10710-entry.json,0,json,uprobe_munmap.arguments.length,3
+i-loader-20261005/10710-entry.json,0,json,uprobe_munmap.arguments[0],ptr
+i-loader-20261005/10710-entry.json,0,json,uprobe_munmap.arguments[1],i64
+i-loader-20261005/10710-entry.json,0,json,uprobe_munmap.arguments[2],i64
+i-loader-20261005/10710-entry.json,0,json,uprobe_munmap.btf_func,48320
+i-loader-20261005/10710-entry.json,0,json,uprobe_munmap.btf_proto,22749
+i-loader-20261005/10710-entry.json,0,json,uprobe_munmap.entry,ebpfos_function_entry
+i-loader-20261005/10710-entry.json,0,json,uprobe_munmap.entry_calling_convention,0
+i-loader-20261005/10710-entry.json,0,json,uprobe_munmap.result,void
+i-loader-20261005/10710-entry.json,0,json,uprobe_munmap.source_calling_convention,0
+i-loader-20261005/12405-entry.json,0,json,free_tail_page_prepare.arguments.length,2
+i-loader-20261005/12405-entry.json,0,json,free_tail_page_prepare.arguments[0],ptr
+i-loader-20261005/12405-entry.json,0,json,free_tail_page_prepare.arguments[1],ptr
+i-loader-20261005/12405-entry.json,0,json,free_tail_page_prepare.btf_func,35489
+i-loader-20261005/12405-entry.json,0,json,free_tail_page_prepare.btf_proto,18547
+i-loader-20261005/12405-entry.json,0,json,free_tail_page_prepare.entry,ebpfos_function_entry
+i-loader-20261005/12405-entry.json,0,json,free_tail_page_prepare.entry_calling_convention,0
+i-loader-20261005/12405-entry.json,0,json,free_tail_page_prepare.result,i32
+i-loader-20261005/12405-entry.json,0,json,free_tail_page_prepare.source_calling_convention,8
+i-loader-20261005/14055-entry.json,0,json,inode_io_list_del.arguments.length,1
+i-loader-20261005/14055-entry.json,0,json,inode_io_list_del.arguments[0],ptr
+i-loader-20261005/14055-entry.json,0,json,inode_io_list_del.btf_func,37005
+i-loader-20261005/14055-entry.json,0,json,inode_io_list_del.btf_proto,13633
+i-loader-20261005/14055-entry.json,0,json,inode_io_list_del.entry,ebpfos_function_entry
+i-loader-20261005/14055-entry.json,0,json,inode_io_list_del.entry_calling_convention,0
+i-loader-20261005/14055-entry.json,0,json,inode_io_list_del.result,void
+i-loader-20261005/14055-entry.json,0,json,inode_io_list_del.source_calling_convention,0
+i-loader-20261005/4499-entry.json,0,json,choose_idle_cpu.arguments.length,2
+i-loader-20261005/4499-entry.json,0,json,choose_idle_cpu.arguments[0],i32
+i-loader-20261005/4499-entry.json,0,json,choose_idle_cpu.arguments[1],ptr
+i-loader-20261005/4499-entry.json,0,json,choose_idle_cpu.btf_func,31822
+i-loader-20261005/4499-entry.json,0,json,choose_idle_cpu.btf_proto,17051
+i-loader-20261005/4499-entry.json,0,json,choose_idle_cpu.entry,ebpfos_function_entry
+i-loader-20261005/4499-entry.json,0,json,choose_idle_cpu.entry_calling_convention,0
+i-loader-20261005/4499-entry.json,0,json,choose_idle_cpu.result,i32
+i-loader-20261005/4499-entry.json,0,json,choose_idle_cpu.source_calling_convention,8
+i-loader-20261005/13312-program-entry.json,0,json,d_make_persistent.argument_words,2
+i-loader-20261005/13312-program-entry.json,0,json,d_make_persistent.attach_btf_id,32958
+i-loader-20261005/13312-program-entry.json,0,json,d_make_persistent.entry,ebpfos_program
+i-loader-20261005/13312-program-entry.json,0,json,d_make_persistent.entry_mode,typed-export
+i-loader-20261005/13312-program-entry.json,0,json,d_make_persistent.expected_attach_type,24
+i-loader-20261005/13312-program-entry.json,0,json,d_make_persistent.program_type,26
+i-loader-20261005/13312-program-entry.json,0,json,d_make_persistent.source,d_make_persistent
+i-loader-20261005/13312-program-entry.json,0,json,d_make_persistent.typed_entry,ebpfos_function_entry
+i-loader-20261005/12573-entry.json,0,json,__free_slab.error,native_btf_function_count_0
+i-loader-20261005/12592-entry.json,0,json,kmem_cache_alloc_node_noprof.arguments.length,3
+i-loader-20261005/12592-entry.json,0,json,kmem_cache_alloc_node_noprof.arguments[0],ptr
+i-loader-20261005/12592-entry.json,0,json,kmem_cache_alloc_node_noprof.arguments[1],i32
+i-loader-20261005/12592-entry.json,0,json,kmem_cache_alloc_node_noprof.arguments[2],i32
+i-loader-20261005/12592-entry.json,0,json,kmem_cache_alloc_node_noprof.btf_func,38303
+i-loader-20261005/12592-entry.json,0,json,kmem_cache_alloc_node_noprof.btf_proto,19677
+i-loader-20261005/12592-entry.json,0,json,kmem_cache_alloc_node_noprof.entry,ebpfos_function_entry
+i-loader-20261005/12592-entry.json,0,json,kmem_cache_alloc_node_noprof.entry_calling_convention,0
+i-loader-20261005/12592-entry.json,0,json,kmem_cache_alloc_node_noprof.result,ptr
+i-loader-20261005/12592-entry.json,0,json,kmem_cache_alloc_node_noprof.source_calling_convention,0
+i-loader-20261005/14300-program-entry.json,0,json,pidfs_free_pid.argument_words,1
+i-loader-20261005/14300-program-entry.json,0,json,pidfs_free_pid.attach_btf_id,41488
+i-loader-20261005/14300-program-entry.json,0,json,pidfs_free_pid.entry,ebpfos_program
+i-loader-20261005/14300-program-entry.json,0,json,pidfs_free_pid.entry_mode,typed-export
+i-loader-20261005/14300-program-entry.json,0,json,pidfs_free_pid.expected_attach_type,24
+i-loader-20261005/14300-program-entry.json,0,json,pidfs_free_pid.program_type,26
+i-loader-20261005/14300-program-entry.json,0,json,pidfs_free_pid.source,pidfs_free_pid
+i-loader-20261005/14300-program-entry.json,0,json,pidfs_free_pid.typed_entry,ebpfos_function_entry
+i-loader-20261005/12049-entry.json,0,json,_install_special_mapping.arguments.length,5
+i-loader-20261005/12049-entry.json,0,json,_install_special_mapping.arguments[0],ptr
+i-loader-20261005/12049-entry.json,0,json,_install_special_mapping.arguments[1],i64
+i-loader-20261005/12049-entry.json,0,json,_install_special_mapping.arguments[2],i64
+i-loader-20261005/12049-entry.json,0,json,_install_special_mapping.arguments[3],i64
+i-loader-20261005/12049-entry.json,0,json,_install_special_mapping.arguments[4],ptr
+i-loader-20261005/12049-entry.json,0,json,_install_special_mapping.btf_func,26548
+i-loader-20261005/12049-entry.json,0,json,_install_special_mapping.btf_proto,14726
+i-loader-20261005/12049-entry.json,0,json,_install_special_mapping.entry,ebpfos_function_entry
+i-loader-20261005/12049-entry.json,0,json,_install_special_mapping.entry_calling_convention,0
+i-loader-20261005/12049-entry.json,0,json,_install_special_mapping.result,ptr
+i-loader-20261005/12049-entry.json,0,json,_install_special_mapping.source_calling_convention,0
+i-loader-20261005/5820-codegen.log.gz,1,repeated_observation,occurrences,2
+i-loader-20261005/5820-codegen.log.gz,1,repeated_observation,last_source_line,5
+i-loader-20261005/5820-codegen.log.gz,1,observation,text,<inline asm>:1:2: error: invalid register/token name
+i-loader-20261005/13467-program-entry.json,0,json,setattr_should_drop_sgid.argument_words,2
+i-loader-20261005/13467-program-entry.json,0,json,setattr_should_drop_sgid.attach_btf_id,44485
+i-loader-20261005/13467-program-entry.json,0,json,setattr_should_drop_sgid.entry,ebpfos_program
+i-loader-20261005/13467-program-entry.json,0,json,setattr_should_drop_sgid.entry_mode,typed-export
+i-loader-20261005/13467-program-entry.json,0,json,setattr_should_drop_sgid.expected_attach_type,24
+i-loader-20261005/13467-program-entry.json,0,json,setattr_should_drop_sgid.program_type,26
+i-loader-20261005/13467-program-entry.json,0,json,setattr_should_drop_sgid.source,setattr_should_drop_sgid
+i-loader-20261005/13467-program-entry.json,0,json,setattr_should_drop_sgid.typed_entry,ebpfos_function_entry
+i-loader-20261005/13664-entry.json,0,json,mount_too_revealing.arguments.length,2
+i-loader-20261005/13664-entry.json,0,json,mount_too_revealing.arguments[0],ptr
+i-loader-20261005/13664-entry.json,0,json,mount_too_revealing.arguments[1],ptr
+i-loader-20261005/13664-entry.json,0,json,mount_too_revealing.btf_func,39572
+i-loader-20261005/13664-entry.json,0,json,mount_too_revealing.btf_proto,20153
+i-loader-20261005/13664-entry.json,0,json,mount_too_revealing.entry,ebpfos_function_entry
+i-loader-20261005/13664-entry.json,0,json,mount_too_revealing.entry_calling_convention,0
+i-loader-20261005/13664-entry.json,0,json,mount_too_revealing.result,i1
+i-loader-20261005/13664-entry.json,0,json,mount_too_revealing.source_calling_convention,8
+i-loader-20261005/2738-codegen.log.gz,1,repeated_observation,occurrences,2
+i-loader-20261005/2738-codegen.log.gz,1,repeated_observation,last_source_line,5
+i-loader-20261005/2738-codegen.log.gz,1,observation,text,<inline asm>:1:2: error: invalid register/token name
+i-loader-20261005/2738-codegen.log.gz,9,observation,text,<inline asm>:1:5: error: invalid register/token name
+i-loader-20261005/2747-codegen.log.gz,1,observation,text,"error: kernel-src/kernel/fork.c:1667:2: in function copy_sighand void (i64, ptr, ptr): A call to built-in function 'memcpy' is not supported."
+i-loader-20261005/13525-entry.json,0,json,exit_files.arguments.length,1
+i-loader-20261005/13525-entry.json,0,json,exit_files.arguments[0],ptr
+i-loader-20261005/13525-entry.json,0,json,exit_files.btf_func,34714
+i-loader-20261005/13525-entry.json,0,json,exit_files.btf_proto,14216
+i-loader-20261005/13525-entry.json,0,json,exit_files.entry,ebpfos_function_entry
+i-loader-20261005/13525-entry.json,0,json,exit_files.entry_calling_convention,0
+i-loader-20261005/13525-entry.json,0,json,exit_files.result,void
+i-loader-20261005/13525-entry.json,0,json,exit_files.source_calling_convention,0
+i-loader-20261005/4607-program-entry.json,0,json,update_rt_rq_load_avg.argument_words,3
+i-loader-20261005/4607-program-entry.json,0,json,update_rt_rq_load_avg.attach_btf_id,48273
+i-loader-20261005/4607-program-entry.json,0,json,update_rt_rq_load_avg.entry,ebpfos_program
+i-loader-20261005/4607-program-entry.json,0,json,update_rt_rq_load_avg.entry_mode,typed-export
+i-loader-20261005/4607-program-entry.json,0,json,update_rt_rq_load_avg.expected_attach_type,24
+i-loader-20261005/4607-program-entry.json,0,json,update_rt_rq_load_avg.program_type,26
+i-loader-20261005/4607-program-entry.json,0,json,update_rt_rq_load_avg.source,update_rt_rq_load_avg
+i-loader-20261005/4607-program-entry.json,0,json,update_rt_rq_load_avg.typed_entry,ebpfos_function_entry
+i-loader-20261005/12022-entry.json,0,json,ksys_mmap_pgoff.arguments.length,6
+i-loader-20261005/12022-entry.json,0,json,ksys_mmap_pgoff.arguments[0],i64
+i-loader-20261005/12022-entry.json,0,json,ksys_mmap_pgoff.arguments[1],i64
+i-loader-20261005/12022-entry.json,0,json,ksys_mmap_pgoff.arguments[2],i64
+i-loader-20261005/12022-entry.json,0,json,ksys_mmap_pgoff.arguments[3],i64
+i-loader-20261005/12022-entry.json,0,json,ksys_mmap_pgoff.arguments[4],i64
+i-loader-20261005/12022-entry.json,0,json,ksys_mmap_pgoff.arguments[5],i64
+i-loader-20261005/12022-entry.json,0,json,ksys_mmap_pgoff.btf_func,38483
+i-loader-20261005/12022-entry.json,0,json,ksys_mmap_pgoff.btf_proto,19769
+i-loader-20261005/12022-entry.json,0,json,ksys_mmap_pgoff.entry,ebpfos_function_entry
+i-loader-20261005/12022-entry.json,0,json,ksys_mmap_pgoff.entry_calling_convention,0
+i-loader-20261005/12022-entry.json,0,json,ksys_mmap_pgoff.result,i64
+i-loader-20261005/12022-entry.json,0,json,ksys_mmap_pgoff.source_calling_convention,0
+i-loader-20261005/14166-entry.json,0,json,free_fs_struct.arguments.length,1
+i-loader-20261005/14166-entry.json,0,json,free_fs_struct.arguments[0],ptr
+i-loader-20261005/14166-entry.json,0,json,free_fs_struct.btf_func,35436
+i-loader-20261005/14166-entry.json,0,json,free_fs_struct.btf_proto,18512
+i-loader-20261005/14166-entry.json,0,json,free_fs_struct.entry,ebpfos_function_entry
+i-loader-20261005/14166-entry.json,0,json,free_fs_struct.entry_calling_convention,0
+i-loader-20261005/14166-entry.json,0,json,free_fs_struct.result,void
+i-loader-20261005/14166-entry.json,0,json,free_fs_struct.source_calling_convention,0
+i-loader-20261005/14030-entry.json,0,json,inode_wait_for_writeback.arguments.length,1
+i-loader-20261005/14030-entry.json,0,json,inode_wait_for_writeback.arguments[0],ptr
+i-loader-20261005/14030-entry.json,0,json,inode_wait_for_writeback.btf_func,37034
+i-loader-20261005/14030-entry.json,0,json,inode_wait_for_writeback.btf_proto,13633
+i-loader-20261005/14030-entry.json,0,json,inode_wait_for_writeback.entry,ebpfos_function_entry
+i-loader-20261005/14030-entry.json,0,json,inode_wait_for_writeback.entry_calling_convention,0
+i-loader-20261005/14030-entry.json,0,json,inode_wait_for_writeback.result,void
+i-loader-20261005/14030-entry.json,0,json,inode_wait_for_writeback.source_calling_convention,0

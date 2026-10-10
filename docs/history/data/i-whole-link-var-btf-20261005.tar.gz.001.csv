@@ -1,0 +1,106 @@
+member,line_in_preview,record,key,value
+i-whole-link-var-btf-20261005/identities.json,0,json,source_kernel,c775e673d54f00c2f58ebe32889e535c8271d96c
+i-whole-link-var-btf-20261005/identities.json,0,json,compiler,Ubuntu clang version 18.1.3 (1ubuntu1)
+i-whole-link-var-btf-20261005/identities.json,0,json,lld,Ubuntu LLD 18.1.3 (compatible with GNU linkers)
+i-whole-link-var-btf-20261005/identities.json,0,json,metadata_only,true
+i-whole-link-var-btf-20261005/identities.json,0,json,tools/componentizer/whole_kernel/native_var_debug.cpp,9510f5812f5cb0a8f82f41f750b46ab338f3d5f52c068131d644ba18465cbf47
+i-whole-link-var-btf-20261005/identities.json,0,json,tools/componentizer/whole_kernel/pahole-native-vars.patch,2fccb88bea52cac9954f3a223f437e638b9c891e527cef21a3a28be4442b60f4
+i-whole-link-var-btf-20261005/identities.json,0,json,.build/native-var-debug/native_var_debug.so,ccc95a5df48d0158362eb2e401265cb3f5d3a604eabc8f2ebba9add54685b466
+i-whole-link-var-btf-20261005/identities.json,0,json,.build/i-native-btf/link-image/native.btf,163444c1c5e6bf60f413ee1fcea879c308329c61013d940c46ff5178d7c0be26
+i-whole-link-var-btf-20261005/identities.json,0,json,/workspaces/canonical/20261005-c775e673d/image.bzImage,26ec2b3f54e3a471eeb53339e2a29062b49570fac1b91636c473a9adcc89068c
+i-whole-link-var-btf-20261005/kvm/console.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #15 SMP PREEMPT Mon Oct  5 15:02:55 UTC 2026"
+i-whole-link-var-btf-20261005/kvm/console.log,89,observation,text,"Unknown kernel command line parameters ""nokaslr"", will be passed to user space."
+i-whole-link-var-btf-20261005/kvm/console.log,167,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+i-whole-link-var-btf-20261005/kvm/console.log,169,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+i-whole-link-var-btf-20261005/kvm-final/console.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #15 SMP PREEMPT Mon Oct  5 15:02:55 UTC 2026"
+i-whole-link-var-btf-20261005/kvm-final/console.log,89,observation,text,"Unknown kernel command line parameters ""nokaslr"", will be passed to user space."
+i-whole-link-var-btf-20261005/kvm-final/console.log,167,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+i-whole-link-var-btf-20261005/kvm-final/console.log,169,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+i-whole-link-var-btf-20261005/native/control-vars.tsv,0,json,rows,9446
+i-whole-link-var-btf-20261005/native/control-vars.tsv,0,json,columns.length,3
+i-whole-link-var-btf-20261005/native/control-vars.tsv,0,json,columns[0],name
+i-whole-link-var-btf-20261005/native/control-vars.tsv,0,json,columns[1],id
+i-whole-link-var-btf-20261005/native/control-vars.tsv,0,json,columns[2],type
+i-whole-link-var-btf-20261005/native/control-vars.tsv,0,json,malformed_rows,0
+i-whole-link-var-btf-20261005/native/control-vars.tsv,0,json,header_recognized,true
+i-whole-link-var-btf-20261005/native/control-vars.tsv,0,json,schema_known,true
+i-whole-link-var-btf-20261005/native/control-vars.tsv,0,json,schema_source,named header
+i-whole-link-var-btf-20261005/native/control-vars.tsv,0,json,outcomes.length,0
+i-whole-link-var-btf-20261005/native/control-vars.tsv,0,json,small_rows.length,0
+i-whole-link-var-btf-20261005/native/coverage.json,0,json,control,9446
+i-whole-link-var-btf-20261005/native/coverage.json,0,json,debug,9451
+i-whole-link-var-btf-20261005/native/coverage.json,0,json,added.smpboot_control,1
+i-whole-link-var-btf-20261005/native/coverage.json,0,json,added.initial_code,1
+i-whole-link-var-btf-20261005/native/coverage.json,0,json,added.early_recursion_flag,1
+i-whole-link-var-btf-20261005/native/coverage.json,0,json,added.phys_base,1
+i-whole-link-var-btf-20261005/native/coverage.json,0,json,added.jiffies,1
+i-whole-link-var-btf-20261005/native/lto-command.json,0,json,.length,18
+i-whole-link-var-btf-20261005/native/lto-command.json,0,json,[0],/workspaces/repository/scripts/lld-native-vars.sh
+i-whole-link-var-btf-20261005/native/lto-command.json,0,json,[1],--threads=2
+i-whole-link-var-btf-20261005/native/lto-command.json,0,json,[2],-m
+i-whole-link-var-btf-20261005/native/lto-command.json,0,json,[3],elf_x86_64
+i-whole-link-var-btf-20261005/native/lto-command.json,0,json,[4],-mllvm
+i-whole-link-var-btf-20261005/native/lto-command.json,0,json,[5],-import-instr-limit=5
+i-whole-link-var-btf-20261005/native/lto-command.json,0,json,[6],-z
+i-whole-link-var-btf-20261005/native/lto-command.json,0,json,[7],noexecstack
+i-whole-link-var-btf-20261005/native/lto-command.json,0,json,[8],-r
+i-whole-link-var-btf-20261005/native/lto-command.json,0,json,[9],-o
+i-whole-link-var-btf-20261005/native/lto-command.json,0,json,[10],/workspaces/repository/.build/i-native-btf/link-image/native.o
+i-whole-link-var-btf-20261005/native/lto-command.json,0,json,[11],-T
+i-whole-link-var-btf-20261005/native/lto-command.json,0,json,[12],.tmp_initcalls.lds
+i-whole-link-var-btf-20261005/native/lto-command.json,0,json,[13],--whole-archive
+i-whole-link-var-btf-20261005/native/lto-command.json,0,json,[14],vmlinux.a
+i-whole-link-var-btf-20261005/native/lto-command.json,0,json,[15],--no-whole-archive
+i-whole-link-var-btf-20261005/native/lto-command.json,0,json,[16],--start-group
+i-whole-link-var-btf-20261005/native/lto-command.json,0,json,[17],--end-group
+i-whole-link-var-btf-20261005/native/native-command.json,0,json,.length,23
+i-whole-link-var-btf-20261005/native/native-command.json,0,json,[0],ld.lld
+i-whole-link-var-btf-20261005/native/native-command.json,0,json,[1],-m
+i-whole-link-var-btf-20261005/native/native-command.json,0,json,[2],elf_x86_64
+i-whole-link-var-btf-20261005/native/native-command.json,0,json,[3],-mllvm
+i-whole-link-var-btf-20261005/native/native-command.json,0,json,[4],-import-instr-limit=5
+i-whole-link-var-btf-20261005/native/native-command.json,0,json,[5],-z
+i-whole-link-var-btf-20261005/native/native-command.json,0,json,[6],noexecstack
+i-whole-link-var-btf-20261005/native/native-command.json,0,json,[7],-z
+i-whole-link-var-btf-20261005/native/native-command.json,0,json,[8],max-page-size=0x200000
+i-whole-link-var-btf-20261005/native/native-command.json,0,json,[9],--build-id=sha1
+i-whole-link-var-btf-20261005/native/native-command.json,0,json,[10],--orphan-handling=warn
+i-whole-link-var-btf-20261005/native/native-command.json,0,json,[11],--script=/workspaces/repository/.build/m2-canonical-de109/build/arch/x86/kernel/vmlinux.lds
+i-whole-link-var-btf-20261005/native/native-command.json,0,json,[12],-o
+i-whole-link-var-btf-20261005/native/native-command.json,0,json,[13],/workspaces/repository/.build/i-native-btf/link-image/native-debug-elf
+i-whole-link-var-btf-20261005/native/native-command.json,0,json,[14],--whole-archive
+i-whole-link-var-btf-20261005/native/native-command.json,0,json,[15],/workspaces/repository/.build/i-native-btf/link-image/native.o
+i-whole-link-var-btf-20261005/native/native-command.json,0,json,[16],.vmlinux.export.o
+i-whole-link-var-btf-20261005/native/native-command.json,0,json,[17],init/version-timestamp.o
+i-whole-link-var-btf-20261005/native/native-command.json,0,json,[18],--no-whole-archive
+i-whole-link-var-btf-20261005/native/native-command.json,0,json,[19],--start-group
+i-whole-link-var-btf-20261005/native/native-command.json,0,json,[20],--end-group
+i-whole-link-var-btf-20261005/native/native-command.json,0,json,[21],/workspaces/repository/.build/m2-canonical-de109/build/.tmp_vmlinux2.kallsyms.o
+i-whole-link-var-btf-20261005/native/native-command.json,0,json,[22],.tmp_vmlinux1.btf.o
+i-whole-link-var-btf-20261005/native/native-equivalence.json,0,json,text_sha256.control,29a9ec267e4ff25372e446f6407d02215ccbea98313aa0af2f30f3268860b857
+i-whole-link-var-btf-20261005/native/native-equivalence.json,0,json,text_sha256.debug,29a9ec267e4ff25372e446f6407d02215ccbea98313aa0af2f30f3268860b857
+i-whole-link-var-btf-20261005/native/native-equivalence.json,0,json,symbols_equal,true
+i-whole-link-var-btf-20261005/native/native-equivalence.json,0,json,note,Metadata diagnostic only; no new native image or provider execution.
+i-whole-link-var-btf-20261005/native/pahole.log,129,repeated_observation,occurrences,4
+i-whole-link-var-btf-20261005/native/pahole.log,129,repeated_observation,last_source_line,331
+i-whole-link-var-btf-20261005/native/pahole.log,130,repeated_observation,occurrences,4
+i-whole-link-var-btf-20261005/native/pahole.log,130,repeated_observation,last_source_line,332
+i-whole-link-var-btf-20261005/native/pahole.log,131,repeated_observation,occurrences,4
+i-whole-link-var-btf-20261005/native/pahole.log,131,repeated_observation,last_source_line,333
+i-whole-link-var-btf-20261005/native/pahole.log,132,repeated_observation,occurrences,4
+i-whole-link-var-btf-20261005/native/pahole.log,132,repeated_observation,last_source_line,334
+i-whole-link-var-btf-20261005/native/pahole.log,129,observation,text,Ignoring variable '__TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT': DWARF has no matching ELF storage
+i-whole-link-var-btf-20261005/native/pahole.log,130,observation,text,Ignoring variable 'TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT': DWARF has no matching ELF storage
+i-whole-link-var-btf-20261005/native/pahole.log,131,observation,text,Ignoring variable '__TRACE_SYSTEM____GFP_NOFAIL_BIT': DWARF has no matching ELF storage
+i-whole-link-var-btf-20261005/native/pahole.log,132,observation,text,Ignoring variable 'TRACE_SYSTEM____GFP_NOFAIL_BIT': DWARF has no matching ELF storage
+i-whole-link-var-btf-20261005/native/vars.tsv,0,json,rows,9451
+i-whole-link-var-btf-20261005/native/vars.tsv,0,json,columns.length,3
+i-whole-link-var-btf-20261005/native/vars.tsv,0,json,columns[0],name
+i-whole-link-var-btf-20261005/native/vars.tsv,0,json,columns[1],id
+i-whole-link-var-btf-20261005/native/vars.tsv,0,json,columns[2],type
+i-whole-link-var-btf-20261005/native/vars.tsv,0,json,malformed_rows,0
+i-whole-link-var-btf-20261005/native/vars.tsv,0,json,header_recognized,true
+i-whole-link-var-btf-20261005/native/vars.tsv,0,json,schema_known,true
+i-whole-link-var-btf-20261005/native/vars.tsv,0,json,schema_source,named header
+i-whole-link-var-btf-20261005/native/vars.tsv,0,json,outcomes.length,0
+i-whole-link-var-btf-20261005/native/vars.tsv,0,json,small_rows.length,0

@@ -1,0 +1,183 @@
+member,line_in_preview,record,key,value
+i-flexible-var-btf-20261005/added-variables.json,0,json,added.length,3
+i-flexible-var-btf-20261005/added-variables.json,0,json,added[0],bpf_empty_prog_array
+i-flexible-var-btf-20261005/added-variables.json,0,json,added[1],init_mm
+i-flexible-var-btf-20261005/added-variables.json,0,json,added[2],init_struct_pid
+i-flexible-var-btf-20261005/added-variables.json,0,json,removed.length,0
+i-flexible-var-btf-20261005/added-variables.json,0,json,allocations.length,3
+i-flexible-var-btf-20261005/added-variables.json,0,json,allocations[0].name,init_struct_pid
+i-flexible-var-btf-20261005/added-variables.json,0,json,allocations[0].type,507
+i-flexible-var-btf-20261005/added-variables.json,0,json,allocations[0].type_size,128
+i-flexible-var-btf-20261005/added-variables.json,0,json,allocations[0].allocation_size,144
+i-flexible-var-btf-20261005/added-variables.json,0,json,allocations[0].section,.data
+i-flexible-var-btf-20261005/added-variables.json,0,json,allocations[1].name,init_mm
+i-flexible-var-btf-20261005/added-variables.json,0,json,allocations[1].type,11281
+i-flexible-var-btf-20261005/added-variables.json,0,json,allocations[1].type_size,1216
+i-flexible-var-btf-20261005/added-variables.json,0,json,allocations[1].allocation_size,1224
+i-flexible-var-btf-20261005/added-variables.json,0,json,allocations[1].section,.data
+i-flexible-var-btf-20261005/added-variables.json,0,json,allocations[2].name,bpf_empty_prog_array
+i-flexible-var-btf-20261005/added-variables.json,0,json,allocations[2].type,754
+i-flexible-var-btf-20261005/added-variables.json,0,json,allocations[2].type_size,16
+i-flexible-var-btf-20261005/added-variables.json,0,json,allocations[2].allocation_size,40
+i-flexible-var-btf-20261005/added-variables.json,0,json,allocations[2].section,.bss
+i-flexible-var-btf-20261005/checksums.json,0,json,kernel-inventory.log,3aeef39647362f192ae3ed6d279452a1b35c31d9dd5305002b1af81459dc509f
+i-flexible-var-btf-20261005/checksums.json,0,json,r-native-identities.log,bb9c8f619b8bbd71385a1358993425057c45e914ea3f55d449815ab24363d5b8
+i-flexible-var-btf-20261005/checksums.json,0,json,fixture-encoder.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+i-flexible-var-btf-20261005/checksums.json,0,json,fixture-layout.tsv,1de76e5a4c80f0dc5a69a35f68d6b5fe7ed3534300f8e189398b27a60c73134e
+i-flexible-var-btf-20261005/checksums.json,0,json,kernel-encoder.log,71ebf44f671664b48cf5ddf37225469f49743fb825be8da273f3b501efe47ca3
+i-flexible-var-btf-20261005/checksums.json,0,json,scalar-host-tests.log,e5cfa0b3c02f9e9b2799f234de47508c91b35bd7341ed7dbe9cda5ad3470a629
+i-flexible-var-btf-20261005/checksums.json,0,json,commands.txt,5727b5544e402caf3c4d2d6c5ae2a094a69d1427b1fb4ff75f1c0d259e948357
+i-flexible-var-btf-20261005/checksums.json,0,json,added-variables.json,06184bf7b0fa567093a3131f9ff9e4e4702c38958353affee67df6cc7ba83537
+i-flexible-var-btf-20261005/checksums.json,0,json,flexible-host-test.log,aef3f0e43b1d1d0eec1f8570d8511f73678f4a593b70d1171cdee0d4f3057963
+i-flexible-var-btf-20261005/checksums.json,0,json,kvm-driver.log,e182dbf0ef6a721cb60d8c7e81330952d89bd611f024e50873365ee901e06175
+i-flexible-var-btf-20261005/checksums.json,0,json,production-static-tests.log,26ac156b994e0ca622891b36ccd966a50a0e457a3a0b20fbaaaa96e23b6b13ec
+i-flexible-var-btf-20261005/checksums.json,0,json,route-global-regression.log,ec300b6ed4c6a6f023d8e6fc572689364f88fc4582ffce1e87d2f6b3f5e16acc
+i-flexible-var-btf-20261005/checksums.json,0,json,identities.json,f16013484b8e705a85c89b52b51c56c0979a3ee04815601c7b8f9ce61e58269a
+i-flexible-var-btf-20261005/checksums.json,0,json,production-kernel-encoder.log,71ebf44f671664b48cf5ddf37225469f49743fb825be8da273f3b501efe47ca3
+i-flexible-var-btf-20261005/checksums.json,0,json,import-control.log,748f68a80eb72635a36a39c826225e5cb3ecbafd0ba8259ad32c288387638789
+i-flexible-var-btf-20261005/checksums.json,0,json,kernel-layout.tsv,9fab9b37b706f49b47c59b2ffc47a7052d2e12a8101d352089753df15ece2fbc
+i-flexible-var-btf-20261005/checksums.json,0,json,r-native-inventory.tsv,fc7e5f08e9d9283e33a181724891e41837b59750d159c2d6b0829bc180185cc8
+i-flexible-var-btf-20261005/checksums.json,0,json,production-scalar-tests.log,77f8cd771b2a0a3cf712e88d441322d81007a77fee4a89c05eb52201c6a8f86e
+i-flexible-var-btf-20261005/checksums.json,0,json,static-host-tests.log,961843f02b9a0a4366fe427bef9603e8e7591c5ffa58d1feb1e5d401ef8af24e
+i-flexible-var-btf-20261005/checksums.json,0,json,r-native-image.json,9c2877ac184bae55eea7188af52db4d959210d24e1808fe76e7cd324a58d6094
+i-flexible-var-btf-20261005/checksums.json,0,json,encoder-build.log,7a0b094a62a2bdd926d7b0c55247fae0dbf406b6ce13d85d1a94980ff06456aa
+i-flexible-var-btf-20261005/checksums.json,0,json,production-flexible-test.log,eab8477491f38c9b3a6cc06dadbc56e774fb01e125e2fd7adc787a3a7105febf
+i-flexible-var-btf-20261005/checksums.json,0,json,r-native-layout.tsv,30a519034a8d84956aea33bd4e4ab28b88c8b2f22692a1d4c2bd28e64c2dd15a
+i-flexible-var-btf-20261005/checksums.json,0,json,kvm/probe-build.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+i-flexible-var-btf-20261005/checksums.json,0,json,kvm/console.log,8f0daff711f46e8e184574a83ad51d72fa01ed625a4673f11e61e66b2f29b66f
+i-flexible-var-btf-20261005/checksums.json,0,json,kvm/cpio.log,7be3f033dd2f7cf1964be6f8ab4f346d889e08b4c8b814e587f8992463de9eda
+i-flexible-var-btf-20261005/checksums.json,0,json,kvm/stock-btf.log,2fbfd7dc7447e160235f9c7328c330b2793273a4081f38960f7f8f324489042b
+i-flexible-var-btf-20261005/checksums.json,0,json,kvm/qemu-exit.txt,9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa
+i-flexible-var-btf-20261005/checksums.json,0,json,kvm/identities.sha256,f8d759194c33834a8ad8a833dbaa1deac07cf65e2320e006778513b09f789892
+i-flexible-var-btf-20261005/commands.txt,1,observation,text,scripts/build-pahole-globals.sh
+i-flexible-var-btf-20261005/commands.txt,2,observation,text,"clang -Wall -Wextra -Werror -I kernel/tools/lib experiments/i-indirect/global-var-btf.c -L .build/libbpf-syscall-probe/build -lbpf -Wl,-rpath,/workspaces/repository/.build/libbpf-syscall-probe/build -o .build/i-native-btf/global-var-btf"
+i-flexible-var-btf-20261005/commands.txt,3,observation,text,python3 experiments/i-indirect/test_flexible_var_btf.py --pahole .build/pahole-globals/build/pahole --probe .build/i-native-btf/global-var-btf --work .build/i-native-btf/flexible-test --globals-plugin .build/i-native-btf/route-plugin/route_globals.so
+i-flexible-var-btf-20261005/commands.txt,4,observation,text,python3 experiments/i-indirect/test_static_var_btf.py --pahole .build/pahole-globals/build/pahole --probe .build/i-native-btf/global-var-btf
+i-flexible-var-btf-20261005/commands.txt,5,observation,text,python3 experiments/i-indirect/test_native_var_debug.py --plugin .build/native-var-debug/native_var_debug.so --pahole scripts/pahole-globals.sh --probe .build/i-native-btf/global-var-btf
+i-flexible-var-btf-20261005/commands.txt,6,observation,text,ROUTE_PLUGIN_DIR=/workspaces/repository/.build/i-native-btf/route-plugin python3 tools/componentizer/function_route/test_route_globals.py
+i-flexible-var-btf-20261005/commands.txt,6,field,ROUTE_PLUGIN_DIR,/workspaces/repository/.build/i-native-btf/route-plugin
+i-flexible-var-btf-20261005/commands.txt,7,observation,text,Default Kbuild encoder detached replay of /workspaces/canonical/20261005-6dff-i-globals/vmlinux:
+i-flexible-var-btf-20261005/commands.txt,8,observation,text,"scripts/pahole-globals.sh -j2 --btf_features=encode_force,var,float,enum64,decl_tag,type_tag,optimized_func,consistent_func,decl_tag_kfuncs --btf_features=attributes --btf_features=layout --btf_encode_detached=.build/i-native-btf/flexible-kernel.btf /workspaces/canonical/20261005-6dff-i-globals/vmlinux"
+i-flexible-var-btf-20261005/commands.txt,8,field,btf_features,"encode_force,var,float,enum64,decl_tag,type_tag,optimized_func,consistent_func,decl_tag_kfuncs"
+i-flexible-var-btf-20261005/commands.txt,8,field,btf_features,attributes
+i-flexible-var-btf-20261005/commands.txt,8,field,btf_features,layout
+i-flexible-var-btf-20261005/commands.txt,8,field,btf_encode_detached,.build/i-native-btf/flexible-kernel.btf
+i-flexible-var-btf-20261005/commands.txt,9,observation,text,experiments/i-indirect/run-global-var-btf-kvm.sh /workspaces/canonical/20261005-6dff-i-globals/image.bzImage .build/i-native-btf/flexible-kernel.btf results/i-flexible-var-btf-20261005/kvm
+i-flexible-var-btf-20261005/commands.txt,10,observation,text,Production encoder detached output has the same SHA256 as the stock KVM-tested prototype output (kvm/identities.sha256).
+i-flexible-var-btf-20261005/commands.txt,11,observation,text,R actual new native image metadata is read-only evidence from the in-progress unified round; no program-level outcome is claimed from it.
+i-flexible-var-btf-20261005/fixture-layout.tsv,0,json,rows,3
+i-flexible-var-btf-20261005/fixture-layout.tsv,0,json,columns.length,5
+i-flexible-var-btf-20261005/fixture-layout.tsv,0,json,columns[0],name
+i-flexible-var-btf-20261005/fixture-layout.tsv,0,json,columns[1],type
+i-flexible-var-btf-20261005/fixture-layout.tsv,0,json,columns[2],type_size
+i-flexible-var-btf-20261005/fixture-layout.tsv,0,json,columns[3],allocation_size
+i-flexible-var-btf-20261005/fixture-layout.tsv,0,json,columns[4],section
+i-flexible-var-btf-20261005/fixture-layout.tsv,0,json,malformed_rows,0
+i-flexible-var-btf-20261005/fixture-layout.tsv,0,json,header_recognized,true
+i-flexible-var-btf-20261005/fixture-layout.tsv,0,json,schema_known,true
+i-flexible-var-btf-20261005/fixture-layout.tsv,0,json,schema_source,named header
+i-flexible-var-btf-20261005/fixture-layout.tsv,0,json,outcomes.length,0
+i-flexible-var-btf-20261005/fixture-layout.tsv,0,json,small_rows.length,3
+i-flexible-var-btf-20261005/fixture-layout.tsv,0,json,small_rows[0].length,5
+i-flexible-var-btf-20261005/fixture-layout.tsv,0,json,small_rows[0][0],qualified
+i-flexible-var-btf-20261005/fixture-layout.tsv,0,json,small_rows[0][1],5
+i-flexible-var-btf-20261005/fixture-layout.tsv,0,json,small_rows[0][2],8
+i-flexible-var-btf-20261005/fixture-layout.tsv,0,json,small_rows[0][3],16
+i-flexible-var-btf-20261005/fixture-layout.tsv,0,json,small_rows[0][4],.rodata
+i-flexible-var-btf-20261005/fixture-layout.tsv,0,json,small_rows[1].length,5
+i-flexible-var-btf-20261005/fixture-layout.tsv,0,json,small_rows[1][0],extended
+i-flexible-var-btf-20261005/fixture-layout.tsv,0,json,small_rows[1][1],1
+i-flexible-var-btf-20261005/fixture-layout.tsv,0,json,small_rows[1][2],8
+i-flexible-var-btf-20261005/fixture-layout.tsv,0,json,small_rows[1][3],24
+i-flexible-var-btf-20261005/fixture-layout.tsv,0,json,small_rows[1][4],.data
+i-flexible-var-btf-20261005/fixture-layout.tsv,0,json,small_rows[2].length,5
+i-flexible-var-btf-20261005/fixture-layout.tsv,0,json,small_rows[2][0],ordinary
+i-flexible-var-btf-20261005/fixture-layout.tsv,0,json,small_rows[2][1],6
+i-flexible-var-btf-20261005/fixture-layout.tsv,0,json,small_rows[2][2],16
+i-flexible-var-btf-20261005/fixture-layout.tsv,0,json,small_rows[2][3],16
+i-flexible-var-btf-20261005/fixture-layout.tsv,0,json,small_rows[2][4],.data
+i-flexible-var-btf-20261005/identities.json,0,json,parent_revision,0552ab5e27e5e2a217a67edc80b9dd7a3cf8562c
+i-flexible-var-btf-20261005/identities.json,0,json,files.tools/componentizer/whole_kernel/pahole-native-vars.patch,a83f42ed257e8f44bbb1217a88c2ad7ffa872915d42c2c4a96f8dac8a5ee4cca
+i-flexible-var-btf-20261005/identities.json,0,json,files.tools/componentizer/function_route/route_globals.cpp,e94212d4560e05f5b62ef5e502be53057d38e3b5eb48b919a19c23cbea8a07bb
+i-flexible-var-btf-20261005/identities.json,0,json,files.experiments/i-indirect/global-var-btf.c,85efbaf7897f6ad6404ccf00e3730464296fffd484b065bbba02c32c76f74c22
+i-flexible-var-btf-20261005/identities.json,0,json,files.experiments/i-indirect/flexible-var-fixture.c,86914fd4e6724519e66b5d5bf138e7a7a303f4a331d8ad451748cd3f159d0dcc
+i-flexible-var-btf-20261005/identities.json,0,json,files.experiments/i-indirect/test_flexible_var_btf.py,90e4c556e69fe811ebb4a7ccd0f0185fea6fd61247d4b8d960ca374e6a4396d7
+i-flexible-var-btf-20261005/identities.json,0,json,files..build/pahole-globals/build/pahole,fd3e5d6cc48cd5fc998cf4a24964731a2be0f3c99876a044be7518b34c513d15
+i-flexible-var-btf-20261005/identities.json,0,json,files..build/i-native-btf/route-plugin/route_globals.so,65cb12e5ba75d91b2765a7dcb5879b9e959e258d8bda0b2a42fa3ba81f3280cf
+i-flexible-var-btf-20261005/identities.json,0,json,encoder_revision,1f2805b6eef104df3125143c949b391f6122e5b9
+i-flexible-var-btf-20261005/identities.json,0,json,pahole_version,v1.31
+i-flexible-var-btf-20261005/identities.json,0,json,llvm_version,18.1.3
+i-flexible-var-btf-20261005/import-control.log,1,observation,text,LLVM ERROR: native_global_btf_storage_mismatch: extended
+i-flexible-var-btf-20261005/import-control.log,4,observation,text,"0.	Program arguments: opt -load-pass-plugin=.build/r-6dff-route/compiler/route_globals.so -passes=ebpfos-native-globals,verify /workspaces/repository/.build/i-native-btf/flexible-test/source.bc -o /workspaces/repository/.build/i-native-btf/flexible-test/control.bc"
+i-flexible-var-btf-20261005/import-control.log,4,field,load-pass-plugin,.build/r-6dff-route/compiler/route_globals.so
+i-flexible-var-btf-20261005/import-control.log,4,field,passes,"ebpfos-native-globals,verify"
+i-flexible-var-btf-20261005/kernel-encoder.log,127,repeated_observation,occurrences,4
+i-flexible-var-btf-20261005/kernel-encoder.log,127,repeated_observation,last_source_line,329
+i-flexible-var-btf-20261005/kernel-encoder.log,128,repeated_observation,occurrences,4
+i-flexible-var-btf-20261005/kernel-encoder.log,128,repeated_observation,last_source_line,330
+i-flexible-var-btf-20261005/kernel-encoder.log,129,repeated_observation,occurrences,4
+i-flexible-var-btf-20261005/kernel-encoder.log,129,repeated_observation,last_source_line,331
+i-flexible-var-btf-20261005/kernel-encoder.log,130,repeated_observation,occurrences,4
+i-flexible-var-btf-20261005/kernel-encoder.log,130,repeated_observation,last_source_line,332
+i-flexible-var-btf-20261005/kernel-encoder.log,127,observation,text,Ignoring variable '__TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT': DWARF has no matching ELF storage
+i-flexible-var-btf-20261005/kernel-encoder.log,128,observation,text,Ignoring variable 'TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT': DWARF has no matching ELF storage
+i-flexible-var-btf-20261005/kernel-encoder.log,129,observation,text,Ignoring variable '__TRACE_SYSTEM____GFP_NOFAIL_BIT': DWARF has no matching ELF storage
+i-flexible-var-btf-20261005/kernel-encoder.log,130,observation,text,Ignoring variable 'TRACE_SYSTEM____GFP_NOFAIL_BIT': DWARF has no matching ELF storage
+i-flexible-var-btf-20261005/kernel-layout.tsv,0,json,rows,9448
+i-flexible-var-btf-20261005/kernel-layout.tsv,0,json,columns.length,5
+i-flexible-var-btf-20261005/kernel-layout.tsv,0,json,columns[0],name
+i-flexible-var-btf-20261005/kernel-layout.tsv,0,json,columns[1],type
+i-flexible-var-btf-20261005/kernel-layout.tsv,0,json,columns[2],type_size
+i-flexible-var-btf-20261005/kernel-layout.tsv,0,json,columns[3],allocation_size
+i-flexible-var-btf-20261005/kernel-layout.tsv,0,json,columns[4],section
+i-flexible-var-btf-20261005/kernel-layout.tsv,0,json,malformed_rows,0
+i-flexible-var-btf-20261005/kernel-layout.tsv,0,json,header_recognized,true
+i-flexible-var-btf-20261005/kernel-layout.tsv,0,json,schema_known,true
+i-flexible-var-btf-20261005/kernel-layout.tsv,0,json,schema_source,named header
+i-flexible-var-btf-20261005/kernel-layout.tsv,0,json,outcomes.length,0
+i-flexible-var-btf-20261005/kernel-layout.tsv,0,json,small_rows.length,0
+i-flexible-var-btf-20261005/kvm/console.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #18 SMP PREEMPT Mon Oct  5 16:19:58 UTC 2026"
+i-flexible-var-btf-20261005/kvm/console.log,89,observation,text,"Unknown kernel command line parameters ""nokaslr"", will be passed to user space."
+i-flexible-var-btf-20261005/kvm/console.log,167,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+i-flexible-var-btf-20261005/kvm/console.log,169,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+i-flexible-var-btf-20261005/production-kernel-encoder.log,127,repeated_observation,occurrences,4
+i-flexible-var-btf-20261005/production-kernel-encoder.log,127,repeated_observation,last_source_line,329
+i-flexible-var-btf-20261005/production-kernel-encoder.log,128,repeated_observation,occurrences,4
+i-flexible-var-btf-20261005/production-kernel-encoder.log,128,repeated_observation,last_source_line,330
+i-flexible-var-btf-20261005/production-kernel-encoder.log,129,repeated_observation,occurrences,4
+i-flexible-var-btf-20261005/production-kernel-encoder.log,129,repeated_observation,last_source_line,331
+i-flexible-var-btf-20261005/production-kernel-encoder.log,130,repeated_observation,occurrences,4
+i-flexible-var-btf-20261005/production-kernel-encoder.log,130,repeated_observation,last_source_line,332
+i-flexible-var-btf-20261005/production-kernel-encoder.log,127,observation,text,Ignoring variable '__TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT': DWARF has no matching ELF storage
+i-flexible-var-btf-20261005/production-kernel-encoder.log,128,observation,text,Ignoring variable 'TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT': DWARF has no matching ELF storage
+i-flexible-var-btf-20261005/production-kernel-encoder.log,129,observation,text,Ignoring variable '__TRACE_SYSTEM____GFP_NOFAIL_BIT': DWARF has no matching ELF storage
+i-flexible-var-btf-20261005/production-kernel-encoder.log,130,observation,text,Ignoring variable 'TRACE_SYSTEM____GFP_NOFAIL_BIT': DWARF has no matching ELF storage
+i-flexible-var-btf-20261005/r-native-image.json,0,json,image,/workspaces/repository/.build/r-6dff-route/native/kernel-build/arch/x86/boot/bzImage
+i-flexible-var-btf-20261005/r-native-image.json,0,json,image_sha256,fe1c96e094658c523ae17f3883a434447fa567cd4a10b4c72145873c7e09fbd1
+i-flexible-var-btf-20261005/r-native-image.json,0,json,kernel_gitlink,6dffecb3079054ffbb5fdc1e00c6edbb8cd602f0
+i-flexible-var-btf-20261005/r-native-image.json,0,json,compiler_revision,cabdff8f5a6e2baf015c43435986b1376e27e805
+i-flexible-var-btf-20261005/r-native-image.json,0,json,source_cohort,20261005-6dffecb30
+i-flexible-var-btf-20261005/r-native-inventory.tsv,0,json,rows,1
+i-flexible-var-btf-20261005/r-native-inventory.tsv,0,json,columns.length,1
+i-flexible-var-btf-20261005/r-native-inventory.tsv,0,json,columns[0],column_1
+i-flexible-var-btf-20261005/r-native-inventory.tsv,0,json,malformed_rows,0
+i-flexible-var-btf-20261005/r-native-inventory.tsv,0,json,header_recognized,false
+i-flexible-var-btf-20261005/r-native-inventory.tsv,0,json,schema_known,false
+i-flexible-var-btf-20261005/r-native-inventory.tsv,0,json,schema_source,unknown
+i-flexible-var-btf-20261005/r-native-inventory.tsv,0,json,outcomes.length,0
+i-flexible-var-btf-20261005/r-native-inventory.tsv,0,json,small_rows.length,1
+i-flexible-var-btf-20261005/r-native-inventory.tsv,0,json,small_rows[0].length,1
+i-flexible-var-btf-20261005/r-native-inventory.tsv,0,json,small_rows[0][0],BTF_INVENTORY types=61910 variables=9460 sections=10 overlaps=0
+i-flexible-var-btf-20261005/r-native-layout.tsv,0,json,rows,9454
+i-flexible-var-btf-20261005/r-native-layout.tsv,0,json,columns.length,5
+i-flexible-var-btf-20261005/r-native-layout.tsv,0,json,columns[0],name
+i-flexible-var-btf-20261005/r-native-layout.tsv,0,json,columns[1],type
+i-flexible-var-btf-20261005/r-native-layout.tsv,0,json,columns[2],type_size
+i-flexible-var-btf-20261005/r-native-layout.tsv,0,json,columns[3],allocation_size
+i-flexible-var-btf-20261005/r-native-layout.tsv,0,json,columns[4],section
+i-flexible-var-btf-20261005/r-native-layout.tsv,0,json,malformed_rows,0
+i-flexible-var-btf-20261005/r-native-layout.tsv,0,json,header_recognized,true
+i-flexible-var-btf-20261005/r-native-layout.tsv,0,json,schema_known,true
+i-flexible-var-btf-20261005/r-native-layout.tsv,0,json,schema_source,named header
+i-flexible-var-btf-20261005/r-native-layout.tsv,0,json,outcomes.length,0
+i-flexible-var-btf-20261005/r-native-layout.tsv,0,json,small_rows.length,0

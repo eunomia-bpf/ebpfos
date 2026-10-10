@@ -1,0 +1,56 @@
+member,line_in_preview,record,key,value
+i-static-var-btf-20261005/static-vars.tsv,0,json,rows,9446
+i-static-var-btf-20261005/static-vars.tsv,0,json,columns.length,3
+i-static-var-btf-20261005/static-vars.tsv,0,json,columns[0],name
+i-static-var-btf-20261005/static-vars.tsv,0,json,columns[1],id
+i-static-var-btf-20261005/static-vars.tsv,0,json,columns[2],type
+i-static-var-btf-20261005/static-vars.tsv,0,json,malformed_rows,0
+i-static-var-btf-20261005/static-vars.tsv,0,json,header_recognized,true
+i-static-var-btf-20261005/static-vars.tsv,0,json,schema_known,true
+i-static-var-btf-20261005/static-vars.tsv,0,json,schema_source,named header
+i-static-var-btf-20261005/static-vars.tsv,0,json,outcomes.length,0
+i-static-var-btf-20261005/static-vars.tsv,0,json,small_rows.length,0
+i-static-var-btf-20261005/clang.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+i-static-var-btf-20261005/host-scan.log,1,observation,text,libbpf: BTF loading error: -EPERM
+i-static-var-btf-20261005/encode.log,126,repeated_observation,occurrences,4
+i-static-var-btf-20261005/encode.log,126,repeated_observation,last_source_line,328
+i-static-var-btf-20261005/encode.log,127,repeated_observation,occurrences,4
+i-static-var-btf-20261005/encode.log,127,repeated_observation,last_source_line,329
+i-static-var-btf-20261005/encode.log,128,repeated_observation,occurrences,4
+i-static-var-btf-20261005/encode.log,128,repeated_observation,last_source_line,330
+i-static-var-btf-20261005/encode.log,129,repeated_observation,occurrences,4
+i-static-var-btf-20261005/encode.log,129,repeated_observation,last_source_line,331
+i-static-var-btf-20261005/encode.log,126,observation,text,Ignoring variable '__TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT': DWARF has no matching ELF storage
+i-static-var-btf-20261005/encode.log,127,observation,text,Ignoring variable 'TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT': DWARF has no matching ELF storage
+i-static-var-btf-20261005/encode.log,128,observation,text,Ignoring variable '__TRACE_SYSTEM____GFP_NOFAIL_BIT': DWARF has no matching ELF storage
+i-static-var-btf-20261005/encode.log,129,observation,text,Ignoring variable 'TRACE_SYSTEM____GFP_NOFAIL_BIT': DWARF has no matching ELF storage
+i-static-var-btf-20261005/kvm/console.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #13 SMP PREEMPT Mon Oct  5 14:09:28 UTC 2026"
+i-static-var-btf-20261005/kvm/console.log,89,observation,text,"Unknown kernel command line parameters ""nokaslr"", will be passed to user space."
+i-static-var-btf-20261005/kvm/console.log,169,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+i-static-var-btf-20261005/kvm/console.log,171,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+i-static-var-btf-20261005/coverage.json,0,json,source,260 pinned image BTF diagnostic; not a new admission or composition round
+i-static-var-btf-20261005/coverage.json,0,json,original_vars,8815
+i-static-var-btf-20261005/coverage.json,0,json,prototype_vars,9446
+i-static-var-btf-20261005/coverage.json,0,json,prior_missing_rows,53
+i-static-var-btf-20261005/coverage.json,0,json,covered_prior_names.__alloc_frozen_pages_noprof.__warned,1
+i-static-var-btf-20261005/coverage.json,0,json,covered_prior_names.__vm_enough_memory._rs,1
+i-static-var-btf-20261005/coverage.json,0,json,covered_prior_names.d_alloc_pseudo.anon_ops,1
+i-static-var-btf-20261005/coverage.json,0,json,covered_prior_names.d_splice_alias_ops._rs,1
+i-static-var-btf-20261005/coverage.json,0,json,covered_prior_names.do_execveat_common.__already_done,1
+i-static-var-btf-20261005/coverage.json,0,json,covered_prior_names.dup_mm_exe_file.__already_done,1
+i-static-var-btf-20261005/coverage.json,0,json,covered_prior_names.get_next_ino.shared_last_ino,1
+i-static-var-btf-20261005/coverage.json,0,json,covered_prior_names.inode_init_always_gfp.empty_iops,1
+i-static-var-btf-20261005/coverage.json,0,json,covered_prior_names.rcu_note_context_switch.___tp_str,1
+i-static-var-btf-20261005/coverage.json,0,json,covered_prior_names.check_cpu_stall.___rfd_beenhere,1
+i-static-var-btf-20261005/coverage.json,0,json,covered_prior_names.cpu_resched_latency.warned_once,1
+i-static-var-btf-20261005/coverage.json,0,json,covered_prior_names.timekeeping_adjust.__already_done,1
+i-static-var-btf-20261005/coverage.json,0,json,covered_prior_rows,12
+i-static-var-btf-20261005/coverage.json,0,json,still_absent_names.jiffies,18
+i-static-var-btf-20261005/coverage.json,0,json,still_absent_names.phys_base,10
+i-static-var-btf-20261005/coverage.json,0,json,still_absent_names.init_mm,6
+i-static-var-btf-20261005/coverage.json,0,json,still_absent_names.vmap_zone_size,3
+i-static-var-btf-20261005/coverage.json,0,json,still_absent_names.__end_rodata,1
+i-static-var-btf-20261005/coverage.json,0,json,still_absent_names.warn_setuid_and_fcaps_mixed.warned,1
+i-static-var-btf-20261005/coverage.json,0,json,still_absent_names.__per_cpu_start,1
+i-static-var-btf-20261005/coverage.json,0,json,still_absent_names.__start___ex_table,1
+i-static-var-btf-20261005/coverage.json,0,json,still_absent_rows,41
