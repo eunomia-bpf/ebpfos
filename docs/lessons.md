@@ -14,6 +14,8 @@ The [state and cache review](history/2026-10-10-lessons-state-and-cache-followup
 
 The [loop and retirement review](history/2026-10-10-lessons-loop-and-retirement-followup.md) extends the source review through `a95e05cb`: physical result metadata, inline register facts, loop representation, copy effects, timer producers and evidence retention, with its adjacent CSV and retained compressed checks.
 
+The [producer and store review](history/2026-10-10-lessons-producer-and-store-followup.md) extends the source review through `6885107d`: unresolved write-site reporting, grouped-loop costs, store prefixes, outstanding work and data publication, with its adjacent CSV and retained compressed checks.
+
 ## Compilation and lifting
 
 - [A runtime generator maintained its own kmalloc size formula](lessons/copied-allocator-size-formula.md) — An independently maintained allocator size formula can drift from the configured Linux source even when its current output happens to match.
