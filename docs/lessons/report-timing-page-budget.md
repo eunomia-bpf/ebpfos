@@ -26,6 +26,19 @@ Expanding the page is easy but conflicts with the existing short-report requirem
 
 ## Notice it early
 
+On October 10, scheduling a second incremental replay exposed a related
+reporting failure: the full report inherited the previous single-plugin
+measurement, and the replay formatter appended another current-looking
+annotation. The [saved-page control and CSV](../history/wk-runs/wk-20261010T073245Z-replay-scheduling.md)
+reuse the already measured prior clock and reproduce two annotations before
+the repair, one afterward. All 22 table lines and headline counts stay
+unchanged; the page remains 40 lines / 736 words, and 26 controller/cache host
+tests pass. Raw before/after pages and source snapshots are under
+`results/wk-20261010T073245Z/replay-scheduling/`. This is host formatting and a
+queued one-plugin measurement, with no new compiler/KVM call or elapsed
+rerun result. Replacement of the generated annotation also makes repeated
+formatting idempotent; it does not discard the previous run's raw timing.
+
 Apply an addition to the full saved report, including its largest cause table, before publishing it. Keep synthetic controls visibly separate from measured results.
 
 ## Related lessons

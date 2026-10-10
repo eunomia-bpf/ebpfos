@@ -437,6 +437,25 @@ class Caching(unittest.TestCase):
         self.assertEqual(len(updated.splitlines()),len(status.splitlines()))
         self.assertIn('recorded duration. Single-pass',updated)
 
+    def test_new_replay_replaces_inherited_timing_without_removing_canonical_evidence(self):
+        from single_pass_benchmark import timed_status, timing_line
+        old=dict(plugin='old.so',elapsed_seconds=240,operations={'stock_load_executed':17},
+                 delta={'compiled':0,'admitted':2,'closure_complete':1})
+        new=dict(plugin='new.so',elapsed_seconds=180,operations={'stock_load_executed':9},
+                 delta={'compiled':0,'admitted':1,'closure_complete':0})
+        status=('# Whole-image batch\n\ncompiled / own-body admitted / closure-complete\n\n'
+                'Content-addressed rerun: canonical measurements. '+timing_line(old)+' Other saved evidence.\n\n'
+                '| Normalized cause | Functions | Owner |\n|---|---:|---|\n'
+                '| dependency not compiled | 9 | SC |\n')
+        updated=timed_status(status,new)
+        self.assertNotIn(timing_line(old),updated)
+        self.assertEqual(updated.count('Single-pass whole-image replay'),1)
+        self.assertEqual(updated.count(timing_line(new)),1)
+        self.assertIn('canonical measurements. Other saved evidence.',updated)
+        self.assertIn('| dependency not compiled | 9 | SC |',updated)
+        self.assertEqual(len(updated.splitlines()),len(status.splitlines()))
+        self.assertEqual(timed_status(updated,new),updated)
+
     def test_replay_phase_timing_preserves_results_and_restores_after_failure(self):
         from single_pass_benchmark import measured_phases
         def compile_units(value):return value

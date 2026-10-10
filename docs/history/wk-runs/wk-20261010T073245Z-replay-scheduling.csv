@@ -1,0 +1,18 @@
+scope,metric,value
+host formatter control,before_annotations,2
+host formatter control,after_annotations,1
+host formatter control,canonical_counts_preserved,True
+host formatter control,canonical_table_rows_preserved,22
+host formatter control,lines,40
+host formatter control,words,736
+host formatter control,host_tests,26
+host formatter control,new_compiler_calls,0
+host formatter control,new_kvm_loads,0
+"scheduled, not executed",queued,True
+"scheduled, not executed",baseline,results/wk-20261010T073245Z
+"scheduled, not executed",baseline_plugin,fcdfd7aa2c4b9b276eff11a330984bfa65d2b701e06ada0ade92c848f1b9fc7a
+"scheduled, not executed",replacement_plugin,87d2925b66827b7f2bae5f3d089c838d95b340268aa3b6ecad0076d60f54c0cb
+"scheduled, not executed",replacement_source,results/wk-20261010T065157Z/compiler/loop-counts.so.gz
+"scheduled, not executed",other_compiler_artifacts,28
+previous completed measurement,elapsed_seconds,2442.687394711189
+"scheduled, not executed",post_fix_replay_seconds,unmeasured

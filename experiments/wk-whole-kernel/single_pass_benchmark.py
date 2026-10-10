@@ -6,6 +6,7 @@ import gzip
 import importlib
 import json
 from pathlib import Path
+import re
 import sys
 import time
 
@@ -66,6 +67,12 @@ def timed_status(status, data):
     lines=compact_paragraphs(text).splitlines()
     for n,line in enumerate(lines):
         if line.startswith(('Content-addressed rerun:', 'Initial compile-cache population:', 'Initial cache population:')):
+            # report.publish can inherit the previous measurement for the
+            # same canonical inputs. Replace that generated annotation when
+            # publishing another replay; retain all other canonical evidence.
+            line=re.sub(r' Single-pass whole-image replay of the prior `[^`]+`: '
+                        r'[^\n]*? Raw timing: `results/wk-cache/single-pass-timing\.json\.gz`\.',
+                        '',line)
             lines[n]=line+' '+timing_line(data)
             return '\n'.join(lines)+'\n'
     return '\n'.join(lines)+'\n\n'+timing_line(data)+'\n'
