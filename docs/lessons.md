@@ -224,6 +224,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Integer address operations erased a callback-storage refusal](lessons/numeric-code-storage-origin.md) — Numeric representation changes dropped an unresolved source effect without establishing pointer identity.
 - [A missing producer write looked like a pointer-verifier failure](lessons/dropped-out-parameter-effects.md) — The caller read a zero-initialized field because the transformed callee never wrote it.
 - [Spills preserved a register class but lost its caller-frame identity](lessons/caller-frame-origin-through-spills.md) — Lost slot/frame facts and a genuine pointer-or-NULL join needed distinct explanations; more bindings did not close the named blocker.
+- [A discarded frame conflict could return on a later loop edge](lessons/forgotten-frame-conflict-at-loop-join.md) — Remember disagreement across repeated joins; contextual coverage remains inferred and open.
 - [Widening an unsigned value lost the intended 32-bit sign](lessons/signed-width-after-widening.md) — The retired executor treated signed 32-bit shifts and comparisons as positive 64-bit values.
 - [Internal device numbers did not match the userspace map-key ABI](lessons/device-number-abi-encoding.md) — Kernel s_dev and stat st_dev encoded the same device differently.
 - [LLVM’s stack diagnostic included the valid 512-byte boundary](lessons/px2-stack-diagnostic-boundary.md) — Three diagnosed frames equalled the stock limit rather than exceeding it.
@@ -770,6 +771,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Lifecycle probe hold window](lessons/lifecycle-probe-hold-window.md) — Observe closure and retirement before explicitly releasing the held call.
 - [A compound lifecycle assertion hid its failed condition](lessons/compound-lifecycle-assertion-diagnostics.md) — Missing constituent observations left the failed held-call/drain condition unknown despite a passing retry.
 - [Stale BTF IDs could bind the wrong KOperation](lessons/descriptor-id-drift.md) — Frozen numeric descriptors drifted after image rebuilds; a matching hash label did not establish the actual header-to-operation binding.
+- [A compiled unit was bound against another image’s contract](lessons/compiled-unit-versus-image-contract.md) — Actual image/closure mismatch was refused; missing-field coverage remains inferred and open.
 - [An adapter or fixture failure was not an application result](lessons/workload-oracle-boundaries.md) — Earlier workload repairs showed why complete semantic observations matter.
 - [A fixed-payload hash did not compare the complete byte stream](lessons/fixed-payload-hash-oracle.md) — Seeded payloads and full stream records repaired a documented observation limit; native controls did not execute compiled components.
 - [A request exceeded the driver's rate-limited budget](lessons/io-size-versus-rate-limit.md) — Smaller requests tested queue wake without truncating source I/O.
