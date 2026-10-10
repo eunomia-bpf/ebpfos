@@ -1,9 +1,10 @@
 # Whole-image type rules
 
-WK `181325`: +75 own-body admissions (82 gained, seven lost), without per-rule attribution. Seven repaired V bodies are confirmed, including all four original V losses. Four later V regression drivers still compile; their independent admission awaits WK. No separate image round ran.
+WK `212020`: 2,829 own-body admissions (+20; 21 gained, one lost), without per-rule attribution. Its only loss is an unmeasured U driver jump-limit failure. Seven repaired V bodies are confirmed, including all four original V losses. Four later V regression drivers still compile; their independent admission awaits WK. No separate image round ran.
 
 | Rule | Functions newly admitted | Differential test |
 |---|---|---|
+| Inline private aggregate-return calls before per-function extraction; preserve ordinary calls, source scopes and existing write declarations | Pending WK; `vsnprintf` and `bstr_printf` now emit BPF, versus baseline “only small returns supported”. Standalone aggregate exports remain unsupported; four repaired V drivers still compile | Generic ABI control: 4,096 paired separate native/eBPF KVM cases, zero differences across six words; two source globals independently admitted, 40 processed instructions under unchanged limits. Eligibility/exclusion checks and 1,024 host pairs pass |
 | Packed-reader candidate deferred while U checks the memory model | 0 claimed; WK unchanged | Not run; focused LLVM check only |
 | Follow frozen pointer/address words through closed read graphs | Pending WK; `perf_event_groups_first` emits four checked reads | Existing control: 4,096 paired separate native/eBPF KVM cases, zero differences; source globals/readers independently admitted |
 | Recover promoted pointers through real private callers | Pending WK; `perf_event_groups_first` keeps its actual register/prototype | Existing promoted-read control: 4,096 paired KVM cases, zero differences |
@@ -11,6 +12,6 @@ WK `181325`: +75 own-body admissions (82 gained, seven lost), without per-rule a
 
 Open: image-wide gains for queued rules, V driver regressions, and U's typed-memory-model result. Focused checks do not establish whole-image admission or boot. Writers, escapes, atomics, unknown calls and unsupported/annotated inputs retain their exclusions.
 
-Raw: `results/v-packed-read-checkpoint-20261010.tar.gz`, `results/v-frozen-pointer-reads-20261010.tar.gz`. Every rule, previous differential result, regression, restriction and evidence path remains in the full table in history.
+Raw: `results/v-register-results-20261010.tar.gz` (compiler snapshots, focused inputs/diagnostics, control bitcode, both KVM serial logs and stock verifier output; includes the initial wrong-name diagnostic), `results/v-packed-read-checkpoint-20261010.tar.gz`, `results/v-frozen-pointer-reads-20261010.tar.gz`. Every rule, previous differential result, regression, restriction and evidence path remains in the full table in history.
 
 [Full technical record and rounds](../../docs/history/2026-10-10-v-verifier-rounds.md#whole-image).

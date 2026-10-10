@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check closed aggregate-call placement, refusals and native LLVM semantics."""
+"""Check private aggregate-call placement, refusals and native LLVM semantics."""
 import argparse
 import subprocess
 import tempfile
@@ -15,7 +15,9 @@ def main():
         for name,linkage,attributes,extra,body,selected in (
             ('local','internal ','','',None,True),
             ('public','','','',None,False),
-            ('noinline','internal ',' noinline','',None,False),
+            ('noinline','internal ',' noinline','',None,True),
+            ('optnone','internal ',' noinline optnone','',None,False),
+            ('public_noinline','',' noinline','',None,False),
             ('escaped','internal ','','@slot = global ptr @pair\n',None,False),
             ('self_recursive','internal ','','',
                 '%r=call {i64,i64} @pair(i64 %x)\nret {i64,i64} %r',False),
@@ -23,9 +25,9 @@ def main():
                 'define internal {i64,i64} @other(i64 %x) {\n%r=call {i64,i64} @pair(i64 %x)\nret {i64,i64} %r\n}\n',
                 '%r=call {i64,i64} @other(i64 %x)\nret {i64,i64} %r',False),
             ('unresolved','internal ','','declare i64 @unknown(i64)\n',
-                '%v=call i64 @unknown(i64 %x)\n%r=insertvalue {i64,i64} zeroinitializer,i64 %v,0\nret {i64,i64} %r',False),
+                '%v=call i64 @unknown(i64 %x)\n%r=insertvalue {i64,i64} zeroinitializer,i64 %v,0\nret {i64,i64} %r',True),
             ('indirect','internal ','','@callback=global ptr null\n',
-                '%p=load ptr,ptr @callback\n%v=call i64 %p(i64 %x)\n%r=insertvalue {i64,i64} zeroinitializer,i64 %v,0\nret {i64,i64} %r',False),
+                '%p=load ptr,ptr @callback\n%v=call i64 %p(i64 %x)\n%r=insertvalue {i64,i64} zeroinitializer,i64 %v,0\nret {i64,i64} %r',True),
             ('compiled_callee','internal ','','define internal i64 @leaf(i64 %x) {\n%v=add i64 %x,1\nret i64 %v\n}\n',
                 '%v=call i64 @leaf(i64 %x)\n%r=insertvalue {i64,i64} zeroinitializer,i64 %v,0\nret {i64,i64} %r',True),
             ('source_effect','internal ','','@count=global i64 0,align 8\n',
@@ -56,6 +58,8 @@ def main():
                 assert '!\"range-declaration\"' in after and '!\"global-declaration\"' in after,after
             if name=='source_effect':assert '!"bits-declaration"' in after,after
             if name=='compiled_callee':assert 'call i64 @leaf' in after,after
+            if name=='unresolved':assert 'call i64 @unknown' in after,after
+            if name=='indirect':assert 'call i64 %' in after and '@callback' in after,after
             print(name,'PASS',flush=True)
         source=build/'semantic.c'
         source.write_text('''#include <stdio.h>

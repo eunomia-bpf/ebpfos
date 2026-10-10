@@ -21,20 +21,21 @@ check the actual borrowed-pointer spill. This grants no pointer lifetime or owne
 Surviving inlined source attribution and loaded containing-function BTF must
 be reported; no separate JIT function is claimed for an inlined constructor.
 
-The plugin also exposes `ebpfos-inline-register-results`: after internalization,
-ordinary LLVM inlining removes local aggregate-return call interfaces inside
-an acyclic, fully defined direct LLVM call graph. Assembly stays in the body
-and still needs instruction lifting and complete dependency resolution. Callers
-and callees must already use the same source-target LLVM ABI. Escaping/public interfaces, indirect or
-unresolved callees, recursion, variadic/noinline functions and musttail calls
-remain unsupported; there is no guessed by-value ABI conversion. Complete
-bodies, debug scopes and field/range/global write declarations stay on cloned
-operations. Loaded containing-function BTF plus surviving source scopes must
-establish admission of an inlined body. This creates no native caller entry,
-result buffer, ownership fact or pointer permission. The private time-arithmetic
-[pilot](../../../experiments/u-imports/TIMESPEC-ARITHMETIC-CLOSURES.md) exercises
-small register results and flattened by-value inputs. Cross-component aggregate
-exports still need a separately proven linked ABI.
+The plugin also exposes `ebpfos-inline-register-results`. It removes private,
+direct aggregate-return call interfaces with ordinary LLVM inlining, before
+WK extracts individual bodies or after component internalization. Callers and
+callees must use the same source-target LLVM ABI. Ordinary calls, including
+unresolved or indirect calls, remain unchanged and need their own compiled
+bindings and verification. Cycles among aggregate helpers, escaping/public
+interfaces, variadic or `optnone` functions and musttail calls are excluded.
+A private helper's `noinline` size/stack hint does not supply a callable BPF
+aggregate ABI; the resulting containing body still faces the stock stack and
+instruction limits. Complete bodies, debug scopes and existing field/range/global
+write declarations stay on cloned operations. No result buffer or permission is
+introduced. An inlined helper is admitted only through its containing function;
+its standalone aggregate export remains unsupported. The generic argument-ABI
+control and focused printk checks are reported in
+[the type-rule table](../../../experiments/v-verifier/WHOLE-IMAGE.md).
 
 `--data-symbols SYMBOLS.tsv` optionally resolves linker-declared data aliases:
 one initialized IR definition must have the exact same nonzero linker address

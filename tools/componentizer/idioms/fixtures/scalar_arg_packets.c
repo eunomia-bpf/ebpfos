@@ -32,6 +32,30 @@ int __v_scalar_driver(struct input *p) {
       ((u64)(unsigned short)value.precision << 16) | ((u64)value.base << 8) | value.flags;
   return 0;
 }
+#elif defined(REGISTER_RESULT_CONTROL)
+// Native two-register return ABI, private helper with a normal scalar call.
+struct register_pair { u64 first, second; };
+__attribute__((noinline))
+u64 v_register_leaf(u64 x) { return x * 0x9e3779b97f4a7c15ULL + 17; }
+static __attribute__((noinline))
+struct register_pair v_register_pair(u64 x, u64 y) {
+  struct register_pair pair;
+  pair.first = v_register_leaf(x) + y;
+  pair.second = x & 1 ? (x ^ y) : (x - y);
+  return pair;
+}
+__attribute__((noinline))
+u64 v_register_observe(u64 x, u64 y) {
+  struct register_pair pair = v_register_pair(x, y);
+  return pair.first * 31 + pair.second * 67;
+}
+__attribute__((section("syscall"), noinline))
+int __v_scalar_driver(struct input *p) {
+  p->result = v_register_observe(p->argument[0], p->argument[1]);
+  p->argument[3] = v_register_observe(p->argument[2], p->argument[4]);
+  p->argument[4] = v_register_leaf(p->argument[4]);
+  return 0;
+}
 #elif defined(BYVAL_CONTROL)
 // Compile this variant with the native LLVM ABI, then lower it to BPF.
 // Padding is initialized and observed; volatile members expose lost copies.

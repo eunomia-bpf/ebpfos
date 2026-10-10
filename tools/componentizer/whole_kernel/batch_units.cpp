@@ -3,6 +3,7 @@
 #include "../debug_linkage.h"
 #include "../component_link/callsite_contracts.h"
 #include "../component_link/value_debug.h"
+#include "../component_link/register_results.h"
 #include "../static_calls/binding.h"
 #include "../idioms/percpu_sources.h"
 #include "../idioms/address_value_arguments.h"
@@ -120,6 +121,9 @@ int main(int argc, char **argv) {
   // per-function extraction exports roots and removes the private debug flag.
   // This changes debug descriptions only, not executable values or contracts.
   if (Prepare) {
+    // Preserve ordinary calls, effects and source scopes while removing
+    // private aggregate-return call ABIs before callees become declarations.
+    component_link::inlineRegisterResults(*source);
     unsigned projections = 0, fragments = 0;
     component_link::PointerSourceDescriptions pointers(*source);
     for (Function &function : *source)

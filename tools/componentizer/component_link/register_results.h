@@ -8,12 +8,14 @@
 
 namespace component_link {
 // A source-target aggregate register ABI need not match the BPF frontend ABI.
-// Inside a closed component ordinary LLVM inlining removes those calls while
-// keeping the complete source body and its debug scopes. No return buffer,
+// For private direct-call helpers ordinary LLVM inlining removes those calls while
+// keeping the complete source body and its debug scopes. A noinline size/stack
+// hint cannot make this source ABI callable on BPF; admission still checks the
+// resulting body and stack against the unchanged verifier limits. No return buffer,
 // pointer permission, different callee implementation or BPF bytecode is made.
 inline bool inlineRegisterResults(llvm::Module &module) {
   using namespace llvm;
-  auto acyclicClosure=[](Function *root) {
+  auto acyclicAggregateCalls=[](Function *root) {
     SmallPtrSet<Function *,16> active,complete;
     std::function<bool(Function *)> visit=[&](Function *function) {
       if (complete.contains(function))return true;
@@ -22,8 +24,12 @@ inline bool inlineRegisterResults(llvm::Module &module) {
         auto *call=dyn_cast<CallBase>(&instruction);
         if (!call || call->isInlineAsm())continue;
         auto *callee=call->getCalledFunction();
-        if (!callee || (!callee->isIntrinsic() &&
-            (callee->isDeclaration() || !visit(callee))))return false;
+        // Ordinary callees remain calls after inlining. Their availability,
+        // effects and verification obligations are unchanged. Only a cycle
+        // among inlineable aggregate helpers can repeat this transformation.
+        if (callee && !callee->isDeclaration() && callee->hasLocalLinkage() &&
+            callee->getReturnType()->isAggregateType() &&
+            !callee->hasFnAttribute(Attribute::OptimizeNone) && !visit(callee))return false;
       }
       active.erase(function);complete.insert(function);return true;
     };
@@ -35,8 +41,8 @@ inline bool inlineRegisterResults(llvm::Module &module) {
     for (Function &function:module) {
       if (function.isDeclaration() || !function.hasLocalLinkage() ||
           !function.getReturnType()->isAggregateType() || function.isVarArg() ||
-          function.hasFnAttribute(Attribute::NoInline) ||
-          !isInlineViable(function).isSuccess() || !acyclicClosure(&function))continue;
+          function.hasFnAttribute(Attribute::OptimizeNone) ||
+          !isInlineViable(function).isSuccess() || !acyclicAggregateCalls(&function))continue;
       bool direct=true;
       for (User *user:function.users()) {
         auto *call=dyn_cast<CallInst>(user);
