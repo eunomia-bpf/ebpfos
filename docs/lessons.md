@@ -260,6 +260,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Measurement
 
+- [The summary omitted newly executed policy tests](lessons/summary-omits-executed-tests.md) — Adding tests to an execution target does not automatically update its report.
+- [Candidate trace hits were named as redirected-operation coverage](lessons/candidate-trace-hits-versus-policy-engagement.md) — Counting substring matches for hand-selected names in a host trace does not measure how often an attached policy redirected the workload.
 - [An old failure row predicted a gain the current baseline already had](lessons/current-baseline-before-candidate.md) — A table-view candidate targeted a function already admitted by the existing scalar-extension repair.
 - [Exported loop labels changed the native branch encodings](lessons/px2-exported-loop-branch-encoding.md) — Relocatable reporting labels retained wide native branches until local targets separated encoding from address reporting.
 - [More recovery calls did not remove native timing history monotonically](lessons/px2-history-recovery-nonmonotonic.md) — Longer warmup changed short-batch paired signs rather than establishing history independence.
@@ -373,6 +375,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Infrastructure
 
+- [Archive hashes were recorded without checking the input](lessons/recorded-checksum-without-validation.md) — Recording a downloaded archive’s hash does not establish that it matches the intended source input.
 - [A native loader must use the eBPF instruction member](lessons/native-bpf-instruction-array.md) — Equal instruction sizes did not make classic socket-filter fields suitable for binding eBPF call relocations.
 - [The nginx source check used a nonexistent configure path](lessons/upstream-source-layout-assumption.md) — An orchestration check can reject valid upstream source when it assumes the wrong release-tree layout.
 - [Ordinary build cleanup included experiment results](lessons/build-clean-included-results.md) — A cleanup target that removes saved observations along with rebuildable outputs destroys the evidence needed to review a run.

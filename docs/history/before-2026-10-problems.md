@@ -19,6 +19,9 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **06-14:** [A workload build searched the parent repository](../lessons/parent-git-discovery-pollutes-build-trace.md) — Historical recipe repaired; comparable workload input remains required.
 - **06-14:** [Ordinary build cleanup included experiment results](../lessons/build-clean-included-results.md) — Historical cleanup repaired; raw-result preservation remains required.
 - **06-14:** [The nginx source check used a nonexistent configure path](../lessons/upstream-source-layout-assumption.md) — Historical source-layout check repaired.
+- **06-14:** [Candidate trace hits were named as redirected-operation coverage](../lessons/candidate-trace-hits-versus-policy-engagement.md) — Historical labels repaired; full compiled-workload engagement remains open.
+- **06-14:** [Archive hashes were recorded without checking the input](../lessons/recorded-checksum-without-validation.md) — Historical fetch recipe repaired; no corrupted input established.
+- **06-14:** [The summary omitted newly executed policy tests](../lessons/summary-omits-executed-tests.md) — Historical report repaired; full workload execution remains open.
 - **06-15:** [A quantile of batch averages was called syscall tail latency](../lessons/batch-quantiles-versus-call-latency.md) — Batch-mean scope corrected; individual syscall tails were not measured.
 - **06-15:** [A basename or broad parent rule selected the wrong sibling](../lessons/path-selection-key-scope.md) — Fixed in the recorded scope.
 - **06-15:** [Several policy objects did not establish a need for programmable selection](../lessons/policy-count-without-algorithmic-necessity.md) — Necessity claim withheld; the old selection route was retired.
