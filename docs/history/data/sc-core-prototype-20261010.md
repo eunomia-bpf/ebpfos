@@ -1,29 +1,15 @@
 # sc-core-prototype-20261010
 
-Recorded 2026-10-10 from `results/sc-core-prototype-20261010`. Run date 2026-10-10 (name); lane SC. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/sc-core-prototype-20261010`; date 2026-10-10; lane SC. Storage, age and current raw availability are in the [inventory](INDEX.md).
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is sc core prototype 20261010. The commands, tables and diagnostics below define the recoverable scope.
+This host-only BTF comparison tests whether removing completed type pairs from the active recursion set changes selected core callback prototype matches. Inputs are ranked field/target pairs saved from WK `110731` and the canonical BTF read in place; it does not inspect active WK raw or scan linked IR. The archived C++ reader defines record BTF ID, zero-based member index, expected prototype ID and target name. Its output adds the actual prototype ID and baseline/candidate match flags.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+The [named comparison CSV](sc-core-prototype-20261010.comparisons.csv) preserves all selected comparisons and their source lines. Both algorithms give identical answers, including the recorded mismatches; the saved checks report no product edit, KVM run or whole-image run. Clang/LLVM is 18.1.3. Thus this candidate supplies no measured recovery, admission gain or callback authority. The supplemental schema resolves the original reader's heading hold; earlier positional data remains intact.
 
-No admission or execution outcome was recoverable from the selected retained text. The extract records the available input/storage facts; it cannot support a successful experiment claim.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 4 regular files and read 4 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
+CSV extracts: [sc-core-prototype-20261010.001.csv](sc-core-prototype-20261010.001.csv). The extracts retain saved diagnostics and key data; repeated log lines are not independent experiments. This review ran no compiler or guest and copied no images, IR or BTF.
 
 Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- sc-core-prototype-20261010/selected.tsv: no unambiguous named header; cells retained by position, column meanings need review
-
-CSV extracts: [sc-core-prototype-20261010.001.csv](sc-core-prototype-20261010.001.csv).
+Key-data format revision: 2.

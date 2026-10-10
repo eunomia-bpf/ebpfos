@@ -21,3 +21,5 @@ The C++ encoder retained literal bindings and refused unresolved emitted data. [
 ## Notice it early
 
 Add source streams with padding before or after a supported opcode, symbolic byte expressions and LEB data. Require that every emitted byte or unresolved directive is accounted for before binding. [Dated source-directive record](https://github.com/eunomia-bpf/ebpfos/blob/a7d5474a/experiments/p-planner/kop-opcodes/STATUS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/a7d5474a).
+
+The [combined-CR3 candidate record](../history/data/p-combined-cr3-20261010.md) supplies a later host recurrence. Its saved negative control includes a read/write pair followed by `__ex_table` section/data directives; matching only the two decoded instructions unexpectedly rewrites it to a reload operation. The original positive input compiles, while this refusal control fails. Section metadata must remain part of the source contract or be explicitly refused; the saved candidate is not validated by its opcode count. This review records the failure without a compiler repair or KVM claim.
