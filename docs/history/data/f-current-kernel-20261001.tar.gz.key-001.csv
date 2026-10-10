@@ -1,0 +1,33 @@
+member,line_in_preview,record,key,value
+f-current-kernel-20261001/qemu-exit-code.txt,1,observation,text,1
+f-current-kernel-20261001/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #18 SMP PREEMPT_DYNAMIC Thu Oct  1 10:03:08 UTC 2026"
+f-current-kernel-20261001/guest.log,204,observation,text,OPEN_FAIL -95
+f-current-kernel-20261001/guest.log,254,observation,text,OPEN_FAIL -95
+f-current-kernel-20261001/guest.log,302,observation,text,OPEN_FAIL -2
+f-current-kernel-20261001/guest.log,350,observation,text,OPEN_FAIL -2
+f-current-kernel-20261001/kernel-head.txt,1,observation,text,0c0013d1ce8fedc2071543a50947e52327b784a1
+f-current-kernel-20261001/per-function.tsv,0,limitation,table,truncated preview; not a complete table
+f-current-kernel-20261001/per-function.tsv,87,observation,text,pipe	too_many_pipe_buffers_soft	closure	verified		22	0	15
+f-current-kernel-20261001/per-function.tsv,89,observation,text,pipe	too_many_pipe_buffers_soft	function	verified		22	0	15
+f-current-kernel-20261001/per-function.tsv,91,observation,text,pipe	too_many_pipe_buffers_hard	closure	verified		22	0	15
+f-current-kernel-20261001/per-function.tsv,93,observation,text,pipe	too_many_pipe_buffers_hard	function	verified		22	0	15
+f-current-kernel-20261001/per-function.tsv,95,observation,text,pipe	pipe_is_unprivileged_user	closure	verified		5	0	5
+f-current-kernel-20261001/per-function.tsv,97,observation,text,pipe	pipe_is_unprivileged_user	function	verified		5	0	5
+f-current-kernel-20261001/per-function.tsv,113,observation,text,pipe	round_pipe_size	closure	verified		120	0	55
+f-current-kernel-20261001/per-function.tsv,115,observation,text,pipe	round_pipe_size	function	verified		120	0	55
+f-current-kernel-20261001/aggregate.json,0,json,counts.closure.libbpf_open_error,53
+f-current-kernel-20261001/aggregate.json,0,json,counts.closure.verifier_rejected,5
+f-current-kernel-20261001/aggregate.json,0,json,counts.closure.load_error_before_verifier,2
+f-current-kernel-20261001/aggregate.json,0,json,counts.closure.verified,4
+f-current-kernel-20261001/aggregate.json,0,json,counts.function.libbpf_open_error,53
+f-current-kernel-20261001/aggregate.json,0,json,counts.function.verifier_rejected,5
+f-current-kernel-20261001/aggregate.json,0,json,counts.function.load_error_before_verifier,2
+f-current-kernel-20261001/aggregate.json,0,json,counts.function.verified,4
+f-current-kernel-20261001/aggregate.json,0,json,per_function_verifier_rejections.length,1
+f-current-kernel-20261001/aggregate.json,0,json,per_function_verifier_rejections[0].length,2
+f-current-kernel-20261001/aggregate.json,0,json,per_function_verifier_rejections[0][0],pointer or argument type
+f-current-kernel-20261001/aggregate.json,0,json,per_function_verifier_rejections[0][1],5
+f-current-kernel-20261001/aggregate.json,0,json,larger_closure_objects,27
+f-current-kernel-20261001/aggregate.json,0,json,largest_closure_elf_insns,1621
+f-current-kernel-20261001/aggregate.json,0,json,largest_function_elf_insns,433
+f-current-kernel-20261001/cases.json,0,limitation,table,truncated preview; not a complete table

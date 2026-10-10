@@ -1,60 +1,13 @@
 member,line_in_preview,record,key,value
 f-barrier-smoke-20261001/qemu-exit-code.txt,1,observation,text,1
 f-barrier-smoke-20261001/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00142-ge8e495f9d4a1-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #25 SMP PREEMPT_DYNAMIC Thu Oct  1 10:27:37 UTC 2026"
-f-barrier-smoke-20261001/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
-f-barrier-smoke-20261001/guest.log,16,field,console,ttyS0
-f-barrier-smoke-20261001/guest.log,16,field,init,/init
-f-barrier-smoke-20261001/guest.log,16,field,panic,-1
-f-barrier-smoke-20261001/guest.log,66,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
-f-barrier-smoke-20261001/guest.log,76,observation,text,[    0.002387] last_pfn = 0x140000 max_arch_pfn = 0x400000000
-f-barrier-smoke-20261001/guest.log,82,observation,text,[    0.003131] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
 f-barrier-smoke-20261001/guest.log,174,observation,text,PROGRAM f_probe_entry FAIL fd=-2
 f-barrier-smoke-20261001/guest.log,174,field,fd,-2
 f-barrier-smoke-20261001/guest.log,176,observation,text,LOAD_RESULT -22
-f-barrier-smoke-20261001/guest.log,190,observation,text,"libbpf: elf: section(2) .text, size 496, link 0, flags 6, type=1"
-f-barrier-smoke-20261001/guest.log,190,field,type,1
-f-barrier-smoke-20261001/guest.log,194,observation,text,"libbpf: elf: section(3) .rel.text, size 32, link 27, flags 40, type=9"
-f-barrier-smoke-20261001/guest.log,194,field,type,9
-f-barrier-smoke-20261001/guest.log,196,observation,text,"libbpf: elf: section(4) syscall, size 40, link 0, flags 6, type=1"
-f-barrier-smoke-20261001/guest.log,196,field,type,1
-f-barrier-smoke-20261001/guest.log,200,observation,text,"libbpf: elf: section(5) .relsyscall, size 16, link 27, flags 40, type=9"
-f-barrier-smoke-20261001/guest.log,200,field,type,9
-f-barrier-smoke-20261001/guest.log,202,observation,text,"libbpf: elf: section(6) license, size 4, link 0, flags 2, type=1"
-f-barrier-smoke-20261001/guest.log,202,field,type,1
-f-barrier-smoke-20261001/guest.log,206,observation,text,"libbpf: elf: section(17) .BTF, size 3574, link 0, flags 0, type=1"
-f-barrier-smoke-20261001/guest.log,206,field,type,1
-f-barrier-smoke-20261001/guest.log,208,observation,text,"libbpf: elf: section(19) .BTF.ext, size 792, link 0, flags 0, type=1"
-f-barrier-smoke-20261001/guest.log,208,field,type,1
-f-barrier-smoke-20261001/guest.log,210,observation,text,"libbpf: elf: section(21) .eh_frame, size 80, link 0, flags 2, type=1"
-f-barrier-smoke-20261001/guest.log,210,field,type,1
-f-barrier-smoke-20261001/guest.log,214,observation,text,"libbpf: elf: section(22) .rel.eh_frame, size 32, link 27, flags 40, type=9"
-f-barrier-smoke-20261001/guest.log,214,field,type,9
-f-barrier-smoke-20261001/guest.log,218,observation,text,"libbpf: elf: section(27) .symtab, size 528, link 1, flags 0, type=2"
-f-barrier-smoke-20261001/guest.log,218,field,type,2
 f-barrier-smoke-20261001/guest.log,262,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
 f-barrier-smoke-20261001/guest.log,268,observation,text,PROGRAM f_probe_entry FAIL fd=-2
 f-barrier-smoke-20261001/guest.log,268,field,fd,-2
 f-barrier-smoke-20261001/guest.log,270,observation,text,LOAD_RESULT -22
-f-barrier-smoke-20261001/guest.log,284,observation,text,"libbpf: elf: section(2) .text, size 496, link 0, flags 6, type=1"
-f-barrier-smoke-20261001/guest.log,284,field,type,1
-f-barrier-smoke-20261001/guest.log,288,observation,text,"libbpf: elf: section(3) .rel.text, size 32, link 27, flags 40, type=9"
-f-barrier-smoke-20261001/guest.log,288,field,type,9
-f-barrier-smoke-20261001/guest.log,290,observation,text,"libbpf: elf: section(4) syscall, size 40, link 0, flags 6, type=1"
-f-barrier-smoke-20261001/guest.log,290,field,type,1
-f-barrier-smoke-20261001/guest.log,294,observation,text,"libbpf: elf: section(5) .relsyscall, size 16, link 27, flags 40, type=9"
-f-barrier-smoke-20261001/guest.log,294,field,type,9
-f-barrier-smoke-20261001/guest.log,296,observation,text,"libbpf: elf: section(6) license, size 4, link 0, flags 2, type=1"
-f-barrier-smoke-20261001/guest.log,296,field,type,1
-f-barrier-smoke-20261001/guest.log,300,observation,text,"libbpf: elf: section(17) .BTF, size 3574, link 0, flags 0, type=1"
-f-barrier-smoke-20261001/guest.log,300,field,type,1
-f-barrier-smoke-20261001/guest.log,302,observation,text,"libbpf: elf: section(19) .BTF.ext, size 792, link 0, flags 0, type=1"
-f-barrier-smoke-20261001/guest.log,302,field,type,1
-f-barrier-smoke-20261001/guest.log,304,observation,text,"libbpf: elf: section(21) .eh_frame, size 80, link 0, flags 2, type=1"
-f-barrier-smoke-20261001/guest.log,304,field,type,1
-f-barrier-smoke-20261001/guest.log,308,observation,text,"libbpf: elf: section(22) .rel.eh_frame, size 32, link 27, flags 40, type=9"
-f-barrier-smoke-20261001/guest.log,308,field,type,9
-f-barrier-smoke-20261001/guest.log,312,observation,text,"libbpf: elf: section(27) .symtab, size 528, link 1, flags 0, type=2"
-f-barrier-smoke-20261001/guest.log,312,field,type,2
 f-barrier-smoke-20261001/guest.log,356,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
 f-barrier-smoke-20261001/guest.log,362,observation,text,PROGRAM f_probe_entry FAIL fd=-2
 f-barrier-smoke-20261001/guest.log,362,field,fd,-2
@@ -291,7 +244,6 @@ f-barrier-smoke-20261001/pipe/closure/pipe_poll/pipe-layout.tsv,5,table_row,colu
 f-barrier-smoke-20261001/pipe/closure/pipe_poll/pipe-layout.tsv,6,table_row,columns,"{""llvm_type"": ""struct.file"", ""class"": ""file"", ""bytes"": ""168"", ""align"": ""8""}"
 f-barrier-smoke-20261001/pipe/closure/pipe_poll/pipe-layout.tsv,7,table_row,columns,"{""llvm_type"": ""struct.folio"", ""class"": ""folio"", ""bytes"": ""224"", ""align"": ""8""}"
 f-barrier-smoke-20261001/pipe/closure/pipe_poll/pipe-layout.tsv,8,table_row,columns,"{""llvm_type"": ""struct.page"", ""class"": ""page"", ""bytes"": ""56"", ""align"": ""8""}"
-f-barrier-smoke-20261001/pipe/closure/pipe_poll/object.log,95,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 f-barrier-smoke-20261001/pipe/closure/pipe_poll/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-barrier-smoke-20261001/pipe/closure/pipe_poll/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-barrier-smoke-20261001/pipe/closure/pipe_poll/clang-version.txt,3,observation,text,Thread model: posix
@@ -326,7 +278,6 @@ f-barrier-smoke-20261001/pipe/function/pipe_poll/pipe-layout.tsv,5,table_row,col
 f-barrier-smoke-20261001/pipe/function/pipe_poll/pipe-layout.tsv,6,table_row,columns,"{""llvm_type"": ""struct.file"", ""class"": ""file"", ""bytes"": ""168"", ""align"": ""8""}"
 f-barrier-smoke-20261001/pipe/function/pipe_poll/pipe-layout.tsv,7,table_row,columns,"{""llvm_type"": ""struct.folio"", ""class"": ""folio"", ""bytes"": ""224"", ""align"": ""8""}"
 f-barrier-smoke-20261001/pipe/function/pipe_poll/pipe-layout.tsv,8,table_row,columns,"{""llvm_type"": ""struct.page"", ""class"": ""page"", ""bytes"": ""56"", ""align"": ""8""}"
-f-barrier-smoke-20261001/pipe/function/pipe_poll/object.log,95,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 f-barrier-smoke-20261001/pipe/function/pipe_poll/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-barrier-smoke-20261001/pipe/function/pipe_poll/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-barrier-smoke-20261001/pipe/function/pipe_poll/clang-version.txt,3,observation,text,Thread model: posix

@@ -20,8 +20,6 @@ f-typed-full-20261001/brd/closure/brd_submit_bio/rq-offsets-command.txt,1,field,
 f-typed-full-20261001/brd/closure/brd_submit_bio/rq-offsets-command.txt,1,field,mcpu,v3
 f-typed-full-20261001/brd/closure/brd_submit_bio/rq-offsets-command.txt,1,field,std,gnu11
 f-typed-full-20261001/brd/closure/brd_submit_bio/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit brd --out /workspaces/repository/results/f-typed-full-20261001/brd/closure/brd_submit_bio --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode closure --f-function brd_submit_bio --object --f-entry-section syscall
-f-typed-full-20261001/brd/closure/brd_submit_bio/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/brd/closure/brd_submit_bio/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/brd/closure/brd_alloc/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-typed-full-20261001/brd/closure/brd_alloc/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-typed-full-20261001/brd/closure/brd_alloc/clang-version.txt,3,observation,text,Thread model: posix
@@ -41,8 +39,6 @@ f-typed-full-20261001/brd/closure/brd_alloc/rq-offsets-command.txt,1,field,targe
 f-typed-full-20261001/brd/closure/brd_alloc/rq-offsets-command.txt,1,field,mcpu,v3
 f-typed-full-20261001/brd/closure/brd_alloc/rq-offsets-command.txt,1,field,std,gnu11
 f-typed-full-20261001/brd/closure/brd_alloc/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit brd --out /workspaces/repository/results/f-typed-full-20261001/brd/closure/brd_alloc --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode closure --f-function brd_alloc --object --f-entry-section syscall
-f-typed-full-20261001/brd/closure/brd_alloc/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/brd/closure/brd_alloc/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/brd/closure/brd_cleanup/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-typed-full-20261001/brd/closure/brd_cleanup/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-typed-full-20261001/brd/closure/brd_cleanup/clang-version.txt,3,observation,text,Thread model: posix
@@ -62,8 +58,6 @@ f-typed-full-20261001/brd/closure/brd_cleanup/rq-offsets-command.txt,1,field,tar
 f-typed-full-20261001/brd/closure/brd_cleanup/rq-offsets-command.txt,1,field,mcpu,v3
 f-typed-full-20261001/brd/closure/brd_cleanup/rq-offsets-command.txt,1,field,std,gnu11
 f-typed-full-20261001/brd/closure/brd_cleanup/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit brd --out /workspaces/repository/results/f-typed-full-20261001/brd/closure/brd_cleanup --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode closure --f-function brd_cleanup --object --f-entry-section syscall
-f-typed-full-20261001/brd/closure/brd_cleanup/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/brd/closure/brd_cleanup/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/brd/closure/cleanup_module/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-typed-full-20261001/brd/closure/cleanup_module/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-typed-full-20261001/brd/closure/cleanup_module/clang-version.txt,3,observation,text,Thread model: posix
@@ -83,8 +77,6 @@ f-typed-full-20261001/brd/closure/cleanup_module/rq-offsets-command.txt,1,field,
 f-typed-full-20261001/brd/closure/cleanup_module/rq-offsets-command.txt,1,field,mcpu,v3
 f-typed-full-20261001/brd/closure/cleanup_module/rq-offsets-command.txt,1,field,std,gnu11
 f-typed-full-20261001/brd/closure/cleanup_module/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit brd --out /workspaces/repository/results/f-typed-full-20261001/brd/closure/cleanup_module --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode closure --f-function cleanup_module --object --f-entry-section syscall
-f-typed-full-20261001/brd/closure/cleanup_module/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/brd/closure/cleanup_module/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/brd/closure/put_page/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-typed-full-20261001/brd/closure/put_page/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-typed-full-20261001/brd/closure/put_page/clang-version.txt,3,observation,text,Thread model: posix
@@ -104,8 +96,6 @@ f-typed-full-20261001/brd/closure/put_page/rq-offsets-command.txt,1,field,target
 f-typed-full-20261001/brd/closure/put_page/rq-offsets-command.txt,1,field,mcpu,v3
 f-typed-full-20261001/brd/closure/put_page/rq-offsets-command.txt,1,field,std,gnu11
 f-typed-full-20261001/brd/closure/put_page/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit brd --out /workspaces/repository/results/f-typed-full-20261001/brd/closure/put_page --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode closure --f-function put_page --object --f-entry-section syscall
-f-typed-full-20261001/brd/closure/put_page/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/brd/closure/put_page/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/brd/closure/init_module/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-typed-full-20261001/brd/closure/init_module/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-typed-full-20261001/brd/closure/init_module/clang-version.txt,3,observation,text,Thread model: posix
@@ -125,8 +115,6 @@ f-typed-full-20261001/brd/closure/init_module/rq-offsets-command.txt,1,field,tar
 f-typed-full-20261001/brd/closure/init_module/rq-offsets-command.txt,1,field,mcpu,v3
 f-typed-full-20261001/brd/closure/init_module/rq-offsets-command.txt,1,field,std,gnu11
 f-typed-full-20261001/brd/closure/init_module/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit brd --out /workspaces/repository/results/f-typed-full-20261001/brd/closure/init_module --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode closure --f-function init_module --object --f-entry-section syscall
-f-typed-full-20261001/brd/closure/init_module/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/brd/closure/init_module/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/brd/closure/brd_do_discard/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-typed-full-20261001/brd/closure/brd_do_discard/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-typed-full-20261001/brd/closure/brd_do_discard/clang-version.txt,3,observation,text,Thread model: posix
@@ -146,8 +134,6 @@ f-typed-full-20261001/brd/closure/brd_do_discard/rq-offsets-command.txt,1,field,
 f-typed-full-20261001/brd/closure/brd_do_discard/rq-offsets-command.txt,1,field,mcpu,v3
 f-typed-full-20261001/brd/closure/brd_do_discard/rq-offsets-command.txt,1,field,std,gnu11
 f-typed-full-20261001/brd/closure/brd_do_discard/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit brd --out /workspaces/repository/results/f-typed-full-20261001/brd/closure/brd_do_discard --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode closure --f-function brd_do_discard --object --f-entry-section syscall
-f-typed-full-20261001/brd/closure/brd_do_discard/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/brd/closure/brd_do_discard/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/brd/closure/brd_probe/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-typed-full-20261001/brd/closure/brd_probe/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-typed-full-20261001/brd/closure/brd_probe/clang-version.txt,3,observation,text,Thread model: posix
@@ -167,8 +153,6 @@ f-typed-full-20261001/brd/closure/brd_probe/rq-offsets-command.txt,1,field,targe
 f-typed-full-20261001/brd/closure/brd_probe/rq-offsets-command.txt,1,field,mcpu,v3
 f-typed-full-20261001/brd/closure/brd_probe/rq-offsets-command.txt,1,field,std,gnu11
 f-typed-full-20261001/brd/closure/brd_probe/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit brd --out /workspaces/repository/results/f-typed-full-20261001/brd/closure/brd_probe --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode closure --f-function brd_probe --object --f-entry-section syscall
-f-typed-full-20261001/brd/closure/brd_probe/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/brd/closure/brd_probe/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/brd/baseline/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-typed-full-20261001/brd/baseline/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-typed-full-20261001/brd/baseline/clang-version.txt,3,observation,text,Thread model: posix
@@ -185,8 +169,6 @@ f-typed-full-20261001/brd/baseline/rq-offsets-command.txt,1,observation,text,cla
 f-typed-full-20261001/brd/baseline/rq-offsets-command.txt,1,field,target,bpf
 f-typed-full-20261001/brd/baseline/rq-offsets-command.txt,1,field,mcpu,v3
 f-typed-full-20261001/brd/baseline/rq-offsets-command.txt,1,field,std,gnu11
-f-typed-full-20261001/brd/baseline.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/brd/baseline.log,1,field,compile_exit,0
 f-typed-full-20261001/brd/function/brd_submit_bio/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-typed-full-20261001/brd/function/brd_submit_bio/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-typed-full-20261001/brd/function/brd_submit_bio/clang-version.txt,3,observation,text,Thread model: posix
@@ -206,8 +188,6 @@ f-typed-full-20261001/brd/function/brd_submit_bio/rq-offsets-command.txt,1,field
 f-typed-full-20261001/brd/function/brd_submit_bio/rq-offsets-command.txt,1,field,mcpu,v3
 f-typed-full-20261001/brd/function/brd_submit_bio/rq-offsets-command.txt,1,field,std,gnu11
 f-typed-full-20261001/brd/function/brd_submit_bio/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit brd --out /workspaces/repository/results/f-typed-full-20261001/brd/function/brd_submit_bio --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode function --f-function brd_submit_bio --object --f-entry-section syscall
-f-typed-full-20261001/brd/function/brd_submit_bio/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/brd/function/brd_submit_bio/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/brd/function/brd_alloc/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-typed-full-20261001/brd/function/brd_alloc/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-typed-full-20261001/brd/function/brd_alloc/clang-version.txt,3,observation,text,Thread model: posix
@@ -227,8 +207,6 @@ f-typed-full-20261001/brd/function/brd_alloc/rq-offsets-command.txt,1,field,targ
 f-typed-full-20261001/brd/function/brd_alloc/rq-offsets-command.txt,1,field,mcpu,v3
 f-typed-full-20261001/brd/function/brd_alloc/rq-offsets-command.txt,1,field,std,gnu11
 f-typed-full-20261001/brd/function/brd_alloc/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit brd --out /workspaces/repository/results/f-typed-full-20261001/brd/function/brd_alloc --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode function --f-function brd_alloc --object --f-entry-section syscall
-f-typed-full-20261001/brd/function/brd_alloc/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/brd/function/brd_alloc/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/brd/function/brd_cleanup/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-typed-full-20261001/brd/function/brd_cleanup/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-typed-full-20261001/brd/function/brd_cleanup/clang-version.txt,3,observation,text,Thread model: posix
@@ -248,8 +226,6 @@ f-typed-full-20261001/brd/function/brd_cleanup/rq-offsets-command.txt,1,field,ta
 f-typed-full-20261001/brd/function/brd_cleanup/rq-offsets-command.txt,1,field,mcpu,v3
 f-typed-full-20261001/brd/function/brd_cleanup/rq-offsets-command.txt,1,field,std,gnu11
 f-typed-full-20261001/brd/function/brd_cleanup/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit brd --out /workspaces/repository/results/f-typed-full-20261001/brd/function/brd_cleanup --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode function --f-function brd_cleanup --object --f-entry-section syscall
-f-typed-full-20261001/brd/function/brd_cleanup/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/brd/function/brd_cleanup/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/brd/function/cleanup_module/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-typed-full-20261001/brd/function/cleanup_module/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-typed-full-20261001/brd/function/cleanup_module/clang-version.txt,3,observation,text,Thread model: posix
@@ -269,8 +245,6 @@ f-typed-full-20261001/brd/function/cleanup_module/rq-offsets-command.txt,1,field
 f-typed-full-20261001/brd/function/cleanup_module/rq-offsets-command.txt,1,field,mcpu,v3
 f-typed-full-20261001/brd/function/cleanup_module/rq-offsets-command.txt,1,field,std,gnu11
 f-typed-full-20261001/brd/function/cleanup_module/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit brd --out /workspaces/repository/results/f-typed-full-20261001/brd/function/cleanup_module --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode function --f-function cleanup_module --object --f-entry-section syscall
-f-typed-full-20261001/brd/function/cleanup_module/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/brd/function/cleanup_module/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/brd/function/put_page/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-typed-full-20261001/brd/function/put_page/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-typed-full-20261001/brd/function/put_page/clang-version.txt,3,observation,text,Thread model: posix
@@ -290,8 +264,6 @@ f-typed-full-20261001/brd/function/put_page/rq-offsets-command.txt,1,field,targe
 f-typed-full-20261001/brd/function/put_page/rq-offsets-command.txt,1,field,mcpu,v3
 f-typed-full-20261001/brd/function/put_page/rq-offsets-command.txt,1,field,std,gnu11
 f-typed-full-20261001/brd/function/put_page/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit brd --out /workspaces/repository/results/f-typed-full-20261001/brd/function/put_page --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode function --f-function put_page --object --f-entry-section syscall
-f-typed-full-20261001/brd/function/put_page/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/brd/function/put_page/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/brd/function/init_module/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-typed-full-20261001/brd/function/init_module/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-typed-full-20261001/brd/function/init_module/clang-version.txt,3,observation,text,Thread model: posix
@@ -311,8 +283,6 @@ f-typed-full-20261001/brd/function/init_module/rq-offsets-command.txt,1,field,ta
 f-typed-full-20261001/brd/function/init_module/rq-offsets-command.txt,1,field,mcpu,v3
 f-typed-full-20261001/brd/function/init_module/rq-offsets-command.txt,1,field,std,gnu11
 f-typed-full-20261001/brd/function/init_module/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit brd --out /workspaces/repository/results/f-typed-full-20261001/brd/function/init_module --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode function --f-function init_module --object --f-entry-section syscall
-f-typed-full-20261001/brd/function/init_module/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/brd/function/init_module/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/brd/function/brd_do_discard/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-typed-full-20261001/brd/function/brd_do_discard/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-typed-full-20261001/brd/function/brd_do_discard/clang-version.txt,3,observation,text,Thread model: posix
@@ -332,8 +302,6 @@ f-typed-full-20261001/brd/function/brd_do_discard/rq-offsets-command.txt,1,field
 f-typed-full-20261001/brd/function/brd_do_discard/rq-offsets-command.txt,1,field,mcpu,v3
 f-typed-full-20261001/brd/function/brd_do_discard/rq-offsets-command.txt,1,field,std,gnu11
 f-typed-full-20261001/brd/function/brd_do_discard/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit brd --out /workspaces/repository/results/f-typed-full-20261001/brd/function/brd_do_discard --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode function --f-function brd_do_discard --object --f-entry-section syscall
-f-typed-full-20261001/brd/function/brd_do_discard/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/brd/function/brd_do_discard/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/brd/function/brd_probe/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-typed-full-20261001/brd/function/brd_probe/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-typed-full-20261001/brd/function/brd_probe/clang-version.txt,3,observation,text,Thread model: posix
@@ -353,101 +321,10 @@ f-typed-full-20261001/brd/function/brd_probe/rq-offsets-command.txt,1,field,targ
 f-typed-full-20261001/brd/function/brd_probe/rq-offsets-command.txt,1,field,mcpu,v3
 f-typed-full-20261001/brd/function/brd_probe/rq-offsets-command.txt,1,field,std,gnu11
 f-typed-full-20261001/brd/function/brd_probe/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit brd --out /workspaces/repository/results/f-typed-full-20261001/brd/function/brd_probe --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode function --f-function brd_probe --object --f-entry-section syscall
-f-typed-full-20261001/brd/function/brd_probe/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/brd/function/brd_probe/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #36 SMP PREEMPT_DYNAMIC Thu Oct  1 10:47:51 UTC 2026"
-f-typed-full-20261001/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
-f-typed-full-20261001/guest.log,16,field,console,ttyS0
-f-typed-full-20261001/guest.log,16,field,init,/init
-f-typed-full-20261001/guest.log,16,field,panic,-1
-f-typed-full-20261001/guest.log,66,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
-f-typed-full-20261001/guest.log,76,observation,text,[    0.002425] last_pfn = 0x140000 max_arch_pfn = 0x400000000
-f-typed-full-20261001/guest.log,82,observation,text,[    0.003156] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
-f-typed-full-20261001/guest.log,171,observation,text,"libbpf: elf: section(3) .rel.text, size 112, link 28, flags 40, type=9"
-f-typed-full-20261001/guest.log,171,field,type,9
-f-typed-full-20261001/guest.log,173,observation,text,"libbpf: elf: section(4) syscall, size 48, link 0, flags 6, type=1"
-f-typed-full-20261001/guest.log,173,field,type,1
-f-typed-full-20261001/guest.log,177,observation,text,"libbpf: elf: section(5) .relsyscall, size 16, link 28, flags 40, type=9"
-f-typed-full-20261001/guest.log,177,field,type,9
-f-typed-full-20261001/guest.log,179,observation,text,"libbpf: elf: section(6) .data, size 8, link 0, flags 3, type=1"
-f-typed-full-20261001/guest.log,179,field,type,1
-f-typed-full-20261001/guest.log,181,observation,text,"libbpf: elf: section(7) license, size 4, link 0, flags 2, type=1"
-f-typed-full-20261001/guest.log,181,field,type,1
-f-typed-full-20261001/guest.log,185,observation,text,"libbpf: elf: section(18) .BTF, size 5072, link 0, flags 0, type=1"
-f-typed-full-20261001/guest.log,185,field,type,1
-f-typed-full-20261001/guest.log,187,observation,text,"libbpf: elf: section(20) .BTF.ext, size 536, link 0, flags 0, type=1"
-f-typed-full-20261001/guest.log,187,field,type,1
-f-typed-full-20261001/guest.log,189,observation,text,"libbpf: elf: section(22) .eh_frame, size 80, link 0, flags 2, type=1"
-f-typed-full-20261001/guest.log,189,field,type,1
-f-typed-full-20261001/guest.log,193,observation,text,"libbpf: elf: section(23) .rel.eh_frame, size 32, link 28, flags 40, type=9"
-f-typed-full-20261001/guest.log,193,field,type,9
-f-typed-full-20261001/guest.log,197,observation,text,"libbpf: elf: section(28) .symtab, size 672, link 1, flags 0, type=2"
-f-typed-full-20261001/guest.log,197,field,type,2
 f-typed-full-20261001/guest.log,203,observation,text,OPEN_FAIL -95
-f-typed-full-20261001/guest.log,217,observation,text,"libbpf: elf: section(2) .text, size 504, link 0, flags 6, type=1"
-f-typed-full-20261001/guest.log,217,field,type,1
-f-typed-full-20261001/guest.log,221,observation,text,"libbpf: elf: section(3) .rel.text, size 112, link 28, flags 40, type=9"
-f-typed-full-20261001/guest.log,221,field,type,9
-f-typed-full-20261001/guest.log,223,observation,text,"libbpf: elf: section(4) syscall, size 48, link 0, flags 6, type=1"
-f-typed-full-20261001/guest.log,223,field,type,1
-f-typed-full-20261001/guest.log,227,observation,text,"libbpf: elf: section(5) .relsyscall, size 16, link 28, flags 40, type=9"
-f-typed-full-20261001/guest.log,227,field,type,9
-f-typed-full-20261001/guest.log,229,observation,text,"libbpf: elf: section(6) .data, size 8, link 0, flags 3, type=1"
-f-typed-full-20261001/guest.log,229,field,type,1
-f-typed-full-20261001/guest.log,231,observation,text,"libbpf: elf: section(7) license, size 4, link 0, flags 2, type=1"
-f-typed-full-20261001/guest.log,231,field,type,1
-f-typed-full-20261001/guest.log,235,observation,text,"libbpf: elf: section(18) .BTF, size 5072, link 0, flags 0, type=1"
-f-typed-full-20261001/guest.log,235,field,type,1
-f-typed-full-20261001/guest.log,237,observation,text,"libbpf: elf: section(20) .BTF.ext, size 536, link 0, flags 0, type=1"
-f-typed-full-20261001/guest.log,237,field,type,1
-f-typed-full-20261001/guest.log,239,observation,text,"libbpf: elf: section(22) .eh_frame, size 80, link 0, flags 2, type=1"
-f-typed-full-20261001/guest.log,239,field,type,1
-f-typed-full-20261001/guest.log,243,observation,text,"libbpf: elf: section(23) .rel.eh_frame, size 32, link 28, flags 40, type=9"
-f-typed-full-20261001/guest.log,243,field,type,9
-f-typed-full-20261001/guest.log,247,observation,text,"libbpf: elf: section(28) .symtab, size 672, link 1, flags 0, type=2"
-f-typed-full-20261001/guest.log,247,field,type,2
 f-typed-full-20261001/guest.log,253,observation,text,OPEN_FAIL -95
-f-typed-full-20261001/guest.log,267,observation,text,"libbpf: elf: section(2) .text, size 120, link 0, flags 6, type=1"
-f-typed-full-20261001/guest.log,267,field,type,1
-f-typed-full-20261001/guest.log,271,observation,text,"libbpf: elf: section(3) .rel.text, size 16, link 26, flags 40, type=9"
-f-typed-full-20261001/guest.log,271,field,type,9
-f-typed-full-20261001/guest.log,273,observation,text,"libbpf: elf: section(4) syscall, size 32, link 0, flags 6, type=1"
-f-typed-full-20261001/guest.log,273,field,type,1
-f-typed-full-20261001/guest.log,277,observation,text,"libbpf: elf: section(5) .relsyscall, size 16, link 26, flags 40, type=9"
-f-typed-full-20261001/guest.log,277,field,type,9
-f-typed-full-20261001/guest.log,279,observation,text,"libbpf: elf: section(6) license, size 4, link 0, flags 2, type=1"
-f-typed-full-20261001/guest.log,279,field,type,1
-f-typed-full-20261001/guest.log,283,observation,text,"libbpf: elf: section(17) .BTF, size 3429, link 0, flags 0, type=1"
-f-typed-full-20261001/guest.log,283,field,type,1
-f-typed-full-20261001/guest.log,285,observation,text,"libbpf: elf: section(18) .BTF.ext, size 264, link 0, flags 0, type=1"
-f-typed-full-20261001/guest.log,285,field,type,1
-f-typed-full-20261001/guest.log,287,observation,text,"libbpf: elf: section(20) .eh_frame, size 80, link 0, flags 2, type=1"
-f-typed-full-20261001/guest.log,287,field,type,1
-f-typed-full-20261001/guest.log,291,observation,text,"libbpf: elf: section(21) .rel.eh_frame, size 32, link 26, flags 40, type=9"
-f-typed-full-20261001/guest.log,291,field,type,9
-f-typed-full-20261001/guest.log,295,observation,text,"libbpf: elf: section(26) .symtab, size 432, link 1, flags 0, type=2"
-f-typed-full-20261001/guest.log,295,field,type,2
 f-typed-full-20261001/guest.log,301,observation,text,OPEN_FAIL -2
-f-typed-full-20261001/guest.log,315,observation,text,"libbpf: elf: section(2) .text, size 120, link 0, flags 6, type=1"
-f-typed-full-20261001/guest.log,315,field,type,1
-f-typed-full-20261001/guest.log,319,observation,text,"libbpf: elf: section(3) .rel.text, size 16, link 26, flags 40, type=9"
-f-typed-full-20261001/guest.log,319,field,type,9
-f-typed-full-20261001/guest.log,321,observation,text,"libbpf: elf: section(4) syscall, size 32, link 0, flags 6, type=1"
-f-typed-full-20261001/guest.log,321,field,type,1
-f-typed-full-20261001/guest.log,325,observation,text,"libbpf: elf: section(5) .relsyscall, size 16, link 26, flags 40, type=9"
-f-typed-full-20261001/guest.log,325,field,type,9
-f-typed-full-20261001/guest.log,327,observation,text,"libbpf: elf: section(6) license, size 4, link 0, flags 2, type=1"
-f-typed-full-20261001/guest.log,327,field,type,1
-f-typed-full-20261001/guest.log,331,observation,text,"libbpf: elf: section(17) .BTF, size 3429, link 0, flags 0, type=1"
-f-typed-full-20261001/guest.log,331,field,type,1
-f-typed-full-20261001/guest.log,333,observation,text,"libbpf: elf: section(18) .BTF.ext, size 264, link 0, flags 0, type=1"
-f-typed-full-20261001/guest.log,333,field,type,1
-f-typed-full-20261001/guest.log,335,observation,text,"libbpf: elf: section(20) .eh_frame, size 80, link 0, flags 2, type=1"
-f-typed-full-20261001/guest.log,335,field,type,1
-f-typed-full-20261001/guest.log,339,observation,text,"libbpf: elf: section(21) .rel.eh_frame, size 32, link 26, flags 40, type=9"
-f-typed-full-20261001/guest.log,339,field,type,9
-f-typed-full-20261001/guest.log,343,observation,text,"libbpf: elf: section(26) .symtab, size 432, link 1, flags 0, type=2"
-f-typed-full-20261001/guest.log,343,field,type,2
 f-typed-full-20261001/guest.log,349,observation,text,OPEN_FAIL -2
 f-typed-full-20261001/plugin-command.txt,1,observation,text,sh /workspaces/repository/experiments/f-per-function/build.sh /workspaces/repository/results/f-typed-full-20261001/unit_pass.so
 f-typed-full-20261001/eventfd/baseline-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit eventfd --out /workspaces/repository/results/f-typed-full-20261001/eventfd/baseline
@@ -474,8 +351,6 @@ f-typed-full-20261001/eventfd/closure/eventfd_ctx_do_read/rq-offsets-command.txt
 f-typed-full-20261001/eventfd/closure/eventfd_ctx_do_read/rq-offsets-command.txt,1,field,mcpu,v3
 f-typed-full-20261001/eventfd/closure/eventfd_ctx_do_read/rq-offsets-command.txt,1,field,std,gnu11
 f-typed-full-20261001/eventfd/closure/eventfd_ctx_do_read/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit eventfd --out /workspaces/repository/results/f-typed-full-20261001/eventfd/closure/eventfd_ctx_do_read --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode closure --f-function eventfd_ctx_do_read --object --f-entry-section syscall
-f-typed-full-20261001/eventfd/closure/eventfd_ctx_do_read/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/eventfd/closure/eventfd_ctx_do_read/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-inventory.tsv,0,table,rows_excluding_header,81
 f-typed-full-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-inventory.tsv,1,table_row,columns,"{""kind"": ""import_candidate_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""task_struct"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:68""}"
 f-typed-full-20261001/eventfd/closure/eventfd_ctx_do_read/eventfd-inventory.tsv,2,table_row,columns,"{""kind"": ""owned_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""eventfd_ctx"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:71""}"
@@ -585,8 +460,6 @@ f-typed-full-20261001/eventfd/closure/eventfd_read/rq-offsets-command.txt,1,fiel
 f-typed-full-20261001/eventfd/closure/eventfd_read/rq-offsets-command.txt,1,field,mcpu,v3
 f-typed-full-20261001/eventfd/closure/eventfd_read/rq-offsets-command.txt,1,field,std,gnu11
 f-typed-full-20261001/eventfd/closure/eventfd_read/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit eventfd --out /workspaces/repository/results/f-typed-full-20261001/eventfd/closure/eventfd_read --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode closure --f-function eventfd_read --object --f-entry-section syscall
-f-typed-full-20261001/eventfd/closure/eventfd_read/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/eventfd/closure/eventfd_read/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/eventfd/closure/eventfd_read/eventfd-inventory.tsv,0,table,rows_excluding_header,81
 f-typed-full-20261001/eventfd/closure/eventfd_read/eventfd-inventory.tsv,1,table_row,columns,"{""kind"": ""import_candidate_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""task_struct"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:68""}"
 f-typed-full-20261001/eventfd/closure/eventfd_read/eventfd-inventory.tsv,2,table_row,columns,"{""kind"": ""owned_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""eventfd_ctx"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:71""}"
@@ -696,8 +569,6 @@ f-typed-full-20261001/eventfd/closure/eventfd_signal_mask/rq-offsets-command.txt
 f-typed-full-20261001/eventfd/closure/eventfd_signal_mask/rq-offsets-command.txt,1,field,mcpu,v3
 f-typed-full-20261001/eventfd/closure/eventfd_signal_mask/rq-offsets-command.txt,1,field,std,gnu11
 f-typed-full-20261001/eventfd/closure/eventfd_signal_mask/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit eventfd --out /workspaces/repository/results/f-typed-full-20261001/eventfd/closure/eventfd_signal_mask --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode closure --f-function eventfd_signal_mask --object --f-entry-section syscall
-f-typed-full-20261001/eventfd/closure/eventfd_signal_mask/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/eventfd/closure/eventfd_signal_mask/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/eventfd/closure/eventfd_signal_mask/eventfd-inventory.tsv,0,table,rows_excluding_header,81
 f-typed-full-20261001/eventfd/closure/eventfd_signal_mask/eventfd-inventory.tsv,1,table_row,columns,"{""kind"": ""import_candidate_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""task_struct"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:68""}"
 f-typed-full-20261001/eventfd/closure/eventfd_signal_mask/eventfd-inventory.tsv,2,table_row,columns,"{""kind"": ""owned_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""eventfd_ctx"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:71""}"
@@ -807,8 +678,6 @@ f-typed-full-20261001/eventfd/closure/eventfd_ctx_fdget/rq-offsets-command.txt,1
 f-typed-full-20261001/eventfd/closure/eventfd_ctx_fdget/rq-offsets-command.txt,1,field,mcpu,v3
 f-typed-full-20261001/eventfd/closure/eventfd_ctx_fdget/rq-offsets-command.txt,1,field,std,gnu11
 f-typed-full-20261001/eventfd/closure/eventfd_ctx_fdget/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit eventfd --out /workspaces/repository/results/f-typed-full-20261001/eventfd/closure/eventfd_ctx_fdget --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode closure --f-function eventfd_ctx_fdget --object --f-entry-section syscall
-f-typed-full-20261001/eventfd/closure/eventfd_ctx_fdget/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/eventfd/closure/eventfd_ctx_fdget/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-inventory.tsv,0,table,rows_excluding_header,81
 f-typed-full-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-inventory.tsv,1,table_row,columns,"{""kind"": ""import_candidate_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""task_struct"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:68""}"
 f-typed-full-20261001/eventfd/closure/eventfd_ctx_fdget/eventfd-inventory.tsv,2,table_row,columns,"{""kind"": ""owned_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""eventfd_ctx"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:71""}"
@@ -918,8 +787,6 @@ f-typed-full-20261001/eventfd/closure/do_eventfd/rq-offsets-command.txt,1,field,
 f-typed-full-20261001/eventfd/closure/do_eventfd/rq-offsets-command.txt,1,field,mcpu,v3
 f-typed-full-20261001/eventfd/closure/do_eventfd/rq-offsets-command.txt,1,field,std,gnu11
 f-typed-full-20261001/eventfd/closure/do_eventfd/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit eventfd --out /workspaces/repository/results/f-typed-full-20261001/eventfd/closure/do_eventfd --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode closure --f-function do_eventfd --object --f-entry-section syscall
-f-typed-full-20261001/eventfd/closure/do_eventfd/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/eventfd/closure/do_eventfd/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/eventfd/closure/do_eventfd/eventfd-inventory.tsv,0,table,rows_excluding_header,81
 f-typed-full-20261001/eventfd/closure/do_eventfd/eventfd-inventory.tsv,1,table_row,columns,"{""kind"": ""import_candidate_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""task_struct"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:68""}"
 f-typed-full-20261001/eventfd/closure/do_eventfd/eventfd-inventory.tsv,2,table_row,columns,"{""kind"": ""owned_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""eventfd_ctx"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:71""}"
@@ -1029,8 +896,6 @@ f-typed-full-20261001/eventfd/closure/eventfd_release/rq-offsets-command.txt,1,f
 f-typed-full-20261001/eventfd/closure/eventfd_release/rq-offsets-command.txt,1,field,mcpu,v3
 f-typed-full-20261001/eventfd/closure/eventfd_release/rq-offsets-command.txt,1,field,std,gnu11
 f-typed-full-20261001/eventfd/closure/eventfd_release/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit eventfd --out /workspaces/repository/results/f-typed-full-20261001/eventfd/closure/eventfd_release --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode closure --f-function eventfd_release --object --f-entry-section syscall
-f-typed-full-20261001/eventfd/closure/eventfd_release/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/eventfd/closure/eventfd_release/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/eventfd/closure/eventfd_release/eventfd-inventory.tsv,0,table,rows_excluding_header,81
 f-typed-full-20261001/eventfd/closure/eventfd_release/eventfd-inventory.tsv,1,table_row,columns,"{""kind"": ""import_candidate_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""task_struct"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:68""}"
 f-typed-full-20261001/eventfd/closure/eventfd_release/eventfd-inventory.tsv,2,table_row,columns,"{""kind"": ""owned_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""eventfd_ctx"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:71""}"
@@ -1140,8 +1005,6 @@ f-typed-full-20261001/eventfd/closure/eventfd_poll/rq-offsets-command.txt,1,fiel
 f-typed-full-20261001/eventfd/closure/eventfd_poll/rq-offsets-command.txt,1,field,mcpu,v3
 f-typed-full-20261001/eventfd/closure/eventfd_poll/rq-offsets-command.txt,1,field,std,gnu11
 f-typed-full-20261001/eventfd/closure/eventfd_poll/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit eventfd --out /workspaces/repository/results/f-typed-full-20261001/eventfd/closure/eventfd_poll --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode closure --f-function eventfd_poll --object --f-entry-section syscall
-f-typed-full-20261001/eventfd/closure/eventfd_poll/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/eventfd/closure/eventfd_poll/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/eventfd/closure/eventfd_poll/eventfd-inventory.tsv,0,table,rows_excluding_header,81
 f-typed-full-20261001/eventfd/closure/eventfd_poll/eventfd-inventory.tsv,1,table_row,columns,"{""kind"": ""import_candidate_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""task_struct"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:68""}"
 f-typed-full-20261001/eventfd/closure/eventfd_poll/eventfd-inventory.tsv,2,table_row,columns,"{""kind"": ""owned_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""eventfd_ctx"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:71""}"
@@ -1251,8 +1114,6 @@ f-typed-full-20261001/eventfd/closure/eventfd_write/rq-offsets-command.txt,1,fie
 f-typed-full-20261001/eventfd/closure/eventfd_write/rq-offsets-command.txt,1,field,mcpu,v3
 f-typed-full-20261001/eventfd/closure/eventfd_write/rq-offsets-command.txt,1,field,std,gnu11
 f-typed-full-20261001/eventfd/closure/eventfd_write/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit eventfd --out /workspaces/repository/results/f-typed-full-20261001/eventfd/closure/eventfd_write --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode closure --f-function eventfd_write --object --f-entry-section syscall
-f-typed-full-20261001/eventfd/closure/eventfd_write/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/eventfd/closure/eventfd_write/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/eventfd/closure/eventfd_write/eventfd-inventory.tsv,0,table,rows_excluding_header,81
 f-typed-full-20261001/eventfd/closure/eventfd_write/eventfd-inventory.tsv,1,table_row,columns,"{""kind"": ""import_candidate_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""task_struct"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:68""}"
 f-typed-full-20261001/eventfd/closure/eventfd_write/eventfd-inventory.tsv,2,table_row,columns,"{""kind"": ""owned_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""eventfd_ctx"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:71""}"
@@ -1362,8 +1223,6 @@ f-typed-full-20261001/eventfd/closure/__se_sys_eventfd2/rq-offsets-command.txt,1
 f-typed-full-20261001/eventfd/closure/__se_sys_eventfd2/rq-offsets-command.txt,1,field,mcpu,v3
 f-typed-full-20261001/eventfd/closure/__se_sys_eventfd2/rq-offsets-command.txt,1,field,std,gnu11
 f-typed-full-20261001/eventfd/closure/__se_sys_eventfd2/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit eventfd --out /workspaces/repository/results/f-typed-full-20261001/eventfd/closure/__se_sys_eventfd2 --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode closure --f-function __se_sys_eventfd2 --object --f-entry-section syscall
-f-typed-full-20261001/eventfd/closure/__se_sys_eventfd2/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/eventfd/closure/__se_sys_eventfd2/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-inventory.tsv,0,table,rows_excluding_header,81
 f-typed-full-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-inventory.tsv,1,table_row,columns,"{""kind"": ""import_candidate_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""task_struct"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:68""}"
 f-typed-full-20261001/eventfd/closure/__se_sys_eventfd2/eventfd-inventory.tsv,2,table_row,columns,"{""kind"": ""owned_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""eventfd_ctx"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:71""}"
@@ -1473,8 +1332,6 @@ f-typed-full-20261001/eventfd/closure/eventfd_ctx_fileget/rq-offsets-command.txt
 f-typed-full-20261001/eventfd/closure/eventfd_ctx_fileget/rq-offsets-command.txt,1,field,mcpu,v3
 f-typed-full-20261001/eventfd/closure/eventfd_ctx_fileget/rq-offsets-command.txt,1,field,std,gnu11
 f-typed-full-20261001/eventfd/closure/eventfd_ctx_fileget/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit eventfd --out /workspaces/repository/results/f-typed-full-20261001/eventfd/closure/eventfd_ctx_fileget --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode closure --f-function eventfd_ctx_fileget --object --f-entry-section syscall
-f-typed-full-20261001/eventfd/closure/eventfd_ctx_fileget/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/eventfd/closure/eventfd_ctx_fileget/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-inventory.tsv,0,table,rows_excluding_header,81
 f-typed-full-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-inventory.tsv,1,table_row,columns,"{""kind"": ""import_candidate_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""task_struct"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:68""}"
 f-typed-full-20261001/eventfd/closure/eventfd_ctx_fileget/eventfd-inventory.tsv,2,table_row,columns,"{""kind"": ""owned_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""eventfd_ctx"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:71""}"
@@ -1584,8 +1441,6 @@ f-typed-full-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/rq-offsets-c
 f-typed-full-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/rq-offsets-command.txt,1,field,mcpu,v3
 f-typed-full-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/rq-offsets-command.txt,1,field,std,gnu11
 f-typed-full-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit eventfd --out /workspaces/repository/results/f-typed-full-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode closure --f-function eventfd_ctx_remove_wait_queue --object --f-entry-section syscall
-f-typed-full-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-inventory.tsv,0,table,rows_excluding_header,81
 f-typed-full-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-inventory.tsv,1,table_row,columns,"{""kind"": ""import_candidate_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""task_struct"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:68""}"
 f-typed-full-20261001/eventfd/closure/eventfd_ctx_remove_wait_queue/eventfd-inventory.tsv,2,table_row,columns,"{""kind"": ""owned_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""eventfd_ctx"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:71""}"
@@ -1695,8 +1550,6 @@ f-typed-full-20261001/eventfd/closure/__se_sys_eventfd/rq-offsets-command.txt,1,
 f-typed-full-20261001/eventfd/closure/__se_sys_eventfd/rq-offsets-command.txt,1,field,mcpu,v3
 f-typed-full-20261001/eventfd/closure/__se_sys_eventfd/rq-offsets-command.txt,1,field,std,gnu11
 f-typed-full-20261001/eventfd/closure/__se_sys_eventfd/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit eventfd --out /workspaces/repository/results/f-typed-full-20261001/eventfd/closure/__se_sys_eventfd --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode closure --f-function __se_sys_eventfd --object --f-entry-section syscall
-f-typed-full-20261001/eventfd/closure/__se_sys_eventfd/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/eventfd/closure/__se_sys_eventfd/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/eventfd/closure/__se_sys_eventfd/eventfd-inventory.tsv,0,table,rows_excluding_header,81
 f-typed-full-20261001/eventfd/closure/__se_sys_eventfd/eventfd-inventory.tsv,1,table_row,columns,"{""kind"": ""import_candidate_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""task_struct"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:68""}"
 f-typed-full-20261001/eventfd/closure/__se_sys_eventfd/eventfd-inventory.tsv,2,table_row,columns,"{""kind"": ""owned_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""eventfd_ctx"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:71""}"
@@ -1806,8 +1659,6 @@ f-typed-full-20261001/eventfd/closure/eventfd_fget/rq-offsets-command.txt,1,fiel
 f-typed-full-20261001/eventfd/closure/eventfd_fget/rq-offsets-command.txt,1,field,mcpu,v3
 f-typed-full-20261001/eventfd/closure/eventfd_fget/rq-offsets-command.txt,1,field,std,gnu11
 f-typed-full-20261001/eventfd/closure/eventfd_fget/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit eventfd --out /workspaces/repository/results/f-typed-full-20261001/eventfd/closure/eventfd_fget --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode closure --f-function eventfd_fget --object --f-entry-section syscall
-f-typed-full-20261001/eventfd/closure/eventfd_fget/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/eventfd/closure/eventfd_fget/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,0,table,rows_excluding_header,81
 f-typed-full-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,1,table_row,columns,"{""kind"": ""import_candidate_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""task_struct"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:68""}"
 f-typed-full-20261001/eventfd/closure/eventfd_fget/eventfd-inventory.tsv,2,table_row,columns,"{""kind"": ""owned_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""eventfd_ctx"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:71""}"
@@ -1917,8 +1768,6 @@ f-typed-full-20261001/eventfd/closure/eventfd_ctx_put/rq-offsets-command.txt,1,f
 f-typed-full-20261001/eventfd/closure/eventfd_ctx_put/rq-offsets-command.txt,1,field,mcpu,v3
 f-typed-full-20261001/eventfd/closure/eventfd_ctx_put/rq-offsets-command.txt,1,field,std,gnu11
 f-typed-full-20261001/eventfd/closure/eventfd_ctx_put/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit eventfd --out /workspaces/repository/results/f-typed-full-20261001/eventfd/closure/eventfd_ctx_put --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode closure --f-function eventfd_ctx_put --object --f-entry-section syscall
-f-typed-full-20261001/eventfd/closure/eventfd_ctx_put/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/eventfd/closure/eventfd_ctx_put/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/eventfd/closure/eventfd_ctx_put/eventfd-inventory.tsv,0,table,rows_excluding_header,81
 f-typed-full-20261001/eventfd/closure/eventfd_ctx_put/eventfd-inventory.tsv,1,table_row,columns,"{""kind"": ""import_candidate_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""task_struct"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:68""}"
 f-typed-full-20261001/eventfd/closure/eventfd_ctx_put/eventfd-inventory.tsv,2,table_row,columns,"{""kind"": ""owned_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""eventfd_ctx"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:71""}"
@@ -2021,8 +1870,6 @@ f-typed-full-20261001/eventfd/baseline/rq-offsets-command.txt,1,observation,text
 f-typed-full-20261001/eventfd/baseline/rq-offsets-command.txt,1,field,target,bpf
 f-typed-full-20261001/eventfd/baseline/rq-offsets-command.txt,1,field,mcpu,v3
 f-typed-full-20261001/eventfd/baseline/rq-offsets-command.txt,1,field,std,gnu11
-f-typed-full-20261001/eventfd/baseline.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/eventfd/baseline.log,1,field,compile_exit,0
 f-typed-full-20261001/eventfd/function/eventfd_ctx_do_read/eventfd-layout.tsv,0,table,rows_excluding_header,3
 f-typed-full-20261001/eventfd/function/eventfd_ctx_do_read/eventfd-layout.tsv,1,table_row,columns,"{""llvm_type"": ""struct.task_struct"", ""class"": ""task_struct"", ""bytes"": ""1664"", ""align"": ""8""}"
 f-typed-full-20261001/eventfd/function/eventfd_ctx_do_read/eventfd-layout.tsv,2,table_row,columns,"{""llvm_type"": ""struct.eventfd_ctx"", ""class"": ""eventfd_ctx"", ""bytes"": ""48"", ""align"": ""8""}"
@@ -2046,8 +1893,6 @@ f-typed-full-20261001/eventfd/function/eventfd_ctx_do_read/rq-offsets-command.tx
 f-typed-full-20261001/eventfd/function/eventfd_ctx_do_read/rq-offsets-command.txt,1,field,mcpu,v3
 f-typed-full-20261001/eventfd/function/eventfd_ctx_do_read/rq-offsets-command.txt,1,field,std,gnu11
 f-typed-full-20261001/eventfd/function/eventfd_ctx_do_read/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit eventfd --out /workspaces/repository/results/f-typed-full-20261001/eventfd/function/eventfd_ctx_do_read --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode function --f-function eventfd_ctx_do_read --object --f-entry-section syscall
-f-typed-full-20261001/eventfd/function/eventfd_ctx_do_read/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/eventfd/function/eventfd_ctx_do_read/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/eventfd/function/eventfd_ctx_do_read/eventfd-inventory.tsv,0,table,rows_excluding_header,81
 f-typed-full-20261001/eventfd/function/eventfd_ctx_do_read/eventfd-inventory.tsv,1,table_row,columns,"{""kind"": ""import_candidate_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""task_struct"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:68""}"
 f-typed-full-20261001/eventfd/function/eventfd_ctx_do_read/eventfd-inventory.tsv,2,table_row,columns,"{""kind"": ""owned_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""eventfd_ctx"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:71""}"
@@ -2157,8 +2002,6 @@ f-typed-full-20261001/eventfd/function/eventfd_read/rq-offsets-command.txt,1,fie
 f-typed-full-20261001/eventfd/function/eventfd_read/rq-offsets-command.txt,1,field,mcpu,v3
 f-typed-full-20261001/eventfd/function/eventfd_read/rq-offsets-command.txt,1,field,std,gnu11
 f-typed-full-20261001/eventfd/function/eventfd_read/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit eventfd --out /workspaces/repository/results/f-typed-full-20261001/eventfd/function/eventfd_read --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode function --f-function eventfd_read --object --f-entry-section syscall
-f-typed-full-20261001/eventfd/function/eventfd_read/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/eventfd/function/eventfd_read/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/eventfd/function/eventfd_read/eventfd-inventory.tsv,0,table,rows_excluding_header,81
 f-typed-full-20261001/eventfd/function/eventfd_read/eventfd-inventory.tsv,1,table_row,columns,"{""kind"": ""import_candidate_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""task_struct"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:68""}"
 f-typed-full-20261001/eventfd/function/eventfd_read/eventfd-inventory.tsv,2,table_row,columns,"{""kind"": ""owned_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""eventfd_ctx"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:71""}"
@@ -2268,8 +2111,6 @@ f-typed-full-20261001/eventfd/function/eventfd_signal_mask/rq-offsets-command.tx
 f-typed-full-20261001/eventfd/function/eventfd_signal_mask/rq-offsets-command.txt,1,field,mcpu,v3
 f-typed-full-20261001/eventfd/function/eventfd_signal_mask/rq-offsets-command.txt,1,field,std,gnu11
 f-typed-full-20261001/eventfd/function/eventfd_signal_mask/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit eventfd --out /workspaces/repository/results/f-typed-full-20261001/eventfd/function/eventfd_signal_mask --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode function --f-function eventfd_signal_mask --object --f-entry-section syscall
-f-typed-full-20261001/eventfd/function/eventfd_signal_mask/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/eventfd/function/eventfd_signal_mask/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/eventfd/function/eventfd_signal_mask/eventfd-inventory.tsv,0,table,rows_excluding_header,81
 f-typed-full-20261001/eventfd/function/eventfd_signal_mask/eventfd-inventory.tsv,1,table_row,columns,"{""kind"": ""import_candidate_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""task_struct"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:68""}"
 f-typed-full-20261001/eventfd/function/eventfd_signal_mask/eventfd-inventory.tsv,2,table_row,columns,"{""kind"": ""owned_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""eventfd_ctx"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:71""}"
@@ -2379,8 +2220,6 @@ f-typed-full-20261001/eventfd/function/eventfd_ctx_fdget/rq-offsets-command.txt,
 f-typed-full-20261001/eventfd/function/eventfd_ctx_fdget/rq-offsets-command.txt,1,field,mcpu,v3
 f-typed-full-20261001/eventfd/function/eventfd_ctx_fdget/rq-offsets-command.txt,1,field,std,gnu11
 f-typed-full-20261001/eventfd/function/eventfd_ctx_fdget/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit eventfd --out /workspaces/repository/results/f-typed-full-20261001/eventfd/function/eventfd_ctx_fdget --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode function --f-function eventfd_ctx_fdget --object --f-entry-section syscall
-f-typed-full-20261001/eventfd/function/eventfd_ctx_fdget/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/eventfd/function/eventfd_ctx_fdget/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/eventfd/function/eventfd_ctx_fdget/eventfd-inventory.tsv,0,table,rows_excluding_header,81
 f-typed-full-20261001/eventfd/function/eventfd_ctx_fdget/eventfd-inventory.tsv,1,table_row,columns,"{""kind"": ""import_candidate_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""task_struct"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:68""}"
 f-typed-full-20261001/eventfd/function/eventfd_ctx_fdget/eventfd-inventory.tsv,2,table_row,columns,"{""kind"": ""owned_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""eventfd_ctx"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:71""}"
@@ -2490,8 +2329,6 @@ f-typed-full-20261001/eventfd/function/do_eventfd/rq-offsets-command.txt,1,field
 f-typed-full-20261001/eventfd/function/do_eventfd/rq-offsets-command.txt,1,field,mcpu,v3
 f-typed-full-20261001/eventfd/function/do_eventfd/rq-offsets-command.txt,1,field,std,gnu11
 f-typed-full-20261001/eventfd/function/do_eventfd/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit eventfd --out /workspaces/repository/results/f-typed-full-20261001/eventfd/function/do_eventfd --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode function --f-function do_eventfd --object --f-entry-section syscall
-f-typed-full-20261001/eventfd/function/do_eventfd/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/eventfd/function/do_eventfd/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/eventfd/function/do_eventfd/eventfd-inventory.tsv,0,table,rows_excluding_header,81
 f-typed-full-20261001/eventfd/function/do_eventfd/eventfd-inventory.tsv,1,table_row,columns,"{""kind"": ""import_candidate_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""task_struct"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:68""}"
 f-typed-full-20261001/eventfd/function/do_eventfd/eventfd-inventory.tsv,2,table_row,columns,"{""kind"": ""owned_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""eventfd_ctx"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:71""}"
@@ -2601,8 +2438,6 @@ f-typed-full-20261001/eventfd/function/eventfd_release/rq-offsets-command.txt,1,
 f-typed-full-20261001/eventfd/function/eventfd_release/rq-offsets-command.txt,1,field,mcpu,v3
 f-typed-full-20261001/eventfd/function/eventfd_release/rq-offsets-command.txt,1,field,std,gnu11
 f-typed-full-20261001/eventfd/function/eventfd_release/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit eventfd --out /workspaces/repository/results/f-typed-full-20261001/eventfd/function/eventfd_release --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode function --f-function eventfd_release --object --f-entry-section syscall
-f-typed-full-20261001/eventfd/function/eventfd_release/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/eventfd/function/eventfd_release/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/eventfd/function/eventfd_release/eventfd-inventory.tsv,0,table,rows_excluding_header,81
 f-typed-full-20261001/eventfd/function/eventfd_release/eventfd-inventory.tsv,1,table_row,columns,"{""kind"": ""import_candidate_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""task_struct"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:68""}"
 f-typed-full-20261001/eventfd/function/eventfd_release/eventfd-inventory.tsv,2,table_row,columns,"{""kind"": ""owned_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""eventfd_ctx"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:71""}"
@@ -2712,8 +2547,6 @@ f-typed-full-20261001/eventfd/function/eventfd_poll/rq-offsets-command.txt,1,fie
 f-typed-full-20261001/eventfd/function/eventfd_poll/rq-offsets-command.txt,1,field,mcpu,v3
 f-typed-full-20261001/eventfd/function/eventfd_poll/rq-offsets-command.txt,1,field,std,gnu11
 f-typed-full-20261001/eventfd/function/eventfd_poll/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit eventfd --out /workspaces/repository/results/f-typed-full-20261001/eventfd/function/eventfd_poll --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode function --f-function eventfd_poll --object --f-entry-section syscall
-f-typed-full-20261001/eventfd/function/eventfd_poll/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/eventfd/function/eventfd_poll/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/eventfd/function/eventfd_poll/eventfd-inventory.tsv,0,table,rows_excluding_header,81
 f-typed-full-20261001/eventfd/function/eventfd_poll/eventfd-inventory.tsv,1,table_row,columns,"{""kind"": ""import_candidate_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""task_struct"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:68""}"
 f-typed-full-20261001/eventfd/function/eventfd_poll/eventfd-inventory.tsv,2,table_row,columns,"{""kind"": ""owned_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""eventfd_ctx"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:71""}"
@@ -2823,8 +2656,6 @@ f-typed-full-20261001/eventfd/function/eventfd_write/rq-offsets-command.txt,1,fi
 f-typed-full-20261001/eventfd/function/eventfd_write/rq-offsets-command.txt,1,field,mcpu,v3
 f-typed-full-20261001/eventfd/function/eventfd_write/rq-offsets-command.txt,1,field,std,gnu11
 f-typed-full-20261001/eventfd/function/eventfd_write/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit eventfd --out /workspaces/repository/results/f-typed-full-20261001/eventfd/function/eventfd_write --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode function --f-function eventfd_write --object --f-entry-section syscall
-f-typed-full-20261001/eventfd/function/eventfd_write/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/eventfd/function/eventfd_write/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/eventfd/function/eventfd_write/eventfd-inventory.tsv,0,table,rows_excluding_header,81
 f-typed-full-20261001/eventfd/function/eventfd_write/eventfd-inventory.tsv,1,table_row,columns,"{""kind"": ""import_candidate_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""task_struct"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:68""}"
 f-typed-full-20261001/eventfd/function/eventfd_write/eventfd-inventory.tsv,2,table_row,columns,"{""kind"": ""owned_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""eventfd_ctx"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:71""}"
@@ -2934,8 +2765,6 @@ f-typed-full-20261001/eventfd/function/__se_sys_eventfd2/rq-offsets-command.txt,
 f-typed-full-20261001/eventfd/function/__se_sys_eventfd2/rq-offsets-command.txt,1,field,mcpu,v3
 f-typed-full-20261001/eventfd/function/__se_sys_eventfd2/rq-offsets-command.txt,1,field,std,gnu11
 f-typed-full-20261001/eventfd/function/__se_sys_eventfd2/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit eventfd --out /workspaces/repository/results/f-typed-full-20261001/eventfd/function/__se_sys_eventfd2 --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode function --f-function __se_sys_eventfd2 --object --f-entry-section syscall
-f-typed-full-20261001/eventfd/function/__se_sys_eventfd2/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/eventfd/function/__se_sys_eventfd2/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/eventfd/function/__se_sys_eventfd2/eventfd-inventory.tsv,0,table,rows_excluding_header,81
 f-typed-full-20261001/eventfd/function/__se_sys_eventfd2/eventfd-inventory.tsv,1,table_row,columns,"{""kind"": ""import_candidate_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""task_struct"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:68""}"
 f-typed-full-20261001/eventfd/function/__se_sys_eventfd2/eventfd-inventory.tsv,2,table_row,columns,"{""kind"": ""owned_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""eventfd_ctx"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:71""}"
@@ -3045,8 +2874,6 @@ f-typed-full-20261001/eventfd/function/eventfd_ctx_fileget/rq-offsets-command.tx
 f-typed-full-20261001/eventfd/function/eventfd_ctx_fileget/rq-offsets-command.txt,1,field,mcpu,v3
 f-typed-full-20261001/eventfd/function/eventfd_ctx_fileget/rq-offsets-command.txt,1,field,std,gnu11
 f-typed-full-20261001/eventfd/function/eventfd_ctx_fileget/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit eventfd --out /workspaces/repository/results/f-typed-full-20261001/eventfd/function/eventfd_ctx_fileget --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode function --f-function eventfd_ctx_fileget --object --f-entry-section syscall
-f-typed-full-20261001/eventfd/function/eventfd_ctx_fileget/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/eventfd/function/eventfd_ctx_fileget/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/eventfd/function/eventfd_ctx_fileget/eventfd-inventory.tsv,0,table,rows_excluding_header,81
 f-typed-full-20261001/eventfd/function/eventfd_ctx_fileget/eventfd-inventory.tsv,1,table_row,columns,"{""kind"": ""import_candidate_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""task_struct"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:68""}"
 f-typed-full-20261001/eventfd/function/eventfd_ctx_fileget/eventfd-inventory.tsv,2,table_row,columns,"{""kind"": ""owned_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""eventfd_ctx"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:71""}"
@@ -3156,8 +2983,6 @@ f-typed-full-20261001/eventfd/function/eventfd_ctx_remove_wait_queue/rq-offsets-
 f-typed-full-20261001/eventfd/function/eventfd_ctx_remove_wait_queue/rq-offsets-command.txt,1,field,mcpu,v3
 f-typed-full-20261001/eventfd/function/eventfd_ctx_remove_wait_queue/rq-offsets-command.txt,1,field,std,gnu11
 f-typed-full-20261001/eventfd/function/eventfd_ctx_remove_wait_queue/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit eventfd --out /workspaces/repository/results/f-typed-full-20261001/eventfd/function/eventfd_ctx_remove_wait_queue --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode function --f-function eventfd_ctx_remove_wait_queue --object --f-entry-section syscall
-f-typed-full-20261001/eventfd/function/eventfd_ctx_remove_wait_queue/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/eventfd/function/eventfd_ctx_remove_wait_queue/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/eventfd/function/eventfd_ctx_remove_wait_queue/eventfd-inventory.tsv,0,table,rows_excluding_header,81
 f-typed-full-20261001/eventfd/function/eventfd_ctx_remove_wait_queue/eventfd-inventory.tsv,1,table_row,columns,"{""kind"": ""import_candidate_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""task_struct"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:68""}"
 f-typed-full-20261001/eventfd/function/eventfd_ctx_remove_wait_queue/eventfd-inventory.tsv,2,table_row,columns,"{""kind"": ""owned_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""eventfd_ctx"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:71""}"
@@ -3267,8 +3092,6 @@ f-typed-full-20261001/eventfd/function/__se_sys_eventfd/rq-offsets-command.txt,1
 f-typed-full-20261001/eventfd/function/__se_sys_eventfd/rq-offsets-command.txt,1,field,mcpu,v3
 f-typed-full-20261001/eventfd/function/__se_sys_eventfd/rq-offsets-command.txt,1,field,std,gnu11
 f-typed-full-20261001/eventfd/function/__se_sys_eventfd/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit eventfd --out /workspaces/repository/results/f-typed-full-20261001/eventfd/function/__se_sys_eventfd --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode function --f-function __se_sys_eventfd --object --f-entry-section syscall
-f-typed-full-20261001/eventfd/function/__se_sys_eventfd/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/eventfd/function/__se_sys_eventfd/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/eventfd/function/__se_sys_eventfd/eventfd-inventory.tsv,0,table,rows_excluding_header,81
 f-typed-full-20261001/eventfd/function/__se_sys_eventfd/eventfd-inventory.tsv,1,table_row,columns,"{""kind"": ""import_candidate_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""task_struct"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:68""}"
 f-typed-full-20261001/eventfd/function/__se_sys_eventfd/eventfd-inventory.tsv,2,table_row,columns,"{""kind"": ""owned_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""eventfd_ctx"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:71""}"
@@ -3378,8 +3201,6 @@ f-typed-full-20261001/eventfd/function/eventfd_fget/rq-offsets-command.txt,1,fie
 f-typed-full-20261001/eventfd/function/eventfd_fget/rq-offsets-command.txt,1,field,mcpu,v3
 f-typed-full-20261001/eventfd/function/eventfd_fget/rq-offsets-command.txt,1,field,std,gnu11
 f-typed-full-20261001/eventfd/function/eventfd_fget/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit eventfd --out /workspaces/repository/results/f-typed-full-20261001/eventfd/function/eventfd_fget --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode function --f-function eventfd_fget --object --f-entry-section syscall
-f-typed-full-20261001/eventfd/function/eventfd_fget/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/eventfd/function/eventfd_fget/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/eventfd/function/eventfd_fget/eventfd-inventory.tsv,0,table,rows_excluding_header,81
 f-typed-full-20261001/eventfd/function/eventfd_fget/eventfd-inventory.tsv,1,table_row,columns,"{""kind"": ""import_candidate_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""task_struct"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:68""}"
 f-typed-full-20261001/eventfd/function/eventfd_fget/eventfd-inventory.tsv,2,table_row,columns,"{""kind"": ""owned_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""eventfd_ctx"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:71""}"
@@ -3489,8 +3310,6 @@ f-typed-full-20261001/eventfd/function/eventfd_ctx_put/rq-offsets-command.txt,1,
 f-typed-full-20261001/eventfd/function/eventfd_ctx_put/rq-offsets-command.txt,1,field,mcpu,v3
 f-typed-full-20261001/eventfd/function/eventfd_ctx_put/rq-offsets-command.txt,1,field,std,gnu11
 f-typed-full-20261001/eventfd/function/eventfd_ctx_put/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit eventfd --out /workspaces/repository/results/f-typed-full-20261001/eventfd/function/eventfd_ctx_put --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode function --f-function eventfd_ctx_put --object --f-entry-section syscall
-f-typed-full-20261001/eventfd/function/eventfd_ctx_put/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/eventfd/function/eventfd_ctx_put/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/eventfd/function/eventfd_ctx_put/eventfd-inventory.tsv,0,table,rows_excluding_header,81
 f-typed-full-20261001/eventfd/function/eventfd_ctx_put/eventfd-inventory.tsv,1,table_row,columns,"{""kind"": ""import_candidate_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""task_struct"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:68""}"
 f-typed-full-20261001/eventfd/function/eventfd_ctx_put/eventfd-inventory.tsv,2,table_row,columns,"{""kind"": ""owned_gep"", ""function"": ""eventfd_signal_mask"", ""class"": ""eventfd_ctx"", ""address_space"": ""0"", ""location"": ""kernel/fs/eventfd.c:71""}"
@@ -3611,7 +3430,6 @@ f-typed-full-20261001/pipe/closure/fifo_pipe_write/pipe-layout.tsv,5,table_row,c
 f-typed-full-20261001/pipe/closure/fifo_pipe_write/pipe-layout.tsv,6,table_row,columns,"{""llvm_type"": ""struct.file"", ""class"": ""file"", ""bytes"": ""168"", ""align"": ""8""}"
 f-typed-full-20261001/pipe/closure/fifo_pipe_write/pipe-layout.tsv,7,table_row,columns,"{""llvm_type"": ""struct.folio"", ""class"": ""folio"", ""bytes"": ""224"", ""align"": ""8""}"
 f-typed-full-20261001/pipe/closure/fifo_pipe_write/pipe-layout.tsv,8,table_row,columns,"{""llvm_type"": ""struct.page"", ""class"": ""page"", ""bytes"": ""56"", ""align"": ""8""}"
-f-typed-full-20261001/pipe/closure/fifo_pipe_write/object.log,95,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 f-typed-full-20261001/pipe/closure/fifo_pipe_write/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-typed-full-20261001/pipe/closure/fifo_pipe_write/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-typed-full-20261001/pipe/closure/fifo_pipe_write/clang-version.txt,3,observation,text,Thread model: posix
@@ -3637,8 +3455,6 @@ f-typed-full-20261001/pipe/closure/fifo_pipe_write/pipe-imports.tsv,3,table_row,
 f-typed-full-20261001/pipe/closure/fifo_pipe_write/pipe-imports.tsv,4,table_row,columns,"{""function"": ""anon_pipe_write"", ""import"": ""file.f_flags"", ""result"": ""scoped_kfunc""}"
 f-typed-full-20261001/pipe/closure/fifo_pipe_write/pipe-imports.tsv,5,table_row,columns,"{""function"": ""anon_pipe_write"", ""import"": ""file.f_flags"", ""result"": ""scoped_kfunc""}"
 f-typed-full-20261001/pipe/closure/fifo_pipe_write/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit pipe --out /workspaces/repository/results/f-typed-full-20261001/pipe/closure/fifo_pipe_write --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode closure --f-function fifo_pipe_write --object --f-entry-section syscall
-f-typed-full-20261001/pipe/closure/fifo_pipe_write/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/pipe/closure/fifo_pipe_write/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/pipe/closure/do_pipe_flags/pipe-inventory.tsv,0,limitation,table,truncated preview; not a complete table
 f-typed-full-20261001/pipe/closure/do_pipe_flags/pipe-layout.tsv,0,table,rows_excluding_header,8
 f-typed-full-20261001/pipe/closure/do_pipe_flags/pipe-layout.tsv,1,table_row,columns,"{""llvm_type"": ""struct.task_struct"", ""class"": ""task_struct"", ""bytes"": ""1664"", ""align"": ""8""}"
@@ -3649,7 +3465,6 @@ f-typed-full-20261001/pipe/closure/do_pipe_flags/pipe-layout.tsv,5,table_row,col
 f-typed-full-20261001/pipe/closure/do_pipe_flags/pipe-layout.tsv,6,table_row,columns,"{""llvm_type"": ""struct.file"", ""class"": ""file"", ""bytes"": ""168"", ""align"": ""8""}"
 f-typed-full-20261001/pipe/closure/do_pipe_flags/pipe-layout.tsv,7,table_row,columns,"{""llvm_type"": ""struct.folio"", ""class"": ""folio"", ""bytes"": ""224"", ""align"": ""8""}"
 f-typed-full-20261001/pipe/closure/do_pipe_flags/pipe-layout.tsv,8,table_row,columns,"{""llvm_type"": ""struct.page"", ""class"": ""page"", ""bytes"": ""56"", ""align"": ""8""}"
-f-typed-full-20261001/pipe/closure/do_pipe_flags/object.log,95,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 f-typed-full-20261001/pipe/closure/do_pipe_flags/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-typed-full-20261001/pipe/closure/do_pipe_flags/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-typed-full-20261001/pipe/closure/do_pipe_flags/clang-version.txt,3,observation,text,Thread model: posix
@@ -3675,8 +3490,6 @@ f-typed-full-20261001/pipe/closure/do_pipe_flags/pipe-imports.tsv,3,table_row,co
 f-typed-full-20261001/pipe/closure/do_pipe_flags/pipe-imports.tsv,4,table_row,columns,"{""function"": ""anon_pipe_write"", ""import"": ""file.f_flags"", ""result"": ""scoped_kfunc""}"
 f-typed-full-20261001/pipe/closure/do_pipe_flags/pipe-imports.tsv,5,table_row,columns,"{""function"": ""anon_pipe_write"", ""import"": ""file.f_flags"", ""result"": ""scoped_kfunc""}"
 f-typed-full-20261001/pipe/closure/do_pipe_flags/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit pipe --out /workspaces/repository/results/f-typed-full-20261001/pipe/closure/do_pipe_flags --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode closure --f-function do_pipe_flags --object --f-entry-section syscall
-f-typed-full-20261001/pipe/closure/do_pipe_flags/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/pipe/closure/do_pipe_flags/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/pipe/closure/__se_sys_pipe2/pipe-inventory.tsv,0,limitation,table,truncated preview; not a complete table
 f-typed-full-20261001/pipe/closure/__se_sys_pipe2/pipe-layout.tsv,0,table,rows_excluding_header,8
 f-typed-full-20261001/pipe/closure/__se_sys_pipe2/pipe-layout.tsv,1,table_row,columns,"{""llvm_type"": ""struct.task_struct"", ""class"": ""task_struct"", ""bytes"": ""1664"", ""align"": ""8""}"
@@ -3687,7 +3500,6 @@ f-typed-full-20261001/pipe/closure/__se_sys_pipe2/pipe-layout.tsv,5,table_row,co
 f-typed-full-20261001/pipe/closure/__se_sys_pipe2/pipe-layout.tsv,6,table_row,columns,"{""llvm_type"": ""struct.file"", ""class"": ""file"", ""bytes"": ""168"", ""align"": ""8""}"
 f-typed-full-20261001/pipe/closure/__se_sys_pipe2/pipe-layout.tsv,7,table_row,columns,"{""llvm_type"": ""struct.folio"", ""class"": ""folio"", ""bytes"": ""224"", ""align"": ""8""}"
 f-typed-full-20261001/pipe/closure/__se_sys_pipe2/pipe-layout.tsv,8,table_row,columns,"{""llvm_type"": ""struct.page"", ""class"": ""page"", ""bytes"": ""56"", ""align"": ""8""}"
-f-typed-full-20261001/pipe/closure/__se_sys_pipe2/object.log,95,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 f-typed-full-20261001/pipe/closure/__se_sys_pipe2/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-typed-full-20261001/pipe/closure/__se_sys_pipe2/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-typed-full-20261001/pipe/closure/__se_sys_pipe2/clang-version.txt,3,observation,text,Thread model: posix
@@ -3713,8 +3525,6 @@ f-typed-full-20261001/pipe/closure/__se_sys_pipe2/pipe-imports.tsv,3,table_row,c
 f-typed-full-20261001/pipe/closure/__se_sys_pipe2/pipe-imports.tsv,4,table_row,columns,"{""function"": ""anon_pipe_write"", ""import"": ""file.f_flags"", ""result"": ""scoped_kfunc""}"
 f-typed-full-20261001/pipe/closure/__se_sys_pipe2/pipe-imports.tsv,5,table_row,columns,"{""function"": ""anon_pipe_write"", ""import"": ""file.f_flags"", ""result"": ""scoped_kfunc""}"
 f-typed-full-20261001/pipe/closure/__se_sys_pipe2/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit pipe --out /workspaces/repository/results/f-typed-full-20261001/pipe/closure/__se_sys_pipe2 --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode closure --f-function __se_sys_pipe2 --object --f-entry-section syscall
-f-typed-full-20261001/pipe/closure/__se_sys_pipe2/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/pipe/closure/__se_sys_pipe2/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/pipe/closure/pipe_fcntl/pipe-inventory.tsv,0,limitation,table,truncated preview; not a complete table
 f-typed-full-20261001/pipe/closure/pipe_fcntl/pipe-layout.tsv,0,table,rows_excluding_header,8
 f-typed-full-20261001/pipe/closure/pipe_fcntl/pipe-layout.tsv,1,table_row,columns,"{""llvm_type"": ""struct.task_struct"", ""class"": ""task_struct"", ""bytes"": ""1664"", ""align"": ""8""}"
@@ -3725,7 +3535,6 @@ f-typed-full-20261001/pipe/closure/pipe_fcntl/pipe-layout.tsv,5,table_row,column
 f-typed-full-20261001/pipe/closure/pipe_fcntl/pipe-layout.tsv,6,table_row,columns,"{""llvm_type"": ""struct.file"", ""class"": ""file"", ""bytes"": ""168"", ""align"": ""8""}"
 f-typed-full-20261001/pipe/closure/pipe_fcntl/pipe-layout.tsv,7,table_row,columns,"{""llvm_type"": ""struct.folio"", ""class"": ""folio"", ""bytes"": ""224"", ""align"": ""8""}"
 f-typed-full-20261001/pipe/closure/pipe_fcntl/pipe-layout.tsv,8,table_row,columns,"{""llvm_type"": ""struct.page"", ""class"": ""page"", ""bytes"": ""56"", ""align"": ""8""}"
-f-typed-full-20261001/pipe/closure/pipe_fcntl/object.log,95,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 f-typed-full-20261001/pipe/closure/pipe_fcntl/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-typed-full-20261001/pipe/closure/pipe_fcntl/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-typed-full-20261001/pipe/closure/pipe_fcntl/clang-version.txt,3,observation,text,Thread model: posix
@@ -3751,8 +3560,6 @@ f-typed-full-20261001/pipe/closure/pipe_fcntl/pipe-imports.tsv,3,table_row,colum
 f-typed-full-20261001/pipe/closure/pipe_fcntl/pipe-imports.tsv,4,table_row,columns,"{""function"": ""anon_pipe_write"", ""import"": ""file.f_flags"", ""result"": ""scoped_kfunc""}"
 f-typed-full-20261001/pipe/closure/pipe_fcntl/pipe-imports.tsv,5,table_row,columns,"{""function"": ""anon_pipe_write"", ""import"": ""file.f_flags"", ""result"": ""scoped_kfunc""}"
 f-typed-full-20261001/pipe/closure/pipe_fcntl/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit pipe --out /workspaces/repository/results/f-typed-full-20261001/pipe/closure/pipe_fcntl --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode closure --f-function pipe_fcntl --object --f-entry-section syscall
-f-typed-full-20261001/pipe/closure/pipe_fcntl/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/pipe/closure/pipe_fcntl/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/pipe/closure/generic_pipe_buf_try_steal/pipe-inventory.tsv,0,limitation,table,truncated preview; not a complete table
 f-typed-full-20261001/pipe/closure/generic_pipe_buf_try_steal/pipe-layout.tsv,0,table,rows_excluding_header,8
 f-typed-full-20261001/pipe/closure/generic_pipe_buf_try_steal/pipe-layout.tsv,1,table_row,columns,"{""llvm_type"": ""struct.task_struct"", ""class"": ""task_struct"", ""bytes"": ""1664"", ""align"": ""8""}"
@@ -3763,7 +3570,6 @@ f-typed-full-20261001/pipe/closure/generic_pipe_buf_try_steal/pipe-layout.tsv,5,
 f-typed-full-20261001/pipe/closure/generic_pipe_buf_try_steal/pipe-layout.tsv,6,table_row,columns,"{""llvm_type"": ""struct.file"", ""class"": ""file"", ""bytes"": ""168"", ""align"": ""8""}"
 f-typed-full-20261001/pipe/closure/generic_pipe_buf_try_steal/pipe-layout.tsv,7,table_row,columns,"{""llvm_type"": ""struct.folio"", ""class"": ""folio"", ""bytes"": ""224"", ""align"": ""8""}"
 f-typed-full-20261001/pipe/closure/generic_pipe_buf_try_steal/pipe-layout.tsv,8,table_row,columns,"{""llvm_type"": ""struct.page"", ""class"": ""page"", ""bytes"": ""56"", ""align"": ""8""}"
-f-typed-full-20261001/pipe/closure/generic_pipe_buf_try_steal/object.log,95,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 f-typed-full-20261001/pipe/closure/generic_pipe_buf_try_steal/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-typed-full-20261001/pipe/closure/generic_pipe_buf_try_steal/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-typed-full-20261001/pipe/closure/generic_pipe_buf_try_steal/clang-version.txt,3,observation,text,Thread model: posix
@@ -3789,8 +3595,6 @@ f-typed-full-20261001/pipe/closure/generic_pipe_buf_try_steal/pipe-imports.tsv,3
 f-typed-full-20261001/pipe/closure/generic_pipe_buf_try_steal/pipe-imports.tsv,4,table_row,columns,"{""function"": ""anon_pipe_write"", ""import"": ""file.f_flags"", ""result"": ""scoped_kfunc""}"
 f-typed-full-20261001/pipe/closure/generic_pipe_buf_try_steal/pipe-imports.tsv,5,table_row,columns,"{""function"": ""anon_pipe_write"", ""import"": ""file.f_flags"", ""result"": ""scoped_kfunc""}"
 f-typed-full-20261001/pipe/closure/generic_pipe_buf_try_steal/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit pipe --out /workspaces/repository/results/f-typed-full-20261001/pipe/closure/generic_pipe_buf_try_steal --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode closure --f-function generic_pipe_buf_try_steal --object --f-entry-section syscall
-f-typed-full-20261001/pipe/closure/generic_pipe_buf_try_steal/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/pipe/closure/generic_pipe_buf_try_steal/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/pipe/closure/anon_pipe_put_page/pipe-inventory.tsv,0,limitation,table,truncated preview; not a complete table
 f-typed-full-20261001/pipe/closure/anon_pipe_put_page/pipe-layout.tsv,0,table,rows_excluding_header,8
 f-typed-full-20261001/pipe/closure/anon_pipe_put_page/pipe-layout.tsv,1,table_row,columns,"{""llvm_type"": ""struct.task_struct"", ""class"": ""task_struct"", ""bytes"": ""1664"", ""align"": ""8""}"
@@ -3801,7 +3605,6 @@ f-typed-full-20261001/pipe/closure/anon_pipe_put_page/pipe-layout.tsv,5,table_ro
 f-typed-full-20261001/pipe/closure/anon_pipe_put_page/pipe-layout.tsv,6,table_row,columns,"{""llvm_type"": ""struct.file"", ""class"": ""file"", ""bytes"": ""168"", ""align"": ""8""}"
 f-typed-full-20261001/pipe/closure/anon_pipe_put_page/pipe-layout.tsv,7,table_row,columns,"{""llvm_type"": ""struct.folio"", ""class"": ""folio"", ""bytes"": ""224"", ""align"": ""8""}"
 f-typed-full-20261001/pipe/closure/anon_pipe_put_page/pipe-layout.tsv,8,table_row,columns,"{""llvm_type"": ""struct.page"", ""class"": ""page"", ""bytes"": ""56"", ""align"": ""8""}"
-f-typed-full-20261001/pipe/closure/anon_pipe_put_page/object.log,95,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 f-typed-full-20261001/pipe/closure/anon_pipe_put_page/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-typed-full-20261001/pipe/closure/anon_pipe_put_page/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-typed-full-20261001/pipe/closure/anon_pipe_put_page/clang-version.txt,3,observation,text,Thread model: posix
@@ -3827,8 +3630,6 @@ f-typed-full-20261001/pipe/closure/anon_pipe_put_page/pipe-imports.tsv,3,table_r
 f-typed-full-20261001/pipe/closure/anon_pipe_put_page/pipe-imports.tsv,4,table_row,columns,"{""function"": ""anon_pipe_write"", ""import"": ""file.f_flags"", ""result"": ""scoped_kfunc""}"
 f-typed-full-20261001/pipe/closure/anon_pipe_put_page/pipe-imports.tsv,5,table_row,columns,"{""function"": ""anon_pipe_write"", ""import"": ""file.f_flags"", ""result"": ""scoped_kfunc""}"
 f-typed-full-20261001/pipe/closure/anon_pipe_put_page/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit pipe --out /workspaces/repository/results/f-typed-full-20261001/pipe/closure/anon_pipe_put_page --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode closure --f-function anon_pipe_put_page --object --f-entry-section syscall
-f-typed-full-20261001/pipe/closure/anon_pipe_put_page/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/pipe/closure/anon_pipe_put_page/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/pipe/closure/pipe_resize_ring/pipe-inventory.tsv,0,limitation,table,truncated preview; not a complete table
 f-typed-full-20261001/pipe/closure/pipe_resize_ring/pipe-layout.tsv,0,table,rows_excluding_header,8
 f-typed-full-20261001/pipe/closure/pipe_resize_ring/pipe-layout.tsv,1,table_row,columns,"{""llvm_type"": ""struct.task_struct"", ""class"": ""task_struct"", ""bytes"": ""1664"", ""align"": ""8""}"
@@ -3839,7 +3640,6 @@ f-typed-full-20261001/pipe/closure/pipe_resize_ring/pipe-layout.tsv,5,table_row,
 f-typed-full-20261001/pipe/closure/pipe_resize_ring/pipe-layout.tsv,6,table_row,columns,"{""llvm_type"": ""struct.file"", ""class"": ""file"", ""bytes"": ""168"", ""align"": ""8""}"
 f-typed-full-20261001/pipe/closure/pipe_resize_ring/pipe-layout.tsv,7,table_row,columns,"{""llvm_type"": ""struct.folio"", ""class"": ""folio"", ""bytes"": ""224"", ""align"": ""8""}"
 f-typed-full-20261001/pipe/closure/pipe_resize_ring/pipe-layout.tsv,8,table_row,columns,"{""llvm_type"": ""struct.page"", ""class"": ""page"", ""bytes"": ""56"", ""align"": ""8""}"
-f-typed-full-20261001/pipe/closure/pipe_resize_ring/object.log,95,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 f-typed-full-20261001/pipe/closure/pipe_resize_ring/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-typed-full-20261001/pipe/closure/pipe_resize_ring/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-typed-full-20261001/pipe/closure/pipe_resize_ring/clang-version.txt,3,observation,text,Thread model: posix
@@ -3865,8 +3665,6 @@ f-typed-full-20261001/pipe/closure/pipe_resize_ring/pipe-imports.tsv,3,table_row
 f-typed-full-20261001/pipe/closure/pipe_resize_ring/pipe-imports.tsv,4,table_row,columns,"{""function"": ""anon_pipe_write"", ""import"": ""file.f_flags"", ""result"": ""scoped_kfunc""}"
 f-typed-full-20261001/pipe/closure/pipe_resize_ring/pipe-imports.tsv,5,table_row,columns,"{""function"": ""anon_pipe_write"", ""import"": ""file.f_flags"", ""result"": ""scoped_kfunc""}"
 f-typed-full-20261001/pipe/closure/pipe_resize_ring/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit pipe --out /workspaces/repository/results/f-typed-full-20261001/pipe/closure/pipe_resize_ring --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode closure --f-function pipe_resize_ring --object --f-entry-section syscall
-f-typed-full-20261001/pipe/closure/pipe_resize_ring/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/pipe/closure/pipe_resize_ring/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/pipe/closure/anon_pipe_read/pipe-inventory.tsv,0,limitation,table,truncated preview; not a complete table
 f-typed-full-20261001/pipe/closure/anon_pipe_read/pipe-layout.tsv,0,table,rows_excluding_header,8
 f-typed-full-20261001/pipe/closure/anon_pipe_read/pipe-layout.tsv,1,table_row,columns,"{""llvm_type"": ""struct.task_struct"", ""class"": ""task_struct"", ""bytes"": ""1664"", ""align"": ""8""}"
@@ -3877,7 +3675,6 @@ f-typed-full-20261001/pipe/closure/anon_pipe_read/pipe-layout.tsv,5,table_row,co
 f-typed-full-20261001/pipe/closure/anon_pipe_read/pipe-layout.tsv,6,table_row,columns,"{""llvm_type"": ""struct.file"", ""class"": ""file"", ""bytes"": ""168"", ""align"": ""8""}"
 f-typed-full-20261001/pipe/closure/anon_pipe_read/pipe-layout.tsv,7,table_row,columns,"{""llvm_type"": ""struct.folio"", ""class"": ""folio"", ""bytes"": ""224"", ""align"": ""8""}"
 f-typed-full-20261001/pipe/closure/anon_pipe_read/pipe-layout.tsv,8,table_row,columns,"{""llvm_type"": ""struct.page"", ""class"": ""page"", ""bytes"": ""56"", ""align"": ""8""}"
-f-typed-full-20261001/pipe/closure/anon_pipe_read/object.log,95,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 f-typed-full-20261001/pipe/closure/anon_pipe_read/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-typed-full-20261001/pipe/closure/anon_pipe_read/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-typed-full-20261001/pipe/closure/anon_pipe_read/clang-version.txt,3,observation,text,Thread model: posix
@@ -3903,8 +3700,6 @@ f-typed-full-20261001/pipe/closure/anon_pipe_read/pipe-imports.tsv,3,table_row,c
 f-typed-full-20261001/pipe/closure/anon_pipe_read/pipe-imports.tsv,4,table_row,columns,"{""function"": ""anon_pipe_write"", ""import"": ""file.f_flags"", ""result"": ""scoped_kfunc""}"
 f-typed-full-20261001/pipe/closure/anon_pipe_read/pipe-imports.tsv,5,table_row,columns,"{""function"": ""anon_pipe_write"", ""import"": ""file.f_flags"", ""result"": ""scoped_kfunc""}"
 f-typed-full-20261001/pipe/closure/anon_pipe_read/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit pipe --out /workspaces/repository/results/f-typed-full-20261001/pipe/closure/anon_pipe_read --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode closure --f-function anon_pipe_read --object --f-entry-section syscall
-f-typed-full-20261001/pipe/closure/anon_pipe_read/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/pipe/closure/anon_pipe_read/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/pipe/closure/__raw_spin_unlock/pipe-inventory.tsv,0,limitation,table,truncated preview; not a complete table
 f-typed-full-20261001/pipe/closure/__raw_spin_unlock/pipe-layout.tsv,0,table,rows_excluding_header,8
 f-typed-full-20261001/pipe/closure/__raw_spin_unlock/pipe-layout.tsv,1,table_row,columns,"{""llvm_type"": ""struct.task_struct"", ""class"": ""task_struct"", ""bytes"": ""1664"", ""align"": ""8""}"
@@ -3915,7 +3710,6 @@ f-typed-full-20261001/pipe/closure/__raw_spin_unlock/pipe-layout.tsv,5,table_row
 f-typed-full-20261001/pipe/closure/__raw_spin_unlock/pipe-layout.tsv,6,table_row,columns,"{""llvm_type"": ""struct.file"", ""class"": ""file"", ""bytes"": ""168"", ""align"": ""8""}"
 f-typed-full-20261001/pipe/closure/__raw_spin_unlock/pipe-layout.tsv,7,table_row,columns,"{""llvm_type"": ""struct.folio"", ""class"": ""folio"", ""bytes"": ""224"", ""align"": ""8""}"
 f-typed-full-20261001/pipe/closure/__raw_spin_unlock/pipe-layout.tsv,8,table_row,columns,"{""llvm_type"": ""struct.page"", ""class"": ""page"", ""bytes"": ""56"", ""align"": ""8""}"
-f-typed-full-20261001/pipe/closure/__raw_spin_unlock/object.log,95,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 f-typed-full-20261001/pipe/closure/__raw_spin_unlock/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-typed-full-20261001/pipe/closure/__raw_spin_unlock/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-typed-full-20261001/pipe/closure/__raw_spin_unlock/clang-version.txt,3,observation,text,Thread model: posix
@@ -3941,8 +3735,6 @@ f-typed-full-20261001/pipe/closure/__raw_spin_unlock/pipe-imports.tsv,3,table_ro
 f-typed-full-20261001/pipe/closure/__raw_spin_unlock/pipe-imports.tsv,4,table_row,columns,"{""function"": ""anon_pipe_write"", ""import"": ""file.f_flags"", ""result"": ""scoped_kfunc""}"
 f-typed-full-20261001/pipe/closure/__raw_spin_unlock/pipe-imports.tsv,5,table_row,columns,"{""function"": ""anon_pipe_write"", ""import"": ""file.f_flags"", ""result"": ""scoped_kfunc""}"
 f-typed-full-20261001/pipe/closure/__raw_spin_unlock/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit pipe --out /workspaces/repository/results/f-typed-full-20261001/pipe/closure/__raw_spin_unlock --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode closure --f-function __raw_spin_unlock --object --f-entry-section syscall
-f-typed-full-20261001/pipe/closure/__raw_spin_unlock/driver.log,1,observation,text,compile_exit=0
-f-typed-full-20261001/pipe/closure/__raw_spin_unlock/driver.log,1,field,compile_exit,0
 f-typed-full-20261001/pipe/closure/put_pipe_info/pipe-inventory.tsv,0,limitation,table,truncated preview; not a complete table
 f-typed-full-20261001/pipe/closure/put_pipe_info/pipe-layout.tsv,0,table,rows_excluding_header,8
 f-typed-full-20261001/pipe/closure/put_pipe_info/pipe-layout.tsv,1,table_row,columns,"{""llvm_type"": ""struct.task_struct"", ""class"": ""task_struct"", ""bytes"": ""1664"", ""align"": ""8""}"
@@ -3953,7 +3745,6 @@ f-typed-full-20261001/pipe/closure/put_pipe_info/pipe-layout.tsv,5,table_row,col
 f-typed-full-20261001/pipe/closure/put_pipe_info/pipe-layout.tsv,6,table_row,columns,"{""llvm_type"": ""struct.file"", ""class"": ""file"", ""bytes"": ""168"", ""align"": ""8""}"
 f-typed-full-20261001/pipe/closure/put_pipe_info/pipe-layout.tsv,7,table_row,columns,"{""llvm_type"": ""struct.folio"", ""class"": ""folio"", ""bytes"": ""224"", ""align"": ""8""}"
 f-typed-full-20261001/pipe/closure/put_pipe_info/pipe-layout.tsv,8,table_row,columns,"{""llvm_type"": ""struct.page"", ""class"": ""page"", ""bytes"": ""56"", ""align"": ""8""}"
-f-typed-full-20261001/pipe/closure/put_pipe_info/object.log,95,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 f-typed-full-20261001/pipe/closure/put_pipe_info/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 f-typed-full-20261001/pipe/closure/put_pipe_info/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 f-typed-full-20261001/pipe/closure/put_pipe_info/clang-version.txt,3,observation,text,Thread model: posix
@@ -3962,3 +3753,89 @@ f-typed-full-20261001/pipe/closure/put_pipe_info/bounds-command.txt,1,observatio
 f-typed-full-20261001/pipe/closure/put_pipe_info/bounds-command.txt,1,field,target,bpf
 f-typed-full-20261001/pipe/closure/put_pipe_info/bounds-command.txt,1,field,mcpu,v3
 f-typed-full-20261001/pipe/closure/put_pipe_info/bounds-command.txt,1,field,std,gnu11
+f-typed-full-20261001/pipe/closure/put_pipe_info/object-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/f-typed-full-20261001/pipe/closure/put_pipe_info/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/f-typed-full-20261001/pipe/closure/put_pipe_info/pipe.d -fpass-plugin=/workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so -fpass-plugin=/workspaces/repository/results/f-typed-full-20261001/unit_pass.so -c /workspaces/repository/kernel/fs/pipe.c -o /workspaces/repository/results/f-typed-full-20261001/pipe/closure/put_pipe_info/pipe.o
+f-typed-full-20261001/pipe/closure/put_pipe_info/object-command.txt,1,field,target,bpf
+f-typed-full-20261001/pipe/closure/put_pipe_info/object-command.txt,1,field,mcpu,v3
+f-typed-full-20261001/pipe/closure/put_pipe_info/object-command.txt,1,field,std,gnu11
+f-typed-full-20261001/pipe/closure/put_pipe_info/object-command.txt,1,field,fpass-plugin,/workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so
+f-typed-full-20261001/pipe/closure/put_pipe_info/object-command.txt,1,field,fpass-plugin,/workspaces/repository/results/f-typed-full-20261001/unit_pass.so
+f-typed-full-20261001/pipe/closure/put_pipe_info/rq-offsets-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/f-typed-full-20261001/pipe/closure/put_pipe_info/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/f-typed-full-20261001/pipe/closure/put_pipe_info/rq-offsets.d -S /workspaces/repository/kernel/kernel/sched/rq-offsets.c -o /workspaces/repository/results/f-typed-full-20261001/pipe/closure/put_pipe_info/rq-offsets.s
+f-typed-full-20261001/pipe/closure/put_pipe_info/rq-offsets-command.txt,1,field,target,bpf
+f-typed-full-20261001/pipe/closure/put_pipe_info/rq-offsets-command.txt,1,field,mcpu,v3
+f-typed-full-20261001/pipe/closure/put_pipe_info/rq-offsets-command.txt,1,field,std,gnu11
+f-typed-full-20261001/pipe/closure/put_pipe_info/pipe-imports.tsv,0,table,rows_excluding_header,5
+f-typed-full-20261001/pipe/closure/put_pipe_info/pipe-imports.tsv,1,table_row,columns,"{""function"": ""fifo_open"", ""import"": ""file.f_flags"", ""result"": ""scoped_kfunc""}"
+f-typed-full-20261001/pipe/closure/put_pipe_info/pipe-imports.tsv,2,table_row,columns,"{""function"": ""fifo_open"", ""import"": ""file.f_flags"", ""result"": ""scoped_kfunc""}"
+f-typed-full-20261001/pipe/closure/put_pipe_info/pipe-imports.tsv,3,table_row,columns,"{""function"": ""anon_pipe_read"", ""import"": ""file.f_flags"", ""result"": ""scoped_kfunc""}"
+f-typed-full-20261001/pipe/closure/put_pipe_info/pipe-imports.tsv,4,table_row,columns,"{""function"": ""anon_pipe_write"", ""import"": ""file.f_flags"", ""result"": ""scoped_kfunc""}"
+f-typed-full-20261001/pipe/closure/put_pipe_info/pipe-imports.tsv,5,table_row,columns,"{""function"": ""anon_pipe_write"", ""import"": ""file.f_flags"", ""result"": ""scoped_kfunc""}"
+f-typed-full-20261001/pipe/closure/put_pipe_info/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit pipe --out /workspaces/repository/results/f-typed-full-20261001/pipe/closure/put_pipe_info --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode closure --f-function put_pipe_info --object --f-entry-section syscall
+f-typed-full-20261001/pipe/closure/__se_sys_pipe/pipe-inventory.tsv,0,limitation,table,truncated preview; not a complete table
+f-typed-full-20261001/pipe/closure/__se_sys_pipe/pipe-layout.tsv,0,table,rows_excluding_header,8
+f-typed-full-20261001/pipe/closure/__se_sys_pipe/pipe-layout.tsv,1,table_row,columns,"{""llvm_type"": ""struct.task_struct"", ""class"": ""task_struct"", ""bytes"": ""1664"", ""align"": ""8""}"
+f-typed-full-20261001/pipe/closure/__se_sys_pipe/pipe-layout.tsv,2,table_row,columns,"{""llvm_type"": ""struct.pipe_buf_operations"", ""class"": ""pipe_buf_operations"", ""bytes"": ""32"", ""align"": ""8""}"
+f-typed-full-20261001/pipe/closure/__se_sys_pipe/pipe-layout.tsv,3,table_row,columns,"{""llvm_type"": ""struct.pipe_inode_info"", ""class"": ""pipe_inode_info"", ""bytes"": ""168"", ""align"": ""8""}"
+f-typed-full-20261001/pipe/closure/__se_sys_pipe/pipe-layout.tsv,4,table_row,columns,"{""llvm_type"": ""struct.pipe_buffer"", ""class"": ""pipe_buffer"", ""bytes"": ""40"", ""align"": ""8""}"
+f-typed-full-20261001/pipe/closure/__se_sys_pipe/pipe-layout.tsv,5,table_row,columns,"{""llvm_type"": ""struct.inode"", ""class"": ""inode"", ""bytes"": ""528"", ""align"": ""8""}"
+f-typed-full-20261001/pipe/closure/__se_sys_pipe/pipe-layout.tsv,6,table_row,columns,"{""llvm_type"": ""struct.file"", ""class"": ""file"", ""bytes"": ""168"", ""align"": ""8""}"
+f-typed-full-20261001/pipe/closure/__se_sys_pipe/pipe-layout.tsv,7,table_row,columns,"{""llvm_type"": ""struct.folio"", ""class"": ""folio"", ""bytes"": ""224"", ""align"": ""8""}"
+f-typed-full-20261001/pipe/closure/__se_sys_pipe/pipe-layout.tsv,8,table_row,columns,"{""llvm_type"": ""struct.page"", ""class"": ""page"", ""bytes"": ""56"", ""align"": ""8""}"
+f-typed-full-20261001/pipe/closure/__se_sys_pipe/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+f-typed-full-20261001/pipe/closure/__se_sys_pipe/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
+f-typed-full-20261001/pipe/closure/__se_sys_pipe/clang-version.txt,3,observation,text,Thread model: posix
+f-typed-full-20261001/pipe/closure/__se_sys_pipe/clang-version.txt,4,observation,text,InstalledDir: /usr/bin
+f-typed-full-20261001/pipe/closure/__se_sys_pipe/bounds-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/f-typed-full-20261001/pipe/closure/__se_sys_pipe/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/f-typed-full-20261001/pipe/closure/__se_sys_pipe/bounds.d -S /workspaces/repository/kernel/kernel/bounds.c -o /workspaces/repository/results/f-typed-full-20261001/pipe/closure/__se_sys_pipe/bounds.s
+f-typed-full-20261001/pipe/closure/__se_sys_pipe/bounds-command.txt,1,field,target,bpf
+f-typed-full-20261001/pipe/closure/__se_sys_pipe/bounds-command.txt,1,field,mcpu,v3
+f-typed-full-20261001/pipe/closure/__se_sys_pipe/bounds-command.txt,1,field,std,gnu11
+f-typed-full-20261001/pipe/closure/__se_sys_pipe/object-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/f-typed-full-20261001/pipe/closure/__se_sys_pipe/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/f-typed-full-20261001/pipe/closure/__se_sys_pipe/pipe.d -fpass-plugin=/workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so -fpass-plugin=/workspaces/repository/results/f-typed-full-20261001/unit_pass.so -c /workspaces/repository/kernel/fs/pipe.c -o /workspaces/repository/results/f-typed-full-20261001/pipe/closure/__se_sys_pipe/pipe.o
+f-typed-full-20261001/pipe/closure/__se_sys_pipe/object-command.txt,1,field,target,bpf
+f-typed-full-20261001/pipe/closure/__se_sys_pipe/object-command.txt,1,field,mcpu,v3
+f-typed-full-20261001/pipe/closure/__se_sys_pipe/object-command.txt,1,field,std,gnu11
+f-typed-full-20261001/pipe/closure/__se_sys_pipe/object-command.txt,1,field,fpass-plugin,/workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so
+f-typed-full-20261001/pipe/closure/__se_sys_pipe/object-command.txt,1,field,fpass-plugin,/workspaces/repository/results/f-typed-full-20261001/unit_pass.so
+f-typed-full-20261001/pipe/closure/__se_sys_pipe/rq-offsets-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/f-typed-full-20261001/pipe/closure/__se_sys_pipe/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/f-typed-full-20261001/pipe/closure/__se_sys_pipe/rq-offsets.d -S /workspaces/repository/kernel/kernel/sched/rq-offsets.c -o /workspaces/repository/results/f-typed-full-20261001/pipe/closure/__se_sys_pipe/rq-offsets.s
+f-typed-full-20261001/pipe/closure/__se_sys_pipe/rq-offsets-command.txt,1,field,target,bpf
+f-typed-full-20261001/pipe/closure/__se_sys_pipe/rq-offsets-command.txt,1,field,mcpu,v3
+f-typed-full-20261001/pipe/closure/__se_sys_pipe/rq-offsets-command.txt,1,field,std,gnu11
+f-typed-full-20261001/pipe/closure/__se_sys_pipe/pipe-imports.tsv,0,table,rows_excluding_header,5
+f-typed-full-20261001/pipe/closure/__se_sys_pipe/pipe-imports.tsv,1,table_row,columns,"{""function"": ""fifo_open"", ""import"": ""file.f_flags"", ""result"": ""scoped_kfunc""}"
+f-typed-full-20261001/pipe/closure/__se_sys_pipe/pipe-imports.tsv,2,table_row,columns,"{""function"": ""fifo_open"", ""import"": ""file.f_flags"", ""result"": ""scoped_kfunc""}"
+f-typed-full-20261001/pipe/closure/__se_sys_pipe/pipe-imports.tsv,3,table_row,columns,"{""function"": ""anon_pipe_read"", ""import"": ""file.f_flags"", ""result"": ""scoped_kfunc""}"
+f-typed-full-20261001/pipe/closure/__se_sys_pipe/pipe-imports.tsv,4,table_row,columns,"{""function"": ""anon_pipe_write"", ""import"": ""file.f_flags"", ""result"": ""scoped_kfunc""}"
+f-typed-full-20261001/pipe/closure/__se_sys_pipe/pipe-imports.tsv,5,table_row,columns,"{""function"": ""anon_pipe_write"", ""import"": ""file.f_flags"", ""result"": ""scoped_kfunc""}"
+f-typed-full-20261001/pipe/closure/__se_sys_pipe/run-command.txt,1,observation,text,/usr/bin/python3 /workspaces/repository/tools/componentizer/arch/ebpf/compile.py --source /workspaces/repository/kernel --unit pipe --out /workspaces/repository/results/f-typed-full-20261001/pipe/closure/__se_sys_pipe --plugin /workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so --imports --plugin /workspaces/repository/results/f-typed-full-20261001/unit_pass.so --f-mode closure --f-function __se_sys_pipe --object --f-entry-section syscall
+f-typed-full-20261001/pipe/closure/pipe_wait_writable/pipe-inventory.tsv,0,limitation,table,truncated preview; not a complete table
+f-typed-full-20261001/pipe/closure/pipe_wait_writable/pipe-layout.tsv,0,table,rows_excluding_header,8
+f-typed-full-20261001/pipe/closure/pipe_wait_writable/pipe-layout.tsv,1,table_row,columns,"{""llvm_type"": ""struct.task_struct"", ""class"": ""task_struct"", ""bytes"": ""1664"", ""align"": ""8""}"
+f-typed-full-20261001/pipe/closure/pipe_wait_writable/pipe-layout.tsv,2,table_row,columns,"{""llvm_type"": ""struct.pipe_buf_operations"", ""class"": ""pipe_buf_operations"", ""bytes"": ""32"", ""align"": ""8""}"
+f-typed-full-20261001/pipe/closure/pipe_wait_writable/pipe-layout.tsv,3,table_row,columns,"{""llvm_type"": ""struct.pipe_inode_info"", ""class"": ""pipe_inode_info"", ""bytes"": ""168"", ""align"": ""8""}"
+f-typed-full-20261001/pipe/closure/pipe_wait_writable/pipe-layout.tsv,4,table_row,columns,"{""llvm_type"": ""struct.pipe_buffer"", ""class"": ""pipe_buffer"", ""bytes"": ""40"", ""align"": ""8""}"
+f-typed-full-20261001/pipe/closure/pipe_wait_writable/pipe-layout.tsv,5,table_row,columns,"{""llvm_type"": ""struct.inode"", ""class"": ""inode"", ""bytes"": ""528"", ""align"": ""8""}"
+f-typed-full-20261001/pipe/closure/pipe_wait_writable/pipe-layout.tsv,6,table_row,columns,"{""llvm_type"": ""struct.file"", ""class"": ""file"", ""bytes"": ""168"", ""align"": ""8""}"
+f-typed-full-20261001/pipe/closure/pipe_wait_writable/pipe-layout.tsv,7,table_row,columns,"{""llvm_type"": ""struct.folio"", ""class"": ""folio"", ""bytes"": ""224"", ""align"": ""8""}"
+f-typed-full-20261001/pipe/closure/pipe_wait_writable/pipe-layout.tsv,8,table_row,columns,"{""llvm_type"": ""struct.page"", ""class"": ""page"", ""bytes"": ""56"", ""align"": ""8""}"
+f-typed-full-20261001/pipe/closure/pipe_wait_writable/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+f-typed-full-20261001/pipe/closure/pipe_wait_writable/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
+f-typed-full-20261001/pipe/closure/pipe_wait_writable/clang-version.txt,3,observation,text,Thread model: posix
+f-typed-full-20261001/pipe/closure/pipe_wait_writable/clang-version.txt,4,observation,text,InstalledDir: /usr/bin
+f-typed-full-20261001/pipe/closure/pipe_wait_writable/bounds-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/f-typed-full-20261001/pipe/closure/pipe_wait_writable/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/f-typed-full-20261001/pipe/closure/pipe_wait_writable/bounds.d -S /workspaces/repository/kernel/kernel/bounds.c -o /workspaces/repository/results/f-typed-full-20261001/pipe/closure/pipe_wait_writable/bounds.s
+f-typed-full-20261001/pipe/closure/pipe_wait_writable/bounds-command.txt,1,field,target,bpf
+f-typed-full-20261001/pipe/closure/pipe_wait_writable/bounds-command.txt,1,field,mcpu,v3
+f-typed-full-20261001/pipe/closure/pipe_wait_writable/bounds-command.txt,1,field,std,gnu11
+f-typed-full-20261001/pipe/closure/pipe_wait_writable/object-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/f-typed-full-20261001/pipe/closure/pipe_wait_writable/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/f-typed-full-20261001/pipe/closure/pipe_wait_writable/pipe.d -fpass-plugin=/workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so -fpass-plugin=/workspaces/repository/results/f-typed-full-20261001/unit_pass.so -c /workspaces/repository/kernel/fs/pipe.c -o /workspaces/repository/results/f-typed-full-20261001/pipe/closure/pipe_wait_writable/pipe.o
+f-typed-full-20261001/pipe/closure/pipe_wait_writable/object-command.txt,1,field,target,bpf
+f-typed-full-20261001/pipe/closure/pipe_wait_writable/object-command.txt,1,field,mcpu,v3
+f-typed-full-20261001/pipe/closure/pipe_wait_writable/object-command.txt,1,field,std,gnu11
+f-typed-full-20261001/pipe/closure/pipe_wait_writable/object-command.txt,1,field,fpass-plugin,/workspaces/repository/results/f-typed-full-20261001/componentizer_pass.so
+f-typed-full-20261001/pipe/closure/pipe_wait_writable/object-command.txt,1,field,fpass-plugin,/workspaces/repository/results/f-typed-full-20261001/unit_pass.so
+f-typed-full-20261001/pipe/closure/pipe_wait_writable/rq-offsets-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/f-typed-full-20261001/pipe/closure/pipe_wait_writable/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/f-typed-full-20261001/pipe/closure/pipe_wait_writable/rq-offsets.d -S /workspaces/repository/kernel/kernel/sched/rq-offsets.c -o /workspaces/repository/results/f-typed-full-20261001/pipe/closure/pipe_wait_writable/rq-offsets.s
+f-typed-full-20261001/pipe/closure/pipe_wait_writable/rq-offsets-command.txt,1,field,target,bpf
+f-typed-full-20261001/pipe/closure/pipe_wait_writable/rq-offsets-command.txt,1,field,mcpu,v3
+f-typed-full-20261001/pipe/closure/pipe_wait_writable/rq-offsets-command.txt,1,field,std,gnu11
+f-typed-full-20261001/pipe/closure/pipe_wait_writable/pipe-imports.tsv,0,table,rows_excluding_header,5
+f-typed-full-20261001/pipe/closure/pipe_wait_writable/pipe-imports.tsv,1,table_row,columns,"{""function"": ""fifo_open"", ""import"": ""file.f_flags"", ""result"": ""scoped_kfunc""}"
+f-typed-full-20261001/pipe/closure/pipe_wait_writable/pipe-imports.tsv,2,table_row,columns,"{""function"": ""fifo_open"", ""import"": ""file.f_flags"", ""result"": ""scoped_kfunc""}"
+f-typed-full-20261001/pipe/closure/pipe_wait_writable/pipe-imports.tsv,3,table_row,columns,"{""function"": ""anon_pipe_read"", ""import"": ""file.f_flags"", ""result"": ""scoped_kfunc""}"
+f-typed-full-20261001/pipe/closure/pipe_wait_writable/pipe-imports.tsv,4,table_row,columns,"{""function"": ""anon_pipe_write"", ""import"": ""file.f_flags"", ""result"": ""scoped_kfunc""}"
+f-typed-full-20261001/pipe/closure/pipe_wait_writable/pipe-imports.tsv,5,table_row,columns,"{""function"": ""anon_pipe_write"", ""import"": ""file.f_flags"", ""result"": ""scoped_kfunc""}"

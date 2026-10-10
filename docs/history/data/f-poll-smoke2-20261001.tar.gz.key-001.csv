@@ -1,0 +1,21 @@
+member,line_in_preview,record,key,value
+f-poll-smoke2-20261001/qemu-exit-code.txt,1,observation,text,1
+f-poll-smoke2-20261001/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00151-g3b78781ef84c (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #41 SMP PREEMPT_DYNAMIC Thu Oct  1 11:29:18 UTC 2026"
+f-poll-smoke2-20261001/guest.log,512,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+f-poll-smoke2-20261001/guest.log,518,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+f-poll-smoke2-20261001/guest.log,518,field,fd,-2
+f-poll-smoke2-20261001/guest.log,520,observation,text,LOAD_RESULT -13
+f-poll-smoke2-20261001/kernel-head.txt,1,observation,text,3b78781ef84c8c1d309b38932f49d4783caaa532
+f-poll-smoke2-20261001/cases.json,0,json,.length,2
+f-poll-smoke2-20261001/cases.json,0,json,[0].unit,eventfd
+f-poll-smoke2-20261001/cases.json,0,json,[0].function,eventfd_poll
+f-poll-smoke2-20261001/cases.json,0,json,[0].mode,function
+f-poll-smoke2-20261001/cases.json,0,json,[0].compile_rc,0
+f-poll-smoke2-20261001/cases.json,0,json,[0].object,/workspaces/repository/results/f-poll-eventfd4.o
+f-poll-smoke2-20261001/cases.json,0,json,[0].undefined.length,0
+f-poll-smoke2-20261001/cases.json,0,json,[1].unit,pipe
+f-poll-smoke2-20261001/cases.json,0,json,[1].function,pipe_poll
+f-poll-smoke2-20261001/cases.json,0,json,[1].mode,function
+f-poll-smoke2-20261001/cases.json,0,json,[1].compile_rc,0
+f-poll-smoke2-20261001/cases.json,0,json,[1].object,/workspaces/repository/results/f-poll-pipe4.o
+f-poll-smoke2-20261001/cases.json,0,json,[1].undefined.length,0
