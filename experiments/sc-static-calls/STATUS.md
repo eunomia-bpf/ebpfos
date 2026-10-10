@@ -2,6 +2,7 @@
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| Retain candidate dependencies of static-call function values in used initializers and instruction operands | Pending WK; [1,313 retained edges in three selected core/APIC bodies](BINDING-DEPENDENCIES-20261010.md), sets remain open | C++ dependency and existing extraction controls pass; KVM pending |
 | Translate static-call function values to typed entries and preserve entry contracts across compiler target selections | Pending WK; [APIC/tracepoint reference checks](BINDING-VALUES-20261010.md), target sets remain open | Existing compiler controls and BPF codegen pass; KVM differential pending |
 | Follow function values in used data initializers and instruction operands as compiled dependencies | Pending WK; [31 missing imports recovered in scoped source graphs](CODE-DEPENDENCIES-20261010.md) | C++ graph and existing extractor controls; KVM pending |
 | Compile compatible callback field alternatives as one dispatch and publish it with every source field | Pending WK; [existing three-target control now lowers](MERGE-DISPATCH-20261010.md), canonical unknown writers remain | Compiler controls; KVM differential pending |

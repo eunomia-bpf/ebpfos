@@ -38,6 +38,22 @@ caches only completed walks; the [cycle control](../../tools/componentizer/whole
 checks repeated entries. This describes an observed missing-edge repair and
 a source-backed preventive control, not a newly observed executed cycle bug.
 
+## Follow-up: bound function values have candidate dependencies
+
+The static-call reference translation exposed another dead end: the collector
+retained a bound entry's name, but only direct call-site metadata supplied its
+candidate bodies to the whole-image inventory. On 2026-10-10 the
+[eight-body comparison and CSV](../../experiments/sc-static-calls/BINDING-DEPENDENCIES-20261010.md)
+retain 13 additional APIC dependencies in the updater and 650 tracepoint
+dependencies each in two scheduler bodies. No edges disappear; unresolved
+call and assembly counts remain unchanged. C++ controls cover indirect
+binding references, candidate cycles, unselected targets and missing bodies.
+The collector now visits function binding metadata as well as used constant
+initializers. Open entries stay open; the broad tracepoint candidates still
+need source-effect refinement. This is a graph repair with zero predicted
+immediate admissions and no KVM execution. Raw:
+`results/sc-binding-dependencies-20261010.tar.gz`.
+
 ## Options and trade-offs
 
 Following calls alone is cheap but omits actual Linux code dependencies.

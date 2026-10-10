@@ -30,6 +30,11 @@ static void controls() {
     define void @unrelated() { ret void }
     define ptr @from_a() { ret ptr getelementptr ({ptr, ptr}, ptr @a, i64 0, i32 1) }
     define ptr @from_b() { ret ptr @b }
+    @bound_table = constant {ptr} {ptr @bound}
+    declare void @bound()
+    declare void @bound2()
+    define ptr @from_binding() { ret ptr @bound_table }
+    define ptr @binding_value() { ret ptr @bound }
     define i64 @from_alias() {
       %value = ptrtoint ptr @alias to i64
       ret i64 %value
@@ -54,7 +59,27 @@ static void controls() {
   if (names(dependencies.forFunction(*module->getFunction("direct_and_value"))) !=
       std::set<std::string>{"left", "missing"})
     report_fatal_error("code value/declaration lost or metadata counted as code");
+  auto bind = [&](StringRef name, ArrayRef<StringRef> targets) {
+    SmallVector<Metadata *> values;
+    for (auto target : targets) values.push_back(ValueAsMetadata::get(module->getFunction(target)));
+    auto integer = [&](unsigned value) -> Metadata * {
+      return ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(context), value));
+    };
+    module->getFunction(name)->setMetadata("ebpfos.binding", MDNode::get(context,
+      {integer(0), integer(0), MDString::get(context, name), MDNode::get(context, values)}));
+  };
+  bind("bound", {"left", "bound2", "missing"});
+  bind("bound2", {"right", "bound"});
+  if (verifyModule(*module, &errs())) report_fatal_error("invalid binding control");
+  const std::set<std::string> binding{"bound", "bound2", "left", "right", "missing"};
+  for (StringRef root : {"from_binding", "binding_value", "from_binding"})
+    if (names(dependencies.forFunction(*module->getFunction(root))) != binding)
+      report_fatal_error("binding value lost a candidate dependency or recursive binding");
+  if (ebpfos::bindingComplete(*ebpfos::binding(*module->getFunction("bound"))) ||
+      !module->getFunction("missing")->isDeclaration())
+    report_fatal_error("dependency expansion fabricated binding closure or a body");
   outs() << "initializer cycles, aliases, function values, declarations, retention/debug exclusions: pass\n";
+  outs() << "binding values, unselected targets, binding cycles, unresolved entries and declarations: pass\n";
 }
 
 int main(int argc, char **argv) {

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "../static_calls/binding.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/ADT/DenseSet.h"
 #include "llvm/ADT/SmallVector.h"
@@ -13,7 +14,8 @@ namespace component_link {
 // Function values in data need compiled definitions just as direct calls do.
 // Follow only constants actually used by a body, including referenced data
 // initializers; module retention lists and debug metadata are not body uses.
-// This records dependencies, never closes a mutable callback target set.
+// Binding values retain their candidate dependencies too. This records
+// dependencies, never closes a mutable callback target set.
 class CodeDependencies {
   using Targets = std::set<llvm::Function *>;
   llvm::DenseMap<llvm::GlobalValue *, Targets> globals;
@@ -26,6 +28,9 @@ class CodeDependencies {
       if (!seen.insert(current).second) continue;
       if (auto *function = llvm::dyn_cast<llvm::Function>(current)) {
         if (!function->isIntrinsic()) targets.insert(function);
+        if (auto *record = ebpfos::binding(*function))
+          for (auto *target : ebpfos::bindingTargets(*record))
+            pending.push_back(target);
         continue; // The caller's closure walk visits the body separately.
       }
       if (auto *global = llvm::dyn_cast<llvm::GlobalValue>(current)) {
