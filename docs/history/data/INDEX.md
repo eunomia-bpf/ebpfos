@@ -1467,26 +1467,26 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | u-key-erasure-closures-20261007.tar.gz | 847,872 | 2026-10-07 | U: u-key-erasure-closures-20261007 | [analysis](u-key-erasure-closures-20261007.tar.gz.md) | [CSV](u-key-erasure-closures-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | u-kfifo-arena-removal-20261007.tar.gz | 4,096 | 2026-10-07 | U: u-kfifo-arena-removal-20261007 | [analysis](u-kfifo-arena-removal-20261007.tar.gz.md) | [CSV](u-kfifo-arena-removal-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | u-kfifo-compiler-removal-20261007.tar.gz | 8,192 | 2026-10-07 | U: u-kfifo-compiler-removal-20261007 | [analysis](u-kfifo-compiler-removal-20261007.tar.gz.md) | [CSV](u-kfifo-compiler-removal-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
-| u-kfifo-final-host-tests-20261007.tar.gz | 4,096 | 2026-10-07 | U: u-kfifo-final-host-tests-20261007 |  |  | retained archive |
-| u-kfifo-linear-20261007.tar.gz | 262,144 | 2026-10-07 | U: u-kfifo-linear-20261007 |  |  | retained archive |
-| u-kfifo-record-20261007.tar.gz | 217,088 | 2026-10-07 | U: u-kfifo-record-20261007 |  |  | retained archive |
-| u-kfifo-source-closures-20261007.tar.gz | 16,019,456 | 2026-10-07 | U: u-kfifo-source-closures-20261007 |  |  | retained archive |
-| u-kfifo-tight-20261007.tar.gz | 5,922,816 | 2026-10-07 | U: u-kfifo-tight-20261007 |  |  | retained archive |
-| u-libbpf-removal-20261007.tar.gz | 208,896 | 2026-10-07 | U: u-libbpf-removal-20261007 |  |  | retained archive |
-| u-lifecycle-route-removal-20261007.tar.gz | 4,096 | 2026-10-07 | U: u-lifecycle-route-removal-20261007 |  |  | retained archive |
-| u-load-export-closures-20261007.tar.gz | 159,744 | 2026-10-07 | U: u-load-export-closures-20261007 |  |  | retained archive |
-| u-load-tick-closures-20261007.tar.gz | 151,552 | 2026-10-07 | U: u-load-tick-closures-20261007 |  |  | retained archive |
-| u-masked-write-closures-20261007.tar.gz | 208,896 | 2026-10-07 | U: u-masked-write-closures-20261007 |  |  | retained archive |
-| u-minmax-closures-20261007.tar.gz | 151,552 | 2026-10-07 | U: u-minmax-closures-20261007 |  |  | retained archive |
-| u-native-counter-removal-20261007.tar.gz | 8,192 | 2026-10-07 | U: u-native-counter-removal-20261007 |  |  | retained archive |
-| u-native-read-removal-20261007.tar.gz | 4,096 | 2026-10-07 | U: u-native-read-removal-20261007 |  |  | retained archive |
-| u-native-replay-removal-20261007.tar.gz | 8,192 | 2026-10-07 | U: u-native-replay-removal-20261007 |  |  | retained archive |
-| u-native-test-removal-20261007.tar.gz | 4,096 | 2026-10-07 | U: u-native-test-removal-20261007 |  |  | retained archive |
-| u-native-view-removal-20261007.tar.gz | 12,288 | 2026-10-07 | U: u-native-view-removal-20261007 |  |  | retained archive |
-| u-null-writes-closures-20261007.tar.gz | 45,056 | 2026-10-07 | U: u-null-writes-closures-20261007 |  |  | retained archive |
-| u-perf-route-removal-20261007.tar.gz | 4,096 | 2026-10-07 | U: u-perf-route-removal-20261007 |  |  | retained archive |
-| u-planner-cohort-removal-20261007.tar.gz | 4,096 | 2026-10-07 | U: u-planner-cohort-removal-20261007 |  |  | retained archive |
-| u-population-closures-20261007.tar.gz | 233,472 | 2026-10-07 | U: u-population-closures-20261007 |  |  | retained archive |
+| u-kfifo-final-host-tests-20261007.tar.gz | 4,096 | 2026-10-07 | U: u-kfifo-final-host-tests-20261007 | [analysis](u-kfifo-final-host-tests-20261007.tar.gz.md) | [CSV](u-kfifo-final-host-tests-20261007.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| u-kfifo-linear-20261007.tar.gz | 262,144 | 2026-10-07 | U: u-kfifo-linear-20261007 | [analysis](u-kfifo-linear-20261007.tar.gz.md) | [CSV](u-kfifo-linear-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-kfifo-record-20261007.tar.gz | 217,088 | 2026-10-07 | U: u-kfifo-record-20261007 | [analysis](u-kfifo-record-20261007.tar.gz.md) | [CSV](u-kfifo-record-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-kfifo-source-closures-20261007.tar.gz | 16,019,456 | 2026-10-07 | U: u-kfifo-source-closures-20261007 | [analysis](u-kfifo-source-closures-20261007.tar.gz.md) | [CSV](u-kfifo-source-closures-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-kfifo-tight-20261007.tar.gz | 5,922,816 | 2026-10-07 | U: u-kfifo-tight-20261007 | [analysis](u-kfifo-tight-20261007.tar.gz.md) | [CSV](u-kfifo-tight-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-libbpf-removal-20261007.tar.gz | 208,896 | 2026-10-07 | U: u-libbpf-removal-20261007 | [analysis](u-libbpf-removal-20261007.tar.gz.md) | [CSV](u-libbpf-removal-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-lifecycle-route-removal-20261007.tar.gz | 4,096 | 2026-10-07 | U: u-lifecycle-route-removal-20261007 | [analysis](u-lifecycle-route-removal-20261007.tar.gz.md) | [CSV](u-lifecycle-route-removal-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-load-export-closures-20261007.tar.gz | 159,744 | 2026-10-07 | U: u-load-export-closures-20261007 | [analysis](u-load-export-closures-20261007.tar.gz.md) | [CSV](u-load-export-closures-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-load-tick-closures-20261007.tar.gz | 151,552 | 2026-10-07 | U: u-load-tick-closures-20261007 | [analysis](u-load-tick-closures-20261007.tar.gz.md) | [CSV](u-load-tick-closures-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-masked-write-closures-20261007.tar.gz | 208,896 | 2026-10-07 | U: u-masked-write-closures-20261007 | [analysis](u-masked-write-closures-20261007.tar.gz.md) | [CSV](u-masked-write-closures-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-minmax-closures-20261007.tar.gz | 151,552 | 2026-10-07 | U: u-minmax-closures-20261007 | [analysis](u-minmax-closures-20261007.tar.gz.md) | [CSV](u-minmax-closures-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-native-counter-removal-20261007.tar.gz | 8,192 | 2026-10-07 | U: u-native-counter-removal-20261007 | [analysis](u-native-counter-removal-20261007.tar.gz.md) | [CSV](u-native-counter-removal-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-native-read-removal-20261007.tar.gz | 4,096 | 2026-10-07 | U: u-native-read-removal-20261007 | [analysis](u-native-read-removal-20261007.tar.gz.md) | [CSV](u-native-read-removal-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-native-replay-removal-20261007.tar.gz | 8,192 | 2026-10-07 | U: u-native-replay-removal-20261007 | [analysis](u-native-replay-removal-20261007.tar.gz.md) | [CSV](u-native-replay-removal-20261007.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| u-native-test-removal-20261007.tar.gz | 4,096 | 2026-10-07 | U: u-native-test-removal-20261007 | [analysis](u-native-test-removal-20261007.tar.gz.md) | [CSV](u-native-test-removal-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-native-view-removal-20261007.tar.gz | 12,288 | 2026-10-07 | U: u-native-view-removal-20261007 | [analysis](u-native-view-removal-20261007.tar.gz.md) | [CSV](u-native-view-removal-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-null-writes-closures-20261007.tar.gz | 45,056 | 2026-10-07 | U: u-null-writes-closures-20261007 | [analysis](u-null-writes-closures-20261007.tar.gz.md) | [CSV](u-null-writes-closures-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-perf-route-removal-20261007.tar.gz | 4,096 | 2026-10-07 | U: u-perf-route-removal-20261007 | [analysis](u-perf-route-removal-20261007.tar.gz.md) | [CSV](u-perf-route-removal-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-planner-cohort-removal-20261007.tar.gz | 4,096 | 2026-10-07 | U: u-planner-cohort-removal-20261007 | [analysis](u-planner-cohort-removal-20261007.tar.gz.md) | [CSV](u-planner-cohort-removal-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-population-closures-20261007.tar.gz | 233,472 | 2026-10-07 | U: u-population-closures-20261007 | [analysis](u-population-closures-20261007.tar.gz.md) | [CSV](u-population-closures-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | u-postcodegen-route-removal-20261007.tar.gz | 4,096 | 2026-10-07 | U: u-postcodegen-route-removal-20261007 |  |  | retained archive |
 | u-queue-init-closures-20261007.tar.gz | 126,976 | 2026-10-07 | U: u-queue-init-closures-20261007 |  |  | retained archive |
 | u-raw-loader-removal-20261007.tar.gz | 4,096 | 2026-10-07 | U: u-raw-loader-removal-20261007 |  |  | retained archive |
