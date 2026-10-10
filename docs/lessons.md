@@ -277,6 +277,9 @@ The [loop and retirement review](history/2026-10-10-lessons-loop-and-retirement-
 
 ## Components and switching
 
+- [Timer shutdown does not drain its workqueue](lessons/px1-timer-shutdown-leaves-work.md) — Closing future timer arms left queued or sleeping old work to be joined separately.
+- [A pending delayed item was absent from the queue flush](lessons/px1-delayed-work-timer-stage.md) — The timer stage retained callback and queue references before workqueue submission.
+
 - [Disarming a timer left its running callback able to rearm](lessons/px1-timer-rearm-after-disarm.md) — Draining or serializing the active producer closed a rearm interval that a stop flag alone left open.
 - [Kernel timer deletion drained a callback but left rearm valid](lessons/px1-kernel-timer-drain-and-shutdown.md) — Current callback draining and future arm suppression required distinct Linux API semantics.
 
@@ -401,6 +404,8 @@ The [loop and retirement review](history/2026-10-10-lessons-loop-and-retirement-
 
 
 ## Measurement
+
+- [A flush Boolean did not say whether the work completed](lessons/flush-return-versus-work-completion.md) — A source-based oracle correction separated the API's waited flag from actual joined completion.
 
 - [A call-binding report counted unknown writes but omitted their source sites](lessons/field-binding-write-site-publication.md) — Publishing existing store rows and unknown reasons made unresolved binding counts attributable without changing target decisions.
 
