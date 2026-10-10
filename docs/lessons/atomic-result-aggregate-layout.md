@@ -24,6 +24,8 @@ The historical choice accepted one proved ordinary layout and retained unsupport
 
 The supported ordinary result layout was repaired; packed and other unproved layouts retained their source calls. [Design P2/P4](../design.md) owns all source results and effects; [AGENTS.md Safety invariant](../../AGENTS.md) forbids substitutions to move admission frontiers.
 
+The [October 1 successor removal](https://github.com/eunomia-bpf/ebpfos/commit/6c54c86127220040998dd9c4a6e83c1cac71313b) deleted this atomic implementation and its fixtures. The reviewed result-layout defect and its ordinary-layout repair are inherited at removal, not new October 1 execution. The [September 8 review](https://github.com/eunomia-bpf/ebpfos/blob/1f31fab795c68556e8243f521c17b0550d73368f/results/llvm-source-atomic-execution-20260908-v72/review.md) leaves whole-request integration, object authority and BusyBox execution open; the preserved [operation fixture](https://github.com/eunomia-bpf/ebpfos/blob/53612f7806ebf3a384ed5bd8acf76e45e8765132/tests/atomic-source-lowering/operation.ll) checks returned results in one ordinary layout. General source-layout preservation remains an **open** compiler obligation under [Design P4](../design.md), with real admission still needed for the complete compiled closure. A packed-layout refusal must remain a visible source call and dependency, as the [provider-accounting lesson](stale-provider-obligations-after-llvm-lowering.md) explains.
+
 ## Notice it early
 
 Check returned flags and old values independently of final memory, with successful/failed comparison and packed/sret result cases. Derive offsets and access alignment from the actual source type.
