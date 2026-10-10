@@ -1,41 +1,13 @@
-# px3-cache-hint-fault-contract-20261010-01
+# Prefetch success and unchanged bytes do not establish a cache-flush fault contract
 
-Recorded 2026-10-10 from `results/px3-cache-hint-fault-contract-20261010-01`. Run date 2026-10-10 (name); lane PX3. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/px3-cache-hint-fault-contract-20261010-01/`. GCC 13.3.0 builds a native module against frozen `b809cfaaf37b` headers. QEMU 8.2.2 runs four-vCPU/512-MiB KVM on existing Linux 7.1.8-00269-gb809cfaaf37b-dirty #63 SMP PREEMPT_DYNAMIC with GNU ld 2.42; the guest reports AMD EPYC 7R12. No LLVM replacement, BPF verifier or JIT executes.
 
-The existing committed document records experiment context and inputs:
+A live page has writable and read-only aliases sharing a PFN, with CR0.WP enabled and a verified absent guard page. Selected addresses are each alias's final byte, the guard's first byte and a noncanonical address. PREFETCHT0, PREFETCHNTA, CLFLUSH and byte MOV load/store run in task context and pinned hard-timer callbacks. Exception-table recovery preserves observation state; a page-fault tracepoint captures address, error code, saved RAX and context. Only the live page is inspected after invalid-address calls, and workers/timers are joined before storage reuse or removal.
 
-Experiment context and CSV data: [experiments/proto/cache-hint-fault-contract/README.md](../../../experiments/proto/cache-hint-fault-contract/README.md).
+The [calls and verdicts](px3-cache-hint-fault-contract-20261010-01.cases.csv) and [grouped fault/timing audit](px3-cache-hint-fault-contract-20261010-01.grouped-audit.csv) show prefetch completing without observed faults at every selected address. CLFLUSH leaves mapped bytes unchanged and succeeds through the read-only alias, yet faults on unmapped and noncanonical addresses. MOV controls distinguish load permissions, write protection and absent mappings. Noncanonical recovery has no page-fault trace; the fixture does not separately trace its exception vector. Register, live-page, flags, guards and incoming-context checks match the saved independent analysis.
 
-Recorded command/input/tool observations:
+Current assessment: byte-write permission, address faults and cache effects are separate compiler obligations, as the [producer report](../../../experiments/proto/cache-hint-fault-contract/README.md) and [cache-fault lesson](../../lessons/cache-flush-is-not-a-nonfaulting-prefetch.md) explain. Successful prefetch proves no dereference permission; unchanged data proves no non-faulting cache operation. This bounded AMD control measures no cache residency, completed writeback, persistence, ordering, other hints, MMIO, user-address or NMI behavior. Timings include clocks, flag capture, recovery and untraced outliers, without a completion fence; no instruction-cycle cost, native/BPF overhead or WK gain follows.
 
-- `px3-cache-hint-fault-contract-20261010-01/linux-console.log.gz`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
-- `px3-cache-hint-fault-contract-20261010-01/guest-logs.tar.gz:kernel.log`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
-Observed results (source statements, including failed attempts):
-
-- `px3-cache-hint-fault-contract-20261010-01/audit-summary.json.gz`: totals.failures=0
-- `px3-cache-hint-fault-contract-20261010-01/probe-disassembly.log.gz`: 4f7: R_X86_64_PLT32	__stack_chk_fail-0x4
-- `px3-cache-hint-fault-contract-20261010-01/linux-summary.txt.gz`: PX3_EXIT=0
-- `px3-cache-hint-fault-contract-20261010-01/audit-summary.json.gz`: totals.cases=320
-- `px3-cache-hint-fault-contract-20261010-01/audit-summary.json.gz`: totals.interrupts=160
-- `px3-cache-hint-fault-contract-20261010-01/guest-logs.tar.gz:kernel.log`: [    1.385341] PX3_CACHEFAULT_TAIL context=1 kind=4 source_slot=3 trial=7 value_errors=0 flag_errors=0 fault_errors=0 elapsed_ns=4700 wait_ns=532160 context_errors=0 timeout=0
-- `px3-cache-hint-fault-contract-20261010-01/guest-logs.tar.gz:kernel.log`: [    1.385342] PX3_CACHEFAULT_RESULT cases=320 interrupts=160 faults=112 page_faults=64 successes=208 failures=0
-- `px3-cache-hint-fault-contract-20261010-01/guest-logs.tar.gz:kernel.log`: [    1.424525] busybox (73) used greatest stack depth: 13800 bytes left
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 14 regular files and read 10 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-CSV extracts: [px3-cache-hint-fault-contract-20261010-01.001.csv](px3-cache-hint-fault-contract-20261010-01.001.csv), [px3-cache-hint-fault-contract-20261010-01.002.csv](px3-cache-hint-fault-contract-20261010-01.002.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
