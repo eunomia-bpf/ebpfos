@@ -1,13 +1,67 @@
 scope,metric,value,unit,raw_source
-incomplete replay checkpoint,utc,2026-10-10T10:35:34.295709+00:00,recorded value,start-checkpoint.json.gz
-incomplete replay checkpoint,unchanged_artifacts,28,recorded value,start-checkpoint.json.gz
-incomplete replay checkpoint,canonical_inputs_equal,True,recorded value,start-checkpoint.json.gz
-incomplete replay checkpoint,lowering_stages_equal,True,recorded value,start-checkpoint.json.gz
-incomplete replay checkpoint,measurement_protocol_equal,True,recorded value,start-checkpoint.json.gz
-incomplete replay checkpoint,attempted,4500,recorded value,start-checkpoint.json.gz
-incomplete replay checkpoint,inventory,21320,recorded value,start-checkpoint.json.gz
-incomplete replay checkpoint,emitted,2785,recorded value,start-checkpoint.json.gz
-incomplete replay checkpoint,complete,False,recorded value,start-checkpoint.json.gz
-incomplete replay checkpoint,completed_stock_archives,0,recorded value,start-checkpoint.json.gz
-changed compiler artifact,loop-counts.so before,fcdfd7aa2c4b9b276eff11a330984bfa65d2b701e06ada0ade92c848f1b9fc7a,SHA256,identity.json.gz
-changed compiler artifact,loop-counts.so after,87d2925b66827b7f2bae5f3d089c838d95b340268aa3b6ecad0076d60f54c0cb,SHA256,identity.json.gz
+original functions,denominator,20965,functions,summary.json.gz
+original functions,measured,20965,functions,summary.json.gz
+original functions,compiled,13885,functions,summary.json.gz
+original functions,own_body_admitted,2861,functions,summary.json.gz
+original functions,closure_complete,2649,functions,summary.json.gz
+auxiliary functions,measured,355,functions,summary.json.gz
+auxiliary functions,compiled,226,functions,summary.json.gz
+auxiliary functions,admitted,11,functions,summary.json.gz
+delta versus results/wk-20261010T073245Z,compiled,0,functions,summary.json.gz
+delta versus results/wk-20261010T073245Z,admitted,5,functions,summary.json.gz
+delta versus results/wk-20261010T073245Z,closure_complete,-1,functions,summary.json.gz
+normalized cause,dependency not compiled,9338,functions,summary.json.gz
+normalized cause,assembly: typed CPU/context storage binding required,3711,functions,summary.json.gz
+normalized cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2168,functions,summary.json.gz
+normalized cause,assembly: opcode=TRAP; instruction or operand lowering required,252,functions,summary.json.gz
+normalized cause,verifier_limit: The sequence of # jumps is too complex.,219,functions,summary.json.gz
+normalized cause,loop_bound: infinite loop detected at insn #,187,functions,summary.json.gz
+normalized cause,pointer_provenance: # invalid mem access 'mem_or_null',176,functions,summary.json.gz
+normalized cause,no_diagnostic_store,147,functions,summary.json.gz
+normalized cause,dependency binding unresolved,134,functions,summary.json.gz
+normalized cause,pointer_provenance: # invalid mem access 'scalar',115,functions,summary.json.gz
+normalized cause,codegen: unimplemented opcode,106,functions,summary.json.gz
+normalized cause,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,93,functions,summary.json.gz
+normalized cause,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,91,functions,summary.json.gz
+normalized cause,assembly: opcode=STAC; instruction or operand lowering required,89,functions,summary.json.gz
+normalized cause,codegen: unsupported argument ABI,83,functions,summary.json.gz
+normalized cause,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",70,functions,summary.json.gz
+normalized cause,"assembly: Linux exception recovery (RDMSR, type 9)",68,functions,summary.json.gz
+normalized cause,linked_types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object,64,functions,summary.json.gz
+normalized cause,assembly: opcode=OR8mi; instruction or operand lowering required,61,functions,summary.json.gz
+normalized cause,assembly: opcode=CLI; instruction or operand lowering required,60,functions,summary.json.gz
+blocking callee (overlapping sets),sized_strscpy,8937,functions,summary.json.gz
+blocking callee (overlapping sets),__ebpfos_bound_apic_call_read,8922,functions,summary.json.gz
+blocking callee (overlapping sets),copy_from_kernel_nofault,8922,functions,summary.json.gz
+blocking callee (overlapping sets),_prb_read_valid,8919,functions,summary.json.gz
+blocking callee (overlapping sets),__mod_zone_page_state,8918,functions,summary.json.gz
+blocking callee (overlapping sets),ktime_get_with_offset,8917,functions,summary.json.gz
+blocking callee (overlapping sets),mod_node_page_state,8915,functions,summary.json.gz
+blocking callee (overlapping sets),strncpy_from_user,8913,functions,summary.json.gz
+blocking callee (overlapping sets),cpu_util,8912,functions,summary.json.gz
+blocking callee (overlapping sets),ktime_get,8912,functions,summary.json.gz
+cache operation,image/assembly_reused,1,operations,summary.json.gz
+cache operation,image/bindings_reused,1,operations,summary.json.gz
+cache operation,image/prepare_reused,1,operations,summary.json.gz
+cache operation,extraction_reused,1,operations,summary.json.gz
+cache operation,function_result_executed,21320,operations,summary.json.gz
+cache operation,lower/idioms_reused,22554,operations,summary.json.gz
+cache operation,lower/assembly_reused,22554,operations,summary.json.gz
+cache operation,lower/optimize_executed,22554,operations,summary.json.gz
+cache operation,lower/types_reused,16524,operations,summary.json.gz
+cache operation,lower/assembly-requirements_reused,15376,operations,summary.json.gz
+cache operation,lower/codegen_reused,12095,operations,summary.json.gz
+cache operation,lower/types_executed,6030,operations,summary.json.gz
+cache operation,lower/assembly-requirements_executed,4887,operations,summary.json.gz
+cache operation,lower/codegen_executed,3481,operations,summary.json.gz
+cache operation,preparation_result_reused,10602,operations,summary.json.gz
+cache operation,preparation_result_executed,3509,operations,summary.json.gz
+cache operation,link/driver_executed,2275,operations,summary.json.gz
+cache operation,link/codegen_executed,2265,operations,summary.json.gz
+cache operation,link/source_reused,1234,operations,summary.json.gz
+cache operation,link/driver_reused,1234,operations,summary.json.gz
+cache operation,link/codegen_reused,10,operations,summary.json.gz
+cache operation,stock_load_reused,13701,operations,summary.json.gz
+cache operation,stock_load_executed,336,operations,summary.json.gz
+cache operation,stock_load_limited_reused,122,operations,summary.json.gz
+before report/audit,elapsed,1770.6658549904823,seconds,summary.json.gz
