@@ -5384,3 +5384,5 @@ v-saved-read-calls-20261009/baseline-source/tools/componentizer/whole_kernel/kop
 v-saved-read-calls-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2235].function,__stack_map_get
 v-saved-read-calls-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2235].lowering_status,not_lowered
 v-saved-read-calls-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2236].function,__bpf_ringbuf_reserve
+v-saved-read-calls-20261009.tar.gz,0,retention,freed_allocated_bytes,15470592
+v-saved-read-calls-20261009.tar.gz,0,retention,deleted_after_pushed_commit,58202544166af64a66902dfa9e1e2b18ad777e0a
