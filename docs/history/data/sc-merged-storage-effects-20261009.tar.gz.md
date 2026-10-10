@@ -24,7 +24,7 @@ Static effect/priority audit records 36 lowered and 3,514 unresolved indirect ca
 | `sc-merged-storage-effects-20261009/priority/summary.json` | `top\[1].site_count` | 1 |
 
 
-[Key extract](sc-merged-storage-effects-20261009.tar.gz.key.csv): 7,066 rows, 900,352 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+[Key extract](sc-merged-storage-effects-20261009.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 

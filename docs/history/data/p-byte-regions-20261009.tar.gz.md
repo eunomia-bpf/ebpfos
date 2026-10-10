@@ -22,7 +22,7 @@ Retained compiler preparation and source snapshot: the original assembly baselin
 | `p-byte-regions-20261009/baseline-mc.json` | `failure_forms\[0].first_function` | sha256_blocks_phe |
 
 
-[Key extract](p-byte-regions-20261009.tar.gz.key.csv): 3,695 rows, 389,030 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+[Key extract](p-byte-regions-20261009.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 
