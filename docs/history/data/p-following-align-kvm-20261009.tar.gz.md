@@ -28,3 +28,6 @@ Reader inspection version: 9.
 This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [p-following-align-kvm-20261009.tar.gz.001.csv](p-following-align-kvm-20261009.tar.gz.001.csv).
+## Retention
+
+Raw removed after this analysis and its CSV were pushed (commit `c40b9ecf`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.

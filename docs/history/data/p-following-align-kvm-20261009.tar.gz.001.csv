@@ -155,3 +155,5 @@ p-following-align-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..bc,2
 p-following-align-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..c,1
 p-following-align-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..py,1
 p-following-align-kvm-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,1
+p-following-align-kvm-20261009.tar.gz,0,retention,freed_allocated_bytes,159744
+p-following-align-kvm-20261009.tar.gz,0,retention,deleted_after_pushed_commit,c40b9ecf7f8b6cffa7f8bfe6f1e177a0604787a8

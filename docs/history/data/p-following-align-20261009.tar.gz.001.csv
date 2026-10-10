@@ -9422,3 +9422,5 @@ p-following-align-20261009/baseline-mc.json,0,json,opcodes[39].function_names[90
 p-following-align-20261009/baseline-mc.json,0,json,opcodes[39].function_names[91],__do_trace_ipi_send_cpumask
 p-following-align-20261009/baseline-mc.json,0,json,opcodes[39].function_names[92],__do_trace_irq_handler_entry
 p-following-align-20261009/baseline-mc.json,0,json,opcodes[39].function_names[93],__do_trace_irq_handler_entry.5838
+p-following-align-20261009.tar.gz,0,retention,freed_allocated_bytes,2736128
+p-following-align-20261009.tar.gz,0,retention,deleted_after_pushed_commit,c40b9ecf7f8b6cffa7f8bfe6f1e177a0604787a8
