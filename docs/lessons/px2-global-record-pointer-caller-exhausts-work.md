@@ -6,6 +6,10 @@ caller, before independent verification could test the callee's pointer reads.
 
 ## What happened
 
+On 2026-10-10,
+[commit a27ea71f](https://github.com/eunomia-bpf/ebpfos/commit/a27ea71ff)
+published the pointer-interface control.
+
 The [record-pointer prototype](../../experiments/proto/bpf-loop-record-pointer-argument/README.md)
 compared static and global noinline dispatch for the same bound-40 four-visit
 loop. Both read a three-word record and call the same eight global recurrences.
@@ -16,7 +20,7 @@ processed instructions, 38,628 total/215 peak states; static admitted at
 `results/proto-bpf-loop-record-pointer-argument-20261010/`; analysis and adjacent
 CSV retain verdicts, selected failure states, code/BTF and execution counts.
 
-## Cause and limits
+## Root cause
 
 Address formation moved into seven caller sites: dispatcher code shrank from
 32 to 28 BPF slots, caller code grew from 123 to 150, and caller frame shrank
@@ -39,7 +43,22 @@ Static caller context admits this bounded fixture, with substantial work.
 A smaller global caller can isolate the pointer contract in a future prototype;
 this experiment supplies no nullability annotation or semantic change to Linux.
 Inlining, scalar addressing and pointer interfaces have separate code and
-verification costs. No cycle measurement or general WK gain follows.
+verification costs. Retaining a real record pointer preserves the source
+interface but increases caller address work here; a scalar index leaves that
+work in the dispatcher and changes the interface contract. A generic compiler
+must justify either representation against Linux's actual object accesses,
+not select it merely because a bounded fixture admits. Smaller scoped controls
+cost another experiment but can isolate the unreached callee contract. All
+choices keep stock limits; no cycle measurement or general WK gain follows.
+These trade-offs fit [design compilation and verification](../design.md).
+
+## Decision and rule location
+
+The [primary analysis and CSVs](../../experiments/proto/bpf-loop-record-pointer-argument/README.md)
+retain a caller work-limit rejection, with no nullable-callee verdict. No
+generic lowering was selected. Stock semantics and honest execution scope live
+in [AGENTS.md](../../AGENTS.md); compiled memory contracts live in
+[design](../design.md).
 
 ## Notice it early
 
@@ -48,10 +67,8 @@ failure. Keep aggregate successful statistics separate from missing detailed
 traces, and capped failure work separate from completed proof work. BTF pointer
 spelling does not establish field authority or native object lifetime.
 
-## Rule location and related lessons
+## Related lessons
 
-Stock semantics and honest execution scope remain in [AGENTS.md](../../AGENTS.md);
-compilation and memory contracts remain in [design](../design.md).
 [Static outlining](px2-static-record-dispatch-admits-with-more-work.md),
 [global caller bounds](px2-global-loop-caller-bounds.md),
 [source pointer-contract loss](source-global-pointer-contract-loss.md).
