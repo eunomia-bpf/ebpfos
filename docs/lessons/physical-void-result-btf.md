@@ -56,3 +56,13 @@ caller inputs separate from raw request words. [Input-reporting lesson](differen
 ## Related lessons
 
 [Debug type recovery](debug-type-recovery.md), [late builtin reads](late-builtin-address-reads.md), [defined return registers](probe-defined-return-register.md), [return ABI versus parameter facts](return-abi-versus-parameter-type-facts.md).
+
+The [caller follow-up/CSV](../../experiments/v-verifier/LIVE-RESULT-CALLERS-20261010.md)
+applies the already pushed live-result repair to `fill_from_stack` with its
+real `arg_join_imprecise` body. Canonical stock KVM removes the callee's stale
+record-return rejection, then reaches `The sequence of 8193 jumps is too
+complex.` Both executable sections are byte-identical; 492 load instructions
+process 12,001 before versus 130,564 after. Zero globals independently succeed,
+zero new admissions, no caller execution. A metadata repair can expose the
+next ordinary verifier limit without changing code; retain both diagnostics
+and leave the limit unchanged. WK's containing full-run delta remains pending.
