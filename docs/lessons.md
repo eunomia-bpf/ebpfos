@@ -90,6 +90,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Verification model
 
+- [A basename or broad parent rule selected the wrong sibling](lessons/path-selection-key-scope.md) — A component name alone does not identify a path within multiple directories.
 - [Inherited protection does not own a local unlock](lessons/inherited-protection-and-local-unlock.md) — Entry protection did not authorize an unmatched local RCU release or IRQ restore.
 - [Inlined typed reads did not resolve a canonical global's BTF type](lessons/canonical-global-btf-ambiguity.md) — Single-GS production and inlined execution succeeded while the canonical callee’s typed argument remained ambiguous.
 - [The chosen attach API enabled undefined policy composition](lessons/attach-api-implicit-policy-composition.md) — A convenient attachment API can introduce ordering and hierarchy semantics that the component or policy contract never defined.
@@ -275,6 +276,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Infrastructure
 
+- [An interrupted incremental build left unusable kernel products](lessons/interrupted-build-intermediates.md) — Existing generated output is not necessarily a completed build product.
+- [The guest PATH selected a wrapper instead of the tested executable](lessons/runtime-path-resolved-wrapper.md) — A command name can resolve to a different implementation inside the guest.
 - [Pretty-printed JSON objects violated the line-record format](lessons/pretty-json-in-jsonl.md) — A parser that accepts a stream of JSON values can hide a writer’s violation of a one-object-per-line contract.
 - [A faster workload overwhelmed its complete-history capture](lessons/unbounded-evidence-capture.md) — A fixed-duration workload with per-operation logging generates evidence at machine speed.
 - [An installed tool lacked the required checkpoint feature](lessons/tool-presence-without-required-feature.md) — Finding a program and accepting its help-command exit status do not prove that the requested subcommand or runtime feature exists.

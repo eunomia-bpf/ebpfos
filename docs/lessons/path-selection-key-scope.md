@@ -1,0 +1,23 @@
+# A basename or broad parent rule selected the wrong sibling
+
+A component name alone does not identify a path within multiple directories. Adding a parent without the relevant object class can still redirect unrelated siblings.
+
+## What happened
+
+The [2026-06-15 build replay audit](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-06-15-w1-release-binary-replay-gap-analysis.md) found keys containing event, cgroup and basename but no parent: src/config.h and deps/foo/config.h were indistinguishable. The [same-day cache guard report](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-06-15-w4-parent-object-shape-negative-implementation.md) then narrowed a coarse parent wildcard that would rewrite metadata.txt to metadata.txt.local. The real KVM sibling control passed after the ccache-specific guard; raw `results/phase1/20260615T-w4-parent-shape-hardgate/`. One obvious sibling did not prove all valid-shaped decoys safe.
+
+## Root cause
+
+The selector’s equivalence classes were broader than the actual filesystem objects and rules intended by the workload.
+
+## Options and trade-offs
+
+Basename keys are cheap but collide. Parent/object-class keys add metadata and lifetime effort while expressing more faithful scope. A version-specific filename guard costs less than a semantic object contract but can miss decoys and later formats. The current compiler must derive identity/authority from actual IR and BTF rather than per-function examples; a namei policy test is neither stock source admission nor a general performance result.
+
+## Decision and rule location
+
+[AGENTS.md Execution evidence](../../AGENTS.md) and [design Measurement](../design.md) own actual tested scope. The old path-view implementation was retired; this is historical evidence rather than present compiler completion.
+
+## Notice it early
+
+Include identical names under different parents and plausible decoys within the same parent. Verify which actual object the selection means, including lifecycle and inode/device encoding.
