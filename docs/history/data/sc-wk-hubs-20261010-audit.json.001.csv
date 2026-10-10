@@ -1,0 +1,10 @@
+member,line_in_preview,record,key,value
+sc-wk-hubs-20261010-audit.json,0,json,archive,results/sc-wk-hubs-20261010.tar.gz
+sc-wk-hubs-20261010-audit.json,0,json,bytes,4025
+sc-wk-hubs-20261010-audit.json,0,json,sha256,fbb8dc849eb5c354fddfb09ce11244ff5ee943a8089e5c33bb2c4d60d7fbb49b
+sc-wk-hubs-20261010-audit.json,0,json,members_verified,5
+sc-wk-hubs-20261010-audit.json,0,json,full_run_launched,false
+sc-wk-hubs-20261010-audit.json,0,json,stock_loads_launched,0
+sc-wk-hubs-20261010-audit.json:artifact-counts,0,json,regular_files,1
+sc-wk-hubs-20261010-audit.json:artifact-counts,0,json,member_bytes,235
+sc-wk-hubs-20261010-audit.json:artifact-counts,0,json,extensions..json,1

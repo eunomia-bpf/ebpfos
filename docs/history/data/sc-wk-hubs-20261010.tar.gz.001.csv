@@ -1,0 +1,636 @@
+member,line_in_preview,record,key,value
+sc-wk-hubs-20261010/losses.json,0,json,.length,53
+sc-wk-hubs-20261010/losses.json,0,json,[0].function,init_rootfs
+sc-wk-hubs-20261010/losses.json,0,json,[0].compiled,true
+sc-wk-hubs-20261010/losses.json,0,json,[0].cause,verifier_limit: BPF program is too large. Processed # insn
+sc-wk-hubs-20261010/losses.json,0,json,[0].owner,U
+sc-wk-hubs-20261010/losses.json,0,json,[0].own_body_verdict,not_checked
+sc-wk-hubs-20261010/losses.json,0,json,[0].own_body_evidence,null
+sc-wk-hubs-20261010/losses.json,0,json,[0].message,BPF program is too large. Processed 1000001 insn
+sc-wk-hubs-20261010/losses.json,0,json,[1].function,arch_irq_stat_cpu
+sc-wk-hubs-20261010/losses.json,0,json,[1].compiled,true
+sc-wk-hubs-20261010/losses.json,0,json,[1].cause,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed
+sc-wk-hubs-20261010/losses.json,0,json,[1].owner,V
+sc-wk-hubs-20261010/losses.json,0,json,[1].own_body_verdict,rejected
+sc-wk-hubs-20261010/losses.json,0,json,[1].own_body_evidence.function,arch_irq_stat_cpu
+sc-wk-hubs-20261010/losses.json,0,json,[1].own_body_evidence.instruction,17
+sc-wk-hubs-20261010/losses.json,0,json,[1].own_body_evidence.load_id,925
+sc-wk-hubs-20261010/losses.json,0,json,[1].own_body_evidence.message,math between map_value pointer and register with unbounded min value is not allowed
+sc-wk-hubs-20261010/losses.json,0,json,[1].own_body_evidence.raw_function,__wk_btf_617263685f6972715f737461745f637075
+sc-wk-hubs-20261010/losses.json,0,json,[1].own_body_evidence.subprogram,1
+sc-wk-hubs-20261010/losses.json,0,json,[1].own_body_evidence.verdict,rejected
+sc-wk-hubs-20261010/losses.json,0,json,[1].message,math between map_value pointer and register with unbounded min value is not allowed
+sc-wk-hubs-20261010/losses.json,0,json,[2].function,local_touch_nmi
+sc-wk-hubs-20261010/losses.json,0,json,[2].compiled,false
+sc-wk-hubs-20261010/losses.json,0,json,[2].cause,assembly: typed CPU/context storage binding required
+sc-wk-hubs-20261010/losses.json,0,json,[2].owner,U
+sc-wk-hubs-20261010/losses.json,0,json,[2].own_body_verdict,not_compiled
+sc-wk-hubs-20261010/losses.json,0,json,[2].own_body_evidence,null
+sc-wk-hubs-20261010/losses.json,0,json,[2].message,assembly: typed CPU/context storage binding required
+sc-wk-hubs-20261010/losses.json,0,json,[3].function,irq_fpu_usable
+sc-wk-hubs-20261010/losses.json,0,json,[3].compiled,false
+sc-wk-hubs-20261010/losses.json,0,json,[3].cause,assembly: typed CPU/context storage binding required
+sc-wk-hubs-20261010/losses.json,0,json,[3].owner,U
+sc-wk-hubs-20261010/losses.json,0,json,[3].own_body_verdict,not_compiled
+sc-wk-hubs-20261010/losses.json,0,json,[3].own_body_evidence,null
+sc-wk-hubs-20261010/losses.json,0,json,[3].message,assembly: typed CPU/context storage binding required
+sc-wk-hubs-20261010/losses.json,0,json,[4].function,get_xsave_addr
+sc-wk-hubs-20261010/losses.json,0,json,[4].compiled,true
+sc-wk-hubs-20261010/losses.json,0,json,[4].cause,loop_bound: infinite loop detected at insn #
+sc-wk-hubs-20261010/losses.json,0,json,[4].owner,U
+sc-wk-hubs-20261010/losses.json,0,json,[4].own_body_verdict,not_checked
+sc-wk-hubs-20261010/losses.json,0,json,[4].own_body_evidence,null
+sc-wk-hubs-20261010/losses.json,0,json,[4].message,infinite loop detected at insn 191
+sc-wk-hubs-20261010/losses.json,0,json,[5].function,__raw_xsave_addr
+sc-wk-hubs-20261010/losses.json,0,json,[5].compiled,true
+sc-wk-hubs-20261010/losses.json,0,json,[5].cause,loop_bound: infinite loop detected at insn #
+sc-wk-hubs-20261010/losses.json,0,json,[5].owner,U
+sc-wk-hubs-20261010/losses.json,0,json,[5].own_body_verdict,not_checked
+sc-wk-hubs-20261010/losses.json,0,json,[5].own_body_evidence,null
+sc-wk-hubs-20261010/losses.json,0,json,[5].message,infinite loop detected at insn 153
+sc-wk-hubs-20261010/losses.json,0,json,[6].function,spec_ctrl_current
+sc-wk-hubs-20261010/losses.json,0,json,[6].compiled,false
+sc-wk-hubs-20261010/losses.json,0,json,[6].cause,assembly: typed CPU/context storage binding required
+sc-wk-hubs-20261010/losses.json,0,json,[6].owner,U
+sc-wk-hubs-20261010/losses.json,0,json,[6].own_body_verdict,not_compiled
+sc-wk-hubs-20261010/losses.json,0,json,[6].own_body_evidence,null
+sc-wk-hubs-20261010/losses.json,0,json,[6].message,assembly: typed CPU/context storage binding required
+sc-wk-hubs-20261010/losses.json,0,json,[7].function,copy_irq_alloc_info
+sc-wk-hubs-20261010/losses.json,0,json,[7].compiled,true
+sc-wk-hubs-20261010/losses.json,0,json,[7].cause,no_diagnostic_store
+sc-wk-hubs-20261010/losses.json,0,json,[7].owner,U
+sc-wk-hubs-20261010/losses.json,0,json,[7].own_body_verdict,rejected
+sc-wk-hubs-20261010/losses.json,0,json,[7].own_body_evidence.diagnostic_note,no terminating verifier diagnostic (last instruction: memory store)
+sc-wk-hubs-20261010/losses.json,0,json,[7].own_body_evidence.function,copy_irq_alloc_info
+sc-wk-hubs-20261010/losses.json,0,json,[7].own_body_evidence.instruction,22
+sc-wk-hubs-20261010/losses.json,0,json,[7].own_body_evidence.load_id,2110
+sc-wk-hubs-20261010/losses.json,0,json,[7].own_body_evidence.message,
+sc-wk-hubs-20261010/losses.json,0,json,[7].own_body_evidence.raw_function,__wk_btf_636f70795f6972715f616c6c6f635f696e666f
+sc-wk-hubs-20261010/losses.json,0,json,[7].own_body_evidence.subprogram,1
+sc-wk-hubs-20261010/losses.json,0,json,[7].own_body_evidence.verdict,rejected
+sc-wk-hubs-20261010/losses.json,0,json,[7].message,
+sc-wk-hubs-20261010/losses.json,0,json,[8].function,arch_asym_cpu_priority
+sc-wk-hubs-20261010/losses.json,0,json,[8].compiled,true
+sc-wk-hubs-20261010/losses.json,0,json,[8].cause,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed
+sc-wk-hubs-20261010/losses.json,0,json,[8].owner,V
+sc-wk-hubs-20261010/losses.json,0,json,[8].own_body_verdict,rejected
+sc-wk-hubs-20261010/losses.json,0,json,[8].own_body_evidence.function,arch_asym_cpu_priority
+sc-wk-hubs-20261010/losses.json,0,json,[8].own_body_evidence.instruction,11
+sc-wk-hubs-20261010/losses.json,0,json,[8].own_body_evidence.load_id,2335
+sc-wk-hubs-20261010/losses.json,0,json,[8].own_body_evidence.message,math between map_value pointer and register with unbounded min value is not allowed
+sc-wk-hubs-20261010/losses.json,0,json,[8].own_body_evidence.raw_function,__wk_btf_617263685f6173796d5f6370755f7072696f72697479
+sc-wk-hubs-20261010/losses.json,0,json,[8].own_body_evidence.subprogram,1
+sc-wk-hubs-20261010/losses.json,0,json,[8].own_body_evidence.verdict,rejected
+sc-wk-hubs-20261010/losses.json,0,json,[8].message,math between map_value pointer and register with unbounded min value is not allowed
+sc-wk-hubs-20261010/losses.json,0,json,[9].function,sched_set_itmt_core_prio
+sc-wk-hubs-20261010/losses.json,0,json,[9].compiled,true
+sc-wk-hubs-20261010/losses.json,0,json,[9].cause,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed
+sc-wk-hubs-20261010/losses.json,0,json,[9].owner,V
+sc-wk-hubs-20261010/losses.json,0,json,[9].own_body_verdict,rejected
+sc-wk-hubs-20261010/losses.json,0,json,[9].own_body_evidence.function,sched_set_itmt_core_prio
+sc-wk-hubs-20261010/losses.json,0,json,[9].own_body_evidence.instruction,16
+sc-wk-hubs-20261010/losses.json,0,json,[9].own_body_evidence.load_id,2336
+sc-wk-hubs-20261010/losses.json,0,json,[9].own_body_evidence.message,math between map_value pointer and register with unbounded min value is not allowed
+sc-wk-hubs-20261010/losses.json,0,json,[9].own_body_evidence.raw_function,__wk_btf_73636865645f7365745f69746d745f636f72655f7072696f
+sc-wk-hubs-20261010/losses.json,0,json,[9].own_body_evidence.subprogram,1
+sc-wk-hubs-20261010/losses.json,0,json,[9].own_body_evidence.verdict,rejected
+sc-wk-hubs-20261010/losses.json,0,json,[9].message,math between map_value pointer and register with unbounded min value is not allowed
+sc-wk-hubs-20261010/losses.json,0,json,[10].function,get_cpu_entry_area
+sc-wk-hubs-20261010/losses.json,0,json,[10].compiled,true
+sc-wk-hubs-20261010/losses.json,0,json,[10].cause,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed
+sc-wk-hubs-20261010/losses.json,0,json,[10].owner,V
+sc-wk-hubs-20261010/losses.json,0,json,[10].own_body_verdict,rejected
+sc-wk-hubs-20261010/losses.json,0,json,[10].own_body_evidence.function,get_cpu_entry_area
+sc-wk-hubs-20261010/losses.json,0,json,[10].own_body_evidence.instruction,17
+sc-wk-hubs-20261010/losses.json,0,json,[10].own_body_evidence.load_id,2538
+sc-wk-hubs-20261010/losses.json,0,json,[10].own_body_evidence.message,math between map_value pointer and register with unbounded min value is not allowed
+sc-wk-hubs-20261010/losses.json,0,json,[10].own_body_evidence.raw_function,__wk_btf_6765745f6370755f656e7472795f61726561
+sc-wk-hubs-20261010/losses.json,0,json,[10].own_body_evidence.subprogram,1
+sc-wk-hubs-20261010/losses.json,0,json,[10].own_body_evidence.verdict,rejected
+sc-wk-hubs-20261010/losses.json,0,json,[10].message,math between map_value pointer and register with unbounded min value is not allowed
+sc-wk-hubs-20261010/losses.json,0,json,[11].function,init_cea_offsets
+sc-wk-hubs-20261010/losses.json,0,json,[11].compiled,true
+sc-wk-hubs-20261010/losses.json,0,json,[11].cause,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed
+sc-wk-hubs-20261010/losses.json,0,json,[11].owner,V
+sc-wk-hubs-20261010/losses.json,0,json,[11].own_body_verdict,rejected
+sc-wk-hubs-20261010/losses.json,0,json,[11].own_body_evidence.function,init_cea_offsets
+sc-wk-hubs-20261010/losses.json,0,json,[11].own_body_evidence.instruction,103
+sc-wk-hubs-20261010/losses.json,0,json,[11].own_body_evidence.load_id,2541
+sc-wk-hubs-20261010/losses.json,0,json,[11].own_body_evidence.message,math between map_value pointer and register with unbounded min value is not allowed
+sc-wk-hubs-20261010/losses.json,0,json,[11].own_body_evidence.raw_function,__wk_btf_696e69745f6365615f6f666673657473
+sc-wk-hubs-20261010/losses.json,0,json,[11].own_body_evidence.subprogram,1
+sc-wk-hubs-20261010/losses.json,0,json,[11].own_body_evidence.verdict,rejected
+sc-wk-hubs-20261010/losses.json,0,json,[11].message,math between map_value pointer and register with unbounded min value is not allowed
+sc-wk-hubs-20261010/losses.json,0,json,[12].function,nr_processes
+sc-wk-hubs-20261010/losses.json,0,json,[12].compiled,true
+sc-wk-hubs-20261010/losses.json,0,json,[12].cause,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed
+sc-wk-hubs-20261010/losses.json,0,json,[12].owner,V
+sc-wk-hubs-20261010/losses.json,0,json,[12].own_body_verdict,rejected
+sc-wk-hubs-20261010/losses.json,0,json,[12].own_body_evidence.function,nr_processes
+sc-wk-hubs-20261010/losses.json,0,json,[12].own_body_evidence.instruction,104
+sc-wk-hubs-20261010/losses.json,0,json,[12].own_body_evidence.load_id,2725
+sc-wk-hubs-20261010/losses.json,0,json,[12].own_body_evidence.message,math between map_value pointer and register with unbounded min value is not allowed
+sc-wk-hubs-20261010/losses.json,0,json,[12].own_body_evidence.raw_function,__wk_btf_6e725f70726f636573736573
+sc-wk-hubs-20261010/losses.json,0,json,[12].own_body_evidence.subprogram,1
+sc-wk-hubs-20261010/losses.json,0,json,[12].own_body_evidence.verdict,rejected
+sc-wk-hubs-20261010/losses.json,0,json,[12].message,math between map_value pointer and register with unbounded min value is not allowed
+sc-wk-hubs-20261010/losses.json,0,json,[13].function,set_max_threads
+sc-wk-hubs-20261010/losses.json,0,json,[13].compiled,true
+sc-wk-hubs-20261010/losses.json,0,json,[13].cause,verifier_limit: The sequence of # jumps is too complex.
+sc-wk-hubs-20261010/losses.json,0,json,[13].owner,U
+sc-wk-hubs-20261010/losses.json,0,json,[13].own_body_verdict,not_checked
+sc-wk-hubs-20261010/losses.json,0,json,[13].own_body_evidence,null
+sc-wk-hubs-20261010/losses.json,0,json,[13].message,The sequence of 8193 jumps is too complex.
+sc-wk-hubs-20261010/losses.json,0,json,[14].function,ktimerd_should_run
+sc-wk-hubs-20261010/losses.json,0,json,[14].compiled,false
+sc-wk-hubs-20261010/losses.json,0,json,[14].cause,assembly: typed CPU/context storage binding required
+sc-wk-hubs-20261010/losses.json,0,json,[14].owner,U
+sc-wk-hubs-20261010/losses.json,0,json,[14].own_body_verdict,not_compiled
+sc-wk-hubs-20261010/losses.json,0,json,[14].own_body_evidence,null
+sc-wk-hubs-20261010/losses.json,0,json,[14].message,assembly: typed CPU/context storage binding required
+sc-wk-hubs-20261010/losses.json,0,json,[15].function,ksoftirqd_should_run
+sc-wk-hubs-20261010/losses.json,0,json,[15].compiled,false
+sc-wk-hubs-20261010/losses.json,0,json,[15].cause,assembly: typed CPU/context storage binding required
+sc-wk-hubs-20261010/losses.json,0,json,[15].owner,U
+sc-wk-hubs-20261010/losses.json,0,json,[15].own_body_verdict,not_compiled
+sc-wk-hubs-20261010/losses.json,0,json,[15].own_body_evidence,null
+sc-wk-hubs-20261010/losses.json,0,json,[15].message,assembly: typed CPU/context storage binding required
+sc-wk-hubs-20261010/losses.json,0,json,[16].function,strict_iomem
+sc-wk-hubs-20261010/losses.json,0,json,[16].compiled,true
+sc-wk-hubs-20261010/losses.json,0,json,[16].cause,verifier_limit: BPF program is too large. Processed # insn
+sc-wk-hubs-20261010/losses.json,0,json,[16].owner,U
+sc-wk-hubs-20261010/losses.json,0,json,[16].own_body_verdict,not_checked
+sc-wk-hubs-20261010/losses.json,0,json,[16].own_body_evidence,null
+sc-wk-hubs-20261010/losses.json,0,json,[16].message,BPF program is too large. Processed 1000001 insn
+sc-wk-hubs-20261010/losses.json,0,json,[17].function,cpufreq_remove_update_util_hook
+sc-wk-hubs-20261010/losses.json,0,json,[17].compiled,true
+sc-wk-hubs-20261010/losses.json,0,json,[17].cause,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed
+sc-wk-hubs-20261010/losses.json,0,json,[17].owner,V
+sc-wk-hubs-20261010/losses.json,0,json,[17].own_body_verdict,rejected
+sc-wk-hubs-20261010/losses.json,0,json,[17].own_body_evidence.function,cpufreq_remove_update_util_hook
+sc-wk-hubs-20261010/losses.json,0,json,[17].own_body_evidence.instruction,12
+sc-wk-hubs-20261010/losses.json,0,json,[17].own_body_evidence.load_id,4819
+sc-wk-hubs-20261010/losses.json,0,json,[17].own_body_evidence.message,math between map_value pointer and register with unbounded min value is not allowed
+sc-wk-hubs-20261010/losses.json,0,json,[17].own_body_evidence.raw_function,__wk_btf_637075667265715f72656d6f76655f7570646174655f7574696c5f686f6f6b
+sc-wk-hubs-20261010/losses.json,0,json,[17].own_body_evidence.subprogram,1
+sc-wk-hubs-20261010/losses.json,0,json,[17].own_body_evidence.verdict,rejected
+sc-wk-hubs-20261010/losses.json,0,json,[17].message,math between map_value pointer and register with unbounded min value is not allowed
+sc-wk-hubs-20261010/losses.json,0,json,[18].function,rcu_is_cpu_rrupt_from_idle
+sc-wk-hubs-20261010/losses.json,0,json,[18].compiled,false
+sc-wk-hubs-20261010/losses.json,0,json,[18].cause,assembly: typed CPU/context storage binding required
+sc-wk-hubs-20261010/losses.json,0,json,[18].owner,U
+sc-wk-hubs-20261010/losses.json,0,json,[18].own_body_verdict,not_compiled
+sc-wk-hubs-20261010/losses.json,0,json,[18].own_body_evidence,null
+sc-wk-hubs-20261010/losses.json,0,json,[18].message,assembly: typed CPU/context storage binding required
+sc-wk-hubs-20261010/losses.json,0,json,[19].function,rcu_watching_zero_in_eqs
+sc-wk-hubs-20261010/losses.json,0,json,[19].compiled,true
+sc-wk-hubs-20261010/losses.json,0,json,[19].cause,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed
+sc-wk-hubs-20261010/losses.json,0,json,[19].owner,V
+sc-wk-hubs-20261010/losses.json,0,json,[19].own_body_verdict,rejected
+sc-wk-hubs-20261010/losses.json,0,json,[19].own_body_evidence.function,rcu_watching_zero_in_eqs
+sc-wk-hubs-20261010/losses.json,0,json,[19].own_body_evidence.instruction,14
+sc-wk-hubs-20261010/losses.json,0,json,[19].own_body_evidence.load_id,5896
+sc-wk-hubs-20261010/losses.json,0,json,[19].own_body_evidence.message,math between map_value pointer and register with unbounded min value is not allowed
+sc-wk-hubs-20261010/losses.json,0,json,[19].own_body_evidence.raw_function,__wk_btf_7263755f7761746368696e675f7a65726f5f696e5f657173
+sc-wk-hubs-20261010/losses.json,0,json,[19].own_body_evidence.subprogram,1
+sc-wk-hubs-20261010/losses.json,0,json,[19].own_body_evidence.verdict,rejected
+sc-wk-hubs-20261010/losses.json,0,json,[19].message,math between map_value pointer and register with unbounded min value is not allowed
+sc-wk-hubs-20261010/losses.json,0,json,[20].function,cpus_peek_for_pending_ipi
+sc-wk-hubs-20261010/losses.json,0,json,[20].compiled,true
+sc-wk-hubs-20261010/losses.json,0,json,[20].cause,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed
+sc-wk-hubs-20261010/losses.json,0,json,[20].owner,V
+sc-wk-hubs-20261010/losses.json,0,json,[20].own_body_verdict,rejected
+sc-wk-hubs-20261010/losses.json,0,json,[20].own_body_evidence.function,cpus_peek_for_pending_ipi
+sc-wk-hubs-20261010/losses.json,0,json,[20].own_body_evidence.instruction,115
+sc-wk-hubs-20261010/losses.json,0,json,[20].own_body_evidence.load_id,6758
+sc-wk-hubs-20261010/losses.json,0,json,[20].own_body_evidence.message,math between map_value pointer and register with unbounded min value is not allowed
+sc-wk-hubs-20261010/losses.json,0,json,[20].own_body_evidence.raw_function,__wk_btf_637075735f7065656b5f666f725f70656e64696e675f697069
+sc-wk-hubs-20261010/losses.json,0,json,[20].own_body_evidence.subprogram,1
+sc-wk-hubs-20261010/losses.json,0,json,[20].own_body_evidence.verdict,rejected
+sc-wk-hubs-20261010/losses.json,0,json,[20].message,math between map_value pointer and register with unbounded min value is not allowed
+sc-wk-hubs-20261010/losses.json,0,json,[21].function,err_pos
+sc-wk-hubs-20261010/losses.json,0,json,[21].compiled,true
+sc-wk-hubs-20261010/losses.json,0,json,[21].cause,verifier_limit: BPF program is too large. Processed # insn
+sc-wk-hubs-20261010/losses.json,0,json,[21].owner,U
+sc-wk-hubs-20261010/losses.json,0,json,[21].own_body_verdict,not_checked
+sc-wk-hubs-20261010/losses.json,0,json,[21].own_body_evidence,null
+sc-wk-hubs-20261010/losses.json,0,json,[21].message,BPF program is too large. Processed 1000001 insn
+sc-wk-hubs-20261010/losses.json,0,json,[22].function,get_call_len
+sc-wk-hubs-20261010/losses.json,0,json,[22].compiled,true
+sc-wk-hubs-20261010/losses.json,0,json,[22].cause,verifier_limit: BPF program is too large. Processed # insn
+sc-wk-hubs-20261010/losses.json,0,json,[22].owner,U
+sc-wk-hubs-20261010/losses.json,0,json,[22].own_body_verdict,not_checked
+sc-wk-hubs-20261010/losses.json,0,json,[22].own_body_evidence,null
+sc-wk-hubs-20261010/losses.json,0,json,[22].message,BPF program is too large. Processed 1000001 insn
+sc-wk-hubs-20261010/losses.json,0,json,[23].function,filter_assign_type
+sc-wk-hubs-20261010/losses.json,0,json,[23].compiled,true
+sc-wk-hubs-20261010/losses.json,0,json,[23].cause,verifier_limit: BPF program is too large. Processed # insn
+sc-wk-hubs-20261010/losses.json,0,json,[23].owner,U
+sc-wk-hubs-20261010/losses.json,0,json,[23].own_body_verdict,not_checked
+sc-wk-hubs-20261010/losses.json,0,json,[23].own_body_evidence,null
+sc-wk-hubs-20261010/losses.json,0,json,[23].message,BPF program is too large. Processed 1000001 insn
+sc-wk-hubs-20261010/losses.json,0,json,[24].function,regex_match_glob
+sc-wk-hubs-20261010/losses.json,0,json,[24].compiled,true
+sc-wk-hubs-20261010/losses.json,0,json,[24].cause,verifier_limit: The sequence of # jumps is too complex.
+sc-wk-hubs-20261010/losses.json,0,json,[24].owner,U
+sc-wk-hubs-20261010/losses.json,0,json,[24].own_body_verdict,not_checked
+sc-wk-hubs-20261010/losses.json,0,json,[24].own_body_evidence,null
+sc-wk-hubs-20261010/losses.json,0,json,[24].message,The sequence of 8193 jumps is too complex.
+sc-wk-hubs-20261010/losses.json,0,json,[25].function,regex_match_middle
+sc-wk-hubs-20261010/losses.json,0,json,[25].compiled,true
+sc-wk-hubs-20261010/losses.json,0,json,[25].cause,verifier_limit: BPF program is too large. Processed # insn
+sc-wk-hubs-20261010/losses.json,0,json,[25].owner,U
+sc-wk-hubs-20261010/losses.json,0,json,[25].own_body_verdict,not_checked
+sc-wk-hubs-20261010/losses.json,0,json,[25].own_body_evidence,null
+sc-wk-hubs-20261010/losses.json,0,json,[25].message,BPF program is too large. Processed 1000001 insn
+sc-wk-hubs-20261010/losses.json,0,json,[26].function,reg_btf_record
+sc-wk-hubs-20261010/losses.json,0,json,[26].compiled,true
+sc-wk-hubs-20261010/losses.json,0,json,[26].cause,verifier_limit: The sequence of # jumps is too complex.
+sc-wk-hubs-20261010/losses.json,0,json,[26].owner,U
+sc-wk-hubs-20261010/losses.json,0,json,[26].own_body_verdict,not_checked
+sc-wk-hubs-20261010/losses.json,0,json,[26].own_body_evidence,null
+sc-wk-hubs-20261010/losses.json,0,json,[26].message,The sequence of 8193 jumps is too complex.
+sc-wk-hubs-20261010/losses.json,0,json,[27].function,regsafe
+sc-wk-hubs-20261010/losses.json,0,json,[27].compiled,true
+sc-wk-hubs-20261010/losses.json,0,json,[27].cause,pointer_provenance: # invalid mem access 'scalar'
+sc-wk-hubs-20261010/losses.json,0,json,[27].owner,V
+sc-wk-hubs-20261010/losses.json,0,json,[27].own_body_verdict,rejected
+sc-wk-hubs-20261010/losses.json,0,json,[27].own_body_evidence.function,regsafe
+sc-wk-hubs-20261010/losses.json,0,json,[27].own_body_evidence.instruction,75
+sc-wk-hubs-20261010/losses.json,0,json,[27].own_body_evidence.load_id,9527
+sc-wk-hubs-20261010/losses.json,0,json,[27].own_body_evidence.message,R0 invalid mem access 'scalar'
+sc-wk-hubs-20261010/losses.json,0,json,[27].own_body_evidence.raw_function,__wk_btf_72656773616665
+sc-wk-hubs-20261010/losses.json,0,json,[27].own_body_evidence.subprogram,1
+sc-wk-hubs-20261010/losses.json,0,json,[27].own_body_evidence.verdict,rejected
+sc-wk-hubs-20261010/losses.json,0,json,[27].message,R0 invalid mem access 'scalar'
+sc-wk-hubs-20261010/losses.json,0,json,[28].function,regs_exact
+sc-wk-hubs-20261010/losses.json,0,json,[28].compiled,true
+sc-wk-hubs-20261010/losses.json,0,json,[28].cause,pointer_provenance: # invalid mem access 'scalar'
+sc-wk-hubs-20261010/losses.json,0,json,[28].owner,V
+sc-wk-hubs-20261010/losses.json,0,json,[28].own_body_verdict,rejected
+sc-wk-hubs-20261010/losses.json,0,json,[28].own_body_evidence.function,regs_exact
+sc-wk-hubs-20261010/losses.json,0,json,[28].own_body_evidence.instruction,17
+sc-wk-hubs-20261010/losses.json,0,json,[28].own_body_evidence.load_id,9529
+sc-wk-hubs-20261010/losses.json,0,json,[28].own_body_evidence.message,R7 invalid mem access 'scalar'
+sc-wk-hubs-20261010/losses.json,0,json,[28].own_body_evidence.raw_function,__wk_btf_726567735f6578616374
+sc-wk-hubs-20261010/losses.json,0,json,[28].own_body_evidence.subprogram,1
+sc-wk-hubs-20261010/losses.json,0,json,[28].own_body_evidence.verdict,rejected
+sc-wk-hubs-20261010/losses.json,0,json,[28].message,R7 invalid mem access 'scalar'
+sc-wk-hubs-20261010/losses.json,0,json,[29].function,btf_kfunc_flags
+sc-wk-hubs-20261010/losses.json,0,json,[29].compiled,true
+sc-wk-hubs-20261010/losses.json,0,json,[29].cause,verifier_limit: The sequence of # jumps is too complex.
+sc-wk-hubs-20261010/losses.json,0,json,[29].owner,U
+sc-wk-hubs-20261010/losses.json,0,json,[29].own_body_verdict,not_checked
+sc-wk-hubs-20261010/losses.json,0,json,[29].own_body_evidence,null
+sc-wk-hubs-20261010/losses.json,0,json,[29].message,The sequence of 8193 jumps is too complex.
+sc-wk-hubs-20261010/losses.json,0,json,[30].function,ct_kernel_enter_state
+sc-wk-hubs-20261010/losses.json,0,json,[30].compiled,false
+sc-wk-hubs-20261010/losses.json,0,json,[30].cause,assembly: typed CPU/context storage binding required
+sc-wk-hubs-20261010/losses.json,0,json,[30].owner,U
+sc-wk-hubs-20261010/losses.json,0,json,[30].own_body_verdict,not_compiled
+sc-wk-hubs-20261010/losses.json,0,json,[30].own_body_evidence,null
+sc-wk-hubs-20261010/losses.json,0,json,[30].message,assembly: typed CPU/context storage binding required
+sc-wk-hubs-20261010/losses.json,0,json,[31].function,ct_kernel_exit_state
+sc-wk-hubs-20261010/losses.json,0,json,[31].compiled,false
+sc-wk-hubs-20261010/losses.json,0,json,[31].cause,assembly: typed CPU/context storage binding required
+sc-wk-hubs-20261010/losses.json,0,json,[31].owner,U
+sc-wk-hubs-20261010/losses.json,0,json,[31].own_body_verdict,not_compiled
+sc-wk-hubs-20261010/losses.json,0,json,[31].own_body_evidence,null
+sc-wk-hubs-20261010/losses.json,0,json,[31].message,assembly: typed CPU/context storage binding required
+sc-wk-hubs-20261010/losses.json,0,json,[32].function,early_memblock
+sc-wk-hubs-20261010/losses.json,0,json,[32].compiled,true
+sc-wk-hubs-20261010/losses.json,0,json,[32].cause,verifier_limit: BPF program is too large. Processed # insn
+sc-wk-hubs-20261010/losses.json,0,json,[32].owner,U
+sc-wk-hubs-20261010/losses.json,0,json,[32].own_body_verdict,not_checked
+sc-wk-hubs-20261010/losses.json,0,json,[32].own_body_evidence,null
+sc-wk-hubs-20261010/losses.json,0,json,[32].message,BPF program is too large. Processed 1000001 insn
+sc-wk-hubs-20261010/losses.json,0,json,[33].function,memblock_estimated_nr_free_pages
+sc-wk-hubs-20261010/losses.json,0,json,[33].compiled,true
+sc-wk-hubs-20261010/losses.json,0,json,[33].cause,verifier_limit: The sequence of # jumps is too complex.
+sc-wk-hubs-20261010/losses.json,0,json,[33].owner,U
+sc-wk-hubs-20261010/losses.json,0,json,[33].own_body_verdict,not_checked
+sc-wk-hubs-20261010/losses.json,0,json,[33].own_body_evidence,null
+sc-wk-hubs-20261010/losses.json,0,json,[33].message,The sequence of 8193 jumps is too complex.
+sc-wk-hubs-20261010/losses.json,0,json,[34].function,get_nr_inodes
+sc-wk-hubs-20261010/losses.json,0,json,[34].compiled,true
+sc-wk-hubs-20261010/losses.json,0,json,[34].cause,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed
+sc-wk-hubs-20261010/losses.json,0,json,[34].owner,V
+sc-wk-hubs-20261010/losses.json,0,json,[34].own_body_verdict,rejected
+sc-wk-hubs-20261010/losses.json,0,json,[34].own_body_evidence.function,get_nr_inodes
+sc-wk-hubs-20261010/losses.json,0,json,[34].own_body_evidence.instruction,104
+sc-wk-hubs-20261010/losses.json,0,json,[34].own_body_evidence.load_id,13533
+sc-wk-hubs-20261010/losses.json,0,json,[34].own_body_evidence.message,math between map_value pointer and register with unbounded min value is not allowed
+sc-wk-hubs-20261010/losses.json,0,json,[34].own_body_evidence.raw_function,__wk_btf_6765745f6e725f696e6f646573
+sc-wk-hubs-20261010/losses.json,0,json,[34].own_body_evidence.subprogram,1
+sc-wk-hubs-20261010/losses.json,0,json,[34].own_body_evidence.verdict,rejected
+sc-wk-hubs-20261010/losses.json,0,json,[34].message,math between map_value pointer and register with unbounded min value is not allowed
+sc-wk-hubs-20261010/losses.json,0,json,[35].function,get_nr_dirty_inodes
+sc-wk-hubs-20261010/losses.json,0,json,[35].compiled,true
+sc-wk-hubs-20261010/losses.json,0,json,[35].cause,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed
+sc-wk-hubs-20261010/losses.json,0,json,[35].owner,V
+sc-wk-hubs-20261010/losses.json,0,json,[35].own_body_verdict,rejected
+sc-wk-hubs-20261010/losses.json,0,json,[35].own_body_evidence.function,get_nr_dirty_inodes
+sc-wk-hubs-20261010/losses.json,0,json,[35].own_body_evidence.instruction,106
+sc-wk-hubs-20261010/losses.json,0,json,[35].own_body_evidence.load_id,13535
+sc-wk-hubs-20261010/losses.json,0,json,[35].own_body_evidence.message,math between map_value pointer and register with unbounded min value is not allowed
+sc-wk-hubs-20261010/losses.json,0,json,[35].own_body_evidence.raw_function,__wk_btf_6765745f6e725f64697274795f696e6f646573
+sc-wk-hubs-20261010/losses.json,0,json,[35].own_body_evidence.subprogram,1
+sc-wk-hubs-20261010/losses.json,0,json,[35].own_body_evidence.verdict,rejected
+sc-wk-hubs-20261010/losses.json,0,json,[35].message,math between map_value pointer and register with unbounded min value is not allowed
+sc-wk-hubs-20261010/losses.json,0,json,[36].function,xattr_full_name
+sc-wk-hubs-20261010/losses.json,0,json,[36].compiled,true
+sc-wk-hubs-20261010/losses.json,0,json,[36].cause,verifier_limit: BPF program is too large. Processed # insn
+sc-wk-hubs-20261010/losses.json,0,json,[36].owner,U
+sc-wk-hubs-20261010/losses.json,0,json,[36].own_body_verdict,not_checked
+sc-wk-hubs-20261010/losses.json,0,json,[36].own_body_evidence,null
+sc-wk-hubs-20261010/losses.json,0,json,[36].message,BPF program is too large. Processed 1000001 insn
+sc-wk-hubs-20261010/losses.json,0,json,[37].function,simple_xattr_space
+sc-wk-hubs-20261010/losses.json,0,json,[37].compiled,true
+sc-wk-hubs-20261010/losses.json,0,json,[37].cause,verifier_limit: BPF program is too large. Processed # insn
+sc-wk-hubs-20261010/losses.json,0,json,[37].owner,U
+sc-wk-hubs-20261010/losses.json,0,json,[37].own_body_verdict,not_checked
+sc-wk-hubs-20261010/losses.json,0,json,[37].own_body_evidence,null
+sc-wk-hubs-20261010/losses.json,0,json,[37].message,BPF program is too large. Processed 1000001 insn
+sc-wk-hubs-20261010/losses.json,0,json,[38].function,simple_xattr_hashfn
+sc-wk-hubs-20261010/losses.json,0,json,[38].compiled,true
+sc-wk-hubs-20261010/losses.json,0,json,[38].cause,verifier_limit: BPF program is too large. Processed # insn
+sc-wk-hubs-20261010/losses.json,0,json,[38].owner,U
+sc-wk-hubs-20261010/losses.json,0,json,[38].own_body_verdict,not_checked
+sc-wk-hubs-20261010/losses.json,0,json,[38].own_body_evidence,null
+sc-wk-hubs-20261010/losses.json,0,json,[38].message,BPF program is too large. Processed 1000001 insn
+sc-wk-hubs-20261010/losses.json,0,json,[39].function,sx_hashfn
+sc-wk-hubs-20261010/losses.json,0,json,[39].compiled,true
+sc-wk-hubs-20261010/losses.json,0,json,[39].cause,verifier_limit: BPF program is too large. Processed # insn
+sc-wk-hubs-20261010/losses.json,0,json,[39].owner,U
+sc-wk-hubs-20261010/losses.json,0,json,[39].own_body_verdict,not_checked
+sc-wk-hubs-20261010/losses.json,0,json,[39].own_body_evidence,null
+sc-wk-hubs-20261010/losses.json,0,json,[39].message,BPF program is too large. Processed 1000001 insn
+sc-wk-hubs-20261010/losses.json,0,json,[40].function,simple_xattr_obj_hashfn
+sc-wk-hubs-20261010/losses.json,0,json,[40].compiled,true
+sc-wk-hubs-20261010/losses.json,0,json,[40].cause,verifier_limit: BPF program is too large. Processed # insn
+sc-wk-hubs-20261010/losses.json,0,json,[40].owner,U
+sc-wk-hubs-20261010/losses.json,0,json,[40].own_body_verdict,not_checked
+sc-wk-hubs-20261010/losses.json,0,json,[40].own_body_evidence,null
+sc-wk-hubs-20261010/losses.json,0,json,[40].message,BPF program is too large. Processed 1000001 insn
+sc-wk-hubs-20261010/losses.json,0,json,[41].function,sg_miter_get_next_page
+sc-wk-hubs-20261010/losses.json,0,json,[41].compiled,true
+sc-wk-hubs-20261010/losses.json,0,json,[41].cause,verifier_limit: The sequence of # jumps is too complex.
+sc-wk-hubs-20261010/losses.json,0,json,[41].owner,U
+sc-wk-hubs-20261010/losses.json,0,json,[41].own_body_verdict,not_checked
+sc-wk-hubs-20261010/losses.json,0,json,[41].own_body_evidence,null
+sc-wk-hubs-20261010/losses.json,0,json,[41].message,The sequence of 8193 jumps is too complex.
+sc-wk-hubs-20261010/losses.json,0,json,[42].function,glob_match_len
+sc-wk-hubs-20261010/losses.json,0,json,[42].compiled,true
+sc-wk-hubs-20261010/losses.json,0,json,[42].cause,verifier_limit: The sequence of # jumps is too complex.
+sc-wk-hubs-20261010/losses.json,0,json,[42].owner,U
+sc-wk-hubs-20261010/losses.json,0,json,[42].own_body_verdict,not_checked
+sc-wk-hubs-20261010/losses.json,0,json,[42].own_body_evidence,null
+sc-wk-hubs-20261010/losses.json,0,json,[42].message,The sequence of 8193 jumps is too complex.
+sc-wk-hubs-20261010/losses.json,0,json,[43].function,glob_match
+sc-wk-hubs-20261010/losses.json,0,json,[43].compiled,true
+sc-wk-hubs-20261010/losses.json,0,json,[43].cause,verifier_limit: The sequence of # jumps is too complex.
+sc-wk-hubs-20261010/losses.json,0,json,[43].owner,U
+sc-wk-hubs-20261010/losses.json,0,json,[43].own_body_verdict,not_checked
+sc-wk-hubs-20261010/losses.json,0,json,[43].own_body_evidence,null
+sc-wk-hubs-20261010/losses.json,0,json,[43].message,The sequence of 8193 jumps is too complex.
+sc-wk-hubs-20261010/losses.json,0,json,[44].function,map_lsapic_id
+sc-wk-hubs-20261010/losses.json,0,json,[44].compiled,true
+sc-wk-hubs-20261010/losses.json,0,json,[44].cause,no_diagnostic
+sc-wk-hubs-20261010/losses.json,0,json,[44].owner,V
+sc-wk-hubs-20261010/losses.json,0,json,[44].own_body_verdict,rejected
+sc-wk-hubs-20261010/losses.json,0,json,[44].own_body_evidence.diagnostic_note,no terminating verifier diagnostic (last instruction: instruction)
+sc-wk-hubs-20261010/losses.json,0,json,[44].own_body_evidence.function,map_lsapic_id
+sc-wk-hubs-20261010/losses.json,0,json,[44].own_body_evidence.instruction,17
+sc-wk-hubs-20261010/losses.json,0,json,[44].own_body_evidence.load_id,16267
+sc-wk-hubs-20261010/losses.json,0,json,[44].own_body_evidence.message,
+sc-wk-hubs-20261010/losses.json,0,json,[44].own_body_evidence.raw_function,__wk_btf_6d61705f6c73617069635f6964
+sc-wk-hubs-20261010/losses.json,0,json,[44].own_body_evidence.subprogram,1
+sc-wk-hubs-20261010/losses.json,0,json,[44].own_body_evidence.verdict,rejected
+sc-wk-hubs-20261010/losses.json,0,json,[44].message,
+sc-wk-hubs-20261010/losses.json,0,json,[45].function,acpi_pnp_match
+sc-wk-hubs-20261010/losses.json,0,json,[45].compiled,true
+sc-wk-hubs-20261010/losses.json,0,json,[45].cause,pointer_provenance: # invalid mem access 'scalar'
+sc-wk-hubs-20261010/losses.json,0,json,[45].owner,V
+sc-wk-hubs-20261010/losses.json,0,json,[45].own_body_verdict,rejected
+sc-wk-hubs-20261010/losses.json,0,json,[45].own_body_evidence.function,acpi_pnp_match
+sc-wk-hubs-20261010/losses.json,0,json,[45].own_body_evidence.instruction,30
+sc-wk-hubs-20261010/losses.json,0,json,[45].own_body_evidence.load_id,16325
+sc-wk-hubs-20261010/losses.json,0,json,[45].own_body_evidence.message,R8 invalid mem access 'scalar'
+sc-wk-hubs-20261010/losses.json,0,json,[45].own_body_evidence.raw_function,__wk_btf_616370695f706e705f6d61746368
+sc-wk-hubs-20261010/losses.json,0,json,[45].own_body_evidence.subprogram,1
+sc-wk-hubs-20261010/losses.json,0,json,[45].own_body_evidence.verdict,rejected
+sc-wk-hubs-20261010/losses.json,0,json,[45].message,R8 invalid mem access 'scalar'
+sc-wk-hubs-20261010/losses.json,0,json,[46].function,acpi_ut_safe_strcpy
+sc-wk-hubs-20261010/losses.json,0,json,[46].compiled,true
+sc-wk-hubs-20261010/losses.json,0,json,[46].cause,verifier_limit: BPF program is too large. Processed # insn
+sc-wk-hubs-20261010/losses.json,0,json,[46].owner,U
+sc-wk-hubs-20261010/losses.json,0,json,[46].own_body_verdict,not_checked
+sc-wk-hubs-20261010/losses.json,0,json,[46].own_body_evidence,null
+sc-wk-hubs-20261010/losses.json,0,json,[46].message,BPF program is too large. Processed 1000001 insn
+sc-wk-hubs-20261010/losses.json,0,json,[47].function,acpi_ut_safe_strcat
+sc-wk-hubs-20261010/losses.json,0,json,[47].compiled,true
+sc-wk-hubs-20261010/losses.json,0,json,[47].cause,verifier_limit: BPF program is too large. Processed # insn
+sc-wk-hubs-20261010/losses.json,0,json,[47].owner,U
+sc-wk-hubs-20261010/losses.json,0,json,[47].own_body_verdict,not_checked
+sc-wk-hubs-20261010/losses.json,0,json,[47].own_body_evidence,null
+sc-wk-hubs-20261010/losses.json,0,json,[47].message,BPF program is too large. Processed 1000001 insn
+sc-wk-hubs-20261010/losses.json,0,json,[48].function,acpi_ut_safe_strncat
+sc-wk-hubs-20261010/losses.json,0,json,[48].compiled,true
+sc-wk-hubs-20261010/losses.json,0,json,[48].cause,verifier_limit: BPF program is too large. Processed # insn
+sc-wk-hubs-20261010/losses.json,0,json,[48].owner,U
+sc-wk-hubs-20261010/losses.json,0,json,[48].own_body_verdict,not_checked
+sc-wk-hubs-20261010/losses.json,0,json,[48].own_body_evidence,null
+sc-wk-hubs-20261010/losses.json,0,json,[48].message,BPF program is too large. Processed 1000001 insn
+sc-wk-hubs-20261010/losses.json,0,json,[49].function,acpi_cpc_valid
+sc-wk-hubs-20261010/losses.json,0,json,[49].compiled,true
+sc-wk-hubs-20261010/losses.json,0,json,[49].cause,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed
+sc-wk-hubs-20261010/losses.json,0,json,[49].owner,V
+sc-wk-hubs-20261010/losses.json,0,json,[49].own_body_verdict,rejected
+sc-wk-hubs-20261010/losses.json,0,json,[49].own_body_evidence.function,acpi_cpc_valid
+sc-wk-hubs-20261010/losses.json,0,json,[49].own_body_evidence.instruction,115
+sc-wk-hubs-20261010/losses.json,0,json,[49].own_body_evidence.load_id,17457
+sc-wk-hubs-20261010/losses.json,0,json,[49].own_body_evidence.message,math between map_value pointer and register with unbounded min value is not allowed
+sc-wk-hubs-20261010/losses.json,0,json,[49].own_body_evidence.raw_function,__wk_btf_616370695f6370635f76616c6964
+sc-wk-hubs-20261010/losses.json,0,json,[49].own_body_evidence.subprogram,1
+sc-wk-hubs-20261010/losses.json,0,json,[49].own_body_evidence.verdict,rejected
+sc-wk-hubs-20261010/losses.json,0,json,[49].message,math between map_value pointer and register with unbounded min value is not allowed
+sc-wk-hubs-20261010/losses.json,0,json,[50].function,pnp_bus_match
+sc-wk-hubs-20261010/losses.json,0,json,[50].compiled,true
+sc-wk-hubs-20261010/losses.json,0,json,[50].cause,verifier_limit: The sequence of # jumps is too complex.
+sc-wk-hubs-20261010/losses.json,0,json,[50].owner,U
+sc-wk-hubs-20261010/losses.json,0,json,[50].own_body_verdict,not_checked
+sc-wk-hubs-20261010/losses.json,0,json,[50].own_body_evidence,null
+sc-wk-hubs-20261010/losses.json,0,json,[50].message,The sequence of 8193 jumps is too complex.
+sc-wk-hubs-20261010/losses.json,0,json,[51].function,topology_set_cpu_scale
+sc-wk-hubs-20261010/losses.json,0,json,[51].compiled,true
+sc-wk-hubs-20261010/losses.json,0,json,[51].cause,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed
+sc-wk-hubs-20261010/losses.json,0,json,[51].owner,V
+sc-wk-hubs-20261010/losses.json,0,json,[51].own_body_verdict,rejected
+sc-wk-hubs-20261010/losses.json,0,json,[51].own_body_evidence.function,topology_set_cpu_scale
+sc-wk-hubs-20261010/losses.json,0,json,[51].own_body_evidence.instruction,22
+sc-wk-hubs-20261010/losses.json,0,json,[51].own_body_evidence.load_id,18989
+sc-wk-hubs-20261010/losses.json,0,json,[51].own_body_evidence.message,math between map_value pointer and register with unbounded min value is not allowed
+sc-wk-hubs-20261010/losses.json,0,json,[51].own_body_evidence.raw_function,__wk_btf_746f706f6c6f67795f7365745f6370755f7363616c65
+sc-wk-hubs-20261010/losses.json,0,json,[51].own_body_evidence.subprogram,1
+sc-wk-hubs-20261010/losses.json,0,json,[51].own_body_evidence.verdict,rejected
+sc-wk-hubs-20261010/losses.json,0,json,[51].message,math between map_value pointer and register with unbounded min value is not allowed
+sc-wk-hubs-20261010/losses.json,0,json,[52].function,auxiliary_match
+sc-wk-hubs-20261010/losses.json,0,json,[52].compiled,true
+sc-wk-hubs-20261010/losses.json,0,json,[52].cause,verifier_limit: The sequence of # jumps is too complex.
+sc-wk-hubs-20261010/losses.json,0,json,[52].owner,U
+sc-wk-hubs-20261010/losses.json,0,json,[52].own_body_verdict,not_checked
+sc-wk-hubs-20261010/losses.json,0,json,[52].own_body_evidence,null
+sc-wk-hubs-20261010/losses.json,0,json,[52].message,The sequence of 8193 jumps is too complex.
+sc-wk-hubs-20261010/targets.json,0,json,.length,10
+sc-wk-hubs-20261010/targets.json,0,json,[0].function,read_tsc
+sc-wk-hubs-20261010/targets.json,0,json,[0].compiled,true
+sc-wk-hubs-20261010/targets.json,0,json,[0].admitted,true
+sc-wk-hubs-20261010/targets.json,0,json,[0].closure_complete,true
+sc-wk-hubs-20261010/targets.json,0,json,[0].own_body_verdict,admitted
+sc-wk-hubs-20261010/targets.json,0,json,[0].compiler_message,
+sc-wk-hubs-20261010/targets.json,0,json,[0].verifier_message,
+sc-wk-hubs-20261010/targets.json,0,json,[0].dependency_status,null
+sc-wk-hubs-20261010/targets.json,0,json,[0].cause,admitted
+sc-wk-hubs-20261010/targets.json,0,json,[0].owner,null
+sc-wk-hubs-20261010/targets.json,0,json,[1].function,noop_apic_read
+sc-wk-hubs-20261010/targets.json,0,json,[1].compiled,true
+sc-wk-hubs-20261010/targets.json,0,json,[1].admitted,true
+sc-wk-hubs-20261010/targets.json,0,json,[1].closure_complete,true
+sc-wk-hubs-20261010/targets.json,0,json,[1].own_body_verdict,admitted
+sc-wk-hubs-20261010/targets.json,0,json,[1].compiler_message,
+sc-wk-hubs-20261010/targets.json,0,json,[1].verifier_message,
+sc-wk-hubs-20261010/targets.json,0,json,[1].dependency_status,null
+sc-wk-hubs-20261010/targets.json,0,json,[1].cause,admitted
+sc-wk-hubs-20261010/targets.json,0,json,[1].owner,null
+sc-wk-hubs-20261010/targets.json,0,json,[2].function,native_apic_mem_read
+sc-wk-hubs-20261010/targets.json,0,json,[2].compiled,true
+sc-wk-hubs-20261010/targets.json,0,json,[2].admitted,true
+sc-wk-hubs-20261010/targets.json,0,json,[2].closure_complete,true
+sc-wk-hubs-20261010/targets.json,0,json,[2].own_body_verdict,admitted
+sc-wk-hubs-20261010/targets.json,0,json,[2].compiler_message,
+sc-wk-hubs-20261010/targets.json,0,json,[2].verifier_message,
+sc-wk-hubs-20261010/targets.json,0,json,[2].dependency_status,null
+sc-wk-hubs-20261010/targets.json,0,json,[2].cause,admitted
+sc-wk-hubs-20261010/targets.json,0,json,[2].owner,null
+sc-wk-hubs-20261010/targets.json,0,json,[3].function,read_hpet
+sc-wk-hubs-20261010/targets.json,0,json,[3].compiled,false
+sc-wk-hubs-20261010/targets.json,0,json,[3].admitted,false
+sc-wk-hubs-20261010/targets.json,0,json,[3].closure_complete,false
+sc-wk-hubs-20261010/targets.json,0,json,[3].own_body_verdict,not_compiled
+sc-wk-hubs-20261010/targets.json,0,json,[3].compiler_message,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in read_hpet at line 2149748494
+sc-wk-hubs-20261010/targets.json,0,json,[3].verifier_message,null
+sc-wk-hubs-20261010/targets.json,0,json,[3].dependency_status,null
+sc-wk-hubs-20261010/targets.json,0,json,[3].cause,assembly: typed CPU/context storage binding required
+sc-wk-hubs-20261010/targets.json,0,json,[3].owner,U
+sc-wk-hubs-20261010/targets.json,0,json,[4].function,ktime_get_with_offset
+sc-wk-hubs-20261010/targets.json,0,json,[4].compiled,false
+sc-wk-hubs-20261010/targets.json,0,json,[4].admitted,false
+sc-wk-hubs-20261010/targets.json,0,json,[4].closure_complete,false
+sc-wk-hubs-20261010/targets.json,0,json,[4].own_body_verdict,not_compiled
+sc-wk-hubs-20261010/targets.json,0,json,[4].compiler_message,LLVM ERROR: unresolved indirect call target set before BPF code generation
+sc-wk-hubs-20261010/targets.json,0,json,[4].verifier_message,null
+sc-wk-hubs-20261010/targets.json,0,json,[4].dependency_status,null
+sc-wk-hubs-20261010/targets.json,0,json,[4].cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+sc-wk-hubs-20261010/targets.json,0,json,[4].owner,SC
+sc-wk-hubs-20261010/targets.json,0,json,[5].function,dummy_clock_read
+sc-wk-hubs-20261010/targets.json,0,json,[5].compiled,true
+sc-wk-hubs-20261010/targets.json,0,json,[5].admitted,false
+sc-wk-hubs-20261010/targets.json,0,json,[5].closure_complete,false
+sc-wk-hubs-20261010/targets.json,0,json,[5].own_body_verdict,not_checked
+sc-wk-hubs-20261010/targets.json,0,json,[5].compiler_message,
+sc-wk-hubs-20261010/targets.json,0,json,[5].verifier_message,libbpf: failed to find BTF for extern 'local_clock' [11] section: -2
+sc-wk-hubs-20261010/targets.json,0,json,[5].dependency_status,dependency not compiled
+sc-wk-hubs-20261010/targets.json,0,json,[5].cause,dependency not compiled
+sc-wk-hubs-20261010/targets.json,0,json,[5].owner,V
+sc-wk-hubs-20261010/targets.json,0,json,[6].function,jiffies_read
+sc-wk-hubs-20261010/targets.json,0,json,[6].compiled,true
+sc-wk-hubs-20261010/targets.json,0,json,[6].admitted,false
+sc-wk-hubs-20261010/targets.json,0,json,[6].closure_complete,false
+sc-wk-hubs-20261010/targets.json,0,json,[6].own_body_verdict,not_checked
+sc-wk-hubs-20261010/targets.json,0,json,[6].compiler_message,
+sc-wk-hubs-20261010/targets.json,0,json,[6].verifier_message,libbpf: unrecognized extern section '.data..cacheline_aligned'
+sc-wk-hubs-20261010/targets.json,0,json,[6].dependency_status,null
+sc-wk-hubs-20261010/targets.json,0,json,[6].cause,elf_section: function or data section cannot be linked by libbpf
+sc-wk-hubs-20261010/targets.json,0,json,[6].owner,V
+sc-wk-hubs-20261010/targets.json,0,json,[7].function,rcu_free_old_probes
+sc-wk-hubs-20261010/targets.json,0,json,[7].compiled,true
+sc-wk-hubs-20261010/targets.json,0,json,[7].admitted,false
+sc-wk-hubs-20261010/targets.json,0,json,[7].closure_complete,false
+sc-wk-hubs-20261010/targets.json,0,json,[7].own_body_verdict,not_checked
+sc-wk-hubs-20261010/targets.json,0,json,[7].compiler_message,
+sc-wk-hubs-20261010/targets.json,0,json,[7].verifier_message,libbpf: failed to find BTF for extern 'kfree' [11] section: -2
+sc-wk-hubs-20261010/targets.json,0,json,[7].dependency_status,dependency not compiled
+sc-wk-hubs-20261010/targets.json,0,json,[7].cause,dependency not compiled
+sc-wk-hubs-20261010/targets.json,0,json,[7].owner,V
+sc-wk-hubs-20261010/targets.json,0,json,[8].function,tracepoint_add_func
+sc-wk-hubs-20261010/targets.json,0,json,[8].compiled,false
+sc-wk-hubs-20261010/targets.json,0,json,[8].admitted,false
+sc-wk-hubs-20261010/targets.json,0,json,[8].closure_complete,false
+sc-wk-hubs-20261010/targets.json,0,json,[8].own_body_verdict,not_compiled
+sc-wk-hubs-20261010/targets.json,0,json,[8].compiler_message,LLVM ERROR: unresolved indirect call target set before BPF code generation
+sc-wk-hubs-20261010/targets.json,0,json,[8].verifier_message,null
+sc-wk-hubs-20261010/targets.json,0,json,[8].dependency_status,null
+sc-wk-hubs-20261010/targets.json,0,json,[8].cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+sc-wk-hubs-20261010/targets.json,0,json,[8].owner,SC
+sc-wk-hubs-20261010/targets.json,0,json,[9].function,acpi_pm_read
+sc-wk-hubs-20261010/targets.json,0,json,[9].compiled,false
+sc-wk-hubs-20261010/targets.json,0,json,[9].admitted,false
+sc-wk-hubs-20261010/targets.json,0,json,[9].closure_complete,false
+sc-wk-hubs-20261010/targets.json,0,json,[9].own_body_verdict,not_compiled
+sc-wk-hubs-20261010/targets.json,0,json,[9].compiler_message,error: unlowered x86 assembly: opcode=IN32rr; instruction or operand lowering required in acpi_pm_read at line 2152601856
+sc-wk-hubs-20261010/targets.json,0,json,[9].verifier_message,null
+sc-wk-hubs-20261010/targets.json,0,json,[9].dependency_status,null
+sc-wk-hubs-20261010/targets.json,0,json,[9].cause,assembly: opcode=IN32rr; instruction or operand lowering required
+sc-wk-hubs-20261010/targets.json,0,json,[9].owner,P
+sc-wk-hubs-20261010/references.json,0,json,results/wk-20261010T001808Z/summary.json.gz.sha256,623406d3bc321d6462a00510ddc920cf4551c53f38572fb0e5dbdbe81764e0f3
+sc-wk-hubs-20261010/references.json,0,json,results/wk-20261010T001808Z/function-delta.json.gz.sha256,8e2ad8579584a49c861bce2b77c9433aa8b36406e6de5fc9146737bedfa4e404
+sc-wk-hubs-20261010/references.json,0,json,results/wk-20261010T001808Z/per-function.jsonl.gz.sha256,52418e55741311eddaea91813d47bbc6ef546de4bb2207727dda7041cc70fabe
+sc-wk-hubs-20261010/summary.json,0,json,wk_run,results/wk-20261010T001808Z
+sc-wk-hubs-20261010/summary.json,0,json,denominator,20965
+sc-wk-hubs-20261010/summary.json,0,json,compiled,13851
+sc-wk-hubs-20261010/summary.json,0,json,admitted,2813
+sc-wk-hubs-20261010/summary.json,0,json,closure_complete,2605
+sc-wk-hubs-20261010/summary.json,0,json,gradient_delta.compiled.net,-42
+sc-wk-hubs-20261010/summary.json,0,json,gradient_delta.compiled.gained,17
+sc-wk-hubs-20261010/summary.json,0,json,gradient_delta.compiled.lost,59
+sc-wk-hubs-20261010/summary.json,0,json,gradient_delta.admitted.net,-16
+sc-wk-hubs-20261010/summary.json,0,json,gradient_delta.admitted.gained,37
+sc-wk-hubs-20261010/summary.json,0,json,gradient_delta.admitted.lost,53
+sc-wk-hubs-20261010/summary.json,0,json,gradient_delta.closure_complete.net,3
+sc-wk-hubs-20261010/summary.json,0,json,gradient_delta.closure_complete.gained,23
+sc-wk-hubs-20261010/summary.json,0,json,gradient_delta.closure_complete.lost,20
+sc-wk-hubs-20261010/summary.json,0,json,hubs.length,2
+sc-wk-hubs-20261010/summary.json,0,json,hubs[0].callee,__ebpfos_bound_apic_call_read
+sc-wk-hubs-20261010/summary.json,0,json,hubs[0].functions,8895
+sc-wk-hubs-20261010/summary.json,0,json,hubs[0].examples.length,3
+sc-wk-hubs-20261010/summary.json,0,json,hubs[0].examples[0],IO_APIC_get_PCI_irq_vector
+sc-wk-hubs-20261010/summary.json,0,json,hubs[0].examples[1],MP_bus_info
+sc-wk-hubs-20261010/summary.json,0,json,hubs[0].examples[2],MP_ioapic_info
+sc-wk-hubs-20261010/summary.json,0,json,hubs[0].state,unavailable body or binding
+sc-wk-hubs-20261010/summary.json,0,json,hubs[0].compiler_cause,null
+sc-wk-hubs-20261010/summary.json,0,json,hubs[0].owner,SC
+sc-wk-hubs-20261010/summary.json,0,json,hubs[1].callee,ktime_get_with_offset
+sc-wk-hubs-20261010/summary.json,0,json,hubs[1].functions,8890
+sc-wk-hubs-20261010/summary.json,0,json,hubs[1].examples.length,3
+sc-wk-hubs-20261010/summary.json,0,json,hubs[1].examples[0],IO_APIC_get_PCI_irq_vector
+sc-wk-hubs-20261010/summary.json,0,json,hubs[1].examples[1],MP_bus_info
+sc-wk-hubs-20261010/summary.json,0,json,hubs[1].examples[2],MP_ioapic_info
+sc-wk-hubs-20261010/summary.json,0,json,hubs[1].state,not compiled
+sc-wk-hubs-20261010/summary.json,0,json,hubs[1].compiler_cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+sc-wk-hubs-20261010/summary.json,0,json,hubs[1].owner,SC
+sc-wk-hubs-20261010/summary.json,0,json,loss_owner_counts.U,36
+sc-wk-hubs-20261010/summary.json,0,json,loss_owner_counts.V,17
+sc-wk-hubs-20261010/summary.json,0,json,SC_losses.length,0
+sc-wk-hubs-20261010/summary.json,0,json,SC_clusters.length,2
+sc-wk-hubs-20261010/summary.json,0,json,SC_clusters[0].cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation
+sc-wk-hubs-20261010/summary.json,0,json,SC_clusters[0].functions,2168
+sc-wk-hubs-20261010/summary.json,0,json,SC_clusters[0].owner,SC
+sc-wk-hubs-20261010/summary.json,0,json,SC_clusters[1].cause,dependency binding unresolved
+sc-wk-hubs-20261010/summary.json,0,json,SC_clusters[1].functions,134
+sc-wk-hubs-20261010/summary.json,0,json,SC_clusters[1].owner,SC
+sc-wk-hubs-20261010/summary.json,0,json,new_rule_acceptance,not included; awaiting WK after 6cf944a1
+sc-wk-hubs-20261010/summary.json,0,json,differential_test,not executed
+sc-wk-hubs-20261010.tar.gz:artifact-counts,0,json,regular_files,5
+sc-wk-hubs-20261010.tar.gz:artifact-counts,0,json,member_bytes,29237
+sc-wk-hubs-20261010.tar.gz:artifact-counts,0,json,extensions..json,4
+sc-wk-hubs-20261010.tar.gz:artifact-counts,0,json,extensions..py,1

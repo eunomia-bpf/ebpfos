@@ -1,0 +1,23 @@
+member,line_in_preview,record,key,value
+sc-wk-binding-reports-20261010/checks.json,0,json,controls,8
+sc-wk-binding-reports-20261010/checks.json,0,json,passed,8
+sc-wk-binding-reports-20261010/checks.json,0,json,scope,host orchestration with mock compiler outputs
+sc-wk-binding-reports-20261010/checks.json,0,json,compiler_invocations,0
+sc-wk-binding-reports-20261010/checks.json,0,json,KVM_invocations,0
+sc-wk-binding-reports-20261010/checks.json,0,json,whole_image_batches,0
+sc-wk-binding-reports-20261010/checks.json,0,json,previous_WK,results/wk-20261010T001808Z/bindings.gz
+sc-wk-binding-reports-20261010/checks.json,0,json,new_reports.length,2
+sc-wk-binding-reports-20261010/checks.json,0,json,new_reports[0],static-bindings.json.gz
+sc-wk-binding-reports-20261010/checks.json,0,json,new_reports[1],field-bindings.json.gz
+sc-wk-binding-reports-20261010/checks.json,0,json,CSV,experiments/sc-static-calls/wk-binding-report-controls-20261010.csv
+sc-wk-binding-reports-20261010/controls.log,2,observation,text,test_changed_pass_reuses_upstream_and_unchanged_downstream (test_cache.Caching.test_changed_pass_reuses_upstream_and_unchanged_downstream) ... ok
+sc-wk-binding-reports-20261010/controls.log,11,observation,text,Ran 8 tests in 0.018s
+sc-wk-binding-reports-20261010/controls.log,13,observation,text,OK
+sc-wk-binding-reports-20261010/observed-wk-bindings.log,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T001808Z/bindings.so"", ""-passes=ebpfos-static-call-lower,ebpfos-indirect-lower,verify"", ""/workspaces/repository/.build/wk-whole-kernel/20261010T001808Z/assembly.bc"", ""-o"", ""/workspaces/repository/.build/wk-whole-kernel/20261010T001808Z/bindings.bc""], ""rc"": 0}"
+sc-wk-binding-reports-20261010/observed-wk-bindings.log,1,field,load-pass-plugin,"/workspaces/repository/.build/wk-whole-kernel/20261010T001808Z/bindings.so"","
+sc-wk-binding-reports-20261010/observed-wk-bindings.log,1,field,passes,"ebpfos-static-call-lower,ebpfos-indirect-lower,verify"","
+sc-wk-binding-reports-20261010.tar.gz:artifact-counts,0,json,regular_files,5
+sc-wk-binding-reports-20261010.tar.gz:artifact-counts,0,json,member_bytes,86777
+sc-wk-binding-reports-20261010.tar.gz:artifact-counts,0,json,extensions..json,1
+sc-wk-binding-reports-20261010.tar.gz:artifact-counts,0,json,extensions..log,2
+sc-wk-binding-reports-20261010.tar.gz:artifact-counts,0,json,extensions..py,2

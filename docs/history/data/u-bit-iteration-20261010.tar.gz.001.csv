@@ -1,0 +1,374 @@
+member,line_in_preview,record,key,value
+u-bit-iteration-20261010/initial-canonical/linux-summary.txt,1,observation,text,PX3_EXIT=0
+u-bit-iteration-20261010/initial-canonical/linux-summary.txt,1,field,PX3_EXIT,0
+u-bit-iteration-20261010/initial-canonical/linux-command.json,0,json,.length,16
+u-bit-iteration-20261010/initial-canonical/linux-command.json,0,json,[0],qemu-system-x86_64
+u-bit-iteration-20261010/initial-canonical/linux-command.json,0,json,[1],-enable-kvm
+u-bit-iteration-20261010/initial-canonical/linux-command.json,0,json,[2],-cpu
+u-bit-iteration-20261010/initial-canonical/linux-command.json,0,json,[3],host
+u-bit-iteration-20261010/initial-canonical/linux-command.json,0,json,[4],-smp
+u-bit-iteration-20261010/initial-canonical/linux-command.json,0,json,[5],4
+u-bit-iteration-20261010/initial-canonical/linux-command.json,0,json,[6],-m
+u-bit-iteration-20261010/initial-canonical/linux-command.json,0,json,[7],512
+u-bit-iteration-20261010/initial-canonical/linux-command.json,0,json,[8],-kernel
+u-bit-iteration-20261010/initial-canonical/linux-command.json,0,json,[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-bit-iteration-20261010/initial-canonical/linux-command.json,0,json,[10],-initrd
+u-bit-iteration-20261010/initial-canonical/linux-command.json,0,json,[11],/workspaces/repository/results/u-bit-iteration-20261010/canonical/px3-ajsq5nsr/initrd.gz
+u-bit-iteration-20261010/initial-canonical/linux-command.json,0,json,[12],-append
+u-bit-iteration-20261010/initial-canonical/linux-command.json,0,json,[13],console=ttyS0 loglevel=6 panic=-1 kunit.enable=0 init=/init loglevel=0
+u-bit-iteration-20261010/initial-canonical/linux-command.json,0,json,[14],-nographic
+u-bit-iteration-20261010/initial-canonical/linux-command.json,0,json,[15],-no-reboot
+u-bit-iteration-20261010/commands.json,0,json,.length,1
+u-bit-iteration-20261010/commands.json,0,json,[0].argv.length,9
+u-bit-iteration-20261010/commands.json,0,json,[0].argv[0],/workspaces/repository/.build/u-bit-iteration/driver
+u-bit-iteration-20261010/commands.json,0,json,[0].argv[1],--input
+u-bit-iteration-20261010/commands.json,0,json,[0].argv[2],/workspaces/repository/.build/u-bit-iteration/source.bc
+u-bit-iteration-20261010/commands.json,0,json,[0].argv[3],--entry
+u-bit-iteration-20261010/commands.json,0,json,[0].argv[4],hrtimer_bases_first
+u-bit-iteration-20261010/commands.json,0,json,[0].argv[5],--btf
+u-bit-iteration-20261010/commands.json,0,json,[0].argv[6],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+u-bit-iteration-20261010/commands.json,0,json,[0].argv[7],--out
+u-bit-iteration-20261010/commands.json,0,json,[0].argv[8],/workspaces/repository/.build/u-bit-iteration/baseline/driver.bc
+u-bit-iteration-20261010/commands.json,0,json,[0].rc,0
+u-bit-iteration-20261010/commands.json,0,json,[0].stdout,
+u-bit-iteration-20261010/commands.json,0,json,[0].stderr,
+u-bit-iteration-20261010/initial-compile-summary.json,0,json,.length,2
+u-bit-iteration-20261010/initial-compile-summary.json,0,json,[0].name,baseline
+u-bit-iteration-20261010/initial-compile-summary.json,0,json,[0].stage,compiled
+u-bit-iteration-20261010/initial-compile-summary.json,0,json,[0].message,
+u-bit-iteration-20261010/initial-compile-summary.json,0,json,[0].compiled,true
+u-bit-iteration-20261010/initial-compile-summary.json,0,json,[0].sha256,db237a7724c694630b35c987ff6dd19dd0585333a1d9725284eeeb2539f9e42c
+u-bit-iteration-20261010/initial-compile-summary.json,0,json,[0].instructions,139
+u-bit-iteration-20261010/initial-compile-summary.json,0,json,[1].name,candidate
+u-bit-iteration-20261010/initial-compile-summary.json,0,json,[1].stage,compiled
+u-bit-iteration-20261010/initial-compile-summary.json,0,json,[1].message,
+u-bit-iteration-20261010/initial-compile-summary.json,0,json,[1].compiled,true
+u-bit-iteration-20261010/initial-compile-summary.json,0,json,[1].sha256,e86d6221cb6fe62b65af3e2e20e5f26bd445502c66ca44a6e7b37153d220e475
+u-bit-iteration-20261010/initial-compile-summary.json,0,json,[1].instructions,163
+u-bit-iteration-20261010/canonical/linux-summary.txt,1,observation,text,PX3_EXIT=0
+u-bit-iteration-20261010/canonical/linux-summary.txt,1,field,PX3_EXIT,0
+u-bit-iteration-20261010/canonical/linux-command.json,0,json,.length,16
+u-bit-iteration-20261010/canonical/linux-command.json,0,json,[0],qemu-system-x86_64
+u-bit-iteration-20261010/canonical/linux-command.json,0,json,[1],-enable-kvm
+u-bit-iteration-20261010/canonical/linux-command.json,0,json,[2],-cpu
+u-bit-iteration-20261010/canonical/linux-command.json,0,json,[3],host
+u-bit-iteration-20261010/canonical/linux-command.json,0,json,[4],-smp
+u-bit-iteration-20261010/canonical/linux-command.json,0,json,[5],4
+u-bit-iteration-20261010/canonical/linux-command.json,0,json,[6],-m
+u-bit-iteration-20261010/canonical/linux-command.json,0,json,[7],512
+u-bit-iteration-20261010/canonical/linux-command.json,0,json,[8],-kernel
+u-bit-iteration-20261010/canonical/linux-command.json,0,json,[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-bit-iteration-20261010/canonical/linux-command.json,0,json,[10],-initrd
+u-bit-iteration-20261010/canonical/linux-command.json,0,json,[11],/workspaces/repository/results/u-bit-iteration-20261010/canonical/px3-4hg44ye8/initrd.gz
+u-bit-iteration-20261010/canonical/linux-command.json,0,json,[12],-append
+u-bit-iteration-20261010/canonical/linux-command.json,0,json,[13],console=ttyS0 loglevel=6 panic=-1 kunit.enable=0 init=/init loglevel=0
+u-bit-iteration-20261010/canonical/linux-command.json,0,json,[14],-nographic
+u-bit-iteration-20261010/canonical/linux-command.json,0,json,[15],-no-reboot
+u-bit-iteration-20261010/identities.json,0,json,llvm,LLVM 18.1.3
+u-bit-iteration-20261010/identities.json,0,json,canonical_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-bit-iteration-20261010/identities.json,0,json,stock_rules_limits_unchanged,true
+u-bit-iteration-20261010/identities.json,0,json,whole_image_run_launched,false
+u-bit-iteration-20261010/identities.json,0,json,source_ir_hash,3a03e51aa93bceb2545409f01997c872b8711ff4883be14743afb3526c1bfecf
+u-bit-iteration-20261010/identities.json,0,json,diagnostic_sources.discarded-bit_iteration_counts.h,f3f59b597770c4749d23b0d5a57660ae24115e8dccba21f77ba5a93d1fb5abff
+u-bit-iteration-20261010/identities.json,0,json,diagnostic_sources.pass.cpp,c62bb42313ed05331c61f9d17dec44c5ed8781491da8e0691efe7af8731d1931
+u-bit-iteration-20261010/identities.json,0,json,diagnostic_sources.pass.so,839e6cbdd52ae12dc3fdca6df5cf6203b3777385de744b3528cd790f5fb6e6b9
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.pass.so.path,/workspaces/repository/.build/u-bit-iteration/pass.so
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.pass.so.sha256,839e6cbdd52ae12dc3fdca6df5cf6203b3777385de744b3528cd790f5fb6e6b9
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.clamp.so.path,/workspaces/repository/.build/wk-whole-kernel/20261010T035509Z/clamp.so
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.clamp.so.sha256,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.roundtrips.so.path,/workspaces/repository/.build/wk-whole-kernel/20261010T035509Z/roundtrips.so
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.roundtrips.so.sha256,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.tables.so.path,/workspaces/repository/.build/wk-whole-kernel/20261010T035509Z/tables.so
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.tables.so.sha256,fcde54afcaf13f76056c87185b5ed41638839233294b71047186d437ef03baa5
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.types.so.path,/workspaces/repository/.build/wk-whole-kernel/20261010T035509Z/types.so
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.types.so.sha256,b25ce349c602e146789b981fed872f8e89ad4a8fc25b72b5580dede85dd771bd
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.memory.so.path,/workspaces/repository/.build/wk-whole-kernel/20261010T035509Z/memory.so
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.memory.so.sha256,0199bababd227f70013d6f06f2c2b946bc7e83c14b7148b0cb67cdf194860b93
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.returns.so.path,/workspaces/repository/.build/wk-whole-kernel/20261010T035509Z/returns.so
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.returns.so.sha256,87a5ab519d6e5146352e1ac8b5be6bb820303f0fb306c221ccfaff9bdf12937c
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.scalar-switches.so.path,/workspaces/repository/.build/u-bit-iteration/scalar-switches.so
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.scalar-switches.so.sha256,b70227873b09906818acdc2d852dd7ce25391476f0019c05750c57bc9b809fa1
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.fences.so.path,/workspaces/repository/.build/wk-whole-kernel/20261010T035509Z/fences.so
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.fences.so.sha256,2572e9ee2c9b55b8e878d57d7f99914f3c0fd7b293c67754602873389ae0ddd1
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.kop-bindings.so.path,/workspaces/repository/.build/wk-whole-kernel/20261010T035509Z/kop-bindings.so
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.kop-bindings.so.sha256,003b655185b23abfcfb09f7ea6a74aed7e446fde43ecf06b0a9b812777f554d5
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.asm-files.so.path,/workspaces/repository/.build/wk-whole-kernel/20261010T035509Z/asm-files.so
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.asm-files.so.sha256,c7400bde337eec97315f9e0a2b98fbee8100f3a6a4eedf19ebbd238136f0e917
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.wide-integers.so.path,/workspaces/repository/.build/wk-whole-kernel/20261010T035509Z/wide-integers.so
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.wide-integers.so.sha256,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.loop-counts.so.path,/workspaces/repository/.build/wk-whole-kernel/20261010T035509Z/loop-counts.so
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.loop-counts.so.sha256,6f386daf1b377bdc4678c6f12dc596dd8e0ab4036bf27a819d909b5943c60de3
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.cttz.so.path,/workspaces/repository/.build/wk-whole-kernel/20261010T035509Z/cttz.so
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.cttz.so.sha256,bb763a84bab88aab597b7950349d1d3bd1aeff2e015ae4942b83cedddcb61650
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.bindings.so.path,/workspaces/repository/.build/wk-whole-kernel/20261010T035509Z/bindings.so
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.bindings.so.sha256,72951d0f7a972e7321aadcd34b4068273b39493bcdf616749fef8d07535993e2
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.arg-packets.so.path,/workspaces/repository/.build/wk-whole-kernel/20261010T035509Z/arg-packets.so
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.arg-packets.so.sha256,32997c4034af669f58b3a1d91c038ea116353e43160770cec3b0169448b38a69
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.subprograms.so.path,/workspaces/repository/.build/wk-whole-kernel/20261010T035509Z/subprograms.so
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.subprograms.so.sha256,5ae111a9d494996f0ad4335eb71125fafd0796f36df282e12f4687fefb09badf
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.offsets.so.path,/workspaces/repository/.build/wk-whole-kernel/20261010T035509Z/offsets.so
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.offsets.so.sha256,d2cba7975c125ad81e21d16cf1f312869d70b7e045117b032efce6b909b2cff4
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.abi.so.path,/workspaces/repository/.build/wk-whole-kernel/20261010T035509Z/abi.so
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.abi.so.sha256,a494981fb7d1a029f14a74c11b87b187c0ee371e7dc99257d74c51eab60c79d8
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.induction.so.path,/workspaces/repository/.build/wk-whole-kernel/20261010T035509Z/induction.so
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.induction.so.sha256,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.rounded.so.path,/workspaces/repository/.build/wk-whole-kernel/20261010T035509Z/rounded.so
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.rounded.so.sha256,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.bounds.so.path,/workspaces/repository/.build/wk-whole-kernel/20261010T035509Z/bounds.so
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.bounds.so.sha256,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.assembly.so.path,/workspaces/repository/.build/wk-whole-kernel/20261010T035509Z/assembly.so
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.assembly.so.sha256,7595a496407e39a6fd13edc45994f714bfd33acad14f9531ebbc7e43fd12ea01
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.identities.so.path,/workspaces/repository/.build/wk-whole-kernel/20261010T035509Z/identities.so
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.identities.so.sha256,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.sections.so.path,/workspaces/repository/.build/wk-whole-kernel/20261010T035509Z/sections.so
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.sections.so.sha256,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.scaled.so.path,/workspaces/repository/.build/wk-whole-kernel/20261010T035509Z/scaled.so
+u-bit-iteration-20261010/identities.json,0,json,frozen_plugins.scaled.so.sha256,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+u-bit-iteration-20261010/setup-observations.json,0,json,source,"Observed tool output, before local result recording; not reconstructed raw stderr"
+u-bit-iteration-20261010/setup-observations.json,0,json,missing_environment.command,"opt-18 ebpfos-koperation-bindings,p-x86-lower"
+u-bit-iteration-20261010/setup-observations.json,0,json,missing_environment.rc,-6
+u-bit-iteration-20261010/setup-observations.json,0,json,missing_environment.message,EBPFOS_TYPE_BTF required for KOperation bindings
+u-bit-iteration-20261010/setup-observations.json,0,json,missing_environment.fix,Use canonical BTF and source table environment
+u-bit-iteration-20261010/setup-observations.json,0,json,matcher_api.rc,1
+u-bit-iteration-20261010/setup-observations.json,0,json,matcher_api.message,m_ICmp expects an lvalue Predicate reference
+u-bit-iteration-20261010/setup-observations.json,0,json,matcher_api.fix,Capture then check the predicate
+u-bit-iteration-20261010/load-summary.json,0,json,.length,2
+u-bit-iteration-20261010/load-summary.json,0,json,[0].name,baseline
+u-bit-iteration-20261010/load-summary.json,0,json,[0].rc,-22
+u-bit-iteration-20261010/load-summary.json,0,json,[0].errno,22
+u-bit-iteration-20261010/load-summary.json,0,json,[0].stage,load
+u-bit-iteration-20261010/load-summary.json,0,json,[0].load_instructions,156
+u-bit-iteration-20261010/load-summary.json,0,json,[0].global_functions,0
+u-bit-iteration-20261010/load-summary.json,0,json,[0].log_bytes,73982
+u-bit-iteration-20261010/load-summary.json,0,json,[0].verifier_tail,"ck= before 108: (74) w2 >>= 16
+mark_precise: frame0: regs=r8 stack= before 107: (bc) w2 = w8
+mark_precise: frame0: regs=r8 stack= before 106: (5c) w8 &= w1
+mark_precise: frame0: regs=r1,r8 stack= before 105: (a4) w1 ^= -1
+mark_precise: frame0: regs=r1,r8 stack= before 104: (6c) w1 <<= w7
+mark_precise: frame0: regs=r1,r7,r8 stack= before 103: (b4) w1 = 1
+mark_precise: frame0: regs=r7,r8 stack= before 102: (7b) *(u64 *)(r1 +0) = r0
+mark_precise: frame0: regs=r7,r8 stack= before 101: (79) r1 = *(u64 *)(r10 -24)
+mark_precise: frame0: parent state regs= stack=:  R0=scalar() R7=Pscalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1)) R8=Pscalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-8=mem(sz=8) fp-16=scalar() fp-24=mem(sz=8)
+141: R3=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+142: (b4) w4 = 0                      ; R4=0
+143: (64) w5 <<= 1                    ; R5=0
+144: (64) w4 <<= 3                    ; R4=0
+145: (4c) w4 |= w5                    ; R4=0 R5=0
+146: (64) w0 <<= 2                    ; R0=0
+147: (64) w7 <<= 4                    ; R7=0
+148: (4c) w7 |= w0                    ; R0=0 R7=0
+149: (4c) w7 |= w4                    ; R4=0 R7=0
+150: (54) w2 &= 1                     ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+151: (4c) w7 |= w2                    ; R7=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+;  @ hrtimer.c:593
+152: (16) if w8 == 0x0 goto pc-134    ; R8=scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+153: (05) goto pc-86
+;  @ bitops.h:312
+infinite loop detected at insn 68
+cur state: R7=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1)) R8=scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-8=mem(sz=8) fp-16=scalar() fp-24=mem(sz=8)
+old state: R7=Pscalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1)) R8=Pscalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-8=mem(sz=8) fp-16=scalar() fp-24=mem(sz=8)
+processed 151 insns (limit 1000000) max_states_per_insn 0 total_states 12 peak_states 12 mark_read 0
+"
+u-bit-iteration-20261010/load-summary.json,0,json,[1].name,candidate
+u-bit-iteration-20261010/load-summary.json,0,json,[1].rc,-28
+u-bit-iteration-20261010/load-summary.json,0,json,[1].errno,28
+u-bit-iteration-20261010/load-summary.json,0,json,[1].stage,load
+u-bit-iteration-20261010/load-summary.json,0,json,[1].load_instructions,186
+u-bit-iteration-20261010/load-summary.json,0,json,[1].global_functions,0
+u-bit-iteration-20261010/load-summary.json,0,json,[1].log_bytes,8388607
+u-bit-iteration-20261010/load-summary.json,0,json,[1].verifier_tail,"k= before 177: (b4) w8 = -1
+mark_precise: frame0: regs=r7 stack= before 175: (16) if w7 == 0x0 goto pc+1
+mark_precise: frame0: regs=r7 stack= before 174: (b4) w1 = 32
+mark_precise: frame0: regs=r7 stack= before 172: (16) if w2 == 0x0 goto pc+1
+mark_precise: frame0: regs=r7 stack= before 171: (04) w3 += 1
+mark_precise: frame0: regs=r7 stack= before 170: (bc) w3 = w1
+mark_precise: frame0: regs=r7 stack= before 169: (54) w2 &= 1
+mark_precise: frame0: regs=r7 stack= before 167: (16) if w4 == 0x0 goto pc+1
+mark_precise: frame0: regs=r7 stack= before 166: (74) w2 >>= 2
+mark_precise: frame0: regs=r7 stack= before 165: (bc) w2 = w3
+mark_precise: frame0: regs=r7 stack= before 163: (16) if w4 == 0x0 goto pc+1
+mark_precise: frame0: regs=r7 stack= before 162: (44) w1 |= 2
+mark_precise: frame0: regs=r7 stack= before 161: (bc) w1 = w2
+mark_precise: frame0: regs=r7 stack= before 160: (54) w4 &= 3
+mark_precise: frame0: regs=r7 stack= before 159: (bc) w4 = w3
+mark_precise: frame0: regs=r7 stack= before 157: (16) if w4 == 0x0 goto pc+1
+mark_precise: frame0: regs=r7 stack= before 156: (74) w3 >>= 4
+mark_precise: frame0: regs=r7 stack= before 155: (bc) w3 = w1
+mark_precise: frame0: regs=r7 stack= before 153: (16) if w4 == 0x0 goto pc+1
+mark_precise: frame0: regs=r7 stack= before 152: (44) w2 |= 4
+mark_precise: frame0: regs=r7 stack= before 151: (bc) w2 = w3
+mark_precise: frame0: regs=r7 stack= before 150: (54) w4 &= 15
+mark_precise: frame0: regs=r7 stack= before 149: (bc) w4 = w1
+mark_precise: frame0: regs=r7 stack= before 147: (16) if w4 == 0x0 goto pc+1
+mark_precise: frame0: regs=r7 stack= before 146: (74) w1 >>= 8
+mark_precise: frame0: regs=r7 stack= before 145: (bc) w1 = w2
+mark_precise: frame0: regs=r7 stack= before 143: (16) if w4 == 0x0 goto pc+1
+mark_precise: frame0: parent state regs= stack=:  R0=scalar() R1=16 R2=P0 R3=24 R4=P0 R6=233 R7=P0 R10=fp0 fp-16=mem(sz=8) fp-24=scalar() fp-32=ppppscalar(smin=umin=smin32=umin32=234,smax=umax=smax32=umax32=255,var_off=(0xe0; 0x1f)) fp-40=mem(sz=8)
+131: R3=0
+133: (bc) w2 = w7
+BPF program is too large. Processed 1000001 insn
+processed 1000001 insns (limit 1000000) max_states_per_insn 15 total_states 24517 peak_states 722 mark_read 0
+"
+u-bit-iteration-20261010/summary.json,0,json,function,hrtimer_bases_first
+u-bit-iteration-20261010/summary.json,0,json,scoped_new_admissions,0
+u-bit-iteration-20261010/summary.json,0,json,product_candidate_discarded,true
+u-bit-iteration-20261010/summary.json,0,json,native_or_compiled_execution,false
+u-bit-iteration-20261010/summary.json,0,json,differential_test,false
+u-bit-iteration-20261010/summary.json,0,json,whole_image_run_launched,false
+u-bit-iteration-20261010/summary.json,0,json,stock_rules_limits_unchanged,true
+u-bit-iteration-20261010/summary.json,0,json,analysis,experiments/u-imports/bit-iteration-20261010.md
+u-bit-iteration-20261010/summary.json,0,json,key_data,experiments/u-imports/bit-iteration-20261010.csv
+u-bit-iteration-20261010/summary.json,0,json,observations.length,4
+u-bit-iteration-20261010/summary.json,0,json,observations[0].function,hrtimer_bases_first
+u-bit-iteration-20261010/summary.json,0,json,observations[0].variant,initial baseline
+u-bit-iteration-20261010/summary.json,0,json,observations[0].compiled,true
+u-bit-iteration-20261010/summary.json,0,json,observations[0].body_instructions,139
+u-bit-iteration-20261010/summary.json,0,json,observations[0].rc,-22
+u-bit-iteration-20261010/summary.json,0,json,observations[0].errno,22
+u-bit-iteration-20261010/summary.json,0,json,observations[0].admitted,false
+u-bit-iteration-20261010/summary.json,0,json,observations[0].verifier_diagnostic,infinite loop at instruction 68
+u-bit-iteration-20261010/summary.json,0,json,observations[0].processed,151
+u-bit-iteration-20261010/summary.json,0,json,observations[0].log_bytes,73982
+u-bit-iteration-20261010/summary.json,0,json,observations[0].object_sha256,db237a7724c694630b35c987ff6dd19dd0585333a1d9725284eeeb2539f9e42c
+u-bit-iteration-20261010/summary.json,0,json,observations[0].raw_member,initial-canonical/guest-logs.tar.gz:baseline-verifier.log
+u-bit-iteration-20261010/summary.json,0,json,observations[1].function,hrtimer_bases_first
+u-bit-iteration-20261010/summary.json,0,json,observations[1].variant,initial candidate
+u-bit-iteration-20261010/summary.json,0,json,observations[1].compiled,true
+u-bit-iteration-20261010/summary.json,0,json,observations[1].body_instructions,163
+u-bit-iteration-20261010/summary.json,0,json,observations[1].rc,-28
+u-bit-iteration-20261010/summary.json,0,json,observations[1].errno,28
+u-bit-iteration-20261010/summary.json,0,json,observations[1].admitted,false
+u-bit-iteration-20261010/summary.json,0,json,observations[1].verifier_diagnostic,8193-jump complexity
+u-bit-iteration-20261010/summary.json,0,json,observations[1].processed,123052
+u-bit-iteration-20261010/summary.json,0,json,observations[1].log_bytes,8388607
+u-bit-iteration-20261010/summary.json,0,json,observations[1].object_sha256,e86d6221cb6fe62b65af3e2e20e5f26bd445502c66ca44a6e7b37153d220e475
+u-bit-iteration-20261010/summary.json,0,json,observations[1].raw_member,initial-canonical/guest-logs.tar.gz:candidate-verifier.log
+u-bit-iteration-20261010/summary.json,0,json,observations[2].function,hrtimer_bases_first
+u-bit-iteration-20261010/summary.json,0,json,observations[2].variant,composed baseline
+u-bit-iteration-20261010/summary.json,0,json,observations[2].compiled,true
+u-bit-iteration-20261010/summary.json,0,json,observations[2].body_instructions,139
+u-bit-iteration-20261010/summary.json,0,json,observations[2].rc,-22
+u-bit-iteration-20261010/summary.json,0,json,observations[2].errno,22
+u-bit-iteration-20261010/summary.json,0,json,observations[2].admitted,false
+u-bit-iteration-20261010/summary.json,0,json,observations[2].verifier_diagnostic,infinite loop at instruction 68
+u-bit-iteration-20261010/summary.json,0,json,observations[2].processed,151
+u-bit-iteration-20261010/summary.json,0,json,observations[2].log_bytes,73982
+u-bit-iteration-20261010/summary.json,0,json,observations[2].object_sha256,db237a7724c694630b35c987ff6dd19dd0585333a1d9725284eeeb2539f9e42c
+u-bit-iteration-20261010/summary.json,0,json,observations[2].raw_member,canonical/guest-logs.tar.gz:baseline-verifier.log
+u-bit-iteration-20261010/summary.json,0,json,observations[3].function,hrtimer_bases_first
+u-bit-iteration-20261010/summary.json,0,json,observations[3].variant,composed candidate
+u-bit-iteration-20261010/summary.json,0,json,observations[3].compiled,true
+u-bit-iteration-20261010/summary.json,0,json,observations[3].body_instructions,169
+u-bit-iteration-20261010/summary.json,0,json,observations[3].rc,-28
+u-bit-iteration-20261010/summary.json,0,json,observations[3].errno,28
+u-bit-iteration-20261010/summary.json,0,json,observations[3].admitted,false
+u-bit-iteration-20261010/summary.json,0,json,observations[3].verifier_diagnostic,processed-instruction limit
+u-bit-iteration-20261010/summary.json,0,json,observations[3].processed,1000001
+u-bit-iteration-20261010/summary.json,0,json,observations[3].log_bytes,8388607
+u-bit-iteration-20261010/summary.json,0,json,observations[3].object_sha256,8ce54c07a35e9b7e3f01acd834f490e0269e076896fb7fb65cb34426529cc567
+u-bit-iteration-20261010/summary.json,0,json,observations[3].raw_member,canonical/guest-logs.tar.gz:candidate-verifier.log
+u-bit-iteration-20261010/initial-load-summary.json,0,json,.length,2
+u-bit-iteration-20261010/initial-load-summary.json,0,json,[0].name,baseline
+u-bit-iteration-20261010/initial-load-summary.json,0,json,[0].rc,-22
+u-bit-iteration-20261010/initial-load-summary.json,0,json,[0].errno,22
+u-bit-iteration-20261010/initial-load-summary.json,0,json,[0].stage,load
+u-bit-iteration-20261010/initial-load-summary.json,0,json,[0].load_instructions,156
+u-bit-iteration-20261010/initial-load-summary.json,0,json,[0].global_functions,0
+u-bit-iteration-20261010/initial-load-summary.json,0,json,[0].log_bytes,73982
+u-bit-iteration-20261010/initial-load-summary.json,0,json,[0].verifier_tail,"ck= before 108: (74) w2 >>= 16
+mark_precise: frame0: regs=r8 stack= before 107: (bc) w2 = w8
+mark_precise: frame0: regs=r8 stack= before 106: (5c) w8 &= w1
+mark_precise: frame0: regs=r1,r8 stack= before 105: (a4) w1 ^= -1
+mark_precise: frame0: regs=r1,r8 stack= before 104: (6c) w1 <<= w7
+mark_precise: frame0: regs=r1,r7,r8 stack= before 103: (b4) w1 = 1
+mark_precise: frame0: regs=r7,r8 stack= before 102: (7b) *(u64 *)(r1 +0) = r0
+mark_precise: frame0: regs=r7,r8 stack= before 101: (79) r1 = *(u64 *)(r10 -24)
+mark_precise: frame0: parent state regs= stack=:  R0=scalar() R7=Pscalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1)) R8=Pscalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-8=mem(sz=8) fp-16=scalar() fp-24=mem(sz=8)
+141: R3=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+142: (b4) w4 = 0                      ; R4=0
+143: (64) w5 <<= 1                    ; R5=0
+144: (64) w4 <<= 3                    ; R4=0
+145: (4c) w4 |= w5                    ; R4=0 R5=0
+146: (64) w0 <<= 2                    ; R0=0
+147: (64) w7 <<= 4                    ; R7=0
+148: (4c) w7 |= w0                    ; R0=0 R7=0
+149: (4c) w7 |= w4                    ; R4=0 R7=0
+150: (54) w2 &= 1                     ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+151: (4c) w7 |= w2                    ; R7=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+;  @ hrtimer.c:593
+152: (16) if w8 == 0x0 goto pc-134    ; R8=scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+153: (05) goto pc-86
+;  @ bitops.h:312
+infinite loop detected at insn 68
+cur state: R7=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1)) R8=scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-8=mem(sz=8) fp-16=scalar() fp-24=mem(sz=8)
+old state: R7=Pscalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1)) R8=Pscalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-8=mem(sz=8) fp-16=scalar() fp-24=mem(sz=8)
+processed 151 insns (limit 1000000) max_states_per_insn 0 total_states 12 peak_states 12 mark_read 0
+"
+u-bit-iteration-20261010/initial-load-summary.json,0,json,[1].name,candidate
+u-bit-iteration-20261010/initial-load-summary.json,0,json,[1].rc,-28
+u-bit-iteration-20261010/initial-load-summary.json,0,json,[1].errno,28
+u-bit-iteration-20261010/initial-load-summary.json,0,json,[1].stage,load
+u-bit-iteration-20261010/initial-load-summary.json,0,json,[1].load_instructions,180
+u-bit-iteration-20261010/initial-load-summary.json,0,json,[1].global_functions,0
+u-bit-iteration-20261010/initial-load-summary.json,0,json,[1].log_bytes,8388607
+u-bit-iteration-20261010/initial-load-summary.json,0,json,[1].verifier_tail,"10=fp0 fp-8=ppppscalar(id=8608,smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+86: (bf) r8 = r2                      ; R2=scalar(id=8609,smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1)) R8=scalar(id=8609,smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+87: (bf) r1 = r2                      ; R1=scalar(id=8609,smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1)) R2=scalar(id=8609,smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+88: (67) r1 <<= 6                     ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=64,var_off=(0x0; 0x40))
+89: (79) r9 = *(u64 *)(r10 -24)       ; R9=scalar(id=8610) R10=fp0 fp-24=scalar(id=8610)
+90: (0f) r9 += r1                     ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=64,var_off=(0x0; 0x40)) R9=scalar()
+91: (bf) r1 = r9                      ; R1=scalar(id=8611) R9=scalar(id=8611)
+92: (07) r1 += 88                     ; R1=scalar(id=8611+88)
+;  @ hrtimer.c:594
+93: (b7) r2 = 0                       ; R2=0
+94: (b7) r3 = 0                       ; R3=0
+95: (b7) r4 = 0                       ; R4=0
+96: (b7) r5 = 0                       ; R5=0
+97: (85) call pc+80
+Func#2 ('__wk_btf_5f5f656270666f735f726561645f36345f6138') is global and assumed valid.
+98: R0=scalar()
+98: (bf) r6 = r0                      ; R0=scalar(id=8612) R6=scalar(id=8612)
+99: (bf) r1 = r9                      ; R1=scalar(id=8611) R9=scalar(id=8611)
+100: (07) r1 += 120                   ; R1=scalar(id=8611+120)
+101: (b7) r2 = 0                      ; R2=0
+102: (b7) r3 = 0                      ; R3=0
+103: (b7) r4 = 0                      ; R4=0
+104: (b7) r5 = 0                      ; R5=0
+105: (85) call pc+72
+Func#2 ('__wk_btf_5f5f656270666f735f726561645f36345f6138') is global and assumed valid.
+106: R0=scalar()
+106: (1f) r6 -= r0                    ; R0=scalar() R6=scalar()
+;  @ hrtimer.c:595
+107: (79) r1 = *(u64 *)(r10 -16)      ; R1=mem(sz=8) R10=fp0 fp-16=mem(sz=8)
+108: (79) r1 = *(u64 *)(r1 +0)        ; R1=scalar()
+109: (7d) if r6 s>= r1 goto pc+11
+The sequence of 8193 jumps is too complex.
+processed 123052 insns (limit 1000000) max_states_per_insn 4 total_states 1217 peak_states 1217 mark_read 0
+"
+u-bit-iteration-20261010/compile-summary.json,0,json,.length,2
+u-bit-iteration-20261010/compile-summary.json,0,json,[0].name,baseline
+u-bit-iteration-20261010/compile-summary.json,0,json,[0].stage,compiled
+u-bit-iteration-20261010/compile-summary.json,0,json,[0].message,
+u-bit-iteration-20261010/compile-summary.json,0,json,[0].compiled,true
+u-bit-iteration-20261010/compile-summary.json,0,json,[0].sha256,db237a7724c694630b35c987ff6dd19dd0585333a1d9725284eeeb2539f9e42c
+u-bit-iteration-20261010/compile-summary.json,0,json,[0].instructions,139
+u-bit-iteration-20261010/compile-summary.json,0,json,[1].name,candidate
+u-bit-iteration-20261010/compile-summary.json,0,json,[1].stage,compiled
+u-bit-iteration-20261010/compile-summary.json,0,json,[1].message,
+u-bit-iteration-20261010/compile-summary.json,0,json,[1].compiled,true
+u-bit-iteration-20261010/compile-summary.json,0,json,[1].sha256,8ce54c07a35e9b7e3f01acd834f490e0269e076896fb7fb65cb34426529cc567
+u-bit-iteration-20261010/compile-summary.json,0,json,[1].instructions,169
+u-bit-iteration-20261010.tar.gz:artifact-counts,0,json,regular_files,68
+u-bit-iteration-20261010.tar.gz:artifact-counts,0,json,member_bytes,1895589
+u-bit-iteration-20261010.tar.gz:artifact-counts,0,json,extensions..gz,24
+u-bit-iteration-20261010.tar.gz:artifact-counts,0,json,extensions..txt,4
+u-bit-iteration-20261010.tar.gz:artifact-counts,0,json,extensions..json,10
+u-bit-iteration-20261010.tar.gz:artifact-counts,0,json,extensions..so,1
+u-bit-iteration-20261010.tar.gz:artifact-counts,0,json,extensions..bc,21
+u-bit-iteration-20261010.tar.gz:artifact-counts,0,json,extensions..o,3
+u-bit-iteration-20261010.tar.gz:artifact-counts,0,json,extensions..cpp,1
+u-bit-iteration-20261010.tar.gz:artifact-counts,0,json,extensions..h,1
+u-bit-iteration-20261010.tar.gz:artifact-counts,0,json,extensions..py,2
+u-bit-iteration-20261010.tar.gz:artifact-counts,0,json,extensions..log,1
+u-bit-iteration-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,1
+u-bit-iteration-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,3

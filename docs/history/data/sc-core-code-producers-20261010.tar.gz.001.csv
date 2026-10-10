@@ -1,0 +1,56 @@
+member,line_in_preview,record,key,value
+sc-core-code-producers-20261010/build.log,1,observation,text,results/sc-core-code-producers-20261010/probe.cpp:43:26: error: member access into incomplete type 'llvm::Module'
+sc-core-code-producers-20261010/build.log,13,observation,text,/usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/unique_ptr.h:97:16: error: invalid application of 'sizeof' to an incomplete type 'llvm::Module'
+sc-core-code-producers-20261010/checks.json,0,json,scope.length,14
+sc-core-code-producers-20261010/checks.json,0,json,scope[0],__static_call_update
+sc-core-code-producers-20261010/checks.json,0,json,scope[1],update_static_calls
+sc-core-code-producers-20261010/checks.json,0,json,scope[2],restore_override_callbacks
+sc-core-code-producers-20261010/checks.json,0,json,scope[3],tk_setup_internals
+sc-core-code-producers-20261010/checks.json,0,json,scope[4],register_refined_jiffies
+sc-core-code-producers-20261010/checks.json,0,json,scope[5],tracepoint_add_func
+sc-core-code-producers-20261010/checks.json,0,json,scope[6],get_page_from_freelist
+sc-core-code-producers-20261010/checks.json,0,json,scope[7],__dequeue_entity
+sc-core-code-producers-20261010/checks.json,0,json,scope[8],__rmqueue_pcplist
+sc-core-code-producers-20261010/checks.json,0,json,scope[9],try_to_claim_block
+sc-core-code-producers-20261010/checks.json,0,json,scope[10],reclaim_list_global
+sc-core-code-producers-20261010/checks.json,0,json,scope[11],__free_one_page
+sc-core-code-producers-20261010/checks.json,0,json,scope[12],__schedule
+sc-core-code-producers-20261010/checks.json,0,json,scope[13],try_to_wake_up
+sc-core-code-producers-20261010/checks.json,0,json,functions,14
+sc-core-code-producers-20261010/checks.json,0,json,stores,316
+sc-core-code-producers-20261010/checks.json,0,json,changed_producers,0
+sc-core-code-producers-20261010/checks.json,0,json,literal_code_producers,2
+sc-core-code-producers-20261010/checks.json,0,json,compiler,LLVM 18.1.3 C++ reader
+sc-core-code-producers-20261010/checks.json,0,json,input,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+sc-core-code-producers-20261010/checks.json,0,json,instruction_positions,zero-based within original canonical function
+sc-core-code-producers-20261010/checks.json,0,json,whole_image_batch,false
+sc-core-code-producers-20261010/checks.json,0,json,KVM,false
+sc-core-code-producers-20261010/checks.json,0,json,product_changed,false
+sc-core-code-producers-20261010/checks.json,0,json,candidate,SSA code-address producer classification
+sc-core-code-producers-20261010/checks.json,0,json,decision,withheld; zero changed stores in the ranked core/hub scope
+sc-core-code-producers-20261010/checks.json,0,json,CSV,experiments/sc-static-calls/core-code-producers-20261010.csv
+sc-core-code-producers-20261010/command.json,0,json,argv.length,16
+sc-core-code-producers-20261010/command.json,0,json,argv[0],results/sc-core-code-producers-20261010/probe
+sc-core-code-producers-20261010/command.json,0,json,argv[1],/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+sc-core-code-producers-20261010/command.json,0,json,argv[2],__static_call_update
+sc-core-code-producers-20261010/command.json,0,json,argv[3],update_static_calls
+sc-core-code-producers-20261010/command.json,0,json,argv[4],restore_override_callbacks
+sc-core-code-producers-20261010/command.json,0,json,argv[5],tk_setup_internals
+sc-core-code-producers-20261010/command.json,0,json,argv[6],register_refined_jiffies
+sc-core-code-producers-20261010/command.json,0,json,argv[7],tracepoint_add_func
+sc-core-code-producers-20261010/command.json,0,json,argv[8],get_page_from_freelist
+sc-core-code-producers-20261010/command.json,0,json,argv[9],__dequeue_entity
+sc-core-code-producers-20261010/command.json,0,json,argv[10],__rmqueue_pcplist
+sc-core-code-producers-20261010/command.json,0,json,argv[11],try_to_claim_block
+sc-core-code-producers-20261010/command.json,0,json,argv[12],reclaim_list_global
+sc-core-code-producers-20261010/command.json,0,json,argv[13],__free_one_page
+sc-core-code-producers-20261010/command.json,0,json,argv[14],__schedule
+sc-core-code-producers-20261010/command.json,0,json,argv[15],try_to_wake_up
+sc-core-code-producers-20261010/command.json,0,json,rc,0
+sc-core-code-producers-20261010.tar.gz:artifact-counts,0,json,regular_files,8
+sc-core-code-producers-20261010.tar.gz:artifact-counts,0,json,member_bytes,74815
+sc-core-code-producers-20261010.tar.gz:artifact-counts,0,json,extensions..log,3
+sc-core-code-producers-20261010.tar.gz:artifact-counts,0,json,extensions..json,2
+sc-core-code-producers-20261010.tar.gz:artifact-counts,0,json,extensions.[no suffix],1
+sc-core-code-producers-20261010.tar.gz:artifact-counts,0,json,extensions..cpp,1
+sc-core-code-producers-20261010.tar.gz:artifact-counts,0,json,extensions..jsonl,1

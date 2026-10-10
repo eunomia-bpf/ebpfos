@@ -1,0 +1,62 @@
+member,line_in_preview,record,key,value
+u-bit-iteration-20261010/summary.json,0,json,function,hrtimer_bases_first
+u-bit-iteration-20261010/summary.json,0,json,scoped_new_admissions,0
+u-bit-iteration-20261010/summary.json,0,json,product_candidate_discarded,true
+u-bit-iteration-20261010/summary.json,0,json,native_or_compiled_execution,false
+u-bit-iteration-20261010/summary.json,0,json,differential_test,false
+u-bit-iteration-20261010/summary.json,0,json,whole_image_run_launched,false
+u-bit-iteration-20261010/summary.json,0,json,stock_rules_limits_unchanged,true
+u-bit-iteration-20261010/summary.json,0,json,analysis,experiments/u-imports/bit-iteration-20261010.md
+u-bit-iteration-20261010/summary.json,0,json,key_data,experiments/u-imports/bit-iteration-20261010.csv
+u-bit-iteration-20261010/summary.json,0,json,observations.length,4
+u-bit-iteration-20261010/summary.json,0,json,observations[0].function,hrtimer_bases_first
+u-bit-iteration-20261010/summary.json,0,json,observations[0].variant,initial baseline
+u-bit-iteration-20261010/summary.json,0,json,observations[0].compiled,true
+u-bit-iteration-20261010/summary.json,0,json,observations[0].body_instructions,139
+u-bit-iteration-20261010/summary.json,0,json,observations[0].rc,-22
+u-bit-iteration-20261010/summary.json,0,json,observations[0].errno,22
+u-bit-iteration-20261010/summary.json,0,json,observations[0].admitted,false
+u-bit-iteration-20261010/summary.json,0,json,observations[0].verifier_diagnostic,infinite loop at instruction 68
+u-bit-iteration-20261010/summary.json,0,json,observations[0].processed,151
+u-bit-iteration-20261010/summary.json,0,json,observations[0].log_bytes,73982
+u-bit-iteration-20261010/summary.json,0,json,observations[0].object_sha256,db237a7724c694630b35c987ff6dd19dd0585333a1d9725284eeeb2539f9e42c
+u-bit-iteration-20261010/summary.json,0,json,observations[0].raw_member,initial-canonical/guest-logs.tar.gz:baseline-verifier.log
+u-bit-iteration-20261010/summary.json,0,json,observations[1].function,hrtimer_bases_first
+u-bit-iteration-20261010/summary.json,0,json,observations[1].variant,initial candidate
+u-bit-iteration-20261010/summary.json,0,json,observations[1].compiled,true
+u-bit-iteration-20261010/summary.json,0,json,observations[1].body_instructions,163
+u-bit-iteration-20261010/summary.json,0,json,observations[1].rc,-28
+u-bit-iteration-20261010/summary.json,0,json,observations[1].errno,28
+u-bit-iteration-20261010/summary.json,0,json,observations[1].admitted,false
+u-bit-iteration-20261010/summary.json,0,json,observations[1].verifier_diagnostic,8193-jump complexity
+u-bit-iteration-20261010/summary.json,0,json,observations[1].processed,123052
+u-bit-iteration-20261010/summary.json,0,json,observations[1].log_bytes,8388607
+u-bit-iteration-20261010/summary.json,0,json,observations[1].object_sha256,e86d6221cb6fe62b65af3e2e20e5f26bd445502c66ca44a6e7b37153d220e475
+u-bit-iteration-20261010/summary.json,0,json,observations[1].raw_member,initial-canonical/guest-logs.tar.gz:candidate-verifier.log
+u-bit-iteration-20261010/summary.json,0,json,observations[2].function,hrtimer_bases_first
+u-bit-iteration-20261010/summary.json,0,json,observations[2].variant,composed baseline
+u-bit-iteration-20261010/summary.json,0,json,observations[2].compiled,true
+u-bit-iteration-20261010/summary.json,0,json,observations[2].body_instructions,139
+u-bit-iteration-20261010/summary.json,0,json,observations[2].rc,-22
+u-bit-iteration-20261010/summary.json,0,json,observations[2].errno,22
+u-bit-iteration-20261010/summary.json,0,json,observations[2].admitted,false
+u-bit-iteration-20261010/summary.json,0,json,observations[2].verifier_diagnostic,infinite loop at instruction 68
+u-bit-iteration-20261010/summary.json,0,json,observations[2].processed,151
+u-bit-iteration-20261010/summary.json,0,json,observations[2].log_bytes,73982
+u-bit-iteration-20261010/summary.json,0,json,observations[2].object_sha256,db237a7724c694630b35c987ff6dd19dd0585333a1d9725284eeeb2539f9e42c
+u-bit-iteration-20261010/summary.json,0,json,observations[2].raw_member,canonical/guest-logs.tar.gz:baseline-verifier.log
+u-bit-iteration-20261010/summary.json,0,json,observations[3].function,hrtimer_bases_first
+u-bit-iteration-20261010/summary.json,0,json,observations[3].variant,composed candidate
+u-bit-iteration-20261010/summary.json,0,json,observations[3].compiled,true
+u-bit-iteration-20261010/summary.json,0,json,observations[3].body_instructions,169
+u-bit-iteration-20261010/summary.json,0,json,observations[3].rc,-28
+u-bit-iteration-20261010/summary.json,0,json,observations[3].errno,28
+u-bit-iteration-20261010/summary.json,0,json,observations[3].admitted,false
+u-bit-iteration-20261010/summary.json,0,json,observations[3].verifier_diagnostic,processed-instruction limit
+u-bit-iteration-20261010/summary.json,0,json,observations[3].processed,1000001
+u-bit-iteration-20261010/summary.json,0,json,observations[3].log_bytes,8388607
+u-bit-iteration-20261010/summary.json,0,json,observations[3].object_sha256,8ce54c07a35e9b7e3f01acd834f490e0269e076896fb7fb65cb34426529cc567
+u-bit-iteration-20261010/summary.json,0,json,observations[3].raw_member,canonical/guest-logs.tar.gz:candidate-verifier.log
+u-bit-iteration-20261010:artifact-counts,0,json,regular_files,1
+u-bit-iteration-20261010:artifact-counts,0,json,member_bytes,2370
+u-bit-iteration-20261010:artifact-counts,0,json,extensions..json,1

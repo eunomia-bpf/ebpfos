@@ -1,0 +1,10 @@
+member,line_in_preview,record,key,value
+sc-wk-hubs-20261010-commit.json,0,json,commit,49f03372f6998c23d860d625b86406a275fe2d33
+sc-wk-hubs-20261010-commit.json,0,json,pushed,true
+sc-wk-hubs-20261010-commit.json,0,json,archive,results/sc-wk-hubs-20261010.tar.gz
+sc-wk-hubs-20261010-commit.json,0,json,own_paths.length,2
+sc-wk-hubs-20261010-commit.json,0,json,own_paths[0],experiments/sc-static-calls/STATUS.md
+sc-wk-hubs-20261010-commit.json,0,json,own_paths[1],experiments/sc-static-calls/PRIORITY.md
+sc-wk-hubs-20261010-commit.json:artifact-counts,0,json,regular_files,1
+sc-wk-hubs-20261010-commit.json:artifact-counts,0,json,member_bytes,241
+sc-wk-hubs-20261010-commit.json:artifact-counts,0,json,extensions..json,1

@@ -1,0 +1,299 @@
+member,line_in_preview,record,key,value
+u-packet-wk-integration-20261010/summary.json,0,json,wk_run,20261010T035509Z
+u-packet-wk-integration-20261010/summary.json,0,json,identity.source_key,57e805fea7d7719a59a5ec1bd8dfcec8b129a08ae850df3a8f3e81b0518a1197
+u-packet-wk-integration-20261010/summary.json,0,json,identity.input.linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+u-packet-wk-integration-20261010/summary.json,0,json,identity.input.vmlinux.btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+u-packet-wk-integration-20261010/summary.json,0,json,identity.input.image.bzImage,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-packet-wk-integration-20261010/summary.json,0,json,identity.input.p-source-table.tsv,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+u-packet-wk-integration-20261010/summary.json,0,json,identity.input.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+u-packet-wk-integration-20261010/summary.json,0,json,identity.compiler.clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+u-packet-wk-integration-20261010/summary.json,0,json,identity.compiler.roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+u-packet-wk-integration-20261010/summary.json,0,json,identity.compiler.tables.so,fcde54afcaf13f76056c87185b5ed41638839233294b71047186d437ef03baa5
+u-packet-wk-integration-20261010/summary.json,0,json,identity.compiler.types.so,b25ce349c602e146789b981fed872f8e89ad4a8fc25b72b5580dede85dd771bd
+u-packet-wk-integration-20261010/summary.json,0,json,identity.compiler.memory.so,0199bababd227f70013d6f06f2c2b946bc7e83c14b7148b0cb67cdf194860b93
+u-packet-wk-integration-20261010/summary.json,0,json,identity.compiler.returns.so,87a5ab519d6e5146352e1ac8b5be6bb820303f0fb306c221ccfaff9bdf12937c
+u-packet-wk-integration-20261010/summary.json,0,json,identity.compiler.fences.so,2572e9ee2c9b55b8e878d57d7f99914f3c0fd7b293c67754602873389ae0ddd1
+u-packet-wk-integration-20261010/summary.json,0,json,identity.compiler.kop-bindings.so,003b655185b23abfcfb09f7ea6a74aed7e446fde43ecf06b0a9b812777f554d5
+u-packet-wk-integration-20261010/summary.json,0,json,identity.compiler.loader,228f9723013f3be899e99ff582287cf53aaab4f35830cfd051ac855c1091f805
+u-packet-wk-integration-20261010/summary.json,0,json,identity.compiler.linker,510da99034849fe0b56753d31cd8513be922640f802a2f600f0967befaee581e
+u-packet-wk-integration-20261010/summary.json,0,json,identity.compiler.asm-files.so,c7400bde337eec97315f9e0a2b98fbee8100f3a6a4eedf19ebbd238136f0e917
+u-packet-wk-integration-20261010/summary.json,0,json,identity.compiler.wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+u-packet-wk-integration-20261010/summary.json,0,json,identity.compiler.loop-counts.so,6f386daf1b377bdc4678c6f12dc596dd8e0ab4036bf27a819d909b5943c60de3
+u-packet-wk-integration-20261010/summary.json,0,json,identity.compiler.cttz.so,bb763a84bab88aab597b7950349d1d3bd1aeff2e015ae4942b83cedddcb61650
+u-packet-wk-integration-20261010/summary.json,0,json,identity.compiler.bindings.so,72951d0f7a972e7321aadcd34b4068273b39493bcdf616749fef8d07535993e2
+u-packet-wk-integration-20261010/summary.json,0,json,identity.compiler.arg-packets.so,32997c4034af669f58b3a1d91c038ea116353e43160770cec3b0169448b38a69
+u-packet-wk-integration-20261010/summary.json,0,json,identity.compiler.subprograms.so,5ae111a9d494996f0ad4335eb71125fafd0796f36df282e12f4687fefb09badf
+u-packet-wk-integration-20261010/summary.json,0,json,identity.compiler.offsets.so,d2cba7975c125ad81e21d16cf1f312869d70b7e045117b032efce6b909b2cff4
+u-packet-wk-integration-20261010/summary.json,0,json,identity.compiler.abi.so,a494981fb7d1a029f14a74c11b87b187c0ee371e7dc99257d74c51eab60c79d8
+u-packet-wk-integration-20261010/summary.json,0,json,identity.compiler.induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+u-packet-wk-integration-20261010/summary.json,0,json,identity.compiler.units,076985061d4b6a3e9ba080ec1e4a98710f5e7200baefa8521e68d2c6276dfb8e
+u-packet-wk-integration-20261010/summary.json,0,json,identity.compiler.driver,846bde61bf0d71b405c78526610470f21ec8cc621ede04823be8c65eccba653f
+u-packet-wk-integration-20261010/summary.json,0,json,identity.compiler.rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+u-packet-wk-integration-20261010/summary.json,0,json,identity.compiler.bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+u-packet-wk-integration-20261010/summary.json,0,json,identity.compiler.assembly.so,7595a496407e39a6fd13edc45994f714bfd33acad14f9531ebbc7e43fd12ea01
+u-packet-wk-integration-20261010/summary.json,0,json,identity.compiler.identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+u-packet-wk-integration-20261010/summary.json,0,json,identity.compiler.sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+u-packet-wk-integration-20261010/summary.json,0,json,identity.compiler.scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+u-packet-wk-integration-20261010/summary.json,0,json,identity.kernel_build,null
+u-packet-wk-integration-20261010/summary.json,0,json,identity.llvm,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+u-packet-wk-integration-20261010/summary.json,0,json,identity.git,aab7fbffb55f7e47075a02dda5a629928622bfc3
+u-packet-wk-integration-20261010/summary.json,0,json,identity.measurement_protocol.verifier_log_level,2
+u-packet-wk-integration-20261010/summary.json,0,json,identity.measurement_protocol.section_layout,ordinary BPF sections
+u-packet-wk-integration-20261010/summary.json,0,json,identity.compiler_snapshot,null
+u-packet-wk-integration-20261010/summary.json,0,json,identity.lowering_stages.length,5
+u-packet-wk-integration-20261010/summary.json,0,json,identity.lowering_stages[0].length,3
+u-packet-wk-integration-20261010/summary.json,0,json,identity.lowering_stages[0][0],idioms
+u-packet-wk-integration-20261010/summary.json,0,json,identity.lowering_stages[0][1].length,3
+u-packet-wk-integration-20261010/summary.json,0,json,identity.lowering_stages[0][1][0],sections
+u-packet-wk-integration-20261010/summary.json,0,json,identity.lowering_stages[0][1][1],clamp
+u-packet-wk-integration-20261010/summary.json,0,json,identity.lowering_stages[0][1][2],fences
+u-packet-wk-integration-20261010/summary.json,0,json,identity.lowering_stages[0][2],"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+u-packet-wk-integration-20261010/summary.json,0,json,identity.lowering_stages[1].length,3
+u-packet-wk-integration-20261010/summary.json,0,json,identity.lowering_stages[1][0],assembly
+u-packet-wk-integration-20261010/summary.json,0,json,identity.lowering_stages[1][1].length,2
+u-packet-wk-integration-20261010/summary.json,0,json,identity.lowering_stages[1][1][0],kop-bindings
+u-packet-wk-integration-20261010/summary.json,0,json,identity.lowering_stages[1][1][1],assembly
+u-packet-wk-integration-20261010/summary.json,0,json,identity.lowering_stages[1][2],"ebpfos-koperation-bindings,p-x86-lower,verify"
+u-packet-wk-integration-20261010/summary.json,0,json,identity.lowering_stages[2].length,3
+u-packet-wk-integration-20261010/summary.json,0,json,identity.lowering_stages[2][0],optimize
+u-packet-wk-integration-20261010/summary.json,0,json,identity.lowering_stages[2][1].length,13
+u-packet-wk-integration-20261010/summary.json,0,json,identity.lowering_stages[2][1][0],assembly
+u-packet-wk-integration-20261010/summary.json,0,json,identity.lowering_stages[2][1][1],memory
+u-packet-wk-integration-20261010/summary.json,0,json,identity.lowering_stages[2][1][2],bounds
+u-packet-wk-integration-20261010/summary.json,0,json,identity.lowering_stages[2][1][3],cttz
+u-packet-wk-integration-20261010/summary.json,0,json,identity.lowering_stages[2][1][4],returns
+u-packet-wk-integration-20261010/summary.json,0,json,identity.lowering_stages[2][1][5],induction
+u-packet-wk-integration-20261010/summary.json,0,json,identity.lowering_stages[2][1][6],loop-counts
+u-packet-wk-integration-20261010/summary.json,0,json,identity.lowering_stages[2][1][7],offsets
+u-packet-wk-integration-20261010/summary.json,0,json,identity.lowering_stages[2][1][8],scaled
+u-packet-wk-integration-20261010/summary.json,0,json,identity.lowering_stages[2][1][9],rounded
+u-packet-wk-integration-20261010/summary.json,0,json,identity.lowering_stages[2][1][10],identities
+u-packet-wk-integration-20261010/summary.json,0,json,identity.lowering_stages[2][1][11],roundtrips
+u-packet-wk-integration-20261010/summary.json,0,json,identity.lowering_stages[2][1][12],tables
+u-packet-wk-integration-20261010/summary.json,0,json,identity.lowering_stages[2][2],"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,verify"
+u-packet-wk-integration-20261010/summary.json,0,json,identity.lowering_stages[3].length,3
+u-packet-wk-integration-20261010/summary.json,0,json,identity.lowering_stages[3][0],types
+u-packet-wk-integration-20261010/summary.json,0,json,identity.lowering_stages[3][1].length,6
+u-packet-wk-integration-20261010/summary.json,0,json,identity.lowering_stages[3][1][0],types
+u-packet-wk-integration-20261010/summary.json,0,json,identity.lowering_stages[3][1][1],abi
+u-packet-wk-integration-20261010/summary.json,0,json,identity.lowering_stages[3][1][2],arg-packets
+u-packet-wk-integration-20261010/summary.json,0,json,identity.lowering_stages[3][1][3],subprograms
+u-packet-wk-integration-20261010/summary.json,0,json,identity.lowering_stages[3][1][4],fences
+u-packet-wk-integration-20261010/summary.json,0,json,identity.lowering_stages[3][1][5],wide-integers
+u-packet-wk-integration-20261010/summary.json,0,json,identity.lowering_stages[3][2],"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+u-packet-wk-integration-20261010/summary.json,0,json,identity.lowering_stages[4].length,3
+u-packet-wk-integration-20261010/summary.json,0,json,identity.lowering_stages[4][0],assembly-requirements
+u-packet-wk-integration-20261010/summary.json,0,json,identity.lowering_stages[4][1].length,1
+u-packet-wk-integration-20261010/summary.json,0,json,identity.lowering_stages[4][1][0],assembly
+u-packet-wk-integration-20261010/summary.json,0,json,identity.lowering_stages[4][2],"p-x86-require-lowered,verify"
+u-packet-wk-integration-20261010/summary.json,0,json,records.length,2
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].function,event_trace_init_fields
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].source_hash,8990778c480cd2548c4804eadebe16ff7ad46c80a1d591181774fba7608a6d42
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].previous_compiled,false
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].previous_message,"error: kernel-src/kernel/trace/trace_events.c:4810:3: in function event_trace_init_fields void (): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].previous_packet_sha,c9720afbff4cefa91d759f5ec9e54e97b6a65d7d2972d94d420b7a4ef52c6f95
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].packet_sha,32997c4034af669f58b3a1d91c038ea116353e43160770cec3b0169448b38a69
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands.length,6
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[0].argv.length,8
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[0].argv[0],opt-18
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[0].argv[1],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/sections.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[0].argv[2],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/clamp.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[0].argv[3],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/fences.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[0].argv[4],"-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[0].argv[5],.build/u-packet-wk-integration/event_trace_init_fields/source.bc
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[0].argv[6],-o
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[0].argv[7],.build/u-packet-wk-integration/event_trace_init_fields/idioms.bc
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[0].rc,0
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[1].argv.length,7
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[1].argv[0],opt-18
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[1].argv[1],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/kop-bindings.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[1].argv[2],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/assembly.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[1].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[1].argv[4],.build/u-packet-wk-integration/event_trace_init_fields/idioms.bc
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[1].argv[5],-o
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[1].argv[6],.build/u-packet-wk-integration/event_trace_init_fields/assembly.bc
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[1].rc,0
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[2].argv.length,18
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[2].argv[0],opt-18
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[2].argv[1],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/assembly.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[2].argv[2],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/memory.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[2].argv[3],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/bounds.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[2].argv[4],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/cttz.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[2].argv[5],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/returns.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[2].argv[6],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/induction.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[2].argv[7],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/loop-counts.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[2].argv[8],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/offsets.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[2].argv[9],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/scaled.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[2].argv[10],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/rounded.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[2].argv[11],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/identities.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[2].argv[12],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/roundtrips.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[2].argv[13],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/tables.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[2].argv[14],"-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,verify"
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[2].argv[15],.build/u-packet-wk-integration/event_trace_init_fields/assembly.bc
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[2].argv[16],-o
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[2].argv[17],.build/u-packet-wk-integration/event_trace_init_fields/optimize.bc
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[2].rc,0
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[3].argv.length,11
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[3].argv[0],opt-18
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[3].argv[1],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/types.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[3].argv[2],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/abi.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[3].argv[3],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/arg-packets.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[3].argv[4],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/subprograms.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[3].argv[5],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/fences.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[3].argv[6],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/wide-integers.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[3].argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[3].argv[8],.build/u-packet-wk-integration/event_trace_init_fields/optimize.bc
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[3].argv[9],-o
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[3].argv[10],.build/u-packet-wk-integration/event_trace_init_fields/types.bc
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[3].rc,0
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[4].argv.length,6
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[4].argv[0],opt-18
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[4].argv[1],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/assembly.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[4].argv[2],"-passes=p-x86-require-lowered,verify"
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[4].argv[3],.build/u-packet-wk-integration/event_trace_init_fields/types.bc
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[4].argv[4],-o
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[4].argv[5],.build/u-packet-wk-integration/event_trace_init_fields/assembly-requirements.bc
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[4].rc,0
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[5].argv.length,7
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[5].argv[0],llc-18
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[5].argv[1],-mtriple=bpf
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[5].argv[2],-mcpu=v3
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[5].argv[3],-filetype=obj
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[5].argv[4],.build/u-packet-wk-integration/event_trace_init_fields/assembly-requirements.bc
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[5].argv[5],-o
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[5].argv[6],.build/u-packet-wk-integration/event_trace_init_fields/current.o
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].commands[5].rc,0
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].current_compiled,true
+u-packet-wk-integration-20261010/summary.json,0,json,records[0].max_direct_stack_offset_bytes,80
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].function,show_stat
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].source_hash,aae698f7407382d00c715858d686df7704259476e39ec3d00c98219fed66cd32
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].previous_compiled,false
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].previous_message,"error: kernel-src/include/linux/find.h:0:0: in function show_stat i32 (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].previous_packet_sha,c9720afbff4cefa91d759f5ec9e54e97b6a65d7d2972d94d420b7a4ef52c6f95
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].packet_sha,32997c4034af669f58b3a1d91c038ea116353e43160770cec3b0169448b38a69
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands.length,6
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[0].argv.length,8
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[0].argv[0],opt-18
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[0].argv[1],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/sections.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[0].argv[2],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/clamp.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[0].argv[3],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/fences.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[0].argv[4],"-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[0].argv[5],.build/u-packet-wk-integration/show_stat/source.bc
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[0].argv[6],-o
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[0].argv[7],.build/u-packet-wk-integration/show_stat/idioms.bc
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[0].rc,0
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[1].argv.length,7
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[1].argv[0],opt-18
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[1].argv[1],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/kop-bindings.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[1].argv[2],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/assembly.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[1].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[1].argv[4],.build/u-packet-wk-integration/show_stat/idioms.bc
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[1].argv[5],-o
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[1].argv[6],.build/u-packet-wk-integration/show_stat/assembly.bc
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[1].rc,0
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[2].argv.length,18
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[2].argv[0],opt-18
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[2].argv[1],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/assembly.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[2].argv[2],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/memory.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[2].argv[3],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/bounds.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[2].argv[4],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/cttz.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[2].argv[5],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/returns.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[2].argv[6],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/induction.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[2].argv[7],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/loop-counts.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[2].argv[8],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/offsets.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[2].argv[9],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/scaled.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[2].argv[10],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/rounded.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[2].argv[11],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/identities.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[2].argv[12],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/roundtrips.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[2].argv[13],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/tables.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[2].argv[14],"-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,verify"
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[2].argv[15],.build/u-packet-wk-integration/show_stat/assembly.bc
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[2].argv[16],-o
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[2].argv[17],.build/u-packet-wk-integration/show_stat/optimize.bc
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[2].rc,0
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[3].argv.length,11
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[3].argv[0],opt-18
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[3].argv[1],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/types.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[3].argv[2],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/abi.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[3].argv[3],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/arg-packets.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[3].argv[4],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/subprograms.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[3].argv[5],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/fences.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[3].argv[6],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/wide-integers.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[3].argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[3].argv[8],.build/u-packet-wk-integration/show_stat/optimize.bc
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[3].argv[9],-o
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[3].argv[10],.build/u-packet-wk-integration/show_stat/types.bc
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[3].rc,0
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[4].argv.length,6
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[4].argv[0],opt-18
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[4].argv[1],-load-pass-plugin=.build/wk-whole-kernel/20261010T035509Z/assembly.so
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[4].argv[2],"-passes=p-x86-require-lowered,verify"
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[4].argv[3],.build/u-packet-wk-integration/show_stat/types.bc
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[4].argv[4],-o
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[4].argv[5],.build/u-packet-wk-integration/show_stat/assembly-requirements.bc
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[4].rc,0
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[5].argv.length,7
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[5].argv[0],llc-18
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[5].argv[1],-mtriple=bpf
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[5].argv[2],-mcpu=v3
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[5].argv[3],-filetype=obj
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[5].argv[4],.build/u-packet-wk-integration/show_stat/assembly-requirements.bc
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[5].argv[5],-o
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[5].argv[6],.build/u-packet-wk-integration/show_stat/current.o
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].commands[5].rc,0
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].current_compiled,true
+u-packet-wk-integration-20261010/summary.json,0,json,records[1].max_direct_stack_offset_bytes,384
+u-packet-wk-integration-20261010/summary.json,0,json,scope,two canonical bodies only; host code generation; admission and execution unmeasured
+u-packet-wk-integration-20261010:artifact-counts,0,json,regular_files,1
+u-packet-wk-integration-20261010:artifact-counts,0,json,member_bytes,17470
+u-packet-wk-integration-20261010:artifact-counts,0,json,extensions..json,1
