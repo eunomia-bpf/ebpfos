@@ -1,32 +1,13 @@
-# sc-merge-dispatch-20261010
+# Callback pointer-merge dispatch preparation and failed controls
 
-Recorded 2026-10-10 from `results/sc-merge-dispatch-20261010`. Run date 2026-10-10 (name); lane SC. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/sc-merge-dispatch-20261010/`. Saved host commands compile LLVM 18 C++ read-residence controls against small C fixtures/objects using libbpf BTF. This is compiler-query preparation with no scoped Linux stock load or KVM execution.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is sc merge dispatch 20261010. The commands, tables and diagnostics below define the recoverable scope.
+The [field query](sc-merge-dispatch-20261010.field-query.csv) retains closed/encoded field observations, targets, producers and dispatcher names from `control.json`. The existing read control initially asserts `directTargets==3` and fails after lowering reports. That failure is an observed host control result; the query's closed fields do not certify the intended direct-dispatch comparison. A later control-build attempt fails because the metadata operand iterator yields a temporary pointer value; the [iterator lesson](../../lessons/named-metadata-iterator-yields-pointer-values.md) preserves the actual toolchain diagnostic.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+The [later commands](sc-merge-dispatch-20261010.commands.csv) select compatible, observer and mismatched controls plus a baseline build, but retain no return status for those invocations in this snapshot. Empty later build logs cannot supply a terminal passing comparison. Original diagnostic extracts remain in the index.
 
-Observed results (source statements, including failed attempts):
+Current assessment: active source/control work, with final outcomes not retained. Raw remains held for the SC producer's completed comparison. No automatic merged-dispatch correctness, source pointer authority, stock admission, execution or WK gain is inferred.
 
-- `sc-merge-dispatch-20261010/control-build-first.log`: /workspaces/repository/tools/componentizer/indirect_calls/test_read_residences.cpp:85:15: error: non-const lvalue reference to type 'llvm::MDNode *' cannot bind to a temporary of type 'llvm::MDNode *'
-- `sc-merge-dispatch-20261010/control-first.log`: read-residences: /workspaces/repository/tools/componentizer/indirect_calls/test_read_residences.cpp:79: int main(int, char **): Assertion `directTargets==3' failed.
-- `sc-merge-dispatch-20261010/build.log`: In file included from /workspaces/repository/tools/componentizer/static_calls/pass.cpp:6:
-- `sc-merge-dispatch-20261010/control-build-first.log`: 1 error generated.
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 16 regular files and read 13 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-CSV extracts: [sc-merge-dispatch-20261010.001.csv](sc-merge-dispatch-20261010.001.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
