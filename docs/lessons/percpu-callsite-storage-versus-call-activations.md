@@ -1,0 +1,31 @@
+# A per-CPU callsite slot did not provide storage for each active call
+
+Moving generated call frames out of the BPF stack can satisfy a storage constraint while changing the source program's private temporary lifetime. A slot per callsite or portal is not a slot per active call: overlapping calls on one CPU can overwrite values still needed by an earlier call. This is a source-inferred risk in the August implementation, not an observed corruption in the retained evidence. [Portal backing change](https://github.com/eunomia-bpf/ebpfos/commit/8d38681372012db4ca84ac23eb8c9cfffdfa5f87), [caller frame change](https://github.com/eunomia-bpf/ebpfos/commit/53be4d77f2e9648cf3c309f51a346edb465acb05).
+
+## What happened
+
+On 2026-08-27 [8d386813](https://github.com/eunomia-bpf/ebpfos/commit/8d38681372012db4ca84ac23eb8c9cfffdfa5f87) replaced each generated variadic portal's stack backing with an internal `.data..percpu` global identified by its symbol, descriptor and argument types. The [complete portal/cursor routines](https://github.com/eunomia-bpf/ebpfos/blob/8d38681372012db4ca84ac23eb8c9cfffdfa5f87/tools/component-gen/target_component_providers.py) copy argument values into that backing and pass its address to the source definition; the lowered va_list retains its register/overflow addresses. Thus the backing remains needed while that source invocation consumes its arguments. The patch's test checks that the alloca disappeared and the per-CPU global appeared; it adds no recursive or interrupted-call control.
+
+Later that morning [53be4d77](https://github.com/eunomia-bpf/ebpfos/commit/53be4d77f2e9648cf3c309f51a346edb465acb05) externalized generated caller frames too, creating one global per module/function/callsite occurrence. Its [lowering routine](https://github.com/eunomia-bpf/ebpfos/blob/53be4d77f2e9648cf3c309f51a346edb465acb05/tools/component-gen/target_source_closure.py) says that synchronous copying into the portal's own backing and distinct callsites preserve nesting while avoiding cumulative stack pressure. Distinct caller sites do not create distinct portal activations: entering the same portal before an outer source invocation finishes can overwrite the outer va_list backing. Reusing the same caller site also needs a nonoverlap argument for its fill/copy interval. These consequences are inferred from allocation and address flow, without claiming that a source closure actually exercised them.
+
+The [whole historical compiler design](https://github.com/eunomia-bpf/ebpfos/blob/53be4d77f2e9648cf3c309f51a346edb465acb05/docs/component-compiler.md) describes typed variadic frames as argument transport. Neither scoped source/test patch supplies a retained original stack rejection, KVM overwrite witness, CPU-pinning proof or complete interrupt/nesting analysis. The structural assertions support the emitted storage form, not Linux lifetime equivalence or stock admission. No measured stack reduction or performance gain is attributed here.
+
+## Root cause
+
+Inference: storage identity was based on static callsite/portal metadata, while the source lifetime belongs to a dynamic invocation. Synchronous copying ends the caller frame's use only after the copy; it does not end the portal backing's use during the source call. A per-CPU address separates CPUs only if the compiled memory model actually implements that separation and maintains CPU identity; it supplies no same-CPU exclusion. [Both source changes](https://github.com/eunomia-bpf/ebpfos/commit/53be4d77f2e9648cf3c309f51a346edb465acb05), [CPU pinning versus exclusion](percpu-pinning-versus-exclusion.md).
+
+## Options and trade-offs
+
+Keeping temporary storage in each call frame preserves source activation lifetimes but must fit the stock stack and call-depth limits. Reusing static scratch needs a demonstrated nonoverlap interval for every use, including interrupt and recursive entries; it can reduce storage at added analysis effort. Giving each activation distinct typed storage preserves nesting with allocation, ownership and reclamation work; a bounded pool requires a faithful exhaustion behavior rather than silently dropping a Linux call. Disabling interrupts or serializing calls solely to protect compiler scratch changes Linux concurrency and can add latency or deadlock risks; it requires an existing source permission. Inlining can shorten lifetimes while increasing code size and verifier work. These are design options, not measured controls in the two commits. [Historical lowering](https://github.com/eunomia-bpf/ebpfos/commit/53be4d77f2e9648cf3c309f51a346edb465acb05), [current Design Compilation and field ownership](../design.md).
+
+## Decision and rule location
+
+The historical compiler chose per-CPU portal and caller globals. The claim of preserved nesting remains unestablished for overlapping activations; no dedicated successful control was recovered in these patches. Today's [Design Compilation and component field ownership](../design.md) requires source-faithful lifetime lowering, with the runtime itself compiled. [AGENTS.md safety invariant](../../AGENTS.md) keeps stock budgets unchanged. This lesson records the open compiler obligation rather than authorizing the retired private executor or extra native storage policy.
+
+## Notice it early
+
+Trace each generated pointer from its stores through its last possible source use. Compare the allocation key with the number of simultaneously live activations; distinguish caller-frame copy completion from va_list consumption. Exercise repeated entry to the same portal and an interruption during argument fill/consumption before crediting a storage rewrite as lifetime-safe. Report the actual frame/admission failure separately from such lifetime controls. [Caller routine and assertion change](https://github.com/eunomia-bpf/ebpfos/commit/53be4d77f2e9648cf3c309f51a346edb465acb05), [portal address flow](https://github.com/eunomia-bpf/ebpfos/blob/8d38681372012db4ca84ac23eb8c9cfffdfa5f87/tools/component-gen/target_component_providers.py).
+
+## Related lessons
+
+[Static helper allocation](static-helper-scratch-allocation.md), [sequential argument packet lifetimes](scalar-argument-packet-lifetimes.md), [physical BPF call ABI](bpf-call-abi.md), [per-CPU pinning and exclusion](percpu-pinning-versus-exclusion.md).
