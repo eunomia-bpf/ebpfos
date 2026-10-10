@@ -1,0 +1,3 @@
+entry,shape,dispatch,style,rc,errno,verifier_tail,translated_slots,jit_bytes,entry_jit_bytes,processed,limit,max_states_per_insn,total_states,peak_states,mark_read
+cursor_guard_inline,cursor,guard,inline,0,22,,647,3843,299,41603,1000000,37,2411,234,0
+ordinal_guard_inline,ordinal,guard,inline,0,22,,647,3837,293,61043,1000000,24,4615,276,0

@@ -1,0 +1,3 @@
+entry,shape,style,dispatch,switches,conditional_branches,profile_weights
+cursor_guard_inline,cursor,inline,guard,1,3,
+ordinal_guard_inline,ordinal,inline,guard,1,3,
