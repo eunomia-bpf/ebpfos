@@ -8,6 +8,17 @@ On 2026-10-10 [73e161aa](https://github.com/eunomia-bpf/ebpfos/commit/73e161aa) 
 
 WK already lifts assembly before target discovery, but `__switch_to_asm` remains unavailable on register 4, RSP. The report counts 8,639 blocked closures. Earlier retained discovery records the writing declaration in `__schedule`, instruction 625. Current inventories retain eight unassociated static updates and 19,377 unassociated writes; APIC has two known targets and clock read five, but both bindings remain open. The 29 lifted/44 unavailable/47 alias assembly inventory and source dependency ranks are prerequisites, not predicted admission gains. These exact scopes are in the [dated analysis](../../experiments/sc-static-calls/effect-prerequisites.md).
 
+The subsequent [SC native-write-footprint check](../../experiments/sc-static-calls/native-write-footprint.md)
+found that separating a known write address from unbound stored bits was
+still insufficient: both actual scheduler arguments retained BTF source
+identities 228, 54422 and 54423, while the native tail prototype selected
+54422. `scoped.jsonl` in `results/sc-native-write-footprint-20261010.tar.gz`
+records complete 2,368-byte domains and the refused candidate. No effects
+changed; the product edits were withdrawn. This host result teaches a
+separate obligation: an assembly tail's input mapping must preserve effects
+on every actual source storage domain, not merely its physical pointer ABI
+or one native prototype. It establishes no stock admission or execution.
+
 ## Root cause
 
 The source-effect pass preserves an unknown writer for a writing declaration. The unbound stack-register input prevents a faithful body from entering that analysis, so known stores elsewhere cannot discharge the unknown effects. This is a P/U assembly/context prerequisite, rather than a dispatch parser error. Inference: ignoring the unavailable call could make an escaped field look closed; the report does not claim an unsafe dispatch was installed or executed.
