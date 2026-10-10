@@ -101,7 +101,7 @@ The [syscall and owners review](history/2026-10-10-lessons-syscall-owners-follow
 - [Freelist storage overwrote a constructed slab payload](lessons/slab-constructor-freelist-storage.md) — Allocator bookkeeping and the object constructor can write the same storage.
 - [Rebasing a frozen initializer could overwrite live state](lessons/frozen-initializer-runtime-state.md) — A rebuilt code or data layout invalidates embedded initializer addresses.
 - [A timed loop guard could skip Linux work](lessons/timed-loop-truncation.md) — Termination within a time slice does not establish completion of a Linux traversal.
-- [An unresolved call placeholder executed as a self-call](lessons/unresolved-call-placeholder.md) — Deferred iterator records had no executing target; constant-return repair was withdrawn.
+- [An unresolved call placeholder executed as a self-call](lessons/unresolved-call-placeholder.md) — Deferred relocation records described missing bindings; a placeholder later executed as a self-call and a constant-return repair was withdrawn.
 - [A sentinel-loop countdown overwrote the lookup result](lessons/sentinel-loop-result-clobber.md) — Stale byte layout and a shared result register broke a counted lookup.
 - [Changing the loop API did not establish the length bound](lessons/loop-api-without-length-bound.md) — Callback syntax left canonical memset with an unconstrained length.
 - [Moving the verifier frontier did not compile Linux](lessons/successor-verifier-frontier.md) — The execve successor accumulated bytecode repairs and verifier changes without passing BusyBox.
@@ -464,7 +464,7 @@ The [syscall and owners review](history/2026-10-10-lessons-syscall-owners-follow
 - [Enabling interrupts exposed inherited timer state](lessons/inherited-interrupt-handoff.md) — A new root can publish successfully while its interrupt handlers and inherited hardware state are not ready.
 - [Cold CPU entry was invoked on CPUs already online](lessons/cold-entry-on-online-cpu.md) — A cold boot routine’s calling arguments and lifecycle assumptions cannot be replaced with zero defaults or replayed onto an already initialized CPU.
 - [Moving JIT bytes missed the tail-call dependencies](lessons/jit-tailcall-dependency-closure.md) — Unrecorded program-array and counter addresses caused a placement panic.
-- [Donor publication did not establish a zero-C kernel](lessons/zero-c-donor-handoff.md) — Root publication and bounded continuation left hardware and compiler dependencies open.
+- [Donor publication did not establish a zero-C kernel](lessons/zero-c-donor-handoff.md) — Compiler artifacts, root publication and bounded continuation did not establish BusyBox or a complete compiled kernel.
 - [Native imports made compilation appear closure-complete](lessons/native-imports.md) — Registered native callees and D_L accounting measured a transitional route rather than an eBPF kernel.
 - [Linker addresses were mistaken for allocated storage](lessons/linker-address-versus-storage.md) — Scalar address binding cleared resolution without granting memory authority.
 - [Resolved component call contracts](lessons/component-call-contract-loss.md) — Preserve target identity and checked boundaries through later dispatch, binding and linkage repair.
@@ -680,7 +680,7 @@ The [syscall and owners review](history/2026-10-10-lessons-syscall-owners-follow
 - [A -524 test-run return was not execution](lessons/test-run-not-execution.md) — Stock admission and unsupported syscall test-run needed separate results, including the register-alternative control.
 - [Admitted objects were offered to a guest without composition devices](lessons/composition-prerequisites.md) — An admission image may lack the runtime needed to invoke its objects.
 - [Synthetic probes were counted as source admission](lessons/source-less-admissions.md) — Specialized or empty entries did not establish the original function body.
-- [The verifier checked a different program from the one executed](lessons/verified-executed-program-divergence.md) — Substituted pointer values and missing calls invalidated the successor’s claimed verifier progress.
+- [The verifier checked a different program from the one executed](lessons/verified-executed-program-divergence.md) — Substituted loads/calls and restored terminal backedges did not establish the real repeated-source contract.
 - [Different cohorts and recipes were compared as one compiler delta](lessons/measurement-identity-drift.md) — Changing inputs, source selection or execution windows invalidated causal gains.
 - [An unchanged pass still changed the compilation input](lessons/noop-bitcode-roundtrip.md) — Preserve the original bitcode input when a pass makes no change, and isolate serialization effects.
 - [Repeated call sites were counted as one imported target](lessons/call-sites-versus-distinct-targets.md) — Import-set deduplication lost emitted site multiplicity.
@@ -959,7 +959,7 @@ The [syscall and owners review](history/2026-10-10-lessons-syscall-owners-follow
 - [The parent branch name was not the kernel submodule's ref](lessons/submodule-upstream-ref.md) — Publishing the pinned kernel required its existing upstream rather than the parent's branch name.
 - [Existing component interfaces were mistaken for the research gap](lessons/novelty-from-interface-or-execution-format.md) — A typed component interface or a change of execution format does not establish a new live operating-system replacement result.
 - [Project prompts stopped already-authorized implementation](lessons/artificial-authorization-stops.md) — A prompt or skill can impose coordinator-only roles, repeated preflights or blanket dirty-tree stops after the operator has authorized useful work.
-- [Supervisor activity and retry timing did not track real work](lessons/automation-activity-and-retry.md) — A supervisor can launch competing work from stale process evidence or postpone an authorized continuation because its retry clock starts at the wrong event.
+- [Supervisor activity and retry timing did not track real work](lessons/automation-activity-and-retry.md) — Stale process evidence, threshold equality and an observation-based retry clock could obstruct authorized continuation.
 - [Archiving a document removed a live orchestration input](lessons/cleanup-external-document-consumers.md) — Document cleanup can break a tool that still expects a canonical path.
 - [Regenerating a shared index removed concurrent lessons](lessons/shared-document-rewrite-lost-entries.md) — A stale scratch catalog erased another lane’s index entries despite retaining the lesson files.
 - [Pilots and documents displaced the whole-image compiler](lessons/whole-image-course-correction.md) — Local closures and extensive design work provided little whole-kernel progress.
