@@ -1,0 +1,23 @@
+# Direct service lookup missed continuation work behind opaque calls
+
+Omitting continuation state because an entry does not directly call a checkpoint service is unsafe when a helper, native import, tail call or unavailable subprogram can reach that service. The visible call targets do not describe the complete effects of an opaque callee.
+
+## What happened
+
+On 2026-10-05 kernel 10b4ce6ca selected continuation support at publication by recognizing the two direct service addresses. [7ac5293e5](https://github.com/eunomia-bpf/ebpfos-linux/commit/7ac5293e5cd5b825ae5cfd32c5fb911461364761) replaced that scan: opaque helpers/kfuncs, tail calls and missing subprogram bodies retained a scope, while available BPF subprograms were inspected. The retained S report records a native-wrapped checkpoint regression completing 38 logical calls in 76 JIT entries, alongside 38/114 for direct continuations, on Linux 7.1.8 #43 / LLVM 18.1.3 in four-vCPU KVM. All 12 fixture objects loaded; 262,144 parallel calls and drain/rebind/rollback controls passed. Raw: `results/s-select-step-scope-20261005/{final-b,final-d}/`. The record establishes the corrected path; it does not report a separately executed failing old wrapped-call path. The same-image 20.146→18.058 ns entry measurement is the combined scope optimization, not the incremental effect of the conservative fix. BusyBox running-count gain was zero. [Whole S report at the retained snapshot](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/s-composed-perf/README.md#select-continuation-support-at-publication-2026-10-05).
+
+## Root cause
+
+The original implementation resolved direct kfunc addresses and searched available BPF bodies. Inference from the patch: recognizing known service addresses was treated as an exhaustive effect analysis even though native callees and tail-call destinations lay outside the inspected graph. Stock admission of each program did not establish that the surrounding runtime had installed its continuation state. [Whole S report at the retained snapshot](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/s-composed-perf/README.md#select-continuation-support-at-publication-2026-10-05).
+
+## Options and trade-offs
+
+Always retaining a scope is conservative and adds setup/cleanup cost even to entries without continuation work. Recognizing only two addresses reduces that cost but misses wrapped effects. Conservatively retaining scopes at opaque boundaries costs runtime work while preserving the tested source progress, CPU placement and cleanup; inspecting available compiled bodies can omit unnecessary state. Exact complete effect summaries require more compiler effort and must remain valid across replacement. None of these choices justifies changing stock verifier rules. Today's all-compiled runtime must account for the complete callable closure and live state; the retired native helper/lease route is not an implementation to restore. The reported timing gain does not establish whole-kernel performance. [Whole S report at the retained snapshot](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/s-composed-perf/README.md#select-continuation-support-at-publication-2026-10-05).
+
+## Decision and rule location
+
+The transitional selector kept continuation scopes for unresolved or opaque calls, and that native mechanism was subsequently removed. [Design Execution, Compilation and Safety](../design.md) now owns complete compiled dependencies and faithful continuation state; [AGENTS.md](../../AGENTS.md) owns unchanged stock verification and honest bounded claims. General compiled continuation/context preservation remains open. [Live-resource transport](continuation-live-resource-transport.md) describes the separate obligation to preserve the resources inside that scope. [Whole S report at the retained snapshot](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/s-composed-perf/README.md#select-continuation-support-at-publication-2026-10-05).
+
+## Notice it early
+
+Put a checkpoint behind a subprogram and an opaque wrapper, alongside a service-free control. Check logical calls separately from JIT re-entries, restored values, CPU placement and final active references. Treat unavailable bodies and changing call targets as missing effect knowledge rather than evidence that no scope is needed. [Whole S report at the retained snapshot](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/s-composed-perf/README.md#select-continuation-support-at-publication-2026-10-05).

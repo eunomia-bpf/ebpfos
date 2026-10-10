@@ -54,6 +54,7 @@ The [delay and permission review](history/2026-10-10-lessons-delay-and-permissio
 - [Operator precedence made a register guard reject every normal opcode](lessons/generated-guard-precedence.md) — A generated predicate can look like a list of valid opcode cases while its final condition applies to only the last case.
 - [Component boundaries were mistaken for loaded BPF subprogram boundaries](lessons/loaded-subprogram-partition.md) — The stock verifier sees subprograms formed by actual pseudo-call targets after relocation, not the project’s component layout.
 - [A loop cut did not establish transport of its live resources](lessons/continuation-live-resource-transport.md) — A continuation boundary must preserve every live reference, mapping, early exit and ordered effect.
+- [Direct service lookup missed continuation work behind opaque calls](lessons/opaque-calls-continuation-scope.md) — A scan for two direct checkpoint services missed effects behind opaque wrappers; unknown callees retained their scopes.
 - [Freelist storage overwrote a constructed slab payload](lessons/slab-constructor-freelist-storage.md) — Allocator bookkeeping and the object constructor can write the same storage.
 - [Rebasing a frozen initializer could overwrite live state](lessons/frozen-initializer-runtime-state.md) — A rebuilt code or data layout invalidates embedded initializer addresses.
 - [A timed loop guard could skip Linux work](lessons/timed-loop-truncation.md) — Termination within a time slice does not establish completion of a Linux traversal.
@@ -705,6 +706,7 @@ The [delay and permission review](history/2026-10-10-lessons-delay-and-permissio
 - [Host builds concealed unavailable freestanding library calls](lessons/freestanding-link-dependencies.md) — A loader compiled against host libc can pass while the actual static boot-stage link fails.
 - [A libbpf C initializer failed the strict C++ build](lessons/libbpf-options-cxx-initialization.md) — Partial options initialization stopped the host harness before KVM, while explicit zero initialization preserved the API defaults.
 - [The first map was not the arena map](lessons/map-role-versus-position.md) — Multi-map requests exposed a positional loader assumption.
+- [An error-valued map BTF record crashed publication](lessons/error-valued-map-btf-record.md) — An unrelated scalar map carried ERR_PTR(-EINVAL); a NULL-only metadata guard crashed after stock admission.
 - [Recorded arena aliases were absent from the page tables](lessons/arena-aliases-missing-page-tables.md) — The generated successor halted on addresses described but never mapped.
 - [Canonical inputs disappeared from /tmp](lessons/canonical-inputs-tmp.md) — Lost exact IR and traces prevented comparable reruns.
 - [Concurrent builds changed the artifacts a round was using](lessons/shared-build-output-races.md) — Shared library/image outputs raced and resume overwrote an initial failure log.
