@@ -1,0 +1,17 @@
+member,line_in_preview,record,key,value
+u-nullable-store-20261010/kernel-build.log,94795,observation,text,500 | st  a301t | i#cd _e_failnwaey s___ianclqiunier ecsl(a.s.s._)# #        _n_a_maec#q#u_itr ecsl_acstsx__#l#o_cnak(m_e_#V#A__cAoRnGsSt__r)
+u-nullable-store-20261010/kernel-build.log,419874,observation,text,294 | sta  t301i | c# d_e_failnwea y_s__aicnqluiinree sc(l.a.s.s)_ #        #___naacmqeu#i#r_ets _ccltaxs_sl_o#c#k_(n_a_mVeA#_#AeRxGtS#_#__)c
+u-nullable-store-20261010/kernel-build.log,448990,observation,text,"sta   t25i | c# d_e_failnwea y_s__CiOnNlCiAnTe( ac,l abs)s _a# ##_#n abm"
+u-nullable-store-20261010/kernel-build.log,543938,observation,text,500 | st  a168t | i#c  d_e_failnwea y_s__aicnqluiinree sc_lcatsxs__l#o#c_kn(a.m.e.#)# __t_ cctlxa_sbst_f#_#a_cnqaumier#e#s_(c_o_nVsAt_rAuRcGtSo_r_()_
+u-nullable-store-20261010/kernel-build.log,550992,observation,text,/workspaces/repository/kernel/kernel/bpf/verifier.c:6648:13: error: no member named 'off' in 'struct bpf_reg_state'
+u-nullable-store-20261010/kernel-build.log,551028,observation,text,43 warnings and 1 error generated.
+u-nullable-store-20261010/kernel-build.log,551029,observation,text,make[5]: *** [/workspaces/repository/kernel/scripts/Makefile.build:289: kernel/bpf/verifier.o] Error 1
+u-nullable-store-20261010/kernel-build.log,551030,observation,text,make[4]: *** [/workspaces/repository/kernel/scripts/Makefile.build:548: kernel/bpf] Error 2
+u-nullable-store-20261010/kernel-build.log,571310,observation,text,make[3]: *** [/workspaces/repository/kernel/scripts/Makefile.build:548: kernel] Error 2
+u-nullable-store-20261010/kernel-build.log,595517,observation,text,294 | st  a168t | i#c  d_e_failnwea y_s__aicnqluiinree sc_lcatsxs__l#o#c_kn(a.m.e.#)# __t_ cctlxa_sbst_f#_#a_cnqaumiere#s#(e_x_tV#A#__AcRoGnSs_t_r)u
+u-nullable-store-20261010/kernel-build.log,606540,observation,text,make[2]: *** [/workspaces/repository/kernel/Makefile:2165: .] Error 2
+u-nullable-store-20261010/kernel-build.log,606541,observation,text,make[1]: *** [/workspaces/repository/kernel/Makefile:248: __sub-make] Error 2
+u-nullable-store-20261010/kernel-build.log,606543,observation,text,make: *** [Makefile:248: __sub-make] Error 2
+u-nullable-store-20261010:artifact-counts,0,json,regular_files,6
+u-nullable-store-20261010:artifact-counts,0,json,member_bytes,45742973
+u-nullable-store-20261010:artifact-counts,0,json,extensions..log,6
