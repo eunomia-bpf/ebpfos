@@ -415,6 +415,7 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 - [Repeated call sites were counted as one imported target](lessons/call-sites-versus-distinct-targets.md) — Import-set deduplication lost emitted site multiplicity.
 - [A coverage field rename silently removed valid results](lessons/report-schema-silent-skips.md) — Unsupported report schemas were mistaken for empty coverage.
 - [A partial run overwrote the complete result table](lessons/partial-run-overwrites-complete-report.md) — Historical pass tables concealed loss of the current report's later-stage outcomes.
+- [A link-stage label did not establish compiler emission](lessons/emission-versus-loader-stage-count.md) — Separate compiler output from preparation, relocation and stock-load outcomes.
 - [A report check ran before regeneration](lessons/checking-reports-before-generation.md) — Dependency order and meaningful values mattered beyond byte-identical stale output.
 - [Missing candidate slices looked like a zero-candidate result](lessons/missing-candidate-slice-directory.md) — A chained pass looked beside its new report instead of using the original input.
 - [A report comparison used the staging index as its baseline](lessons/git-diff-reference-plane.md) — Staging hid committed drift or produced a false mismatch.
@@ -573,6 +574,7 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 - [Kernel callback signature propagation](lessons/kernel-callback-signature.md) — Update every implementation and forwarding caller before measuring a coherent build.
 - [A frozen compiler build omitted headers and flattened their paths](lessons/frozen-compiler-header-layout.md) — Cold builds and poisoned reused directories exposed missing dependencies and include precedence.
 - [A retained encoder loaded an older shared library](lessons/frozen-tool-shared-library-drift.md) — The executable alone did not retain the patched BTF encoder implementation.
+- [A patch command skipped the ignored private source tree](lessons/patch-ignored-source-snapshot.md) — Successful invocation did not modify the encoder or kernel fixture source.
 - [The persistent vmlinux no longer matched the saved image](lessons/changed-vmlinux.md) — A changed ELF could not redefine the canonical function denominator.
 - [One process OOM killed the whole Workspace](lessons/workspace-group-oom.md) — cgroup group-kill policy enlarged the impact of competing compiler jobs.
 - [A guest memory panic did not increment the host OOM counter](lessons/guest-memory-without-host-oom.md) — QEMU returned zero after incomplete stock output and a guest memory deadlock; host counters stayed unchanged.
@@ -616,6 +618,7 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 - [A clean Git status produced an empty report file](lessons/clean-status-empty-file.md) — The report required content where file existence was the valid condition.
 - [Parsing the guest Makefile eagerly queried source Git](lessons/eager-make-guest-identity.md) — A deferred variable avoided identity lookup until the value was actually needed.
 - [A PTY put the VM launcher into a stopped process group](lessons/pty-background-guest-launch.md) — The timeout expired without guest execution because QEMU inherited a controlling terminal.
+- [A queued experiment worker vanished without an exit record](lessons/unrecorded-orchestrator-termination.md) — Durable phase outcomes enabled bounded resume without inventing a stopping cause.
 - [The guest root did not provide a writable mountpoint parent](lessons/guest-mountpoint-parent.md) — The portal preflight failed before either controller when it tried to create a directory under /mnt.
 - [A raw BTF fixture did not tell libbpf its pointer width](lessons/raw-btf-pointer-width-inference.md) — A custom integer name left architecture inference unknown despite a 64-bit host.
 - [An L1 image from another configuration had different source layouts](lessons/configured-btf-layout-cohort.md) — Reusing a NET-enabled build for NET-disabled canonical IR produced missing field descriptions.
