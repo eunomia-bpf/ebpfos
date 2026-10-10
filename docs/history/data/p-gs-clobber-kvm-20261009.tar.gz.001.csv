@@ -152,3 +152,5 @@ p-gs-clobber-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..o,2
 p-gs-clobber-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..json,2
 p-gs-clobber-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..bc,3
 p-gs-clobber-kvm-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,2
+p-gs-clobber-kvm-20261009.tar.gz,0,retention,freed_allocated_bytes,81920
+p-gs-clobber-kvm-20261009.tar.gz,0,retention,deleted_after_pushed_commit,fdbe35d46f0c6ec5d7e0ab7eb5fcbd9a630c8e47

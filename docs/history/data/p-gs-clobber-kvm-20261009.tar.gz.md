@@ -9,3 +9,6 @@ The CSV preserves compilation/lifting/code-generation, native, admission and gue
 CSV: [p-gs-clobber-kvm-20261009.tar.gz.001.csv](p-gs-clobber-kvm-20261009.tar.gz.001.csv).
 
 The published extraction streams selected logs in full, retains source coordinates and repetition counts, and stores structured fields alongside artifact diagnostics. Identical repetitions are aggregated; their order is not retained. Images, IR, BTF and objects were not copied. Missing observations remain missing. No whole-kernel boot, universal interleaving or equivalence proof is established.
+## Retention
+
+Raw removed after this analysis and its CSV were pushed (commit `fdbe35d4`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
