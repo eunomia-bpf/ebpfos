@@ -58,6 +58,8 @@ A broad prototype can teach an important semantic fact but takes effort and may 
 
 ## Notice it early
 
+The 2026-10-10 [9243eb55](https://github.com/eunomia-bpf/ebpfos/commit/9243eb55) scoped `hrtimer_bases_first` candidate targeted an actual core loop rejection with no recorded blocking dependencies. Nevertheless, both faithful count/scan variants still fail unchanged stock budgets and neither executes. [Analysis/CSV](../../experiments/u-imports/bit-iteration-20261010.md), raw `results/u-bit-iteration-20261010.tar.gz`, retain all four baseline/candidate loads, saturated-log errnos and terminal diagnostics. Removing the product candidate avoids maintaining a zero-admission rule; [the final range lesson](population-count-range-reformation.md) owns the distinct optimized-code mechanism. Selecting a relevant row helps prioritize work but does not predict a successful repair.
+
 List functions that would become admissible if this rule alone succeeded. If the list is empty, classify the work as a deciding semantic control or choose the actual first barrier.
 
 ## Related lessons

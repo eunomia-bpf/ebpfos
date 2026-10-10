@@ -22,6 +22,8 @@ units, objects and KVM logs; its adjacent CSV retains the exact failures.
 
 ## Root cause
 
+The 2026-10-10 [9243eb55](https://github.com/eunomia-bpf/ebpfos/commit/9243eb55) timer candidate's distinct [final count-range and proof-budget failure](population-count-range-reformation.md) now has its own file. The historical unsupported backend operations above remain separate from successful emission that still fails stock admission. The full optimized recipe, actual ENOSPC loads and discarded candidate are retained; no source execution or whole-image gain is credited.
+
 The records identify unsupported selected bit-count operations and stale rule precedence. Inference: checking transformed IR or a short native fixture without the complete optimization/codegen order missed the final target operation.
 
 ## Options and trade-offs
@@ -35,3 +37,7 @@ The BSR rule used portable arithmetic; the historical TZCNT row selected its rev
 ## Notice it early
 
 Test zero, top bits and tied outputs, then inspect IR after the entire optimization order and run real target codegen. Check the selected rule and CPU interpretation, not only the mnemonic or an intermediate IR expression.
+
+## Related lessons
+
+[Count-range reformation](population-count-range-reformation.md), [zero-gain probes](zero-gain-probes.md), [configured machine features](configured-machine-features.md), [opcode coverage](fixed-register-operand-coverage.md), [log capacity](px2-verifier-log-capacity.md).

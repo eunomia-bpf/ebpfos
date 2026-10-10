@@ -37,4 +37,6 @@ Test a padded or mixed record with a non-power-of-two stride, then choose a larg
 
 ## Related lessons
 
+The callback/effect recurrence is dated 2026-10-10, [216097f8](https://github.com/eunomia-bpf/ebpfos/commit/216097f8). The shared field-position proof protects both indirect target projection and write exclusions; no source instructions change. Retaining unresolved wide indices costs static coverage while preserving Linux's actual modular field address. The paired host controls establish a correctness repair, not allocation extent, closed APIC/clock targets, KVM execution or a WK gain. Exact constants and bounded/signed no-wrap cases retain their existing native-view/span obligations.
+
 [Nested modular addresses](nested-table-modular-addresses.md), [live mutable loads](mutable-table-loads-stay-live.md), [complete constant-address chains](constant-storage-address-chains.md).
