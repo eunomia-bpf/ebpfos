@@ -1,0 +1,136 @@
+# Problems before October 2026
+
+First commit (2026-06-12) through 2026-09-30: pathname selection, manual replacement experiments, and the successor/compiler study. Each line links evidence, root cause, design trade-offs, the current rule and early detection. Dates identify the first relevant retained report or commit; untimed records within a day are grouped rather than assigned invented timestamps. **Fixed** means repaired only in the recorded scope. **Retired** means removed from the architecture; **open** marks a remaining obligation or unresolved historical diagnosis. Current status is an inference from [design.md](../design.md) and [implementation.md](../implementation.md), not a new execution result. Historical modified-kernel and hand-written-provider successes supply no stock, closure-complete compilation credit.
+
+Source records: [June–September phases](2026-06-to-09-phases.md), [successor retrospective](successor-retrospective.md), [runtime experiments](runtime-before-end-state/), [zero-C architecture and core design study](before-end-state/), and [the operator’s words](../user-instruction.md). Historical design snapshots: [August 1](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/design.md), [August 15](https://github.com/eunomia-bpf/ebpfos/blob/cc08ab0/docs/design.md), [September 30](https://github.com/eunomia-bpf/ebpfos/blob/e40a3a1/docs/design.md). Full commit bodies and archived experiment reports are cited by the individual lessons; all lessons also appear in [the grouped index](../lessons.md). Commit dates are UTC; artifact directory names alone do not date an experiment.
+
+- **06-12:** [Path selection was not implementation ownership](../lessons/namei-ownership-boundary.md) — Retired; selection did not transfer implementation ownership.
+- **06-13:** [The chosen attach API enabled undefined policy composition](../lessons/attach-api-implicit-policy-composition.md) — Fixed in the recorded scope.
+- **06-13:** [A clean Git status produced an empty report file](../lessons/clean-status-empty-file.md) — Fixed in the recorded scope.
+- **06-13:** [A workspace bind mount concealed missing image inputs](../lessons/container-bind-mount-hidden-inputs.md) — Fixed in the recorded scope.
+- **06-13:** [Interrupted or interleaved serial output changed verdict accounting](../lessons/guest-output-attribution.md) — Fixed in the recorded scope.
+- **06-13:** [An interrupted incremental build left unusable kernel products](../lessons/interrupted-build-intermediates.md) — Fixed in the recorded scope.
+- **06-15:** [A quantile of batch averages was called syscall tail latency](../lessons/batch-quantiles-versus-call-latency.md) — Batch-mean scope corrected; individual syscall tails were not measured.
+- **06-15:** [A basename or broad parent rule selected the wrong sibling](../lessons/path-selection-key-scope.md) — Fixed in the recorded scope.
+- **06-15:** [Several policy objects did not establish a need for programmable selection](../lessons/policy-count-without-algorithmic-necessity.md) — Necessity claim withheld; the old selection route was retired.
+- **06-15:** [A PASS fast path made real redirects slower](../lessons/rcu-pass-fastpath-redirect-regression.md) — Both proposed optimizations withdrawn after negative redirect measurements.
+- **06-15:** [An installed tool lacked the required checkpoint feature](../lessons/tool-presence-without-required-feature.md) — Feature observation repaired; original checkpoint unavailable, route retired.
+- **06-15:** [Dirty status did not preserve an experimental implementation](../lessons/unrecorded-experiment-patch.md) — Exact dirty patch remains unavailable; historical experiment cannot be reproduced exactly.
+- **07-25:** [Archiving a document removed a live orchestration input](../lessons/cleanup-external-document-consumers.md) — Fixed in the recorded scope.
+- **07-25:** [Checks without a safety property obstructed delivery](../lessons/unnecessary-admission-gates.md) — Removed; retain checks for real safety properties or observed bugs.
+- **07-27:** [Coarse CPU ticks and pending releases mismeasured daemon work](../lessons/daemon-resource-window.md) — Fixed in the recorded scope.
+- **07-27:** [Parsing the guest Makefile eagerly queried source Git](../lessons/eager-make-guest-identity.md) — Fixed in the recorded scope.
+- **07-27:** [Call-shape and noisy timings did not establish product speed](../lessons/performance-attribution.md) — Invalid comparisons withheld; faithful native performance remains **open**.
+- **07-27:** [Pretty-printed JSON objects violated the line-record format](../lessons/pretty-json-in-jsonl.md) — Fixed in the recorded scope.
+- **07-27:** [A regular-file mknod reached FUSE create rather than mknod](../lessons/regular-file-create-callback.md) — Fixed in the recorded scope.
+- **07-28:** [A context field address was not an allowed map-key pointer](../lessons/context-field-as-helper-key.md) — Fixed in the recorded scope.
+- **07-28:** [A passing unchanged-mapping test missed DMTCP’s restart scan bug](../lessons/dmtcp-restart-buffer-scan.md) — Fixed in the recorded scope.
+- **07-28:** [Different cohorts and recipes were compared as one compiler delta](../lessons/measurement-identity-drift.md) — Fixed in the recorded scope.
+- **07-28:** [Nginx’s default worker owner did not fit the mapped guest filesystem](../lessons/nginx-mapped-guest-ownership.md) — Fixed in the recorded scope.
+- **07-28:** [The guest PATH selected a wrapper instead of the tested executable](../lessons/runtime-path-resolved-wrapper.md) — Fixed in the recorded scope.
+- **07-28:** [An unused post-destroy lookup had disabled the baseline’s normal cache](../lessons/sandboxfs-baseline-cache-ttl.md) — Fixed in the recorded scope.
+- **07-28:** [Source inventories did not establish exclusive ownership](../lessons/source-census-authority.md) — Recorded inventory errors repaired; complete source ownership inference remains **open**.
+- **07-28:** [Relative artifact paths changed meaning inside workload children](../lessons/workload-artifact-path-bases.md) — Fixed in the recorded scope.
+- **07-28:** [An adapter or fixture failure was not an application result](../lessons/workload-oracle-boundaries.md) — Fixed in the recorded scope.
+- **07-29:** [Root reads did not test ConfigMap’s permission behavior](../lessons/configmap-consumer-credentials.md) — Fixed in the recorded scope.
+- **07-29:** [The oracle parser required a JUnit attribute pytest did not emit](../lessons/optional-junit-file-attribute.md) — Fixed in the recorded scope.
+- **07-29:** [Readdir policy invocations exceeded the names returned](../lessons/readdir-candidate-retries.md) — Fixed in the recorded scope.
+- **07-29:** [The collector looked for direct boot observations at nested depth](../lessons/readdir-observation-depth.md) — Fixed in the recorded scope.
+- **07-29:** [Skipping a test suite did not make its unreadable fixtures disposable](../lessons/spindle-write-only-fixtures.md) — Fixed in the recorded scope.
+- **07-30:** [Delaying affinity verification did not repair malformed QMP requests](../lessons/vcpu-affinity-control.md) — Fixed in the recorded scope.
+- **07-31:** [Concurrent lookup did not demonstrate survival of an old borrowed path](../lessons/borrowed-target-overlap-oracle.md) — Oracle repaired in scope; the full sanitizer matrix remained negative.
+- **07-31:** [A PTY put the VM launcher into a stopped process group](../lessons/pty-background-guest-launch.md) — Fixed in the recorded scope.
+- **07-31:** [A clean workload oracle coexisted with unresolved sanitizer races](../lessons/sanitizer-window-versus-report-attribution.md) — **Open historical diagnosis**; strict-KCSAN races unresolved, route retired.
+- **07-31:** [The analyzer required states the workload never forced readers to see](../lessons/scheduled-state-coverage.md) — Fixed in the recorded scope.
+- **07-31:** [BTF did not imply an fexit attachment site existed](../lessons/tracing-btf-without-ftrace-site.md) — Fixed in the recorded scope.
+- **07-31:** [A faster workload overwhelmed its complete-history capture](../lessons/unbounded-evidence-capture.md) — Fixed in the recorded scope.
+- **08-01:** [Inherited execution did not make the child the policy owner](../lessons/cgroup-registration-owner-order.md) — Fixed in the recorded scope.
+- **08-01:** [Recording teardown did not establish when it happened](../lessons/continuation-teardown-event-order.md) — Fixed in the recorded scope.
+- **08-01:** [Internal device numbers did not match the userspace map-key ABI](../lessons/device-number-abi-encoding.md) — Fixed in the recorded scope.
+- **08-01:** [The guest root did not provide a writable mountpoint parent](../lessons/guest-mountpoint-parent.md) — Fixed in the recorded scope.
+- **08-02:** [A missing preload library did not identify the plugin doing translation](../lessons/dmtcp-internal-plugin-activation.md) — Fixed in the recorded scope.
+- **08-02:** [DMTCP private state could not use the host-shared result filesystem](../lessons/dmtcp-shared-result-mapping.md) — Fixed in the recorded scope.
+- **08-02:** [A remaining process-group member did not establish a live Spindle process](../lessons/process-group-zombie-completion.md) — Fixed in the recorded scope.
+- **08-07:** [The FUSE baseline cached more than the focal policy objects](../lessons/fuse-cache-scope-confound.md) — Performance credit withdrawn; matched cache scope required.
+- **08-07:** [An invalidation reply did not establish pathname withdrawal](../lessons/fuse-invalidation-visible-state.md) — Fixed in the recorded scope.
+- **08-08:** [An ext4 mount could still have memory-backed or shared-host storage](../lessons/benchmark-storage-backing.md) — Backing ambiguity identified; mount type alone supplied no performance control.
+- **08-08:** [A fresh ext4 filesystem was not an empty directory](../lessons/ext4-lost-found-cleanup.md) — Fixed in the recorded scope.
+- **08-08:** [Unmount success was rejected by the wrong mountpoint exit code](../lessons/mountpoint-exit-status-contract.md) — Fixed in the recorded scope.
+- **08-15:** [Catch-up reported success without replaying work](../lessons/catchup-success-without-progress.md) — No-progress contract repaired in the historical streaming provider.
+- **08-15:** [File-byte continuity did not establish complete file semantics](../lessons/file-byte-contract-metadata.md) — Narrow contract declared; complete compiled Linux file semantics remain **open**.
+- **08-15:** [A prefix of the final file could still be a stale read](../lessons/final-prefix-stale-read.md) — Oracle design corrected; no observed corrupted read was claimed.
+- **08-15:** [Redirecting methods did not transfer a live object](../lessons/live-object-ownership.md) — Manual takeover retired; compiled object ownership and retirement remain **open**.
+- **08-15:** [A file mapping did not freeze the ELF bytes being validated](../lessons/loader-input-snapshot.md) — Fixed in the recorded scope.
+- **08-15:** [Existing component interfaces were mistaken for the research gap](../lessons/novelty-from-interface-or-execution-format.md) — Claim boundary corrected; surveys supplied no completed compiler/runtime result.
+- **08-15:** [A runtime checksum was not an independent mutation witness](../lessons/self-reported-forensic-witness.md) — Observation design corrected; review was not an executed mutation experiment.
+- **08-15:** [Several writers shared one serialized open file description](../lessons/shared-ofd-false-concurrency.md) — Fixed in the recorded scope.
+- **08-15:** [Tracing and ops-table hooks were not a general replacement runtime](../lessons/substitution-hooks.md) — Native hook route retired; compiled replacement remains **open**.
+- **08-15:** [Tracer arrival order did not define syscall real-time order](../lessons/tracer-arrival-versus-real-time.md) — Oracle ordering corrected in design; traced scope remained bounded.
+- **08-16:** [Supervisor activity and retry timing did not track real work](../lessons/automation-activity-and-retry.md) — Fixed in the recorded scope.
+- **08-17:** [An oracle required initial values after the protocol had advanced](../lessons/protocol-oracle-phase-state.md) — Fixed in the recorded scope.
+- **08-18:** [Read calls advanced the call sequence without changing file state](../lessons/call-sequence-state-frontier.md) — Fixed in the recorded scope.
+- **08-18:** [Reader failure after writer commit could invite a duplicate append](../lessons/committed-writer-reader-recovery.md) — Fixed in the recorded scope.
+- **08-18:** [Closing descriptors did not reclaim BPF objects immediately](../lessons/deferred-bpf-object-destruction.md) — Eventual-destruction oracle repaired; synchronous reclamation not claimed.
+- **08-18:** [Generated dependency files retained the old workspace path](../lessons/dependency-files-old-workspace.md) — Fixed in the recorded scope.
+- **08-18:** [Unregistering callbacks did not retire every code reference](../lessons/effect-ledger-retirement.md) — Historical drains were scoped; complete compiled retirement remains **open**.
+- **08-18:** [A two-digit writer label violated the workload’s fixed record format](../lessons/fixed-width-workload-records.md) — Fixed in the recorded scope.
+- **08-18:** [An earlier root build left generated files unwritable](../lessons/generated-build-file-ownership.md) — Fixed in the recorded scope.
+- **08-18:** [Separate route updates exposed a mixed provider graph](../lessons/graph-publication-atomicity.md) — Historical graph publication repaired; compiled coherent replacement remains **open**.
+- **08-20:** [A finite model was not a compiled switching proof](../lessons/switching-proof-scope.md) — Bounded claims corrected; general compiled switching proof remains **open**.
+- **08-21:** [A copied ABI constant drifted from its wire header](../lessons/duplicated-wire-abi-identity.md) — Fixed in the recorded scope.
+- **08-21:** [Simultaneous source and target maps exhausted the guest](../lessons/migration-peak-residency.md) — Fixed in the recorded scope.
+- **08-21:** [Moving the verifier frontier did not compile Linux](../lessons/successor-verifier-frontier.md) — Private engine retired; complete faithful stock admission remains **open**.
+- **08-21:** [Donor publication did not establish a zero-C kernel](../lessons/zero-c-donor-handoff.md) — Donor route retired; compiled kernel bootstrap and execution remain **open**.
+- **08-31:** [Bounded lowering truncated valid Linux I/O](../lessons/loop-caps-short-io.md) — Larger quantum repaired one range; full source progress remains **open**.
+- **09-08:** [Project prompts stopped already-authorized implementation](../lessons/artificial-authorization-stops.md) — Process repaired; continue already-authorized repository work under AGENTS.md.
+- **09-08:** [Rebasing a frozen initializer could overwrite live state](../lessons/frozen-initializer-runtime-state.md) — Historical rebasing repaired; faithful compiled initialization remains **open**.
+- **09-08:** [Stale purity attributes erased real call effects](../lessons/optimizer-attributes-effects.md) — Fixed in the recorded scope.
+- **09-09:** [Freelist storage overwrote a constructed slab payload](../lessons/slab-constructor-freelist-storage.md) — Historical payload repair recorded; complete compiled allocator bootstrap remains **open**.
+- **09-16:** [A sentinel-loop countdown overwrote the lookup result](../lessons/sentinel-loop-result-clobber.md) — Fixed in the recorded scope.
+- **09-17:** [A copied object's address was not the original Linux address](../lessons/address-representation-substitution.md) — Copy/alias route retired; source addresses and object identity remain **open**.
+- **09-18:** [A numeric counter or free call did not prove lifetime](../lessons/allocation-reference-protocols.md) — Census clarified; actual producer/alias/release protocols remain **open**.
+- **09-18:** [A scalar lookup in tuple keys produced a false negative](../lessons/diagnostic-set-key-shape.md) — Fixed in the recorded scope.
+- **09-18:** [Changing the loop API did not establish the length bound](../lessons/loop-api-without-length-bound.md) — Iterator proposal withheld; faithful dynamic-copy admission remains **open**.
+- **09-18:** [Weak alignment split a full-width per-CPU read](../lessons/source-load-width-and-alignment.md) — Known-alignment emission improved; no SMP or throughput equivalence claimed.
+- **09-18:** [The verifier checked a different program from the one executed](../lessons/verified-executed-program-divergence.md) — Alternate execution route retired; verifier and executor must share the actual program.
+- **09-19:** [Arena acceptance did not prove object memory safety](../lessons/arena-confinement.md) — Arena route retired; real object bounds, type and lifetime remain **open**.
+- **09-19:** [An arena probe cast a map immediate instead of its mapped address](../lessons/arena-probe-address-origin.md) — Fixed in the recorded scope.
+- **09-19:** [Stale BTF IDs could bind the wrong KOperation](../lessons/descriptor-id-drift.md) — Fixed in the recorded scope.
+- **09-19:** [Instruction numbers belonged to different transformed artifacts](../lessons/instruction-coordinate-domains.md) — Fixed in the recorded scope.
+- **09-19:** [Placed JIT instructions also needed matching fault fixups](../lessons/jit-fault-fixup-placement.md) — Fixed in the recorded scope.
+- **09-19:** [JIT return thunks belong to the emitted dependency closure](../lessons/jit-return-thunk-closure.md) — Fixed in the recorded scope.
+- **09-19:** [One LLVM module did not contain every possible callback](../lessons/module-local-callback-closure.md) — Configured callback closure exposed; complete source closure remains **open**.
+- **09-19:** [A probe’s unsequenced counter update changed its branch target](../lessons/probe-backedge-sequencing.md) — Fixed in the recorded scope.
+- **09-19:** [A store-only BPF probe still needed a defined return register](../lessons/probe-defined-return-register.md) — Fixed in the recorded scope.
+- **09-19:** [Regex parsers disagreed about the same LLVM traversal census](../lessons/regex-ir-census.md) — Unstable census figures withdrawn; recognition counts were not admissions.
+- **09-19:** [A -524 test-run return was not execution](../lessons/test-run-not-execution.md) — Execution credit withheld for unsupported -524; load and execution kept separate.
+- **09-19:** [A 32-bit test-run result could not carry a 64-bit sentinel](../lessons/test-run-return-width.md) — 32-bit transport scope established; full sentinel checked through actual storage.
+- **09-19:** [A timed loop guard could skip Linux work](../lessons/timed-loop-truncation.md) — Time-cut shortcut rejected; complete continuation and cleanup remain **open**.
+- **09-20:** [Spills preserved a register class but lost its caller-frame identity](../lessons/caller-frame-origin-through-spills.md) — Bytecode analysis retired; faithful caller/effect preservation remains **open**.
+- **09-20:** [A missing producer write looked like a pointer-verifier failure](../lessons/dropped-out-parameter-effects.md) — Producer diagnosis corrected; faithful full producer closure remains **open**.
+- **09-20:** [Operator precedence made a register guard reject every normal opcode](../lessons/generated-guard-precedence.md) — Fixed in the recorded scope.
+- **09-20:** [Placed code and fault lookup records outlived their retirement check](../lessons/jit-placement-concurrent-lifetime.md) — Fixed in the recorded scope.
+- **09-20:** [Moving JIT bytes missed the tail-call dependencies](../lessons/jit-tailcall-dependency-closure.md) — Fixed in the recorded scope.
+- **09-20:** [The first map was not the arena map](../lessons/map-role-versus-position.md) — Fixed in the recorded scope.
+- **09-20:** [Verbose verifier logs can fail a valid timing load](../lessons/px2-verifier-log-capacity.md) — Fixed in the recorded scope.
+- **09-20:** [A read-only-after-init value still lacked a verifier range](../lessons/ro-after-init-use-contract.md) — Sample value did not establish a bound; faithful source range/initialization remains **open**.
+- **09-20:** [Concurrent Git operations needed explicit-path commits and retries](../lessons/shared-checkout-commits.md) — Explicit-path commits/retries adopted; concurrent ownership remains an operational obligation.
+- **09-20:** [Synthetic probes were counted as source admission](../lessons/source-less-admissions.md) — Synthetic/empty-body credit removed; actual compiled bodies required.
+- **09-21:** [Native call ABIs exceeded BPF registers and return forms](../lessons/bpf-call-abi.md) — Entry adapter repaired one boundary; general faithful call lowering remains **open**.
+- **09-21:** [Cold CPU entry was invoked on CPUs already online](../lessons/cold-entry-on-online-cpu.md) — Historical re-entry repaired; correct compiled bootstrap remains **open**.
+- **09-21:** [New result fields broke formatting and literal-order consumers](../lessons/generated-result-format.md) — Fixed in the recorded scope.
+- **09-21:** [Enabling interrupts exposed inherited timer state](../lessons/inherited-interrupt-handoff.md) — Inherited state exposed; faithful compiled IRQ/device handoff remains **open**.
+- **09-22:** [A loop cut did not establish transport of its live resources](../lessons/continuation-live-resource-transport.md) — Unsupported cuts withdrawn; complete typed continuation transport remains **open**.
+- **09-22:** [Host builds concealed unavailable freestanding library calls](../lessons/freestanding-link-dependencies.md) — Historical link repairs recorded; complete compiled bootstrap closure remains **open**.
+- **09-22:** [Publication success was reported as workload success](../lessons/publication-workload-oracle.md) — False success withdrawn; publication was not workload execution.
+- **09-22:** [Image-wide roles were checked against a different request’s bound](../lessons/resource-bound-scope.md) — Fixed in the recorded scope.
+- **09-22:** [New test definitions appeared after the test runner started](../lessons/tests-after-runner-entry.md) — Fixed in the recorded scope.
+- **09-22:** [A failed state read was replaced with plausible zeros](../lessons/unreadable-state-zero-fill.md) — Fabricated-state fallback rejected; real read failure retained.
+- **09-23:** [Recorded arena aliases were absent from the page tables](../lessons/arena-aliases-missing-page-tables.md) — Fixed in the recorded scope.
+- **09-23:** [Matching roles did not identify the publisher owning live FDs](../lessons/role-identity-not-publisher-ownership.md) — Recorded descriptor-owner lookup repaired; matching roles were insufficient.
+- **09-23:** [Widening an unsigned value lost the intended 32-bit sign](../lessons/signed-width-after-widening.md) — Fixed in the recorded scope.
+- **09-23:** [An unresolved call placeholder executed as a self-call](../lessons/unresolved-call-placeholder.md) — Fixed in the recorded scope.
+- **09-24:** [Component boundaries were mistaken for loaded BPF subprogram boundaries](../lessons/loaded-subprogram-partition.md) — Loaded-call partitions corrected; labels supplied no verifier boundaries.
+- **09-24:** [Dropping malformed records turned missing calls into a success claim](../lessons/malformed-records-erased-obligations.md) — Invalid records retained as failures rather than dropped obligations.
+- **09-29:** [The launch closure exceeded the stock BPF call depth](../lessons/stock-call-depth-versus-generated-depth.md) — Historical bytecode bridge retired; faithful stock-limit call closure remains **open**.
+- **09-29:** [A verifier extension called widening with incompatible frame depths](../lessons/verifier-extension-frame-invariant.md) — Private verifier route retired; no widening/budget extension authorized.
