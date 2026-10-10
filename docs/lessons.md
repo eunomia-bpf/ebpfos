@@ -366,6 +366,9 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Infrastructure
 
+- [Citations remained undefined without a bibliography command](lessons/missing-bibliography-command.md) — A bibliography database does not make citations render by itself.
+- [Fixing the Dockerfile path would have broken its build context](lessons/dockerfile-path-versus-build-context.md) — A Docker build’s Dockerfile location and input context are separate.
+- [The workload command used an unsupported argument format](lessons/unsupported-cli-option-syntax.md) — Similar-looking command-line tools accept different option and list formats.
 - [The booted image lacked tools needed by the guest build](lessons/guest-image-without-build-tools.md) — A guest image that boots and accepts commands can still lack the compiler, build tool or matching headers required by an upstream workload.
 - [Tests inside a container required another container service](lessons/nested-test-service-dependencies.md) — A containerized test suite can depend on the ability to start further service containers.
 - [Mounted test inputs were unreadable by the container user](lessons/mounted-fixture-credentials.md) — A file readable by its host creator may be unreadable inside a container running as another user.
