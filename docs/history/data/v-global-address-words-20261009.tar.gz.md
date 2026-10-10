@@ -1,4 +1,4 @@
-# Global address words: historical checks and retained schema holds
+# Global address words: historical checks and source-defined tables
 
 Raw: `results/v-global-address-words-20261009.tar.gz`.
 [First CSV page](v-global-address-words-20261009.tar.gz.001.csv),
@@ -35,15 +35,24 @@ tagged bases retain exclusions. Global cell loads, barriers and native code
 remain unchanged; merged ODR reads and idempotence are recorded. Host
 regression success does not grant pointer authority or stock admission.
 
+## Table schema recovery
+
+[Named table extract](v-global-address-words-20261009.tar.gz.schema.csv)
+preserves every original table line and the historical consuming source.
+The saved `migrate/rules.tsv` exactly matches Git `e3a8a9736`:
+`gen.c::cardinality` reads owner/pointer/count declarations and separately
+handles `zero owner field` as `GM_ZERO`. Those are historical migration
+ownership facts; no removed route is restored.
+
+The saved `expected-ids.tsv` exactly matches Git `1f8543dc9`. The fixture
+test compares its bytes with `prepare_koperation_inputs` output; that
+producer invokes the image BTF lookup writer. Named pairs are operation /
+fixture-image decimal BTF-function ID, from the fixture's historical
+canonical image. They supply no ID discovery for this run or today's image.
+
 ## Retention
 
-Raw retained for these unresolved table schemas:
-
-- `compiler-source-after/tools/componentizer/migrate/rules.tsv`: no unambiguous named header; positional cells are preserved but column meanings need review.
-- `compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv`: the same named-header limitation; no meaning is inferred from IDs.
-
-Prior reader-v9 text inspection and table-format-v2 extracts preserve source
-coordinates and repeated-line counts, not repetition order. Artifact/ELF
-classifications remain build diagnostics. Earlier bounded-reader history
-remains in Git. Canonical IR/BTF/images, objects and source bytes were not
-copied; this condensation changes no CSV observation or retention hold.
+Both named-header holds are resolved from the consuming source. Raw remains
+until this analysis and every linked CSV page are pushed. Earlier positional
+extracts are unchanged; their preview/repetition limitations remain recorded
+in the CSV. No compiler, guest or image lookup was executed for this recovery.

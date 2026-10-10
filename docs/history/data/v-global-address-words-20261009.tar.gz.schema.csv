@@ -1,0 +1,202 @@
+member,line_in_preview,record,key,value
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/migrate/rules.tsv,0,source_schema,exact_table_source,e3a8a9736:tools/componentizer/migrate/rules.tsv
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/migrate/rules.tsv,1,original,text,"# Owned array cardinality is a semantic ownership fact, not encoded in BTF."
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/migrate/rules.tsv,2,original,text,# owner_type pointer_field scalar_count_field
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/migrate/rules.tsv,3,original,text,pipe_inode_info bufs ring_size
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/migrate/rules.tsv,3,source_defined,record_kind,owned_array_cardinality
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/migrate/rules.tsv,3,source_defined,owner_type,pipe_inode_info
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/migrate/rules.tsv,3,source_defined,pointer_field,bufs
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/migrate/rules.tsv,3,source_defined,scalar_count_field,ring_size
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/migrate/rules.tsv,4,original,text,"# BTF calls private an integer, but pipe_buf_operations can use it as an"
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/migrate/rules.tsv,5,original,text,# opaque pointer. Only the zero-valued anonymous-buffer case is portable.
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/migrate/rules.tsv,6,original,text,zero pipe_buffer private
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/migrate/rules.tsv,6,source_defined,record_kind,zero_only
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/migrate/rules.tsv,6,source_defined,owner_type,pipe_buffer
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/migrate/rules.tsv,6,source_defined,field,private
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/migrate/rules.tsv,6,source_defined,generator_field_kind,GM_ZERO
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,source_schema,exact_table_source,1f8543dc9:tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,1,original,text,xadd64	29746
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,1,source_defined,operation,xadd64
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,1,source_defined,fixture_image_btf_function_id_decimal,29746
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,1,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,2,original,text,atomic64	29723
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,2,source_defined,operation,atomic64
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,2,source_defined,fixture_image_btf_function_id_decimal,29723
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,2,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,3,original,text,atomic32	29722
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,3,source_defined,operation,atomic32
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,3,source_defined,fixture_image_btf_function_id_decimal,29722
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,3,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,4,original,text,bit64	29724
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,4,source_defined,operation,bit64
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,4,source_defined,fixture_image_btf_function_id_decimal,29724
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,4,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,5,original,text,compiler_barrier	29730
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,5,source_defined,operation,compiler_barrier
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,5,source_defined,fixture_image_btf_function_id_decimal,29730
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,5,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,6,original,text,tzcnt64	29745
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,6,source_defined,operation,tzcnt64
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,6,source_defined,fixture_image_btf_function_id_decimal,29745
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,6,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,7,original,text,load32	29734
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,7,source_defined,operation,load32
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,7,source_defined,fixture_image_btf_function_id_decimal,29734
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,7,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,8,original,text,current_task	29732
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,8,source_defined,operation,current_task
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,8,source_defined,fixture_image_btf_function_id_decimal,29732
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,8,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,9,original,text,cmp_mask	29729
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,9,source_defined,operation,cmp_mask
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,9,source_defined,fixture_image_btf_function_id_decimal,29729
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,9,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,10,original,text,pushf64	29738
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,10,source_defined,operation,pushf64
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,10,source_defined,fixture_image_btf_function_id_decimal,29738
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,10,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,11,original,text,cli_save	29727
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,11,source_defined,operation,cli_save
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,11,source_defined,fixture_image_btf_function_id_decimal,29727
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,11,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,12,original,text,popf64_restore	29735
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,12,source_defined,operation,popf64_restore
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,12,source_defined,fixture_image_btf_function_id_decimal,29735
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,12,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,13,original,text,read_cr3	29743
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,13,source_defined,operation,read_cr3
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,13,source_defined,fixture_image_btf_function_id_decimal,29743
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,13,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,14,original,text,read_cr0	29741
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,14,source_defined,operation,read_cr0
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,14,source_defined,fixture_image_btf_function_id_decimal,29741
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,14,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,15,original,text,read_cr2	29742
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,15,source_defined,operation,read_cr2
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,15,source_defined,fixture_image_btf_function_id_decimal,29742
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,15,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,16,original,text,read_cr4	29744
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,16,source_defined,operation,read_cr4
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,16,source_defined,fixture_image_btf_function_id_decimal,29744
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,16,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,17,original,text,rdtsc	29739
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,17,source_defined,operation,rdtsc
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,17,source_defined,fixture_image_btf_function_id_decimal,29739
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,17,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,18,original,text,rdtscp	29740
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,18,source_defined,operation,rdtscp
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,18,source_defined,fixture_image_btf_function_id_decimal,29740
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,18,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,19,original,text,cpuid	29731
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,19,source_defined,operation,cpuid
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,19,source_defined,fixture_image_btf_function_id_decimal,29731
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,19,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,20,original,text,clflush	29725
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,20,source_defined,operation,clflush
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,20,source_defined,fixture_image_btf_function_id_decimal,29725
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,20,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,21,original,text,clflushopt	29726
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,21,source_defined,operation,clflushopt
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,21,source_defined,fixture_image_btf_function_id_decimal,29726
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,21,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,22,original,text,clwb	29728
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,22,source_defined,operation,clwb
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,22,source_defined,fixture_image_btf_function_id_decimal,29728
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,22,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,23,original,text,prefetcht0	29736
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,23,source_defined,operation,prefetcht0
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,23,source_defined,fixture_image_btf_function_id_decimal,29736
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,23,source_defined,scope,historical fixture only; not this run or current image ID discovery
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,24,original,text,prefetchw	29737
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,24,source_defined,operation,prefetchw
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,24,source_defined,fixture_image_btf_function_id_decimal,29737
+v-global-address-words-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,24,source_defined,scope,historical fixture only; not this run or current image ID discovery
+e3a8a9736:tools/componentizer/migrate/gen.c,141,historical_consumer,source_line,static int cardinality(const char *rules)
+e3a8a9736:tools/componentizer/migrate/gen.c,142,historical_consumer,source_line,{
+e3a8a9736:tools/componentizer/migrate/gen.c,143,historical_consumer,source_line,"	FILE *in = fopen(rules, ""r"");"
+e3a8a9736:tools/componentizer/migrate/gen.c,144,historical_consumer,source_line,"	char line[256], object[80], pointer[80], count[80];"
+e3a8a9736:tools/componentizer/migrate/gen.c,145,historical_consumer,source_line,"	unsigned int i, j, k;"
+e3a8a9736:tools/componentizer/migrate/gen.c,146,historical_consumer,source_line,	if (!in) return -errno;
+e3a8a9736:tools/componentizer/migrate/gen.c,147,historical_consumer,source_line,"	while (fgets(line, sizeof(line), in)) {"
+e3a8a9736:tools/componentizer/migrate/gen.c,148,historical_consumer,source_line,		int applied = 0;
+e3a8a9736:tools/componentizer/migrate/gen.c,149,historical_consumer,source_line,"		if (*line == '#' || sscanf(line, ""%79s %79s %79s"", object,"
+e3a8a9736:tools/componentizer/migrate/gen.c,150,historical_consumer,source_line,"						pointer, count) != 3) continue;"
+e3a8a9736:tools/componentizer/migrate/gen.c,151,historical_consumer,source_line,"		if (!strcmp(object, ""zero"")) {"
+e3a8a9736:tools/componentizer/migrate/gen.c,152,historical_consumer,source_line,			for (i = 0; i < nobjects; i++)
+e3a8a9736:tools/componentizer/migrate/gen.c,153,historical_consumer,source_line,"				if (!strcmp(objects[i].name, pointer))"
+e3a8a9736:tools/componentizer/migrate/gen.c,154,historical_consumer,source_line,					for (j = 0; j < objects[i].nfields; j++)
+e3a8a9736:tools/componentizer/migrate/gen.c,155,historical_consumer,source_line,"						if (!strcmp(objects[i].fields[j].name, count)) {"
+e3a8a9736:tools/componentizer/migrate/gen.c,156,historical_consumer,source_line,							objects[i].fields[j].kind = 7;
+e3a8a9736:tools/componentizer/migrate/gen.c,157,historical_consumer,source_line,							applied = 1;
+e3a8a9736:tools/componentizer/migrate/gen.c,158,historical_consumer,source_line,						}
+e3a8a9736:tools/componentizer/migrate/gen.c,159,historical_consumer,source_line,			if (!applied && owned(pointer) >= 0) return -EINVAL;
+e3a8a9736:tools/componentizer/migrate/gen.c,160,historical_consumer,source_line,			continue;
+e3a8a9736:tools/componentizer/migrate/gen.c,161,historical_consumer,source_line,		}
+e3a8a9736:tools/componentizer/migrate/gen.c,162,historical_consumer,source_line,		for (i = 0; i < nobjects; i++) {
+e3a8a9736:tools/componentizer/migrate/gen.c,163,historical_consumer,source_line,"			if (strcmp(objects[i].name, object)) continue;"
+e3a8a9736:tools/componentizer/migrate/gen.c,164,historical_consumer,source_line,			for (j = 0; j < objects[i].nfields; j++) {
+e3a8a9736:tools/componentizer/migrate/gen.c,165,historical_consumer,source_line,				struct field *p = &objects[i].fields[j];
+e3a8a9736:tools/componentizer/migrate/gen.c,166,historical_consumer,source_line,"				if (strcmp(p->name, pointer)) continue;"
+e3a8a9736:tools/componentizer/migrate/gen.c,167,historical_consumer,source_line,				if (p->kind != 1) return -EINVAL;
+e3a8a9736:tools/componentizer/migrate/gen.c,168,historical_consumer,source_line,				applied = 1;
+e3a8a9736:tools/componentizer/migrate/gen.c,169,historical_consumer,source_line,				for (k = 0; k < objects[i].nfields; k++) {
+e3a8a9736:tools/componentizer/migrate/gen.c,170,historical_consumer,source_line,					struct field *c = &objects[i].fields[k];
+e3a8a9736:tools/componentizer/migrate/gen.c,171,historical_consumer,source_line,"					if (!strcmp(c->name, count) && c->kind == 0) {"
+e3a8a9736:tools/componentizer/migrate/gen.c,172,historical_consumer,source_line,						p->count_offset = c->offset;
+e3a8a9736:tools/componentizer/migrate/gen.c,173,historical_consumer,source_line,						p->count_size = c->size;
+e3a8a9736:tools/componentizer/migrate/gen.c,174,historical_consumer,source_line,						p->arena_count_offset = c->offset;
+e3a8a9736:tools/componentizer/migrate/gen.c,175,historical_consumer,source_line,						p->arena_count_size = c->size;
+e3a8a9736:tools/componentizer/migrate/gen.c,176,historical_consumer,source_line,						break;
+e3a8a9736:tools/componentizer/migrate/gen.c,177,historical_consumer,source_line,					}
+e3a8a9736:tools/componentizer/migrate/gen.c,178,historical_consumer,source_line,				}
+e3a8a9736:tools/componentizer/migrate/gen.c,179,historical_consumer,source_line,				if (k == objects[i].nfields) return -EINVAL;
+e3a8a9736:tools/componentizer/migrate/gen.c,180,historical_consumer,source_line,			}
+e3a8a9736:tools/componentizer/migrate/gen.c,181,historical_consumer,source_line,		}
+e3a8a9736:tools/componentizer/migrate/gen.c,182,historical_consumer,source_line,		if (!applied && owned(object) >= 0) return -EINVAL;
+e3a8a9736:tools/componentizer/migrate/gen.c,183,historical_consumer,source_line,	}
+e3a8a9736:tools/componentizer/migrate/gen.c,184,historical_consumer,source_line,	fclose(in);
+e3a8a9736:tools/componentizer/migrate/gen.c,185,historical_consumer,source_line,	return 0;
+1f8543dc9:tools/componentizer/whole_kernel/test_koperation_inputs.py,47,historical_consumer,source_line,            with ids_path.open() as stream:
+1f8543dc9:tools/componentizer/whole_kernel/test_koperation_inputs.py,48,historical_consumer,source_line,"                ids = dict(csv.reader(stream, delimiter=""\t""))"
+1f8543dc9:tools/componentizer/whole_kernel/test_koperation_inputs.py,49,historical_consumer,source_line,"            self.assertIn(""rdtsc"", ids)"
+1f8543dc9:tools/componentizer/whole_kernel/test_koperation_inputs.py,50,historical_consumer,source_line,"            self.assertEqual(bound_ids[""P_X86_KOP_RDTSC_BTF_ID""], ids[""rdtsc""])"
+1f8543dc9:tools/componentizer/whole_kernel/test_koperation_inputs.py,51,historical_consumer,source_line,"            self.assertNotIn(""rdseed64"", ids)"
+1f8543dc9:tools/componentizer/whole_kernel/test_koperation_inputs.py,52,historical_consumer,source_line,"            self.assertEqual(ids_path.read_bytes(), EXPECTED.read_bytes())"
+1f8543dc9:tools/componentizer/whole_kernel/run.py,100,historical_consumer,source_line,def koperation_ids_environment(path):
+1f8543dc9:tools/componentizer/whole_kernel/run.py,101,historical_consumer,source_line,"    """"""A supplied image table replaces inherited descriptor IDs."""""""
+1f8543dc9:tools/componentizer/whole_kernel/run.py,102,historical_consumer,source_line,"    ids = {key: ""0"" for key in os.environ"
+1f8543dc9:tools/componentizer/whole_kernel/run.py,103,historical_consumer,source_line,"           if key.startswith(""P_X86_KOP_"") and key.endswith(""_BTF_ID"")}"
+1f8543dc9:tools/componentizer/whole_kernel/run.py,104,historical_consumer,source_line,    with path.open() as stream:
+1f8543dc9:tools/componentizer/whole_kernel/run.py,105,historical_consumer,source_line,"        for name, ident in csv.reader(stream, delimiter=""\t""):"
+1f8543dc9:tools/componentizer/whole_kernel/run.py,106,historical_consumer,source_line,"            ids[""P_X86_KOP_"" + name.upper() + ""_BTF_ID""] = ident"
+1f8543dc9:tools/componentizer/whole_kernel/run.py,107,historical_consumer,source_line,    return ids
+1f8543dc9:tools/componentizer/whole_kernel/run.py,108,historical_consumer,source_line,
+1f8543dc9:tools/componentizer/whole_kernel/run.py,109,historical_consumer,source_line,
+1f8543dc9:tools/componentizer/whole_kernel/run.py,110,historical_consumer,source_line,"def prepare_koperation_inputs(plugin, module, image, table, out):"
+1f8543dc9:tools/componentizer/whole_kernel/run.py,111,historical_consumer,source_line,"    """"""Orchestrate C++ data/inventory and libbpf image-ID discovery."""""""
+1f8543dc9:tools/componentizer/whole_kernel/run.py,112,historical_consumer,source_line,"    out.mkdir(parents=True, exist_ok=True)"
+1f8543dc9:tools/componentizer/whole_kernel/run.py,113,historical_consumer,source_line,"    # An optional descriptor absent from this image must stay absent, even"
+1f8543dc9:tools/componentizer/whole_kernel/run.py,114,historical_consumer,source_line,    # when the caller's environment holds IDs from a previous image.
+1f8543dc9:tools/componentizer/whole_kernel/run.py,115,historical_consumer,source_line,"    env = {key: value for key, value in os.environ.items()"
+1f8543dc9:tools/componentizer/whole_kernel/run.py,116,historical_consumer,source_line,"           if not key.startswith(""P_X86_KOP_"")}"
+1f8543dc9:tools/componentizer/whole_kernel/run.py,117,historical_consumer,source_line,"    emit_koperation_data(plugin, module, out, env)"
+1f8543dc9:tools/componentizer/whole_kernel/run.py,118,historical_consumer,source_line,"    ids = out / ""koperation-ids.tsv"""
+1f8543dc9:tools/componentizer/whole_kernel/run.py,119,historical_consumer,source_line,"    with ids.open(""w"") as output, (out / ""koperation-ids.log"").open(""w"") as log:"
+1f8543dc9:tools/componentizer/whole_kernel/run.py,120,historical_consumer,source_line,"        subprocess.run([""sh"", str(ROOT / ""tools/componentizer/plan/koperation_image_ids.sh""),"
+1f8543dc9:tools/componentizer/whole_kernel/run.py,121,historical_consumer,source_line,"                        str(image), str(out / ""koperation-data/btf-bindings.tsv"")],"
+1f8543dc9:tools/componentizer/whole_kernel/run.py,122,historical_consumer,source_line,"                       cwd=ROOT, env=env, stdout=output, stderr=log, check=True)"
+1f8543dc9:tools/componentizer/plan/koperation_image_ids.sh,31,historical_consumer,source_line,"  [ ""$operation"" != operation ] || continue"
+1f8543dc9:tools/componentizer/plan/koperation_image_ids.sh,32,historical_consumer,source_line,"  id=$(""$scratch/btf-id"" ""$scratch/vmlinux"" ""$descriptor"")"
+1f8543dc9:tools/componentizer/plan/koperation_image_ids.sh,33,historical_consumer,source_line,"  printf '%s\t%s\n' ""$operation"" ""$id"""
+1f8543dc9:tools/componentizer/plan/koperation_image_ids.sh,34,historical_consumer,source_line,"done < ""$core_bindings"""
+1f8543dc9:tools/componentizer/plan/koperation_image_ids.sh,35,historical_consumer,source_line,# The C++ catalog supplies opcode descriptors and their proof ABIs.
+1f8543dc9:tools/componentizer/plan/koperation_image_ids.sh,36,historical_consumer,source_line,# Missing symbols or incompatible ABIs leave those optional operations absent.
+1f8543dc9:tools/componentizer/plan/koperation_image_ids.sh,37,historical_consumer,source_line,"while IFS=""$tab"" read -r recipe opcode encoding operation descriptor service abi; do"
+1f8543dc9:tools/componentizer/plan/koperation_image_ids.sh,38,historical_consumer,source_line,"  [ ""$recipe"" != recipe_id ] || continue"
+1f8543dc9:tools/componentizer/plan/koperation_image_ids.sh,39,historical_consumer,source_line,"  if id=$(""$scratch/btf-id"" ""$scratch/vmlinux"" ""$descriptor"" ""$abi"") &&"
+1f8543dc9:tools/componentizer/plan/koperation_image_ids.sh,40,historical_consumer,source_line,"     { [ ""$service"" = - ] ||"
+1f8543dc9:tools/componentizer/plan/koperation_image_ids.sh,41,historical_consumer,source_line,"       ""$scratch/btf-id"" ""$scratch/vmlinux"" ""$service"" ""$abi"" >/dev/null; }; then"
+1f8543dc9:tools/componentizer/plan/koperation_image_ids.sh,42,historical_consumer,source_line,"    printf '%s\t%s\n' ""$operation"" ""$id"""
+1f8543dc9:tools/componentizer/plan/koperation_image_ids.sh,43,historical_consumer,source_line,  fi
+1f8543dc9:tools/componentizer/plan/koperation_image_ids.sh,44,historical_consumer,source_line,"done < ""$bindings"""
+1f8543dc9,0,historical_fixture,canonical_source_image,/workspaces/canonical/20261004-f696333e3/image.bzImage
