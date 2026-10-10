@@ -38,6 +38,8 @@ Dropping a real tracepoint reference can remove the loader failure cheaply while
 
 [Design Compilation](../design.md) forbids post-codegen object rewriting; [AGENTS.md](../../AGENTS.md) permits checks for observed wrong bindings.
 
+The October 3 comparison retained the unresolved tracepoint-data loss; it did not establish a repair, and the later counter-map repairs do not measure that specific case. The native diagnostic route is retired. Complete faithful compiled source-data closure remains **open** under today's [design Components and Compilation](../design.md) and [implementation](../implementation.md), rather than inheriting the old admitted count. [Historical unresolved case](../history/toolchain-before-end-state/orphaned-bindings/i-indirect/STATUS.md#step-5-live-static-call-keys).
+
 The later record explicitly withdrew the map-export census as a value-preserving result while retaining its raw failures; the historical valid selection remained separate. [the whole 12:05 correction](https://github.com/eunomia-bpf/ebpfos/blob/a4c6a24da6c1f595e26c91d494cac8c3f1d87a7e/experiments/v-verifier/STATUS.md) documents that decision. [Design Compilation](../design.md) owns faithful state emission, and [AGENTS.md Execution evidence](../../AGENTS.md) owns honest attribution of observed failures.
 
 ## Notice it early
