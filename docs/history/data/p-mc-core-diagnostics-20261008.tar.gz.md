@@ -1,35 +1,21 @@
-# p-mc-core-diagnostics-20261008.tar.gz
+# MC failure-site diagnostics: archived evidence
 
-Reviewed 2026-10-10 from `results/p-mc-core-diagnostics-20261008.tar.gz`; named run date 2026-10-08. No new execution.
+Raw: `results/p-mc-core-diagnostics-20261008.tar.gz`. [Original key extract](p-mc-core-diagnostics-20261008.tar.gz.key.csv); recovered original tables and source-defined meanings, complete failure-site records, commands, unique log lines and prior technical narrative: [p-mc-core-diagnostics-20261008.tar.gz.recovery.001.csv](p-mc-core-diagnostics-20261008.tar.gz.recovery.001.csv), [p-mc-core-diagnostics-20261008.tar.gz.recovery.002.csv](p-mc-core-diagnostics-20261008.tar.gz.recovery.002.csv), [p-mc-core-diagnostics-20261008.tar.gz.recovery.003.csv](p-mc-core-diagnostics-20261008.tar.gz.recovery.003.csv), [p-mc-core-diagnostics-20261008.tar.gz.recovery.004.csv](p-mc-core-diagnostics-20261008.tar.gz.recovery.004.csv), [p-mc-core-diagnostics-20261008.tar.gz.recovery.005.csv](p-mc-core-diagnostics-20261008.tar.gz.recovery.005.csv), [p-mc-core-diagnostics-20261008.tar.gz.recovery.006.csv](p-mc-core-diagnostics-20261008.tar.gz.recovery.006.csv), [p-mc-core-diagnostics-20261008.tar.gz.recovery.007.csv](p-mc-core-diagnostics-20261008.tar.gz.recovery.007.csv), [p-mc-core-diagnostics-20261008.tar.gz.recovery.008.csv](p-mc-core-diagnostics-20261008.tar.gz.recovery.008.csv), [p-mc-core-diagnostics-20261008.tar.gz.recovery.009.csv](p-mc-core-diagnostics-20261008.tar.gz.recovery.009.csv), [p-mc-core-diagnostics-20261008.tar.gz.recovery.010.csv](p-mc-core-diagnostics-20261008.tar.gz.recovery.010.csv), [p-mc-core-diagnostics-20261008.tar.gz.recovery.011.csv](p-mc-core-diagnostics-20261008.tar.gz.recovery.011.csv), [p-mc-core-diagnostics-20261008.tar.gz.recovery.012.csv](p-mc-core-diagnostics-20261008.tar.gz.recovery.012.csv).
 
-## Scope
+| Rule / record | Functions newly admitted | Differential test |
+| --- | --- | --- |
+| Historical MC failure-site diagnostics | None established by this diagnostic archive | No native/BPF execution pair or named-body stock verdict recovered |
 
-Retained p mc core diagnostics 20261008 experiment output.
-Original experiment context: [2026-10-10-p-inline-asm-rounds.md](../../../docs/history/2026-10-10-p-inline-asm-rounds.md).
+## Current result and open problems
 
-No invocation was recovered from selected text; file labels identify scope, with original analysis linked where available. Tool/image identity is unknown unless recorded in the CSV.
+The saved diagnostic plugin/command reports unresolved assembly sites, including segmented GS memory needing typed machine context and CLI/STI requiring effect lowering. `P_ASM_IRQ_REGION` lines describe compiler analysis rather than guest execution or verified interrupt semantics. Failure-site entries and the two saved logs retain their actual function, assembly, constraints and refusal reason. Repeated sites/messages are not independent experiments or distinct-function coverage; the source inventory does not establish a newly compiled body or admission.
 
-This is the original diagnostic/reporting output named by the archive. Its selected counts, tool observations and failures are retained in the CSV; no guest success or differential result is inferred from an exit status or verifier processing line.
+This recovery removes the old single-extract truncation by splitting selected observations into bounded CSV companions. Every original failure-site record and every unique nonempty root-log line is retained. Log repetitions retain occurrence counts and first/last source coordinates, not their full interleaving order. Raw JSON array coordinates are zero-based indices; log coordinates are physical decoded source-line numbers. Commands remain actual saved observations; no missing compiler/image identity or guest outcome is inferred from the archive's filename.
 
-## Observations
+The ownership declarations and decimal expected IDs match historical `e3a8a9736` and `1f8543dc9`: zero-only fields differ from owned pointer/count declarations, and IDs belong to the historical fixture image. The other recipe tables retain their distinct named headers, saved C++ writer and image-ID consumer. Catalog proof/hash labels establish no new proof, source authority, current-image identity or admission. The removed migration route is not restored.
 
-| Raw member | Recorded field | Value |
-|---|---|---|
-| `p-mc-core-diagnostics-20261008/whole.log` | `diagnostic` | P_ASM_IRQ_REGION	bpf_selem_unlink_nofail	2 |
-| `p-mc-core-diagnostics-20261008/whole.log` | `diagnostic` | P_MC_FAILURE {"asm":"movq %gs:$1, $0","constraints":"=r,*m,~{dirflag},~{fpsr},~{flags}","function":"perf_trace_initcall_start","reason":"segmented memory needs a typed machine context"} |
-| `p-mc-core-diagnostics-20261008/whole.log` | `diagnostic` | P_MC_FAILURE {"asm":"movq %gs:$1, $0","constraints":"=r,*m,~{dirflag},~{fpsr},~{flags}","function":"perf_trace_initcall_level","reason":"segmented memory needs a typed machine context"} |
-| `p-mc-core-diagnostics-20261008/whole.log` | `diagnostic` | P_MC_FAILURE {"asm":"movq %gs:$1, $0","constraints":"=r,*m,~{dirflag},~{fpsr},~{flags}","function":"perf_trace_initcall_finish","reason":"segmented memory needs a typed machine context"} |
-| `p-mc-core-diagnostics-20261008/whole.log` | `diagnostic` | P_MC_FAILURE {"asm":"cli","constraints":"~{memory},~{dirflag},~{fpsr},~{flags}","function":"start_kernel","reason":"effect instruction requires its lowering: CLI"} |
-| `p-mc-core-diagnostics-20261008/whole.log` | `diagnostic` | P_MC_FAILURE {"asm":"sti","constraints":"~{memory},~{dirflag},~{fpsr},~{flags}","function":"start_kernel","reason":"effect instruction requires its lowering: STI"} |
-
-
-[Key extract](p-mc-core-diagnostics-20261008.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
-
-Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
-
-Inspection streamed 540 regular members; 27 selected text observations. Images, IR/BTF and objects were not copied. Logs were streamed in full; selected key lines retain source line numbers. JSON over 32 MB and other non-log structured text over 2 MB remains unreviewed. Other text coordinates follow ANSI removal and CR-to-newline normalization, not byte positions.
+Historical log scope is not today's canonical WK result. This maintenance ran no compiler, verifier, KVM, full image round or fixture and copied no canonical IR/BTF/image. Source fidelity, stock admission, execution equivalence and boot/BusyBox are not established by these diagnostics.
 
 ## Retention
 
-Raw retained: 5 extraction limitations. Key extract exceeded 900,000 bytes; raw retained. p-mc-core-diagnostics-20261008/compiler-source/componentizer/migrate/rules.tsv: column meanings unknown; row count includes the first positional record. p-mc-core-diagnostics-20261008/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv: column meanings unknown; row count includes the first positional record. Full limitation fields are in the CSV.
-
+The old extract-size and four schema holds are resolved. No current executable consumer was found. Raw remains until analysis and every linked CSV are pushed/indexed; retirement checks actual age and open readers.
