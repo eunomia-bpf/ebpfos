@@ -1,8 +1,8 @@
 # Retained result records
 
-Inventory updated 2026-10-10T06:03:33.228361+00:00. 2484 entries.
+Inventory updated 2026-10-10T06:04:48.121225+00:00. 2484 entries.
 
-Recorded raw storage: 61,517,623,296 allocated bytes (57.293 GiB). Freed by this lane: 13,915,754,496 allocated bytes (12.960 GiB).
+Recorded raw storage: 61,517,619,200 allocated bytes (57.293 GiB). Freed by this lane: 13,915,758,592 allocated bytes (12.960 GiB).
 
 One row per top-level results/ entry, oldest named run first. Dates come from names; mtime is used only when a name has no date. Archive mtime can be the compression date. Sizes use allocated bytes without following links; live sizes can change. The CSV also retains file bytes, mtime and committed reference candidates. A reference candidate is not yet a reviewed analysis. Blank analysis/extract cells mean pending review. WK data and link targets are excluded from cleanup. Raw younger than 24 hours is retained. Deleted rows remain in the inventory. CSV pages: [inventory.csv](inventory.csv), [inventory-002.csv](inventory-002.csv).
 
@@ -2070,7 +2070,7 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | u-gs-image-20261009.tar.gz | 4,096 | 2026-10-09 | U: u-gs-image-20261009 | [u-gs-image-20261009.tar.gz.md](../../../docs/history/data/u-gs-image-20261009.tar.gz.md) | [u-gs-image-20261009.tar.gz.001.csv](../../../docs/history/data/u-gs-image-20261009.tar.gz.001.csv) | retained archive (further review retained) |
 | u-literal-effects-20261009.tar.gz | 4,096 | 2026-10-09 | U: u-literal-effects-20261009 | [u-literal-effects-20261009.tar.gz.md](../../../docs/history/data/u-literal-effects-20261009.tar.gz.md) | [u-literal-effects-20261009.tar.gz.001.csv](../../../docs/history/data/u-literal-effects-20261009.tar.gz.001.csv) | retained archive |
 | u-local-memory-20261009.tar.gz | 4,096 | 2026-10-09 | U: u-local-memory-20261009 | [u-local-memory-20261009.tar.gz.md](../../../docs/history/data/u-local-memory-20261009.tar.gz.md) | [u-local-memory-20261009.tar.gz.001.csv](../../../docs/history/data/u-local-memory-20261009.tar.gz.001.csv) | retained archive |
-| u-loop-max-20261009.tar.gz | 4,096 | 2026-10-09 | U: u-loop-max-20261009 | [u-loop-max-20261009.tar.gz.md](../../../docs/history/data/u-loop-max-20261009.tar.gz.md) | [u-loop-max-20261009.tar.gz.001.csv](../../../docs/history/data/u-loop-max-20261009.tar.gz.001.csv) | retained archive |
+| u-loop-max-20261009.tar.gz | 4,096 | 2026-10-09 | U: u-loop-max-20261009 | [u-loop-max-20261009.tar.gz.md](../../../docs/history/data/u-loop-max-20261009.tar.gz.md) | [u-loop-max-20261009.tar.gz.001.csv](../../../docs/history/data/u-loop-max-20261009.tar.gz.001.csv) | deleted after analysis/extract push 81bf371a |
 | u-loop-normalization-20261009.tar.gz | 102,400 | 2026-10-09 | U: u-loop-normalization-20261009 | [u-loop-normalization-20261009.tar.gz.md](../../../docs/history/data/u-loop-normalization-20261009.tar.gz.md) | [u-loop-normalization-20261009.tar.gz.001.csv](../../../docs/history/data/u-loop-normalization-20261009.tar.gz.001.csv) | retained archive |
 | u-loop-probe-20261009.tar.gz | 4,096 | 2026-10-09 | U: u-loop-probe-20261009 | [u-loop-probe-20261009.tar.gz.md](../../../docs/history/data/u-loop-probe-20261009.tar.gz.md) | [u-loop-probe-20261009.tar.gz.001.csv](../../../docs/history/data/u-loop-probe-20261009.tar.gz.001.csv) | retained archive |
 | u-matched-image-20261009.tar.gz | 4,096 | 2026-10-09 | U: u-matched-image-20261009 | [u-matched-image-20261009.tar.gz.md](../../../docs/history/data/u-matched-image-20261009.tar.gz.md) | [u-matched-image-20261009.tar.gz.001.csv](../../../docs/history/data/u-matched-image-20261009.tar.gz.001.csv) | retained archive |
