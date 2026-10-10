@@ -58,6 +58,13 @@ credit for a containing run.
 
 ## Notice it early
 
+The [core integer-return follow-up and CSV](../../experiments/v-verifier/CORE-TIME-RESULT-20261010.md)
+also records inventory IDs belonging to their prepared input: selecting WK's
+`12998` (`exact_lock`) from canonical unprepared IR instead extracts `cdev_put`.
+Its saved `source/id-selection.csv`, command and derived body retain that host
+diagnostic. The actual time-return comparison selects the canonical function
+by name; no wrong-ID body is credited or executed.
+
 Locate the earliest stage changed by the proposed rule and inspect the
 intermediate declarations consumed by each arm. If the old arm suddenly
 passes with new preparation, replay it with its own source-derived outputs

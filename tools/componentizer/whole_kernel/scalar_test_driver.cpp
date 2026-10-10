@@ -214,13 +214,14 @@ int main(int argc, char **argv) {
   }
   if (!original || original->isDeclaration() || original->isVarArg() ||
       original->arg_size() > 5) return 2;
-  auto resultBytes = ebpfos::integerSRetBytes(*original);
+  auto sretBytes = ebpfos::integerSRetBytes(*original);
+  auto resultBytes = sretBytes ? sretBytes : ebpfos::integerResultBytes(*original);
   if (resultBytes ? *resultBytes > 40 :
       (!original->getReturnType()->isIntegerTy() ||
        original->getReturnType()->getIntegerBitWidth() > 64)) return 2;
   DenseMap<unsigned,MemoryDescription> memory;
   for (Argument &arg : original->args()) {
-    if (resultBytes && !arg.getArgNo()) continue;
+    if (sretBytes && !arg.getArgNo()) continue;
     // The request word is cast to the exact source integer width below.
     if (arg.getType()->isIntegerTy() &&
         arg.getType()->getIntegerBitWidth() <= 64) continue;
@@ -284,14 +285,14 @@ int main(int argc, char **argv) {
   SmallVector<Value *, 5> args;
   AllocaInst *resultStorage = nullptr;
   if (resultBytes) {
-    auto *type = root->getArg(0)->getParamStructRetType();
+    auto *type = sretBytes ? root->getArg(0)->getParamStructRetType() : root->getReturnType();
     resultStorage = b.CreateAlloca(type, nullptr, "integer.result.storage");
     resultStorage->setAlignment(unit->getDataLayout().getABITypeAlign(type));
     b.CreateMemSet(resultStorage, b.getInt8(0), *resultBytes, resultStorage->getAlign());
   }
   for (Argument &arg : root->args()) {
-    if (resultBytes && !arg.getArgNo()) { args.push_back(resultStorage); continue; }
-    unsigned inputIndex = arg.getArgNo() - (resultBytes ? 1 : 0);
+    if (sretBytes && !arg.getArgNo()) { args.push_back(resultStorage); continue; }
+    unsigned inputIndex = arg.getArgNo() - (sretBytes ? 1 : 0);
     auto *slot = b.CreateConstInBoundsGEP2_32(storage, entry->getArg(0), 0, inputIndex);
     auto *word = b.CreateAlignedLoad(b.getInt64Ty(), slot, Align(8));
     auto found=memory.find(arg.getArgNo());
@@ -334,8 +335,34 @@ int main(int argc, char **argv) {
     for (unsigned i = 0; i < root->arg_size(); ++i)
       attributes.push_back(root->getAttributes().getParamAttrs(i));
     call->setAttributes(AttributeList::get(c, {}, {}, attributes));
-    // Observe every returned byte. Padding is initialized in the caller on
-    // both sides; the original native sret ABI and source body stay intact.
+    if (!sretBytes) {
+      // Store each physical integer lane, rather than the aggregate: an
+      // aggregate store may overwrite initialized padding with undef bytes.
+      // This is observation code only; keep the original return and body.
+      SmallVector<unsigned, 8> path;
+      auto observe = [&](auto &&self, Type *type, uint64_t offset) -> void {
+        if (type->isIntegerTy()) {
+          auto *address = b.CreateConstGEP1_64(b.getInt8Ty(), resultStorage, offset);
+          auto *lane = b.CreateExtractValue(call, path);
+          auto *bytes = IntegerType::get(c, alignTo(type->getIntegerBitWidth(), 8));
+          b.CreateAlignedStore(b.CreateZExtOrTrunc(lane, bytes), address, Align(1));
+        } else if (auto *array = dyn_cast<ArrayType>(type)) {
+          uint64_t stride = unit->getDataLayout().getTypeAllocSize(array->getElementType()).getFixedValue();
+          for (unsigned i = 0; i < array->getNumElements(); ++i) {
+            path.push_back(i); self(self, array->getElementType(), offset + i * stride); path.pop_back();
+          }
+        } else {
+          auto *record = cast<StructType>(type);
+          const auto *layout = unit->getDataLayout().getStructLayout(record);
+          for (unsigned i = 0; i < record->getNumElements(); ++i) {
+            path.push_back(i); self(self, record->getElementType(i), offset + layout->getElementOffset(i)); path.pop_back();
+          }
+        }
+      };
+      observe(observe, root->getReturnType(), 0);
+    }
+    // Observe every returned byte. Caller-initialized padding is diagnostic
+    // storage, not a claim about unspecified native padding bytes.
     for (unsigned offset = 0; offset < *resultBytes; offset += 8) {
       Value *word = b.getInt64(0);
       for (unsigned byte = 0; byte < 8 && offset + byte < *resultBytes; ++byte) {

@@ -10,6 +10,14 @@ The 2026-10-10 [a028b3bf varargs control](https://github.com/eunomia-bpf/ebpfos/
 
 ## Root cause
 
+The [core integer-return execution and CSV](../../experiments/v-verifier/CORE-TIME-RESULT-20261010.md)
+repeat the emitted-name trap for `ns_to_timespec64`: the initial load and named
+encoded global succeed, but the source-name harness executes zero BPF cases.
+The corrected run compares both returned words in 4,224 separate native/BPF
+KVM cases with zero differences. Both attempts remain in
+`results/v-core-time-result-20261010.tar.gz`; the initial attempt is neither
+a verifier rejection nor an executed differential result.
+
 The [132432 changed-leaf checkpoint and CSV](../history/wk-runs/wk-20261010T132432Z-early-changed-leaves.md)
 add a related capacity case: twelve changed prepared leaves yield four named
 admissions and four closed source graphs, but only two whole-load successes.

@@ -1,0 +1,67 @@
+kind,function,metric,value,status,raw
+wk,timespec64_add_safe,own-body admitted,True,previously measured; closure complete; no exclusive attribution,results/wk-20261010T132432Z/per-function.jsonl.gz#6203
+wk,ns_to_timespec64,own-body admitted,True,previously measured; closure complete; no exclusive attribution,results/wk-20261010T132432Z/per-function.jsonl.gz#6211
+wk,ns_to_kernel_old_timeval,own-body admitted,True,previously measured; closure complete; no exclusive attribution,results/wk-20261010T132432Z/per-function.jsonl.gz#6212
+wk,tnum_const,own-body admitted,True,previously measured; closure complete; no exclusive attribution,results/wk-20261010T132432Z/per-function.jsonl.gz#9029
+wk,tnum_range,own-body admitted,True,previously measured; closure complete; no exclusive attribution,results/wk-20261010T132432Z/per-function.jsonl.gz#9030
+wk,tnum_lshift,own-body admitted,True,previously measured; closure complete; no exclusive attribution,results/wk-20261010T132432Z/per-function.jsonl.gz#9031
+wk,tnum_rshift,own-body admitted,True,previously measured; closure complete; no exclusive attribution,results/wk-20261010T132432Z/per-function.jsonl.gz#9032
+wk,tnum_arshift,own-body admitted,True,previously measured; closure complete; no exclusive attribution,results/wk-20261010T132432Z/per-function.jsonl.gz#9033
+wk,tnum_add,own-body admitted,True,previously measured; closure complete; no exclusive attribution,results/wk-20261010T132432Z/per-function.jsonl.gz#9034
+wk,tnum_sub,own-body admitted,True,previously measured; closure complete; no exclusive attribution,results/wk-20261010T132432Z/per-function.jsonl.gz#9035
+wk,tnum_neg,own-body admitted,True,previously measured; closure complete; no exclusive attribution,results/wk-20261010T132432Z/per-function.jsonl.gz#9036
+wk,tnum_and,own-body admitted,True,previously measured; closure complete; no exclusive attribution,results/wk-20261010T132432Z/per-function.jsonl.gz#9037
+wk,tnum_or,own-body admitted,True,previously measured; closure complete; no exclusive attribution,results/wk-20261010T132432Z/per-function.jsonl.gz#9038
+wk,tnum_xor,own-body admitted,True,previously measured; closure complete; no exclusive attribution,results/wk-20261010T132432Z/per-function.jsonl.gz#9039
+wk,tnum_mul,own-body admitted,True,previously measured; closure complete; no exclusive attribution,results/wk-20261010T132432Z/per-function.jsonl.gz#9040
+wk,tnum_union,own-body admitted,True,previously measured; closure complete; no exclusive attribution,results/wk-20261010T132432Z/per-function.jsonl.gz#9041
+wk,tnum_intersect,own-body admitted,True,previously measured; closure complete; no exclusive attribution,results/wk-20261010T132432Z/per-function.jsonl.gz#9043
+wk,tnum_cast,own-body admitted,True,previously measured; closure complete; no exclusive attribution,results/wk-20261010T132432Z/per-function.jsonl.gz#9044
+wk,tnum_subreg,own-body admitted,True,previously measured; closure complete; no exclusive attribution,results/wk-20261010T132432Z/per-function.jsonl.gz#9048
+wk,tnum_clear_subreg,own-body admitted,True,previously measured; closure complete; no exclusive attribution,results/wk-20261010T132432Z/per-function.jsonl.gz#9049
+wk,tnum_with_subreg,own-body admitted,True,previously measured; closure complete; no exclusive attribution,results/wk-20261010T132432Z/per-function.jsonl.gz#9050
+wk,tnum_const_subreg,own-body admitted,True,previously measured; closure complete; no exclusive attribution,results/wk-20261010T132432Z/per-function.jsonl.gz#9051
+wk,tnum_bswap16,own-body admitted,True,previously measured; closure complete; no exclusive attribution,results/wk-20261010T132432Z/per-function.jsonl.gz#9052
+wk,tnum_bswap32,own-body admitted,True,previously measured; closure complete; no exclusive attribution,results/wk-20261010T132432Z/per-function.jsonl.gz#9053
+wk,tnum_bswap64,own-body admitted,True,previously measured; closure complete; no exclusive attribution,results/wk-20261010T132432Z/per-function.jsonl.gz#9054
+wk,whole image,admission losses,0,completed WK; no own batch,results/wk-20261010T132432Z/function-delta.json.gz
+differential,final,paired_cases,4096,separate native/eBPF KVM,results/v-core-time-result-20261010/final/comparison.json
+differential,final,differences,0,separate native/eBPF KVM,results/v-core-time-result-20261010/final/comparison.json
+differential,final,vcpus,4,separate native/eBPF KVM,results/v-core-time-result-20261010/final/comparison.json
+differential,final,input_seed_stride,11400714819323198485,separate native/eBPF KVM,results/v-core-time-result-20261010/final/comparison.json
+differential,final,distinct returned word pairs,4096,both returned words; size marker excluded,results/v-core-time-result-20261010/final/native-kvm.log
+stock,final,processed instructions,129,successful load; named global safe,results/v-core-time-result-20261010/final/stock-verifier.log
+stock,final,translated instructions,125,two global functions,results/v-core-time-result-20261010/final/bpf-kvm.log
+identity,final,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b,actual image; referenced in place,results/v-core-time-result-20261010/final/comparison.json
+identity,final,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,actual image; referenced in place,results/v-core-time-result-20261010/final/comparison.json
+differential,signed-boundary,paired_cases,128,separate native/eBPF KVM,results/v-core-time-result-20261010/signed-boundary/comparison.json
+differential,signed-boundary,differences,0,separate native/eBPF KVM,results/v-core-time-result-20261010/signed-boundary/comparison.json
+differential,signed-boundary,vcpus,4,separate native/eBPF KVM,results/v-core-time-result-20261010/signed-boundary/comparison.json
+differential,signed-boundary,input_seed_stride,1,separate native/eBPF KVM,results/v-core-time-result-20261010/signed-boundary/comparison.json
+differential,signed-boundary,distinct returned word pairs,128,both returned words; size marker excluded,results/v-core-time-result-20261010/signed-boundary/native-kvm.log
+stock,signed-boundary,processed instructions,129,successful load; named global safe,results/v-core-time-result-20261010/signed-boundary/stock-verifier.log
+stock,signed-boundary,translated instructions,125,two global functions,results/v-core-time-result-20261010/signed-boundary/bpf-kvm.log
+identity,signed-boundary,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b,actual image; referenced in place,results/v-core-time-result-20261010/signed-boundary/comparison.json
+identity,signed-boundary,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,actual image; referenced in place,results/v-core-time-result-20261010/signed-boundary/comparison.json
+differential,all,paired_cases,4224,both returned words; zero differences,results/v-core-time-result-20261010
+failed-harness,initial,native cases,4096,completed native only,results/v-core-time-result-20261010/wide/native-kvm.log
+failed-harness,initial,BPF cases,0,load admits; MISSING_GLOBAL_ROOT source-name mismatch,results/v-core-time-result-20261010/wide/bpf-kvm.log
+host,driver,diagnostic pairs,840,zero differences; no KVM claim,results/v-core-time-result-20261010/host-complete/summary.json
+host,driver,unsupported result kinds,3,"pointer, floating, over five output words refused",results/v-core-time-result-20261010/host-complete/summary.json
+diagnostic,ns_to_timespec64,original_native_body_equal_after_debug_removal,True,original native body retained; independent integer arithmetic check,results/v-core-time-result-20261010/source/integrity.json
+diagnostic,ns_to_timespec64,body_sha256,9b54b558c3419f6ee22c0ad12c7802ce3b1e19b6ca63271dd01c75dab96a3ab4,original native body retained; independent integer arithmetic check,results/v-core-time-result-20261010/source/integrity.json
+diagnostic,ns_to_timespec64,integer_oracle_checked_cases,4096,original native body retained; independent integer arithmetic check,results/v-core-time-result-20261010/source/integrity.json
+diagnostic,ns_to_timespec64,negative,2048,original native body retained; independent integer arithmetic check,results/v-core-time-result-20261010/source/integrity.json
+diagnostic,ns_to_timespec64,positive,2047,original native body retained; independent integer arithmetic check,results/v-core-time-result-20261010/source/integrity.json
+diagnostic,ns_to_timespec64,zero,1,original native body retained; independent integer arithmetic check,results/v-core-time-result-20261010/source/integrity.json
+diagnostic,ns_to_timespec64,distinct_returned_pairs,4096,original native body retained; independent integer arithmetic check,results/v-core-time-result-20261010/source/integrity.json
+host,inventory id 12998,canonical function,cdev_put,WK prepared function is exact_lock; no execution,results/v-core-time-result-20261010/source/id-selection.csv
+identity,abi.so,SHA256,cc533aa4f3035f9d15998e2afb834c2d92aacb8ffa4f7ea1b5d961934691c322,retained exact tool,results/v-core-time-result-20261010/tools/abi.so
+identity,scalar-driver,SHA256,d4129e2601c0cb8e4ecd2bb848b753c975a30dcd1b56657e5507a7b5876585f7,retained exact tool,results/v-core-time-result-20261010/tools/scalar-driver
+identity,scalar-driver-initial,SHA256,9dd149e710fc3397069a1d735c607888cccc655891bd9b78bdafe5082650c5c3,retained exact tool,results/v-core-time-result-20261010/tools/scalar-driver-initial
+identity,subprograms.so,SHA256,5ae111a9d494996f0ad4335eb71125fafd0796f36df282e12f4687fefb09badf,retained exact tool,results/v-core-time-result-20261010/tools/subprograms.so
+identity,types.so,SHA256,eb91076ed1281152ca4cd5887bcbb5c0455baa97f6992785f23bba8c21809230,retained exact tool,results/v-core-time-result-20261010/tools/types.so
+identity,units-current,SHA256,570d276a3a1f272060f690f7714260f335960f2e77f1faad45ccdb05b727f0ac,retained exact tool,results/v-core-time-result-20261010/tools/units-current
+archive,v-core-time-result-20261010.tar.gz,SHA256,23edfb9ed5f20185b28d5ae21450cb3229af450ed3ae5efcd586be5d632a0da1,all retained file hashes checked,results/v-core-time-result-20261010.tar.gz
+archive,v-core-time-result-20261010.tar.gz,bytes,11905286,all retained file hashes checked,results/v-core-time-result-20261010.tar.gz
+archive,v-core-time-result-20261010.tar.gz,audited files,122,all retained file hashes checked,results/v-core-time-result-20261010.tar.gz
