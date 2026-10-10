@@ -36,4 +36,4 @@ Saved barrier counts agree with the image denominator, qualified-name lists agre
 
 ## Retention
 
-The large-JSON skips are resolved. Raw can be retired after this analysis and both linked CSVs are pushed. Historical paths identify the original run.
+Raw removed after this analysis and its CSV were pushed (commit `6b9dec84`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
