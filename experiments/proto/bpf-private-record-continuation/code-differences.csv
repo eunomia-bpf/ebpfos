@@ -1,0 +1,6 @@
+left,right,section,slot,left_bytes,right_bytes
+twice1,full1,raw_tp/sys_enter,10,b4 06 00 00 fe ff ff ff,b4 06 00 00 01 ff ff ff
+full4,full16,.text,22,16 06 17 00 03 00 00 00,16 06 17 00 0f 00 00 00
+full4,full16,raw_tp/sys_enter,10,b4 06 00 00 c0 ff ff ff,b4 06 00 00 f0 ff ff ff
+full4,full40,.text,22,16 06 17 00 03 00 00 00,16 06 17 00 27 00 00 00
+full4,full40,raw_tp/sys_enter,10,b4 06 00 00 c0 ff ff ff,b4 06 00 00 f9 ff ff ff

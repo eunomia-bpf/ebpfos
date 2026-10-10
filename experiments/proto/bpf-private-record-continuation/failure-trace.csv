@@ -1,0 +1,53 @@
+entry,line_number,text
+full16,1,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+full16,2,0: R1=ctx() R10=fp0
+full16,3,; if (((unsigned long *)ctx)[1] != 39) return 0; @ entries.c:32
+full16,4,0: (79) r1 = *(u64 *)(r1 +8)          ; R1=scalar()
+full16,5,1: (55) if r1 != 0x27 goto pc+30      ; R1=39
+full16,6,2: (b7) r1 = 0                        ; R1=0
+full16,790,; static __attribute__((noinline)) unsigned long RECORD_NAME(const volatile struct Input *record) { @ entries.c:8
+full16,791,"89: (bf) r3 = r1                      ; frame2: R1=map_value(ks=4,vs=6448,imm=5856) R3=map_value(ks=4,vs=6448,imm=5856)"
+full16,792,"; unsigned long n = record->count, x = record->seed, selected = record->selector & 7; @ entries.c:9"
+full16,793,"90: (79) r1 = *(u64 *)(r3 +0)         ; frame2: R1=scalar() R3=map_value(ks=4,vs=6448,imm=5856)"
+full16,794,"91: (79) r2 = *(u64 *)(r3 +8)         ; frame2: R2=scalar() R3=map_value(ks=4,vs=6448,imm=5856)"
+full16,795,92: (79) r3 = *(u64 *)(r3 +16)        ; frame2: R3=scalar()
+full16,796,"93: (57) r3 &= 7                      ; frame2: R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))"
+full16,797,"; if (selected == 0) return NAME(rec0)(n,x); @ entries.c:10"
+full16,798,"94: (65) if r3 s> 0x3 goto pc+4 99: frame2: R1=scalar() R2=scalar() R3=scalar(smin=umin=smin32=umin32=4,smax=umax=smax32=umax32=7,var_off=(0x4; 0x3)) R4=244 R10=fp0"
+full16,799,"; if (selected == 0) return NAME(rec0)(n,x); @ entries.c:10"
+full16,800,"99: (65) if r3 s> 0x5 goto pc+6 106: frame2: R1=scalar() R2=scalar() R3=scalar(smin=umin=smin32=umin32=6,smax=umax=smax32=umax32=7,var_off=(0x6; 0x1)) R4=244 R10=fp0"
+full16,801,"; if (selected == 0) return NAME(rec0)(n,x); @ entries.c:10"
+full16,802,106: (15) if r3 == 0x6 goto pc+8      ; frame2: R3=7
+full16,803,; switch(selected) { CALLER_CASES(ONE) default:return 0; } @ entries.c:12
+full16,804,107: (85) call pc+231
+full16,805,Func#6 ('inline_rec7') is global and assumed valid.
+full16,806,108: frame2: R0=scalar()
+full16,807,108: (05) goto pc+7
+full16,808,BPF program is too large. Processed 1000001 insn
+full16,809,processed 1000001 insns (limit 1000000) max_states_per_insn 134 total_states 22471 peak_states 620 mark_read 0
+full40,1,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+full40,2,0: R1=ctx() R10=fp0
+full40,3,; if (((unsigned long *)ctx)[1] != 39) return 0; @ entries.c:32
+full40,4,0: (79) r1 = *(u64 *)(r1 +8)          ; R1=scalar()
+full40,5,1: (55) if r1 != 0x27 goto pc+30      ; R1=39
+full40,6,2: (b7) r1 = 0                        ; R1=0
+full40,2812,; } @ entries.c:14
+full40,2813,116: (95) exit
+full40,2814,returning from callee:
+full40,2815, frame2: R0=scalar() R10=fp0
+full40,2816,to caller at 72:
+full40,2817," frame1: R0=scalar() R6=17 R7=scalar(id=65377,smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R8=scalar() R9=scalar(smin=smin32=0,smax=umax=smax32=umax32=26,var_off=(0x0; 0x1f)) R10=fp0 fp-8=27 fp-16=map_value(ks=4,vs=6448,smin=umin=smin32=umin32=6144,smax=umax=smax32=umax32=6170,var_off=(0x1800; 0x1f)) fp-24=fp[0]-24"
+full40,2818,; index=(index+((data.commands[cursor]&1)?-1U:1U))&255; @ entries.c:22
+full40,2819,"72: (79) r1 = *(u64 *)(r10 -16)       ; frame1: R1=map_value(ks=4,vs=6448,smin=umin=smin32=umin32=6144,smax=umax=smax32=umax32=6170,var_off=(0x1800; 0x1f)) R10=fp0 fp-16=map_value(ks=4,vs=6448,smin=umin=smin32=umin32=6144,smax=umax=smax32=umax32=6170,var_off=(0x1800; 0x1f))"
+full40,2820,"73: (0f) r1 += r6                     ; frame1: R1=map_value(ks=4,vs=6448,smin=umin=smin32=umin32=6161,smax=umax=smax32=umax32=6187,var_off=(0x1800; 0x3f)) R6=17"
+full40,2821,"74: (71) r2 = *(u8 *)(r1 +0)          ; frame1: R1=map_value(ks=4,vs=6448,smin=umin=smin32=umin32=6161,smax=umax=smax32=umax32=6187,var_off=(0x1800; 0x3f)) R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+full40,2822,"75: (54) w2 &= 1                      ; frame1: R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))"
+full40,2823,76: (b4) w4 = 1                       ; frame1: R4=1
+full40,2824,"77: (16) if w2 == 0x0 goto pc-27 51: frame1: R0=scalar() R4=1 R6=17 R7=scalar(id=65377,smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R8=scalar() R9=scalar(smin=smin32=0,smax=umax=smax32=umax32=26,var_off=(0x0; 0x1f)) R10=fp0 fp-8=27 fp-16=map_value(ks=4,vs=6448,smin=umin=smin32=umin32=6144,smax=umax=smax32=umax32=6170,var_off=(0x1800; 0x1f)) fp-24=fp[0]-24"
+full40,2825,51: (0f) r0 += r8                     ; frame1: R0=scalar() R8=scalar()
+full40,2826,; index=(index+((data.commands[cursor]&1)?-1U:1U))&255; @ entries.c:22
+full40,2827,"52: (0c) w4 += w7                     ; frame1: R4=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=256,var_off=(0x0; 0x1ff)) R7=scalar(id=65377,smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))"
+full40,2828,; for(unsigned remaining=QUANTUM; remaining && cursor<end; --remaining) { @ entries.c:20
+full40,2829,53: (bf) r2 = r6
+full40,2830,BPF program is too large. Processed 1000001 insn
+full40,2831,processed 1000001 insns (limit 1000000) max_states_per_insn 89 total_states 21645 peak_states 587 mark_read 0
