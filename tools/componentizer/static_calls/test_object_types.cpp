@@ -248,7 +248,49 @@ int main(int argc,char **argv) {
     if(!vaEffects.callEffects(vaStart).writes)return 1;
   }
   vaModule.setTargetTriple("x86_64-unknown-linux-gnu");
+  // A write-prefetch hint does not store a callback. LLVM nevertheless
+  // retains inaccessible writes for ordering. Ordinary addressable writes
+  // and operand-bundle effects must not disappear with that exclusion.
+  vaBuilder.SetInsertPoint(vaFunction->getEntryBlock().getTerminator());
+  auto *prefetch=Intrinsic::getDeclaration(&vaModule,Intrinsic::prefetch,{vaData->getType()});
+  for(unsigned intent:{0U,1U}) {
+    auto *hint=vaBuilder.CreateCall(prefetch,{vaCode,vaBuilder.getInt32(intent),
+      vaBuilder.getInt32(3),vaBuilder.getInt32(1)});
+    auto attributes=hint->getAttributes();auto declared=hint->getMemoryEffects();
+    auto memory=vaEffects.callEffects(hint);
+    if(!hint->mayWriteToMemory() || !memory.reads || memory.writes ||
+       hint->getAttributes()!=attributes || hint->getMemoryEffects()!=declared)return 1;
+  }
+  auto *bundledHint=vaBuilder.CreateCall(prefetch,{vaCode,vaBuilder.getInt32(1),
+    vaBuilder.getInt32(3),vaBuilder.getInt32(1)},
+    {OperandBundleDef("deopt",SmallVector<Value *,1>{vaCode})});
+  if(!vaEffects.callEffects(bundledHint).writes)return 1;
+  auto *ordinary=Function::Create(FunctionType::get(vaBuilder.getVoidTy(),{vaCode->getType()},false),
+    GlobalValue::ExternalLinkage,"ordinary_cache_hint",vaModule);
+  auto *ordinaryCall=vaBuilder.CreateCall(ordinary,{vaCode});
+  if(!vaEffects.callEffects(ordinaryCall).writes)return 1;
+  ordinary->setMemoryEffects(MemoryEffects::inaccessibleMemOnly(ModRefInfo::Mod) |
+    MemoryEffects::argMemOnly(ModRefInfo::Ref));
+  if(!vaEffects.callEffects(ordinaryCall).reads || vaEffects.callEffects(ordinaryCall).writes)return 1;
+  ordinary->setMemoryEffects(MemoryEffects::inaccessibleMemOnly(ModRefInfo::Ref) |
+    MemoryEffects::argMemOnly(ModRefInfo::Mod));
+  if(!vaEffects.callEffects(ordinaryCall).writes)return 1;
+  ordinary->setMemoryEffects(MemoryEffects::inaccessibleMemOnly(ModRefInfo::Mod) |
+    MemoryEffects::argMemOnly(ModRefInfo::Ref) | MemoryEffects(IRMemLocation::Other,ModRefInfo::Mod));
+  if(!vaEffects.callEffects(ordinaryCall).writes)return 1;
+  ordinary->setMemoryEffects(MemoryEffects::inaccessibleOrArgMemOnly());
+  ordinary->addParamAttr(0,Attribute::ReadOnly);
+  if(vaEffects.callEffects(ordinaryCall).writes)return 1;
+  ordinary->setMemoryEffects(MemoryEffects::unknown());
+  if(!vaEffects.callEffects(ordinaryCall).writes)return 1;
+  auto *aliased=Function::Create(FunctionType::get(vaBuilder.getVoidTy(),
+    {vaCode->getType(),vaCode->getType()},false),GlobalValue::ExternalLinkage,"argument_writer",vaModule);
+  aliased->setMemoryEffects(MemoryEffects::inaccessibleOrArgMemOnly());
+  aliased->addParamAttr(0,Attribute::ReadOnly);
+  auto *aliasedCall=vaBuilder.CreateCall(aliased,{vaCode,vaCode});
+  if(!vaEffects.callEffects(aliasedCall).writes)return 1;
   if(verifyModule(vaModule,&errs()))return 1;
+  outs()<<"Mixed inaccessible writes retain source reads; both prefetch intents are non-writers; ordinary, argument, global and bundled writes remain: pass\n";
   outs()<<"Native SysV varargs descriptor extents retain callback overlays, reads and overruns; unsupported source ABIs remain open; intrinsics/attributes preserved: pass\n";
   if(verifyModule(*module,&errs()))return 1;
   auto values=source.effectFlow(callbacks,nullptr);

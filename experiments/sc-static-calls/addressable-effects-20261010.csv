@@ -1,0 +1,8 @@
+function,prefetch_writes_removed,assume_summary_changes,calls_checked,core_roots,image_roots
+prepend_path,1,2,148,0,159
+task_sched_runtime,2,0,36,0,20
+ZSTD_buildSeqTable,1,0,61,0,19
+ZSTD_decodeLiteralsBlock,1,0,167,0,19
+ZSTD_decompressSequencesLong_bmi2,6,0,1469,0,18
+ZSTD_decompressBlock_internal,6,0,1560,0,17
+__dentry_path,1,1,76,0,11

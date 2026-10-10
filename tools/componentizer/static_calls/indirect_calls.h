@@ -571,6 +571,30 @@ struct IndirectAnalysis {
       auto &encoded=assemblyEffects.at(call);
       if(encoded)return {encoded->reads,encoded->writes,{}};
     }
+    if(!call->isInlineAsm() && !call->hasOperandBundles()) {
+      // Inaccessible memory is disjoint from source callback storage even
+      // when the same call also accesses argument memory. For example,
+      // llvm.prefetch has read-only argument effects and conservative
+      // inaccessible writes to preserve ordering. Keep its actual source
+      // reads; those writes cannot introduce a stored function value.
+      auto memory=call->getMemoryEffects();
+      auto arguments=memory.getModRef(IRMemLocation::ArgMem);
+      auto other=memory.getModRef(IRMemLocation::Other);
+      bool argumentWrites=isModSet(arguments),hasPointer=false,writablePointer=false;
+      for(unsigned index=0;index<call->arg_size();++index) {
+        auto *type=call->getArgOperand(index)->getType();
+        if(type->isPointerTy()) {
+          hasPointer=true;writablePointer |= !call->onlyReadsMemory(index);
+        } else if(type->isPtrOrPtrVectorTy() || type->isAggregateType()) {
+          // A composite carrier has no scalar pointer-parameter contract.
+          writablePointer=true;
+        }
+      }
+      // Parameter readonly constrains accesses through that parameter only;
+      // another writable argument or an Other write can still modify it.
+      if(hasPointer && !writablePointer)argumentWrites=false;
+      return {isRefSet(arguments|other),argumentWrites || isModSet(other),{}};
+    }
     return {call->mayReadFromMemory(),call->mayWriteToMemory(),{}};
   }
   static bool opaqueCall(CallBase *call) {
@@ -1943,9 +1967,9 @@ struct IndirectAnalysis {
       }
       bool opaque=!unknown.empty() || values.targets.empty();
       for(auto *target:values.targets)opaque |= target->isDeclaration();
-      bool dataMemory=!s.call->getMemoryEffects().onlyAccessesInaccessibleMem();
-      if(opaque && dataMemory && s.call->mayReadFromMemory())opaqueReads=true;
-      if(opaque && dataMemory && s.call->mayWriteToMemory()) {
+      auto memory=callEffects(s.call);
+      if(opaque && memory.reads)opaqueReads=true;
+      if(opaque && memory.writes) {
         auto r=a.site(s.call);r["reason"]="opaque_indirect_memory_effect";
         r["callee"]=a.operand(s.call->getCalledOperand());
         unattributedWrites.push_back(std::move(r));opaqueWrites=true;
