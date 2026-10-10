@@ -1,30 +1,14 @@
 # v-integer-results-20261010
 
-Recorded 2026-10-10 from `results/v-integer-results-20261010`. Run date 2026-10-10 (name); lane V. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Raw: `results/v-integer-results-20261010`. Date, storage and raw availability: [inventory](INDEX.md).
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is v integer results 20261010. The commands, tables and diagnostics below define the recoverable scope.
+The current retained snapshot contains `buffer-control/comparison.json` and its command list from an ongoing integer-result experiment. Its source fixture writes the sum and XOR of two scalar inputs into an output pair and observes both fields through the diagnostic entry. Saved commands compile native and BPF variants with LLVM/Clang 18.1.3, component-subprogram exports and BPF v3, then run separate four-vCPU KVM guests. Native uses the in-place canonical October 6 image; BPF uses the separately identified diagnostic image.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+The linked CSV preserves the reported matching paired outputs, distinct results, first-argument range, exact image/compiler identities and command outcomes. It is a completed output-buffer fixture comparison within a broader unfinished run; it establishes no original Linux-function admission or execution, whole-image gain or untested integer-result mode. QEMU commands stop after a marker, so their recorded process return is kept separate from a complete independent guest exit claim.
 
-Observed results (source statements, including failed attempts):
-
-- `v-integer-results-20261010/buffer-control/bpf-kvm.log`: ADMITTED btf=13 functions=2 globals=2 instructions=18
-- `v-integer-results-20261010/buffer-control/stock-verifier.log`: processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 11 regular files and read 12 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
+Full console, verifier and source snapshots for this broader experiment are not present in the inspected retained directory. Raw remains held for later output/collection review, rather than treating the limited summaries as complete execution evidence. Existing reports and later archive additions need their own records. This review ran no compiler or guest.
 
 CSV extracts: [v-integer-results-20261010.001.csv](v-integer-results-20261010.001.csv).
+
+Reader inspection version: 9.
+Table format revision: 2.
