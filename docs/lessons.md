@@ -882,6 +882,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Infrastructure
 
+- [BTF did not supply the kfunc’s executable address](lessons/btf-did-not-supply-kfunc-address-resolution.md) — The tiny diagnostic configuration needed the actual symbol resolver as well as BTF; no dedicated guest success was recorded.
 - [A filesystem path did not name the retained tar member](lessons/archive-member-root-versus-filesystem-path.md) — An extra results prefix failed archive validation while raw stayed intact until corrected member-relative lookup passed.
 - [Parent repository access did not configure the kernel repository](lessons/parent-repository-access-did-not-cover-kernel.md) — Repository-specific key names and SSH routes repaired the setup gap; no original access error or successful push was retained.
 - [A readable metadata file still depended on its parent directory](lessons/readable-file-versus-directory-search-permissions.md) — Explicit directory setup complemented the file mode; the old access diagnostic and outcome remain unreported.
