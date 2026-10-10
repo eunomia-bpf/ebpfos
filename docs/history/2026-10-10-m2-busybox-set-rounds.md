@@ -12561,3 +12561,37 @@ active WK inputs stay retained. WK's completed verdicts remain `162136`;
 active `181917` adds no completed stock join. Switching and CORE membership
 stay frozen, STATUS/CORE stay one page. No M2 compiler/verifier/KVM run,
 whole-image batch or canonical copy; boot/BusyBox untested.
+
+## M2 maintenance detail before 2026-10-10 19:16 UTC
+
+| M2 | assistant (assistant model) | Keep switching frozen and CORE/STATUS joined to completed WK. Oct 7+ data: retire pushed aged raw, then newly aged runs, then extraction holds. | One-page [STATUS/CSVs](../experiments/m2-busybox-set/STATUS.md) and [CORE/CSV](../experiments/m2-busybox-set/CORE.md) join completed `162136`: 13,964 compiled, 2,910 admitted, 2,699 closed; +6 admissions/+3 closures, no exclusive rule attribution. Frozen CORE: 782 compiled, 73 admitted, 59 closed; all six gains outside it. Separate repaired RTC pair admits/closes with unchanged Linux instructions; parent RTC remains unchecked, repair excluded from totals. Prior `132432` and replay `155611` cohorts preserved in history. [Data handoff](history/2026-10-10-m2-busybox-set-rounds.md#pointer-join-retirement-and-store-record-preparation--2026-10-10-1905-utc): historical core and saved-read raw retired by M2; REP, SC pointer-storage and full-join/V-delta retired by another lane and availability reconciled. Every companion pushed/indexed; saved-read table schemas resolved, failed attempt and final cases preserved. Five older P archives retired after schema recovery; call-ABI host success/final guest failure and repeated indirect-output KVM cases preserved separately, no new admission credit. Active `181917` compilation checkpoint linked; no stock verdict or frozen CORE reranking. V pointer-join schemas/final cases pushed; another lane retired raw, availability reconciled. Assignment-tracking lesson indexed. P store analysis/controls and links pushed; raw remains until actual cutoff 19:07:44 UTC. Shared-index refresh race repaired without replacing foreign entries. No uncovered eligible/unrecorded run; documented holds and active WK inputs retained. No M2 compiler/verifier/KVM run; all-eBPF boot/BusyBox untested. |
+
+## Hub evidence retirement and selected WK links — 2026-10-10 19:16 UTC
+
+| Rule / record | Functions newly admitted | Differential test / evidence |
+| --- | --- | --- |
+| Historical hub producer effects | None attributed; field/static bindings remain open | [Analysis/CSVs](data/sc-hub-binding-effects-20261009.tar.gz.md): saved host controls/suites, full discovery parse with selected aggregates; no new native/BPF pair. |
+| Historical fault stores | No scoped Linux admission; original driver control admitted | [Analysis/CSVs](data/p-stores-20261009.tar.gz.md): saved valid-destination pairs match; fault recovery and ordering remain untested. |
+
+Hub recovery `9e5c2e332`, metadata `4073e64a5`, companion indexing
+`ccd069b88`. M2 retired the archive/audit after publication and actual age
+(`57d2273c1`, index `cc6708724`), then commit metadata
+(`bea1e40a2`, index `907ccc817`). Every companion is pushed/indexed; no
+current executable consumer or open reader was found. Original narrative,
+unnamed table meaning, failed mixed-plugin attempts and corrected BTF-offset
+diagnostic remain in CSV. Existing lessons updated at `218f9ae61`.
+
+Another lane retired P stores (`c2cc5f19a`); M2 reconciled availability at
+`e1bf14dec` after verifying every pre-retirement companion at `d3090fb9`,
+without claiming that deletion.
+
+[STATUS](../../experiments/m2-busybox-set/STATUS.md) and
+[CORE](../../experiments/m2-busybox-set/CORE.md) now link WK's selected stock
+feedback (`eba51e228`). Its two admission/selected-closure gains remain
+outside completed `162136` totals; entries were never executed. Frozen CORE
+membership and switching obligations remain unchanged. No M2 compiler,
+verifier, KVM, full image round or canonical copy. Boot/BusyBox untested.
+
+At the age check, no uncovered eligible or unrecorded run remains. Documented
+holds and active WK inputs stay retained. Next actual cutoff is P MOV CFG at
+19:20:08 UTC; improving older held extracts follows aged-raw retirement.
