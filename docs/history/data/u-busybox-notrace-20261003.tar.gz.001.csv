@@ -1,12 +1,12 @@
 member,line_in_preview,record,key,value
 u-busybox-notrace-20261003/koperation-ids.tsv,0,json,rows,9
 u-busybox-notrace-20261003/koperation-ids.tsv,0,json,columns.length,2
-u-busybox-notrace-20261003/koperation-ids.tsv,0,json,columns[0],column_1
-u-busybox-notrace-20261003/koperation-ids.tsv,0,json,columns[1],column_2
+u-busybox-notrace-20261003/koperation-ids.tsv,0,json,columns[0],operation
+u-busybox-notrace-20261003/koperation-ids.tsv,0,json,columns[1],btf_id
 u-busybox-notrace-20261003/koperation-ids.tsv,0,json,malformed_rows,0
 u-busybox-notrace-20261003/koperation-ids.tsv,0,json,header_recognized,false
-u-busybox-notrace-20261003/koperation-ids.tsv,0,json,schema_known,false
-u-busybox-notrace-20261003/koperation-ids.tsv,0,json,schema_source,unknown
+u-busybox-notrace-20261003/koperation-ids.tsv,0,json,schema_known,true
+u-busybox-notrace-20261003/koperation-ids.tsv,0,json,schema_source,072b381e:tools/componentizer/plan/koperation_image_ids.sh printf output (historical operation descriptors)
 u-busybox-notrace-20261003/koperation-ids.tsv,0,json,outcomes.length,0
 u-busybox-notrace-20261003/koperation-ids.tsv,0,json,small_rows.length,9
 u-busybox-notrace-20261003/koperation-ids.tsv,0,json,small_rows[0].length,2
@@ -593,7 +593,10 @@ u-busybox-notrace-20261003/target/coverage.tsv,0,json,header_recognized,true
 u-busybox-notrace-20261003/target/coverage.tsv,0,json,schema_known,true
 u-busybox-notrace-20261003/target/coverage.tsv,0,json,schema_source,named header
 u-busybox-notrace-20261003/target/coverage.tsv,0,json,counts.first_failure.,1
-u-busybox-notrace-20261003/target/coverage.tsv,0,json,outcomes.length,0
+u-busybox-notrace-20261003/target/coverage.tsv,0,json,outcomes.length,1
+u-busybox-notrace-20261003/target/coverage.tsv,0,json,outcomes[0].id,5818
+u-busybox-notrace-20261003/target/coverage.tsv,0,json,outcomes[0].function,rcu_is_watching
+u-busybox-notrace-20261003/target/coverage.tsv,0,json,outcomes[0].first_failure,
 u-busybox-notrace-20261003/target/coverage.tsv,0,json,numeric.internal_calls.count,1
 u-busybox-notrace-20261003/target/coverage.tsv,0,json,numeric.internal_calls.min,0.0
 u-busybox-notrace-20261003/target/coverage.tsv,0,json,numeric.internal_calls.max,0.0
@@ -9908,7 +9911,3 @@ u-busybox-notrace-20261003/target/machine-table.tsv,0,json,small_rows[711][0],71
 u-busybox-notrace-20261003/target/machine-table.tsv,0,json,small_rows[711][1],asm
 u-busybox-notrace-20261003/target/machine-table.tsv,0,json,small_rows[711][2],barriers
 u-busybox-notrace-20261003/target/machine-table.tsv,0,json,small_rows[711][3],IyBBTFQ6IG9sZGluc3RyCjc3MToKCSMgQUxUOiBvbGRpbnN0cgo3NzE6CglyZHRzYwo3NzI6CiMgQUxUOiBwYWRkaW5nCi5za2lwIC0oKCg3NzVmLTc3NGYpLSg3NzJiLTc3MWIpKSA+IDApICogKCg3NzVmLTc3NGYpLSg3NzJiLTc3MWIpKSwweDkwCjc3MzoKLnB1c2hzZWN0aW9uIC5hbHRpbnN0cnVjdGlvbnMsICJhTSIsIEBwcm9nYml0cywgMTQKIC5sb25nIDc3MWIgLSAuCiAubG9uZyA3NzRmIC0gLgogLjRieXRlICgyMCozMisgMikKIC5ieXRlIDc3M2ItNzcxYgogLmJ5dGUgNzc1Zi03NzRmCi5wb3BzZWN0aW9uCi5wdXNoc2VjdGlvbiAuYWx0aW5zdHJfcmVwbGFjZW1lbnQsICJheCIKOTEyOiAucHVzaHNlY3Rpb24gLmRpc2NhcmQuYW5ub3RhdGVfZGF0YSwgIk0iLCBAcHJvZ2JpdHMsIDg7IC5sb25nIDkxMmIgLSAuLCAxOyAucG9wc2VjdGlvbgojIEFMVDogcmVwbGFjZW1lbnQKNzc0OgoJbGZlbmNlOyByZHRzYwo3NzU6Ci5wb3BzZWN0aW9uCgo3NzI6CiMgQUxUOiBwYWRkaW5nCi5za2lwIC0oKCg3NzVmLTc3NGYpLSg3NzJiLTc3MWIpKSA+IDApICogKCg3NzVmLTc3NGYpLSg3NzJiLTc3MWIpKSwweDkwCjc3MzoKLnB1c2hzZWN0aW9uIC5hbHRpbnN0cnVjdGlvbnMsICJhTSIsIEBwcm9nYml0cywgMTQKIC5sb25nIDc3MWIgLSAuCiAubG9uZyA3NzRmIC0gLgogLjRieXRlICggMSozMisyNykKIC5ieXRlIDc3M2ItNzcxYgogLmJ5dGUgNzc1Zi03NzRmCi5wb3BzZWN0aW9uCi5wdXNoc2VjdGlvbiAuYWx0aW5zdHJfcmVwbGFjZW1lbnQsICJheCIKOTEyOiAucHVzaHNlY3Rpb24gLmRpc2NhcmQuYW5ub3RhdGVfZGF0YSwgIk0iLCBAcHJvZ2JpdHMsIDg7IC5sb25nIDkxMmIgLSAuLCAxOyAucG9wc2VjdGlvbgojIEFMVDogcmVwbGFjZW1lbnQKNzc0OgoJcmR0c2NwCjc3NToKLnBvcHNlY3Rpb24K
-u-busybox-notrace-20261003/target/machine-table.tsv,0,json,small_rows[711][4],PXtheH0sPXtkeH0sfntlY3h9LH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
-u-busybox-notrace-20261003/target/machine-table.tsv,0,json,small_rows[711][5],eyBpNjQsIGk2NCB9ICgp
-u-busybox-notrace-20261003/target/machine-table.tsv,0,json,small_rows[711][6],1
-u-busybox-notrace-20261003/target/machine-table.tsv,0,json,small_rows[711][7],call

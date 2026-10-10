@@ -974,3 +974,6 @@ v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[62].length,3
 v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[62][0],verifier_pointer_type
 v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[62][1],only read is supported
 v-current-u-feature-audit-20261003/counts.tsv,0,json,small_rows[62][2],5
+v-current-u-feature-audit-20261003.tar.gz:artifact-counts,0,json,regular_files,2
+v-current-u-feature-audit-20261003.tar.gz:artifact-counts,0,json,member_bytes,16063
+v-current-u-feature-audit-20261003.tar.gz:artifact-counts,0,json,extensions..tsv,2

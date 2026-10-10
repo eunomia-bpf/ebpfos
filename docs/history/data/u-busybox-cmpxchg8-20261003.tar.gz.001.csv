@@ -53,12 +53,12 @@ u-busybox-cmpxchg8-20261003/inventory/functions.tsv,0,json,numeric.indirect_call
 u-busybox-cmpxchg8-20261003/inventory/functions.tsv,0,json,small_rows.length,0
 u-busybox-cmpxchg8-20261003/koperation-ids.tsv,0,json,rows,9
 u-busybox-cmpxchg8-20261003/koperation-ids.tsv,0,json,columns.length,2
-u-busybox-cmpxchg8-20261003/koperation-ids.tsv,0,json,columns[0],column_1
-u-busybox-cmpxchg8-20261003/koperation-ids.tsv,0,json,columns[1],column_2
+u-busybox-cmpxchg8-20261003/koperation-ids.tsv,0,json,columns[0],operation
+u-busybox-cmpxchg8-20261003/koperation-ids.tsv,0,json,columns[1],btf_id
 u-busybox-cmpxchg8-20261003/koperation-ids.tsv,0,json,malformed_rows,0
 u-busybox-cmpxchg8-20261003/koperation-ids.tsv,0,json,header_recognized,false
-u-busybox-cmpxchg8-20261003/koperation-ids.tsv,0,json,schema_known,false
-u-busybox-cmpxchg8-20261003/koperation-ids.tsv,0,json,schema_source,unknown
+u-busybox-cmpxchg8-20261003/koperation-ids.tsv,0,json,schema_known,true
+u-busybox-cmpxchg8-20261003/koperation-ids.tsv,0,json,schema_source,072b381e:tools/componentizer/plan/koperation_image_ids.sh printf output (historical operation descriptors)
 u-busybox-cmpxchg8-20261003/koperation-ids.tsv,0,json,outcomes.length,0
 u-busybox-cmpxchg8-20261003/koperation-ids.tsv,0,json,small_rows.length,9
 u-busybox-cmpxchg8-20261003/koperation-ids.tsv,0,json,small_rows[0].length,2
@@ -555,23 +555,23 @@ u-busybox-cmpxchg8-20261003/probe2/preflight.tsv,0,json,counts.reason_function.[
 u-busybox-cmpxchg8-20261003/probe2/preflight.tsv,0,json,outcomes.length,0
 u-busybox-cmpxchg8-20261003/probe2/preflight.tsv,0,json,small_rows.length,0
 u-busybox-cmpxchg8-20261003/probe2/guests/0/qemu-exit-code.txt,1,observation,text,0
-u-busybox-cmpxchg8-20261003/probe2/guests/0/guest.log,14,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct  3 09:31:17 UTC 2026"
-u-busybox-cmpxchg8-20261003/probe2/guests/0/guest.log,336,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
-u-busybox-cmpxchg8-20261003/probe2/guests/0/guest.log,340,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
-u-busybox-cmpxchg8-20261003/probe2/guests/0/guest.log,482,observation,text,"libbpf: object '11358__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-u-busybox-cmpxchg8-20261003/probe2/guests/0/guest.log,488,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-u-busybox-cmpxchg8-20261003/probe2/guests/0/guest.log,490,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-u-busybox-cmpxchg8-20261003/probe2/guests/0/guest.log,502,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-u-busybox-cmpxchg8-20261003/probe2/guests/0/guest.log,504,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
-u-busybox-cmpxchg8-20261003/probe2/guests/0/guest.log,506,observation,text,libbpf: failed to load object '/objects/11358__unit__closure.o'
-u-busybox-cmpxchg8-20261003/probe2/guests/0/guest.log,1152,observation,text,"invalid access to map value, value_size=input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input2"
-u-busybox-cmpxchg8-20261003/probe2/guests/0/guest.log,1152,field,value_size,input:
-u-busybox-cmpxchg8-20261003/probe2/guests/0/guest.log,1158,observation,text,processed 19 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-u-busybox-cmpxchg8-20261003/probe2/guests/0/guest.log,1164,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-u-busybox-cmpxchg8-20261003/probe2/guests/0/guest.log,1164,field,fd,-2
-u-busybox-cmpxchg8-20261003/probe2/guests/0/guest.log,1166,observation,text,LOAD_RESULT -13
-u-busybox-cmpxchg8-20261003/probe2/guests/0/guest.log,1194,observation,text,Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000100
-u-busybox-cmpxchg8-20261003/probe2/guests/0/guest.log,1194,field,exitcode,0x00000100
+u-busybox-cmpxchg8-20261003/probe2/guests/0/guest.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct  3 09:31:17 UTC 2026"
+u-busybox-cmpxchg8-20261003/probe2/guests/0/guest.log,170,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+u-busybox-cmpxchg8-20261003/probe2/guests/0/guest.log,172,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+u-busybox-cmpxchg8-20261003/probe2/guests/0/guest.log,243,observation,text,"libbpf: object '11358__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+u-busybox-cmpxchg8-20261003/probe2/guests/0/guest.log,246,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
+u-busybox-cmpxchg8-20261003/probe2/guests/0/guest.log,247,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
+u-busybox-cmpxchg8-20261003/probe2/guests/0/guest.log,253,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
+u-busybox-cmpxchg8-20261003/probe2/guests/0/guest.log,254,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
+u-busybox-cmpxchg8-20261003/probe2/guests/0/guest.log,255,observation,text,libbpf: failed to load object '/objects/11358__unit__closure.o'
+u-busybox-cmpxchg8-20261003/probe2/guests/0/guest.log,578,observation,text,"invalid access to map value, value_size=input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input2"
+u-busybox-cmpxchg8-20261003/probe2/guests/0/guest.log,578,field,value_size,input:
+u-busybox-cmpxchg8-20261003/probe2/guests/0/guest.log,581,observation,text,processed 19 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+u-busybox-cmpxchg8-20261003/probe2/guests/0/guest.log,584,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+u-busybox-cmpxchg8-20261003/probe2/guests/0/guest.log,584,field,fd,-2
+u-busybox-cmpxchg8-20261003/probe2/guests/0/guest.log,585,observation,text,LOAD_RESULT -13
+u-busybox-cmpxchg8-20261003/probe2/guests/0/guest.log,599,observation,text,Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000100
+u-busybox-cmpxchg8-20261003/probe2/guests/0/guest.log,599,field,exitcode,0x00000100
 u-busybox-cmpxchg8-20261003/probe2/guests/0/kernel-head.txt,1,observation,text,a3b0d77f439ae3ca97a9b5f369b26890bc31ba4e
 u-busybox-cmpxchg8-20261003/probe2/guests/0/cases.json,0,json,.length,1
 u-busybox-cmpxchg8-20261003/probe2/guests/0/cases.json,0,json,[0].unit,11358
@@ -639,7 +639,10 @@ u-busybox-cmpxchg8-20261003/probe2/coverage.tsv,0,json,header_recognized,true
 u-busybox-cmpxchg8-20261003/probe2/coverage.tsv,0,json,schema_known,true
 u-busybox-cmpxchg8-20261003/probe2/coverage.tsv,0,json,schema_source,named header
 u-busybox-cmpxchg8-20261003/probe2/coverage.tsv,0,json,counts.first_failure.verifier_invalid_access,1
-u-busybox-cmpxchg8-20261003/probe2/coverage.tsv,0,json,outcomes.length,0
+u-busybox-cmpxchg8-20261003/probe2/coverage.tsv,0,json,outcomes.length,1
+u-busybox-cmpxchg8-20261003/probe2/coverage.tsv,0,json,outcomes[0].id,11358
+u-busybox-cmpxchg8-20261003/probe2/coverage.tsv,0,json,outcomes[0].function,mod_node_page_state
+u-busybox-cmpxchg8-20261003/probe2/coverage.tsv,0,json,outcomes[0].first_failure,verifier_invalid_access
 u-busybox-cmpxchg8-20261003/probe2/coverage.tsv,0,json,numeric.internal_calls.count,1
 u-busybox-cmpxchg8-20261003/probe2/coverage.tsv,0,json,numeric.internal_calls.min,0.0
 u-busybox-cmpxchg8-20261003/probe2/coverage.tsv,0,json,numeric.internal_calls.max,0.0
@@ -9819,8 +9822,3 @@ u-busybox-cmpxchg8-20261003/probe2/machine-table.tsv,0,json,small_rows[700][5],e
 u-busybox-cmpxchg8-20261003/probe2/machine-table.tsv,0,json,small_rows[700][6],1
 u-busybox-cmpxchg8-20261003/probe2/machine-table.tsv,0,json,small_rows[700][7],call
 u-busybox-cmpxchg8-20261003/probe2/machine-table.tsv,0,json,small_rows[700][8],39
-u-busybox-cmpxchg8-20261003/probe2/machine-table.tsv,0,json,small_rows[700][9],0
-u-busybox-cmpxchg8-20261003/probe2/machine-table.tsv,0,json,small_rows[700][10],0
-u-busybox-cmpxchg8-20261003/probe2/machine-table.tsv,0,json,small_rows[700][11],unmapped
-u-busybox-cmpxchg8-20261003/probe2/machine-table.tsv,0,json,small_rows[701].length,12
-u-busybox-cmpxchg8-20261003/probe2/machine-table.tsv,0,json,small_rows[701][0],702

@@ -1,0 +1,960 @@
+member,line_in_preview,record,key,value
+s-busybox-pointer-graph-context-20261003/control-shared/work/4302/forms.tsv,0,json,columns[2],constraints_b64
+s-busybox-pointer-graph-context-20261003/control-shared/work/4302/forms.tsv,0,json,columns[3],signature_b64
+s-busybox-pointer-graph-context-20261003/control-shared/work/4302/forms.tsv,0,json,columns[4],function
+s-busybox-pointer-graph-context-20261003/control-shared/work/4302/forms.tsv,0,json,columns[5],side_effect
+s-busybox-pointer-graph-context-20261003/control-shared/work/4302/forms.tsv,0,json,columns[6],call_kind
+s-busybox-pointer-graph-context-20261003/control-shared/work/4302/forms.tsv,0,json,malformed_rows,0
+s-busybox-pointer-graph-context-20261003/control-shared/work/4302/forms.tsv,0,json,header_recognized,false
+s-busybox-pointer-graph-context-20261003/control-shared/work/4302/forms.tsv,0,json,schema_known,true
+s-busybox-pointer-graph-context-20261003/control-shared/work/4302/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
+s-busybox-pointer-graph-context-20261003/control-shared/work/4302/forms.tsv,0,json,counts.kind.asm,45
+s-busybox-pointer-graph-context-20261003/control-shared/work/4302/forms.tsv,0,json,counts.kind.intrinsic,2
+s-busybox-pointer-graph-context-20261003/control-shared/work/4302/forms.tsv,0,json,counts.call_kind.call,47
+s-busybox-pointer-graph-context-20261003/control-shared/work/4302/forms.tsv,0,json,outcomes.length,0
+s-busybox-pointer-graph-context-20261003/control-shared/work/4302/forms.tsv,0,json,small_rows.length,47
+s-busybox-pointer-graph-context-20261003/control-shared/work/4304/codegen.log,1,observation,text,LLVM ERROR: unimplemented opcode: 22
+s-busybox-pointer-graph-context-20261003/control-shared/work/4304/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4304/callbacks.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/4304.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/4304/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/4304/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/4304/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/4304/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4304/callbacks.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/4304/codegen.log,6,observation,text,2.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@__resched_curr'
+s-busybox-pointer-graph-context-20261003/control-shared/work/4304/forms.tsv,0,json,rows,23
+s-busybox-pointer-graph-context-20261003/control-shared/work/4304/forms.tsv,0,json,columns.length,7
+s-busybox-pointer-graph-context-20261003/control-shared/work/4304/forms.tsv,0,json,columns[0],kind
+s-busybox-pointer-graph-context-20261003/control-shared/work/4304/forms.tsv,0,json,columns[1],asm_or_intrinsic_b64
+s-busybox-pointer-graph-context-20261003/control-shared/work/4304/forms.tsv,0,json,columns[2],constraints_b64
+s-busybox-pointer-graph-context-20261003/control-shared/work/4304/forms.tsv,0,json,columns[3],signature_b64
+s-busybox-pointer-graph-context-20261003/control-shared/work/4304/forms.tsv,0,json,columns[4],function
+s-busybox-pointer-graph-context-20261003/control-shared/work/4304/forms.tsv,0,json,columns[5],side_effect
+s-busybox-pointer-graph-context-20261003/control-shared/work/4304/forms.tsv,0,json,columns[6],call_kind
+s-busybox-pointer-graph-context-20261003/control-shared/work/4304/forms.tsv,0,json,malformed_rows,0
+s-busybox-pointer-graph-context-20261003/control-shared/work/4304/forms.tsv,0,json,header_recognized,false
+s-busybox-pointer-graph-context-20261003/control-shared/work/4304/forms.tsv,0,json,schema_known,true
+s-busybox-pointer-graph-context-20261003/control-shared/work/4304/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
+s-busybox-pointer-graph-context-20261003/control-shared/work/4304/forms.tsv,0,json,counts.kind.asm,23
+s-busybox-pointer-graph-context-20261003/control-shared/work/4304/forms.tsv,0,json,counts.call_kind.call,23
+s-busybox-pointer-graph-context-20261003/control-shared/work/4304/forms.tsv,0,json,outcomes.length,0
+s-busybox-pointer-graph-context-20261003/control-shared/work/4304/forms.tsv,0,json,small_rows.length,23
+s-busybox-pointer-graph-context-20261003/control-shared/work/4315/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/4315/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4315/callbacks.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/4315.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/4315/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/4315/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/4315/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/4315/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4315/callbacks.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/4315/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@__resched_curr'
+s-busybox-pointer-graph-context-20261003/control-shared/work/4345/codegen.log,1,observation,text,LLVM ERROR: unimplemented opcode: 22
+s-busybox-pointer-graph-context-20261003/control-shared/work/4345/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4345/callbacks.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/4345.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/4345/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/4345/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/4345/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/4345/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4345/callbacks.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/4345/codegen.log,6,observation,text,2.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@kick_process'
+s-busybox-pointer-graph-context-20261003/control-shared/work/4345/forms.tsv,0,json,rows,14
+s-busybox-pointer-graph-context-20261003/control-shared/work/4345/forms.tsv,0,json,columns.length,7
+s-busybox-pointer-graph-context-20261003/control-shared/work/4345/forms.tsv,0,json,columns[0],kind
+s-busybox-pointer-graph-context-20261003/control-shared/work/4345/forms.tsv,0,json,columns[1],asm_or_intrinsic_b64
+s-busybox-pointer-graph-context-20261003/control-shared/work/4345/forms.tsv,0,json,columns[2],constraints_b64
+s-busybox-pointer-graph-context-20261003/control-shared/work/4345/forms.tsv,0,json,columns[3],signature_b64
+s-busybox-pointer-graph-context-20261003/control-shared/work/4345/forms.tsv,0,json,columns[4],function
+s-busybox-pointer-graph-context-20261003/control-shared/work/4345/forms.tsv,0,json,columns[5],side_effect
+s-busybox-pointer-graph-context-20261003/control-shared/work/4345/forms.tsv,0,json,columns[6],call_kind
+s-busybox-pointer-graph-context-20261003/control-shared/work/4345/forms.tsv,0,json,malformed_rows,0
+s-busybox-pointer-graph-context-20261003/control-shared/work/4345/forms.tsv,0,json,header_recognized,false
+s-busybox-pointer-graph-context-20261003/control-shared/work/4345/forms.tsv,0,json,schema_known,true
+s-busybox-pointer-graph-context-20261003/control-shared/work/4345/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
+s-busybox-pointer-graph-context-20261003/control-shared/work/4345/forms.tsv,0,json,counts.kind.asm,12
+s-busybox-pointer-graph-context-20261003/control-shared/work/4345/forms.tsv,0,json,counts.kind.intrinsic,2
+s-busybox-pointer-graph-context-20261003/control-shared/work/4345/forms.tsv,0,json,counts.call_kind.call,14
+s-busybox-pointer-graph-context-20261003/control-shared/work/4345/forms.tsv,0,json,outcomes.length,0
+s-busybox-pointer-graph-context-20261003/control-shared/work/4345/forms.tsv,0,json,small_rows.length,14
+s-busybox-pointer-graph-context-20261003/control-shared/work/4383/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/4383/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4383/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/4383.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/4383/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/4383/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/4383/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/4383/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4383/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/4383/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@call_function_single_prep_ipi'
+s-busybox-pointer-graph-context-20261003/control-shared/work/4448/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/4448/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4448/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/4448.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/4448/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/4448/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/4448/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/4448/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4448/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/4448/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@avg_vruntime'
+s-busybox-pointer-graph-context-20261003/control-shared/work/4450/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/4450/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4450/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/4450.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/4450/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/4450/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/4450/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/4450/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4450/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/4450/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@vruntime_eligible'
+s-busybox-pointer-graph-context-20261003/control-shared/work/4456/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/4456/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4456/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/4456.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/4456/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/4456/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/4456/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/4456/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4456/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/4456/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@post_init_entity_util_avg'
+s-busybox-pointer-graph-context-20261003/control-shared/work/4465/codegen-mc.log,1,observation,text,/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4465/codegen.s:16642:2: error: invalid register/token name
+s-busybox-pointer-graph-context-20261003/control-shared/work/4465/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/4465/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4465/callbacks.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/4465.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/4465/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/4465/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/4465/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/4465/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4465/callbacks.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/4465/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@_raw_spin_lock'
+s-busybox-pointer-graph-context-20261003/control-shared/work/4465/forms.tsv,0,json,rows,54
+s-busybox-pointer-graph-context-20261003/control-shared/work/4465/forms.tsv,0,json,columns.length,7
+s-busybox-pointer-graph-context-20261003/control-shared/work/4465/forms.tsv,0,json,columns[0],kind
+s-busybox-pointer-graph-context-20261003/control-shared/work/4465/forms.tsv,0,json,columns[1],asm_or_intrinsic_b64
+s-busybox-pointer-graph-context-20261003/control-shared/work/4465/forms.tsv,0,json,columns[2],constraints_b64
+s-busybox-pointer-graph-context-20261003/control-shared/work/4465/forms.tsv,0,json,columns[3],signature_b64
+s-busybox-pointer-graph-context-20261003/control-shared/work/4465/forms.tsv,0,json,columns[4],function
+s-busybox-pointer-graph-context-20261003/control-shared/work/4465/forms.tsv,0,json,columns[5],side_effect
+s-busybox-pointer-graph-context-20261003/control-shared/work/4465/forms.tsv,0,json,columns[6],call_kind
+s-busybox-pointer-graph-context-20261003/control-shared/work/4465/forms.tsv,0,json,malformed_rows,0
+s-busybox-pointer-graph-context-20261003/control-shared/work/4465/forms.tsv,0,json,header_recognized,false
+s-busybox-pointer-graph-context-20261003/control-shared/work/4465/forms.tsv,0,json,schema_known,true
+s-busybox-pointer-graph-context-20261003/control-shared/work/4465/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
+s-busybox-pointer-graph-context-20261003/control-shared/work/4465/forms.tsv,0,json,counts.kind.asm,52
+s-busybox-pointer-graph-context-20261003/control-shared/work/4465/forms.tsv,0,json,counts.kind.intrinsic,2
+s-busybox-pointer-graph-context-20261003/control-shared/work/4465/forms.tsv,0,json,counts.call_kind.call,54
+s-busybox-pointer-graph-context-20261003/control-shared/work/4465/forms.tsv,0,json,outcomes.length,0
+s-busybox-pointer-graph-context-20261003/control-shared/work/4465/forms.tsv,0,json,small_rows.length,54
+s-busybox-pointer-graph-context-20261003/control-shared/work/4466/codegen-asm.log,1,observation,text,<inline asm>:1:2: error: invalid register/token name
+s-busybox-pointer-graph-context-20261003/control-shared/work/4466/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/4466/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4466/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/4466.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/4466/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/4466/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/4466/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/4466/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4466/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/4466/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@__update_load_avg_blocked_se'
+s-busybox-pointer-graph-context-20261003/control-shared/work/4466/forms.tsv,0,json,rows,43
+s-busybox-pointer-graph-context-20261003/control-shared/work/4466/forms.tsv,0,json,columns.length,7
+s-busybox-pointer-graph-context-20261003/control-shared/work/4466/forms.tsv,0,json,columns[0],kind
+s-busybox-pointer-graph-context-20261003/control-shared/work/4466/forms.tsv,0,json,columns[1],asm_or_intrinsic_b64
+s-busybox-pointer-graph-context-20261003/control-shared/work/4466/forms.tsv,0,json,columns[2],constraints_b64
+s-busybox-pointer-graph-context-20261003/control-shared/work/4466/forms.tsv,0,json,columns[3],signature_b64
+s-busybox-pointer-graph-context-20261003/control-shared/work/4466/forms.tsv,0,json,columns[4],function
+s-busybox-pointer-graph-context-20261003/control-shared/work/4466/forms.tsv,0,json,columns[5],side_effect
+s-busybox-pointer-graph-context-20261003/control-shared/work/4466/forms.tsv,0,json,columns[6],call_kind
+s-busybox-pointer-graph-context-20261003/control-shared/work/4466/forms.tsv,0,json,malformed_rows,0
+s-busybox-pointer-graph-context-20261003/control-shared/work/4466/forms.tsv,0,json,header_recognized,false
+s-busybox-pointer-graph-context-20261003/control-shared/work/4466/forms.tsv,0,json,schema_known,true
+s-busybox-pointer-graph-context-20261003/control-shared/work/4466/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
+s-busybox-pointer-graph-context-20261003/control-shared/work/4466/forms.tsv,0,json,counts.kind.asm,43
+s-busybox-pointer-graph-context-20261003/control-shared/work/4466/forms.tsv,0,json,counts.call_kind.call,43
+s-busybox-pointer-graph-context-20261003/control-shared/work/4466/forms.tsv,0,json,outcomes.length,0
+s-busybox-pointer-graph-context-20261003/control-shared/work/4466/forms.tsv,0,json,small_rows.length,43
+s-busybox-pointer-graph-context-20261003/control-shared/work/4472/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/4472/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4472/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/4472.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/4472/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/4472/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/4472/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/4472/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4472/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/4472/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@task_fork_fair'
+s-busybox-pointer-graph-context-20261003/control-shared/work/4482/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/4482/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4482/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/4482.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/4482/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/4482/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/4482/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/4482/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4482/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/4482/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@update_se'
+s-busybox-pointer-graph-context-20261003/control-shared/work/4483/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/4483/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4483/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/4483.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/4483/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/4483/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/4483/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/4483/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4483/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/4483/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@avg_vruntime'
+s-busybox-pointer-graph-context-20261003/control-shared/work/4485/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/4485/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4485/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/4485.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/4485/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/4485/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/4485/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/4485/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4485/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/4485/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@entity_lag'
+s-busybox-pointer-graph-context-20261003/control-shared/work/4486/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/4486/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4486/callbacks.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/4486.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/4486/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/4486/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/4486/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/4486/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4486/callbacks.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/4486/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@min_vruntime_cb_rotate'
+s-busybox-pointer-graph-context-20261003/control-shared/work/4487/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/4487/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4487/callbacks.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/4487.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/4487/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/4487/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/4487/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/4487/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4487/callbacks.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/4487/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@min_vruntime_cb_rotate'
+s-busybox-pointer-graph-context-20261003/control-shared/work/4490/codegen-mc.log,1,observation,text,/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4490/codegen.s:942:2: error: invalid register/token name
+s-busybox-pointer-graph-context-20261003/control-shared/work/4490/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/4490/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4490/callbacks.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/4490.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/4490/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/4490/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/4490/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/4490/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4490/callbacks.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/4490/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@attach_entity_load_avg'
+s-busybox-pointer-graph-context-20261003/control-shared/work/4490/forms.tsv,0,json,rows,6
+s-busybox-pointer-graph-context-20261003/control-shared/work/4490/forms.tsv,0,json,columns.length,7
+s-busybox-pointer-graph-context-20261003/control-shared/work/4490/forms.tsv,0,json,columns[0],kind
+s-busybox-pointer-graph-context-20261003/control-shared/work/4490/forms.tsv,0,json,columns[1],asm_or_intrinsic_b64
+s-busybox-pointer-graph-context-20261003/control-shared/work/4490/forms.tsv,0,json,columns[2],constraints_b64
+s-busybox-pointer-graph-context-20261003/control-shared/work/4490/forms.tsv,0,json,columns[3],signature_b64
+s-busybox-pointer-graph-context-20261003/control-shared/work/4490/forms.tsv,0,json,columns[4],function
+s-busybox-pointer-graph-context-20261003/control-shared/work/4490/forms.tsv,0,json,columns[5],side_effect
+s-busybox-pointer-graph-context-20261003/control-shared/work/4490/forms.tsv,0,json,columns[6],call_kind
+s-busybox-pointer-graph-context-20261003/control-shared/work/4490/forms.tsv,0,json,malformed_rows,0
+s-busybox-pointer-graph-context-20261003/control-shared/work/4490/forms.tsv,0,json,header_recognized,false
+s-busybox-pointer-graph-context-20261003/control-shared/work/4490/forms.tsv,0,json,schema_known,true
+s-busybox-pointer-graph-context-20261003/control-shared/work/4490/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
+s-busybox-pointer-graph-context-20261003/control-shared/work/4490/forms.tsv,0,json,counts.kind.asm,6
+s-busybox-pointer-graph-context-20261003/control-shared/work/4490/forms.tsv,0,json,counts.call_kind.call,6
+s-busybox-pointer-graph-context-20261003/control-shared/work/4490/forms.tsv,0,json,outcomes.length,0
+s-busybox-pointer-graph-context-20261003/control-shared/work/4490/forms.tsv,0,json,small_rows.length,6
+s-busybox-pointer-graph-context-20261003/control-shared/work/4491/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/4491/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4491/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/4491.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/4491/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/4491/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/4491/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/4491/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4491/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/4491/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@set_task_max_allowed_capacity'
+s-busybox-pointer-graph-context-20261003/control-shared/work/4499/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/4499/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4499/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/4499.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/4499/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/4499/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/4499/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/4499/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4499/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/4499/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@choose_idle_cpu'
+s-busybox-pointer-graph-context-20261003/control-shared/work/4501/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/4501/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4501/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/4501.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/4501/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/4501/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/4501/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/4501/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4501/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/4501/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@cpu_util'
+s-busybox-pointer-graph-context-20261003/control-shared/work/4502/codegen-mc.log,1,observation,text,/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4502/codegen.s:16417:2: error: invalid register/token name
+s-busybox-pointer-graph-context-20261003/control-shared/work/4502/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/4502/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4502/callbacks.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/4502.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/4502/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/4502/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/4502/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/4502/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4502/callbacks.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/4502/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@update_other_load_avgs'
+s-busybox-pointer-graph-context-20261003/control-shared/work/4502/forms.tsv,0,json,rows,60
+s-busybox-pointer-graph-context-20261003/control-shared/work/4502/forms.tsv,0,json,columns.length,7
+s-busybox-pointer-graph-context-20261003/control-shared/work/4502/forms.tsv,0,json,columns[0],kind
+s-busybox-pointer-graph-context-20261003/control-shared/work/4502/forms.tsv,0,json,columns[1],asm_or_intrinsic_b64
+s-busybox-pointer-graph-context-20261003/control-shared/work/4502/forms.tsv,0,json,columns[2],constraints_b64
+s-busybox-pointer-graph-context-20261003/control-shared/work/4502/forms.tsv,0,json,columns[3],signature_b64
+s-busybox-pointer-graph-context-20261003/control-shared/work/4502/forms.tsv,0,json,columns[4],function
+s-busybox-pointer-graph-context-20261003/control-shared/work/4502/forms.tsv,0,json,columns[5],side_effect
+s-busybox-pointer-graph-context-20261003/control-shared/work/4502/forms.tsv,0,json,columns[6],call_kind
+s-busybox-pointer-graph-context-20261003/control-shared/work/4502/forms.tsv,0,json,malformed_rows,0
+s-busybox-pointer-graph-context-20261003/control-shared/work/4502/forms.tsv,0,json,header_recognized,false
+s-busybox-pointer-graph-context-20261003/control-shared/work/4502/forms.tsv,0,json,schema_known,true
+s-busybox-pointer-graph-context-20261003/control-shared/work/4502/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
+s-busybox-pointer-graph-context-20261003/control-shared/work/4502/forms.tsv,0,json,counts.kind.asm,58
+s-busybox-pointer-graph-context-20261003/control-shared/work/4502/forms.tsv,0,json,counts.kind.intrinsic,2
+s-busybox-pointer-graph-context-20261003/control-shared/work/4502/forms.tsv,0,json,counts.call_kind.call,60
+s-busybox-pointer-graph-context-20261003/control-shared/work/4502/forms.tsv,0,json,outcomes.length,0
+s-busybox-pointer-graph-context-20261003/control-shared/work/4502/forms.tsv,0,json,small_rows.length,60
+s-busybox-pointer-graph-context-20261003/control-shared/work/4504/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/4504/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4504/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/4504.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/4504/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/4504/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/4504/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/4504/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4504/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/4504/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@update_group_capacity'
+s-busybox-pointer-graph-context-20261003/control-shared/work/4505/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/4505/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4505/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/4505.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/4505/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/4505/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/4505/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/4505/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4505/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/4505/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@sched_use_asym_prio'
+s-busybox-pointer-graph-context-20261003/control-shared/work/4516/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/4516/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4516/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/4516.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/4516/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/4516/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/4516/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/4516/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4516/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/4516/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@avg_vruntime'
+s-busybox-pointer-graph-context-20261003/control-shared/work/4556/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/4556/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4556/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/4556.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/4556/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/4556/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/4556/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/4556/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4556/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/4556/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@arch_cpu_idle_exit'
+s-busybox-pointer-graph-context-20261003/control-shared/work/4607/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/4607/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4607/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/4607.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/4607/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/4607/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/4607/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/4607/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4607/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/4607/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@__accumulate_pelt_segments'
+s-busybox-pointer-graph-context-20261003/control-shared/work/4609/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/4609/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4609/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/4609.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/4609/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/4609/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/4609/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/4609/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4609/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/4609/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@__accumulate_pelt_segments'
+s-busybox-pointer-graph-context-20261003/control-shared/work/4625/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/4625/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4625/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/4625.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/4625/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/4625/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/4625/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/4625/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4625/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/4625/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@__update_load_avg_blocked_se'
+s-busybox-pointer-graph-context-20261003/control-shared/work/4627/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/4627/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4627/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/4627.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/4627/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/4627/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/4627/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/4627/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4627/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/4627/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@__accumulate_pelt_segments'
+s-busybox-pointer-graph-context-20261003/control-shared/work/4628/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/4628/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4628/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/4628.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/4628/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/4628/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/4628/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/4628/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4628/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/4628/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@__accumulate_pelt_segments'
+s-busybox-pointer-graph-context-20261003/control-shared/work/4630/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/4630/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4630/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/4630.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/4630/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/4630/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/4630/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/4630/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4630/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/4630/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@__accumulate_pelt_segments'
+s-busybox-pointer-graph-context-20261003/control-shared/work/4632/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/4632/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4632/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/4632.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/4632/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/4632/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/4632/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/4632/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4632/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/4632/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@update_rt_rq_load_avg'
+s-busybox-pointer-graph-context-20261003/control-shared/work/4681/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/4681/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4681/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/4681.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/4681/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/4681/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/4681/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/4681/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4681/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/4681/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@account_guest_time'
+s-busybox-pointer-graph-context-20261003/control-shared/work/4685/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/4685/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4685/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/4685.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/4685/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/4685/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/4685/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/4685/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4685/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/4685/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@account_guest_time'
+s-busybox-pointer-graph-context-20261003/control-shared/work/4745/codegen.log,1,observation,text,LLVM ERROR: unimplemented opcode: 22
+s-busybox-pointer-graph-context-20261003/control-shared/work/4745/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4745/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/4745.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/4745/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/4745/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/4745/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/4745/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4745/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/4745/codegen.log,6,observation,text,2.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@__resched_curr'
+s-busybox-pointer-graph-context-20261003/control-shared/work/4745/forms.tsv,0,json,rows,23
+s-busybox-pointer-graph-context-20261003/control-shared/work/4745/forms.tsv,0,json,columns.length,7
+s-busybox-pointer-graph-context-20261003/control-shared/work/4745/forms.tsv,0,json,columns[0],kind
+s-busybox-pointer-graph-context-20261003/control-shared/work/4745/forms.tsv,0,json,columns[1],asm_or_intrinsic_b64
+s-busybox-pointer-graph-context-20261003/control-shared/work/4745/forms.tsv,0,json,columns[2],constraints_b64
+s-busybox-pointer-graph-context-20261003/control-shared/work/4745/forms.tsv,0,json,columns[3],signature_b64
+s-busybox-pointer-graph-context-20261003/control-shared/work/4745/forms.tsv,0,json,columns[4],function
+s-busybox-pointer-graph-context-20261003/control-shared/work/4745/forms.tsv,0,json,columns[5],side_effect
+s-busybox-pointer-graph-context-20261003/control-shared/work/4745/forms.tsv,0,json,columns[6],call_kind
+s-busybox-pointer-graph-context-20261003/control-shared/work/4745/forms.tsv,0,json,malformed_rows,0
+s-busybox-pointer-graph-context-20261003/control-shared/work/4745/forms.tsv,0,json,header_recognized,false
+s-busybox-pointer-graph-context-20261003/control-shared/work/4745/forms.tsv,0,json,schema_known,true
+s-busybox-pointer-graph-context-20261003/control-shared/work/4745/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
+s-busybox-pointer-graph-context-20261003/control-shared/work/4745/forms.tsv,0,json,counts.kind.asm,23
+s-busybox-pointer-graph-context-20261003/control-shared/work/4745/forms.tsv,0,json,counts.call_kind.call,23
+s-busybox-pointer-graph-context-20261003/control-shared/work/4745/forms.tsv,0,json,outcomes.length,0
+s-busybox-pointer-graph-context-20261003/control-shared/work/4745/forms.tsv,0,json,small_rows.length,23
+s-busybox-pointer-graph-context-20261003/control-shared/work/4748/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/4748/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4748/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/4748.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/4748/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/4748/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/4748/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/4748/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4748/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/4748/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@__update_idle_core'
+s-busybox-pointer-graph-context-20261003/control-shared/work/4763/codegen-mc.log,1,observation,text,/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4763/codegen.s:353:2: error: invalid register/token name
+s-busybox-pointer-graph-context-20261003/control-shared/work/4763/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/4763/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4763/callbacks.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/4763.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/4763/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/4763/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/4763/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/4763/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4763/callbacks.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/4763/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@__wake_up_common'
+s-busybox-pointer-graph-context-20261003/control-shared/work/4763/forms.tsv,0,json,rows,0
+s-busybox-pointer-graph-context-20261003/control-shared/work/4763/forms.tsv,0,json,columns.length,0
+s-busybox-pointer-graph-context-20261003/control-shared/work/4763/forms.tsv,0,json,malformed_rows,0
+s-busybox-pointer-graph-context-20261003/control-shared/work/4763/forms.tsv,0,json,header_recognized,false
+s-busybox-pointer-graph-context-20261003/control-shared/work/4763/forms.tsv,0,json,schema_known,true
+s-busybox-pointer-graph-context-20261003/control-shared/work/4763/forms.tsv,0,json,schema_source,empty table
+s-busybox-pointer-graph-context-20261003/control-shared/work/4763/forms.tsv,0,json,outcomes.length,0
+s-busybox-pointer-graph-context-20261003/control-shared/work/4763/forms.tsv,0,json,small_rows.length,0
+s-busybox-pointer-graph-context-20261003/control-shared/work/4883/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/4883/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4883/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/4883.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/4883/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/4883/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/4883/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/4883/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4883/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/4883/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@calc_global_load'
+s-busybox-pointer-graph-context-20261003/control-shared/work/4884/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/4884/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4884/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/4884.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/4884/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/4884/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/4884/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/4884/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4884/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/4884/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@calc_global_load_tick'
+s-busybox-pointer-graph-context-20261003/control-shared/work/4957/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/4957/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4957/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/4957.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/4957/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/4957/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/4957/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/4957/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/4957/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/4957/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@mutex_trylock'
+s-busybox-pointer-graph-context-20261003/control-shared/work/5009/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/5009/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/5009/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/5009.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/5009/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/5009/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/5009/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/5009/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/5009/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/5009/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@down_read_trylock'
+s-busybox-pointer-graph-context-20261003/control-shared/work/5041/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/5041/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/5041/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/5041.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/5041/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/5041/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/5041/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/5041/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/5041/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/5041/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@_raw_spin_unlock'
+s-busybox-pointer-graph-context-20261003/control-shared/work/5043/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/5043/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/5043/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/5043.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/5043/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/5043/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/5043/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/5043/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/5043/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/5043/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@_raw_spin_trylock'
+s-busybox-pointer-graph-context-20261003/control-shared/work/5047/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/5047/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/5047/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/5047.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/5047/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/5047/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/5047/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/5047/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/5047/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/5047/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@queued_spin_lock_slowpath'
+s-busybox-pointer-graph-context-20261003/control-shared/work/5051/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/5051/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/5051/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/5051.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/5051/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/5051/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/5051/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/5051/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/5051/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/5051/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@_raw_read_unlock'
+s-busybox-pointer-graph-context-20261003/control-shared/work/5056/codegen-asm.log,1,observation,text,<inline asm>:1:2: error: invalid register/token name
+s-busybox-pointer-graph-context-20261003/control-shared/work/5056/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/5056/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/5056/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/5056.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/5056/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/5056/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/5056/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/5056/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/5056/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/5056/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@queued_spin_lock_slowpath'
+s-busybox-pointer-graph-context-20261003/control-shared/work/5056/forms.tsv,0,json,rows,57
+s-busybox-pointer-graph-context-20261003/control-shared/work/5056/forms.tsv,0,json,columns.length,7
+s-busybox-pointer-graph-context-20261003/control-shared/work/5056/forms.tsv,0,json,columns[0],kind
+s-busybox-pointer-graph-context-20261003/control-shared/work/5056/forms.tsv,0,json,columns[1],asm_or_intrinsic_b64
+s-busybox-pointer-graph-context-20261003/control-shared/work/5056/forms.tsv,0,json,columns[2],constraints_b64
+s-busybox-pointer-graph-context-20261003/control-shared/work/5056/forms.tsv,0,json,columns[3],signature_b64
+s-busybox-pointer-graph-context-20261003/control-shared/work/5056/forms.tsv,0,json,columns[4],function
+s-busybox-pointer-graph-context-20261003/control-shared/work/5056/forms.tsv,0,json,columns[5],side_effect
+s-busybox-pointer-graph-context-20261003/control-shared/work/5056/forms.tsv,0,json,columns[6],call_kind
+s-busybox-pointer-graph-context-20261003/control-shared/work/5056/forms.tsv,0,json,malformed_rows,0
+s-busybox-pointer-graph-context-20261003/control-shared/work/5056/forms.tsv,0,json,header_recognized,false
+s-busybox-pointer-graph-context-20261003/control-shared/work/5056/forms.tsv,0,json,schema_known,true
+s-busybox-pointer-graph-context-20261003/control-shared/work/5056/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
+s-busybox-pointer-graph-context-20261003/control-shared/work/5056/forms.tsv,0,json,counts.kind.asm,57
+s-busybox-pointer-graph-context-20261003/control-shared/work/5056/forms.tsv,0,json,counts.call_kind.call,57
+s-busybox-pointer-graph-context-20261003/control-shared/work/5056/forms.tsv,0,json,outcomes.length,0
+s-busybox-pointer-graph-context-20261003/control-shared/work/5056/forms.tsv,0,json,small_rows.length,57
+s-busybox-pointer-graph-context-20261003/control-shared/work/5059/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/5059/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/5059/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/5059.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/5059/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/5059/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/5059/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/5059/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/5059/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/5059/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@queued_spin_lock_slowpath'
+s-busybox-pointer-graph-context-20261003/control-shared/work/5477/codegen-mc.log,1,observation,text,/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/5477/codegen.s:206:2: error: invalid register/token name
+s-busybox-pointer-graph-context-20261003/control-shared/work/5477/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/5477/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/5477/callbacks.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/5477.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/5477/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/5477/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/5477/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/5477/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/5477/callbacks.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/5477/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@irq_chip_ack_parent'
+s-busybox-pointer-graph-context-20261003/control-shared/work/5477/forms.tsv,0,json,rows,0
+s-busybox-pointer-graph-context-20261003/control-shared/work/5477/forms.tsv,0,json,columns.length,0
+s-busybox-pointer-graph-context-20261003/control-shared/work/5477/forms.tsv,0,json,malformed_rows,0
+s-busybox-pointer-graph-context-20261003/control-shared/work/5477/forms.tsv,0,json,header_recognized,false
+s-busybox-pointer-graph-context-20261003/control-shared/work/5477/forms.tsv,0,json,schema_known,true
+s-busybox-pointer-graph-context-20261003/control-shared/work/5477/forms.tsv,0,json,schema_source,empty table
+s-busybox-pointer-graph-context-20261003/control-shared/work/5477/forms.tsv,0,json,outcomes.length,0
+s-busybox-pointer-graph-context-20261003/control-shared/work/5477/forms.tsv,0,json,small_rows.length,0
+s-busybox-pointer-graph-context-20261003/control-shared/work/5479/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/5479/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/5479/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/5479.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/5479/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/5479/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/5479/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/5479/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/5479/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/5479/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@_raw_spin_unlock'
+s-busybox-pointer-graph-context-20261003/control-shared/work/5716/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/5716/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/5716/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/5716.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/5716/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/5716/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/5716/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/5716/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/5716/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/5716/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@finish_rcuwait'
+s-busybox-pointer-graph-context-20261003/control-shared/work/5812/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/5812/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/5812/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/5812.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/5812/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/5812/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/5812/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/5812/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/5812/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/5812/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@rcu_is_cpu_rrupt_from_idle'
+s-busybox-pointer-graph-context-20261003/control-shared/work/5815/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/5815/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/5815/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/5815.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/5815/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/5815/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/5815/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/5815/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/5815/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/5815/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@_raw_spin_unlock'
+s-busybox-pointer-graph-context-20261003/control-shared/work/5823/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/5823/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/5823/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/5823.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/5823/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/5823/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/5823/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/5823/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/5823/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/5823/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@_raw_spin_unlock'
+s-busybox-pointer-graph-context-20261003/control-shared/work/5824/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/5824/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/5824/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/5824.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/5824/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/5824/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/5824/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/5824/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/5824/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/5824/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@rcu_advance_cbs'
+s-busybox-pointer-graph-context-20261003/control-shared/work/5825/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/5825/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/5825/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/5825.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/5825/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/5825/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/5825/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/5825/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/5825/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/5825/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@rcu_segcblist_advance'
+s-busybox-pointer-graph-context-20261003/control-shared/work/5826/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/5826/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/5826/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/5826.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/5826/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/5826/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/5826/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/5826/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/5826/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/5826/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@rcu_gpnum_ovf'
+s-busybox-pointer-graph-context-20261003/control-shared/work/5887/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/5887/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/5887/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/5887.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/5887/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/5887/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/5887/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/5887/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/5887/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/5887/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@rcu_gpnum_ovf'
+s-busybox-pointer-graph-context-20261003/control-shared/work/5944/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/5944/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/5944/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/5944.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/5944/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/5944/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/5944/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/5944/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/5944/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/5944/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@rcu_segcblist_extract_done_cbs'
+s-busybox-pointer-graph-context-20261003/control-shared/work/5949/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/5949/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/5949/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/5949.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/5949/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/5949/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/5949/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/5949/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/5949/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/5949/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@rcu_segcblist_advance'
+s-busybox-pointer-graph-context-20261003/control-shared/work/5950/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/5950/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/5950/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/5950.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/5950/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/5950/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/5950/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/5950/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/5950/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/5950/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@rcu_segcblist_accelerate'
+s-busybox-pointer-graph-context-20261003/control-shared/work/6198/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/6198/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/6198/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/6198.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/6198/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/6198/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/6198/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/6198/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/6198/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/6198/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@set_normalized_timespec64'
+s-busybox-pointer-graph-context-20261003/control-shared/work/6303/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/6303/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/6303/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/6303.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/6303/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/6303/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/6303/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/6303/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/6303/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/6303/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@detach_if_pending'
+s-busybox-pointer-graph-context-20261003/control-shared/work/6309/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/6309/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/6309/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/6309.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/6309/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/6309/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/6309/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/6309/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/6309/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/6309/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@calc_wheel_index'
+s-busybox-pointer-graph-context-20261003/control-shared/work/6310/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/6310/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/6310/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/6310.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/6310/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/6310/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/6310/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/6310/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/6310/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/6310/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@enqueue_timer'
+s-busybox-pointer-graph-context-20261003/control-shared/work/6311/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/6311/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/6311/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/6311.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/6311/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/6311/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/6311/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/6311/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/6311/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/6311/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@calc_wheel_index'
+s-busybox-pointer-graph-context-20261003/control-shared/work/6336/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/6336/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/6336/callbacks.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/6336.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/6336/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/6336/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/6336/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/6336/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/6336/callbacks.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/6336/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@call_timer_fn'
+s-busybox-pointer-graph-context-20261003/control-shared/work/6341/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/6341/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/6341/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/6341.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/6341/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/6341/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/6341/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/6341/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/6341/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/6341/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@hrtimer_active'
+s-busybox-pointer-graph-context-20261003/control-shared/work/6343/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/6343/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/6343/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/6343.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/6343/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/6343/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/6343/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/6343/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/6343/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/6343/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@hrtimer_bases_first'
+s-busybox-pointer-graph-context-20261003/control-shared/work/6345/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/6345/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/6345/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/6345.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/6345/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/6345/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/6345/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/6345/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/6345/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/6345/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@hrtimer_bases_first'
+s-busybox-pointer-graph-context-20261003/control-shared/work/6346/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/6346/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/6346/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/6346.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/6346/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/6346/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/6346/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/6346/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/6346/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/6346/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@hrtimer_bases_first'
+s-busybox-pointer-graph-context-20261003/control-shared/work/6355/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/6355/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/6355/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/6355.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/6355/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/6355/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/6355/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/6355/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/6355/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/6355/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@hrtimer_reprogram'
+s-busybox-pointer-graph-context-20261003/control-shared/work/6360/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/6360/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/6360/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/6360.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/6360/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/6360/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/6360/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/6360/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/6360/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/6360/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@__hrtimer_setup'
+s-busybox-pointer-graph-context-20261003/control-shared/work/6363/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/6363/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/6363/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/6363.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/6363/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/6363/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/6363/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/6363/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/6363/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/6363/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@__hrtimer_setup'
+s-busybox-pointer-graph-context-20261003/control-shared/work/6402/codegen-mc.log,1,observation,text,/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/6402/codegen.s:604:2: error: invalid register/token name
+s-busybox-pointer-graph-context-20261003/control-shared/work/6402/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/6402/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/6402/callbacks.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/6402.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/6402/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/6402/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/6402/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/6402/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/6402/callbacks.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/6402/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@delta_to_ns_safe'
+s-busybox-pointer-graph-context-20261003/control-shared/work/6402/forms.tsv,0,json,rows,5
+s-busybox-pointer-graph-context-20261003/control-shared/work/6402/forms.tsv,0,json,columns.length,7
+s-busybox-pointer-graph-context-20261003/control-shared/work/6402/forms.tsv,0,json,columns[0],kind
+s-busybox-pointer-graph-context-20261003/control-shared/work/6402/forms.tsv,0,json,columns[1],asm_or_intrinsic_b64
+s-busybox-pointer-graph-context-20261003/control-shared/work/6402/forms.tsv,0,json,columns[2],constraints_b64
+s-busybox-pointer-graph-context-20261003/control-shared/work/6402/forms.tsv,0,json,columns[3],signature_b64
+s-busybox-pointer-graph-context-20261003/control-shared/work/6402/forms.tsv,0,json,columns[4],function
+s-busybox-pointer-graph-context-20261003/control-shared/work/6402/forms.tsv,0,json,columns[5],side_effect
+s-busybox-pointer-graph-context-20261003/control-shared/work/6402/forms.tsv,0,json,columns[6],call_kind
+s-busybox-pointer-graph-context-20261003/control-shared/work/6402/forms.tsv,0,json,malformed_rows,0
+s-busybox-pointer-graph-context-20261003/control-shared/work/6402/forms.tsv,0,json,header_recognized,false
+s-busybox-pointer-graph-context-20261003/control-shared/work/6402/forms.tsv,0,json,schema_known,true
+s-busybox-pointer-graph-context-20261003/control-shared/work/6402/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
+s-busybox-pointer-graph-context-20261003/control-shared/work/6402/forms.tsv,0,json,counts.kind.asm,5
+s-busybox-pointer-graph-context-20261003/control-shared/work/6402/forms.tsv,0,json,counts.call_kind.call,5
+s-busybox-pointer-graph-context-20261003/control-shared/work/6402/forms.tsv,0,json,outcomes.length,0
+s-busybox-pointer-graph-context-20261003/control-shared/work/6402/forms.tsv,0,json,small_rows.length,5
+s-busybox-pointer-graph-context-20261003/control-shared/work/6422/codegen-mc.log,1,observation,text,/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/6422/codegen.s:575:2: error: invalid register/token name
+s-busybox-pointer-graph-context-20261003/control-shared/work/6422/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/6422/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/6422/callbacks.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/6422.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/6422/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/6422/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/6422/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/6422/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/6422/callbacks.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/6422/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@delta_to_ns_safe'
+s-busybox-pointer-graph-context-20261003/control-shared/work/6422/forms.tsv,0,json,rows,5
+s-busybox-pointer-graph-context-20261003/control-shared/work/6422/forms.tsv,0,json,columns.length,7
+s-busybox-pointer-graph-context-20261003/control-shared/work/6422/forms.tsv,0,json,columns[0],kind
+s-busybox-pointer-graph-context-20261003/control-shared/work/6422/forms.tsv,0,json,columns[1],asm_or_intrinsic_b64
+s-busybox-pointer-graph-context-20261003/control-shared/work/6422/forms.tsv,0,json,columns[2],constraints_b64
+s-busybox-pointer-graph-context-20261003/control-shared/work/6422/forms.tsv,0,json,columns[3],signature_b64
+s-busybox-pointer-graph-context-20261003/control-shared/work/6422/forms.tsv,0,json,columns[4],function
+s-busybox-pointer-graph-context-20261003/control-shared/work/6422/forms.tsv,0,json,columns[5],side_effect
+s-busybox-pointer-graph-context-20261003/control-shared/work/6422/forms.tsv,0,json,columns[6],call_kind
+s-busybox-pointer-graph-context-20261003/control-shared/work/6422/forms.tsv,0,json,malformed_rows,0
+s-busybox-pointer-graph-context-20261003/control-shared/work/6422/forms.tsv,0,json,header_recognized,false
+s-busybox-pointer-graph-context-20261003/control-shared/work/6422/forms.tsv,0,json,schema_known,true
+s-busybox-pointer-graph-context-20261003/control-shared/work/6422/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
+s-busybox-pointer-graph-context-20261003/control-shared/work/6422/forms.tsv,0,json,counts.kind.asm,5
+s-busybox-pointer-graph-context-20261003/control-shared/work/6422/forms.tsv,0,json,counts.call_kind.call,5
+s-busybox-pointer-graph-context-20261003/control-shared/work/6422/forms.tsv,0,json,outcomes.length,0
+s-busybox-pointer-graph-context-20261003/control-shared/work/6422/forms.tsv,0,json,small_rows.length,5
+s-busybox-pointer-graph-context-20261003/control-shared/work/6430/codegen-mc.log,1,observation,text,/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/6430/codegen.s:474:2: error: invalid register/token name
+s-busybox-pointer-graph-context-20261003/control-shared/work/6430/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/6430/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/6430/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/6430.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/6430/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/6430/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/6430/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/6430/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/6430/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/6430/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@ntp_clear'
+s-busybox-pointer-graph-context-20261003/control-shared/work/6430/forms.tsv,0,json,rows,19
+s-busybox-pointer-graph-context-20261003/control-shared/work/6430/forms.tsv,0,json,columns.length,7
+s-busybox-pointer-graph-context-20261003/control-shared/work/6430/forms.tsv,0,json,columns[0],kind
+s-busybox-pointer-graph-context-20261003/control-shared/work/6430/forms.tsv,0,json,columns[1],asm_or_intrinsic_b64
+s-busybox-pointer-graph-context-20261003/control-shared/work/6430/forms.tsv,0,json,columns[2],constraints_b64
+s-busybox-pointer-graph-context-20261003/control-shared/work/6430/forms.tsv,0,json,columns[3],signature_b64
+s-busybox-pointer-graph-context-20261003/control-shared/work/6430/forms.tsv,0,json,columns[4],function
+s-busybox-pointer-graph-context-20261003/control-shared/work/6430/forms.tsv,0,json,columns[5],side_effect
+s-busybox-pointer-graph-context-20261003/control-shared/work/6430/forms.tsv,0,json,columns[6],call_kind
+s-busybox-pointer-graph-context-20261003/control-shared/work/6430/forms.tsv,0,json,malformed_rows,0
+s-busybox-pointer-graph-context-20261003/control-shared/work/6430/forms.tsv,0,json,header_recognized,false
+s-busybox-pointer-graph-context-20261003/control-shared/work/6430/forms.tsv,0,json,schema_known,true
+s-busybox-pointer-graph-context-20261003/control-shared/work/6430/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
+s-busybox-pointer-graph-context-20261003/control-shared/work/6430/forms.tsv,0,json,counts.kind.asm,19
+s-busybox-pointer-graph-context-20261003/control-shared/work/6430/forms.tsv,0,json,counts.call_kind.call,19
+s-busybox-pointer-graph-context-20261003/control-shared/work/6430/forms.tsv,0,json,outcomes.length,0
+s-busybox-pointer-graph-context-20261003/control-shared/work/6430/forms.tsv,0,json,small_rows.length,19
+s-busybox-pointer-graph-context-20261003/control-shared/work/6439/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/6439/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/6439/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/6439.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/6439/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/6439/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/6439/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/6439/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/6439/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/6439/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@ktime_expiry_to_cycles'
+s-busybox-pointer-graph-context-20261003/control-shared/work/6452/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/6452/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/6452/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/6452.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/6452/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/6452/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/6452/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/6452/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/6452/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/6452/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@ktime_get_coarse_real_ts64_mg'
+s-busybox-pointer-graph-context-20261003/control-shared/work/6455/codegen-mc.log,1,observation,text,/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/6455/codegen.s:813:2: error: invalid register/token name
+s-busybox-pointer-graph-context-20261003/control-shared/work/6455/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/6455/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/6455/callbacks.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/6455.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/6455/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/6455/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/6455/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/6455/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/6455/callbacks.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/6455/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@delta_to_ns_safe'
+s-busybox-pointer-graph-context-20261003/control-shared/work/6455/forms.tsv,0,json,rows,5
+s-busybox-pointer-graph-context-20261003/control-shared/work/6455/forms.tsv,0,json,columns.length,7
+s-busybox-pointer-graph-context-20261003/control-shared/work/6455/forms.tsv,0,json,columns[0],kind
+s-busybox-pointer-graph-context-20261003/control-shared/work/6455/forms.tsv,0,json,columns[1],asm_or_intrinsic_b64
+s-busybox-pointer-graph-context-20261003/control-shared/work/6455/forms.tsv,0,json,columns[2],constraints_b64
+s-busybox-pointer-graph-context-20261003/control-shared/work/6455/forms.tsv,0,json,columns[3],signature_b64
+s-busybox-pointer-graph-context-20261003/control-shared/work/6455/forms.tsv,0,json,columns[4],function
+s-busybox-pointer-graph-context-20261003/control-shared/work/6455/forms.tsv,0,json,columns[5],side_effect
+s-busybox-pointer-graph-context-20261003/control-shared/work/6455/forms.tsv,0,json,columns[6],call_kind
+s-busybox-pointer-graph-context-20261003/control-shared/work/6455/forms.tsv,0,json,malformed_rows,0
+s-busybox-pointer-graph-context-20261003/control-shared/work/6455/forms.tsv,0,json,header_recognized,false
+s-busybox-pointer-graph-context-20261003/control-shared/work/6455/forms.tsv,0,json,schema_known,true
+s-busybox-pointer-graph-context-20261003/control-shared/work/6455/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
+s-busybox-pointer-graph-context-20261003/control-shared/work/6455/forms.tsv,0,json,counts.kind.asm,5
+s-busybox-pointer-graph-context-20261003/control-shared/work/6455/forms.tsv,0,json,counts.call_kind.call,5
+s-busybox-pointer-graph-context-20261003/control-shared/work/6455/forms.tsv,0,json,outcomes.length,0
+s-busybox-pointer-graph-context-20261003/control-shared/work/6455/forms.tsv,0,json,small_rows.length,5
+s-busybox-pointer-graph-context-20261003/control-shared/work/6624/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/6624/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/6624/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/6624.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/6624/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/6624/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/6624/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/6624/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/6624/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/6624/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@update_vsyscall'
+s-busybox-pointer-graph-context-20261003/control-shared/work/747/codegen.log,1,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+s-busybox-pointer-graph-context-20261003/control-shared/work/747/codegen.log,4,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/747/abi.bc -o /workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/objects/747.o
+s-busybox-pointer-graph-context-20261003/control-shared/work/747/codegen.log,4,field,mtriple,bpf
+s-busybox-pointer-graph-context-20261003/control-shared/work/747/codegen.log,4,field,mcpu,v3
+s-busybox-pointer-graph-context-20261003/control-shared/work/747/codegen.log,4,field,filetype,obj
+s-busybox-pointer-graph-context-20261003/control-shared/work/747/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/s-busybox-pointer-graph-context-20261003/control-shared/work/747/abi.bc'.
+s-busybox-pointer-graph-context-20261003/control-shared/work/747/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@set_personality_64bit'
+s-busybox-pointer-graph-context-20261003/full.log,539,observation,text,DONE control-shared compiled= 220 verified= 63
+s-busybox-pointer-graph-context-20261003/full.log,540,observation,text,DONE candidate-shared compiled= 220 verified= 64
+s-busybox-pointer-graph-context-20261003/koperation-ids.tsv,0,json,rows,9
+s-busybox-pointer-graph-context-20261003/koperation-ids.tsv,0,json,columns.length,2
+s-busybox-pointer-graph-context-20261003/koperation-ids.tsv,0,json,columns[0],operation
+s-busybox-pointer-graph-context-20261003/koperation-ids.tsv,0,json,columns[1],btf_id
+s-busybox-pointer-graph-context-20261003/koperation-ids.tsv,0,json,malformed_rows,0
+s-busybox-pointer-graph-context-20261003/koperation-ids.tsv,0,json,header_recognized,false
+s-busybox-pointer-graph-context-20261003/koperation-ids.tsv,0,json,schema_known,true
+s-busybox-pointer-graph-context-20261003/koperation-ids.tsv,0,json,schema_source,072b381e:tools/componentizer/plan/koperation_image_ids.sh printf output (historical operation descriptors)
+s-busybox-pointer-graph-context-20261003/koperation-ids.tsv,0,json,outcomes.length,0
+s-busybox-pointer-graph-context-20261003/koperation-ids.tsv,0,json,small_rows.length,9
+s-busybox-pointer-graph-context-20261003/koperation-ids.tsv,0,json,small_rows[0].length,2
+s-busybox-pointer-graph-context-20261003/koperation-ids.tsv,0,json,small_rows[0][0],xadd64
+s-busybox-pointer-graph-context-20261003/koperation-ids.tsv,0,json,small_rows[0][1],29695
+s-busybox-pointer-graph-context-20261003/koperation-ids.tsv,0,json,small_rows[1].length,2
+s-busybox-pointer-graph-context-20261003/koperation-ids.tsv,0,json,small_rows[1][0],atomic64
+s-busybox-pointer-graph-context-20261003/koperation-ids.tsv,0,json,small_rows[1][1],29688
+s-busybox-pointer-graph-context-20261003/koperation-ids.tsv,0,json,small_rows[2].length,2
+s-busybox-pointer-graph-context-20261003/koperation-ids.tsv,0,json,small_rows[2][0],atomic32
+s-busybox-pointer-graph-context-20261003/koperation-ids.tsv,0,json,small_rows[2][1],29687
+s-busybox-pointer-graph-context-20261003/koperation-ids.tsv,0,json,small_rows[3].length,2
+s-busybox-pointer-graph-context-20261003/koperation-ids.tsv,0,json,small_rows[3][0],bit64
+s-busybox-pointer-graph-context-20261003/koperation-ids.tsv,0,json,small_rows[3][1],29689
+s-busybox-pointer-graph-context-20261003/koperation-ids.tsv,0,json,small_rows[4].length,2
+s-busybox-pointer-graph-context-20261003/koperation-ids.tsv,0,json,small_rows[4][0],compiler_barrier
+s-busybox-pointer-graph-context-20261003/koperation-ids.tsv,0,json,small_rows[4][1],29691
+s-busybox-pointer-graph-context-20261003/koperation-ids.tsv,0,json,small_rows[5].length,2
+s-busybox-pointer-graph-context-20261003/koperation-ids.tsv,0,json,small_rows[5][0],tzcnt64
+s-busybox-pointer-graph-context-20261003/koperation-ids.tsv,0,json,small_rows[5][1],29694
+s-busybox-pointer-graph-context-20261003/koperation-ids.tsv,0,json,small_rows[6].length,2
+s-busybox-pointer-graph-context-20261003/koperation-ids.tsv,0,json,small_rows[6][0],load32
+s-busybox-pointer-graph-context-20261003/koperation-ids.tsv,0,json,small_rows[6][1],29693
+s-busybox-pointer-graph-context-20261003/koperation-ids.tsv,0,json,small_rows[7].length,2
+s-busybox-pointer-graph-context-20261003/koperation-ids.tsv,0,json,small_rows[7][0],current_task
+s-busybox-pointer-graph-context-20261003/koperation-ids.tsv,0,json,small_rows[7][1],29692
+s-busybox-pointer-graph-context-20261003/koperation-ids.tsv,0,json,small_rows[8].length,2
+s-busybox-pointer-graph-context-20261003/koperation-ids.tsv,0,json,small_rows[8][0],cmp_mask
+s-busybox-pointer-graph-context-20261003/koperation-ids.tsv,0,json,small_rows[8][1],29690
+s-busybox-pointer-graph-context-20261003/newly-admitted.tsv,0,json,rows,1
+s-busybox-pointer-graph-context-20261003/newly-admitted.tsv,0,json,columns.length,4
+s-busybox-pointer-graph-context-20261003/newly-admitted.tsv,0,json,columns[0],id
+s-busybox-pointer-graph-context-20261003/newly-admitted.tsv,0,json,columns[1],function
+s-busybox-pointer-graph-context-20261003/newly-admitted.tsv,0,json,columns[2],control_failure
+s-busybox-pointer-graph-context-20261003/newly-admitted.tsv,0,json,columns[3],candidate_result
+s-busybox-pointer-graph-context-20261003/newly-admitted.tsv,0,json,malformed_rows,0
+s-busybox-pointer-graph-context-20261003/newly-admitted.tsv,0,json,header_recognized,true
+s-busybox-pointer-graph-context-20261003/newly-admitted.tsv,0,json,schema_known,true
+s-busybox-pointer-graph-context-20261003/newly-admitted.tsv,0,json,schema_source,named header
+s-busybox-pointer-graph-context-20261003/newly-admitted.tsv,0,json,counts.control_failure.verifier_pointer_type,1
+s-busybox-pointer-graph-context-20261003/newly-admitted.tsv,0,json,counts.candidate_result.pass,1
+s-busybox-pointer-graph-context-20261003/newly-admitted.tsv,0,json,outcomes.length,0
+s-busybox-pointer-graph-context-20261003/newly-admitted.tsv,0,json,small_rows.length,1
+s-busybox-pointer-graph-context-20261003/newly-admitted.tsv,0,json,small_rows[0].length,4
+s-busybox-pointer-graph-context-20261003/newly-admitted.tsv,0,json,small_rows[0][0],12217
+s-busybox-pointer-graph-context-20261003/newly-admitted.tsv,0,json,small_rows[0][1],can_vma_merge_left
+s-busybox-pointer-graph-context-20261003/newly-admitted.tsv,0,json,small_rows[0][2],verifier_pointer_type
+s-busybox-pointer-graph-context-20261003/newly-admitted.tsv,0,json,small_rows[0][3],pass
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,control.functions,993
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,control.compiled,220
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,control.admitted,63
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,control.first_failure.unmapped_x86_operation,724
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,control.first_failure.unresolved_external_btf,64
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,control.first_failure.verifier_pointer_type,38
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,control.first_failure.pass,63
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,control.first_failure.verifier_invalid_access,52
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,control.first_failure.unmapped_inline_asm,39
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,control.first_failure.llvm_error,6
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,control.first_failure.libbpf_open_failed,1
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,control.first_failure.verifier_timeout,2
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,control.first_failure.builtin_memcpy,1
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,control.first_failure.backend_select,1
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,control.first_failure.bpf_call_abi,2
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,candidate.functions,993
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,candidate.compiled,220
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,candidate.admitted,64
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,candidate.first_failure.unmapped_x86_operation,724
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,candidate.first_failure.unresolved_external_btf,64
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,candidate.first_failure.verifier_pointer_type,38
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,candidate.first_failure.pass,64
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,candidate.first_failure.verifier_invalid_access,48
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,candidate.first_failure.unmapped_inline_asm,39
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,candidate.first_failure.llvm_error,6
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,candidate.first_failure.libbpf_open_failed,1
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,candidate.first_failure.verifier_timeout,2
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,candidate.first_failure.verifier_reject,3
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,candidate.first_failure.builtin_memcpy,1
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,candidate.first_failure.backend_select,1
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,candidate.first_failure.bpf_call_abi,2
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,newly_compiled.length,0
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,lost_compiled.length,0
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,newly_admitted.length,1
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,newly_admitted[0],can_vma_merge_left
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,lost_admitted.length,0
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,shared_compiled_loss_from_previous.length,1
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,shared_compiled_loss_from_previous[0],_raw_read_lock
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,guests.length,6
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,guests[0].arm,control
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,guests[0].batch,0
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,guests[0].cases,100
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,guests[0].guest_end,true
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,guests[0].four_cpus,true
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,guests[0].qemu_exit,0
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,guests[0].image_sha256,1ace4c65b32ad5b0f781524ec9af8dea70dc4d1945145c9669e1d0a3b28b172e
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,guests[1].arm,control
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,guests[1].batch,1
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,guests[1].cases,100
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,guests[1].guest_end,true
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,guests[1].four_cpus,true
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,guests[1].qemu_exit,0
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,guests[1].image_sha256,1ace4c65b32ad5b0f781524ec9af8dea70dc4d1945145c9669e1d0a3b28b172e
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,guests[2].arm,control
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,guests[2].batch,2
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,guests[2].cases,20
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,guests[2].guest_end,true
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,guests[2].four_cpus,true
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,guests[2].qemu_exit,0
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,guests[2].image_sha256,1ace4c65b32ad5b0f781524ec9af8dea70dc4d1945145c9669e1d0a3b28b172e
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,guests[3].arm,candidate
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,guests[3].batch,0
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,guests[3].cases,100
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,guests[3].guest_end,true
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,guests[3].four_cpus,true
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,guests[3].qemu_exit,0
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,guests[3].image_sha256,1ace4c65b32ad5b0f781524ec9af8dea70dc4d1945145c9669e1d0a3b28b172e
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,guests[4].arm,candidate
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,guests[4].batch,1
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,guests[4].cases,100
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,guests[4].guest_end,true
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,guests[4].four_cpus,true
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,guests[4].qemu_exit,0
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,guests[4].image_sha256,1ace4c65b32ad5b0f781524ec9af8dea70dc4d1945145c9669e1d0a3b28b172e
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,guests[5].arm,candidate
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,guests[5].batch,2
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,guests[5].cases,20
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,guests[5].guest_end,true
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,guests[5].four_cpus,true
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,guests[5].qemu_exit,0
+s-busybox-pointer-graph-context-20261003/paired-counts.json,0,json,guests[5].image_sha256,1ace4c65b32ad5b0f781524ec9af8dea70dc4d1945145c9669e1d0a3b28b172e
+s-busybox-pointer-graph-context-20261003/pilot.log,7,observation,text,DONE control-shared compiled= 3 verified= 1
+s-busybox-pointer-graph-context-20261003/pilot.log,8,observation,text,DONE candidate-shared compiled= 3 verified= 2
+s-busybox-pointer-graph-context-20261003.tar.gz:artifact-counts,0,json,regular_files,8207
+s-busybox-pointer-graph-context-20261003.tar.gz:artifact-counts,0,json,member_bytes,273191710
+s-busybox-pointer-graph-context-20261003.tar.gz:artifact-counts,0,json,extensions..tsv,104
+s-busybox-pointer-graph-context-20261003.tar.gz:artifact-counts,0,json,extensions..json,13
+s-busybox-pointer-graph-context-20261003.tar.gz:artifact-counts,0,json,extensions..log,7117
+s-busybox-pointer-graph-context-20261003.tar.gz:artifact-counts,0,json,extensions..txt,467
+s-busybox-pointer-graph-context-20261003.tar.gz:artifact-counts,0,json,extensions..sha256,8
+s-busybox-pointer-graph-context-20261003.tar.gz:artifact-counts,0,json,extensions..gz,494
+s-busybox-pointer-graph-context-20261003.tar.gz:artifact-counts,0,json,extensions..py,3
+s-busybox-pointer-graph-context-20261003.tar.gz:artifact-counts,0,json,extensions..cpp,1

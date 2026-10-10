@@ -28,7 +28,73 @@ s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parse
 s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,counts.first_failure.,2
 s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,counts.first_failure.verifier_reject,1
 s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,counts.first_failure.bpf_call_abi,1
-s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes.length,0
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes.length,22
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[0].id,129
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[0].function,vdso_fault
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[0].first_failure,unresolved_external_btf
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[1].id,4465
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[1].function,set_next_task_fair
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[1].first_failure,unmapped_inline_asm
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[2].id,4486
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[2].function,__dequeue_entity
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[2].first_failure,verifier_invalid_access
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[3].id,4487
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[3].function,__enqueue_entity
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[3].first_failure,verifier_invalid_access
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[4].id,4628
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[4].function,__update_load_avg_cfs_rq
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[4].first_failure,unresolved_external_btf
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[5].id,6343
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[5].function,__remove_hrtimer
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[5].first_failure,verifier_invalid_access
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[6].id,11533
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[6].function,pcpu_next_md_free_region
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[6].first_failure,verifier_pointer_type
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[7].id,11547
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[7].function,pcpu_next_fit_region
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[7].first_failure,verifier_pointer_type
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[8].id,11673
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[8].function,vma_interval_tree_insert
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[8].first_failure,verifier_invalid_access
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[9].id,11675
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[9].function,vma_interval_tree_remove
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[9].first_failure,verifier_invalid_access
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[10].id,11679
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[10].function,vma_interval_tree_insert_after
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[10].first_failure,verifier_pointer_type
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[11].id,11680
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[11].function,anon_vma_interval_tree_insert
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[11].first_failure,verifier_invalid_access
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[12].id,11682
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[12].function,anon_vma_interval_tree_remove
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[12].first_failure,verifier_invalid_access
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[13].id,11723
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[13].function,check_vma_flags
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[13].first_failure,
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[14].id,12082
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[14].function,folio_add_new_anon_rmap
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[14].first_failure,verifier_pointer_type
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[15].id,12217
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[15].function,can_vma_merge_left
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[15].first_failure,
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[16].id,12248
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[16].function,reusable_anon_vma
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[16].first_failure,verifier_pointer_type
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[17].id,12741
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[17].function,file_init_path
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[17].first_failure,verifier_reject
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[18].id,13194
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[18].function,__d_instantiate
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[18].first_failure,verifier_pointer_type
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[19].id,13203
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[19].function,d_same_name
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[19].first_failure,unmapped_inline_asm
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[20].id,13282
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[20].function,atime_needs_update
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[20].first_failure,unmapped_inline_asm
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[21].id,14917
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[21].function,get_vfs_caps_from_disk
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,outcomes[21].first_failure,bpf_call_abi
 s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,numeric.internal_calls.count,22
 s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,numeric.internal_calls.min,0.0
 s-busybox-graph-args-preserved-20261003/candidate-shared/coverage-original-parser.tsv,0,json,numeric.internal_calls.max,3.0
@@ -445,7 +511,73 @@ s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,cou
 s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,counts.first_failure.,2
 s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,counts.first_failure.verifier_reject,1
 s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,counts.first_failure.bpf_call_abi,1
-s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes.length,0
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes.length,22
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[0].id,129
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[0].function,vdso_fault
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[0].first_failure,unresolved_external_btf
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[1].id,4465
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[1].function,set_next_task_fair
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[1].first_failure,unmapped_inline_asm
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[2].id,4486
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[2].function,__dequeue_entity
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[2].first_failure,verifier_invalid_access
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[3].id,4487
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[3].function,__enqueue_entity
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[3].first_failure,verifier_invalid_access
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[4].id,4628
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[4].function,__update_load_avg_cfs_rq
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[4].first_failure,unresolved_external_btf
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[5].id,6343
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[5].function,__remove_hrtimer
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[5].first_failure,verifier_invalid_access
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[6].id,11533
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[6].function,pcpu_next_md_free_region
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[6].first_failure,verifier_pointer_type
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[7].id,11547
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[7].function,pcpu_next_fit_region
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[7].first_failure,verifier_pointer_type
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[8].id,11673
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[8].function,vma_interval_tree_insert
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[8].first_failure,verifier_invalid_access
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[9].id,11675
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[9].function,vma_interval_tree_remove
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[9].first_failure,verifier_invalid_access
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[10].id,11679
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[10].function,vma_interval_tree_insert_after
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[10].first_failure,verifier_pointer_type
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[11].id,11680
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[11].function,anon_vma_interval_tree_insert
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[11].first_failure,verifier_invalid_access
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[12].id,11682
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[12].function,anon_vma_interval_tree_remove
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[12].first_failure,verifier_invalid_access
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[13].id,11723
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[13].function,check_vma_flags
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[13].first_failure,
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[14].id,12082
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[14].function,folio_add_new_anon_rmap
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[14].first_failure,verifier_pointer_type
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[15].id,12217
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[15].function,can_vma_merge_left
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[15].first_failure,
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[16].id,12248
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[16].function,reusable_anon_vma
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[16].first_failure,verifier_pointer_type
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[17].id,12741
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[17].function,file_init_path
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[17].first_failure,verifier_reject
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[18].id,13194
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[18].function,__d_instantiate
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[18].first_failure,verifier_pointer_type
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[19].id,13203
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[19].function,d_same_name
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[19].first_failure,unmapped_inline_asm
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[20].id,13282
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[20].function,atime_needs_update
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[20].first_failure,unmapped_inline_asm
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[21].id,14917
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[21].function,get_vfs_caps_from_disk
+s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,outcomes[21].first_failure,bpf_call_abi
 s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,numeric.internal_calls.count,22
 s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,numeric.internal_calls.min,0.0
 s-busybox-graph-args-preserved-20261003/candidate-shared/coverage.tsv,0,json,numeric.internal_calls.max,3.0
@@ -906,188 +1038,124 @@ s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/cases.json,0,j
 s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/cases.json,0,json,[17].function,unit
 s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/cases.json,0,json,[17].mode,closure
 s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/cases.json,0,json,[17].object,/workspaces/repository/results/s-busybox-graph-args-preserved-20261003/candidate-shared/objects/13194.o
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,14,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct  3 09:31:17 UTC 2026"
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,336,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,340,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,436,observation,text,libbpf: failed to find BTF for extern 'phys_base': -2
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,438,observation,text,OPEN_FAIL -2
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,440,observation,text,LOAD_RESULT 1
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,548,observation,text,"libbpf: object '4486__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,550,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,552,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,584,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,586,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,588,observation,text,libbpf: failed to load object '/objects/4486__unit__closure.o'
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,7514,observation,text,R4 invalid mem access 'scalar'
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,7516,observation,text,processed 147 insns (limit 1000000) max_states_per_insn 0 total_states 9 peak_states 9 mark_read 0
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,7522,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,7522,field,fd,-2
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,7524,observation,text,LOAD_RESULT -13
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,7616,observation,text,"libbpf: object '4487__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,7618,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,7620,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,7644,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,7646,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,7648,observation,text,libbpf: failed to load object '/objects/4487__unit__closure.o'
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,10308,observation,text,R2 invalid mem access 'scalar'
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,10310,observation,text,processed 51 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,10316,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,10316,field,fd,-2
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,10318,observation,text,LOAD_RESULT -13
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,10394,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_pelt_cfs_tp': -2
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,10396,observation,text,OPEN_FAIL -2
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,10398,observation,text,LOAD_RESULT 1
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,10538,observation,text,"libbpf: object '6343__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,10540,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,10542,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,10578,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,10580,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,10582,observation,text,libbpf: failed to load object '/objects/6343__unit__closure.o'
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,15952,observation,text,R3 invalid mem access 'scalar'
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,15954,observation,text,processed 175 insns (limit 1000000) max_states_per_insn 0 total_states 13 peak_states 13 mark_read 0
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,15960,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,15960,field,fd,-2
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,15962,observation,text,LOAD_RESULT -13
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,16048,observation,text,"libbpf: object '11533__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,16050,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,16052,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,16062,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EINVAL
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,16064,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EINVAL
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,16066,observation,text,libbpf: failed to load object '/objects/11533__unit__closure.o'
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,17084,observation,text,math between map_value pointer and register with unbounded min value is not allowed
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,17086,observation,text,processed 78 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,17092,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,17092,field,fd,-2
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,17094,observation,text,LOAD_RESULT -22
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,17180,observation,text,"libbpf: object '11547__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,17182,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,17184,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,17194,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EINVAL
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,17196,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EINVAL
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,17198,observation,text,libbpf: failed to load object '/objects/11547__unit__closure.o'
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,18528,observation,text,math between map_value pointer and register with unbounded min value is not allowed
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,18530,observation,text,processed 84 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,18536,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,18536,field,fd,-2
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,18538,observation,text,LOAD_RESULT -22
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,18630,observation,text,"libbpf: object '11673__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,18632,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,18634,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,18658,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,18660,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,18662,observation,text,libbpf: failed to load object '/objects/11673__unit__closure.o'
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,20558,observation,text,"invalid access to map value, value_size=4096 off=-56 size=8"
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,20558,field,value_size,4096
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,20558,field,off,-56
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,20558,field,size,8
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,20562,observation,text,processed 48 insns (limit 1000000) max_states_per_insn 1 total_states 4 peak_states 4 mark_read 0
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,20568,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,20568,field,fd,-2
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,20570,observation,text,LOAD_RESULT -13
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,20678,observation,text,"libbpf: object '11675__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,20680,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,20682,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,20710,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,20712,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,20714,observation,text,libbpf: failed to load object '/objects/11675__unit__closure.o'
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,26150,observation,text,R3 invalid mem access 'scalar'
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,26152,observation,text,processed 140 insns (limit 1000000) max_states_per_insn 0 total_states 9 peak_states 9 mark_read 0
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,26158,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,26158,field,fd,-2
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,26160,observation,text,LOAD_RESULT -13
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,26256,observation,text,"libbpf: object '11679__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,26258,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,26260,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,26284,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EINVAL
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,26286,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EINVAL
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,26288,observation,text,libbpf: failed to load object '/objects/11679__unit__closure.o'
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,28910,observation,text,Caller passes invalid args into func#3 ('__rb_insert_augmented')
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,28912,observation,text,processed 122 insns (limit 1000000) max_states_per_insn 0 total_states 6 peak_states 6 mark_read 0
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,28918,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,28918,field,fd,-2
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,28920,observation,text,LOAD_RESULT -22
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,29016,observation,text,"libbpf: object '11680__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,29018,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,29020,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,29044,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,29046,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,29048,observation,text,libbpf: failed to load object '/objects/11680__unit__closure.o'
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,31792,observation,text,"invalid access to map value, value_size=4096 off=-32 size=8"
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,31792,field,value_size,4096
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,31792,field,off,-32
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,31792,field,size,8
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,31796,observation,text,processed 74 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,31802,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,31802,field,fd,-2
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,31804,observation,text,LOAD_RESULT -13
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,31912,observation,text,"libbpf: object '11682__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,31914,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,31916,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,31944,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,31946,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,31948,observation,text,libbpf: failed to load object '/objects/11682__unit__closure.o'
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,37220,observation,text,R3 invalid mem access 'scalar'
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,37222,observation,text,processed 114 insns (limit 1000000) max_states_per_insn 1 total_states 9 peak_states 9 mark_read 0
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,37228,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,37228,field,fd,-2
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,37230,observation,text,LOAD_RESULT -13
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,37346,observation,text,"libbpf: object '11723__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,37354,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,37356,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,39120,observation,text,processed 120 insns (limit 1000000) max_states_per_insn 0 total_states 10 peak_states 10 mark_read 0
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,39126,observation,text,PROGRAM f_probe_entry PASS fd=7
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,39126,field,fd,7
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,39130,observation,text,LOAD_RESULT 0
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,39266,observation,text,"libbpf: object '12082__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,39276,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,39278,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,39296,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,39298,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,39300,observation,text,libbpf: failed to load object '/objects/12082__unit__closure.o'
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,41250,observation,text,processed 119 insns (limit 1000000) max_states_per_insn 0 total_states 8 peak_states 8 mark_read 0
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,41256,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,41256,field,fd,-2
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,41258,observation,text,LOAD_RESULT -13
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,41388,observation,text,"libbpf: object '12217__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,41390,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,41392,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,45216,observation,text,processed 372 insns (limit 1000000) max_states_per_insn 2 total_states 26 peak_states 26 mark_read 0
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,45222,observation,text,PROGRAM f_probe_entry PASS fd=6
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,45222,field,fd,6
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,45226,observation,text,LOAD_RESULT 0
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,45312,observation,text,"libbpf: object '12248__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,45314,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,45316,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,45326,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EINVAL
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,45328,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EINVAL
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,45330,observation,text,libbpf: failed to load object '/objects/12248__unit__closure.o'
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,49556,observation,text,math between fp pointer and register with unbounded min value is not allowed
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,49558,observation,text,processed 151 insns (limit 1000000) max_states_per_insn 1 total_states 5 peak_states 5 mark_read 0
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,49564,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,49564,field,fd,-2
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,49566,observation,text,LOAD_RESULT -22
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,49716,observation,text,"libbpf: object '12741__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,49724,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,49726,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,49736,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EBUSY
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,49738,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EBUSY
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,49740,observation,text,libbpf: failed to load object '/objects/12741__unit__closure.o'
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,49750,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,49756,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,49756,field,fd,-2
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,49758,observation,text,LOAD_RESULT -16
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,49866,observation,text,"libbpf: object '13194__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,49872,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,49874,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,49888,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,49890,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,49892,observation,text,libbpf: failed to load object '/objects/13194__unit__closure.o'
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,51706,observation,text,processed 164 insns (limit 1000000) max_states_per_insn 0 total_states 9 peak_states 9 mark_read 0
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,51712,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,51712,field,fd,-2
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,51714,observation,text,LOAD_RESULT -13
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,51724,observation,text,Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000100
-s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,51724,field,exitcode,0x00000100
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,221,repeated_observation,occurrences,2
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,221,repeated_observation,last_source_line,5200
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,222,repeated_observation,occurrences,2
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,222,repeated_observation,last_source_line,5201
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,277,repeated_observation,occurrences,16
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,277,repeated_observation,last_source_line,24938
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,278,repeated_observation,occurrences,16
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,278,repeated_observation,last_source_line,24939
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,294,repeated_observation,occurrences,9
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,294,repeated_observation,last_source_line,24946
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,295,repeated_observation,occurrences,9
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,295,repeated_observation,last_source_line,24947
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,3763,repeated_observation,occurrences,14
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,3763,repeated_observation,last_source_line,25858
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,3764,repeated_observation,occurrences,9
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,3764,repeated_observation,last_source_line,25859
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,7978,repeated_observation,occurrences,3
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,7978,repeated_observation,last_source_line,18612
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,8033,repeated_observation,occurrences,4
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,8033,repeated_observation,last_source_line,22665
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,8034,repeated_observation,occurrences,4
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,8034,repeated_observation,last_source_line,22666
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,8544,repeated_observation,occurrences,2
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,8544,repeated_observation,last_source_line,9266
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,8549,repeated_observation,occurrences,4
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,8549,repeated_observation,last_source_line,24785
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,19567,repeated_observation,occurrences,2
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,19567,repeated_observation,last_source_line,22615
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct  3 09:31:17 UTC 2026"
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,170,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,172,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,220,observation,text,libbpf: failed to find BTF for extern 'phys_base': -2
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,221,observation,text,OPEN_FAIL -2
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,222,observation,text,LOAD_RESULT 1
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,276,observation,text,"libbpf: object '4486__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,277,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,278,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,294,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,295,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,296,observation,text,libbpf: failed to load object '/objects/4486__unit__closure.o'
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,3759,observation,text,R4 invalid mem access 'scalar'
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,3760,observation,text,processed 147 insns (limit 1000000) max_states_per_insn 0 total_states 9 peak_states 9 mark_read 0
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,3763,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,3763,field,fd,-2
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,3764,observation,text,LOAD_RESULT -13
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,3810,observation,text,"libbpf: object '4487__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,3826,observation,text,libbpf: failed to load object '/objects/4487__unit__closure.o'
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,5156,observation,text,R2 invalid mem access 'scalar'
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,5157,observation,text,processed 51 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,5199,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_pelt_cfs_tp': -2
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,5271,observation,text,"libbpf: object '6343__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,5293,observation,text,libbpf: failed to load object '/objects/6343__unit__closure.o'
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,7978,observation,text,R3 invalid mem access 'scalar'
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,7979,observation,text,processed 175 insns (limit 1000000) max_states_per_insn 0 total_states 13 peak_states 13 mark_read 0
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,8026,observation,text,"libbpf: object '11533__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,8033,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EINVAL
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,8034,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EINVAL
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,8035,observation,text,libbpf: failed to load object '/objects/11533__unit__closure.o'
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,8544,observation,text,math between map_value pointer and register with unbounded min value is not allowed
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,8545,observation,text,processed 78 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,8549,observation,text,LOAD_RESULT -22
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,8592,observation,text,"libbpf: object '11547__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,8601,observation,text,libbpf: failed to load object '/objects/11547__unit__closure.o'
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,9267,observation,text,processed 84 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,9317,observation,text,"libbpf: object '11673__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,9333,observation,text,libbpf: failed to load object '/objects/11673__unit__closure.o'
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,10281,observation,text,"invalid access to map value, value_size=4096 off=-56 size=8"
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,10281,field,value_size,4096
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,10281,field,off,-56
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,10281,field,size,8
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,10283,observation,text,processed 48 insns (limit 1000000) max_states_per_insn 1 total_states 4 peak_states 4 mark_read 0
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,10341,observation,text,"libbpf: object '11675__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,10359,observation,text,libbpf: failed to load object '/objects/11675__unit__closure.o'
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,13078,observation,text,processed 140 insns (limit 1000000) max_states_per_insn 0 total_states 9 peak_states 9 mark_read 0
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,13130,observation,text,"libbpf: object '11679__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,13146,observation,text,libbpf: failed to load object '/objects/11679__unit__closure.o'
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,14457,observation,text,Caller passes invalid args into func#3 ('__rb_insert_augmented')
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,14458,observation,text,processed 122 insns (limit 1000000) max_states_per_insn 0 total_states 6 peak_states 6 mark_read 0
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,14510,observation,text,"libbpf: object '11680__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,14526,observation,text,libbpf: failed to load object '/objects/11680__unit__closure.o'
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,15898,observation,text,"invalid access to map value, value_size=4096 off=-32 size=8"
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,15898,field,value_size,4096
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,15898,field,off,-32
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,15898,field,size,8
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,15900,observation,text,processed 74 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,15958,observation,text,"libbpf: object '11682__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,15976,observation,text,libbpf: failed to load object '/objects/11682__unit__closure.o'
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,18613,observation,text,processed 114 insns (limit 1000000) max_states_per_insn 1 total_states 9 peak_states 9 mark_read 0
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,18675,observation,text,"libbpf: object '11723__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,19562,observation,text,processed 120 insns (limit 1000000) max_states_per_insn 0 total_states 10 peak_states 10 mark_read 0
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,19565,observation,text,PROGRAM f_probe_entry PASS fd=7
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,19565,field,fd,7
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,19567,observation,text,LOAD_RESULT 0
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,19635,observation,text,"libbpf: object '12082__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,19652,observation,text,libbpf: failed to load object '/objects/12082__unit__closure.o'
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,20626,observation,text,"R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,20626,field,type,scalar
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,20626,field,expected,"percpu_ptr_,"
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,20627,observation,text,processed 119 insns (limit 1000000) max_states_per_insn 0 total_states 8 peak_states 8 mark_read 0
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,20696,observation,text,"libbpf: object '12217__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,22610,observation,text,processed 372 insns (limit 1000000) max_states_per_insn 2 total_states 26 peak_states 26 mark_read 0
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,22613,observation,text,PROGRAM f_probe_entry PASS fd=6
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,22613,field,fd,6
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,22658,observation,text,"libbpf: object '12248__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,22667,observation,text,libbpf: failed to load object '/objects/12248__unit__closure.o'
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,24780,observation,text,math between fp pointer and register with unbounded min value is not allowed
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,24781,observation,text,processed 151 insns (limit 1000000) max_states_per_insn 1 total_states 5 peak_states 5 mark_read 0
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,24860,observation,text,"libbpf: object '12741__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,24870,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EBUSY
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,24871,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EBUSY
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,24872,observation,text,libbpf: failed to load object '/objects/12741__unit__closure.o'
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,24877,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,24881,observation,text,LOAD_RESULT -16
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,24935,observation,text,"libbpf: object '13194__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,24948,observation,text,libbpf: failed to load object '/objects/13194__unit__closure.o'
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,25855,observation,text,processed 164 insns (limit 1000000) max_states_per_insn 0 total_states 9 peak_states 9 mark_read 0
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,25864,observation,text,Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000100
+s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/guest.log,25864,field,exitcode,0x00000100
 s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/kernel-head.txt,1,observation,text,612ea4ea0cb47ffdc184701e9cb94e87f0fbd958
 s-busybox-graph-args-preserved-20261003/candidate-shared/guests/0/qemu-exit-code.txt,1,observation,text,0
 s-busybox-graph-args-preserved-20261003/candidate-shared/inputs.json,0,json,revision,3a0298ea2bbbb90a7a5a548f06c44e9004a065b0
@@ -1280,8 +1348,8 @@ s-busybox-graph-args-preserved-20261003/candidate-shared/work/14917/forms.tsv,0,
 s-busybox-graph-args-preserved-20261003/candidate-shared/work/14917/forms.tsv,0,json,columns.length,0
 s-busybox-graph-args-preserved-20261003/candidate-shared/work/14917/forms.tsv,0,json,malformed_rows,0
 s-busybox-graph-args-preserved-20261003/candidate-shared/work/14917/forms.tsv,0,json,header_recognized,false
-s-busybox-graph-args-preserved-20261003/candidate-shared/work/14917/forms.tsv,0,json,schema_known,false
-s-busybox-graph-args-preserved-20261003/candidate-shared/work/14917/forms.tsv,0,json,schema_source,unknown
+s-busybox-graph-args-preserved-20261003/candidate-shared/work/14917/forms.tsv,0,json,schema_known,true
+s-busybox-graph-args-preserved-20261003/candidate-shared/work/14917/forms.tsv,0,json,schema_source,empty table
 s-busybox-graph-args-preserved-20261003/candidate-shared/work/14917/forms.tsv,0,json,outcomes.length,0
 s-busybox-graph-args-preserved-20261003/candidate-shared/work/14917/forms.tsv,0,json,small_rows.length,0
 s-busybox-graph-args-preserved-20261003/candidate-shared/work/4465/codegen-mc.log,1,observation,text,/workspaces/repository/results/s-busybox-graph-args-preserved-20261003/candidate-shared/work/4465/codegen.s:16592:2: error: invalid register/token name
@@ -1366,7 +1434,73 @@ s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.
 s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,counts.first_failure.,2
 s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,counts.first_failure.verifier_pointer_type,1
 s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,counts.first_failure.bpf_call_abi,1
-s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes.length,0
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes.length,22
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[0].id,129
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[0].function,vdso_fault
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[0].first_failure,unresolved_external_btf
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[1].id,4465
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[1].function,set_next_task_fair
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[1].first_failure,unmapped_inline_asm
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[2].id,4486
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[2].function,__dequeue_entity
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[2].first_failure,verifier_invalid_access
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[3].id,4487
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[3].function,__enqueue_entity
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[3].first_failure,verifier_invalid_access
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[4].id,4628
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[4].function,__update_load_avg_cfs_rq
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[4].first_failure,unresolved_external_btf
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[5].id,6343
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[5].function,__remove_hrtimer
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[5].first_failure,verifier_invalid_access
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[6].id,11533
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[6].function,pcpu_next_md_free_region
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[6].first_failure,verifier_invalid_access
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[7].id,11547
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[7].function,pcpu_next_fit_region
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[7].first_failure,verifier_invalid_access
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[8].id,11673
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[8].function,vma_interval_tree_insert
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[8].first_failure,verifier_invalid_access
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[9].id,11675
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[9].function,vma_interval_tree_remove
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[9].first_failure,verifier_invalid_access
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[10].id,11679
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[10].function,vma_interval_tree_insert_after
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[10].first_failure,verifier_invalid_access
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[11].id,11680
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[11].function,anon_vma_interval_tree_insert
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[11].first_failure,verifier_invalid_access
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[12].id,11682
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[12].function,anon_vma_interval_tree_remove
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[12].first_failure,verifier_invalid_access
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[13].id,11723
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[13].function,check_vma_flags
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[13].first_failure,
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[14].id,12082
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[14].function,folio_add_new_anon_rmap
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[14].first_failure,verifier_invalid_access
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[15].id,12217
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[15].function,can_vma_merge_left
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[15].first_failure,
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[16].id,12248
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[16].function,reusable_anon_vma
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[16].first_failure,verifier_invalid_access
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[17].id,12741
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[17].function,file_init_path
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[17].first_failure,verifier_invalid_access
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[18].id,13194
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[18].function,__d_instantiate
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[18].first_failure,verifier_pointer_type
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[19].id,13203
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[19].function,d_same_name
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[19].first_failure,unmapped_inline_asm
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[20].id,13282
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[20].function,atime_needs_update
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[20].first_failure,unmapped_inline_asm
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[21].id,14917
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[21].function,get_vfs_caps_from_disk
+s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,outcomes[21].first_failure,bpf_call_abi
 s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,numeric.internal_calls.count,22
 s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,numeric.internal_calls.min,0.0
 s-busybox-graph-args-preserved-20261003/control-shared/coverage-original-parser.tsv,0,json,numeric.internal_calls.max,3.0
@@ -1782,7 +1916,73 @@ s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,count
 s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,counts.first_failure.,2
 s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,counts.first_failure.verifier_pointer_type,1
 s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,counts.first_failure.bpf_call_abi,1
-s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes.length,0
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes.length,22
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[0].id,129
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[0].function,vdso_fault
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[0].first_failure,unresolved_external_btf
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[1].id,4465
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[1].function,set_next_task_fair
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[1].first_failure,unmapped_inline_asm
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[2].id,4486
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[2].function,__dequeue_entity
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[2].first_failure,verifier_invalid_access
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[3].id,4487
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[3].function,__enqueue_entity
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[3].first_failure,verifier_invalid_access
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[4].id,4628
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[4].function,__update_load_avg_cfs_rq
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[4].first_failure,unresolved_external_btf
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[5].id,6343
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[5].function,__remove_hrtimer
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[5].first_failure,verifier_invalid_access
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[6].id,11533
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[6].function,pcpu_next_md_free_region
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[6].first_failure,verifier_invalid_access
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[7].id,11547
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[7].function,pcpu_next_fit_region
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[7].first_failure,verifier_invalid_access
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[8].id,11673
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[8].function,vma_interval_tree_insert
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[8].first_failure,verifier_invalid_access
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[9].id,11675
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[9].function,vma_interval_tree_remove
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[9].first_failure,verifier_invalid_access
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[10].id,11679
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[10].function,vma_interval_tree_insert_after
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[10].first_failure,verifier_invalid_access
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[11].id,11680
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[11].function,anon_vma_interval_tree_insert
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[11].first_failure,verifier_invalid_access
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[12].id,11682
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[12].function,anon_vma_interval_tree_remove
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[12].first_failure,verifier_invalid_access
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[13].id,11723
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[13].function,check_vma_flags
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[13].first_failure,
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[14].id,12082
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[14].function,folio_add_new_anon_rmap
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[14].first_failure,verifier_invalid_access
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[15].id,12217
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[15].function,can_vma_merge_left
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[15].first_failure,
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[16].id,12248
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[16].function,reusable_anon_vma
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[16].first_failure,verifier_invalid_access
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[17].id,12741
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[17].function,file_init_path
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[17].first_failure,verifier_invalid_access
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[18].id,13194
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[18].function,__d_instantiate
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[18].first_failure,verifier_pointer_type
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[19].id,13203
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[19].function,d_same_name
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[19].first_failure,unmapped_inline_asm
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[20].id,13282
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[20].function,atime_needs_update
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[20].first_failure,unmapped_inline_asm
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[21].id,14917
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[21].function,get_vfs_caps_from_disk
+s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,outcomes[21].first_failure,bpf_call_abi
 s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,numeric.internal_calls.count,22
 s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,numeric.internal_calls.min,0.0
 s-busybox-graph-args-preserved-20261003/control-shared/coverage.tsv,0,json,numeric.internal_calls.max,3.0
@@ -2243,184 +2443,101 @@ s-busybox-graph-args-preserved-20261003/control-shared/guests/0/cases.json,0,jso
 s-busybox-graph-args-preserved-20261003/control-shared/guests/0/cases.json,0,json,[17].function,unit
 s-busybox-graph-args-preserved-20261003/control-shared/guests/0/cases.json,0,json,[17].mode,closure
 s-busybox-graph-args-preserved-20261003/control-shared/guests/0/cases.json,0,json,[17].object,/workspaces/repository/results/s-busybox-graph-args-preserved-20261003/control-shared/objects/13194.o
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,14,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct  3 09:31:17 UTC 2026"
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,336,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,340,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,438,observation,text,libbpf: failed to find BTF for extern 'phys_base': -2
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,440,observation,text,OPEN_FAIL -2
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,442,observation,text,LOAD_RESULT 1
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,530,observation,text,"libbpf: object '4486__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,532,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,534,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,566,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,568,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,570,observation,text,libbpf: failed to load object '/objects/4486__unit__closure.o'
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,5542,observation,text,R2 invalid mem access 'scalar'
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,5544,observation,text,processed 45 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,5550,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,5550,field,fd,-2
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,5552,observation,text,LOAD_RESULT -13
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,5636,observation,text,"libbpf: object '4487__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,5638,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,5640,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,5664,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,5666,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,5668,observation,text,libbpf: failed to load object '/objects/4487__unit__closure.o'
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,7502,observation,text,R2 invalid mem access 'scalar'
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,7504,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 1 total_states 1 peak_states 1 mark_read 0
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,7510,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,7510,field,fd,-2
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,7512,observation,text,LOAD_RESULT -13
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,7588,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_pelt_cfs_tp': -2
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,7590,observation,text,OPEN_FAIL -2
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,7592,observation,text,LOAD_RESULT 1
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,7700,observation,text,"libbpf: object '6343__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,7702,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,7704,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,7740,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,7742,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,7744,observation,text,libbpf: failed to load object '/objects/6343__unit__closure.o'
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,11572,observation,text,R9 invalid mem access 'scalar'
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,11574,observation,text,processed 44 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,11580,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,11580,field,fd,-2
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,11582,observation,text,LOAD_RESULT -13
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,11660,observation,text,"libbpf: object '11533__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,11662,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,11664,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,11674,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,11676,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,11678,observation,text,libbpf: failed to load object '/objects/11533__unit__closure.o'
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,12244,observation,text,R1 invalid mem access 'scalar'
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,12246,observation,text,processed 25 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,12252,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,12252,field,fd,-2
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,12254,observation,text,LOAD_RESULT -13
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,12332,observation,text,"libbpf: object '11547__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,12334,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,12336,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,12346,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,12348,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,12350,observation,text,libbpf: failed to load object '/objects/11547__unit__closure.o'
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,13174,observation,text,R1 invalid mem access 'scalar'
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,13176,observation,text,processed 30 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,13182,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,13182,field,fd,-2
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,13184,observation,text,LOAD_RESULT -13
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,13268,observation,text,"libbpf: object '11673__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,13270,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,13272,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,13296,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,13298,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,13300,observation,text,libbpf: failed to load object '/objects/11673__unit__closure.o'
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,14550,observation,text,R2 invalid mem access 'scalar'
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,14552,observation,text,processed 20 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,14558,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,14558,field,fd,-2
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,14560,observation,text,LOAD_RESULT -13
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,14660,observation,text,"libbpf: object '11675__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,14662,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,14664,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,14692,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,14694,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,14696,observation,text,libbpf: failed to load object '/objects/11675__unit__closure.o'
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,19866,observation,text,R2 invalid mem access 'scalar'
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,19868,observation,text,processed 103 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,19874,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,19874,field,fd,-2
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,19876,observation,text,LOAD_RESULT -13
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,19960,observation,text,"libbpf: object '11679__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,19962,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,19964,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,19988,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,19990,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,19992,observation,text,libbpf: failed to load object '/objects/11679__unit__closure.o'
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,21188,observation,text,R5 invalid mem access 'scalar'
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,21190,observation,text,processed 21 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,21196,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,21196,field,fd,-2
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,21198,observation,text,LOAD_RESULT -13
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,21282,observation,text,"libbpf: object '11680__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,21284,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,21286,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,21310,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,21312,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,21314,observation,text,libbpf: failed to load object '/objects/11680__unit__closure.o'
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,22560,observation,text,R2 invalid mem access 'scalar'
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,22562,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,22568,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,22568,field,fd,-2
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,22570,observation,text,LOAD_RESULT -13
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,22670,observation,text,"libbpf: object '11682__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,22672,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,22674,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,22702,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,22704,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,22706,observation,text,libbpf: failed to load object '/objects/11682__unit__closure.o'
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,27708,observation,text,R2 invalid mem access 'scalar'
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,27710,observation,text,processed 77 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,27716,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,27716,field,fd,-2
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,27718,observation,text,LOAD_RESULT -13
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,27834,observation,text,"libbpf: object '11723__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,27842,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,27844,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,29608,observation,text,processed 120 insns (limit 1000000) max_states_per_insn 0 total_states 10 peak_states 10 mark_read 0
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,29614,observation,text,PROGRAM f_probe_entry PASS fd=7
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,29614,field,fd,7
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,29618,observation,text,LOAD_RESULT 0
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,29742,observation,text,"libbpf: object '12082__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,29752,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,29754,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,29772,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,29774,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,29776,observation,text,libbpf: failed to load object '/objects/12082__unit__closure.o'
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,30908,observation,text,R2 invalid mem access 'scalar'
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,30910,observation,text,processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,30916,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,30916,field,fd,-2
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,30918,observation,text,LOAD_RESULT -13
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,31048,observation,text,"libbpf: object '12217__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,31050,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,31052,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,34876,observation,text,processed 372 insns (limit 1000000) max_states_per_insn 2 total_states 26 peak_states 26 mark_read 0
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,34882,observation,text,PROGRAM f_probe_entry PASS fd=6
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,34882,field,fd,6
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,34886,observation,text,LOAD_RESULT 0
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,34964,observation,text,"libbpf: object '12248__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,34966,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,34968,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,34978,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,34980,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,34982,observation,text,libbpf: failed to load object '/objects/12248__unit__closure.o'
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,38232,observation,text,R3 invalid mem access 'scalar'
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,38234,observation,text,processed 46 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,38240,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,38240,field,fd,-2
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,38242,observation,text,LOAD_RESULT -13
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,38316,observation,text,"libbpf: object '12741__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,38318,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,38320,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,38330,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,38332,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,38334,observation,text,libbpf: failed to load object '/objects/12741__unit__closure.o'
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,38910,observation,text,R2 invalid mem access 'scalar'
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,38912,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,38918,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,38918,field,fd,-2
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,38920,observation,text,LOAD_RESULT -13
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,39008,observation,text,"libbpf: object '13194__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,39014,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,39016,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,39030,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,39032,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,39034,observation,text,libbpf: failed to load object '/objects/13194__unit__closure.o'
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,39722,observation,text,processed 26 insns (limit 1000000) max_states_per_insn 1 total_states 2 peak_states 2 mark_read 0
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,39728,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,39728,field,fd,-2
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,39730,observation,text,LOAD_RESULT -13
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,39740,observation,text,Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000100
-s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,39740,field,exitcode,0x00000100
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,222,repeated_observation,occurrences,2
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,222,repeated_observation,last_source_line,3797
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,223,repeated_observation,occurrences,2
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,223,repeated_observation,last_source_line,3798
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,268,repeated_observation,occurrences,16
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,268,repeated_observation,last_source_line,19509
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,269,repeated_observation,occurrences,16
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,269,repeated_observation,last_source_line,19510
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,285,repeated_observation,occurrences,14
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,285,repeated_observation,last_source_line,19517
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,286,repeated_observation,occurrences,14
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,286,repeated_observation,last_source_line,19518
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,2773,repeated_observation,occurrences,8
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,2773,repeated_observation,last_source_line,19457
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,2777,repeated_observation,occurrences,14
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,2777,repeated_observation,last_source_line,19866
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,2778,repeated_observation,occurrences,14
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,2778,repeated_observation,last_source_line,19867
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,6124,repeated_observation,occurrences,2
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,6124,repeated_observation,last_source_line,6589
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,11283,repeated_observation,occurrences,2
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,11283,repeated_observation,last_source_line,19458
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,14811,repeated_observation,occurrences,2
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,14811,repeated_observation,last_source_line,17445
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct  3 09:31:17 UTC 2026"
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,170,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,172,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,221,observation,text,libbpf: failed to find BTF for extern 'phys_base': -2
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,222,observation,text,OPEN_FAIL -2
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,223,observation,text,LOAD_RESULT 1
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,267,observation,text,"libbpf: object '4486__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,268,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,269,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,285,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,286,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,287,observation,text,libbpf: failed to load object '/objects/4486__unit__closure.o'
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,2773,observation,text,R2 invalid mem access 'scalar'
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,2774,observation,text,processed 45 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,2777,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,2777,field,fd,-2
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,2778,observation,text,LOAD_RESULT -13
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,2820,observation,text,"libbpf: object '4487__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,2836,observation,text,libbpf: failed to load object '/objects/4487__unit__closure.o'
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,3754,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 1 total_states 1 peak_states 1 mark_read 0
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,3796,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_pelt_cfs_tp': -2
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,3852,observation,text,"libbpf: object '6343__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,3874,observation,text,libbpf: failed to load object '/objects/6343__unit__closure.o'
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,5788,observation,text,R9 invalid mem access 'scalar'
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,5789,observation,text,processed 44 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,5832,observation,text,"libbpf: object '11533__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,5841,observation,text,libbpf: failed to load object '/objects/11533__unit__closure.o'
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,6124,observation,text,R1 invalid mem access 'scalar'
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,6125,observation,text,processed 25 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,6168,observation,text,"libbpf: object '11547__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,6177,observation,text,libbpf: failed to load object '/objects/11547__unit__closure.o'
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,6590,observation,text,processed 30 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,6636,observation,text,"libbpf: object '11673__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,6652,observation,text,libbpf: failed to load object '/objects/11673__unit__closure.o'
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,7278,observation,text,processed 20 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,7332,observation,text,"libbpf: object '11675__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,7350,observation,text,libbpf: failed to load object '/objects/11675__unit__closure.o'
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,9936,observation,text,processed 103 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,9982,observation,text,"libbpf: object '11679__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,9998,observation,text,libbpf: failed to load object '/objects/11679__unit__closure.o'
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,10596,observation,text,R5 invalid mem access 'scalar'
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,10597,observation,text,processed 21 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,10643,observation,text,"libbpf: object '11680__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,10659,observation,text,libbpf: failed to load object '/objects/11680__unit__closure.o'
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,11283,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,11337,observation,text,"libbpf: object '11682__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,11355,observation,text,libbpf: failed to load object '/objects/11682__unit__closure.o'
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,13857,observation,text,processed 77 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,13919,observation,text,"libbpf: object '11723__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,14806,observation,text,processed 120 insns (limit 1000000) max_states_per_insn 0 total_states 10 peak_states 10 mark_read 0
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,14809,observation,text,PROGRAM f_probe_entry PASS fd=7
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,14809,field,fd,7
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,14811,observation,text,LOAD_RESULT 0
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,14873,observation,text,"libbpf: object '12082__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,14890,observation,text,libbpf: failed to load object '/objects/12082__unit__closure.o'
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,15457,observation,text,processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,15526,observation,text,"libbpf: object '12217__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,17440,observation,text,processed 372 insns (limit 1000000) max_states_per_insn 2 total_states 26 peak_states 26 mark_read 0
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,17443,observation,text,PROGRAM f_probe_entry PASS fd=6
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,17443,field,fd,6
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,17484,observation,text,"libbpf: object '12248__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,17493,observation,text,libbpf: failed to load object '/objects/12248__unit__closure.o'
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,19118,observation,text,R3 invalid mem access 'scalar'
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,19119,observation,text,processed 46 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,19160,observation,text,"libbpf: object '12741__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,19169,observation,text,libbpf: failed to load object '/objects/12741__unit__closure.o'
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,19506,observation,text,"libbpf: object '13194__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,19519,observation,text,libbpf: failed to load object '/objects/13194__unit__closure.o'
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,19863,observation,text,processed 26 insns (limit 1000000) max_states_per_insn 1 total_states 2 peak_states 2 mark_read 0
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,19872,observation,text,Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000100
+s-busybox-graph-args-preserved-20261003/control-shared/guests/0/guest.log,19872,field,exitcode,0x00000100
 s-busybox-graph-args-preserved-20261003/control-shared/guests/0/kernel-head.txt,1,observation,text,612ea4ea0cb47ffdc184701e9cb94e87f0fbd958
 s-busybox-graph-args-preserved-20261003/control-shared/guests/0/qemu-exit-code.txt,1,observation,text,0
 s-busybox-graph-args-preserved-20261003/control-shared/inputs.json,0,json,revision,3a0298ea2bbbb90a7a5a548f06c44e9004a065b0
@@ -2613,8 +2730,8 @@ s-busybox-graph-args-preserved-20261003/control-shared/work/14917/forms.tsv,0,js
 s-busybox-graph-args-preserved-20261003/control-shared/work/14917/forms.tsv,0,json,columns.length,0
 s-busybox-graph-args-preserved-20261003/control-shared/work/14917/forms.tsv,0,json,malformed_rows,0
 s-busybox-graph-args-preserved-20261003/control-shared/work/14917/forms.tsv,0,json,header_recognized,false
-s-busybox-graph-args-preserved-20261003/control-shared/work/14917/forms.tsv,0,json,schema_known,false
-s-busybox-graph-args-preserved-20261003/control-shared/work/14917/forms.tsv,0,json,schema_source,unknown
+s-busybox-graph-args-preserved-20261003/control-shared/work/14917/forms.tsv,0,json,schema_known,true
+s-busybox-graph-args-preserved-20261003/control-shared/work/14917/forms.tsv,0,json,schema_source,empty table
 s-busybox-graph-args-preserved-20261003/control-shared/work/14917/forms.tsv,0,json,outcomes.length,0
 s-busybox-graph-args-preserved-20261003/control-shared/work/14917/forms.tsv,0,json,small_rows.length,0
 s-busybox-graph-args-preserved-20261003/control-shared/work/4465/codegen-mc.log,1,observation,text,/workspaces/repository/results/s-busybox-graph-args-preserved-20261003/control-shared/work/4465/codegen.s:16642:2: error: invalid register/token name
@@ -2673,12 +2790,12 @@ s-busybox-graph-args-preserved-20261003/control-shared/work/6343/codegen.log,5,o
 s-busybox-graph-args-preserved-20261003/control-shared/work/6343/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@hrtimer_bases_first'
 s-busybox-graph-args-preserved-20261003/koperation-ids.tsv,0,json,rows,9
 s-busybox-graph-args-preserved-20261003/koperation-ids.tsv,0,json,columns.length,2
-s-busybox-graph-args-preserved-20261003/koperation-ids.tsv,0,json,columns[0],column_1
-s-busybox-graph-args-preserved-20261003/koperation-ids.tsv,0,json,columns[1],column_2
+s-busybox-graph-args-preserved-20261003/koperation-ids.tsv,0,json,columns[0],operation
+s-busybox-graph-args-preserved-20261003/koperation-ids.tsv,0,json,columns[1],btf_id
 s-busybox-graph-args-preserved-20261003/koperation-ids.tsv,0,json,malformed_rows,0
 s-busybox-graph-args-preserved-20261003/koperation-ids.tsv,0,json,header_recognized,false
-s-busybox-graph-args-preserved-20261003/koperation-ids.tsv,0,json,schema_known,false
-s-busybox-graph-args-preserved-20261003/koperation-ids.tsv,0,json,schema_source,unknown
+s-busybox-graph-args-preserved-20261003/koperation-ids.tsv,0,json,schema_known,true
+s-busybox-graph-args-preserved-20261003/koperation-ids.tsv,0,json,schema_source,072b381e:tools/componentizer/plan/koperation_image_ids.sh printf output (historical operation descriptors)
 s-busybox-graph-args-preserved-20261003/koperation-ids.tsv,0,json,outcomes.length,0
 s-busybox-graph-args-preserved-20261003/koperation-ids.tsv,0,json,small_rows.length,9
 s-busybox-graph-args-preserved-20261003/koperation-ids.tsv,0,json,small_rows[0].length,2
@@ -2710,3 +2827,12 @@ s-busybox-graph-args-preserved-20261003/koperation-ids.tsv,0,json,small_rows[8][
 s-busybox-graph-args-preserved-20261003/koperation-ids.tsv,0,json,small_rows[8][1],29690
 s-busybox-graph-args-preserved-20261003/pilot.log,45,observation,text,DONE control-shared compiled= 18 verified= 2
 s-busybox-graph-args-preserved-20261003/pilot.log,46,observation,text,DONE candidate-shared compiled= 18 verified= 2
+s-busybox-graph-args-preserved-20261003.tar.gz:artifact-counts,0,json,regular_files,662
+s-busybox-graph-args-preserved-20261003.tar.gz:artifact-counts,0,json,member_bytes,2383989
+s-busybox-graph-args-preserved-20261003.tar.gz:artifact-counts,0,json,extensions..tsv,13
+s-busybox-graph-args-preserved-20261003.tar.gz:artifact-counts,0,json,extensions..json,4
+s-busybox-graph-args-preserved-20261003.tar.gz:artifact-counts,0,json,extensions..log,596
+s-busybox-graph-args-preserved-20261003.tar.gz:artifact-counts,0,json,extensions..txt,43
+s-busybox-graph-args-preserved-20261003.tar.gz:artifact-counts,0,json,extensions..sha256,2
+s-busybox-graph-args-preserved-20261003.tar.gz:artifact-counts,0,json,extensions..py,3
+s-busybox-graph-args-preserved-20261003.tar.gz:artifact-counts,0,json,extensions..cpp,1

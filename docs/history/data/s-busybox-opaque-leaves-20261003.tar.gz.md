@@ -14,37 +14,32 @@ From [docs/history/2026-10-10-m2-busybox-set-rounds.md](../../../docs/history/20
 
 Recorded command/input/tool observations:
 
-- `s-busybox-opaque-leaves-20261003/control-shared/work/12983/codegen.log`: 0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-opaque-leaves-20261003/control-shared/work/12983/callbacks.bc -o /workspaces/repository/results/s-busybox-opaque-leaves-20261003/control-shared/objects/12983.o
-- `s-busybox-opaque-leaves-20261003/control-shared/work/12217/codegen.log`: 0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-opaque-leaves-20261003/control-shared/work/12217/abi.bc -o /workspaces/repository/results/s-busybox-opaque-leaves-20261003/control-shared/objects/12217.o
-- `s-busybox-opaque-leaves-20261003/control-shared/work/12741/codegen.log`: 0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-opaque-leaves-20261003/control-shared/work/12741/abi.bc -o /workspaces/repository/results/s-busybox-opaque-leaves-20261003/control-shared/objects/12741.o
+- `s-busybox-opaque-leaves-20261003/control-shared/guests/0/guest.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct  3 09:31:17 UTC 2026
+- `s-busybox-opaque-leaves-20261003/control-shared/guests/1/guest.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct  3 09:31:17 UTC 2026
+- `s-busybox-opaque-leaves-20261003/control-shared/guests/2/guest.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct  3 09:31:17 UTC 2026
 
 Observed results (source statements, including failed attempts):
 
 - `s-busybox-opaque-leaves-20261003/newly-admitted.tsv`: counts.control_failure.verifier_pointer_type=1
-- `s-busybox-opaque-leaves-20261003/control-shared/work/12983/codegen-mc.log`: /workspaces/repository/results/s-busybox-opaque-leaves-20261003/control-shared/work/12983/codegen.s:428:2: error: invalid register/token name
-- `s-busybox-opaque-leaves-20261003/newly-admitted.tsv`: counts.candidate_result.pass=1
-- `s-busybox-opaque-leaves-20261003/control-shared/guests/0/qemu-exit-code.txt`: 0
-- `s-busybox-opaque-leaves-20261003/counts.log`: "libbpf_open_failed": 1,
-- `s-busybox-opaque-leaves-20261003/counts.log`: "admitted": 74,
+- `s-busybox-opaque-leaves-20261003/control-shared/guests/0/guest.log`: libbpf: failed to find BTF for extern 'phys_base': -2
+- `s-busybox-opaque-leaves-20261003/koperation-ids.tsv`: rows=9
+- `s-busybox-opaque-leaves-20261003/newly-admitted.tsv`: rows=1
 - `s-busybox-opaque-leaves-20261003/counts.log`: "pass": 74,
+- `s-busybox-opaque-leaves-20261003.tar.gz:artifact-counts`: regular_files=9021
+- `s-busybox-opaque-leaves-20261003.tar.gz:artifact-counts`: member_bytes=199699594
 
-The extract contains 42,284 observation/field/table rows from 115 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 49,609 observation/field/table rows from 116 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
-Inspection listed 9,021 regular files and read 8,490 selected text members. Images, IR, BTF and objects were not copied. Selected logs up to 2 MB were read in full; the CSV line column identifies their source lines. They preserve key observations rather than large raw logs.
+Inspection listed 9,021 regular files and read 8,491 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
-Extraction limitations; raw is retained for further review:
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-- s-busybox-opaque-leaves-20261003/koperation-ids.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- s-busybox-opaque-leaves-20261003/control-shared/guests/0/guest.log: 3905912 bytes of text not read
-- s-busybox-opaque-leaves-20261003/control-shared/guests/1/guest.log: 4174611 bytes of text not read
-- s-busybox-opaque-leaves-20261003/control-shared/guests/2/guest.log: 2754587 bytes of text not read
-- s-busybox-opaque-leaves-20261003/control-shared/work/11949/forms.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- s-busybox-opaque-leaves-20261003/control-shared/work/4763/forms.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- s-busybox-opaque-leaves-20261003/control-shared/work/14917/forms.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- s-busybox-opaque-leaves-20261003/control-shared/work/5477/forms.tsv: no unambiguous named header; cells retained by position, column meanings need review
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
 
-21 limitations in total; large-text/table limitations are recorded in the CSV. The displayed list is abbreviated.
+Reader inspection version: 9.
 
-CSV extracts: [s-busybox-opaque-leaves-20261003.tar.gz.001.csv](s-busybox-opaque-leaves-20261003.tar.gz.001.csv), [s-busybox-opaque-leaves-20261003.tar.gz.002.csv](s-busybox-opaque-leaves-20261003.tar.gz.002.csv), [s-busybox-opaque-leaves-20261003.tar.gz.003.csv](s-busybox-opaque-leaves-20261003.tar.gz.003.csv), [s-busybox-opaque-leaves-20261003.tar.gz.004.csv](s-busybox-opaque-leaves-20261003.tar.gz.004.csv), [s-busybox-opaque-leaves-20261003.tar.gz.005.csv](s-busybox-opaque-leaves-20261003.tar.gz.005.csv).
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
+
+CSV extracts: [s-busybox-opaque-leaves-20261003.tar.gz.001.csv](s-busybox-opaque-leaves-20261003.tar.gz.001.csv), [s-busybox-opaque-leaves-20261003.tar.gz.002.csv](s-busybox-opaque-leaves-20261003.tar.gz.002.csv), [s-busybox-opaque-leaves-20261003.tar.gz.003.csv](s-busybox-opaque-leaves-20261003.tar.gz.003.csv), [s-busybox-opaque-leaves-20261003.tar.gz.004.csv](s-busybox-opaque-leaves-20261003.tar.gz.004.csv), [s-busybox-opaque-leaves-20261003.tar.gz.005.csv](s-busybox-opaque-leaves-20261003.tar.gz.005.csv), [s-busybox-opaque-leaves-20261003.tar.gz.006.csv](s-busybox-opaque-leaves-20261003.tar.gz.006.csv).

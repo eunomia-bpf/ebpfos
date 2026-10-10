@@ -6,6 +6,13 @@ The existing committed analysis describes the experiment and its inputs:
 
 From [experiments/u-imports/BUSYBOX-PERCPU-CMPXCHG32.md](../../../experiments/u-imports/BUSYBOX-PERCPU-CMPXCHG32.md):
 
+> No compiled or admitted row changed. `call_timer_fn` is newly selected by
+> preflight, but its retained closure still reaches an x86
+> `incq %gs:(r6 + 0)` form, and LLVM rejects that inline assembly during BPF
+> emission. The pipe-write slice remains 1/16 compiled and admitted. This
+> preflight advance is neither a BPF object nor a verifier admission; arena
+> compat isolation is not verification.
+>
 > Raw coverage, form table, compiler objects, and guest logs:
 > `results/u-busybox-cmpxchg32-20261003/full/`; saved control:
 > `results/u-busybox-write64-20261003/full/`. Disposable assembly and guest
@@ -19,29 +26,27 @@ Recorded command/input/tool observations:
 
 Observed results (source statements, including failed attempts):
 
-- `u-busybox-cmpxchg32-20261003/full/guests/0/guest.log`: ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)
-- `u-busybox-cmpxchg32-20261003/full/guests/0/guest.log`: ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+- `u-busybox-cmpxchg32-20261003/full/guests/0/guest.log`: libbpf: failed to find BTF for extern 'phys_base': -2
+- `u-busybox-cmpxchg32-20261003/full/guests/0/guest.log`: OPEN_FAIL -2
+- `u-busybox-cmpxchg32-20261003/full/whole-forms.tsv`: rows=52429
 - `u-busybox-cmpxchg32-20261003/full/whole-forms.tsv`: counts.kind.module_asm=15375
 - `u-busybox-cmpxchg32-20261003/full/whole-forms.tsv`: counts.kind.asm=32451
-- `u-busybox-cmpxchg32-20261003/full/whole-forms.tsv`: counts.kind.intrinsic=4603
-- `u-busybox-cmpxchg32-20261003/full/machine-table.tsv`: counts.call_kind.call=563
-- `u-busybox-cmpxchg32-20261003/full/machine-table.tsv`: counts.call_kind.callbr=11
-- `u-busybox-cmpxchg32-20261003/full/machine-table.tsv`: counts.call_kind.module=384
+- `u-busybox-cmpxchg32-20261003.tar.gz:artifact-counts`: member_bytes=57260124
+- `u-busybox-cmpxchg32-20261003.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=5
+- `u-busybox-cmpxchg32-20261003.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=130
 
-The extract contains 16,601 observation/field/table rows from 55 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 19,196 observation/field/table rows from 56 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
-Inspection listed 2,109 regular files and read 1,962 selected text members. Images, IR, BTF and objects were not copied. Selected logs up to 2 MB were read in full; the CSV line column identifies their source lines. They preserve key observations rather than large raw logs.
+Inspection listed 2,109 regular files and read 1,963 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
-Extraction limitations; raw is retained for further review:
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-- u-busybox-cmpxchg32-20261003/full/work/11923/forms.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- u-busybox-cmpxchg32-20261003/full/work/18204/forms.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- u-busybox-cmpxchg32-20261003/full/work/4763/forms.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- u-busybox-cmpxchg32-20261003/full/work/5477/forms.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- u-busybox-cmpxchg32-20261003/full/work/14891/forms.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- u-busybox-cmpxchg32-20261003/full/work/13977/forms.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- u-busybox-cmpxchg32-20261003/full/work/13642/forms.tsv: no unambiguous named header; cells retained by position, column meanings need review
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
 
-CSV extracts: [u-busybox-cmpxchg32-20261003.tar.gz.001.csv](u-busybox-cmpxchg32-20261003.tar.gz.001.csv), [u-busybox-cmpxchg32-20261003.tar.gz.002.csv](u-busybox-cmpxchg32-20261003.tar.gz.002.csv).
+Reader inspection version: 9.
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
+
+CSV extracts: [u-busybox-cmpxchg32-20261003.tar.gz.001.csv](u-busybox-cmpxchg32-20261003.tar.gz.001.csv), [u-busybox-cmpxchg32-20261003.tar.gz.002.csv](u-busybox-cmpxchg32-20261003.tar.gz.002.csv), [u-busybox-cmpxchg32-20261003.tar.gz.003.csv](u-busybox-cmpxchg32-20261003.tar.gz.003.csv).

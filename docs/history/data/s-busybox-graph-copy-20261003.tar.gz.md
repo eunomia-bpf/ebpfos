@@ -31,28 +31,23 @@ Observed results (source statements, including failed attempts):
 
 - `s-busybox-graph-copy-20261003/candidate-pilot/coverage.tsv`: counts.first_failure.verifier_invalid_access=5
 - `s-busybox-graph-copy-20261003/candidate-pilot/coverage.tsv`: counts.first_failure.verifier_pointer_type=2
-- `s-busybox-graph-copy-20261003/candidate-pilot/coverage.tsv`: counts.first_failure.verifier_reject=1
-- `s-busybox-graph-copy-20261003/full.log`: DONE candidate-shared compiled= 219 verified= 64
-- `s-busybox-graph-copy-20261003/pilot.log`: DONE control-shared compiled= 8 verified= 0
+- `s-busybox-graph-copy-20261003/candidate-pilot/coverage.tsv`: rows=8
 - `s-busybox-graph-copy-20261003/pilot.log`: DONE candidate-shared compiled= 8 verified= 0
+- `s-busybox-graph-copy-20261003.tar.gz:artifact-counts`: regular_files=7857
+- `s-busybox-graph-copy-20261003.tar.gz:artifact-counts`: member_bytes=25496516
 
-The extract contains 75,911 observation/field/table rows from 119 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 89,181 observation/field/table rows from 120 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
-Inspection listed 7,857 regular files and read 7,842 selected text members. Images, IR, BTF and objects were not copied. Selected logs up to 2 MB were read in full; the CSV line column identifies their source lines. They preserve key observations rather than large raw logs.
+Inspection listed 7,857 regular files and read 7,843 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
-Extraction limitations; raw is retained for further review:
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-- s-busybox-graph-copy-20261003/candidate-shared/guests/0/guest.log: 3856862 bytes of text not read
-- s-busybox-graph-copy-20261003/candidate-shared/guests/1/guest.log: 4065486 bytes of text not read
-- s-busybox-graph-copy-20261003/candidate-shared/guests/2/guest.log: 2541643 bytes of text not read
-- s-busybox-graph-copy-20261003/candidate-shared/work/11949/forms.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- s-busybox-graph-copy-20261003/candidate-shared/work/13668/forms.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- s-busybox-graph-copy-20261003/candidate-shared/work/14003/forms.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- s-busybox-graph-copy-20261003/candidate-shared/work/14917/forms.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- s-busybox-graph-copy-20261003/candidate-shared/work/18230/forms.tsv: no unambiguous named header; cells retained by position, column meanings need review
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
 
-21 limitations in total; large-text/table limitations are recorded in the CSV. The displayed list is abbreviated.
+Reader inspection version: 9.
 
-CSV extracts: [s-busybox-graph-copy-20261003.tar.gz.001.csv](s-busybox-graph-copy-20261003.tar.gz.001.csv), [s-busybox-graph-copy-20261003.tar.gz.002.csv](s-busybox-graph-copy-20261003.tar.gz.002.csv), [s-busybox-graph-copy-20261003.tar.gz.003.csv](s-busybox-graph-copy-20261003.tar.gz.003.csv), [s-busybox-graph-copy-20261003.tar.gz.004.csv](s-busybox-graph-copy-20261003.tar.gz.004.csv), [s-busybox-graph-copy-20261003.tar.gz.005.csv](s-busybox-graph-copy-20261003.tar.gz.005.csv), [s-busybox-graph-copy-20261003.tar.gz.006.csv](s-busybox-graph-copy-20261003.tar.gz.006.csv), [s-busybox-graph-copy-20261003.tar.gz.007.csv](s-busybox-graph-copy-20261003.tar.gz.007.csv), [s-busybox-graph-copy-20261003.tar.gz.008.csv](s-busybox-graph-copy-20261003.tar.gz.008.csv), [s-busybox-graph-copy-20261003.tar.gz.009.csv](s-busybox-graph-copy-20261003.tar.gz.009.csv).
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
+
+CSV extracts: [s-busybox-graph-copy-20261003.tar.gz.001.csv](s-busybox-graph-copy-20261003.tar.gz.001.csv), [s-busybox-graph-copy-20261003.tar.gz.002.csv](s-busybox-graph-copy-20261003.tar.gz.002.csv), [s-busybox-graph-copy-20261003.tar.gz.003.csv](s-busybox-graph-copy-20261003.tar.gz.003.csv), [s-busybox-graph-copy-20261003.tar.gz.004.csv](s-busybox-graph-copy-20261003.tar.gz.004.csv), [s-busybox-graph-copy-20261003.tar.gz.005.csv](s-busybox-graph-copy-20261003.tar.gz.005.csv), [s-busybox-graph-copy-20261003.tar.gz.006.csv](s-busybox-graph-copy-20261003.tar.gz.006.csv), [s-busybox-graph-copy-20261003.tar.gz.007.csv](s-busybox-graph-copy-20261003.tar.gz.007.csv), [s-busybox-graph-copy-20261003.tar.gz.008.csv](s-busybox-graph-copy-20261003.tar.gz.008.csv), [s-busybox-graph-copy-20261003.tar.gz.009.csv](s-busybox-graph-copy-20261003.tar.gz.009.csv), [s-busybox-graph-copy-20261003.tar.gz.010.csv](s-busybox-graph-copy-20261003.tar.gz.010.csv), [s-busybox-graph-copy-20261003.tar.gz.011.csv](s-busybox-graph-copy-20261003.tar.gz.011.csv).

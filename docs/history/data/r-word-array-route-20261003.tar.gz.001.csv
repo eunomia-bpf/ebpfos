@@ -1,91 +1,97 @@
 member,line_in_preview,record,key,value
-r-word-array-route-20261003/twenty-full/console.log,14,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Sat Oct  3 22:56:05 UTC 2026"
-r-word-array-route-20261003/twenty-full/console.log,292,observation,text,calibrate_delay_direct() failed to get a good estimate for loops_per_jiffy.
-r-word-array-route-20261003/twenty-full/console.log,298,observation,text,calibrate_delay_direct() failed to get a good estimate for loops_per_jiffy.
-r-word-array-route-20261003/twenty-full/console.log,326,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
-r-word-array-route-20261003/twenty-full/console.log,330,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
-r-word-array-route-20261003/twenty-full/console.log,428,observation,text,libbpf: BTF loading error: -22
-r-word-array-route-20261003/twenty-full/console.log,578,observation,text,[24] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
-r-word-array-route-20261003/twenty-full/console.log,578,field,type_id,0
-r-word-array-route-20261003/twenty-full/console.log,578,field,linkage,1
-r-word-array-route-20261003/twenty-full/console.log,584,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
-r-word-array-route-20261003/twenty-full/console.log,666,observation,text,libbpf: BTF loading error: -22
-r-word-array-route-20261003/twenty-full/console.log,798,observation,text,[47] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
-r-word-array-route-20261003/twenty-full/console.log,798,field,type_id,0
-r-word-array-route-20261003/twenty-full/console.log,798,field,linkage,1
-r-word-array-route-20261003/twenty-full/console.log,804,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
-r-word-array-route-20261003/twenty-full/console.log,886,observation,text,libbpf: BTF loading error: -22
-r-word-array-route-20261003/twenty-full/console.log,970,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
-r-word-array-route-20261003/twenty-full/console.log,970,field,type_id,0
-r-word-array-route-20261003/twenty-full/console.log,970,field,linkage,1
-r-word-array-route-20261003/twenty-full/console.log,976,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
-r-word-array-route-20261003/twenty-full/console.log,1060,observation,text,COMPOSED_RESULT selected=20 substituted=20 exercised=17 compiled_calls=429 trace_calls=48582 native_trace_calls=49510 share=0.008830 first_divergence=-1
-r-word-array-route-20261003/twenty-full/console.log,1060,field,selected,20
-r-word-array-route-20261003/twenty-full/console.log,1060,field,substituted,20
-r-word-array-route-20261003/twenty-full/console.log,1060,field,exercised,17
-r-word-array-route-20261003/twenty-full/console.log,1060,field,compiled_calls,429
-r-word-array-route-20261003/twenty-full/console.log,1060,field,trace_calls,48582
-r-word-array-route-20261003/twenty-full/console.log,1060,field,native_trace_calls,49510
-r-word-array-route-20261003/twenty-full/console.log,1060,field,share,0.008830
-r-word-array-route-20261003/twenty-full/console.log,1060,field,first_divergence,-1
+r-word-array-route-20261003/twenty-full/console.log,148,repeated_observation,occurrences,2
+r-word-array-route-20261003/twenty-full/console.log,148,repeated_observation,last_source_line,151
+r-word-array-route-20261003/twenty-full/console.log,216,repeated_observation,occurrences,3
+r-word-array-route-20261003/twenty-full/console.log,216,repeated_observation,last_source_line,445
+r-word-array-route-20261003/twenty-full/console.log,294,repeated_observation,occurrences,3
+r-word-array-route-20261003/twenty-full/console.log,294,repeated_observation,last_source_line,490
+r-word-array-route-20261003/twenty-full/console.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Sat Oct  3 22:56:05 UTC 2026"
+r-word-array-route-20261003/twenty-full/console.log,148,observation,text,calibrate_delay_direct() failed to get a good estimate for loops_per_jiffy.
+r-word-array-route-20261003/twenty-full/console.log,165,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-word-array-route-20261003/twenty-full/console.log,167,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-word-array-route-20261003/twenty-full/console.log,216,observation,text,libbpf: BTF loading error: -22
+r-word-array-route-20261003/twenty-full/console.log,291,observation,text,[24] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-word-array-route-20261003/twenty-full/console.log,291,field,type_id,0
+r-word-array-route-20261003/twenty-full/console.log,291,field,linkage,1
+r-word-array-route-20261003/twenty-full/console.log,294,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-word-array-route-20261003/twenty-full/console.log,401,observation,text,[47] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-word-array-route-20261003/twenty-full/console.log,401,field,type_id,0
+r-word-array-route-20261003/twenty-full/console.log,401,field,linkage,1
+r-word-array-route-20261003/twenty-full/console.log,487,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-word-array-route-20261003/twenty-full/console.log,487,field,type_id,0
+r-word-array-route-20261003/twenty-full/console.log,487,field,linkage,1
+r-word-array-route-20261003/twenty-full/console.log,532,observation,text,COMPOSED_RESULT selected=20 substituted=20 exercised=17 compiled_calls=429 trace_calls=48582 native_trace_calls=49510 share=0.008830 first_divergence=-1
+r-word-array-route-20261003/twenty-full/console.log,532,field,selected,20
+r-word-array-route-20261003/twenty-full/console.log,532,field,substituted,20
+r-word-array-route-20261003/twenty-full/console.log,532,field,exercised,17
+r-word-array-route-20261003/twenty-full/console.log,532,field,compiled_calls,429
+r-word-array-route-20261003/twenty-full/console.log,532,field,trace_calls,48582
+r-word-array-route-20261003/twenty-full/console.log,532,field,native_trace_calls,49510
+r-word-array-route-20261003/twenty-full/console.log,532,field,share,0.008830
+r-word-array-route-20261003/twenty-full/console.log,532,field,first_divergence,-1
 r-word-array-route-20261003/twenty-full/guest-result.txt,1,observation,text,done_second=18
 r-word-array-route-20261003/twenty-full/guest-result.txt,1,field,done_second,18
-r-word-array-route-20261003/twenty-exercised/console.log,14,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Sat Oct  3 22:56:05 UTC 2026"
-r-word-array-route-20261003/twenty-exercised/console.log,316,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
-r-word-array-route-20261003/twenty-exercised/console.log,320,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
-r-word-array-route-20261003/twenty-exercised/console.log,418,observation,text,libbpf: BTF loading error: -22
-r-word-array-route-20261003/twenty-exercised/console.log,568,observation,text,[24] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
-r-word-array-route-20261003/twenty-exercised/console.log,568,field,type_id,0
-r-word-array-route-20261003/twenty-exercised/console.log,568,field,linkage,1
-r-word-array-route-20261003/twenty-exercised/console.log,574,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
-r-word-array-route-20261003/twenty-exercised/console.log,656,observation,text,libbpf: BTF loading error: -22
-r-word-array-route-20261003/twenty-exercised/console.log,788,observation,text,[47] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
-r-word-array-route-20261003/twenty-exercised/console.log,788,field,type_id,0
-r-word-array-route-20261003/twenty-exercised/console.log,788,field,linkage,1
-r-word-array-route-20261003/twenty-exercised/console.log,794,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
-r-word-array-route-20261003/twenty-exercised/console.log,876,observation,text,libbpf: BTF loading error: -22
-r-word-array-route-20261003/twenty-exercised/console.log,960,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
-r-word-array-route-20261003/twenty-exercised/console.log,960,field,type_id,0
-r-word-array-route-20261003/twenty-exercised/console.log,960,field,linkage,1
-r-word-array-route-20261003/twenty-exercised/console.log,966,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
-r-word-array-route-20261003/twenty-exercised/console.log,1050,observation,text,COMPOSED_RESULT selected=20 substituted=20 exercised=18 compiled_calls=450 trace_calls=49214 native_trace_calls=39557 share=0.009144 first_divergence=-1
-r-word-array-route-20261003/twenty-exercised/console.log,1050,field,selected,20
-r-word-array-route-20261003/twenty-exercised/console.log,1050,field,substituted,20
-r-word-array-route-20261003/twenty-exercised/console.log,1050,field,exercised,18
-r-word-array-route-20261003/twenty-exercised/console.log,1050,field,compiled_calls,450
-r-word-array-route-20261003/twenty-exercised/console.log,1050,field,trace_calls,49214
-r-word-array-route-20261003/twenty-exercised/console.log,1050,field,native_trace_calls,39557
-r-word-array-route-20261003/twenty-exercised/console.log,1050,field,share,0.009144
-r-word-array-route-20261003/twenty-exercised/console.log,1050,field,first_divergence,-1
+r-word-array-route-20261003/twenty-exercised/console.log,211,repeated_observation,occurrences,3
+r-word-array-route-20261003/twenty-exercised/console.log,211,repeated_observation,last_source_line,440
+r-word-array-route-20261003/twenty-exercised/console.log,289,repeated_observation,occurrences,3
+r-word-array-route-20261003/twenty-exercised/console.log,289,repeated_observation,last_source_line,485
+r-word-array-route-20261003/twenty-exercised/console.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #6 SMP PREEMPT Sat Oct  3 22:56:05 UTC 2026"
+r-word-array-route-20261003/twenty-exercised/console.log,160,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-word-array-route-20261003/twenty-exercised/console.log,162,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-word-array-route-20261003/twenty-exercised/console.log,211,observation,text,libbpf: BTF loading error: -22
+r-word-array-route-20261003/twenty-exercised/console.log,286,observation,text,[24] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-word-array-route-20261003/twenty-exercised/console.log,286,field,type_id,0
+r-word-array-route-20261003/twenty-exercised/console.log,286,field,linkage,1
+r-word-array-route-20261003/twenty-exercised/console.log,289,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-word-array-route-20261003/twenty-exercised/console.log,396,observation,text,[47] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-word-array-route-20261003/twenty-exercised/console.log,396,field,type_id,0
+r-word-array-route-20261003/twenty-exercised/console.log,396,field,linkage,1
+r-word-array-route-20261003/twenty-exercised/console.log,482,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-word-array-route-20261003/twenty-exercised/console.log,482,field,type_id,0
+r-word-array-route-20261003/twenty-exercised/console.log,482,field,linkage,1
+r-word-array-route-20261003/twenty-exercised/console.log,527,observation,text,COMPOSED_RESULT selected=20 substituted=20 exercised=18 compiled_calls=450 trace_calls=49214 native_trace_calls=39557 share=0.009144 first_divergence=-1
+r-word-array-route-20261003/twenty-exercised/console.log,527,field,selected,20
+r-word-array-route-20261003/twenty-exercised/console.log,527,field,substituted,20
+r-word-array-route-20261003/twenty-exercised/console.log,527,field,exercised,18
+r-word-array-route-20261003/twenty-exercised/console.log,527,field,compiled_calls,450
+r-word-array-route-20261003/twenty-exercised/console.log,527,field,trace_calls,49214
+r-word-array-route-20261003/twenty-exercised/console.log,527,field,native_trace_calls,39557
+r-word-array-route-20261003/twenty-exercised/console.log,527,field,share,0.009144
+r-word-array-route-20261003/twenty-exercised/console.log,527,field,first_divergence,-1
 r-word-array-route-20261003/twenty-exercised/guest-result.txt,1,observation,text,done_second=16
 r-word-array-route-20261003/twenty-exercised/guest-result.txt,1,field,done_second,16
-r-word-array-route-20261003/twenty/console.log,14,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #5 SMP PREEMPT Sat Oct  3 22:53:57 UTC 2026"
-r-word-array-route-20261003/twenty/console.log,318,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
-r-word-array-route-20261003/twenty/console.log,322,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
-r-word-array-route-20261003/twenty/console.log,420,observation,text,libbpf: BTF loading error: -22
-r-word-array-route-20261003/twenty/console.log,570,observation,text,[24] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
-r-word-array-route-20261003/twenty/console.log,570,field,type_id,0
-r-word-array-route-20261003/twenty/console.log,570,field,linkage,1
-r-word-array-route-20261003/twenty/console.log,576,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
-r-word-array-route-20261003/twenty/console.log,648,observation,text,libbpf: extern (func ksym) 'bpf_ebpfos_function_result_80c5e504032c': func_proto [38] incompatible with vmlinux [16346]
-r-word-array-route-20261003/twenty/console.log,650,observation,text,libbpf: failed to load object '/opt/exact_match.o'
-r-word-array-route-20261003/twenty/console.log,666,observation,text,libbpf: BTF loading error: -22
-r-word-array-route-20261003/twenty/console.log,798,observation,text,[47] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
-r-word-array-route-20261003/twenty/console.log,798,field,type_id,0
-r-word-array-route-20261003/twenty/console.log,798,field,linkage,1
-r-word-array-route-20261003/twenty/console.log,804,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
-r-word-array-route-20261003/twenty/console.log,886,observation,text,libbpf: BTF loading error: -22
-r-word-array-route-20261003/twenty/console.log,970,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
-r-word-array-route-20261003/twenty/console.log,970,field,type_id,0
-r-word-array-route-20261003/twenty/console.log,970,field,linkage,1
-r-word-array-route-20261003/twenty/console.log,976,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
-r-word-array-route-20261003/twenty/console.log,1058,observation,text,COMPOSED_RESULT selected=20 substituted=19 exercised=18 compiled_calls=1495 trace_calls=49521 native_trace_calls=117328 share=0.030189 first_divergence=-1
-r-word-array-route-20261003/twenty/console.log,1058,field,selected,20
-r-word-array-route-20261003/twenty/console.log,1058,field,substituted,19
-r-word-array-route-20261003/twenty/console.log,1058,field,exercised,18
-r-word-array-route-20261003/twenty/console.log,1058,field,compiled_calls,1495
-r-word-array-route-20261003/twenty/console.log,1058,field,trace_calls,49521
-r-word-array-route-20261003/twenty/console.log,1058,field,native_trace_calls,117328
-r-word-array-route-20261003/twenty/console.log,1058,field,share,0.030189
-r-word-array-route-20261003/twenty/console.log,1058,field,first_divergence,-1
-r-word-array-route-20261003/twenty/console.log,1060,observation,text,"COMPOSED_FAIL divergence, incomplete admission, or no compiled calls"
+r-word-array-route-20261003/twenty/console.log,212,repeated_observation,occurrences,3
+r-word-array-route-20261003/twenty/console.log,212,repeated_observation,last_source_line,445
+r-word-array-route-20261003/twenty/console.log,290,repeated_observation,occurrences,3
+r-word-array-route-20261003/twenty/console.log,290,repeated_observation,last_source_line,490
+r-word-array-route-20261003/twenty/console.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #5 SMP PREEMPT Sat Oct  3 22:53:57 UTC 2026"
+r-word-array-route-20261003/twenty/console.log,161,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-word-array-route-20261003/twenty/console.log,163,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-word-array-route-20261003/twenty/console.log,212,observation,text,libbpf: BTF loading error: -22
+r-word-array-route-20261003/twenty/console.log,287,observation,text,[24] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-word-array-route-20261003/twenty/console.log,287,field,type_id,0
+r-word-array-route-20261003/twenty/console.log,287,field,linkage,1
+r-word-array-route-20261003/twenty/console.log,290,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-word-array-route-20261003/twenty/console.log,326,observation,text,libbpf: extern (func ksym) 'bpf_ebpfos_function_result_80c5e504032c': func_proto [38] incompatible with vmlinux [16346]
+r-word-array-route-20261003/twenty/console.log,327,observation,text,libbpf: failed to load object '/opt/exact_match.o'
+r-word-array-route-20261003/twenty/console.log,401,observation,text,[47] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-word-array-route-20261003/twenty/console.log,401,field,type_id,0
+r-word-array-route-20261003/twenty/console.log,401,field,linkage,1
+r-word-array-route-20261003/twenty/console.log,487,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-word-array-route-20261003/twenty/console.log,487,field,type_id,0
+r-word-array-route-20261003/twenty/console.log,487,field,linkage,1
+r-word-array-route-20261003/twenty/console.log,531,observation,text,COMPOSED_RESULT selected=20 substituted=19 exercised=18 compiled_calls=1495 trace_calls=49521 native_trace_calls=117328 share=0.030189 first_divergence=-1
+r-word-array-route-20261003/twenty/console.log,531,field,selected,20
+r-word-array-route-20261003/twenty/console.log,531,field,substituted,19
+r-word-array-route-20261003/twenty/console.log,531,field,exercised,18
+r-word-array-route-20261003/twenty/console.log,531,field,compiled_calls,1495
+r-word-array-route-20261003/twenty/console.log,531,field,trace_calls,49521
+r-word-array-route-20261003/twenty/console.log,531,field,native_trace_calls,117328
+r-word-array-route-20261003/twenty/console.log,531,field,share,0.030189
+r-word-array-route-20261003/twenty/console.log,531,field,first_divergence,-1
+r-word-array-route-20261003/twenty/console.log,532,observation,text,"COMPOSED_FAIL divergence, incomplete admission, or no compiled calls"
+r-word-array-route-20261003.tar.gz:artifact-counts,0,json,regular_files,8
+r-word-array-route-20261003.tar.gz:artifact-counts,0,json,member_bytes,91875
+r-word-array-route-20261003.tar.gz:artifact-counts,0,json,extensions..log,3
+r-word-array-route-20261003.tar.gz:artifact-counts,0,json,extensions..txt,2
+r-word-array-route-20261003.tar.gz:artifact-counts,0,json,extensions..sha256,3

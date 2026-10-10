@@ -19,19 +19,27 @@ Recorded command/input/tool observations:
 
 Observed results (source statements, including failed attempts):
 
-- `u-busybox-getuser-20261003/full/guests/0/guest.log`: ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)
-- `u-busybox-getuser-20261003/full/guests/0/guest.log`: ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+- `u-busybox-getuser-20261003/full/guests/0/guest.log`: libbpf: failed to find BTF for extern 'phys_base': -2
+- `u-busybox-getuser-20261003/full/guests/0/guest.log`: OPEN_FAIL -2
+- `u-busybox-getuser-20261003/full/whole-forms.tsv`: rows=52429
 - `u-busybox-getuser-20261003/full/whole-forms.tsv`: counts.kind.module_asm=15375
 - `u-busybox-getuser-20261003/full/whole-forms.tsv`: counts.kind.asm=32451
-- `u-busybox-getuser-20261003/full/whole-forms.tsv`: counts.kind.intrinsic=4603
-- `u-busybox-getuser-20261003/full/machine-table.tsv`: counts.call_kind.call=563
-- `u-busybox-getuser-20261003/full/machine-table.tsv`: counts.call_kind.callbr=11
-- `u-busybox-getuser-20261003/full/machine-table.tsv`: counts.call_kind.module=384
+- `u-busybox-getuser-20261003.tar.gz:artifact-counts`: member_bytes=122649179
+- `u-busybox-getuser-20261003.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=298
+- `u-busybox-getuser-20261003.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=5
 
-The extract contains 14,680 observation/field/table rows from 10 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 17,172 observation/field/table rows from 11 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
-Inspection listed 373 regular files and read 32 selected text members. Images, IR, BTF and objects were not copied. Selected logs up to 2 MB were read in full; the CSV line column identifies their source lines. They preserve key observations rather than large raw logs.
+Inspection listed 373 regular files and read 33 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Reader inspection version: 9.
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [u-busybox-getuser-20261003.tar.gz.001.csv](u-busybox-getuser-20261003.tar.gz.001.csv), [u-busybox-getuser-20261003.tar.gz.002.csv](u-busybox-getuser-20261003.tar.gz.002.csv).

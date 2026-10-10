@@ -466,6 +466,24 @@ v-native-initializer-env-eight-20261003/preflight.tsv,0,json,counts.reason_funct
 v-native-initializer-env-eight-20261003/preflight.tsv,0,json,outcomes.length,0
 v-native-initializer-env-eight-20261003/preflight.tsv,0,json,small_rows.length,0
 v-native-initializer-env-eight-20261003/guests/0/qemu-exit-code.txt,1,observation,text,0
+v-native-initializer-env-eight-20261003/guests/0/guest.log,220,repeated_observation,occurrences,5
+v-native-initializer-env-eight-20261003/guests/0/guest.log,220,repeated_observation,last_source_line,454
+v-native-initializer-env-eight-20261003/guests/0/guest.log,277,repeated_observation,occurrences,4
+v-native-initializer-env-eight-20261003/guests/0/guest.log,277,repeated_observation,last_source_line,453
+v-native-initializer-env-eight-20261003/guests/0/guest.log,494,repeated_observation,occurrences,3
+v-native-initializer-env-eight-20261003/guests/0/guest.log,494,repeated_observation,last_source_line,1424
+v-native-initializer-env-eight-20261003/guests/0/guest.log,495,repeated_observation,occurrences,3
+v-native-initializer-env-eight-20261003/guests/0/guest.log,495,repeated_observation,last_source_line,1425
+v-native-initializer-env-eight-20261003/guests/0/guest.log,499,repeated_observation,occurrences,2
+v-native-initializer-env-eight-20261003/guests/0/guest.log,499,repeated_observation,last_source_line,675
+v-native-initializer-env-eight-20261003/guests/0/guest.log,500,repeated_observation,occurrences,2
+v-native-initializer-env-eight-20261003/guests/0/guest.log,500,repeated_observation,last_source_line,676
+v-native-initializer-env-eight-20261003/guests/0/guest.log,608,repeated_observation,occurrences,2
+v-native-initializer-env-eight-20261003/guests/0/guest.log,608,repeated_observation,last_source_line,1363
+v-native-initializer-env-eight-20261003/guests/0/guest.log,612,repeated_observation,occurrences,3
+v-native-initializer-env-eight-20261003/guests/0/guest.log,612,repeated_observation,last_source_line,1440
+v-native-initializer-env-eight-20261003/guests/0/guest.log,613,repeated_observation,occurrences,2
+v-native-initializer-env-eight-20261003/guests/0/guest.log,613,repeated_observation,last_source_line,1368
 v-native-initializer-env-eight-20261003/guests/0/guest.log,9,observation,text,"Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct  3 16:38:44 UTC 2026"
 v-native-initializer-env-eight-20261003/guests/0/guest.log,170,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
 v-native-initializer-env-eight-20261003/guests/0/guest.log,172,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
@@ -473,13 +491,6 @@ v-native-initializer-env-eight-20261003/guests/0/guest.log,218,observation,text,
 v-native-initializer-env-eight-20261003/guests/0/guest.log,219,observation,text,OPEN_FAIL -2
 v-native-initializer-env-eight-20261003/guests/0/guest.log,220,observation,text,LOAD_RESULT 1
 v-native-initializer-env-eight-20261003/guests/0/guest.log,277,observation,text,OPEN_FAIL -4005
-v-native-initializer-env-eight-20261003/guests/0/guest.log,278,observation,text,LOAD_RESULT 1
-v-native-initializer-env-eight-20261003/guests/0/guest.log,333,observation,text,OPEN_FAIL -4005
-v-native-initializer-env-eight-20261003/guests/0/guest.log,334,observation,text,LOAD_RESULT 1
-v-native-initializer-env-eight-20261003/guests/0/guest.log,395,observation,text,OPEN_FAIL -4005
-v-native-initializer-env-eight-20261003/guests/0/guest.log,396,observation,text,LOAD_RESULT 1
-v-native-initializer-env-eight-20261003/guests/0/guest.log,453,observation,text,OPEN_FAIL -4005
-v-native-initializer-env-eight-20261003/guests/0/guest.log,454,observation,text,LOAD_RESULT 1
 v-native-initializer-env-eight-20261003/guests/0/guest.log,493,observation,text,"libbpf: object '10767__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
 v-native-initializer-env-eight-20261003/guests/0/guest.log,494,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
 v-native-initializer-env-eight-20261003/guests/0/guest.log,495,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
@@ -492,25 +503,14 @@ v-native-initializer-env-eight-20261003/guests/0/guest.log,612,observation,text,
 v-native-initializer-env-eight-20261003/guests/0/guest.log,612,field,fd,-2
 v-native-initializer-env-eight-20261003/guests/0/guest.log,613,observation,text,LOAD_RESULT -13
 v-native-initializer-env-eight-20261003/guests/0/guest.log,666,observation,text,"libbpf: object '13297__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-native-initializer-env-eight-20261003/guests/0/guest.log,670,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-native-initializer-env-eight-20261003/guests/0/guest.log,671,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-v-native-initializer-env-eight-20261003/guests/0/guest.log,675,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-v-native-initializer-env-eight-20261003/guests/0/guest.log,676,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 v-native-initializer-env-eight-20261003/guests/0/guest.log,677,observation,text,libbpf: failed to load object '/objects/13297__unit__closure.o'
-v-native-initializer-env-eight-20261003/guests/0/guest.log,1363,observation,text,R1 invalid mem access 'scalar'
 v-native-initializer-env-eight-20261003/guests/0/guest.log,1364,observation,text,processed 68 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-v-native-initializer-env-eight-20261003/guests/0/guest.log,1367,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-native-initializer-env-eight-20261003/guests/0/guest.log,1367,field,fd,-2
-v-native-initializer-env-eight-20261003/guests/0/guest.log,1368,observation,text,LOAD_RESULT -13
 v-native-initializer-env-eight-20261003/guests/0/guest.log,1423,observation,text,"libbpf: object '18232__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-v-native-initializer-env-eight-20261003/guests/0/guest.log,1424,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-v-native-initializer-env-eight-20261003/guests/0/guest.log,1425,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 v-native-initializer-env-eight-20261003/guests/0/guest.log,1431,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EINVAL
 v-native-initializer-env-eight-20261003/guests/0/guest.log,1432,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EINVAL
 v-native-initializer-env-eight-20261003/guests/0/guest.log,1433,observation,text,libbpf: failed to load object '/objects/18232__unit__closure.o'
+v-native-initializer-env-eight-20261003/guests/0/guest.log,1436,observation,text,unknown opcode 8d
 v-native-initializer-env-eight-20261003/guests/0/guest.log,1437,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-v-native-initializer-env-eight-20261003/guests/0/guest.log,1440,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-v-native-initializer-env-eight-20261003/guests/0/guest.log,1440,field,fd,-2
 v-native-initializer-env-eight-20261003/guests/0/guest.log,1441,observation,text,LOAD_RESULT -22
 v-native-initializer-env-eight-20261003/guests/0/guest.log,1446,observation,text,Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000100
 v-native-initializer-env-eight-20261003/guests/0/guest.log,1446,field,exitcode,0x00000100
@@ -655,7 +655,31 @@ v-native-initializer-env-eight-20261003/coverage.tsv,0,json,counts.first_failure
 v-native-initializer-env-eight-20261003/coverage.tsv,0,json,counts.first_failure.libbpf_open_failed,4
 v-native-initializer-env-eight-20261003/coverage.tsv,0,json,counts.first_failure.verifier_invalid_access,2
 v-native-initializer-env-eight-20261003/coverage.tsv,0,json,counts.first_failure.verifier_unknown_opcode,1
-v-native-initializer-env-eight-20261003/coverage.tsv,0,json,outcomes.length,0
+v-native-initializer-env-eight-20261003/coverage.tsv,0,json,outcomes.length,8
+v-native-initializer-env-eight-20261003/coverage.tsv,0,json,outcomes[0].id,129
+v-native-initializer-env-eight-20261003/coverage.tsv,0,json,outcomes[0].function,vdso_fault
+v-native-initializer-env-eight-20261003/coverage.tsv,0,json,outcomes[0].first_failure,unresolved_external_btf
+v-native-initializer-env-eight-20261003/coverage.tsv,0,json,outcomes[1].id,4307
+v-native-initializer-env-eight-20261003/coverage.tsv,0,json,outcomes[1].function,set_task_cpu
+v-native-initializer-env-eight-20261003/coverage.tsv,0,json,outcomes[1].first_failure,libbpf_open_failed
+v-native-initializer-env-eight-20261003/coverage.tsv,0,json,outcomes[2].id,4315
+v-native-initializer-env-eight-20261003/coverage.tsv,0,json,outcomes[2].function,__resched_curr
+v-native-initializer-env-eight-20261003/coverage.tsv,0,json,outcomes[2].first_failure,libbpf_open_failed
+v-native-initializer-env-eight-20261003/coverage.tsv,0,json,outcomes[3].id,4345
+v-native-initializer-env-eight-20261003/coverage.tsv,0,json,outcomes[3].function,kick_process
+v-native-initializer-env-eight-20261003/coverage.tsv,0,json,outcomes[3].first_failure,libbpf_open_failed
+v-native-initializer-env-eight-20261003/coverage.tsv,0,json,outcomes[4].id,6336
+v-native-initializer-env-eight-20261003/coverage.tsv,0,json,outcomes[4].function,call_timer_fn
+v-native-initializer-env-eight-20261003/coverage.tsv,0,json,outcomes[4].first_failure,libbpf_open_failed
+v-native-initializer-env-eight-20261003/coverage.tsv,0,json,outcomes[5].id,10767
+v-native-initializer-env-eight-20261003/coverage.tsv,0,json,outcomes[5].function,splice_folio_into_pipe
+v-native-initializer-env-eight-20261003/coverage.tsv,0,json,outcomes[5].first_failure,verifier_invalid_access
+v-native-initializer-env-eight-20261003/coverage.tsv,0,json,outcomes[6].id,13297
+v-native-initializer-env-eight-20261003/coverage.tsv,0,json,outcomes[6].function,inode_init_always_gfp
+v-native-initializer-env-eight-20261003/coverage.tsv,0,json,outcomes[6].first_failure,verifier_invalid_access
+v-native-initializer-env-eight-20261003/coverage.tsv,0,json,outcomes[7].id,18232
+v-native-initializer-env-eight-20261003/coverage.tsv,0,json,outcomes[7].function,memory_open
+v-native-initializer-env-eight-20261003/coverage.tsv,0,json,outcomes[7].first_failure,verifier_unknown_opcode
 v-native-initializer-env-eight-20261003/coverage.tsv,0,json,numeric.internal_calls.count,8
 v-native-initializer-env-eight-20261003/coverage.tsv,0,json,numeric.internal_calls.min,0.0
 v-native-initializer-env-eight-20261003/coverage.tsv,0,json,numeric.internal_calls.max,3.0
@@ -9305,24 +9329,3 @@ v-native-initializer-env-eight-20261003/machine-table.tsv,0,json,small_rows[649]
 v-native-initializer-env-eight-20261003/machine-table.tsv,0,json,small_rows[649][11],module_export_metadata
 v-native-initializer-env-eight-20261003/machine-table.tsv,0,json,small_rows[650].length,12
 v-native-initializer-env-eight-20261003/machine-table.tsv,0,json,small_rows[650][0],651
-v-native-initializer-env-eight-20261003/machine-table.tsv,0,json,small_rows[650][1],module_asm
-v-native-initializer-env-eight-20261003/machine-table.tsv,0,json,small_rows[650][2],others
-v-native-initializer-env-eight-20261003/machine-table.tsv,0,json,small_rows[650][3],LnNpemUgX19TQ1RfX3RwX2Z1bmNfY3RpbWVfbnNfeGNoZywgLiAtIF9fU0NUX190cF9mdW5jX2N0aW1lX25zX3hjaGcg
-v-native-initializer-env-eight-20261003/machine-table.tsv,0,json,small_rows[650][4],
-v-native-initializer-env-eight-20261003/machine-table.tsv,0,json,small_rows[650][5],
-v-native-initializer-env-eight-20261003/machine-table.tsv,0,json,small_rows[650][6],1
-v-native-initializer-env-eight-20261003/machine-table.tsv,0,json,small_rows[650][7],module
-v-native-initializer-env-eight-20261003/machine-table.tsv,0,json,small_rows[650][8],1
-v-native-initializer-env-eight-20261003/machine-table.tsv,0,json,small_rows[650][9],1
-v-native-initializer-env-eight-20261003/machine-table.tsv,0,json,small_rows[650][10],2
-v-native-initializer-env-eight-20261003/machine-table.tsv,0,json,small_rows[650][11],unmapped
-v-native-initializer-env-eight-20261003/machine-table.tsv,0,json,small_rows[651].length,12
-v-native-initializer-env-eight-20261003/machine-table.tsv,0,json,small_rows[651][0],652
-v-native-initializer-env-eight-20261003/machine-table.tsv,0,json,small_rows[651][1],module_asm
-v-native-initializer-env-eight-20261003/machine-table.tsv,0,json,small_rows[651][2],others
-v-native-initializer-env-eight-20261003/machine-table.tsv,0,json,small_rows[651][3],LnNpemUgX19TQ1RfX3RwX2Z1bmNfY3RpbWVfeGNoZ19za2lwLCAuIC0gX19TQ1RfX3RwX2Z1bmNfY3RpbWVfeGNoZ19za2lwIA==
-v-native-initializer-env-eight-20261003/machine-table.tsv,0,json,small_rows[651][4],
-v-native-initializer-env-eight-20261003/machine-table.tsv,0,json,small_rows[651][5],
-v-native-initializer-env-eight-20261003/machine-table.tsv,0,json,small_rows[651][6],1
-v-native-initializer-env-eight-20261003/machine-table.tsv,0,json,small_rows[651][7],module
-v-native-initializer-env-eight-20261003/machine-table.tsv,0,json,small_rows[651][8],1

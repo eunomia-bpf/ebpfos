@@ -22,16 +22,25 @@ Recorded command/input/tool observations:
 Observed results (source statements, including failed attempts):
 
 - `r-word-array-route-20261003/twenty-full/console.log`: calibrate_delay_direct() failed to get a good estimate for loops_per_jiffy.
+- `r-word-array-route-20261003/twenty-full/console.log`: COMPOSED_RESULT selected=20 substituted=20 exercised=17 compiled_calls=429 trace_calls=48582 native_trace_calls=49510 share=0.008830 first_divergence=-1
 - `r-word-array-route-20261003/twenty-full/console.log`: ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)
 - `r-word-array-route-20261003/twenty-full/console.log`: ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
-- `r-word-array-route-20261003/twenty/console.log`: [27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
-- `r-word-array-route-20261003/twenty/console.log`: COMPOSED_RESULT selected=20 substituted=19 exercised=18 compiled_calls=1495 trace_calls=49521 native_trace_calls=117328 share=0.030189 first_divergence=-1
 - `r-word-array-route-20261003/twenty/console.log`: COMPOSED_FAIL divergence, incomplete admission, or no compiled calls
+- `r-word-array-route-20261003.tar.gz:artifact-counts`: regular_files=8
+- `r-word-array-route-20261003.tar.gz:artifact-counts`: member_bytes=91875
 
-The extract contains 90 observation/field/table rows from 0 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 96 observation/field/table rows from 1 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
-Inspection listed 8 regular files and read 5 selected text members. Images, IR, BTF and objects were not copied. Selected logs up to 2 MB were read in full; the CSV line column identifies their source lines. They preserve key observations rather than large raw logs.
+Inspection listed 8 regular files and read 6 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Reader inspection version: 9.
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [r-word-array-route-20261003.tar.gz.001.csv](r-word-array-route-20261003.tar.gz.001.csv).
