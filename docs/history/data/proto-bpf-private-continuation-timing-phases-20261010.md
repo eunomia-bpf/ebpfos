@@ -1,34 +1,11 @@
-# proto-bpf-private-continuation-timing-phases-20261010
+# Retained private-step programs match in both timing phases
 
-Recorded 2026-10-10 from `results/proto-bpf-private-continuation-timing-phases-20261010`. Run date 2026-10-10 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/proto-bpf-private-continuation-timing-phases-20261010/`. LLVM 18.1.3/BPF v3 and a C++ libbpf harness retain pointer-first/last five-argument private steps at four/sixteen visits plus empty controls across two successive phases. Data is shared through `bpf_map__reuse_fd`; all program descriptors stay open, with no intervening reload. The [map observations](proto-bpf-private-continuation-timing-phases-20261010.maps.csv) retain the same actual map ID; native code/data also stay fixed. One-vCPU/4-GiB KVM runs canonical Linux 7.1.8 #10 with unchanged stock verifier/JIT/budgets.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is proto bpf private continuation timing phases 20261010. The commands, tables and diagnostics below define the recoverable scope.
+The [admission](proto-bpf-private-continuation-timing-phases-20261010.admission.csv) preserves successful loads separately from residual errno. The [checks](proto-bpf-private-continuation-timing-phases-20261010.checks.csv) retain matching final states over counts for the cheap hot-0 workload. Both phases rotate groups and forward/reversed schedules over the same 255-record forward walk; the second restarts trial numbering after the first completes. Inputs reset outside timing. Sample pages and [empty baselines](proto-bpf-private-continuation-timing-phases-20261010.baselines.csv) retain phase/group/order/trial coordinates, cycles and separate serialized TSC ticks. All saved timed final snapshots match, and hardware windows are unmultiplexed; intermediate repetitions are not individually observed.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+Current assessment: raw guest completion and windows are present, but producer contrasts and final interpretation have not been published at this snapshot. Raw remains held for that assessment. Native controls call an empty function while BPF controls include getpid/raw-syscall entry; adjusted windows include dispatch, map/private-state and measurement costs. No phase ranking, isolated call price, confidence interval, Linux effect history, concurrency/IRQ/RCU safety, compiler rule or WK gain is inferred from final agreement alone.
 
-Observed results (source statements, including failed attempts):
+Storage, date and raw status are in the [index](INDEX.md). Young raw remains retained. No compiler or guest ran for this data review.
 
-- `proto-bpf-private-continuation-timing-phases-20261010/results.json.gz`: record.admitted=40
-- `proto-bpf-private-continuation-timing-phases-20261010/results.json.gz`: verification.load0-first4[0].total_states=3202
-- `proto-bpf-private-continuation-timing-phases-20261010/results.json.gz`: verification.load0-last4[0].total_states=3202
-- `proto-bpf-private-continuation-timing-phases-20261010/btf-functions.csv.gz`: numeric.arg_count.min=1.0
-- `proto-bpf-private-continuation-timing-phases-20261010/btf-functions.csv.gz`: numeric.arg_count.max=5.0
-- `proto-bpf-private-continuation-timing-phases-20261010/btf-functions.csv.gz`: numeric.arg_count.sum=45.0
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 852 regular files and read 4 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 11.
-
-Table format revision: 2.
-
-CSV extracts: [proto-bpf-private-continuation-timing-phases-20261010.001.csv](proto-bpf-private-continuation-timing-phases-20261010.001.csv).
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.
