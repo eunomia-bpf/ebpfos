@@ -13,21 +13,31 @@ On 2026-10-10, publication of [the fault-store report cleanup](https://github.co
 
 An earlier dependency race occurred on 2026-09-20: [17befd35](https://github.com/eunomia-bpf/ebpfos/commit/17befd35) reverted five tests committed against another lane’s uncommitted traversal detector. The shared working checkout passed locally while a clean main lacked the function and raised AttributeError. The revert preserved the other lane’s uncommitted implementation. A verified commit must contain its actual test dependencies; seeing them in the shared worktree is not enough. This lesson applies independently of today’s index-lock/push races.
 
+On 2026-10-05 [kernel f69c1b897](https://github.com/eunomia-bpf/ebpfos-linux/commit/f69c1b89772c6ea2167e45b739b81f1e073715f1) removed an unfinished `ebpfos_typed.h` include and `ebpfos_component_is_typed_program()` guard accidentally included when 96a4d35fd staged the shared `component_entry.c`. The referenced header/implementation were absent. The corrected file exactly matched the passing #49 guest source, SHA-256 554ab451a5e5429736b751eae6ad400a31b8e178dd593171c3b1f536830cbbea. The [whole S correctness record](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/s-composed-perf/README.md#btf-native-slot-correctness-landing-2026-10-05) retains four-vCPU KVM under `results/s-native-btf-entry-20261005/final-d/` through `final-l/`: 20 positive fixture loads and 862/1,031 signature models, not 862 admissions. The repair recovered the tested source; it did not claim a new run, a timing improvement or BusyBox gain.
+
 ## Root cause
 
 The index and remote main ref are shared mutable state. Inference: rechecking status alone does not prevent a race after inspection; committing an explicit pathspec limits which staged changes enter the commit.
+
+The kernel commit explicitly attributes the include/guard to shared-file staging. Inference: staging only an owned filename was insufficient because another lane's incomplete edits occupied the same file; the measured owned build snapshot and the committed file diverged. [Kernel repair](https://github.com/eunomia-bpf/ebpfos-linux/commit/f69c1b89772c6ea2167e45b739b81f1e073715f1).
 
 ## Options and trade-offs
 
 Serializing all lanes would reduce races but waste authorized parallel work. Branches/worktrees would isolate indexes but are expressly forbidden here. Explicit-path commits with lock/push retry preserve shared work at modest coordination effort and no Linux/verifier/runtime effect. A genuine divergent remote would require investigation rather than force push; that did not occur in the cited retries.
 
+Staging an entire shared file is convenient but can publish unfinished dependencies unrelated to the verified step. Staging the verified hunks and checking their actual include/call dependencies takes review effort while preserving concurrent work. Removing foreign worktree changes would destroy another lane's implementation; blanket clean-tree gates would stall unrelated diagnostics. The historical repair restored the tested slot rather than completing a separate typed-lease implementation. This is source-publication correctness with no change to Linux semantics or stock verification and no measured performance benefit. [Kernel repair and tested-source scope](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/s-composed-perf/README.md#btf-native-slot-correctness-landing-2026-10-05).
+
 ## Decision and rule location
 
 [AGENTS.md Git workflow](../../AGENTS.md) owns main-only, explicit staging, lock waiting and commit/push requirements. This lesson adds no new rule.
 
+The October 5 repair restored the implementation already exercised in the guest. Today's [AGENTS.md Git workflow](../../AGENTS.md) owns verified explicit-path commits and preserving concurrent work; its execution-evidence rule limits claims to the actual tested source. No new product gate or provenance list is needed. [Historical kernel repair](https://github.com/eunomia-bpf/ebpfos-linux/commit/f69c1b89772c6ea2167e45b739b81f1e073715f1).
+
 ## Notice it early
 
 Recheck status and staged paths immediately before the commit. Retry actual locks; never remove another process’s lock or force a remote update.
+
+Inspect the staged diff inside shared files, including new headers and called functions, against the implementation actually tested. An explicit filename and a passing owned snapshot do not establish that every staged hunk was exercised. Preserve unrelated worktree hunks when selecting the verified change. [Observed staging failure](https://github.com/eunomia-bpf/ebpfos-linux/commit/f69c1b89772c6ea2167e45b739b81f1e073715f1).
 
 ## Related lessons
 
