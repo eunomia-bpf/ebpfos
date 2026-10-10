@@ -439,7 +439,7 @@ def analyze(names, refresh=False):
                                 text = "\n".join(dict.fromkeys(lines[:4] + lines[-2:]))
                             if len(text.encode()) <= 16000:
                                 values.append([member, 0, "json", key, text])
-                                if re.search(r"count|total|pass|fail|status|verdict|admit|elapsed|duration|mismatch|error|reason", key, re.I):
+                                if re.search(r"count|total|pass|fail|status|verdict|admit|elapsed|duration|mismatch|error|reason|(?:^|\.)rows$", key, re.I):
                                     findings.append((member, f"{key}={text}"))
                             else:
                                 limitations.append(f"{member}: scalar {key} too large for a key-data record")
@@ -612,7 +612,9 @@ def analyze(names, refresh=False):
         created.append(report.relative_to(ROOT).as_posix())
         row["analysis"] = report.relative_to(ROOT).as_posix() + (";" + ";".join(refs) if refs else "")
         row["extract"] = ";".join(extract_paths)
-        if limitations or not outcome_count:
+        has_inventory_result = any(kind == "json" and re.search(r"(?:^|\.)rows$|count|total|\.length$", key, re.I)
+                                   for member, number, kind, key, value in values)
+        if limitations or (not outcome_count and not has_inventory_result):
             row["raw_status"] += " (further review retained)"
         for old_path in old_extracts:
             if old_path not in extract_paths:
