@@ -22,3 +22,5 @@ blocking callee (overlapping sets),__bpf_trace_sys_exit,1,functions,checkpoint-s
 combined selected scope,compilation_gains_measured,25,functions,checkpoint-summary.json.gz; preceding selected checkpoints
 combined selected scope,own_body_admitted,4,functions,preceding selected checkpoints
 combined selected scope,dependency_not_compiled,21,functions,checkpoint-summary.json.gz; preceding selected checkpoints
+after pushed analysis/CSV,generated_load_objects_removed,1,objects,cleanup.json.gz
+after pushed analysis/CSV,compressed_object_bytes_removed,93967,bytes,cleanup.json.gz
