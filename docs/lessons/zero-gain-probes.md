@@ -25,6 +25,8 @@ building a compiler-control fixture or claiming an admission gain. Raw:
 `results/sc-core-code-producers-20261010.tar.gz` (`command.json`,
 `stores.jsonl`, `checks.json`, `probe.cpp`); [analysis and CSV](../../experiments/sc-static-calls/STATUS.md).
 
+The earlier [September 8 stored-pointer rule](https://github.com/eunomia-bpf/ebpfos/blob/a04d0378/results/source-pointer-storage-execution-20260908-v1/scope.md) passed 21 host tests and matched the previously executed fixture bytes, but applied to zero loads in the actual BusyBox closure. Full v75 code/state/constant bytes equalled v72b, whose retained scalar-pointer compiler failure remained. The report therefore avoided a redundant VM run and withheld BusyBox admission/execution credit. This is an observed zero-applicability result, not proof that the rule is semantically useless; a fixture success must be reported separately from movement of the actual source image.
+
 ## Root cause
 
 Inference: candidate prevalence was mistaken for an immediately removable first failure; the affected functions still had other compiler, prototype, descriptor or memory barriers.

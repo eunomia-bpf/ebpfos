@@ -4,11 +4,11 @@ A flat sequence of object addresses can fit a byte reservation while violating L
 
 ## What happened
 
-The September 9 [slab geometry record](https://github.com/eunomia-bpf/ebpfos/blob/f6bba530/results/slab-geometry-20260909/README.md) found non-power-of-two objects crossing independently tagged page boundaries, missing compound tails and uninitialized slab/cache/node metadata. The repair allocated complete minimum-order folios and enumerated page-local slots, then partitioned them among four CPU sheaves. Raw results/slab-geometry-20260909/actual-bytes.json decoded 11,624 objects, 156 per-CPU sheaves and 32 tail/head relationships; runtime size 24,617,792 bytes fit the original reservation. A first generator failure from variable shadowing remains /tmp/slab-geometry-first-failure.log. This is host generation/byte validation; execution_ready remained zero and the scalar cache-pointer KVM rejection remained unresolved.
+The September 9 [slab geometry record](https://github.com/eunomia-bpf/ebpfos/blob/f6bba530/results/slab-geometry-20260909/README.md) found non-power-of-two objects crossing independently tagged page boundaries, missing compound tails and uninitialized slab/cache/node metadata. The repair allocated complete minimum-order folios and enumerated page-local slots, then partitioned them among four CPU sheaves. Raw results/slab-geometry-20260909/actual-bytes.json decoded 11,624 objects, 156 per-CPU sheaves and 32 tail/head relationships; runtime size 24,617,792 bytes fit the original reservation. The separate [generator shadowing failure](generator-variable-shadowing.md) stopped its first generation before byte validation. This is host generation/byte validation; execution_ready remained zero and the scalar cache-pointer KVM rejection remained unresolved.
 
 ## Root cause
 
-The old enumeration used object_base + i * stride independently of the source allocator’s page/folio layout. The record identifies the geometry and metadata omissions; the local variable error is a separate reported generation defect whose exact identifier is not given.
+The old enumeration used object_base + i * stride independently of the source allocator’s page/folio layout. The record identifies the geometry and metadata omissions; the separate generator defect is linked above.
 
 ## Options and trade-offs
 
