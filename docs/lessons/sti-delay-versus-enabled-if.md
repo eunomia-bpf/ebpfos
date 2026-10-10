@@ -6,6 +6,8 @@ if generated instructions consume its protected following instruction.
 
 ## What happened
 
+On 2026-10-10, [6203ece5](https://github.com/eunomia-bpf/ebpfos/commit/6203ece5fe61e56b58768968f4cecb182d2e1cc7) published both native runs, their instruction disassemblies and the corrected worker binding.
+
 The [native STI control](../../experiments/proto/sti-interrupt-delay/README.md)
 ran twice in a four-vCPU KVM guest, with a real local timer request pending
 before each assembly window. Each run completed 256 cases / 256 hard timers,
@@ -41,6 +43,8 @@ proof/ABI glue and expanded ordinary operations. The measured native sequence
 supplies a differential target, not a tested compiler solution or a proposal
 for a different verifier. Isolated instruction/compiled-entry costs remain
 unmeasured: total waits include an intentional 1 ms preparation delay.
+
+A faithful compiler route must account for source adjacency when ordinary operations expand or proof/ABI glue appears, at additional instruction-sequence analysis effort. An IF-only abstraction cannot retain that observed interleaving requirement. No such compiled route was tested here, and stock admission remains a separate obligation under [Design P1/P4/P7](../design.md).
 
 ## Decision and rule location
 
