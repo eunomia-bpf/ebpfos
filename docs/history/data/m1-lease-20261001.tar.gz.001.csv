@@ -1,0 +1,30 @@
+member,line_in_preview,record,key,value
+m1-lease-20261001/build.log,58,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#42)
+m1-lease-20261001/kvm/provenance.txt,5,observation,text,cpus=4 ram_mib=1024
+m1-lease-20261001/kvm/provenance.txt,5,field,cpus,4
+m1-lease-20261001/kvm/provenance.txt,5,field,ram_mib,1024
+m1-lease-20261001/kvm/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00151-g3b78781ef84c-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #42 SMP PREEMPT_DYNAMIC Thu Oct  1 11:54:29 UTC 2026"
+m1-lease-20261001/kvm/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 panic=-1 kunit.enable=0
+m1-lease-20261001/kvm/guest.log,16,field,console,ttyS0
+m1-lease-20261001/kvm/guest.log,16,field,panic,-1
+m1-lease-20261001/kvm/guest.log,16,field,kunit.enable,0
+m1-lease-20261001/kvm/guest.log,56,observation,text,[    0.000000] last_pfn = 0x3ffe0 max_arch_pfn = 0x400000000
+m1-lease-20261001/kvm/guest.log,66,observation,text,[    0.002491] last_pfn = 0x3ffe0 max_arch_pfn = 0x400000000
+m1-lease-20261001/kvm/guest.log,218,observation,text,[    0.877792] workingset: timestamp_bits=56 (anon: 52) max_order=18 bucket_order=0 (anon: 0)
+m1-lease-20261001/kvm/guest.log,218,field,timestamp_bits,56
+m1-lease-20261001/kvm/guest.log,218,field,max_order,18
+m1-lease-20261001/kvm/guest.log,218,field,bucket_order,0
+m1-lease-20261001/kvm/guest.log,248,observation,text,"[    0.921443] 00:04: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
+m1-lease-20261001/kvm/guest.log,306,observation,text,"[    1.026426]   ""trace_clock=local"""
+m1-lease-20261001/kvm/guest.log,306,field,trace_clock,"local"""
+m1-lease-20261001/kvm/guest.log,338,observation,text,POLICY_ACTIVATE_PASS
+m1-lease-20261001/kvm/guest.log,344,observation,text,ARENA_UNMAP_OK bytes=262144
+m1-lease-20261001/kvm/guest.log,344,field,bytes,262144
+m1-lease-20261001/kvm/guest.log,348,observation,text,processed 1811 insns (limit 1000000) max_states_per_insn 5 total_states 76 peak_states 55 mark_read 0
+m1-lease-20261001/kvm/guest.log,354,observation,text,PROGRAM arena_string_probe PASS fd=5
+m1-lease-20261001/kvm/guest.log,354,field,fd,5
+m1-lease-20261001/kvm/guest.log,356,observation,text,LOAD_RESULT 0
+m1-lease-20261001/kvm/guest.log,358,observation,text,ARENA_MMAP_AFTER_LEASE DENIED errno=22
+m1-lease-20261001/kvm/guest.log,358,field,errno,22
+m1-lease-20261001/kvm/guest.log,364,observation,text,EBPFOS_ISA_DEBUG_EXIT status=0
+m1-lease-20261001/kvm/guest.log,364,field,status,0

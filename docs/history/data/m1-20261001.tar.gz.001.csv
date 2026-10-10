@@ -1,0 +1,505 @@
+member,line_in_preview,record,key,value
+m1-20261001/block-effects-build.log,51,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#12)
+m1-20261001/brd-o0/scaffold.log,1,observation,text,compile_exit=0
+m1-20261001/brd-o0/scaffold.log,1,field,compile_exit,0
+m1-20261001/brd-o0/command.txt,1,observation,text,"clang --target=bpf -mcpu=v3 -O0 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m1-20261001/brd-o0/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -DMODULE '-DKBUILD_MODNAME=""brd""' -MD -MF /workspaces/repository/results/m1-20261001/brd-o0/source.d -S -emit-llvm /workspaces/repository/kernel/drivers/block/brd.c -o /workspaces/repository/results/m1-20261001/brd-o0/source.ll"
+m1-20261001/brd-o0/command.txt,1,field,target,bpf
+m1-20261001/brd-o0/command.txt,1,field,mcpu,v3
+m1-20261001/brd-o0/command.txt,1,field,std,gnu11
+m1-20261001/brd-o0/command.txt,1,field,DKBUILD_MODNAME,"""brd"""
+m1-20261001/brd-o0/arch/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+m1-20261001/brd-o0/arch/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
+m1-20261001/brd-o0/arch/clang-version.txt,3,observation,text,Thread model: posix
+m1-20261001/brd-o0/arch/clang-version.txt,4,observation,text,InstalledDir: /usr/bin
+m1-20261001/brd-o0/arch/bounds-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m1-20261001/brd-o0/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m1-20261001/brd-o0/arch/bounds.d -S /workspaces/repository/kernel/kernel/bounds.c -o /workspaces/repository/results/m1-20261001/brd-o0/arch/bounds.s
+m1-20261001/brd-o0/arch/bounds-command.txt,1,field,target,bpf
+m1-20261001/brd-o0/arch/bounds-command.txt,1,field,mcpu,v3
+m1-20261001/brd-o0/arch/bounds-command.txt,1,field,std,gnu11
+m1-20261001/brd-o0/arch/ir-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m1-20261001/brd-o0/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m1-20261001/brd-o0/arch/eventfd.d -S -emit-llvm /workspaces/repository/kernel/fs/eventfd.c -o /workspaces/repository/results/m1-20261001/brd-o0/arch/eventfd.ll
+m1-20261001/brd-o0/arch/ir-command.txt,1,field,target,bpf
+m1-20261001/brd-o0/arch/ir-command.txt,1,field,mcpu,v3
+m1-20261001/brd-o0/arch/ir-command.txt,1,field,std,gnu11
+m1-20261001/brd-o0/arch/rq-offsets-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m1-20261001/brd-o0/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m1-20261001/brd-o0/arch/rq-offsets.d -S /workspaces/repository/kernel/kernel/sched/rq-offsets.c -o /workspaces/repository/results/m1-20261001/brd-o0/arch/rq-offsets.s
+m1-20261001/brd-o0/arch/rq-offsets-command.txt,1,field,target,bpf
+m1-20261001/brd-o0/arch/rq-offsets-command.txt,1,field,mcpu,v3
+m1-20261001/brd-o0/arch/rq-offsets-command.txt,1,field,std,gnu11
+m1-20261001/block-page-effects-build.log,63,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#18)
+m1-20261001/foreign-test7/reject.log,2,observation,text,LLVM ERROR: foreign contract is incomplete: 1 kinds
+m1-20261001/foreign-test7/reject.log,5,observation,text,0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/results/m1-20261001/foreign-test7/foreign.so -passes=ebpfos-foreign-handles -S /workspaces/repository/results/m1-20261001/foreign-test7/source.ll -o /dev/null
+m1-20261001/foreign-test7/reject.log,5,field,load-pass-plugin,/workspaces/repository/results/m1-20261001/foreign-test7/foreign.so
+m1-20261001/foreign-test7/reject.log,5,field,passes,ebpfos-foreign-handles
+m1-20261001/foreign-test7/reject.log,14,observation,text,"#8 0x0000795f448def5d (anonymous namespace)::ForeignHandles::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) foreign_handle_pass.cpp:0:0"
+m1-20261001/foreign-test7/reject.log,15,observation,text,"#9 0x0000795f448dc9b4 llvm::detail::PassModel<llvm::Module, (anonymous namespace)::ForeignHandles, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) foreign_handle_pass.cpp:0:0"
+m1-20261001/foreign-test7/missing.tsv,0,table,rows_excluding_header,9
+m1-20261001/foreign-test7/missing.tsv,1,table_row,columns,"{""# kind<TAB>class/function<TAB>field/argument<TAB>access/effect<TAB>effect/foreign"": ""root""}"
+m1-20261001/foreign-test7/missing.tsv,2,table_row,columns,"{""# kind<TAB>class/function<TAB>field/argument<TAB>access/effect<TAB>effect/foreign"": ""root""}"
+m1-20261001/foreign-test7/missing.tsv,3,table_row,columns,"{""# kind<TAB>class/function<TAB>field/argument<TAB>access/effect<TAB>effect/foreign"": ""root""}"
+m1-20261001/foreign-test7/missing.tsv,4,table_row,columns,"{""# kind<TAB>class/function<TAB>field/argument<TAB>access/effect<TAB>effect/foreign"": ""index""}"
+m1-20261001/foreign-test7/missing.tsv,5,table_row,columns,"{""# kind<TAB>class/function<TAB>field/argument<TAB>access/effect<TAB>effect/foreign"": ""field""}"
+m1-20261001/foreign-test7/missing.tsv,6,table_row,columns,"{""# kind<TAB>class/function<TAB>field/argument<TAB>access/effect<TAB>effect/foreign"": ""field""}"
+m1-20261001/foreign-test7/missing.tsv,7,table_row,columns,"{""# kind<TAB>class/function<TAB>field/argument<TAB>access/effect<TAB>effect/foreign"": ""field""}"
+m1-20261001/foreign-test7/missing.tsv,8,table_row,columns,"{""# kind<TAB>class/function<TAB>field/argument<TAB>access/effect<TAB>effect/foreign"": ""field""}"
+m1-20261001/foreign-test7/missing.tsv,9,table_row,columns,"{""# kind<TAB>class/function<TAB>field/argument<TAB>access/effect<TAB>effect/foreign"": ""call""}"
+m1-20261001/brd-arena-string/bounds-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -DMODULE -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m1-20261001/brd-arena-string/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m1-20261001/brd-arena-string/bounds.d -S /workspaces/repository/kernel/kernel/bounds.c -o /workspaces/repository/results/m1-20261001/brd-arena-string/bounds.s
+m1-20261001/brd-arena-string/bounds-command.txt,1,field,target,bpf
+m1-20261001/brd-arena-string/bounds-command.txt,1,field,mcpu,v3
+m1-20261001/brd-arena-string/bounds-command.txt,1,field,std,gnu11
+m1-20261001/brd-arena-string/object-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -DMODULE -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m1-20261001/brd-arena-string/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -c /workspaces/repository/kernel/drivers/block/brd.c -o /workspaces/repository/results/m1-20261001/brd-arena-string/brd.o
+m1-20261001/brd-arena-string/object-command.txt,1,field,target,bpf
+m1-20261001/brd-arena-string/object-command.txt,1,field,mcpu,v3
+m1-20261001/brd-arena-string/object-command.txt,1,field,std,gnu11
+m1-20261001/brd-arena-string/rq-offsets-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -DMODULE -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m1-20261001/brd-arena-string/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m1-20261001/brd-arena-string/rq-offsets.d -S /workspaces/repository/kernel/kernel/sched/rq-offsets.c -o /workspaces/repository/results/m1-20261001/brd-arena-string/rq-offsets.s
+m1-20261001/brd-arena-string/rq-offsets-command.txt,1,field,target,bpf
+m1-20261001/brd-arena-string/rq-offsets-command.txt,1,field,mcpu,v3
+m1-20261001/brd-arena-string/rq-offsets-command.txt,1,field,std,gnu11
+m1-20261001/brd-o1/scaffold.log,1,observation,text,compile_exit=0
+m1-20261001/brd-o1/scaffold.log,1,field,compile_exit,0
+m1-20261001/brd-o1/command.txt,1,observation,text,"clang --target=bpf -mcpu=v3 -O1 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m1-20261001/brd-o1/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -DMODULE '-DKBUILD_MODNAME=""brd""' -MD -MF /workspaces/repository/results/m1-20261001/brd-o1/source.d -S -emit-llvm /workspaces/repository/kernel/drivers/block/brd.c -o /workspaces/repository/results/m1-20261001/brd-o1/source.ll"
+m1-20261001/brd-o1/command.txt,1,field,target,bpf
+m1-20261001/brd-o1/command.txt,1,field,mcpu,v3
+m1-20261001/brd-o1/command.txt,1,field,std,gnu11
+m1-20261001/brd-o1/command.txt,1,field,DKBUILD_MODNAME,"""brd"""
+m1-20261001/brd-o1/arch/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+m1-20261001/brd-o1/arch/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
+m1-20261001/brd-o1/arch/clang-version.txt,3,observation,text,Thread model: posix
+m1-20261001/brd-o1/arch/clang-version.txt,4,observation,text,InstalledDir: /usr/bin
+m1-20261001/brd-o1/arch/bounds-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m1-20261001/brd-o1/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m1-20261001/brd-o1/arch/bounds.d -S /workspaces/repository/kernel/kernel/bounds.c -o /workspaces/repository/results/m1-20261001/brd-o1/arch/bounds.s
+m1-20261001/brd-o1/arch/bounds-command.txt,1,field,target,bpf
+m1-20261001/brd-o1/arch/bounds-command.txt,1,field,mcpu,v3
+m1-20261001/brd-o1/arch/bounds-command.txt,1,field,std,gnu11
+m1-20261001/brd-o1/arch/ir-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m1-20261001/brd-o1/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m1-20261001/brd-o1/arch/eventfd.d -S -emit-llvm /workspaces/repository/kernel/fs/eventfd.c -o /workspaces/repository/results/m1-20261001/brd-o1/arch/eventfd.ll
+m1-20261001/brd-o1/arch/ir-command.txt,1,field,target,bpf
+m1-20261001/brd-o1/arch/ir-command.txt,1,field,mcpu,v3
+m1-20261001/brd-o1/arch/ir-command.txt,1,field,std,gnu11
+m1-20261001/brd-o1/arch/rq-offsets-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m1-20261001/brd-o1/arch/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m1-20261001/brd-o1/arch/rq-offsets.d -S /workspaces/repository/kernel/kernel/sched/rq-offsets.c -o /workspaces/repository/results/m1-20261001/brd-o1/arch/rq-offsets.s
+m1-20261001/brd-o1/arch/rq-offsets-command.txt,1,field,target,bpf
+m1-20261001/brd-o1/arch/rq-offsets-command.txt,1,field,mcpu,v3
+m1-20261001/brd-o1/arch/rq-offsets-command.txt,1,field,std,gnu11
+m1-20261001/foreign-test2/reject.log,1,observation,text,LLVM ERROR: unmapped foreign field: packet.bytes
+m1-20261001/foreign-test2/reject.log,4,observation,text,0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/results/m1-20261001/foreign-test2/foreign.so -passes=ebpfos-foreign-handles -S /workspaces/repository/results/m1-20261001/foreign-test2/source.ll -o /dev/null
+m1-20261001/foreign-test2/reject.log,4,field,load-pass-plugin,/workspaces/repository/results/m1-20261001/foreign-test2/foreign.so
+m1-20261001/foreign-test2/reject.log,4,field,passes,ebpfos-foreign-handles
+m1-20261001/foreign-test2/reject.log,13,observation,text,"#8 0x00007b3772e08969 (anonymous namespace)::ForeignHandles::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) foreign_handle_pass.cpp:0:0"
+m1-20261001/foreign-test2/reject.log,14,observation,text,"#9 0x00007b3772e071c4 llvm::detail::PassModel<llvm::Module, (anonymous namespace)::ForeignHandles, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) foreign_handle_pass.cpp:0:0"
+m1-20261001/foreign-test2/missing.tsv,0,table,rows_excluding_header,6
+m1-20261001/foreign-test2/missing.tsv,1,table_row,columns,"{""# kind<TAB>class/function<TAB>field/argument<TAB>access/effect<TAB>effect/foreign"": ""root""}"
+m1-20261001/foreign-test2/missing.tsv,2,table_row,columns,"{""# kind<TAB>class/function<TAB>field/argument<TAB>access/effect<TAB>effect/foreign"": ""root""}"
+m1-20261001/foreign-test2/missing.tsv,3,table_row,columns,"{""# kind<TAB>class/function<TAB>field/argument<TAB>access/effect<TAB>effect/foreign"": ""index""}"
+m1-20261001/foreign-test2/missing.tsv,4,table_row,columns,"{""# kind<TAB>class/function<TAB>field/argument<TAB>access/effect<TAB>effect/foreign"": ""field""}"
+m1-20261001/foreign-test2/missing.tsv,5,table_row,columns,"{""# kind<TAB>class/function<TAB>field/argument<TAB>access/effect<TAB>effect/foreign"": ""field""}"
+m1-20261001/foreign-test2/missing.tsv,6,table_row,columns,"{""# kind<TAB>class/function<TAB>field/argument<TAB>access/effect<TAB>effect/foreign"": ""call""}"
+m1-20261001/brd-bpf/nobuiltin-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -DMODULE -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m1-20261001/brd-bpf/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -fno-builtin-memcpy -fno-builtin-memset -c /workspaces/repository/kernel/drivers/block/brd.c -o /workspaces/repository/results/m1-20261001/brd-bpf/brd-nobuiltin.o
+m1-20261001/brd-bpf/nobuiltin-command.txt,1,field,target,bpf
+m1-20261001/brd-bpf/nobuiltin-command.txt,1,field,mcpu,v3
+m1-20261001/brd-bpf/nobuiltin-command.txt,1,field,std,gnu11
+m1-20261001/brd-bpf/object.log,81,observation,text,/workspaces/repository/kernel/include/linux/highmem.h:553:2: error: A call to built-in function 'memcpy' is not supported.
+m1-20261001/brd-bpf/object.log,84,observation,text,/workspaces/repository/kernel/include/linux/highmem.h:543:2: error: A call to built-in function 'memcpy' is not supported.
+m1-20261001/brd-bpf/object.log,87,observation,text,/workspaces/repository/kernel/drivers/block/brd.c:163:4: error: A call to built-in function 'memset' is not supported.
+m1-20261001/brd-bpf/command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -DMODULE -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m1-20261001/brd-bpf/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -S -emit-llvm /workspaces/repository/kernel/drivers/block/brd.c -o /workspaces/repository/results/m1-20261001/brd-bpf/brd.ll
+m1-20261001/brd-bpf/command.txt,1,field,target,bpf
+m1-20261001/brd-bpf/command.txt,1,field,mcpu,v3
+m1-20261001/brd-bpf/command.txt,1,field,std,gnu11
+m1-20261001/brd-bpf/bounds-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -DMODULE -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m1-20261001/brd-bpf/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m1-20261001/brd-bpf/bounds.d -S /workspaces/repository/kernel/kernel/bounds.c -o /workspaces/repository/results/m1-20261001/brd-bpf/bounds.s
+m1-20261001/brd-bpf/bounds-command.txt,1,field,target,bpf
+m1-20261001/brd-bpf/bounds-command.txt,1,field,mcpu,v3
+m1-20261001/brd-bpf/bounds-command.txt,1,field,std,gnu11
+m1-20261001/brd-bpf/object-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -DMODULE -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m1-20261001/brd-bpf/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -c /workspaces/repository/kernel/drivers/block/brd.c -o /workspaces/repository/results/m1-20261001/brd-bpf/brd.o
+m1-20261001/brd-bpf/object-command.txt,1,field,target,bpf
+m1-20261001/brd-bpf/object-command.txt,1,field,mcpu,v3
+m1-20261001/brd-bpf/object-command.txt,1,field,std,gnu11
+m1-20261001/brd-bpf/rq-offsets-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -DMODULE -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m1-20261001/brd-bpf/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m1-20261001/brd-bpf/rq-offsets.d -S /workspaces/repository/kernel/kernel/sched/rq-offsets.c -o /workspaces/repository/results/m1-20261001/brd-bpf/rq-offsets.s
+m1-20261001/brd-bpf/rq-offsets-command.txt,1,field,target,bpf
+m1-20261001/brd-bpf/rq-offsets-command.txt,1,field,mcpu,v3
+m1-20261001/brd-bpf/rq-offsets-command.txt,1,field,std,gnu11
+m1-20261001/arch-eventfd-regression/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+m1-20261001/arch-eventfd-regression/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
+m1-20261001/arch-eventfd-regression/clang-version.txt,3,observation,text,Thread model: posix
+m1-20261001/arch-eventfd-regression/clang-version.txt,4,observation,text,InstalledDir: /usr/bin
+m1-20261001/arch-eventfd-regression/bounds-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m1-20261001/arch-eventfd-regression/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m1-20261001/arch-eventfd-regression/bounds.d -S /workspaces/repository/kernel/kernel/bounds.c -o /workspaces/repository/results/m1-20261001/arch-eventfd-regression/bounds.s
+m1-20261001/arch-eventfd-regression/bounds-command.txt,1,field,target,bpf
+m1-20261001/arch-eventfd-regression/bounds-command.txt,1,field,mcpu,v3
+m1-20261001/arch-eventfd-regression/bounds-command.txt,1,field,std,gnu11
+m1-20261001/arch-eventfd-regression/object-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m1-20261001/arch-eventfd-regression/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m1-20261001/arch-eventfd-regression/eventfd.d -c /workspaces/repository/kernel/fs/eventfd.c -o /workspaces/repository/results/m1-20261001/arch-eventfd-regression/eventfd.o
+m1-20261001/arch-eventfd-regression/object-command.txt,1,field,target,bpf
+m1-20261001/arch-eventfd-regression/object-command.txt,1,field,mcpu,v3
+m1-20261001/arch-eventfd-regression/object-command.txt,1,field,std,gnu11
+m1-20261001/arch-eventfd-regression/rq-offsets-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m1-20261001/arch-eventfd-regression/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m1-20261001/arch-eventfd-regression/rq-offsets.d -S /workspaces/repository/kernel/kernel/sched/rq-offsets.c -o /workspaces/repository/results/m1-20261001/arch-eventfd-regression/rq-offsets.s
+m1-20261001/arch-eventfd-regression/rq-offsets-command.txt,1,field,target,bpf
+m1-20261001/arch-eventfd-regression/rq-offsets-command.txt,1,field,mcpu,v3
+m1-20261001/arch-eventfd-regression/rq-offsets-command.txt,1,field,std,gnu11
+m1-20261001/brd-arch-string-run.log,1,observation,text,compile_exit=0
+m1-20261001/brd-arch-string-run.log,1,field,compile_exit,0
+m1-20261001/brd-arch-string-ir-run.log,1,observation,text,compile_exit=0
+m1-20261001/brd-arch-string-ir-run.log,1,field,compile_exit,0
+m1-20261001/foreign-test4/reject.log,2,observation,text,LLVM ERROR: foreign contract is incomplete: 1 kinds
+m1-20261001/foreign-test4/reject.log,5,observation,text,0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/results/m1-20261001/foreign-test4/foreign.so -passes=ebpfos-foreign-handles -S /workspaces/repository/results/m1-20261001/foreign-test4/source.ll -o /dev/null
+m1-20261001/foreign-test4/reject.log,5,field,load-pass-plugin,/workspaces/repository/results/m1-20261001/foreign-test4/foreign.so
+m1-20261001/foreign-test4/reject.log,5,field,passes,ebpfos-foreign-handles
+m1-20261001/foreign-test4/reject.log,14,observation,text,"#8 0x000070372a9d6c11 (anonymous namespace)::ForeignHandles::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) foreign_handle_pass.cpp:0:0"
+m1-20261001/foreign-test4/reject.log,15,observation,text,"#9 0x000070372a9d4804 llvm::detail::PassModel<llvm::Module, (anonymous namespace)::ForeignHandles, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) foreign_handle_pass.cpp:0:0"
+m1-20261001/foreign-test4/missing.tsv,0,table,rows_excluding_header,9
+m1-20261001/foreign-test4/missing.tsv,1,table_row,columns,"{""# kind<TAB>class/function<TAB>field/argument<TAB>access/effect<TAB>effect/foreign"": ""root""}"
+m1-20261001/foreign-test4/missing.tsv,2,table_row,columns,"{""# kind<TAB>class/function<TAB>field/argument<TAB>access/effect<TAB>effect/foreign"": ""root""}"
+m1-20261001/foreign-test4/missing.tsv,3,table_row,columns,"{""# kind<TAB>class/function<TAB>field/argument<TAB>access/effect<TAB>effect/foreign"": ""root""}"
+m1-20261001/foreign-test4/missing.tsv,4,table_row,columns,"{""# kind<TAB>class/function<TAB>field/argument<TAB>access/effect<TAB>effect/foreign"": ""index""}"
+m1-20261001/foreign-test4/missing.tsv,5,table_row,columns,"{""# kind<TAB>class/function<TAB>field/argument<TAB>access/effect<TAB>effect/foreign"": ""field""}"
+m1-20261001/foreign-test4/missing.tsv,6,table_row,columns,"{""# kind<TAB>class/function<TAB>field/argument<TAB>access/effect<TAB>effect/foreign"": ""field""}"
+m1-20261001/foreign-test4/missing.tsv,7,table_row,columns,"{""# kind<TAB>class/function<TAB>field/argument<TAB>access/effect<TAB>effect/foreign"": ""field""}"
+m1-20261001/foreign-test4/missing.tsv,8,table_row,columns,"{""# kind<TAB>class/function<TAB>field/argument<TAB>access/effect<TAB>effect/foreign"": ""field""}"
+m1-20261001/foreign-test4/missing.tsv,9,table_row,columns,"{""# kind<TAB>class/function<TAB>field/argument<TAB>access/effect<TAB>effect/foreign"": ""call""}"
+m1-20261001/brd-arch-string/command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -DMODULE -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m1-20261001/brd-arch-string/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -S -emit-llvm /workspaces/repository/kernel/drivers/block/brd.c -o /workspaces/repository/results/m1-20261001/brd-arch-string/brd.ll
+m1-20261001/brd-arch-string/command.txt,1,field,target,bpf
+m1-20261001/brd-arch-string/command.txt,1,field,mcpu,v3
+m1-20261001/brd-arch-string/command.txt,1,field,std,gnu11
+m1-20261001/brd-arch-string/bounds-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -DMODULE -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m1-20261001/brd-arch-string/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m1-20261001/brd-arch-string/bounds.d -S /workspaces/repository/kernel/kernel/bounds.c -o /workspaces/repository/results/m1-20261001/brd-arch-string/bounds.s
+m1-20261001/brd-arch-string/bounds-command.txt,1,field,target,bpf
+m1-20261001/brd-arch-string/bounds-command.txt,1,field,mcpu,v3
+m1-20261001/brd-arch-string/bounds-command.txt,1,field,std,gnu11
+m1-20261001/brd-arch-string/object-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -DMODULE -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m1-20261001/brd-arch-string/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -c /workspaces/repository/kernel/drivers/block/brd.c -o /workspaces/repository/results/m1-20261001/brd-arch-string/brd.o
+m1-20261001/brd-arch-string/object-command.txt,1,field,target,bpf
+m1-20261001/brd-arch-string/object-command.txt,1,field,mcpu,v3
+m1-20261001/brd-arch-string/object-command.txt,1,field,std,gnu11
+m1-20261001/brd-arch-string/rq-offsets-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -DMODULE -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m1-20261001/brd-arch-string/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m1-20261001/brd-arch-string/rq-offsets.d -S /workspaces/repository/kernel/kernel/sched/rq-offsets.c -o /workspaces/repository/results/m1-20261001/brd-arch-string/rq-offsets.s
+m1-20261001/brd-arch-string/rq-offsets-command.txt,1,field,target,bpf
+m1-20261001/brd-arch-string/rq-offsets-command.txt,1,field,mcpu,v3
+m1-20261001/brd-arch-string/rq-offsets-command.txt,1,field,std,gnu11
+m1-20261001/arch-eventfd-arena-regression-run.log,1,observation,text,compile_exit=0
+m1-20261001/arch-eventfd-arena-regression-run.log,1,field,compile_exit,0
+m1-20261001/bops-config-build.log,12,observation,text,New value: CONFIG_BPF_SYSCALL=y
+m1-20261001/bops-config-build.log,12,field,CONFIG_BPF_SYSCALL,y
+m1-20261001/bops-config-build.log,16,observation,text,New value: CONFIG_BPF_JIT=y
+m1-20261001/bops-config-build.log,16,field,CONFIG_BPF_JIT,y
+m1-20261001/bops-config-build.log,20,observation,text,New value: CONFIG_USERFAULTFD=y
+m1-20261001/bops-config-build.log,20,field,CONFIG_USERFAULTFD,y
+m1-20261001/bops-config-build.log,24,observation,text,New value: CONFIG_DEBUG_INFO_DWARF_TOOLCHAIN_DEFAULT=y
+m1-20261001/bops-config-build.log,24,field,CONFIG_DEBUG_INFO_DWARF_TOOLCHAIN_DEFAULT,y
+m1-20261001/bops-config-build.log,28,observation,text,Previous value: CONFIG_ACPI_VIDEO=y
+m1-20261001/bops-config-build.log,28,field,CONFIG_ACPI_VIDEO,y
+m1-20261001/bops-config-build.log,32,observation,text,Previous value: CONFIG_IPV6=y
+m1-20261001/bops-config-build.log,32,field,CONFIG_IPV6,y
+m1-20261001/bops-config-build.log,36,observation,text,Previous value: CONFIG_NETFILTER=y
+m1-20261001/bops-config-build.log,36,field,CONFIG_NETFILTER,y
+m1-20261001/bops-config-build.log,40,observation,text,Previous value: CONFIG_WIRELESS=y
+m1-20261001/bops-config-build.log,40,field,CONFIG_WIRELESS,y
+m1-20261001/bops-config-build.log,44,observation,text,Previous value: CONFIG_CFG80211=y
+m1-20261001/bops-config-build.log,44,field,CONFIG_CFG80211,y
+m1-20261001/bops-config-build.log,48,observation,text,Previous value: CONFIG_ETHERNET=y
+m1-20261001/bops-config-build.log,48,field,CONFIG_ETHERNET,y
+m1-20261001/bops-config-build.log,52,observation,text,Previous value: CONFIG_WLAN=y
+m1-20261001/bops-config-build.log,52,field,CONFIG_WLAN,y
+m1-20261001/bops-config-build.log,56,observation,text,Previous value: CONFIG_INPUT_JOYSTICK=y
+m1-20261001/bops-config-build.log,56,field,CONFIG_INPUT_JOYSTICK,y
+m1-20261001/bops-config-build.log,60,observation,text,Previous value: CONFIG_INPUT_TABLET=y
+m1-20261001/bops-config-build.log,60,field,CONFIG_INPUT_TABLET,y
+m1-20261001/bops-config-build.log,64,observation,text,Previous value: CONFIG_INPUT_TOUCHSCREEN=y
+m1-20261001/bops-config-build.log,64,field,CONFIG_INPUT_TOUCHSCREEN,y
+m1-20261001/bops-config-build.log,68,observation,text,Previous value: CONFIG_AGP=y
+m1-20261001/bops-config-build.log,68,field,CONFIG_AGP,y
+m1-20261001/bops-config-build.log,72,observation,text,Previous value: CONFIG_DRM=y
+m1-20261001/bops-config-build.log,72,field,CONFIG_DRM,y
+m1-20261001/bops-config-build.log,76,observation,text,Previous value: CONFIG_SOUND=y
+m1-20261001/bops-config-build.log,76,field,CONFIG_SOUND,y
+m1-20261001/bops-config-build.log,80,observation,text,Previous value: CONFIG_HID=y
+m1-20261001/bops-config-build.log,80,field,CONFIG_HID,y
+m1-20261001/bops-config-build.log,84,observation,text,Previous value: CONFIG_USB_SUPPORT=y
+m1-20261001/bops-config-build.log,84,field,CONFIG_USB_SUPPORT,y
+m1-20261001/bops-config-build.log,89,observation,text,Previous value: CONFIG_LOCALVERSION_AUTO=y
+m1-20261001/bops-config-build.log,89,field,CONFIG_LOCALVERSION_AUTO,y
+m1-20261001/bops-config-build.log,90,observation,text,New value: CONFIG_LOCALVERSION_AUTO=n
+m1-20261001/bops-config-build.log,90,field,CONFIG_LOCALVERSION_AUTO,n
+m1-20261001/bops-config-build.log,94,observation,text,New value: CONFIG_DUMMY=m
+m1-20261001/bops-config-build.log,94,field,CONFIG_DUMMY,m
+m1-20261001/bops-config-build.log,98,observation,text,New value: CONFIG_VETH=m
+m1-20261001/bops-config-build.log,98,field,CONFIG_VETH,m
+m1-20261001/bops-config-build.log,103,observation,text,New value: CONFIG_BLK_DEV_RAM=m
+m1-20261001/bops-config-build.log,103,field,CONFIG_BLK_DEV_RAM,m
+m1-20261001/bops-config-build.log,173,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#9)
+m1-20261001/bops-config-build.log,176,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage vmlinux=/workspaces/repository/.build/kernel-x86_64/vmlinux
+m1-20261001/bops-config-build.log,176,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m1-20261001/bops-config-build.log,176,field,vmlinux,/workspaces/repository/.build/kernel-x86_64/vmlinux
+m1-20261001/brd-bpf-load-run.log,1,observation,text,Z_RUN=/workspaces/repository/results/m1-bpf-load-20261001 QEMU_RC=1
+m1-20261001/brd-bpf-load-run.log,1,field,Z_RUN,/workspaces/repository/results/m1-bpf-load-20261001
+m1-20261001/brd-bpf-load-run.log,1,field,QEMU_RC,1
+m1-20261001/block-fault-route-build.log,50,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#16)
+m1-20261001/brd-foreign-audit2.log,31,observation,text,LLVM ERROR: foreign contract is incomplete: 30 kinds
+m1-20261001/brd-foreign-audit2.log,34,observation,text,0.	Program arguments: opt -load-pass-plugin=results/m1-20261001/foreign-test7/foreign.so -passes=ebpfos-foreign-handles -S results/m1-20261001/brd-o0/source.ll -o /dev/null
+m1-20261001/brd-foreign-audit2.log,34,field,load-pass-plugin,results/m1-20261001/foreign-test7/foreign.so
+m1-20261001/brd-foreign-audit2.log,34,field,passes,ebpfos-foreign-handles
+m1-20261001/brd-foreign-audit2.log,43,observation,text,"#8 0x00007b5628617f5d (anonymous namespace)::ForeignHandles::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) foreign_handle_pass.cpp:0:0"
+m1-20261001/brd-foreign-audit2.log,44,observation,text,"#9 0x00007b56286159b4 llvm::detail::PassModel<llvm::Module, (anonymous namespace)::ForeignHandles, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) foreign_handle_pass.cpp:0:0"
+m1-20261001/kernel-build.log,12,observation,text,New value: CONFIG_BPF_SYSCALL=y
+m1-20261001/kernel-build.log,12,field,CONFIG_BPF_SYSCALL,y
+m1-20261001/kernel-build.log,16,observation,text,New value: CONFIG_BPF_JIT=y
+m1-20261001/kernel-build.log,16,field,CONFIG_BPF_JIT,y
+m1-20261001/kernel-build.log,20,observation,text,New value: CONFIG_USERFAULTFD=y
+m1-20261001/kernel-build.log,20,field,CONFIG_USERFAULTFD,y
+m1-20261001/kernel-build.log,24,observation,text,New value: CONFIG_DEBUG_INFO_DWARF_TOOLCHAIN_DEFAULT=y
+m1-20261001/kernel-build.log,24,field,CONFIG_DEBUG_INFO_DWARF_TOOLCHAIN_DEFAULT,y
+m1-20261001/kernel-build.log,28,observation,text,Previous value: CONFIG_ACPI_VIDEO=y
+m1-20261001/kernel-build.log,28,field,CONFIG_ACPI_VIDEO,y
+m1-20261001/kernel-build.log,32,observation,text,Previous value: CONFIG_IPV6=y
+m1-20261001/kernel-build.log,32,field,CONFIG_IPV6,y
+m1-20261001/kernel-build.log,36,observation,text,Previous value: CONFIG_NETFILTER=y
+m1-20261001/kernel-build.log,36,field,CONFIG_NETFILTER,y
+m1-20261001/kernel-build.log,40,observation,text,Previous value: CONFIG_WIRELESS=y
+m1-20261001/kernel-build.log,40,field,CONFIG_WIRELESS,y
+m1-20261001/kernel-build.log,44,observation,text,Previous value: CONFIG_CFG80211=y
+m1-20261001/kernel-build.log,44,field,CONFIG_CFG80211,y
+m1-20261001/kernel-build.log,48,observation,text,Previous value: CONFIG_ETHERNET=y
+m1-20261001/kernel-build.log,48,field,CONFIG_ETHERNET,y
+m1-20261001/kernel-build.log,52,observation,text,Previous value: CONFIG_WLAN=y
+m1-20261001/kernel-build.log,52,field,CONFIG_WLAN,y
+m1-20261001/kernel-build.log,56,observation,text,Previous value: CONFIG_INPUT_JOYSTICK=y
+m1-20261001/kernel-build.log,56,field,CONFIG_INPUT_JOYSTICK,y
+m1-20261001/kernel-build.log,60,observation,text,Previous value: CONFIG_INPUT_TABLET=y
+m1-20261001/kernel-build.log,60,field,CONFIG_INPUT_TABLET,y
+m1-20261001/kernel-build.log,64,observation,text,Previous value: CONFIG_INPUT_TOUCHSCREEN=y
+m1-20261001/kernel-build.log,64,field,CONFIG_INPUT_TOUCHSCREEN,y
+m1-20261001/kernel-build.log,68,observation,text,Previous value: CONFIG_AGP=y
+m1-20261001/kernel-build.log,68,field,CONFIG_AGP,y
+m1-20261001/kernel-build.log,72,observation,text,Previous value: CONFIG_DRM=y
+m1-20261001/kernel-build.log,72,field,CONFIG_DRM,y
+m1-20261001/kernel-build.log,76,observation,text,Previous value: CONFIG_SOUND=y
+m1-20261001/kernel-build.log,76,field,CONFIG_SOUND,y
+m1-20261001/kernel-build.log,80,observation,text,Previous value: CONFIG_HID=y
+m1-20261001/kernel-build.log,80,field,CONFIG_HID,y
+m1-20261001/kernel-build.log,84,observation,text,Previous value: CONFIG_USB_SUPPORT=y
+m1-20261001/kernel-build.log,84,field,CONFIG_USB_SUPPORT,y
+m1-20261001/kernel-build.log,90,observation,text,New value: CONFIG_DUMMY=m
+m1-20261001/kernel-build.log,90,field,CONFIG_DUMMY,m
+m1-20261001/kernel-build.log,94,observation,text,New value: CONFIG_VETH=m
+m1-20261001/kernel-build.log,94,field,CONFIG_VETH,m
+m1-20261001/kernel-build.log,99,observation,text,New value: CONFIG_BLK_DEV_RAM=m
+m1-20261001/kernel-build.log,99,field,CONFIG_BLK_DEV_RAM,m
+m1-20261001/kernel-build.log,166,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#4)
+m1-20261001/kernel-build.log,169,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage vmlinux=/workspaces/repository/.build/kernel-x86_64/vmlinux
+m1-20261001/kernel-build.log,169,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m1-20261001/kernel-build.log,169,field,vmlinux,/workspaces/repository/.build/kernel-x86_64/vmlinux
+m1-20261001/foreign_fixture.tsv,0,table,rows_excluding_header,4
+m1-20261001/foreign_fixture.tsv,1,table_row,columns,"{""root"": ""field"", ""transmit"": ""packet"", ""0"": ""device"", ""packet"": ""read""}"
+m1-20261001/foreign_fixture.tsv,2,table_row,columns,"{""root"": ""field"", ""transmit"": ""packet"", ""0"": ""bytes"", ""packet"": ""read""}"
+m1-20261001/foreign_fixture.tsv,3,table_row,columns,"{""root"": ""field"", ""transmit"": ""device"", ""0"": ""id"", ""packet"": ""read""}"
+m1-20261001/foreign_fixture.tsv,4,table_row,columns,"{""root"": ""call"", ""transmit"": ""consume"", ""0"": ""packet_consume""}"
+m1-20261001/foreign-test8/reject.log,2,observation,text,LLVM ERROR: foreign contract is incomplete: 1 kinds
+m1-20261001/foreign-test8/reject.log,5,observation,text,0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/results/m1-20261001/foreign-test8/foreign.so -passes=ebpfos-foreign-handles -S /workspaces/repository/results/m1-20261001/foreign-test8/source.ll -o /dev/null
+m1-20261001/foreign-test8/reject.log,5,field,load-pass-plugin,/workspaces/repository/results/m1-20261001/foreign-test8/foreign.so
+m1-20261001/foreign-test8/reject.log,5,field,passes,ebpfos-foreign-handles
+m1-20261001/foreign-test8/reject.log,14,observation,text,"#8 0x000072a6ac367f5d (anonymous namespace)::ForeignHandles::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) foreign_handle_pass.cpp:0:0"
+m1-20261001/foreign-test8/reject.log,15,observation,text,"#9 0x000072a6ac3659b4 llvm::detail::PassModel<llvm::Module, (anonymous namespace)::ForeignHandles, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) foreign_handle_pass.cpp:0:0"
+m1-20261001/foreign-test8/missing.tsv,0,table,rows_excluding_header,9
+m1-20261001/foreign-test8/missing.tsv,1,table_row,columns,"{""# kind<TAB>class/function<TAB>field/argument<TAB>access/effect<TAB>effect/foreign"": ""root""}"
+m1-20261001/foreign-test8/missing.tsv,2,table_row,columns,"{""# kind<TAB>class/function<TAB>field/argument<TAB>access/effect<TAB>effect/foreign"": ""root""}"
+m1-20261001/foreign-test8/missing.tsv,3,table_row,columns,"{""# kind<TAB>class/function<TAB>field/argument<TAB>access/effect<TAB>effect/foreign"": ""root""}"
+m1-20261001/foreign-test8/missing.tsv,4,table_row,columns,"{""# kind<TAB>class/function<TAB>field/argument<TAB>access/effect<TAB>effect/foreign"": ""index""}"
+m1-20261001/foreign-test8/missing.tsv,5,table_row,columns,"{""# kind<TAB>class/function<TAB>field/argument<TAB>access/effect<TAB>effect/foreign"": ""field""}"
+m1-20261001/foreign-test8/missing.tsv,6,table_row,columns,"{""# kind<TAB>class/function<TAB>field/argument<TAB>access/effect<TAB>effect/foreign"": ""field""}"
+m1-20261001/foreign-test8/missing.tsv,7,table_row,columns,"{""# kind<TAB>class/function<TAB>field/argument<TAB>access/effect<TAB>effect/foreign"": ""field""}"
+m1-20261001/foreign-test8/missing.tsv,8,table_row,columns,"{""# kind<TAB>class/function<TAB>field/argument<TAB>access/effect<TAB>effect/foreign"": ""field""}"
+m1-20261001/foreign-test8/missing.tsv,9,table_row,columns,"{""# kind<TAB>class/function<TAB>field/argument<TAB>access/effect<TAB>effect/foreign"": ""call""}"
+m1-20261001/brd-arena-string-run.log,1,observation,text,compile_exit=0
+m1-20261001/brd-arena-string-run.log,1,field,compile_exit,0
+m1-20261001/brd-clang19/object.log,82,observation,text,0.	Program arguments: clang-19 --target=bpf -mcpu=v4 -O2 -g -nostdinc -D__KERNEL__ -DMODULE -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m1-20261001/brd-clang19/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -c /workspaces/repository/kernel/drivers/block/brd.c -o /workspaces/repository/results/m1-20261001/brd-clang19/brd.o
+m1-20261001/brd-clang19/object.log,82,field,target,bpf
+m1-20261001/brd-clang19/object.log,82,field,mcpu,v4
+m1-20261001/brd-clang19/object.log,82,field,std,gnu11
+m1-20261001/brd-clang19/object.log,109,observation,text,clang-19: error: clang frontend command failed with exit code 139 (use -v to see invocation)
+m1-20261001/brd-clang19/object.log,110,observation,text,Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2)
+m1-20261001/brd-clang19/bounds-command.txt,1,observation,text,clang-19 --target=bpf -mcpu=v4 -O2 -g -nostdinc -D__KERNEL__ -DMODULE -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m1-20261001/brd-clang19/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m1-20261001/brd-clang19/bounds.d -S /workspaces/repository/kernel/kernel/bounds.c -o /workspaces/repository/results/m1-20261001/brd-clang19/bounds.s
+m1-20261001/brd-clang19/bounds-command.txt,1,field,target,bpf
+m1-20261001/brd-clang19/bounds-command.txt,1,field,mcpu,v4
+m1-20261001/brd-clang19/bounds-command.txt,1,field,std,gnu11
+m1-20261001/brd-clang19/object-command.txt,1,observation,text,clang-19 --target=bpf -mcpu=v4 -O2 -g -nostdinc -D__KERNEL__ -DMODULE -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m1-20261001/brd-clang19/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -c /workspaces/repository/kernel/drivers/block/brd.c -o /workspaces/repository/results/m1-20261001/brd-clang19/brd.o
+m1-20261001/brd-clang19/object-command.txt,1,field,target,bpf
+m1-20261001/brd-clang19/object-command.txt,1,field,mcpu,v4
+m1-20261001/brd-clang19/object-command.txt,1,field,std,gnu11
+m1-20261001/brd-clang19/rq-offsets-command.txt,1,observation,text,clang-19 --target=bpf -mcpu=v4 -O2 -g -nostdinc -D__KERNEL__ -DMODULE -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m1-20261001/brd-clang19/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m1-20261001/brd-clang19/rq-offsets.d -S /workspaces/repository/kernel/kernel/sched/rq-offsets.c -o /workspaces/repository/results/m1-20261001/brd-clang19/rq-offsets.s
+m1-20261001/brd-clang19/rq-offsets-command.txt,1,field,target,bpf
+m1-20261001/brd-clang19/rq-offsets-command.txt,1,field,mcpu,v4
+m1-20261001/brd-clang19/rq-offsets-command.txt,1,field,std,gnu11
+m1-20261001/arch-eventfd-regression-run.log,1,observation,text,compile_exit=0
+m1-20261001/arch-eventfd-regression-run.log,1,field,compile_exit,0
+m1-20261001/block-kunit-build.log,349,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#8)
+m1-20261001/foreign-test3/reject.log,2,observation,text,LLVM ERROR: foreign contract is incomplete: 1 kinds
+m1-20261001/foreign-test3/reject.log,5,observation,text,0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/results/m1-20261001/foreign-test3/foreign.so -passes=ebpfos-foreign-handles -S /workspaces/repository/results/m1-20261001/foreign-test3/source.ll -o /dev/null
+m1-20261001/foreign-test3/reject.log,5,field,load-pass-plugin,/workspaces/repository/results/m1-20261001/foreign-test3/foreign.so
+m1-20261001/foreign-test3/reject.log,5,field,passes,ebpfos-foreign-handles
+m1-20261001/foreign-test3/reject.log,14,observation,text,"#8 0x0000733c4cbb6734 (anonymous namespace)::ForeignHandles::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) foreign_handle_pass.cpp:0:0"
+m1-20261001/foreign-test3/reject.log,15,observation,text,"#9 0x0000733c4cbb4724 llvm::detail::PassModel<llvm::Module, (anonymous namespace)::ForeignHandles, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) foreign_handle_pass.cpp:0:0"
+m1-20261001/foreign-test3/missing.tsv,0,table,rows_excluding_header,6
+m1-20261001/foreign-test3/missing.tsv,1,table_row,columns,"{""# kind<TAB>class/function<TAB>field/argument<TAB>access/effect<TAB>effect/foreign"": ""root""}"
+m1-20261001/foreign-test3/missing.tsv,2,table_row,columns,"{""# kind<TAB>class/function<TAB>field/argument<TAB>access/effect<TAB>effect/foreign"": ""root""}"
+m1-20261001/foreign-test3/missing.tsv,3,table_row,columns,"{""# kind<TAB>class/function<TAB>field/argument<TAB>access/effect<TAB>effect/foreign"": ""index""}"
+m1-20261001/foreign-test3/missing.tsv,4,table_row,columns,"{""# kind<TAB>class/function<TAB>field/argument<TAB>access/effect<TAB>effect/foreign"": ""field""}"
+m1-20261001/foreign-test3/missing.tsv,5,table_row,columns,"{""# kind<TAB>class/function<TAB>field/argument<TAB>access/effect<TAB>effect/foreign"": ""field""}"
+m1-20261001/foreign-test3/missing.tsv,6,table_row,columns,"{""# kind<TAB>class/function<TAB>field/argument<TAB>access/effect<TAB>effect/foreign"": ""call""}"
+m1-20261001/brd-clang19-ir/command.txt,1,observation,text,clang-19 --target=bpf -mcpu=v4 -O2 -nostdinc -D__KERNEL__ -DMODULE -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m1-20261001/brd-clang19-ir/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -S -emit-llvm /workspaces/repository/kernel/drivers/block/brd.c -o /workspaces/repository/results/m1-20261001/brd-clang19-ir/brd.ll
+m1-20261001/brd-clang19-ir/command.txt,1,field,target,bpf
+m1-20261001/brd-clang19-ir/command.txt,1,field,mcpu,v4
+m1-20261001/brd-clang19-ir/command.txt,1,field,std,gnu11
+m1-20261001/brd-clang19-ir/bounds-command.txt,1,observation,text,clang-19 --target=bpf -mcpu=v4 -O2 -nostdinc -D__KERNEL__ -DMODULE -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m1-20261001/brd-clang19-ir/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m1-20261001/brd-clang19-ir/bounds.d -S /workspaces/repository/kernel/kernel/bounds.c -o /workspaces/repository/results/m1-20261001/brd-clang19-ir/bounds.s
+m1-20261001/brd-clang19-ir/bounds-command.txt,1,field,target,bpf
+m1-20261001/brd-clang19-ir/bounds-command.txt,1,field,mcpu,v4
+m1-20261001/brd-clang19-ir/bounds-command.txt,1,field,std,gnu11
+m1-20261001/brd-clang19-ir/rq-offsets-command.txt,1,observation,text,clang-19 --target=bpf -mcpu=v4 -O2 -nostdinc -D__KERNEL__ -DMODULE -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m1-20261001/brd-clang19-ir/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m1-20261001/brd-clang19-ir/rq-offsets.d -S /workspaces/repository/kernel/kernel/sched/rq-offsets.c -o /workspaces/repository/results/m1-20261001/brd-clang19-ir/rq-offsets.s
+m1-20261001/brd-clang19-ir/rq-offsets-command.txt,1,field,target,bpf
+m1-20261001/brd-clang19-ir/rq-offsets-command.txt,1,field,mcpu,v4
+m1-20261001/brd-clang19-ir/rq-offsets-command.txt,1,field,std,gnu11
+m1-20261001/foreign-test5/reject.log,2,observation,text,LLVM ERROR: foreign contract is incomplete: 1 kinds
+m1-20261001/foreign-test5/reject.log,5,observation,text,0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/results/m1-20261001/foreign-test5/foreign.so -passes=ebpfos-foreign-handles -S /workspaces/repository/results/m1-20261001/foreign-test5/source.ll -o /dev/null
+m1-20261001/foreign-test5/reject.log,5,field,load-pass-plugin,/workspaces/repository/results/m1-20261001/foreign-test5/foreign.so
+m1-20261001/foreign-test5/reject.log,5,field,passes,ebpfos-foreign-handles
+m1-20261001/foreign-test5/reject.log,14,observation,text,"#8 0x000073d8ce16cc11 (anonymous namespace)::ForeignHandles::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) foreign_handle_pass.cpp:0:0"
+m1-20261001/foreign-test5/reject.log,15,observation,text,"#9 0x000073d8ce16a804 llvm::detail::PassModel<llvm::Module, (anonymous namespace)::ForeignHandles, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) foreign_handle_pass.cpp:0:0"
+m1-20261001/foreign-test5/missing.tsv,0,table,rows_excluding_header,9
+m1-20261001/foreign-test5/missing.tsv,1,table_row,columns,"{""# kind<TAB>class/function<TAB>field/argument<TAB>access/effect<TAB>effect/foreign"": ""root""}"
+m1-20261001/foreign-test5/missing.tsv,2,table_row,columns,"{""# kind<TAB>class/function<TAB>field/argument<TAB>access/effect<TAB>effect/foreign"": ""root""}"
+m1-20261001/foreign-test5/missing.tsv,3,table_row,columns,"{""# kind<TAB>class/function<TAB>field/argument<TAB>access/effect<TAB>effect/foreign"": ""root""}"
+m1-20261001/foreign-test5/missing.tsv,4,table_row,columns,"{""# kind<TAB>class/function<TAB>field/argument<TAB>access/effect<TAB>effect/foreign"": ""index""}"
+m1-20261001/foreign-test5/missing.tsv,5,table_row,columns,"{""# kind<TAB>class/function<TAB>field/argument<TAB>access/effect<TAB>effect/foreign"": ""field""}"
+m1-20261001/foreign-test5/missing.tsv,6,table_row,columns,"{""# kind<TAB>class/function<TAB>field/argument<TAB>access/effect<TAB>effect/foreign"": ""field""}"
+m1-20261001/foreign-test5/missing.tsv,7,table_row,columns,"{""# kind<TAB>class/function<TAB>field/argument<TAB>access/effect<TAB>effect/foreign"": ""field""}"
+m1-20261001/foreign-test5/missing.tsv,8,table_row,columns,"{""# kind<TAB>class/function<TAB>field/argument<TAB>access/effect<TAB>effect/foreign"": ""field""}"
+m1-20261001/foreign-test5/missing.tsv,9,table_row,columns,"{""# kind<TAB>class/function<TAB>field/argument<TAB>access/effect<TAB>effect/foreign"": ""call""}"
+m1-20261001/brd-foreign-audit.log,29,observation,text,LLVM ERROR: foreign contract is incomplete: 28 kinds
+m1-20261001/brd-foreign-audit.log,32,observation,text,0.	Program arguments: opt -load-pass-plugin=results/m1-20261001/foreign-test3/foreign.so -passes=ebpfos-foreign-handles -S results/m1-20261001/brd-o0/source.ll -o /dev/null
+m1-20261001/brd-foreign-audit.log,32,field,load-pass-plugin,results/m1-20261001/foreign-test3/foreign.so
+m1-20261001/brd-foreign-audit.log,32,field,passes,ebpfos-foreign-handles
+m1-20261001/brd-foreign-audit.log,41,observation,text,"#8 0x00007866e810c734 (anonymous namespace)::ForeignHandles::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) foreign_handle_pass.cpp:0:0"
+m1-20261001/brd-foreign-audit.log,42,observation,text,"#9 0x00007866e810a724 llvm::detail::PassModel<llvm::Module, (anonymous namespace)::ForeignHandles, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) foreign_handle_pass.cpp:0:0"
+m1-20261001/brd-clang19-nog/bounds-command.txt,1,observation,text,clang-19 --target=bpf -mcpu=v4 -O2 -nostdinc -D__KERNEL__ -DMODULE -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m1-20261001/brd-clang19-nog/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m1-20261001/brd-clang19-nog/bounds.d -S /workspaces/repository/kernel/kernel/bounds.c -o /workspaces/repository/results/m1-20261001/brd-clang19-nog/bounds.s
+m1-20261001/brd-clang19-nog/bounds-command.txt,1,field,target,bpf
+m1-20261001/brd-clang19-nog/bounds-command.txt,1,field,mcpu,v4
+m1-20261001/brd-clang19-nog/bounds-command.txt,1,field,std,gnu11
+m1-20261001/brd-clang19-nog/object-command.txt,1,observation,text,clang-19 --target=bpf -mcpu=v4 -O2 -nostdinc -D__KERNEL__ -DMODULE -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m1-20261001/brd-clang19-nog/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -c /workspaces/repository/kernel/drivers/block/brd.c -o /workspaces/repository/results/m1-20261001/brd-clang19-nog/brd.o
+m1-20261001/brd-clang19-nog/object-command.txt,1,field,target,bpf
+m1-20261001/brd-clang19-nog/object-command.txt,1,field,mcpu,v4
+m1-20261001/brd-clang19-nog/object-command.txt,1,field,std,gnu11
+m1-20261001/brd-clang19-nog/rq-offsets-command.txt,1,observation,text,clang-19 --target=bpf -mcpu=v4 -O2 -nostdinc -D__KERNEL__ -DMODULE -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m1-20261001/brd-clang19-nog/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m1-20261001/brd-clang19-nog/rq-offsets.d -S /workspaces/repository/kernel/kernel/sched/rq-offsets.c -o /workspaces/repository/results/m1-20261001/brd-clang19-nog/rq-offsets.s
+m1-20261001/brd-clang19-nog/rq-offsets-command.txt,1,field,target,bpf
+m1-20261001/brd-clang19-nog/rq-offsets-command.txt,1,field,mcpu,v4
+m1-20261001/brd-clang19-nog/rq-offsets-command.txt,1,field,std,gnu11
+m1-20261001/brd-foreign-first.log,1,observation,text,LLVM ERROR: unmapped foreign field: bio.bi_bdev
+m1-20261001/brd-foreign-first.log,4,observation,text,0.	Program arguments: opt -load-pass-plugin=results/m1-20261001/foreign_handle_pass.so -passes=ebpfos-foreign-handles -S results/m1-20261001/brd-o0/source.ll -o /dev/null
+m1-20261001/brd-foreign-first.log,4,field,load-pass-plugin,results/m1-20261001/foreign_handle_pass.so
+m1-20261001/brd-foreign-first.log,4,field,passes,ebpfos-foreign-handles
+m1-20261001/brd-foreign-first.log,13,observation,text,"#8 0x000077e1d7e67739 (anonymous namespace)::ForeignHandles::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) foreign_handle_pass.cpp:0:0"
+m1-20261001/brd-foreign-first.log,14,observation,text,"#9 0x000077e1d7e65f94 llvm::detail::PassModel<llvm::Module, (anonymous namespace)::ForeignHandles, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) foreign_handle_pass.cpp:0:0"
+m1-20261001/brd-undefined.txt,9,observation,text,U __stack_chk_fail
+m1-20261001/brd-foreign.tsv,0,table,rows_excluding_header,0
+m1-20261001/block-kunit-final-build.log,61,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#10)
+m1-20261001/brd-bpf-object-run.log,1,observation,text,compile_exit=1
+m1-20261001/brd-bpf-object-run.log,1,field,compile_exit,1
+m1-20261001/veth-regression/disassembly.txt,12,observation,text,2:	bf 26 00 00 00 00 00 00	r6 = r2
+m1-20261001/veth-regression/disassembly.txt,13,observation,text,3:	bf 18 00 00 00 00 00 00	r8 = r1
+m1-20261001/veth-regression/disassembly.txt,16,observation,text,5:	bf 07 00 00 00 00 00 00	r7 = r0
+m1-20261001/veth-regression/disassembly.txt,17,observation,text,6:	bf 61 00 00 00 00 00 00	r1 = r6
+m1-20261001/veth-regression/disassembly.txt,20,observation,text,8:	15 00 14 00 00 00 00 00	if r0 == 0x0 goto +0x14 <LBB1_4>
+m1-20261001/veth-regression/disassembly.txt,21,observation,text,9:	bf 81 00 00 00 00 00 00	r1 = r8
+m1-20261001/veth-regression/disassembly.txt,24,observation,text,11:	bf 81 00 00 00 00 00 00	r1 = r8
+m1-20261001/veth-regression/disassembly.txt,27,observation,text,13:	67 00 00 00 20 00 00 00	r0 <<= 0x20
+m1-20261001/veth-regression/disassembly.txt,28,observation,text,14:	77 00 00 00 20 00 00 00	r0 >>= 0x20
+m1-20261001/veth-regression/disassembly.txt,30,observation,text,16:	bf 81 00 00 00 00 00 00	r1 = r8
+m1-20261001/veth-regression/disassembly.txt,33,observation,text,18:	67 00 00 00 20 00 00 00	r0 <<= 0x20
+m1-20261001/veth-regression/disassembly.txt,34,observation,text,19:	77 00 00 00 20 00 00 00	r0 >>= 0x20
+m1-20261001/veth-regression/disassembly.txt,35,observation,text,20:	b7 09 00 00 0e 00 00 00	r9 = 0xe
+m1-20261001/veth-regression/disassembly.txt,37,observation,text,22:	bf 81 00 00 00 00 00 00	r1 = r8
+m1-20261001/veth-regression/disassembly.txt,40,observation,text,24:	1f 09 00 00 00 00 00 00	r9 -= r0
+m1-20261001/veth-regression/disassembly.txt,41,observation,text,25:	bf 81 00 00 00 00 00 00	r1 = r8
+m1-20261001/veth-regression/disassembly.txt,42,observation,text,26:	bf 92 00 00 00 00 00 00	r2 = r9
+m1-20261001/veth-regression/disassembly.txt,45,observation,text,28:	55 00 09 00 00 00 00 00	if r0 != 0x0 goto +0x9 <LBB1_6>
+m1-20261001/veth-regression/disassembly.txt,48,observation,text,29:	bf 81 00 00 00 00 00 00	r1 = r8
+m1-20261001/veth-regression/disassembly.txt,53,observation,text,31:	b7 07 00 00 01 00 00 00	r7 = 0x1
+m1-20261001/veth-regression/disassembly.txt,54,observation,text,32:	bf 61 00 00 00 00 00 00	r1 = r6
+m1-20261001/veth-regression/disassembly.txt,55,observation,text,33:	b7 02 00 00 08 00 00 00	r2 = 0x8
+m1-20261001/veth-regression/disassembly.txt,56,observation,text,34:	b7 03 00 00 01 00 00 00	r3 = 0x1
+m1-20261001/veth-regression/disassembly.txt,61,observation,text,36:	bf 70 00 00 00 00 00 00	r0 = r7
+m1-20261001/veth-regression/disassembly.txt,65,observation,text,38:	bf 81 00 00 00 00 00 00	r1 = r8
+m1-20261001/veth-regression/disassembly.txt,68,observation,text,40:	bf 81 00 00 00 00 00 00	r1 = r8
+m1-20261001/veth-regression/disassembly.txt,71,observation,text,42:	bf 61 00 00 00 00 00 00	r1 = r6
+m1-20261001/veth-regression/disassembly.txt,74,observation,text,44:	67 00 00 00 20 00 00 00	r0 <<= 0x20
+m1-20261001/veth-regression/disassembly.txt,75,observation,text,45:	77 00 00 00 20 00 00 00	r0 >>= 0x20
+m1-20261001/veth-regression/disassembly.txt,76,observation,text,46:	55 00 f0 ff 00 00 00 00	if r0 != 0x0 goto -0x10 <LBB1_5>
+m1-20261001/veth-regression/disassembly.txt,77,observation,text,47:	bf 61 00 00 00 00 00 00	r1 = r6
+m1-20261001/veth-regression/disassembly.txt,78,observation,text,48:	b7 02 00 00 01 00 00 00	r2 = 0x1
+m1-20261001/veth-regression/disassembly.txt,79,observation,text,49:	bf 73 00 00 00 00 00 00	r3 = r7
+m1-20261001/veth-regression/disassembly.txt,82,observation,text,51:	b7 07 00 00 00 00 00 00	r7 = 0x0
+m1-20261001/veth-regression/disassembly.txt,88,observation,text,0:	b7 00 00 00 16 00 00 00	r0 = 0x16
+m1-20261001/veth-regression/disassembly.txt,89,observation,text,1:	61 12 00 00 00 00 00 00	r2 = *(u32 *)(r1 + 0x0)
+m1-20261001/veth-regression/disassembly.txt,90,observation,text,2:	55 02 3e 00 01 00 00 00	if r2 != 0x1 goto +0x3e <LBB2_22>
+m1-20261001/veth-regression/disassembly.txt,91,observation,text,3:	79 12 10 00 00 00 00 00	r2 = *(u64 *)(r1 + 0x10)
+m1-20261001/veth-regression/disassembly.txt,92,observation,text,4:	15 02 3c 00 00 00 00 00	if r2 == 0x0 goto +0x3c <LBB2_22>
+m1-20261001/veth-regression/disassembly.txt,93,observation,text,5:	79 13 08 00 00 00 00 00	r3 = *(u64 *)(r1 + 0x8)
+m1-20261001/veth-regression/disassembly.txt,94,observation,text,6:	15 03 08 00 01 00 00 00	if r3 == 0x1 goto +0x8 <LBB2_6>
+m1-20261001/veth-regression/disassembly.txt,95,observation,text,7:	55 03 39 00 07 00 00 00	if r3 != 0x7 goto +0x39 <LBB2_22>
+m1-20261001/veth-regression/disassembly.txt,96,observation,text,8:	61 13 20 00 00 00 00 00	r3 = *(u32 *)(r1 + 0x20)
+m1-20261001/veth-regression/disassembly.txt,97,observation,text,9:	55 03 37 00 00 00 00 00	if r3 != 0x0 goto +0x37 <LBB2_22>
+m1-20261001/veth-regression/disassembly.txt,98,observation,text,10:	bf 16 00 00 00 00 00 00	r6 = r1
+m1-20261001/veth-regression/disassembly.txt,99,observation,text,11:	bf 21 00 00 00 00 00 00	r1 = r2
+m1-20261001/veth-regression/disassembly.txt,102,observation,text,13:	bf 61 00 00 00 00 00 00	r1 = r6
+m1-20261001/veth-regression/disassembly.txt,106,observation,text,15:	61 13 20 00 00 00 00 00	r3 = *(u32 *)(r1 + 0x20)
+m1-20261001/veth-regression/disassembly.txt,107,observation,text,16:	55 03 30 00 08 00 00 00	if r3 != 0x8 goto +0x30 <LBB2_22>
+m1-20261001/veth-regression/disassembly.txt,108,observation,text,17:	bf 19 00 00 00 00 00 00	r9 = r1
+m1-20261001/veth-regression/disassembly.txt,109,observation,text,18:	bf 21 00 00 00 00 00 00	r1 = r2
+m1-20261001/veth-regression/disassembly.txt,112,observation,text,20:	55 00 23 00 00 00 00 00	if r0 != 0x0 goto +0x23 <LBB2_17>
+m1-20261001/veth-regression/disassembly.txt,113,observation,text,21:	79 96 10 00 00 00 00 00	r6 = *(u64 *)(r9 + 0x10)
+m1-20261001/veth-regression/disassembly.txt,114,observation,text,22:	bf 61 00 00 00 00 00 00	r1 = r6
+m1-20261001/veth-regression/disassembly.txt,117,observation,text,24:	bf 07 00 00 00 00 00 00	r7 = r0
+m1-20261001/veth-regression/disassembly.txt,118,observation,text,25:	bf 61 00 00 00 00 00 00	r1 = r6
+m1-20261001/veth-regression/disassembly.txt,121,observation,text,27:	15 00 14 00 00 00 00 00	if r0 == 0x0 goto +0x14 <LBB2_12>
+m1-20261001/veth-regression/disassembly.txt,122,observation,text,28:	bf 61 00 00 00 00 00 00	r1 = r6
+m1-20261001/veth-regression/disassembly.txt,125,observation,text,30:	bf 61 00 00 00 00 00 00	r1 = r6
+m1-20261001/veth-regression/disassembly.txt,128,observation,text,32:	67 00 00 00 20 00 00 00	r0 <<= 0x20
+m1-20261001/veth-regression/disassembly.txt,129,observation,text,33:	77 00 00 00 20 00 00 00	r0 >>= 0x20
+m1-20261001/veth-regression/disassembly.txt,131,observation,text,35:	bf 61 00 00 00 00 00 00	r1 = r6
+m1-20261001/veth-regression/disassembly.txt,134,observation,text,37:	67 00 00 00 20 00 00 00	r0 <<= 0x20
+m1-20261001/veth-regression/disassembly.txt,135,observation,text,38:	77 00 00 00 20 00 00 00	r0 >>= 0x20
+m1-20261001/veth-regression/disassembly.txt,136,observation,text,39:	b7 08 00 00 0e 00 00 00	r8 = 0xe
+m1-20261001/veth-regression/disassembly.txt,138,observation,text,41:	bf 61 00 00 00 00 00 00	r1 = r6
+m1-20261001/veth-regression/disassembly.txt,141,observation,text,43:	1f 08 00 00 00 00 00 00	r8 -= r0
+m1-20261001/veth-regression/disassembly.txt,142,observation,text,44:	bf 61 00 00 00 00 00 00	r1 = r6
+m1-20261001/veth-regression/disassembly.txt,143,observation,text,45:	bf 82 00 00 00 00 00 00	r2 = r8
+m1-20261001/veth-regression/disassembly.txt,146,observation,text,47:	55 00 12 00 00 00 00 00	if r0 != 0x0 goto +0x12 <LBB2_14>
+m1-20261001/veth-regression/disassembly.txt,149,observation,text,48:	bf 61 00 00 00 00 00 00	r1 = r6
+m1-20261001/veth-regression/disassembly.txt,154,observation,text,50:	bf 61 00 00 00 00 00 00	r1 = r6
+m1-20261001/veth-regression/disassembly.txt,155,observation,text,51:	b7 02 00 00 08 00 00 00	r2 = 0x8
+m1-20261001/veth-regression/disassembly.txt,156,observation,text,52:	b7 03 00 00 01 00 00 00	r3 = 0x1
+m1-20261001/veth-regression/disassembly.txt,159,observation,text,54:	b7 00 00 00 00 00 00 00	r0 = 0x0
+m1-20261001/veth-regression/disassembly.txt,163,observation,text,56:	bf 91 00 00 00 00 00 00	r1 = r9
+m1-20261001/veth-regression/disassembly.txt,168,observation,text,59:	79 11 10 00 00 00 00 00	r1 = *(u64 *)(r1 + 0x10)
+m1-20261001/veth-regression/disassembly.txt,173,observation,text,61:	bf 91 00 00 00 00 00 00	r1 = r9
+m1-20261001/veth-regression/disassembly.txt,176,observation,text,62:	63 01 a8 00 00 00 00 00	*(u32 *)(r1 + 0xa8) = r0
+m1-20261001/veth-regression/disassembly.txt,177,observation,text,63:	b7 00 00 00 00 00 00 00	r0 = 0x0
+m1-20261001/veth-regression/disassembly.txt,178,observation,text,64:	63 01 ac 00 00 00 00 00	*(u32 *)(r1 + 0xac) = r0
+m1-20261001/veth-regression/disassembly.txt,184,observation,text,66:	bf 61 00 00 00 00 00 00	r1 = r6
+m1-20261001/veth-regression/disassembly.txt,187,observation,text,68:	bf 61 00 00 00 00 00 00	r1 = r6
+m1-20261001/veth-regression/disassembly.txt,190,observation,text,70:	bf 61 00 00 00 00 00 00	r1 = r6
+m1-20261001/veth-regression/disassembly.txt,193,observation,text,72:	67 00 00 00 20 00 00 00	r0 <<= 0x20
+m1-20261001/veth-regression/disassembly.txt,194,observation,text,73:	77 00 00 00 20 00 00 00	r0 >>= 0x20
+m1-20261001/veth-regression/disassembly.txt,195,observation,text,74:	55 00 e7 ff 00 00 00 00	if r0 != 0x0 goto -0x19 <LBB2_13>
+m1-20261001/veth-regression/disassembly.txt,196,observation,text,75:	bf 61 00 00 00 00 00 00	r1 = r6
+m1-20261001/veth-regression/disassembly.txt,197,observation,text,76:	b7 02 00 00 01 00 00 00	r2 = 0x1
+m1-20261001/veth-regression/disassembly.txt,198,observation,text,77:	bf 73 00 00 00 00 00 00	r3 = r7
+m1-20261001/veth-regression/disassembly.txt,201,observation,text,79:	b7 00 00 00 00 00 00 00	r0 = 0x0
+m1-20261001/veth-regression/front-end.log,1,observation,text,veth ir compile_exit=0 out=/workspaces/repository/results/m1-20261001/veth-regression/source
+m1-20261001/veth-regression/front-end.log,1,field,compile_exit,0
+m1-20261001/veth-regression/front-end.log,1,field,out,/workspaces/repository/results/m1-20261001/veth-regression/source
+m1-20261001/arch-eventfd-arena-regression/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+m1-20261001/arch-eventfd-arena-regression/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
+m1-20261001/arch-eventfd-arena-regression/clang-version.txt,3,observation,text,Thread model: posix
+m1-20261001/arch-eventfd-arena-regression/clang-version.txt,4,observation,text,InstalledDir: /usr/bin
+m1-20261001/arch-eventfd-arena-regression/bounds-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m1-20261001/arch-eventfd-arena-regression/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m1-20261001/arch-eventfd-arena-regression/bounds.d -S /workspaces/repository/kernel/kernel/bounds.c -o /workspaces/repository/results/m1-20261001/arch-eventfd-arena-regression/bounds.s
+m1-20261001/arch-eventfd-arena-regression/bounds-command.txt,1,field,target,bpf
+m1-20261001/arch-eventfd-arena-regression/bounds-command.txt,1,field,mcpu,v3
+m1-20261001/arch-eventfd-arena-regression/bounds-command.txt,1,field,std,gnu11
+m1-20261001/arch-eventfd-arena-regression/object-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m1-20261001/arch-eventfd-arena-regression/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m1-20261001/arch-eventfd-arena-regression/eventfd.d -c /workspaces/repository/kernel/fs/eventfd.c -o /workspaces/repository/results/m1-20261001/arch-eventfd-arena-regression/eventfd.o
+m1-20261001/arch-eventfd-arena-regression/object-command.txt,1,field,target,bpf
+m1-20261001/arch-eventfd-arena-regression/object-command.txt,1,field,mcpu,v3
+m1-20261001/arch-eventfd-arena-regression/object-command.txt,1,field,std,gnu11
+m1-20261001/arch-eventfd-arena-regression/rq-offsets-command.txt,1,observation,text,clang --target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -std=gnu11 -fms-extensions -fno-strict-aliasing -I /workspaces/repository/tools/componentizer/arch/ebpf/include -I /workspaces/repository/results/m1-20261001/arch-eventfd-arena-regression/overlay -I /workspaces/repository/kernel/include -I /workspaces/repository/kernel/include/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -MD -MF /workspaces/repository/results/m1-20261001/arch-eventfd-arena-regression/rq-offsets.d -S /workspaces/repository/kernel/kernel/sched/rq-offsets.c -o /workspaces/repository/results/m1-20261001/arch-eventfd-arena-regression/rq-offsets.s
+m1-20261001/arch-eventfd-arena-regression/rq-offsets-command.txt,1,field,target,bpf
+m1-20261001/arch-eventfd-arena-regression/rq-offsets-command.txt,1,field,mcpu,v3
+m1-20261001/arch-eventfd-arena-regression/rq-offsets-command.txt,1,field,std,gnu11
+m1-20261001/brd-bpf-run.log,1,observation,text,compile_exit=0
+m1-20261001/brd-bpf-run.log,1,field,compile_exit,0
+m1-20261001/bops-kernel-build.log,51,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#8)
+m1-20261001/block-kunit-rebuild.log,74,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#9)

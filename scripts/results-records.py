@@ -444,7 +444,7 @@ def analyze(names):
             lines += ["- " + s for s in dict.fromkeys(limitations)] + [""]
         lines += ["CSV extracts: " + ", ".join(f"[{Path(p).name}]({Path(p).name})" for p in extract_paths) + ".", ""]
         report = DATA / (name + ".md")
-        report.write_text("\n".join(lines))
+        report.write_text("\n".join(line.rstrip() for line in lines))
         created.append(report.relative_to(ROOT).as_posix())
         row["analysis"] = report.relative_to(ROOT).as_posix() + (";" + ";".join(refs) if refs else "")
         row["extract"] = ";".join(extract_paths)
